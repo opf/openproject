@@ -50,16 +50,16 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
     context "with no values" do
       let(:custom_values) { [] }
 
-      it "returns an empty string" do
-        expect(formatter.format(work_package, custom_field)).to eq("")
+      it "returns no values" do
+        expect(formatter.format(work_package, custom_field)).to eq([])
       end
     end
 
     context "when custom_value_for returns nil" do
       let(:custom_values) { nil }
 
-      it "returns an empty string" do
-        expect(formatter.format(work_package, custom_field)).to eq("")
+      it "returns no values" do
+        expect(formatter.format(work_package, custom_field)).to eq([])
       end
     end
 
@@ -67,7 +67,7 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
       let(:custom_values) { CustomValue.new(custom_field:, value: bart.id) }
 
       it "wraps and formats the single value" do
-        expect(formatter.format(work_package, custom_field)).to eq("Homer / Bart (BS)")
+        expect(formatter.format(work_package, custom_field)).to eq(["Homer / Bart (BS)"])
       end
     end
 
@@ -75,7 +75,7 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
       let(:custom_values) { [CustomValue.new(custom_field:, value: bart.id)] }
 
       it "returns the ancestry path including the short" do
-        expect(formatter.format(work_package, custom_field)).to eq("Homer / Bart (BS)")
+        expect(formatter.format(work_package, custom_field)).to eq(["Homer / Bart (BS)"])
       end
     end
 
@@ -83,7 +83,7 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
       let(:custom_values) { [CustomValue.new(custom_field:, value: lisa.id)] }
 
       it "returns the ancestry path without a short" do
-        expect(formatter.format(work_package, custom_field)).to eq("Homer / Lisa")
+        expect(formatter.format(work_package, custom_field)).to eq(["Homer / Lisa"])
       end
     end
 
@@ -91,7 +91,7 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
       let(:custom_values) { [CustomValue.new(custom_field:, value: homer.id)] }
 
       it "returns just the item including its short" do
-        expect(formatter.format(work_package, custom_field)).to eq("Homer (HS)")
+        expect(formatter.format(work_package, custom_field)).to eq(["Homer (HS)"])
       end
     end
 
@@ -105,9 +105,9 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
         ]
       end
 
-      it "returns the values joined by a comma" do
+      it "returns all values" do
         expect(formatter.format(work_package, custom_field))
-          .to eq("Homer (HS), Homer / Bart (BS), Homer / Lisa, Homer / Lisa / Zia")
+          .to eq(["Homer (HS)", "Homer / Bart (BS)", "Homer / Lisa", "Homer / Lisa / Zia"])
       end
     end
 
@@ -120,15 +120,15 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
       end
 
       it "returns the placeholder instead of the item" do
-        expect(formatter.format(work_package, custom_field)).to eq(I18n.t(:label_custom_value_no_longer_available))
+        expect(formatter.format(work_package, custom_field)).to eq([I18n.t(:label_custom_value_no_longer_available)])
       end
     end
 
     context "with a blank value (empty hierarchy field, regression for OP-19798)" do
       let(:custom_values) { [CustomValue.new(custom_field:, value: nil)] }
 
-      it "returns an empty string rather than a 'not found' marker" do
-        expect(formatter.format(work_package, custom_field)).to eq("")
+      it "returns a blank value rather than a 'not found' marker" do
+        expect(formatter.format(work_package, custom_field)).to eq([nil])
       end
     end
 
@@ -137,7 +137,7 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
 
       it "returns the value followed by the 'not found' label" do
         expect(formatter.format(work_package, custom_field))
-          .to eq("999999 #{I18n.t(:label_not_found)}")
+          .to eq(["999999 #{I18n.t(:label_not_found)}"])
       end
     end
 
@@ -150,9 +150,9 @@ RSpec.describe Exports::Formatters::HierarchyFormatter, with_ee: [:custom_field_
         ]
       end
 
-      it "renders blanks as empty segments while keeping present and unknown values" do
+      it "keeps blanks as empty values next to present and unknown values" do
         expect(formatter.format(work_package, custom_field))
-          .to eq("Homer / Bart (BS), , 999999 #{I18n.t(:label_not_found)}")
+          .to eq(["Homer / Bart (BS)", nil, "999999 #{I18n.t(:label_not_found)}"])
       end
     end
   end

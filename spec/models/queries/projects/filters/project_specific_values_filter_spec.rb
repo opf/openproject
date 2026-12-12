@@ -80,9 +80,9 @@ RSpec.describe Queries::Projects::Filters::ProjectSpecificValuesFilter do
 
     before do
       create(:project_specific_value_restriction, project: configured_project,
-                                                  custom_option: custom_field.custom_options.first)
+                                                  hierarchy_item: custom_field.top_level_items.first)
       create(:project_specific_value_restriction, project: otherwise_configured_project,
-                                                  custom_option: other_custom_field.custom_options.first)
+                                                  hierarchy_item: other_custom_field.top_level_items.first)
     end
 
     it "keeps the projects with project-specific values of the custom field" do

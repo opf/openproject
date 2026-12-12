@@ -180,7 +180,7 @@ module OpPrimer
 
         def custom_field_values
           CustomValue
-            .includes(custom_field: :custom_options)
+            .includes(:custom_field)
             .where(
               custom_field_id: custom_field&.id,
               customized_id: model.id

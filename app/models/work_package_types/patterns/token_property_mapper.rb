@@ -93,7 +93,7 @@ module WorkPackageTypes
                         Formatters::ArrayFormatter
                       elsif format == "date"
                         Formatters::DateFormatter
-                      elsif format == "hierarchy"
+                      elsif format == "list"
                         Formatters::HierarchyFormatter
                       elsif format == "weighted_item_list"
                         Formatters::WeightedItemListFormatter

@@ -34,7 +34,7 @@ RSpec.describe CustomFields::Inputs::SingleSelectList, type: :forms do
   include_context "with rendered custom field input form"
 
   let(:custom_field) { create(:list_project_custom_field, name: "List field", possible_values: ["eins", "zwei", "drei"]) }
-  let(:value) { custom_field.possible_values.first.id }
+  let(:value) { custom_field.top_level_items.first.id }
 
   it_behaves_like "rendering label with help text", "List field"
   it_behaves_like "rendering autocompleter", "List field" do
@@ -57,12 +57,12 @@ RSpec.describe CustomFields::Inputs::SingleSelectList, type: :forms do
   end
 
   context "with a default value" do
-    before do
-      custom_field.possible_values[1].update default_value: true
+    let(:custom_field) do
+      create(:list_project_custom_field, name: "List field", possible_values: %w[eins zwei drei], default_option: "zwei")
     end
 
     it_behaves_like "rendering autocompleter", "List field" do
-      let(:value) { custom_field.possible_values.last.id }
+      let(:value) { custom_field.top_level_items.last.id }
 
       ##
       # We specifically test that it doesn't just render the selected option by accident.
@@ -96,8 +96,8 @@ RSpec.describe CustomFields::Inputs::SingleSelectList, type: :forms do
       create(:list_wp_custom_field, :project_specific_allowlist,
              types: [type], name: "List field", possible_values: %w[eins zwei drei])
     end
-    let(:option_eins) { custom_field.custom_options.find_by!(value: "eins") }
-    let(:option_zwei) { custom_field.custom_options.find_by!(value: "zwei") }
+    let(:option_eins) { custom_field.top_level_items.find_by!(label: "eins") }
+    let(:option_zwei) { custom_field.top_level_items.find_by!(label: "zwei") }
     let(:model) do
       create(:work_package, project:, type:, custom_values: { custom_field.id => option_eins.id.to_s }).reload
     end
@@ -105,7 +105,7 @@ RSpec.describe CustomFields::Inputs::SingleSelectList, type: :forms do
     let(:value) { nil }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: option_eins)
+      create(:project_specific_value_restriction, project:, hierarchy_item: option_eins)
     end
 
     it_behaves_like "rendering autocompleter", "List field" do

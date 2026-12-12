@@ -88,8 +88,8 @@ RSpec.describe Projects::Settings::CustomFieldsForm, type: :forms, with_ee: %i[c
       float_project_custom_field => 78.23,
       date_project_custom_field => Date.civil(2024, 0o3, 20),
       link_project_custom_field => "https://rubygems.org/",
-      list_project_custom_field => list_project_custom_field.possible_values.first.id,
-      multi_list_project_custom_field => multi_list_project_custom_field.possible_values.last(2).map(&:id),
+      list_project_custom_field => list_project_custom_field.top_level_items.first.id,
+      multi_list_project_custom_field => multi_list_project_custom_field.top_level_items.last(2).map(&:id),
       version_project_custom_field => version,
       user_project_custom_field => user
     }.transform_keys { it.id.to_s }

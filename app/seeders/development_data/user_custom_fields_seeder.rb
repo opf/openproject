@@ -93,7 +93,23 @@ module DevelopmentData
     def create_field!(attributes)
       return if UserCustomField.exists?(name: attributes[:name])
 
-      UserCustomField.create!(attributes.merge(custom_field_section: section))
+      labels = attributes.delete(:labels)
+      field = UserCustomField.create!(attributes.merge(custom_field_section: section,
+                                                       hierarchy_root: labels && hierarchy_root(labels)))
+      rebuild_position_cache(field) if labels
+    end
+
+    def hierarchy_root(labels)
+      items = labels.each_with_index.map do |label, sort_order|
+        CustomField::Hierarchy::Item.new(label:, sort_order:)
+      end
+      CustomField::Hierarchy::Item.new(children: items)
+    end
+
+    def rebuild_position_cache(field)
+      CustomFields::Hierarchy::Items::RebuildPositionCacheService
+        .new(user: User.system, model: field.hierarchy_root, contract_class: EmptyContract)
+        .call
     end
 
     def field_definitions
@@ -102,7 +118,7 @@ module DevelopmentData
           name: "Job title",
           field_format: "list",
           user_self_editable: false,
-          possible_values: JOB_TITLES,
+          labels: JOB_TITLES,
           # Only claim the semantic key when no other field already owns it.
           semantic_key: UserCustomField.for_semantic_key(:job_title) ? nil : "job_title"
         },
@@ -111,14 +127,14 @@ module DevelopmentData
           field_format: "list",
           multi_value: true,
           user_self_editable: true,
-          possible_values: SPOKEN_LANGUAGES
+          labels: SPOKEN_LANGUAGES
         },
         {
           name: "Key skills",
           field_format: "list",
           multi_value: true,
           user_self_editable: true,
-          possible_values: KEY_SKILLS
+          labels: KEY_SKILLS
         },
         {
           name: "Job start date",

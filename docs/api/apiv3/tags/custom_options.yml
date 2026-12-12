@@ -1,20 +1,6 @@
 ---
 description: |-
-  The custom options endpoints return collections or single entities of type `CustomOption`. The following tables list the different properties
-  of `CustomOption` entities.
-
-  ## Linked Properties
-
-  |  Link         | Description               | Type          | Constraints | Supported operations |
-  |:-------------:|-------------------------- | ------------- | ----------- | -------------------- |
-  | self          | This custom option        | CustomOption  | not null    | READ                 |
-
-  ## Local Properties
-
-  | Property         | Description                                    | Type     | Constraints | Supported operations |
-  |:----------------:| ---------------------------------------------- | -------- | ----------- | -------------------- |
-  | id               | The identifier                                 | Integer  |             | READ                 |
-  | value            | The value defined for this custom option       | String   |             | READ                 |
-
-  custom options are options of list custom fields.
+  Custom options are deprecated. The values of list custom fields are custom field items, see
+  [Custom fields](https://www.openproject.org/docs/api/endpoints/custom-fields/). Identifiers of former custom options
+  still resolve to the custom field items that replaced them.
 name: Custom options

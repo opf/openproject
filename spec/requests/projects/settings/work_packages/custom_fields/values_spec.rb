@@ -333,7 +333,7 @@ RSpec.describe "Project settings for the values of a work package custom field",
         post values_path, params: { label: "Own", parent_id: custom_field.hierarchy_root.id }
 
         expect(response).to redirect_to(values_path)
-        expect(custom_field.hierarchy_root.children.find_by!(label: "Own").project).to eq(project)
+        expect(custom_field.top_level_items.find_by!(label: "Own").project).to eq(project)
       end
     end
   end

@@ -32,7 +32,7 @@ module Exports
     class HierarchyFormatter
       def format(object, custom_field)
         cvs = object.custom_value_for(custom_field)
-        Array(cvs).map { |cv| format_hierarchy_item_for_export(cv) }.join(", ")
+        Array(cvs).map { |cv| format_hierarchy_item_for_export(cv) }
       end
 
       def format_hierarchy_item_for_export(item_value)

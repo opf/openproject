@@ -1106,10 +1106,10 @@ RSpec.describe "API v3 Work package resource",
           create(:list_wp_custom_field)
         end
 
-        let(:target_value) { custom_field.possible_values.last }
+        let(:target_value) { custom_field.top_level_items.last }
 
         let(:value_link) do
-          api_v3_paths.custom_option target_value.id
+          api_v3_paths.custom_field_item target_value.id
         end
 
         let(:value_parameter) do

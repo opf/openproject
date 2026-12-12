@@ -199,6 +199,30 @@ RSpec.describe CustomFields::Hierarchy::Items::UpdateContract,
     it_behaves_like "contract is valid"
   end
 
+  context "without any enterprise feature", with_ee: false do
+    it_behaves_like "contract is valid"
+
+    context "when moving below another item" do
+      let(:attributes) { { parent: leia } }
+
+      it_behaves_like "contract is invalid", base: :error_enterprise_only
+    end
+
+    context "when moving a nested item to the root" do
+      let(:item) { mara }
+      let(:attributes) { { parent: root } }
+
+      it_behaves_like "contract is valid"
+    end
+
+    context "when editing a nested item" do
+      let(:item) { mara }
+      let(:attributes) { { label: "Mara Jade", short: "JADE" } }
+
+      it_behaves_like "contract is valid"
+    end
+  end
+
   context "as a user allowed to manage custom field values in a project" do
     let(:current_user) { build_stubbed(:user) }
 

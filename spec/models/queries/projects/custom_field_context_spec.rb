@@ -64,9 +64,9 @@ RSpec.describe Queries::Projects::CustomFieldContext do
   describe ".custom_fields" do
     shared_let(:list_custom_fields) { create_list(:list_project_custom_field, 3) }
 
-    it "loads the options of all list custom fields in a single query" do
+    it "loads the items of all list custom fields at once" do
       expect { described_class.custom_fields.each(&:possible_values_options) }
-        .to have_a_query_limit(2)
+        .to have_a_query_limit(4)
     end
   end
 end

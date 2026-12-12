@@ -45,7 +45,7 @@ module CustomFields
       end
 
       def validate_parent_global
-        return if model.list? || value.parent.project_id.nil?
+        return if value.parent.project_id.nil?
 
         errors.add :value, :parent_only_in_project
       end
@@ -55,14 +55,6 @@ module CustomFields
       end
 
       def conflicting_values
-        model.list? ? conflicting_options : conflicting_siblings
-      end
-
-      def conflicting_options
-        model.custom_options.where.not(id: value.id).where("LOWER(value) = LOWER(?)", value.value)
-      end
-
-      def conflicting_siblings
         same_label = siblings.with_label_ignoring_case(value.label)
         return same_label if value.short.blank?
 

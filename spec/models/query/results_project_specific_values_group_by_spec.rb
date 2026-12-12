@@ -57,16 +57,16 @@ RSpec.describe Query::Results, "grouping and sorting by custom fields with proje
     let(:custom_field) do
       create(:list_wp_custom_field, :project_specific_allowlist, types: [type], possible_values: %w[A B C])
     end
-    let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-    let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-    let(:option_c) { custom_field.custom_options.find_by!(value: "C") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+    let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+    let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
 
     let!(:work_package_a) { create(:work_package, project:, type:, custom_values: { custom_field.id => option_a.id.to_s }) }
     let!(:work_package_b) { create(:work_package, project:, type:, custom_values: { custom_field.id => option_b.id.to_s }) }
     let!(:work_package_c) { create(:work_package, project:, type:, custom_values: { custom_field.id => option_c.id.to_s }) }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: option_a)
+      create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
     end
 
     context "when grouping" do

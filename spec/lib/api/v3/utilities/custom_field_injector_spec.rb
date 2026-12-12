@@ -232,56 +232,6 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
       end
     end
 
-    describe "list custom field" do
-      before do
-        allow(schema)
-          .to receive(:assignable_custom_field_values)
-          .with(custom_field)
-          .and_return(custom_field.possible_values)
-      end
-
-      let(:custom_field) do
-        create(
-          :list_wp_custom_field,
-          is_required: true,
-          possible_values: values
-        )
-      end
-
-      let(:values) { ["foo", "bar", "baz"] }
-
-      it_behaves_like "has basic schema properties" do
-        let(:path) { cf_path }
-        let(:type) { "CustomOption" }
-        let(:name) { custom_field.name }
-        let(:required) { true }
-        let(:writable) { true }
-        let(:location) { "_links" }
-      end
-
-      context "with schema not writable" do
-        let(:schema_writable) { false }
-
-        it_behaves_like "has basic schema properties" do
-          let(:path) { cf_path }
-          let(:type) { "CustomOption" }
-          let(:name) { custom_field.name }
-          let(:required) { true }
-          let(:writable) { false }
-          let(:location) { "_links" }
-        end
-      end
-
-      it_behaves_like "links to and embeds allowed values directly" do
-        let(:path) { cf_path }
-        let(:hrefs) do
-          custom_field.possible_values.map do |value|
-            api_v3_paths.custom_option(value.id)
-          end
-        end
-      end
-    end
-
     describe "user custom field" do
       let(:custom_field) do
         build(:custom_field,
@@ -328,7 +278,7 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
     end
 
     {
-      hierarchy: { with_ee: [:custom_field_hierarchies] },
+      list: {},
       weighted_item_list: { with_ee: [:weighted_item_lists] }
     }.each do |format, tags|
       describe "#{format} custom field", **tags do
@@ -545,58 +495,7 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
       end
     end
 
-    context "for list custom field" do
-      let(:value) { build_stubbed(:custom_option) }
-      let(:typed_value) { value.value }
-      let(:raw_value) { value.id.to_s }
-      let(:field_format) { "list" }
-
-      it_behaves_like "has a titled link" do
-        let(:link) { cf_path }
-        let(:href) { api_v3_paths.custom_option(value.id) }
-        let(:title) { value.value }
-      end
-
-      context "when the value is no longer available in the project" do
-        let(:available) { false }
-
-        it_behaves_like "has a titled link" do
-          let(:link) { cf_path }
-          let(:href) { API::V3::URN_UNDISCLOSED }
-          let(:title) { I18n.t(:label_custom_value_no_longer_available) }
-        end
-      end
-
-      context "when value is nil" do
-        let(:value) { nil }
-        let(:raw_value) { "" }
-        let(:typed_value) { "" }
-
-        it_behaves_like "has an empty link" do
-          let(:link) { cf_path }
-        end
-      end
-
-      context "when value is some invalid string" do
-        let(:value) { "some invalid string" }
-        let(:raw_value) { "some invalid string" }
-        let(:typed_value) { "some invalid string not found" }
-
-        it "has an empty href" do
-          expect(subject)
-            .to be_json_eql(nil.to_json)
-            .at_path("_links/#{cf_path}/href")
-        end
-
-        it "has the invalid value as title" do
-          expect(subject)
-            .to be_json_eql(typed_value.to_json)
-            .at_path("_links/#{cf_path}/title")
-        end
-      end
-    end
-
-    %w[hierarchy weighted_item_list].each do |format|
+    %w[list weighted_item_list].each do |format|
       context "for #{format} custom field" do
         let(:value) { build_stubbed(:hierarchy_item) }
         let(:raw_value) { value.id.to_s }
@@ -612,6 +511,16 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
           let(:link) { cf_path }
           let(:href) { api_v3_paths.custom_field_item(value.id) }
           let(:title) { formatted_value }
+        end
+
+        context "when the value is no longer available in the project" do
+          let(:available) { false }
+
+          it_behaves_like "has a titled link" do
+            let(:link) { cf_path }
+            let(:href) { API::V3::URN_UNDISCLOSED }
+            let(:title) { I18n.t(:label_custom_value_no_longer_available) }
+          end
         end
 
         context "when value is nil" do
@@ -861,6 +770,27 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
             modified_class.new(represented, current_user: nil).from_json(json)
 
             expect(represented).to have_received(custom_field.attribute_setter).with([API::V3::URN_UNDISCLOSED, "3"])
+          end
+        end
+
+        context "with links to items and legacy custom options" do
+          let(:custom_field) { create(:list_wp_custom_field, multi_value: true, possible_values: %w[A B]) }
+          let(:item_a) { custom_field.top_level_items.find_by!(label: "A") }
+          let(:item_b) { custom_field.top_level_items.find_by!(label: "B") }
+
+          before do
+            item_a.update_column(:legacy_option_id, 4711)
+          end
+
+          it "sets the items, resolving the legacy custom options" do
+            json = {
+              cf_path => [{ href: api_v3_paths.custom_option(4711) }, { href: api_v3_paths.custom_field_item(item_b.id) }]
+            }.to_json
+
+            allow(represented).to receive(custom_field.attribute_setter)
+            modified_class.new(represented, current_user: nil).from_json(json)
+
+            expect(represented).to have_received(custom_field.attribute_setter).with([item_a.id.to_s, item_b.id.to_s])
           end
         end
       end

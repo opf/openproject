@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -25,29 +27,29 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module API
-  module V3
-    module CustomOptions
-      class CustomOptionRepresenter < ::API::Decorators::Single
-        self_link
+require "spec_helper"
 
-        # TODO: add link to custom field once api for custom fields exists
+RSpec.describe CustomField::Hierarchy::HierarchyItemAdapter do
+  let(:item) { build_stubbed(:hierarchy_item, label: "Foo") }
+  let(:other_item) { build_stubbed(:hierarchy_item, label: "Bar") }
 
-        def _type
-          "CustomOption"
-        end
+  subject(:adapter) { described_class.new(item:) }
 
-        link :project do
-          project = represented.project
-          next if project.nil?
+  it "equals an adapter of the same item" do
+    expect(adapter).to eq(described_class.new(item:))
+  end
 
-          { href: api_v3_paths.project(project.id), title: project.name }
-        end
+  it "does not equal an adapter of another item" do
+    expect(adapter).not_to eq(described_class.new(item: other_item))
+  end
 
-        property :id
+  it "does not equal the item itself" do
+    expect(adapter).not_to eq(item)
+  end
 
-        property :value
-      end
-    end
+  it "finds the value of an adapter of the same item as hash key" do
+    groups = { [described_class.new(item:)] => 42 }
+
+    expect(groups[[adapter]]).to eq(42)
   end
 end

@@ -102,7 +102,7 @@ module Queries::Filters::Shared
           :date
         when "datetime"
           :datetime
-        when "hierarchy", "weighted_item_list"
+        when "list", "weighted_item_list"
           :hierarchy
         else
           :string

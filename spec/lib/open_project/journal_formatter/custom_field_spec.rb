@@ -237,54 +237,13 @@ RSpec.describe OpenProject::JournalFormatter::CustomField do
   end
 
   context "for a multi list custom field" do
-    let(:custom_field) { build_stubbed(:list_wp_custom_field, multi_value: true) }
-
-    let(:old_custom_option_names) { [[1, "cf 1"], [2, "cf 2"]] }
-    let(:new_custom_option_names) { [[3, "cf 3"], [4, "cf 4"]] }
-
-    before do
-      cf_options = instance_double(ActiveRecord::Associations::CollectionProxy)
-      old_options = instance_double(ActiveRecord::AssociationRelation)
-      new_options = instance_double(ActiveRecord::AssociationRelation)
-
-      allow(custom_field)
-        .to receive(:custom_options)
-        .and_return(cf_options)
-
-      allow(cf_options)
-        .to receive(:where)
-        .with(id: [1, 2])
-        .and_return(old_options)
-
-      allow(cf_options)
-        .to receive(:where)
-        .with(id: [3, 4])
-        .and_return(new_options)
-
-      allow(old_options)
-        .to receive(:order)
-        .with(:position)
-        .and_return(old_options)
-
-      allow(new_options)
-        .to receive(:order)
-        .with(:position)
-        .and_return(new_options)
-
-      allow(old_options)
-        .to receive(:pluck)
-        .with(:id, :value)
-        .and_return(old_custom_option_names)
-
-      allow(new_options)
-        .to receive(:pluck)
-        .with(:id, :value)
-        .and_return(new_custom_option_names)
+    let(:custom_field) do
+      create(:list_wp_custom_field, multi_value: true, possible_values: ["cf 1", "cf 2", "cf 3", "cf 4"])
     end
+    let!(:item_ids) { custom_field.top_level_items.pluck(:id) }
+    let(:values) { [item_ids.first(2).join(","), item_ids.last(2).join(",")] }
 
     describe "with both values being a comma separated list of ids" do
-      let(:values) { %w[1,2 3,4] }
-
       let(:expected) do
         I18n.t(:text_journal_changed_plain,
                label: "<strong>#{custom_field.name}</strong>",
@@ -297,15 +256,27 @@ RSpec.describe OpenProject::JournalFormatter::CustomField do
     end
 
     describe "with both values being a comma separated list of ids, and second being ids that no longer exist" do
-      let(:values) { %w[1,2 3,4] }
-      let(:new_custom_option_names) { [[4, "cf 4"]] }
+      before { custom_field.top_level_items.find_by!(label: "cf 3").destroy }
 
       let(:expected) do
         I18n.t(:text_journal_changed_plain,
                label: "<strong>#{custom_field.name}</strong>",
                linebreak: "",
                old: "<i>cf 1, cf 2</i>",
-               new: "<i>(deleted option), cf 4</i>")
+               new: "<i>(deleted value), cf 4</i>")
+      end
+
+      it { expect(rendered).to eq(expected) }
+    end
+
+    describe "with an id of an item of another custom field" do
+      let(:other_item) { create(:list_wp_custom_field, possible_values: ["other"]).top_level_items.first }
+      let(:values) { [nil, other_item.id.to_s] }
+
+      let(:expected) do
+        I18n.t(:text_journal_set_to,
+               label: "<strong>#{custom_field.name}</strong>",
+               value: "<i>(deleted value)</i>")
       end
 
       it { expect(rendered).to eq(expected) }
@@ -507,11 +478,11 @@ RSpec.describe OpenProject::JournalFormatter::CustomField do
       let(:custom_field) do
         create(:list_wp_custom_field, :project_specific_allowlist, multi_value: true, possible_values: %w[A B])
       end
-      let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-      let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
+      let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+      let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
 
       before do
-        create(:project_specific_value_restriction, project:, custom_option: option_a)
+        create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
       end
 
       describe "with an available and an unavailable option" do

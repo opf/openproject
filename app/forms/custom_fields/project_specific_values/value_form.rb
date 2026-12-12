@@ -50,7 +50,7 @@ module CustomFields
           validation_message: validation_message_for(:label)
         )
 
-        if @custom_field.field_format_hierarchy?
+        if @custom_field.list?
           f.text_field(
             name: :short,
             label: I18n.t("custom_fields.admin.items.placeholder.short"),

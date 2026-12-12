@@ -100,22 +100,17 @@ RSpec.describe OpPrimer::InplaceEditFieldComponent, type: :component do
 
   [false, true].each do |multi_value|
     context "with a #{multi_value ? 'multi' : 'single'} select custom field" do
+      let(:default_options) { multi_value ? ["Option 1", "Option 2"] : ["Option 1"] }
       let(:custom_field) do
         create(:list_project_custom_field, projects: [project], multi_value:,
-                                           possible_values: ["Option 1", "Option 2", "Option 3"])
-      end
-
-      let(:default_options) { custom_field.custom_options.first(multi_value ? 2 : 1) }
-
-      before do
-        default_options.each { |option| option.update!(default_value: true) }
+                                           possible_values: ["Option 1", "Option 2", "Option 3"], default_options:)
       end
 
       it "preselects the default options when no value is saved" do
         model = JSON.parse(rendered_input.find("opce-autocompleter")["data-model"])
         selected = multi_value ? model : [model]
 
-        expect(selected.pluck("name")).to eq(default_options.pluck(:value))
+        expect(selected.pluck("name")).to eq(default_options)
         expect(selected.pluck("selected")).to all(be(true))
       end
     end
@@ -128,7 +123,7 @@ RSpec.describe OpPrimer::InplaceEditFieldComponent, type: :component do
     end
 
     it "includes the selected value in the display and accessible dialog label" do
-      create(:custom_value, customized: project, custom_field:, value: custom_field.custom_options.first.id)
+      create(:custom_value, customized: project, custom_field:, value: custom_field.top_level_items.first.id)
       render_inline(described_class.new(model: Project.find(project.id), attribute: custom_field.attribute_name.to_sym))
 
       display = page.find(".op-inplace-edit--display-field")

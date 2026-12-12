@@ -159,15 +159,15 @@ RSpec.describe CustomField::ProjectSpecificValues do
 
     context "for a list custom field" do
       let(:custom_field) { create(:list_wp_custom_field, *traits, possible_values: %w[A B C]) }
-      let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-      let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-      let(:option_c) { custom_field.custom_options.find_by!(value: "C") }
+      let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+      let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+      let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
 
       context "without project-specific restrictions enabled" do
         let(:traits) { [] }
 
         before do
-          create(:project_specific_value_restriction, project:, custom_option: option_a, restriction: "allow")
+          create(:project_specific_value_restriction, project:, hierarchy_item: option_a, restriction: "allow")
         end
 
         it "returns all options, ignoring leftover restrictions" do
@@ -184,9 +184,9 @@ RSpec.describe CustomField::ProjectSpecificValues do
 
         context "with allowed options" do
           before do
-            create(:project_specific_value_restriction, project:, custom_option: option_a)
-            create(:project_specific_value_restriction, project: other_project, custom_option: option_b)
-            create(:project_specific_value_restriction, project:, custom_option: option_c, restriction: "block")
+            create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
+            create(:project_specific_value_restriction, project: other_project, hierarchy_item: option_b)
+            create(:project_specific_value_restriction, project:, hierarchy_item: option_c, restriction: "block")
           end
 
           it "returns only the options allowed in the project" do
@@ -204,9 +204,9 @@ RSpec.describe CustomField::ProjectSpecificValues do
 
         context "with blocked options" do
           before do
-            create(:project_specific_value_restriction, project:, custom_option: option_a)
-            create(:project_specific_value_restriction, project: other_project, custom_option: option_b)
-            create(:project_specific_value_restriction, project:, custom_option: option_c, restriction: "allow")
+            create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
+            create(:project_specific_value_restriction, project: other_project, hierarchy_item: option_b)
+            create(:project_specific_value_restriction, project:, hierarchy_item: option_c, restriction: "allow")
           end
 
           it "returns all options except those blocked in the project" do
@@ -236,9 +236,10 @@ RSpec.describe CustomField::ProjectSpecificValues do
       let(:custom_field) { create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A B C]) }
 
       before do
-        create(:project_specific_value_restriction, project:, custom_option: custom_field.custom_options.first)
-        create(:project_specific_value_restriction, project:, custom_option: custom_field.custom_options.second)
-        create(:project_specific_value_restriction, project: other_project, custom_option: custom_field.custom_options.third)
+        create(:project_specific_value_restriction, project:, hierarchy_item: custom_field.top_level_items.first)
+        create(:project_specific_value_restriction, project:, hierarchy_item: custom_field.top_level_items.second)
+        create(:project_specific_value_restriction, project: other_project,
+                                                    hierarchy_item: custom_field.top_level_items.third)
       end
 
       it "counts the global options usable in each project" do
@@ -246,7 +247,7 @@ RSpec.describe CustomField::ProjectSpecificValues do
       end
 
       context "with values added by a project" do
-        before { create(:custom_option, custom_field:, value: "Own", project:) }
+        before { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
 
         it "does not count them" do
           expect(counts).to eq(project.id => 2, other_project.id => 1, unconfigured_project.id => 0)
@@ -257,7 +258,7 @@ RSpec.describe CustomField::ProjectSpecificValues do
     context "for a list custom field without restrictions" do
       let(:custom_field) { create(:list_wp_custom_field, possible_values: %w[A B C]) }
 
-      before { create(:custom_option, custom_field:, value: "Own", project:) }
+      before { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
 
       it "counts all global options in each project" do
         expect(counts).to eq(project.id => 3, other_project.id => 3, unconfigured_project.id => 3)
@@ -288,9 +289,9 @@ RSpec.describe CustomField::ProjectSpecificValues do
       let(:custom_field) { create(:list_wp_custom_field, possible_values: %w[A]) }
 
       before do
-        create(:custom_option, custom_field:, value: "Own", project:)
-        create(:custom_option, custom_field:, value: "Other", project:)
-        create(:custom_option, custom_field:, value: "Foreign", project: other_project)
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:)
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Other", project:)
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign", project: other_project)
       end
 
       it "counts the values each project added" do
@@ -315,10 +316,12 @@ RSpec.describe CustomField::ProjectSpecificValues do
   describe "values added by projects" do
     context "for a list custom field" do
       let(:custom_field) { create(:list_wp_custom_field, *traits, possible_values: %w[A B]) }
-      let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-      let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-      let!(:own_option) { create(:custom_option, custom_field:, value: "Own", project:) }
-      let!(:foreign_option) { create(:custom_option, custom_field:, value: "Foreign", project: other_project) }
+      let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+      let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+      let!(:own_option) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
+      let!(:foreign_option) do
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign", project: other_project)
+      end
 
       context "without project-specific restrictions enabled" do
         let(:traits) { [] }
@@ -347,7 +350,7 @@ RSpec.describe CustomField::ProjectSpecificValues do
       context "with an allowlist" do
         let(:traits) { [:project_specific_allowlist] }
 
-        before { create(:project_specific_value_restriction, project:, custom_option: option_a) }
+        before { create(:project_specific_value_restriction, project:, hierarchy_item: option_a) }
 
         it "returns the allowed global options and the options of the project" do
           expect(custom_field.usable_values_in(project)).to contain_exactly(option_a, own_option)
@@ -357,7 +360,7 @@ RSpec.describe CustomField::ProjectSpecificValues do
       context "with a blocklist" do
         let(:traits) { [:project_specific_blocklist] }
 
-        before { create(:project_specific_value_restriction, project:, custom_option: option_a) }
+        before { create(:project_specific_value_restriction, project:, hierarchy_item: option_a) }
 
         it "returns the global options that are not blocked and the options of the project" do
           expect(custom_field.usable_values_in(project)).to contain_exactly(option_b, own_option)
@@ -482,11 +485,11 @@ RSpec.describe CustomField::ProjectSpecificValues do
 
     context "for a list custom field" do
       let(:custom_field) { create(:list_wp_custom_field, *traits, types: [type], possible_values: %w[A B C D E]) }
-      let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-      let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-      let(:option_c) { custom_field.custom_options.find_by!(value: "C") }
-      let(:option_d) { custom_field.custom_options.find_by!(value: "D") }
-      let(:option_e) { custom_field.custom_options.find_by!(value: "E") }
+      let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+      let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+      let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
+      let(:option_d) { custom_field.top_level_items.find_by!(label: "D") }
+      let(:option_e) { custom_field.top_level_items.find_by!(label: "E") }
 
       context "without project-specific restrictions enabled" do
         let(:traits) { [] }
@@ -496,8 +499,12 @@ RSpec.describe CustomField::ProjectSpecificValues do
         end
 
         context "with options added by projects" do
-          let!(:member_option) { create(:custom_option, custom_field:, value: "Member", project: member_project) }
-          let!(:foreign_option) { create(:custom_option, custom_field:, value: "Foreign", project: foreign_project) }
+          let!(:member_option) do
+            create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Member", project: member_project)
+          end
+          let!(:foreign_option) do
+            create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign", project: foreign_project)
+          end
 
           it "returns the global options and the options of the projects in which the user sees the field" do
             expect(visible_values).to contain_exactly(option_a, option_b, option_c, option_d, option_e, member_option)
@@ -509,11 +516,11 @@ RSpec.describe CustomField::ProjectSpecificValues do
         let(:traits) { [:project_specific_allowlist] }
 
         before do
-          create(:project_specific_value_restriction, project: member_project, custom_option: option_a)
-          create(:project_specific_value_restriction, project: other_member_project, custom_option: option_b)
-          create(:project_specific_value_restriction, project: foreign_project, custom_option: option_c)
-          create(:project_specific_value_restriction, project: observed_project, custom_option: option_d)
-          create(:project_specific_value_restriction, project: unconfigured_project, custom_option: option_e)
+          create(:project_specific_value_restriction, project: member_project, hierarchy_item: option_a)
+          create(:project_specific_value_restriction, project: other_member_project, hierarchy_item: option_b)
+          create(:project_specific_value_restriction, project: foreign_project, hierarchy_item: option_c)
+          create(:project_specific_value_restriction, project: observed_project, hierarchy_item: option_d)
+          create(:project_specific_value_restriction, project: unconfigured_project, hierarchy_item: option_e)
         end
 
         it "returns the options allowed in the projects in which the user sees the field on work packages" do

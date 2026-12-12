@@ -53,11 +53,11 @@ module CustomFields
       end
 
       def enabled_ids
-        model.list? ? [value.id] : value.self_and_ancestor_ids - [model.hierarchy_root.id]
+        value.self_and_ancestor_ids - [model.hierarchy_root.id]
       end
 
       def disabled_ids
-        model.list? ? [value.id] : value.self_and_descendant_ids
+        value.self_and_descendant_ids
       end
 
       def value

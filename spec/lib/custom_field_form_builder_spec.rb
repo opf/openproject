@@ -189,13 +189,8 @@ RSpec.describe CustomFieldFormBuilder do
     end
 
     context "for a list custom field" do
-      let(:custom_field) do
-        create(:list_wp_custom_field,
-               custom_options: [custom_option])
-      end
-      let(:custom_option) do
-        create(:custom_option, value: "my_option")
-      end
+      let(:custom_field) { create(:list_wp_custom_field, possible_values: ["my_option"]) }
+      let(:custom_option) { custom_field.top_level_items.first }
 
       it_behaves_like "wrapped in container", "select-container" do
         let(:container_count) { 2 }

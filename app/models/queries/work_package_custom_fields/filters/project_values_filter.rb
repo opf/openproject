@@ -77,8 +77,7 @@ class Queries::WorkPackageCustomFields::Filters::ProjectValuesFilter <
 
   def customized_condition
     <<~SQL.squish
-      custom_fields.id IN (#{CustomOption.where(project_id: project.id).select(:custom_field_id).to_sql})
-      OR custom_fields.id IN (#{fields_with_project_items.to_sql})
+      custom_fields.id IN (#{fields_with_project_items.to_sql})
       OR EXISTS (#{project_restrictions.to_sql})
     SQL
   end

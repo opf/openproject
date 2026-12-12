@@ -30,7 +30,7 @@ require "spec_helper"
 RSpec.describe ReportingHelper do
   describe "#field_representation_map" do
     context "for a custom field" do
-      context "for which a custom option exists (e.g. a list field)" do
+      context "for which a hierarchy item exists (e.g. a list field)" do
         let(:custom_field) do
           create(
             :list_wp_custom_field,
@@ -39,10 +39,10 @@ RSpec.describe ReportingHelper do
           )
         end
 
-        it "returns the option value" do
-          option = custom_field.possible_values.first
+        it "returns the item label" do
+          item = custom_field.top_level_items.first
 
-          expect(field_representation_map("custom_field#{custom_field.id}", option.id))
+          expect(field_representation_map("custom_field#{custom_field.id}", item.id))
             .to eql "ham"
         end
 
@@ -52,7 +52,7 @@ RSpec.describe ReportingHelper do
         end
       end
 
-      context "for which no custom option exists (e.g. a float field)" do
+      context "for which no hierarchy item exists (e.g. a float field)" do
         let(:custom_field) do
           create(
             :float_wp_custom_field,

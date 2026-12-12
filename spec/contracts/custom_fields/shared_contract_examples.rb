@@ -45,7 +45,6 @@ RSpec.shared_examples_for "custom_field contract" do
   let(:custom_field_min_length) { 0 }
   let(:custom_field_max_value) { nil }
   let(:custom_field_min_value) { nil }
-  let(:custom_field_possible_values) { [] }
   let(:custom_field_regexp) { nil }
   let(:custom_field_formula) { nil }
   let(:custom_field_searchable) { true }
@@ -119,23 +118,14 @@ RSpec.shared_examples_for "custom_field contract" do
     let(:custom_field_type) { "WorkPackageCustomField" }
     let(:custom_field_admin_only) { false }
     let(:custom_field_field_format) { "list" }
-    let(:custom_field_possible_values) { %w[A B] }
     let(:custom_field_project_specific_value_restriction) { "allow" }
 
     context "for a list field", with_ee: %i[project_specific_list_values] do
       it_behaves_like "contract is valid"
     end
 
-    context "for a hierarchy field", with_ee: %i[custom_field_hierarchies project_specific_list_values] do
-      let(:custom_field_field_format) { "hierarchy" }
-      let(:custom_field_possible_values) { [] }
-
-      it_behaves_like "contract is valid"
-    end
-
     context "for a weighted item list field", with_ee: %i[weighted_item_lists project_specific_list_values] do
       let(:custom_field_field_format) { "weighted_item_list" }
-      let(:custom_field_possible_values) { [] }
 
       it_behaves_like "contract is valid"
     end
@@ -168,7 +158,6 @@ RSpec.shared_examples_for "custom_field contract" do
 
     context "for a format without selectable values" do
       let(:custom_field_field_format) { "int" }
-      let(:custom_field_possible_values) { [] }
 
       it_behaves_like "contract is invalid", project_specific_value_restriction: :not_supported
     end

@@ -131,8 +131,8 @@ RSpec.describe API::V3::Queries::Schemas::FilterDependencyRepresenterFactory do
       context "with type list" do
         let(:custom_field) { build_stubbed(:list_wp_custom_field) }
 
-        it "is the custom option dependency" do
-          expect(subject).to be_a(API::V3::Queries::Schemas::CustomOptionFilterDependencyRepresenter)
+        it "is the hierarchy dependency" do
+          expect(subject).to be_a(API::V3::Queries::Schemas::HierarchyFilterDependencyRepresenter)
         end
 
         it_behaves_like "includes the cf json_cache_key mixin"
@@ -153,17 +153,6 @@ RSpec.describe API::V3::Queries::Schemas::FilterDependencyRepresenterFactory do
 
         it "is the version dependency" do
           expect(subject).to be_a(API::V3::Queries::Schemas::VersionFilterDependencyRepresenter)
-        end
-
-        it_behaves_like "includes the cf json_cache_key mixin"
-      end
-
-      context "with type hierarchy" do
-        let(:hierarchy_root) { build_stubbed(:hierarchy_item) }
-        let(:custom_field) { build_stubbed(:custom_field, field_format: "hierarchy", hierarchy_root:) }
-
-        it "is the hierarchy dependency" do
-          expect(subject).to be_a(API::V3::Queries::Schemas::HierarchyFilterDependencyRepresenter)
         end
 
         it_behaves_like "includes the cf json_cache_key mixin"

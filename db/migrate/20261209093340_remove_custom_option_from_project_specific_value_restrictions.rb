@@ -27,28 +27,19 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class CustomValue::ListStrategy < CustomValue::ARObjectStrategy
-  def validate_type_of_value
-    unless custom_field.custom_options.pluck(:id).include?(value.to_i) && usable_in_project?
-      :inclusion
-    end
-  end
-
-  def typed_value
-    super&.to_s
-  end
-
-  private
-
-  def ar_class
-    CustomOption
-  end
-
-  def ar_object(value)
-    if (option = super)
-      option.value
-    else
-      "#{value} #{I18n.t(:label_not_found)}"
-    end
+class RemoveCustomOptionFromProjectSpecificValueRestrictions < ActiveRecord::Migration[8.1]
+  def change
+    remove_check_constraint :custom_field_project_specific_value_restrictions,
+                            "num_nonnulls(custom_option_id, hierarchy_item_id) = 1",
+                            name: "cf_ps_value_restrictions_one_value"
+    remove_index :custom_field_project_specific_value_restrictions,
+                 %i[project_id custom_option_id],
+                 unique: true,
+                 name: "index_cf_ps_value_restrictions_on_project_and_option"
+    remove_reference :custom_field_project_specific_value_restrictions,
+                     :custom_option,
+                     index: { name: "index_cf_ps_value_restrictions_on_option" },
+                     foreign_key: { on_delete: :cascade }
+    change_column_null :custom_field_project_specific_value_restrictions, :hierarchy_item_id, false
   end
 end

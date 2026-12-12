@@ -41,16 +41,16 @@ RSpec.describe CustomFields::ProjectSpecificValues::DisableAllService, with_ee: 
 
   context "for a list custom field" do
     let(:custom_field) { create(:list_wp_custom_field, *traits, possible_values: %w[A B C]) }
-    let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-    let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-    let(:option_c) { custom_field.custom_options.find_by!(value: "C") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+    let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+    let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
 
     context "with an allowlist" do
       let(:traits) { [:project_specific_allowlist] }
 
       before do
-        create(:project_specific_value_restriction, project:, custom_option: option_a)
-        create(:project_specific_value_restriction, project: other_project, custom_option: option_b)
+        create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
+        create(:project_specific_value_restriction, project: other_project, hierarchy_item: option_b)
       end
 
       it "removes every allowed option" do
@@ -71,14 +71,14 @@ RSpec.describe CustomFields::ProjectSpecificValues::DisableAllService, with_ee: 
       let(:traits) { [:project_specific_blocklist] }
 
       before do
-        create(:project_specific_value_restriction, project:, custom_option: option_a)
+        create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
       end
 
       it "blocks every option" do
         expect(service_call).to be_success
 
         expect(custom_field.usable_values_in(project)).to be_empty
-        expect(restrictions.pluck(:custom_option_id)).to contain_exactly(option_a.id, option_b.id, option_c.id)
+        expect(restrictions.pluck(:hierarchy_item_id)).to contain_exactly(option_a.id, option_b.id, option_c.id)
       end
     end
 
@@ -103,7 +103,7 @@ RSpec.describe CustomFields::ProjectSpecificValues::DisableAllService, with_ee: 
         end
 
         before do
-          create(:project_specific_value_restriction, project:, custom_option: option_a)
+          create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
         end
 
         it "removes every allowed option" do

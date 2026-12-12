@@ -55,7 +55,7 @@ module CustomFields
         listed_ids = listed_value_ids((usable_value_ids | model.required_value_ids_in(project)).to_set)
 
         delete_outdated_restrictions(listed_ids)
-        insert_restrictions(listed_ids - restrictions.pluck(value_column))
+        insert_restrictions(listed_ids - restrictions.pluck(:hierarchy_item_id))
         invalidate_cached_work_packages
 
         service_call
@@ -72,7 +72,6 @@ module CustomFields
       # A blocked item takes its whole subtree with it, so only the topmost unusable items need a row.
       def blocked_value_ids(usable_ids)
         unusable_ids = value_ids.reject { usable_ids.include?(it) }
-        return unusable_ids if model.list?
 
         unusable_ids.select { |id| parent_ids[id] == model.hierarchy_root.id || usable_ids.include?(parent_ids[id]) }
       end
@@ -83,7 +82,7 @@ module CustomFields
       end
 
       def delete_outdated_restrictions(listed_ids)
-        restrictions.where.not(value_column => listed_ids)
+        restrictions.where.not(hierarchy_item_id: listed_ids)
                     .or(restrictions.where.not(restriction: mode))
                     .delete_all
       end
@@ -92,7 +91,7 @@ module CustomFields
         return if ids.empty?
 
         CustomField::ProjectSpecificValueRestriction.insert_all(
-          ids.map { |id| { project_id: project.id, custom_field_id: model.id, restriction: mode, value_column => id } }
+          ids.map { |id| { project_id: project.id, custom_field_id: model.id, restriction: mode, hierarchy_item_id: id } }
         )
       end
 
@@ -101,7 +100,7 @@ module CustomFields
       end
 
       def value_ids
-        model.list? ? model.custom_options.pluck(:id) : parent_ids.keys
+        parent_ids.keys
       end
 
       def parent_ids
@@ -110,10 +109,6 @@ module CustomFields
 
       def restrictions
         model.project_specific_value_restrictions.where(project:)
-      end
-
-      def value_column
-        model.list? ? :custom_option_id : :hierarchy_item_id
       end
 
       def mode

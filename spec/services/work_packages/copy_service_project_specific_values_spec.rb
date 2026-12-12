@@ -40,17 +40,17 @@ RSpec.describe WorkPackages::CopyService, "with project-specific custom field va
     create(:list_wp_custom_field, :project_specific_allowlist, types: [type], possible_values: %w[A B], multi_value:)
   end
   let(:multi_value) { false }
-  let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-  let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
+  let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+  let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
   let(:work_package) do
     create(:work_package, project: source_project, type:, custom_values: { custom_field.id => values })
   end
   let(:copy) { service_call.result }
 
   before do
-    create(:project_specific_value_restriction, project: source_project, custom_option: option_a)
-    create(:project_specific_value_restriction, project: source_project, custom_option: option_b)
-    create(:project_specific_value_restriction, project: target_project, custom_option: option_a)
+    create(:project_specific_value_restriction, project: source_project, hierarchy_item: option_a)
+    create(:project_specific_value_restriction, project: source_project, hierarchy_item: option_b)
+    create(:project_specific_value_restriction, project: target_project, hierarchy_item: option_a)
   end
 
   context "when copying into another project" do
@@ -61,7 +61,7 @@ RSpec.describe WorkPackages::CopyService, "with project-specific custom field va
 
       it "keeps the option" do
         expect(service_call).to be_success
-        expect(copy.public_send(custom_field.attribute_getter)).to eq("A")
+        expect(copy.public_send(custom_field.attribute_getter)).to eq(option_a)
       end
     end
 
@@ -80,7 +80,7 @@ RSpec.describe WorkPackages::CopyService, "with project-specific custom field va
 
       it "only keeps the options usable in the target project" do
         expect(service_call).to be_success
-        expect(copy.public_send(custom_field.attribute_getter)).to eq(%w[A])
+        expect(copy.public_send(custom_field.attribute_getter)).to eq([option_a])
       end
     end
   end
@@ -92,7 +92,7 @@ RSpec.describe WorkPackages::CopyService, "with project-specific custom field va
 
     it "keeps the option" do
       expect(service_call).to be_success
-      expect(copy.public_send(custom_field.attribute_getter)).to eq("B")
+      expect(copy.public_send(custom_field.attribute_getter)).to eq(option_b)
     end
   end
 end

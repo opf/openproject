@@ -32,10 +32,6 @@ module CustomFields
     module Items
       class BaseContract < ::ModelContract
         include AuthorizesProjectValueManagement
-        include RequiresEnterpriseGuard
-
-        self.enterprise_action = :project_specific_list_values
-        self.enterprise_condition = -> { model.project_id.present? }
 
         attribute :label
         attribute :short
@@ -50,8 +46,32 @@ module CustomFields
         validate :validate_parent_in_project, if: :parent?
         validate :validate_unique_label, if: :parent?
         validate :validate_unique_short, if: :parent?
+        validate :validate_project_values_allowed, if: :project_specific_value?
+        validate :validate_nesting_allowed, if: :nested?
 
         private
+
+        def validate_project_values_allowed
+          require_enterprise_feature(:project_specific_list_values)
+        end
+
+        def validate_nesting_allowed
+          require_enterprise_feature(:custom_field_hierarchies)
+        end
+
+        def require_enterprise_feature(feature)
+          return if EnterpriseToken.allows_to?(feature)
+
+          errors.add :base, :error_enterprise_only, action: I18n.t(feature, scope: "ee.features")
+        end
+
+        def project_specific_value?
+          model.project_id.present?
+        end
+
+        def nested?
+          parent? && !model.parent.root? && (model.new_record? || model.parent_id_changed?)
+        end
 
         def validate_parent_present
           errors.add(:parent, :blank) unless parent?

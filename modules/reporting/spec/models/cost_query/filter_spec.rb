@@ -497,9 +497,7 @@ RSpec.describe CostQuery, :reporting_query_helper do
       end
 
       let(:custom_field2) do
-        build(:work_package_custom_field, name: "Database",
-                                          field_format: "list",
-                                          possible_values: ["value"])
+        build(:list_wp_custom_field, name: "Database", possible_values: ["value"])
       end
 
       after(:all) do

@@ -103,9 +103,9 @@ RSpec.describe McpTools::GetWorkPackageForm do
   it "returns the default value of custom fields" do
     mcp_request
 
-    high = list_custom_field.custom_options.find_by(value: "high")
+    high = list_custom_field.top_level_items.find_by(label: "high")
     expect(payload.dig("_links", list_custom_field.attribute_name(:camel_case), "href"))
-      .to eq("/api/v3/custom_options/#{high.id}")
+      .to eq("/api/v3/custom_field_items/#{high.id}")
   end
 
   it "lists the allowed statuses according to the workflow" do
@@ -123,11 +123,15 @@ RSpec.describe McpTools::GetWorkPackageForm do
 
     expect(schema.fetch(list_custom_field.attribute_name(:camel_case)))
       .to include("name" => "Severity",
-                  "type" => "CustomOption",
+                  "type" => "CustomField::Hierarchy::Item",
                   "required" => true,
                   "location" => "_links",
-                  "_links" => { "allowedValues" => contain_exactly(include("title" => "low"),
-                                                                   include("title" => "high")) })
+                  "_links" => {
+                    "allowedValues" => {
+                      "href" => API::V3::Utilities::PathHelper::ApiV3Path
+                                  .custom_field_items(list_custom_field.id, project: project.id)
+                    }
+                  })
   end
 
   it "keeps the link to allowed values that are not listed" do

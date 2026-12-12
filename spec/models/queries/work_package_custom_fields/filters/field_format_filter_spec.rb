@@ -33,7 +33,7 @@ RSpec.describe Queries::WorkPackageCustomFields::Filters::FieldFormatFilter do
   subject(:filter) { Queries::WorkPackageCustomFields::WorkPackageCustomFieldQuery.new.filter_for(:field_format) }
 
   it "offers the formats of work package custom fields, including enterprise ones" do
-    expect(filter.allowed_values.map(&:last)).to include("list", "hierarchy", "weighted_item_list")
+    expect(filter.allowed_values.map(&:last)).to include("list", "weighted_item_list")
   end
 
   it "does not offer formats limited to other custom fields" do

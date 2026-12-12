@@ -723,20 +723,20 @@
     {
       "warning_type": "SQL Injection",
       "warning_code": 0,
-      "fingerprint": "8e0d2763735b6666937dc76b8bbdaa705a171f15233979964fcbd09ce228f582",
+      "fingerprint": "b3a523f9705016b520ed2ab9d0b1b8b7873a7b4a606251f3d2dd07c0a35d8fa7",
       "check_name": "SQL",
       "message": "Possible SQL injection",
       "file": "lib_static/plugins/acts_as_searchable/lib/acts_as_searchable.rb",
-      "line": 195,
+      "line": 197,
       "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
-      "code": "CustomValue.select(\"1\").joins(\"LEFT JOIN custom_options\\nON custom_options.custom_field_id = custom_values.custom_field_id\\nAND custom_options.id::VARCHAR = custom_values.value\\nAND #{usable_custom_option_condition(custom_field_ids)}\\n\".squish)",
+      "code": "CustomValue.select(\"1\").joins(\"LEFT JOIN hierarchical_items\\nON #{sanitize_sql_array([\"custom_values.custom_field_id IN (?)\", CustomField.where(:id => custom_field_ids, :field_format => \"list\").pluck(:id)])}\\nAND hierarchical_items.id::VARCHAR = custom_values.value\\nAND #{usable_item_condition(custom_field_ids)}\\n\".squish)",
       "render_path": null,
       "location": {
         "type": "method",
         "class": "Redmine::Acts::Searchable::InstanceMethods::AddClassMethods",
         "method": "build_custom_field_condition"
       },
-      "user_input": "usable_custom_option_condition(custom_field_ids)",
+      "user_input": "usable_item_condition(custom_field_ids)",
       "confidence": "Medium",
       "note": "The SQL string is static. The condition contains custom field IDs, the quoted table name and CustomField#usable_value_condition. That method uses only constants and bound values."
     },

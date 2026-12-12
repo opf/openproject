@@ -30,12 +30,14 @@
 module Queries::Filters::Strategies
   # See CfString.
   class CfHierarchy < Hierarchy
-    self.supported_operators = Hierarchy.supported_operators + ["*", "!*"]
+    self.supported_operators = Hierarchy.supported_operators + ["&=", "*", "!*"]
 
     private
 
     def operator_map
       super.dup.merge(
+        "&=" => ::Queries::Operators::CustomFields::EqualsAll,
+        "!" => ::Queries::Operators::CustomFields::NotEqualsAll,
         "*" => ::Queries::Operators::AllAndNonBlank,
         "!*" => ::Queries::Operators::NoneOrBlank
       )
