@@ -45,7 +45,7 @@
     "msw": "^3.0.7",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.71.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@blocknote/math-block": {
