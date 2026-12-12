@@ -1,0 +1,79 @@
+name: NorthTeam branding validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/assets/images/northteam-*.svg"
+      - "app/assets/images/icon_logo*.svg"
+      - "app/helpers/meta_tags_helper.rb"
+      - "app/views/common/_favicons.html.erb"
+      - "app/views/layouts/mailer*.erb"
+      - "config/locales/en.yml"
+      - "db/migrate/*northteam*.rb"
+      - "lib/open_project/custom_styles/*.rb"
+      - ".github/workflows/northteam-branding-validation.yml"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-branding:
+    name: Validate NorthTeam branding assets and syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+
+      - name: Check changed Ruby files
+        run: |
+          ruby -c db/migrate/20261212180000_set_northteam_application_title.rb
+          ruby -c app/helpers/meta_tags_helper.rb
+          ruby -c lib/open_project/custom_styles/design.rb
+          ruby -c lib/open_project/custom_styles/color_themes.rb
+
+      - name: Check ERB template syntax
+        run: |
+          ruby -rerb -e '
+            ARGV.each do |path|
+              source = ERB.new(File.read(path)).src
+              RubyVM::InstructionSequence.compile("def northteam_template_syntax_check;\n#{source}\nend")
+              puts "ERB syntax OK: #{path}"
+            end
+          ' app/views/common/_favicons.html.erb app/views/layouts/mailer.html.erb app/views/layouts/mailer.text.erb
+
+      - name: Validate English locale YAML
+        run: ruby -ryaml -e 'YAML.parse_file("config/locales/en.yml"); puts "Locale YAML syntax OK"'
+
+      - name: Validate NorthTeam SVG assets
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          assets = [
+              Path("app/assets/images/northteam-logo.svg"),
+              Path("app/assets/images/northteam-logo-white.svg"),
+              Path("app/assets/images/northteam-favicon.svg"),
+              Path("app/assets/images/icon_logo.svg"),
+              Path("app/assets/images/icon_logo_white.svg"),
+          ]
+          for asset in assets:
+              ET.parse(asset)
+              print(f"SVG OK: {asset}")
+          PY
+
+      - name: Ensure built-in themes reference existing NorthTeam logos
+        run: |
+          test -f app/assets/images/northteam-logo.svg
+          test -f app/assets/images/northteam-logo-white.svg
+          test -f app/assets/images/northteam-favicon.svg
