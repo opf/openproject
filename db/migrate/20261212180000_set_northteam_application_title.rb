@@ -8,16 +8,13 @@
 
 class SetNorthTeamApplicationTitle < ActiveRecord::Migration[8.1]
   def up
-    return unless Setting.exists?(:app_title)
-
+    
     # Preserve a deliberately customized instance title. Replace only the
     # upstream default so existing deployments adopt the NorthTeam identity.
-    Setting[:app_title] = "NorthTeam" if Setting[:app_title].to_s == "OpenProject"
+    Setting.app_title = "NorthTeam" if Setting.app_title.to_s == "OpenProject"
   end
 
   def down
-    return unless Setting.exists?(:app_title)
-
-    Setting[:app_title] = "OpenProject" if Setting[:app_title].to_s == "NorthTeam"
+    Setting.app_title = "OpenProject" if Setting.app_title.to_s == "NorthTeam"
   end
 end
