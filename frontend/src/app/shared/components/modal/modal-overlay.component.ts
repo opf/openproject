@@ -122,12 +122,19 @@ export class OpModalOverlayComponent extends UntilDestroyedMixin {
   }
 
   private createAndAttachPortalInstance(data:ModalData):void {
+    // `null` is a deliberate opt-out (see `ModalData.triggerElement`), so only
+    // fall back to the active element when the caller didn't pass anything.
+    const triggerElement = data.triggerElement !== undefined
+      ? data.triggerElement
+      : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+
     const { modal, injector, notFullscreen, mobileTopPosition } = data;
     this.notFullscreen = notFullscreen;
     this.mobileTopPosition = mobileTopPosition;
     const portal = new ComponentPortal(modal, null, injector);
     const ref = this.portalOutlet.attach(portal);
     const instance = ref.instance;
+    instance.triggerElement = triggerElement;
 
     this.modalService.activeModalInstance$.next(instance);
     this.cdRef.detectChanges();

@@ -126,6 +126,8 @@ describe('WorkPackageReminderContextMenuDirective', () => {
       { workPackage: fixture.componentInstance.workPackage, preset: ReminderPreset.WEEK },
       false,
       true,
+      undefined,
+      screen.getByRole('button', { name: 'Set reminder' }),
     );
   });
 });
