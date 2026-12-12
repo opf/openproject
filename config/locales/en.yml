@@ -692,7 +692,7 @@ en:
         replacement_workflow_required: "A replacement workflow must be selected before this workflow can be deleted."
         smaller_than_or_equal_to_max_length: "must be smaller than or equal to maximum length."
         smaller_than_or_equal_to_max_value: "must be smaller than or equal to maximum value."
-        ssrf_filtered: "violates the SSRF policy of this OpenProject instance."
+        ssrf_filtered: "violates the SSRF policy of this NorthTeam instance."
         status_transition_invalid: "is invalid because no valid transition exists from old to new status for the current user's roles."
         system_wide_non_working_day_exists: "conflicts with an existing system-wide non-working day for this date."
         taken: "has already been taken."
@@ -1702,7 +1702,7 @@ en:
         title: "Beta - Try it out!"
       basic_auth_password_deleted: "Basic auth password was successfully deleted."
       blank:
-        description: "Configure a Jira host to start importing items from Jira to this OpenProject instance."
+        description: "Configure a Jira host to start importing items from Jira to this NorthTeam instance."
         title: "No Jira hosts configured yet"
       client:
         401_error: "Jira API returned a 401 error. Your authentication token may have expired or lack the required permissions. Please ensure the token belongs to a Jira administrator."
@@ -1760,16 +1760,16 @@ en:
           not_found: "The server at this URL has no Jira API. Check the URL."
           not_jira: "The server at this URL did not answer like Jira. Check the URL."
           personal_access_token_missing: "No personal access token is entered."
-          ssl_error: "The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject."
+          ssl_error: "The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by NorthTeam."
           ssrf_blocked: >-
-            The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal
+            The Jira host resolves to a private IP address, which NorthTeam blocks. If Jira runs on an internal
             network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable
-            and restart OpenProject.
-          timeout: "Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server."
+            and restart NorthTeam.
+          timeout: "Jira did not answer in time. Check the URL and that NorthTeam can reach the Jira server."
           unauthorized: "Jira rejected the credentials. Check that they are correct and have not expired."
-          unexpected_error: "Jira answered in a way OpenProject did not expect. Check that the URL points to Jira."
-          unknown_version: "OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk."
-          unreachable: "Jira could not be reached. Check the URL and that OpenProject can reach the Jira server."
+          unexpected_error: "Jira answered in a way NorthTeam did not expect. Check that the URL points to Jira."
+          unknown_version: "NorthTeam could not determine the Jira version. The import might not work as expected. Proceed at your own risk."
+          unreachable: "Jira could not be reached. Check the URL and that NorthTeam can reach the Jira server."
           unsupported_version: "Jira %{version} is not a supported version. The import might not work as expected. Proceed at your own risk."
         form_values_checked: "Checked the values in the form. They are not saved yet."
         last_check: "Last check: %{datetime}"
@@ -1787,7 +1787,7 @@ en:
         cannot_delete_with_imports: "Cannot delete Jira host with existing imports"
         custom_field_creation_failed: "Failed to create custom field '%{name}': %{message}"
         semantic_identifiers_must_be_enabled:
-          description: "Jira uses issue identifiers consisting of a project key and a sequence number (PRJ-123). OpenProject also supports it, but it needs to be enabled [here](link)."
+          description: "Jira uses issue identifiers consisting of a project key and a sequence number (PRJ-123). NorthTeam also supports it, but it needs to be enabled [here](link)."
           title: "Project-based semantic identifiers must be enabled."
       form:
         auth_method:
@@ -1945,9 +1945,9 @@ en:
             confirm: "I understand and have a backup"
             confirm_button: "Start import"
             description: >
-              Imports change your OpenProject configuration. After the import you will have the opportunity to review the changes.
+              Imports change your NorthTeam configuration. After the import you will have the opportunity to review the changes.
               While in review, you have an option to revert or approve the import. After approving the import reverting will no longer be possible.
-              Therefore, please, make sure that you have [a backup of your OpenProject instance](link) before proceeding.
+              Therefore, please, make sure that you have [a backup of your NorthTeam instance](link) before proceeding.
             title: "Please make sure you have a backup!"
           parts:
             issues:
@@ -2043,7 +2043,7 @@ en:
               button_continue: "Continue"
               button_select: "Select projects"
               button_select_projects: "Select projects to import"
-              caption: "Choose what you want to import into OpenProject"
+              caption: "Choose what you want to import into NorthTeam"
               caption_done: "Completed"
               caption_done_description:
                 one: "%{count} project selected as scope"
@@ -2168,11 +2168,11 @@ en:
 
     mcp_configurations:
       index:
-        description: "The model context protocol allows AI agents to provide its users with tools and resources exposed by this OpenProject instance. This feature is still in beta."
-        resources_description: "OpenProject implements the following resources. Each can be enabled, renamed and described as you want. For more information, please refer to the [documentation on MCP resources](docs_url)."
+        description: "The model context protocol allows AI agents to provide its users with tools and resources exposed by this NorthTeam instance. This feature is still in beta."
+        resources_description: "NorthTeam implements the following resources. Each can be enabled, renamed and described as you want. For more information, please refer to the [documentation on MCP resources](docs_url)."
         resources_heading: "Resources"
         resources_submit: "Update resources"
-        tools_description: "OpenProject implements the following tools. Each can be enabled, renamed and described as you want. For more information, please refer to the [documentation on MCP tools](docs_url)."
+        tools_description: "NorthTeam implements the following tools. Each can be enabled, renamed and described as you want. For more information, please refer to the [documentation on MCP tools](docs_url)."
         tools_heading: "Tools"
         tools_submit: "Update tools"
       multi_update:
@@ -2254,8 +2254,8 @@ en:
       edit:
         label_delete_scim_client: "Delete SCIM client"
       form:
-        auth_provider_description: "This is the service that users added by the SCIM provider will use to authenticate in OpenProject."
-        authentication_method_description_html: "This is how the SCIM client authenticates at OpenProject. Please ensure that OAuth tokens include the <code>scim_v2</code> scope."
+        auth_provider_description: "This is the service that users added by the SCIM provider will use to authenticate in NorthTeam."
+        authentication_method_description_html: "This is how the SCIM client authenticates at NorthTeam. Please ensure that OAuth tokens include the <code>scim_v2</code> scope."
         description: "Please refer to our [documentation on configuring SCIM clients](docs_url) for more information on these configuration options."
         jwt_sub_description: "For example, for Keycloak, this is the UUID of the service account  associated with the SCIM client. Consult [our documentation](docs_url) to learn how to find  the subject claim for your use case."
         name_description: "Choose a name that will help other admins better understand why this client was configured."
@@ -2266,7 +2266,7 @@ en:
         title: "New SCIM client"
       revoke_static_token_dialog_component:
         confirm_button: "Revoke"
-        description: "The SCIM client that uses this token will no longer be able to access OpenProject's SCIM server API."
+        description: "The SCIM client that uses this token will no longer be able to access NorthTeam's SCIM server API."
         heading: "Are you sure you want to revoke this token?"
         title: "Revoke static token"
       table_component:
@@ -2302,8 +2302,8 @@ en:
           error: "The section could not be reordered."
       push_notifications:
         checking: "Checking…"
-        description: "Users can choose to install a progressive web app (PWA) version of OpenProject on modern web browsers. If they do so, they are also able to receive native OS-level notifications for activity in OpenProject."
-        hosts_intro: "OpenProject sends pushes to whichever push service each user's browser subscribes through. The check below contacts the push services of the major browsers and every service an existing subscription uses:"
+        description: "Users can choose to install a progressive web app (PWA) version of NorthTeam on modern web browsers. If they do so, they are also able to receive native OS-level notifications for activity in NorthTeam."
+        hosts_intro: "NorthTeam sends pushes to whichever push service each user's browser subscribes through. The check below contacts the push services of the major browsers and every service an existing subscription uses:"
         http_status: "HTTP %{code}"
         key_managed_by_environment: "The push signing key is supplied through the OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY environment variable. To renew it, change the variable."
         key_renewed: "The push signing key was renewed. Every device has to turn browser notifications on again."
@@ -2323,14 +2323,14 @@ en:
           confirm_button: "Renew key"
           confirmation: "I understand that every device has to turn browser notifications on again."
           description:
-            one: "OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: the one existing subscription is deleted, and every user has to turn browser notifications on again on each device."
-            other: "OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: %{count} subscriptions are deleted, and every user has to turn browser notifications on again on each device."
-            zero: "OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: no subscriptions exist yet, but every user has to turn browser notifications on again on each device."
+            one: "NorthTeam signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: the one existing subscription is deleted, and every user has to turn browser notifications on again on each device."
+            other: "NorthTeam signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: %{count} subscriptions are deleted, and every user has to turn browser notifications on again on each device."
+            zero: "NorthTeam signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: no subscriptions exist yet, but every user has to turn browser notifications on again on each device."
           heading: "Renew the push signing key?"
           title: "Renew keys"
         unreachable: "Unreachable"
         verify_reachability: "Verify reachability"
-        verify_reachability_description: "To check for notifications, OpenProject sends a content-free wake-up push. The installed PWA then fetches the unread count over the user's session. The following push services see the subscription endpoint, this instance's address and public key and the time of each push."
+        verify_reachability_description: "To check for notifications, NorthTeam sends a content-free wake-up push. The installed PWA then fetches the unread count over the user's session. The following push services see the subscription endpoint, this instance's address and public key and the time of each push."
       user_custom_field_sections:
         destroy:
           error: "The section could not be deleted."
@@ -2385,7 +2385,7 @@ en:
         banner:
           existing_identifiers_notice: >
             Existing identifiers for %{project_count} projects don't meet requirements for project-based semantic identifiers.
-            OpenProject can automatically update these so that they are valid as in the examples below.
+            NorthTeam can automatically update these so that they are valid as in the examples below.
             Click on 'Convert identifiers' to update identifiers for all projects in this manner and enable project-based semantic identifiers.
         box_header:
           label_autofixed_suggestion: Future identifier
@@ -2773,7 +2773,7 @@ en:
       additional_form_action_urls: >
         Use this only if the login fails because the identity provider redirects the browser to other servers.
         Enter one URL per line, for example the address that the browser console shows as blocked.
-        During the login, OpenProject allows redirects to the hosts of these URLs.
+        During the login, NorthTeam allows redirects to the hosts of these URLs.
     login_and_registration: "Login and registration"
 
   automations:
@@ -2797,7 +2797,7 @@ en:
       button:
         button_label: "Button label"
         label: "Button press"
-      more_coming: "OpenProject will add more trigger types soon."
+      more_coming: "NorthTeam will add more trigger types soon."
       name: "Triggers"
 
   background_jobs:
@@ -2830,7 +2830,7 @@ en:
       heading_reset: "Reset backup token"
       implications: >
         Enabling backups will allow any user with the required permissions and this backup token
-        to download a backup containing all data of this OpenProject installation.
+        to download a backup containing all data of this NorthTeam installation.
         This includes the data of all other users.
       info: >
         You will need to generate a backup token to be able to create a backup.
@@ -3210,7 +3210,7 @@ en:
     no_results_title_text: There are currently no custom fields.
     no_role_assigment: "No role assignment"
     overview:
-      description: "In OpenProject, you can add custom fields to work packages, user profiles and even time log entries. These settings have been moved to their respective sections:"
+      description: "In NorthTeam, you can add custom fields to work packages, user profiles and even time log entries. These settings have been moved to their respective sections:"
       heading: "Settings moved"
     placeholder_version_select: "Work package or project selection is required first"
     project_specific_values:
@@ -3560,7 +3560,7 @@ en:
       consent: "I agree with the [terms of service](tos_url) and the [privacy policy](privacy_url)."
       domain_caption: The token will be valid for your currently configured host name.
       not_found: "You have requested a trial token, but that request is no longer available. Please try again."
-      receive_newsletter: "I want to receive the OpenProject [newsletter](newsletter_url)."
+      receive_newsletter: "I want to receive the NorthTeam [newsletter](newsletter_url)."
       request_again: "Request again"
       resend_action: "Resend confirmation email"
       successfully_saved: "Your trial enterprise token has been successfully retrieved."
@@ -3582,7 +3582,7 @@ en:
         premium_features: "Enterprise add-ons"
         premium_features_text: "Agile boards, custom theme and logo, graphs, intelligent workflows with custom actions, full text search for work package attachments and multi-select custom fields."
         professional_support: "Professional support"
-        professional_support_text: "Get reliable, high-touch support from senior support engineers with expert knowledge about running OpenProject in business-critical environments."
+        professional_support_text: "Get reliable, high-touch support from senior support engineers with expert knowledge about running NorthTeam in business-critical environments."
       buy_now_button: "Buy now"
       calculated_values:
         description: "Calculated values allow you to create a mathematical formula based attribute using numeric values and other project attributes and custom fields."
@@ -3596,7 +3596,7 @@ en:
       customize_life_cycle:
         description: "Create and organize different project phases than the ones provided by PM2 project cycle planning."
       define_custom_style:
-        description: Customize your OpenProject installation with your own logo and colors.
+        description: Customize your NorthTeam installation with your own logo and colors.
         more_info: "Note: the used logo will be publicly accessible."
         title: "Custom color theme and logo"
       edit_attribute_groups:
@@ -3607,7 +3607,7 @@ en:
           rename: "Rename attribute sections"
       hide_banner: "Hide this banner"
       homescreen_description: >
-        Enterprise plans extend the Community edition of OpenProject with additional [Enterprise add-ons](enterprise_url) and professional support, ideal for organizations running OpenProject in a mission-critical environment.
+        Enterprise plans extend the Community edition of NorthTeam with additional [Enterprise add-ons](enterprise_url) and professional support, ideal for organizations running NorthTeam in a mission-critical environment.
       homescreen_subline: By upgrading, you will also be supporting an open source project.
       internal_comments:
         description: "Internal comments allow an internal team to communicate amongst themselves privately. These are only visible to certain project roles and will never be visible publicly."
@@ -3624,7 +3624,7 @@ en:
         description: >
           Placeholder users are a way to assign work packages to users who are not part of your project.
           They can be useful in a range of scenarios; for example, if you need to track tasks for a resource that is not yet named or available,
-          or if you don’t want to give that person access to OpenProject but still want to track tasks assigned to them.
+          or if you don’t want to give that person access to NorthTeam but still want to track tasks assigned to them.
         title: Placeholder users
       plan_name: "%{plan} enterprise plan"
       plan_text_html: "Available starting with the %{plan_name}."
@@ -3641,7 +3641,7 @@ en:
       readonly_work_packages:
         description: "Mark work packages as read-only for specific statuses."
       scim_api:
-        description: "Automate user management in OpenProject by seamlessly integrating external identity services like Microsoft Entra or Keycloak through our SCIM Server API. Available starting with the Enterprise corporate plan."
+        description: "Automate user management in NorthTeam by seamlessly integrating external identity services like Microsoft Entra or Keycloak through our SCIM Server API. Available starting with the Enterprise corporate plan."
         title: "SCIM clients"
       sso_auth_providers:
         description: "Enable users to log in via external SSO providers using SAML or OpenID Connect for seamless access and integration with existing identity systems."
@@ -3653,7 +3653,7 @@ en:
       trial_text: "This feature is included in your active Enterprise trial."
       unlimited: "Unlimited"
       virus_scanning:
-        description: "Ensure uploaded files in OpenProject are scanned for viruses before being accessible by other users."
+        description: "Ensure uploaded files in NorthTeam are scanned for viruses before being accessible by other users."
       weighted_item_lists:
         description: "Weighted lists allow you to create a list with underlying numeric values associated."
       work_package_sharing:
@@ -4166,7 +4166,7 @@ en:
               title: "Agile reporting"
               url: "https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting"
             line_2:
-              description: "Proofread, rewrite, and structure text directly in OpenProject (Professional plan)."
+              description: "Proofread, rewrite, and structure text directly in NorthTeam (Professional plan)."
               title: "AI Text Assistant"
               url: "https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server"
             line_3:
@@ -4182,7 +4182,7 @@ en:
               title: "Enhanced accessibility"
               url: "https://www.openproject.org/docs/release-notes/18-0-0/#accessibility"
             line_6:
-              description: "Connect external AI assistants to OpenProject."
+              description: "Connect external AI assistants to NorthTeam."
               title: "MCP Server released to Community"
               url: "https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server"
           new_features_title: >
@@ -4513,7 +4513,7 @@ en:
   label_departments: "Organization"
   label_departments_description_html: >
     Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you
-    to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You
+    to reflect reporting lines and maintain a clear, structured overview of your organization within NorthTeam. You
     can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).
   label_descending: "Descending"
   label_details: "Details"
@@ -5139,25 +5139,25 @@ en:
 
   ldap_auth_sources:
     attribute_texts:
-      admin_map_html: "Optional: The attribute key in LDAP that <strong>if present</strong> marks the OpenProject user an admin. Leave empty when in doubt."
+      admin_map_html: "Optional: The attribute key in LDAP that <strong>if present</strong> marks the NorthTeam user an admin. Leave empty when in doubt."
       base_dn: |
-        Enter the Base DN of the subtree in LDAP you want OpenProject to look for users and groups.
-        OpenProject will filter for provided usernames in this subtree only.
+        Enter the Base DN of the subtree in LDAP you want NorthTeam to look for users and groups.
+        NorthTeam will filter for provided usernames in this subtree only.
         Example: ou=users,dc=example,dc=com
       filter_string: |
         Add an optional RFC4515 filter to apply to the results returned for users filtered in the LDAP.
-        This can be used to restrict the set of users that are found by OpenProject for authentication and group synchronization.
+        This can be used to restrict the set of users that are found by NorthTeam for authentication and group synchronization.
       filter_string_concat: |
-        OpenProject will always filter for the login attribute provided by the user to identify the record. If you provide a filter here,
+        NorthTeam will always filter for the login attribute provided by the user to identify the record. If you provide a filter here,
         it will be concatenated with an AND. By default, a catch-all (objectClass=*) will be used as a filter.
-      generic_map: The attribute key in LDAP that is mapped to the OpenProject `%{attribute}` attribute
+      generic_map: The attribute key in LDAP that is mapped to the NorthTeam `%{attribute}` attribute
       host: LDAP host name or IP address
       login_map: The attribute key in LDAP that is used to identify the unique user login. Usually, this will be `uid` or `samAccountName`.
       name: Arbitrary name of the LDAP connection
       onthefly_register: |
-        If you check this box, OpenProject will automatically create new users from their LDAP entries
-        when they first authenticate with OpenProject.
-        Leave this unchecked to only allow existing accounts in OpenProject to authenticate through LDAP!
+        If you check this box, NorthTeam will automatically create new users from their LDAP entries
+        when they first authenticate with NorthTeam.
+        Leave this unchecked to only allow existing accounts in NorthTeam to authenticate through LDAP!
 
       system_user_dn_html: |
         Enter the DN of the system user used for read-only access.
@@ -5173,7 +5173,7 @@ en:
     sync_failed: "Failed to synchronize from LDAP: %{message}."
     system_account: "System account"
     system_account_legend: |
-      OpenProject requires read-only access through a system account to lookup users and groups in your LDAP tree.
+      NorthTeam requires read-only access through a system account to lookup users and groups in your LDAP tree.
       Please specify the bind credentials for that system user in the following section.
     technical_warning: |
       This LDAP form requires technical knowledge of your LDAP / Active Directory setup.
@@ -5198,8 +5198,8 @@ en:
         This exposes your connection to Man in the Middle attacks.
     user_settings: "Attribute mapping"
     user_settings_legend: |
-      The following fields are related to how users are created in OpenProject from LDAP entries and
-      what LDAP attributes are used to define the attributes of an OpenProject user (attribute mapping).
+      The following fields are related to how users are created in NorthTeam from LDAP entries and
+      what LDAP attributes are used to define the attributes of an NorthTeam user (attribute mapping).
   link: link
   links:
     configuration_guide: "Configuration guide"
@@ -5332,20 +5332,20 @@ en:
   mail_body_backup_token_info: The previous token is no longer valid.
   mail_body_backup_token_reset_admin_info: The backup token for user '%{user}' has been reset.
   mail_body_backup_token_reset_user_info: Your backup token has been reset.
-  mail_body_backup_token_warning: If this wasn't you, login to OpenProject immediately and reset it again.
+  mail_body_backup_token_warning: If this wasn't you, login to NorthTeam immediately and reset it again.
   mail_body_backup_waiting_period: The new token will be enabled in %{hours} hours.
   mail_body_group_reminder: '%{count} work package(s) that are assigned to group "%{group}" are due in the next %{days} days:'
-  mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
+  mail_body_incoming_email_error: The email you sent to NorthTeam could not be processed.
   mail_body_incoming_email_error_in_reply_to: "At %{received_at} %{from_email} wrote"
   mail_body_incoming_email_error_logs: "Logs"
   mail_body_lost_password: "To change your password, click on the following link:"
   mail_body_register: "Welcome to %{app_title}. Please activate your account by clicking on this link:"
-  mail_body_register_closing: "Your OpenProject team"
+  mail_body_register_closing: "Your NorthTeam workspace"
   mail_body_register_ending: "Stay connected! Kind regards,"
   mail_body_register_header_title: "Project member invitation email"
   mail_body_register_links_html: |
     Please feel free to browse our youtube channel (%{youtube_link}) where we provide a webinar (%{webinar_link})
-    and “Get started” videos (%{get_started_link}) to make your first steps in OpenProject as easy as possible.
+    and “Get started” videos (%{get_started_link}) to make your first steps in NorthTeam as easy as possible.
     <br />
     If you have any further questions, consult our documentation (%{documentation_link}) or contact your administrator.
   mail_body_register_user: "Dear %{name}, "
@@ -5382,7 +5382,7 @@ en:
   mail_subject_account_activation_request: "%{value} account activation request"
   mail_subject_backup_ready: "Your backup is ready"
   mail_subject_backup_token_reset: "Backup token reset"
-  mail_subject_incoming_email_error: "An email you sent to OpenProject could not be processed"
+  mail_subject_incoming_email_error: "An email you sent to NorthTeam could not be processed"
   mail_subject_lost_password: "Your %{value} password"
   mail_subject_register: "Your %{value} account activation"
   mail_subject_wiki_content_added: "'%{id}' wiki page has been added"
@@ -5390,7 +5390,7 @@ en:
 
   mail_user_activation_limit_reached:
     message_html: |
-      A new user (%{email}) tried to create an account on an OpenProject environment that you manage (%{host}).
+      A new user (%{email}) tried to create an account on an NorthTeam environment that you manage (%{host}).
       The user cannot activate their account since the user limit has been reached.
     steps:
       a: "Upgrade your payment plan ([here](upgrade_url))" # here turned into a link
@@ -5532,7 +5532,7 @@ en:
   my_account:
     access_tokens:
       access_tokens: "Access tokens"
-      description: "Provider tokens are issued by OpenProject, allowing other applications to access it. Client tokens are issued by other applications, allowing OpenProject to access them."
+      description: "Provider tokens are issued by NorthTeam, allowing other applications to access it. Client tokens are issued by other applications, allowing NorthTeam to access them."
       expired_on: "Expired on %{date}"
       headers:
         action: "Action"
@@ -5542,7 +5542,7 @@ en:
         blank_title: "No iCalendar token"
         disabled_text: "iCalendar subscriptions are not enabled by the administrator. Please contact your administrator to use this feature."
         table_title: "iCalendar tokens"
-        text_hint_link: "iCalendar tokens allow users to [subscribe to OpenProject calendars](docs_url) and view up-to-date work package information from external clients."
+        text_hint_link: "iCalendar tokens allow users to [subscribe to NorthTeam calendars](docs_url) and view up-to-date work package information from external clients."
         title: "iCalendar"
       indefinite_expiration: "Never"
       no_results:
@@ -5554,7 +5554,7 @@ en:
         blank_title: "No OAuth application token"
         last_refreshed_at: "Last refreshed at"
         table_title: "OAuth application tokens"
-        text_hint: "OAuth application tokens allow third-party applications to connect with this OpenProject instance."
+        text_hint: "OAuth application tokens allow third-party applications to connect with this NorthTeam instance."
         title: "OAuth"
       oauth_client:
         blank_description: "There are no OAuth client tokens yet."
@@ -5564,7 +5564,7 @@ en:
         remove_token: "Do you really want to remove this token? You will need to login again on %{integration}."
         removed: "OAuth client token successfully removed"
         table_title: "OAuth client tokens"
-        text_hint: "OAuth client tokens allow this OpenProject instance to connect with external applications, such as file storages."
+        text_hint: "OAuth client tokens allow this NorthTeam instance to connect with external applications, such as file storages."
         title: "OAuth"
         unknown_integration: "Unknown"
       simple_revoke_confirmation: "Are you sure you want to revoke this token?"
@@ -5582,7 +5582,7 @@ en:
         disabled_text: "API tokens are not enabled by the administrator. Please contact your administrator to use this feature."
         static_token_name: "API token"
         table_title: "API tokens"
-        text_hint: "API tokens allow third-party applications to communicate with this OpenProject instance via REST APIs."
+        text_hint: "API tokens allow third-party applications to communicate with this NorthTeam instance via REST APIs."
         title: "API"
       token/rss:
         add_button: "RSS token"
@@ -5591,7 +5591,7 @@ en:
         disabled_text: "RSS tokens are not enabled by the administrator. Please contact your administrator to use this feature."
         static_token_name: "RSS token"
         table_title: "RSS tokens"
-        text_hint: "RSS tokens allow users to keep up with the latest changes in this OpenProject instance via an external RSS reader."
+        text_hint: "RSS tokens allow users to keep up with the latest changes in this NorthTeam instance via an external RSS reader."
         title: "RSS"
     email_reminders:
       daily_reminders:
@@ -5671,7 +5671,7 @@ en:
         notifications: "Notification settings"
       title: "Notification and email"
     push_notifications:
-      description: "Get notified with native push notifications via this browser when you have unread notifications, even when OpenProject is not open. Your notification content stays in OpenProject and is not shared with the notification provider."
+      description: "Get notified with native push notifications via this browser when you have unread notifications, even when NorthTeam is not open. Your notification content stays in NorthTeam and is not shared with the notification provider."
       disable: "Disable for this browser"
       enable: "Enable for this browser"
       no_devices: "No device receives browser notifications yet."
@@ -5703,7 +5703,7 @@ en:
       no_results_title_text: There is currently no news to report.
   no_results_title_text: There is currently nothing to display.
 
-  noscript_description: "You need to activate JavaScript in order to use OpenProject!"
+  noscript_description: "You need to activate JavaScript in order to use NorthTeam!"
   noscript_heading: "JavaScript disabled"
   noscript_learn_more: "Learn more"
   note: Note
@@ -5732,7 +5732,7 @@ en:
   notice_account_wrong_password: "Wrong password"
   notice_activation_failed: The account could not be activated.
   notice_attachment_migration_wiki_page: >
-    This page was generated automatically during the update of OpenProject.
+    This page was generated automatically during the update of NorthTeam.
     It contains all attachments previously associated with the %{container_type} "%{container_name}".
 
   notice_auth_stage_error: "Authentication stage '%{stage}' failed."
@@ -5846,7 +5846,7 @@ en:
         confidential: "Check if the application is able to keep a client secret confidential. Native mobile apps and Single Page Apps are usually not able to do this, but web applications can."
         enabled: "Enable this application, allowing it to obtain access tokens."
         name: "The name of your application. This will be displayed to users upon authorization."
-        page_description: "OAuth allows other applications to integrate with OpenProject and obtain access tokens on behalf of your users."
+        page_description: "OAuth allows other applications to integrate with NorthTeam and obtain access tokens on behalf of your users."
         redirect_uri_html: >
           The allowed URLs authorized users can be redirected to. One entry per line.
           If your application does not need a redirect URL, use the following URL:
@@ -5863,20 +5863,20 @@ en:
       prompt_html: "Authorize <strong>%{application_name}</strong> to use your account <em>%{login}</em>?"
       title: "Authorize %{application_name}"
       wants_to_access_html: >
-        This application requests access to your OpenProject account.
+        This application requests access to your NorthTeam account.
         <br/>
         <strong>It has requested the following permissions:</strong>
     authorization_error: "An authorization error has occurred."
     client_credentials: "User used for Client credentials"
     client_credentials_impersonation: >
-      By default, OpenProject provides OAuth 2.0 authorization via [authorization code flow](authorization_code).
+      By default, NorthTeam provides OAuth 2.0 authorization via [authorization code flow](authorization_code).
       You can optionally enable [client credentials flow](client_credentials), but you must provide a user on whose behalf requests will be performed.
     client_credentials_impersonation_set_to: "Client credentials user set to"
     client_credentials_impersonation_warning: "Note: Clients using the 'Client credentials' flow in this application will have the rights of this user"
     client_id: "Client ID"
     client_secret_notice: >
       This is the only time we can print the client secret, please note it down and keep it secure.
-      It should be treated as a password and cannot be retrieved by OpenProject at a later time.
+      It should be treated as a password and cannot be retrieved by NorthTeam at a later time.
     confirm_revoke_my_application:
       one: "Do you really want to remove this application? This will revoke %{count} token active for it."
       other: "Do you really want to remove this application? This will revoke %{count} tokens active for it."
@@ -5908,7 +5908,7 @@ en:
       oauth_client_not_found: "OAuth2 client not found in 'callback' endpoint (redirect_uri)."
       oauth_client_not_found_explanation: >
         This error appears after you have updated the client_id and client_secret
-        in OpenProject, but haven't updated the 'Return URI' field in the OAuth2 provider.
+        in NorthTeam, but haven't updated the 'Return URI' field in the OAuth2 provider.
       oauth_code_not_present: "OAuth2 'code' not found in 'callback' endpoint (redirect_uri)."
       oauth_code_not_present_explanation: >
         This error appears if you have selected the wrong response_type
@@ -5920,13 +5920,13 @@ en:
       oauth_returned_standard_error: "OAuth2 returned an internal error"
       oauth_state_not_present: "OAuth2 'state' not found in 'callback' endpoint (redirect_uri)."
       oauth_state_not_present_explanation: >
-        The 'state' is used to indicate to OpenProject where to continue
+        The 'state' is used to indicate to NorthTeam where to continue
         after a successful OAuth2 authorization.
         A missing 'state' is an internal error that may appear during setup.
         Please contact your system administrator.
       rack_oauth2:
         client_secret_invalid: "Client secret is invalid (client_secret_invalid)"
-        invalid_client: "The OAuth2 Authorization Server doesn't recognize OpenProject (invalid_client)."
+        invalid_client: "The OAuth2 Authorization Server doesn't recognize NorthTeam (invalid_client)."
         invalid_grant: "The OAuth2 Authorization Server asks you to reauthorize (invalid_grant)."
         invalid_request: >
           OAuth2 Authorization Server responded with 'invalid_request'.
@@ -5953,7 +5953,7 @@ en:
   onboarding:
     heading_getting_started: "Get an overview"
     select_language: "Please select your language"
-    text_getting_started_description: "Get a quick overview of project management and team collaboration with OpenProject. You can restart this video from the help menu."
+    text_getting_started_description: "Get a quick overview of project management and team collaboration with NorthTeam. You can restart this video from the help menu."
     welcome: "Welcome to %{app_title}"
 
   op_dry_validation:
@@ -6190,7 +6190,7 @@ en:
   permission_view_all_principals: "View all users and groups"
   permission_view_all_principals_explanation: >
     Allows users to see all users and groups in the system, even if they are not members of any joined projects or groups.
-  permission_view_changesets: "View repository revisions in OpenProject"
+  permission_view_changesets: "View repository revisions in NorthTeam"
   permission_view_commit_author_statistics: "View commit author statistics"
   permission_view_dashboards: "View dashboards"
   permission_view_internal_comments: "View internal comments"
@@ -6244,10 +6244,10 @@ en:
     templated_hint: Automatically generated through type %{type}
 
   plugin_openproject_auth_plugins:
-    description: "Integration of OmniAuth strategy providers for authentication in OpenProject."
+    description: "Integration of OmniAuth strategy providers for authentication in NorthTeam."
     name: "OpenProject Auth Plugins"
   plugin_openproject_auth_saml:
-    description: "Adds the OmniAuth SAML provider to OpenProject"
+    description: "Adds the OmniAuth SAML provider to NorthTeam"
     name: "OmniAuth SAML / Single-Sign On"
 
   portfolio:
@@ -6602,7 +6602,7 @@ en:
       title: "Offline"
     push:
       all_read_title: "No unread notifications"
-      fallback_title: "New activity in OpenProject"
+      fallback_title: "New activity in NorthTeam"
       group_title:
         one: "%{count} update"
         other: "%{count} updates"
@@ -6708,7 +6708,7 @@ en:
     delete_sucessful: "The repository has been deleted."
     destroy_dialog:
       description: "The %{repository_type} repository at %{path} and all its contents will be permanently deleted."
-      description_not_managed: "The linked %{repository_type} at %{url} will be removed from the project. This will not delete the contents of this repository, as it is not managed by OpenProject."
+      description_not_managed: "The linked %{repository_type} at %{url} will be removed from the project. This will not delete the contents of this repository, as it is not managed by NorthTeam."
       heading: "Delete this %{repository_type}?"
       heading_not_managed: "Remove this linked %{repository_type}?"
       title: "Delete repository"
@@ -6723,8 +6723,8 @@ en:
       filesystem_access_failed: "An error occurred while accessing the repository in the filesystem: %{message}"
       managed_delete: "Unable to delete the managed repository."
       managed_delete_local: "Unable to delete the local repository on filesystem at '%{path}': %{error_message}"
-      not_manageable: "This repository vendor cannot be managed by OpenProject."
-      path_permission_failed: "An error occurred trying to create the following path: %{path}. Please ensure that OpenProject may write to that folder."
+      not_manageable: "This repository vendor cannot be managed by NorthTeam."
+      path_permission_failed: "An error occurred trying to create the following path: %{path}. Please ensure that NorthTeam may write to that folder."
       remote_call_failed: "Calling the managed remote failed with message '%{message}' (Code: %{code})"
       remote_invalid_response: "Received an invalid response from the managed remote."
       remote_save_failed: "Could not save the repository with the parameters retrieved from the remote."
@@ -6738,11 +6738,11 @@ en:
           You can also use remote repositories which are cloned to a local copy by
           using a value starting with http(s):// or file://.
         path_encoding: "Override Git path encoding (Default: UTF-8)"
-      local_introduction: "If you have an existing local Git repository, you can link it with OpenProject to access it from within the application."
+      local_introduction: "If you have an existing local Git repository, you can link it with NorthTeam to access it from within the application."
       local_title: "Link existing local Git repository"
       local_url: "Local URL"
-      managed_introduction: "Let OpenProject create and integrate a local Git repository automatically."
-      managed_title: "Git repository integrated into OpenProject"
+      managed_introduction: "Let NorthTeam create and integrate a local Git repository automatically."
+      managed_title: "Git repository integrated into NorthTeam"
       managed_url: "Managed URL"
       path: "Path to Git repository"
       path_encoding: "Path encoding"
@@ -6755,7 +6755,7 @@ en:
     scm_types:
       existing: "Link existing repository"
       local: "Link existing local repository"
-      managed: "Create new repository in OpenProject"
+      managed: "Create new repository in NorthTeam"
     scm_vendor: "Source control management system"
     settings:
       automatic_managed_repos: "Automatic creation of managed repositories"
@@ -6763,21 +6763,21 @@ en:
       automatic_managed_repos_text: "By setting a vendor here, newly created projects will automatically receive a managed repository of this vendor."
     storage:
       not_available: "Disk storage consumption is not available for this repository."
-      oauth_application_details_html: "The client secret value will not be accessible again after you close this window. Please copy these values into the Nextcloud OpenProject Integration settings:"
+      oauth_application_details_html: "The client secret value will not be accessible again after you close this window. Please copy these values into the Nextcloud NorthTeam Integration settings:"
       oauth_application_details_link_text: "Go to settings page"
       setup_documentation_details: "If you need help configuring a new file storage please check the documentation: "
       setup_documentation_details_link_text: "File storages setup"
       show_warning_details: "To use this file storage remember to activate the module and the specific storage in the project settings of each desired project."
       update_timeout: "Keep the last required disk space information for a repository for N minutes.\nAs counting the required disk space of a repository may be costly, increase this value to reduce performance impact."
     subversion:
-      existing_introduction: "If you have an existing Subversion repository, you can link it with OpenProject to access it from within the application."
+      existing_introduction: "If you have an existing Subversion repository, you can link it with NorthTeam to access it from within the application."
       existing_title: "Existing Subversion repository"
       existing_url: "Existing URL"
       instructions:
         managed_url: "This is the URL of the managed (local) Subversion repository."
         url: "Enter the repository URL. This may either target a local repository (starting with %{local_proto} ), or a remote repository.\nThe following URL schemes are supported:"
-      managed_introduction: "Let OpenProject create and integrate a local Subversion repository automatically."
-      managed_title: "Subversion repository integrated into OpenProject"
+      managed_introduction: "Let NorthTeam create and integrate a local Subversion repository automatically."
+      managed_title: "Subversion repository integrated into NorthTeam"
       managed_url: "Managed URL"
       password: "Repository Password"
       username: "Repository username"
@@ -6875,7 +6875,7 @@ en:
   setting_api_tokens_enabled: "Enable API tokens"
   setting_api_tokens_enabled_caption: >
     Decide whether users can create personal API tokens in their account settings. These tokens can be used to access the different
-    APIs of OpenProject, such as APIv3 and MCP.
+    APIs of NorthTeam, such as APIv3 and MCP.
   setting_apiv3_cors_enabled: "Enable CORS"
   setting_apiv3_cors_origins: "API V3 Cross-Origin Resource Sharing (CORS) allowed origins"
   setting_apiv3_cors_origins_instructions_html: >
@@ -7094,7 +7094,7 @@ en:
   setting_users_deletable_by_admins: "User accounts deletable by admins"
   setting_users_deletable_by_self: "Users allowed to delete their accounts"
   setting_web_push_enabled: "Browser notifications"
-  setting_web_push_enabled_caption: "Lets users who installed OpenProject as a progressive web app receive operating system notifications when they have unread notifications in OpenProject."
+  setting_web_push_enabled_caption: "Lets users who installed NorthTeam as a progressive web app receive operating system notifications when they have unread notifications in NorthTeam."
   setting_web_push_enabled_false: "Do not allow browser notifications"
   setting_web_push_enabled_false_caption: "Users are not able to enable browser notifications in their account settings even if they have the PWA installed"
   setting_web_push_enabled_true: "Allow browser notifications"
@@ -7151,7 +7151,7 @@ en:
           <br/>
           <ul>
           <li><strong>%{disabled_option}</strong>: Uploaded files are not scanned for viruses.</li>
-          <li><strong>%{socket_option}</strong>: You have set up ClamAV on the same server as OpenProject and the scan daemon clamd is running in the background</li>
+          <li><strong>%{socket_option}</strong>: You have set up ClamAV on the same server as NorthTeam and the scan daemon clamd is running in the background</li>
           <li><strong>%{host_option}</strong>: You are streaming files to an external virus scanning host.</li>
           </ul>
       remaining_quarantined_files_html: >
@@ -7210,8 +7210,8 @@ en:
       not_writable: "The setting is not writable and can only be changed by a sysadmin."
     experimental:
       feature_flags: Feature flags
-      save_confirmation: Caution! Risk of data loss! Only activate experimental features if you do not mind breaking your OpenProject installation and losing all of its data.
-      warning_toast: Feature flags are settings that activate features that are still under development. They shall only be used for testing purposes. They shall never be activated on OpenProject installations holding important data. These features will very likely corrupt your data. Use them at your own risk.
+      save_confirmation: Caution! Risk of data loss! Only activate experimental features if you do not mind breaking your NorthTeam installation and losing all of its data.
+      warning_toast: Feature flags are settings that activate features that are still under development. They shall only be used for testing purposes. They shall never be activated on NorthTeam installations holding important data. These features will very likely corrupt your data. Use them at your own risk.
     general: "General"
     highlighting:
       mode_long:
@@ -7221,7 +7221,7 @@ en:
         status: "Entire row by Status"
         type: "Entire row by Type"
     icalendar:
-      enable_subscriptions_text_html: Allows users with the necessary permissions to subscribe to OpenProject calendars and access work package information via an external calendar client. <strong>Note:</strong> Please read about <a href="%{link}" target="_blank">iCalendar subscriptions</a> to understand potential security risks before enabling this.
+      enable_subscriptions_text_html: Allows users with the necessary permissions to subscribe to NorthTeam calendars and access work package information via an external calendar client. <strong>Note:</strong> Please read about <a href="%{link}" target="_blank">iCalendar subscriptions</a> to understand potential security risks before enabling this.
     language_name_being_default: "%{language_name} (default)"
     notifications:
       delay_minutes_explanation: "Email sending can be delayed to allow users with configured in app notification to confirm the notification within the application before a mail is sent out. Users who read a notification within the application will not receive an email for the already read notification."
@@ -7256,7 +7256,7 @@ en:
               label: "Side panel"
     project_initiation_request:
       blankslate:
-        description: "OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and what to do with the output document. Enable it here to start configuring the wizard."
+        description: "NorthTeam can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and what to do with the output document. Enable it here to start configuring the wizard."
         title: "Initiation request not enabled"
       disable_dialog:
         checkbox_message: "I understand that this action is not reversible"
@@ -7264,7 +7264,7 @@ en:
         heading: "Disable this project initiation request?"
         title: "Disable project initiation request"
       header_description: >
-        OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request.
+        NorthTeam can generate a step-by-step wizard to help project managers fill out a project initiation request.
         You can choose which project attributes should be included and create a PDF artefact as a result.
       name:
         artefact_name: "Artefact name"
@@ -7508,7 +7508,7 @@ en:
     array:
       sentence_connector: "and"
       skip_last_comma: "false"
-  text_access_token_hint: "Access tokens allow you to grant external applications access to resources in OpenProject."
+  text_access_token_hint: "Access tokens allow you to grant external applications access to resources in NorthTeam."
 
   text_analyze: "Further analyze: %{subject}"
   text_are_you_sure: "Are you sure?"
@@ -7631,7 +7631,7 @@ en:
   text_reassign: "Reassign to work package:"
   text_regexp_multiline: 'The regex is applied in a multi-line mode. e.g., ^---\s+'
   text_rename_wiki_page: "Rename wiki page"
-  text_repository_usernames_mapping: "Select or update the OpenProject user mapped to each username found in the repository log.\nUsers with the same OpenProject and repository username or email are automatically mapped."
+  text_repository_usernames_mapping: "Select or update the NorthTeam user mapped to each username found in the repository log.\nUsers with the same NorthTeam and repository username or email are automatically mapped."
   text_setup_mail_configuration: "Configure your email provider"
   text_status_changed_by_changeset: "Applied in changeset %{value}."
   text_table_difference_description: "In this table the single %{entries} are shown. You can view the difference between any two entries by first selecting the according checkboxes in the table. When clicking on the button below the table the differences are shown."
@@ -8174,7 +8174,7 @@ en:
     authentication_provider: "Authentication Provider"
     authentication_settings_disabled_due_to_external_authentication: >
       This user authenticates via an external authentication provider, so there is no password
-      in OpenProject to be changed.
+      in NorthTeam to be changed.
     authorization_rejected: "You are not allowed to sign in."
     blocked: "locked temporarily"
     blocked_num_failed_logins:
@@ -8382,7 +8382,7 @@ en:
       title: "HTTPS mode setup mismatch"
   warning_imminent_user_limit_html: >
     You invited more users than are supported by your current plan.
-    Invited users may not be able to join your OpenProject environment.
+    Invited users may not be able to join your NorthTeam environment.
     Please [upgrade your plan](upgrade_url) or block existing
     users in order to allow invited and registered users to join.
   warning_protocol_mismatch_html: >
