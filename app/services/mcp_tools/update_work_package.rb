@@ -30,7 +30,8 @@
 module McpTools
   class UpdateWorkPackage < Base
     default_title "Update work package"
-    default_description "Updates a work package in-place."
+    default_description "Updates a work package in-place. Call get_work_package_form first to learn which " \
+                        "attributes are writable and to read the lockVersion to send."
 
     name "update_work_package"
     annotations read_only: false, idempotent: true, destructive: false
