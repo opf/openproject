@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-label="NorthTeam">
+  <rect x="2" y="4" width="64" height="64" rx="15" fill="#FFFFFF" fill-opacity=".12"/>
+  <path d="M15 52V20h7l24 20V20h7v32h-7L22 32v20z" fill="#FFFFFF"/>
+  <path d="M41 14h14v14" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="47" font-family="Inter,Arial,sans-serif" font-size="37" font-weight="750" letter-spacing="-1.5" fill="#FFFFFF">NorthTeam</text>
+</svg>
