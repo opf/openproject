@@ -28,6 +28,23 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.ruby-version
+            /db/migrate/20261212180000_set_northteam_application_title.rb
+            /app/helpers/meta_tags_helper.rb
+            /lib/open_project/custom_styles/design.rb
+            /lib/open_project/custom_styles/color_themes.rb
+            /app/views/common/_favicons.html.erb
+            /app/views/layouts/mailer.html.erb
+            /app/views/layouts/mailer.text.erb
+            /config/locales/en.yml
+            /app/assets/images/northteam-logo.svg
+            /app/assets/images/northteam-logo-white.svg
+            /app/assets/images/northteam-favicon.svg
+            /app/assets/images/icon_logo.svg
+            /app/assets/images/icon_logo_white.svg
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
