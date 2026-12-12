@@ -65,6 +65,8 @@ module OpenProject::CustomStyles
       },
       {
         theme: "NorthTeam Midnight",
+        logo: "northteam-logo-white.svg",
+        logo_dark: "northteam-logo-white.svg",
         colors: {
           "primary-button-color" => PRIMER_PRIMARY_BUTTON_COLOR,
           "accent-color" => ACCENT_COLOR,
