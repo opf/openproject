@@ -3425,6 +3425,7 @@ en:
       department_created: "Department was successfully created."
       user_added: "User was successfully added to the department."
       user_removed: "User was successfully removed from the department."
+    hierarchy: "Organizational hierarchy"
     move_user_dialog:
       confirm: "Move user"
       description: "%{user} is currently a member of %{from_department}. Moving them will remove them from that department."
@@ -7719,6 +7720,8 @@ en:
   total_progress: "Total progress"
 
   tree_view:
+    default_error_text: "Something went wrong"
+    default_retry_button_label: "Retry"
     label_empty_sub_tree: "No items"
 
   types:

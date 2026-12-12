@@ -71,6 +71,13 @@ RSpec.describe "Departments admin",
       departments_page.tree_view.should_have_active_item("Backend")
     end
 
+    it "is accessible" do
+      departments_page.visit_department(child)
+
+      expect(page).to have_navigation "Organizational hierarchy", count: 1
+      expect(page).to be_axe_clean
+    end
+
     it "shows the detail blankslate for an empty department" do
       departments_page.visit_department(child)
 
