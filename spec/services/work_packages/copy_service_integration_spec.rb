@@ -175,6 +175,46 @@ RSpec.describe WorkPackages::CopyService, "integration", type: :model do
           end
         end
       end
+
+      describe "copied categories" do
+        let(:category) { create(:category, project:, name: "Backend") }
+        let(:other_category) { create(:category, project:, name: "Frontend") }
+
+        context "with a single category" do
+          before do
+            work_package.category_ids_replacements = [category.id]
+            work_package.save!
+          end
+
+          it "copies the category" do
+            expect(copy.category).to eq category
+            expect(copy.categories).to contain_exactly(category)
+          end
+        end
+
+        context "with multiple categories",
+                with_flag: { work_package_multiple_categories: true },
+                with_settings: { work_package_multiple_categories: true } do
+          before do
+            work_package.category_ids_replacements = [category.id, other_category.id]
+            work_package.save!
+          end
+
+          it "copies all categories and keeps them on the source" do
+            expect(copy.categories).to contain_exactly(category, other_category)
+            expect(copy.category).to eq category
+            expect(work_package.reload.categories).to contain_exactly(category, other_category)
+          end
+
+          context "when overriding the categories" do
+            let(:attributes) { { category_ids: [other_category.id] } }
+
+            it "applies the given categories instead" do
+              expect(copy.categories).to contain_exactly(other_category)
+            end
+          end
+        end
+      end
     end
 
     describe "to a different project" do
@@ -207,6 +247,38 @@ RSpec.describe WorkPackages::CopyService, "integration", type: :model do
         subject { copy.type_id }
 
         it { is_expected.to eq(target_type.id) }
+      end
+
+      describe "categories" do
+        let(:category) { create(:category, project:, name: "Backend") }
+        let(:other_category) { create(:category, project:, name: "Frontend") }
+        let!(:target_category) { create(:category, project: target_project, name: category.name) }
+
+        context "with a single category" do
+          before do
+            work_package.category_ids_replacements = [category.id]
+            work_package.save!
+          end
+
+          it "uses the equally named category of the target project" do
+            expect(copy.category).to eq target_category
+            expect(copy.categories).to contain_exactly(target_category)
+          end
+        end
+
+        context "with multiple categories",
+                with_flag: { work_package_multiple_categories: true },
+                with_settings: { work_package_multiple_categories: true } do
+          before do
+            work_package.category_ids_replacements = [category.id, other_category.id]
+            work_package.save!
+          end
+
+          it "uses the equally named categories of the target project and drops the others" do
+            expect(copy.categories).to contain_exactly(target_category)
+            expect(copy.category).to eq target_category
+          end
+        end
       end
 
       context "custom_fields" do

@@ -79,7 +79,7 @@ class WorkPackages::CopyService < BaseServices::BaseCallable
       .call(**attributes.merge(send_notifications:).symbolize_keys)
   end
 
-  def copied_attributes(work_package, override)
+  def copied_attributes(work_package, override) # rubocop:disable Metrics/AbcSize
     overwritten_attributes = override.stringify_keys
     writable_attributes = writable_work_package_attributes(work_package)
 
@@ -89,6 +89,7 @@ class WorkPackages::CopyService < BaseServices::BaseCallable
                    .merge("custom_field_values" => work_package.custom_value_attributes)
                    .merge(version_reference_attributes(work_package, writable_attributes))
                    .merge(label_reference_attributes(work_package, writable_attributes))
+                   .merge(category_reference_attributes(work_package, writable_attributes))
                    .merge(overwritten_attributes)
 
     if overwritten_attributes.has_key?("start_date") &&
@@ -143,6 +144,13 @@ class WorkPackages::CopyService < BaseServices::BaseCallable
     return {} unless writable_attributes.include?("labels")
 
     { "label_ids" => work_package.label_ids.presence }.compact
+  end
+
+  def category_reference_attributes(work_package, writable_attributes)
+    return {} unless Setting::WorkPackageMultipleCategories.active?
+    return {} unless writable_attributes.include?("categories")
+
+    { "category_ids" => work_package.category_ids.presence }.compact
   end
 
   def remove_author_watcher(copied)
