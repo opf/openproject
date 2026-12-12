@@ -35,7 +35,9 @@ module MetaTagsHelper
   end
 
   def page_title(*parts)
-    (parts.reverse + [Setting.app_title]).join(" | ")
+    app_title = Setting.app_title.presence || "NorthTeam"
+    app_title = "NorthTeam" if app_title == "OpenProject"
+    (parts.reverse + [app_title]).join(" | ")
   end
 
   # Unescaped counterpart of +html_title_parts+ for callers that assemble a title outside
