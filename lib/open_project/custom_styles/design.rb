@@ -50,7 +50,7 @@ module OpenProject::CustomStyles
       if OpenProject::Configuration.development_highlight_enabled?
         "development/favicon.ico".freeze
       else
-        "favicon.ico".freeze
+        "northteam-favicon.svg".freeze
       end
     end
 
@@ -60,7 +60,7 @@ module OpenProject::CustomStyles
       if OpenProject::Configuration.development_highlight_enabled?
         "development/apple-touch-icon-120x120.png".freeze
       else
-        "apple-touch-icon-120x120.png".freeze
+        "northteam-favicon.svg".freeze
       end
     end
 
