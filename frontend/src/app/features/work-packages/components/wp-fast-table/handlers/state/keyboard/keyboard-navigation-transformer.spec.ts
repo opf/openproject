@@ -25,6 +25,8 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { onTestFinished } from 'vitest';
+import { LiveRegionElement } from '@primer/live-region-element';
 import { fireEvent, waitFor, within } from '@testing-library/dom';
 import { ChangeDetectorRef, ElementRef, EventEmitter, Injector, runInInjectionContext } from '@angular/core';
 import { BehaviorSubject, of, Subject } from 'rxjs';
@@ -455,6 +457,40 @@ describe('KeyboardNavigationTransformer', () => {
     expect(hierarchies.collapsed('1')).toBe(false);
     await waitFor(() => expect(table.row('2')).toBeVisible());
     expect(table.row('1')).toHaveFocus();
+  });
+
+  it('announces hierarchy and relation states separately when either is collapsed', async () => {
+    const table = await mount({
+      workPackages: [{ id: '1' }, { id: '2', ancestors: [{ id: '1' }] }, { id: '3' }],
+      showHierarchies: true,
+      columns: ['id', 'subject', { id: 'follows', relationType: 'follows' }],
+      relations: [{ from: '1', to: '3', type: 'follows', reverseType: 'precedes' }],
+      translations: {
+        'js.work_packages.table.expansion.hierarchy_collapsed': 'Hierarchy collapsed.',
+        'js.work_packages.table.expansion.hierarchy_expanded': 'Hierarchy expanded.',
+        'js.work_packages.table.expansion.relation_collapsed': '%{column} relations collapsed.',
+        'js.work_packages.table.expansion.relation_expanded': '%{column} relations expanded.',
+      },
+    });
+    const region = document.body.appendChild(document.createElement('live-region'));
+    const announce = vi.spyOn(LiveRegionElement.prototype, 'announce');
+    onTestFinished(() => {
+      announce.mockRestore();
+      region.remove();
+    });
+    const toggle = () => within(table.row('1')).getByRole('button', { name: 'js.work_packages.table.relations_button' });
+    const redraw = table.nextRender();
+    fireEvent.click(toggle());
+    await redraw;
+    await waitFor(() => expect(announce).toHaveBeenCalledWith('Hierarchy expanded. follows relations expanded.', expect.anything()));
+
+    table.row('1').focus();
+    pressActive('ArrowLeft');
+    await waitFor(() => expect(announce).toHaveBeenCalledWith('Hierarchy collapsed. follows relations expanded.', expect.anything()));
+
+    pressActive('ArrowRight');
+    fireEvent.click(toggle());
+    await waitFor(() => expect(announce).toHaveBeenCalledWith('Hierarchy expanded. follows relations collapsed.', expect.anything()));
   });
 
   it('reports no expansion for a hierarchy parent without a rendered indicator', async () => {

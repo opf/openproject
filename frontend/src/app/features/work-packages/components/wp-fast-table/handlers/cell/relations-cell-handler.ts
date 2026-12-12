@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { announceRowExpansion } from '../../helpers/row-expansion';
 import { Injector } from '@angular/core';
 import { WorkPackageViewRelationColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-relation-columns.service';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
@@ -74,5 +75,7 @@ export class RelationsCellHandler extends ClickOrEnterHandler implements TableEv
     } else {
       this.wpTableRelationColumns.setExpandFor(workPackageId, columnId);
     }
+
+    if (rowElement) announceRowExpansion(table, rowElement);
   }
 }

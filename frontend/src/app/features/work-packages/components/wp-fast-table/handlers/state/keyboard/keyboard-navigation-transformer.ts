@@ -40,7 +40,7 @@ import type { MutationExit, PaintScope } from '../../../row-mutations';
 import { wpOccurrenceKey } from '../../../rendered-occurrence-ledger';
 import type { TableEventComponent } from '../../table-handler-registry';
 import { activateRow } from '../../row/click-handler';
-import { rowKindOf } from '../../../helpers/row-expansion';
+import { announceRowExpansion, rowKindOf } from '../../../helpers/row-expansion';
 import type { RowRecord, RowRecordKind } from '../../../semantics/row-classifier';
 import { headerRowKey, type RowKey, totalsRowKey } from '../../../row-keys';
 import { headerRowOf, totalsRowOf } from '../../../helpers/structural-rows';
@@ -651,9 +651,10 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
       return;
     }
 
-    const workPackageId = this.table.ledger.byKey(row.key)?.workPackageId;
-    if (workPackageId) {
-      this.wpTableHierarchies.toggle(workPackageId);
+    const occurrence = this.table.ledger.byKey(row.key);
+    if (occurrence?.workPackageId) {
+      this.wpTableHierarchies.toggle(occurrence.workPackageId);
+      if (occurrence.element) announceRowExpansion(this.table, occurrence.element);
     }
   }
 

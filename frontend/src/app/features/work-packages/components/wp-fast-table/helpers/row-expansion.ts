@@ -25,6 +25,9 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { announce } from '@primer/live-region-element';
+import { WorkPackageViewRelationColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-relation-columns.service';
+import { relationCellIndicatorClassName } from '../builders/relation-cell-builder';
 import { WorkPackageViewHierarchiesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy.service';
 import type { RenderedOccurrence } from '../rendered-occurrence-ledger';
 import type { WorkPackageTable } from '../wp-fast-table';
@@ -52,4 +55,32 @@ export function expansionStateOf(
   }
 
   return null;
+}
+
+export function announceRowExpansion(table:WorkPackageTable, row:HTMLElement):void {
+  const id = row.dataset.workPackageId;
+  if (!id || row.dataset.expandable === undefined) return;
+
+  const buttons = row.querySelectorAll(`.${relationCellIndicatorClassName}`);
+  if (!buttons.length) return;
+
+  const collapsed = table.injector.get(WorkPackageViewHierarchiesService).collapsed(id);
+  const relations = table.injector.get(WorkPackageViewRelationColumnsService);
+  const expanded = relations.getExpandFor(id);
+  const messages = [table.I18n.t(collapsed
+    ? 'js.work_packages.table.expansion.hierarchy_collapsed'
+    : 'js.work_packages.table.expansion.hierarchy_expanded')];
+
+  buttons.forEach((button) => {
+    const columnId = button.closest('td')?.dataset.columnId;
+    const column = columnId && relations.wpTableColumns.findById(columnId);
+    if (!column) return;
+
+    const key = expanded === columnId
+      ? 'js.work_packages.table.expansion.relation_expanded'
+      : 'js.work_packages.table.expansion.relation_collapsed';
+    messages.push(table.I18n.t(key, { column: column.name }));
+  });
+
+  void announce(messages.join(' '));
 }
