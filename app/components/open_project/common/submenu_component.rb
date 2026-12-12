@@ -30,7 +30,7 @@
 module OpenProject
   module Common
     class SubmenuComponent < ApplicationComponent
-      include SidebarNavList::ItemBuilder
+      include MenuItemBuilder
 
       def initialize(sidebar_menu_items: nil, searchable: false, create_btn_options: nil)
         super()
@@ -65,7 +65,7 @@ module OpenProject
       end
 
       def add_menu_item(list, menu_item, counter_scheme:)
-        add_sidebar_item(list, **item_arguments(menu_item)) do |item|
+        add_list_item(list, **item_arguments(menu_item)) do |item|
           add_counter(item, menu_item, scheme: counter_scheme)
         end
       end
@@ -73,7 +73,7 @@ module OpenProject
       def item_arguments(menu_item)
         {
           href: menu_item.href,
-          selected: menu_item.selected,
+          selected_by_ids: SidebarNavList.selected_by_ids(menu_item.selected),
           icon: menu_item.icon,
           label: MenuItemLabelComponent.new(caption: menu_item.title,
                                             enterprise: menu_item.show_enterprise_icon,

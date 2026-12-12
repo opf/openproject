@@ -51,6 +51,8 @@ module AccessibilityHelper
     return nil if english_locale_set?
 
     caption_content = menu_item.instance_variable_get(:@caption)
+    return nil if caption_content.is_a?(Proc)
+
     locale_label = caption_content.is_a?(Symbol) ? caption_content : :"label_#{menu_item.name}"
 
     !locale_exists?(locale_label) || equals_english_locale(locale_label) ? :en : nil

@@ -28,6 +28,8 @@
 #++
 
 module Redmine::MenuManager::TopMenu::UserMenu
+  include OpenProject::Common::MenuItemBuilder
+
   def render_user_top_menu_node(entries = menu_entries(:account_menu))
     if omniauth_direct_login? && !User.current.logged?
       render_direct_login
@@ -163,17 +165,11 @@ module Redmine::MenuManager::TopMenu::UserMenu
 
   def add_lateral_user_menu_items(list, link_entries)
     link_entries.each do |entry|
-      item = entry.node
-      list.with_divider if item.show_divider_before?
+      presentation = OpenProject::Menu::ItemPresentation.new(entry)
+      list.with_divider if entry.node.show_divider_before?
 
-      list.with_item(
-        href: entry.href,
-        label: item.caption,
-        scheme: item.scheme || :default,
-        test_selector: "op-menu--item-action",
-        **item.html_options
-      ) do |menu_item|
-        menu_item.with_leading_visual_icon(icon: item.icon) if item.icon
+      add_list_item(list, **presentation.arguments, scheme: entry.node.scheme || :default) do |menu_item|
+        presentation.add_trailing_visual(menu_item)
       end
     end
   end

@@ -79,6 +79,26 @@ RSpec.describe Redmine::MenuManager::TopMenuHelper, type: :helper do
     end
   end
 
+  describe "#render_module_top_menu_node with registered options" do
+    subject(:rendered) { Capybara.string(helper.render_module_top_menu_node) }
+
+    before do
+      stub_menu(:top_menu, nil,
+                menu_item(:portfolios, "/portfolios", caption: "Portfolios", icon: "briefcase",
+                                                      enterprise_feature: "portfolio_management",
+                                                      html: { data: { turbo: false } }))
+    end
+
+    it "renders the item like every other registered menu item" do
+      link = rendered.find_link("Portfolios", href: "/portfolios", visible: :all)
+
+      expect(link[:class]).to include("portfolios-menu-item")
+      expect(link["data-turbo"]).to eq("false")
+      expect(link).to have_octicon(:briefcase, visible: :all)
+      expect(link).to have_css("svg[role='img'][aria-label='Enterprise edition']", visible: :all)
+    end
+  end
+
   describe "#render_module_top_menu_node with a partial item" do
     subject(:rendered) { Capybara.string(helper.render_module_top_menu_node) }
 
