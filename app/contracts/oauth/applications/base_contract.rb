@@ -37,6 +37,8 @@ module OAuth
       validate :validate_client_credential_user
       validate :validate_integration
       validate :validate_admin_only
+      validate :validate_internal_scopes
+      validate :validate_scope_format
 
       attribute :enabled
       attribute :name
@@ -55,6 +57,24 @@ module OAuth
 
       def validate_admin_only
         errors.add :base, :error_unauthorized unless user.admin?
+      end
+
+      def validate_internal_scopes
+        return if user.is_a?(SystemUser) || !model.will_save_change_to_scopes?
+
+        if model.scopes.to_a.intersect?(OpenProject::Authentication::OAuthScopes.internal)
+          errors.add :scopes, :inclusion
+        end
+      end
+
+      def validate_scope_format
+        return unless model.will_save_change_to_scopes?
+
+        model.scopes.to_a.select { |scope| scope.start_with?("op:") }.each do |scope|
+          OpenProject::Authentication::OAuthScopeFormat.validate_scope_format!(scope)
+        rescue OpenProject::Authentication::OAuthScopeFormat::InvalidScopeFormatError
+          errors.add :scopes, :invalid
+        end
       end
 
       def validate_integration
