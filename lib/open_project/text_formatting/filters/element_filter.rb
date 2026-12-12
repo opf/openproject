@@ -36,7 +36,7 @@ module OpenProject::TextFormatting
       class DecodedElement
         ESCAPES = { "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", '"' => "&quot;" }.freeze
 
-        delegate :tag_name, to: :@element
+        delegate :tag_name, :tag_name=, :prepend, :remove_attribute, to: :@element
 
         def initialize(element)
           @element = element
@@ -70,6 +70,13 @@ module OpenProject::TextFormatting
 
       def applicable?
         true
+      end
+
+      private
+
+      def add_css_class(element, css_class)
+        classes = element["class"].to_s.split
+        element["class"] = classes.push(css_class).join(" ") unless classes.include?(css_class)
       end
     end
   end

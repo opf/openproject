@@ -66,22 +66,175 @@ RSpec.describe OpenProject::TextFormatting::Formats::Markdown::Formatter do
     expect(pre.text).to eq("x\n")
   end
 
-  it "leaves a bare task marker followed by a newline as text" do
-    document = Nokogiri::HTML.fragment(to_html("<ul><li>[x]\n</li></ul>"))
-    expect(document.at_css("ul.op-uc-list_task-list li").text).to eq("[x]\n")
-    expect(document.css("input")).to be_empty
+  it "labels Markdown task checkboxes with their text" do
+    page = Capybara.string(to_html("- [ ] open\n- [x] done"))
+
+    expect(page).to have_unchecked_field("open", exact: true, disabled: true)
+    expect(page).to have_checked_field("done", exact: true, disabled: true)
   end
 
-  it "renders a checked editor task inside its table cell" do
+  it "keeps bullets on plain items of a mixed list" do
+    page = Capybara.string(to_html("- [ ] task\n- plain"))
+
+    expect(page).to have_css("li.op-uc-list--item_task", count: 1)
+    expect(page).to have_css("li:not(.op-uc-list--item_task)", text: "plain")
+  end
+
+  it "renders the OP-20319 table in editor order" do
+    page = Capybara.string(to_html(<<~HTML))
+      <figure class="table op-uc-figure_align-center op-uc-figure"><table class="op-uc-table"><thead class="op-uc-table--head"><tr class="op-uc-table--row"><th class="op-uc-table--cell op-uc-table--cell_head" scope="col"><p class="op-uc-p">Table</p></th></tr></thead><tbody><tr class="op-uc-table--row"><td class="op-uc-table--cell"><ul class="todo-list op-uc-list_task-list op-uc-list"><li class="op-uc-list--item" data-list-item-id="ebc1f3f26c2465d0a24ce1f3df0a954bc"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">1 Flat todo list</span></label></li><li class="op-uc-list--item" data-list-item-id="ee60c18fbcf3eeb93ccfe15c7fe0ca556"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">2</span></label></li><li class="op-uc-list--item" data-list-item-id="e20b727c5bc58ac5f02a15938898b1ecc"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">3</span></label></li><li class="op-uc-list--item" data-list-item-id="ed4302452d28ca5a5f1b5282ec7e09ecf"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">4</span></label></li></ul></td></tr><tr class="op-uc-table--row"><td class="op-uc-table--cell"><ul class="todo-list op-uc-list_task-list op-uc-list"><li class="op-uc-list--item" data-list-item-id="e85680bb83510d21bcde20ed4ccd27b5d"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">1 Nested todo list</span></label><ul class="todo-list op-uc-list_task-list op-uc-list"><li class="op-uc-list--item" data-list-item-id="effca5d56fb5bda7f7e5086954541c210"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">1.1 Test</span></label></li><li class="op-uc-list--item" data-list-item-id="e5504c00dcf8ee58006dcd0246f9fb8b7"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">1.2 Test</span></label></li></ul></li><li class="op-uc-list--item" data-list-item-id="eac31a4860d80b9ab6371a77b487144a2"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">2</span></label></li><li class="op-uc-list--item" data-list-item-id="e8df29811f9136289017eb5cc5f6e79e3"><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description op-uc-p">3</span></label></li></ul></td></tr></tbody></table></figure>
+    HTML
+    item = page.find("tbody tr:nth-of-type(2) td > ul > li:first-child")
+
+    expect(item).to have_unchecked_field("1 Nested todo list", exact: true, disabled: true)
+    expect(item.native.element_children.map(&:name)).to eq(%w[label ul])
+    expect(item).to have_unchecked_field("1.1 Test", exact: true, disabled: true)
+    expect(item).to have_unchecked_field("1.2 Test", exact: true, disabled: true)
+  end
+
+  it "renders the checked editor task inside its table cell" do
     html = <<~HTML
       <table><tr><td><ul><li><label class="todo-list__label">
         <input type="checkbox" checked="checked"><span>Send invoice</span>
       </label></li></ul></td></tr></table>
     HTML
-    item = Nokogiri::HTML.fragment(to_html(html)).at_css("td ul.op-uc-list_task-list > li")
 
-    expect(item.css("input[type=checkbox][checked][disabled]").size).to eq(1)
-    expect(item.text.strip).to eq("Send invoice")
+    expect(Capybara.string(to_html(html))).to have_checked_field("Send invoice", exact: true, disabled: true)
+  end
+
+  it "leaves a bare task marker as text" do
+    page = Capybara.string(to_html("- [x]\n"))
+
+    expect(page).to have_css("li", exact_text: "[x]")
+    expect(page).to have_no_field
+  end
+
+  it "renders a text marker in a raw HTML list as a checkbox" do
+    page = Capybara.string(to_html("<table><tr><td><ul><li>[x] done</li></ul></td></tr></table>"))
+
+    expect(page).to have_checked_field("done", exact: true, disabled: true)
+  end
+
+  it "names an image-only task checkbox by its state" do
+    page = Capybara.string(to_html("- [x] ![](/x.png)"))
+
+    expect(page).to have_checked_field("Completed task", exact: true, disabled: true, enable_aria_label: true)
+    expect(page).to have_css("label > img")
+  end
+
+  it "keeps an image inside its task label in a loose list" do
+    document = Nokogiri::HTML5.fragment(to_html("- [x] ![Diagram](/x.png)\n\n- [ ] b"))
+    label = document.at_css("input[checked]").parent
+
+    expect(label.name).to eq("label")
+    expect(label.at_css('img[alt="Diagram"]')).to be_present
+    expect(document.css("figure")).to be_empty
+  end
+
+  it "names a loose task holding only a table of contents by its state" do
+    html = to_html(%(- [ ] <macro class="toc"></macro>\n\n- [ ] b\n\n# Heading))
+    page = Capybara.string(Nokogiri::HTML5.fragment(html).to_html)
+
+    expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true)
+    expect(page).to have_unchecked_field("b", exact: true, disabled: true)
+    expect(page).to have_css("nav", text: "Heading")
+  end
+
+  it "names a loose task holding only a bold table of contents by its state" do
+    html = to_html(%(- [ ] **<macro class="toc"></macro>**\n\n- [ ] b\n\n# Heading))
+    page = Capybara.string(Nokogiri::HTML5.fragment(html).to_html)
+
+    expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true)
+  end
+
+  it "keeps an embedded table out of the task label" do
+    html = to_html(%(- [ ] <macro class="embedded-table" data-query-props="{}"></macro>))
+    page = Capybara.string(html)
+
+    expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true)
+    expect(page).to have_no_css("label opce-macro-embedded-table")
+  end
+
+  it "names a bold task by its text when a table of contents follows it" do
+    html = to_html(%(- [x] **Publish release notes <macro class="toc"></macro>**\n\n- [ ] b\n\n# Heading))
+    page = Capybara.string(Nokogiri::HTML5.fragment(html).to_html)
+
+    expect(page).to have_checked_field("Publish release notes", exact: true, disabled: true)
+  end
+
+  it "keeps an editor checkbox when a later paragraph starts with a marker" do
+    html = <<~HTML.squish
+      <table><tr><td><ul class="todo-list"><li><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description">Review invoice</span></label><p>[x] receipt attached</p></li></ul></td></tr></table>
+    HTML
+    page = Capybara.string(to_html(html))
+
+    expect(page).to have_unchecked_field("Review invoice", exact: true, disabled: true)
+    expect(page).to have_field(type: "checkbox", disabled: true, count: 1)
+    expect(page).to have_text("[x] receipt attached")
+  end
+
+  it "keeps the checkbox of a task whose content is a nested list" do
+    page = Capybara.string(to_html("- [x]\n  - [ ] child"))
+
+    expect(page).to have_checked_field("Completed task", exact: true, disabled: true, enable_aria_label: true)
+    expect(page).to have_unchecked_field("child", exact: true, disabled: true)
+    expect(page).to have_no_text("[x]")
+  end
+
+  it "labels an attachment image task by the attachment description" do
+    attachment = build_stubbed(:attachment, filename: "my-image.jpg", description: "Diagram")
+    page = Capybara.string(to_html("- [ ] ![](my-image.jpg)", attachments: [attachment]))
+
+    expect(page).to have_no_field("Incomplete task", enable_aria_label: true)
+    expect(page).to have_css('label > img[alt="Diagram"]')
+  end
+
+  it "names an empty editor to-do checkbox by its state" do
+    html = <<~HTML.squish
+      <table><tr><td><ul class="todo-list op-uc-list_task-list"><li><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description"></span></label></li></ul></td></tr></table>
+    HTML
+    page = Capybara.string(to_html(html))
+
+    expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true)
+    expect(page).to have_no_text("[ ]")
+  end
+
+  describe "with a mention in a task item" do
+    shared_let(:user) { create(:user) }
+
+    current_user { create(:admin) }
+
+    it "keeps mentions and links in the label" do
+      attributes = %(class="mention" data-id="#{user.id}" data-type="user" data-text="@#{user.name}")
+      mention = "<mention #{attributes}>@#{user.name}</mention>"
+      page = Capybara.string(to_html("- [ ] ping [docs](/docs) #{mention}"))
+      label = page.find("label")
+
+      expect(page).to have_unchecked_field("ping docs #{user.name}", exact: true, disabled: true)
+      expect(label).to have_link("docs", href: "/docs")
+      expect(label).to have_link(user.name, class: "user-mention")
+    end
+  end
+
+  it "labels a three-level nested editor list" do
+    html = <<~HTML.squish
+      <table><tr><td><ul class="todo-list op-uc-list_task-list">
+        <li><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description">Level one</span></label>
+          <ul class="todo-list op-uc-list_task-list">
+            <li><label class="todo-list__label"><input type="checkbox" disabled="disabled" checked="checked"><span class="todo-list__label__description">Level two</span></label>
+              <ul class="todo-list op-uc-list_task-list">
+                <li><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description">Level three</span></label></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul></td></tr></table>
+    HTML
+    page = Capybara.string(to_html(html))
+
+    expect(page).to have_unchecked_field("Level one", exact: true, disabled: true)
+    expect(page).to have_checked_field("Level two", exact: true, disabled: true)
+    expect(page).to have_unchecked_field("Level three", exact: true, disabled: true)
   end
 
   it "links duplicate headings to distinct destinations in document order" do
