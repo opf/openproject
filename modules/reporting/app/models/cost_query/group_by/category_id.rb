@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -26,10 +28,14 @@
 #++
 
 class CostQuery::GroupBy::CategoryId < Report::GroupBy::Base
-  join_table WorkPackage => [Entry, :entity]
+  table_name "work_package_categories"
   applies_for :label_work_package_attributes
 
+  def self.table_joins
+    [[CostQuery::WorkPackageCategoryJoin::SQL]]
+  end
+
   def self.label
-    WorkPackage.human_attribute_name(:category)
+    WorkPackage.human_attribute_name(Setting::WorkPackageMultipleCategories.active? ? :categories : :category)
   end
 end
