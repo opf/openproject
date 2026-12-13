@@ -348,7 +348,7 @@ da:
     general_text_no: nej
     general_text_yes: ja
     global_search:
-      all_keywords_must_be_included: All keywords must be included
+      all_keywords_must_be_included: Alle nøgleord skal være med
       all_projects: I alle projekter
       close_search: Luk søgning
       current_project: I dette projekt
