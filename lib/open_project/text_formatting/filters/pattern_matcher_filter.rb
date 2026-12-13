@@ -30,6 +30,8 @@
 module OpenProject::TextFormatting
   module Filters
     class PatternMatcherFilter < DomFilter
+      SKIPPED_ANCESTORS = (OpenProject::TextFormatting::PreformattedBlocks::BLOCKS | %w[opce-macro-wp-quickinfo]).freeze
+
       class << self
         def append_matcher(matcher)
           matchers << matcher
@@ -65,7 +67,7 @@ module OpenProject::TextFormatting
 
       def process_text_nodes
         doc.search(".//text()").each do |node|
-          next if has_ancestor?(node, OpenProject::TextFormatting::PreformattedBlocks::BLOCKS)
+          next if has_ancestor?(node, SKIPPED_ANCESTORS)
 
           self.class.matchers.each do |matcher|
             matcher.call(node, doc:, context:)

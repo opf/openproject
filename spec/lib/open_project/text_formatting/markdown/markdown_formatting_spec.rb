@@ -157,6 +157,10 @@ RSpec.describe OpenProject::TextFormatting::Formats::Markdown::Formatter do
     expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true)
   end
 
+  it "names a task by the work package reference it consists of" do
+    expect(Capybara.string(to_html("- [ ] ##1234"))).to have_unchecked_field("#1234", exact: true, disabled: true)
+  end
+
   it "keeps an embedded table out of the task label" do
     html = to_html(%(- [ ] <macro class="embedded-table" data-query-props="{}"></macro>))
     page = Capybara.string(html)

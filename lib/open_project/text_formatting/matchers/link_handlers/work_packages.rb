@@ -106,7 +106,7 @@ module OpenProject::TextFormatting::Matchers
         return render_static_work_package_macro(work_package, label, detailed:) if context[:static_html]
 
         ApplicationController.helpers.content_tag "opce-macro-wp-quickinfo",
-                                                  "",
+                                                  label,
                                                   data: { id:, display_id:, detailed: }
       end
 
