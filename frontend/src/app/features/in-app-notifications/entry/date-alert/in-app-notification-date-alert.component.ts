@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, HostBinding, Input, OnInit, ViewEncapsulation, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input, OnChanges, ViewEncapsulation, inject } from '@angular/core';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { IInAppNotificationDetailsAttribute, INotification } from 'core-app/core/state/in-app-notifications/in-app-notification.model';
@@ -39,11 +39,13 @@ import moment, { Moment } from 'moment';
   encapsulation: ViewEncapsulation.None,
   standalone: false,
 })
-export class InAppNotificationDateAlertComponent implements OnInit {
+export class InAppNotificationDateAlertComponent implements OnChanges {
   private I18n = inject(I18nService);
   private timezoneService = inject(TimezoneService);
 
   @Input() aggregatedNotifications:INotification[];
+
+  @Input() workPackageClosed = false;
 
   @HostBinding('class.op-ian-date-alert') className = true;
 
@@ -72,7 +74,7 @@ export class InAppNotificationDateAlertComponent implements OnInit {
     note: '', // date alerts do not have notes
   };
 
-  ngOnInit():void {
+  ngOnChanges():void {
     // Find the most important date alert
     const interestingAlert = this.deriveMostRelevantAlert(this.aggregatedNotifications);
 
@@ -80,6 +82,7 @@ export class InAppNotificationDateAlertComponent implements OnInit {
     const property = detail.property;
 
     if (!detail.value) {
+      this.isOverdue = false;
       this.propertyText = this.text[property];
       this.alertText = this.text.property_deleted;
     } else {
@@ -91,7 +94,7 @@ export class InAppNotificationDateAlertComponent implements OnInit {
     const dateValue = this.timezoneService.parseISODate(value).startOf('day');
     const today = moment();
     this.dateIsPast = dateValue.isBefore(today, 'day');
-    this.isOverdue = this.dateIsPast && ['date', 'dueDate'].includes(property);
+    this.isOverdue = this.dateIsPast && !this.workPackageClosed && ['date', 'dueDate'].includes(property);
     const diff = this.dateDiff(dateValue);
     this.propertyText = (this.isOverdue && diff > 0) ? this.text.overdue : this.text[property];
     this.alertText = this.buildAlertText(diff);
