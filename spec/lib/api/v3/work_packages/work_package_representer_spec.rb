@@ -2295,6 +2295,30 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
 
         expect(with_uncachable_property.json_cache_key).to eq(no_uncachable_property.json_cache_key)
       end
+
+      it "doesn't changes cache key with excludes with duplicated properties" do
+        with_dupe_property = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                                  excludes: {
+                                                                    "description" => {},
+                                                                    "@formattable" => {}
+                                                                  })
+        no_dupe_property = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                                excludes: { "description" => {} })
+
+        expect(with_dupe_property.json_cache_key).to eq(no_dupe_property.json_cache_key)
+      end
+
+      it "doesn't changes cache key with excludes of unknown properties" do
+        with_unknown_property = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                                     excludes: {
+                                                                       "description" => {},
+                                                                       "i_do_not_exist" => {}
+                                                                     })
+        no_unknown_property = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                                   excludes: { "description" => {} })
+
+        expect(with_unknown_property.json_cache_key).to eq(no_unknown_property.json_cache_key)
+      end
     end
   end
 end

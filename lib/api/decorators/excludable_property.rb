@@ -33,6 +33,9 @@ module API
       extend ::ActiveSupport::Concern
 
       class_methods do
+        # Provides an expanded list or properties.
+        # Returned property names are only return, if the are defined,
+        # and will be deduplicated (e.g. ["@formattable", "description"]).
         def expand_exclusions(exclusions)
           return if exclusions.blank?
 
@@ -43,9 +46,9 @@ module API
                 result << definition.name.to_sym if definition[:formattable]
               end
             else
-              name.to_sym
+              name.to_sym if representable_attrs[name.to_s]
             end
-          end
+          end.compact.uniq
         end
       end
 
