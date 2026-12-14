@@ -256,6 +256,23 @@ RSpec.describe CategoriesController do
       it_behaves_like "redirect"
     end
 
+    context "when the deletion fails" do
+      before do
+        errors = ActiveModel::Errors.new(category).tap { it.add(:base, "Cannot be deleted") }
+        allow_any_instance_of(Categories::DeleteService) # rubocop:disable RSpec/AnyInstance
+          .to receive(:call).and_return(ServiceResult.failure(errors:))
+
+        delete :destroy, params: { id: category.id }
+      end
+
+      it_behaves_like "redirect"
+
+      it "reports the error and keeps the category" do
+        expect(flash[:error]).to eq ["Cannot be deleted"]
+        expect(Category.find_by(id: category.id)).not_to be_nil
+      end
+    end
+
     describe "#nullify" do
       before do
         work_package

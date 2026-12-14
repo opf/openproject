@@ -47,8 +47,6 @@ class Category < ApplicationRecord
     end
   end
 
-  WORK_PACKAGES_PER_JOB = 1_000
-
   alias :destroy_without_reassign :destroy
 
   # Destroy the category
@@ -62,10 +60,7 @@ class Category < ApplicationRecord
       end
 
       destroy_without_reassign.tap do |destroyed|
-        if destroyed
-          resync_first_category(work_package_ids)
-          enqueue_journalization(work_package_ids)
-        end
+        resync_first_category(work_package_ids) if destroyed
       end
     end
   end
@@ -96,11 +91,5 @@ class Category < ApplicationRecord
                           .select(:category_id)
 
     WorkPackage.where(id: work_package_ids).update_all(["category_id = (?)", first_category_id])
-  end
-
-  def enqueue_journalization(work_package_ids)
-    work_package_ids.each_slice(WORK_PACKAGES_PER_JOB) do |slice|
-      Categories::JournalizeDeletionJob.perform_later(work_package_ids: slice, user_id: User.current.id)
-    end
   end
 end
