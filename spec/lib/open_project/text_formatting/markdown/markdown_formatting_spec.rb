@@ -112,11 +112,19 @@ RSpec.describe OpenProject::TextFormatting::Formats::Markdown::Formatter do
     expect(Capybara.string(to_html(html))).to have_checked_field("Send invoice", exact: true, disabled: true)
   end
 
-  it "leaves a bare task marker as text" do
+  it "names a bare task marker by its state" do
     page = Capybara.string(to_html("- [x]\n"))
 
-    expect(page).to have_css("li", exact_text: "[x]")
-    expect(page).to have_no_field
+    expect(page).to have_checked_field("Completed task", exact: true, disabled: true, enable_aria_label: true)
+    expect(page).to have_no_text("[x]")
+  end
+
+  it "renders the empty item CKEditor saves between two others" do
+    page = Capybara.string(to_html("*   [ ] One\n*   [ ]   \n    \n*   [ ] Three"))
+
+    expect(page).to have_css("li > label, li > p > label", count: 3)
+    expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true, count: 1)
+    expect(page).to have_no_text("[ ]")
   end
 
   it "renders a text marker in a raw HTML list as a checkbox" do

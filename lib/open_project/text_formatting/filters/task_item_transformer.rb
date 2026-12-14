@@ -85,13 +85,8 @@ module OpenProject::TextFormatting
         strip_task_attributes(node)
         return unless node.name == "li"
 
-        if (checkbox = markdown_checkbox(node))
-          build_task(node, checkbox, separate: false, blank_as_text: true)
-        elsif (checkbox = editor_checkbox(node))
-          build_task(node, checkbox, separate: true)
-        elsif (checkbox = text_marker_checkbox(node))
-          build_task(node, checkbox, separate: false)
-        end
+        checkbox = markdown_checkbox(node) || (from_editor = editor_checkbox(node)) || text_marker_checkbox(node)
+        build_task(node, checkbox, separate: !from_editor.nil?) if checkbox
       end
 
       private
@@ -162,12 +157,11 @@ module OpenProject::TextFormatting
         node&.name == "input" && node["type"]&.downcase == "checkbox"
       end
 
-      def build_task(item, checkbox, separate:, blank_as_text: false)
+      def build_task(item, checkbox, separate:)
         content = task_content(checkbox)
         checked = checkbox.key?("checked")
-        as_text = @plain_text || (blank_as_text && item.children.all? { it.equal?(checkbox) || blank_text?(it) })
 
-        if !as_text
+        if !@plain_text
           wrap_in_label_span(item, checkbox, strip_leading_whitespace(content), checked)
         elsif content.any? { visible_text?(it) }
           write_text_marker(strip_leading_whitespace(content), checked, separate:)

@@ -226,11 +226,11 @@ RSpec.describe OpenProject::TextFormatting::Filters::TaskItemTransformer do
     end
   end
 
-  it "leaves an empty Markdown item's marker as text" do
+  it "maps an empty Markdown item" do
     doc = sanitize('<ul><li><input type="checkbox" checked="" disabled="" /> </li></ul>')
 
-    expect(doc.at_css("li").text).to eq("[x]")
-    expect(doc.css("[data-task], [data-task-list]")).to be_empty
+    expect(doc.at_css('ul[data-task-list] > li[data-task] > span[data-task="checked"]')).to be_present
+    expect(doc.text).to be_blank
   end
 
   [
