@@ -33,12 +33,11 @@
 # far their number moved, +sums+ for what they held, +estimates+ for whichever of counts and sums
 # the project's estimation unit asks for.
 #
-# Every tick gets a point. A tick the query returned nothing for measured zero rather than
-# nothing at all, which is what keeps a series dense enough for the chart to step between its
-# points rather than interpolate across the gaps.
+# Every tick gets a point, zero where nothing was in effect, which is what keeps a series dense
+# enough for the chart to step between its points rather than interpolate across the gaps.
 #
-# The journals are what each chart filters for itself; the window, the viewer and the zero
-# filling are what they must do alike.
+# The journals are what each chart filters for itself; the window and the viewer are what they
+# share.
 module Sprints
   class ChartSeries
     def initialize(window:, user:)
@@ -47,27 +46,24 @@ module Sprints
     end
 
     def counts(journals)
-      points(timeline(journals).collapsed.group(:tick).count)
+      points(timeline(journals).series(count: {})[:count])
     end
 
     # Per named condition, how far the number of work packages matching it moved since the
-    # window opened, as a running total of the ones that joined and left. Every series starts at
-    # zero: the count the window opened with is the baseline it is read against.
+    # window opened. Every series starts at zero: the count the window opened with is the
+    # baseline it is read against.
     #
     #     net_counts(journals, created: {}, resolved: { status_id: closed_ids })
     #     # => { created: [ChartPoint, ...], resolved: [ChartPoint, ...] }
     def net_counts(journals, **conditions)
-      deltas = deltas_per_tick(journals, conditions)
-
-      conditions.keys.index_with do |name|
-        moved = 0.0
-
-        ticks.map { ChartPoint.new(at: it, value: moved += deltas[[name, it]]) }
+      timeline(journals).series(**conditions).transform_values do |by_tick|
+        baseline = by_tick.values.first
+        points(by_tick.transform_values { it - baseline })
       end
     end
 
     def sums(journals, column)
-      points(timeline(journals).collapsed(column).group(:tick).sum(column))
+      points(timeline(journals).series(sum: column)[:sum])
     end
 
     def estimates(journals, project)
@@ -86,25 +82,8 @@ module Sprints
 
     delegate :ticks, to: :window
 
-    # The grouped keys come back as the database's own instants rather than as the ticks that
-    # were asked for, so the two are matched by the second they fall on.
-    def points(aggregates)
-      measured = aggregates.transform_keys(&:to_i)
-
-      ticks.map { ChartPoint.new(at: it, value: (measured[it.to_i] || 0).to_f) }
-    end
-
-    # A change is reported by the tick closing the stretch it happened in: the first one at or
-    # after it.
-    def deltas_per_tick(journals, conditions)
-      names = conditions.keys
-
-      timeline(journals).transitions(**conditions).pluck(:at, *names)
-        .each_with_object(Hash.new(0.0)) do |(at, *deltas), sums|
-          tick = ticks.bsearch { it >= at }
-
-          names.zip(deltas).each { |name, delta| sums[[name, tick]] += delta }
-        end
+    def points(by_tick)
+      by_tick.map { |at, value| ChartPoint.new(at:, value:) }
     end
 
     def timeline(journals)

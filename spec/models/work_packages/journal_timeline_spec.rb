@@ -30,7 +30,7 @@
 require "spec_helper"
 
 RSpec.describe WorkPackages::JournalTimeline do
-  subject(:relation) { described_class.new(filters, ticks:, user:).relation }
+  subject(:relation) { described_class.new(journals, ticks:, user:).relation }
 
   shared_let(:sunday) { Time.utc(2026, 10, 11, 12) }
   shared_let(:monday) { Time.utc(2026, 10, 12, 12) }
@@ -38,7 +38,7 @@ RSpec.describe WorkPackages::JournalTimeline do
   shared_let(:wednesday) { Time.utc(2026, 10, 14, 12) }
 
   let(:ticks) { [monday, tuesday, wednesday] }
-  let(:filters) { Journal::WorkPackageJournal.all }
+  let(:journals) { Journal::WorkPackageJournal.all }
   let(:user) { create(:admin) }
 
   describe "sampling values over time" do
@@ -143,115 +143,107 @@ RSpec.describe WorkPackages::JournalTimeline do
     end
   end
 
-  describe "#collapsed" do
-    shared_let(:project) { create(:project) }
-
-    let(:timeline) { described_class.new(filters, ticks:, user:) }
-
-    it "counts a work package once per tick across edits to columns not asked for" do
-      create(:work_package, project:, journals: { sunday => { subject: "A" },
-                                                  tuesday - 1.hour => { subject: "B" },
-                                                  wednesday - 1.hour => { subject: "C" } })
-
-      expect(timeline.collapsed.group(:tick).count).to eq(monday => 1, tuesday => 1, wednesday => 1)
-    end
-
-    it "keeps the value in effect at each tick of a column asked for" do
-      create(:work_package, project:, journals: { sunday => { story_points: 5 },
-                                                  tuesday - 1.hour => { story_points: 8 },
-                                                  wednesday - 1.hour => { story_points: 5 } })
-
-      expect(timeline.collapsed(:story_points).group(:tick).sum(:story_points))
-        .to eq(monday => 5, tuesday => 8, wednesday => 5)
-    end
-
-    it "leaves out what the user may not see" do
-      create(:work_package, project:, journals: { sunday => {} })
-
-      expect(described_class.new(filters, ticks:, user: create(:user)).collapsed.group(:tick).count).to be_empty
-    end
-
-    context "without any ticks" do
-      let(:ticks) { [] }
-
-      it { expect(timeline.collapsed).to be_empty }
-    end
-  end
-
-  describe "#transitions" do
-    subject(:transitions) do
-      described_class.new(filters, ticks:, user:)
-                     .transitions(created: {}, resolved: { status_id: closed.id })
-                     .pluck(:at, :created, :resolved)
-    end
-
+  describe "#series" do
     shared_let(:project) { create(:project) }
     shared_let(:other_project) { create(:project) }
     shared_let(:open) { create(:status) }
     shared_let(:closed) { create(:closed_status) }
 
-    let(:filters) { Journal::WorkPackageJournal.where(project_id: project.id) }
+    let(:journals) { Journal::WorkPackageJournal.where(project_id: project.id) }
+    let(:timeline) { described_class.new(journals, ticks:, user:) }
 
-    it "reports a work package joining the set" do
-      create(:work_package, project:, journals: { tuesday - 1.hour => { status_id: open.id } })
+    def at_ticks(*values) = ticks.zip(values).to_h
 
-      expect(transitions).to eq [[tuesday - 1.hour, 1, 0]]
+    it "counts the work packages in effect at each tick, from the moment they joined" do
+      create(:work_package, project:, journals: { tuesday - 1.hour => {} })
+
+      expect(timeline.series(count: {})).to eq(count: at_ticks(0, 1, 1))
     end
 
-    it "reports one leaving it, by the journal that ended" do
+    it "stops counting one when its journal ends" do
       create(:work_package, project:, journals: { sunday => {}, tuesday - 1.hour => { project_id: other_project.id } })
 
-      expect(transitions).to eq [[tuesday - 1.hour, -1, 0]]
+      expect(timeline.series(count: {})).to eq(count: at_ticks(1, 0, 0))
     end
 
-    it "reports each condition by its own count" do
+    it "counts a work package once per tick however often it was edited in between" do
+      create(:work_package, project:, journals: { sunday => { subject: "A" },
+                                                  monday + 1.hour => { subject: "B" },
+                                                  monday + 2.hours => { subject: "C" } })
+
+      expect(timeline.series(count: {})).to eq(count: at_ticks(1, 1, 1))
+    end
+
+    it "counts only the journals matching a condition" do
       create(:work_package, project:, journals: { sunday => { status_id: open.id },
                                                   tuesday - 1.hour => { status_id: closed.id },
                                                   wednesday - 1.hour => { status_id: open.id } })
 
-      expect(transitions).to contain_exactly([tuesday - 1.hour, 0, 1], [wednesday - 1.hour, 0, -1])
+      expect(timeline.series(all: {}, closed: { status_id: closed.id }))
+        .to eq(all: at_ticks(1, 1, 1), closed: at_ticks(0, 1, 0))
     end
 
-    it "reports no change for an edit that leaves the work package matching" do
-      create(:work_package, project:, journals: { sunday => { story_points: 3 }, tuesday - 1.hour => { story_points: 8 } })
+    it "sums the value of a column in effect at each tick" do
+      create(:work_package, project:, journals: { sunday => { story_points: 5 },
+                                                  tuesday - 1.hour => { story_points: 8 },
+                                                  wednesday - 1.hour => { story_points: 5 } })
 
-      expect(transitions).to be_empty
+      expect(timeline.series(points: :story_points)).to eq(points: at_ticks(5, 8, 5))
     end
 
-    it "says nothing of a work package that spans the whole interval" do
+    it "counts a journal at the tick it becomes valid on, and not at the one it ends on" do
+      create(:work_package, project:, journals: { monday => { story_points: 5 }, tuesday => { story_points: 8 } })
+
+      expect(timeline.series(points: :story_points)).to eq(points: at_ticks(5, 8, 8))
+    end
+
+    it "counts a work package unchanged since long before the interval" do
       create(:work_package, project:, journals: { sunday - 90.days => {} })
 
-      expect(transitions).to be_empty
+      expect(timeline.series(count: {})).to eq(count: at_ticks(1, 1, 1))
+    end
+
+    it "leaves out a journal in effect at no tick" do
+      create(:work_package, project:, journals: { monday + 1.hour => {}, monday + 2.hours => { project_id: other_project.id } })
+
+      expect(timeline.series(count: {})).to eq(count: at_ticks(0, 0, 0))
     end
 
     it "leaves out what the user may not see" do
-      create(:work_package, project:, journals: { tuesday - 1.hour => {} })
+      create(:work_package, project:, journals: { sunday => {} })
 
-      expect(described_class.new(filters, ticks:, user: create(:user)).transitions(created: {})).to be_empty
+      expect(described_class.new(journals, ticks:, user: create(:user)).series(count: {}))
+        .to eq(count: at_ticks(0, 0, 0))
     end
 
-    it "leaves out changes outside the interval the ticks span" do
-      create(:work_package, project:, journals: { wednesday + 1.day => {} })
+    it "sums fractional values exactly, so that they return to zero once taken away" do
+      create(:work_package, project:, journals: { sunday => { estimated_hours: 0.1 },
+                                                  tuesday - 1.hour => { project_id: other_project.id } })
+      create(:work_package, project:, journals: { sunday => { estimated_hours: 0.2 },
+                                                  wednesday - 1.hour => { project_id: other_project.id } })
 
-      expect(transitions).to be_empty
+      expect(timeline.series(hours: :estimated_hours)).to eq(hours: at_ticks(0.3, 0.2, 0.0))
     end
 
-    # The interval opens on the first tick, whose count is the baseline the rest is read
-    # against, so a journal that began there was already part of it.
-    it "leaves out a change falling on the first tick" do
-      create(:work_package, project:, journals: { monday => {} })
+    it "accepts measure names the query uses internally" do
+      create(:work_package, project:, journals: { sunday => { story_points: 5 } })
 
-      expect(transitions).to be_empty
+      expect(timeline.series(tick: {}, index: :story_points, tick_index: {}))
+        .to eq(tick: at_ticks(1, 1, 1), index: at_ticks(5, 5, 5), tick_index: at_ticks(1, 1, 1))
+    end
+
+    it "refuses a measure that is neither a column nor a condition" do
+      expect { timeline.series(points: "story_points") }.to raise_error(ArgumentError)
     end
 
     context "without any ticks" do
       let(:ticks) { [] }
 
-      it { is_expected.to be_empty }
+      it { expect(timeline.series(count: {})).to eq(count: {}) }
     end
   end
 
-  describe "filters" do
+  describe "journals" do
     shared_let(:project) { create(:project) }
     shared_let(:other_project) { create(:project) }
 
@@ -262,7 +254,7 @@ RSpec.describe WorkPackages::JournalTimeline do
       create(:work_package, project: other_project, journals: { sunday => { story_points: 99 } })
     end
 
-    let(:filters) { Journal::WorkPackageJournal.where(project_id: project.id) }
+    let(:journals) { Journal::WorkPackageJournal.where(project_id: project.id) }
 
     it "excludes journals outside the filter scope" do
       expect(relation.group(:tick).sum(:story_points).values.uniq).to eq [3]
