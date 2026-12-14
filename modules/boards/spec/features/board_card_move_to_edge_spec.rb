@@ -69,6 +69,7 @@ RSpec.describe "Moving a board card to the top or bottom of its list", :js do
 
     board_page.expect_cards_in_order("List 1", third, first, second)
     wait_for { ordered_subjects }.to eq %w[Third First Second]
+    wait_for_network_idle
 
     context_menu.open_for(third, card_view: true)
     context_menu.choose_in_submenu I18n.t("js.button_move_to_position"), I18n.t("js.label_sort_lowest")

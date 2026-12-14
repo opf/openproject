@@ -91,6 +91,7 @@ describe('Card right-click and double-click handlers', () => {
       container: new ElementRef(root),
       itemClicked: new EventEmitter(),
       showInfoButton: false,
+      cardDragDrop: { canMoveToEdge: () => false },
     } as unknown as WorkPackageCardViewComponent;
     card.itemClicked.subscribe((event) => itemClicked.push(event));
 

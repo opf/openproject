@@ -75,6 +75,9 @@ export class WorkPackageCardDragAndDropService {
   /** Set once torn down, so a late-resolving async continuation is a no-op rather than touching a dead view */
   private destroyed = false;
 
+  /** Same-list moves still persisting; a second move meanwhile would persist against a stale order */
+  private movesInFlight = 0;
+
   public init(componentRef:WorkPackageCardViewComponent) {
     this.cardView = componentRef;
   }
@@ -163,6 +166,11 @@ export class WorkPackageCardDragAndDropService {
    * it on this (target) list's side.
    */
   handleDrop(event:SortableListsDropEvent):void {
+    if (this.movesInFlight > 0) {
+      event.complete(false);
+      return;
+    }
+
     // The event carries the SOURCE list id only — it is always routed to
     // THIS list's own output when resolving as the target, so "cross-list"
     // means the source differs from this list's own id.
@@ -260,6 +268,7 @@ export class WorkPackageCardDragAndDropService {
   private async persistMove(before:string[], after:string[], event:SortableListsDropEvent):Promise<void> {
     const revision = this.orderRevision;
     let success = false;
+    this.movesInFlight += 1;
 
     try {
       const toIndex = after.indexOf(event.sourceId);
@@ -275,18 +284,23 @@ export class WorkPackageCardDragAndDropService {
         this.applyLocalOrder(before);
       }
     } finally {
+      this.movesInFlight -= 1;
       event.complete(success);
     }
   }
 
   public canMoveToEdge(wp:WorkPackageResource):boolean {
     return !this.destroyed
+      && this.movesInFlight === 0
       && !!this.cardView?.dragInto
       && this.cardView.itemCanDrag(wp)
       && this.currentOrder.includes(wp.id!);
   }
 
   public async moveToEdge(wpId:string, edge:'top'|'bottom'):Promise<void> {
+    if (this.movesInFlight > 0) {
+      return;
+    }
     const before = this.currentOrder;
     const after = before.filter((id) => id !== wpId);
     if (after.length === before.length) {
@@ -303,6 +317,7 @@ export class WorkPackageCardDragAndDropService {
 
     this.applyLocalOrder(after);
     const revision = this.orderRevision;
+    this.movesInFlight += 1;
 
     try {
       await this.reorderService.move([...before], wpId, after.indexOf(wpId));
@@ -313,6 +328,8 @@ export class WorkPackageCardDragAndDropService {
       if (this.stillAt(revision, after)) {
         this.applyLocalOrder(before);
       }
+    } finally {
+      this.movesInFlight -= 1;
     }
   }
 
