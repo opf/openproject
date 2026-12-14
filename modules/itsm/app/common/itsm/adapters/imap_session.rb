@@ -73,7 +73,7 @@ module ITSM
 
       private
 
-      attr_reader :mail_server, :auth_strategy, :imap, :deadline, :timed_out
+      attr_reader :mail_server, :auth_strategy, :imap, :deadline
 
       def instance_variables_to_inspect = %i[@mail_server]
 
@@ -107,19 +107,13 @@ module ITSM
       end
 
       def failure(code:, payload: nil, source: self.class)
-        Failure(SimpleError.new(source:, code: timed_out ? :timeout : code, payload:))
+        Failure(SimpleError.new(source:, code: deadline&.expired? ? :timeout : code, payload:))
       end
 
       # Net::IMAP has no command timeout yet: https://github.com/ruby/net-imap/issues/278
-      def start_deadline
-        @timed_out = false
-        @deadline = Concurrent::ScheduledTask.execute(SESSION_TIMEOUT) { time_out }
-      end
-
       # Disconnecting from another thread makes the waiting command fail with an IOError.
-      def time_out
-        @timed_out = true
-        imap&.disconnect
+      def start_deadline
+        @deadline = Deadline.new(SESSION_TIMEOUT) { imap&.disconnect }
       end
 
       def log_out

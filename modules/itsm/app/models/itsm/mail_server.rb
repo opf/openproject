@@ -36,6 +36,7 @@ module ITSM
                                   dependent: :restrict_with_error
     has_many :outgoing_mailboxes, class_name: "ITSM::OutgoingMailbox", inverse_of: :mail_server,
                                   dependent: :restrict_with_error
+    has_many :health_reports, as: :subject, dependent: :delete_all
 
     attr_readonly :protocol
 
