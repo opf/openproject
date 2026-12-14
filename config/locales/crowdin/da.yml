@@ -71,7 +71,7 @@ da:
     login_with_external_account: Log ind med en ekstern konto
     no_account_yet: Har du endnu ikke en konto?
     omniauth_direct_login_continue: Fortsæt til login
-    omniauth_direct_login_redirecting: Du sendes videre til din identitetsudbyder …
+    omniauth_direct_login_redirecting: Du sendes videre til din identitetsudbyder …
     omniauth_login: Log venligst ind for at aktivere din konto.
     signup_title: Opret en konto på %{app_title}
     signup_with_external_account: Tilmeld dig med en ekstern konto
@@ -1708,7 +1708,7 @@ da:
           administrator: Jira-administrator
           header: Autorisation
         configuration:
-          credentials_present: Legitimationsoplysninger
+          credentials_present: Loginoplysninger
           header: Konfiguration
           url_valid: Jira-URL
         dialog:
@@ -1731,7 +1731,7 @@ da:
           invalid_url: Angiv en gyldig URL, der starter med http:// eller https://.
           jira_cloud: Jira Cloud understøttes endnu ikke. Importen virker måske ikke som forventet. Fortsæt på eget ansvar.
           no_application_access: Jira-brugeren bag disse loginoplysninger har ikke adgang til applikationen. Brug loginoplysningerne for en Jira-administrator, der har adgang til applikationen.
-          not_administrator: Jira-brugeren bag legitimationsoplysningerne er ikke Jira-administrator. Brug en Jira-administrators legitimationsoplysninger.
+          not_administrator: Jira-brugeren bag loginoplysningerne er ikke Jira-administrator. Brug en Jira-administrators loginoplysninger.
           not_found: Serveren på denne URL har intet Jira-API. Kontrollér URL'en.
           not_jira: Serveren på denne URL svarede ikke som Jira. Kontrollér URL'en.
           personal_access_token_missing: Der er ikke angivet noget personligt adgangstoken.
@@ -1777,7 +1777,7 @@ da:
         credential_requirements:
           administrator: Brugeren skal være Jira-administrator.
           project_member: Brugeren skal være medlem af alle de Jira-projekter, du vil migrere.
-          title: Krav til Jira-brugeren bag legitimationsoplysningerne
+          title: Krav til Jira-brugeren bag loginoplysningerne
         delete_basic_auth_password_confirm: Er du sikker på, at du vil slette adgangskoden til basic auth? Forbindelsen til Jira bliver slået fra.
         delete_personal_access_token_confirm: Er du sikker på, at du vil slette det personlige adgangstoken (PAT)? Forbindelsen til Jira bliver slået fra.
         exclude_resolution_fields_caption: Du kan udelade felterne for løsning og løsningsdato fra importen for denne konfiguration.
@@ -1788,7 +1788,7 @@ da:
           name: Navn
           personal_access_token: Personligt adgangstoken (PAT)
           url: URL til Jira Server/Data Center
-        label_testing: Tester konfigurationen …
+        label_testing: Tester konfigurationen …
         personal_access_token_caption: Tokenet skal tilhøre en Jira-administrator.
       personal_access_token_deleted: Det personlige adgangstoken (PAT) er slettet.
       run:
@@ -1961,7 +1961,7 @@ da:
               info_importing: Importen er nu i gang. Den stopper ikke, hvis du lukker fanen, og du kan altid se importens status igen ved at åbne kørslen.
               label_available_data: Data, der importeres
               label_import_data: Importeres nu
-              label_progress: Importen er i gang …
+              label_progress: Importen er i gang …
               label_resolution_statuses_explanation: Ekstra statusser, der kombinerer status og løsning (fx "Done - Fixed")
               label_sprint_explanation: Sprints, der indeholder mindst én sag
               label_users_import_explanation: Brugere, der er involveret i de valgte projekter (inklusive gruppemedlemskaber)
@@ -1973,7 +1973,7 @@ da:
               caption_done_description: Metadata hentet fra %{server_info}
               description: Tjek, hvilke data Jira-installationen har til rådighed for import.
               label_available_server_data: Tilgængelige data på %{server_info}
-              label_progress: Henter data fra Jira …
+              label_progress: Henter data fra Jira …
               title: Hent installationens metadata
             groups_and_users:
               title: Grupper og brugere
@@ -1983,11 +1983,11 @@ da:
               caption: Gennemse importkørslen, eller tilbagefør importen
               info: De importerede data er i gennemsyns-tilstand. Klik på "Godkend import" for at gøre importen permanent eller på "Tilbagefør import" for at fortryde alle ændringer fra denne importkørsel.
               label_finalize_import: Godkend import
-              label_finalizing: Godkender importen …
+              label_finalizing: Godkender importen …
               label_finalizing_done: Importen er godkendt.
               label_results: Importeret
               label_revert: Tilbagefør import
-              label_revert_progress: Tilbagefører importen …
+              label_revert_progress: Tilbagefører importen …
               label_reverted: Importen er tilbageført.
               stats:
                 other_settings:
@@ -2095,9 +2095,9 @@ da:
               rest_line_text: Opretter overordnet-underordnet-relationer ud fra underopgaver for %{projects_number} projekter mere
               title: Opret overordnet-underordnet-relationer ud fra underopgaver
       test:
-        basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér legitimationsoplysningerne i konfigurationen.
-        basic_auth_username_invalid: Ugyldigt brugernavn til basic auth. Kontrollér legitimationsoplysningerne i konfigurationen.
-        personal_access_token_invalid: Ugyldigt personligt adgangstoken (PAT). Kontrollér legitimationsoplysningerne i konfigurationen.
+        basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér loginoplysningerne i konfigurationen.
+        basic_auth_username_invalid: Ugyldigt brugernavn til basic auth. Kontrollér loginoplysningerne i konfigurationen.
+        personal_access_token_invalid: Ugyldigt personligt adgangstoken (PAT). Kontrollér loginoplysningerne i konfigurationen.
       title: Jira-migrering
       user:
         unknown_name: Ukendt
@@ -2268,7 +2268,7 @@ da:
         move:
           error: Afsnittets placering kunne ikke ændres.
       push_notifications:
-        checking: Tjekker …
+        checking: Tjekker …
         description: Brugerne kan vælge at installere OpenProject som en progressiv webapp (PWA) i moderne browsere. Gør de det, kan de også få notifikationer fra styresystemet om aktivitet i OpenProject.
         hosts_intro: 'OpenProject sender push til den push-tjeneste, som den enkelte brugers browser abonnerer via. Tjekket nedenfor kontakter de store browseres push-tjenester og alle tjenester, som et eksisterende abonnement bruger:'
         http_status: HTTP %{code}
@@ -2504,7 +2504,7 @@ da:
         discard: Kassér
         editor_gone: Editoren er ikke længere åben, så teksten kan ikke erstattes. Du kan stadig kopiere den.
         failed_title: Genereringen mislykkedes
-        generating: Genererer …
+        generating: Genererer …
         mentions_converted: Nye omtaler i AI-forslaget er gjort til almindelig tekst, så ingen får besked ved en fejl. Når du har valgt Erstat, kan du omtale dem igen i editoren.
         mentions_converted_copy_only: Nye omtaler i AI-forslaget er gjort til almindelig tekst, så ingen får en notifikation ved en fejl.
         replace: Erstat
@@ -3817,7 +3817,7 @@ da:
       select:
         caption: Typen viser sine arbejdspakker med attributgrupperne fra den formular, som du vælger her.
         label: Formular
-        placeholder: Vælg en formular …
+        placeholder: Vælg en formular …
       title: Skift formular
     default:
       label: Standard
@@ -3828,7 +3828,7 @@ da:
       copy_from:
         caption: Den nye formular begynder med en kopi af den valgte formulars attributgrupper.
         label: Kopiér fra
-        placeholder: Vælg en formular …
+        placeholder: Vælg en formular …
       copy_title: Kopiér formularen %{name}
       description:
         caption: Tilføj en kort beskrivelse af, hvor og hvordan formularen skal bruges.
@@ -3856,8 +3856,8 @@ da:
       description: Alle navngivne formularer til arbejdspakker i denne installation og de typer og varianter, der bruger dem.
       filters:
         name: Formular
-        name_placeholder: Filtrér efter formularens navn eller beskrivelse …
-        projects_placeholder: Filtrér projekter …
+        name_placeholder: Filtrér efter formularens navn eller beskrivelse …
+        projects_placeholder: Filtrér projekter …
       projects_count:
         one: "%{count} projekt"
         other: "%{count} projekter"
@@ -5049,7 +5049,7 @@ da:
     system_account: System konto
     system_account_legend: |
       OpenProject kræver skrivebeskyttet adgang gennem en systemkonto for at slå brugere og grupper op i dit LDAP-træ.
-      Angiv venligst de bind legitimationsoplysninger for denne systembruger i følgende afsnit.
+      Angiv loginoplysningerne til LDAP-bind for systembrugeren i afsnittet nedenfor.
     technical_warning: |
       Formularen til LDAP kræver teknisk kendskab til din opsætning af LDAP/Active Directory.
       [Se vores dokumentation for en detaljeret vejledning](docs_url).
@@ -5343,7 +5343,7 @@ da:
       push_notifications: Browsernotifikationer
       text_actions: Tekstassistent
     quick_add:
-      label: Tilføj …
+      label: Tilføj …
   more_actions: Flere funktioner
   my:
     access_token:
@@ -5552,8 +5552,8 @@ da:
         disabled: Browsernotifikationer er ikke slået til for denne browser i den aktuelle session.
         enabled: Browsernotifikationer er slået til for denne browser i den aktuelle session.
         error: Browsernotifikationerne kunne ikke ændres. Prøv igen.
-        prompting: Venter på, at du tillader notifikationer i browserens dialog …
-        subscribing: Registrerer browseren hos dens push-tjeneste …
+        prompting: Venter på, at du tillader notifikationer i browserens dialog …
+        subscribing: Registrerer browseren hos dens push-tjeneste …
         timeout: Browseren blev ikke færdig med at registrere sig til push i tide. Tjek netværksforbindelsen, og prøv igen.
         unsupported: Browsernotifikationer er ikke tilgængelige i denne browser.
       this_session: Denne session
@@ -6434,11 +6434,11 @@ da:
       body: "%{app_title} genindlæses automatisk, så snart forbindelsen er tilbage."
       headline: Du er offline
       headline_online: Du er online igen
-      reloading: Genindlæser …
+      reloading: Genindlæser …
       retry: Prøv igen
-      retrying: Prøver igen …
-      status_checking: Tjekker din forbindelse …
-      status_restored: Forbindelsen er genoprettet. Genindlæser …
+      retrying: Prøver igen …
+      status_checking: Tjekker din forbindelse …
+      status_restored: Forbindelsen er genoprettet. Genindlæser …
       status_still: Stadig offline. Vi prøver igen om lidt.
       title: Offline
     push:
@@ -6560,7 +6560,7 @@ da:
       remote_call_failed: 'Kald af den administrerede fjernhåndtering mislykkedes med beskeden ''%{message}'' (kode: %{code})'
       remote_invalid_response: Modtog et ugyldigt svar fra den administrerede fjernhåndtering.
       remote_save_failed: Repositoryet kunne ikke gemmes med de parametre, der blev hentet fra fjernserveren.
-      unauthorized: Du har ikke tilladelse - eller legitimationsoplysningerne er ugyldige - til at tilgå repositoriet.
+      unauthorized: Du har ikke tilladelse til at tilgå repositoriet, eller loginoplysningerne er ugyldige.
       unavailable: Repositoriet er utilgængeligt.
     git:
       instructions:
@@ -7133,7 +7133,7 @@ da:
     user_custom_fields:
       header_component:
         attribute_filter:
-          label: Filtrér efter attributnavn …
+          label: Filtrér efter attributnavn …
         heading_description: Brugerattributterne vises på brugerprofiler og informationskort. Du kan tilføje nye attributter, samle dem i afsnit og ændre deres rækkefølge.
       heading: Brugerattributter
       label_default_section: Brugerattributter
@@ -8585,7 +8585,7 @@ da:
       select:
         caption: Typen bruger statusovergangene fra den arbejdsgang, som du vælger her.
         label: Arbejdsgang
-        placeholder: Vælg en arbejdsgang …
+        placeholder: Vælg en arbejdsgang …
       title: Skift arbejdsgang
     copies:
       form:
@@ -8612,7 +8612,7 @@ da:
       copy_from:
         caption: Den nye arbejdsgang begynder med en kopi af den valgte arbejdsgangs statusovergange.
         label: Kopiér fra
-        placeholder: Vælg en arbejdsgang …
+        placeholder: Vælg en arbejdsgang …
       copy_title: Kopiér arbejdsgangen %{name}
       description:
         caption: Tilføj en kort beskrivelse af, hvor og hvordan arbejdsgangen skal bruges.
@@ -8649,8 +8649,8 @@ da:
       description: Alle navngivne sæt af statusovergange i denne installation og de typer og varianter, der bruger dem.
       filters:
         name: Arbejdsgang
-        name_placeholder: Filtrér efter arbejdsgangens navn eller beskrivelse …
-        projects_placeholder: Filtrér projekter …
+        name_placeholder: Filtrér efter arbejdsgangens navn eller beskrivelse …
+        projects_placeholder: Filtrér projekter …
       projects_count:
         one: "%{count} projekt"
         other: "%{count} projekter"
@@ -8658,7 +8658,7 @@ da:
         one: "%{count} rolle"
         other: "%{count} roller"
       type_filter:
-        label: Filtrér efter typenavn …
+        label: Filtrér efter typenavn …
       types_and_variants_count: "%{types} (herunder %{variants})"
       types_count:
         one: "%{count} type"

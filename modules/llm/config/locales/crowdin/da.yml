@@ -431,7 +431,7 @@ da:
         ssrf_filtered: Endepunktet peger på en blokeret adresse.
         text_assistant_settings_unfit: 'Disse indstillinger for tekstassistenten passer ikke til %{model}, så forespørgslerne tilpasser dem eller udelader dem: %{settings}. Ret dem på siden Tekstassistent.'
         text_assistant_temperature_unused: 'Udbyderen af %{model} accepterer ikke en temperatur sammen med et tænkeniveau, så forespørgslerne udelader disse: %{settings}. Slå tænkning fra på siden Tekstassistent, eller ryd dem.'
-        unsupported_api_format: "%{api_format} kræver legitimationsoplysninger, som OpenProject ikke kan gemme."
+        unsupported_api_format: "%{api_format} kræver loginoplysninger, som OpenProject ikke kan gemme."
       features:
         active_semantic_index_intact: Det aktive semantiske indeks har stadig sin model
         bindings_resolvable: Hver funktion har en model, der kan bruges
