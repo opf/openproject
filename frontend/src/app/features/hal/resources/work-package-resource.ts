@@ -239,7 +239,6 @@ export class WorkPackageBaseResource extends HalResource {
     return {
       type: 'constrained',
       macros: isCustomField ? 'wiki' : false,
-      ...(isCustomField && { disabledMentions: ['user'] }),
     };
   }
 
