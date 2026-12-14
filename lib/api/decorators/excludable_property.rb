@@ -68,7 +68,7 @@ module API
         end
       end
 
-      def meta_properties
+      def meta_properties # rubocop:disable Metrics/AbcSize
         excluded = expanded_exclusions
                      .filter_map { |name| representable_attrs[name.to_s] }
                      .map do |definition|
