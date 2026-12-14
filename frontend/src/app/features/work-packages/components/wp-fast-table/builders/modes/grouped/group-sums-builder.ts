@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { isNavigableColumn, navigableCellClassName } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/keyboard/roving-tabindex';
+import { isNavigableColumn, navigableCellClassName, skippedCellAttribute } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/keyboard/roving-tabindex';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { SingleRowBuilder } from 'core-app/features/work-packages/components/wp-fast-table/builders/rows/single-row-builder';
 import { IFieldSchema } from 'core-app/shared/components/fields/field.base';
@@ -76,6 +76,10 @@ export class GroupSumsBuilder extends SingleRowBuilder {
 
       if (i === 0) {
         this.appendFirstLabel(div, labelId);
+      }
+
+      if (navigable && !div.hasChildNodes()) {
+        td.setAttribute(skippedCellAttribute, '');
       }
 
       td.appendChild(div);

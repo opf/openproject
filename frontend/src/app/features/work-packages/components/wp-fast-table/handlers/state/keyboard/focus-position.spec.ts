@@ -227,6 +227,52 @@ describe('focus position model', () => {
     expect(computeNextPosition(buildRows(), position, 'ArrowDown', 5)).toEqual(move(cell('0:header', 0)));
   });
 
+  describe('on a row with skipped cells', () => {
+    const withSkippedSums = (skipped:number[]) => buildRows().map((r) => (r.key === '0:sums' ? { ...r, cellCount: 4, skipped } : r));
+
+    it('ArrowDown lands on the nearest stop and keeps the desired column', () => {
+      const rows = withSkippedSums([1, 2]).map((r) => (r.key === 'C' ? { ...r, cellCount: 4 } : r));
+
+      expect(computeNextPosition(rows, cell('C', 1), 'ArrowDown', 5)).toEqual(move(cell('0:sums', 0, 1)));
+      expect(computeNextPosition(rows, cell('C', 2), 'ArrowDown', 5)).toEqual(move(cell('0:sums', 3, 2)));
+      expect(computeNextPosition(rows, cell('0:sums', 0, 1), 'ArrowDown', 5)).toEqual(move(cell('totals', 1)));
+    });
+
+    it('ArrowLeft and ArrowRight pass over skipped cells', () => {
+      const rows = withSkippedSums([1, 2]);
+
+      expect(computeNextPosition(rows, cell('0:sums', 0), 'ArrowRight', 5)).toEqual(move(cell('0:sums', 3)));
+      expect(computeNextPosition(rows, cell('0:sums', 3), 'ArrowLeft', 5)).toEqual(move(cell('0:sums', 0)));
+      expect(computeNextPosition(rows, cell('0:sums', 3), 'ArrowRight', 5)).toEqual({ type: 'none' });
+    });
+
+    it('ArrowLeft before the first stop returns to the row', () => {
+      expect(computeNextPosition(withSkippedSums([0, 1]), cell('0:sums', 2), 'ArrowLeft', 5))
+        .toEqual(move({ ...row('0:sums'), desiredColumn: 2 }));
+    });
+
+    it('Home, End and ArrowRight from row focus go to the first and last stop', () => {
+      const rows = withSkippedSums([0, 3]);
+
+      expect(computeNextPosition(rows, cell('0:sums', 2), 'Home', 5)).toEqual(move(cell('0:sums', 1)));
+      expect(computeNextPosition(rows, cell('0:sums', 1), 'End', 5)).toEqual(move(cell('0:sums', 2)));
+      expect(computeNextPosition(rows, row('0:sums'), 'ArrowRight', 5)).toEqual(move(cell('0:sums', 1)));
+    });
+
+    it('CtrlEnd lands on the last stop of the last row', () => {
+      const rows = buildRows().map((r) => (r.key === 'totals' ? { ...r, skipped: [2] } : r));
+
+      expect(computeNextPosition(rows, cell('A', 0), 'CtrlEnd', 5)).toEqual(move(cell('totals', 1)));
+    });
+
+    it('cell focus passes over a row whose every cell is skipped', () => {
+      const rows = withSkippedSums([0, 1, 2, 3]);
+
+      expect(computeNextPosition(rows, cell('C', 1), 'ArrowDown', 5)).toEqual(move(cell('totals', 1)));
+      expect(computeNextPosition(rows, row('C'), 'ArrowDown', 5)).toEqual(move(row('0:sums')));
+    });
+  });
+
   it('computeNextPosition on a hidden current row is none for every key', () => {
     const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown', 'CtrlHome', 'CtrlEnd'] as const;
 
