@@ -222,6 +222,16 @@ RSpec.describe Category do
         end
       end
 
+      context "when deleting a category" do
+        let!(:journals_before) { work_package.journals.count }
+
+        it "journals the removal without enqueueing any job" do
+          expect { created_category.destroy(other_category) }.not_to have_enqueued_job
+
+          expect(work_package.journals.count).to eq journals_before + 1
+        end
+      end
+
       context "when the work package holds invalid data" do
         before { work_package.update_column(:estimated_hours, -1) }
 

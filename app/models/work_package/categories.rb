@@ -46,12 +46,21 @@ module WorkPackage::Categories
     def update_categories_from_deletion(category, reassign_to: nil)
       return unless category.persisted?
 
-      referencing_category(category).find_each do |work_package|
-        replace_category(work_package, category, reassign_to)
+      silently do
+        referencing_category(category).find_each do |work_package|
+          replace_category(work_package, category, reassign_to)
+        end
       end
     end
 
     private
+
+    # Deletions write the journal without notifying anyone or firing webhooks.
+    def silently(&)
+      Journal::NotificationConfiguration.with(false) do
+        Journal::EventConfiguration.with(false, &)
+      end
+    end
 
     def replace_category(work_package, category, reassign_to)
       OpenProject::Mutex.with_advisory_lock_transaction(work_package) do
