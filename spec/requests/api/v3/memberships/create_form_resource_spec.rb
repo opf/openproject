@@ -35,11 +35,12 @@ RSpec.describe API::V3::Memberships::CreateFormAPI, content_type: :json do
   include API::V3::Utilities::PathHelper
 
   let(:project) { create(:project) }
+  let(:shared_project) { create(:project) }
   let(:user) do
-    create(:user, member_with_roles: { project => role })
+    create(:user, member_with_roles: { project => role, shared_project => role })
   end
   let(:role) { create(:project_role, permissions:) }
-  let(:other_user) { create(:user) }
+  let(:other_user) { create(:user, member_with_roles: { shared_project => role }) }
   let(:permissions) { [:manage_members] }
 
   let(:path) { api_v3_paths.create_membership_form }
@@ -66,7 +67,7 @@ RSpec.describe API::V3::Memberships::CreateFormAPI, content_type: :json do
 
     it "does not create a member" do
       # 1 as the current user already has a membership
-      expect(Member.count)
+      expect(Member.where(project:).count)
         .to be 1
     end
 
@@ -152,6 +153,42 @@ RSpec.describe API::V3::Memberships::CreateFormAPI, content_type: :json do
         expect(subject.body)
           .to be_json_eql(api_v3_paths.memberships.to_json)
           .at_path("_links/commit/href")
+      end
+    end
+
+    context "with a principal the current user cannot see" do
+      let(:invisible_user) { create(:user) }
+      let(:parameters) do
+        {
+          _links: {
+            principal: {
+              href: api_v3_paths.user(invisible_user.id)
+            },
+            project: {
+              href: api_v3_paths.project(project.id)
+            },
+            roles: [
+              {
+                href: api_v3_paths.role(role.id)
+              }
+            ]
+          }
+        }
+      end
+
+      it "has a validation error on principal" do
+        expect(subject.body)
+          .to be_json_eql("urn:openproject-org:api:v3:errors:PropertyConstraintViolation".to_json)
+          .at_path("_embedded/validationErrors/principal/errorIdentifier")
+      end
+
+      it "does not disclose the principal's name" do
+        expect(subject.body).not_to include(invisible_user.name)
+      end
+
+      it "has no commit link" do
+        expect(subject.body)
+          .not_to have_json_path("_links/commit")
       end
     end
 
