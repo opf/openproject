@@ -245,4 +245,25 @@ RSpec.describe Automation do
         .to contain_exactly([:status, []], [:role, []], [:type, []], [:project, []])
     end
   end
+
+  describe ".with_trigger_types" do
+    let!(:status_changed_automation) { create(:automation, :with_status_changed_trigger) }
+
+    before { create(:automation, :with_button_trigger) }
+
+    it "returns only automations with a trigger of one of the given types" do
+      expect(described_class.with_trigger_types(["Automations::Triggers::StatusChanged"]))
+        .to contain_exactly(status_changed_automation)
+    end
+  end
+
+  describe "#builtin?" do
+    it "is true when an identifier is set" do
+      expect(build_stubbed(:automation, identifier: "status_change_artefacts")).to be_builtin
+    end
+
+    it "is false without an identifier" do
+      expect(build_stubbed(:automation, identifier: nil)).not_to be_builtin
+    end
+  end
 end
