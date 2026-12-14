@@ -323,7 +323,7 @@ group :test do
 
   # Mock selenium requests through proxy (for feature tests)
   gem "puffing-billy", "~> 4.0.0"
-  gem "table_print", "~> 1.5.6"
+  gem "table_print", "~> 1.6.0"
 
   gem "equivalent-xml", "~> 0.6"
   gem "json_spec", "~> 1.1.4"

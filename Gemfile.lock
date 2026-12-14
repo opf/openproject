@@ -1448,7 +1448,7 @@ GEM
       faraday-follow_redirects
     sys-filesystem (1.6.0)
       ffi (~> 1.1)
-    table_print (1.5.7)
+    table_print (1.6.0)
     terminal-table (4.0.0)
       unicode-display_width (>= 1.1.1, < 4)
     test-prof (1.6.4)
@@ -1787,7 +1787,7 @@ DEPENDENCIES
   structured_warnings (~> 0.5.0)
   svg-graph (~> 2.2.0)
   sys-filesystem (~> 1.6.0)
-  table_print (~> 1.5.6)
+  table_print (~> 1.6.0)
   test-prof (~> 1.6.4)
   timecop (~> 0.9.0)
   ttfunk (~> 1.7.0)
@@ -2304,7 +2304,7 @@ CHECKSUMS
   svg-graph (2.2.2) sha256=f928866403055e6539afdfdab5f6268d108b2abc9f002e0fc51b16511809513a
   swd (2.0.3) sha256=4cdbe2a4246c19f093fce22e967ec3ebdd4657d37673672e621bf0c7eb770655
   sys-filesystem (1.6.0) sha256=e2a7183e147e9b95aaa1217d65b3e3b479861c554acd18ec36aebb91398b45f6
-  table_print (1.5.7) sha256=436664281f93387b882335795e16cfeeb839ad0c785ff7f9110fc0f17c68b5cb
+  table_print (1.6.0) sha256=184102a01b26972776a005e2c4705b8520f1f78db513d19dcac33d4058b726e4
   terminal-table (4.0.0) sha256=f504793203f8251b2ea7c7068333053f0beeea26093ec9962e62ea79f94301d2
   test-prof (1.6.4) sha256=95dd0cab62fde10ce61c41778b925a0def41bd6f58252fab2576b4cfcc25fb1d
   text-hyphen (1.6.0) sha256=77561dfd4870b77906758d33f06ef8608e168657247ee76c3a4ce43b0aa81293
