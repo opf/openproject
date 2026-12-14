@@ -127,7 +127,7 @@ class Queries::WorkPackages::Filter::WatcherFilter <
          FROM #{db_table}
          WHERE #{db_table}.watchable_type='WorkPackage'
            AND #{::Queries::Operators::Equals.sql_for_field values_replaced, db_table, db_field})
-           AND #{Project.table_name}.id IN
+           AND #{WorkPackage.table_name}.project_id IN
              (#{view_watcher_allowed_scoped.to_sql})
     SQL
   end

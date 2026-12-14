@@ -44,7 +44,7 @@ RSpec.describe Queries::WorkPackages::Filter::TypeaheadFilter do
   end
 
   describe "#where clause" do
-    subject { WorkPackage.joins(instance.joins + [:project]).where(instance.where) }
+    subject { WorkPackage.joins(instance.joins).where(instance.where) }
 
     shared_let(:to_do_status) { create(:status, name: "NeW", category: "to_do") }
     shared_let(:in_progress_status) { create(:status, name: "tHinking", category: "in_progress") }

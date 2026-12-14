@@ -78,4 +78,39 @@ RSpec.describe Query::Results, "group by bucket" do # rubocop:disable RSpec/Spec
       expect { described_class.new(query).work_packages.to_a }.not_to raise_error
     end
   end
+
+  context "with a watcher filter" do
+    let(:user) do
+      create(:user,
+             member_with_permissions: { project => %i[view_work_packages view_sprints view_work_package_watchers] })
+    end
+
+    let!(:watched_work_package) do
+      create(:work_package, project:, backlog_bucket: bucket, watcher_users: [user])
+    end
+
+    before do
+      query.add_filter("watcher_id", "=", [user.id.to_s])
+    end
+
+    it "returns and counts only the watched work package" do
+      results = described_class.new(query)
+
+      expect(results.work_packages).to contain_exactly(watched_work_package)
+      expect(results.work_package_count_by_group).to eq(bucket => 1)
+    end
+  end
+
+  context "with a typeahead filter on the project name" do
+    before do
+      query.add_filter("typeahead", "**", [project.name])
+    end
+
+    it "returns and counts the work package" do
+      results = described_class.new(query)
+
+      expect(results.work_packages).to contain_exactly(work_package)
+      expect(results.work_package_count_by_group).to eq(bucket => 1)
+    end
+  end
 end

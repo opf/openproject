@@ -79,6 +79,33 @@ RSpec.describe Query::Results, "project phase filter" do
     end
   end
 
+  describe "combined with a typeahead filter" do
+    it "returns the matching work package" do
+      query = build_query.tap { it.add_filter("typeahead", "**", [project.name]) }
+
+      expect(described_class.new(query).work_packages).to contain_exactly(wp_with_phase)
+    end
+  end
+
+  describe "combined with a watcher filter" do
+    let(:user) do
+      create(:user,
+             member_with_permissions: {
+               project => %i[view_work_packages view_project_phases view_work_package_watchers]
+             })
+    end
+
+    let!(:watched_wp) do
+      create(:work_package, project:, project_phase_definition: definition, watcher_users: [user])
+    end
+
+    it "returns the watched work package" do
+      query = build_query.tap { it.add_filter("watcher_id", "=", [user.id.to_s]) }
+
+      expect(described_class.new(query).work_packages).to contain_exactly(watched_wp)
+    end
+  end
+
   describe "filter operators across phase visibility states" do
     let(:other_definition) { create(:project_phase_definition) }
     let!(:other_phase) { create(:project_phase, project:, definition: other_definition, active: true) }
