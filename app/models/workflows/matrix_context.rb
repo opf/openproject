@@ -122,11 +122,12 @@ module Workflows
     # #statuses does.
     attr_reader :requested_status_ids
 
-    # The axes of the matrix.
+    # The axes of the matrix. The author and assignee tabs only add transitions to the default
+    # tab's, so an empty one is left to its blankslate instead of a lone default status.
     def statuses
       @statuses ||= if requested_status_ids.present?
                       Status.where(id: requested_status_ids).order(:position)
-                    elsif readonly?
+                    elsif readonly? || tab != DEFAULT_TAB
                       saved_statuses
                     else
                       saved_statuses.or(Status.where(id: default_status))

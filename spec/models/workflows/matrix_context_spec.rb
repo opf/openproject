@@ -89,6 +89,16 @@ RSpec.describe Workflows::MatrixContext do
           expect(statuses).to be_empty
         end
       end
+
+      %w[author assignee].each do |tab|
+        context "on the #{tab} tab of a role without transitions" do
+          let(:options) { { tab:, role_ids: [role.id] } }
+
+          it "is left out" do
+            expect(statuses).to be_empty
+          end
+        end
+      end
     end
 
     describe "#removed_displayed_status_ids" do
