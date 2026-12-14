@@ -279,6 +279,43 @@ export class WorkPackageCardDragAndDropService {
     }
   }
 
+  public canMoveToEdge(wp:WorkPackageResource):boolean {
+    return !this.destroyed
+      && !!this.cardView?.dragInto
+      && this.cardView.itemCanDrag(wp)
+      && this.currentOrder.includes(wp.id!);
+  }
+
+  public async moveToEdge(wpId:string, edge:'top'|'bottom'):Promise<void> {
+    const before = this.currentOrder;
+    const after = before.filter((id) => id !== wpId);
+    if (after.length === before.length) {
+      return;
+    }
+    if (edge === 'top') {
+      after.unshift(wpId);
+    } else {
+      after.push(wpId);
+    }
+    if (after.every((id, index) => id === before[index])) {
+      return;
+    }
+
+    this.applyLocalOrder(after);
+    const revision = this.orderRevision;
+
+    try {
+      await this.reorderService.move([...before], wpId, after.indexOf(wpId));
+      this.cardView.onMoved.emit();
+      void this.updateOrder(after, revision);
+    } catch (e) {
+      this.notificationService.handleRawError(e);
+      if (this.stillAt(revision, after)) {
+        this.applyLocalOrder(before);
+      }
+    }
+  }
+
   private handleCrossListDrop(event:SortableListsDropEvent):void {
     try {
       const workPackage = this.states.workPackages.get(event.sourceId).value;

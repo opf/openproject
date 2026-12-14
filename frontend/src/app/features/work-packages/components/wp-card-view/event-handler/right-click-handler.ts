@@ -33,7 +33,10 @@ import { uiStateLinkClass } from 'core-app/features/work-packages/components/wp-
 import { debugLog } from 'core-app/shared/helpers/debug_output';
 import { WorkPackageCardViewService } from 'core-app/features/work-packages/components/wp-card-view/services/wp-card-view.service';
 import { OpActionMenuService } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu.service';
-import { WorkPackageViewContextMenu } from 'core-app/shared/components/op-context-menu/wp-context-menu/wp-view-context-menu.directive';
+import { PositionArgs, WorkPackageViewContextMenu } from 'core-app/shared/components/op-context-menu/wp-context-menu/wp-view-context-menu.directive';
+import { WorkPackageCardDragAndDropService } from 'core-app/features/work-packages/components/wp-card-view/services/wp-card-drag-and-drop.service';
+import { MoveToBottomIconComponent, MoveToTopIconComponent, OpArrowInIconComponent } from '@openproject/octicons-angular';
+import { OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { isInsideDisabledControl, isInsideMenuControl } from 'core-common/interactive-element-helper';
 import { EventType } from 'core-app/features/work-packages/routing/wp-view-base/event-handling/event-handler-registry';
@@ -88,9 +91,50 @@ export class CardRightClickHandler implements CardEventHandler {
     }
     this.selectionGestures.handleContextMenu(wpId, this.wpCardView.renderedCards, element.dataset.classIdentifier);
 
-    const handler = new WorkPackageViewContextMenu(this.injector, wpId, evt.target as HTMLElement, {}, card.showInfoButton);
+    const handler = new WorkPackageCardContextMenu(this.injector, wpId, evt.target as HTMLElement, {}, card.showInfoButton, card.cardDragDrop);
     this.opActionMenu.show(handler, evt);
 
     return false;
+  }
+}
+
+class WorkPackageCardContextMenu extends WorkPackageViewContextMenu {
+  constructor(injector:Injector,
+    workPackageId:string,
+    element:HTMLElement,
+    additionalPositionArgs:PositionArgs,
+    allowSplitScreenActions:boolean,
+    private readonly cardDragDrop:WorkPackageCardDragAndDropService) {
+    super(injector, workPackageId, element, additionalPositionArgs, allowSplitScreenActions);
+    // The base constructor builds the items before `cardDragDrop` is assigned.
+    this.addMoveItems();
+  }
+
+  private addMoveItems():void {
+    if (this.selectedWorkPackages.length !== 1 || !this.cardDragDrop.canMoveToEdge(this.workPackage)) {
+      return;
+    }
+
+    const order = this.cardDragDrop.currentOrder;
+    const index = order.indexOf(this.workPackageId);
+    const entries:(Required<Pick<OpContextMenuItem, 'linkText'|'octicon'|'disabled'>> & { edge:'top'|'bottom' })[] = [
+      { edge: 'top', linkText: I18n.t('js.label_sort_highest'), octicon: MoveToTopIconComponent, disabled: index === 0 },
+      { edge: 'bottom', linkText: I18n.t('js.label_sort_lowest'), octicon: MoveToBottomIconComponent, disabled: index === order.length - 1 },
+    ];
+
+    this.itemGroups.prepend('move', {
+      linkText: I18n.t('js.button_move_to_position'),
+      octicon: OpArrowInIconComponent,
+      children: entries.map(({ edge, linkText, octicon, disabled }) => ({
+        linkText,
+        octicon,
+        disabled,
+        onClick: () => {
+          void this.cardDragDrop.moveToEdge(this.workPackageId, edge);
+          return true;
+        },
+      })),
+    });
+    this.items = this.itemGroups.items;
   }
 }
