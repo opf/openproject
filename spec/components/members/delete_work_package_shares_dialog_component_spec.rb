@@ -34,30 +34,24 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
   let(:project) { build_stubbed(:project) }
   let(:principal) { build_stubbed(:principal) }
 
-  let(:table) do
-    instance_double(Members::TableComponent, shared_role_name:, shared_role_id:)
-  end
   let(:shared_role_name) { "[shared role name]" }
   let(:shared_role_id) { 12345 }
 
-  let(:row) do
-    instance_double(Members::RowComponent,
-                    table:,
-                    project:,
-                    principal:,
-                    all_shared_work_packages_count:,
-                    shared_work_packages_count:,
-                    all_shared_work_packages_link:,
-                    shared_work_packages_link:,
-                    administration_settings_link:,
-                    may_manage_user?: may_manage_user?)
+  let(:component) do
+    described_class.new(member, project:, shared_role_id:, shared_role_name:, may_manage_user:).tap do |component|
+      allow(component).to receive_messages(all_shared_work_packages_count:,
+                                           shared_work_packages_count:,
+                                           all_shared_work_packages_link:,
+                                           shared_work_packages_link:,
+                                           administration_settings_link:)
+    end
   end
   let(:all_shared_work_packages_count) { 5 }
   let(:shared_work_packages_count) { 3 }
   let(:all_shared_work_packages_link) { "[all shared work packages link]" }
   let(:shared_work_packages_link) { "[shared work packages link]" }
   let(:administration_settings_link) { "[administration settings link]" }
-  let(:may_manage_user?) { true }
+  let(:may_manage_user) { true }
 
   before do
     without_partial_double_verification do
@@ -75,7 +69,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
     end
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Revoke work package shares"
@@ -107,7 +101,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
       let(:principal) { build_stubbed(:user) }
 
       it "renders dialog" do
-        render_inline(described_class.new(member, row:))
+        render_inline(component)
 
         expect(page).to have_css "dialog"
         expect(page).to have_css "h1", text: "Revoke work package shares"
@@ -129,7 +123,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
       let(:principal) { build_stubbed(:group) }
 
       it "renders dialog" do
-        render_inline(described_class.new(member, row:))
+        render_inline(component)
 
         expect(page).to have_css "dialog"
         expect(page).to have_css "h1", text: "Revoke work package shares"
@@ -157,7 +151,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
     end
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Revoke work package shares"
@@ -182,7 +176,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
     end
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Revoke work package shares"
@@ -211,7 +205,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
       let(:principal) { build_stubbed(:user) }
 
       it "renders dialog" do
-        render_inline(described_class.new(member, row:))
+        render_inline(component)
 
         expect(page).to have_css "dialog"
         expect(page).to have_css "h1", text: "Revoke work package shares"
@@ -231,7 +225,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
       let(:principal) { build_stubbed(:group) }
 
       it "renders dialog" do
-        render_inline(described_class.new(member, row:))
+        render_inline(component)
 
         expect(page).to have_css "dialog"
         expect(page).to have_css "h1", text: "Revoke work package shares"
@@ -257,7 +251,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
     end
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Revoke work package shares"

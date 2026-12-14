@@ -210,7 +210,8 @@ Rails.application.reloader.to_prepare do
 
       map.permission :manage_members,
                      {
-                       members: %i[index new create update destroy destroy_by_principal autocomplete_for_member menu],
+                       members: %i[index new create update destroy destroy_by_principal delete_dialog
+                                   autocomplete_for_member menu],
                        "members/menus": %i[show]
                      },
                      permissible_on: :project,
@@ -540,7 +541,7 @@ Rails.application.reloader.to_prepare do
 
       map.permission :share_work_packages,
                      {
-                       members: %i[destroy_by_principal]
+                       members: %i[destroy_by_principal delete_shares_dialog]
                      },
                      permissible_on: :project,
                      dependencies: %i[edit_work_packages view_shared_work_packages],

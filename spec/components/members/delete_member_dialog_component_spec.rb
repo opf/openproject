@@ -34,15 +34,14 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
   let(:project) { build_stubbed(:project) }
   let(:principal) { build_stubbed(:principal) }
 
-  let(:row) do
-    instance_double(Members::RowComponent,
-                    project:,
-                    principal:,
-                    shared_work_packages_count:,
-                    shared_work_packages_link:,
-                    administration_settings_link:,
-                    may_manage_user?: may_manage_user?,
-                    **stubs)
+  let(:component) do
+    described_class.new(member, project:).tap do |component|
+      allow(component).to receive_messages(shared_work_packages_count:,
+                                           shared_work_packages_link:,
+                                           administration_settings_link:,
+                                           may_manage_user?: may_manage_user?,
+                                           **stubs)
+    end
   end
   let(:shared_work_packages_count) { 3 }
   let(:shared_work_packages_link) { "[shared work packages link]" }
@@ -62,7 +61,7 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
       end
 
       it "renders dialog" do
-        render_inline(described_class.new(member, row:))
+        render_inline(component)
 
         expect(page).to have_css "dialog"
         expect(page).to have_css "h1", text: "Remove member"
@@ -85,7 +84,7 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
       let(:principal) { build_stubbed(:group) }
 
       it "renders dialog" do
-        render_inline(described_class.new(member, row:))
+        render_inline(component)
 
         expect(page).to have_css "dialog"
         expect(page).to have_css "h1", text: "Remove member"
@@ -114,7 +113,7 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
     end
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Remove member"
@@ -137,7 +136,7 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
     let(:stubs) { { can_delete?: true, can_delete_roles?: true, may_delete_shares?: false } }
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Remove member"
@@ -156,7 +155,7 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
     let(:stubs) { { can_delete?: false, can_delete_roles?: true, may_delete_shares?: false } }
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Remove member"
@@ -175,7 +174,7 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
     let(:stubs) { { can_delete_roles?: false } }
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Remove member"

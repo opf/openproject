@@ -32,7 +32,8 @@ class MembersController < ApplicationController
   include OpTurbo::ComponentStream
 
   before_action :find_project_by_project_id
-  before_action :find_member, except: %i[index new create autocomplete_for_member destroy_by_principal]
+  before_action :find_member,
+                except: %i[index new create autocomplete_for_member destroy_by_principal delete_dialog delete_shares_dialog]
   before_action :authorize
 
   def index
@@ -82,7 +83,7 @@ class MembersController < ApplicationController
   end
 
   def destroy_by_principal # rubocop:disable Metrics/AbcSize
-    principal = Principal.visible.find(params[:principal_id])
+    principal = Principal.visible.find(params.expect(:principal_id))
 
     service_call = Members::DeleteByPrincipalService
                      .new(user: current_user, project: @project, principal:)
@@ -95,6 +96,29 @@ class MembersController < ApplicationController
     end
 
     redirect_to project_members_path(project_id: @project), status: :see_other
+  end
+
+  def delete_dialog
+    respond_with_dialog(
+      Members::DeleteMemberDialogComponent.new(
+        find_principal_member(project_role: true),
+        project: @project,
+        may_delete_shares: current_user.allowed_in_project?(:share_work_packages, @project),
+        may_manage_user: current_user.allowed_globally?(:manage_user)
+      )
+    )
+  end
+
+  def delete_shares_dialog
+    respond_with_dialog(
+      Members::DeleteWorkPackageSharesDialogComponent.new(
+        find_principal_member,
+        project: @project,
+        shared_role_id:,
+        shared_role_name:,
+        may_manage_user: current_user.allowed_globally?(:manage_user)
+      )
+    )
   end
 
   def autocomplete_for_member
@@ -115,7 +139,27 @@ class MembersController < ApplicationController
   private
 
   def find_member
-    @member = @project.memberships.visible.find(params[:id])
+    @member = @project.memberships.visible.find(params.expect(:id))
+  end
+
+  def find_principal_member(project_role: false)
+    principal = Principal.visible.find(params.expect(:principal_id))
+
+    scope = Member
+              .with_shared_work_packages_info(only_role_id: shared_role_id)
+              .where(project: @project, principal:)
+    scope = scope.where(entity: nil) if project_role
+
+    scope.order(Arel.sql("members.entity_type NULLS FIRST")).first!
+  end
+
+  def shared_role_id
+    params[:shared_role_id] if params[:shared_role_id].present? && params[:shared_role_id] != "all"
+  end
+
+  def shared_role_name
+    shared_role = WorkPackageRole.find_by(id: params[:shared_role_id])
+    shared_role && Members::UserFilterComponent.mapped_shared_role_name(shared_role)
   end
 
   def authorize_for?(controller, action)
@@ -146,9 +190,6 @@ class MembersController < ApplicationController
   end
 
   def members_table_options(roles)
-    shared_role = WorkPackageRole.find_by(id: params[:shared_role_id])
-    shared_role_name = shared_role && Members::UserFilterComponent.mapped_shared_role_name(shared_role)
-
     {
       project: @project,
       available_roles: roles,
