@@ -84,7 +84,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
   it "asks with the wording of each audience that leaves an internal comment" do
     rendered_component
 
-    expect(page).to have_test_selector("op-work-package-internal-comment-confirmation-dialog",
+    expect(page).to have_test_selector("op-work-package-comment-confirmation-dialog-regular",
                                        text: "Make this comment public?", visible: :all)
     expect(page).to have_test_selector("op-work-package-comment-confirmation-dialog-letter",
                                        text: "Send this comment by letter?", visible: :all)

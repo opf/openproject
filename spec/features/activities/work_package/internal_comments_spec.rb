@@ -405,7 +405,7 @@ RSpec.describe "Work package internal comments",
           activity_tab.select_comment_audience(:regular)
 
           activity_tab.expect_comment_audience("Regular comment")
-          expect(page).not_to have_test_selector("op-work-package-internal-comment-confirmation-dialog")
+          expect(page).not_to have_test_selector("op-work-package-comment-confirmation-dialog-regular")
         end
 
         activity_tab.select_comment_audience(:internal)

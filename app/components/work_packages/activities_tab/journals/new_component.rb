@@ -165,11 +165,7 @@ module WorkPackages
         end
 
         def confirm_dialog_test_selector(audience)
-          if audience.key == WorkPackages::CommentChannels::REGULAR_AUDIENCE
-            "op-work-package-internal-comment-confirmation-dialog"
-          else
-            "op-work-package-comment-confirmation-dialog-#{audience.key}"
-          end
+          "op-work-package-comment-confirmation-dialog-#{audience.key}"
         end
       end
     end
