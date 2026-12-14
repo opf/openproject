@@ -52,23 +52,23 @@ en:
         itsm/incoming_mailbox:
           attributes:
             base:
-              address_not_allowed: >
+              address_not_allowed: >-
                 The mail server resolves to a blocked address. If it runs on an internal network, allow its IP via
                 the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable.
               authentication_failed: "The mail server rejected the login: %{server_message}"
               fetch_in_progress: The mailbox is already being checked.
               inactive: The mailbox is paused.
-              processing_failed: >
+              processing_failed: >-
                 The emails could not be processed. They stay in the mailbox and are tried again. Check the OpenProject
                 worker logs for details.
-              reply_not_added: >
+              reply_not_added: >-
                 A reply could not be added to its work package, for example because the help desk user may not comment
                 on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: "The mail server returned an error: %{server_message}"
               timeout: The mail server stopped responding.
               tls_failed: No secure connection to the mail server could be established. Check its certificate.
               unreachable: The mail server could not be reached.
-              work_package_not_created: >
+              work_package_not_created: >-
                 No work package could be created from an email, for example because of a required custom field without
                 a default value. The email stays in the mailbox and is tried again. Check the OpenProject worker logs
                 for details.
@@ -112,7 +112,7 @@ en:
       server_configuration_form:
         encryption: Encryption
         imap:
-          instruction: >
+          instruction: >-
             Configure the IMAP server to transform incoming emails to work packages. Note that OpenProject has no
             mechanism to stop email spoofing, please, ensure that the configured mail server performs SPF, DKIM, and
             DMARC checks, and quarantines emails that fail them.
@@ -141,21 +141,21 @@ en:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: >
+          email_caption: >-
             The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
           incoming_email: Incoming email
-          incoming_email_description: >
+          incoming_email_description: >-
             Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in
             the inbox and it is the project administrators responsibility to process left-over emails.
         outgoing_mail_configuration_form_component:
           outgoing_email: Outgoing email
           outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: >
+          sender_email_caption: >-
             The email address of this mailbox will be visible as the sending address for outgoing emails.
       helpdesk_component:
-        helpdesk_disabled: >
+        helpdesk_disabled: >-
           The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-        mail_server_configuration_missing: >
+        mail_server_configuration_missing: >-
           The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system
           administrator.
         mailbox_configuration: Mailbox configuration

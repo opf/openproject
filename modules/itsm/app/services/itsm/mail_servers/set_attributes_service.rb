@@ -33,7 +33,7 @@ module ITSM
       private
 
       def set_attributes(params)
-        params[:host] = normalize_host(params[:host])
+        params[:host] = normalize_host(params[:host]) if params[:host].present?
 
         super
       end
