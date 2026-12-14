@@ -54,13 +54,12 @@ module WorkPackage::Categories
     private
 
     def replace_category(work_package, category, reassign_to)
-      remaining_ids = work_package.work_package_categories.pluck(:category_id) - [category.id]
-      work_package.category_ids_replacements = remaining_ids | [reassign_to&.id].compact
-
-      return if work_package.save(validate: false)
-
-      Rails.logger.error "Failed to remove category from work package ##{work_package.id}: " \
-                         "#{work_package.errors.full_messages.to_sentence}"
+      OpenProject::Mutex.with_advisory_lock_transaction(work_package) do
+        work_package.reload
+        remaining_ids = work_package.work_package_categories.pluck(:category_id) - [category.id]
+        work_package.category_ids_replacements = remaining_ids | [reassign_to&.id].compact
+        work_package.save!(validate: false)
+      end
     end
 
     def referencing_category(category)
