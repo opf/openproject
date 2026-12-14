@@ -1812,7 +1812,7 @@ de:
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Eltern-Kindbeziehungen für '%{jira_project_name}' erstellen
           JiraCreatePrioritiesJob:
-            title: Prioritäten für '%{jira_project_name}' erstellen
+            title: Prioritäten erstellen
           JiraCreateProjectCategoriesJob:
             title: Kategorien für '%{jira_project_name}' erstellen
           JiraCreateProjectJob:
@@ -7131,9 +7131,9 @@ de:
         label_built_in_attribute_actions: Vordefinierte Attribut-Aktionen
       custom_field_row_component:
         label_user_custom_field_actions: Aktionen für Benutzerattribute
-      label_open_move_to_section_dialog: Move to section…
+      label_open_move_to_section_dialog: Zu Abschnitt verschieben...
       move_to_section_dialog_component:
-        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        description_html: Verschiebe <strong>%{name}</strong> von <strong>%{section}</strong> in einen anderen Abschnitt.
         title: Zu Abschnitt verschieben
       show_component:
         label_add_attribute: Benutzerattribut hinzufügen
@@ -8278,11 +8278,11 @@ de:
       requires_description: Markiert das verknüpfte Arbeitspaket als Voraussetzung für dieses Arbeitspaket
   work_package_watchers_tab:
     button_add_watcher: Beobachter hinzufügen
-    currently_watching: Currently watching
+    currently_watching: Momentan beobachten
     empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
+      description: Derzeit beobachtet niemand dieses Arbeitspaket.
+      not_allowed: Sie sind nicht berechtigt, die Liste der Beobachter zu sehen.
+      title: Keine Beobachter
   work_packages:
     assign_to_me:
       success: "%{work_package} ist Ihnen jetzt zugewiesen."
@@ -8330,8 +8330,8 @@ de:
         other: Sie können %{count} Unteraufgaben nicht löschen, da Ihnen die erforderlichen Berechtigungen in %{projects} fehlen. Sie bleiben erhalten, deren Verknüpfungen zum Elternelement werden jedoch entfernt.
     bulk_move_dialog:
       descendants_choice:
-        heading: The selected work packages have descendants. Do you want to move them as well?
-        self_only_label: Move just the selected work packages
+        heading: Das gewählte Arbeitspaket hat untergeordnete Arbeitspakete. Möchten Sie diese ebenfalls verschieben?
+        self_only_label: Nur die ausgewählten Arbeitspakete verschieben
     datepicker_modal:
       banner:
         description:
@@ -8547,16 +8547,16 @@ de:
       unsupported_for_multiple_projects: Verschieben / Kopieren nicht unterstützt für Arbeitspakete in verschiedenen Projekten
     move_dialog:
       descendants_choice:
-        heading: This work package has descendants. Do you want to move them as well?
-        self_only_label: Move just this work package
+        heading: Dieses Arbeitspaket hat untergeordnete Arbeitspakete. Möchten Sie diese ebenfalls verschieben?
+        self_only_label: Nur dieses Arbeitspaket verschieben
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
-        title: Move all descendants too?
-        with_descendants_caption: Child work packages will also be moved to the new project.
-        with_descendants_label: Include all descendants
-      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
-      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
+        self_only_caption: Untergeordnete Arbeitspakete verbleiben in ihrem aktuellen Projekt, behalten dieses jedoch weiterhin als übergeordnetes Projekt bei.
+        title: Auch alle untergeordneten Arbeitspakete verschieben?
+        with_descendants_caption: Auch die untergeordneten Arbeitspakete werden in das neue Projekt verschoben.
+        with_descendants_label: Alle untergeordneten Arbeitspakete einbeziehen
+      permission_banner: Es werden nur die Arbeitspakete verschoben, für die Sie die Berechtigung besitzen. Die übrigen verbleiben im aktuellen Projekt.
+      same_project_required_notice: Projektübergreifende Arbeitspaketbeziehungen sind deaktiviert, sodass alle untergeordneten Elemente mit verschoben werden. Der Vorgang schlägt fehl, wenn Sie nicht über die Berechtigung verfügen, alle Elemente zu verschieben.
     sharing:
       missing_workflow_warning:
         link_message: Konfigurieren Sie die Workflows in der Administration.
