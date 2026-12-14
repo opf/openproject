@@ -189,23 +189,36 @@ module Import
     end
 
     def set_parent(child_wp, parent_wp, retries: 0)
-      if child_wp.project_id == parent_wp.project_id || Setting.cross_project_work_package_relations?
-        Rails.logger.debug { "Setting parent of #{child_wp.formatted_id} to #{parent_wp.formatted_id}" }
-        child_updated_at = child_wp.updated_at
-        parent_updated_at = parent_wp.updated_at
-
-        ActiveRecord::Base.transaction do
-          update_parent!(child_wp, parent_wp)
-          restore_updated_at(child_wp, parent_wp, child_updated_at, parent_updated_at)
-        end
-      else
-        Rails.logger.warn "Skipping cross-project parent-child relation: " \
-                          "child #{child_wp.formatted_id} (project #{child_wp.project.identifier}) " \
-                          "cannot be linked to parent #{parent_wp.formatted_id} (project #{parent_wp.project.identifier}) " \
-                          "because cross_project_work_package_relations is disabled"
+      unless can_link_across_projects?(child_wp, parent_wp)
+        log_skipped_cross_project_relation(child_wp, parent_wp)
+        return
       end
+
+      Rails.logger.debug { "Setting parent of #{child_wp.formatted_id} to #{parent_wp.formatted_id}" }
+      update_parent_preserving_timestamps(child_wp, parent_wp)
     rescue ActiveRecord::StaleObjectError
       handle_stale_object_error(child_wp, parent_wp, retries)
+    end
+
+    def can_link_across_projects?(child_wp, parent_wp)
+      child_wp.project_id == parent_wp.project_id || Setting.cross_project_work_package_relations?
+    end
+
+    def log_skipped_cross_project_relation(child_wp, parent_wp)
+      Rails.logger.warn "Skipping cross-project parent-child relation: " \
+                        "child #{child_wp.formatted_id} (project #{child_wp.project.identifier}) " \
+                        "cannot be linked to parent #{parent_wp.formatted_id} (project #{parent_wp.project.identifier}) " \
+                        "because cross_project_work_package_relations is disabled"
+    end
+
+    def update_parent_preserving_timestamps(child_wp, parent_wp)
+      child_updated_at = child_wp.updated_at
+      parent_updated_at = parent_wp.updated_at
+
+      ActiveRecord::Base.transaction do
+        update_parent!(child_wp, parent_wp)
+        restore_updated_at(child_wp, parent_wp, child_updated_at, parent_updated_at)
+      end
     end
 
     def update_parent!(child_wp, parent_wp)
