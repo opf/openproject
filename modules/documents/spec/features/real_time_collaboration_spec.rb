@@ -86,6 +86,22 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
           end
         end
       end
+
+      it "shows a collaborator's cursor on a divider without adding a line" do
+        visit document_path(document)
+        editor.fill_in("---")
+        editor.shadow_root.find("hr").click
+
+        using_session(:collaborator) do
+          login_as(admin)
+          visit document_path(document)
+
+          divider = editor.shadow_root.find(".bn-block:has(> [data-content-type='divider'])")
+          expect(divider).to have_css(".bn-collaboration-cursor__base")
+          expect(divider.evaluate_script("this.offsetHeight"))
+            .to eq(divider.find(".bn-block-content").evaluate_script("this.offsetHeight"))
+        end
+      end
     end
 
     context "with readonly permission" do
