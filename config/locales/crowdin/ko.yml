@@ -2387,6 +2387,7 @@ ko:
         title: AI 결과
         try_again: 다시 시도
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: 콘텐츠
     is_active: 현재 표시됨
     is_inactive: 현재 표시 안 됨
@@ -6797,9 +6798,6 @@ ko:
 
         '
       registration: 등록
-      remapping_existing_users_hint: '활성화된 경우, 사용자가 이전에 해당 공급자를 통해 로그인한 적이 없더라도, 구성된 모든 ID 공급자가 사용자 이름을 기반으로 기존 사용자에 로그인하도록 허용합니다. 이 옵션은 OpenProject 인스턴스를 새 SSO 공급자로 마이그레이션할 때 유용할 수 있지만 인스턴스의 일부 사용자가 신뢰하지 않는 공급자를 이용할 때는 권장되지 않습니다.
-
-        '
       sso: SSO(Single Sign-On)
     brute_force_prevention: 자동화된 사용자 차단
     date_format:

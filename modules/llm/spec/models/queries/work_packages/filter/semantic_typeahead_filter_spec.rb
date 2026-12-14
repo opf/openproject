@@ -68,6 +68,15 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticTypeaheadFilter do
       expect(WorkPackage.where(instance.where)).to contain_exactly(close, semantic_only)
     end
 
+    it "skips work packages whose subject and description are too short to search" do
+      too_short = create(:work_package, subject: "Login", description: "fail")
+      long_enough = create(:work_package, subject: "Login", description: "failed")
+      create(:work_package_embedding, work_package: too_short, semantic_index:, embedding: [0.1, 0.2, 0.3])
+      create(:work_package_embedding, work_package: long_enough, semantic_index:, embedding: [0.1, 0.2, 0.3])
+
+      expect(WorkPackage.where(instance.where)).to contain_exactly(close, semantic_only, long_enough)
+    end
+
     it "limits the search to the time the search bar waits" do
       allow(WorkPackageEmbedding).to receive(:with_search_timeout).and_call_original
 

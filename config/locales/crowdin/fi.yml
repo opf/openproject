@@ -2515,6 +2515,7 @@ fi:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: näkyvissä tällä hetkellä
     is_inactive: ei näkyvissä
@@ -6985,9 +6986,6 @@ fi:
 
         '
       registration: Registration
-      remapping_existing_users_hint: 'If enabled, allows any configured identity provider to login existing users based on their username, even if the user never signed in through that provider before. This can be useful when migrating the OpenProject instance to a new SSO provider, but is not recommended when using a provider that is not trusted by all users of your instance.
-
-        '
       sso: Single Sign-On (SSO)
     brute_force_prevention: Automaattinen käyttäjän estäminen
     date_format:

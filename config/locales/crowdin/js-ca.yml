@@ -165,7 +165,7 @@ ca:
     button_start_timer: Inicia el temporitzador
     button_stop_timer: Atura el temporitzador
     button_uncheck_all: Desmarca-ho tot
-    button_update: Actualitza
+    button_update: Actualitzar
     button_view_markdown: Mostra el Markdown
     caption_rate_history: Història d'índex
     card:
@@ -348,7 +348,7 @@ ca:
     general_text_no: 'no'
     general_text_yes: sí
     global_search:
-      all_keywords_must_be_included: All keywords must be included
+      all_keywords_must_be_included: Han d'aparèixer totes les paraules clau
       all_projects: En tots els projectes
       close_search: Tanca la cerca
       current_project: En aquest projecte

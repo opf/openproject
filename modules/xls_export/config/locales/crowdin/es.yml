@@ -6,12 +6,12 @@ es:
       xls: XLS
       xls_with_descriptions: XLS con descripciones
       xls_with_relations: XLS con relaciones
-  export_to_excel: Exportar a XLS
+  export_to_excel: Exportar XLS
   plugin_openproject_xls_export:
     description: Exportar listas de incidencias como hojas de cálculo de Excel (.xls).
     name: Exportar XLS de OpenProject
   print_with_description: Vista previa de impresión con descripción
   sentence_separator_or: o
   xls_export:
-    child_of: elemento secundario de
-    parent_of: elemento principal de
+    child_of: hijo de
+    parent_of: padre de

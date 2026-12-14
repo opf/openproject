@@ -143,8 +143,8 @@ de:
           Das Dokument kann nicht geöffnet werden, da der Server für Echtzeit-Kollaboration nicht erreichbar ist.
           Bitte wenden Sie sich an den Administrator, wenn das Problem weiterhin besteht.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Anmelden
+        description: Ihre Sitzung ist beendet. Melden Sie sich erneut an, um fortzufahren. Noch nicht gespeicherte Änderungen bleiben in diesem Browser verfügbar.
       tabs: Dokument-Tabs
     subheader:
       filter:

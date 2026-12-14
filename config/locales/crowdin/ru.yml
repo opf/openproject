@@ -2767,6 +2767,7 @@ ru:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: теперь отображается
     is_inactive: теперь не отображается
@@ -7360,9 +7361,6 @@ ru:
 
         '
       registration: Регистрация
-      remapping_existing_users_hint: 'Если эта опция включена, она позволяет любому сконфигурированному провайдеру идентификации регистрировать существующих пользователей на основе их имени пользователя, даже если пользователь никогда раньше не входил в систему через этого провайдера. Это может быть полезно при переносе экземпляра OpenProject на нового провайдера SSO, но не рекомендуется при использовании провайдера, которому не доверяют все пользователи Вашего экземпляра.
-
-        '
       sso: Единая регистрация (SSO)
     brute_force_prevention: Автоматическое блокирование пользователя
     date_format:

@@ -56,7 +56,7 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
   # which could give us different results and counts.
   def nearest_work_package_ids(vector)
     slot = Llm::WorkPackages::SemanticSearch.active_semantic_index.slot
-    candidates = candidate_work_packages
+    candidates = candidate_work_packages.where(Llm::WorkPackages::EmbeddableText::SEARCHABLE_SQL)
 
     RequestStore.fetch([:semantic_search_work_package_ids, slot, vector, candidates.to_sql]) do
       exact = exact_search?(candidates, slot)

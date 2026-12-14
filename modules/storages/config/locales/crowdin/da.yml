@@ -252,8 +252,8 @@ da:
       redirect_uri_incomplete:
         one_drive: Gør opsætningen færdig med den korrekte omdirigerings-URI.
         sharepoint: Gør opsætningen færdig med den korrekte omdirigerings-URI.
-    confirm_replace_oauth_application: De nuværende OAuth-legitimationsoplysninger nulstilles. Når du har bekræftet, skal du angive oplysningerne igen hos lagerudbyderen, og alle eksterne brugere skal give tilladelse til OpenProject igen. Er du sikker på, at du vil fortsætte?
-    confirm_replace_oauth_client: De nuværende OAuth-legitimationsoplysninger nulstilles. Når du har bekræftet, skal du angive nye oplysninger fra lagerudbyderen, og alle brugere skal give tilladelse til %{provider_type} igen. Er du sikker på, at du vil fortsætte?
+    confirm_replace_oauth_application: De nuværende OAuth-oplysninger nulstilles. Når du har bekræftet, skal du angive oplysningerne igen hos lagerudbyderen, og alle eksterne brugere skal give tilladelse til OpenProject igen. Er du sikker på, at du vil fortsætte?
+    confirm_replace_oauth_client: De nuværende OAuth-oplysninger nulstilles. Når du har bekræftet, skal du angive nye oplysninger fra lagerudbyderen, og alle brugere skal give tilladelse til %{provider_type} igen. Er du sikker på, at du vil fortsætte?
     delete_warning:
       project_storage_delete_result_1: Alle links til de tilhørende filer og mapper fjernes
       project_storage_delete_result_2: Den automatisk administrerede projektmappe og alle filer i den slettes

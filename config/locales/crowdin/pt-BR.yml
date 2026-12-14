@@ -2515,6 +2515,7 @@ pt-BR:
         title: Resultado da IA
         try_again: Tentar novamente
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Conteúdo
     is_active: atualmente exibido
     is_inactive: não exibido atualmente
@@ -6978,9 +6979,6 @@ pt-BR:
 
         '
       registration: Registro
-      remapping_existing_users_hint: 'Se ativado, permite que qualquer provedor de identidade configurado faça login de usuários existentes com base em seu nome de usuário, mesmo que o usuário nunca tenha acessado através desse provedor antes. Isso pode ser útil ao migrar a instância do OpenProject para um novo provedor SSO, mas não é recomendado ao usar um provedor que não seja confiável para todos os usuários da sua instância.
-
-        '
       sso: Login único (SSO)
     brute_force_prevention: Bloqueio automatizado de usuário
     date_format:

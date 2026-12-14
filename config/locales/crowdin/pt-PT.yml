@@ -2515,6 +2515,7 @@ pt-PT:
         title: Resultado da IA
         try_again: Tentar novamente
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Conteúdo
     is_active: atualmente exibidos
     is_inactive: não exibidos atualmente
@@ -6971,9 +6972,6 @@ pt-PT:
 
         '
       registration: Registo
-      remapping_existing_users_hint: 'Quando ativada, esta opção permite que qualquer fornecedor de identidade configurado inicie a sessão de utilizadores existentes com base no respetivo nome de utilizador, mesmo que estes nunca tenham iniciado sessão através desse fornecedor anteriormente. Isto pode ser útil ao migrar a instância do OpenProject para um novo fornecedor de SSO, mas não é recomendado quando se utiliza um fornecedor que não seja de confiança para todos os utilizadores da instância.
-
-        '
       sso: Início de sessão único (SSO)
     brute_force_prevention: Bloqueio de utilizador automatizado
     date_format:

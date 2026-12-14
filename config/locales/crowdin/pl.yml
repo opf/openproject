@@ -2767,6 +2767,7 @@ pl:
         title: Wynik SI
         try_again: Spróbuj ponownie
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Zawartość
     is_active: obecnie wyświetlane
     is_inactive: obecnie nie są wyświetlane
@@ -7360,9 +7361,6 @@ pl:
 
         '
       registration: Rejestracja
-      remapping_existing_users_hint: 'Jeśli opcja ta jest włączona, umożliwia dowolnemu skonfigurowanemu dostawcy tożsamości logowanie istniejących użytkowników na podstawie ich nazw użytkowników, nawet jeśli użytkownik nigdy wcześniej nie logował się za pośrednictwem tego dostawcy. Może to być przydatne podczas migracji wystąpienia OpenProject do nowego dostawcy SSO, ale nie jest zalecane w przypadku korzystania z dostawcy, który nie jest zaufany dla wszystkich użytkowników wystąpienia.
-
-        '
       sso: Logowanie jednokrotne (SSO)
     brute_force_prevention: Automatyczne blokowanie użytkowników
     date_format:

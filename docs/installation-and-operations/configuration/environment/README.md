@@ -315,7 +315,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_NEW__PROJECT__USER__ROLE__ID` | `nil` | Role given to a non-admin user who creates a project |
 | `OPENPROJECT_NOTIFICATIONS__HIDDEN` | `false` |  |
 | `OPENPROJECT_NOTIFICATIONS__POLLING__INTERVAL` | `60000` |  |
-| `OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS` | `true` | When set to false, prevent users from other identity providers to take over accounts that exist in OpenProject. |
+| `OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS` | `true` | Deprecated. Only read once during the upgrade, to copy its value to the remapping option of each existing identity provider. |
 | `OPENPROJECT_OMNIAUTH__DIRECT__LOGIN__PROVIDER` | `nil` | Clicking on login sends a login request to the specified OmniAuth provider. |
 | `OPENPROJECT_ONBOARDING__ENABLED` | `true` | Enable or disable onboarding guided tour for new users |
 | `OPENPROJECT_OPENID__CONNECT` | `{}` | Provide a OIDC provider and sync its settings through ENV |

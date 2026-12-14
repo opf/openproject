@@ -146,8 +146,8 @@ da:
           Dokumentet kan ikke åbnes, fordi serveren til tekstsamarbejde i realtid ikke kan nås.
           Kontakt administratoren, hvis problemet fortsætter.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Log ind
+        description: Din session er udløbet. Log ind igen for at fortsætte redigeringen. Ændringer, der endnu ikke er gemt, bevares i denne browser.
       tabs: Dokumentfaner
     subheader:
       filter:
