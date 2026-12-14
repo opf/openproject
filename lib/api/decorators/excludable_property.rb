@@ -79,6 +79,8 @@ module API
                        end
                      end
 
+        return super if excluded.empty?
+
         super.merge(excluded:)
       end
     end
