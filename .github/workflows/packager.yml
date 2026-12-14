@@ -83,18 +83,18 @@ jobs:
             echo "channel=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
           fi
       - name: Package
-        uses: pkgr/action/package@v1
+        uses: pkgr/action/package@v2
         id: package
         with:
           target: ${{ matrix.target }}
           version: ${{ steps.setup.outputs.version }}
-          pkgr_version: acc46f88dd24241e118139cb0e1f38ea948bb8c5
+          pkgr_version: 204dee3e717884564c8fafe0dba28508375b63b2
           debug: true
           cache_prefix: ${{ inputs.tag || github.ref_name }}
           env: |
             DATABASE_URL=postgres://app:p4ssw0rd@127.0.0.1:5432/app
       - name: Publish
-        uses: pkgr/action/publish@v1
+        uses: pkgr/action/publish@v2
         with:
           target: ${{ matrix.target }}
           token: ${{ secrets.PACKAGER_PUBLISH_TOKEN }}

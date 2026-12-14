@@ -84,7 +84,7 @@ workflows:
     '.github/workflows/packager.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'pkgr/action@v1'
+        - 'pkgr/action@v2'
     '.github/workflows/pullpreview.yml':
         - 'actions/checkout@v7.0.1'
         - 'pullpreview/action@v6.2.1'
@@ -190,9 +190,9 @@ dependencies:
         commit: 'sha1-49c54b56c60d0c50885065468cf149b61d5c2a60'
         owner_id: 1756674
         repo_id: 1259430237
-    'pkgr/action@v1':
-        ref: 'v1'
-        commit: 'sha1-72711239e8f309a29f078b90bd269af6c7db3f70'
+    'pkgr/action@v2':
+        ref: 'v2'
+        commit: 'sha1-abef97e58882532c2ca98e9fc0db9d3f41b110f2'
         owner_id: 3832785
         repo_id: 808169102
     'pullpreview/action@v6.2.1':
