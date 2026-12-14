@@ -32,9 +32,10 @@ import { HalResource } from 'core-app/features/hal/resources/hal-resource';
  * that the resource has not been completed with since.
  */
 export function missingExcludedProperties(resource:HalResource):string[] {
-  const meta = resource.$source._meta as { excluded?:string[] }|undefined;
+  const excluded:unknown = (resource.$source._meta as { excluded?:unknown }|undefined)?.excluded;
+  if (!Array.isArray(excluded)) return [];
 
-  return (meta?.excluded ?? []).filter((key) => !Object.hasOwn(resource.$source, key));
+  return excluded.filter((key):key is string => typeof key === 'string' && !Object.hasOwn(resource.$source, key));
 }
 
 export function isPartialResource(resource:HalResource):boolean {
