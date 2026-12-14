@@ -31,21 +31,19 @@ module Categories
   class DeleteService < ::BaseServices::Delete
     WORK_PACKAGES_PER_JOB = 1_000
 
-    def persist(service_result)
-      work_package_ids = affected_work_package_ids
+    protected
 
-      super.tap { |result| enqueue_journalization(work_package_ids) if result.success? }
+    def persist(service_result)
+      @work_package_ids = []
+
+      super.tap { |result| enqueue_journalization(@work_package_ids) if result.success? }
     end
 
     def destroy(category)
-      category.destroy(params[:reassign_to])
+      category.destroy(params[:reassign_to]) { |work_package_ids| @work_package_ids = work_package_ids }
     end
 
     private
-
-    def affected_work_package_ids
-      model.work_package_categories.pluck(:work_package_id) | model.work_packages.pluck(:id)
-    end
 
     def enqueue_journalization(work_package_ids)
       work_package_ids.each_slice(WORK_PACKAGES_PER_JOB) do |slice|

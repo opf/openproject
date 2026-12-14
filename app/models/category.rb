@@ -60,7 +60,10 @@ class Category < ApplicationRecord
       end
 
       destroy_without_reassign.tap do |destroyed|
-        resync_first_category(work_package_ids) if destroyed
+        if destroyed
+          resync_first_category(work_package_ids)
+          yield work_package_ids if block_given?
+        end
       end
     end
   end
@@ -79,7 +82,7 @@ class Category < ApplicationRecord
       .update_all(category_id: other.id, updated_at: Time.current)
   end
 
-  # TODO(FND-288): remove together with the single-value category_id column it keeps in sync
+  # TODO: remove on FND-288, together with the single-value category_id column it keeps in sync.
   def resync_first_category(work_package_ids)
     return if work_package_ids.empty?
 
