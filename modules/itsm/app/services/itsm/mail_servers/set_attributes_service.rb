@@ -38,6 +38,15 @@ module ITSM
         super
       end
 
+      def set_default_attributes(params)
+        protocol = params[:protocol]
+        return if protocol.blank?
+
+        model.name = "#{protocol.upcase} Mail Server"
+        model.encryption = "tls"
+        model.port = protocol == "imap" ? 993 : 465 # TLS is default, hence the TLS port is default
+      end
+
       def normalize_host(host)
         host.strip.downcase.delete_suffix(".")
       end
