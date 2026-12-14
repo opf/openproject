@@ -88,8 +88,8 @@ de:
         injects_type_template: Vorlage für Arbeitspaket-Typ einfügen
         label: Label
         prompt: Eingabe
-        result_mode: Result
-        temperature: Temperature
+        result_mode: Ergebnis
+        temperature: Temperatur
         types: Arbeitspaket-Typen
         usage_scope: Geltungsbereich
       ai/text_transform_run:
@@ -705,11 +705,11 @@ de:
         ai/text_action:
           attributes:
             temperature:
-              model_not_offered: could not be tested because the LLM server does not offer the selected model.
-              not_allowed: cannot be set because the model does not allow a custom temperature.
-              out_of_range: must be between %{min} and %{max}.
-              rejected: is not accepted by the model.
-              unchecked: could not be tested because %{reason}.
+              model_not_offered: konnte nicht getestet werden, weil der LLM-Server das ausgewählte Modell nicht anbietet.
+              not_allowed: kann nicht festgelegt werden, weil das Modell keine benutzerdefinierte Temperatur erlaubt.
+              out_of_range: muss zwischen %{min} und %{max} liegen.
+              rejected: wird vom Modell nicht akzeptiert.
+              unchecked: konnte nicht getestet werden, weil %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -984,15 +984,15 @@ de:
         setting:
           attributes:
             base:
-              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
-              ai_text_assistant_temperature_negative: The default temperature must not be negative.
-              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
-              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
-              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
-              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
-              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
-              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
-              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_model_not_offered: Der LLM-Server bietet dieses Modell nicht an. Aktualisieren Sie die Modellliste in den LLM-Einstellungen.
+              ai_text_assistant_temperature_negative: Die Standardtemperatur darf nicht negativ sein.
+              ai_text_assistant_temperature_not_a_number: Die Standardtemperatur muss eine Zahl sein.
+              ai_text_assistant_temperature_not_allowed: Das Modell erlaubt keine benutzerdefinierte Temperatur.
+              ai_text_assistant_temperature_out_of_range: Die Standardtemperatur muss zwischen %{min} und %{max} liegen.
+              ai_text_assistant_temperature_rejected: Das Modell akzeptiert diese Standardtemperatur nicht.
+              ai_text_assistant_temperature_unchecked: Die Standardtemperatur konnte nicht getestet werden, weil %{reason}.
+              ai_text_assistant_thinking_rejected: Das Modell akzeptiert diesen Wert für den Reasoning-Aufwand nicht.
+              ai_text_assistant_thinking_unchecked: Der Wert für den Reasoning-Aufwand konnte nicht getestet werden, weil %{reason}.
               ai_text_assistant_unavailable: Der Text-Assistent ist nicht verfügbar.
               durations_are_not_positive_numbers: Die Dauer muss positiv sein
               hours_per_day_are_missing: Die Anzahl der Stunden pro Tag muss festgelegt werden.
@@ -2384,21 +2384,21 @@ de:
       form:
         injects_type_template_caption: Bei aktiviertem Kontrollkästchen, wird die Beschreibungsvorlage des Arbeitspaket-Typs automatisch in die Eingabeaufforderung eingefügt. Die Eingabeaufforderung sollte Anweisungen dazu enthalten, wie mit der Vorlage verfahren werden soll.
         label_caption: Der Name, der dem Benutzer im Editor angezeigt wird.
-        result_mode_caption: Choose what users can do with the generated text.
+        result_mode_caption: Legen Sie fest, was Benutzer mit dem generierten Text tun können.
         select_types: Typen auswählen
-        temperature_caption: Overrides the default temperature for this action.
-        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
-        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
-        temperature_unsupported: The selected model does not allow a custom temperature.
+        temperature_caption: Überschreibt die Standardtemperatur für diese Aktion.
+        temperature_caption_free_text: Überschreibt die Standardtemperatur für diese Aktion. Beim Speichern wird sie mit einer kurzen Anfrage getestet.
+        temperature_muted_by_thinking: Wird nicht gesendet, solange Reasoning aktiviert ist, da der Anbieter des Modells keine Temperatur zusammen mit einem Reasoning-Aufwand akzeptiert.
+        temperature_unsupported: Das ausgewählte Modell erlaubt keine benutzerdefinierte Temperatur.
         types_caption: Fügen Sie Arbeitspakettypen hinzu, für die diese Aktion verfügbar sein soll. Alle verfügbaren Varianten eines Typs werden automatisch hinzugefügt.
         usage_scope_caption: 'Sie können festlegen, wo diese Aktion sichtbar sein soll: überall (einschließlich Kommentaren, Wikis und benutzerdefinierten Feldern), für alle Arten von Arbeitspaketen oder für bestimmte Arten von Arbeitspaketen.'
       index:
-        assistant_details_title: Assistant details
+        assistant_details_title: Details zum Assistenten
         description: Der Textassistent bietet den Nutzern LLM-gestützte Aktionen, die ihnen beim Verfassen, Strukturieren und Überprüfen des Textes zur Beschreibung ihres Arbeitspakets helfen. Hier können Sie neue Aktionen anhand Ihrer eigenen Eingabeaufforderungen und Anweisungen erstellen.
         label_add_action: Aktion
         label_aria_add_action: Aktion hinzufügen
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
+        llm_disabled_button: Zu den LLM-Einstellungen
+        llm_disabled_warning: Die [LLM-Einstellungen](llm_settings_url) sind deaktiviert. Bitte aktivieren Sie die LLMs für diese Instanz, damit der Textassistent funktioniert.
         section_title: Aktionen
       index_component:
         blank_slate:
@@ -2412,11 +2412,11 @@ de:
         title: Neue Textaktion
       result_modes:
         copy:
-          caption: Users can copy the generated text, but it does not replace their text.
-          label: Copy only
+          caption: Benutzer können den generierten Text kopieren, er ersetzt jedoch nicht ihren Text.
+          label: Nur kopieren
         replace:
-          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
-          label: Replace text
+          caption: Der generierte Text ersetzt den ausgewählten Text oder, wenn nichts ausgewählt ist, den gesamten Text. Benutzer können ihn auch kopieren.
+          label: Text ersetzen
       row_component:
         label_actions: Aktionsmenü
         label_toggle: "%{label} umschalten"
@@ -2424,14 +2424,14 @@ de:
           one: "%{count} Arbeitspakettyp"
           other: "%{count} Arbeitspakettypen"
       unchecked_reasons:
-        connection_error: the LLM server could not be reached
-        default: the LLM server did not give a clear answer
-        http_404: the LLM server does not offer the selected model
-        http_408: the LLM server did not answer in time
-        http_429: the LLM server is limiting requests, try again later
-        not_configured: no model is available for the text assistant
-        timeout_error: the LLM server did not answer in time
-        unauthorized: the LLM server rejected the API key
+        connection_error: der LLM-Server nicht erreicht werden konnte
+        default: der LLM-Server keine eindeutige Antwort geliefert hat
+        http_404: der LLM-Server das ausgewählte Modell nicht anbietet
+        http_408: der LLM-Server nicht rechtzeitig geantwortet hat
+        http_429: der LLM-Server Anfragen begrenzt; versuchen Sie es später erneut
+        not_configured: für den Textassistenten kein Modell verfügbar ist
+        timeout_error: der LLM-Server nicht rechtzeitig geantwortet hat
+        unauthorized: der LLM-Server den API-Schlüssel abgelehnt hat
       usage_scopes:
         all_work_package_types: Alle Arbeitspakettypen
         everywhere: Überall
@@ -2499,14 +2499,14 @@ de:
       pane:
         cancel: Abbrechen
         close: Schließen
-        copied: Copied
+        copied: Kopiert
         copy: Kopieren
         discard: Verwerfen
         editor_gone: Der Editor ist nicht mehr geöffnet, daher kann der Text nicht ersetzt werden. Sie können ihn jedoch weiterhin kopieren.
         failed_title: Erstellung fehlgeschlagen
         generating: Wird erstellt...
         mentions_converted: Neue Erwähnungen in den KI-Vorschlägen wurden in reinen Text umgewandelt, damit niemand versehentlich benachrichtigt wird. Nach dem Ersetzen können Sie diese Personen im Editor erneut erwähnen.
-        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
+        mentions_converted_copy_only: Neue Erwähnungen im KI-Vorschlag wurden in reinen Text umgewandelt, damit niemand versehentlich benachrichtigt wird.
         replace: Ersetzen
         request_failed: Die Anfrage ist fehlgeschlagen. Schließen Sie das Ergebnisfenster und versuchen Sie es erneut.
         selection_gone: Der ausgewählte Text ist nicht mehr vorhanden, daher kann er nicht ersetzt werden. Sie können ihn jedoch weiterhin kopieren.
@@ -2564,6 +2564,8 @@ de:
         date: YYYY-MM-DD (Datum nach ISO 8601)
         datetime: JJJJ-MM-TTThh:mm:ss[.lll][+hh:mm] (kompatible ISO 8601-Datum)
         duration: ISO 8601 Zeitspanne
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Es wird der CONTENT-TYPE '%{content_type}' erwartet, es wurde aber der CONTENT-TYP '%{actual}' gesandt.
       invalid_format: 'Ungültiges Format für Eigenschaft ''%{property}'': Ein Format der Art ''%{expected_format}'' wurde erwartet, aber ''%{actual}'' wurde übergeben.'
       invalid_json: Die Anfrage konnte nicht als JSON geparsed werden.
@@ -6694,8 +6696,8 @@ de:
   setting_after_login_default_redirect_url_example_html: 'Legen Sie einen Standardpfad fest, zu dem nach der Anmeldung weitergeleitet wird, wenn kein Back-Link vorhanden ist. Falls nicht gesetzt, wird zur Startseite weitergeleitet. <br/> Beispiel: %{example_code}
 
     '
-  setting_ai_text_assistant_temperature: Default temperature
-  setting_ai_text_assistant_thinking: Thinking effort
+  setting_ai_text_assistant_temperature: Standardtemperatur
+  setting_ai_text_assistant_thinking: Reasoning-Aufwand
   setting_allowed_link_protocols: Erlaubte Link-Protokolle
   setting_allowed_link_protocols_text_html: Erlauben Sie es, diese Protokolle als Links in Arbeitspaket-Beschreibungen, langen Textfeldern und Kommentaren darzustellen. Zum Beispiel %{tel_code} oder %{element_code}. Geben Sie ein Protokoll pro Zeile ein. <br/> Protokolle %{http_code}, %{https_code} und %{mailto_code} sind immer erlaubt.
   setting_antivirus_scan_action: Aktion für infizierte Datei
