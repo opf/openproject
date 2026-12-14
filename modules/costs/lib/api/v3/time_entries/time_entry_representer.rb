@@ -108,7 +108,9 @@ module API
                             link: ::API::V3::TimeEntries::EntityRepresenterFactory.create_work_package_link_lambda,
                             setter: ::API::V3::TimeEntries::EntityRepresenterFactory.create_setter_lambda(:entity)
 
-        associated_resource :user
+        associated_resource :user,
+                            setter: ::API::V3::Principals::PrincipalRepresenterFactory
+                                      .create_setter_lambda(:user, namespaces: %i(users))
 
         date_time_property :start_time,
                            exec_context: :decorator,

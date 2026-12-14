@@ -165,6 +165,12 @@ RSpec.describe API::V3::TimeEntries::CreateFormAPI, content_type: :json do
           .at_path("_embedded/payload/customField#{custom_field.id}/raw")
       end
 
+      it "names the current user as the user" do
+        expect(subject.body)
+          .to be_json_eql(user.name.to_json)
+          .at_path("_embedded/payload/_links/user/title")
+      end
+
       it "has the available values listed in the schema" do
         body = subject.body
 
