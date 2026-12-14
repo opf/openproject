@@ -194,10 +194,29 @@ RSpec.describe API::V3::Principals::PrincipalRepresenterFactory do
   describe ".create_setter_lambda" do
     subject(:setter) do
       TestRepresenter
-        .new(represented, current_user: nil)
+        .new(represented, current_user:)
         .instance_exec(fragment: { "href" => link }, &described_class.create_setter_lambda("association"))
 
       represented.association_id
+    end
+
+    let(:principal_visible) { true }
+
+    before do
+      visible_principals = instance_double(ActiveRecord::Relation)
+      allow(visible_principals).to receive(:exists?).with(id: "90").and_return(principal_visible)
+      allow(Principal).to receive(:visible).with(current_user).and_return(visible_principals)
+    end
+
+    context "with a link to a principal the current user cannot see" do
+      let(:link) { "/api/v3/users/90" }
+      let(:principal_visible) { false }
+
+      it "sets an inexistent user" do
+        setter
+
+        expect(represented.association).to be_a(Users::InexistentUser)
+      end
     end
 
     context "with a user link" do

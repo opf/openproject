@@ -67,7 +67,10 @@ module API
           }
         end
 
-        def create_setter_lambda(name, property_name: name, namespaces: %i(groups users placeholder_users))
+        def create_setter_lambda(name,
+                                 property_name: name,
+                                 association: name,
+                                 namespaces: %i(groups users placeholder_users))
           ->(fragment:, **) {
             ::API::Decorators::LinkObject
               .new(represented,
@@ -76,6 +79,11 @@ module API
                    getter: :"#{name}_id",
                    setter: :"#{name}_id=")
               .from_hash(fragment)
+
+            id = represented.send(:"#{name}_id")
+            if id && !Principal.visible(current_user).exists?(id:)
+              represented.send(:"#{association}=", ::Users::InexistentUser.new)
+            end
           }
         end
 
