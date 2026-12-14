@@ -66,10 +66,11 @@ RSpec.describe OpenProject::TextFormatting::Formats::Markdown::Formatter do
     expect(pre.text).to eq("x\n")
   end
 
-  it "leaves a bare task marker followed by a newline as text" do
+  it "renders a bare task marker followed by a newline as a checkbox" do
     document = Nokogiri::HTML.fragment(to_html("<ul><li>[x]\n</li></ul>"))
-    expect(document.at_css("ul.op-uc-list_task-list li").text).to eq("[x]\n")
-    expect(document.css("input")).to be_empty
+    item = document.at_css("ul.op-uc-list_task-list li")
+    expect(item.css("input[type=checkbox][checked][disabled]").size).to eq(1)
+    expect(item.text.strip).to be_empty
   end
 
   it "renders a checked editor task inside its table cell" do

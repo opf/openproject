@@ -115,6 +115,98 @@ RSpec.describe OpenProject::TextFormatting,
       end
     end
 
+    context "with an item that has no text" do
+      it_behaves_like "format_text produces" do
+        let(:raw) do
+          <<~RAW
+            *   [ ]
+            *   [x]
+            *   [ ] Third ToDo
+          RAW
+        end
+
+        let(:expected) do
+          <<~EXPECTED
+            <ul class="op-uc-list_task-list op-uc-list">
+              <li class="op-uc-list--item">
+                  <input type="checkbox" class="op-uc-list--task-checkbox" disabled>
+              </li>
+              <li class="op-uc-list--item">
+                  <input type="checkbox" class="op-uc-list--task-checkbox" checked disabled>
+              </li>
+              <li class="op-uc-list--item">
+                  <input type="checkbox" class="op-uc-list--task-checkbox" disabled>
+                  Third ToDo
+              </li>
+            </ul>
+          EXPECTED
+        end
+      end
+    end
+
+    context "with the text starting on the next line" do
+      it_behaves_like "format_text produces" do
+        let(:raw) do
+          "*   [ ]  \n    Second line\n"
+        end
+
+        let(:expected) do
+          <<~EXPECTED
+            <ul class="op-uc-list_task-list op-uc-list">
+              <li class="op-uc-list--item">
+                  <input type="checkbox" class="op-uc-list--task-checkbox" disabled><br>
+                  Second line
+              </li>
+            </ul>
+          EXPECTED
+        end
+      end
+    end
+
+    context "with the text starting in the next paragraph" do
+      it_behaves_like "format_text produces" do
+        let(:raw) do
+          <<~RAW
+            *   [ ]
+
+                First paragraph
+          RAW
+        end
+
+        let(:expected) do
+          <<~EXPECTED
+            <ul class="op-uc-list_task-list op-uc-list">
+              <li class="op-uc-list--item">
+                <p class="op-uc-p">
+                  <input type="checkbox" class="op-uc-list--task-checkbox" disabled>
+                </p>
+                <p class="op-uc-p">First paragraph</p>
+              </li>
+            </ul>
+          EXPECTED
+        end
+      end
+    end
+
+    context "with a box in a code block" do
+      it_behaves_like "format_text produces" do
+        let(:raw) do
+          <<~RAW
+            ```
+            *   [ ]
+            ```
+          RAW
+        end
+
+        let(:expected) do
+          <<~EXPECTED
+            <pre class="op-uc-code-block">*   [ ]
+            </pre>
+          EXPECTED
+        end
+      end
+    end
+
     context "in a table" do
       it_behaves_like "format_text produces" do
         let(:raw) do

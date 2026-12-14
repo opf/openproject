@@ -54,7 +54,7 @@
 module OpenProject::TextFormatting
   module Filters
     class TaskListFilter < DomFilter
-      MARKER = /\A(?:\s*[-+*]|\d+\.)?\s*(\[[xX[:space:]]\])(?=\s)/
+      MARKER = /\A(?:\s*[-+*]|\d+\.)?\s*(\[[xX[:space:]]\])(?=\s|<br\b|\z)/
 
       Item = Data.define(:checkbox_text, :source) do
         def complete?
