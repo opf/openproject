@@ -159,7 +159,7 @@ module API
             current_user:,
             timestamps: query.timestamps,
             query:,
-            excludes: resulting_params.dig(:exclude, "results")
+            excludes: nested_from_csv(params["exclude"])
           )
         end
       end
@@ -182,7 +182,9 @@ module API
       end
 
       def handle_exclude_params(params, provided_params)
-        params[:exclude] = nested_from_csv(provided_params["exclude"]) if provided_params["exclude"]
+        return unless provided_params["exclude"]
+
+        params[:exclude] = provided_params["exclude"]
       end
 
       def to_i_or_nil(value)
