@@ -462,6 +462,16 @@ RSpec.describe "API v3 Work package form resource" do
                   end
                 end
 
+                shared_examples_for "naming the principal" do
+                  include_context "with post request"
+
+                  it "responds with the #{property}'s name" do
+                    expect(subject.body)
+                      .to be_json_eql(principal.name.to_json)
+                      .at_path("_embedded/payload/_links/#{property}/title")
+                  end
+                end
+
                 context "valid #{property}" do
                   shared_examples_for "valid user assignment" do
                     include_context "with post request"
@@ -481,12 +491,15 @@ RSpec.describe "API v3 Work package form resource" do
 
                   context "for existing user" do
                     let(:user_link) { api_v3_paths.user visible_user.id }
+                    let(:principal) { visible_user }
 
                     it_behaves_like "valid user assignment"
+                    it_behaves_like "naming the principal"
                   end
 
                   context "for existing group" do
                     let(:user_link) { api_v3_paths.group group.id }
+                    let(:principal) { group }
                     let(:group) { create(:group) }
                     let(:role) { create(:project_role, permissions: %i[work_package_assigned]) }
                     let(:group_member) do
@@ -501,6 +514,7 @@ RSpec.describe "API v3 Work package form resource" do
                     end
 
                     it_behaves_like "valid user assignment"
+                    it_behaves_like "naming the principal"
                   end
 
                   context "for existing placeholder_user" do
@@ -509,22 +523,50 @@ RSpec.describe "API v3 Work package form resource" do
                       create(:placeholder_user,
                              member_with_permissions: { project => %i[work_package_assigned] })
                     end
+                    let(:principal) { placeholder_user }
 
                     it_behaves_like "valid user assignment"
+                    it_behaves_like "naming the principal"
                   end
                 end
 
                 context "invalid #{property}" do
+                  shared_examples_for "treating the principal as inexistent" do
+                    it_behaves_like "valid payload"
+
+                    it_behaves_like "having an error", property
+
+                    it "reports the #{property} as not existing" do
+                      expect(parse_json(subject.body, "_embedded/validationErrors/#{property}/message"))
+                        .to include("does not exist")
+                    end
+
+                    it "unsets the #{property}" do
+                      expect(subject.body).to be_json_eql(nil.to_json).at_path(path)
+                    end
+                  end
+
                   context "for non-existing user" do
                     let(:user_link) { api_v3_paths.user(not_existing_id(User)) }
 
                     include_context "with post request"
 
-                    it_behaves_like "valid payload"
+                    it_behaves_like "treating the principal as inexistent"
+                  end
 
-                    it_behaves_like "having an error", property
+                  context "for a user the current user cannot see" do
+                    let(:user_link) { api_v3_paths.user invisible_user.id }
+                    let(:invisible_user) do
+                      create(:user, member_with_permissions: { create(:project) => %i[work_package_assigned] })
+                    end
 
-                    it_behaves_like "having updated work package principal"
+                    include_context "with post request"
+
+                    it_behaves_like "treating the principal as inexistent"
+
+                    it "does not disclose the user's name" do
+                      expect(subject.body).not_to include(invisible_user.name)
+                    end
                   end
 
                   context "for wrong resource" do

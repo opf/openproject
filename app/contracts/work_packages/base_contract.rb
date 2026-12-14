@@ -168,7 +168,7 @@ module WorkPackages
 
     validate :validate_category
 
-    validate :validate_assigned_to_exists
+    validate :validate_people_exist
 
     validates :duration,
               # only_integer: true, cannot be used as that will not compare with the value
@@ -281,8 +281,9 @@ module WorkPackages
       end
     end
 
-    def validate_assigned_to_exists
+    def validate_people_exist
       errors.add :assigned_to, :does_not_exist if model.assigned_to.is_a?(Users::InexistentUser)
+      errors.add :responsible, :does_not_exist if model.responsible.is_a?(Users::InexistentUser)
     end
 
     def validate_type_exists
