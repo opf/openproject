@@ -2250,15 +2250,16 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
     end
 
     context "with exclusion defined" do
-      let(:excludes) { { "description" => {}, "spent_time" => {}, "not_a_property" => {} } }
+      let(:excludes) { { "description" => {}, "spent_time" => {}, "done_ratio" => {}, "not_a_property" => {} } }
 
       it "has no description nor hasProjectAttributes property" do
         expect(subject).not_to have_json_path("description")
         expect(subject).not_to have_json_path("spentTime")
+        expect(subject).not_to have_json_path("percentageDone")
       end
 
       it "signals the excluded properties by their API names" do
-        expect(subject).to be_json_eql(%w[description spentTime].to_json).at_path("_meta/excluded")
+        expect(subject).to be_json_eql(%w[description spentTime percentageDone].to_json).at_path("_meta/excluded")
       end
     end
 

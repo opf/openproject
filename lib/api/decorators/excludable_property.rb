@@ -67,10 +67,14 @@ module API
 
       def meta_properties
         excluded = expanded_exclusions
-                     .select { |name| representable_attrs[name.to_s] }
-                     .map { |name| self.class.as_strategy.call(name.to_s) }
-
-        return super if excluded.empty?
+                     .filter_map { |name| representable_attrs[name.to_s] }
+                     .map do |definition|
+                       if definition[:as]
+                         instance_exec(&definition[:as])
+                       else
+                         self.class.as_strategy.call(name.to_s)
+                       end
+                     end
 
         super.merge(excluded:)
       end
