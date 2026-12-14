@@ -378,4 +378,41 @@ describe('Sortable lists list controller', () => {
     expect(dropTargetOptionsFor(list)?.canDrop?.({ element: list, input: {} as never, source: source(root, 'work_package') }))
       .toBe(false);
   });
+
+  describe('list name', () => {
+    async function listWithName(attributes:string) {
+      fixture.innerHTML = `
+        <h3 id="list-title">
+          Renamed   section
+        </h3>
+        <ul data-controller="sortable-lists--list" data-sortable-lists--list-type-value="sprint" ${attributes}></ul>
+      `;
+      const list = fixture.querySelector<HTMLElement>('[data-controller~="sortable-lists--list"]')!;
+      await ctx.nextFrame();
+
+      return ctx.application.getControllerForElementAndIdentifier(list, 'sortable-lists--list') as unknown as InstanceType<typeof ListControllerType>;
+    }
+
+    it('reads the current text of the labeling element over the stamped name', async () => {
+      const controller = await listWithName(
+        'data-sortable-lists--list-name-value="Old section" data-sortable-lists--list-labelledby-value="list-title"',
+      );
+
+      expect(controller.listData.name).toBe('Renamed section');
+    });
+
+    it('falls back to the stamped name while the labeling element is absent', async () => {
+      const controller = await listWithName(
+        'data-sortable-lists--list-name-value="Old section" data-sortable-lists--list-labelledby-value="missing-title"',
+      );
+
+      expect(controller.listData.name).toBe('Old section');
+    });
+
+    it('has no name without either', async () => {
+      const controller = await listWithName('');
+
+      expect(controller.listData.name).toBeNull();
+    });
+  });
 });
