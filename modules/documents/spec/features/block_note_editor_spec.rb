@@ -193,6 +193,32 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
     end
   end
 
+  it "renders a Mermaid diagram without running the scripts in its source" do
+    visit document_path(document)
+    expect(page).to have_test_selector("blocknote-document-description")
+    page.execute_script("window.mermaidXssCalls = []; window.mermaidXss = () => window.mermaidXssCalls.push('called');")
+
+    malicious_lines = [
+      'C["<img src=x onerror=mermaidXss()>"]',
+      'D["<script>mermaidXss()</script>"]',
+      "click A call mermaidXss()",
+      'click B href "javascript:mermaidXss()"'
+    ]
+    editor.insert_diagram(malicious_lines.map { |line| "\n#{line}" }.join)
+
+    diagram = editor.element.find("[data-content-type='diagram']")
+    expect(diagram).to have_css("svg g[id*='flowchart-D-']")
+    expect(diagram).to have_no_css("img, script, foreignObject, [onerror]")
+    expect(diagram).to have_no_css("a[href^='javascript:'], a[*|href^='javascript:']")
+
+    diagram.find("svg g[id*='flowchart-A-']").click
+    expect(page.evaluate_script("window.mermaidXssCalls")).to be_empty
+
+    editor.wait_for_autosave do
+      document.reload.description&.include?("click B href \"javascript:mermaidXss()\"\n```")
+    end
+  end
+
   context "when running with a relative_url_root and non-proxied frontend assets",
           js: false,
           with_env: { "OPENPROJECT_DISABLE_DEV_ASSET_PROXY" => "1" } do
