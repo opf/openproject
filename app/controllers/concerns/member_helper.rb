@@ -40,7 +40,7 @@ module MemberHelper
   end
 
   def create_member_contract_class(user_id)
-    if invited_by_email_user_ids.include?(user_id)
+    if invited_by_email_user_ids.include?(user_id.to_i)
       Members::CreateWithoutVisibilityCheckContract
     else
       Members::CreateContract

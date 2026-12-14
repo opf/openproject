@@ -203,9 +203,8 @@ RSpec.describe API::V3::Principals::PrincipalRepresenterFactory do
     let(:principal_visible) { true }
 
     before do
-      visible_principals = instance_double(ActiveRecord::Relation)
-      allow(visible_principals).to receive(:exists?).with(id: "90").and_return(principal_visible)
-      allow(Principal).to receive(:visible).with(current_user).and_return(visible_principals)
+      allow(user).to receive(:visible?).with(current_user).and_return(principal_visible)
+      allow(Principal).to receive(:find_by).with(id: "90").and_return(user)
     end
 
     context "with a link to a principal the current user cannot see" do

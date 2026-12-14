@@ -81,7 +81,7 @@ module API
               .from_hash(fragment)
 
             id = represented.send(:"#{name}_id")
-            if id && !Principal.visible(current_user).exists?(id:)
+            if id && !Principal.find_by(id:)&.visible?(current_user)
               represented.send(:"#{association}=", ::Users::InexistentUser.new)
             end
           }
