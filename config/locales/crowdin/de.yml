@@ -1812,7 +1812,7 @@ de:
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Eltern-Kindbeziehungen für '%{jira_project_name}' erstellen
           JiraCreatePrioritiesJob:
-            title: Prioritäten für '%{jira_project_name}' erstellen
+            title: Prioritäten erstellen
           JiraCreateProjectCategoriesJob:
             title: Kategorien für '%{jira_project_name}' erstellen
           JiraCreateProjectJob:
@@ -7129,9 +7129,9 @@ de:
         label_built_in_attribute_actions: Vordefinierte Attribut-Aktionen
       custom_field_row_component:
         label_user_custom_field_actions: Aktionen für Benutzerattribute
-      label_open_move_to_section_dialog: Move to section…
+      label_open_move_to_section_dialog: Zu Abschnitt verschieben...
       move_to_section_dialog_component:
-        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        description_html: Verschiebe <strong>%{name}</strong> von <strong>%{section}</strong> in einen anderen Abschnitt.
         title: Zu Abschnitt verschieben
       show_component:
         label_add_attribute: Benutzerattribut hinzufügen
@@ -8276,11 +8276,11 @@ de:
       requires_description: Markiert das verknüpfte Arbeitspaket als Voraussetzung für dieses Arbeitspaket
   work_package_watchers_tab:
     button_add_watcher: Beobachter hinzufügen
-    currently_watching: Currently watching
+    currently_watching: Momentan beobachten
     empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
+      description: Derzeit beobachtet niemand dieses Arbeitspaket.
+      not_allowed: Sie sind nicht berechtigt, die Liste der Beobachter zu sehen.
+      title: Keine Beobachter
   work_packages:
     assign_to_me:
       success: "%{work_package} ist Ihnen jetzt zugewiesen."
@@ -8328,7 +8328,7 @@ de:
         other: Sie können %{count} Unteraufgaben nicht löschen, da Ihnen die erforderlichen Berechtigungen in %{projects} fehlen. Sie bleiben erhalten, deren Verknüpfungen zum Elternelement werden jedoch entfernt.
     bulk_move_dialog:
       descendants_choice:
-        heading: The selected work packages have descendants. Do you want to move them as well?
+        heading: Das gewählte Arbeitspaket hat untergeordnete Arbeitspakete. Möchten Sie diese ebenfalls verschieben?
         self_only_label: Nur die ausgewählten Arbeitspakete verschieben
     datepicker_modal:
       banner:
@@ -8545,21 +8545,24 @@ de:
       unsupported_for_multiple_projects: Verschieben / Kopieren nicht unterstützt für Arbeitspakete in verschiedenen Projekten
     move_dialog:
       descendants_choice:
-        heading: This work package has descendants. Do you want to move them as well?
+        heading: Dieses Arbeitspaket hat untergeordnete Arbeitspakete. Möchten Sie diese ebenfalls verschieben?
         self_only_label: Nur dieses Arbeitspaket verschieben
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        self_only_caption: Untergeordnete Arbeitspakete verbleiben in ihrem aktuellen Projekt, behalten dieses jedoch weiterhin als übergeordnetes Projekt bei.
         title: Auch alle untergeordneten Arbeitspakete verschieben?
         with_descendants_caption: Auch die untergeordneten Arbeitspakete werden in das neue Projekt verschoben.
         with_descendants_label: Alle untergeordneten Arbeitspakete einbeziehen
       permission_banner: Es werden nur die Arbeitspakete verschoben, für die Sie die Berechtigung besitzen. Die übrigen verbleiben im aktuellen Projekt.
-      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
+      same_project_required_notice: Projektübergreifende Arbeitspaketbeziehungen sind deaktiviert, sodass alle untergeordneten Elemente mit verschoben werden. Der Vorgang schlägt fehl, wenn Sie nicht über die Berechtigung verfügen, alle Elemente zu verschieben.
     sharing:
       missing_workflow_warning:
         link_message: Konfigurieren Sie die Workflows in der Administration.
         message: Es ist kein Workflow für die Rolle ‚Work package editor‘ konfiguriert. Nur mit einem solchen Workflow können Benutzer, mit denen ein Arbeitspaket geteilt wurde, den Status des Arbeitspakets ändern. Workflows lassen sich einfach kopieren. Wählen Sie dazu einen Quell-Typ (z. B. ‚Task‘) und eine Quell-Rolle (z. B. 'Member') aus. Wählen Sie dann die Ziel-Typen aus. Als ersten Schritt können Sie alle Typen als Ziel-Typen auswählen. Danach wählen Sie die Ziel-Rolle ‚Work package editor‘ aus und drücken Sie auf den Knopf ‚Kopieren‘. Nachdem Sie hiermit eine Grundlage geschaffen haben, können Sie danach diese Workflows weiter anpassen, ganz genau wie Sie es für jede andere Rolle bereits getan haben.
         title: Der Workflow für das Teilen von Arbeitspaketen fehlt
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

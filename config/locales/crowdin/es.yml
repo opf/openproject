@@ -8543,6 +8543,9 @@ es:
         link_message: Configure un flujo de trabajo en la administración.
         message: Ningún flujo de trabajo está configurado para el rol 'Editor de paquetes de trabajo'. Sin un flujo de trabajo, el usuario compartido no puede alterar el estado del paquete de trabajo. Los flujos de trabajo pueden ser copiados. Seleccione un tipo de base (por ejemplo, 'Tarea') y el rol de base (por ejemplo, 'Miembro'). Luego seleccione los tipos de destino. Para empezar, puede seleccionar todos los tipos como objetivos. Por último, seleccione el papel de "Editor de paquetes de trabajo" como objetivo y presione "Copiar". Después de haber creado así los valores predeterminados, ajuste los flujos de trabajo como lo hace para cualquier otro rol.
         title: Falta el flujo de trabajo para compartir paquetes de trabajo
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

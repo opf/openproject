@@ -1040,6 +1040,7 @@ fr:
       label_filter_add: Ajouter un filtre
       label_filter_by_text: Filtrer par texte
       label_options: Options
+      label_related_information: Related information
       limited_results: Seuls %{count} lots de travaux peuvent être affichés en mode de tri manuel. Réduisez le nombre de résultats en appliquant des filtres ou passez au tri automatique.
       message_error_during_bulk_delete: Une erreur s'est produite lors de la tentative de suppression des lots de travaux.
       message_successful_bulk_delete: Les lots de travaux ont été supprimés.

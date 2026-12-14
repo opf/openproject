@@ -8544,6 +8544,9 @@ sv:
         link_message: Konfigurera arbetsflödena i administrationen.
         message: Inget arbetsflöde är konfigurerat för rollen 'Arbetspaketsredigerare'. Utan ett arbetsflöde kan användaren som arbetspaketet delas med inte ändra dess status. Arbetsflöden kan kopieras. Välj en källtyp (t.ex. 'Uppgift') och en källroll (t.ex. 'Medlem'). Välj sedan måltyperna. Till att börja med kan du välja alla typer som mål. Välj slutligen rollen 'Arbetspaketsredigerare' som mål och klicka på 'Kopiera'. När standardinställningarna har skapats kan du finjustera arbetsflödena på samma sätt som för andra roller.
         title: Arbetsflöde saknas för delning av arbetspaket
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

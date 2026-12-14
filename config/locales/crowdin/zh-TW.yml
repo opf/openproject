@@ -8333,6 +8333,9 @@ zh-TW:
         link_message: 在管理中配置工作流。
         message: "「任務編輯者」角色尚未設定工作流程。沒有工作流程時，共享給該角色的使用者無法變更任務的狀態。您可以複製其他工作流程：選擇來源類型（例如「任務」）和來源角色（例如「成員」）。接著選擇目標類型。初期建議選擇所有類型作為目標。最後，選擇「任務編輯者」角色作為目標，並按下「複製」。建立預設後，您可以像調整其他角色的工作流程一樣，進行細部調整。"
         title: 共用任務缺少工作流
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

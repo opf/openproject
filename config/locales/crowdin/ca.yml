@@ -8549,6 +8549,9 @@ ca:
         link_message: Configura els fluxos de treball a l'administració.
         message: No hi ha cap flux de treball configurat per al rol «Editor de paquets de treball». Sense un flux de treball, l'usuari amb qui s'ha compartit no pot canviar l'estat del paquet de treball. Els fluxos de treball es poden copiar. Seleccioneu un tipus d'origen (p. ex., «Tasca») i un rol d'origen (p. ex., «Membre»). A continuació, seleccioneu els tipus de destinació. Per començar, podeu seleccionar tots els tipus com a destinació. Finalment, seleccioneu el rol «Editor de paquets de treball» com a destinació i premeu «Copia». Un cop creats així els valors per defecte, ajusteu els fluxos de treball com feu per a qualsevol altre rol.
         title: Falta un flux de treball per compartir paquets de treball
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

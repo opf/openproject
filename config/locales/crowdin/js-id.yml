@@ -1031,6 +1031,7 @@ id:
       label_filter_add: Tambah Filter
       label_filter_by_text: Filter by text
       label_options: Opsi
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: 'Error: Menghapus Paket-Penugasan.'
       message_successful_bulk_delete: Paket-Penugasan telah dihapus.

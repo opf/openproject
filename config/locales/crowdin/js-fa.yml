@@ -1040,6 +1040,7 @@ fa:
       label_filter_add: افزودن فیلتر
       label_filter_by_text: فیلتر بر اساس متن
       label_options: گزینه‌ها
+      label_related_information: Related information
       limited_results: در حالت مرتب‌سازی دستی فقط %{count} بسته کاری قابل نمایش است. نتایج را با فیلتر کاهش دهید یا به مرتب‌سازی خودکار بروید.
       message_error_during_bulk_delete: هنگام حذف بسته‌های کاری خطایی رخ داد.
       message_successful_bulk_delete: بسته‌های کاری با موفقیت حذف شدند.

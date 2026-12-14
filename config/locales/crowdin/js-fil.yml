@@ -1040,6 +1040,7 @@ fil:
       label_filter_add: Magdagdag ng filter
       label_filter_by_text: Filter by text
       label_options: Mga opsyon
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Isang mali ang naganap habang sinusubukan burahin ang mga work package.
       message_successful_bulk_delete: Matagumpay naibura ang mga work package.

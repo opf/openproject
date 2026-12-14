@@ -8676,6 +8676,9 @@ hu:
         link_message: Állítsa be a munkafolyamatokat az adminisztrációs felületen.
         message: 'A „Munkacsomag-szerkesztő” szerepkörhöz nincs beállítva munkafolyamat. Munkafolyamat hiányában a megosztott felhasználó nem módosíthatja a munkacsomag állapotát. A munkafolyamatok másolhatók. Válasszon ki egy forrás típust (pl.: „Feladat”) és egy forrás szerepkört (pl.: „Tag”). Ezután válassza ki a cél típusokat. Kezdetnek kiválaszthatja az összes típust célként. Végül válassza ki a „Munkacsomag-szerkesztő” szerepkört célként, majd nyomja meg a „Másolás” gombot. Miután így létrehozta az alapértelmezett beállításokat, finomítsa a munkafolyamatokat, ahogyan azt minden más szerepkör esetében is teszi.'
         title: Hiányzik a munkacsomag-megosztáshoz szükséges munkafolyamat
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

@@ -8555,6 +8555,9 @@ da:
         link_message: Konfigurer arbejdsgangene under administration.
         message: Der er ikke konfigureret nogen arbejdsgang for rollen 'Redaktør af arbejdspakker'. Uden en arbejdsgang kan den bruger, som arbejdspakken er delt med, ikke ændre arbejdspakkens status. Arbejdsgange kan kopieres. Vælg en kildetype (fx 'Opgave') og en kilderolle (fx 'Medlem'). Vælg derefter måltyperne. Til en start kan du vælge alle typer som mål. Vælg til sidst rollen 'Redaktør af arbejdspakker' som mål, og tryk på 'Kopiér'. Når standarderne er oprettet, kan du finjustere arbejdsgangene som for alle andre roller.
         title: Arbejdsgang mangler for deling af arbejdspakker
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:
