@@ -278,7 +278,8 @@ class CustomField < ApplicationRecord
     paths = {}
 
     hierarchy_root.descendants_preordered.map do |item|
-      path = paths[item.id] = [paths[item.parent_id], item.label].compact.join(" / ")
+      path = [paths[item.parent_id], item.label].compact.join(" / ")
+      paths[item.id] = path
 
       [item.suffix.empty? ? path : "#{path} #{item.suffix}", item.id]
     end
