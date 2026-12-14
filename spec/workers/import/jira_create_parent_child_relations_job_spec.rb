@@ -283,7 +283,7 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
         end
       end
 
-      context "when epic child is from a previous import" do
+      context "when epic child is from a previous import in another project" do
         let!(:jira_epic_issue) do
           payload = epic_issue_payload.deep_dup
           payload["epicChildIds"] = ["10700"]
@@ -294,11 +294,12 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
                  payload:)
         end
 
+        let(:other_project) { create(:project, identifier: "OTHERPROJ", name: "Other Project") }
+
         let(:existing_wp) do
-          op_project = jira_import.find_op_leg(jira_project)
           create(:work_package,
                  subject: "Previously imported work package",
-                 project: op_project,
+                 project: other_project,
                  origin_source: "jira_data_center",
                  origin_id: "10700",
                  origin_host: jira.url,
@@ -327,13 +328,16 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
 
         context "when cross_project_work_package_relations is disabled",
                 with_settings: { cross_project_work_package_relations: false } do
-          it "does not link the existing work package to the epic" do
+          it "does not link the existing work package to the epic and logs a warning" do
             existing_wp # create before job runs
+            allow(Rails.logger).to receive(:warn)
 
             create_parent_child_relations
 
             existing_wp.reload
             expect(existing_wp.parent_id).to be_nil
+            expect(Rails.logger).to have_received(:warn)
+              .with(/Skipping cross-project parent-child relation.*cross_project_work_package_relations is disabled/)
           end
         end
       end

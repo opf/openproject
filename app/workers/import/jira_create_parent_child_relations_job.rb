@@ -116,7 +116,8 @@ module Import
       parent_wp = @jira_import.find_op_leg(parent_jira_issue)
 
       if child_wp.nil? || parent_wp.nil?
-        Rails.logger.warn "Work packages not found for subtask hierarchy: child=#{child_wp&.id}, parent=#{parent_wp&.id}"
+        Rails.logger.warn "Work packages not found for subtask hierarchy: " \
+                          "child=#{child_wp&.formatted_id}, parent=#{parent_wp&.formatted_id}"
         return
       end
 
@@ -153,9 +154,6 @@ module Import
 
       return @jira_import.find_op_leg(epic_jira_issue) if epic_jira_issue
 
-      # Only look outside current import if cross-project relations are allowed
-      return unless Setting.cross_project_work_package_relations?
-
       WorkPackage.find_by_display_id(epic_key)
     end
 
@@ -185,20 +183,26 @@ module Import
 
       if child_jira_issue
         @jira_import.find_op_leg(child_jira_issue)
-      elsif Setting.cross_project_work_package_relations?
-        # Only look outside current import if cross-project relations are allowed
+      else
         WorkPackage.find_by(origin_source: "jira_data_center", origin_id: child_origin_id, origin_host: @jira_base_url)
       end
     end
 
     def set_parent(child_wp, parent_wp, retries: 0)
-      Rails.logger.debug { "Setting parent of #{child_wp.id} to #{parent_wp.id}" }
-      child_updated_at = child_wp.updated_at
-      parent_updated_at = parent_wp.updated_at
+      if child_wp.project_id == parent_wp.project_id || Setting.cross_project_work_package_relations?
+        Rails.logger.debug { "Setting parent of #{child_wp.formatted_id} to #{parent_wp.formatted_id}" }
+        child_updated_at = child_wp.updated_at
+        parent_updated_at = parent_wp.updated_at
 
-      ActiveRecord::Base.transaction do
-        update_parent!(child_wp, parent_wp)
-        restore_updated_at(child_wp, parent_wp, child_updated_at, parent_updated_at)
+        ActiveRecord::Base.transaction do
+          update_parent!(child_wp, parent_wp)
+          restore_updated_at(child_wp, parent_wp, child_updated_at, parent_updated_at)
+        end
+      else
+        Rails.logger.warn "Skipping cross-project parent-child relation: " \
+                          "child #{child_wp.formatted_id} (project #{child_wp.project.identifier}) " \
+                          "cannot be linked to parent #{parent_wp.formatted_id} (project #{parent_wp.project.identifier}) " \
+                          "because cross_project_work_package_relations is disabled"
       end
     rescue ActiveRecord::StaleObjectError
       handle_stale_object_error(child_wp, parent_wp, retries)
@@ -223,13 +227,8 @@ module Import
     end
 
     def restore_updated_at(child_wp, parent_wp, child_updated_at, parent_updated_at)
-      # Atomically restore updated_at for both work packages in a single query
-      sql = WorkPackage.sanitize_sql_array([
-                                             "updated_at = CASE id WHEN ? THEN ?::timestamp WHEN ? THEN ?::timestamp END",
-                                             child_wp.id, child_updated_at.iso8601(6),
-                                             parent_wp.id, parent_updated_at.iso8601(6)
-                                           ])
-      WorkPackage.where(id: [child_wp.id, parent_wp.id]).update_all(sql)
+      WorkPackage.where(id: child_wp.id).update_all(updated_at: child_updated_at)
+      WorkPackage.where(id: parent_wp.id).update_all(updated_at: parent_updated_at)
     end
   end
 end
