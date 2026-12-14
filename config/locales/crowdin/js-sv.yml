@@ -348,6 +348,7 @@ sv:
     general_text_no: nej
     general_text_yes: ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: I alla projekt
       close_search: Stäng sökning
       current_project: I detta projekt
@@ -355,8 +356,6 @@ sv:
       direct_hit_available: Arbetspaket med exakt ID hittades. Tryck på Retur för att öppna det.
       items_available: "%{count} poster tillgängliga"
       recently_viewed: Nyligen visade
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Sök arbetspaket efter rubrik, projekt, typ, status eller ID
       title:
         all_projects: alla projekt

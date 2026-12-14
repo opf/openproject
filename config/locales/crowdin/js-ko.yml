@@ -348,6 +348,7 @@ ko:
     general_text_no: 아니요
     general_text_yes: 예
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: 모든 프로젝트에서
       close_search: 검색 닫기
       current_project: 이 프로젝트에서
@@ -355,8 +356,6 @@ ko:
       direct_hit_available: 정확한 ID를 가진 작업 패키지를 찾았습니다. Enter 키를 눌러 여세요.
       items_available: "%{count}개 항목 사용 가능"
       recently_viewed: 최근에 조회됨
-      search_by_meaning: 의미로 검색
-      search_mode: 검색 모드
       search_placeholder_expanded: 제목, 프로젝트, 유형, 상태 또는 ID로 작업 패키지 검색
       title:
         all_projects: 모든 프로젝트

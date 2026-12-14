@@ -348,6 +348,7 @@ hy:
     general_text_no: ոչ
     general_text_yes: այո
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Բոլոր նախագծերում
       close_search: Փակել որոնումը
       current_project: Այս նախագծում
@@ -355,8 +356,6 @@ hy:
       direct_hit_available: Գտնվել է ճշգրիտ ID-ով աշխատանքային փաթեթ։ Այն բացելու համար սեղմեք Enter։
       items_available: Հասանելի է %{count} տարր
       recently_viewed: Վերջերս դիտված
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Որոնեք աշխատանքային փաթեթներ ըստ վերնագրի, նախագծի, տեսակի, կարգավիճակի կամ ID-ի
       title:
         all_projects: բոլոր նախագծերում

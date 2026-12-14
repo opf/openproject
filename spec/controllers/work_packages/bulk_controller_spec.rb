@@ -701,6 +701,61 @@ RSpec.describe WorkPackages::BulkController, with_settings: { journal_aggregatio
           end
         end
 
+        describe "#categories",
+                 with_flag: { work_package_multiple_categories: true },
+                 with_settings: { work_package_multiple_categories: true } do
+          let(:category_a) { create(:category, name: "A", project: project1) }
+          let(:category_b) { create(:category, name: "B", project: project1) }
+          let(:category_c) { create(:category, name: "C", project: project1) }
+
+          before do
+            work_packages.each { |wp| wp.update!(category_ids_replacements: [category_a.id, category_b.id]) }
+
+            put :update,
+                params: {
+                  ids: work_package_ids,
+                  work_package: { category_ids: }
+                }
+          end
+
+          subject { work_packages.map { |wp| wp.categories.pluck(:id) }.uniq }
+
+          context "with categories selected" do
+            let(:category_ids) { [category_b.id.to_s, category_c.id.to_s] }
+
+            it "replaces the categories on every selected work package" do
+              expect(response).to be_redirect
+              expect(subject).to contain_exactly([category_b.id, category_c.id])
+              expect(WorkPackage.where(id: work_package_ids).distinct.pluck(:category_id)).to contain_exactly(category_b.id)
+            end
+          end
+
+          context "with only the first of the existing categories selected" do
+            let(:category_ids) { [category_a.id.to_s] }
+
+            it "drops the other categories on every selected work package" do
+              expect(subject).to contain_exactly([category_a.id])
+            end
+          end
+
+          context "with none selected" do
+            let(:category_ids) { ["none"] }
+
+            it "clears the categories on every selected work package" do
+              expect(subject).to contain_exactly([])
+              expect(WorkPackage.where(id: work_package_ids).distinct.pluck(:category_id)).to contain_exactly(nil)
+            end
+          end
+
+          context "with the no change option selected" do
+            let(:category_ids) { [""] }
+
+            it "keeps the categories on every selected work package" do
+              expect(subject).to contain_exactly([category_a.id, category_b.id])
+            end
+          end
+        end
+
         describe "#done_ratio" do
           before do
             put :update,

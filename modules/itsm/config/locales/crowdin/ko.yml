@@ -109,6 +109,13 @@ ko:
         greeting: 안녕하세요 %{name} 님,
         received: 귀하의 요청 "%{subject}" 내용을 접수하였으며 등록 번호는 %{id} 입니다.
         reply: 요청에 정보를 추가하려면 이 이메일에 답장하십시오.
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:

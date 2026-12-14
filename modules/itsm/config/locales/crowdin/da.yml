@@ -57,7 +57,7 @@ da:
               fetch_in_progress: Postkassen bliver allerede tjekket.
               inactive: Postkassen er sat på pause.
               processing_failed: E-mailene kunne ikke behandles. De bliver i postkassen og forsøges igen. Se detaljer i OpenProjects worker-log.
-              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              reply_not_added: Et svar kunne ikke føjes til arbejdspakken, fx fordi helpdesk-brugeren ikke må kommentere den. E-mailen bliver i postkassen, og der forsøges igen. Se OpenProjects worker-logfiler for detaljer.
               server_error: 'Mailserveren returnerede en fejl: %{server_message}'
               timeout: Mailserveren holdt op med at svare.
               tls_failed: Der kunne ikke oprettes en sikker forbindelse til mailserveren. Tjek dens certifikat.
@@ -115,6 +115,13 @@ da:
         greeting: Hej %{name}
         received: Vi har modtaget din henvendelse "%{subject}" og registreret den som %{id}.
         reply: Svar på denne e-mail for at tilføje oplysninger til din henvendelse.
+    inbound_emails:
+      not_attached: 'Ikke vedhæftet: %{files}'
+      not_attached_reasons:
+        failed: kunne ikke gemmes
+        file_too_large: større end %{size}
+        not_allowed: vedhæftede filer er ikke tilladt på denne arbejdspakke
+        not_allowlisted: filtypen er ikke tilladt
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
@@ -148,7 +155,7 @@ da:
         edit: Rediger konfigurationen af udgående e-mail
         title: Udgående e-mail
   label_email_without_subject: "(intet emne)"
-  label_email_without_text: "(no text)"
+  label_email_without_text: "(ingen tekst)"
   label_helpdesk: Helpdesk
   label_helpdesk_role: Helpdesk
   label_helpdesk_user: Helpdesk

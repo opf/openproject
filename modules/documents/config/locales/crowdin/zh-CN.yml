@@ -81,7 +81,6 @@ zh-CN:
     collaboration_token:
       errors:
         collaboration_disabled: 未启用实时协作。
-        collaboration_token_not_allowed: 使用协作令牌进行身份验证的请求无法请求协作令牌。
         invalid_previous_token: 之前的协作令牌无效、已被撤销，或者不属于此文档和用户。
         not_collaborative: 该文档不支持实时协作。
     delete_dialog:
@@ -138,6 +137,9 @@ zh-CN:
         description_server_unavailable: |-
           无法打开文档，因为无法访问实时文本协作服务器。
           如果问题一直存在，请联系管理员。
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: "“文档”标签页"
     subheader:
       filter:
@@ -156,6 +158,10 @@ zh-CN:
   label_document_title: 标题
   label_document_type: 类型
   label_documents: 文档
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: 管理文档
   permission_view_documents: 查看文档
   plugin_openproject_documents:

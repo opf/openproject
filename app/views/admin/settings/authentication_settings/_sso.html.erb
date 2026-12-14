@@ -103,11 +103,6 @@ See COPYRIGHT and LICENSE files for more details.
           end
         end
 
-        form.check_box(
-          name: :oauth_allow_remapping_of_existing_users,
-          caption: I18n.t("settings.authentication.remapping_existing_users_hint")
-        )
-
         password_login_disabled = !omniauth_configured || form.setting_disabled?(:password_login)
         form.radio_button_group(
           name: :password_login,

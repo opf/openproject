@@ -348,6 +348,7 @@ ro:
     general_text_no: nu
     general_text_yes: da
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In toate proiectele
       close_search: Închide căutarea
       current_project: În acest proiect
@@ -355,8 +356,6 @@ ro:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Vizualizate recent
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Caută pachetele de lucru după subiect, proiect, tip, stare sau ID
       title:
         all_projects: toate proiectele

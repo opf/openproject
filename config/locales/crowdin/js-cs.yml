@@ -348,6 +348,7 @@ cs:
     general_text_no: ne
     general_text_yes: ano
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Ve všech projektech
       close_search: Zavřít hledání
       current_project: V tomto projektu
@@ -355,8 +356,6 @@ cs:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} položek je k dispozici"
       recently_viewed: Nedávno zobrazené
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: všechny projekty

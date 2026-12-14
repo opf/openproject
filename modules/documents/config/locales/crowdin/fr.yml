@@ -84,7 +84,6 @@ fr:
     collaboration_token:
       errors:
         collaboration_disabled: La collaboration en temps réel n'est pas activée.
-        collaboration_token_not_allowed: Les requêtes authentifiées avec un jeton de collaboration ne peuvent pas demander de jetons de collaboration.
         invalid_previous_token: Le jeton de collaboration précédent est invalide, a déjà été révoqué ou n'appartient pas à ce document et à cet utilisateur.
         not_collaborative: Le document ne prend pas en charge la collaboration en temps réel.
     delete_dialog:
@@ -142,6 +141,9 @@ fr:
         description_server_unavailable: |-
           Impossible d'ouvrir le document, car le serveur de collaboration textuelle en temps réel est inaccessible.
           Veuillez contacter l'administrateur si le problème persiste.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Onglets du document
     subheader:
       filter:
@@ -160,6 +162,10 @@ fr:
   label_document_title: Titre
   label_document_type: Type
   label_documents: Documents
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Gérer les documents
   permission_view_documents: Consulter les documents
   plugin_openproject_documents:

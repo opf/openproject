@@ -46,7 +46,15 @@ module AI
         end
       end
 
+      TemperatureOptions = Data.define(:kind, :min, :max, :muted_by_thinking) do
+        def initialize(kind:, min:, max:, muted_by_thinking: false) = super
+      end
+
       def thinking_options = ThinkingOptions.new(kind: :unavailable, choices: [])
+
+      def temperature_options = TemperatureOptions.new(kind: :unavailable, min: nil, max: nil)
+
+      def check_temperature(_value, **) = ThinkingCheck.new(state: :inconclusive, reason: :not_configured)
 
       def check_thinking(_value) = ThinkingCheck.new(state: :inconclusive, reason: :not_configured)
 

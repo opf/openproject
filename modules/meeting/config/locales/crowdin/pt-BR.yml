@@ -148,6 +148,9 @@ pt-BR:
   caption_meeting_template_select: Selecione um modelo para copiar automaticamente os itens da pauta
   caption_template_project_select: Selecione o projeto no qual deseja criar este modelo de reunião
   description_attended: compareceu
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Falha ao enviar a notificação.
   error_notification_with_errors: 'Falha ao enviar notificação. Os seguintes destinatários não puderam ser notificados: %{recipients}'
   events:
@@ -726,6 +729,7 @@ pt-BR:
   text_agenda_backlog_clear_description: 'Tem certeza de que deseja remover todos os itens que estejam atualmente no backlog da agenda? Essa ação é irreversível.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} reuniões canceladas"
   text_agenda_item_dialog_skipping_cancelled_one: reunião cancelada em %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} reuniões encerradas"
@@ -739,6 +743,7 @@ pt-BR:
   text_agenda_item_no_available_occurrence: Não há ocorrências futuras disponíveis.
   text_agenda_item_no_notes: Nenhum comentário foi feito
   text_agenda_item_not_editable_anymore: Este item da pauta não pode mais ser editado.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Item da pauta "%{title}"
   text_agenda_work_package_deleted: Item da pauta para o pacote de trabalho excluído
   text_backlog_clear_error: Um ou mais erros ocorreram ao tentar limpar o backlog.
@@ -776,6 +781,7 @@ pt-BR:
   text_meeting_template_blank_slate: Você pode criar um novo modelo para reuniões únicas
   text_meeting_template_blank_slate_heading: Não há modelos para exibir
   text_meeting_template_sharing_description: Este modelo pode ser compartilhado com subprojetos ou outros projetos nesta instância. Apenas os itens de pauta e os anexos serão copiados.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Este e-mail contém uma entrada de ics para a reunião abaixo:'
   text_onetime_meeting_template_banner: Você está editando um modelo de reunião. Pode usar este modelo para criar reuniões pontuais com uma pauta predefinida. Alterações não afetarão reuniões já criadas.
   text_onetime_meeting_template_empty_description: Adicione aqui itens de pauta, seções e anexos. Eles serão incluídos em todas as reuniões criadas com este modelo.

@@ -30,6 +30,7 @@ import {
   isOrderableItem,
   itemAcceptsDestination,
   itemMobility,
+  reorderLeavesRowsInPlace,
   reorderRows,
   resolveBlockMove,
   resolveBlockMoveAvailability,
@@ -370,6 +371,66 @@ describe('sortable lists DOM helpers', () => {
 
       expect(itemIdOrder(rowsContainer)).toEqual(['a', 'b', 'c']);
       expect(rowIndices(rowsContainer)).toEqual(['5', '6', '7']);
+    });
+  });
+
+  describe('reorderLeavesRowsInPlace', () => {
+    // The prediction must match what reorderRows actually does.
+    function predictionAndOutcome(rows:HTMLElement[], rowsContainer:HTMLElement, previousItemId:string|null) {
+      const prediction = reorderLeavesRowsInPlace({ rows, rowsContainer, previousItemId });
+      const before = captureRowPositions(rows);
+      reorderRows({ rows, rowsContainer, previousItemId });
+      return [prediction, rowsRemainAt(before)];
+    }
+
+    it('is true for a row already right after its anchor', () => {
+      const list = listElement();
+      const [one, two, three] = ['1', '2', '3'].map(itemRow);
+      list.append(one, two, three);
+
+      expect(predictionAndOutcome([two], list, '1')).toEqual([true, true]);
+    });
+
+    it('is true for the first row moved to the top', () => {
+      const list = listElement();
+      const [one, two] = ['1', '2'].map(itemRow);
+      list.append(one, two);
+
+      expect(predictionAndOutcome([one], list, null)).toEqual([true, true]);
+    });
+
+    it('is false for a row that moves', () => {
+      const list = listElement();
+      const [one, two, three] = ['1', '2', '3'].map(itemRow);
+      list.append(one, two, three);
+
+      expect(predictionAndOutcome([one], list, '2')).toEqual([false, false]);
+    });
+
+    it('is true for a consecutive block after its anchor and false once it has a gap', () => {
+      const list = listElement();
+      const [one, two, three, four] = ['1', '2', '3', '4'].map(itemRow);
+      list.append(one, two, three, four);
+
+      expect(predictionAndOutcome([two, three], list, '1')).toEqual([true, true]);
+      expect(predictionAndOutcome([two, four], list, '1')).toEqual([false, false]);
+    });
+
+    it('is false for a row of another list', () => {
+      const [source, target] = [listElement(), listElement()];
+      const [one, two] = ['1', '2'].map(itemRow);
+      source.append(one);
+      target.append(two);
+
+      expect(predictionAndOutcome([one], target, '2')).toEqual([false, false]);
+    });
+
+    it('is false when a non-item row sits between the anchor and the row', () => {
+      const list = listElement();
+      const [one, two] = ['1', '2'].map(itemRow);
+      list.append(one, showMoreRow('1'), two);
+
+      expect(predictionAndOutcome([two], list, '1')).toEqual([false, false]);
     });
   });
 

@@ -36,7 +36,7 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
   include_context "with an embedding model offered"
 
   subject(:rendered_component) do
-    with_request_url "/admin/llm_feature_bindings" do
+    with_request_url "/admin/semantic_search" do
       render_inline(described_class.new(semantic_index))
     end
   end

@@ -40,6 +40,7 @@ fa:
         origin_source: Origin source
         origin_url: Origin URL
         sharing: اشتراک‌گذاری
+        started_at: Start time
         statuses:
           active: فعال
           completed: تکمیل‌شده

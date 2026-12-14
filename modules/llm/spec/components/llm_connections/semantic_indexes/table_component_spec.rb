@@ -34,7 +34,7 @@ RSpec.describe LlmConnections::SemanticIndexes::TableComponent, type: :component
   let(:semantic_index) { create(:semantic_index, :ready) }
 
   subject(:rendered_component) do
-    with_request_url "/admin/llm_feature_bindings" do
+    with_request_url "/admin/semantic_search" do
       render_inline(described_class.new(rows: [semantic_index], active_semantic_index_id: nil))
     end
   end

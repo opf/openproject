@@ -33,17 +33,21 @@ module LlmConnections
 
     # Primer::Forms::Base.new assigns the builder itself and calls this with the
     # remaining keywords, so the builder must not appear in the signature.
-    def initialize(choice:, options:, inherit_label:, feature_key:, models_left_out: false,
-                   thinking_options: nil, settings_errors: {}, submitted_settings: {})
+    def initialize(choice:, options:, inherit_label:, feature_key:,
+                   thinking_options: nil, temperature_options: nil, settings_errors: {}, submitted_settings: {},
+                   model_caption: nil, model_required: false, input_width: nil)
       super()
       @choice = choice
       @model_options = options
       @inherit_label = inherit_label
       @feature_key = feature_key
-      @models_left_out = models_left_out
       @thinking_options = thinking_options
+      @temperature_options = temperature_options
       @settings_errors = settings_errors
       @submitted_settings = submitted_settings
+      @model_caption = model_caption
+      @model_required = model_required
+      @input_width = input_width
     end
 
     form do |f|
@@ -52,12 +56,16 @@ module LlmConnections
                              label: InferenceProvider.model_name.human,
                              provider: choice.provider,
                              blank_label: inherit_label,
+                             required: model_required,
+                             input_width:,
+                             validation_message: (model_validation_message unless choice.provider),
                              data: { test_selector: "llm-feature-binding--provider-#{feature_key}" })
 
       model_autocompleter(f) if choice.provider
       f.hidden(name: :llm_model_id, value: "") unless choice.provider
 
       thinking_field(f) if thinking_options
+      temperature_field(f) if temperature_options
 
       f.submit(
         name: :submit,
@@ -69,8 +77,46 @@ module LlmConnections
 
     private
 
-    attr_reader :choice, :model_options, :inherit_label, :feature_key, :models_left_out, :thinking_options,
-                :settings_errors, :submitted_settings
+    attr_reader :choice, :model_options, :inherit_label, :feature_key, :thinking_options,
+                :temperature_options, :settings_errors, :submitted_settings, :model_caption, :model_required,
+                :input_width
+
+    def temperature_field(form)
+      form.text_field(
+        name: :ai_text_assistant_temperature,
+        label: I18n.t(:setting_ai_text_assistant_temperature),
+        value: submitted_settings.fetch(:ai_text_assistant_temperature) { Setting.ai_text_assistant_temperature },
+        type: :number,
+        step: "any",
+        min: temperature_options.min,
+        max: temperature_max,
+        input_width: :xlarge,
+        caption: temperature_caption,
+        disabled: !temperature_editable?,
+        validation_message: settings_errors[:ai_text_assistant_temperature],
+        data: { test_selector: "llm-feature-binding--temperature" }
+      )
+    end
+
+    def temperature_editable?
+      temperature_options.kind.in?(%i[range free_text]) && Setting.ai_text_assistant_temperature_writable?
+    end
+
+    def temperature_max
+      return if temperature_options.max.nil?
+
+      stored = Float(Setting.ai_text_assistant_temperature.presence, exception: false)
+
+      [temperature_options.max, stored].compact.max
+    end
+
+    def temperature_caption
+      key = { free_text: "caption_free_text", unsupported: "unsupported", unavailable: "unavailable" }
+              .fetch(temperature_options.kind, "caption")
+      key = "muted_by_thinking" if temperature_options.muted_by_thinking
+
+      I18n.t(key, scope: "admin.llm_feature_bindings.form.temperature")
+    end
 
     def model_autocompleter(form)
       choice_autocompleter(form,
@@ -78,6 +124,8 @@ module LlmConnections
                            label: LlmFeatureBinding.human_attribute_name(:llm_model_id),
                            caption: model_caption,
                            validation_message: model_validation_message,
+                           required: model_required,
+                           input_width:,
                            options: model_options.map { |option| [option_label(option), option.model] },
                            selected: choice.model,
                            blank_label: inherit_label,
@@ -139,11 +187,6 @@ module LlmConnections
               .fetch(thinking_options.kind, "caption")
 
       I18n.t(key, scope: "admin.llm_feature_bindings.form.thinking")
-    end
-
-    # Says why only a few of the stored models are on offer.
-    def model_caption
-      I18n.t("admin.llm_feature_bindings.form.model_caption_ruled_out") if models_left_out
     end
 
     # The bound model stays choosable once it no longer qualifies, so that saving

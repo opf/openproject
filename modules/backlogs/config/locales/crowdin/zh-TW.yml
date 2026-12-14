@@ -40,6 +40,7 @@ zh-TW:
         origin_source: 來源系統
         origin_url: 來源 URL
         sharing: 共用
+        started_at: Start time
         statuses:
           active: 進行中
           completed: 已完成

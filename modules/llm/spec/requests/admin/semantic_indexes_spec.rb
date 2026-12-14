@@ -31,7 +31,8 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe "Admin semantic indexes", :skip_csrf,
-               type: :rails_request, with_flag: { llm_connection: true, semantic_search: true },
+               type: :rails_request, with_ee: %i[semantic_search],
+               with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   include_context "with an embedding model offered"
 
@@ -61,23 +62,36 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
   describe "with the semantic search flag on but pgvector unavailable" do
     before { allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false) }
 
-    it "shows the box below the pgvector warning on the feature configuration" do
+    it "shows the box below the pgvector warning" do
       create(:semantic_index, title: "Qwen3 baseline")
 
-      get llm_feature_bindings_path
+      get semantic_search_path
 
-      expect(page).to have_test_selector("llm-feature-bindings--pgvector-unavailable")
+      expect(page).to have_test_selector("llm-semantic-search--pgvector-unavailable")
       expect(page).to have_test_selector("llm-semantic-index--box", text: "Qwen3 baseline")
     end
 
     it "creates the semantic index" do
       post semantic_indexes_path, params: valid_params
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(SemanticIndex.sole).to have_attributes(title: "Nomic small")
       expect(SemanticIndex.sole.status).to eq("not_indexed")
     end
+  end
 
+  context "without an enterprise token", with_ee: false do
+    it "redirects the dialogs to the semantic search page" do
+      get new_dialog_semantic_indexes_path
+
+      expect(response).to redirect_to(semantic_search_path)
+    end
+
+    it "redirects the write actions to the semantic search page without creating" do
+      expect { post semantic_indexes_path, params: valid_params }.not_to change(SemanticIndex, :count)
+
+      expect(response).to redirect_to(semantic_search_path)
+    end
   end
 
   describe "as a non-admin" do
@@ -100,11 +114,11 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     end
   end
 
-  describe "GET /admin/llm_feature_bindings" do
-    it "lists the semantic indexes below the features" do
+  describe "GET /admin/semantic_search" do
+    it "lists the semantic indexes" do
       create(:semantic_index, title: "Qwen3 baseline")
 
-      get llm_feature_bindings_path
+      get semantic_search_path
 
       expect(response).to have_http_status(:ok)
       expect(page).to have_test_selector("llm-semantic-index--box", text: "Qwen3 baseline")
@@ -116,14 +130,14 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     it "marks semantic indexes with automatic updates disabled in the automatic indexing column" do
       create(:semantic_index, title: "Qwen3 baseline", automatic_updates: false)
 
-      get llm_feature_bindings_path
+      get semantic_search_path
 
       expect(page).to have_test_selector("llm-semantic-index--box",
                                          text: I18n.t("admin.semantic_indexes.automatic_indexing.disabled"))
     end
 
     it "shows an empty state while no semantic index exists" do
-      get llm_feature_bindings_path
+      get semantic_search_path
 
       expect(page).to have_test_selector("llm-semantic-index--box",
                                          text: I18n.t("admin.semantic_indexes.box.empty_title"))
@@ -131,10 +145,49 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
                                          text: I18n.t("admin.semantic_indexes.box.empty_description"))
     end
 
-    it "hides the box without the semantic search flag", with_flag: { llm_connection: true, semantic_search: false } do
-      get llm_feature_bindings_path
+    it "lists the page in the sidebar between the text assistant and MCP",
+       with_flag: { llm_connection: true, semantic_search: true, ai_text_actions: true } do
+      get semantic_search_path
 
-      expect(page).to have_no_test_selector("llm-semantic-index--box")
+      hrefs = page.all("#main-menu a").map { URI(it["href"]).path }
+      expect(hrefs.index(semantic_search_path))
+        .to be_between(hrefs.index(admin_text_actions_path), hrefs.index(mcp_configurations_path))
+    end
+
+    context "without an enterprise token", with_ee: false do
+      it "renders the enterprise banner instead of the semantic indexes" do
+        create(:semantic_index, title: "Qwen3 baseline")
+
+        get semantic_search_path
+
+        expect(response).to have_http_status(:ok)
+        expect(page).to have_test_selector("op-enterprise-banner")
+        expect(page).to have_css(".op-enterprise-banner h2", text: "Semantic search")
+        expect(page).to have_text(I18n.t("ee.upsell.semantic_search.description"))
+        expect(page).to have_text(/Available starting with the .*Professional/)
+        expect(page).to have_no_test_selector("llm-semantic-index--box")
+        expect(page).to have_css("[data-name='semantic_search'] .upsell-colored")
+      end
+    end
+
+    it "shows the feature caption in the page header" do
+      get semantic_search_path
+
+      expect(response.body).to include(I18n.t("llm.features.semantic_search.caption"))
+    end
+
+    it "does not exist without the semantic search flag", with_flag: { llm_connection: true, semantic_search: false } do
+      get semantic_search_path
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "sends the administrator to the LLM settings while the features are off",
+       with_settings: { llm_features_enabled: false } do
+      get semantic_search_path
+
+      expect(response).to redirect_to(llm_connection_path)
+      expect(flash[:notice]).to eq(I18n.t("admin.llm_connections.disabled_notice"))
     end
   end
 
@@ -292,7 +345,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
           patch semantic_index_path(semantic_index),
                 params: { semantic_index: { title: "Docs", provider_id: other_provider.id, llm_model_id: other_model.id } }
 
-          expect(response).to redirect_to(llm_feature_bindings_path)
+          expect(response).to redirect_to(semantic_search_path)
           expect(semantic_index.reload)
             .to have_attributes(llm_model: other_model, context_token_length: 4096, embedding_vector_dimensions: 1536)
         end
@@ -346,10 +399,10 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
   end
 
   describe "POST /admin/semantic_indexes" do
-    it "creates the semantic index and returns to the feature configuration" do
+    it "creates the semantic index and returns to the semantic search page" do
       post semantic_indexes_path, params: valid_params
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(SemanticIndex.sole).to have_attributes(title: "Nomic small", llm_model: embedding_model,
                                                     embedding_vector_dimensions: 768,
                                                     context_token_length: 2048,
@@ -386,7 +439,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       it "creates the semantic index with automatic updates enabled by default and schedules an indexing job" do
         post semantic_indexes_path, params: valid_params
 
-        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(response).to redirect_to(semantic_search_path)
         expect(SemanticIndex.sole.automatic_updates).to be(true)
         expect(index_jobs.map { it.serialized_params["arguments"] }).to eq([[SemanticIndex.sole.id]])
       end
@@ -394,7 +447,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       it "creates the semantic index with automatic updates disabled and schedules no indexing job" do
         post semantic_indexes_path, params: { semantic_index: valid_params[:semantic_index].merge(automatic_updates: "0") }
 
-        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(response).to redirect_to(semantic_search_path)
         expect(SemanticIndex.sole.automatic_updates).to be(false)
         expect(index_jobs).to be_empty
       end
@@ -422,7 +475,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       patch semantic_index_path(semantic_index),
             params: { semantic_index: { title: "Qwen3 production", description: "Production index" } }
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(semantic_index.reload).to have_attributes(title: "Qwen3 production", description: "Production index")
     end
 
@@ -430,7 +483,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       patch semantic_index_path(semantic_index),
             params: { semantic_index: { batch_size: 10 } }
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(semantic_index.reload.batch_size).to eq(10)
     end
 
@@ -442,7 +495,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
       patch semantic_index_path(semantic_index), params: { semantic_index: { llm_model_id: other_model.id } }
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(semantic_index.reload).to have_attributes(llm_model: other_model, status: "ready")
     end
 
@@ -460,7 +513,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       patch semantic_index_path(semantic_index),
             params: { semantic_index: { automatic_updates: "0" } }
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(semantic_index.reload.automatic_updates).to be(false)
 
       patch semantic_index_path(semantic_index),
@@ -479,16 +532,16 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     it "deletes the semantic index" do
       delete semantic_index_path(semantic_index)
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(SemanticIndex.count).to eq(0)
     end
   end
 
-  describe "the list on the feature configuration page" do
+  describe "the list on the semantic search page" do
     let!(:semantic_index) { create(:semantic_index, title: "Docs") }
 
     it "names the inference provider of each semantic index next to its model" do
-      get llm_feature_bindings_path
+      get semantic_search_path
 
       row = page.find("[data-test-selector='llm-semantic-index--row-#{semantic_index.id}']")
       expect(row).to have_text(semantic_index.llm_model.inference_provider.title)
@@ -500,7 +553,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     let!(:semantic_index) { create(:semantic_index, title: "Qwen3 baseline") }
 
     it "offers disabling automatic indexing in the action menu" do
-      get llm_feature_bindings_path
+      get semantic_search_path
 
       expect(page).to have_test_selector("llm-semantic-index--disable-automatic-indexing-#{semantic_index.id}",
                                          text: I18n.t("admin.semantic_indexes.menu.disable_automatic_indexing"))
@@ -510,7 +563,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       before { semantic_index.update!(automatic_updates: false) }
 
       it "offers enabling automatic indexing in the action menu" do
-        get llm_feature_bindings_path
+        get semantic_search_path
 
         expect(page).to have_test_selector("llm-semantic-index--enable-automatic-indexing-#{semantic_index.id}",
                                            text: I18n.t("admin.semantic_indexes.menu.enable_automatic_indexing"))
@@ -526,7 +579,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       it "disables automatic indexing without scheduling an indexing job" do
         post toggle_automatic_indexing_semantic_index_path(semantic_index)
 
-        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(response).to redirect_to(semantic_search_path)
         expect(flash[:notice])
           .to eq(I18n.t("admin.semantic_indexes.toggle_automatic_indexing.disabled", title: semantic_index.title))
         expect(semantic_index.reload.automatic_updates).to be(false)
@@ -538,7 +591,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
         post toggle_automatic_indexing_semantic_index_path(semantic_index)
 
-        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(response).to redirect_to(semantic_search_path)
         expect(flash[:notice])
           .to eq(I18n.t("admin.semantic_indexes.toggle_automatic_indexing.enabled", title: semantic_index.title))
         expect(semantic_index.reload.automatic_updates).to be(true)
@@ -551,7 +604,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
         it "disabling automatic indexing discards the ongoing indexing jobs" do
           post toggle_automatic_indexing_semantic_index_path(semantic_index)
 
-          expect(response).to redirect_to(llm_feature_bindings_path)
+          expect(response).to redirect_to(semantic_search_path)
           expect(semantic_index.reload.automatic_updates).to be(false)
           expect(semantic_index).not_to be_indexing
           expect(semantic_index.indexing_batch.jobs.unfinished).to be_empty
@@ -567,7 +620,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     before { connection.feature_bindings.create!(feature_key: "semantic_search", semantic_index: current) }
 
     it "groups the active semantic index above the others" do
-      get llm_feature_bindings_path
+      get semantic_search_path
 
       rows = page.all("[data-test-selector^='llm-semantic-index--row-']")
       expect(rows.pluck("data-test-selector"))
@@ -595,7 +648,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     it "activates a ready semantic index" do
       post activate_semantic_index_path(candidate)
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(flash[:notice]).to eq(I18n.t("admin.semantic_indexes.activate.success", title: candidate.title))
       expect(SemanticIndex.semantic_search_binding.semantic_index).to eq(candidate)
     end
@@ -603,7 +656,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     it "deletes the active semantic index and switches off semantic search" do
       delete semantic_index_path(current)
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(response).to redirect_to(semantic_search_path)
       expect(flash[:notice]).to eq(I18n.t(:notice_successful_delete))
       expect(SemanticIndex.exists?(current.id)).to be(false)
       expect(SemanticIndex.active).to be_nil

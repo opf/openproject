@@ -148,6 +148,9 @@ sv:
   caption_meeting_template_select: Välj en mall för att automatiskt kopiera dess dagordningspunkter
   caption_template_project_select: Välj i vilket projekt mötesmallen ska skapas
   description_attended: deltog
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Misslyckades med att skicka meddelande.
   error_notification_with_errors: 'Det gick inte att skicka underrättelse. Följande mottagare kunde inte underrättas: %{recipients}'
   events:
@@ -724,6 +727,7 @@ sv:
   text_agenda_backlog_clear_description: 'Är du säker på att du vill ta bort alla objekt som för närvarande finns i agendans backlog? Denna åtgärd är inte reversibel.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} inställda möten"
   text_agenda_item_dialog_skipping_cancelled_one: inställt möte den %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} stängda möten"
@@ -737,6 +741,7 @@ sv:
   text_agenda_item_no_available_occurrence: Det finns inga kommande förekomster tillgängliga.
   text_agenda_item_no_notes: Inga anteckningar tillhandahållna
   text_agenda_item_not_editable_anymore: Denna dagordningspunkt är inte längre redigerbar.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Dagordningspunkt "%{title}"
   text_agenda_work_package_deleted: Dagordningspunkt för borttaget arbetspaket
   text_backlog_clear_error: Ett eller flera fel inträffade när backlog skulle rensas.
@@ -774,6 +779,7 @@ sv:
   text_meeting_template_blank_slate: Du kan skapa en ny mall för engångsmöten
   text_meeting_template_blank_slate_heading: Det finns inga mallar att visa
   text_meeting_template_sharing_description: Den här mallen kan delas med delprojekt eller andra projekt i den här instansen. Endast dagordningspunkter och bilagor kopieras.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Detta mail innehåller en ics-post för mötet nedan:'
   text_onetime_meeting_template_banner: Du redigerar för närvarande en mötesmall. Du kan använda den här mallen för att skapa engångsmöten med en fördefinierad dagordning. Ändringar påverkar inte möten som redan har skapats.
   text_onetime_meeting_template_empty_description: Lägg till dagordningspunkter, avsnitt och bilagor här. De ingår i varje möte som skapas med denna mall.

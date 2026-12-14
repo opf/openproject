@@ -40,6 +40,7 @@ tr:
         origin_source: Origin source
         origin_url: Origin URL
         sharing: Paylaşım
+        started_at: Start time
         statuses:
           active: Aktif
           completed: Tamamlandı
