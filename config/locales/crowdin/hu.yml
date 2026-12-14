@@ -2549,6 +2549,7 @@ hu:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: jelenleg látható
     is_inactive: jelenleg nem látható
@@ -2597,6 +2598,8 @@ hu:
         date: ÉÉÉÉ-HH-NN (ISO 8601 dátum kötelező)
         datetime: ÉÉÉÉ-HH-NNÓó:pp:ss[.lll][+óó:pp] (bármely kompatibilis ISO 8601 dátumidő)
         duration: ISO 8601 időtartam
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: A várt CONTENT-TYPE '%{content_type}', a kapott '%{actual}'.
       invalid_format: 'Érvénytelen formátum tulajdonság "%{property}": várható formátum "%{expected_format}", de "%{actual}" kapott.'
       invalid_json: A kérelem nem értelmezhető JSON -ként.
@@ -7087,9 +7090,6 @@ hu:
 
         '
       registration: Registration
-      remapping_existing_users_hint: 'If enabled, allows any configured identity provider to login existing users based on their username, even if the user never signed in through that provider before. This can be useful when migrating the OpenProject instance to a new SSO provider, but is not recommended when using a provider that is not trusted by all users of your instance.
-
-        '
       sso: Single Sign-On (SSO)
     brute_force_prevention: Felhasználó automatikus blokkolása
     date_format:

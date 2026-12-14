@@ -6,6 +6,7 @@ uk:
         oidc_group_name: Ідентифікатор групи OpenID
       openid_connect/provider:
         acr_values: Значення ACR
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Кінцева точка авторизації
         claims: Запити
         client_id: ID клієнта
@@ -73,6 +74,9 @@ uk:
         title: Тестові регулярні вирази
     instructions:
       acr_values: 'Надсилайте необов’язкові запити в простішому форматі. Щоб дізнатися більше, ознайомтеся з [нашою документацією щодо acr_values](docs_url).
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'Ви також можете надсилати запити на кінцеві точки даних користувача й маркера ID. Щоб дізнатися більше, ознайомтеся з [нашою документацією щодо OpenID Connect](docs_url).

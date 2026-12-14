@@ -2389,6 +2389,7 @@ vi:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: Đang hiển thị
     is_inactive: hiện tại không hiển thị
@@ -2437,6 +2438,8 @@ vi:
         date: YYYY-MM-DD (chỉ nhận ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (bất kỳ ngày giờ ISO 8601 tương thích nào)
         duration: Thời lượng ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Dự kiến ​​CONTENT-TYPE là '%{content_type}' nhưng lại nhận được '%{actual}'.
       invalid_format: 'Định dạng không hợp lệ cho thuộc tính ''%{property}'': Định dạng dự kiến ​​là ''%{expected_format}'' nhưng lại có ''%{actual}''.'
       invalid_json: Không thể phân tích cú pháp yêu cầu dưới dạng JSON.
@@ -6800,9 +6803,6 @@ vi:
 
         '
       registration: đăng ký
-      remapping_existing_users_hint: 'Nếu được bật, sẽ cho phép mọi nhà cung cấp danh tính được định cấu hình đăng nhập người dùng hiện tại dựa trên tên người dùng của họ, ngay cả khi người dùng chưa từng đăng nhập thông qua nhà cung cấp đó trước đây. Điều này có thể hữu ích khi di chuyển phiên bản OpenProject sang nhà cung cấp SSO mới, nhưng không được khuyến nghị khi sử dụng nhà cung cấp không được tất cả người dùng phiên bản của bạn tin cậy.
-
-        '
       sso: Đăng nhập một lần (SSO)
     brute_force_prevention: Tự động chặn người dùng
     date_format:

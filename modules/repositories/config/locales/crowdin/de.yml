@@ -3,7 +3,7 @@ de:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Webhook Benutzer
+        gitlab_user: Webhook-Benutzer
         url: GitLab URL
         webhook_secret: Webhook Geheimnis
       repositories/provider:
@@ -118,7 +118,7 @@ de:
       updated_at: Aktualisiert am %{date_time}.
       updated_by: Zuletzt aktualisiert von %{name}.
     merge_request_component:
-      job_list_title: Jobs of the pipeline
+      job_list_title: Aufträge der Pipeline
       pipeline_statuses:
         canceled: Abgebrochen
         canceling: Wird abgebrochen
@@ -133,7 +133,7 @@ de:
         success: Erfolgreich
         waiting_for_callback: Wartet auf Callback
         waiting_for_resource: Warten auf Ressource
-      show_pipeline_details: Show pipeline details
+      show_pipeline_details: Pipeline-Details anzeigen
       states:
         closed: Geschlossen
         locked: Gesperrt

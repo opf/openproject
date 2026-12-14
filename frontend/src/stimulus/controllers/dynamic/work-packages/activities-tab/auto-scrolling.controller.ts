@@ -57,6 +57,8 @@ export default class AutoScrollingController extends BaseController {
 
   private settleWindow!:SettleWindow;
 
+  private initialScrollHandled = false;
+
   connect() {
     super.connect();
 
@@ -67,7 +69,11 @@ export default class AutoScrollingController extends BaseController {
 
     window.addEventListener('hashchange', this.scrollToHashAnchor, { signal: this.abortController.signal });
     this.element.addEventListener('click', this.handleCommentReferenceClick, { signal: this.abortController.signal });
-    this.handleInitialScroll();
+
+    if (!this.initialScrollHandled) {
+      this.initialScrollHandled = true;
+      this.handleInitialScroll();
+    }
   }
 
   disconnect() {

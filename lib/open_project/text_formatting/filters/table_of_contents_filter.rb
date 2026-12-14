@@ -49,6 +49,7 @@ module OpenProject::TextFormatting
           anchor["aria-hidden"] = "true"
           anchor.remove_attribute("aria-label") # Commonmarker only labels it in English
           anchor.remove_attribute("id") # avoid duplicate id with heading; only heading keeps the id
+          node.add_child(anchor)
         end
         node["id"] = "#{fragment_id_prefix}#{id}"
       end

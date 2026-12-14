@@ -348,7 +348,7 @@ ca:
     general_text_no: 'no'
     general_text_yes: sí
     global_search:
-      all_keywords_must_be_included: All keywords must be included
+      all_keywords_must_be_included: Han d'aparèixer totes les paraules clau
       all_projects: En tots els projectes
       close_search: Tanca la cerca
       current_project: En aquest projecte

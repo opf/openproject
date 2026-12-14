@@ -2387,6 +2387,7 @@ ko:
         title: AI 결과
         try_again: 다시 시도
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: 콘텐츠
     is_active: 현재 표시됨
     is_inactive: 현재 표시 안 됨
@@ -2435,6 +2436,8 @@ ko:
         date: YYYY-MM-DD(ISO 8601 날짜만)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm](호환되는 모든 ISO 8601 날짜/시간)
         duration: ISO 8601 기간
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: 예상되는 CONTENT-TYPE 은 '%{content_type}' 이지만, '%{actual}' 을 응답 받았습니다.
       invalid_format: "'%{property}' 속성에 대한 잘못된 형식: '%{expected_format}' 같은 형식이 필요하지만 '%{actual}'이(가) 있습니다."
       invalid_json: 요청을 JSON으로 구문 분석할 수 없습니다.
@@ -6797,9 +6800,6 @@ ko:
 
         '
       registration: 등록
-      remapping_existing_users_hint: '활성화된 경우, 사용자가 이전에 해당 공급자를 통해 로그인한 적이 없더라도, 구성된 모든 ID 공급자가 사용자 이름을 기반으로 기존 사용자에 로그인하도록 허용합니다. 이 옵션은 OpenProject 인스턴스를 새 SSO 공급자로 마이그레이션할 때 유용할 수 있지만 인스턴스의 일부 사용자가 신뢰하지 않는 공급자를 이용할 때는 권장되지 않습니다.
-
-        '
       sso: SSO(Single Sign-On)
     brute_force_prevention: 자동화된 사용자 차단
     date_format:

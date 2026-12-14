@@ -194,7 +194,7 @@ RSpec.describe "Recurring meetings show",
              state: :open)
     end
 
-    it "does not show the meeting ended blankslate" do
+    it "does not show the meeting ended blankslate", with_settings: { session_ttl_enabled: false } do
       travel_to(Time.zone.today + 9.hours) do
         get project_recurring_meeting_path(project, recurring_meeting)
       end

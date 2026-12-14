@@ -27,10 +27,16 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Sprints::Scopes::NotCompleted
-  extend ActiveSupport::Concern
+class AddAllowRemappingOfExistingUsersToAuthProviders < ActiveRecord::Migration[8.1]
+  def up
+    add_column :auth_providers, :allow_remapping_of_existing_users, :boolean, null: false, default: false
 
-  def not_completed
-    !completed
+    if Setting.oauth_allow_remapping_of_existing_users?
+      execute "UPDATE auth_providers SET allow_remapping_of_existing_users = true"
+    end
+  end
+
+  def down
+    remove_column :auth_providers, :allow_remapping_of_existing_users
   end
 end
