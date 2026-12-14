@@ -60,7 +60,7 @@ class CategoriesController < ApplicationController
     end
   end
 
-  def destroy # rubocop:disable Metrics/AbcSize
+  def destroy
     @issue_count = @category.categorized_work_packages.count
     if @issue_count == 0
       delete_category
