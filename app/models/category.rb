@@ -53,15 +53,9 @@ class Category < ApplicationRecord
   # If a category is specified, issues are reassigned to this category
   def destroy(reassign_to = nil)
     transaction do
-      work_package_ids = work_package_categories.pluck(:work_package_id) | work_packages.pluck(:id)
+      WorkPackage.update_categories_from_deletion(self, reassign_to: reassignment_target(reassign_to))
 
-      if reassign_to.is_a?(Category) && reassign_to.project == project
-        reassign_work_package_categories_to(reassign_to)
-      end
-
-      destroy_without_reassign.tap do |destroyed|
-        resync_first_category(work_package_ids) if destroyed
-      end
+      destroy_without_reassign
     end
   end
 
@@ -73,23 +67,7 @@ class Category < ApplicationRecord
 
   private
 
-  def reassign_work_package_categories_to(other)
-    work_package_categories
-      .where.not(work_package_id: other.work_package_categories.select(:work_package_id))
-      .update_all(category_id: other.id, updated_at: Time.current)
-  end
-
-  # TODO: remove on FND-288, together with the single-value category_id column it keeps in sync.
-  def resync_first_category(work_package_ids)
-    return if work_package_ids.empty?
-
-    first_category_id = WorkPackageCategory
-                          .joins(:category)
-                          .where(WorkPackageCategory.arel_table[:work_package_id].eq(WorkPackage.arel_table[:id]))
-                          .merge(Category.alphabetical)
-                          .limit(1)
-                          .select(:category_id)
-
-    WorkPackage.where(id: work_package_ids).update_all(["category_id = (?)", first_category_id])
+  def reassignment_target(category)
+    category if category.is_a?(Category) && category != self && category.project == project
   end
 end

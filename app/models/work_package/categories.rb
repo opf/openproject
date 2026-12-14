@@ -42,6 +42,31 @@ module WorkPackage::Categories
     attr_accessor :category_ids_replacements
   end
 
+  class_methods do
+    def update_categories_from_deletion(category, reassign_to: nil)
+      referencing_category(category).find_each do |work_package|
+        replace_category(work_package, category, reassign_to)
+      end
+    end
+
+    private
+
+    def replace_category(work_package, category, reassign_to)
+      remaining_ids = work_package.work_package_categories.pluck(:category_id) - [category.id]
+      work_package.category_ids_replacements = remaining_ids | [reassign_to&.id].compact
+
+      return if work_package.save(validate: false)
+
+      Rails.logger.error "Failed to remove category from work package ##{work_package.id}: " \
+                         "#{work_package.errors.full_messages.to_sentence}"
+    end
+
+    def referencing_category(category)
+      where(id: WorkPackageCategory.where(category_id: category.id).select(:work_package_id))
+        .or(where(category_id: category.id))
+    end
+  end
+
   def override_categories? = !category_ids_replacements.nil?
 
   def effective_categories

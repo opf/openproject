@@ -158,5 +158,96 @@ RSpec.describe Category do
         expect(other_work_package.reload.category_id).to eq target.id
       end
     end
+
+    context "when journaling", with_settings: { journal_aggregation_time_minutes: 0 } do
+      current_user { create(:admin) }
+
+      let(:other_category) { create(:category, project:) }
+
+      def journaled_category_ids(work_package)
+        Journal::WorkPackageCategoryJournal.where(journal: work_package.reload.last_journal).pluck(:category_id)
+      end
+
+      shared_examples "a journaled category deletion" do
+        it "journals the removal once, authored by the current user" do
+          expect { created_category.destroy }
+            .to change { work_package.journals.count }.by(1)
+
+          expect(work_package.reload.last_journal.user).to eq User.current
+          expect(journaled_category_ids(work_package)).to be_empty
+        end
+
+        it "journals the change to the category it reassigns to" do
+          created_category.destroy(other_category)
+
+          expect(work_package.reload.last_journal.details["categories"])
+            .to eq [created_category.id.to_s, other_category.id.to_s]
+          expect(journaled_category_ids(work_package)).to contain_exactly(other_category.id)
+        end
+
+        it "journals a work package that only has the single-value category set" do
+          WorkPackageCategory.where(work_package:).delete_all
+
+          expect { created_category.destroy }
+            .to change { work_package.journals.count }.by(1)
+        end
+      end
+
+      context "when a work package does not have the category" do
+        let!(:unaffected_work_package) { create(:work_package, project:) }
+
+        it "does not journal it" do
+          expect { created_category.destroy }
+            .not_to change { unaffected_work_package.journals.count }
+        end
+      end
+
+      context "when reassigning to the category itself" do
+        it "journals the removal" do
+          expect { created_category.destroy(created_category) }
+            .to change { work_package.journals.count }.by(1)
+
+          expect(journaled_category_ids(work_package)).to be_empty
+        end
+      end
+
+      context "when the work package holds invalid data" do
+        before { work_package.update_column(:estimated_hours, -1) }
+
+        it "reassigns it to the target category and journals the change once" do
+          expect { created_category.destroy(other_category) }
+            .to change { work_package.journals.count }.by(1)
+
+          expect(journaled_category_ids(work_package)).to contain_exactly(other_category.id)
+        end
+      end
+
+      context "with multiple categories disabled",
+              with_flag: { work_package_multiple_categories: false },
+              with_settings: { work_package_multiple_categories: false } do
+        it_behaves_like "a journaled category deletion"
+      end
+
+      context "with multiple categories enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        it_behaves_like "a journaled category deletion"
+
+        context "when the work package already has the category it reassigns to" do
+          before do
+            work_package.category_ids_replacements = [created_category.id, other_category.id]
+            work_package.save!
+          end
+
+          it "journals the removal only" do
+            created_category.destroy(other_category)
+
+            expect(work_package.reload.last_journal.details["categories"])
+              .to eq [[created_category.id, other_category.id].sort.join(","), other_category.id.to_s]
+            expect(journaled_category_ids(work_package)).to contain_exactly(other_category.id)
+          end
+        end
+      end
+    end
   end
 end
