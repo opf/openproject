@@ -584,11 +584,9 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
 
     switch (intent.chord) {
       case 'toggle':
-        if (this.selecting.occurrenceAt(position)) {
-          event.preventDefault();
-          if (selectionEnabled && !event.repeat) {
-            this.selecting.toggle(position);
-          }
+        event.preventDefault();
+        if (selectionEnabled && !event.repeat) {
+          this.selecting.toggle(position);
         }
         return;
       case 'selectAll':
