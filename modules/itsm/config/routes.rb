@@ -36,6 +36,12 @@ Rails.application.routes.draw do
         get :edit_server_configuration
         get :close_server_configuration
       end
+
+      resources :mail_servers, only: %i[] do
+        resource :health_status_report, controller: "health_status", only: %i[show create] do
+          post :create_health_status_report
+        end
+      end
     end
   end
 

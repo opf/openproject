@@ -30,6 +30,15 @@ See COPYRIGHT and LICENSE files for more details.
 
 <%= render(ITSM::Admin::PageHeaderComponent.new) %>
 
-<%= render(ITSM::Admin::HelpdeskToggleComponent.new) %>
+<%=
+  render(Primer::Alpha::Layout.new(stacking_breakpoint: :lg)) do |page|
+    page.with_main do
+      concat(render(ITSM::Admin::HelpdeskToggleComponent.new))
+      concat(render(ITSM::Admin::HelpdeskSettingsComponent.new(enabled: @helpdesk_enabled, wizard: @wizard)))
+    end
 
-<%= render(ITSM::Admin::HelpdeskSettingsComponent.new(enabled: @helpdesk_enabled, wizard: @wizard)) %>
+    page.with_sidebar(col_placement: :end, row_placement: :end) do
+      render(ITSM::Admin::SidePanelComponent.new)
+    end
+  end
+%>
