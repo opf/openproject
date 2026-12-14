@@ -53,10 +53,6 @@ module LlmConnections
       offerable_models.map { |model| Option.new(model:, qualifies: qualifying_models.include?(model)) }
     end
 
-    def models_left_out?
-      (models_of_kind - qualifying_models).without(bound_model).any?
-    end
-
     private
 
     attr_reader :provider, :feature, :bound_model

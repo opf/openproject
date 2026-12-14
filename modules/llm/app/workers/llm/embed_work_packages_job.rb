@@ -55,6 +55,7 @@ module Llm
 
     def perform(semantic_index_id, work_package_ids)
       return unless OpenProject::Llm::Features[:semantic_search].available?
+      return unless EnterpriseToken.allows_to?(Llm::WorkPackages::SemanticSearch::ENTERPRISE_FEATURE)
 
       semantic_index = SemanticIndex.find_by(id: semantic_index_id)
       return if semantic_index.blank?

@@ -39,7 +39,7 @@ module AI
           label: attribute_name(:label),
           required: true,
           caption: I18n.t("admin.text_actions.form.label_caption"),
-          input_width: :large
+          input_width: :xlarge
         )
 
         f.text_area(
@@ -65,7 +65,7 @@ module AI
           name: :usage_scope,
           label: attribute_name(:usage_scope),
           caption: I18n.t("admin.text_actions.form.usage_scope_caption"),
-          input_width: :large,
+          input_width: :xlarge,
           include_blank: false,
           data: {
             show_when_value_selected_target: "cause",

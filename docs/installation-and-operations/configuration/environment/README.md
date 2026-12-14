@@ -315,7 +315,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_NEW__PROJECT__USER__ROLE__ID` | `nil` | Role given to a non-admin user who creates a project |
 | `OPENPROJECT_NOTIFICATIONS__HIDDEN` | `false` |  |
 | `OPENPROJECT_NOTIFICATIONS__POLLING__INTERVAL` | `60000` |  |
-| `OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS` | `true` | When set to false, prevent users from other identity providers to take over accounts that exist in OpenProject. |
+| `OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS` | `true` | Deprecated. Only read once during the upgrade, to copy its value to the remapping option of each existing identity provider. |
 | `OPENPROJECT_OMNIAUTH__DIRECT__LOGIN__PROVIDER` | `nil` | Clicking on login sends a login request to the specified OmniAuth provider. |
 | `OPENPROJECT_ONBOARDING__ENABLED` | `true` | Enable or disable onboarding guided tour for new users |
 | `OPENPROJECT_OPENID__CONNECT` | `{}` | Provide a OIDC provider and sync its settings through ENV |
@@ -389,8 +389,8 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_SENDMAIL__ARGUMENTS` | `"-i"` | Arguments to call sendmail with in case it is configured as outgoing email setup |
 | `OPENPROJECT_SENDMAIL__LOCATION` | `"/usr/sbin/sendmail"` | Location of sendmail to call if it is configured as outgoing email setup |
 | `OPENPROJECT_SESSION__COOKIE__NAME` | `"_open_project_session"` | Set session cookie name |
-| `OPENPROJECT_SESSION__TTL` | `120` | Session expiration time after inactivity |
-| `OPENPROJECT_SESSION__TTL__ENABLED` | `false` | Session expires |
+| `OPENPROJECT_SESSION__TTL` | `15` | Session expiration time after inactivity |
+| `OPENPROJECT_SESSION__TTL__ENABLED` | `true` | Session expires |
 | `OPENPROJECT_SHOW__COMMUNITY__LINKS` | `true` | Enable or disable links to OpenProject community instances |
 | `OPENPROJECT_SHOW__PENDING__MIGRATIONS__WARNING` | `true` | Enable or disable warning bar in case of pending migrations |
 | `OPENPROJECT_SHOW__PRODUCT__VERSION` | `true` | Show product version information in the administration section |

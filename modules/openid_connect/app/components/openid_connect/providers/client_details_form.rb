@@ -82,6 +82,13 @@ module OpenIDConnect
           disabled: provider.seeded_from_env?,
           required: true
         )
+        f.check_box(
+          name: :allow_remapping_of_existing_users,
+          label: OpenIDConnect::Provider.human_attribute_name(:allow_remapping_of_existing_users),
+          caption: I18n.t("openid_connect.instructions.allow_remapping_of_existing_users"),
+          disabled: provider.seeded_from_env?,
+          required: false
+        )
       end
     end
   end

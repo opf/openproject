@@ -33,6 +33,9 @@ class MeetingAgendaItemsController < ApplicationController
   include OpTurbo::FlashStreamHelper
   include Meetings::AgendaComponentStreams
   include Meetings::PresentationNavigation
+  include SortableLists::DropRequestValidation
+
+  configure_drop_request list_id_scoped: true, list_type: MeetingAgendaItem::SORTABLE_LIST_TYPE
 
   load_and_authorize_with_permission_in_project :manage_agendas
   authorize_with_permission :add_work_packages,
@@ -42,18 +45,18 @@ class MeetingAgendaItemsController < ApplicationController
 
   before_action :set_meeting
   before_action :set_agenda_item_type, only: %i[new create]
-  before_action :set_meeting_agenda_item,
-                except: %i[new cancel_new create]
-  before_action :set_current_occurrence,
-                only: %i[new cancel_new edit cancel_edit create update destroy drop move move_to_section_dialog
-                         convert_to_work_package]
   before_action :set_presentation_mode,
-                only: %i[new cancel_new edit cancel_edit create update destroy drop move move_to_section_dialog
+                only: %i[new cancel_new edit cancel_edit create update destroy move_to_backlog move_to_section_dialog
                          convert_to_work_package move_to_next_meeting move_to_next_meeting_dialog]
+  before_action :set_meeting_agenda_item,
+                except: %i[new cancel_new create drop move_to_backlog move_to_current_meeting]
+  before_action :set_agenda_item_to_move, only: %i[drop move_to_backlog move_to_current_meeting]
+  before_action :set_current_occurrence,
+                only: %i[new cancel_new edit cancel_edit create update destroy move_to_section_dialog
+                         convert_to_work_package]
   before_action :check_recurring_meeting_param,
                 only: %i[move_to_next_meeting move_to_next_meeting_dialog duplicate_in_next_meeting
                          duplicate_in_next_meeting_dialog]
-  before_action :assign_drop_params, only: %i[drop]
   before_action :set_relative_insert, only: %i[new create cancel_new]
 
   def new
@@ -93,11 +96,11 @@ class MeetingAgendaItemsController < ApplicationController
 
   def edit
     if @meeting_agenda_item.editable?
-      update_item_via_turbo_stream(state: :edit,
-                                   display_notes_input: params[:display_notes_input],
-                                   presentation_mode: @presentation_mode,
-                                   slide: @slide,
-                                   current_occurrence: @current_occurrence)
+      replace_item_via_turbo_stream(state: :edit,
+                                    display_notes_input: params[:display_notes_input],
+                                    presentation_mode: @presentation_mode,
+                                    slide: @slide,
+                                    current_occurrence: @current_occurrence)
     else
       update_all_via_turbo_stream
       render_error_flash_message_via_turbo_stream(message: t("text_meeting_not_editable_anymore"))
@@ -107,10 +110,10 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def cancel_edit
-    update_item_via_turbo_stream(state: :show,
-                                 current_occurrence: @current_occurrence,
-                                 presentation_mode: @presentation_mode,
-                                 slide: @slide)
+    replace_item_via_turbo_stream(state: :show,
+                                  current_occurrence: @current_occurrence,
+                                  presentation_mode: @presentation_mode,
+                                  slide: @slide)
 
     respond_with_turbo_streams
   end
@@ -145,16 +148,17 @@ class MeetingAgendaItemsController < ApplicationController
         update_header_component_via_turbo_stream
         update_sidebar_details_component_via_turbo_stream
       end
-      update_item_via_turbo_stream(current_occurrence: @current_occurrence,
-                                   presentation_mode: @presentation_mode,
-                                   slide: @slide)
+      replace_item_via_turbo_stream(current_occurrence: @current_occurrence,
+                                    presentation_mode: @presentation_mode,
+                                    slide: @slide)
       update_section_header_via_turbo_stream(meeting_section: @meeting_agenda_item.meeting_section)
     else
+      restore_stale_section
       # show errors
-      update_item_via_turbo_stream(state: :edit,
-                                   current_occurrence: @current_occurrence,
-                                   presentation_mode: @presentation_mode,
-                                   slide: @slide)
+      replace_item_via_turbo_stream(state: :edit,
+                                    current_occurrence: @current_occurrence,
+                                    presentation_mode: @presentation_mode,
+                                    slide: @slide)
       render_base_error_in_flash_message_via_turbo_stream(call.errors)
     end
 
@@ -190,38 +194,35 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def drop
-    @meeting = @current_occurrence if @current_occurrence.present?
+    return respond_with_refused_move(I18n.t(:error_invalid_list_move_anchor)) unless valid_drop_request?
+
+    respond_to_agenda_move(drop_agenda_item(list_id: drop_params[:list_id], prev_id: drop_params[:prev_id]))
+  end
+
+  def move_to_backlog
+    backlog = @meeting.backlog
+    return refuse_move(I18n.t(:text_meeting_without_backlog)) if backlog.nil?
+    return refuse_move(I18n.t(:text_agenda_item_already_in_backlog)) if @meeting_agenda_item.in_backlog?
+
     previous_index = presentation_previous_index
+    call = append_agenda_item(backlog)
 
-    call = if @target_id.nil?
-             update_agenda_item(meeting: @current_occurrence, meeting_section: nil)
-           else
-             ::MeetingAgendaItems::DropService
-               .new(user: current_user, meeting_agenda_item: @meeting_agenda_item)
-               .call(target_id: @target_id, position: @position)
-           end
-
-    if @presentation_mode && call.success?
+    if call.failure?
+      refuse_move(call.message)
+    elsif @presentation_mode
       advance_presentation_after_move(previous_index, t(:text_agenda_item_moved_to_backlog))
     else
-      handle_agenda_item_update_on_move(call)
+      respond_to_agenda_move(call)
     end
   end
 
-  def move
-    @meeting = @current_occurrence if @current_occurrence.present?
+  def move_to_current_meeting
+    return respond_with_refused_move(I18n.t(:text_agenda_item_not_in_backlog)) unless @meeting_agenda_item.in_backlog?
 
-    call = update_agenda_item(move_to: params[:move_to]&.to_sym)
+    section = @meeting.sections.last
+    call = section ? append_agenda_item(section) : update_agenda_item(meeting: @meeting, meeting_section: nil)
 
-    if call.success?
-      update_agenda_via_turbo_stream
-      update_header_component_via_turbo_stream
-      update_backlog_via_turbo_stream(collapsed: ActiveModel::Type::Boolean.new.cast(params[:collapsed]))
-    else
-      generic_call_failure_response(call)
-    end
-
-    respond_with_turbo_streams
+    respond_to_agenda_move(call)
   end
 
   def move_to_next_meeting_dialog
@@ -334,8 +335,8 @@ class MeetingAgendaItemsController < ApplicationController
         update_header_component_via_turbo_stream
         update_sidebar_details_component_via_turbo_stream
       end
-      update_item_via_turbo_stream(current_occurrence: @current_occurrence,
-                                   presentation_mode: @presentation_mode)
+      replace_item_via_turbo_stream(current_occurrence: @current_occurrence,
+                                    presentation_mode: @presentation_mode)
     else
       form_component = MeetingAgendaItems::ConvertToWorkPackage::CreateFormComponent.new(
         work_package: call.result,
@@ -358,9 +359,7 @@ class MeetingAgendaItemsController < ApplicationController
     meeting_section = section_scope.find_by(id: params[:meeting_agenda_item][:meeting_section_id])
     @meeting = meeting_section.meeting unless meeting_section.backlog?
 
-    call = update_agenda_item(meeting_section:)
-
-    handle_agenda_item_update_on_move(call)
+    respond_to_section_move(update_agenda_item(meeting_section:))
   end
 
   private
@@ -486,6 +485,13 @@ class MeetingAgendaItemsController < ApplicationController
     end
   end
 
+  # A section deleted while the form was open leaves the item without one to render in
+  def restore_stale_section
+    return if @meeting_agenda_item.meeting_section
+
+    @meeting_agenda_item.restore_attributes(%w[meeting_id meeting_section_id])
+  end
+
   # In case we updated the meeting as part of the service flow
   # it needs to be reassigned for the controller in order to get correct timestamps
   def reset_meeting_from_agenda_item
@@ -558,41 +564,47 @@ class MeetingAgendaItemsController < ApplicationController
     respond_with_turbo_streams
   end
 
-  def assign_drop_params # rubocop:disable Metrics/AbcSize
-    @target_id, @position =
-      if params[:type] == "to_current"
-        meeting = @current_occurrence
-        section = meeting.sections.reorder(position: :desc).first
-        [section&.id, section&.last_position]
-      elsif params[:type] == "to_backlog"
-        [@meeting.backlog.id, @meeting.backlog.last_position]
-      else
-        [params[:target_id], params[:position]]
-      end
+  def drop_agenda_item(list_id:, prev_id:)
+    ::MeetingAgendaItems::DropService
+      .new(user: current_user, meeting_agenda_item: @meeting_agenda_item, page_meeting: @meeting)
+      .call(list_id:, prev_id:)
   end
 
-  def assign_drop_results(call, meeting_agenda_item_section)
-    if @target_id.nil?
-      old_section     = meeting_agenda_item_section
-      current_section = call.result.meeting_section
-      section_changed = true
-    else
-      old_section     = call.result[:old_section]
-      current_section = call.result[:current_section]
-      section_changed = call.result[:section_changed]
-    end
-
-    [old_section, current_section, section_changed]
+  def append_agenda_item(section)
+    ::MeetingAgendaItems::DropService
+      .new(user: current_user, meeting_agenda_item: @meeting_agenda_item, page_meeting: @meeting)
+      .call(list_id: section.id.to_s, append: true)
   end
 
-  def handle_agenda_item_update_on_move(call)
+  def refuse_move(message)
+    return respond_with_refused_move(message) unless @presentation_mode
+
+    render_error_flash_message_via_turbo_stream(message:)
+    respond_with_turbo_streams(status: :unprocessable_content)
+  end
+
+  def respond_to_section_move(call)
     if call.success?
-      update_all_via_turbo_stream
-      update_backlog_via_turbo_stream(collapsed: ActiveModel::Type::Boolean.new.cast(params[:collapsed]))
+      update_agenda_after_move_via_turbo_stream
     else
       generic_call_failure_response(call)
     end
 
     respond_with_turbo_streams
+  end
+
+  def respond_to_agenda_move(call)
+    return respond_with_refused_move(call.message) if call.failure?
+
+    update_agenda_after_move_via_turbo_stream
+    respond_with_turbo_streams
+  end
+
+  def set_agenda_item_to_move
+    scope = MeetingAgendaItem.where(meeting_id: @meeting.id)
+    backlog = @meeting.backlog
+    scope = scope.or(MeetingAgendaItem.where(meeting_section_id: backlog.id)) if backlog
+    @meeting_agenda_item = scope.find_by(id: params.expect(:id))
+    refuse_move(I18n.t(:error_agenda_item_not_found)) unless @meeting_agenda_item
   end
 end

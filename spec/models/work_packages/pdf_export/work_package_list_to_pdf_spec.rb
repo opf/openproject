@@ -201,6 +201,35 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
     result
   end
 
+  context "with a historic query containing a work package that is currently invisible",
+          with_ee: %i[baseline_comparison] do
+    let(:private_project) { create(:project) }
+    let(:historic_time) { 2.days.ago }
+    let(:move_time) { 1.day.ago }
+    let!(:moved_work_package) do
+      create(
+        :work_package,
+        project: private_project,
+        subject: "Private subject",
+        journals: {
+          historic_time => { project_id: project.id, subject: "Historic subject" },
+          move_time => { project_id: private_project.id, subject: "Private subject" }
+        }
+      )
+    end
+    let(:query) do
+      build(:query, user:, project: nil).tap do |query|
+        query.filters.clear
+        query.column_names = %i[id subject]
+        query.timestamps = [Timestamp.new(historic_time + 1.hour)]
+      end
+    end
+
+    it "does not export the currently invisible work package" do
+      expect(export.work_packages).not_to include(moved_work_package)
+    end
+  end
+
   context "with a request for a PDF Table" do
     let(:options) { { pdf_export_type: "table" } }
 

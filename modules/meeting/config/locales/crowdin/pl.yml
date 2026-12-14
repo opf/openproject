@@ -166,6 +166,9 @@ pl:
   caption_meeting_template_select: Wybierz szablon, aby automatycznie skopiować z niego punkty planu spotkania
   caption_template_project_select: Wybierz projekt, w którym ma zostać utworzony ten szablon spotkania
   description_attended: Obecny
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Nie udało się wysłać powiadomienia.
   error_notification_with_errors: 'Nie udało się wysłać powiadomienie do adresatów: %{recipients}'
   events:
@@ -756,6 +759,7 @@ pl:
   text_agenda_backlog_clear_description: 'Czy na pewno chcesz usunąć wszystkie elementy znajdujące się obecnie w backlogu planu spotkania? To działanie jest nieodwracalne.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} anulowanych spotkań"
   text_agenda_item_dialog_skipping_cancelled_one: anulowanego spotkania w dniu %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} zamkniętych spotkań"
@@ -769,6 +773,7 @@ pl:
   text_agenda_item_no_available_occurrence: Nie są dostępne żadne nadchodzące wystąpienia.
   text_agenda_item_no_notes: Brak uwag
   text_agenda_item_not_editable_anymore: Tego punktu planu spotkania nie można już edytować.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Punkt planu spotkania „%{title}”
   text_agenda_work_package_deleted: Punkt planu spotkania dotyczący usuniętego pakietu roboczego
   text_backlog_clear_error: Podczas próby wyczyszczenia backlogu wystąpił co najmniej jeden błąd.
@@ -806,6 +811,7 @@ pl:
   text_meeting_template_blank_slate: Możesz utworzyć nowy szablon jednorazowych spotkań
   text_meeting_template_blank_slate_heading: Nie ma żadnych szablonów do wyświetlenia
   text_meeting_template_sharing_description: Ten szablon można udostępniać podprojektom lub innym projektom w tym wystąpieniu. Skopiowane zostaną tylko pozycje planu spotkania i załączniki.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Ten mail zawiera element ics dla poniższego spotkania:'
   text_onetime_meeting_template_banner: Obecnie edytujesz szablon spotkania. Możesz użyć tego szablonu do tworzenia jednorazowych spotkań z predefiniowanym planem spotkania. Zmiany nie będą miały wpływu na już utworzone spotkania.
   text_onetime_meeting_template_empty_description: Dodaj punkty planu spotkania, sekcje i załączniki tutaj. Będą one dołączane do każdego spotkania utworzonego przy użyciu tego szablonu.

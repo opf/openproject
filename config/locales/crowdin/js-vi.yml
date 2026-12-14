@@ -348,6 +348,7 @@ vi:
     general_text_no: không
     general_text_yes: Có
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Cho tất cả các dự án
       close_search: Đóng tìm kiếm
       current_project: Trong dự án này
@@ -355,8 +356,6 @@ vi:
       direct_hit_available: Gói công việc có ID chính xác được tìm thấy. Nhấn Enter để mở nó.
       items_available: "%{count} mặt hàng có sẵn"
       recently_viewed: Đã xem gần đây
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Tìm kiếm các gói công việc theo chủ đề, dự án, loại, trạng thái hoặc ID
       title:
         all_projects: mọi dự án

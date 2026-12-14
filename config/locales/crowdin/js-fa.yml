@@ -348,6 +348,7 @@ fa:
     general_text_no: خیر
     general_text_yes: بله
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: در همه پروژه‌ها
       close_search: بستن جستجو
       current_project: در این پروژه
@@ -355,8 +356,6 @@ fa:
       direct_hit_available: بسته کاری با شناسه دقیق یافت شد. برای بازکردن آن Enter را فشار دهید.
       items_available: "%{count} مورد در دسترس"
       recently_viewed: اخیراً مشاهده‌شده
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: جستجوی بسته‌های کاری بر اساس موضوع، پروژه، نوع، وضعیت یا شناسه
       title:
         all_projects: همه پروژه‌ها

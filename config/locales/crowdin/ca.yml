@@ -88,7 +88,8 @@ ca:
         injects_type_template: Insereix la plantilla del tipus de paquet de treball
         label: Etiqueta
         prompt: Indicació
-        result_mode: Result
+        result_mode: Resultat
+        temperature: Temperatura
         types: Tipus de paquets de treball
         usage_scope: Abast
       ai/text_transform_run:
@@ -477,6 +478,7 @@ ca:
         avatar_type: Tipus d'avatar
         button_update_alerts: Actualitza les alertes
         button_update_look_and_feel: Actualitza l'aparença
+        button_update_search: Actualitza la cerca
         button_update_user_information: Actualitza el perfil
         comments_sorting: Mostra l'activitat del paquet de treball ordenada per
         daily_reminders: Recordatoris diaris
@@ -489,6 +491,7 @@ ca:
         force_light_theme_contrast_caption: Utilitza la versió de contrast alt del mode clar quan se selecciona el mode de color automàtic.
         header_alerts: Alertes
         header_look_and_feel: Aparença
+        header_search: Cerca
         impaired: Mode d'accessibilitat
         increase_contrast: Augmenta el contrast
         increase_contrast_caption: Activa el mode d'alt contrast per al mode de color triat.
@@ -496,6 +499,11 @@ ca:
         mode_guideline: Alguns modes sobreescriuen els colors del tema personalitzat per motius d'accessibilitat i llegibilitat. Seleccioneu el mode clar per a una compatibilitat completa amb el tema personalitzat.
         require_double_click_for_inline_edit: Requereix doble clic per editar els camps
         require_double_click_for_inline_edit_caption: Si s'activa, un sol clic ja no obre un camp per editar-lo. Així és més fàcil seleccionar i copiar text, per exemple, a la descripció d'un paquet de treball.
+        search_mode: Mode de cerca per defecte
+        search_mode_caption: La cerca híbrida afegeix als resultats per paraula clau els paquets de treball amb un significat semblant. Igualment, podeu canviar el mode per a una cerca concreta als filtres avançats.
+        search_modes:
+          hybrid: Híbrida
+          keyword: Per paraula clau
         theme: Mode de color
         time_format: Format d'hora
         time_zone: Zona horària
@@ -552,6 +560,7 @@ ca:
         duration: Duració
         end_deletion: Final de la supressió
         end_insertion: Final de la inserció
+        external_links: Enllaços externs
         identifier: Identificador
         ignore_non_working_days: Ignora dies no laborals
         include_non_working_days:
@@ -610,7 +619,7 @@ ca:
         blocked_domain: no està permès. Feu servir una adreça de correu electrònic d'un altre domini.
         cannot_delete_mapping: és obligatori i no es pot suprimir.
         cant_link_a_work_package_with_a_descendant: Un paquet de treball no es pot enllaçar a una de les seves subtasques.
-        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
+        changed_together_with_type: no es pot canviar alhora que el tipus. Canvieu primer el tipus i després l'estat.
         circular_dependency: Aquesta relació crearia una dependència circular.
         configured_via_env: La configuració d'aquest objecte es gestiona mitjançant variables d'entorn i no es pot canviar en temps d'execució.
         confirmation: no coincideix amb el %{attribute}.
@@ -693,6 +702,14 @@ ca:
         user_in_ldap_managed_department: Aquest usuari pertany a un departament gestionat mitjançant la sincronització LDAP i no es pot moure.
         wrong_length: la longitud és incorrecta (haurien de ser %{count} caràcters).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: no s'ha pogut provar perquè el servidor LLM no ofereix el model seleccionat.
+              not_allowed: no es pot establir perquè el model no permet una temperatura personalitzada.
+              out_of_range: ha d'estar entre %{min} i %{max}.
+              rejected: no és acceptada pel model.
+              unchecked: no s'ha pogut provar perquè %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -967,6 +984,16 @@ ca:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: El servidor LLM no ofereix aquest model. Actualitzeu la llista de models a la configuració dels LLM.
+              ai_text_assistant_temperature_negative: La temperatura per defecte no pot ser negativa.
+              ai_text_assistant_temperature_not_a_number: La temperatura per defecte ha de ser un número.
+              ai_text_assistant_temperature_not_allowed: El model no permet una temperatura personalitzada.
+              ai_text_assistant_temperature_out_of_range: La temperatura per defecte ha d'estar entre %{min} i %{max}.
+              ai_text_assistant_temperature_rejected: El model no accepta aquesta temperatura per defecte.
+              ai_text_assistant_temperature_unchecked: No s'ha pogut provar la temperatura per defecte perquè %{reason}.
+              ai_text_assistant_thinking_rejected: El model no accepta aquest valor de raonament.
+              ai_text_assistant_thinking_unchecked: No s'ha pogut provar el valor de raonament perquè %{reason}.
+              ai_text_assistant_unavailable: L'assistent de text no està disponible.
               durations_are_not_positive_numbers: Les durades han de ser nombres positius.
               hours_per_day_are_missing: Cal definir el nombre d'hores per dia.
               hours_per_day_is_out_of_bounds: Les hores per dia no poden ser més de 24
@@ -1698,12 +1725,12 @@ ca:
           basic_auth_password_missing: No s'ha introduït cap contrasenya per a l'autenticació bàsica.
           basic_auth_required: El migrador de Jira necessita autenticació bàsica per a Jira %{version}. Seleccioneu l'autenticació bàsica i introduïu el nom d'usuari i la contrasenya d'un administrador de Jira.
           basic_auth_username_missing: No s'ha introduït cap nom d'usuari per a l'autenticació bàsica.
-          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
-          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
+          captcha_challenge: Jira demana a aquest usuari que resolgui un CAPTCHA després d'uns quants intents d'inici de sessió fallits. Inicieu la sessió a Jira en un navegador amb aquest usuari i torneu-ho a provar.
+          forbidden: Jira no permet aquest usuari o aquest mètode d'autenticació. Si l'autenticació bàsica està desactivada a Jira, utilitzeu un token d'accés personal.
           invalid_response: El servidor d'aquest URL no ha respost amb JSON. Comproveu l'URL.
           invalid_url: Introduïu un URL vàlid que comenci per http:// o https://.
-          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
-          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
+          jira_cloud: Jira Cloud encara no és compatible. És possible que la importació no funcioni com s'espera. Continueu sota la vostra responsabilitat.
+          no_application_access: L'usuari de Jira associat a aquestes credencials no té accés a l'aplicació. Utilitzeu les credencials d'un administrador de Jira que hi tingui accés.
           not_administrator: L'usuari de Jira associat a aquestes credencials no és administrador de Jira. Utilitzeu les credencials d'un administrador de Jira.
           not_found: El servidor d'aquest URL no té cap API de Jira. Comproveu l'URL.
           not_jira: El servidor d'aquest URL no ha respost com ho faria Jira. Comproveu l'URL.
@@ -1711,7 +1738,7 @@ ca:
           ssl_error: La connexió segura amb Jira ha fallat. Comproveu que el certificat de Jira sigui vàlid i que OpenProject hi confiï.
           ssrf_blocked: L'amfitrió de Jira es resol a una adreça IP privada, que OpenProject bloqueja. Si Jira s'executa en una xarxa interna, afegiu-ne l'adreça IP a la variable d'entorn OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i reinicieu OpenProject.
           timeout: Jira no ha respost a temps. Comproveu l'URL i que OpenProject pugui accedir al servidor de Jira.
-          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
+          unauthorized: Jira ha rebutjat les credencials. Comproveu que siguin correctes i que no hagin caducat.
           unexpected_error: Jira ha respost d'una manera que OpenProject no esperava. Comproveu que l'URL apunti a Jira.
           unknown_version: OpenProject no ha pogut determinar la versió de Jira. És possible que la importació no funcioni com s'espera. Continueu sota la vostra responsabilitat.
           unreachable: No s'ha pogut accedir a Jira. Comproveu l'URL i que OpenProject pugui accedir al servidor de Jira.
@@ -1721,7 +1748,7 @@ ca:
         not_checked: Encara no s'ha comprovat.
         server:
           auth_method_supported: Mètode d'autenticació
-          credentials_accepted: Credentials accepted
+          credentials_accepted: Credencials acceptades
           header: Servidor de Jira
           reachable: Servidor accessible
           responds_as_jira: Respon com a Jira
@@ -1784,12 +1811,18 @@ ca:
             title: Crea les etiquetes
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Crea les relacions pare-fill de «%{jira_project_name}»
+          JiraCreatePrioritiesJob:
+            title: Crea les prioritats
+          JiraCreateProjectCategoriesJob:
+            title: Crea les categories de «%{jira_project_name}»
           JiraCreateProjectJob:
             title: Crea el projecte «%{jira_project_name}»
           JiraCreateProjectRoleJob:
             title: Crea el rol de projecte «JiraMember»
           JiraCreateProjectTimeEntriesJob:
             title: Crea els registres de temps de «%{jira_project_name}»
+          JiraCreateProjectTypeVariantsJob:
+            title: Crea les variants de tipus de «%{jira_project_name}»
           JiraCreateProjectVersionsJob:
             title: Crea versions per a «%{jira_project_name}»
           JiraCreateProjectWorkPackagesJob:
@@ -1798,10 +1831,12 @@ ca:
             title: Crea les relacions de «%{jira_project_name}»
           JiraCreateSprintsJob:
             title: Crear sprints
+          JiraCreateStatusesJob:
+            title: Crea els estats
+          JiraCreateTypesJob:
+            title: Crea els tipus
           JiraCreateUsersJob:
             title: Crea usuaris
-          JiraCreateWorkflowTransitionsJob:
-            title: Crea les transicions del flux de treball de «JiraMember»
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Baixa els fitxers adjunts dels paquets de treball de «%{jira_project_name}»
           JiraFetchCustomFieldJob:
@@ -1812,6 +1847,8 @@ ca:
             title: Obtén les prioritats
           JiraFetchProjectBoardsJob:
             title: Obtén els taulers del projecte «%{jira_project_name}»
+          JiraFetchProjectComponentsJob:
+            title: Obtén els components del projecte «%{jira_project_name}»
           JiraFetchProjectIssuesJob:
             title: Obtén les incidències del projecte «%{jira_project_name}»
           JiraFetchProjectVersionsJob:
@@ -2034,8 +2071,8 @@ ca:
               rest_line_text: S'estan baixant fitxers adjunts per a %{projects_number} projectes més
               title: Baixa els fitxers adjunts
             '2':
-              rest_line_text: S'estan obtenint incidències, taulers i versions per a %{projects_number} projectes més
-              title: Obtén les incidències, els taulers i les versions dels projectes
+              rest_line_text: S'estan obtenint components, incidències, taulers i versions per a %{projects_number} projectes més
+              title: Obtén els components, les incidències, els taulers i les versions dels projectes
             '3':
               rest_line_text: ''
               title: Obtén els usuaris, els sprints i els camps personalitzats
@@ -2044,13 +2081,13 @@ ca:
               title: Crea usuaris, grups i pertinences
             '5':
               rest_line_text: ''
-              title: Crea rols i camps personalitzats
+              title: Crea rols, camps personalitzats, tipus, estats i prioritats
             '6':
               rest_line_text: S'estan creant %{projects_number} projectes més
               title: Crea projectes
             '7':
-              rest_line_text: S'estan creant versions i sprints per a %{projects_number} projectes més
-              title: Crea les versions i els sprints dels projectes
+              rest_line_text: S'estan creant categories, versions, sprints i variants de tipus per a %{projects_number} projectes més
+              title: Crea categories, versions de projecte, sprints i variants de tipus
             '8':
               rest_line_text: S'estan creant paquets de treball per a %{projects_number} projectes més
               title: Crea paquets de treball
@@ -2347,14 +2384,21 @@ ca:
       form:
         injects_type_template_caption: Si es marca, la plantilla de descripció del tipus de paquet de treball s'afegeix automàticament a la indicació. La indicació hauria de contenir instruccions sobre què cal fer amb la plantilla.
         label_caption: Aquest és el nom que veuran els usuaris a l'editor.
-        result_mode_caption: Choose what users can do with the generated text.
+        result_mode_caption: Trieu què poden fer els usuaris amb el text generat.
         select_types: Selecciona tipus
+        temperature_caption: Substitueix la temperatura per defecte per a aquesta acció.
+        temperature_caption_free_text: Substitueix la temperatura per defecte per a aquesta acció. En desar-la, es prova amb una sol·licitud curta.
+        temperature_muted_by_thinking: No s'envia mentre el raonament està activat, ja que el proveïdor del model no accepta una temperatura juntament amb un esforç de raonament.
+        temperature_unsupported: El model seleccionat no permet una temperatura personalitzada.
         types_caption: Afegiu els tipus de paquet de treball per als quals ha d'estar disponible aquesta acció. S'hi inclouran automàticament totes les variants disponibles.
         usage_scope_caption: 'Podeu limitar on és visible aquesta acció: a tot arreu (inclosos comentaris, wikis i camps personalitzats), a tots els tipus de paquet de treball o només a determinats tipus de paquet de treball.'
       index:
+        assistant_details_title: Detalls de l'assistent
         description: L'assistent de text ofereix als usuaris accions basades en LLM per ajudar-los a redactar, organitzar i revisar el text de descripció dels paquets de treball. Aquí podeu crear accions noves amb les vostres pròpies indicacions i instruccions.
         label_add_action: Acció
         label_aria_add_action: Afegeix una acció
+        llm_disabled_button: Ves a la configuració dels LLM
+        llm_disabled_warning: La [configuració dels LLM](llm_settings_url) està desactivada. Activeu els LLM en aquesta instància perquè l'assistent de text funcioni.
         section_title: Accions
       index_component:
         blank_slate:
@@ -2368,17 +2412,26 @@ ca:
         title: Acció de text nova
       result_modes:
         copy:
-          caption: Users can copy the generated text, but it does not replace their text.
-          label: Copy only
+          caption: Els usuaris poden copiar el text generat, però no substitueix el seu text.
+          label: Només copiar
         replace:
-          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
-          label: Replace text
+          caption: El text generat substitueix el text seleccionat, o tot el text si no hi ha res seleccionat. Els usuaris també el poden copiar.
+          label: Substituir el text
       row_component:
         label_actions: Menú d'accions
         label_toggle: Activa o desactiva %{label}
         scope_specific_work_package_types:
           one: "%{count} tipus de paquet de treball"
           other: "%{count} tipus de paquet de treball"
+      unchecked_reasons:
+        connection_error: no s'ha pogut accedir al servidor LLM
+        default: el servidor LLM no ha donat una resposta clara
+        http_404: el servidor LLM no ofereix el model seleccionat
+        http_408: el servidor LLM no ha respost a temps
+        http_429: el servidor LLM està limitant les sol·licituds; torneu-ho a provar més tard
+        not_configured: no hi ha cap model disponible per a l'assistent de text
+        timeout_error: el servidor LLM no ha respost a temps
+        unauthorized: el servidor LLM ha rebutjat la clau d'API
       usage_scopes:
         all_work_package_types: Tots els tipus de paquet de treball
         everywhere: A tot arreu
@@ -2446,14 +2499,14 @@ ca:
       pane:
         cancel: Cancel·la
         close: Tanca
-        copied: Copied
+        copied: Copiat
         copy: Copia
         discard: Descarta
         editor_gone: L'editor ja no està obert, així que no es pot substituir el text. Encara el podeu copiar.
         failed_title: No s'ha pogut generar
         generating: S'està generant…
         mentions_converted: Les mencions noves del suggeriment de la IA s'han convertit en text sense format perquè no es notifiqui ningú sense voler. Després de fer clic a Substitueix, podeu tornar a mencionar aquestes persones a l'editor.
-        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
+        mentions_converted_copy_only: Les mencions noves del suggeriment de la IA s'han convertit en text sense format perquè no es notifiqui ningú sense voler.
         replace: Substitueix
         request_failed: La sol·licitud ha fallat. Tanqueu el resultat i torneu-ho a provar.
         selection_gone: El text seleccionat ja no hi és, així que no es pot substituir. Encara el podeu copiar.
@@ -2462,6 +2515,7 @@ ca:
         title: Resultat de la IA
         try_again: Torna-ho a provar
   announcements:
+    caption: També ho veuran tots els usuaris, inclosos els que no han iniciat la sessió.
     content: Contingut
     is_active: actualment mostrant
     is_inactive: no mostrats actualment
@@ -2510,6 +2564,8 @@ ca:
         date: AAAA-MM-DD ( només dates ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (qualsevol data o temps compatible amb la ISO 8601)
         duration: durada ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: La CLASSE-DE-CONTINGUT esperat és '%{content_type}' però s'ha trobat "%{actual}".
       invalid_format: 'Format no vàlid per a la propietat ''%{property}'': el format esperat és com "%{expected_format}", però s''ha trobat "%{actual}".'
       invalid_json: La petició no es pot analitzar com a JSON.
@@ -3373,7 +3429,7 @@ ca:
       board_view: Taulers avançats
       calculated_values: Valors calculats
       capture_external_links: Captura d'enllaços externs
-      custom_actions: Automations
+      custom_actions: Automatitzacions
       custom_field_hierarchies: Jerarquies
       customize_life_cycle: Personalització del cicle de vida
       define_custom_style: Tema i logotip personalitzats
@@ -3636,11 +3692,11 @@ ca:
       heading: PDF de demostració
     dialog:
       columns:
-        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
+        input_caption_gantt: Seleccioneu fins a %{count} columnes per mostrar al diagrama. Els camps de text llarg no estan disponibles.
         input_caption_report: Per defecte, se seleccionen tots els atributs afegits com a columnes a la llista de paquets de treball. Els camps de text llarg no estan disponibles a la taula d'atributs, però es poden mostrar a sota.
         input_caption_required: No es pot exportar la vista sense cap columna. Afegiu-hi almenys una columna.
         input_caption_table: Per defecte, se seleccionen tots els atributs afegits com a columnes a la llista de paquets de treball. Els camps de text llarg no estan disponibles a les exportacions en format de taula.
-        input_label_gantt: Add columns next to the chart
+        input_label_gantt: Afegeix columnes al costat del diagrama
         input_label_report: Afegeix columnes a la taula d'atributs
       format:
         label: Format de fitxer
@@ -3653,8 +3709,8 @@ ca:
             label: XLS
       pdf:
         column_width:
-          caption: Width of each day, week, month or quarter in the chart.
-          label: Date column width
+          caption: Amplada de cada dia, setmana, mes o trimestre al diagrama.
+          label: Amplada de la columna de dates
           options:
             medium: Mitjana
             narrow: Estreta
@@ -3673,8 +3729,11 @@ ca:
               caption: Exporta la llista de paquets de treball en una taula amb les columnes que vulgueu.
               label: Taula
         gantt_include_without_dates:
-          caption: Work packages without start and finish date are listed with empty chart cells.
-          label: Include work packages without dates
+          caption: Els paquets de treball sense data d'inici i de finalització es mostren amb les cel·les del diagrama buides.
+          label: Inclou els paquets de treball sense dates
+        gantt_repeat_id:
+          caption: Els diagrames que ocupen diverses pàgines mostren l'ID del paquet de treball a cada pàgina.
+          label: Repeteix l'ID del paquet de treball a cada pàgina
         gantt_zoom_levels:
           caption: Seleccioneu el nivell de zoom de les dates que es mostren al diagrama.
           label: Nivells de zoom
@@ -4094,7 +4153,7 @@ ca:
         totals_removed_from_childless_work_packages: Amb l'<a href="%{href}" target="_blank">actualització de versió</a>, s'han eliminat automàticament els totals de treball i progrés dels paquets de treball que no són pares. És una tasca de manteniment i es pot ignorar sense problemes.
       total_percent_complete_mode_changed_to_simple_average: Els valors de treball dels paquets de treball fills s'ignoren.
       total_percent_complete_mode_changed_to_work_weighted_average: Els paquets de treball fills sense treball s'ignoren.
-      type_changed: to the default status of type %{type}
+      type_changed: a l'estat per defecte del tipus %{type}
       unaccessable_work_package_changed: per canvis a un paquet de treball relacionat
       work_package_children_changed_times: per canvis en el fill %{link}
       work_package_children_changed_values: en canviar valors del paquet de treball fill %{link}
@@ -4133,7 +4192,7 @@ ca:
       system_update: 'Actualització del sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: El càlcul dels totals de % completat ara es basa en una mitjana simple només dels valors de % completat.
       total_percent_complete_mode_changed_to_work_weighted_average: El càlcul dels totals de % completat ara es pondera pel treball.
-      type_changed: Status updated
+      type_changed: Estat actualitzat
       work_package_children_changed_values: Actualitzat automàticament
       work_package_duplicate_closed: 'Paquet de treball duplicat actualitzat:'
       work_package_parent_deleted: S'ha eliminat el pare
@@ -4327,7 +4386,7 @@ ca:
   label_deleted_custom_item: "(valor suprimit)"
   label_deleted_custom_option: "(opció eliminada)"
   label_deleted_label: "(etiqueta suprimida)"
-  label_deleted_type: "(deleted type)"
+  label_deleted_type: "(tipus suprimit)"
   label_deleted_version: "(versió suprimida)"
   label_departments: Organització
   label_departments_description_html: 'Definiu l''estructura de la vostra empresa creant departaments i subdepartaments de manera jeràrquica. Això us permet reflectir les línies jeràrquiques i mantenir una visió general clara i estructurada de la vostra organització dins d''OpenProject. També podeu importar una estructura organitzativa existent mitjançant la [sincronització de departaments d''LDAP](ldap_docs_article).
@@ -6621,6 +6680,8 @@ ca:
   setting_after_login_default_redirect_url_example_html: 'Establiu un camí per defecte al qual redirigir els usuaris després d''iniciar la sessió, si no s''ha proporcionat cap enllaç de retorn. Si no s''estableix, es redirigeix a la pàgina d''inici. <br/> Exemple: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Temperatura per defecte
+  setting_ai_text_assistant_thinking: Esforç de raonament
   setting_allowed_link_protocols: Protocols d'enllaç permesos
   setting_allowed_link_protocols_text_html: Permet que aquests protocols es mostrin com a enllaços a les descripcions dels paquets de treball, als camps de text llarg i als comentaris. Per exemple, %{tel_code} o %{element_code}. Introduïu un protocol per línia. <br/> Els protocols %{http_code}, %{https_code} i %{mailto_code} sempre estan permesos.
   setting_antivirus_scan_action: Acció per als fitxers infectats
@@ -6698,6 +6759,8 @@ ca:
     '
   setting_date_format: Data
   setting_default_language: Idioma per defecte
+  setting_default_projects_internal_comments: Activa per defecte els comentaris interns als projectes nous
+  setting_default_projects_internal_comments_caption: S'aplica als projectes nous creats sense plantilla. Els comentaris interns requereixen el complement Enterprise.
   setting_default_projects_modules: Mòduls activats per defecte en els projectes nous
   setting_default_projects_public: Els projectes nous són públics per defecte
   setting_default_projects_wiki: Activa per defecte la funcionalitat de wiki als projectes nous
@@ -6910,9 +6973,6 @@ ca:
 
         '
       registration: Registre
-      remapping_existing_users_hint: 'Si s''activa, permet que qualsevol proveïdor d''identitat configurat iniciï la sessió d''usuaris existents a partir del seu nom d''usuari, encara que l''usuari no hagi iniciat mai la sessió amb aquest proveïdor. Pot ser útil en migrar la instància d''OpenProject a un nou proveïdor de SSO, però no es recomana quan s''utilitza un proveïdor en què no confien tots els usuaris de la instància.
-
-        '
       sso: Inici de sessió únic (SSO)
     brute_force_prevention: Bloqueig automàtic d'usuari
     date_format:
@@ -7055,10 +7115,10 @@ ca:
         label_built_in_attribute_actions: Accions de l'atribut integrat
       custom_field_row_component:
         label_user_custom_field_actions: Accions de l'atribut d'usuari
-      label_open_move_to_section_dialog: Move to section…
+      label_open_move_to_section_dialog: Mou a la secció…
       move_to_section_dialog_component:
-        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
-        title: Move to section
+        description_html: Moveu <strong>%{name}</strong> de <strong>%{section}</strong> a una altra secció.
+        title: Mou a la secció
       show_component:
         label_add_attribute: Afegeix un atribut d'usuari
         label_edit_section: Edita el títol
@@ -8129,13 +8189,6 @@ ca:
       note_placeholder: Per què definiu aquest recordatori?
       success_deletion_message: S'ha suprimit el recordatori correctament.
       success_update_message: S'ha actualitzat el recordatori correctament.
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Afegiu relacions amb altres paquets de treball per crear un enllaç entre ells.
@@ -8212,6 +8265,13 @@ ca:
       relates_to_description: Crea un enllaç visible entre els dos paquets de treball sense cap altre efecte
       required_description: Marca aquest paquet de treball com a requisit del relacionat
       requires_description: Marca el paquet de treball relacionat com a requisit d'aquest
+  work_package_watchers_tab:
+    button_add_watcher: Afegeix un observador
+    currently_watching: Observadors actuals
+    empty_state:
+      description: Ara mateix ningú no observa aquest paquet de treball.
+      not_allowed: No teniu permís per veure la llista d'observadors.
+      title: No hi ha cap observador
   work_packages:
     assign_to_me:
       success: Ara teniu assignat %{work_package}.

@@ -32,6 +32,7 @@ The Jira Migrator is currently in beta and supports the following data:
 - Projects
 - Project identifiers
 - Project versions
+- Project components (as categories)
 - Sprints and sprint assignments (requires Jira Software, see [Sprints and agile data migration](./sprints-and-agile-data/))
 - Issues
 - Issue identifiers
@@ -41,7 +42,7 @@ The Jira Migrator is currently in beta and supports the following data:
 - Issue links (blocks, relates to, duplicates, etc.)
 - Logged work (worklogs) as time entries
 - A subset of custom fields (see [Custom fields migration](./custom-fields/))
-- Involved users and groups
+- Involved users and groups (see [Users, groups, roles and permissions](./users-groups-permissions/))
 - Statuses
 - Types
 

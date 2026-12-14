@@ -56,6 +56,7 @@ module OpenProject::Llm
                OpenProject::FeatureDecisions.semantic_search_active?
            },
            caption: :"menus.admin.semantic_search",
+           enterprise_feature: "semantic_search",
            parent: :ai,
            after: :text_actions
     end
@@ -86,7 +87,8 @@ module OpenProject::Llm
 
       OpenProject::FeatureDecisions.add :semantic_search,
                                         description: "Enables the semantic search AI feature, which indexes work packages " \
-                                                     "as embeddings so they can be found by meaning rather than by keyword."
+                                                     "as embeddings so they can be found by meaning rather than by keyword.",
+                                        force_active: true
     end
 
     initializer "openproject_llm.configuration" do
@@ -175,7 +177,9 @@ module OpenProject::Llm
 
     config.to_prepare do
       ::Queries::Register.register(::Query) do
-        filter Queries::WorkPackages::Filter::SemanticSearchFilter
+        filter Queries::WorkPackages::Filter::HybridSearchFilter
+        filter Queries::WorkPackages::Filter::SemanticTypeaheadFilter
+        select Queries::WorkPackages::Selects::HybridScoreSelect
         select Queries::WorkPackages::Selects::SemanticSimilaritySelect
       end
     end

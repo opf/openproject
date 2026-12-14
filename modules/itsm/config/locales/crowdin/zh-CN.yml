@@ -109,6 +109,13 @@ zh-CN:
         greeting: 您好 %{name}，
         received: 我们已收到您的请求“%{subject}”，并将其记录为 %{id}。
         reply: 如需向您的请求添加信息，请回复此电子邮件。
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:

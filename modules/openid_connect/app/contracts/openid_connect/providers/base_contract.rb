@@ -46,6 +46,7 @@ module OpenIDConnect
       attribute :slug
       attribute :options
       attribute :limit_self_registration
+      attribute :allow_remapping_of_existing_users
 
       attribute :claims
       validate :claims_are_json

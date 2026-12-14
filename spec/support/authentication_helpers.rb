@@ -49,6 +49,8 @@ module AuthenticationHelpers
       else
         set_rack_session_with_retry(session_value_for(user))
       end
+    elsif is_a?(RSpec::Rails::ControllerExampleGroup)
+      session[:updated_at] = Time.current
     end
 
     allow(RequestStore).to receive(:[]).and_call_original

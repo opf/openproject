@@ -123,7 +123,7 @@ module Admin::Import::Jira::ImportRuns
                   box.with_row do
                     render(Admin::Import::Jira::ImportRuns::JobStatusComponent.new(job:))
                   end
-                  box.with_row(style: "background-color: #FFEBE9;") do
+                  box.with_row(bg: :danger) do
                     flex_layout(style: "gap: 16px;") do |flex|
                       flex.with_row do
                         render(Primer::OpenProject::CollapsibleSection.new(collapsed: true)) do |section|
@@ -139,8 +139,7 @@ module Admin::Import::Jira::ImportRuns
                             if full_backtrace.present?
                               app_backtrace = Rails.backtrace_cleaner.clean(full_backtrace)
                               app_backtrace_html_id_prefix = "job-#{job.id}-application-trace"
-                              render(Primer::Beta::BorderBox.new(style: "background-color: #F6F8FA;", p: 3, border: true,
-                                                                 border_radius: 2)) do |box|
+                              render(Primer::Beta::BorderBox.new(bg: :subtle, p: 3, border: true, border_radius: 2)) do |box|
                                 box.with_row do
                                   # TODO: set label to useful for screen readers text.
                                   render(Primer::Alpha::UnderlinePanels.new(label: "")) do |component|
