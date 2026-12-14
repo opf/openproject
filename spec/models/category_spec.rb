@@ -179,9 +179,13 @@ RSpec.describe Category do
         Journal::WorkPackageCategoryJournal.where(journal: work_package.reload.last_journal).pluck(:category_id)
       end
 
+      def destroy_and_journalize(category, *)
+        perform_enqueued_jobs { category.destroy(*) }
+      end
+
       shared_examples "a journaled category deletion" do
         it "journals the removal once, authored by the current user" do
-          expect { created_category.destroy }
+          expect { destroy_and_journalize(created_category) }
             .to change { work_package.journals.count }.by(1)
 
           expect(work_package.reload.last_journal.user).to eq User.current
@@ -189,7 +193,7 @@ RSpec.describe Category do
         end
 
         it "journals the change to the category it reassigns to" do
-          created_category.destroy(other_category)
+          destroy_and_journalize(created_category, other_category)
 
           expect(work_package.reload.last_journal.details["categories"])
             .to eq [created_category.id.to_s, other_category.id.to_s]
@@ -199,7 +203,7 @@ RSpec.describe Category do
         it "journals a work package that only has the single-value category set" do
           WorkPackageCategory.where(work_package:).delete_all
 
-          expect { created_category.destroy }
+          expect { destroy_and_journalize(created_category) }
             .to change { work_package.journals.count }.by(1)
         end
       end
@@ -208,14 +212,14 @@ RSpec.describe Category do
         let!(:unaffected_work_package) { create(:work_package, project:) }
 
         it "does not journal it" do
-          expect { created_category.destroy }
+          expect { destroy_and_journalize(created_category) }
             .not_to change { unaffected_work_package.journals.count }
         end
       end
 
       context "when reassigning to the category itself" do
         it "journals the removal" do
-          expect { created_category.destroy(created_category) }
+          expect { destroy_and_journalize(created_category, created_category) }
             .to change { work_package.journals.count }.by(1)
 
           expect(journaled_category_ids(work_package)).to be_empty
@@ -223,12 +227,20 @@ RSpec.describe Category do
       end
 
       context "when deleting a category" do
-        let!(:journals_before) { work_package.journals.count }
+        before { clear_enqueued_jobs }
 
-        it "journals the removal without enqueueing any job" do
-          expect { created_category.destroy(other_category) }.not_to have_enqueued_job
+        it "enqueues only the journalization job for the affected work packages and the current user" do
+          created_category.destroy(other_category)
 
-          expect(work_package.journals.count).to eq journals_before + 1
+          expect(enqueued_jobs.pluck("job_class")).to eq ["Categories::JournalizeDeletionJob"]
+          expect(Categories::JournalizeDeletionJob)
+            .to have_been_enqueued.with(work_package_ids: [work_package.id], user_id: User.current.id)
+        end
+
+        it "enqueues nothing when no work package has the category" do
+          create(:category, project:).destroy
+
+          expect(enqueued_jobs).to be_empty
         end
       end
 
@@ -236,7 +248,7 @@ RSpec.describe Category do
         before { work_package.update_column(:estimated_hours, -1) }
 
         it "reassigns it to the target category and journals the change once" do
-          expect { created_category.destroy(other_category) }
+          expect { destroy_and_journalize(created_category, other_category) }
             .to change { work_package.journals.count }.by(1)
 
           expect(journaled_category_ids(work_package)).to contain_exactly(other_category.id)
@@ -261,7 +273,7 @@ RSpec.describe Category do
           end
 
           it "journals the removal only" do
-            created_category.destroy(other_category)
+            destroy_and_journalize(created_category, other_category)
 
             expect(work_package.reload.last_journal.details["categories"])
               .to eq [[created_category.id, other_category.id].sort.join(","), other_category.id.to_s]

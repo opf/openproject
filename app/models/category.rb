@@ -47,15 +47,26 @@ class Category < ApplicationRecord
     end
   end
 
+  WORK_PACKAGES_PER_JOB = 1_000
+
   alias :destroy_without_reassign :destroy
 
   # Destroy the category
   # If a category is specified, issues are reassigned to this category
   def destroy(reassign_to = nil)
     transaction do
-      WorkPackage.update_categories_from_deletion(self, reassign_to: reassignment_target(reassign_to))
+      work_package_ids = work_package_categories.pluck(:work_package_id) | work_packages.pluck(:id)
 
-      destroy_without_reassign
+      if reassign_to.is_a?(Category) && reassign_to.project == project
+        reassign_work_package_categories_to(reassign_to)
+      end
+
+      destroy_without_reassign.tap do |destroyed|
+        if destroyed
+          resync_first_category(work_package_ids)
+          enqueue_journalization(work_package_ids)
+        end
+      end
     end
   end
 
@@ -67,7 +78,29 @@ class Category < ApplicationRecord
 
   private
 
-  def reassignment_target(category)
-    category if category.is_a?(Category) && category != self && category.project == project
+  def reassign_work_package_categories_to(other)
+    work_package_categories
+      .where.not(work_package_id: other.work_package_categories.select(:work_package_id))
+      .update_all(category_id: other.id, updated_at: Time.current)
+  end
+
+  # TODO(FND-288): remove together with the single-value category_id column it keeps in sync
+  def resync_first_category(work_package_ids)
+    return if work_package_ids.empty?
+
+    first_category_id = WorkPackageCategory
+                          .joins(:category)
+                          .where(WorkPackageCategory.arel_table[:work_package_id].eq(WorkPackage.arel_table[:id]))
+                          .merge(Category.alphabetical)
+                          .limit(1)
+                          .select(:category_id)
+
+    WorkPackage.where(id: work_package_ids).update_all(["category_id = (?)", first_category_id])
+  end
+
+  def enqueue_journalization(work_package_ids)
+    work_package_ids.each_slice(WORK_PACKAGES_PER_JOB) do |slice|
+      Categories::JournalizeDeletionJob.perform_later(work_package_ids: slice, user_id: User.current.id)
+    end
   end
 end
