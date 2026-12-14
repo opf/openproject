@@ -82,6 +82,16 @@ module FormFields
         insert_equation("/inline equation", latex)
       end
 
+      def insert_diagram(appended_source = nil)
+        send_keys_to_editor("/diagram")
+        send_keys(:enter)
+        return if appended_source.nil?
+
+        send_keys(:enter)
+        shadow_root.find(".bn-preview-with-source-popup[data-open='true']")
+        send_keys(appended_source)
+      end
+
       def insert_code_block(code, language:)
         send_keys_to_editor("/code block")
         send_keys(:enter)
