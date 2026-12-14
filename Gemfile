@@ -349,6 +349,8 @@ group :development do
 end
 
 group :development, :test do
+  gem "bootsnap", require: false
+
   gem "dotenv-rails"
 
   # Tracing and profiling gems
