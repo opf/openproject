@@ -45,9 +45,13 @@ RSpec.describe ITSM::HelpdeskUsers::SetUpService do
   it "creates a role that can create, comment on and attach files to work packages" do
     result
 
+    expected_permissions = %i[view_work_packages
+                              add_work_packages
+                              add_work_package_comments
+                              add_work_package_attachments
+                              manage_helpdesk]
     expect(role).to have_attributes(name: "Help desk")
-    expect(role.permissions)
-      .to match_array(%i[view_work_packages add_work_packages add_work_package_comments add_work_package_attachments])
+    expect(role.permissions).to match_array(expected_permissions)
   end
 
   it "links the account to the role as its service" do

@@ -30,7 +30,11 @@
 module ITSM
   module HelpdeskUsers
     class SetUpService < ::BaseServices::BaseCallable
-      PERMISSIONS = %i[view_work_packages add_work_packages add_work_package_comments add_work_package_attachments].freeze
+      PERMISSIONS = %i[view_work_packages
+                       add_work_packages
+                       add_work_package_comments
+                       add_work_package_attachments
+                       manage_helpdesk].freeze
 
       protected
 

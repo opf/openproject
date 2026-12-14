@@ -66,7 +66,7 @@ module ITSM
       def fetch_emails
         result = Adapters::ImapSession.open(mail_server: mailbox.mail_server, auth_strategy:) do |session|
           Adapters::Queries::UnseenUids.call(session:, limit: BATCH_SIZE)
-            .bind { |uids| process_all(session, uids) }
+                                       .bind { |uids| process_all(session, uids) }
         end
 
         result.success? ? fetch_succeeded(result.value!) : fetch_failed(result.failure)
@@ -85,16 +85,24 @@ module ITSM
 
       def fetch_succeeded(processed)
         Rails.logger.info { "Processed #{processed} unseen emails" }
-        mailbox.fetch_succeeded!
-        ServiceResult.success(result: Fetched.new(processed:))
+
+        IncomingMailboxes::UpdateService.new(user: ITSM.helpdesk_user, model: mailbox)
+                                        .fetch_succeeded
+                                        .bind { ServiceResult.success(result: Fetched.new(processed:)) }
       end
 
       def server_address = "#{mailbox.mail_server.host}:#{mailbox.mail_server.port}"
 
       def fetch_failed(error)
-        Rails.logger.warn { ["Fetching from #{server_address} failed (#{error.code})", error.payload].compact.join(": ") }
-        mailbox.fetch_failed!(error.code)
-        service_failure(error.code, result: mailbox, server_message: error.payload)
+        Rails.logger.warn do
+          ["Fetching from #{server_address} failed (#{error.code})", error.payload].compact.join(": ")
+        end
+
+        IncomingMailboxes::UpdateService.new(user: ITSM.helpdesk_user, model: mailbox)
+                                        .fetch_failed(error.code)
+                                        .bind do
+          service_failure(error.code, result: mailbox, server_message: error.payload)
+        end
       end
     end
   end
