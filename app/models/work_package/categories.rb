@@ -44,6 +44,8 @@ module WorkPackage::Categories
 
   class_methods do
     def update_categories_from_deletion(category, reassign_to: nil)
+      return unless category.persisted?
+
       referencing_category(category).find_each do |work_package|
         replace_category(work_package, category, reassign_to)
       end
