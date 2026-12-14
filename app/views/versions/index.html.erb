@@ -62,7 +62,7 @@ See COPYRIGHT and LICENSE files for more details.
         <%= render Primer::OpenProject::CollapsibleSection.new(display: :block, mt: 3, mb: 4) do |section| %>
           <% section.with_title(tag: :h4, font_size: 4) do %>
             <%= t(:label_related_work_packages) %>
-            <span class="sr-only"><%= h(version.name) %></span>
+            <span class="sr-only"><%= h(version.project.name) %> <%= h(version.name) %></span>
           <% end %>
           <% section.with_collapsible_content do %>
             <ul class="pl-4">

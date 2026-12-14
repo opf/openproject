@@ -33,7 +33,7 @@ RSpec.describe "Roadmap", :js do
   include_context "with axe on Cuprite"
 
   shared_let(:type) { create(:type, is_in_roadmap: true) }
-  shared_let(:project) { create(:project, types: [type]) }
+  shared_let(:project) { create(:project, name: "Main project", types: [type]) }
   shared_let(:alpha) { create(:version, project:, name: "Alpha") }
   shared_let(:beta) { create(:version, project:, name: "Beta") }
   shared_let(:alpha_work_package) { create(:work_package, project:, type:, version: alpha) }
@@ -48,8 +48,23 @@ RSpec.describe "Roadmap", :js do
   it "is accessible" do
     roadmap_page.visit!
 
-    expect(page).to have_region "Related work packages Alpha", count: 1
-    expect(page).to have_region "Related work packages Beta", count: 1
+    expect(page).to have_region "Related work packages Main project Alpha", exact: true, count: 1
+    expect(page).to have_region "Related work packages Main project Beta", exact: true, count: 1
     expect(page).to be_axe_clean.skipping("link-in-text-block")
+  end
+
+  context "with shared versions of the same name from different projects" do
+    shared_let(:other_project) { create(:project, name: "Other project") }
+    shared_let(:own_release) { create(:version, project:, name: "Release 1") }
+    shared_let(:shared_release) { create(:version, project: other_project, name: "Release 1", sharing: "system") }
+    shared_let(:own_release_work_package) { create(:work_package, project:, type:, version: own_release) }
+    shared_let(:shared_release_work_package) { create(:work_package, project:, type:, version: shared_release) }
+
+    it "gives each related work packages region a distinct name" do
+      roadmap_page.visit!
+
+      region_names = page.all(:region, "Related work packages", minimum: 4).map(&:accessible_name)
+      expect(region_names).to match_array(region_names.uniq)
+    end
   end
 end
