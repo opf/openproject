@@ -63,7 +63,7 @@ module WorkPackage::Categories
     end
 
     def referencing_category(category)
-      # TODO: remove the single-value category_id branch on https://community.openproject.org/wp/FND-288
+      # TODO(FND-288): remove the single-value category_id branch
       where(id: WorkPackageCategory.where(category_id: category.id).select(:work_package_id))
         .or(where(category_id: category.id))
     end
