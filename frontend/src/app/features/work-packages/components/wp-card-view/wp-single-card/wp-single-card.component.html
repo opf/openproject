@@ -107,12 +107,23 @@
           </span>
         }
         @if (!showAsInlineCard && highlightingMode !== 'type') {
-          <span
-            [textContent]="wpTypeAttribute(workPackage)"
-            class="op-wp-single-card--content-type"
-            data-test-selector="op-wp-single-card--content-type"
-            [ngClass]="typeHighlightingClass(workPackage)"
-          ></span>
+          <op-action-menu
+            wpAttributeDropdown
+            [wpAttributeDropdown-workPackage]="workPackage"
+            wpAttributeDropdown-attribute="type"
+            [label]="text.type"
+            class="op-wp-single-card--quick-edit"
+            >
+            <button
+              type="button"
+              opActionMenuTrigger
+              [textContent]="wpTypeAttribute(workPackage)"
+              class="op-wp-single-card--quick-edit-trigger op-wp-single-card--content-type"
+              data-test-selector="op-wp-single-card--content-type"
+              [ngClass]="typeHighlightingClass(workPackage)"
+              [attr.aria-label]="text.type + ': ' + wpTypeAttribute(workPackage)"
+            ></button>
+          </op-action-menu>
         }
         <span
           class="op-wp-single-card--content-subject"
@@ -164,16 +175,36 @@
           }
         }
       </div>
-      @if (workPackage.assignee) {
-        <op-principal [principal]="workPackage.assignee"
-          [hideName]="true"
-          [link]="false"
-          avatarImageAltText="{{ text.assigneeAlt(workPackage.assignee.name) }}"
-          size="mini"
-          class="op-wp-single-card--content-assignee"
-          data-test-selector="op-wp-single-card--content-assignee"
-         />
-      }
+      <op-action-menu
+        wpAttributeDropdown
+        [wpAttributeDropdown-workPackage]="workPackage"
+        wpAttributeDropdown-attribute="assignee"
+        [label]="text.assignee"
+        class="op-wp-single-card--content-assignee op-wp-single-card--quick-edit"
+        >
+        <button
+          type="button"
+          opActionMenuTrigger
+          class="op-wp-single-card--quick-edit-trigger"
+          data-test-selector="op-wp-single-card--assignee-button"
+          [attr.aria-label]="text.assignee + ': ' + (workPackage.assignee?.name ?? '-')"
+          [attr.title]="text.assignee + ': ' + (workPackage.assignee?.name ?? '-')"
+          >
+          @if (workPackage.assignee) {
+            <op-principal [principal]="workPackage.assignee"
+              [hideName]="true"
+              [link]="false"
+              [hoverCard]="false"
+              avatarImageAltText="{{ text.assigneeAlt(workPackage.assignee.name) }}"
+              size="mini"
+              data-test-selector="op-wp-single-card--content-assignee"
+             />
+          } @else {
+            <svg person-add-icon size="small" aria-hidden="true"
+              class="op-wp-single-card--quick-edit-placeholder"></svg>
+          }
+        </button>
+      </op-action-menu>
       @if (!showAsInlineCard && (workPackage.startDate || workPackage.dueDate)) {
         <display-field [resource]="workPackage"
           [displayFieldOptions]="{ writable: false, dateFormat: 'MMM DD, YYYY', placeholder: '' }"
