@@ -1042,7 +1042,7 @@ de:
       label_filter_add: Filter hinzufügen
       label_filter_by_text: Nach Text filtern
       label_options: Optionen
-      label_related_information: Related information
+      label_related_information: Verwandte Informationen
       limited_results: Nur %{count} Arbeitspakete können im manuellen Sortiermodus angezeigt werden. Bitte reduzieren Sie die Ergebnisse durch Filtern oder wechseln Sie auf eine automatische Sortierung.
       message_error_during_bulk_delete: Fehler beim Löschen der Arbeitspakete.
       message_successful_bulk_delete: Arbeitspakete erfolgreich gelöscht.
