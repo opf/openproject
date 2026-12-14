@@ -38,7 +38,7 @@ module WorkPackages
 
         HIGHLIGHT_CLASSES = {
           internal: "work-packages-activities-tab-journals-new-component--journal-notes-body__internal-comment",
-          delivered: "work-packages-activities-tab-journals-new-component--journal-notes-body__delivered-comment"
+          external: "work-packages-activities-tab-journals-new-component--journal-notes-body__external-comment"
         }.freeze
 
         def initialize(work_package:, filter:, last_server_timestamp:, journal: nil, form_hidden_initially: true)

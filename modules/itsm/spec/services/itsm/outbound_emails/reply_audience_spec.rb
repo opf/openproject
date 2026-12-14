@@ -49,7 +49,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       delivered_label: "Sent to the recipients by email",
       icon: :"op-mail-sent",
       internal?: false,
-      highlight: :delivered,
+      highlight: :external,
       confirmation: have_attributes(
         title: "Email this comment to the recipients?",
         description: a_string_including("emailed to the requester and the recipients"),

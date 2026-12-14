@@ -64,7 +64,7 @@ module WorkPackages
               classes << "work-packages-activities-tab-journals-item-component--container__internal-comment"
             end
             if delivered_to
-              classes << "work-packages-activities-tab-journals-item-component--container__delivered-comment"
+              classes << "work-packages-activities-tab-journals-item-component--container__external-comment"
             end
           end
         end
@@ -75,7 +75,7 @@ module WorkPackages
               classes << "work-packages-activities-tab-journals-item-component--header__internal-comment"
             end
             if delivered_to
-              classes << "work-packages-activities-tab-journals-item-component--header__delivered-comment"
+              classes << "work-packages-activities-tab-journals-item-component--header__external-comment"
             end
           end
         end
@@ -86,7 +86,7 @@ module WorkPackages
               classes << "work-packages-activities-tab-journals-item-component--journal-notes-body__internal-comment"
             end
             if delivered_to
-              classes << "work-packages-activities-tab-journals-item-component--journal-notes-body__delivered-comment"
+              classes << "work-packages-activities-tab-journals-item-component--journal-notes-body__external-comment"
             end
           end
         end

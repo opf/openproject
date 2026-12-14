@@ -38,7 +38,7 @@ module ITSM
 
       def icon = :"op-mail-sent"
 
-      def highlight = :delivered
+      def highlight = :external
 
       def confirmation
         Confirmation.new(

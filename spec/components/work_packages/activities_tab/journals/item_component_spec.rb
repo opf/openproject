@@ -150,7 +150,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
         allow(WorkPackages::CommentAudiences).to receive(:delivered_to).with(journal).and_return(audience)
       end
 
-      it "renders the delivered-comment state" do
+      it "renders the external-comment state" do
         rendered_component
 
         expect(page).to have_test_selector("op-journal-delivered-icon")

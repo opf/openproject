@@ -47,7 +47,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
                     description: "Visible here and posted to the requester.",
                     icon: :mail,
                     internal?: false,
-                    highlight: :delivered,
+                    highlight: :external,
                     help_url: "https://example.com/letters",
                     confirmation: WorkPackages::CommentAudience::Confirmation.new(
                       title: "Send this comment by letter?",
@@ -93,7 +93,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
     rendered_component
 
     expect(page).to have_css("[data-audience='internal'][data-highlight-class$='__internal-comment']", visible: :all)
-    expect(page).to have_css("[data-audience='letter'][data-highlight-class$='__delivered-comment']", visible: :all)
+    expect(page).to have_css("[data-audience='letter'][data-highlight-class$='__external-comment']", visible: :all)
   end
 
   it "links the help of each audience that has one" do
