@@ -3,23 +3,159 @@ title: OpenProject 18.1.0
 sidebar_navigation:
     title: 18.1.0
 release_version: 18.1.0
-release_date: 2026-12-10
+release_date: 2027-01-13
 ---
 
 # OpenProject 18.1.0
 
-Release date: 2026-12-10
+Release date: 2027-01-13
 
-We released [OpenProject 18.1.0](https://community.openproject.org/versions/2328).
+We released [OpenProject 18.1.0](https://community.openproject.org/versions/9733).
 The release contains several bug fixes and we recommend updating to the newest version.
 In these Release Notes, we will give an overview of important feature changes. At the end, you will find a complete list of all changes and bug fixes.
+
 ## Important feature changes
 
-<!-- Inform about the major features in this section -->
+OpenProject 18.1 makes it easier to find, plan and organize your work. With the new semantic search, you can find work packages by describing what you are looking for in your own words. Administrators can now decide which custom field values each project can use. The Gantt chart shows baselines and offers more flexible PDF exports. Documents keep working when you are offline. In addition, this release gives administrators more control over the AI Text Assistant, brings more of your data over from Jira and improves accessibility.
+
+Take a look at our release video showing the most important features introduced in OpenProject 18.1:
+
+![Release video of OpenProject 18.1](https://openproject-docs.s3.eu-central-1.amazonaws.com/videos/OpenProject_18_1_release.mp4)
+
+### Find work packages by meaning with semantic search
+
+OpenProject 18.1 introduces semantic search. You no longer need to know the exact words in a work package to find it. Describe what you are looking for in your own words, and OpenProject finds work packages with a similar meaning.
+
+![Search results in OpenProject showing keyword and semantic search results together](openproject-18-1-semantic-search.png)
+
+Semantic search works together with the keyword search you already know:
+
+- **Global search**: The first keyword results appear as quickly as before. Semantic results are added as soon as they arrive.
+- **Search page**: Hybrid search is now the default. Keyword and semantic results are shown together, and all filters and pagination still work.
+- **Keyword search only**: Select **All keywords must be included** in the advanced search to see only exact matches.
+- **Personal default**: Set your preferred search mode under _Account settings → Interface → Search_.
+
+Administrators set up semantic search on its own page under _Administration → Artificial intelligence (AI) → Semantic search_. There, they can create up to five semantic indexes. The first index is activated automatically. Each index can be updated automatically, and a progress bar shows how far the indexing has come. New and edited work packages are indexed within a few minutes. If the embedding API returns errors for large requests, administrators can reduce the batch size.
+
+To turn off semantic search, delete the active index. All searches are then based on keywords again.
+
+Semantic search is available in the Professional plan. It requires an embedding model and the PostgreSQL extension pgvector.
+
+### Use project-specific values for custom fields
+
+OpenProject 18.1 lets administrators keep one global list of values for a custom field and decide which values each project can use. This works for custom fields of the formats list, hierarchy and weighted list. For example, each project can see only the cost centers that belong to it.
+
+![Project-specific values settings in the Details tab of a custom field in OpenProject](openproject-18-1-project-specific-values-custom-fields.png)
+
+In the **Details** tab of a custom field, administrators choose one of three options under **Project-specific values**:
+
+- **Show the same values for all projects**: All values are available in all projects. This is the default.
+- **Allow filter**: No value is available until an administrator activates it for a project.
+- **Block filter**: All values are available until an administrator deactivates them for a project.
+
+Administrators can also let project admins manage values themselves. With **Project admins can manage values at a project level**, project admins turn global values on or off for their project. With **Project admins can add project-specific values**, they add values that only their project can use. Project admins need the new permission **Manage work package custom field values** and find the values under _Project settings → Work packages → Custom fields_.
+
+Users only see the values that are available in their project, in forms, filters and the API. If a value that is already in use is deactivated later, work packages show it as _(Value no longer available)_.
+
+Project-specific values for custom fields are available in the Premium plan.
+
+### See baselines in the Gantt chart
+
+OpenProject 18.1 shows baselines directly in the Gantt chart. When you turn on a baseline, a small grey bar below each work package shows its previous dates. This makes it easy to see how your schedule has changed.
+
+![Baseline bars showing previous dates below work packages in the OpenProject Gantt chart](openproject-18-1-gantt-baseline.png)
+
+A dotted line connects the previous and the current dates. Hover over the grey bar to see the previous dates. Milestones show a grey diamond instead of a bar.
+
+Baselines are available in the Basic plan. The comparison with "yesterday" remains available in the Community edition.
+
+### Choose columns for the Gantt chart PDF export
+
+When you export a Gantt chart to PDF, you can now choose up to six columns, for example ID, subject, start date or a custom field. This lets you share schedules that carry more information with your clients.
+
+![Column selection in the Gantt chart PDF export dialog in OpenProject](openproject-18-1-gantt-pdf-export-columns.png)
+
+The selected columns are saved with the view and shared with all users of that view. You can also include work packages without dates. For wide Gantt charts that span several pages, select **Repeat work package ID on every page**. This way, you can tell which bar belongs to which work package on every printed page.
+
+The Gantt chart PDF export is available in the Basic plan.
+
+### Keep writing in documents while offline
+
+OpenProject 18.1 lets you keep working on a document even when your network connection drops. Your changes are saved as soon as you are back online. A hint in the header shows when you are offline and when the connection is back.
+
+![Offline hint in the header of an OpenProject document](openproject-18-1-documents-offline.png)
+
+Documents also get more options for technical content:
+
+- **Syntax highlighting**: Code blocks highlight the syntax of common programming languages.
+- **Math formulas**: Add math formulas and equations with KaTeX, also with slash commands.
+- **More search results**: When you link a work package in a document, up to 10 results are now shown.
+
+### More control over the AI Text Assistant
+
+OpenProject 18.1 gives administrators more control over how the Text Assistant answers. All settings are now on one page under _Administration → Artificial intelligence (AI) → Text assistant_.
+
+![Assistant details section of the Text Assistant settings in OpenProject administration](openproject-18-1-text-assistant-settings.png)
+
+In the new **Assistant details** section, administrators set:
+
+- **Model**: The language model the Text Assistant uses.
+- **Thinking effort**: Off, Low, Medium or High, to balance answer quality against speed and cost.
+- **Default temperature**: How predictable or varied the answers are. Each text action can also have its own temperature.
+
+Each text action also has a new **Result** setting. With **Replace text**, the result replaces the user's text, as before. With **Copy only**, users can copy the result, but it does not replace their text. This is useful for actions like **Suggest subject**, which is set to **Copy only** on new installations.
+
+The Text Assistant is available in the Professional plan.
+
+### Migrate more data from Jira
+
+OpenProject 18.1 brings more of your Jira data to OpenProject. The Jira migrator now also imports:
+
+- Components, as categories
+- Story points, rounded up to whole numbers
+- Votes, in a new custom field "Votes migrated from Jira"
+- Web links and remote links, as external links
+- The Environment field, as a custom field
+- The reporter of an issue, in a new optional **Reporter** field on work packages
+
+Setting up a migration is also easier. **Test connection** is now the main button when you create or edit a Jira configuration. The results of the connection check are shown as a health report, and each failed check explains how to fix it. The migrator also checks your Jira version and warns you if it is not supported.
+
+![Jira connection check shown as a health report in OpenProject](openproject-18-1-jira-connection-health-report.png)
+
+### Move a parent work package with or without its children
+
+When you move a work package that has children, OpenProject 18.1 now asks what should happen to them. You can move only the work package itself, or include all its descendants.
+
+![Dialog asking whether to move child work packages along with their parent in OpenProject](openproject-18-1-move-parent-work-package-dialog.png)
+
+- **Move just this work package**: The children stay in their current project and keep this work package as their parent.
+- **Include all descendants**: The children move to the new project as well.
+
+Only work packages that you are allowed to edit are moved. All others stay in their current project.
+
+### Accessibility improvements
+
+OpenProject 18.1 continues to improve accessibility:
+
+- **Charts**: All charts on the agile reporting page now have a description that screen readers can read.
+- **Empty states**: Messages for empty lists and search results are easier to understand with screen readers. Changes are announced without moving the keyboard focus.
+
+### New Watchers tab
+
+The Watchers tab of work packages has a new design. Use the **+ Watcher** button to add several watchers at once.
+
+![New design of the Watchers tab of a work package in OpenProject](openproject-18-1-watchers-tab.png)
+
+### See pipeline job statuses in the Code tab
+
+Hover over the pipeline status of a merge request in the Code tab to see the status of each job. This helps you find out quickly why a pipeline failed. Click a job to open it.
+
+### Administration improvements
+
+- **Type variants**: Select several projects at once to switch their variant or remove a type from them.
+- **Forms library**: Create standalone forms directly in the forms library.
 
 ## Important updates and breaking changes
-
-<!-- Remove this section if empty, add to it in pull requests linking to tickets and provide information -->
 
 ### Remapping existing accounts is now an SSO provider-specific flag
 
@@ -40,6 +176,31 @@ With OpenProject 18.1, you set this with the **Allow remapping of existing users
 For details, see [Remapping existing users](../../system-admin-guide/authentication/login-registration-settings/#remapping-existing-users).
 
 This was originally reported as a security advisory. Thanks to [GEONWOOHAN](https://github.com/GEONWOOHAN) for reporting this, and to [QwQP0](https://github.com/QwQP0), [minnnjuuu](https://github.com/minnnjuuu) and [love09010224](https://github.com/love09010224) for their analysis.
+
+### New defaults for new installations
+
+The following defaults change for new installations only. Existing installations keep their current settings.
+
+- **Project-based work package identifiers**: Work packages use project-based identifiers by default.
+- **Gravatar**: Gravatars are turned off by default to protect user privacy. You can turn them on under _Administration → Users and permissions → Avatars_.
+
+### Internal comments are active by default in new projects
+
+Internal comments are now active in all new projects. Administrators can change this default in a global setting.
+
+### Text Assistant settings have moved
+
+The model of the Text Assistant is no longer set in the LLM feature configuration. You now find it, together with the new settings, under _Administration → Artificial intelligence (AI) → Text assistant_.
+
+### New permission for custom field values
+
+The new project permission **Manage work package custom field values** is added automatically when you upgrade. Every role with the permission **Manage type variants** receives it. On new installations, the project admin role has it.
+
+<!-- TODO: AUTOWORK-304 names "Manage type variants" in the acceptance criteria, but its migration uses :manage_types. Please confirm which permission is used. -->
+
+### Renamed terms for custom fields
+
+In custom fields of the formats list, hierarchy and weighted list, the **Items** tab is now called **Values**. The format "Weighted item list" is now called "Weighted list".
 
 
 <!-- BEGIN SECURITY FIXES AUTOMATED SECTION -->
