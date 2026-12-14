@@ -218,6 +218,34 @@ RSpec.describe API::V3::TimeEntries::CreateFormAPI, content_type: :json do
       end
     end
 
+    context "with a user the current user cannot see" do
+      let(:parameters) do
+        {
+          _links: {
+            project: {
+              href: api_v3_paths.project(project.id)
+            },
+            user: {
+              href: api_v3_paths.user(other_user.id)
+            }
+          }
+        }
+      end
+
+      it "unsets the user without naming anybody" do
+        expect(subject.body)
+          .to be_json_eql(nil.to_json)
+          .at_path("_embedded/payload/_links/user/href")
+
+        expect(subject.body).not_to include(other_user.name)
+      end
+
+      it "reports the user as not existing" do
+        expect(parse_json(subject.body, "_embedded/validationErrors/user/message"))
+          .to include("does not exist")
+      end
+    end
+
     context "without the necessary permission" do
       let(:permissions) { [] }
 
