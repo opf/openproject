@@ -4140,6 +4140,10 @@ en:
         passed: Passed
         skipped: Skipped
         warning: Warning
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: "Mark this view as favorite and add to the saved views sidebar on the left."
