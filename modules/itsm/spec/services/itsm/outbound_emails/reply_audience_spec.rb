@@ -29,28 +29,32 @@
 
 require "spec_helper"
 
-RSpec.describe ITSM::OutboundEmails::ReplyChannel do
+RSpec.describe ITSM::OutboundEmails::ReplyAudience do
   let(:work_package) { create(:work_package) }
   let(:user) { build_stubbed(:user) }
   let(:journal) { create(:work_package_journal, journable: work_package, notes: "We fixed it.", version: 2) }
   let(:thread) { create(:itsm_email_thread, work_package:) }
 
-  subject(:channel) { described_class.new }
+  subject(:audience) { described_class.new }
 
-  it "is registered as a comment channel" do
-    expect(WorkPackages::CommentChannels.find("email_reply")).to be_a(described_class)
+  it "is registered as a comment audience" do
+    expect(WorkPackages::CommentAudiences.find("email_reply")).to be_a(described_class)
   end
 
   it "describes itself for the comment editor and the activity" do
-    expect(channel).to have_attributes(
+    expect(audience).to have_attributes(
       key: "email_reply",
       label: "Reply to recipients",
       description: "Add a regular comment that will also trigger an email to the requester and recipients of this work package.",
       delivered_label: "Sent to the recipients by email",
-      confirmation_title: "Email this comment to the recipients?",
-      confirmation_description: a_string_including("emailed to the requester and the recipients"),
-      confirmation_button_text: "Reply to recipients",
-      icon: :"op-mail-sent"
+      icon: :"op-mail-sent",
+      internal?: false,
+      highlight: :delivered,
+      confirmation: have_attributes(
+        title: "Email this comment to the recipients?",
+        description: a_string_including("emailed to the requester and the recipients"),
+        button_text: "Reply to recipients"
+      )
     )
   end
 
@@ -62,7 +66,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     end
 
     it "asks the reply availability" do
-      expect(channel.available?(work_package:, user:)).to be(true)
+      expect(audience.available?(work_package:, user:)).to be(true)
     end
   end
 
@@ -78,7 +82,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     end
 
     it "sends the comment as a reply" do
-      channel.deliver(journal)
+      audience.deliver(journal)
 
       expect(send_service).to have_received(:call).with(journal:)
     end
@@ -87,7 +91,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
       let(:available) { false }
 
       it "sends nothing" do
-        channel.deliver(journal)
+        audience.deliver(journal)
 
         expect(send_service).not_to have_received(:call)
       end
@@ -95,7 +99,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
   end
 
   describe "#delivered?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
-    subject { channel.delivered?(journal) }
+    subject { audience.delivered?(journal) }
 
     it { is_expected.to be(false) }
 
@@ -108,7 +112,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
         it { is_expected.to be(false) }
 
         it "looks nothing up" do
-          expect { channel.delivered?(journal) }.to have_a_query_limit(0)
+          expect { audience.delivered?(journal) }.to have_a_query_limit(0)
         end
       end
     end
@@ -129,7 +133,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
       it "looks up the sent comments of the work package once per request" do
         journals = [journal, other_journal]
 
-        expect { journals.each { channel.delivered?(it) } }.to have_a_query_limit(1)
+        expect { journals.each { audience.delivered?(it) } }.to have_a_query_limit(1)
       end
     end
   end

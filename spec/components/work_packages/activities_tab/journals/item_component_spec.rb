@@ -140,14 +140,14 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
       end
     end
 
-    context "with a comment delivered through a channel" do
+    context "with a comment delivered to an audience outside of OpenProject" do
       let(:notification) { nil }
-      let(:channel) do
-        instance_double(WorkPackages::CommentChannel, icon: :mail, delivered_label: "Sent by letter")
+      let(:audience) do
+        instance_double(WorkPackages::CommentAudience, icon: :mail, delivered_label: "Sent by letter")
       end
 
       before do
-        allow(WorkPackages::CommentChannels).to receive(:delivering).with(journal).and_return(channel)
+        allow(WorkPackages::CommentAudiences).to receive(:delivered_to).with(journal).and_return(audience)
       end
 
       it "renders the delivered-comment state" do

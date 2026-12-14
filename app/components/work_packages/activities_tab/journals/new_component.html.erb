@@ -100,13 +100,13 @@
                     end
                   end
 
-                  if adding_internal_comment_allowed?
+                  helped_audiences.each do |audience|
                     comment_audience_container.with_column(
                       display: :none,
-                      data: { "#{comment_audience_stimulus_controller}-target": "learnMoreLink" },
+                      data: { "#{comment_audience_stimulus_controller}-target": "learnMoreLink", audience: audience.key },
                       pb: 1
                     ) do
-                      helpers.static_link_to(:enterprise_features, :internal_comments, label: I18n.t(:label_learn_more))
+                      helpers.static_link_to(href: audience.help_url, label: I18n.t(:label_learn_more))
                     end
                   end
                 end
@@ -141,22 +141,20 @@
   end
 %>
 
-<% if adding_internal_comment_allowed? %>
-  <% confirmed_audiences.each do |audience| %>
-    <%=
-      render(
-        Primer::OpenProject::DangerDialog.new(
-          title: audience.confirmation.title,
-          confirm_button_text: audience.confirmation.button_text,
-          data: confirm_dialog_data_attributes(audience),
-          test_selector: confirm_dialog_test_selector(audience)
-        )
-      ) do |dialog|
-        dialog.with_confirmation_message do |message|
-          message.with_heading(tag: :h2) { audience.confirmation.title }
-          message.with_description { audience.confirmation.description }
-        end
+<% confirmed_audiences.each do |audience| %>
+  <%=
+    render(
+      Primer::OpenProject::DangerDialog.new(
+        title: audience.confirmation.title,
+        confirm_button_text: audience.confirmation.button_text,
+        data: confirm_dialog_data_attributes(audience),
+        test_selector: confirm_dialog_test_selector(audience)
+      )
+    ) do |dialog|
+      dialog.with_confirmation_message do |message|
+        message.with_heading(tag: :h2) { audience.confirmation.title }
+        message.with_description { audience.confirmation.description }
       end
-    %>
-  <% end %>
+    end
+  %>
 <% end %>

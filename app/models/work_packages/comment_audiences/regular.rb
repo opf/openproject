@@ -28,36 +28,25 @@
 #++
 
 module WorkPackages
-  module CommentChannels
-    REGULAR_AUDIENCE = "regular"
-    INTERNAL_AUDIENCE = "internal"
-    BUILT_IN_AUDIENCES = [REGULAR_AUDIENCE, INTERNAL_AUDIENCE].freeze
+  module CommentAudiences
+    class Regular < CommentAudience
+      def key = "regular"
 
-    class << self
-      def register(channel)
-        key = channel.key.to_s
-        raise ArgumentError, "#{key} is a built-in comment audience" if BUILT_IN_AUDIENCES.include?(key)
+      def label = I18n.t("activities.work_packages.activity_tab.regular_comment")
 
-        registry[key] = channel
+      def description = I18n.t("activities.work_packages.activity_tab.regular_comment_description")
+
+      def icon = :comment
+
+      def confirmation
+        Confirmation.new(
+          title: I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.title"),
+          description: I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.description"),
+          button_text: I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.confirm_button_text")
+        )
       end
 
-      def find(key)
-        registry[key.to_s]
-      end
-
-      def available_for(work_package:, user:)
-        registry.values.select { it.available?(work_package:, user:) }
-      end
-
-      def delivering(journal)
-        registry.values.find { it.delivered?(journal) }
-      end
-
-      private
-
-      def registry
-        @registry ||= {}
-      end
+      def available?(**) = true
     end
   end
 end

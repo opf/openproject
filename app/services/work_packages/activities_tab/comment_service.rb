@@ -66,21 +66,17 @@ module WorkPackages
       end
 
       def internal
-        audience == CommentChannels::INTERNAL_AUDIENCE
+        audience.internal?
       end
 
       def deliver(journal)
-        channel&.deliver(journal)
+        audience.deliver(journal)
       rescue StandardError => e
-        OpenProject.logger.error("Delivering comment #{journal.id} through #{audience} failed", exception: e)
-      end
-
-      def channel
-        WorkPackages::CommentChannels.find(audience)
+        OpenProject.logger.error("Delivering comment #{journal.id} to #{audience.key} failed", exception: e)
       end
 
       def audience
-        journal_params[:audience].presence || CommentChannels::REGULAR_AUDIENCE
+        @audience ||= CommentAudiences.find(journal_params[:audience]) || CommentAudiences.default
       end
 
       def send_notifications

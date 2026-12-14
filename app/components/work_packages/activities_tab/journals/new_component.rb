@@ -36,8 +36,10 @@ module WorkPackages
         include OpTurbo::Streamable
         include WorkPackages::ActivitiesTab::StimulusControllers
 
-        Audience = Data.define(:key, :label, :description, :icon, :highlight_class, :internal, :confirmation)
-        Confirmation = Data.define(:title, :description, :button_text)
+        HIGHLIGHT_CLASSES = {
+          internal: "work-packages-activities-tab-journals-new-component--journal-notes-body__internal-comment",
+          delivered: "work-packages-activities-tab-journals-new-component--journal-notes-body__delivered-comment"
+        }.freeze
 
         def initialize(work_package:, filter:, last_server_timestamp:, journal: nil, form_hidden_initially: true)
           super
@@ -65,17 +67,8 @@ module WorkPackages
           form_hidden_initially ? :none : :block
         end
 
-        def adding_internal_comment_allowed?
-          work_package.project.internal_comments_enabled? &&
-            User.current.allowed_in_project?(:add_internal_comments, work_package.project)
-        end
-
         def comment_audiences
-          @comment_audiences ||= [
-            regular_audience,
-            (internal_audience if adding_internal_comment_allowed?),
-            *channel_audiences
-          ].compact
+          @comment_audiences ||= WorkPackages::CommentAudiences.available_for(work_package:, user: User.current)
         end
 
         def selecting_comment_audience?
@@ -83,53 +76,13 @@ module WorkPackages
         end
 
         def confirmed_audiences
+          return [] unless comment_audiences.any?(&:internal?)
+
           comment_audiences.select(&:confirmation)
         end
 
-        def regular_audience
-          Audience.new(
-            key: WorkPackages::CommentChannels::REGULAR_AUDIENCE,
-            label: t("activities.work_packages.activity_tab.regular_comment"),
-            description: t("activities.work_packages.activity_tab.regular_comment_description"),
-            icon: :comment,
-            highlight_class: nil,
-            internal: false,
-            confirmation: Confirmation.new(
-              title: t("activities.work_packages.activity_tab.internal_comment_confirmation.title"),
-              description: t("activities.work_packages.activity_tab.internal_comment_confirmation.description"),
-              button_text: t("activities.work_packages.activity_tab.internal_comment_confirmation.confirm_button_text")
-            )
-          )
-        end
-
-        def internal_audience
-          Audience.new(
-            key: WorkPackages::CommentChannels::INTERNAL_AUDIENCE,
-            label: t("activities.work_packages.activity_tab.internal_comment"),
-            description: t("activities.work_packages.activity_tab.internal_comment_description"),
-            icon: :lock,
-            highlight_class: "work-packages-activities-tab-journals-new-component--journal-notes-body__internal-comment",
-            internal: true,
-            confirmation: nil
-          )
-        end
-
-        def channel_audiences
-          WorkPackages::CommentChannels.available_for(work_package:, user: User.current).map do |channel|
-            Audience.new(
-              key: channel.key,
-              label: channel.label,
-              description: channel.description,
-              icon: channel.icon,
-              highlight_class: "work-packages-activities-tab-journals-new-component--journal-notes-body__delivered-comment",
-              internal: false,
-              confirmation: Confirmation.new(
-                title: channel.confirmation_title,
-                description: channel.confirmation_description,
-                button_text: channel.confirmation_button_text
-              )
-            )
-          end
+        def helped_audiences
+          comment_audiences.select(&:help_url)
         end
 
         def comment_audience_menu_data
@@ -143,18 +96,14 @@ module WorkPackages
         def comment_audience_item_data(audience)
           {
             audience: audience.key,
-            highlight_class: audience.highlight_class,
-            internal: audience.internal,
+            highlight_class: HIGHLIGHT_CLASSES[audience.highlight],
+            internal: audience.internal?,
             test_selector: "op-work-package-journal-comment-audience-#{audience.key}"
           }
         end
 
         def comment_audience_icon_data(target)
           { comment_audience_stimulus_controller("-target") => target }
-        end
-
-        def learn_more_static_link_url
-          ::OpenProject::Static::Links.url_for(:enterprise_features, :internal_comments)
         end
 
         def confirm_dialog_data_attributes(audience)

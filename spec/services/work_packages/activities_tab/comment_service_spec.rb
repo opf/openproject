@@ -35,7 +35,7 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
   let(:journal) { build_stubbed(:work_package_journal) }
   let(:add_result) { ServiceResult.success(result: journal) }
   let(:add_service) { instance_double(AddWorkPackageNoteService, call: add_result) }
-  let(:channel) { instance_double(WorkPackages::CommentChannel, deliver: nil) }
+  let(:reply) { instance_double(WorkPackages::CommentAudience, key: "email_reply", internal?: false, deliver: nil) }
   let(:update_service) { instance_double(Journals::UpdateService, call: nil) }
   let(:sanitizer) { WorkPackages::ActivitiesTab::InternalCommentMentionsSanitizer }
 
@@ -47,8 +47,8 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
     allow(AddWorkPackageNoteService).to receive(:new).with(user:, work_package:).and_return(add_service)
     allow(Journals::UpdateService).to receive(:new).and_return(update_service)
     allow(sanitizer).to receive(:sanitize).and_return("sanitized")
-    allow(WorkPackages::CommentChannels).to receive(:find).and_return(nil)
-    allow(WorkPackages::CommentChannels).to receive(:find).with("email_reply").and_return(channel)
+    allow(WorkPackages::CommentAudiences).to receive(:find).and_call_original
+    allow(WorkPackages::CommentAudiences).to receive(:find).with("email_reply").and_return(reply)
   end
 
   describe "#add" do
@@ -72,17 +72,23 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
       expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
     end
 
-    it "writes a regular comment and delivers it through the channel named by the audience" do
+    it "writes a regular comment for an unknown audience" do
+      service(journal: { notes: "hi", audience: "pigeon" }).add
+
+      expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
+    end
+
+    it "writes the comment and delivers it to the audience" do
       service(journal: { notes: "hi", audience: "email_reply" }).add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
       expect(sanitizer).not_to have_received(:sanitize)
-      expect(channel).to have_received(:deliver).with(journal)
+      expect(reply).to have_received(:deliver).with(journal)
     end
 
     context "when the delivery fails" do
       before do
-        allow(channel).to receive(:deliver).and_raise(StandardError, "SMTP is down")
+        allow(reply).to receive(:deliver).and_raise(StandardError, "SMTP is down")
         allow(OpenProject.logger).to receive(:error)
       end
 
@@ -100,7 +106,7 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
       it "delivers nothing" do
         service(journal: { notes: "hi", audience: "email_reply" }).add
 
-        expect(channel).not_to have_received(:deliver)
+        expect(reply).not_to have_received(:deliver)
       end
     end
 

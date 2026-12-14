@@ -154,7 +154,7 @@ en:
         description: Configure an SMTP mailbox for outgoing emails.
         edit: Edit outgoing mail configuration
         title: Outgoing email
-    reply_channel:
+    reply_audience:
       confirmation_button_text: Reply to recipients
       confirmation_description: >-
         Your comment will be visible to anyone who can access this work package

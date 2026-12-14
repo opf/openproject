@@ -40,10 +40,9 @@ export default class CommentAudienceController extends BaseController {
   declare readonly menuIconTarget:SVGElement;
   declare readonly audienceIconTargets:SVGElement[];
   declare readonly formContainerTarget:HTMLElement;
-  declare readonly learnMoreLinkTarget:HTMLAnchorElement;
-  declare hasAudienceMenuTarget:boolean;
-  declare hasMenuIconTarget:boolean;
-  declare hasLearnMoreLinkTarget:boolean;
+  declare readonly learnMoreLinkTargets:HTMLElement[];
+  declare readonly hasAudienceMenuTarget:boolean;
+  declare readonly hasMenuIconTarget:boolean;
 
   static classes = ['hidden'];
   declare readonly hiddenClass:string;
@@ -139,11 +138,12 @@ export default class CommentAudienceController extends BaseController {
     this.menuIconTarget.replaceWith(copy);
   }
 
-  private toggleLearnMoreLink(isChecked:boolean):void {
-    if (!this.hasLearnMoreLinkTarget) return;
+  private showLearnMoreLinkOf(audience:HTMLElement):void {
     if (this.isMobile()) return; // hidden on mobile
 
-    this.learnMoreLinkTarget.classList.toggle(this.hiddenClass, !isChecked);
+    this.learnMoreLinkTargets.forEach((link) => {
+      link.classList.toggle(this.hiddenClass, link.dataset.audience !== audience.dataset.audience);
+    });
   }
 
   private async sanitizeInternalMentions():Promise<void> {
@@ -240,7 +240,7 @@ export default class CommentAudienceController extends BaseController {
   private applyAudience(audience:HTMLElement):void {
     this.highlight(audience);
     this.showIconOf(audience);
-    this.toggleLearnMoreLink(this.isInternal(audience));
+    this.showLearnMoreLinkOf(audience);
     this.isInternalValue = this.isInternal(audience);
   }
 

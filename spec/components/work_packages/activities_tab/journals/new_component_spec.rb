@@ -37,22 +37,30 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
   let(:project) { create(:project, enabled_internal_comments: true) }
   let(:work_package) { create(:work_package, project:) }
   let(:user) do
-    create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments add_internal_comments] })
+    create(:user, member_with_permissions: { project => permissions })
   end
-  let(:channel) do
-    instance_double(WorkPackages::CommentChannel,
+  let(:permissions) { %i[view_work_packages add_work_package_comments add_internal_comments] }
+  let(:letter) do
+    instance_double(WorkPackages::CommentAudience,
                     key: "letter",
                     label: "Send by letter",
                     description: "Visible here and posted to the requester.",
                     icon: :mail,
-                    confirmation_title: "Send this comment by letter?",
-                    confirmation_description: "Everyone gets a letter.",
-                    confirmation_button_text: "Send letter")
+                    internal?: false,
+                    highlight: :delivered,
+                    help_url: "https://example.com/letters",
+                    confirmation: WorkPackages::CommentAudience::Confirmation.new(
+                      title: "Send this comment by letter?",
+                      description: "Everyone gets a letter.",
+                      button_text: "Send letter"
+                    ))
   end
 
   before do
     allow(User).to receive(:current).and_return(user)
-    allow(WorkPackages::CommentChannels).to receive(:available_for).with(work_package:, user:).and_return([channel])
+    allow(WorkPackages::CommentAudiences).to receive(:available_for).and_wrap_original do |original, **args|
+      original.call(**args) + [letter]
+    end
   end
 
   it "names the audience menu by the selected audience" do
@@ -81,6 +89,23 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
                              count: 3, visible: :all)
   end
 
+  it "highlights the editor as each audience asks" do
+    rendered_component
+
+    expect(page).to have_css("[data-audience='internal'][data-highlight-class$='__internal-comment']", visible: :all)
+    expect(page).to have_css("[data-audience='letter'][data-highlight-class$='__delivered-comment']", visible: :all)
+  end
+
+  it "links the help of each audience that has one" do
+    rendered_component
+
+    learn_more_link = "[data-work-packages--activities-tab--comment-audience-target='learnMoreLink']"
+
+    expect(page).to have_css("#{learn_more_link}[data-audience='internal']", text: "Learn more", visible: :all)
+    expect(page).to have_css("#{learn_more_link}[data-audience='letter'] a[href='https://example.com/letters']", visible: :all)
+    expect(page).to have_no_css("#{learn_more_link}[data-audience='regular']", visible: :all)
+  end
+
   it "asks with the wording of each audience that leaves an internal comment" do
     rendered_component
 
@@ -88,7 +113,20 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
                                        text: "Make this comment public?", visible: :all)
     expect(page).to have_test_selector("op-work-package-comment-confirmation-dialog-letter",
                                        text: "Send this comment by letter?", visible: :all)
-    expect(page).to have_css("dialog[data-audience='letter']", text: "Send letter", visible: :all)
-    expect(page).to have_no_css("dialog[data-audience='internal']", visible: :all)
+    expect(page).to have_test_selector("op-work-package-comment-confirmation-dialog-letter",
+                                       text: "Send letter", visible: :all)
+    expect(page).to have_no_test_selector("op-work-package-comment-confirmation-dialog-internal", visible: :all)
+  end
+
+  context "when the user can't write internal comments" do
+    let(:permissions) { %i[view_work_packages add_work_package_comments] }
+
+    it "offers the other audiences and asks for no confirmation" do
+      rendered_component
+
+      expect(page).to have_no_test_selector("op-work-package-journal-comment-audience-internal", visible: :all)
+      expect(page).to have_test_selector("op-work-package-journal-comment-audience-letter", visible: :all)
+      expect(page).to have_no_css("dialog[data-audience]", visible: :all)
+    end
   end
 end

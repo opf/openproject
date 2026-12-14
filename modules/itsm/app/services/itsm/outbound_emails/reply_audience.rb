@@ -29,22 +29,26 @@
 
 module ITSM
   module OutboundEmails
-    class ReplyChannel < WorkPackages::CommentChannel
+    class ReplyAudience < WorkPackages::CommentAudience
       def key = "email_reply"
 
-      def label = I18n.t("itsm.reply_channel.label")
+      def label = I18n.t("itsm.reply_audience.label")
 
-      def description = I18n.t("itsm.reply_channel.description")
-
-      def delivered_label = I18n.t("itsm.reply_channel.delivered_label")
+      def description = I18n.t("itsm.reply_audience.description")
 
       def icon = :"op-mail-sent"
 
-      def confirmation_title = I18n.t("itsm.reply_channel.confirmation_title")
+      def highlight = :delivered
 
-      def confirmation_description = I18n.t("itsm.reply_channel.confirmation_description")
+      def confirmation
+        Confirmation.new(
+          title: I18n.t("itsm.reply_audience.confirmation_title"),
+          description: I18n.t("itsm.reply_audience.confirmation_description"),
+          button_text: I18n.t("itsm.reply_audience.confirmation_button_text")
+        )
+      end
 
-      def confirmation_button_text = I18n.t("itsm.reply_channel.confirmation_button_text")
+      def delivered_label = I18n.t("itsm.reply_audience.delivered_label")
 
       def available?(work_package:, user:)
         ReplyAvailability.new(work_package:, user:).available?

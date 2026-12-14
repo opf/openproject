@@ -28,32 +28,40 @@
 #++
 
 module WorkPackages
-  # A way to deliver a work package comment to people outside of OpenProject.
-  # Subclass, override what differs and register an instance with
-  # WorkPackages::CommentChannels.
-  class CommentChannel
-    def key = raise(SubclassResponsibilityError)
+  module CommentAudiences
+    class << self
+      def register(audience)
+        key = audience.key.to_s
+        raise ArgumentError, "The comment audience #{key} is already registered" if registry.key?(key)
 
-    def label = raise(SubclassResponsibilityError)
+        registry[key] = audience
+      end
 
-    def description = raise(SubclassResponsibilityError)
+      def find(key)
+        registry[key.to_s]
+      end
 
-    def delivered_label = raise(SubclassResponsibilityError)
+      def default
+        registry.fetch("regular")
+      end
 
-    def icon = raise(SubclassResponsibilityError)
+      def available_for(work_package:, user:)
+        registry.values.select { it.available?(work_package:, user:) }
+      end
 
-    def confirmation_title = raise(SubclassResponsibilityError)
+      def delivered_to(journal)
+        unless journal.journable_type == WorkPackage.name
+          raise ArgumentError, "Only work package comments are delivered, not #{journal.journable_type} journals"
+        end
 
-    def confirmation_description = raise(SubclassResponsibilityError)
+        registry.values.find { it.delivered?(journal) }
+      end
 
-    def confirmation_button_text = raise(SubclassResponsibilityError)
+      private
 
-    def available?(work_package:, user:) = false # rubocop:disable Lint/UnusedMethodArgument
-
-    # Called after the comment was saved, without asking available? first.
-    # Errors are logged, the comment stays in any case.
-    def deliver(_journal) = raise(SubclassResponsibilityError)
-
-    def delivered?(_journal) = false
+      def registry
+        @registry ||= [Regular.new, Internal.new].index_by(&:key)
+      end
+    end
   end
 end
