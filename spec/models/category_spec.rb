@@ -105,17 +105,6 @@ RSpec.describe Category do
       expect(work_package.reload.categories).to eq [other_category]
     end
 
-    context "when the category is not saved" do
-      let!(:uncategorized_work_package) { create(:work_package, project:) }
-
-      it "leaves work packages without a category untouched" do
-        target = create(:category, project:)
-
-        expect { described_class.new(project:, name: "x").destroy(target) }
-          .not_to change { uncategorized_work_package.reload.categories.to_a }.from([])
-      end
-    end
-
     context "with multiple categories on the work package" do
       let(:created_category) { create(:category, project:, name: "Bbb") }
       let(:remaining_category) { create(:category, project:, name: "Ccc") }

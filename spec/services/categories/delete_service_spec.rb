@@ -53,56 +53,71 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
     describe "enqueueing" do
       before { clear_enqueued_jobs }
 
-      it "enqueues only the journalization job for the affected work packages and the service user" do
-        service.call
+      context "when a work package has the category" do
+        it "enqueues a single journalization job for it, on behalf of the service user" do
+          service.call
 
-        expect(enqueued_jobs.pluck("job_class")).to eq ["Categories::JournalizeDeletionJob"]
-        expect(Categories::JournalizeDeletionJob)
-          .to have_been_enqueued.with(work_package_ids: [work_package.id], user_id: user.id)
+          expect(enqueued_jobs.pluck("job_class")).to eq ["Categories::JournalizeDeletionJob"]
+          expect(Categories::JournalizeDeletionJob)
+            .to have_been_enqueued.with(work_package_ids: [work_package.id], user_id: user.id)
+        end
       end
 
-      it "enqueues the work package that only has the single-value category set" do
-        WorkPackageCategory.where(work_package:).delete_all
+      context "when the work package only has the single-value category set" do
+        before { WorkPackageCategory.where(work_package:).delete_all }
 
-        service.call
-
-        expect(Categories::JournalizeDeletionJob)
-          .to have_been_enqueued.with(work_package_ids: [work_package.id], user_id: user.id)
+        it "hands it to the job, which journals the removal" do
+          expect { call_and_journalize }
+            .to change { work_package.journals.count }.by(1)
+        end
       end
 
-      it "enqueues the work package that only has the category in the join table" do
-        work_package.update_column(:category_id, nil)
+      context "when the work package only has the category in the join table" do
+        before { work_package.update_column(:category_id, nil) }
 
-        service.call
-
-        expect(Categories::JournalizeDeletionJob)
-          .to have_been_enqueued.with(work_package_ids: [work_package.id], user_id: user.id)
+        it "hands it to the job, which journals the removal" do
+          expect { call_and_journalize }
+            .to change { work_package.journals.count }.by(1)
+        end
       end
 
-      it "enqueues in slices" do
-        stub_const("#{described_class}::WORK_PACKAGES_PER_JOB", 1)
-        create(:work_package, project:, category:)
+      context "when more work packages have the category than fit in one job" do
+        before do
+          stub_const("#{described_class}::WORK_PACKAGES_PER_JOB", 1)
+          create(:work_package, project:, category:)
+        end
 
-        service.call
+        it "enqueues one job per slice" do
+          service.call
 
-        expect(Categories::JournalizeDeletionJob).to have_been_enqueued.exactly(2).times
+          expect(Categories::JournalizeDeletionJob).to have_been_enqueued.exactly(2).times
+        end
       end
 
-      it "enqueues nothing when no work package has the category" do
-        described_class.new(user:, model: create(:category, project:)).call
+      context "when no work package has the category" do
+        let(:service) { described_class.new(user:, model: create(:category, project:)) }
 
-        expect(enqueued_jobs).to be_empty
+        it "enqueues nothing" do
+          service.call
+
+          expect(enqueued_jobs).to be_empty
+        end
       end
 
       context "without the permission" do
         let(:service) { described_class.new(user: create(:user), model: category) }
+        let!(:result) { service.call }
 
-        it "fails, keeps the category and enqueues nothing" do
-          result = service.call
-
+        it "fails as unauthorized" do
           expect(result).to be_failure
           expect(result.errors.symbols_for(:base)).to include(:error_unauthorized)
+        end
+
+        it "keeps the category" do
           expect(Category.where(id: category.id)).to exist
+        end
+
+        it "enqueues nothing" do
           expect(enqueued_jobs).to be_empty
         end
       end
@@ -118,27 +133,24 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
 
     describe "journaling" do
       shared_examples "a journaled category deletion" do
-        it "journals the removal once, authored by the service user" do
-          expect { call_and_journalize }
-            .to change { work_package.journals.count }.by(1)
+        context "when deleting the category" do
+          it "journals the removal once, authored by the service user" do
+            expect { call_and_journalize }
+              .to change { work_package.journals.count }.by(1)
 
-          expect(work_package.reload.last_journal.user).to eq user
-          expect(journaled_category_ids(work_package)).to be_empty
+            expect(work_package.reload.last_journal.user).to eq user
+            expect(journaled_category_ids(work_package)).to be_empty
+          end
         end
 
-        it "journals the change to the category it reassigns to" do
-          call_and_journalize(reassign_to: other_category)
+        context "when reassigning to another category" do
+          it "journals the change to that category" do
+            call_and_journalize(reassign_to: other_category)
 
-          expect(work_package.reload.last_journal.details["categories"])
-            .to eq [category.id.to_s, other_category.id.to_s]
-          expect(journaled_category_ids(work_package)).to contain_exactly(other_category.id)
-        end
-
-        it "journals a work package that only has the single-value category set" do
-          WorkPackageCategory.where(work_package:).delete_all
-
-          expect { call_and_journalize }
-            .to change { work_package.journals.count }.by(1)
+            expect(work_package.reload.last_journal.details["categories"])
+              .to eq [category.id.to_s, other_category.id.to_s]
+            expect(journaled_category_ids(work_package)).to contain_exactly(other_category.id)
+          end
         end
       end
 

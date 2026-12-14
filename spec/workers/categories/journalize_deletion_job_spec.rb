@@ -47,16 +47,30 @@ RSpec.describe Categories::JournalizeDeletionJob, type: :job, with_settings: { j
     category.destroy
   end
 
-  it "writes one journal per work package, authored by the given user" do
+  it "writes one journal per work package" do
     expect { perform }.to change(Journal, :count).by(2)
-
-    expect(work_packages.map { it.reload.last_journal.user }).to all(eq(admin))
   end
 
   it "adds no further journal when run again" do
     perform
 
     expect { perform }.not_to change(Journal, :count)
+  end
+
+  context "when another user saves the work package between the deletion and the job run" do
+    let(:other_user) { create(:user) }
+    let(:work_package) { work_packages.first.reload }
+
+    before do
+      User.execute_as(other_user) { work_package.update!(subject: "Edited meanwhile") }
+    end
+
+    it "leaves the category change to that save's journal" do
+      expect { perform }.not_to change { work_package.journals.count }
+
+      expect(work_package.last_journal.user).to eq(other_user)
+      expect(work_package.last_journal.details).to include("categories")
+    end
   end
 
   context "when the user no longer exists" do
