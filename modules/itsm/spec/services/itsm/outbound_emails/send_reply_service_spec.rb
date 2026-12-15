@@ -192,16 +192,27 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
     end
   end
 
-  context "when a retried reply gets through" do
+  context "when a reply gets through after a problem" do
     let!(:queued_reply) do
-      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", error_code: "unreachable",
-                                  from_address: "support@example.com")
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
+    end
+    let!(:problem) do
+      Journals::CreateService
+        .new(work_package, User.system)
+        .call(cause: Journal::CausedByCommentDelivery.new(audience: "email_reply", journal_id: journal.id, status: "failed"))
+        .result
     end
 
     it "adds the delivery to the activity" do
       expect(result).to be_success
-      expect(delivery_entries.map(&:cause))
-        .to contain_exactly({ "type" => "comment_delivery", "audience" => "email_reply", "journal_id" => journal.id, "status" => "sent" })
+      expect(delivery_entries.map(&:cause)).to contain_exactly(
+        problem.cause,
+        { "type" => "comment_delivery", "audience" => "email_reply", "journal_id" => journal.id, "status" => "sent" }
+      )
+    end
+
+    it "notifies nobody" do
+      expect { result }.not_to change(Notification, :count)
     end
   end
 

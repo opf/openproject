@@ -60,8 +60,14 @@ module ITSM
         case message.status
         in "queued" then previous_error_code.nil?
         in "failed" then true
-        in "sent" then previous_error_code.present?
+        in "sent" then problem_recorded?
         end
+      end
+
+      def problem_recorded?
+        recorded = { type: Journal::CausedByCommentDelivery::TYPE, journal_id: journal.id }
+
+        journal.journable.journals.exists?(["cause @> ?", recorded.to_json])
       end
 
       def delivery_cause
