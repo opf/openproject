@@ -32,6 +32,7 @@ require_module_spec_helper
 
 RSpec.describe Queries::WorkPackages::Filter::SemanticTypeaheadFilter do
   let(:instance) { described_class.create!(name: :semantic_typeahead, operator: "**", values: ["login problems"]) }
+  let(:sql_builder) { :work_package_ids_and_distances_within_search_distance_sql }
 
   shared_let(:close) { create(:work_package, subject: "Login problems handbook") }
   # No textual overlap with the query: only its embedding can match.
@@ -95,14 +96,14 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticTypeaheadFilter do
       let(:floor) { "Queries::WorkPackages::Filter::SemanticSearchMixin::EXACT_SEARCH_CANDIDATE_FLOOR" }
 
       before do
-        allow(WorkPackageEmbedding).to receive(:work_package_ids_within_search_distance_sql).and_call_original
+        allow(WorkPackageEmbedding).to receive(sql_builder).and_call_original
         allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
       end
 
       it "searches exactly when there are few candidates" do
         expect(WorkPackage.where(instance.where)).to contain_exactly(close, semantic_only)
 
-        expect(WorkPackageEmbedding).to have_received(:work_package_ids_within_search_distance_sql)
+        expect(WorkPackageEmbedding).to have_received(sql_builder)
           .with(anything, hash_including(exact: true))
         expect(WorkPackageEmbedding).not_to have_received(:with_iterative_index_scan)
       end
@@ -112,7 +113,7 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticTypeaheadFilter do
 
         expect(WorkPackage.where(instance.where)).to contain_exactly(close, semantic_only)
 
-        expect(WorkPackageEmbedding).to have_received(:work_package_ids_within_search_distance_sql)
+        expect(WorkPackageEmbedding).to have_received(sql_builder)
           .with(anything, hash_including(exact: false))
         expect(WorkPackageEmbedding).to have_received(:with_iterative_index_scan)
       end
@@ -125,6 +126,29 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticTypeaheadFilter do
 
         expect(WorkPackageEmbedding).not_to have_received(:with_iterative_index_scan)
       end
+    end
+  end
+
+  describe "#semantic_distances" do
+    before { login_as(create(:admin)) }
+
+    it "maps the matches to their embedding distance, most similar first" do
+      expect(instance.semantic_distances.keys).to eq([close.id, semantic_only.id])
+      expect(instance.semantic_distances.values).to all(be_a(Numeric))
+    end
+
+    it "searches only once, so that annotating a page of work packages does not search again" do
+      allow(WorkPackageEmbedding).to receive(sql_builder).and_call_original
+
+      2.times { instance.semantic_distances }
+
+      expect(WorkPackageEmbedding).to have_received(sql_builder).once
+    end
+
+    it "is empty when the query cannot be embedded" do
+      allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector).and_return(nil)
+
+      expect(instance.semantic_distances).to eq({})
     end
   end
 

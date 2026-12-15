@@ -87,7 +87,6 @@ da:
     collaboration_token:
       errors:
         collaboration_disabled: Samarbejde i realtid er ikke aktiveret.
-        collaboration_token_not_allowed: Anmodninger, der er godkendt med et samarbejdstoken, kan ikke anmode om nye samarbejdstokens.
         invalid_previous_token: Det forrige samarbejdstoken er ugyldigt, allerede tilbagekaldt eller hører ikke til dette dokument og denne bruger.
         not_collaborative: Dokumentet understøtter ikke samarbejde i realtid.
     delete_dialog:
@@ -166,6 +165,10 @@ da:
   label_document_title: Titel
   label_document_type: Type
   label_documents: Dokumenter
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Administrer dokumenter
   permission_view_documents: Vis dokumenter
   plugin_openproject_documents:

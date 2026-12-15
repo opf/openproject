@@ -101,6 +101,10 @@ module Import
           "type" => "array",
           "items" => "string",
           "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:labels"
+        },
+        {
+          "type" => "string",
+          "custom" => "com.pyxis.greenhopper.jira:gh-epic-label"
         }
       ].freeze
 
