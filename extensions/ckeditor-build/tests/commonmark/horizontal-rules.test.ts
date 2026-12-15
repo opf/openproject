@@ -5,7 +5,7 @@
 
 import {testDataProcessor} from './_utils/utils';
 
-const hrMarkdownFlavor = '* * *';
+const hrMarkdownFlavour = '* * *';
 
 describe('CommonMarkProcessor', () => {
 	// Horizontal rules are always rendered by GitHub as <hr> and normalized when converting
@@ -13,19 +13,19 @@ describe('CommonMarkProcessor', () => {
 	describe('horizontal rules', () => {
 		describe('dashes', () => {
 			it('#1', () => {
-				testDataProcessor('---', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('---', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#2', () => {
-				testDataProcessor(' ---', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor(' ---', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#3', () => {
-				testDataProcessor('  ---', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('  ---', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#4', () => {
-				testDataProcessor('   ---', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('   ---', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#5 - code', () => {
@@ -45,19 +45,19 @@ describe('CommonMarkProcessor', () => {
 
 		describe('dashes with spaces', () => {
 			it('#1', () => {
-				testDataProcessor('- - -', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('- - -', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#2', () => {
-				testDataProcessor(' - - -', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor(' - - -', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#3', () => {
-				testDataProcessor('  - - -', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('  - - -', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#4', () => {
-				testDataProcessor('   - - -', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('   - - -', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#5 - code', () => {
@@ -77,19 +77,19 @@ describe('CommonMarkProcessor', () => {
 
 		describe('asterisks', () => {
 			it('#1', () => {
-				testDataProcessor('***', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('***', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#2', () => {
-				testDataProcessor(' ***', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor(' ***', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#3', () => {
-				testDataProcessor('  ***', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('  ***', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#4', () => {
-				testDataProcessor('   ***', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('   ***', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#5 - code', () => {
@@ -109,19 +109,19 @@ describe('CommonMarkProcessor', () => {
 
 		describe('asterisks with spaces', () => {
 			it('#1', () => {
-				testDataProcessor('* * *', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('* * *', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#2', () => {
-				testDataProcessor(' * * *', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor(' * * *', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#3', () => {
-				testDataProcessor('  * * *', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('  * * *', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#4', () => {
-				testDataProcessor('   * * *', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('   * * *', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#5 - code', () => {
@@ -141,19 +141,19 @@ describe('CommonMarkProcessor', () => {
 
 		describe('underscores', () => {
 			it('#1', () => {
-				testDataProcessor('___', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('___', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#2', () => {
-				testDataProcessor(' ___', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor(' ___', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#3', () => {
-				testDataProcessor('  ___', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('  ___', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#4', () => {
-				testDataProcessor('   ___', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('   ___', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#5 - code', () => {
@@ -173,19 +173,19 @@ describe('CommonMarkProcessor', () => {
 
 		describe('underscores with spaces', () => {
 			it('#1', () => {
-				testDataProcessor('_ _ _', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('_ _ _', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#2', () => {
-				testDataProcessor(' _ _ _', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor(' _ _ _', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#3', () => {
-				testDataProcessor('  _ _ _', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('  _ _ _', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#4', () => {
-				testDataProcessor('   _ _ _', '<hr></hr>', hrMarkdownFlavor);
+				testDataProcessor('   _ _ _', '<hr></hr>', hrMarkdownFlavour);
 			});
 
 			it('#5 - code', () => {

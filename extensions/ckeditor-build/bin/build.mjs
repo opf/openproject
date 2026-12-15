@@ -39,7 +39,7 @@ const options = {
   target: 'es2022',
   minify: production,
   sourcemap: true,
-  // Keep the license comments of bundled dependencies where they are.
+  // Keep the licence comments of bundled dependencies where they are.
   legalComments: 'inline',
   // Icons are imported as strings and inlined into templates.
   loader: { '.svg': 'text' },

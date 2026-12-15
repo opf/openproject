@@ -9,7 +9,7 @@ const HTML_ESCAPES: Record<string, string> = {
 
 /**
  * Escape the characters "&", "<", ">", '"', "'", and "`" in the given string.
- * Mirrors the previous `_.escape` (underscore) behavior so output is unchanged
+ * Mirrors the previous `_.escape` (underscore) behaviour so output is unchanged
  * after dropping the global underscore/lodash dependency.
  * @param {string} string
  * @returns {string}

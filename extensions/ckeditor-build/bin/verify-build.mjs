@@ -41,10 +41,10 @@ if (bundle !== null) {
     failures.push(`ckeditor.js is ${bytes} bytes, over the ${MAX_BUNDLE_BYTES} budget`);
   }
   if (!bundle.startsWith('/*!')) {
-    failures.push('ckeditor.js does not start with the license banner');
+    failures.push('ckeditor.js does not start with the licence banner');
   }
   if (!bundle.includes('@license Copyright (c) 2003-')) {
-    failures.push('ckeditor.js lacks the CKSource license notice');
+    failures.push('ckeditor.js lacks the CKSource licence notice');
   }
   for (const global of ['OPClassicEditor', 'OPConstrainedEditor']) {
     if (!bundle.includes(global)) {

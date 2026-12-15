@@ -108,7 +108,7 @@ function wikiPageLinkInlineRule(state: StateInline, silent: boolean, editor: Edi
 	const pageIdentifier = match[2];
 
 	const frameId = crypto.randomUUID();
-	const frameSrc = getOPPath(editor).wikiPageLinkMacro(providerId, pageIdentifier, frameId);
+	const frameSrc = getOPPath(editor).wikiPageLinkMacro(providerId, pageIdentifier, frameId)
 
 	const token = state.push('html_inline', '', 0);
 	token.content = pageLinkTurboFrame(frameId, frameSrc, providerId, pageIdentifier).outerHTML;
@@ -279,7 +279,7 @@ export default class CommonMarkDataProcessor {
 			} as TurndownService.FilterFunction,
 			replacement: function (content, node) {
 				// The filter above only lets checkboxes through.
-				return ((node as HTMLInputElement).checked ? '[x]' : '[ ]') + ' ';
+				return ((node as HTMLInputElement).checked ? '[x]' : '[ ]') + ' '
 			}
 		})
 
@@ -315,10 +315,11 @@ export default class CommonMarkDataProcessor {
 				// A list item always sits inside an element.
 				var parent = node.parentNode as Element;
 				var prefix = options.bulletListMarker + '   ';
+				var number = 1;
 				if (parent.nodeName === 'OL') {
 					var start = parent.getAttribute('start');
 					var index = Array.prototype.indexOf.call(parent.children, node);
-					const number = start ? Number(start) + index : index + 1;
+					number = start ? Number(start) + index : index + 1;
 					prefix = number + '.  ';
 				}
 

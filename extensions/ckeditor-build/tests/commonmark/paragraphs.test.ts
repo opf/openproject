@@ -37,7 +37,7 @@ describe('CommonMarkProcessor', () => {
 				'single line' +
 				'\n> quote',
 
-				// GitHub is rendering as:
+				// GitHub is rendereing as:
 				// <p>single line</p>
 				//
 				// <blockquote>
