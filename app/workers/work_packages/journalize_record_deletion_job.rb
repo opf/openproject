@@ -52,7 +52,7 @@ module WorkPackages
     end
 
     def journalized?(work_package, cause)
-      work_package.journals.exists?(["journals.cause @> ?", cause.to_hash.to_json])
+      work_package.journals.exists?(["journals.cause @> ?", cause.identity_hash.to_json])
     end
   end
 end

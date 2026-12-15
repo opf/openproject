@@ -44,6 +44,20 @@ RSpec.shared_examples "a job journalizing a record deletion" do
     expect { perform }.not_to change(Journal, :count)
   end
 
+  context "when a journal already carries the deletion cause without the record's name" do
+    before do
+      perform
+      work_packages.each do |work_package|
+        journal = work_package.reload.last_journal
+        journal.update_column(:cause, journal.cause.reject { |key, _| key.end_with?("_names") })
+      end
+    end
+
+    it "adds no journal" do
+      expect { perform }.not_to change(Journal, :count)
+    end
+  end
+
   context "when subscribed to journal creation events" do
     let(:events) { [] }
     let!(:subscription) { OpenProject::Notifications.subscribe(OpenProject::Events::JOURNAL_CREATED) { events << it } }

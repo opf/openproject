@@ -146,13 +146,13 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
   end
 
   def record_deletion_message(cause_class)
-    prefix = cause_class::KEY_PREFIX
-    names = cause["#{prefix}_names"]
+    names_key = cause_class.names_key
+    names = cause[names_key]
     return if names.blank?
 
     formatted_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
 
-    I18n.t("journals.cause_descriptions.#{cause_class::TYPE}", count: names.size, "#{prefix}_names": formatted_names)
+    I18n.t("journals.cause_descriptions.#{cause_class::TYPE}", count: names.size, names_key.to_sym => formatted_names)
   end
 
   def working_days_changed_message(changed_dates)

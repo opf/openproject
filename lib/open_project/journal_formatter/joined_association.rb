@@ -51,7 +51,7 @@ class OpenProject::JournalFormatter::JoinedAssociation < JournalFormatter::Named
   end
 
   def deleted_ids(cause_class)
-    Array(@journal.cause["#{cause_class::KEY_PREFIX}_ids"]).map(&:to_i)
+    Array(@journal.cause[cause_class.ids_key]).map(&:to_i)
   end
 
   def format_values(values, key)

@@ -28,30 +28,33 @@
 #++
 
 class Journal::CausedByRecordDeletion < CauseOfChange::Base
-  def initialize(ids, names)
-    super(self.class::TYPE, ids_key => ids, names_key => names)
+  def self.ids_key
+    "#{self::KEY_PREFIX}_ids"
   end
 
-  # Records deleted in quick succession by the same user are merged into the same cause
+  def self.names_key
+    "#{self::KEY_PREFIX}_names"
+  end
+
+  def initialize(ids, names)
+    super(self.class::TYPE, self.class.ids_key => ids, self.class.names_key => names)
+  end
+
+  def identity_hash
+    to_hash.slice("type", self.class.ids_key)
+  end
+
   def merge_into(predecessor_cause)
     return unless predecessor_cause["type"] == type
 
     merged = names_by_id(predecessor_cause).merge(names_by_id(to_hash))
 
-    self.class.new(ids_key.to_sym => merged.keys, names_key.to_sym => merged.values)
+    self.class.new(self.class.ids_key.to_sym => merged.keys, self.class.names_key.to_sym => merged.values)
   end
 
   private
 
-  def ids_key
-    "#{self.class::KEY_PREFIX}_ids"
-  end
-
-  def names_key
-    "#{self.class::KEY_PREFIX}_names"
-  end
-
   def names_by_id(cause)
-    cause[ids_key].zip(cause[names_key]).to_h
+    cause[self.class.ids_key].zip(cause[self.class.names_key]).to_h
   end
 end
