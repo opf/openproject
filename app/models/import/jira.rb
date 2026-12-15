@@ -32,6 +32,10 @@ module Import
     self.table_name = "jiras"
 
     CONNECTION_ATTRIBUTES = %w[url auth_method personal_access_token basic_auth_username basic_auth_password].freeze
+    CREDENTIALS = {
+      "bearer" => %i[personal_access_token],
+      "basic" => %i[basic_auth_username basic_auth_password]
+    }.freeze
 
     enum :auth_method, { bearer: "bearer", basic: "basic" }, default: :bearer, prefix: true
     store_attribute :options, :exclude_resolution_fields, :boolean, default: false
@@ -60,6 +64,10 @@ module Import
 
     def saved_change_to_connection?
       saved_changes.keys.intersect?(CONNECTION_ATTRIBUTES)
+    end
+
+    def missing_credential
+      CREDENTIALS.fetch(auth_method).find { |credential| public_send(credential).blank? }
     end
 
     private

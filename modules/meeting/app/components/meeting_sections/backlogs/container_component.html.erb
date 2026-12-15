@@ -6,7 +6,7 @@
           render OpPrimer::DividerComponent.new
         end
 
-        flex.with_row do
+        flex.with_row(mt: 3) do
           render(
             MeetingSections::ShowComponent.new(
               meeting_section: @backlog,

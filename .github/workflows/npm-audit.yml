@@ -48,7 +48,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: '24.22.1'
           package-manager-cache: false
@@ -196,6 +196,15 @@ jobs:
             git fetch --depth=1 origin "$head_ref"
             if git diff --quiet FETCH_HEAD -- "${lockfiles[@]}"; then
               echo "PR #$pr_number already contains these changes."
+              exit 0
+            fi
+          done
+
+          for pr_number in $pr_numbers; do
+            other_authors=$(gh pr view "$pr_number" --json commits --jq '
+              [.commits[].authors[] | .login // .email | select(. != "openprojectci")] | unique | join(", ")')
+            if [ -n "$other_authors" ]; then
+              echo "::notice::PR #$pr_number has commits by $other_authors and is likely under review. Not replacing it."
               exit 0
             fi
           done

@@ -189,7 +189,22 @@ ms:
               item_1:
                 options:
                   name: Permulaan
-                  text: "Kami gembira anda menyertai kami! Kami cadangkan beberapa perkara sebagai permulaan di OpenProject.\n\nTemui fitur paling penting dengan [Lawatan Berpandu ({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true) kami. \n\n_Cuba ikuti langkah-langkah berikut:_\n\n1. *Jemput ahli baru ke projek anda*: &rightarrow; Pergi ke [Ahli]({{opSetting:base_url}}/projects/demo-project/members) dalam navigasi projek.\n2. *Lihat kerja dalam projek anda*: &rightarrow; Pergi ke [Pakej kerja]({{opSetting:base_url}}/projects/demo-project/work_packages) dalam navigasi projek.\n3. *Cipta satu pakej kerja baharu*: &rightarrow; Pergi ke [Pakej kerja &rightarrow; Cipta]({{opSetting:base_url}}/projects/demo-project/work_packages/new).\n4. *Cipta dan kemas kini pelan projek*: &rightarrow; Pergi ke [Pelan projek]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) dalam navigasi projek.\n5. *Aktifkan modul selanjutanya*: &rightarrow; Pergi ke [Tetapan projek &rightarrow; Modul]({{opSetting:base_url}}/projects/demo-project/settings/modules).\n6. *Lengkapkan tugasan anda dalam projek*: &rightarrow; Pergi ke [Pakej kerja &rightarrow; Tugasan]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).\n\nDi sini anda akan menemui [Panduan Pengguna] (https://www.openproject.org/docs/user-guide/) kami.\nSila beritahu kami jika anda mempunyai sebarang soalan atau memerlukan bantuan. Hubungi kami: [support[at]openproject.com](mel ke:support@openproject.com).\n"
+                  text: |
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+
+                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
+
+                    _Try the following steps:_
+
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
+                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
+                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
+                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Pakej pekerjaan
@@ -269,8 +284,8 @@ ms:
 
                   * The work packages of this release are the ones with the target version 1.0.
                   * The release date is the date of the *Release v1.0* milestone.
-                  * Open the [Roadmap]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) to follow the progress of all versions.
-                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) to link another wiki page to a version.
+                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
+                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
           categories:
             item_0: Kategori 1 (untuk diubah dalam tetapan Projek)
           queries:
@@ -309,13 +324,13 @@ ms:
 
                     _Try the following steps:_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/your-scrum-project/members) in the project navigation.
-                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) in the project navigation.
-                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
-                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
-                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
+                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
+                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
+                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
+                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
                     6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
-                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
                     Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
@@ -378,51 +393,51 @@ ms:
             item_16:
               subject: Release v2.0
           wiki: |
-            ### Mesyuarat perancangan pecutan
+            ### Sprint planning meeting
 
-            _Sila dokumen di sini topik untuk Mesyuarat perancangan pecutan_
+            _Please document here topics to the Sprint planning meeting_
 
-            * Kotak Masa (8 j)
-            * Input: Tunggakan Produk
-            * Output: Tunggakan Pecutan
+            * Time boxed (8 h)
+            * Input: Product Backlog
+            * Output: Sprint Backlog
 
-            * Dibahagi kepada dua kotak masa tambahan selama 4 j:
+            * Divided into two additional time boxes of 4 h:
 
-                * Pemilik produk menyampaikan [Tunggakan Produk]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) dan keutamaan kepada pasukan dan menjelaskan Matlamat Pecutan, di mana pasukan harus mempersetujuinya. Bersama-sama, mereka mengutamakan topik dari Tunggakan Produk yang akan ditangani dalam pecutan seterusnya. Pasukan memberi komitmen terhadap penghantaran yang telah dibincangkan.
-                * Pasukan merancang secara autonomi (tanpa pemilik produk) dengan terperinci dan memecahkan tugasan-tugasan dari keperluan yang dibincangkan untuk menyusun sebuah [Tunggakan Pecutan]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
-
-
-            ### Mesyuarat Harian Scrum
-
-            _Sila dokumen di sini topik untuk mesyuarat Harian Scrum_
-
-            * Pendek, status harian mesyuarat pasukan.
-            * Kotak masa (maks. 15 minit).
-            * Mesyuarat stand-up untuk membincangkan topik-topik berikut dari Board tugasan.
-                * Apa yang saya rancang untuk lakukan sehingga mesyuarat harian Scrum berikutnya?
-                * Apa yang telah menghalang kerja saya (Halangan)?
-            * Ketua Scrum menyelia dan mencatat Halangan Pecutan.
-            * Pemilik produk boleh mengambil bahagian untuk kekal maklum.
-
-            ### Mesyuarat Semakan Pecutan
-
-            _Sila dokumen di sini topik untuk mesyuarat Semakan Pecutan_
-
-            * Kotak masa (4 j).
-            * Maksimum 1 jam masa persediaan bagi setiap orang.
-            * Pasukan menunjukkan kepada pemilik produk dan orang lain yang berminat tentang apa yang telah dicapai dalam pecutan ini.
-            * Penting: tiada model dan tiada PowerPoint! Hanya fungsi (Peningkatan) perlu dipamerkan.
-            * Maklum balas Pemilik Produk, pihak berkepentingan, dan orang lain dikehendaki dan akan dimasukkan dalam kerja seterusnya.
-            * Berdasarkan kefungsian yang ditunjukkan, Pemilik Produk memutuskan untuk mengimplementasikan peningkatan ini atau untuk membangunkannya lebih lanjut. Kemungkinan ini membolehkan Pulangan Pelaburan (ROI) lebih awal.
+                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
+                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
-            ### Retrospektif Pecutan
+            ### Daily Scrum meeting
 
-            _Sila dokumen disini topik untuk mesyuarat Retrospektif Pecutan_
+            _Please document here topics to the Daily Scrum meeting_
 
-            * Kotak masa (3 j).
-            * Setelah Semakan Pecutan, akan dikendalikan oleh Ketua Scrum.
-            * Pasukan membincangkan pecutan: apa yang berjalan lancar, apa yang perlu diperbaiki untuk menjadi lebih produktif untuk pecutan seterusnya atau lebih menyeronokkan.
+            * Short, daily status meeting of the team.
+            * Time boxed (max. 15 min).
+            * Stand-up meeting to discuss the following topics from the Task board.
+                * What do I plan to do until the next Daily Scrum?
+                * What has blocked my work (Impediments)?
+            * Scrum Master moderates and notes down Sprint Impediments.
+            * Product Owner may participate may participate in order to stay informed.
+
+            ### Sprint Review meeting
+
+            _Please document here topics to the Sprint Review meeting_
+
+            * Time boxed (4 h).
+            * A maximum of one hour of preparation time per person.
+            * The team shows the product owner and other interested persons what has been achieved in this sprint.
+            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
+            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
+            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
+
+
+            ### Sprint Retrospective
+
+            _Please document here topics to the Sprint Retrospective meeting_
+
+            * Time boxed (3 h).
+            * After Sprint Review, will be moderated by Scrum Master.
+            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
       statuses:
         item_0:
           name: Baharu

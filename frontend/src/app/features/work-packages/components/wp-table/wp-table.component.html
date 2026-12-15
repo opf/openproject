@@ -42,7 +42,7 @@
                   <div class="generic-table--empty-header">
                     <span class="sr-only">{{text.sorting}}</span>
                     @if (view.manualSortEnabled) {
-                      <svg octicon icon="op-sort-by" size="small" aria-hidden="true"></svg>
+                      <svg op-sort-by-icon size="small"></svg>
                     }
                   </div>
                 </th>
@@ -89,7 +89,7 @@
                 <td class="-no-ellipsis" [attr.colspan]="view.numTableColumns">
                   <op-no-results
                     spacious
-                    icon="op-work-packages"
+                    [icon]="noResultsIcon"
                     [title]="text.noResults.title"
                     [message]="text.noResults.description">
                     @if (configuration.inlineCreateEnabled && inlineCreate()?.canAdd()) {

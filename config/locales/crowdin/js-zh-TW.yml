@@ -30,7 +30,7 @@ zh-TW:
         warning_progress_calculation_mode_change_from_status_to_field_html: 將進度計算模式從基於狀態變更為基於工作將使<i>完成百分比</i>欄位可自由編輯。如果您選擇輸入<i>工時</i>或<i>剩餘工時</i>，它們也會連結到<i>完成百分比</i>。更改<i>剩餘工作</i>可以更新<i>完成百分比</i>。
       working_days:
         add_non_working_day: 非工作日
-        already_added_error: 該日期已存在非工作日。每個唯一日期只能創建一個非工作日。
+        already_added_error: 該日期已存在非工作日。每個唯一日期只能建立一個非工作日。
         calendar:
           empty_state_description: 尚未設定非工作日。點擊下面的“+ 非工作日”新增非工作日期。
           empty_state_header: 非工作日
@@ -47,8 +47,8 @@ zh-TW:
       draggable_hint: '將圖片或附件拖曳到編輯區內即可新增。 滑鼠移到關閉的編輯區將會開啟這個編輯區。
 
         '
-      import_failed_hint: The file could not be imported. It is not available for download.
-      import_prepared_hint: The file is still being imported. It is not available for download yet.
+      import_failed_hint: 無法匯入此檔案，因此無法下載。
+      import_prepared_hint: 此檔案仍在匯入中，目前尚無法下載。
       quarantined_hint: 該文件由於發現了病毒已被隔離。該文件不可下載。
     autocomplete_ng_select:
       add_tag: 新增項目
@@ -63,7 +63,7 @@ zh-TW:
         single: 選擇 "%{name}"
       remove: 刪除 %{name}
     autocompleter:
-      create_label: Create label
+      create_label: 建立標籤
       notFoundText: 找不到任何項目
       placeholder: 搜尋
       project:
@@ -73,7 +73,7 @@ zh-TW:
       attachments_disabled: 附件可能不包含在內，因為它們超出了允許的最大整體大小。您可以透過設定來變更此設定（需要重新啟動伺服器）。
       download_backup: 下載備份
       include_attachments: 包含附件
-      info: '您可以在此處觸發備份。該過程可能需要一些時間，具體取決於您的數據量(尤其是附件)。準備就緒後，您將收到一封電子郵件。
+      info: '您可以在此處觸發備份。該過程可能需要一些時間，具體取決於您的資料量(尤其是附件)。準備就緒後，您將收到一封電子郵件。
 
         '
       last_backup: 上次備份
@@ -95,21 +95,21 @@ zh-TW:
         last_working_day: 最後工作日
         none: "-"
         yesterday: 昨天
-      from: 寄件者
+      from: 從
       header_description: 從設定的差異點開始，將標示出修改過地方
       help_description: 差異線參考時區。
       icon_tooltip:
-        added: 在比較時間段內添加到視圖
+        added: 在比較時間段內新增到檢視
         changed: 保留修改
-        removed: 在比較時間段內從視圖刪除
+        removed: 在比較時間段內從檢視刪除
       legends:
         changes_between: 此範圍內的更改：
         changes_since: 顯示差異，時間從：
         in_your_timezone: 在您的本地時區：
         maintained_with_changes: 被維護修改過
-        no_longer_meets_filter_criteria: 不符合過濾條件
-        now_meets_filter_criteria: 符合過濾條件
-        state_at: State at
+        no_longer_meets_filter_criteria: 不符合篩選條件
+        now_meets_filter_criteria: 符合篩選條件
+        state_at: 狀態為
       show_changes_since: 差異起始
       time: 時間
       time_description: 當地時間： %{datetime}
@@ -117,14 +117,13 @@ zh-TW:
       toggle_title: 差異線
     breadcrumb: 導覽軌跡
     button_add: 增加
-    button_add_watcher: 新增監看者
     button_advanced_filter: 進階篩選
     button_back: 返回
     button_back_to_list_view: 返回清單
     button_cancel: 取消
     button_change_project: 移動到其它專案
     button_check_all: 勾選全部
-    button_clear: Clear
+    button_clear: 清除
     button_close: 關閉
     button_close_details: 關閉詳細檢視
     button_collapse_all: 全部收合
@@ -132,13 +131,13 @@ zh-TW:
     button_confirm: 確認
     button_continue: 繼續
     button_copy: 複製
-    button_copy_link_to_clipboard: Copy link to clipboard
+    button_copy_link_to_clipboard: 複製連結到剪貼簿
     button_copy_to_clipboard: 複製到剪貼簿
     button_copy_to_other_project: 複製到其它專案
-    button_copy_work_package_id: Copy work package ID
+    button_copy_work_package_id: 複製任務 ID
     button_create: 建立
     button_custom-fields: 客製欄位
-    button_delete: 删除
+    button_delete: 刪除
     button_delete_watcher: 刪除監看者
     button_details_view: 詳細檢視
     button_duplicate: 複製
@@ -151,8 +150,8 @@ zh-TW:
     button_log_time: 工時紀錄
     button_more: 更多
     button_more_actions: 更多動作......
-    button_move_to_position: Move to position
-    button_open_details: 檢視工作套件所有資料
+    button_move_to_position: 移至位置
+    button_open_details: 檢視任務所有資料
     button_open_fullscreen: 開啟全螢幕檢視
     button_quote: 引言
     button_save: 儲存
@@ -160,30 +159,30 @@ zh-TW:
     button_show_cards: 顯示卡片檢視
     button_show_fullscreen: 開啟全螢幕檢視
     button_show_gantt: 開啟甘特圖檢視
-    button_show_list: 列表檢視
+    button_show_list: 清單檢視
     button_show_table: 資料表檢視
     button_show_view: 全螢幕瀏覽
     button_start_timer: 啟動計時器
     button_stop_timer: 停止計時器
     button_uncheck_all: 取消全選
     button_update: 更新
-    button_view_markdown: View Markdown
+    button_view_markdown: 檢視 Markdown
     caption_rate_history: 費率歷史紀錄
     card:
       add_new: 新增卡片
       highlighting:
         entire_card_by: 整張卡片由
         inline: 突出顯示內聯：
-      remove_from_list: 從清單列表中移除
+      remove_from_list: 從清單中移除
     chart:
       axis_criteria: 軸條件
       description:
-        caption: "%{label}: data"
-        date: Date
-        week: Week of
+        caption: "%{label}：資料"
+        date: 日期
+        week: 當週起始日
       errors:
-        could_not_load: 無法加載用於顯示圖表的數據。可能缺少必要的權限。
-      modal_title: 工作套件圖表設定
+        could_not_load: 無法載入用於顯示圖表的資料。可能缺少必要的權限。
+      modal_title: 任務圖表設定
       tabs:
         dataset: 資料集 %{number}
         graph_settings: 一般
@@ -191,13 +190,13 @@ zh-TW:
       types:
         bar: 長條
         doughnut: 甜甜圈
-        horizontal_bar: 水平分隔線
+        horizontal_bar: 水平長條
         line: 折線
         pie: 圓餅
-        polar_area: 極地區域圖
+        polar_area: 極座標區域
         radar: 雷達
     clipboard:
-      browser_error: 您的瀏覽器不支持複製到剪貼板，請手動複製：%{content}
+      browser_error: 您的瀏覽器不支援複製到剪貼簿，請手動複製：%{content}
       copied_successful: 已成功複製到剪貼簿
     close_filter_title: 關閉篩選器
     close_form_title: 關閉表單
@@ -205,35 +204,35 @@ zh-TW:
     custom_actions:
       date:
         current_date: 當前日期
-        specific: 開啟
+        specific: 於
     description_available_columns: 可用欄
     description_current_position: 你在這裡：
-    description_select_work_package: '選取工作套件 #%{id}'
-    description_subwork_package: '子工作套件 #%{id}'
+    description_select_work_package: '選取任務 #%{id}'
+    description_subwork_package: '子任務 #%{id}'
     editor:
       ai_actions:
-        caption: Assistant
-        start_failed: The Assistant could not start. Please try again.
+        caption: 助理
+        start_failed: 助理無法啟動。請再試一次。
       ckeditor_error: CKEditor 出現錯誤
-      ckeditor_error_reload: The editor stopped working. Your text is still here, but you cannot change it. Copy any text you want to keep, then reload the page.
-      error_saving_failed: '保存文件失敗, 出現以下錯誤: %{error}'
+      ckeditor_error_reload: 編輯器已停止運作。您的文字仍在，但無法再修改。請複製要保留的文字，然後重新載入頁面。
+      error_saving_failed: '儲存文件失敗, 出現以下錯誤: %{error}'
       macro:
         attribute_reference:
-          aria_label_project_attribute: A dynamic project attribute placed using a macro.
+          aria_label_project_attribute: 透過巨集放置的動態專案屬性。
           aria_label_with_name: "%{name}: %{description}"
-          aria_label_work_package_attribute: A dynamic work package attribute placed using a macro.
-          aria_label_work_package_link: A dynamic link to a work package placed using a macro.
+          aria_label_work_package_attribute: 透過巨集放置的動態任務屬性。
+          aria_label_work_package_link: 透過巨集放置的任務動態連結。
           invalid_attribute: 所選屬性 '%{name}' 不存在。
-          nested_macro: 該macro遞歸引用 %{model} %{id}。
+          nested_macro: 此巨集遞迴引用了 %{model} %{id}。
           not_found: 無法找到請求的資源
         child_pages:
-          button: List of sub-pages
+          button: 子頁面清單
           hint: '將此欄位留空, 以列出當前頁的所有子頁面。如果要引用其他頁面, 請提供其標題或名稱。
 
             '
-          include_parent: 包括主項目
-          page: 維基頁面
-          text: "[Placeholder] List of sub-pages of"
+          include_parent: 包含上層頁面
+          page: Wiki 頁面
+          text: "[預留位置] 以下頁面的子頁面清單："
           this_page: " 本頁"
         code_block:
           button: 插入程式碼片段
@@ -241,30 +240,30 @@ zh-TW:
           language_hint: 輸入可用來突顯之格式化語言 (如果支援)。
           title: 插入/編輯程式碼片段
         embedded_calendar:
-          text: "[Placeholder] 嵌入式日曆"
+          text: "[預留位置] 內嵌行事曆"
         embedded_table:
-          button: 嵌入工作套件表
-          text: "[預留位置] 工作套件明細表"
+          button: 嵌入任務表
+          text: "[預留位置] 任務明細表"
         error: 無法展開巨集(macro)：%{message}
         macro_dropdown:
-          caption: Insert
+          caption: 插入
         toc: 目錄
-        toolbar_help: 按一下以選擇小部件並顯示工具列。按兩下以編輯小部件
+        toolbar_help: 按一下以選取小工具並顯示工具列。按兩下以編輯小工具
         wiki_page_include:
           button: 包含另一個 Wiki 頁面的內容
           hint: '通過指定其標題或名稱（slug）, 包括另一個 Wiki 頁面的內容。您可以通過將另一個專案的 Wiki 頁與下面的示例類似的冒號進行分隔, 從而包括該頁面。
 
             '
-          not_set: "(頁面尚未設置)"
-          page: 維基頁面
-          text: "[Placeholder] 包含維基頁面"
+          not_set: "(頁面尚未設定)"
+          page: Wiki 頁面
+          text: "[預留位置] 包含 Wiki 頁面"
         work_package_button:
-          button: 插入「新增工作套件按鈕」
+          button: 插入「新增任務按鈕」
           button_style: 使用按鈕樣式
           button_style_hint: '可選: 檢查以使巨集顯示為按鈕, 而不是連結。'
-          type: 工作套件類型
-          with_type: '新增工作套件 (類型: %{typename})'
-          without_type: 建立工作套件
+          type: 任務類型
+          with_type: '新增任務 (類型: %{typename})'
+          without_type: 建立任務
       mode:
         manual: 切換到Markdown模式
         wysiwyg: 切換到所見即所得編輯器
@@ -274,14 +273,14 @@ zh-TW:
       source_code: 切換Markdown模式
     enumeration_activities: 活動 (工時紀錄)
     enumeration_doc_categories: 文件類別
-    enumeration_work_package_priorities: 工作套件優先等級
+    enumeration_work_package_priorities: 任務優先等級
     error:
-      cannot_save_changes_with_message: '由於以下錯誤, 無法保存所做的更改: %{error}'
+      cannot_save_changes_with_message: '由於以下錯誤, 無法儲存所做的更改: %{error}'
       embedded_table_loading: '無法載入版面: %{message}'
       internal: 發生內部錯誤。
-      query_saving: 無法保存版面。
+      query_saving: 無法儲存版面。
     error_attachment_upload: 無法上傳檔案：%{error}
-    error_attachment_upload_permission: 您沒有在此資源上載檔案的許可權。
+    error_attachment_upload_permission: 您沒有在此資源上傳檔案的權限。
     error_could_not_resolve_user_name: 無法解析使用者名稱
     error_could_not_resolve_version_name: 無法解析版本名稱
     exclusion_info:
@@ -290,13 +289,13 @@ zh-TW:
         title: 從層次結構總計中排除的狀態
     favorite_projects:
       no_results: 您還沒有設定收藏的專案
-      no_results_subtext: 由專案總覽或專案列表可以收藏一個或多個專案
+      no_results_subtext: 由專案總覽或專案清單可以收藏一個或多個專案
     field_value_enter_prompt: 輸入'%{field}'的值
     filter:
       description:
         text_close_filter: 要選擇條目離開焦點例如按輸入。離開沒有篩選器的情況下選擇的第一個 （空） 條目。
         text_open_filter: 使用 ALT 和方向鍵打開此篩選器。
-      more_values_not_shown: 還有 %{total} 條結果，搜索以篩選結果。
+      more_values_not_shown: 還有 %{total} 條結果，搜尋以篩選結果。
       noneElement: "（無）"
       sorting:
         criteria:
@@ -311,7 +310,7 @@ zh-TW:
       value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: 進階設定
-      load_error_message: 加載表單時出錯
+      load_error_message: 載入表單時出錯
       submit_success_message: 檔案已成功提交
       validation_error_message: 請修正表單中存在的錯誤
     gantt_chart:
@@ -322,7 +321,7 @@ zh-TW:
       label: 甘特圖
       labels:
         bar: 列標籤
-        description: '選擇要始終在甘特圖的相應位置顯示的屬性。請注意，將鼠標懸停在元素上時會顯示其日期標籤，而不是這些屬性。
+        description: '選擇要始終在甘特圖的相應位置顯示的屬性。請注意，將滑鼠懸停在元素上時會顯示其日期標籤，而不是這些屬性。
 
           '
         farRight: 最右
@@ -331,7 +330,7 @@ zh-TW:
         title: 標籤配置
       quarter_label: 第 %{quarter_number} 季度
       selection_mode:
-        notification: 按一下任何標示的工作套件來建立關聯。按 Esc 取消。
+        notification: 按一下任何標示的任務來建立關聯。按 Esc 取消。
       zoom:
         auto: 自動縮放
         days: 日
@@ -349,16 +348,15 @@ zh-TW:
     general_text_no: 否
     general_text_yes: 是
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: 在所有的專案
       close_search: 關閉搜尋
       current_project: 目前專案
       current_project_and_all_descendants: 目前專案和子專案
-      direct_hit_available: 找到具有精確 ID 的工作套件。按 Enter 開啟它。
-      items_available: "%{count} 可提供的項目"
+      direct_hit_available: 找到具有精確 ID 的任務。按 Enter 開啟它。
+      items_available: 有 %{count} 個項目
       recently_viewed: 最近檢視
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
-      search_placeholder_expanded: 依主題、專案、類型、狀態或 ID 搜尋工作套件
+      search_placeholder_expanded: 依主題、專案、類型、狀態或 ID 搜尋任務
       title:
         all_projects: 所有專案
         project_and_subprojects: 含子專案
@@ -369,20 +367,20 @@ zh-TW:
         format:
           date: "%{attribute} 不是有效日期 - 需要 YYYY-MM-DD。"
         general: 發生錯誤。
-        update_conflict_refresh: 點擊此處刷新資源並更新到最新版本。
+        update_conflict_refresh: 點擊此處重新整理資源並更新到最新版本。
     help_texts:
       show_modal: 顯示協助資訊
     ical_sharing_modal:
       copy_url_label: 複製URL
-      description: 您可以使用 URL (iCalendar) 在外部客戶端中訂閱此日曆，並從外部客戶端查看最新工作套件訊息。
-      ical_generation_error_text: An error occurred while generating the calendar URL.
-      inital_setup_error_message: An error occurred while fetching data.
-      success_message: URL“%{name}”已成功複製到剪貼板。請將其粘貼到日曆客戶端中以完成訂閱。
-      title: 訂閱日曆
-      token_name_description_text: 如果您從多個裝置訂閱此行事曆，這個名稱將有助於您在<a href="%{myAccessTokensUrl}" target="_blank">存取令牌</a>清單中加以區分。
+      description: 您可以使用 URL (iCalendar) 在外部用戶端中訂閱此行事曆，並從外部用戶端查看最新任務訊息。
+      ical_generation_error_text: 產生行事曆 URL 時發生錯誤。
+      inital_setup_error_message: 擷取資料時發生錯誤。
+      success_message: 已成功將 URL「%{name}」複製到剪貼簿。請將其貼到行事曆用戶端中以完成訂閱。
+      title: 訂閱行事曆
+      token_name_description_text: 如果您從多個裝置訂閱此行事曆，這個名稱將有助於您在<a href="%{myAccessTokensUrl}" target="_blank">存取權杖</a>清單中加以區分。
       token_name_label: 您將在哪裡使用它？
-      token_name_placeholder: 輸入名稱，例如“Phone”
-      warning: 請不要與其他用戶共享此 URL 。擁有這個鏈接的任何人都可以在沒有帳戶或密碼的情況下查看工作套件的詳細訊息。
+      token_name_placeholder: 輸入名稱，例如「手機」
+      warning: 請勿與其他使用者分享此 URL。任何擁有此連結的人，都能在沒有帳號或密碼的情況下檢視任務詳細資料。
     include_projects:
       apply: 套用
       clear_selection: 清除
@@ -397,7 +395,7 @@ zh-TW:
       tooltip:
         current_project: 這是您當前所在的專案。
         does_not_match_search: 沒有符合搜尋條件
-        include_all_selected: 自啓用“包含所有子項目”後已包含的項目。
+        include_all_selected: 自啟用“包含所有子項目”後已包含的項目。
     include_workspaces:
       types:
         portfolio: 專案組合
@@ -437,16 +435,16 @@ zh-TW:
     label_add_row_before: 在前面增加一列
     label_add_selected_columns: 新增所選欄
     label_added_by: 新增者
-    label_added_time_by: 由 <a href=%{authorLink}>%{author}</a> 在 %{age} 添加
+    label_added_time_by: 由 <a href=%{authorLink}>%{author}</a> 在 %{age} 新增
     label_ago: 天前
     label_all: 所有
     label_all_projects: 所有專案
     label_all_uppercase: 全部
-    label_all_work_packages: 所有工作套件
+    label_all_work_packages: 所有任務
     label_and: 和
     label_ascending: 昇冪
     label_assignee: 執行者
-    label_assignee_alt_text: 本工作包分配給 %{name}
+    label_assignee_alt_text: 此任務已指派給 %{name}
     label_attachments: 附件
     label_avatar: 大頭貼
     label_between: 介於
@@ -454,9 +452,9 @@ zh-TW:
     label_board_locked: 停用
     label_board_plural: 看板
     label_board_sticky: 附著
-    label_cancel_comment: 取消注釋
+    label_cancel_comment: 取消留言
     label_change: 變更
-    label_children_derived_duration: 工作套件子項目衍生的持續時間
+    label_children_derived_duration: 任務子項目衍生的持續時間
     label_closed_work_packages: 已關閉
     label_collapse: 收合
     label_collapse_all: 全部摺疊
@@ -466,7 +464,7 @@ zh-TW:
     label_comment: 留言
     label_contains: 包含
     label_create: 建立
-    label_create_work_package: 建立新的工作套件
+    label_create_work_package: 建立新的任務
     label_created_by: 建立者：
     label_created_on: 建立於
     label_current: 目前
@@ -480,10 +478,10 @@ zh-TW:
     label_details: 詳細資料
     label_display: 顯示
     label_drop_files: 將檔案拖至此處當作附件
-    label_drop_folders_hint: 不能將資料夾作為附件上載。請選擇單個檔。
+    label_drop_folders_hint: 不能將資料夾作為附件上傳。請選擇單個檔。
     label_drop_or_click_files: 將檔案拖至此處，或點選上傳。
     label_edit_comment: 編輯此留言
-    label_edit_status: 修改工作套件的狀態
+    label_edit_status: 修改任務的狀態
     label_email: 電子郵件
     label_equals: 是
     label_expand: 展開
@@ -500,7 +498,7 @@ zh-TW:
     label_formattable_attachment_hint: 藉由拖放或從剪貼簿貼上至此欄位來附加和連結檔案。
     label_general: 一般
     label_global_queries: 公開
-    label_greater_or_equal: 之前
+    label_greater_or_equal: 大於或等於
     label_group: 群組
     label_group_by: 分組依據
     label_group_plural: 群組
@@ -511,15 +509,15 @@ zh-TW:
     label_in: 於
     label_in_less_than: 少於
     label_in_more_than: 多於
-    label_in_progress_work_packages: in progress
+    label_in_progress_work_packages: 進行中
     label_incoming_emails: 接收到的電子郵件
-    label_infinity: Infinity
+    label_infinity: 無限
     label_information_plural: 資訊
     label_invalid: 無效
     label_last_updated_on: 最後更新於
     label_latest_activity: 最新活動
     label_learn_more_link: 了解更多
-    label_less_or_equal: 之後
+    label_less_or_equal: 小於或等於
     label_less_than_ago: 幾天內
     label_loading: 讀取中...
     label_mail_notification: 電子郵件通知
@@ -537,17 +535,17 @@ zh-TW:
     label_no_start_date: 無開始日期
     label_no_value: 無值
     label_none: 無
-    label_not_available: Not available
+    label_not_available: 無法使用
     label_not_contains: 不包含
     label_not_equals: 不是
-    label_on: 開啟
+    label_on: 於
     label_open_context_menu: 打開選單
     label_open_menu: 開啟選單
     label_open_work_packages: 開啟
-    label_origin: Origin
+    label_origin: 來源
     label_origin_id: ID
     label_origin_jira_data_center: Jira Data Center
-    label_origin_source: Source
+    label_origin_source: 來源系統
     label_password: 密碼
     label_per_page: 每頁：
     label_please_wait: 請稍候
@@ -570,10 +568,10 @@ zh-TW:
     label_report: 報表
     label_repository_plural: 版本庫
     label_reset: 重置
-    label_resize_project_menu: 調整專案功能表大小
+    label_resize_project_menu: 調整專案選單大小
     label_save_as: 另存為
-    label_scroll_left: Scroll left
-    label_scroll_right: Scroll right
+    label_scroll_left: 向左捲動
+    label_scroll_right: 向右捲動
     label_search_columns: 選取欄位
     label_select_watcher: 選擇監看者
     label_selected_filter_list: 所選的篩選條件
@@ -581,9 +579,9 @@ zh-TW:
     label_show_in_menu: 在選單中顯示版面
     label_sort_by: 排序方式
     label_sort_higher: 往上移動
-    label_sort_highest: Move to top
+    label_sort_highest: 移到頂部
     label_sort_lower: 往下移動
-    label_sort_lowest: Move to bottom
+    label_sort_lowest: 移到底部
     label_sorted_by: 排序條件
     label_sorting: 排序
     label_spent_time: 工時
@@ -594,7 +592,7 @@ zh-TW:
     label_sum_for: 總和
     label_this_week: 本週
     label_time_entry_plural: 工時
-    label_to_do_work_packages: to-do
+    label_to_do_work_packages: 待辦
     label_today: 今日
     label_total_amount: '總計: %{amount}'
     label_total_progress: "%{percent}%總進度"
@@ -607,7 +605,7 @@ zh-TW:
     label_upload_notification: 上傳檔案中...
     label_uploaded_by: 上傳者
     label_user_plural: 使用者
-    label_validation_error: 由於下列錯誤，無法儲存工作套件：
+    label_validation_error: 由於下列錯誤，無法儲存任務：
     label_value_derived_from_children: "(來自子項的值)"
     label_version_plural: 版本
     label_view_has_changed: 變動未儲存，請點按儲存。
@@ -615,20 +613,20 @@ zh-TW:
     label_wait: 請等待配置...
     label_warning: 警告
     label_watch: 監看
-    label_watch_work_package: 追蹤工作套件
+    label_watch_work_package: 追蹤任務
     label_watcher_added_successfully: 已成功新增監看者！
     label_watcher_deleted_successfully: 已成功刪除監看者！
-    label_work_package: 工作套件
-    label_work_package_context_menu: 工作套件快顯選單
-    label_work_package_details_you_are_here: 您位於%{type}%{subject} 的“%{tab}”選項卡上。
-    label_work_package_parent: 主工作套件
-    label_work_package_plural: 工作套件
-    label_work_package_upload_notification: '上傳檔案到工作套件 #%{id}: %{subject}'
+    label_work_package: 任務
+    label_work_package_context_menu: 任務快顯選單
+    label_work_package_details_you_are_here: 您位於%{type}%{subject} 的“%{tab}”分頁上。
+    label_work_package_parent: 主任務
+    label_work_package_plural: 任務
+    label_work_package_upload_notification: '上傳檔案到任務 #%{id}: %{subject}'
     label_wp_id_added_by: "#%{id} 被 %{author} 新增"
     modals:
       button_apply: 套用
       button_cancel: 取消
-      button_delete: 删除
+      button_delete: 刪除
       button_save: 儲存
       button_submit: 提交
       destroy_time_entry:
@@ -649,19 +647,19 @@ zh-TW:
     notifications:
       center:
         and_more_users:
-          other: and %{count} others
+          other: 及其他 %{count} 人
         empty_state:
           no_notification: 看起來您已查看所有通知。
           no_notification_for_filter: 看起來你已經處理完了這個篩選器的所有內容。
           no_notification_with_current_filter: 看起來您已查看“%{filter}”篩選條件的所有通知。
           no_notification_with_current_project_filter: 看起來您已查看所選專案的所有通知。
-          no_selection: 點擊通知可查看所有活動詳細信息。
+          no_selection: 點擊通知可查看所有活動詳細資訊。
         label_actor_and: 和
         mark_all_read: 全部標示為已讀
         mark_all_read_confirmation: 這會將此檢視中的所有通知標記為已讀。您確定要這麼做？
         mark_as_read: 標記為已讀
         new_notifications:
-          link_text: 點擊此處加載。
+          link_text: 點擊此處載入。
           message: 您有新的通知
         no_results:
           at_all: 當有與您有關的活動時，新通知將在此顯示。
@@ -703,35 +701,35 @@ zh-TW:
         skip: 略過
       steps:
         boards:
-          add: 點擊加號 (+) 圖標可<b>創建新卡片</b>或<b>添加現有卡片</b>到面板上的列表中。
-          drag: 在給定列表中拖放您的卡片以重新排序，或者將卡片移動到其他列表中。<br>您可以點擊右上角的信息 (i) 圖標或雙擊卡片可打開其詳細信息。
-          lists_basic: 在這裡，您可以在敏捷面板內創建多個列表(列)。
-          lists_kanban: 在此，您可以在面板中創建多個列表(列)。例如，此功使讓您可以創建<b>看板面板</b>。
-          overview: 選擇<b>面板</b>以切換視圖並使用敏捷面板視圖管理您的項目。
-        help_menu: 幫助 (?) 菜單中提供了<b>其他幫助資源</b>。您可以在這裡找到用戶指南、實用的使用方法視頻等內容。<br>使用 OpenProject 盡情享受您的工作吧！
+          add: 點擊加號 (+) 圖示可<b>建立新卡片</b>或<b>新增現有卡片</b>到面板上的清單中。
+          drag: 在給定清單中拖放您的卡片以重新排序，或者將卡片移動到其他清單中。<br>您可以點擊右上角的資訊 (i) 圖示或雙擊卡片可打開其詳細資訊。
+          lists_basic: 在這裡，您可以在敏捷面板內建立多個清單(列)。
+          lists_kanban: 在此，您可以在面板中建立多個清單(列)。例如，此功使讓您可以建立<b>看板面板</b>。
+          overview: 選擇<b>看板</b>以切換檢視，並使用敏捷看板管理您的專案。
+        help_menu: 說明（?）選單中提供<b>其他說明資源</b>，包括使用手冊、實用的操作影片等。<br>盡情享受使用 OpenProject 工作吧！
         members: 邀請新 <b>會員</b> 加入您的專案。
         quick_add_button: 於頁首點按 (+) 鍵 <b>來建立新的專案</b> 或 <b>來邀請隊員</b>.
         sidebar_arrow: 用左上方的返回鍵，返回至專案的 <b>主選單</b>.
         team_planner:
           add_assignee: 首先，請將執行者新增到團隊規劃。
-          add_existing: 搜索現有工作套件並將其拖動到團隊規劃(team planner)中，立即將其分配給小組成員並規定開始日期和結束日期。
-          calendar: 每週或雙週規劃看板會顯示指派給團隊成員的所有工作套件。
-          card: 水平拖曳工作套件可將其向前或向後移動時間，拖曳邊緣可調整開始與結束日期，甚至垂直拖曳至不同列以指派給其他成員。
-          overview: 小組工作企劃使您可以直觀地為小組成員分配任務，並全面瞭解哪些成員正在處理哪些工作。
+          add_existing: 搜尋現有任務並將其拖動到團隊規劃(team planner)中，立即將其分配給小組成員並規定開始日期和結束日期。
+          calendar: 每週或雙週規劃看板會顯示指派給團隊成員的所有任務。
+          card: 水平拖曳任務可將其向前或向後移動時間，拖曳邊緣可調整開始與結束日期，甚至垂直拖曳至不同列以指派給其他成員。
+          overview: 團隊規劃讓您能直觀地指派任務給團隊成員，並全面掌握誰正在處理哪些工作。
         welcome: 觀看三分鐘的介紹導覽, 以瞭解最多 <b>重要功能</b>。 <br> 我們建議完成所有步驟直到結束。您可以隨時重新開始導覽。
         wiki: 在 <b>wiki</b> 中, 您可以與您的團隊一起記錄和分享知識。
         wp:
-          back_button: 使用左上角的返回箭頭可退出並返回到工作套件列表。
-          create_button: "<b>＋新增</b> 按鈕將會在您的專案中新增一個工作套件。"
-          full_view: "<b>工作套件詳細資訊</b>頁面提供該工作套件的所有相關資訊，如描述、狀態、優先順序、活動、依賴關係及留言等。"
-          gantt_menu: 使用甘特圖模塊輕鬆創建項目時間表和時間線。
-          list: 此<b>工作套件</b>概覽提供了包含專案中所有工作的列表，例如任務、里程碑、階段等。<br>可以直接從此視圖創建和編輯工作套件。要查閱特定工作套件的詳細訊息，只需雙擊該行即可。
-          timeline: 在這裡，您可以<b>編輯專案計畫</b>，建立新的工作套件（如任務、里程碑、階段等），並且<b>新增依賴關係</b>。所有團隊成員都能隨時查看並更新最新計畫。
-          toggler: 現在讓我們來看看<b>工作套件</b>區塊，這裡能讓您更詳細地檢視您的工作內容。
+          back_button: 使用左上角的返回箭頭可退出並返回到任務清單。
+          create_button: "<b>＋新增</b> 按鈕將會在您的專案中新增一個任務。"
+          full_view: "<b>任務詳細資訊</b>頁面提供該任務的所有相關資訊，如描述、狀態、優先順序、活動、依賴關係及留言等。"
+          gantt_menu: 使用甘特圖模組，輕鬆建立專案時程表與時間軸。
+          list: 此<b>任務</b>概覽提供了包含專案中所有工作的清單，例如任務、里程碑、階段等。<br>可以直接從此檢視建立和編輯任務。要查閱特定任務的詳細訊息，只需雙擊該行即可。
+          timeline: 在這裡，您可以<b>編輯專案計畫</b>，建立新的任務（如任務、里程碑、階段等），並且<b>新增依賴關係</b>。所有團隊成員都能隨時查看並更新最新計畫。
+          toggler: 現在讓我們來看看<b>任務</b>區塊，這裡能讓您更詳細地檢視您的工作內容。
     open_project_storage_modal:
       waiting_subtitle:
         network_off: 網路有問題。
-        network_on: 網絡已恢復。我們正在努力。
+        network_on: 網路已恢復。我們正在努力。
       waiting_title:
         timeout: 逾時
     pagination:
@@ -745,8 +743,8 @@ zh-TW:
     placeholders:
       default: "-"
       description: 描述：點選可編輯
-      description_double_click: 'Description: Double click to edit...'
-      relation_description: 按一下以便為此關係添加描述
+      description_double_click: 描述：按兩下以編輯...
+      relation_description: 按一下以便為此關係新增描述
       selection: 請選擇
       subject: 在此輸入名稱
     project:
@@ -755,20 +753,20 @@ zh-TW:
       click_to_switch_to_project: '專案: %{projectname}'
       context: 專案內容
       not_available: 無專案
-      required_outside_context: '請選擇專案以便新增工作套件以及檢視屬性。您只能選擇啟用中的專案。
+      required_outside_context: '請選擇專案以便新增任務以及檢視屬性。您只能選擇啟用中的專案。
 
         '
     project_menu_details: 詳細資料
     projects:
       identifier_suggestion:
-        loading: Loading suggestion...
-        set_name_first: Please set the name first.
+        loading: 正在載入建議...
+        set_name_first: 請先設定名稱。
     relation_buttons:
       abort: 捨棄
-      add_existing: 添加現有的
+      add_existing: 新增現有的
       add_existing_child: 增加子項目
       add_existing_relation: 增加現有關系
-      add_new_child: 建立子工作套件
+      add_new_child: 建立子任務
       add_new_relation: 建立新關聯
       add_parent: 增加現有的上一層
       add_predecessor: 增加前置項目
@@ -776,46 +774,46 @@ zh-TW:
       change_parent: 改變上層
       create_new: 新增
       group_by_relation_type: 按關聯類型分類
-      group_by_wp_type: 依工作套件類型進行群組分類
-      hierarchy_change_timed_out: The hierarchy could not be changed because the server did not respond. Please try again.
+      group_by_wp_type: 依任務類型進行群組分類
+      hierarchy_change_timed_out: 伺服器未回應，因此無法變更階層。請再試一次。
       hierarchy_indent: 縮排
       hierarchy_outdent: 凸排
-      hierarchy_refresh_failed: The table could not be refreshed. Indenting and outdenting are unavailable until it has reloaded.
+      hierarchy_refresh_failed: 無法重新整理表格。重新載入之前，無法使用縮排與凸排。
       remove: 刪除關係
       remove_child: 移除子項目
       remove_parent: 移除上一層
       save: 儲存關聯
-      set_parent: 設置上層專案
+      set_parent: 設定上層
       show_relations: 顯示關聯
       toggle_description: 切換關係描述
-      update_description: 設置或更新此關聯的說明
+      update_description: 設定或更新此關聯的說明
       update_relation: 按一下此處以更改關聯類型
     relation_labels:
       blocked: 被阻擋
-      blocks: 攔阻
+      blocks: 阻擋
       child: 子項目
       children: 子項目
       duplicated: 重複於
       duplicates: 重複
-      follows: 次の項目に後続
+      follows: 後續於
       includes: 包括
-      parent: 上層目錄：
+      parent: 上層
       partof: 一部分
-      precedes: 優先
+      precedes: 前置於
       relates: 關聯
       relation_type: 關聯類型
-      required: 要求由
+      required: 被需要於
       requires: 需要
     relations:
       empty: 無關聯存在
       remove: 刪除關係
     relations_autocomplete:
-      parent_placeholder: 選擇新上層工作套件，或按 Escape 鍵來取消。
+      parent_placeholder: 選擇新上層任務，或按 Escape 鍵來取消。
       placeholder: 搜尋
     relations_hierarchy:
       children_headline: 子項目
       hierarchy_headline: 階層
-      parent_headline: 上層目錄：
+      parent_headline: 上層
     repositories:
       select_branch: 選擇分支
       select_tag: 選擇標籤
@@ -834,35 +832,35 @@ zh-TW:
       sorting_disabled: 已停用排序
     sortable_lists:
       announcements:
-        batch_too_large: Cannot move %{count} items at once. Select no more than %{max}.
-        fallback_item_label: Item
-        fallback_list_name: another list
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving items.
-        move_failed_check_position: Move failed. Check the item's current position.
+        batch_too_large: 無法一次移動 %{count} 個項目。請選擇不超過 %{max} 個。
+        fallback_item_label: 項目
+        fallback_list_name: 另一份清單
+        menu_scope_changed: 選單的選取範圍已變更。請重新開啟選單後再移動項目。
+        move_failed_check_position: 移動失敗。請檢查項目目前的位置。
         move_failed_check_positions_batch:
           other: Move failed. Check the items' current positions.
-        move_failed_rolled_back: Move failed. %{label} returned to its previous position.
+        move_failed_rolled_back: 移動失敗。%{label} 已恢復至原先的位置。
         move_failed_rolled_back_batch:
           other: Move failed. %{count} items returned to their previous positions.
-        moved: "%{label} moved to position %{position} of %{total}"
+        moved: "%{label} 已移至第 %{position} 個位置（共 %{total} 個）"
         moved_batch:
           other: "%{count} items moved to positions %{first} through %{last} of %{total}"
         moved_batch_to_list:
           other: "%{count} items moved to %{list}, positions %{first} through %{last} of %{total}"
-        moved_to_list: "%{label} moved to %{list}, position %{position} of %{total}"
+        moved_to_list: "%{label} 已移至 %{list}，第 %{position} 個位置（共 %{total} 個）"
       selection:
-        cleared: Selection cleared.
-        not_selectable: Selection unchanged. This item takes no part in this list's ordering.
-        range_blocked: Selection unchanged. That range contains an item that takes no part in this list's ordering.
+        cleared: 已清除選取項目。
+        not_selectable: 選取範圍未變更。此項目不參與此清單的排序。
+        range_blocked: 選取範圍未變更。該範圍內有項目不參與此清單的排序。
         range_restarted:
-          other: Could not extend the range. %{count} items selected.
-        range_unavailable: Selection unchanged. Expand this list to select that range.
+          other: 無法延伸選取範圍。已選取 %{count} 個項目。
+        range_unavailable: 選取範圍未變更。展開此清單以選取該範圍。
         selected:
-          other: "%{count} items selected."
+          other: 已選取 %{count} 個項目。
     spot:
       drop_modal:
         close: 關閉模式
-        focus_grab: 該信息是模態框的焦點錨點。按 Shift+Tab 可以返回到模態框的觸發元素。
+        focus_grab: 該資訊是對話框的焦點錨點。按 Shift+Tab 可以返回到對話框的觸發元素。
       filter_chip:
         remove: 刪除
     text_are_you_sure: 是否確定？
@@ -870,26 +868,26 @@ zh-TW:
     text_data_lost: 所有資料將遺失
     text_query_destroy_confirmation: 確實要刪除所選版面嗎？
     text_user_wrote: "%{value} 寫道："
-    text_work_packages_destroy_confirmation: 你確定要刪除選定的工作套件嗎？
+    text_work_packages_destroy_confirmation: 你確定要刪除選定的任務嗎？
     time_entry:
       title: 工時紀錄
-      work_package_required: 需要先選擇一個工作套件。
+      work_package_required: 需要先選擇一個任務。
     timer:
       button_stop: 停止當前計時器
       start_new_timer: 開始新的計時
-      timer_already_running: 要啓動新計時器，必須先停止當前計時器：
-      timer_already_stopped: 沒有啟用此工作套件計時器，您是否已在其他窗口中將其停止？
-      tracking_time: 跟蹤時間
+      timer_already_running: 要啟動新計時器，必須先停止當前計時器：
+      timer_already_stopped: 沒有啟用此任務計時器，您是否已在其他視窗中將其停止？
+      tracking_time: 追蹤時間
     tl_toolbar:
       outlines: 層次結構級別
       zooms: 縮放等級
     toolbar:
       filter: 篩選條件
-      search_query_label: 搜索設定好的版面
+      search_query_label: 搜尋設定好的版面
       settings:
         columns: 欄
         configure_view: 版面設定
-        delete: 删除
+        delete: 刪除
         display_hierarchy: 顯示層次結構
         display_sums: 顯示匯總
         export: 匯出
@@ -899,42 +897,42 @@ zh-TW:
         page_settings: 重新命名版面
         save: 儲存
         save_as: 另存為
-        share_calendar: 訂閱日曆
+        share_calendar: 訂閱行事曆
         sort_by: 排序方式
         visibility_settings: 公開設定
-      unselected_title: 工作套件
+      unselected_title: 任務
     two_factor_authentication:
       label_two_factor_authentication: 雙因素驗證
     types:
       projects:
         action_menu:
           menu_label:
-            other: Actions for %{count} selected projects
+            other: 已選取 %{count} 個專案的動作
         selection:
-          cleared: Selection cleared.
-          not_selectable: Selection unchanged. This project cannot be selected.
-          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          cleared: 已清除選取項目。
+          not_selectable: 選取範圍未變更。無法選取此專案。
+          range_blocked: 選取範圍未變更。該範圍內有無法選取的專案。
           range_restarted:
-            other: Could not extend the range. %{count} projects selected.
-          range_unavailable: Selection unchanged. Expand this list to select that range.
+            other: 無法延伸選取範圍。已選取 %{count} 個專案。
+          range_unavailable: 選取範圍未變更。展開此清單以選取該範圍。
           selected:
-            other: "%{count} projects selected."
+            other: 已選取 %{count} 個專案。
     units:
       child_work_packages:
-        other: "%{count} work package children"
+        other: "%{count} 個子任務"
       day:
-        one: "%{count} day"
+        one: "%{count} 天"
         other: "%{count} 天"
         zero: 0 天
       hour:
-        one: "%{count} h"
+        one: "%{count} 小時"
         other: "%{count} 小時"
         zero: 0 小時
       hour_string: "%{hours} 小時"
       word:
-        other: "%{count} words"
+        other: "%{count} 個字"
       workPackage:
-        other: 工作套件
+        other: 任務
     upsell:
       ee_only: 企業版
     views:
@@ -942,11 +940,6 @@ zh-TW:
       list: 表格
       timeline: 甘特圖
     watchers:
-      label_add: 新增監看者
-      label_discard: 放棄選擇
-      label_error_loading: 載入監看者時發生錯誤
-      label_loading: 正在載入監看者...
-      label_search_watchers: 搜尋監看者
       typeahead_placeholder: 尋找可能的監看者
     wiki_formatting:
       code: 內嵌代碼
@@ -966,42 +959,42 @@ zh-TW:
       wiki_link: 連結到一個 Wiki 頁面
     work_packages:
       baseline:
-        addition_label: 在比較時間段內添加到視圖
+        addition_label: 在比較時間段內新增到檢視
         column_incompatible: 此列在基線模式下不顯示更改。
         modification_label: 在比較時間段內修改
-        previous_date_tooltip: 'Previous date: %{date}'
-        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
-        removal_label: 在比較時間段內從視圖刪除
+        previous_date_tooltip: 先前的日期：%{date}
+        previous_dates_tooltip: 先前的日期：%{start_date} - %{finish_date}
+        removal_label: 在比較時間段內從檢視刪除
       bulk_actions:
         delete: 整批刪除
         duplicate: 大量複製
         edit: 整批編輯
         move: 專案整批變動
       button_clear: 清除
-      button_edit_subject: Edit subject
+      button_edit_subject: 編輯主旨
       comment_added: 留言成功
       comment_send_failed: 發生錯誤。無法留言。
       comment_updated: 留言已成功更新。
-      confirm_edit_cancel: 是否確定取消編輯中的工作套件？
+      confirm_edit_cancel: 是否確定取消編輯中的任務？
       create:
         button: 建立
         header: 新 %{type}
-        header_no_type: 新增工作套件(類型尚未設置)
+        header_no_type: 新增任務(類型尚未設定)
         header_with_parent: 新 %{type} (%{parent_type}＃%{id} 子元素)
-        title: 新增工作套件
+        title: 新增任務
       default_queries:
         all_open: 所有 「開啟中」 工作
         assigned_to_me: 分配給我
         created_by_me: 由我建立
-        in_progress: In progress
+        in_progress: 進行中
         latest_activity: 最新活動
         manually_sorted: 自訂排序
         overdue: 逾期
         recently_created: 近期建立的
-        shared_with_me: 我參與之工作套件
+        shared_with_me: 我參與之任務
         shared_with_users: 成員參與的
         summary: 總覽
-        to_do: To-do
+        to_do: 待辦
       description_enter_text: 輸入文字
       description_filter: 篩選條件
       description_options_hide: 隱藏選項
@@ -1011,43 +1004,43 @@ zh-TW:
       edit_attribute: "%{attribute} - 編輯"
       faulty_query:
         description: 您的版面是錯誤的, 無法處理。
-        title: 無法載入工作套件。
+        title: 無法載入任務。
       filters:
         baseline_incompatible: 在基線模式下，將不考慮此篩選器屬性。
-        baseline_warning: 基線模式已開啓，但您的一些活動過濾器未包含在比較中。
-        title: 篩選工作套件
+        baseline_warning: 基線模式已開啟，但您的一些活動篩選器未包含在比較中。
+        title: 篩選任務
       hierarchy:
         children_collapsed: 階層等級 %{level} 已收合。點擊以顯示篩選的子任務
         children_expanded: 階層等級 %{level} 已展開。點擊以收合篩選的子任務
         hide: 隱藏層次結構模式
-        leaf: 工作套件分支節點，層級為 %{level}。
+        leaf: 任務分支節點，層級為 %{level}。
         show: 顯示層次結構模式
         toggle_button: 點擊以切換層次結構模式。
       inline_create:
-        title: 點擊增加新工作套件到此清單
+        title: 點擊增加新任務到此清單
       jump_marks:
         content: 跳到內容
-        label_content: 點擊此處跳過功能表直接轉到內容
-        label_pagination: 點擊此處跳過工作套件表格，直接前往分頁區
+        label_content: 點擊此處跳過選單直接轉到內容
+        label_pagination: 點擊此處跳過任務表格，直接前往分頁區
         pagination: 跳轉至表格分頁
       key_value: "%{key}: %{value}"
-      label_collapse_expand_groups: Collapse or expand groups
+      label_collapse_expand_groups: 收合或展開群組
       label_column_multiselect: '複合下拉欄位: 使用方向鍵選擇，用 enter 鍵確認，用backspace鍵刪除'
       label_disable_multi_select: 停用多選
       label_enable_multi_select: 啟用多選
       label_filter_add: 新增條件
       label_filter_by_text: 用文字篩選
       label_options: 選項
-      limited_results: 手動排序模式下只能顯示 %{count} 個工作套件。請通過篩選減少結果，或者切換到自動排序模式。
-      message_error_during_bulk_delete: 刪除工作套件時發生錯誤。
-      message_successful_bulk_delete: 成功刪除工作套件。
-      message_successful_show_in_fullscreen: 點擊此處以全螢幕檢視此工作套件。
-      message_view_spent_time: 顯示這個工作套件所花費的時間
-      message_work_package_read_only: 工作套件目前處於鎖定狀態，除狀態外，其他屬性皆無法更改。
-      message_work_package_status_blocked: 由於指派了已關閉的狀態及已關閉的版本，工作套件狀態無法修改。
+      limited_results: 手動排序模式下只能顯示 %{count} 個任務。請通過篩選減少結果，或者切換到自動排序模式。
+      message_error_during_bulk_delete: 刪除任務時發生錯誤。
+      message_successful_bulk_delete: 成功刪除任務。
+      message_successful_show_in_fullscreen: 點擊此處以全螢幕檢視此任務。
+      message_view_spent_time: 顯示這個任務所花費的時間
+      message_work_package_read_only: 任務目前處於鎖定狀態，除狀態外，其他屬性皆無法更改。
+      message_work_package_status_blocked: 由於指派了已關閉的狀態及已關閉的版本，任務狀態無法修改。
       no_results:
-        description: 無工作套件或是被篩選條件把工作套件隱藏了。
-        title: 無工作套件可顯示。
+        description: 無任務或是被篩選條件把任務隱藏了。
+        title: 無任務可顯示。
       placeholder_filter_by_text: 主旨, 描述, 留言 ...
       placeholders:
         date: 選擇日期
@@ -1056,7 +1049,7 @@ zh-TW:
         title: 工時估計和進展
       properties:
         assignee: 執行者
-        author: 工作套件發起者
+        author: 任務發起者
         category: 類別
         createdAt: 建立於
         date: 日期
@@ -1090,7 +1083,7 @@ zh-TW:
         other: 其他
         people: 人員
       query:
-        add_columns: Add columns
+        add_columns: 新增欄
         click_to_edit_query_name: 按一下以編輯此版面的標題。
         column_names: 欄
         confirm_edit_cancel: 確實要取消編輯此版面的名稱嗎？標題將還原。
@@ -1101,15 +1094,15 @@ zh-TW:
           unretrievable_query: 無法從 url 取得版面
         filters: 篩選條件
         group_by: 依據此條件分組
-        group_by_column: Group by %{column}
+        group_by_column: 依 %{column} 分組
         group_by_disabled_by_hierarchy: 目前為層級模式顯示、無法以群組模式呈現。
-        hierarchy_disabled_by_group_by: 層次結構模式已禁用，因為結果依據 %{column} 分組。
+        hierarchy_disabled_by_group_by: 層次結構模式已停用，因為結果依據 %{column} 分組。
         move_column_left: 欄向左移
         move_column_right: 欄向右移
-        public_text: '發布此檢視，讓其他使用者可以存取您的檢視。具有「管理公開檢視」權限的使用者可以修改或移除公開的查詢。 這不會影響該檢視中工作套件結果的可見性，實際顯示的內容將根據各使用者的權限而有所不同。
+        public_text: '發布此檢視，讓其他使用者可以存取您的檢視。具有「管理公開檢視」權限的使用者可以修改或移除公開的查詢。 這不會影響該檢視中任務結果的可見性，實際顯示的內容將根據各使用者的權限而有所不同。
 
           '
-        remove_column: Remove column
+        remove_column: 移除欄
         rename_query_placeholder: 此檢視的名稱
         sort_ascending: 昇冪排序
         sort_descending: 降冪排序
@@ -1123,35 +1116,35 @@ zh-TW:
           three_days: 3 天內
           tomorrow: 明天
           week: 1週內
-        subtitle: 您會在選擇的時間收到此工作套件的通知。
+        subtitle: 您會在選擇的時間收到此任務的通知。
         title:
           edit: 編輯提醒
           new: 設定提醒
       scheduling:
-        is_parent: 此工作套件的日期是自動從其子項目推算而來。啟用「手動排程」以自行設定日期。
-        is_switched_from_manual_to_automatic: 由於與其他工作套件的關聯，從手動排程切換回自動排程後，該工作套件的日期可能需要重新計算。
+        is_parent: 此任務的日期是自動從其子項目推算而來。啟用「手動排程」以自行設定日期。
+        is_switched_from_manual_to_automatic: 由於與其他任務的關聯，從手動排程切換回自動排程後，該任務的日期可能需要重新計算。
       selection:
         all_selected:
-          other: All %{count} work packages on this page selected.
-        cleared: Selection cleared.
+          other: 已選取此頁面上全部 %{count} 個任務。
+        cleared: 已清除選取項目。
         selected:
-          other: "%{count} work packages selected."
+          other: 已選取 %{count} 個任務。
       sharing:
         show_all_users: 顯示所有與該工作套件共享的使用者
-        title: 參與工作套件
+        title: 參與任務
       table:
-        configure_button: 設定工作套件
-        grid_actions_header: Actions
-        grid_baseline_header: Comparison status
-        relations_button: Relations in %{column} for %{work_package}
-        sort_criterion_ascending: "%{column} ascending"
-        sort_criterion_descending: "%{column} descending"
-        sorted_by: Sorted by %{criteria}.
-        sorted_manually: Sorted manually.
+        configure_button: 設定任務
+        grid_actions_header: 動作
+        grid_baseline_header: 比較狀態
+        relations_button: "%{work_package} 在 %{column} 中的關聯"
+        sort_criterion_ascending: "%{column} 昇冪"
+        sort_criterion_descending: "%{column} 降冪"
+        sorted_by: 依 %{criteria} 排序。
+        sorted_manually: 手動排序。
       table_configuration:
-        button: 設定此工作套件表
-        choose_display_mode: 將工作套件顯示為
-        columns_help_text: 使用上面的輸入字段向表視圖中添加列。您可以拖放列來將它們重新排序。
+        button: 設定此任務表
+        choose_display_mode: 將任務顯示為
+        columns_help_text: 使用上面的輸入欄位向表檢視中新增列。您可以拖放列來將它們重新排序。
         default: 預設
         default_mode: 展開清單
         display_settings: 顯示設定
@@ -1168,9 +1161,9 @@ zh-TW:
           priority: 優先等級
           status: 狀態
           type: 類型
-        modal_title: 工作套件表設定
+        modal_title: 任務表設定
         relation_filters:
-          filter_work_packages_by_relation_type: 依關聯類型過濾工作套件
+          filter_work_packages_by_relation_type: 依關聯類型篩選任務
         show_timeline_hint: 在表格的右側顯示互動式甘特圖。可以通過在表和甘特圖之間拖動分隔線來更改其寬度。
         sorting_mode:
           automatic: 自動
@@ -1181,7 +1174,7 @@ zh-TW:
         activity: 活動
         files: 檔案
         overview: 總覽
-        project_attributes: Project attributes
+        project_attributes: 專案屬性
         relations: 關聯
         watchers: 監看者
       time_relative:

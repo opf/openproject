@@ -28,7 +28,7 @@
 import { InjectionToken } from '@angular/core';
 import type { OPContextMenuService } from 'core-app/shared/components/op-context-menu/op-context-menu.service';
 import type { OpContextMenuHandler } from 'core-app/shared/components/op-context-menu/op-context-menu-handler';
-import type { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
+import type { OcticonComponentType } from '@openproject/octicons-angular';
 import type { ActionMenuAlign } from 'core-common/contextual-action-menu';
 
 export type OpContextMenuCloseReason = 'escape'|'action'|'outside'|'scroll';
@@ -48,8 +48,8 @@ export interface OpContextMenuItem {
   disabled?:boolean;
   hidden?:boolean;
   icon?:string;
-  /** Octicon name, rendered instead of the legacy `icon` class. */
-  octicon?:DynamicIconName;
+  /** Octicon component, rendered instead of the legacy `icon` class. */
+  octicon?:OcticonComponentType;
   /** Classes for the leading Octicon, e.g. to color it with a highlight. */
   octiconClass?:string;
   postIcon?:string|null;

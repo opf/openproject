@@ -77,7 +77,18 @@ module Accounts::CurrentUser
   def current_session_user
     return if session[:user_id].nil?
 
-    User.active.find_by(id: session[:user_id])
+    user = User.active.find_by(id: session[:user_id])
+    invalidate_stale_session if user.nil?
+    user
+  end
+
+  def invalidate_stale_session
+    reset_session
+    clear_site_data
+  end
+
+  def clear_site_data
+    response.headers.merge!(OpenProject::Authentication::ClearSiteData.response_headers)
   end
 
   def current_autologin_user

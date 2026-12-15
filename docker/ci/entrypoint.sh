@@ -148,6 +148,7 @@ setup_tests() {
 	wait_for_background
 
 	setup_hocuspocus
+	execute_quiet "mkdir -p tmp && [ -s tmp/local_secret.txt ] || ruby -rsecurerandom -e 'print SecureRandom.hex(64)' > tmp/local_secret.txt"
 	run_background backend_stuff
 	run_background frontend_stuff
 	# pre-cache browsers and their drivers binaries

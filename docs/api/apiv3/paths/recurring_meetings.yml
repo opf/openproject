@@ -4,7 +4,7 @@ get:
   summary: List all visible recurring meetings
   operationId: list_recurring_meetings
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Retrieve a paginated collection of recurring meetings visible to the authenticated user.
   responses:
@@ -19,7 +19,7 @@ post:
   summary: Create recurring meeting
   operationId: create_recurring_meeting
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Creates a new recurring meeting series applying the attributes provided in the body.
     A template meeting is automatically created alongside the recurring meeting.

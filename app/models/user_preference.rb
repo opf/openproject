@@ -102,6 +102,10 @@ class UserPreference < ApplicationRecord
     settings.fetch(:diff_type, "inline")
   end
 
+  def search_mode
+    settings.fetch(:search_mode, "hybrid")
+  end
+
   def auto_hide_popups=(value)
     settings[:auto_hide_popups] = to_boolean(value)
   end

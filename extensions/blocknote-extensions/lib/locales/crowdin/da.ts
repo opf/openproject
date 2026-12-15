@@ -28,10 +28,10 @@ export const en = {
       'close': "Luk",
       'cancel': "Annuller",
       'create': "Opret",
-      'creating': "Opretter …",
-      'selectPlaceholder': "Vælg …",
-      'searchPlaceholder': "Skriv for at søge …",
-      'loading': "Indlæser …",
+      'creating': "Opretter …",
+      'selectPlaceholder': "Vælg …",
+      'searchPlaceholder': "Skriv for at søge …",
+      'loading': "Indlæser …",
       'noResults': "Ingen resultater",
       'filterBy': "Filtrér listen",
       'allValues': "Alle",
@@ -43,7 +43,7 @@ export const en = {
       'closeOptions': "Skjul valgmuligheder",
       'subjectPlaceholder': "Skriv emnet her",
       'subjectClipped': "Den markerede tekst var for lang og er afkortet til de første {{limit}} tegn.",
-      'projectPlaceholder': "Vælg et projekt …",
+      'projectPlaceholder': "Vælg et projekt …",
       'loadFailed': "Formularen til arbejdspakken kunne ikke indlæses: {{message}}",
       'notAllowed': "Du har ikke tilladelse til at oprette arbejdspakker.",
       'validationFailed': "Ret de fremhævede felter nedenfor.",
@@ -123,7 +123,7 @@ export const en = {
       }
     },
     'hashMenu': {
-      'typeToSearch': "Skriv for at søge efter arbejdspakker …"
+      'typeToSearch': "Skriv for at søge efter arbejdspakker …"
     },
     'spinner': {
       'ariaLabel': "Indlæser"
@@ -149,9 +149,9 @@ export const en = {
         'title': "Indsæt arbejdspakkeattribut",
         'workPackage': "Arbejdspakke",
         'attribute': "Attribut",
-        'attributePlaceholder': "Vælg en attribut …",
+        'attributePlaceholder': "Vælg en attribut …",
         'attributeDisabled': "Vælg først en arbejdspakke",
-        'attributeLoading': "Indlæser attributter …",
+        'attributeLoading': "Indlæser attributter …",
         'attributeUnavailable': "Attributterne er ikke tilgængelige",
         'loadFailed': "Attributterne for {{id}} kunne ikke indlæses.",
         'retry': "Prøv igen",

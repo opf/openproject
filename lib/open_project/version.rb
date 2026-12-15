@@ -31,7 +31,7 @@ require "open3"
 module OpenProject
   module VERSION # :nodoc:
     MAJOR = 18
-    MINOR = 1
+    MINOR = 2
     PATCH = 0
 
     class << self
@@ -89,6 +89,12 @@ module OpenProject
             [MAJOR, MINOR]
           end
         parts.join(separator)
+      end
+
+      # This is used to explicitly control how OpenProject::Cache::CacheKey calculates
+      # the hashed prefix for our cache key.
+      def cache_key
+        (to_a + [product_sha]).join(".")
       end
 
       private

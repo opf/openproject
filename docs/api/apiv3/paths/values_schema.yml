@@ -49,7 +49,7 @@ get:
       description: |-
         Returned if the requested property id is not in a lower camel case format.
   tags:
-    - Values::Property
+    - Values
   description: The schema of a `Values` resource.
   operationId: get_values_schema
   summary: View Values schema

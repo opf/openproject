@@ -30,10 +30,11 @@
 module Documents
   module OAuth
     class GenerateTokenService < BaseServices::BaseCallable
-      def initialize(user:)
+      def initialize(user:, readonly:)
         super()
 
         @user = user
+        @readonly = readonly
       end
 
       def perform
@@ -56,9 +57,17 @@ module Documents
       def create_access_token(application)
         application.access_tokens.create(
           resource_owner_id: @user.id,
-          scopes: "api_v3",
+          scopes: scopes.join(" "),
           expires_in: 5.minutes.to_i
         )
+      end
+
+      def scopes
+        if @readonly
+          [OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE]
+        else
+          [OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE, OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE]
+        end
       end
     end
   end

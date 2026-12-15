@@ -53,9 +53,7 @@ import { WorkPackageCellLabels } from './wp-timeline-cell-labels';
 import { IOPFieldSchema } from 'core-app/features/hal/interfaces';
 
 export class TimelineMilestoneCellRenderer extends TimelineCellRenderer {
-  public get type():string {
-    return 'milestone';
-  }
+  public override readonly type:string = 'milestone';
 
   public isEmpty(wp:WorkPackageResource) {
     const date = moment(wp.date);

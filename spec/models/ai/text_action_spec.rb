@@ -36,6 +36,35 @@ RSpec.describe AI::TextAction do
   it { is_expected.to validate_length_of(:label).is_at_most(255) }
   it { is_expected.to validate_presence_of(:prompt) }
 
+  describe "temperature" do
+    it "is optional" do
+      action.temperature = nil
+
+      expect(action).to be_valid
+    end
+
+    it "allows zero and positive numbers" do
+      [0, 0.7, 2].each do |value|
+        action.temperature = value
+
+        expect(action).to be_valid
+      end
+    end
+
+    it "rejects a number that is not finite" do
+      action.temperature = Float::INFINITY
+
+      expect(action).not_to be_valid
+    end
+
+    it "rejects a negative number" do
+      action.temperature = -0.1
+
+      expect(action).not_to be_valid
+      expect(action.errors[:temperature]).to be_present
+    end
+  end
+
   describe "usage_scope" do
     it "defaults to everywhere" do
       expect(described_class.new.usage_scope).to eq("everywhere")
@@ -51,6 +80,18 @@ RSpec.describe AI::TextAction do
 
       expect(action).not_to be_valid
       expect(action.errors[:usage_scope]).to be_present
+    end
+  end
+
+  describe "result_mode" do
+    it "defaults to replace" do
+      expect(described_class.new.result_mode).to eq("replace")
+    end
+
+    it "can be copy for every scope" do
+      expect(build(:ai_text_action, :copy_only, usage_scope: "everywhere")).to be_valid
+      expect(build(:ai_text_action, :copy_only, usage_scope: "all_work_package_types")).to be_valid
+      expect(build(:ai_text_action, :copy_only, :for_specific_types)).to be_valid
     end
   end
 

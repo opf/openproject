@@ -32,17 +32,18 @@ require_module_spec_helper
 RSpec.describe LlmModels::DeleteService do
   let(:admin) { create(:admin) }
   let(:connection) { create(:llm_connection, :provisioned_from_env, env_fingerprint: "seeded") }
-  let!(:llm_model) { create(:llm_model, :manual, llm_connection: connection, external_id: "bge-m3") }
+  let(:provider) { create(:inference_provider) }
+  let!(:llm_model) { create(:llm_model, :manual, inference_provider: provider, external_id: "bge-m3") }
 
   subject(:result) { described_class.new(user: admin, model: llm_model).call }
 
   it "removes the model and its verdicts" do
-    create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3")
-    create(:llm_capability_verdict, llm_connection: connection, model_id: "another")
+    create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3")
+    create(:llm_capability_verdict, inference_provider: provider, model_id: "another")
 
     expect(result).to be_success
     expect(LlmModel.where(id: llm_model.id)).to be_empty
-    expect(connection.capability_verdicts.pluck(:model_id)).to eq(["another"])
+    expect(provider.capability_verdicts.pluck(:model_id)).to eq(["another"])
   end
 
   it "refuses while it is a connection default" do
@@ -58,19 +59,19 @@ RSpec.describe LlmModels::DeleteService do
     before do
       loaded_before
       described_class.new(user: admin, model: llm_model).call
-      create(:llm_model, :manual, llm_connection: connection, external_id: "bge-m3")
-      create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3")
+      create(:llm_model, :manual, inference_provider: provider, external_id: "bge-m3")
+      create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3")
     end
 
     it "leaves the model re-added under the same identifier alone" do
       expect { described_class.new(user: admin, model: loaded_before).call }
         .to raise_error(ActiveRecord::RecordNotFound)
-      expect(connection.capability_verdicts.for_model("bge-m3")).to exist
+      expect(provider.capability_verdicts.for_model("bge-m3")).to exist
     end
   end
 
   context "for a discovered model" do
-    let!(:llm_model) { create(:llm_model, llm_connection: connection) }
+    let!(:llm_model) { create(:llm_model, inference_provider: provider) }
 
     it "refuses" do
       expect(result.errors.symbols_for(:base)).to eq([:discovered])

@@ -4,7 +4,7 @@ post:
   summary: Instantiate an occurrence
   operationId: create_recurring_meeting_occurrence
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Instantiates the occurrence at the given `start_time` by creating a real meeting from
     the recurring meeting's template. Returns the newly created `Meeting` resource.

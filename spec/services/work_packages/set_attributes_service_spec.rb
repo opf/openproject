@@ -379,6 +379,7 @@ RSpec.describe WorkPackages::SetAttributesService,
     end
 
     context "with an invalid value that is not part of the type.statuses for a new work package" do
+      let(:default_status) { create(:default_status) }
       let(:invalid_status) { create(:status) }
       let(:type) { create(:type) }
       let(:call_attributes) { { status: invalid_status, type: } }

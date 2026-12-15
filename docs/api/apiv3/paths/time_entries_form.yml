@@ -28,7 +28,7 @@ post:
     '415':
       $ref: "../components/responses/unsupported_media_type.yml"
   tags:
-    - Time Entries
+    - Time entries
   description: ''
   operationId: validate_time_entry_create_form
   summary: Time entry create form

@@ -57,7 +57,7 @@ get:
       description: Returned if the QueryColumn does not exist.
       headers: {}
   tags:
-    - Query Columns
+    - Query columns
   description: Retrieve an individual QueryColumn as identified by the `id` parameter.
   operationId: get_query_column
   summary: View Query Column

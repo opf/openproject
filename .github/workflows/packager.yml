@@ -28,7 +28,7 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         if: hashFiles('packaging/tests/teardown.sh') != ''
         with:
           node-version: '24.22.1'

@@ -59,7 +59,7 @@ get:
       description: OK
       headers: {}
   tags:
-    - Actions & Capabilities
+    - Actions & capabilities
   description: |-
     Returns a collection of actions. The client can choose to filter the actions similar to how work packages are filtered.
     In addition to the provided filters, the server will reduce the result set to only contain actions, for which the requesting client

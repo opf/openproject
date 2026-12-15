@@ -50,6 +50,8 @@ module Admin
 
     def index
       @text_actions = ordered_text_actions
+      @llm_disabled = llm_disabled?(AI::TextTransforms::Gateway.build)
+      @assistant_details = assistant_details_component
     end
 
     def new
@@ -150,8 +152,25 @@ module Admin
       AI::TextAction.ordered.includes(:types)
     end
 
+    def assistant_details_component
+      return unless LlmConnection.available?
+
+      connection = LlmConnection.current
+      LlmConnections::TextAssistantDetailsComponent.new(
+        feature: OpenProject::Llm::Features[:description_assistant],
+        connection:,
+        binding: connection.feature_bindings.find_by(feature_key: "description_assistant")
+      )
+    end
+
+    def llm_disabled?(gateway)
+      OpenProject::FeatureDecisions.llm_connection_active? &&
+        gateway.readiness.reason.in?(%i[no_connection feature_disabled])
+    end
+
     def text_action_params
-      params.expect(ai_text_action: [:label, :prompt, :usage_scope, :injects_type_template, { type_ids: [] }])
+      params.expect(ai_text_action: [:label, :prompt, :temperature, :usage_scope, :injects_type_template, :result_mode,
+                                     { type_ids: [] }])
     end
 
     def boolean_param(key)

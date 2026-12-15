@@ -24,6 +24,9 @@ For VS Code, you will need the
 
 See the [Microsoft documentation](https://code.visualstudio.com/docs/devcontainers/containers) for details.
 
+All dev containers install the recommended extensions for Ruby (Ruby LSP), ERB (Herb LSP), TypeScript (ESLint),
+Angular templates and EditorConfig.
+
 > [!TIP]
 > If starting the dev container fails right away, you may have run into a known permission clash between `docker buildx`
 > and the current Dev Containers extension. It generates files in system temp, which the Docker tooling then promptly
@@ -35,7 +38,23 @@ See the [Microsoft documentation](https://code.visualstudio.com/docs/devcontaine
 The [Dev Container CLI](https://github.com/devcontainers/cli) lets you run development containers without an IDE.
 The tooling relies on installing NodeJS on your host machine.
 
-See the [DevContainers CLI readme](https://github.com/devcontainers/cli) for installation instructions.
+```bash
+devcontainer up    # build, provision, then start backend/frontend/worker (first run takes a while)
+devcontainer up --prebuild                      # force reapplying update.sh and update.user.sh
+devcontainer up --remove-existing-container     # force a full rebuild of the container (not the volumes though)
+```
+
+To run command in the container, use `devcontainer exec`, for example:
+
+```bash
+devcontainer exec --remote-env RAILS_ENV=test bundle exec rspec spec/models/work_package_spec.rb
+```
+
+> [!TIP]
+> `devcontainer exec` does not pass host environment variables into the container, so set things like `RAILS_ENV` inside
+> the command. To use an edition other than the minimal one, pass `--config` to both commands, for example
+> `devcontainer up --config .devcontainer/all/devcontainer.json`. Host ports 3000 and 4200 are fixed, so run
+> `docker compose down` in the `.devcontainer` directory of any other checkout before starting this one.
 
 ### DevPod
 

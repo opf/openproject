@@ -315,6 +315,62 @@ describe('TimelineCellRenderer', () => {
       expect(mount.side.querySelector('tool-tip')).toBeNull();
     });
 
+    it('reuses the baseline bar and its tooltip across refreshes when nothing baseline-relevant changed', () => {
+      activateBaseline();
+      const renderInfo = baselineInfo({ startDate: '2026-10-10', dueDate: '2026-10-15' });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+      const baselineBar = mount.side.querySelector('.baseline-bar');
+      const tooltip = mount.side.querySelector('tool-tip');
+
+      renderer.update(element, null, renderInfo);
+
+      expect(mount.side.querySelector('.baseline-bar')).toBe(baselineBar);
+      expect(mount.side.querySelector('tool-tip')).toBe(tooltip);
+      expect(mount.side.querySelectorAll('.baseline-bar')).toHaveLength(1);
+      expect(mount.side.querySelectorAll('tool-tip')).toHaveLength(1);
+    });
+
+    it('repositions the connector on zoom even when the baseline dates are unchanged', () => {
+      activateBaseline();
+      const renderInfo = baselineInfo({ startDate: '2026-10-10', dueDate: '2026-10-15' });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+      const connector = mount.side.querySelector<HTMLElement>('.baseline-connector')!;
+      const leftBeforeZoom = connector.style.left;
+      const widthBeforeZoom = connector.style.width;
+
+      renderInfo.viewParams.settings.zoomLevel = 'weeks';
+      renderer.update(element, null, renderInfo);
+
+      const connectorAfterZoom = mount.side.querySelector<HTMLElement>('.baseline-connector')!;
+      expect(connectorAfterZoom).toBe(connector);
+      expect(connectorAfterZoom.style.left).not.toBe(leftBeforeZoom);
+      expect(connectorAfterZoom.style.width).not.toBe(widthBeforeZoom);
+    });
+
+    it('rebuilds the baseline bar when the baseline dates change', () => {
+      activateBaseline();
+      const renderInfo = baselineInfo({ startDate: '2026-10-10', dueDate: '2026-10-15' });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+      const baselineBar = mount.side.querySelector('.baseline-bar');
+
+      const changedInfo = baselineInfo({ startDate: '2026-10-12', dueDate: '2026-10-15' });
+      renderer.update(element, null, changedInfo);
+
+      const updatedBar = mount.side.querySelector<HTMLElement>('.baseline-bar');
+      expect(updatedBar).not.toBe(baselineBar);
+      expect(mount.side.querySelectorAll('.baseline-bar')).toHaveLength(1);
+      expect(updatedBar!.style.left).toBe(`${11 * 30}px`);
+    });
+
     it('fades the baseline bar towards today when only a start date is present', () => {
       activateBaseline();
       stubTranslations({ 'js.work_packages.baseline.previous_dates_tooltip': 'Previous dates: %{start_date} - %{finish_date}' });
@@ -334,6 +390,30 @@ describe('TimelineCellRenderer', () => {
       // tooltip leaves that half blank instead of showing the substituted "today".
       const tooltip = mount.side.querySelector(`tool-tip[for="${baselineBar.id}"]`);
       expect(tooltip).toHaveTextContent(`Previous dates: ${moment('2026-10-10').format('L')} -`);
+    });
+
+    it('reuses the baseline bar across refreshes for a start-only baseline', () => {
+      // The missing due date is faded towards moment() (now) on every render, a fresh
+      // timestamp each time unless time is advanced between renders as done here - the
+      // signature must not be built from that fallback value, or the bar would be torn
+      // down and recreated on every refresh instead of reused.
+      vi.useFakeTimers();
+      activateBaseline();
+      const renderInfo = baselineInfo({ startDate: '2026-10-10', dueDate: null });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+      const baselineBar = mount.side.querySelector('.baseline-bar');
+      const tooltip = mount.side.querySelector('tool-tip');
+
+      vi.advanceTimersByTime(1000);
+      renderer.update(element, null, renderInfo);
+
+      expect(mount.side.querySelector('.baseline-bar')).toBe(baselineBar);
+      expect(mount.side.querySelector('tool-tip')).toBe(tooltip);
+      expect(mount.side.querySelectorAll('.baseline-bar')).toHaveLength(1);
+      vi.useRealTimers();
     });
 
     it('fades the baseline bar towards its missing start when only a due date is present', () => {

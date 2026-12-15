@@ -195,26 +195,11 @@ def configure_remote_chrome(options)
     raise "Both CHROME_URL and CHROME_WS_URL were passed. Only one can be accepted at a time."
   end
 
-  # Browserless requires non-flattened sessions: https://github.com/rubycdp/ferrum/issues/540
-  return options.merge(url: ENV["CHROME_URL"], flatten: false) if ENV["CHROME_URL"].present?
-  return options.merge(ws_url: ENV["CHROME_WS_URL"], flatten: false) if ENV["CHROME_WS_URL"].present?
+  return options.merge(url: ENV["CHROME_URL"]) if ENV["CHROME_URL"].present?
+  return options.merge(ws_url: ENV["CHROME_WS_URL"]) if ENV["CHROME_WS_URL"].present?
 
   options
 end
-
-# Cuprite 0.21 calls create_target with new_window:, but Ferrum 0.21 does not accept it yet.
-# Remove once Ferrum >= 0.22 is used.
-Ferrum::Context.prepend(Module.new do
-  def create_target(new_window: false)
-    return super() unless new_window
-
-    options = { browserContextId: @id } unless implicit?
-    deadline = Ferrum::Deadline.wrap(@client.timeout)
-    response = @client.command("Target.createTarget", timeout: deadline,
-                                                      url: "about:blank", newWindow: true, **Hash(options))
-    @targets.await(response["targetId"], deadline) || raise(Ferrum::NoSuchTargetError)
-  end
-end)
 
 Capybara::Cuprite::Driver.prepend(Module.new do
   # A new tab hides the previous tab, and a hidden page does not render
@@ -222,13 +207,13 @@ Capybara::Cuprite::Driver.prepend(Module.new do
   def open_new_window(_kind = :tab)
     super(:window)
   end
-end)
 
-Capybara::Cuprite::Browser.prepend(Module.new do
-  def reset
+  private
+
+  def reset_browser
     super
-  rescue Ferrum::TimeoutError, Ferrum::DeadBrowserError, Ferrum::NoSuchTargetError, Ferrum::BrowserError
-    restart
+  rescue Ferrum::TimeoutError, Ferrum::NoSuchTargetError, Ferrum::BrowserError
+    browser.restart
   end
 end)
 register_better_cuprite "en"

@@ -27,7 +27,8 @@
           container: "project-life-cycle-administration",
           position: :relative,
           mb: 3,
-          empty_state_behavior: :dynamic
+          empty_state_behavior: :dynamic,
+          interactive: true
         )
       ) do |list|
         list.with_header(title: I18n.t("projects.settings.life_cycle.section_header"), title_tag: :h3) do |header|

@@ -116,6 +116,7 @@ ko:
       updated_at: "%{date_time} 에 수정됨."
       updated_by: "%{name}에 의해 마지막으로 수정됨."
     merge_request_component:
+      job_list_title: Jobs of the pipeline
       pipeline_statuses:
         canceled: 취소됨
         canceling: 취소 중
@@ -130,6 +131,7 @@ ko:
         success: 성공
         waiting_for_callback: 콜백 대기 중
         waiting_for_resource: 리소스 대기 중
+      show_pipeline_details: Show pipeline details
       states:
         closed: 닫음
         locked: 잠김

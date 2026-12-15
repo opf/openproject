@@ -117,7 +117,6 @@ hy:
       toggle_title: Ելակետ
     breadcrumb: Նավիգացիոն շղթա
     button_add: Ավելացնել
-    button_add_watcher: Ավելացնել հետևող
     button_advanced_filter: Ընդլայնված զտիչ
     button_back: Հետ
     button_back_to_list_view: Վերադառնալ ցուցակի տեսքին
@@ -349,6 +348,7 @@ hy:
     general_text_no: ոչ
     general_text_yes: այո
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Բոլոր նախագծերում
       close_search: Փակել որոնումը
       current_project: Այս նախագծում
@@ -356,8 +356,6 @@ hy:
       direct_hit_available: Գտնվել է ճշգրիտ ID-ով աշխատանքային փաթեթ։ Այն բացելու համար սեղմեք Enter։
       items_available: Հասանելի է %{count} տարր
       recently_viewed: Վերջերս դիտված
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Որոնեք աշխատանքային փաթեթներ ըստ վերնագրի, նախագծի, տեսակի, կարգավիճակի կամ ID-ի
       title:
         all_projects: բոլոր նախագծերում
@@ -951,11 +949,6 @@ hy:
       list: Աղյուսակ
       timeline: Գանտ
     watchers:
-      label_add: Ավելացնել հետևողներ
-      label_discard: Հրաժարվել ընտրությունից
-      label_error_loading: Հետևողներին բեռնելիս սխալ առաջացավ
-      label_loading: հետևողները բեռնվում են...
-      label_search_watchers: Որոնել հետևողներ
       typeahead_placeholder: Որոնել հնարավոր հետևողներ
     wiki_formatting:
       code: Ներտողային կոդ

@@ -36,22 +36,16 @@ module Import
         private
 
         def validate
-          register_checks(:credentials_accepted, :administrator)
-          check_credentials_accepted
+          register_checks(:administrator)
           check_administrator
         end
 
-        def check_credentials_accepted
-          @administrator = subject.client.administrator?
-          pass_check(:credentials_accepted)
-        rescue Import::JiraClient::Error => e
-          fail_check(:credentials_accepted, e.reason, context: e.context)
-        end
-
         def check_administrator
-          return pass_check(:administrator) if @administrator
+          return pass_check(:administrator) if subject.client.administrator?
 
           fail_check(:administrator, :not_administrator)
+        rescue Import::JiraClient::Error => e
+          fail_check(:administrator, e.reason, context: e.context)
         end
       end
     end

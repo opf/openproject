@@ -117,7 +117,6 @@ fi:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Lisää
-    button_add_watcher: Lisää seuraaja
     button_advanced_filter: Edistynyt suodatin
     button_back: Takaisin
     button_back_to_list_view: Takaisin listaan
@@ -349,6 +348,7 @@ fi:
     general_text_no: ei
     general_text_yes: kyllä
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Kaikista projekteista
       close_search: Close search
       current_project: Tästä projektista
@@ -356,8 +356,6 @@ fi:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: kaikki projektit
@@ -951,11 +949,6 @@ fi:
       list: Taulukko
       timeline: Gantt
     watchers:
-      label_add: Lisää seuraajia
-      label_discard: Poista valinta
-      label_error_loading: Virhe ladattaessa seuraajia
-      label_loading: ladataan seuraajia...
-      label_search_watchers: Etsi seuraajia
       typeahead_placeholder: Etsi mahdollisia seuraajia
     wiki_formatting:
       code: Koodi

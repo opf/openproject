@@ -55,7 +55,7 @@ get:
         **Required permission:** view wiki page in the page's project
       headers: {}
   tags:
-    - Wiki Pages
+    - Wiki pages
   description: Retrieve an individual wiki page as identified by the id parameter
   operationId: get_wiki_page
   summary: View Wiki Page

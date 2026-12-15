@@ -26,6 +26,7 @@
 //++
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FileDirectoryFillIconComponent } from '@openproject/octicons-angular';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
@@ -51,6 +52,7 @@ import {
   standalone: false,
 })
 export class FilePickerModalComponent extends FilePickerBaseModalComponent {
+  protected readonly noResultsIcon = FileDirectoryFillIconComponent;
   private readonly i18n = inject(I18nService);
   private readonly toastService = inject(ToastService);
   private readonly timezoneService = inject(TimezoneService);

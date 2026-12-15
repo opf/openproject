@@ -117,7 +117,6 @@ ja:
       toggle_title: ベースライン
     breadcrumb: パンくず
     button_add: 追加
-    button_add_watcher: ウォッチャーを追加
     button_advanced_filter: 詳細フィルター
     button_back: 戻る
     button_back_to_list_view: リスト表示に戻る
@@ -349,6 +348,7 @@ ja:
     general_text_no: いいえ
     general_text_yes: はい
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: すべてのプロジェクトで
       close_search: 検索を閉じる
       current_project: このプロジェクトでは
@@ -356,8 +356,6 @@ ja:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: 最近閲覧した記事
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: すべてのプロジェクト
@@ -942,11 +940,6 @@ ja:
       list: 表
       timeline: ガント
     watchers:
-      label_add: ウォッチャーの追加
-      label_discard: 選択範囲を破棄する
-      label_error_loading: ウォッチャーを読み込み中にエラーが発生しました。
-      label_loading: ウォッチャーを読み込み中...
-      label_search_watchers: ウォッチャーを検索
       typeahead_placeholder: ウォッチャーの選択肢を検索
     wiki_formatting:
       code: インライン コード

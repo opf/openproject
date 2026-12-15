@@ -4,7 +4,7 @@ get:
   summary: Lists days
   operationId: list_days
   tags:
-    - Work Schedule
+    - Work schedule
   description: |-
     Lists days information for a given date interval.
 

@@ -27,8 +27,12 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%= component_wrapper(data: wrapper_data) do %>
+  <% if model.errors[:base].any? %>
+    <%= render(Primer::Alpha::Banner.new(scheme: :danger, icon: :stop, mb: 3)) { model.errors.full_messages_for(:base).to_sentence } %>
+  <% end %>
+
   <% if locked? %>
-    <%= render(Primer::Alpha::Banner.new(scheme: :warning, icon: :lock, mb: 3)) { t("admin.semantic_indexes.form.immutable") } %>
+    <%= render(Primer::Alpha::Banner.new(scheme: :warning, icon: :lock, mb: 3)) { banner_text } %>
   <% end %>
 
   <%=
@@ -40,7 +44,7 @@ See COPYRIGHT and LICENSE files for more details.
       method: http_method,
       data: { turbo: true, refresh_on_form_changes_target: "form" }
     ) do |f|
-      render(::SemanticIndexes::Form.new(f, model_options:, locked: locked?, autofocus:))
+      render(::SemanticIndexes::Form.new(f, provider:, selected_model: choice.model, model_options:, locked: locked?, autofocus:))
     end
   %>
 <% end %>

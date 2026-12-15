@@ -133,19 +133,19 @@ export class WorkPackageTimelineCell {
     return this.cellContainer.querySelector<HTMLTableCellElement>(`.${this.classIdentifier}`);
   }
 
-  private lazyInit(renderer:TimelineCellRenderer, renderInfo:RenderInfo):Promise<void> {
+  private lazyInit(renderer:TimelineCellRenderer, renderInfo:RenderInfo):boolean {
     const body = this.workPackageTimeline.timelineBody;
     const cell = this.cellElement;
 
     if (!cell) {
-      return Promise.reject('uninitialized');
+      return false;
     }
 
     const wasRendered = this.wpElement !== null && body.contains(this.wpElement);
 
     // If already rendered with correct shape, ignore
     if (wasRendered && this.elementShape === renderer.type) {
-      return Promise.resolve();
+      return true;
     }
 
     runCleanup(this.unregisterMouseHandler);
@@ -184,7 +184,7 @@ export class WorkPackageTimelineCell {
       );
     }
 
-    return Promise.resolve();
+    return true;
   }
 
   private cellRenderer(workPackage:WorkPackageResource):TimelineCellRenderer {
@@ -205,20 +205,19 @@ export class WorkPackageTimelineCell {
     const renderer = this.cellRenderer(renderInfo.workPackage);
 
     // Render initial element if necessary
-    this.lazyInit(renderer, renderInfo)
-      .then(() => {
-        if (!alive() || !this.wpElement) return;
-        // Render the upgrade from renderInfo
-        const shouldBeDisplayed = renderer.update(
-          this.wpElement,
-          this.labels,
-          renderInfo,
-        );
+    if (!this.lazyInit(renderer, renderInfo) || !alive() || !this.wpElement) {
+      return;
+    }
 
-        if (!shouldBeDisplayed) {
-          this.clearMainElement();
-        }
-      })
-      .catch(() => null);
+    // Render the upgrade from renderInfo
+    const shouldBeDisplayed = renderer.update(
+      this.wpElement,
+      this.labels,
+      renderInfo,
+    );
+
+    if (!shouldBeDisplayed) {
+      this.clearMainElement();
+    }
   }
 }

@@ -33,13 +33,16 @@ module Import
       JIRA_IMPORT_GROUP_KEY = "Jira import"
       SYSTEM_FIELD_CUSTOM_FIELDS = {
         "resolutiondate" => { name: "Resolution Date", field_format: "datetime" },
-        "environment" => { name: "Environment", field_format: "text" }
+        "environment" => { name: "Environment", field_format: "text" },
+        "votes" => { name: "Votes migrated from Jira", field_format: "int" }
       }.freeze
 
       def create_system_field_custom_fields
+        import_issues = Import::JiraIssue.where(jira_import_id: @jira_import.id)
+
         SYSTEM_FIELD_CUSTOM_FIELDS.each do |field, options|
           next if exclude_system_field?(field)
-          next unless Import::JiraIssue.where(jira_import_id: @jira_import.id).with_field_set(field).any?
+          next unless system_field_used?(import_issues, field)
 
           OpenProject::Mutex.with_advisory_lock(@jira_import, lock_key) do
             find_or_create_system_field_custom_field(field, **options)
@@ -49,6 +52,18 @@ module Import
 
       def exclude_system_field?(field)
         field == "resolutiondate" && @jira_import.exclude_resolution_fields?
+      end
+
+      def system_field_used?(issues, field)
+        (field == "votes" ? issues.with_votes : issues.with_field_set(field)).exists?
+      end
+
+      def system_field_value(jira_issue, field)
+        if field == "votes"
+          jira_issue.payload.dig("fields", "votes", "votes")&.nonzero?
+        else
+          jira_issue.payload.dig("fields", field)
+        end
       end
 
       def system_field_custom_field(field_key)
@@ -104,6 +119,7 @@ module Import
       end
 
       def build_registry_entries_for_field(jira_field)
+        return [] if Import::JiraAgileFields::StoryPoints.field?(jira_field)
         return [] unless JiraImportCustomFieldBuilder.supported?(jira_field)
 
         if multicheckbox_field?(jira_field)

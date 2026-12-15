@@ -20,4 +20,4 @@ description: |-
   | :--------------: | ------------------------------------------------------ | ----------- | -------------------------------- | -------------------- |
   | id               | QuerySortBy id                                         | String      | not null                         | READ                 |
   | name             | QuerySortBy name                                       | String      | not null                         | READ                 |
-name: Query Sort Bys
+name: Query sort bys

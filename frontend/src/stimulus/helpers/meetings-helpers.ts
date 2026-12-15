@@ -47,5 +47,7 @@ export function hasUnsavedChanges(root:ParentNode):boolean {
       : input.value !== initialValue;
   });
 
-  return hasTextChanges || window.OpenProject.pageWasEdited;
+  return hasTextChanges
+    || root.querySelector('[data-meetings-unsaved-draft]') !== null
+    || window.OpenProject.pageWasEdited;
 }

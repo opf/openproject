@@ -71,7 +71,7 @@ da:
     login_with_external_account: Log ind med en ekstern konto
     no_account_yet: Har du endnu ikke en konto?
     omniauth_direct_login_continue: Fortsæt til login
-    omniauth_direct_login_redirecting: Du sendes videre til din identitetsudbyder …
+    omniauth_direct_login_redirecting: Du sendes videre til din identitetsudbyder …
     omniauth_login: Log venligst ind for at aktivere din konto.
     signup_title: Opret en konto på %{app_title}
     signup_with_external_account: Tilmeld dig med en ekstern konto
@@ -88,6 +88,8 @@ da:
         injects_type_template: Indsæt skabelon for arbejdspakketypen
         label: Betegnelse
         prompt: Prompt
+        result_mode: Resultat
+        temperature: Temperatur
         types: Arbejdspakketyper
         usage_scope: Omfang
       ai/text_transform_run:
@@ -476,6 +478,7 @@ da:
         avatar_type: Avatartype
         button_update_alerts: Opdater advarsler
         button_update_look_and_feel: Opdater udseende
+        button_update_search: Opdater søgning
         button_update_user_information: Opdater profil
         comments_sorting: Vis aktiviteten i arbejdspakker sorteret efter
         daily_reminders: Daglige påmindelser
@@ -488,6 +491,7 @@ da:
         force_light_theme_contrast_caption: Bruger versionen med høj kontrast af lys tilstand, når automatisk farvetilstand er valgt.
         header_alerts: Advarsler
         header_look_and_feel: Udseende
+        header_search: Søg
         impaired: Tilgængelighedstilstand
         increase_contrast: Øg kontrasten
         increase_contrast_caption: Slår tilstand med høj kontrast til for den valgte farvetilstand.
@@ -495,6 +499,11 @@ da:
         mode_guideline: Nogle tilstande overskriver tilpassede temafarver af hensyn til tilgængelighed og læsbarhed. Vælg Lys tilstand for fuld understøttelse af tilpassede temaer.
         require_double_click_for_inline_edit: Kræv dobbeltklik for at redigere felter
         require_double_click_for_inline_edit_caption: Når indstillingen er slået til, åbner et enkelt klik ikke længere et felt til redigering. Det gør det lettere at markere og kopiere tekst, fx i en arbejdspakkes beskrivelse.
+        search_mode: Standardsøgetilstand
+        search_mode_caption: Hybrid søgning føjer arbejdspakker med en lignende betydning til resultaterne for nøgleordene. Du kan stadig skifte tilstand for en enkelt søgning i de avancerede filtre.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Nøgleord
         theme: Farvetilstand
         time_format: Tidsformat
         time_zone: Tidszone
@@ -551,6 +560,7 @@ da:
         duration: Varighed
         end_deletion: Slut på sletning
         end_insertion: Slut på indsættelse
+        external_links: Eksterne links
         identifier: Id
         ignore_non_working_days: Ignorer arbejdsfrie dage
         include_non_working_days:
@@ -609,6 +619,7 @@ da:
         blocked_domain: er ikke tilladt. Brug en e-mailadresse fra et andet domæne.
         cannot_delete_mapping: er obligatorisk. Kan ikke slettes.
         cant_link_a_work_package_with_a_descendant: En arbejdspakke kan ikke knyttes til en af dens underopgaver.
+        changed_together_with_type: kan ikke ændres sammen med typen. Skift typen først og derefter status.
         circular_dependency: Denne relation vil skabe en cirkulær afhængighed.
         configured_via_env: Objektets konfiguration styres af miljøvariabler og kan ikke ændres, mens programmet kører.
         confirmation: matcher ikke %{attribute}.
@@ -691,6 +702,14 @@ da:
         user_in_ldap_managed_department: Brugeren hører til en afdeling, der styres af LDAP-synkroniseringen, og kan ikke flyttes.
         wrong_length: har forkert længde (burde være %{count} tegn).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: kunne ikke testes, fordi LLM-serveren ikke tilbyder den valgte model.
+              not_allowed: kan ikke angives, fordi modellen ikke tillader en brugerdefineret temperatur.
+              out_of_range: skal være mellem %{min} og %{max}.
+              rejected: accepteres ikke af modellen.
+              unchecked: kunne ikke testes, fordi %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -965,6 +984,16 @@ da:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: LLM-serveren tilbyder ikke denne model. Opdater modellisten under LLM-indstillinger.
+              ai_text_assistant_temperature_negative: Standardtemperaturen må ikke være negativ.
+              ai_text_assistant_temperature_not_a_number: Standardtemperaturen skal være et tal.
+              ai_text_assistant_temperature_not_allowed: Modellen tillader ikke en brugerdefineret temperatur.
+              ai_text_assistant_temperature_out_of_range: Standardtemperaturen skal være mellem %{min} og %{max}.
+              ai_text_assistant_temperature_rejected: Modellen accepterer ikke denne standardtemperatur.
+              ai_text_assistant_temperature_unchecked: Standardtemperaturen kunne ikke testes, fordi %{reason}.
+              ai_text_assistant_thinking_rejected: Modellen accepterer ikke denne værdi for tænkning.
+              ai_text_assistant_thinking_unchecked: Værdien for tænkning kunne ikke testes, fordi %{reason}.
+              ai_text_assistant_unavailable: Tekstassistenten er ikke tilgængelig.
               durations_are_not_positive_numbers: Varighederne skal være positive tal.
               hours_per_day_are_missing: Antallet af timer pr. dag skal angives.
               hours_per_day_is_out_of_bounds: Timer pr. dag kan ikke være mere end 24
@@ -1677,10 +1706,9 @@ da:
       connection_check:
         authorization:
           administrator: Jira-administrator
-          credentials_accepted: Legitimationsoplysningerne er godkendt
           header: Autorisation
         configuration:
-          credentials_present: Legitimationsoplysninger
+          credentials_present: Loginoplysninger
           header: Konfiguration
           url_valid: Jira-URL
         dialog:
@@ -1697,16 +1725,20 @@ da:
           basic_auth_password_missing: Der er ikke angivet nogen adgangskode til basic auth.
           basic_auth_required: Jira-migreringen kræver basic auth til Jira %{version}. Vælg basic auth, og angiv brugernavn og adgangskode for en Jira-administrator.
           basic_auth_username_missing: Der er ikke angivet noget brugernavn til basic auth.
-          credentials_rejected: Jira afviste legitimationsoplysningerne. Kontrollér, at de er korrekte og ikke er udløbet.
+          captcha_challenge: Jira beder denne bruger om at løse en CAPTCHA efter mislykkede loginforsøg. Log ind i Jira i en browser som denne bruger, og prøv igen.
+          forbidden: Jira tillader ikke denne bruger eller godkendelsesmetode. Hvis basic auth er slået fra i Jira, så brug et personligt adgangstoken i stedet.
           invalid_response: Serveren på denne URL svarede ikke med JSON. Kontrollér URL'en.
           invalid_url: Angiv en gyldig URL, der starter med http:// eller https://.
-          not_administrator: Jira-brugeren bag legitimationsoplysningerne er ikke Jira-administrator. Brug en Jira-administrators legitimationsoplysninger.
+          jira_cloud: Jira Cloud understøttes endnu ikke. Importen virker måske ikke som forventet. Fortsæt på eget ansvar.
+          no_application_access: Jira-brugeren bag disse loginoplysninger har ikke adgang til applikationen. Brug loginoplysningerne for en Jira-administrator, der har adgang til applikationen.
+          not_administrator: Jira-brugeren bag loginoplysningerne er ikke Jira-administrator. Brug en Jira-administrators loginoplysninger.
           not_found: Serveren på denne URL har intet Jira-API. Kontrollér URL'en.
           not_jira: Serveren på denne URL svarede ikke som Jira. Kontrollér URL'en.
           personal_access_token_missing: Der er ikke angivet noget personligt adgangstoken.
           ssl_error: Den sikre forbindelse til Jira mislykkedes. Kontrollér, at Jiras certifikat er gyldigt, og at OpenProject har tillid til det.
           ssrf_blocked: Jira-værten peger på en privat IP-adresse, som OpenProject blokerer. Hvis Jira kører på et internt netværk, så føj dens IP-adresse til miljøvariablen OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST, og genstart OpenProject.
           timeout: Jira svarede ikke i tide. Kontrollér URL'en, og at OpenProject kan nå Jira-serveren.
+          unauthorized: Jira afviste loginoplysningerne. Tjek, at de er korrekte og ikke er udløbet.
           unexpected_error: Jira svarede på en måde, som OpenProject ikke forventede. Kontrollér, at URL'en peger på Jira.
           unknown_version: OpenProject kunne ikke finde ud af, hvilken version af Jira der kører. Importen fungerer måske ikke som forventet. Fortsæt på eget ansvar.
           unreachable: Jira kunne ikke nås. Kontrollér URL'en, og at OpenProject kan nå Jira-serveren.
@@ -1716,6 +1748,7 @@ da:
         not_checked: Endnu ikke tjekket.
         server:
           auth_method_supported: Godkendelsesmetode
+          credentials_accepted: Loginoplysningerne er godkendt
           header: Jira-server
           reachable: Serveren kan nås
           responds_as_jira: Svarer som Jira
@@ -1744,7 +1777,7 @@ da:
         credential_requirements:
           administrator: Brugeren skal være Jira-administrator.
           project_member: Brugeren skal være medlem af alle de Jira-projekter, du vil migrere.
-          title: Krav til Jira-brugeren bag legitimationsoplysningerne
+          title: Krav til Jira-brugeren bag loginoplysningerne
         delete_basic_auth_password_confirm: Er du sikker på, at du vil slette adgangskoden til basic auth? Forbindelsen til Jira bliver slået fra.
         delete_personal_access_token_confirm: Er du sikker på, at du vil slette det personlige adgangstoken (PAT)? Forbindelsen til Jira bliver slået fra.
         exclude_resolution_fields_caption: Du kan udelade felterne for løsning og løsningsdato fra importen for denne konfiguration.
@@ -1755,7 +1788,7 @@ da:
           name: Navn
           personal_access_token: Personligt adgangstoken (PAT)
           url: URL til Jira Server/Data Center
-        label_testing: Tester konfigurationen …
+        label_testing: Tester konfigurationen …
         personal_access_token_caption: Tokenet skal tilhøre en Jira-administrator.
       personal_access_token_deleted: Det personlige adgangstoken (PAT) er slettet.
       run:
@@ -1778,12 +1811,18 @@ da:
             title: Opret mærkater
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Opret overordnet-underordnet-relationer for '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Opret prioriteter
+          JiraCreateProjectCategoriesJob:
+            title: Opret kategorier for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Opret projektet '%{jira_project_name}'
           JiraCreateProjectRoleJob:
             title: Opret projektrollen 'JiraMember'
           JiraCreateProjectTimeEntriesJob:
             title: Opret tidsregistreringer for '%{jira_project_name}'
+          JiraCreateProjectTypeVariantsJob:
+            title: Opret typevarianter for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Opret versioner for '%{jira_project_name}'
           JiraCreateProjectWorkPackagesJob:
@@ -1792,10 +1831,12 @@ da:
             title: Opret relationer for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Opret sprints
+          JiraCreateStatusesJob:
+            title: Opret statusser
+          JiraCreateTypesJob:
+            title: Opret typer
           JiraCreateUsersJob:
             title: Opret brugere
-          JiraCreateWorkflowTransitionsJob:
-            title: Opret arbejdsgangsovergange for 'JiraMember'
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Hent vedhæftede filer til arbejdspakker for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -1806,6 +1847,8 @@ da:
             title: Hent prioriteter
           JiraFetchProjectBoardsJob:
             title: Hent tavler for projektet '%{jira_project_name}'
+          JiraFetchProjectComponentsJob:
+            title: Hent komponenter for projektet '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Hent sager for projektet '%{jira_project_name}'
           JiraFetchProjectVersionsJob:
@@ -1918,7 +1961,7 @@ da:
               info_importing: Importen er nu i gang. Den stopper ikke, hvis du lukker fanen, og du kan altid se importens status igen ved at åbne kørslen.
               label_available_data: Data, der importeres
               label_import_data: Importeres nu
-              label_progress: Importen er i gang …
+              label_progress: Importen er i gang …
               label_resolution_statuses_explanation: Ekstra statusser, der kombinerer status og løsning (fx "Done - Fixed")
               label_sprint_explanation: Sprints, der indeholder mindst én sag
               label_users_import_explanation: Brugere, der er involveret i de valgte projekter (inklusive gruppemedlemskaber)
@@ -1930,7 +1973,7 @@ da:
               caption_done_description: Metadata hentet fra %{server_info}
               description: Tjek, hvilke data Jira-installationen har til rådighed for import.
               label_available_server_data: Tilgængelige data på %{server_info}
-              label_progress: Henter data fra Jira …
+              label_progress: Henter data fra Jira …
               title: Hent installationens metadata
             groups_and_users:
               title: Grupper og brugere
@@ -1940,11 +1983,11 @@ da:
               caption: Gennemse importkørslen, eller tilbagefør importen
               info: De importerede data er i gennemsyns-tilstand. Klik på "Godkend import" for at gøre importen permanent eller på "Tilbagefør import" for at fortryde alle ændringer fra denne importkørsel.
               label_finalize_import: Godkend import
-              label_finalizing: Godkender importen …
+              label_finalizing: Godkender importen …
               label_finalizing_done: Importen er godkendt.
               label_results: Importeret
               label_revert: Tilbagefør import
-              label_revert_progress: Tilbagefører importen …
+              label_revert_progress: Tilbagefører importen …
               label_reverted: Importen er tilbageført.
               stats:
                 other_settings:
@@ -2028,8 +2071,8 @@ da:
               rest_line_text: Henter vedhæftede filer for %{projects_number} projekter mere
               title: Hent vedhæftede filer
             '2':
-              rest_line_text: Henter sager, tavler og versioner for %{projects_number} projekter mere
-              title: Hent projekternes sager, tavler og versioner
+              rest_line_text: Henter komponenter, sager, tavler og versioner for %{projects_number} projekter mere
+              title: Hent projekternes komponenter, sager, tavler og versioner
             '3':
               rest_line_text: ''
               title: Hent brugere, sprints og brugerdefinerede felter
@@ -2038,13 +2081,13 @@ da:
               title: Opret brugere, grupper og medlemskaber
             '5':
               rest_line_text: ''
-              title: Opret roller og brugerdefinerede felter
+              title: Opret roller, brugerdefinerede felter, typer, statusser og prioriteter
             '6':
               rest_line_text: Opretter %{projects_number} projekter mere
               title: Opret projekter
             '7':
-              rest_line_text: Opretter versioner og sprints for %{projects_number} projekter mere
-              title: Opret projektversioner og sprints
+              rest_line_text: Opretter kategorier, versioner, sprints og typevarianter for %{projects_number} projekter mere
+              title: Opret kategorier, projektversioner, sprints og typevarianter
             '8':
               rest_line_text: Opretter arbejdspakker for %{projects_number} projekter mere
               title: Opret arbejdspakker
@@ -2052,9 +2095,9 @@ da:
               rest_line_text: Opretter overordnet-underordnet-relationer ud fra underopgaver for %{projects_number} projekter mere
               title: Opret overordnet-underordnet-relationer ud fra underopgaver
       test:
-        basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér legitimationsoplysningerne i konfigurationen.
-        basic_auth_username_invalid: Ugyldigt brugernavn til basic auth. Kontrollér legitimationsoplysningerne i konfigurationen.
-        personal_access_token_invalid: Ugyldigt personligt adgangstoken (PAT). Kontrollér legitimationsoplysningerne i konfigurationen.
+        basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér loginoplysningerne i konfigurationen.
+        basic_auth_username_invalid: Ugyldigt brugernavn til basic auth. Kontrollér loginoplysningerne i konfigurationen.
+        personal_access_token_invalid: Ugyldigt personligt adgangstoken (PAT). Kontrollér loginoplysningerne i konfigurationen.
       title: Jira-migrering
       user:
         unknown_name: Ukendt
@@ -2225,7 +2268,7 @@ da:
         move:
           error: Afsnittets placering kunne ikke ændres.
       push_notifications:
-        checking: Tjekker …
+        checking: Tjekker …
         description: Brugerne kan vælge at installere OpenProject som en progressiv webapp (PWA) i moderne browsere. Gør de det, kan de også få notifikationer fra styresystemet om aktivitet i OpenProject.
         hosts_intro: 'OpenProject sender push til den push-tjeneste, som den enkelte brugers browser abonnerer via. Tjekket nedenfor kontakter de store browseres push-tjenester og alle tjenester, som et eksisterende abonnement bruger:'
         http_status: HTTP %{code}
@@ -2341,13 +2384,21 @@ da:
       form:
         injects_type_template_caption: Når feltet er markeret, føjes arbejdspakketypens skabelon for beskrivelsen automatisk til prompten. Prompten bør indeholde instruktioner om, hvad der skal ske med skabelonen.
         label_caption: Det er det navn, som brugerne ser i editoren.
+        result_mode_caption: Vælg, hvad brugerne kan gøre med den genererede tekst.
         select_types: Vælg typer
+        temperature_caption: Tilsidesætter standardtemperaturen for denne handling.
+        temperature_caption_free_text: Tilsidesætter standardtemperaturen for denne handling. Når du gemmer, testes den med en kort forespørgsel.
+        temperature_muted_by_thinking: Sendes ikke, mens tænkning er slået til, da modellens udbyder ikke accepterer en temperatur sammen med et tænkeniveau.
+        temperature_unsupported: Den valgte model tillader ikke en brugerdefineret temperatur.
         types_caption: Tilføj de arbejdspakketyper, som handlingen skal være tilgængelig for. Alle tilgængelige varianter medtages automatisk.
         usage_scope_caption: 'Du kan begrænse, hvor handlingen er synlig: overalt (også i kommentarer, wikier og brugerdefinerede felter), for alle arbejdspakketyper eller for bestemte arbejdspakketyper.'
       index:
+        assistant_details_title: Oplysninger om assistenten
         description: Tekstassistenten giver brugerne LLM-baserede handlinger, der hjælper dem med at skrive, ordne og gennemse beskrivelsen af deres arbejdspakker. Her kan du oprette nye handlinger med dine egne prompter og instruktioner.
         label_add_action: Handling
         label_aria_add_action: Tilføj handling
+        llm_disabled_button: Gå til LLM-indstillinger
+        llm_disabled_warning: "[LLM-indstillingerne](llm_settings_url) er slået fra. Slå LLM'er til for denne installation, så tekstassistenten virker."
         section_title: Handlinger
       index_component:
         blank_slate:
@@ -2359,12 +2410,28 @@ da:
         title: Handling
       new:
         title: Ny teksthandling
+      result_modes:
+        copy:
+          caption: Brugerne kan kopiere den genererede tekst, men den erstatter ikke deres egen tekst.
+          label: Kun kopiering
+        replace:
+          caption: Den genererede tekst erstatter den markerede tekst eller hele teksten, hvis intet er markeret. Brugerne kan også kopiere den.
+          label: Erstat tekst
       row_component:
         label_actions: Handlingsmenu
         label_toggle: Slå %{label} til eller fra
         scope_specific_work_package_types:
           one: "%{count} arbejdspakketype"
           other: "%{count} arbejdspakketyper"
+      unchecked_reasons:
+        connection_error: LLM-serveren ikke kunne nås
+        default: LLM-serveren ikke gav et klart svar
+        http_404: LLM-serveren ikke tilbyder den valgte model
+        http_408: LLM-serveren ikke svarede i tide
+        http_429: LLM-serveren begrænser antallet af forespørgsler – prøv igen senere
+        not_configured: ingen model er tilgængelig for tekstassistenten
+        timeout_error: LLM-serveren ikke svarede i tide
+        unauthorized: LLM-serveren afviste API-nøglen
       usage_scopes:
         all_work_package_types: Alle arbejdspakketyper
         everywhere: Overalt
@@ -2432,12 +2499,14 @@ da:
       pane:
         cancel: Annuller
         close: Luk
+        copied: Kopieret
         copy: Kopiér
         discard: Kassér
         editor_gone: Editoren er ikke længere åben, så teksten kan ikke erstattes. Du kan stadig kopiere den.
         failed_title: Genereringen mislykkedes
-        generating: Genererer …
+        generating: Genererer …
         mentions_converted: Nye omtaler i AI-forslaget er gjort til almindelig tekst, så ingen får besked ved en fejl. Når du har valgt Erstat, kan du omtale dem igen i editoren.
+        mentions_converted_copy_only: Nye omtaler i AI-forslaget er gjort til almindelig tekst, så ingen får en notifikation ved en fejl.
         replace: Erstat
         request_failed: Anmodningen mislykkedes. Luk resultatet, og prøv igen.
         selection_gone: Den markerede tekst findes ikke længere, så den kan ikke erstattes. Du kan stadig kopiere den.
@@ -2446,6 +2515,7 @@ da:
         title: AI-resultat
         try_again: Prøv igen
   announcements:
+    caption: Meddelelsen vises også for alle brugere, også dem, der ikke er logget ind.
     content: Indhold
     is_active: vises i øjeblikket
     is_inactive: vises ikke i øjeblikket
@@ -2494,6 +2564,8 @@ da:
         date: ÅÅÅÅ-MM-DD (kun ISO 8601-dato)
         datetime: ÅÅÅÅ-MM-DDThh:mm:ss[.lll][+hh:mm] (et kompatibelt ISO 8601-tidspunkt)
         duration: ISO 8601-varighed
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Forventet CONTENT-TYPE skal være '%{content_type}' men fik '%{actual}'.
       invalid_format: 'Ugyldigt format for egenskaben ''%{property}'': forventede format som ''%{expected_format}'', men fik ''%{actual}''.'
       invalid_json: Forespørgslen kunne ikke fortolkes som JSON.
@@ -3359,7 +3431,7 @@ da:
       board_view: Avancerede tavler
       calculated_values: Beregnede værdier
       capture_external_links: Opfang eksterne links
-      custom_actions: Brugerdefinerede handlinger
+      custom_actions: Automatiseringer
       custom_field_hierarchies: Hierarkier
       customize_life_cycle: Tilpas livscyklus
       define_custom_style: Eget tema og logo
@@ -3624,9 +3696,11 @@ da:
       heading: Demo-PDF
     dialog:
       columns:
+        input_caption_gantt: Vælg op til %{count} kolonner, der skal vises i diagrammet. Lange tekstfelter er ikke tilgængelige.
         input_caption_report: Som standard er alle attributter, der er tilføjet som kolonner i listen over arbejdspakker, valgt. Lange tekstfelter kan ikke stå i attributtabellen, men kan vises under den.
         input_caption_required: Visningen kan ikke eksporteres uden kolonner. Tilføj mindst én kolonne.
         input_caption_table: Som standard er alle attributter, der er tilføjet som kolonner i listen over arbejdspakker, valgt. Lange tekstfelter er ikke tilgængelige i tabelbaserede eksporter.
+        input_label_gantt: Tilføj kolonner ved siden af diagrammet
         input_label_report: Tilføj kolonner til attributtabellen
       format:
         label: Filformat
@@ -3639,7 +3713,8 @@ da:
             label: XLS
       pdf:
         column_width:
-          label: Kolonnebredde i tabellen
+          caption: Bredden af hver dag, uge, måned eller hvert kvartal i diagrammet.
+          label: Bredde på datokolonner
           options:
             medium: Mellem
             narrow: Smal
@@ -3657,6 +3732,12 @@ da:
             table:
               caption: Eksportér listen over arbejdspakker som en tabel med de ønskede kolonner.
               label: Tabel
+        gantt_include_without_dates:
+          caption: Arbejdspakker uden start- og slutdato vises med tomme celler i diagrammet.
+          label: Medtag arbejdspakker uden datoer
+        gantt_repeat_id:
+          caption: Diagrammer, der fylder flere sider, viser arbejdspakkens id på hver side.
+          label: Gentag arbejdspakkens id på hver side
         gantt_zoom_levels:
           caption: Vælg zoomniveauet for de datoer, der vises i diagrammet.
           label: Zoomniveauer
@@ -3738,7 +3819,7 @@ da:
       select:
         caption: Typen viser sine arbejdspakker med attributgrupperne fra den formular, som du vælger her.
         label: Formular
-        placeholder: Vælg en formular …
+        placeholder: Vælg en formular …
       title: Skift formular
     default:
       label: Standard
@@ -3749,7 +3830,7 @@ da:
       copy_from:
         caption: Den nye formular begynder med en kopi af den valgte formulars attributgrupper.
         label: Kopiér fra
-        placeholder: Vælg en formular …
+        placeholder: Vælg en formular …
       copy_title: Kopiér formularen %{name}
       description:
         caption: Tilføj en kort beskrivelse af, hvor og hvordan formularen skal bruges.
@@ -3777,8 +3858,8 @@ da:
       description: Alle navngivne formularer til arbejdspakker i denne installation og de typer og varianter, der bruger dem.
       filters:
         name: Formular
-        name_placeholder: Filtrér efter formularens navn eller beskrivelse …
-        projects_placeholder: Filtrér projekter …
+        name_placeholder: Filtrér efter formularens navn eller beskrivelse …
+        projects_placeholder: Filtrér projekter …
       projects_count:
         one: "%{count} projekt"
         other: "%{count} projekter"
@@ -4076,6 +4157,7 @@ da:
         totals_removed_from_childless_work_packages: Totaler for arbejde og fremdrift er automatisk fjernet fra arbejdspakker uden underordnede ved <a href="%{href}" target="_blank">opdateringen til en ny version</a>. Det er en vedligeholdelsesopgave, som du roligt kan se bort fra.
       total_percent_complete_mode_changed_to_simple_average: Værdien Arbejde for underordnede arbejdspakker ignoreres.
       total_percent_complete_mode_changed_to_work_weighted_average: Underordnede arbejdspakker uden Arbejde ignoreres.
+      type_changed: til standardstatus for typen %{type}
       unaccessable_work_package_changed: på grund af ændringer i en relateret arbejdspakke
       work_package_children_changed_times: på grund af ændringer i den underordnede %{link}
       work_package_children_changed_values: ved ændring af værdier i den underordnede arbejdspakke %{link}
@@ -4114,6 +4196,7 @@ da:
       system_update: 'Systemopdatering af OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Beregningen af samlet % færdigt bygger nu på et simpelt gennemsnit af værdierne for % færdigt alene.
       total_percent_complete_mode_changed_to_work_weighted_average: Beregningen af samlet % færdigt vægtes nu efter Arbejde.
+      type_changed: Status opdateret
       work_package_children_changed_values: Opdateret automatisk
       work_package_duplicate_closed: 'Dubleret arbejdspakke opdateret:'
       work_package_parent_deleted: Overordnet fjernet
@@ -4307,6 +4390,7 @@ da:
   label_deleted_custom_item: "(slettet værdi)"
   label_deleted_custom_option: "(slettet valgmulighed)"
   label_deleted_label: "(slettet mærkat)"
+  label_deleted_type: "(slettet type)"
   label_deleted_version: "(slettet version)"
   label_departments: Organisation
   label_departments_description_html: 'Definer virksomhedens struktur ved at oprette afdelinger og underafdelinger i et hierarki. Så kan du afspejle rapporteringslinjer og bevare et klart, struktureret overblik over organisationen i OpenProject. Du kan også importere en eksisterende organisationsstruktur via [LDAP-synkronisering af afdelinger](ldap_docs_article).
@@ -4967,7 +5051,7 @@ da:
     system_account: System konto
     system_account_legend: |
       OpenProject kræver skrivebeskyttet adgang gennem en systemkonto for at slå brugere og grupper op i dit LDAP-træ.
-      Angiv venligst de bind legitimationsoplysninger for denne systembruger i følgende afsnit.
+      Angiv loginoplysningerne til LDAP-bind for systembrugeren i afsnittet nedenfor.
     technical_warning: |
       Formularen til LDAP kræver teknisk kendskab til din opsætning af LDAP/Active Directory.
       [Se vores dokumentation for en detaljeret vejledning](docs_url).
@@ -5261,7 +5345,7 @@ da:
       push_notifications: Browsernotifikationer
       text_actions: Tekstassistent
     quick_add:
-      label: Tilføj …
+      label: Tilføj …
   more_actions: Flere funktioner
   my:
     access_token:
@@ -5470,8 +5554,8 @@ da:
         disabled: Browsernotifikationer er ikke slået til for denne browser i den aktuelle session.
         enabled: Browsernotifikationer er slået til for denne browser i den aktuelle session.
         error: Browsernotifikationerne kunne ikke ændres. Prøv igen.
-        prompting: Venter på, at du tillader notifikationer i browserens dialog …
-        subscribing: Registrerer browseren hos dens push-tjeneste …
+        prompting: Venter på, at du tillader notifikationer i browserens dialog …
+        subscribing: Registrerer browseren hos dens push-tjeneste …
         timeout: Browseren blev ikke færdig med at registrere sig til push i tide. Tjek netværksforbindelsen, og prøv igen.
         unsupported: Browsernotifikationer er ikke tilgængelige i denne browser.
       this_session: Denne session
@@ -6352,11 +6436,11 @@ da:
       body: "%{app_title} genindlæses automatisk, så snart forbindelsen er tilbage."
       headline: Du er offline
       headline_online: Du er online igen
-      reloading: Genindlæser …
+      reloading: Genindlæser …
       retry: Prøv igen
-      retrying: Prøver igen …
-      status_checking: Tjekker din forbindelse …
-      status_restored: Forbindelsen er genoprettet. Genindlæser …
+      retrying: Prøver igen …
+      status_checking: Tjekker din forbindelse …
+      status_restored: Forbindelsen er genoprettet. Genindlæser …
       status_still: Stadig offline. Vi prøver igen om lidt.
       title: Offline
     push:
@@ -6478,7 +6562,7 @@ da:
       remote_call_failed: 'Kald af den administrerede fjernhåndtering mislykkedes med beskeden ''%{message}'' (kode: %{code})'
       remote_invalid_response: Modtog et ugyldigt svar fra den administrerede fjernhåndtering.
       remote_save_failed: Repositoryet kunne ikke gemmes med de parametre, der blev hentet fra fjernserveren.
-      unauthorized: Du har ikke tilladelse - eller legitimationsoplysningerne er ugyldige - til at tilgå repositoriet.
+      unauthorized: Du har ikke tilladelse til at tilgå repositoriet, eller loginoplysningerne er ugyldige.
       unavailable: Repositoriet er utilgængeligt.
     git:
       instructions:
@@ -6604,6 +6688,8 @@ da:
   setting_after_login_default_redirect_url_example_html: 'Angiv en standardsti, som brugerne omdirigeres til efter login, hvis der ikke er angivet et link tilbage. Er den ikke angivet, omdirigeres de til startsiden. <br/> Eksempel: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Standardtemperatur
+  setting_ai_text_assistant_thinking: Tænkeniveau
   setting_allowed_link_protocols: Tilladte link-protokoller
   setting_allowed_link_protocols_text_html: Tillad, at disse protokoller vises som links i arbejdspakkers beskrivelser, lange tekstfelter og kommentarer. Fx %{tel_code} eller %{element_code}. Angiv én protokol pr. linje. <br/> Protokollerne %{http_code}, %{https_code} og %{mailto_code} er altid tilladt.
   setting_antivirus_scan_action: Handling ved inficeret fil
@@ -6681,6 +6767,8 @@ da:
     '
   setting_date_format: Dato
   setting_default_language: Forhåndsvalgt sprog
+  setting_default_projects_internal_comments: Slå interne kommentarer til for nye projekter som standard
+  setting_default_projects_internal_comments_caption: Gælder nye projekter, der oprettes uden skabelon. Interne kommentarer kræver Enterprise-tilføjelsen.
   setting_default_projects_modules: Forhåndsvalgt aktive moduler for nye projekter
   setting_default_projects_public: Nye projekter er på forhånd sat som offentlige
   setting_default_projects_wiki: Aktivér som standard wiki-funktionen for nye projekter
@@ -6893,9 +6981,6 @@ da:
 
         '
       registration: Registrering
-      remapping_existing_users_hint: 'Hvis indstillingen er slået til, kan enhver konfigureret identitetsudbyder logge eksisterende brugere ind ud fra deres brugernavn, også selvom brugeren aldrig har logget ind via den udbyder før. Det kan være nyttigt, når OpenProject-installationen flyttes til en ny SSO-udbyder, men det anbefales ikke, hvis udbyderen ikke er betroet af alle brugere af installationen.
-
-        '
       sso: Single sign-on (SSO)
     brute_force_prevention: Automatiseret brugerblokering
     date_format:
@@ -7038,7 +7123,10 @@ da:
         label_built_in_attribute_actions: Handlinger for indbygget attribut
       custom_field_row_component:
         label_user_custom_field_actions: Handlinger for brugerattribut
-      label_move_to_section: Flyt til %{name}
+      label_open_move_to_section_dialog: Flyt til afsnit …
+      move_to_section_dialog_component:
+        description_html: Flyt <strong>%{name}</strong> fra <strong>%{section}</strong> til et andet afsnit.
+        title: Flyt til afsnit
       show_component:
         label_add_attribute: Tilføj en brugerattribut
         label_edit_section: Rediger titel
@@ -7047,7 +7135,7 @@ da:
     user_custom_fields:
       header_component:
         attribute_filter:
-          label: Filtrér efter attributnavn …
+          label: Filtrér efter attributnavn …
         heading_description: Brugerattributterne vises på brugerprofiler og informationskort. Du kan tilføje nye attributter, samle dem i afsnit og ændre deres rækkefølge.
       heading: Brugerattributter
       label_default_section: Brugerattributter
@@ -8183,6 +8271,13 @@ da:
       relates_to_description: Opretter en synlig forbindelse mellem de to arbejdspakker uden yderligere virkning
       required_description: Markerer denne arbejdspakke som en forudsætning for den relaterede
       requires_description: Markerer den relaterede arbejdspakke som en forudsætning for denne
+  work_package_watchers_tab:
+    button_add_watcher: Tilføj følger
+    currently_watching: Nuværende følgere
+    empty_state:
+      description: Ingen følger arbejdspakken lige nu.
+      not_allowed: Du har ikke tilladelse til at se listen over følgere.
+      title: Ingen følgere
   work_packages:
     assign_to_me:
       success: "%{work_package} er nu tildelt dig."
@@ -8492,7 +8587,7 @@ da:
       select:
         caption: Typen bruger statusovergangene fra den arbejdsgang, som du vælger her.
         label: Arbejdsgang
-        placeholder: Vælg en arbejdsgang …
+        placeholder: Vælg en arbejdsgang …
       title: Skift arbejdsgang
     copies:
       form:
@@ -8519,7 +8614,7 @@ da:
       copy_from:
         caption: Den nye arbejdsgang begynder med en kopi af den valgte arbejdsgangs statusovergange.
         label: Kopiér fra
-        placeholder: Vælg en arbejdsgang …
+        placeholder: Vælg en arbejdsgang …
       copy_title: Kopiér arbejdsgangen %{name}
       description:
         caption: Tilføj en kort beskrivelse af, hvor og hvordan arbejdsgangen skal bruges.
@@ -8556,8 +8651,8 @@ da:
       description: Alle navngivne sæt af statusovergange i denne installation og de typer og varianter, der bruger dem.
       filters:
         name: Arbejdsgang
-        name_placeholder: Filtrér efter arbejdsgangens navn eller beskrivelse …
-        projects_placeholder: Filtrér projekter …
+        name_placeholder: Filtrér efter arbejdsgangens navn eller beskrivelse …
+        projects_placeholder: Filtrér projekter …
       projects_count:
         one: "%{count} projekt"
         other: "%{count} projekter"
@@ -8565,7 +8660,7 @@ da:
         one: "%{count} rolle"
         other: "%{count} roller"
       type_filter:
-        label: Filtrér efter typenavn …
+        label: Filtrér efter typenavn …
       types_and_variants_count: "%{types} (herunder %{variants})"
       types_count:
         one: "%{count} type"

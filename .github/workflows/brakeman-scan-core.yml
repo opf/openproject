@@ -7,6 +7,7 @@ on:
       - release/*
     paths:
       - "**.rb"
+      - "config/brakeman.ignore"
   schedule:
     - cron: "10 6 * * 1"
 
@@ -32,7 +33,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1.343.0
+        uses: ruby/setup-ruby@v1.348.0
         with:
           bundler-cache: true
 
@@ -40,12 +41,14 @@ jobs:
         run: |
           bundle exec brakeman \
             --ignore-config config/brakeman.ignore \
+            --ensure-no-obsolete-ignore-entries \
+            --ensure-ignore-notes \
             --no-exit-on-warn \
-            --no-exit-on-error \
             --format sarif \
             --output output.sarif.json
 
       - name: Upload SARIF
-        uses: github/codeql-action/upload-sarif@v4.39.4
+        if: ${{ !cancelled() }}
+        uses: github/codeql-action/upload-sarif@v4.39.5
         with:
           sarif_file: output.sarif.json

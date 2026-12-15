@@ -114,7 +114,8 @@ get:
         **Required permission:** view work package
       headers: {}
   tags:
-    - Work Packages
+    - Work packages
+    - Revisions
   description: |-
     Gets a list of revisions that are linked to this work package, e.g., because it is referenced in the commit message of the revision.
     Only linked revisions from repositories are shown if the user has the view changesets permission in the defining project.

@@ -117,7 +117,6 @@ it:
       toggle_title: Base di riferimento
     breadcrumb: Percorso di navigazione
     button_add: Aggiungi
-    button_add_watcher: Aggiungi osservatore
     button_advanced_filter: Filtro avanzato
     button_back: Indietro
     button_back_to_list_view: Torna alla visualizzazione in lista
@@ -349,6 +348,7 @@ it:
     general_text_no: 'no'
     general_text_yes: si
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In tutti progetti
       close_search: Chiudi ricerca
       current_project: In questo progetto
@@ -356,8 +356,6 @@ it:
       direct_hit_available: Macro-attività con ID esatto trovata. Premi Invio per aprirla.
       items_available: "%{count} elementi disponibili"
       recently_viewed: Visualizzati di recente
-      search_by_meaning: Cerca per significato
-      search_mode: Modalità di ricerca
       search_placeholder_expanded: Cerca macro-attività per oggetto, progetto, tipo, stato o ID
       title:
         all_projects: tutti i progetti
@@ -951,11 +949,6 @@ it:
       list: Tabella
       timeline: Gantt
     watchers:
-      label_add: Aggiungere osservatori
-      label_discard: Annulla la selezione
-      label_error_loading: Si è verificato un errore nel caricamento degli osservatori
-      label_loading: caricamento osservatori in corso...
-      label_search_watchers: Ricerca osservatori
       typeahead_placeholder: Ricerca possibili osservatori
     wiki_formatting:
       code: Codice inline

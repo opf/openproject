@@ -28,6 +28,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ChartOptions, TooltipItem } from 'chart.js';
 import { NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
+import { GraphIconComponent } from '@openproject/octicons-angular';
 import { getCSSVariable } from 'core-app/shared/helpers/dom-helpers';
 import NonWorkingDaysPlugin, { nonWorkingDaysColor } from 'core-app/shared/components/charts/plugin.non-working-days';
 import 'core-app/shared/components/charts/interaction.series-at-x';
@@ -91,6 +92,7 @@ const SERIES_STYLE:Record<SeriesKey|NonWorkingKey, SeriesStyle<SeriesKey>> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BurnupChartComponent extends SeriesChartComponent<SeriesKey> {
+  protected readonly noResultsIcon = GraphIconComponent;
   protected readonly chartLabel = this.i18n.t('js.burnup_chart.chart_label');
 
   protected readonly seriesStyle = SERIES_STYLE;

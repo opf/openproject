@@ -55,11 +55,13 @@ See COPYRIGHT and LICENSE files for more details.
       )
 
       concat(
-        render Primer::Beta::Popover.new(
-          position: :absolute,
-          display: :none, # hidden by default
-          classes: "op-live-users--popover",
-          data: { "documents--live-events-target": "popover" }
+        render(
+          Primer::Beta::Popover.new(
+            position: :absolute,
+            display: :none, # hidden by default
+            classes: "op-live-users--popover",
+            data: { "documents--live-events-target": "popover" }
+          )
         ) do |component|
           component.with_body(caret: :top_left) do
             concat(

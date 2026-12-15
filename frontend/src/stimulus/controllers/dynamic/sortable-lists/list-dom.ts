@@ -311,6 +311,26 @@ export function rowsRemainAt(positions:RowPlacement[]):boolean {
   ));
 }
 
+export function reorderLeavesRowsInPlace({
+  rows,
+  rowsContainer,
+  previousItemId,
+}:{
+  rows:HTMLElement[];
+  rowsContainer:HTMLElement;
+  previousItemId:string|null;
+}):boolean {
+  let expectedPredecessor:Element|null = previousItemId ? resolveAnchorRow(rowsContainer, previousItemId) : null;
+
+  return rows.every((row) => {
+    const inPlace = row.parentElement === rowsContainer && (expectedPredecessor
+      ? row.previousElementSibling === expectedPredecessor
+      : firstListRow(rowsContainer) === row);
+    expectedPredecessor = row;
+    return inPlace;
+  });
+}
+
 // Optimistically move rows on the client without waiting for the server.
 // `rows` are the moved rows in order; `previousItemId` of null means top of
 // list.

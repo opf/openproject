@@ -4,7 +4,7 @@ get:
   summary: Gets files of a storage.
   operationId: get_storage_files
   tags:
-    - File links
+    - Storages
   description: |-
     Gets a collection of files from a storage.
 

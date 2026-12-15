@@ -36,7 +36,7 @@
 module WorkPackages::IdListNormalization
   extend ActiveSupport::Concern
 
-  ID_LIST_ATTRIBUTES = %i[target_version_ids observed_in_version_ids label_ids].freeze
+  ID_LIST_ATTRIBUTES = %i[target_version_ids observed_in_version_ids label_ids category_ids].freeze
 
   included do
     private

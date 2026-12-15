@@ -60,6 +60,7 @@ import { renderedColumns } from 'core-app/features/work-packages/components/wp-f
 import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
 import { QUERY_SORT_BY_DESC, QuerySortByResource } from 'core-app/features/hal/resources/query-sort-by-resource';
 import { primarySortDirection } from 'core-app/features/work-packages/components/wp-table/sort-header/primary-sort-direction';
+import { OpWorkPackagesIconComponent } from '@openproject/octicons-angular';
 
 export interface WorkPackageFocusContext {
   /** Work package that was focused */
@@ -91,6 +92,8 @@ interface TableViewState {
   standalone: false,
 })
 export class WorkPackagesTableComponent implements OnInit, TableEventComponent, OnDestroy {
+  protected readonly noResultsIcon = OpWorkPackagesIconComponent;
+
   private readonly destroyRef = inject(DestroyRef);
 
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);

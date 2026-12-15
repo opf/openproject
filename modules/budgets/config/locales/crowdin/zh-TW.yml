@@ -25,15 +25,15 @@ zh-TW:
     attributes:
       budget:
         author: 作者
-        available: 可用的
+        available: 可用
         base_amount: 基本金額
-        budget: 已計畫
+        budget: 規劃
         budget_ratio: 已支出（比例）
         description: 說明
         labor_budget: 規劃人工成本
-        labor_budget_items: Planned labor costs
-        material_budget: 規畫單位成本
-        spent: 花費
+        labor_budget_items: 規劃人工成本
+        material_budget: 規劃單位成本
+        spent: 已支出
         status: 狀態
         subject: 名稱
         type: 費用類別
@@ -44,14 +44,14 @@ zh-TW:
         labor_budget_item:
           attributes:
             principal:
-              not_a_member_of_budget_project: is not a member of the budget's project
+              not_a_member_of_budget_project: 不是預算所屬專案的成員
     models:
       budget:
         other: 預算
       labor_budget_item:
         other: 規劃人工成本
       material_budget_item:
-        other: 單位
+        other: 單位成本
   activity:
     filter:
       budget: 預算
@@ -59,7 +59,7 @@ zh-TW:
     budget: 預算
   budgets:
     labor_budget_items:
-      no_rate_at_fixed_date: 未列出每小時費率 %{date}
+      no_rate_at_fixed_date: "%{date} 沒有設定時薪費率"
     widgets:
       budget_by_cost_type:
         blankslate:
@@ -67,66 +67,66 @@ zh-TW:
           heading: 啟動專案管控
         blankslate_zero:
           description: 請在此處新增您預定預算的詳細資訊，以查看相關數據
-          heading: 預算細節缺失
+          heading: 缺少預算明細
         count_caption:
-          one: Data aggregated from %{count} budget
-          other: Data aggregated from %{count} budgets
-          zero: No budget data.
+          one: 彙總自 %{count} 筆預算的資料
+          other: 彙總自 %{count} 筆預算的資料
+          zero: 沒有預算資料。
         count_caption_with_subitems:
           portfolio:
-            one: Data aggregated from %{count} budget included in this portfolio and its subitems.
-            other: Data aggregated from %{count} budgets included in this portfolio and its subitems.
-            zero: No budget data.
+            one: 彙總自此專案組合及其子項目中 %{count} 筆預算的資料。
+            other: 彙總自此專案組合及其子項目中 %{count} 筆預算的資料。
+            zero: 沒有預算資料。
           program:
-            one: Data aggregated from %{count} budget included in this program and its subitems.
-            other: Data aggregated from %{count} budgets included in this program and its subitems.
-            zero: No budget data.
+            one: 彙總自此方案及其子項目中 %{count} 筆預算的資料。
+            other: 彙總自此方案及其子項目中 %{count} 筆預算的資料。
+            zero: 沒有預算資料。
           project:
-            one: Data aggregated from %{count} budget included in this project and its subitems.
-            other: Data aggregated from %{count} budgets included in this project and its subitems.
-            zero: No budget data.
+            one: 彙總自此專案及其子項目中 %{count} 筆預算的資料。
+            other: 彙總自此專案及其子項目中 %{count} 筆預算的資料。
+            zero: 沒有預算資料。
         title: 按成本類別劃分的預算
-        view_details: 查看預算詳情
+        view_details: 檢視預算詳情
       budget_totals:
         remaining_budget: 剩餘預算
         spent_budget: 已動用預算
         title: 預算總額
         total_actual_costs: 實際總成本
-        total_planned_budget: 計畫總預算
+        total_planned_budget: 規劃總預算
   budgets_title: 預算
   button_add_budget: 新增預算
-  button_add_budget_item: 新增計畫費用
+  button_add_budget_item: 新增規劃費用
   button_add_cost_type: 新增費用類別
   button_cancel_edit_budget: 取消編輯預算
-  button_cancel_edit_costs: 取消編輯花費
+  button_cancel_edit_costs: 取消編輯成本
   caption_labor: 人工
   caption_labor_costs: 實際人工成本
   caption_material_costs: 實際單位成本
   events:
     budget: 預算已編輯
-  help_click_to_edit: 點擊這裡編輯
-  help_currency_format: Format of displayed currency values. %n is replaced with the currency value, %u is replaced with the currency unit.
-  help_override_rate: 在此輸入一個值以覆蓋預設費率。
+  help_click_to_edit: 按一下這裡編輯
+  help_currency_format: 顯示貨幣值的格式。%n 會替換為貨幣值，%u 會替換為貨幣單位。
+  help_override_rate: 在此輸入值以覆寫預設費率。
   label_budget_available: 可用預算
   label_budget_details: 預算細節
   label_budget_id: '預算 #%{id}'
-  label_budget_new: 新預算
-  label_budget_planned: 計劃預算
+  label_budget_new: 新增預算
+  label_budget_planned: 規劃預算
   label_budget_plural: 預算
-  label_budget_spent: 花費的預算
+  label_budget_spent: 已支出預算
   label_budget_spent_ratio: 預算支出比率
   label_budget_totals: 總計
   label_deliverable: 預算
   label_example_placeholder: 例如，%{decimal}
   label_view_all_budgets: 檢視所有預算
   label_yes: 是
-  notice_budget_conflict: 工作套件必須是同一個專案。
+  notice_budget_conflict: 任務必須屬於同一個專案。
   notice_no_budgets_available: 無可用預算
   permission_edit_budgets: 編輯預算
   permission_view_budgets: 檢視預算
   plugin_budgets_engine:
     name: 預算
   project_module_budgets: 預算
-  text_budget_delete: 從所有工作套件中刪除預算
-  text_budget_destroy_assigned_wp: 有 %{count} 個工作套件被分配到此預算。您想怎麼做？
+  text_budget_delete: 從所有任務中刪除預算
+  text_budget_destroy_assigned_wp: 有 %{count} 個任務被指派到此預算。您想怎麼做？
   text_budget_reassign_to: 將它們重新分配到此預算：

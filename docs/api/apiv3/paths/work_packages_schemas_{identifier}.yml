@@ -34,7 +34,7 @@ get:
         That's why a 404 is returned here, even if a 403 might be more appropriate.*
       headers: {}
   tags:
-    - Work Packages
+    - Work packages
   description: ''
   operationId: get_work_package_schema
   summary: View Work Package Schema

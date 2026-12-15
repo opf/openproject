@@ -117,7 +117,6 @@ el:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Προσθήκη
-    button_add_watcher: Προσθήκη παρατηρητή
     button_advanced_filter: Προχωρημένο φίλτρο
     button_back: Επιστροφή
     button_back_to_list_view: Επιστροφή στη προβολή λίστας
@@ -349,6 +348,7 @@ el:
     general_text_no: όχι
     general_text_yes: ναι
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Σε όλα τα έργα
       close_search: Κλείσιμο αναζήτησης
       current_project: Σε αυτό το έργο
@@ -356,8 +356,6 @@ el:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: όλα τα έργα
@@ -951,11 +949,6 @@ el:
       list: Πίνακας
       timeline: Gantt
     watchers:
-      label_add: Προσθήκη παρατηρητών
-      label_discard: Απόρριψη της επιλογής
-      label_error_loading: Παρουσιάστηκε σφάλμα κατά τη φόρτωση των παρατηρητών
-      label_loading: φορτώνονται οι παρατηρητές...
-      label_search_watchers: Αναζητήστε παρατηρητές
       typeahead_placeholder: Αναζήτηση πιθανών παρατηρητών
     wiki_formatting:
       code: Κώδικας Inline

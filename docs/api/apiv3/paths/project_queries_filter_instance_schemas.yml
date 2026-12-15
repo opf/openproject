@@ -127,7 +127,8 @@ get:
         **Required permission:** view work package in any project
       headers: {}
   tags:
-    - Query Filter Instance Schema
+    - Query filter instance schema
+    - Projects
   description: |-
     Returns the list of QueryFilterInstanceSchemas defined for a query
     of the specified project.

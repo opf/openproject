@@ -37,7 +37,7 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
   let(:work_package_html_link) do
     link_to_work_package(work_package, link_subject: true)
   end
-  let(:work_package_raw_link) { "##{work_package.id}" }
+  let(:work_package_raw_link) { work_package.formatted_id }
 
   shared_examples "XSS-proof rendering of status name" do
     before do
@@ -510,6 +510,50 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
     end
 
     it_behaves_like "XSS-proof rendering of status name"
+  end
+
+  context "when a type change is the cause" do
+    shared_let(:old_type) { create(:type, name: "Task") }
+    shared_let(:new_type) { create(:type, name: "Milestone") }
+    subject(:cause) do
+      {
+        "type" => "type_changed",
+        "old_type_id" => old_type.id,
+        "new_type_id" => new_type.id
+      }
+    end
+
+    it do
+      expect(cause).to render_html_variant("<strong>Status updated</strong> to the default status of type Milestone")
+    end
+
+    it do
+      expect(cause).to render_raw_variant("Status updated to the default status of type Milestone")
+    end
+
+    context "when the type has been deleted" do
+      before do
+        cause["new_type_id"] = 0
+      end
+
+      it do
+        expect(cause).to render_raw_variant("Status updated to the default status of type (deleted type)")
+      end
+    end
+
+    context "when a type name contains HTML" do
+      before do
+        cause["new_type_id"] = create(:type, name: "<script>alert('xss')</script>").id
+      end
+
+      it "escapes the type name when rendering HTML" do
+        expect(cause).to render_html_variant(a_string_including("&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;"))
+      end
+
+      it "does not escape the type name when rendering raw text" do
+        expect(cause).to render_raw_variant(a_string_including("<script>alert('xss')</script>"))
+      end
+    end
   end
 
   context "when cause is a system update: change of progress calculation mode from disabled to work-based" do

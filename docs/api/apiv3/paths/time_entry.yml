@@ -85,7 +85,7 @@ get:
 patch:
   summary: update time entry
   tags:
-    - Time Entries
+    - Time entries
   description: |-
     Updates the given time entry by applying the attributes provided in
     the body. Please note that while there is a fixed set of attributes, custom fields

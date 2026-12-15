@@ -16,7 +16,7 @@ get:
 
     This endpoint only returns, if the custom field is of type `hierarchy`.
   tags:
-    - Custom Fields
+    - Custom fields
   parameters:
     - name: id
       description: The custom field's unique identifier

@@ -1116,6 +1116,7 @@ ai_text_actions:
   - reference: :default_ai_action_suggest_subject
     t_label: Suggest subject
     usage_scope: all_work_package_types
+    result_mode: copy
     position: 11
     prompt: |
       You write a subject line for a work package, based on the text you receive.

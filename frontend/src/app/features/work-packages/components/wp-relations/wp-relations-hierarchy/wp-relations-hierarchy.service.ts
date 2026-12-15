@@ -39,6 +39,8 @@ export interface ChangeParentOptions {
   notify?:boolean;
   /** Passed on with the association event, so that the sender can recognize its own change. */
   origin?:unknown;
+  // request a minimal response from the API
+  response?:'minimal';
 }
 
 @Injectable()
@@ -70,14 +72,26 @@ export class WorkPackageRelationsHierarchyService {
     }
 
     return workPackage
-      .changeParent(payload)
+      .changeParent(payload, ...(options.response == 'minimal' ? [{ Prefer: 'return=minimal' }] : []))
       .then((wp:WorkPackageResource) => {
-        this
-          .apiV3Service
-          .work_packages
-          .cache
-          .updateWorkPackage(wp);
-        if (options.notify !== false) this.notificationService.showSave(wp);
+        // the minimal response currently doesn't contain anything, so we
+        // skip updating the cache.
+        if (options.response != 'minimal') {
+          void this
+            .apiV3Service
+            .work_packages
+            .cache
+            .updateWorkPackage(wp);
+        }
+        if (options.notify !== false) {
+          // FIXME: No implementation of HalResourceNotificationService#showSave uses its first argument.
+          //        We should just remove it.
+          if (options.response == 'minimal') {
+            this.notificationService.showSave({} as WorkPackageResource);
+          } else {
+            this.notificationService.showSave(wp);
+           }
+        }
         this.halEvents.push(workPackage, {
           eventType: 'association',
           relatedWorkPackage: parentId,

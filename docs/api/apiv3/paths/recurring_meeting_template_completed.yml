@@ -4,7 +4,7 @@ post:
   summary: Complete the series template
   operationId: complete_recurring_meeting_template
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Completes the series template and starts the recurring meeting. This exits draft mode,
     initiates the first occurrence from it, and schedules the job that creates the next

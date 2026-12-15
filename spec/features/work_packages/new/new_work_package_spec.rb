@@ -543,7 +543,7 @@ RSpec.describe "new work package", :js do
         expect(page).to have_selector(:menuitem, "Configure form", focused: true)
       end
 
-      page.driver.browser.keyboard.type(:escape)
+      page.driver.current_page.keyboard.type(:escape)
       expect(page).to have_no_menu
       expect(page).to have_button(accessible_name: "Settings", exact: true, focused: true)
     end

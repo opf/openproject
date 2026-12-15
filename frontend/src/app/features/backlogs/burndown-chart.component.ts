@@ -28,6 +28,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ChartOptions, TooltipItem } from 'chart.js';
 import { NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
+import { GraphIconComponent } from '@openproject/octicons-angular';
 import NonWorkingDaysPlugin, { nonWorkingDaysColor } from 'core-app/shared/components/charts/plugin.non-working-days';
 import 'core-app/shared/components/charts/interaction.series-at-x';
 import {
@@ -101,6 +102,7 @@ function guidelineColor():string {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BurndownChartComponent extends SeriesChartComponent<SeriesKey> {
+  protected readonly noResultsIcon = GraphIconComponent;
   protected readonly chartLabel = this.i18n.t('js.burndown_chart.chart_label');
 
   protected readonly seriesStyle = SERIES_STYLE;

@@ -1,166 +1,166 @@
 export const en = {
   translation: {
     'slashMenu': {
-      'title': 'Link existing work package',
-      'subtext': 'Add a dynamic link to a single work package',
+      'title': "連結現有任務",
+      'subtext': "新增單一任務的動態連結",
       'create': {
-        'title': 'Create new work package',
-        'subtext': 'Create a work package and link it here'
+        'title': "建立新任務",
+        'subtext': "建立任務並在此連結"
       },
       'aliases': {
-        'workpackage': 'workpackage',
-        'work package': 'work package',
+        'workpackage': "任務",
+        'work package': "工作項目",
         'wp': 'wp',
-        'link': 'link',
-        'create': 'create',
-        'attribute': 'attribute'
+        'link': "連結",
+        'create': "建立",
+        'attribute': "屬性"
       },
       'attribute': {
-        'title': 'Work package attribute',
-        'subtext': 'Insert a live attribute or custom field'
+        'title': "任務屬性",
+        'subtext': "插入即時更新的屬性或自訂欄位"
       }
     },
     'formattingToolbar': {
-      'createWorkPackage': 'Create work package'
+      'createWorkPackage': "建立任務"
     },
     'createWorkPackage': {
-      'title': 'Create new work package',
-      'close': 'Close',
-      'cancel': 'Cancel',
-      'create': 'Create',
-      'creating': 'Creating…',
-      'selectPlaceholder': 'Please select…',
-      'searchPlaceholder': 'Type to search…',
-      'loading': 'Loading…',
-      'noResults': 'No results',
-      'filterBy': 'Filter the list',
-      'allValues': 'All',
-      'favorites': 'Favorites',
-      'clear': 'Clear',
-      'deselect': 'Remove selection',
-      'removeValue': 'Remove {{value}}',
-      'openOptions': 'Show options',
-      'closeOptions': 'Hide options',
-      'subjectPlaceholder': 'Enter subject here',
-      'subjectClipped': 'The selected text was too long and has been shortened to the first {{limit}} characters.',
-      'projectPlaceholder': 'Select a project…',
-      'loadFailed': 'The work package form could not be loaded: {{message}}',
-      'notAllowed': 'You are not allowed to create work packages.',
-      'validationFailed': 'Please correct the highlighted fields below.',
-      'requiredField': 'This field is required.',
-      'notANumber': 'Please enter a number.',
-      'notAWholeNumber': 'Please enter a whole number, without a decimal separator.',
-      'unsupportedField': '"{{field}}" cannot be set here.',
-      'unsupportedRequired': 'This work package requires a field that cannot be set here.',
-      'createInOpenProject': 'Create it in OpenProject'
+      'title': "建立新任務",
+      'close': "關閉",
+      'cancel': "取消",
+      'create': "建立",
+      'creating': "正在建立…",
+      'selectPlaceholder': "請選擇…",
+      'searchPlaceholder': "輸入以搜尋…",
+      'loading': "載入中…",
+      'noResults': "沒有結果",
+      'filterBy': "篩選清單",
+      'allValues': "全部",
+      'favorites': "我的最愛",
+      'clear': "清除",
+      'deselect': "移除選取",
+      'removeValue': "移除 {{value}}",
+      'openOptions': "顯示選項",
+      'closeOptions': "隱藏選項",
+      'subjectPlaceholder': "在此輸入主旨",
+      'subjectClipped': "所選文字過長，已截斷為前 {{limit}} 個字元。",
+      'projectPlaceholder': "選擇專案…",
+      'loadFailed': "無法載入任務表單：{{message}}",
+      'notAllowed': "您沒有建立任務的權限。",
+      'validationFailed': "請修正下方標示的欄位。",
+      'requiredField': "此欄位為必填。",
+      'notANumber': "請輸入數字。",
+      'notAWholeNumber': "請輸入整數，不含小數點。",
+      'unsupportedField': "無法在此設定「{{field}}」。",
+      'unsupportedRequired': "此任務需要一個無法在此設定的欄位。",
+      'createInOpenProject': "在 OpenProject 中建立"
     },
     'search': {
-      'label': 'Link existing work package',
-      'placeholder': 'Search by work package ID or subject',
-      'dropdownAriaLabel': 'Work package search results',
-      'noResults': 'No results',
-      'error': 'Error. Unable to load content.',
-      'createWorkPackage': 'Create new work package'
+      'label': "連結現有任務",
+      'placeholder': "依任務 ID 或主旨搜尋",
+      'dropdownAriaLabel': "任務搜尋結果",
+      'noResults': "沒有結果",
+      'error': "錯誤。無法載入內容。",
+      'createWorkPackage': "建立新任務"
     },
     'unavailableWorkPackage': {
       'loading': {
-        'header': 'Loading',
-        'message': 'Please wait'
+        'header': "載入中",
+        'message': "請稍候"
       },
       'unauthorized': {
-        'header': 'Linked work package unavailable',
-        'message': 'You do not have permission to see this',
-        'short_message': 'Work package unavailable: no permission'
+        'header': "無法使用連結的任務",
+        'message': "您沒有檢視此內容的權限",
+        'short_message': "無法使用任務：沒有權限"
       },
       'error': {
-        'header': 'Error',
-        'message': 'Could not load work package',
-        'short_message': 'Unavailable: error'
+        'header': "錯誤",
+        'message': "無法載入任務",
+        'short_message': "無法使用：錯誤"
       }
     },
     'options': {
-      'openInNewTab': 'Open in new tab',
-      'openWorkPackage': 'Open {{id}}',
-      'changeSize': 'Change size',
-      'changeSizeAriaLabel': 'Change size: {{size}}',
-      'menuAriaLabel': 'Options for work package {{id}}',
-      'selectedAnnouncement': '{{description}}. Press Enter to open its options.',
-      'remove': 'Remove',
-      'removeAriaLabel': 'Remove work package',
-      'openAriaLabel': 'Open work package {{id}} in new tab',
-      'inlineSizeLabel': 'Inline size',
-      'blockSizeLabel': 'Block size',
-      'chipAriaLabel': 'Work package {{id}}',
-      'idDash': 'dash'
+      'openInNewTab': "在新分頁中開啟",
+      'openWorkPackage': "開啟 {{id}}",
+      'changeSize': "變更大小",
+      'changeSizeAriaLabel': "變更大小：{{size}}",
+      'menuAriaLabel': "任務 {{id}} 的選項",
+      'selectedAnnouncement': "{{description}}。按 Enter 開啟其選項。",
+      'remove': "移除",
+      'removeAriaLabel': "移除任務",
+      'openAriaLabel': "在新分頁中開啟任務 {{id}}",
+      'inlineSizeLabel': "行內大小",
+      'blockSizeLabel': "區塊大小",
+      'chipAriaLabel': "任務 {{id}}",
+      'idDash': "連字號"
     },
     'preview': {
-      'showAriaLabel': 'Show details of work package {{id}}'
+      'showAriaLabel': "顯示任務 {{id}} 的詳細資訊"
     },
     'sizes': {
       'xxs': {
-        'label': 'Tiny',
-        'desc': 'Identifier'
+        'label': "極小",
+        'desc': "識別碼"
       },
       'xs': {
-        'label': 'Compact',
-        'desc': 'Type, Identifier, Subject'
+        'label': "精簡",
+        'desc': "類型、識別碼、主旨"
       },
       's': {
-        'label': 'Regular',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "一般",
+        'desc': "狀態、類型、識別碼、主旨"
       },
       'm': {
-        'label': 'Compact card',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "精簡卡片",
+        'desc': "狀態、類型、識別碼、主旨"
       },
       'l': {
-        'label': 'Regular card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project'
+        'label': "一般卡片",
+        'desc': "識別碼、主旨、類型、狀態、上層、專案"
       },
       'xl': {
-        'label': 'Full card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project, Description'
+        'label': "完整卡片",
+        'desc': "識別碼、主旨、類型、狀態、上層、專案、描述"
       }
     },
     'hashMenu': {
-      'typeToSearch': 'Type to search work packages…'
+      'typeToSearch': "輸入以搜尋任務…"
     },
     'spinner': {
-      'ariaLabel': 'Loading'
+      'ariaLabel': "載入中"
     },
     'workPackageAttribute': {
-      'missing': '{{attribute}} unavailable',
-      'yes': 'Yes',
-      'no': 'No',
-      'days_one': '{{count}} day',
-      'days_other': '{{count}} days',
+      'missing': "無法使用 {{attribute}}",
+      'yes': "是",
+      'no': "否",
+      'days_one': "{{count}} 天",
+      'days_other': "{{count}} 天",
       'display': {
-        'label': 'Label',
-        'value': 'Value',
-        'both': 'Label + value'
+        'label': "標籤",
+        'value': "值",
+        'both': "標籤 + 值"
       },
       'options': {
-        'menuAriaLabel': 'Options for {{attribute}} of work package {{id}}',
-        'removeAriaLabel': 'Remove work package attribute',
-        'selectedDescription': '{{attribute}} of work package {{id}}',
-        'selectedValueDescription': '{{attribute}} of work package {{id}}: {{value}}'
+        'menuAriaLabel': "任務 {{id}} 的 {{attribute}} 選項",
+        'removeAriaLabel': "移除任務屬性",
+        'selectedDescription': "任務 {{id}} 的 {{attribute}}",
+        'selectedValueDescription': "任務 {{id}} 的 {{attribute}}：{{value}}"
       },
       'dialog': {
-        'title': 'Insert work package attribute',
-        'workPackage': 'Work package',
-        'attribute': 'Attribute',
-        'attributePlaceholder': 'Select an attribute…',
-        'attributeDisabled': 'Select a work package first',
-        'attributeLoading': 'Loading attributes…',
-        'attributeUnavailable': 'Attributes unavailable',
-        'loadFailed': 'The attributes of {{id}} could not be loaded.',
-        'retry': 'Try again',
-        'prefilled': 'Prefilled with your last selection',
-        'notAvailable': '"{{attribute}}" is not available on {{id}}. Choose another attribute.',
-        'show': 'Show',
-        'preview': 'Preview',
-        'previewEmpty': 'Choose a work package and an attribute',
-        'insert': 'Insert'
+        'title': "插入任務屬性",
+        'workPackage': "任務",
+        'attribute': "屬性",
+        'attributePlaceholder': "選擇屬性…",
+        'attributeDisabled': "請先選擇任務",
+        'attributeLoading': "正在載入屬性…",
+        'attributeUnavailable': "無法使用屬性",
+        'loadFailed': "無法載入 {{id}} 的屬性。",
+        'retry': "再試一次",
+        'prefilled': "已預先填入您上次的選擇",
+        'notAvailable': "{{id}} 沒有「{{attribute}}」。請選擇其他屬性。",
+        'show': "顯示",
+        'preview': "預覽",
+        'previewEmpty': "選擇任務與屬性",
+        'insert': "插入"
       }
     }
   }

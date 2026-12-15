@@ -36,7 +36,9 @@ module LlmConnections
       POLL_INTERVAL_MS = 2000
 
       def semantic_indexes
-        @semantic_indexes ||= options.fetch(:semantic_indexes) { SemanticIndex.includes(:llm_model).order(:created_at) }
+        @semantic_indexes ||= options.fetch(:semantic_indexes) do
+          SemanticIndex.includes(llm_model: :inference_provider).order(:created_at)
+        end
       end
 
       def rows

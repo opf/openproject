@@ -48,8 +48,7 @@ RSpec.describe "The variant switch dialog",
     get new_project_settings_work_packages_type_switch_path(project, epic, **params), as: :turbo_stream
   end
 
-  # The dialog arrives inside a turbo-stream template, whose contents Capybara does not enter.
-  def dialog = Capybara.string(Nokogiri::HTML5.fragment(response.body).css("template").inner_html)
+  def dialog = turbo_stream_templates
 
   it "opens on the variant it was asked about" do
     open_dialog(target_id: delivery.id)

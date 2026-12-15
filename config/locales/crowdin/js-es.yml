@@ -115,7 +115,6 @@ es:
       toggle_title: Referencia
     breadcrumb: Ruta de navegación
     button_add: Añadir
-    button_add_watcher: Añadir observador
     button_advanced_filter: Filtro avanzado
     button_back: Atrás
     button_back_to_list_view: Volver a la lista
@@ -347,6 +346,7 @@ es:
     general_text_no: 'no'
     general_text_yes: sí
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: En todos los proyectos
       close_search: Cerrar búsqueda
       current_project: En este proyecto
@@ -354,8 +354,6 @@ es:
       direct_hit_available: Se ha encontrado el paquete de trabajo con el ID exacto. Pulsa «Intro» para abrirlo.
       items_available: "%{count} elementos disponibles"
       recently_viewed: Vistos recientemente
-      search_by_meaning: Buscar por significado
-      search_mode: Modo de búsqueda
       search_placeholder_expanded: Buscar paquetes de trabajo por asunto, proyecto, tipo, estado o ID
       title:
         all_projects: todos los proyectos
@@ -949,11 +947,6 @@ es:
       list: Tabla
       timeline: Gantt
     watchers:
-      label_add: Agregar observadores
-      label_discard: Descartar selección
-      label_error_loading: Se ha producido un error al cargar los observadores
-      label_loading: cargando observados...
-      label_search_watchers: Buscar observadores
       typeahead_placeholder: Buscar posibles observadores
     wiki_formatting:
       code: Codigo en línea

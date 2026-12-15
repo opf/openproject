@@ -31,9 +31,12 @@ import { DebouncedEventEmitter } from 'core-app/shared/helpers/rxjs/debounced-ev
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import { componentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { QueryFilterInstanceResource, queryFilterValueId } from 'core-app/features/hal/resources/query-filter-instance-resource';
+import { SelectionControl } from 'core-app/shared/components/autocompleter/selection/selection-adapter';
+import { createProjectFilterSelectionAdapter } from '../filter-selection';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import { firstValueFrom } from 'rxjs';
+import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { IAPIFilter } from 'core-app/shared/components/autocompleter/op-autocompleter/typings';
 
 @Component({
@@ -49,9 +52,23 @@ export class FilterProjectComponent extends UntilDestroyedMixin implements OnIni
 
   @Input() public shouldFocus = false;
 
-  @Input() public filter:QueryFilterInstanceResource;
+  @Input() public set filter(filter:QueryFilterInstanceResource) {
+    this.currentFilter = filter;
+    this.latestLookup += 1;
+    this.selection.bridge.load(filter.values);
+  }
+
+  public get filter():QueryFilterInstanceResource {
+    return this.currentFilter;
+  }
+
+  private currentFilter:QueryFilterInstanceResource;
+
+  private latestLookup = 0;
 
   @Output() public filterChanged = new DebouncedEventEmitter<QueryFilterInstanceResource>(componentDestroyed(this), 0);
+
+  readonly selection = createProjectFilterSelectionAdapter();
 
   additionalProjectApiFilters:IAPIFilter[] = [];
 
@@ -65,28 +82,51 @@ export class FilterProjectComponent extends UntilDestroyedMixin implements OnIni
     }
   }
 
-  async onChange(val:unknown):Promise<void> {
-    if (val === this.filter.values || val === undefined || !Array.isArray(val)) {
+  async onChange(val:unknown, control?:SelectionControl):Promise<void> {
+    if (val === this.filter.values || val === undefined) {
       return;
     }
 
-    if (val.length === 0) {
-      this.filter.values.length = 0;
-      this.filterChanged.emit(this.filter);
+    const result = this.selection.bridge.accept(val, control);
+    if (!result.ok) {
+      return;
+    }
+
+    const lookup = ++this.latestLookup;
+    const filter = this.filter;
+
+    if (result.value.length === 0) {
+      filter.values.length = 0;
+      this.filterChanged.emit(filter);
       return;
     }
 
     // The project autocompleter does not return HalResources, but most filters want them.
     // Here we change from one to the other
-    const projects = await firstValueFrom(
-      this.apiV3Service.projects.list({
-        filters: [
-          ['id', '=', val.flatMap(value => queryFilterValueId(value) ?? []).map(String)],
-        ],
-      }),
-    );
+    let projects:HalResource[];
+    try {
+      const collection = await firstValueFrom(
+        this.apiV3Service.projects.list({
+          filters: [
+            ['id', '=', result.value.flatMap((reference) => queryFilterValueId(reference) ?? []).map(String)],
+          ],
+        }),
+      );
+      projects = collection.elements;
+    } catch {
+      if (lookup === this.latestLookup) {
+        this.selection.bridge.load(filter.values);
+        window.ErrorReporter.captureMessage('query-filter-project:lookup-failed');
+      }
+      return;
+    }
 
-    this.filter.values = projects.elements;
-    this.filterChanged.emit(this.filter);
+    if (lookup !== this.latestLookup) {
+      return;
+    }
+
+    filter.values = projects;
+    this.selection.bridge.load(projects);
+    this.filterChanged.emit(filter);
   }
 }
