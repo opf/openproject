@@ -44,7 +44,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     expect(audience).to have_attributes(
       key: "email_reply",
       label: "Reply to recipients",
-      description: "Add a regular comment that will also trigger an email to the requester and recipients of this work package.",
+      description: a_string_ending_with("recipients of this work package. It can't be edited once posted."),
       icon: :"op-mail-sent",
       internal?: false,
       highlight: :external,

@@ -188,6 +188,7 @@ en:
           unexpected: An unexpected error occurred. Ask an administrator.
       description: >-
         Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+        It can't be edited once posted.
       label: Reply to recipients
   label_email_without_subject: "(no subject)"
   label_email_without_text: "(no text)"
