@@ -446,27 +446,18 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     end
   end
 
-  def reassign_categories # rubocop:disable Metrics/AbcSize
+  def reassign_categories
     current_ids = current_category_ids
-    if current_ids.empty?
-      # TODO: remove on FND-288
-      work_package.category_id = nil
-      return
-    end
+    return if current_ids.empty?
 
     names = Category.where(id: current_ids).select(:name)
     new_ids = work_package.project.categories.where(name: names).order(:id).pluck(:id)
 
     work_package.category_ids_replacements = new_ids
-    # TODO: remove on FND-288
-    work_package.category_id = work_package.first_category_id_of(new_ids)
   end
 
   def current_category_ids
     return work_package.category_ids_replacements if work_package.override_categories?
-    # TODO: remove on FND-288
-    return Array(work_package.category_id) if work_package.category_id_changed?
-    return Array(work_package.category_id) unless Setting::WorkPackageMultipleCategories.active?
 
     work_package.category_ids
   end

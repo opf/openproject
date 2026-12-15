@@ -147,7 +147,6 @@ class WorkPackages::CopyService < BaseServices::BaseCallable
   end
 
   def category_reference_attributes(work_package, writable_attributes)
-    return {} unless Setting::WorkPackageMultipleCategories.active?
     return {} unless writable_attributes.include?("categories")
 
     { "category_ids" => work_package.category_ids.presence }.compact
