@@ -2481,7 +2481,6 @@ en:
         cancel: "Cancel"
         change: "Change"
         close: "Close"
-        compose_hint_document: "The instruction runs on the whole text."
         compose_hint_selection: "The instruction runs on the selected text."
         copy: "Copy"
         discard: "Discard"

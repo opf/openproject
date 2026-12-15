@@ -240,6 +240,14 @@ RSpec.describe "AI text transform panes", :skip_csrf, type: :rails_request,
         expect(response.body).not_to include('name="rerun_of"')
       end
 
+      it "shows no hint about the scope when the instruction runs on the whole text" do
+        post compose_ai_text_transform_panes_path,
+             params: pane_params.merge(scope: "document", input: "Login page dont work."), headers: stream
+
+        expect(response.body).to include('data-state="composing"')
+        expect(response.body).not_to include('data-test-selector="ai-text-transform-compose-hint"')
+      end
+
       it "renders a rejected pane when user-defined actions are disallowed",
          with_settings: { ai_text_actions_user_defined: false } do
         post compose_ai_text_transform_panes_path, params: pane_params.merge(input: "Login page dont work."), headers: stream
