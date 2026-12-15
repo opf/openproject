@@ -1,0 +1,32 @@
+<%=
+  render(
+    Primer::Alpha::Dialog.new(
+      id: "project-enablement-preview-dialog",
+      title: I18n.t(:label_add_projects),
+      size: :medium_portrait
+    )
+  ) do |dialog|
+    dialog.with_show_button(scheme: :primary) { I18n.t(:label_add_projects) }
+    dialog.with_header(variant: :large)
+
+    dialog.with_body(classes: "Overlay-body_autocomplete_height") do
+      render(Primer::OpenProject::FilterableTreeView.new) do |tree|
+        tree.with_sub_tree(label: "Space programs", select_strategy: :self, expanded: true) do |programs|
+          programs.with_leaf(label: "Apollo", disabled: true)
+          programs.with_leaf(label: "Gemini", disabled: true)
+          programs.with_sub_tree(label: "Artemis", select_strategy: :self, expanded: true) do |artemis|
+            artemis.with_leaf(label: "Artemis I")
+            artemis.with_leaf(label: "Artemis II")
+          end
+        end
+        tree.with_leaf(label: "Mercury", disabled: true)
+        tree.with_leaf(label: "Voyager")
+      end
+    end
+
+    dialog.with_footer(show_divider: true) do
+      concat(render(Primer::Beta::Button.new(data: { "close-dialog-id": "project-enablement-preview-dialog" })) { I18n.t(:button_cancel) })
+      render(Primer::Beta::Button.new(scheme: :primary)) { I18n.t(:button_add) }
+    end
+  end
+%>
