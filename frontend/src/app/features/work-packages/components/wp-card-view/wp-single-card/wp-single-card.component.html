@@ -175,36 +175,12 @@
           }
         }
       </div>
-      <op-action-menu
-        wpAttributeDropdown
-        [wpAttributeDropdown-workPackage]="workPackage"
-        wpAttributeDropdown-attribute="assignee"
+      <op-wp-card-assignee
+        class="op-wp-single-card--content-assignee"
+        [workPackage]="workPackage"
         [label]="text.assignee"
-        class="op-wp-single-card--content-assignee op-wp-single-card--quick-edit"
-        >
-        <button
-          type="button"
-          opActionMenuTrigger
-          class="op-wp-single-card--quick-edit-trigger"
-          data-test-selector="op-wp-single-card--assignee-button"
-          [attr.aria-label]="text.assignee + ': ' + (workPackage.assignee?.name ?? '-')"
-          [attr.title]="text.assignee + ': ' + (workPackage.assignee?.name ?? '-')"
-          >
-          @if (workPackage.assignee) {
-            <op-principal [principal]="workPackage.assignee"
-              [hideName]="true"
-              [link]="false"
-              [hoverCard]="false"
-              avatarImageAltText="{{ text.assigneeAlt(workPackage.assignee.name) }}"
-              size="mini"
-              data-test-selector="op-wp-single-card--content-assignee"
-             />
-          } @else {
-            <svg person-add-icon size="small" aria-hidden="true"
-              class="op-wp-single-card--quick-edit-placeholder"></svg>
-          }
-        </button>
-      </op-action-menu>
+        [altText]="workPackage.assignee ? text.assigneeAlt(workPackage.assignee.name) : ''"
+      />
       @if (!showAsInlineCard && (workPackage.startDate || workPackage.dueDate)) {
         <display-field [resource]="workPackage"
           [displayFieldOptions]="{ writable: false, dateFormat: 'MMM DD, YYYY', placeholder: '' }"

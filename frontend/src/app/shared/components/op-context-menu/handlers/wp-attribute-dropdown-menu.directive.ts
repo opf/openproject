@@ -33,8 +33,6 @@ import {
 } from 'core-app/shared/components/fields/edit/services/hal-resource-editing.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
-import { CollectionResource } from 'core-app/features/hal/resources/collection-resource';
-import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
 import {
   Highlighting,
 } from 'core-app/features/work-packages/components/wp-fast-table/builders/highlighting/highlighting.functions';
@@ -46,7 +44,7 @@ import {
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 import { IOPFieldSchema } from 'core-app/features/hal/interfaces';
 
-export type WorkPackageQuickEditAttribute = 'type'|'assignee';
+export type WorkPackageQuickEditAttribute = 'type';
 
 @Directive({
   // eslint-disable-next-line @angular-eslint/directive-selector
@@ -76,39 +74,17 @@ export class WorkPackageAttributeDropdownDirective extends OpActionMenuItems {
       return [];
     }
 
-    const values = await this.allowedValues(field);
+    const values = Array.isArray(field.allowedValues) ? field.allowedValues as HalResource[] : [];
     const current = (change.projectedResource[this.attribute] as HalResource|null|undefined)?.href ?? null;
-    const items = values.map((value) => this.buildItem(value, value.href === current));
-
-    if (this.attribute === 'assignee' && !field.required) {
-      items.unshift(this.buildItem(null, current === null));
-    }
-
-    return items;
+    return values.map((value) => this.buildItem(value, value.href === current));
   }
 
-  private async allowedValues(field:IOPFieldSchema):Promise<HalResource[]> {
-    const { allowedValues } = field;
-
-    if (Array.isArray(allowedValues)) {
-      return allowedValues as HalResource[];
-    }
-
-    const link = (allowedValues as CallableHalLink|undefined)?.$link;
-    if (!link) {
-      return [];
-    }
-
-    const collection = await link.$fetch<CollectionResource>({ pageSize: '500' });
-    return collection.elements;
-  }
-
-  private buildItem(value:HalResource|null, current:boolean):OpContextMenuItem {
+  private buildItem(value:HalResource, current:boolean):OpContextMenuItem {
     return {
-      linkText: value ? value.name : this.I18n.t('js.label_no_value'),
+      linkText: value.name,
       checked: current,
       radio: true,
-      ...(value && this.attribute === 'type' ? { dotClass: Highlighting.dotClass('type', value.id!) } : {}),
+      dotClass: Highlighting.dotClass(this.attribute, value.id!),
       onClick: () => {
         if (!current) {
           this.update(value);
@@ -118,10 +94,10 @@ export class WorkPackageAttributeDropdownDirective extends OpActionMenuItems {
     };
   }
 
-  private update(value:HalResource|null) {
+  private update(value:HalResource) {
     const change = this.halEditing.changeFor(this.workPackage);
     const { attribute } = this;
-    const projected = change.projectedResource as unknown as Record<WorkPackageQuickEditAttribute, HalResource|null>;
+    const projected = change.projectedResource as unknown as Record<WorkPackageQuickEditAttribute, HalResource>;
     projected[attribute] = value;
     this.latestUpdate += 1;
     const update = this.latestUpdate;

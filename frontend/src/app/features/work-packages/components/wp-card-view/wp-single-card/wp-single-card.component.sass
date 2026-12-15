@@ -227,9 +227,16 @@
 
 .op-wp-single-card--quick-edit
   display: inline
-  &.op-wp-single-card--content-assignee
-    display: block
-    justify-self: start
+
+// While choosing an assignee, the autocompleter takes the whole bottom row of the card
+.op-wp-card-assignee
+  display: block
+  justify-self: start
+  &.op-wp-card-assignee_editing
+    grid-column: 1 / -1
+    justify-self: stretch
+    max-width: none
+    margin-right: 0
 
 .op-wp-single-card--quick-edit-trigger
   appearance: none

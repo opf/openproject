@@ -31,6 +31,8 @@ require "spec_helper"
 require_relative "support/board_page"
 
 RSpec.describe "Changing the type and assignee from a board card", :js do
+  include Components::Autocompleter::NgSelectAutocompleteHelpers
+
   let(:task) { create(:type_task) }
   let(:bug) { create(:type_bug) }
   let(:project) do
@@ -78,26 +80,68 @@ RSpec.describe "Changing the type and assignee from a board card", :js do
     expect(work_package.reload.type).to eq bug
   end
 
-  it "assigns, reassigns and unassigns" do
-    assignee_label = I18n.t("js.work_packages.properties.assignee")
+  def assignee_autocompleter
+    -> { page.find_test_selector("op-wp-single-card--assignee-autocompleter") }
+  end
 
+  def open_assignee
+    wait_for_network_idle
     within(card.card_element) { find_test_selector("op-wp-single-card--assignee-button").click }
-    choose(assignee_label, other_user.name)
-    board_page.expect_and_dismiss_toaster message: I18n.t("js.notice_successful_update")
+    expect(page).to have_test_selector("op-wp-single-card--assignee-autocompleter")
+    # it opens by itself; wait for that, or the helpers' click on the input would close it again
+    expect(page).to have_css("body .ng-dropdown-panel")
+    wait_for_network_idle
+  end
+
+  def choose_assignee(query, chosen, other)
+    search_autocomplete(assignee_autocompleter, query:)
+    expect_ng_option(assignee_autocompleter, other.name, present: false)
+    find("body .ng-dropdown-panel .ng-option", text: chosen.name).click
+  end
+
+  it "assigns by searching" do
+    open_assignee
+    choose_assignee("Bob", other_user, user)
+
     wait_for { work_package.reload.assigned_to }.to eq other_user
+    board_page.expect_and_dismiss_toaster message: I18n.t("js.notice_successful_update")
+    expect(page).to have_no_test_selector("op-wp-single-card--assignee-autocompleter")
+    expect(page).to have_no_current_path(/details/)
+  end
 
-    within(card.card_element) { find_test_selector("op-wp-single-card--assignee-button").click }
-    within(:menu, assignee_label) do
-      expect(page).to have_selector(:role, "menuitemradio", text: other_user.name, aria: { checked: "true" })
+  context "with an assignee" do
+    let!(:work_package) do
+      create(:work_package, project:, type: task, subject: "Card", assigned_to: other_user)
     end
-    choose(assignee_label, user.name)
-    board_page.expect_and_dismiss_toaster message: I18n.t("js.notice_successful_update")
-    wait_for { work_package.reload.assigned_to }.to eq user
 
-    within(card.card_element) { find_test_selector("op-wp-single-card--assignee-button").click }
-    choose(assignee_label, I18n.t("js.label_no_value"))
-    board_page.expect_and_dismiss_toaster message: I18n.t("js.notice_successful_update")
-    wait_for { work_package.reload.assigned_to }.to be_nil
+    it "shows the current assignee and reassigns" do
+      open_assignee
+      expect_current_autocompleter_value(assignee_autocompleter, other_user.name)
+      choose_assignee("Anna", user, other_user)
+
+      wait_for { work_package.reload.assigned_to }.to eq user
+      board_page.expect_and_dismiss_toaster message: I18n.t("js.notice_successful_update")
+    end
+
+    it "unassigns by clearing" do
+      open_assignee
+      ng_select_clear(assignee_autocompleter.call)
+
+      wait_for { work_package.reload.assigned_to }.to be_nil
+      board_page.expect_and_dismiss_toaster message: I18n.t("js.notice_successful_update")
+    end
+  end
+
+  it "finds the assignee by typing and keeps the value on Escape" do
+    open_assignee
+    search_autocomplete(assignee_autocompleter, query: "Bui")
+    expect_ng_option(assignee_autocompleter, other_user.name)
+    expect_ng_option(assignee_autocompleter, user.name, present: false)
+
+    ng_select_input(assignee_autocompleter.call).send_keys(:escape)
+    expect(page).to have_no_test_selector("op-wp-single-card--assignee-autocompleter")
+    expect(page).to have_test_selector("op-wp-single-card--assignee-button")
+    expect(work_package.reload.assigned_to).to be_nil
   end
 
   context "without the permission to edit work packages" do
