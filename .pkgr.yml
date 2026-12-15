@@ -40,7 +40,7 @@ before_precompile: "packaging/setup"
 after_precompile: "packaging/teardown"
 services:
   - postgres:18
-installer: https://github.com/pkgr/installer.git
+installer: https://github.com/pkgr/installer.git#v2.0.0
 wizards:
   - https://github.com/pkgr/addon-legacy-installer.git
   - ./packaging/addons/openproject-edition
