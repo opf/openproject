@@ -168,7 +168,7 @@ module WorkPackages
 
     validate :validate_category
 
-    validate :validate_people_exist
+    validate :validate_assigned_to_exists
 
     validates :duration,
               # only_integer: true, cannot be used as that will not compare with the value
@@ -281,9 +281,8 @@ module WorkPackages
       end
     end
 
-    def validate_people_exist
+    def validate_assigned_to_exists
       errors.add :assigned_to, :does_not_exist if model.assigned_to.is_a?(Users::InexistentUser)
-      errors.add :responsible, :does_not_exist if model.responsible.is_a?(Users::InexistentUser)
     end
 
     def validate_type_exists
@@ -580,11 +579,21 @@ module WorkPackages
       # would silently survive the move.
       return if id.nil? || id == 0 || (model.changed.exclude?(id_attribute) && !model.project_id_changed?)
 
-      unless principal_visible?(id, list)
-        errors.add attribute,
-                   I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
-                          property: I18n.t("attributes.#{attribute}"))
+      if changed_to_unknown_principal?(id_attribute, id)
+        errors.add attribute, :does_not_exist
+      elsif !principal_visible?(id, list)
+        add_not_assignable_error(attribute)
       end
+    end
+
+    def changed_to_unknown_principal?(id_attribute, id)
+      model.changed.include?(id_attribute) && !Principal.find_by(id:)&.visible?(user)
+    end
+
+    def add_not_assignable_error(attribute)
+      errors.add attribute,
+                 I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
+                        property: I18n.t("attributes.#{attribute}"))
     end
 
     def validate_duration_integer

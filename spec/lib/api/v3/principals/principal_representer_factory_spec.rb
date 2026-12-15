@@ -98,6 +98,35 @@ RSpec.describe API::V3::Principals::PrincipalRepresenterFactory do
       end
     end
 
+    context "with a user the current user cannot see" do
+      subject(:link) do
+        TestRepresenter
+          .new(work_package, current_user:)
+          .instance_exec(&described_class.create_link_lambda(:assigned_to))
+      end
+
+      before do
+        allow(user).to receive(:visible?).with(current_user).and_return(false)
+      end
+
+      context "when the user was already set" do
+        let(:work_package) { build_stubbed(:work_package, assigned_to: user) }
+
+        it "renders a link to the user" do
+          expect(link)
+            .to eql({ "href" => "/api/v3/users/#{user.id}", "title" => user.name })
+        end
+      end
+
+      context "when the user was just set" do
+        let(:work_package) { build_stubbed(:work_package).tap { |wp| wp.assigned_to = user } }
+
+        it "renders an empty link" do
+          expect(link).to eql({ href: nil })
+        end
+      end
+    end
+
     context "with a group" do
       let(:principal) { group }
 
@@ -194,28 +223,10 @@ RSpec.describe API::V3::Principals::PrincipalRepresenterFactory do
   describe ".create_setter_lambda" do
     subject(:setter) do
       TestRepresenter
-        .new(represented, current_user:)
+        .new(represented, current_user: nil)
         .instance_exec(fragment: { "href" => link }, &described_class.create_setter_lambda("association"))
 
       represented.association_id
-    end
-
-    let(:principal_visible) { true }
-
-    before do
-      allow(user).to receive(:visible?).with(current_user).and_return(principal_visible)
-      allow(Principal).to receive(:find_by).with(id: "90").and_return(user)
-    end
-
-    context "with a link to a principal the current user cannot see" do
-      let(:link) { "/api/v3/users/90" }
-      let(:principal_visible) { false }
-
-      it "sets an inexistent user" do
-        setter
-
-        expect(represented.association).to be_a(Users::InexistentUser)
-      end
     end
 
     context "with a user link" do

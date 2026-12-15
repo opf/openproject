@@ -291,6 +291,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackagePayloadRepresenter do
         let(:other_user) { build_stubbed(:user) }
         let(:link) { "/api/v3/users/#{other_user.id}" }
 
+        before do
+          allow(other_user).to receive(:visible?).and_return(true)
+        end
+
         describe "assignee" do
           before do
             work_package.assigned_to = other_user
@@ -619,7 +623,6 @@ RSpec.describe API::V3::WorkPackages::WorkPackagePayloadRepresenter do
 
       before do
         work_package.assigned_to_id = 1
-        allow(Principal).to receive(:find_by).and_return(instance_double(Principal, visible?: true))
       end
 
       context "with a user" do
@@ -642,7 +645,6 @@ RSpec.describe API::V3::WorkPackages::WorkPackagePayloadRepresenter do
 
       before do
         work_package.responsible_id = 1
-        allow(Principal).to receive(:find_by).and_return(instance_double(Principal, visible?: true))
       end
 
       context "with a user" do

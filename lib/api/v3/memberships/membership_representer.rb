@@ -68,7 +68,7 @@ module API
                             getter: ::API::V3::Principals::PrincipalRepresenterFactory
                                       .create_getter_lambda(:principal),
                             setter: ::API::V3::Principals::PrincipalRepresenterFactory
-                                      .create_setter_lambda(:user, association: :principal),
+                                      .create_setter_lambda(:user),
                             link: ::API::V3::Principals::PrincipalRepresenterFactory
                                     .create_link_lambda(:principal, getter: "user_id")
 

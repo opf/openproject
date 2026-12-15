@@ -118,7 +118,7 @@ RSpec.describe TimeEntries::CreateContract do
       let(:user_visible) { false }
 
       it "is invalid" do
-        expect_valid(false, user_id: %i(invalid))
+        expect_valid(false, user_id: %i(does_not_exist))
       end
     end
 
