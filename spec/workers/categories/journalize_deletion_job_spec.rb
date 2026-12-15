@@ -36,10 +36,15 @@ RSpec.describe Categories::JournalizeDeletionJob, type: :job, with_settings: { j
   let(:work_packages) do
     create_list(:work_package, 2, project: category.project, category:, journals: { 10.minutes.ago => { user: admin } })
   end
+  let(:category_id) { category.id }
+  let(:category_name) { category.name }
   let(:user_id) { admin.id }
+  let(:cause) do
+    { "type" => "category_deleted", "category_ids" => [category_id], "category_names" => [category_name] }
+  end
 
   def perform
-    described_class.perform_now(work_package_ids: work_packages.map(&:id), user_id:)
+    described_class.perform_now(work_package_ids: work_packages.map(&:id), category_id:, category_name:, user_id:)
   end
 
   before do
@@ -49,6 +54,12 @@ RSpec.describe Categories::JournalizeDeletionJob, type: :job, with_settings: { j
 
   it "writes one journal per work package" do
     expect { perform }.to change(Journal, :count).by(2)
+  end
+
+  it "records the deleted category as the cause of each journal" do
+    perform
+
+    expect(work_packages.map { it.reload.last_journal.cause }).to all(eq(cause))
   end
 
   it "adds no further journal when run again" do
@@ -86,11 +97,13 @@ RSpec.describe Categories::JournalizeDeletionJob, type: :job, with_settings: { j
       User.execute_as(other_user) { work_package.update!(subject: "Edited meanwhile") }
     end
 
-    it "leaves the category change to that save's journal" do
-      expect { perform }.not_to change { work_package.journals.count }
+    it "journals the cause on top of that save's journal, which carries the category change" do
+      expect { perform }.to change { work_package.journals.count }.by(1)
 
-      expect(work_package.last_journal.user).to eq(other_user)
-      expect(work_package.last_journal.details).to include("categories")
+      expect(work_package.journals[-2].user).to eq(other_user)
+      expect(work_package.journals[-2].details).to include("categories")
+      expect(work_package.last_journal.user).to eq(admin)
+      expect(work_package.last_journal.cause).to eq(cause)
     end
   end
 

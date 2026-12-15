@@ -59,7 +59,10 @@ module Categories
 
     def enqueue_journalization(work_package_ids)
       work_package_ids.each_slice(WORK_PACKAGES_PER_JOB) do |slice|
-        Categories::JournalizeDeletionJob.perform_later(work_package_ids: slice, user_id: user.id)
+        Categories::JournalizeDeletionJob.perform_later(work_package_ids: slice,
+                                                        category_id: model.id,
+                                                        category_name: model.name,
+                                                        user_id: user.id)
       end
     end
   end

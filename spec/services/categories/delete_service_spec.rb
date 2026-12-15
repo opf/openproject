@@ -48,6 +48,10 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
       Journal::WorkPackageCategoryJournal.where(journal: work_package.reload.last_journal).pluck(:category_id)
     end
 
+    def last_cause(work_package)
+      work_package.reload.last_journal.cause
+    end
+
     def call_and_journalize(**)
       perform_enqueued_jobs { service.call(**) }
     end
@@ -61,7 +65,10 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
 
           expect(enqueued_jobs.pluck("job_class")).to eq ["Categories::JournalizeDeletionJob"]
           expect(Categories::JournalizeDeletionJob)
-            .to have_been_enqueued.with(work_package_ids: [work_package.id], user_id: user.id)
+            .to have_been_enqueued.with(work_package_ids: [work_package.id],
+                                        category_id: category.id,
+                                        category_name: category.name,
+                                        user_id: user.id)
         end
       end
 
@@ -126,6 +133,13 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
             expect(work_package.reload.last_journal.user).to eq user
             expect(journaled_category_ids(work_package)).to be_empty
           end
+
+          it "records the category as the cause" do
+            call_and_journalize
+
+            expect(last_cause(work_package))
+              .to eq("type" => "category_deleted", "category_ids" => [category.id], "category_names" => [category.name])
+          end
         end
 
         context "when reassigning to another category" do
@@ -135,6 +149,13 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
             expect(work_package.reload.last_journal.details["categories"])
               .to eq [category.id.to_s, other_category.id.to_s]
             expect(journaled_category_ids(work_package)).to contain_exactly(other_category.id)
+          end
+
+          it "records the deleted category as the cause" do
+            call_and_journalize(reassign_to: other_category)
+
+            expect(last_cause(work_package))
+              .to eq("type" => "category_deleted", "category_ids" => [category.id], "category_names" => [category.name])
           end
         end
       end
@@ -196,6 +217,25 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
               with_flag: { work_package_multiple_categories: true },
               with_settings: { work_package_multiple_categories: true } do
         it_behaves_like "a journaled category deletion"
+
+        context "when the same user deletes two categories of the work package in sequence",
+                with_settings: { journal_aggregation_time_minutes: 5 } do
+          before do
+            work_package.category_ids_replacements = [category.id, other_category.id]
+            work_package.save!
+          end
+
+          it "keeps both names in one journal" do
+            expected = { "type" => "category_deleted",
+                         "category_ids" => [category.id, other_category.id],
+                         "category_names" => [category.name, other_category.name] }
+
+            call_and_journalize
+            perform_enqueued_jobs { described_class.new(user:, model: other_category).call }
+
+            expect(last_cause(work_package)).to eq(expected)
+          end
+        end
 
         context "when the work package already has the category it reassigns to" do
           before do

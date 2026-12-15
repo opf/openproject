@@ -30,13 +30,26 @@
 class Categories::JournalizeDeletionJob < ApplicationJob
   queue_with_priority :below_normal
 
-  def perform(work_package_ids:, user_id:)
+  def perform(work_package_ids:, category_id:, category_name:, user_id:)
     user = User.find_by(id: user_id) || DeletedUser.first
+    cause = Journal::CausedByCategoryDeletion.new(category_ids: [category_id], category_names: [category_name])
 
     WorkPackage.where(id: work_package_ids).find_each(batch_size: 100) do |work_package|
-      OpenProject::Mutex.with_advisory_lock_transaction(work_package) do
-        Journals::CreateService.new(work_package, user).call
-      end
+      journalize(work_package, user, cause, category_id)
     end
+  end
+
+  private
+
+  def journalize(work_package, user, cause, category_id)
+    OpenProject::Mutex.with_advisory_lock_transaction(work_package) do
+      next if journalized?(work_package, category_id)
+
+      Journals::CreateService.new(work_package, user).call(cause:)
+    end
+  end
+
+  def journalized?(work_package, category_id)
+    work_package.journals.exists?(["journals.cause @> ?", { type: "category_deleted", category_ids: [category_id] }.to_json])
   end
 end
