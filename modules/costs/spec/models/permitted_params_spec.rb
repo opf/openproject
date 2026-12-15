@@ -92,6 +92,17 @@ RSpec.describe PermittedParams do
     end
   end
 
+  describe "#time_entries" do
+    let(:attribute) { :time_entries }
+    let(:hash_key) { :time_entry }
+
+    context "with reduce_remaining_work" do
+      let(:hash) { { "reduce_remaining_work" => "1" } }
+
+      it_behaves_like "allows params"
+    end
+  end
+
   describe "#cost_type" do
     let(:attribute) { :cost_type }
 

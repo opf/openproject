@@ -43,6 +43,18 @@ RSpec.describe TimeEntries::ImportCreateService do
     expect(work_package.time_entries.reload.sole).to have_attributes(user:, hours: 1.5, project: work_package.project)
   end
 
+  context "when logged time reduces remaining work in the project" do
+    let(:project) { create(:project, :logged_time_always_reduces_remaining_work) }
+    let(:work_package) { create(:work_package, project:, estimated_hours: 5.0, remaining_hours: 5.0) }
+
+    it "keeps the remaining work of the work package" do
+      service.call(params)
+
+      expect(work_package.reload.remaining_hours).to eq(5.0)
+      expect(work_package.time_entries.sole.remaining_work_reduction_in_minutes).to be_nil
+    end
+  end
+
   it "does not send a time entry created event" do
     allow(OpenProject::Notifications).to receive(:send).and_call_original
 
