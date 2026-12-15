@@ -105,7 +105,7 @@ class Users::InviteController < ApplicationController
     invite_user!
 
     Members::CreateService
-      .new(user: current_user)
+      .new(user: current_user, contract_class: create_member_contract_class(form_model.id_or_email))
       .call(
         project_id: form_model.project_id,
         user_id: form_model.id_or_email,

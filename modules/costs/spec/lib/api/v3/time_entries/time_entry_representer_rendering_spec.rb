@@ -206,11 +206,12 @@ RSpec.describe API::V3::TimeEntries::TimeEntryRepresenter, "rendering" do
         build_stubbed(:time_entry_custom_field, :user)
       end
       let(:custom_value) do
-        double("CustomValue",
-               custom_field:,
-               customized: time_entry,
-               value: "1",
-               typed_value: user)
+        instance_double(CustomValue,
+                        custom_field:,
+                        customized: time_entry,
+                        value: "1",
+                        value_changed?: false,
+                        typed_value: user)
       end
       let(:user) do
         build_stubbed(:user)

@@ -100,11 +100,11 @@ module TimeEntries
     end
 
     def validate_user
-      return unless model.user || model.user_id_changed?
+      return unless model.user_id_changed?
       return if model.user == model.logged_by
 
       if user_invisible?
-        errors.add :user_id, :invalid
+        errors.add :user_id, :does_not_exist
       end
     end
 
