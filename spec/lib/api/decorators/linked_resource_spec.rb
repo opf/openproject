@@ -278,10 +278,25 @@ RSpec.describe API::Decorators::LinkedResource do
   describe "#parse_link_ids_from_fragment" do
     subject(:ids) { representer.new(represented, current_user:).send(:parse_link_ids_from_fragment, fragment, :user) }
 
-    let(:fragment) { { "href" => "/api/v3/users/2" } }
+    let(:fragment) do
+      [
+        { "href" => "/api/v3/users/1" },
+        { "title" => "New" },
+        { "href" => API::V3::URN_UNDISCLOSED },
+        { "href" => "/api/v3/users/2" }
+      ]
+    end
 
-    it "reads a single object as that one value" do
-      expect(ids).to eq(["2"])
+    it "returns one id per entry, nil where the entry has no href to resolve" do
+      expect(ids).to eq(["1", nil, nil, "2"])
+    end
+
+    context "when a single object is sent for the multi valued link" do
+      let(:fragment) { { "href" => "/api/v3/users/2" } }
+
+      it "reads it as that one value" do
+        expect(ids).to eq(["2"])
+      end
     end
   end
 

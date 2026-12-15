@@ -70,6 +70,7 @@ module API
         link = ::API::Decorators::LinkObject.new(struct, path: path, property_name: :id, setter: "id=")
 
         links.map do |href|
+          struct.id = nil
           link.from_hash(href)
           struct.id
         end
