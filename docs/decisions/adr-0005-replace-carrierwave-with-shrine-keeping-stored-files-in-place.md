@@ -78,8 +78,13 @@ without patching library internals, and it removes the root cause of today's loc
   direct-upload states). Shrine only owns the `file_data` column.
 - Shrine uses `aws-sdk-s3` directly (no fog), supports direct uploads via a presigned POST policy (S3-enforced size limit),
   and promotes direct uploads to their final location with a server-side S3 copy.
-- Shrine has an official, documented [migration path from CarrierWave](https://shrinerb.com/docs/carrierwave), including a
-  dual-write phase for gradual rollout.
+- Shrine has an official, documented [migration path from CarrierWave](https://shrinerb.com/docs/carrierwave). We follow
+  its approach of pointing records at their existing locations, but not its dual-write phase.
+- The switch happens in a single release, without dual-writing CarrierWave and Shrine columns. OpenProject is
+  self-hosted software: customers upgrade at their own pace and skip releases, so we cannot rely on an intermediate
+  dual-write release ever being deployed. The migration must therefore be self-contained. The backfill only needs
+  existing columns (location `attachment/file/<id>/<file>`, metadata from `filename`, `filesize`, `content_type`), so it
+  is plain SQL and runs inside the migration. There is no window in which records lack `file_data`.
 
 CarrierWave 3 was not chosen because it keeps every lock-in point, still derives keys at runtime, and 4.0 is already in RC.
 We would face the same upgrade again shortly. ActiveStorage was not chosen because its disk service cannot serve the
@@ -112,8 +117,8 @@ attachment record behind every `Attachment`.
 
 - A spec suite that reads backfilled records from both storage backends (S3 via a MinIO/Garage service in CI, local disk)
   and checks content digests against `attachments.digest`.
-- The backfill is idempotent and verifiable: a rake task compares, for every record, the location in `file_data` with the
-  location CarrierWave 2 would have computed, before the CarrierWave code is removed.
+- The backfill migration is covered by a migration spec: for records created with CarrierWave 2 (all statuses, unicode
+  and NFD file names, both mount types), the location in `file_data` equals the location CarrierWave 2 computes.
 - After the migration, no references to `CarrierWave`, `carrierwave_direct` or fog remain for file storage. Enforced by
   removing the gems from the Gemfile.
 - Code review: no `send` into Shrine internals; customizations go through plugins and public `Attacher`/`Storage` API only.
@@ -160,19 +165,21 @@ end
 
 ### Migrate to Shrine
 
-Existing files are adopted by backfilling `file_data` with the location CarrierWave computes today. Nothing is copied:
+Existing files are adopted by backfilling `file_data` with the location CarrierWave computes today. Nothing is copied,
+and the backfill runs as plain SQL inside the migration:
 
 ```ruby
-# Backfill (in a background job enqueued by a migration), per record:
-attachment.update_column(:file_data, {
-  "id" => "attachment/file/#{attachment.id}/#{attachment.read_attribute(:file)}", # bytes copied verbatim
-  "storage" => "store",
-  "metadata" => {
-    "filename" => attachment.attributes["filename"],
-    "size" => attachment.filesize,
-    "mime_type" => attachment.content_type
-  }
-})
+# Migration, same release that switches to Shrine:
+execute <<~SQL.squish
+  UPDATE attachments
+  SET file_data = jsonb_build_object(
+    'id', 'attachment/file/' || id || '/' || file,
+    'storage', 'store',
+    'metadata', jsonb_build_object('filename', filename, 'size', filesize, 'mime_type', content_type)
+  )
+  WHERE file IS NOT NULL
+    AND status <> 1 -- prepared: the object is still at the direct-upload staging key
+SQL
 
 # Storage setup: same layout as today on both backends
 Shrine.storages = {
@@ -208,11 +215,12 @@ end
   multipart uploads via Uppy.
 - Good, because it uses `aws-sdk-s3` natively and is actively maintained (3.12.1 from 2026-12-06, CI on Ruby 3.3/3.4/4.0,
   dev dependency `activerecord ~> 8.1`).
-- Good, because there is an official CarrierWave migration guide with a dual-write phase.
+- Good, because there is an official CarrierWave migration guide. Its approach of pointing records at existing locations is
+  the one we use; we skip its dual-write phase.
 - Neutral, because we own the filename sanitizer. We need that anyway because of `AttachmentFilter` and the Jira importer.
 - Bad, because each mount needs its own `_data` column and backfill (`CustomStyle` has 15).
-- Good, because new files can keep today's location scheme. Old and new files share one layout. During a dual-write
-  release or after a rollback, CarrierWave still finds files written by Shrine.
+- Good, because new files can keep today's location scheme. Old and new files share one layout, which keeps operations,
+  backups and support simple.
 - Bad, because replacing a file in place under an identical location needs care. `Attacher#finalize` runs `destroy_previous`
   before `promote_cached`, so synchronous replacement is safe. With promotion and deletion in separate jobs, a late delete
   removes the new file (reproduced in a spike). This only concerns mounts that replace files (`CustomStyle`). Attachments
@@ -307,10 +315,12 @@ These do not change the choice of library, but must be settled before implementa
   mounts that replace files in place, decide between synchronous promotion and a random path segment for new files.
 - **Direct uploads:** keep a POST policy (closest to today, S3-enforced size limit), or move to presigned PUT/multipart via
   Uppy.
-- **Rollout:** dual-write CarrierWave and Shrine columns for one release (as the Shrine guide suggests), or switch in a single
-  release with a backfill job enqueued by a migration.
 - **Cache cleanup:** S3 lifecycle rule on the cache prefix (a customer-side bucket change) vs. explicit deletion after
   promotion.
+- **Uploads in flight during the upgrade:** attachments in `prepared` status have their object at the staging key
+  `uploads/direct_uploads/attachment/<id>/<name>`. Either backfill them as cached files pointing at that key, or let them
+  expire as abandoned uploads. Check whether the Jira import statuses (`import_prepared`, `import_failed`) have a stored
+  object at all.
 
 ### Possible future change: spreading files over prefix directories
 
@@ -331,8 +341,7 @@ no benefit there. How each option would support it:
 - **Shrine:** no built-in option. The default location is a flat random hex id, and the `pretty_location` plugin produces
   `model/id/attachment/…`. Spreading is a small change in our own `generate_location` (public API). Because the location
   is stored per record, it applies to new files only: existing files stay where they are, and the directory tree is
-  mixed old/new from then on. It conflicts with keeping today's layout for dual-write or rollback compatibility, so it
-  only makes sense after CarrierWave is removed.
+  mixed old/new from then on.
 - **ActiveStorage:** built into `DiskService` (`<root>/<key[0..1]>/<key[2..3]>/<key>`), always on and not configurable.
   This is exactly what prevents it from reading today's files in place.
 
