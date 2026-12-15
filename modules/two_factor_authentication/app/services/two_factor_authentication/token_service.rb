@@ -36,6 +36,7 @@ module TwoFactorAuthentication
     def initialize(user:, use_device: nil, use_channel: nil)
       @user = user
       @device = use_device || user.otp_devices.get_default
+      @device = user.otp_devices.get_active.first if @device.nil? && manager.enforced?
       @channel = use_channel || device.try(:channel)
 
       matching_strategy = get_matching_strategy

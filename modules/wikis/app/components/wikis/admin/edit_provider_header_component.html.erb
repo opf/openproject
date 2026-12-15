@@ -1,0 +1,74 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%=
+  render(Primer::OpenProject::PageHeader.new) do |header|
+    header.with_title { title_with_provider_type_label }
+    header.with_breadcrumbs(
+      [
+        { href: admin_index_path, text: t(:label_administration) },
+        { href: admin_settings_wiki_providers_path, text: t("menus.admin.wikis") },
+        { href: admin_settings_wiki_providers_path, text: t("menus.admin.external_wiki_providers") },
+        wiki_provider.name
+      ]
+    )
+
+    unless user_connected?
+      header.with_action_button(
+        tag: :a,
+        scheme: :default,
+        mobile_icon: :plug,
+        mobile_label: t("wikis.buttons.connect_account", provider: wiki_provider.name),
+        size: :medium,
+        href: oauth_clients_ensure_connection_url(
+          oauth_client_id: wiki_provider.oauth_client.client_id,
+          integration_id: wiki_provider.id,
+          destination_url: edit_admin_settings_wiki_provider_url(wiki_provider)
+        )
+      ) do |button|
+        button.with_trailing_visual_icon(icon: :"link-external")
+        t("wikis.buttons.connect_account", provider: wiki_provider.name)
+      end
+    end
+
+    header.with_action_button(
+      tag: :a,
+      scheme: :danger,
+      mobile_icon: :trash,
+      mobile_label: t(:button_delete),
+      size: :medium,
+      href: confirm_destroy_admin_settings_wiki_provider_path(wiki_provider),
+      aria: { label: I18n.t(:button_delete) },
+      title: I18n.t(:button_delete),
+      data: { "turbo-frame": "_top", controller: "async-dialog" }
+    ) do |button|
+      button.with_leading_visual_icon(icon: :trash)
+      t(:button_delete)
+    end
+  end
+%>

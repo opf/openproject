@@ -10,13 +10,13 @@ An ADR becomes part of the project’s architecture documentation and is authori
 
 All ADRs are stored in the repository under:
 
-```
+```text
 /docs/decisions/
 ```
 
 The ADR template is located at:
 
-```
+```text
 /docs/decisions/adr-template.md
 ```
 
@@ -55,7 +55,7 @@ If unsure: **create an ADR**. It is better to document one decision too many tha
 
    Copy the file:
 
-   ```
+   ```text
    /docs/decisions/adr-template.md
    ```
 
@@ -65,13 +65,13 @@ If unsure: **create an ADR**. It is better to document one decision too many tha
 
    Format:
 
-   ```
+   ```text
    adr-XXXX-short-title.md
    ```
 
    Example:
 
-   ```
+   ```text
    adr-0005-use-dry-monads-for-services.md
    ```
 

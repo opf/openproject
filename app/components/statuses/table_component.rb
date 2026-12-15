@@ -29,21 +29,24 @@
 
 module Statuses
   class TableComponent < OpPrimer::BorderBoxTableComponent
-    columns :name, :done_ratio, :closed, :readonly
+    columns :name, :done_ratio, :category, :readonly, :workflows
     main_column :name
     mobile_columns :name
 
     options :query
-    options :page_args
+    options :workflow_counts
 
     def headers
       [
         [:name, { caption: Status.human_attribute_name(:name) }],
         ([:done_ratio, { caption: WorkPackage.human_attribute_name(:done_ratio) }] if show_done_ratio?),
-        [:closed, { caption: t("statuses.index.headers.is_closed") }],
-        [:readonly, { caption: t("statuses.index.headers.is_readonly") }]
+        [:category, { caption: Status.human_attribute_name(:category) }],
+        [:readonly, { caption: t("statuses.index.headers.is_readonly") }],
+        [:workflows, { caption: t(:label_workflow_plural) }]
       ].compact
     end
+
+    def workflow_count_for(status) = workflow_counts.fetch(status.id, 0)
 
     def skip_column?(column)
       column == :done_ratio && !show_done_ratio?
@@ -54,6 +57,8 @@ module Statuses
     def mobile_title = t(:label_status_plural)
 
     def container_id = "statuses-table"
+
+    def page_args = { page: rows.current_page, per_page: rows.per_page }
 
     def container_class = "op-statuses-table"
 
@@ -103,7 +108,7 @@ module Statuses
     # installations keep working; {id} is expanded client-side.
     def move_url_template
       id_placeholder = "__id__"
-      move_status_path(id_placeholder, **page_args.to_h).sub(id_placeholder, "{id}")
+      move_status_path(id_placeholder, **page_args).sub(id_placeholder, "{id}")
     end
 
     def show_done_ratio?

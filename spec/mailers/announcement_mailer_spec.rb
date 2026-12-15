@@ -61,6 +61,23 @@ RSpec.describe AnnouncementMailer do
         .to contain_exactly(recipient.mail)
     end
 
+    context "with HTML-significant characters in the texts" do
+      subject(:mail) do
+        described_class.announce(recipient,
+                                 subject: announcement_subject,
+                                 body: %(Tom's R&D "plan"),
+                                 body_header: %(Tom's header),
+                                 body_subheader: %(Tom's subheader))
+      end
+
+      it "keeps them as plain text in the text part" do
+        expect(mail.text_part.body.decoded)
+          .to include(%(Tom's R&D "plan"))
+          .and include("Tom's header")
+          .and include("Tom's subheader")
+      end
+    end
+
     context "when user is locked" do
       let(:recipient) { build_stubbed(:user, status: Principal.statuses[:locked]) }
 
@@ -71,7 +88,7 @@ RSpec.describe AnnouncementMailer do
     end
 
     describe "rendering a body that references a work package" do
-      shared_let(:persisted_project) { create(:project, identifier: "announceproj") }
+      shared_let(:persisted_project) { create(:project) }
       shared_let(:persisted_recipient) { create(:admin) }
       shared_let(:referenced_wp) { create(:work_package, project: persisted_project) }
 

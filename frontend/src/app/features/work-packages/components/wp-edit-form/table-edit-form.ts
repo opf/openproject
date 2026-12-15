@@ -37,7 +37,6 @@ import { EditFieldHandler } from 'core-app/shared/components/fields/edit/editing
 import {
   WorkPackageViewColumnsService,
 } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-columns.service';
-import { FocusHelperService } from 'core-app/shared/directives/focus/focus-helper';
 import { EditingPortalService } from 'core-app/shared/components/fields/edit/editing-portal/editing-portal-service';
 import {
   CellBuilder,
@@ -51,6 +50,10 @@ import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorato
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { editFieldContainerClass } from 'core-app/shared/components/fields/display/display-field-renderer';
 import { WorkPackagesListService } from 'core-app/features/work-packages/components/wp-list/wp-list.service';
+import { FocusPosition, samePosition } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/keyboard/focus-position';
+import { insideGrid, insideGridContent } from '../wp-fast-table/handlers/state/keyboard/roving-tabindex';
+import { inlineCreateRowKey } from '../wp-fast-table/row-keys';
+import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 
 export const activeFieldContainerClassName = 'inline-edit--active-field';
 export const activeFieldClassName = 'inline-edit--field';
@@ -62,14 +65,22 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
 
   @LazyInject() public states:States;
 
-  @LazyInject() public FocusHelper:FocusHelperService;
-
   @LazyInject() public editingPortalService:EditingPortalService;
 
   @LazyInject() wpListService:WorkPackagesListService;
 
+  private readonly origins = new Map<string, FocusPosition>();
+
+  private readonly userActivations = new Set<string>();
+
+  private submittedOrigin:FocusPosition|null = null;
+
+  private submittedPosition:FocusPosition|null = null;
+
+  private stopped = false;
+
   // Use cell builder to reset edit fields
-  private cellBuilder = new CellBuilder(this.injector);
+  private cellBuilder = new CellBuilder(this.injector, this.table.configuration);
 
   // Subscription
   private resourceSubscription:Subscription = this
@@ -78,7 +89,7 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
     .id(this.workPackageId)
     .requireAndStream()
     .pipe(takeUntilDestroyed(this.table.destroyRef))
-    .subscribe((wp) => this.resource = wp);
+    .subscribe((wp) => { this.resource = wp; });
 
   constructor(
     public injector:Injector,
@@ -97,8 +108,17 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
     this.resourceSubscription.unsubscribe();
   }
 
+  public stop():void {
+    this.stopped = true;
+    this.destroy();
+  }
+
   protected override get activationCancelled():boolean {
-    return this.table.destroyed;
+    return this.stopped || this.table.destroyed;
+  }
+
+  public override allowsFieldAutofocus(fieldName:string):boolean {
+    return !insideGrid(this.table.scrollContainer, this.findContainer(fieldName) ?? null);
   }
 
   public findContainer(fieldName:string) {
@@ -109,10 +129,37 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
     return this.rowContainer?.querySelector<HTMLTableCellElement>(`.${tdClassName}.${fieldName}`);
   }
 
+  public override async activate(fieldName:string, noWarnings = false, userInitiated = false):Promise<void|EditFieldHandler> {
+    if (userInitiated) {
+      this.userActivations.add(fieldName);
+    }
+
+    try {
+      return await super.activate(fieldName, noWarnings);
+    } finally {
+      this.userActivations.delete(fieldName);
+      if (!this.hasActiveFields()) {
+        this.origins.clear();
+      }
+    }
+  }
+
+  public originFor(fieldName:string):FocusPosition|null {
+    return this.origins.get(fieldName) ?? null;
+  }
+
+  public engageOrigin(fieldName:string):FocusPosition|null {
+    return this.originOf(fieldName);
+  }
+
   public activateField(form:EditForm, schema:IFieldSchema, fieldName:string, errors:string[]):Promise<EditFieldHandler> {
     return this.waitForContainer(fieldName)
       .then((cell) => {
         this.assertActivationActive();
+        this.table.editing.forms[this.workPackageId] ??= this;
+        if (this.userActivations.delete(fieldName)) {
+          this.originOf(fieldName);
+        }
         // Forcibly set the width since the edit field may otherwise
         // be given more width. Thereby preserve a minimum width of 150.
         // To avoid flickering content, the padding is removed, too.
@@ -135,7 +182,10 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
         );
       })
       .then((field) => {
-        if (this.table.destroyed) {
+        field.overlayMarker = (overlay) => {
+          this.table.editing.markOverlay(overlay);
+        };
+        if (this.activationCancelled) {
           field.deactivate(false);
           throw new EditActivationCancelled();
         }
@@ -143,20 +193,48 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
       });
   }
 
-  public reset(fieldName:string, focus?:boolean) {
+  public reset(fieldName:string, focus?:boolean, userEnded = false, closing?:EditFieldHandler) {
     if (this.table.destroyed) return;
     const cell = this.findContainer(fieldName);
     const td = this.findCell(fieldName)!;
 
     if (cell) {
-      td.style.width = '';
-      td.style.maxWidth = '';
-      this.cellBuilder.refresh(cell, this.resource, fieldName);
-      td.classList.remove(editModeClassName);
+      this.mutateOwnRow(() => {
+        td.style.width = '';
+        td.style.maxWidth = '';
+        this.cellBuilder.refresh(cell, this.resource, fieldName);
+        td.classList.remove(editModeClassName);
+      });
 
-      if (focus) {
-        this.FocusHelper.focus(cell);
+      if (focus || userEnded) {
+        this.returnFocusFrom(fieldName, closing);
       }
+    }
+
+    this.origins.delete(fieldName);
+  }
+
+  private mutateOwnRow(change:() => void):void {
+    if (isNewResource(this.resource)) {
+      this.table.mutate(new Set([inlineCreateRowKey]), change);
+    } else {
+      this.table.mutateWorkPackages([this.resource.id!], change);
+    }
+  }
+
+  public override async submit(fieldName?:string):Promise<WorkPackageResource> {
+    const origin = fieldName ? this.originFor(fieldName) : null;
+    this.submittedPosition = this.table.keyboardNavigation.position;
+    const resource = await super.submit(fieldName);
+    this.submittedOrigin = origin;
+    return resource;
+  }
+
+  public override onSubmitComplete():void {
+    const origin = this.submittedOrigin;
+    this.submittedOrigin = null;
+    if (origin && !this.table.destroyed && !this.hasActiveFields()) {
+      this.table.keyboardNavigation.returnFocus(origin);
     }
   }
 
@@ -171,10 +249,36 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
 
   protected focusOnFirstError():void {
     if (this.table.destroyed) return;
-    // Focus the first field that is erroneous
-    this.table.tableAndTimelineContainer
-      ?.querySelector<HTMLElement>(`.${activeFieldContainerClassName}.-error .${activeFieldClassName}`)
-      ?.focus();
+    const element = this.rowContainer
+      ?.querySelector<HTMLElement>(`.${activeFieldContainerClassName}.-error .${activeFieldClassName}`);
+    if (!element) return;
+
+    const handler = Object.values(this.activeFields).find((field) => field.element?.contains(element));
+    if (!handler) {
+      element.focus();
+      return;
+    }
+
+    if (!this.validationMayFocus()) {
+      this.table.keyboardNavigation.repaintCurrentPosition();
+      return;
+    }
+
+    const navigation = this.table.keyboardNavigation;
+    navigation.focusEditor(handler);
+    navigation.repaintCurrentPosition();
+  }
+
+  private validationMayFocus():boolean {
+    const current = this.table.keyboardNavigation.position;
+    const submitted = this.submittedPosition;
+    if (submitted && current && !samePosition(current, submitted)) return false;
+
+    const active = document.activeElement;
+    const resting = !active || active === document.body;
+    return (resting && this.table.keyboardNavigation.retainsFocus)
+      || insideGridContent(this.table.scrollContainer, active)
+      || Object.values(this.activeFields).some((field) => field.owns(active));
   }
 
   /**
@@ -195,7 +299,7 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
   // We may want to look into MutationObserver if we need this in several places.
   private waitForContainer(fieldName:string):Promise<HTMLElement> {
     return new Promise<HTMLElement>((resolve, reject) => {
-      if (this.table.destroyed) {
+      if (this.activationCancelled) {
         reject(new EditActivationCancelled());
         return;
       }
@@ -210,7 +314,7 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
         else resolve(cell!);
       };
       const check = () => {
-        if (this.table.destroyed) {
+        if (this.activationCancelled) {
           finish(new EditActivationCancelled());
           return;
         }
@@ -222,6 +326,28 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
       unregister = onDestroySafely(this.table.destroyRef, () => finish(new EditActivationCancelled()));
       check();
     });
+  }
+
+  private originOf(fieldName:string):FocusPosition|null {
+    const navigation = this.table.keyboardNavigation;
+    const td = this.findCell(fieldName);
+    if (!td) {
+      return null;
+    }
+
+    const origin = navigation.positionOfCell(td);
+    if (origin) {
+      this.origins.set(fieldName, origin);
+      navigation.recordPosition(origin);
+    }
+    return origin;
+  }
+
+  private returnFocusFrom(fieldName:string, closing?:EditFieldHandler):void {
+    const origin = this.originFor(fieldName);
+    if (origin) {
+      this.table.keyboardNavigation.returnFocus(origin, closing);
+    }
   }
 
   private get rowContainer() {

@@ -43,6 +43,10 @@ RSpec.describe WorkPackageTypes::ProjectsTab::AddDialogComponent, type: :compone
     expect(page).to have_no_css(".Overlay-footer form")
   end
 
+  it "stays open on submit, so the switch confirmation can be cancelled back to it" do
+    expect(page).to have_css("dialog##{WorkPackageTypes::ProjectsTab::AddFormComponent::DIALOG_ID}[data-keep-open-on-submit='true']")
+  end
+
   it "submits that form from the footer by id" do
     expect(page).to have_css(
       ".Overlay-footer button[type=submit][form='#{WorkPackageTypes::ProjectsTab::AddFormComponent::FORM_ID}']"
@@ -50,7 +54,7 @@ RSpec.describe WorkPackageTypes::ProjectsTab::AddDialogComponent, type: :compone
   end
 
   it "posts to the variant's link action" do
-    expect(page).to have_css("form[action='#{link_type_projects_path(type_id: type.id)}']")
+    expect(page).to have_css("form[action='#{type_projects_link_path(type_id: type.id)}']")
   end
 
   it "names the tree's form field after the field the controller expects" do

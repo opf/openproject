@@ -7,7 +7,8 @@
       #addExistingToggle
       class="button op-team-planner--add-existing-toggle"
       [ngClass]="{'-active': (showAddExistingPane | async)}"
-      [title]="text.add_existing_title"
+      opTooltip
+      [description]="text.add_existing_title"
       data-test-selector="op-team-planner--add-existing-toggle"
       data-tour-selector="op-team-planner--add-existing-toggle"
       (click)="toggleAddExistingPane()">
@@ -25,15 +26,13 @@
     <button
       type="button"
       class="button op-team-planner--view-select-dropdown"
-      [title]="currentViewTitle"
       opTeamPlannerViewSelectDropdown
       [viewOptions]="viewOptions"
       (viewSelected)="switchView($event)"
       data-test-selector="op-team-planner--view-select-dropdown">
       <span class="button--text ellipsis"
-        [textContent]="currentViewTitle"
-      aria-hidden="true"></span>
-      <op-icon icon-classes="button--icon icon-small icon-pulldown hidden-for-mobile" />
+        [textContent]="currentViewTitle"></span>
+      <svg triangle-down-icon size="small" class="hidden-for-mobile"></svg>
     </button>
   }
 
@@ -43,12 +42,13 @@
     data-tour-selector="op-team-planner--calendar-pane"
     >
     @if ((calendarOptions$ | async); as calendarOptions) {
+      @let empty = isEmpty$ | async;
       @if (calendarOptions) {
         <full-calendar
           #ucCalendar
           [options]="calendarOptions"
           class="op-team-planner--calendar fc-scroller"
-          [ngClass]="{'op-team-planner--calendar_empty': (isEmpty$ | async)}"
+          [ngClass]="{'op-team-planner--calendar_empty': empty}"
           >
           <ng-template #resourceLabelContent let-resource="$implicit.resource">
             @if (resource && resource.extendedProps.principal) {
@@ -75,7 +75,7 @@
             }
             @if (resource && !resource.extendedProps.principal && !resource.id.startsWith('skeleton')) {
               <op-tp-add-assignee (selectAssignee)="addAssignee($event)"
-                [alreadySelected]="principalIds$ | async"
+                [alreadySelected]="(principalIds$ | async) ?? []"
                />
             }
           </ng-template>
@@ -93,7 +93,7 @@
                 [showInfoButton]="true"
                 [disabledInfo]="showDisabledText(wp)"
                 [isClosed]="isStatusClosed(wp)"
-                [showAsGhost]="shouldShowAsGhost(wp.id, (globalDraggingItem$ | async))"
+                [showAsGhost]="shouldShowAsGhost(wp.id, (globalDraggingItem$ | async) ?? undefined)"
                 [showAsInlineCard]="true"
                 [showStartDate]="!isWpStartDateInCurrentView(wp)"
                 [showEndDate]="!isWpEndDateInCurrentView(wp)"
@@ -110,25 +110,29 @@
         [textContent]="workPackagesCalendar.tooManyResultsText"
         class="op-wp-calendar--notification">
       </div>
-      @if (isEmpty$ | async) {
-        <div
-          class="op-team-planner--no-data">
-          <img [src]="image.empty_state" class="op-team-planner--empty-state-image" alt=""/>
-          <span [textContent]="text.noData"></span>
-          <button
-            type="button"
-            class="op-team-planner--empty-state-button button -primary"
-            data-test-selector="op-team-planner--empty-state-button"
-            (click)="showAssigneeAddRow()"
-            >
-            <op-icon icon-classes="icon-add button--icon" />
-            <span
-              class="button--text"
-              [textContent]="text.add_assignee">
-            </span>
-          </button>
-        </div>
-      }
+      <div
+        role="status"
+        aria-live="polite"
+        [class.op-team-planner--no-data]="empty"
+        >
+        @if (empty) {
+          <op-no-results class="width-full" [image]="image.empty_state" [imageSize]="200" [title]="text.noData">
+            <button
+              opNoResultsAction
+              type="button"
+              class="button -primary"
+              data-test-selector="op-team-planner--empty-state-button"
+              (click)="showAssigneeAddRow()"
+              >
+              <op-icon icon-classes="icon-add button--icon" />
+              <span
+                class="button--text"
+                [textContent]="text.add_assignee">
+              </span>
+            </button>
+          </op-no-results>
+        }
+      </div>
     }
 
     <div class="op-team-planner--footer" data-test-selector="op-team-planner-footer">

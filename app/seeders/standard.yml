@@ -183,10 +183,24 @@ project_custom_field_sections:
     name: Project attributes
     position: 1
 
+labels:
+  - reference: :label__website
+    t_name: Website
+  - reference: :label__marketing
+    t_name: Marketing
+  - reference: :label__speakers
+    t_name: Speakers
+  - reference: :label__security
+    t_name: Security
+  - reference: :label__ux
+    t_name: UX
+
 projects:
   demo-project:
+    reference: :demo_project
     t_name: Demo project
     identifier: demo-project
+    semantic_identifier: DEMO
     status_code: on_track
     t_status_explanation: All tasks are on schedule. The people involved know their tasks. The system is completely set up.
     t_description: This is a short summary of the goals of this demo project.
@@ -330,16 +344,16 @@ projects:
             t_text: |
               We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-              Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true).
+              Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
               _Try the following steps:_
 
-              1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/demo-project/members) in the project navigation.
-              2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/demo-project/work_packages) in the project navigation.
-              3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/demo-project/work_packages/new).
-              4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
-              5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/demo-project/settings/modules).
-              6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+              1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
+              2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
+              3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+              4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
+              5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+              6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
               Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
               Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
@@ -410,6 +424,8 @@ projects:
             children:
               - start: 0
                 t_subject: Send invitation to speakers
+                labels:
+                  - :label__speakers
                 assigned_to: :user__marko_marketing
                 description: ""
                 status: :default_status_in_progress
@@ -430,6 +446,8 @@ projects:
                 done_ratio: 0
               - start: 0
                 t_subject: Create sponsorship brochure and hand-outs
+                labels:
+                  - :label__marketing
                 assigned_to: :user__marko_marketing
                 description: ""
                 status: :default_status_new
@@ -440,6 +458,8 @@ projects:
                 done_ratio: 0
           - start: 4
             t_subject: Invite attendees to conference
+            labels:
+              - :label__marketing
             reference: :invite_attendees_to_conference
             assigned_to: :user__evan_events
             description: ""
@@ -455,6 +475,8 @@ projects:
                 type: follows
           - start: 4
             t_subject: Setup conference website
+            labels:
+              - :label__website
             reference: :setup_conference_website
             assigned_to: :user__wanda_web
             description: ""
@@ -470,6 +492,8 @@ projects:
                 type: follows
       - start: 15
         t_subject: Test and quality-check the conference website
+        labels:
+          - :label__website
         assigned_to: :user__tessa_tester
         description: ""
         status: :default_status_new
@@ -504,6 +528,9 @@ projects:
         children:
           - start: 21
             t_subject: Upload presentations to website
+            labels:
+              - :label__website
+              - :label__speakers
             reference: :upload_presentations_to_website
             assigned_to: :user__wanda_web
             description: ""
@@ -553,8 +580,10 @@ projects:
 
       More information: [https://www.openproject.org/docs/user-guide/wiki/](https://www.openproject.org/docs/user-guide/wiki/)
   scrum-project:
+    reference: :scrum_project
     t_name: Scrum project
     identifier: your-scrum-project
+    semantic_identifier: SCRUM
     status_code: on_track
     t_status_explanation: All tasks are on schedule. The people involved know their tasks. The system is completely set up.
     t_description: This is a short summary of the goals of this demo Scrum project.
@@ -588,8 +617,8 @@ projects:
 
             * The work packages of this release are the ones with the target version 1.0.
             * The release date is the date of the *Release v1.0* milestone.
-            * Open the [Roadmap]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) to follow the progress of all versions.
-            * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) to link another wiki page to a version.
+            * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
+            * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
       - name: "1.1"
         reference: :scrum_project__version__1_1
         sharing: none
@@ -703,13 +732,13 @@ projects:
 
               _Try the following steps:_
 
-              1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/your-scrum-project/members) in the project navigation.
-              2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) in the project navigation.
-              3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
-              4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
-              5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
+              1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
+              2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
+              3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
+              4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
+              5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
               6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
-              7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+              7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
               Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
@@ -748,6 +777,9 @@ projects:
             queryId: "##query.id:scrum_project__query__project_plan"
     work_packages:
       - t_subject: New login screen
+        labels:
+          - :label__security
+          - :label__ux
         reference: :new_login_screen
         status: :default_status_in_specification
         type: :default_type_user_story
@@ -755,6 +787,8 @@ projects:
           - :scrum_project__version__1_1
         position: 3
       - t_subject: Password reset does not send email
+        labels:
+          - :label__security
         status: :default_status_confirmed
         type: :default_type_bug
         target_versions:
@@ -763,6 +797,8 @@ projects:
           - :scrum_project__version__1_0
         position: 1
       - t_subject: New website
+        labels:
+          - :label__website
         reference: :new_website
         status: :default_status_specified
         type: :default_type_epic
@@ -771,6 +807,9 @@ projects:
         schedule_manually: false
         children:
           - t_subject: Newsletter registration form
+            labels:
+              - :label__website
+              - :label__marketing
             status: :default_status_in_progress
             type: :default_type_user_story
             target_versions:
@@ -794,6 +833,8 @@ projects:
             schedule_manually: false
             children:
               - t_subject: Create wireframes for new landing page
+                labels:
+                  - :label__ux
                 status: :default_status_in_progress
                 type: :default_type_task
                 target_versions:
@@ -810,6 +851,8 @@ projects:
         duration: 1
         story_points: 1
       - t_subject: Feature carousel
+        labels:
+          - :label__marketing
         status: :default_status_specified
         type: :default_type_user_story
         target_versions:
@@ -824,6 +867,8 @@ projects:
             target_versions:
               - :scrum_project__version__1_0
       - t_subject: Wrong hover color
+        labels:
+          - :label__ux
         reference: :wrong_hover_color
         status: :default_status_rejected
         type: :default_type_bug
@@ -835,6 +880,8 @@ projects:
         start: 21
         duration: 1
       - t_subject: SSL certificate
+        labels:
+          - :label__security
         reference: :ssl_certificate
         status: :default_status_specified
         type: :default_type_user_story
@@ -871,6 +918,8 @@ projects:
         schedule_manually: false
         children:
           - t_subject: Set up navigation concept for website.
+            labels:
+              - :label__ux
             status: :default_status_in_specification
             type: :default_type_task
             target_versions:
@@ -951,8 +1000,8 @@ projects:
 
       * Divided into two additional time boxes of 4 h:
 
-          * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
-          * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
+          * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
+          * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
       ### Daily Scrum meeting
@@ -993,73 +1042,85 @@ statuses:
     color_name: cyan-7
     default_done_ratio: 0
     is_default: true
+    category: to_do
     position: 1
   - reference: :default_status_in_specification
     t_name: In specification
     color_name: blue-2
     default_done_ratio: 10
+    category: in_progress
     position: 2
   - reference: :default_status_specified
     t_name: Specified
     color_name: blue-2
     default_done_ratio: 20
+    category: to_do
     position: 3
   - reference: :default_status_confirmed
     t_name: Confirmed
     color_name: violet-2
     default_done_ratio: 20
+    category: to_do
     position: 4
   - reference: :default_status_to_be_scheduled
     t_name: To be scheduled
     color_name: yellow-2
     default_done_ratio: 20
+    category: to_do
     position: 5
   - reference: :default_status_scheduled
     t_name: Scheduled
     color_name: lime-2
     default_done_ratio: 20
+    category: to_do
     position: 6
   - reference: :default_status_in_progress
     t_name: In progress
     color_name: grape-5
     default_done_ratio: 40
+    category: in_progress
     position: 7
   - reference: :default_status_developed
     t_name: Developed
     color_name: green-3
     default_done_ratio: 70
+    category: in_progress
     position: 8
   - reference: :default_status_in_testing
     t_name: In testing
     color_name: cyan-5
     default_done_ratio: 80
+    category: in_progress
     position: 9
   - reference: :default_status_tested
     t_name: Tested
     color_name: teal-6
     default_done_ratio: 90
+    category: to_do
     position: 10
   - reference: :default_status_test_failed
     t_name: Test failed
     color_name: red-5
     default_done_ratio: 70
+    category: to_do
     position: 11
   - reference: :default_status_closed
     t_name: Closed
     color_name: gray-3
     default_done_ratio: 100
-    is_closed: true
+    category: closed
     position: 12
   - reference: :default_status_on_hold
     t_name: On hold
     color_name: orange-3
     default_done_ratio: 0
+    category: to_do
     position: 13
   - reference: :default_status_rejected
     t_name: Rejected
     color_name: red-3
     default_done_ratio: 0
-    is_closed: true
+    category: closed
     position: 14
 
 time_entry_activities:

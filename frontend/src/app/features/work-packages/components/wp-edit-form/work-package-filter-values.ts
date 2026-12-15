@@ -33,7 +33,7 @@ import { compareByHrefOrString } from 'core-app/shared/helpers/angular/tracking-
 import { WorkPackageChangeset } from 'core-app/features/work-packages/components/wp-edit/work-package-changeset';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { FilterOperator } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
-import { QueryFilterInstanceResource } from 'core-app/features/hal/resources/query-filter-instance-resource';
+import { QueryFilterInstanceResource, QueryFilterValue } from 'core-app/features/hal/resources/query-filter-instance-resource';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 
 /**
@@ -45,6 +45,9 @@ import { CurrentProjectService } from 'core-app/core/current-project/current-pro
  *   * "targetVersion" is the APIv3 name of the target_version_id filter key.
  *     PropertyNameConverter strips the _id suffix, so the filter id is singular
  *     even though the attribute it writes is a collection.
+ *
+ * The category filter writes the multi-valued categories attribute, as the
+ * single category attribute is absent from the schema with multiple categories.
  */
 export function attributeNameForFilter(filterId:string):string {
   switch (filterId) {
@@ -55,6 +58,8 @@ export function attributeNameForFilter(filterId:string):string {
       return 'targetVersions';
     case 'observedInVersion':
       return 'observedInVersions';
+    case 'category':
+      return 'categories';
     default:
       return filterId;
   }
@@ -153,7 +158,7 @@ export class WorkPackageFilterValues {
     this.setValue(change, attributeName, this.isMultiValueAttribute(attributeName) ? [] : { href: null });
   }
 
-  private setValueFor(change:WorkPackageChangeset|Record<string, unknown>, field:string, value:string|HalResource):void {
+  private setValueFor(change:WorkPackageChangeset|Record<string, unknown>, field:string, value:QueryFilterValue):void {
     const newValue = this.findSpecialValue(value, field) || value;
 
     if (newValue) {
@@ -174,7 +179,7 @@ export class WorkPackageFilterValues {
    * @param {string | HalResource} value
    * @param {string} field
    */
-  private findSpecialValue(value:string|HalResource, field:string):string|HalResource|undefined {
+  private findSpecialValue(value:QueryFilterValue, field:string):QueryFilterValue|undefined {
     if (field === 'parent') {
       return value;
     }
@@ -210,6 +215,6 @@ export class WorkPackageFilterValues {
   }
 
   private isMultiValueAttribute(attributeName:string):boolean {
-    return attributeName === 'targetVersions' || attributeName === 'observedInVersions';
+    return ['targetVersions', 'observedInVersions', 'categories'].includes(attributeName);
   }
 }

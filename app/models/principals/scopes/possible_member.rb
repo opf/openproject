@@ -44,12 +44,11 @@ module Principals::Scopes
       def possible_member(project, type: nil)
         query = Queries::Principals::PrincipalQuery
           .new(user: ::User.current)
-          .where(:member, "!", [project.id])
           .where(:status, "!", [statuses[:locked]])
 
         query.where(:type, "=", [type]) if type.present?
 
-        query.results
+        query.results.not_in_project(project)
       end
     end
   end

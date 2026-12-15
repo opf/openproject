@@ -4,7 +4,7 @@ get:
   summary: List cancelled occurrences of a recurring meeting
   operationId: list_recurring_meeting_occurrences_cancelled
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Returns a collection of cancelled occurrences for the given recurring meeting.
     Only persisted `ScheduledMeeting` records with `cancelled: true` are returned.

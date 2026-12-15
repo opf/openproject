@@ -84,6 +84,11 @@ sv:
         primary_action: Aktivera samarbete i realtid
         success: Samarbetet i realtid har aktiverats.
     button_add_type: Typ
+    collaboration_token:
+      errors:
+        collaboration_disabled: Real-time collaboration is not enabled.
+        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
+        not_collaborative: The document does not support real-time collaboration.
     delete_dialog:
       confirmation_message_html: Detta kommer att ta bort detta dokument permanent och alla bifogade filer. Är du säker på att du vill göra detta?
       heading: Radera detta dokument?
@@ -137,6 +142,9 @@ sv:
       connection_error_notice:
         action: Försök igen
         description_server_unavailable: Det går inte att öppna dokumentet eftersom servern för textsamarbete i realtid inte kan nås.\nKontakta administratören om problemet kvarstår.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Dokumentflikar
     subheader:
       filter:
@@ -155,6 +163,10 @@ sv:
   label_document_title: Titel
   label_document_type: Typ
   label_documents: Dokument
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Hantera dokument
   permission_view_documents: Visa dokument
   plugin_openproject_documents:

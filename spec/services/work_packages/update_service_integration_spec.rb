@@ -179,10 +179,10 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
       shared_let(:logging_user) { create(:user) }
 
       let!(:source_rate) do
-        create(:hourly_rate, user: logging_user, project:, rate: 10.0, valid_from: 2.years.ago)
+        create(:hourly_rate, principal: logging_user, project:, rate: 10.0, valid_from: 2.years.ago)
       end
       let!(:target_rate) do
-        create(:hourly_rate, user: logging_user, project: target_project, rate: 99.0, valid_from: 2.years.ago)
+        create(:hourly_rate, principal: logging_user, project: target_project, rate: 99.0, valid_from: 2.years.ago)
       end
       let!(:time_entry) do
         create(:time_entry,
@@ -222,10 +222,10 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
 
       context "when the target project's rate changed after the time was logged" do
         let!(:historic_source_rate) do
-          create(:hourly_rate, user: logging_user, project:, rate: 5.0, valid_from: 4.years.ago)
+          create(:hourly_rate, principal: logging_user, project:, rate: 5.0, valid_from: 4.years.ago)
         end
         let!(:historic_target_rate) do
-          create(:hourly_rate, user: logging_user, project: target_project, rate: 50.0, valid_from: 4.years.ago)
+          create(:hourly_rate, principal: logging_user, project: target_project, rate: 50.0, valid_from: 4.years.ago)
         end
         let!(:time_entry) do
           create(:time_entry,
@@ -277,6 +277,106 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
             child_membership.reload
           end.to change(membership, :project).from(project).to(target_project).and \
             change(child_membership, :project).from(project).to(target_project)
+        end
+      end
+    end
+
+    describe "when a descendant lives in a project the user may not move it from" do
+      let(:other_project) { create(:project, types: project_types) }
+      let(:other_project_permissions) { [] }
+      let!(:unauthorized_descendant) do
+        create(:work_package, project: other_project, parent: work_package, subject: "unauthorized descendant")
+      end
+
+      before do
+        create(:member,
+               user:,
+               project: other_project,
+               roles: [create(:project_role, permissions: other_project_permissions)])
+      end
+
+      it "moves the work package but leaves the descendant behind" do
+        expect(subject).to be_success
+
+        expect(work_package.reload.project).to eq(target_project)
+        expect(unauthorized_descendant.reload.project).to eq(other_project)
+        expect(unauthorized_descendant.parent_id).to eq(work_package.id)
+      end
+
+      context "with view and move_work_packages permission on the descendant's project" do
+        let(:other_project_permissions) { %i[view_work_packages move_work_packages] }
+
+        it "moves the descendant along with the work package" do
+          expect(subject).to be_success
+
+          expect(unauthorized_descendant.reload.project).to eq(target_project)
+        end
+      end
+
+      context "when the descendant's project is invisible to the user" do
+        before do
+          Member.where(principal: user, project: other_project).destroy_all
+        end
+
+        it "moves the work package but leaves the invisible descendant behind" do
+          expect(subject).to be_success
+
+          expect(unauthorized_descendant.reload.project).to eq(other_project)
+        end
+      end
+
+      describe "its time entries and memberships" do
+        let(:wp_role) { create(:work_package_role, permissions: [:view_work_packages]) }
+        let(:other_user) { create(:user) }
+        let!(:descendant_time_entry) do
+          create(:time_entry, project: other_project, entity: unauthorized_descendant)
+        end
+        let!(:descendant_membership) do
+          create(:member, project: other_project, entity: unauthorized_descendant, principal: other_user, roles: [wp_role])
+        end
+
+        it "does not move them to the target project" do
+          expect(subject).to be_success
+
+          expect(descendant_time_entry.reload.project_id).to eq(other_project.id)
+          expect(descendant_membership.reload.project_id).to eq(other_project.id)
+        end
+      end
+    end
+
+    describe "when move_descendants: false is passed explicitly" do
+      let!(:child_work_package) { super() }
+      let(:attributes) { { project_id: target_project.id, move_descendants: false } }
+
+      it "moves only the work package itself, even though the child is movable" do
+        expect(subject).to be_success
+
+        expect(work_package.reload.project).to eq(target_project)
+        expect(child_work_package.reload.project).to eq(project)
+        expect(child_work_package.parent_id).to eq(work_package.id)
+      end
+    end
+
+    describe "when cross-project work package relations are disabled",
+             with_settings: { cross_project_work_package_relations: false } do
+      let!(:child_work_package) { super() }
+
+      it "still moves the work package and its (same-project) child by default" do
+        expect(subject).to be_success
+
+        expect(work_package.reload.project).to eq(target_project)
+        expect(child_work_package.reload.project).to eq(target_project)
+      end
+
+      context "when move_descendants: false is passed explicitly" do
+        let(:attributes) { { project_id: target_project.id, move_descendants: false } }
+
+        it "fails instead of leaving the child behind in a different project than its parent" do
+          expect(subject).to be_failure
+          expect(subject.errors.symbols_for(:project_id)).to include(:descendants_would_cross_projects)
+
+          expect(work_package.reload.project).to eq(project)
+          expect(child_work_package.reload.project).to eq(project)
         end
       end
     end
@@ -544,6 +644,90 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
   end
 
+  describe "changing the type and the status together" do
+    shared_let(:other_type) { create(:type, name: "Other type") }
+    shared_let(:closed_status) { create(:closed_status) }
+    shared_let(:other_role) { create(:project_role) }
+
+    before do
+      project.project_types.create!(type: other_type)
+
+      create(:workflow, type:, role:, old_status: default_status, new_status: non_default_status)
+      create(:workflow, type: other_type, role: other_role, old_status: default_status, new_status: closed_status)
+    end
+
+    context "when requesting a status the user's workflow does not allow" do
+      let(:attributes) { { type: other_type, status: closed_status } }
+
+      it "is rejected and leaves the work package unchanged" do
+        expect(subject).to be_failure
+        expect(subject.errors.symbols_for(:status)).to include(:changed_together_with_type)
+        expect(work_package.reload).to have_attributes(type:, status: default_status)
+      end
+    end
+
+    context "when changing only the type" do
+      let(:attributes) { { type: other_type } }
+
+      it "keeps the status without a cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause).to be_empty
+      end
+    end
+
+    context "when changing only the type to one the status is not valid for" do
+      let(:work_package) { create(:work_package, subject: "work_package", status: non_default_status) }
+      let(:attributes) { { type: other_type } }
+
+      it "updates the status and records the type change as the cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause)
+          .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+      end
+
+      context "with a cause given by the caller" do
+        let(:attributes) { { type: other_type, journal_cause: Journal::CausedByWorkPackageParentDeletion.new } }
+
+        it "keeps that cause" do
+          expect(subject).to be_success
+          expect(work_package.reload.journals.last.cause).to eq("type" => "work_package_parent_deleted")
+        end
+      end
+
+      context "with the status changed afterwards in a separate update within the aggregation time" do
+        let(:status_update) do
+          described_class
+            .new(user:, model: work_package.reload)
+            .call(status: closed_status, send_notifications: false)
+        end
+
+        before do
+          create(:workflow, type: other_type, role:, old_status: default_status, new_status: closed_status)
+        end
+
+        it "keeps the type change and its cause in a journal of its own" do
+          expect(subject).to be_success
+          expect(status_update).to be_success
+
+          type_change_journal, status_change_journal = work_package.reload.journals.last(2)
+
+          expect(type_change_journal.cause)
+            .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+          expect(type_change_journal.details)
+            .to include("type_id" => [type.id, other_type.id],
+                        "status_id" => [non_default_status.id, default_status.id])
+
+          expect(status_change_journal.cause).to be_empty
+          expect(status_change_journal.details)
+            .to include("status_id" => [default_status.id, closed_status.id])
+          expect(status_change_journal.details).not_to include("type_id")
+        end
+      end
+    end
+  end
+
   describe "inheriting dates" do
     let(:attributes) do
       {
@@ -766,7 +950,7 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
   describe "closing duplicates on closing status" do
     let(:status_closed) do
       create(:status,
-             is_closed: true) do |status_closed|
+             category: "closed") do |status_closed|
         create(:workflow,
                old_status: status,
                new_status: status_closed,
@@ -1894,7 +2078,62 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
   end
 
-  context "with an automatically generated subject containing labels", with_flag: { work_package_labels: true } do
+  describe "creating labels typed into the work package" do
+    let(:attributes) { { label_names: %w[charlie Alpha bravo] } }
+    let(:saved_work_package) { work_package.reload }
+    let(:service_result) { subject }
+
+    before { work_package }
+
+    def stub_first_label_lookup_miss
+      calls = 0
+      allow(Label).to receive(:named).and_wrap_original do |original, *args|
+        (calls += 1) == 1 ? Label.none : original.call(*args)
+      end
+    end
+
+    it "creates the labels in case-insensitive name order" do
+      expect(service_result).to be_success
+
+      created = Label.where(name: %w[bravo Alpha charlie]).order(:id).pluck(:name)
+      expect(created).to eq(%w[Alpha bravo charlie])
+    end
+
+    it "reuses a label another save created after validation" do
+      other = create(:label, name: "bravo")
+      stub_first_label_lookup_miss
+
+      expect(service_result).to be_success
+      expect(Label.where("LOWER(name) = 'bravo'").count).to eq(1)
+      expect(saved_work_package.labels).to include(other)
+    end
+
+    it "rolls the created labels back when the work package cannot be saved" do
+      allow_any_instance_of(WorkPackage).to receive(:save).and_return(false) # rubocop:disable RSpec/AnyInstance
+
+      expect { service_result }.not_to change(Label, :count)
+      expect(service_result).to be_failure
+    end
+
+    context "when a label cannot be created" do
+      let(:failure) do
+        ServiceResult.failure(result: nil).tap { it.errors.add(:name, :blank) }
+      end
+
+      before do
+        service = instance_double(Labels::FindOrCreateService, call: failure)
+        allow(Labels::FindOrCreateService).to receive(:new).and_return(service)
+      end
+
+      it "fails with a labels error and leaves the labels alone" do
+        expect(service_result).to be_failure
+        expect(service_result.errors.symbols_for(:labels)).to contain_exactly(:blank)
+        expect(work_package.reload.labels).to be_empty
+      end
+    end
+  end
+
+  context "with an automatically generated subject containing labels" do
     shared_let(:labels_type) do
       create(:type, name: "Labeled autosubject",
                     patterns: { subject: { blueprint: "\#{{id}} [{{labels}}]", enabled: true } }).tap do |type|

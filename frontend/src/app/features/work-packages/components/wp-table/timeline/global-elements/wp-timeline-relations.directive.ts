@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, OnInit, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Injector, OnInit, inject } from '@angular/core';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map, switchMap } from 'rxjs/operators';
@@ -37,7 +37,6 @@ import { States } from 'core-app/core/states/states.service';
 import {
   WorkPackageViewTimelineService,
 } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-timeline.service';
-import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import { RelationsStateValue, WorkPackageRelationsService } from '../../../wp-relations/wp-relations.service';
 import { WorkPackageTimelineCell } from '../cells/wp-timeline-cell';
 import { WorkPackageTimelineTableController } from '../container/wp-timeline-container.directive';
@@ -81,13 +80,9 @@ function newSegment(vp:TimelineViewParameters,
   selector: 'wp-timeline-relations',
   template: '<div class="wp-table-timeline--relations"></div>',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
 // eslint-disable-next-line @angular-eslint/component-class-suffix
-export class WorkPackageTableTimelineRelations extends UntilDestroyedMixin implements OnInit {
+export class WorkPackageTableTimelineRelations implements OnInit {
   readonly injector = inject(Injector);
   readonly destroyRef = inject(DestroyRef);
   private readonly notificationService = inject(WorkPackageNotificationService);

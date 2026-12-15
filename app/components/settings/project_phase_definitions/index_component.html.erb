@@ -72,15 +72,16 @@ See COPYRIGHT and LICENSE files for more details.
 
       flex.with_row do
         render(
-          OpenProject::Common::BorderBoxListComponent.new(
+          OpPrimer::BorderBoxListComponent.new(
             container: "project-phase-definitions",
             position: :relative,
             mb: 3,
             empty_state_behavior: :dynamic,
+            interactive: true,
             data: list_data
           )
         ) do |list|
-          list.with_header(title: I18n.t("settings.project_phase_definitions.section_header"))
+          list.with_header(title: I18n.t("settings.project_phase_definitions.section_header"), title_tag: :h3)
 
           definitions.each do |definition|
             list.with_item(

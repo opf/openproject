@@ -45,7 +45,7 @@ module Toasts
     # asserting that none remain.
     def expect_and_dismiss_all_toasters(message: nil, type: :success, wait: 20)
       expect_toast(type:, message:, wait:)
-      wait_for_network_idle(duration: 1) if using_cuprite?
+      wait_for_network_idle(interval: 1) if using_cuprite?
 
       while page.has_css?(".op-toast.-#{type}", wait: 1)
         page.document.synchronize do
@@ -65,14 +65,14 @@ module Toasts
 
     def dismiss_specific_toaster!(message:, type: :success)
       page.document.synchronize do
-        page.find(".op-toast.-#{type}", text: message).find(".op-toast--close").click
+        page.find(".op-toast.-#{type}", text: message).click_button(I18n.t("js.close_popup_title"))
       end
     end
 
     # Clears a toaster if there is one waiting 1 second max, but do not fail if there is none
     def clear_any_toasters
-      if has_button?(I18n.t("js.close_popup_title"), wait: 1)
-        find_button(I18n.t("js.close_popup_title")).click
+      if has_button?(accessible_name: I18n.t("js.close_popup_title"), wait: 1)
+        find_button(accessible_name: I18n.t("js.close_popup_title")).click
       end
     end
 

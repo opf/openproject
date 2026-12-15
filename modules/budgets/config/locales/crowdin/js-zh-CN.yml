@@ -22,6 +22,12 @@
 ---
 zh-CN:
   js:
+    budgets:
+      widgets:
+        budget_by_cost_type:
+          chart_label: 按成本类型统计的预算图
+          chart_summary: 按成本类型统计的预算金额：%{values}。
+          chart_value: "%{label}：%{value}"
     work_packages:
       properties:
         costObject: 预算

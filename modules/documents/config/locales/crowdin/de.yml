@@ -48,8 +48,8 @@ de:
   documents:
     active_editors: Aktive Bearbeiter
     active_editors_count:
-      one: "%{count} active editor"
-      other: "%{count} active editors"
+      one: "%{count} aktiver Bearbeiter"
+      other: "%{count} aktive Bearbeiter"
     admin:
       collaboration_settings:
         banner:
@@ -65,8 +65,8 @@ de:
           label: Hokuspokus-Server-URL
         page_header:
           description_html: |-
-            When enabled, real-time collaboration allows multiple users to edit a document at the same time.
-            It requires a working [Hocuspocus server](hocuspocus_server_link) to function.
+            Wenn die Echtzeit-Kollaboration aktiviert ist, können mehrere Personen ein Dokument zur gleichen Zeit bearbeiten.
+            Sie erfordert einen funktionierenden [Hocuspocus server](hocuspocus_server_link).
       disable_text_collaboration_dialog:
         confirmation_checkbox_message: Ich verstehe, dass ich Daten dauerhaft verlieren könnte
         confirmation_message: |-
@@ -83,6 +83,11 @@ de:
         primary_action: Echtzeit-Kollaboration aktivieren
         success: Echtzeit-Kollaboration wurde aktiviert.
     button_add_type: Typ hinzufügen
+    collaboration_token:
+      errors:
+        collaboration_disabled: Echtzeit-Kollaboration ist nicht aktiv.
+        invalid_previous_token: Das vorherige Kooperations-Token ist ungültig, wurde bereits widerrufen oder gehört nicht zu diesem Dokument und diesem Benutzer.
+        not_collaborative: Das Dokument unterstützt keine Echtzeit-Zusammenarbeit.
     delete_dialog:
       confirmation_message_html: Dadurch werden dieses Dokument und seine Anhänge endgültig gelöscht. Sind Sie sicher, dass Sie dies tun möchten?
       heading: Dieses Dokument löschen?
@@ -136,6 +141,9 @@ de:
         description_server_unavailable: |-
           Das Dokument kann nicht geöffnet werden, da der Server für Echtzeit-Kollaboration nicht erreichbar ist.
           Bitte wenden Sie sich an den Administrator, wenn das Problem weiterhin besteht.
+      session_ended_notice:
+        action: Anmelden
+        description: Ihre Sitzung ist beendet. Melden Sie sich erneut an, um fortzufahren. Noch nicht gespeicherte Änderungen bleiben in diesem Browser verfügbar.
       tabs: Dokument-Tabs
     subheader:
       filter:
@@ -154,6 +162,10 @@ de:
   label_document_title: Titel
   label_document_type: Typ
   label_documents: Dokumente
+  oauth:
+    scopes:
+      op:resource:documents:read: Dokumente lesen
+      op:resource:documents:write: Dokumente schreiben
   permission_manage_documents: Dokumente verwalten
   permission_view_documents: Dokumente ansehen
   plugin_openproject_documents:

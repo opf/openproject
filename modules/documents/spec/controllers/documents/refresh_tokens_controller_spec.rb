@@ -29,7 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Documents::RefreshTokensController do
+RSpec.describe Documents::RefreshTokensController, with_settings: { real_time_text_collaboration_enabled: true } do
   let(:project) { create(:project) }
   let(:document) { create(:document, project:) }
   let(:user) { create(:user) }
@@ -44,21 +44,9 @@ RSpec.describe Documents::RefreshTokensController do
   describe "POST #create" do
     context "when user is not logged in" do
       it "redirects to login" do
-        post :create, params: { project_id: project.id, document_id: document.id }
+        post :create, params: { project_id: project.id, document_id: document.id, user_id: user.id }
 
         expect(response).to redirect_to(signin_path(back_url: project_document_refresh_token_url(project.id, document)))
-      end
-    end
-
-    context "when user is logged in but lacks permission" do
-      before do
-        login_as(user)
-      end
-
-      it "returns not found" do
-        post :create, params: { project_id: project.id, document_id: document.id }
-
-        expect(response).to have_http_status(:not_found)
       end
     end
 
@@ -70,7 +58,7 @@ RSpec.describe Documents::RefreshTokensController do
 
       it "returns a successful JSON response" do
         expect do
-          post :create, params: { project_id: project.id, document_id: document.id }
+          post :create, params: { project_id: project.id, document_id: document.id, user_id: user.id }
         end.to change(Doorkeeper::AccessToken, :count).by(1)
 
         expect(response).to have_http_status(:ok)
@@ -89,15 +77,21 @@ RSpec.describe Documents::RefreshTokensController do
       end
     end
 
-    context "when document does not exist" do
+    context "when the document is not collaborative" do
+      let(:document) { create(:document, project:, kind: :classic) }
+
       before do
         login_as(user)
+        create(:member, project:, user:, roles: [role])
       end
 
-      it "returns not found" do
-        post :create, params: { project_id: project.id, document_id: 999_999 }
+      it "returns unprocessable entity without creating a token" do
+        expect do
+          post :create, params: { project_id: project.id, document_id: document.id, user_id: user.id }
+        end.not_to change(Doorkeeper::AccessToken, :count)
 
-        expect(response).to have_http_status(:not_found)
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.parsed_body["error"]).to eq(I18n.t("documents.collaboration_token.errors.not_collaborative"))
       end
     end
 
@@ -112,9 +106,9 @@ RSpec.describe Documents::RefreshTokensController do
       end
 
       it "returns unprocessable entity" do
-        post :create, params: { project_id: project.id, document_id: document.id }
+        post :create, params: { project_id: project.id, document_id: document.id, user_id: user.id }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         json = response.parsed_body
         expect(json).to have_key("error")
       end

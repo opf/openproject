@@ -42,7 +42,7 @@ See COPYRIGHT and LICENSE files for more details.
          )
        end %>
     <% dialog.with_additional_details do %>
-      <ul>
+      <ul class="pl-4">
         <li><%= I18n.t("provider.delete_warning.delete_result_1") %></li>
         <li><%= I18n.t("provider.delete_warning.delete_result_user_count", count: @provider.user_count) %></li>
         <% if direct_login? %>

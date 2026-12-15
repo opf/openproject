@@ -47,7 +47,7 @@ module MeetingSections
 
     private
 
-    def default_collapsed_state # rubocop:disable Naming/PredicateMethod
+    def default_collapsed_state
       # For a series backlog, the status of the current occurrence needs to be checked instead of the template
       # For a one-time backlog, @meeting == @current_occurrence
       @current_occurrence.in_progress?
@@ -62,7 +62,7 @@ module MeetingSections
     end
 
     def edit_enabled?
-      !@meeting.closed? && User.current.allowed_in_project?(:manage_agendas, @meeting.project)
+      @backlog.agenda_editable?
     end
 
     def clear_action_item(menu)

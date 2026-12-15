@@ -52,10 +52,10 @@ uk:
   documents:
     active_editors: Активні редактори
     active_editors_count:
-      one: "%{count} active editor"
-      few: "%{count} active editors"
-      many: "%{count} active editors"
-      other: "%{count} active editors"
+      one: "%{count} особа зараз редагує документ"
+      few: "%{count} особи зараз редагують документ"
+      many: "%{count} осіб зараз редагують документ"
+      other: "%{count} особи зараз редагує документ"
     admin:
       collaboration_settings:
         banner:
@@ -87,6 +87,11 @@ uk:
         primary_action: Увімкнути спільне редагування в реальному часі
         success: Спільне редагування в реальному часі ввімкнено.
     button_add_type: Тип
+    collaboration_token:
+      errors:
+        collaboration_disabled: Спільну роботу в реальному часі не ввімкнено.
+        invalid_previous_token: Попередній маркер спільної роботи недійсний, його вже відкликано або він не належить цьому документу й обліковому запису.
+        not_collaborative: Документ не підтримує спільну роботу в реальному часі.
     delete_dialog:
       confirmation_message_html: Це назавжди видалить цей документ та всі вкладені файли. Ви впевнені, що хочете зробити це?
       heading: Видалити цей документ?
@@ -144,6 +149,9 @@ uk:
         description_server_unavailable: |-
           Неможливо відкрити документ, оскільки сервер спільного редагування в реальному часі недоступний.
           Будь ласка, зверніться до адміністратора якщо проблема не зникне.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Вкладки документів
     subheader:
       filter:
@@ -162,6 +170,10 @@ uk:
   label_document_title: Назва
   label_document_type: Тип
   label_documents: Документи
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Керування документами
   permission_view_documents: Перегляд документів
   plugin_openproject_documents:

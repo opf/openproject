@@ -112,6 +112,13 @@ RSpec.shared_examples "it supports direct uploads" do
 
         describe "response" do
           describe "_links" do
+            describe "downloadLocation" do
+              it "points to the attachment content endpoint" do
+                expect(json.dig("_links", "downloadLocation", "href"))
+                  .to eq api_v3_paths.attachment_content(json["id"])
+              end
+            end
+
             describe "container" do
               let(:link) { json.dig "_links", "container" }
 
@@ -228,6 +235,7 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
 
   let(:attachment) { create(:attachment, container:, author:) }
   let(:container) { send attachment_type }
+  let(:text_disposition) { "inline" }
 
   let(:attachment_type) { raise "attachment type goes here, e.g. work_package" }
   let(:permissions) { all_permissions }
@@ -323,6 +331,20 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
       # rack-test won't send a multipart request without a file being present
       # however as long as we depend on correctly named sections this test should do just fine
       let(:request_parts) { { metadata: metadata.to_json, wrongFileSection: file } }
+
+      it_behaves_like "constraint violation" do
+        let(:message) { "The content type of the file cannot be blank" }
+      end
+    end
+
+    context "when the file section is a forged file path instead of an upload" do
+      let(:request_parts) do
+        {
+          metadata: metadata.to_json,
+          file: { tempfile: Rails.root.join("Gemfile").to_s, type: "text/plain" },
+          wrongFileSection: file
+        }
+      end
 
       it_behaves_like "constraint violation" do
         let(:message) { "The content type of the file cannot be blank" }
@@ -510,7 +532,7 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
         it_behaves_like "for a local file" do
           let(:expected_content_type) { "text/plain; charset=#{Setting.attachment_default_charset}" }
           let(:mock_file) { FileHelpers.mock_uploaded_file name: "foobar.txt" }
-          let(:content_disposition) { "inline; filename=foobar.txt" }
+          let(:content_disposition) { "#{text_disposition}; filename=foobar.txt" }
           let(:attachment) do
             att = create(:attachment, container:, file: mock_file, author: current_user)
             att.file.store!
@@ -527,7 +549,7 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
         it_behaves_like "for a local file" do
           let(:expected_content_type) { "text/plain; charset=#{Setting.attachment_default_charset}" }
           let(:mock_file) { FileHelpers.mock_uploaded_file name: "foobar.js", content_type: "text/x-javascript" }
-          let(:content_disposition) { "inline; filename=foobar.js" }
+          let(:content_disposition) { "#{text_disposition}; filename=foobar.js" }
           let(:attachment) do
             att = create(:attachment, container:, file: mock_file, author: current_user)
             att.file.store!
@@ -544,7 +566,7 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
         it_behaves_like "for a local file" do
           let(:expected_content_type) { "text/plain; charset=utf-8" }
           let(:mock_file) { FileHelpers.mock_uploaded_file name: "foobar.txt" }
-          let(:content_disposition) { "inline; filename=foobar.txt" }
+          let(:content_disposition) { "#{text_disposition}; filename=foobar.txt" }
           let(:attachment) do
             att = create(:attachment, container:, file: mock_file, author: current_user)
             att.file.store!
@@ -565,7 +587,7 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
                                            content: Rails.root.join("spec/fixtures/encoding/iso-8859-1.txt").binread,
                                            binary: true
           end
-          let(:content_disposition) { "inline; filename=iso.txt" }
+          let(:content_disposition) { "#{text_disposition}; filename=iso.txt" }
           let(:attachment) do
             att = create(:attachment, container:, file: mock_file, author: current_user)
             att.file.store!

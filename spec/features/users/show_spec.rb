@@ -52,7 +52,7 @@ RSpec.describe "index users", :js do
     visit user_path(user)
 
     expect(page).to have_text("Project: #{project.name}")
-    expected_work_package_title = "#{work_package.type.name} ##{work_package.id}: #{work_package.subject} " \
+    expected_work_package_title = "#{work_package.type.name} #{work_package.formatted_id}: #{work_package.subject} " \
                                   "(Project: #{work_package.project.name})"
     expect(page).to have_text(expected_work_package_title)
 
@@ -60,11 +60,15 @@ RSpec.describe "index users", :js do
     expect(page).to have_text(group.name)
   end
 
-  context "as another user" do
+  context "as another user sharing a project" do
+    shared_let(:shared_role) { create(:project_role, permissions: %i[view_project]) }
+    shared_let(:shared_project) { create(:project, members: { user => shared_role, other_user => shared_role }) }
+
     current_user { other_user }
 
     it "does not show the group" do
       visit user_path(user)
+      expect(page).to have_text user.name
       expect(page).to have_no_text group.name
     end
   end

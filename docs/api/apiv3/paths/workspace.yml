@@ -4,7 +4,7 @@ get:
   summary: Get workspace
   operationId: get_workspace
   tags:
-    - Workspace
+    - Workspaces
   description: |-
     Returns a single workspace identified by its id. As workspaces are the generic term for a number of resources like
     projects and portfolios, the returned entity will be either of those resources.
@@ -40,17 +40,17 @@ get:
                 _type: Error
                 errorIdentifier: urn:openproject-org:api:v3:errors:NotFound
                 message: The requested resource could not be found.
-            
+
 patch:
   summary: Update workspace
   operationId: update_workspace
   tags:
-    - Workspace
+    - Workspaces
   description: |-
     Updates a single workspace identified by its id.
-    
+
     It can be used to archive/reactivate a workspace, sending only the `active` attribute.
-    
+
     It can be used to edit the workspace information and or the workspace attributes, which both require a different
     set of permissions.
   parameters:
@@ -100,7 +100,7 @@ delete:
   summary: Delete workspace
   operationId: delete_workspace
   tags:
-    - Workspace
+    - Workspaces
   description: Deletes a workspace identified by its id.
   parameters:
     - name: id
@@ -141,4 +141,3 @@ delete:
                 _type: Error
                 errorIdentifier: urn:openproject-org:api:v3:errors:NotFound
                 message: The requested resource could not be found.
-            

@@ -35,6 +35,7 @@ import { CurrentProjectService } from 'core-app/core/current-project/current-pro
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { DocumentResource } from '../../../../../../../../modules/documents/frontend/module/hal/resources/document-resource';
+import { NoteIconComponent } from '@openproject/octicons-angular';
 
 @Component({
   selector: 'op-documents-widget',
@@ -43,6 +44,8 @@ import { DocumentResource } from '../../../../../../../../modules/documents/fron
   standalone: false,
 })
 export class WidgetDocumentsComponent extends AbstractWidgetComponent implements OnInit {
+  protected readonly noResultsIcon = NoteIconComponent;
+
   readonly halResource = inject(HalResourceService);
   readonly pathHelper = inject(PathHelperService);
   readonly apiV3Service = inject(ApiV3Service);
@@ -62,9 +65,9 @@ export class WidgetDocumentsComponent extends AbstractWidgetComponent implements
 
   ngOnInit() {
     this.halResource
-      .get<CollectionResource>(this.documentsUrl)
+      .get<CollectionResource<DocumentResource>>(this.documentsUrl)
       .subscribe((collection) => {
-        this.entries = collection.elements as DocumentResource[];
+        this.entries = collection.elements;
         this.entriesLoaded = true;
 
         this.cdr.detectChanges();

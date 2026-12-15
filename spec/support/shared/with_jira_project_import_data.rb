@@ -60,24 +60,69 @@ RSpec.shared_context "with jira project import data" do
     Import::JiraCreateProjectRoleJob.perform_now(jira_import.id)
   end
 
+  def create_labels
+    Import::JiraCreateLabelsJob.perform_now(jira_import.id)
+  end
+
+  def create_types
+    Import::JiraCreateTypesJob.perform_now(jira_import.id)
+  end
+
+  def create_statuses
+    Import::JiraCreateStatusesJob.perform_now(jira_import.id)
+  end
+
+  def create_priorities
+    Import::JiraCreatePrioritiesJob.perform_now(jira_import.id)
+  end
+
   def create_project
     Import::JiraCreateProjectJob.perform_now(jira_import.id, jira_project.id)
+  end
+
+  def create_project_type_variants
+    Import::JiraCreateProjectTypeVariantsJob.perform_now(jira_import.id, jira_project.id)
   end
 
   def create_work_packages
     Import::JiraCreateProjectWorkPackagesJob.perform_now(jira_import.id, jira_project.id)
   end
 
-  def create_work_package_attachments
-    Import::JiraCreateProjectWorkPackageAttachmentsJob.perform_now(jira_import.id, jira_project.id)
+  def download_work_package_attachments
+    Import::JiraDownloadProjectWorkPackageAttachmentsJob.perform_now(jira_import.id, jira_project.id)
+  end
+
+  def create_parent_child_relations
+    Import::JiraCreateParentChildRelationsFromSubtasksJob.perform_now(jira_import.id, jira_project.id)
+  end
+
+  def create_time_entries
+    Import::JiraCreateProjectTimeEntriesJob.perform_now(jira_import.id, jira_project.id)
+  end
+
+  def create_relations
+    Import::JiraCreateRelationsJob.perform_now(jira_import.id, jira_project.id)
+  end
+
+  # Runs the stages the work package stage builds on, in the order Import::JiraStagedImportJob enqueues them.
+  def set_up_project_for_work_packages
+    create_project_role
+    create_types
+    create_statuses
+    create_priorities
+    create_project
+    create_project_type_variants
   end
 
   # Runs every per-project stage of the import in the order Import::JiraStagedImportJob enqueues them.
   def import_project
-    create_project_role
-    create_project
+    create_labels
+    set_up_project_for_work_packages
     create_work_packages
-    create_work_package_attachments
+    create_parent_child_relations
+    create_relations
+    download_work_package_attachments
+    create_time_entries
   end
 end
 

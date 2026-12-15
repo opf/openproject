@@ -64,8 +64,8 @@ RSpec.describe "Global role: Global Create project", :js do
 
     it "does show the global permission" do
       visit edit_role_path(role)
-      expect(page).to have_no_css(".form--label-with-check-box", text: "Edit project")
       expect(page).to have_css(".form--label-with-check-box", text: "Create project")
+      expect(page).to have_no_css(".form--label-with-check-box", text: "Edit project")
     end
   end
 
@@ -98,7 +98,8 @@ RSpec.describe "Global role: Global Create project", :js do
 
       click_on "Complete"
 
-      expect(page).to have_current_path "/projects/new-project-name"
+      expect_flash type: :success, message: "Successful creation."
+      expect(page).to have_current_path "/projects/#{Project.find_by!(name: 'New project name').identifier}"
     end
   end
 

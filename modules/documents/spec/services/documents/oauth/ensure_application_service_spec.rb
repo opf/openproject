@@ -48,6 +48,8 @@ RSpec.describe Documents::OAuth::EnsureApplicationService do
         application = result.result
 
         expect(application.uid).to eq(described_class::APPLICATION_UID)
+        expect(application.scopes.to_a).to eq([OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE,
+                                               OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE])
       end
     end
 
@@ -64,6 +66,27 @@ RSpec.describe Documents::OAuth::EnsureApplicationService do
         result = service_call
         expect(result).to be_success
         expect(result.result).to eq(existing_application)
+      end
+
+      it "restricts the application to the read and write documents scopes" do
+        expect { service_call }
+          .to change { existing_application.reload.scopes.to_a }
+          .from(["api_v3"])
+          .to([OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE, OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE])
+      end
+
+      context "with the read and write documents scopes in another order" do
+        before do
+          existing_application.update_column(:scopes, "#{OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE} " \
+                                                      "#{OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE}")
+          allow(OAuth::Applications::UpdateService).to receive(:new).and_call_original
+        end
+
+        it "does not update the application" do
+          service_call
+
+          expect(OAuth::Applications::UpdateService).not_to have_received(:new)
+        end
       end
     end
   end

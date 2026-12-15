@@ -149,7 +149,20 @@ module WorkPackagesHelper
     if Setting::WorkPackageMultipleVersions.active?
       work_package.target_versions.sort_by(&:name).join(", ")
     else
-      work_package.target_versions.first
+      work_package.lowest_target_version
+    end
+  end
+
+  def work_package_categories_label
+    attribute = Setting::WorkPackageMultipleCategories.active? ? :categories : :category
+    WorkPackage.human_attribute_name(attribute)
+  end
+
+  def work_package_categories_value(work_package)
+    if Setting::WorkPackageMultipleCategories.active?
+      work_package.categories.sort_by { [it.name.downcase, it.id] }.join(", ")
+    else
+      work_package.effective_category
     end
   end
 

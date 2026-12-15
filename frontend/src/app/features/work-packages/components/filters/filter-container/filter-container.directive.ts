@@ -84,7 +84,9 @@ export class WorkPackageFilterContainerComponent extends UntilDestroyedMixin imp
   }
 
   public replaceIfComplete(filters:QueryFilterInstanceResource[]) {
-    const available = filters.filter((el) => this.wpTableFilters.isAvailable(el));
+    const available = this.wpTableFilters
+      .withCurrentTextFilter(filters)
+      .filter((el) => this.wpTableFilters.isAvailable(el));
     this.wpTableFilters.replaceIfComplete(available);
     this.filtersChanged.emit(available);
   }

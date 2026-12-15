@@ -7,6 +7,6 @@ ca:
   permission_share_calendars: Subscripció via iCalendar
   permission_view_calendar: Mostrar calendaris
   plugin_openproject_calendar:
-    description: Provides calendar views.
-    name: OpenProject Calendar
+    description: Proporciona vistes de calendari.
+    name: Calendari d'OpenProject
   project_module_calendar_view: Calendaris

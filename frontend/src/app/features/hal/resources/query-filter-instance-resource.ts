@@ -34,13 +34,17 @@ import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
 import idFromLink from 'core-app/features/hal/helpers/id-from-link';
 import { QueryFilterInstanceSchemaResource } from 'core-app/features/hal/resources/query-filter-instance-schema-resource';
 import { QueryFilterResource } from 'core-app/features/hal/resources/query-filter-resource';
+import type { QueryFilterValue } from 'core-app/features/hal/helpers/query-filter-value';
+
+export { isQueryFilterValue, queryFilterValueId } from 'core-app/features/hal/helpers/query-filter-value';
+export type { QueryFilterValue } from 'core-app/features/hal/helpers/query-filter-value';
 
 export class QueryFilterInstanceResource extends HalResource {
   public filter:QueryFilterResource;
 
   public operator:QueryOperatorResource;
 
-  public values:HalResource[]|string[];
+  public values:QueryFilterValue[];
 
   private memoizedCurrentSchemas:Record<string, QueryFilterInstanceSchemaResource> = {};
 

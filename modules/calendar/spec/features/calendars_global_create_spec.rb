@@ -54,7 +54,7 @@ RSpec.describe "Calendar",
 
       it "navigates to the global create form" do
         expect(page).to have_current_path new_calendar_path
-        expect(page).to have_content I18n.t(:label_new_calendar)
+        expect(page).to have_text I18n.t(:label_new_calendar)
       end
     end
   end
@@ -89,7 +89,6 @@ RSpec.describe "Calendar",
       let(:control_project) do
         create(:project,
                name: "Unrelated Control Project",
-               identifier: "unrelated-control-project",
                enabled_module_names: %w[work_package_tracking calendar_view],
                member_with_permissions: { user => %w[view_calendar manage_calendars] })
       end

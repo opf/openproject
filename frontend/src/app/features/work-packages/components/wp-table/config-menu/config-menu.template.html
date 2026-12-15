@@ -1,8 +1,9 @@
 <button
-    type="button"
-    class="spot-link wp-table--columns-selection"
-    [title]="text.configureTable"
-    (click)="openTableConfigurationModal()"
->
-  <op-icon icon-classes="icon-button icon-small icon-no-color icon-settings" />
-</button>
+  primerIconButton
+  [icon]="gearIcon"
+  scheme="invisible"
+  size="small"
+  tabindex="-1"
+  [label]="text.configureTable"
+  (click)="openTableConfigurationModal()"
+></button>

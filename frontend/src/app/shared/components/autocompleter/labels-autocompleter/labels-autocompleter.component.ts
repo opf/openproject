@@ -25,27 +25,26 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import { keyBy } from 'lodash-es';
-import { BehaviorSubject, firstValueFrom, Observable, of, throwError } from 'rxjs';
-import { catchError, finalize, map, switchMap } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import {
   OpAutocompleterComponent,
 } from 'core-app/shared/components/autocompleter/op-autocompleter/op-autocompleter.component';
 import { ApiV3FilterBuilder } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
 import { addFiltersToPath } from 'core-app/core/apiv3/helpers/add-filters-to-path';
 import { IHALCollection } from 'core-app/core/apiv3/types/hal-collection.type';
-import { compareByAttribute } from 'core-app/shared/helpers/angular/tracking-functions';
-import { HalResourceNotificationService } from 'core-app/features/hal/services/hal-resource-notification.service';
-import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import {
   LabelsAutocompleterTemplateComponent,
 } from 'core-app/shared/components/autocompleter/labels-autocompleter/labels-autocompleter-template.component';
+import { compareLabels } from 'core-app/shared/components/autocompleter/selection/label-selection';
+import { isRecord } from 'core-app/shared/helpers/type-guards';
 
 export const labelsAutocompleterSelector = 'op-labels-autocompleter';
 
 export interface ILabelAutocompleteItem {
-  id:string|number;
+  id:string|number|null;
   name:string;
   href:string|null;
 }
@@ -67,36 +66,14 @@ export class LabelsAutocompleterComponent extends OpAutocompleterComponent<ILabe
 
   addTagText = this.I18n.t('js.autocompleter.create_label');
 
-  readonly halNotification = inject(HalResourceNotificationService);
-
-  readonly currentUserService = inject(CurrentUserService);
-
-  private creatingLabel = false;
-
-  private readonly projectId$ = new BehaviorSubject<string|undefined>(undefined);
-
   @Input()
-  public set projectId(value:string|undefined) {
-    this.projectId$.next(value);
-  }
-
-  public get projectId():string|undefined {
-    return this.projectId$.value;
+  public set canCreateLabels(value:boolean) {
+    this.addTag = value ? this.createLabel.bind(this) : false;
   }
 
   ngOnInit():void {
     super.ngOnInit();
     this.applyTemplates(LabelsAutocompleterTemplateComponent);
-
-    this
-      .projectId$
-      .pipe(
-        switchMap((projectId) => (projectId ? this.currentUserService.hasCapabilities$('work_packages/update', projectId) : of(false))),
-        this.untilDestroyed(),
-      )
-      .subscribe((canCreateLabels) => {
-        this.addTag = canCreateLabels ? this.createLabel.bind(this) : false;
-      });
   }
 
   public getLabels(searchTerm?:string):Observable<ILabelAutocompleteItem[]> {
@@ -118,35 +95,23 @@ export class LabelsAutocompleterComponent extends OpAutocompleterComponent<ILabe
       );
   }
 
-  public createLabel(searchTerm:string):Promise<ILabelAutocompleteItem>|undefined {
+  public createLabel(searchTerm:string):ILabelAutocompleteItem|undefined {
     const name = searchTerm.trim();
-    if (!name || this.creatingLabel) {
+    if (!name) {
       return undefined;
     }
 
-    this.creatingLabel = true;
-
-    return firstValueFrom(
-      this
-        .http
-        .post<IApiLabel>(this.apiV3Service.labels.toString(), { name })
-        .pipe(
-          map((label) => ({ id: label.id, name: label.name, href: label._links.self.href })),
-          catchError((error:unknown) => {
-            this.halNotification.handleRawError(error);
-
-            return throwError(() => error);
-          }),
-          finalize(() => { this.creatingLabel = false; }),
-        ),
-    );
+    return { id: null, name, href: null };
   }
 
-  protected defaultCompareWithFunction():(a:unknown, b:unknown) => boolean {
-    return compareByAttribute('href', 'name');
+  protected defaultCompareWithFunction():(option:unknown, selected:unknown) => boolean {
+    return compareLabels;
   }
 
-  protected defaultTrackByFunction():(item:{ href:unknown, name:unknown }) => unknown {
-    return (item) => item.href ?? item.name;
+  protected defaultTrackByFunction():(item:unknown) => unknown {
+    return (item) => {
+      if (!isRecord(item)) return undefined;
+      return item.href ?? item.name;
+    };
   }
 }

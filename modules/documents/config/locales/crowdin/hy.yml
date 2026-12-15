@@ -84,6 +84,11 @@ hy:
         primary_action: Միացնել իրական ժամանակի համագործակցությունը
         success: Իրական ժամանակի համագործակցությունը միացվել է։
     button_add_type: Տեսակ
+    collaboration_token:
+      errors:
+        collaboration_disabled: Real-time collaboration is not enabled.
+        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
+        not_collaborative: The document does not support real-time collaboration.
     delete_dialog:
       confirmation_message_html: Սա ընդմիշտ կջնջի այս փաստաթուղթը և բոլոր կցված նիշքերը։ Համոզվա՞ծ եք, որ ցանկանում եք դա անել։
       heading: Ջնջե՞լ այս փաստաթուղթը։
@@ -139,6 +144,9 @@ hy:
         description_server_unavailable: |-
           Հնարավոր չէ բացել փաստաթուղթը, քանի որ իրական ժամանակի տեքստային համագործակցության սերվերն անհասանելի է։
           Խնդրում ենք դիմել ադմինիստրատորին, եթե խնդիրը շարունակվում է։
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Փաստաթղթի ներդիրներ
     subheader:
       filter:
@@ -157,6 +165,10 @@ hy:
   label_document_title: Վերնագիր
   label_document_type: Տեսակ
   label_documents: Փաստաթղթեր
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Կառավարել փաստաթղթերը
   permission_view_documents: Դիտել փաստաթղթերը
   plugin_openproject_documents:

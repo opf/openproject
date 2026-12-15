@@ -28,6 +28,9 @@
 #++
 
 module OpenProject::Documents
+  READ_DOCUMENTS_OAUTH_SCOPE = "op:resource:documents:read"
+  WRITE_DOCUMENTS_OAUTH_SCOPE = "op:resource:documents:write"
+
   class Engine < ::Rails::Engine
     engine_name :openproject_documents
 
@@ -111,6 +114,10 @@ module OpenProject::Documents
 
     add_api_resource_paths :document, only: %i[index show]
 
+    add_api_path :document_collaboration_token do |id|
+      "#{document(id)}/collaboration_token"
+    end
+
     add_api_path :attachments_by_document do |id|
       "#{document(id)}/attachments"
     end
@@ -121,6 +128,13 @@ module OpenProject::Documents
 
     add_api_endpoint "API::V3::Root" do
       mount ::API::V3::Documents::DocumentsAPI
+    end
+
+    config.to_prepare do
+      OpenProject::Authentication.register_restricted_oauth_scope(OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE,
+                                                                  restricted_to: OpenProject::Authentication::Scope::API_V3)
+      OpenProject::Authentication.register_restricted_oauth_scope(OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE,
+                                                                  restricted_to: OpenProject::Authentication::Scope::API_V3)
     end
 
     # Add documents to allowed search params

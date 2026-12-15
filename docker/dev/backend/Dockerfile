@@ -1,4 +1,4 @@
-FROM ruby:4.0.9-trixie AS develop
+FROM ruby:4.0.10-trixie AS develop
 LABEL org.opencontainers.image.authors="operations@openproject.com"
 
 ARG DEV_UID=1000
@@ -26,7 +26,7 @@ RUN apt-get update -qq && \
   wget --quiet -O- https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o /usr/share/keyrings/postgrsql.gpg - && \
   apt-get update && \
   DEBIAN_FRONTEND=noninteractive apt-get install -y \
-  postgresql-client-17 libffi8 libffi-dev curl && \
+  postgresql-client-18 libffi8 libffi-dev curl && \
   rm -rf /var/lib/apt/lists/*
 
 # Setup node source and install nodejs. Needed for running certain scripts in backend container,

@@ -26,14 +26,14 @@ uk:
         select: Виберіть файли
         select_all: Вибрати все
         selection:
-          none: Select files to link
-          one: Link %{count} file
-          other: Link %{count} files
+          none: Виберіть файли, які потрібно зв‘язати
+          one: Прив’язати %{count} файл
+          other: Зв’язати %{count} файлу
         success_create:
-          one: Successfully created %{count} file link.
-          few: Successfully created %{count} file links.
-          many: Successfully created %{count} file links.
-          other: Successfully created %{count} file links.
+          one: Успішно створено %{count} посилання на файл.
+          few: Успішно створено %{count} посилання на файли.
+          many: Успішно створено %{count} посилань на файли.
+          other: Успішно створено %{count} посилання на файли.
         tooltip:
           not_found: Не вдається знайти цей файл.
           not_logged_in: Щоб отримати доступ до цього файлу, увійдіть у сховище.

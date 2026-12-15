@@ -167,6 +167,28 @@ class Version < ApplicationRecord
     @closed_issues_count ||= targeted_work_packages.merge(WorkPackage.with_status_closed).size
   end
 
+  # Returns the total amount of to-do issues for this version.
+  def to_do_issues_count
+    @to_do_issues_count ||= targeted_work_packages.merge(WorkPackage.with_status_to_do).size
+  end
+
+  # Returns the total amount of in progress issues for this version.
+  def in_progress_issues_count
+    @in_progress_issues_count ||= targeted_work_packages.merge(WorkPackage.with_status_in_progress).size
+  end
+
+  def to_do_issues_count_percent
+    issues_count_percent(to_do_issues_count)
+  end
+
+  def in_progress_issues_count_percent
+    issues_count_percent(in_progress_issues_count)
+  end
+
+  def closed_issues_count_percent
+    issues_count_percent(closed_issues_count)
+  end
+
   def wiki_page
     if project.wiki && wiki_page_title.present?
       @wiki_page ||= project.wiki.find_page(wiki_page_title)
@@ -222,6 +244,12 @@ class Version < ApplicationRecord
     @estimated_average
   end
 
+  def issues_count_percent(count)
+    return 0 if issues_count.zero?
+
+    count.to_f / issues_count * 100
+  end
+
   # Returns the total progress of open or closed issues.  The returned percentage takes into account
   # the amount of estimated time set for this version.
   #
@@ -240,8 +268,7 @@ class Version < ApplicationRecord
         )
 
         done = targeted_work_packages
-          .where(statuses: { is_closed: !open })
-          .includes(:status)
+          .joins(:status).merge(open ? Status.not_closed : Status.closed)
           .sum(sum_sql)
         progress = done.to_f / (estimated_average * issues_count)
       end

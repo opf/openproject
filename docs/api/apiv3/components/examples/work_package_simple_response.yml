@@ -1,3 +1,4 @@
+---
 description: |-
   A simple response of an example work package.
 value:
@@ -49,6 +50,9 @@ value:
       href: "/api/v3/work_packages/1528/attachments"
       method: post
     author:
+      href: "/api/v3/users/1"
+      title: OpenProject Admin - admin
+    reporter:
       href: "/api/v3/users/1"
       title: OpenProject Admin - admin
     customActions:
@@ -150,5 +154,3 @@ value:
       href: "/api/v3/work_packages/1528/watchers"
     customField3:
       href: api/v3/users/14
-
-

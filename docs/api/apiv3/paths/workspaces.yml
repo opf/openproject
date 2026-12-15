@@ -4,7 +4,7 @@ get:
   summary: List workspace
   operationId: list_workspace
   tags:
-    - Workspace
+    - Workspaces
   description: |-
     Returns a collection of workspaces. The collection can be filtered via query parameters similar to how work
     packages are filtered. In addition to the provided filter, the result set is always limited to only contain

@@ -36,21 +36,36 @@ module Projects
           include OpTurbo::Streamable
           include WorkPackageTypes::VariantRoutes
 
-          def initialize(project:)
+          FRAME_ID = "project-types-list"
+
+          def initialize(project:, query: nil, created_by_migration: false, expanded_type_id: nil)
             super()
 
             @project = project
+            @query = query&.strip.presence
+            @created_by_migration = created_by_migration
+            @expanded_type_id = expanded_type_id
           end
 
           private
 
-          attr_reader :project
+          attr_reader :project, :query, :created_by_migration, :expanded_type_id
+
+          def migration_filter? = created_by_migration
 
           def active_project_types
-            @active_project_types ||= project
-                                        .project_types
-                                        .includes(:variant, type: :color)
-                                        .sort_by { |project_type| project_type.type.position }
+            @active_project_types ||= project.project_types
+                                             .includes(:variant, type: :color)
+                                             .select { |project_type| matches_filters?(project_type) }
+                                             .sort_by { |project_type| project_type.type.position }
+          end
+
+          def type_name_matches?(project_type)
+            query.nil? || project_type.type.name.downcase.include?(query.downcase)
+          end
+
+          def matches_filters?(project_type)
+            (!migration_filter? && type_name_matches?(project_type)) || selectable_variants(project_type).exists?
           end
 
           def manages_types?
@@ -74,7 +89,10 @@ module Projects
           end
 
           def selectable_variants(project_type)
-            project_type.type.variants.non_default_variants.available_in(project).in_display_order
+            scope = project_type.type.variants.non_default_variants.available_in(project)
+            scope = scope.with_name_like(query) unless type_name_matches?(project_type)
+            scope = scope.created_by_migration if migration_filter?
+            scope.in_display_order
           end
 
           def in_use?(project_type, variant)
@@ -83,6 +101,22 @@ module Projects
 
           def base_type_in_use?(project_type)
             project_type.variant.default?
+          end
+
+          def filtered? = query.present? || migration_filter?
+
+          def collapsed?(project_type)
+            !filtered? && base_type_in_use?(project_type) && project_type.type.id != expanded_type_id
+          end
+
+          def empty_state_arguments
+            if filtered?
+              { title: t("types.index.filter_no_results"), icon: :search }
+            else
+              { title: t("projects.settings.types.empty_state.title"),
+                description: t("projects.settings.types.empty_state.description"),
+                icon: :rows }
+            end
           end
 
           # Left out rather than shown as zero, so the badge never labels a type with nothing to
@@ -141,7 +175,11 @@ module Projects
 
           def edit_variant_path(variant) = variant_settings_path(project, variant)
 
-          def delete_variant_path(variant) = variant_path(project, variant)
+          def delete_variant_path(variant)
+            variant_path(project, variant,
+                         query:,
+                         created_by_migration: (WorkPackageTypes::MigrationFilterComponent::MIGRATED if migration_filter?))
+          end
 
           def actionable?(project_type, variant)
             usable?(project_type, variant) || configurable?(variant)

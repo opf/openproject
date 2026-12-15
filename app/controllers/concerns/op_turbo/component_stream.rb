@@ -42,7 +42,7 @@ module OpTurbo
     #
     def respond_to_with_turbo_streams(status: turbo_status, &format_block)
       resolved_status = if status.respond_to?(:success?)
-                          status.success? ? :ok : :unprocessable_entity
+                          status.success? ? :ok : :unprocessable_content
                         else
                           status
                         end
@@ -192,6 +192,15 @@ module OpTurbo
       turbo_streams << OpTurbo::StreamComponent
         .new(action: :dispatchEvent, target: nil, "event-name": name, detail: detail.to_json)
         .render_in(view_context)
+    end
+
+    # For elements outside the page layout.
+    def append_to_body_via_turbo_stream(component:)
+      turbo_streams << lambda {
+        OpTurbo::StreamComponent
+          .new(action: :append, target: nil, targets: "body", template: component.render_in(view_context))
+          .render_in(view_context)
+      }
     end
 
     def turbo_streams

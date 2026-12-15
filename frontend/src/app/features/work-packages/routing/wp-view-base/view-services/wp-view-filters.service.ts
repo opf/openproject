@@ -64,7 +64,48 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
     'subjectOr',
     'manualSort',
     'typeahead',
+    'hybridSearch',
+    'semanticTypeahead',
   ];
+
+  /** The filter the text input edits */
+  public textFilterId:'search'|'hybridSearch' = 'search';
+
+  public showKeywordSearchCheckbox = false;
+
+  public get keywordSearchEnabled():boolean {
+    return this.textFilterId === 'search';
+  }
+
+  public switchTextFilter(id:'search'|'hybridSearch'):void {
+    const current = this.find(this.textFilterId);
+    this.textFilterId = id;
+    if (!current || current.id === id) {
+      return;
+    }
+
+    const replacement = this.instantiate(id);
+    replacement.operator = replacement.findOperator('**')!;
+    replacement.values = current.values;
+    this.update(this.rawFilters.map((filter) => (filter.id === current.id ? replacement : filter)));
+  }
+
+  /**
+   * The text filter is edited outside the filter list,
+   * so the list may still hold an outdated one.
+   */
+  public withCurrentTextFilter(filters:QueryFilterInstanceResource[]):QueryFilterInstanceResource[] {
+    const textFilter = this.find(this.textFilterId);
+    const isTextFilter = (filter:QueryFilterInstanceResource) => filter.id === 'search' || filter.id === 'hybridSearch';
+    const index = filters.findIndex(isTextFilter);
+    const others = filters.filter((filter) => !isTextFilter(filter));
+
+    if (textFilter) {
+      others.splice(index === -1 ? 0 : index, 0, textFilter);
+    }
+
+    return others;
+  }
 
   /** Flag state to determine whether the filters are incomplete */
   private incomplete = input<boolean>(false);
@@ -77,8 +118,17 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
   public initializeFilters(query:QueryResource, schema:QuerySchemaResource) {
     const filters = cloneHalResourceCollection<QueryFilterInstanceResource>(query.filters);
 
+    this.updateTextFilterId(filters);
     this.availableState.putValue(schema.filtersSchemas.elements);
     this.pristineState.putValue(filters);
+  }
+
+  private updateTextFilterId(filters:QueryFilterInstanceResource[]):void {
+    if (filters.some((filter) => filter.id === 'hybridSearch')) {
+      this.textFilterId = 'hybridSearch';
+    } else if (filters.some((filter) => filter.id === 'search')) {
+      this.textFilterId = 'search';
+    }
   }
 
   /**
@@ -214,7 +264,7 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
     );
   }
 
-  public valueFromQuery(query:QueryResource) {
+  public valueFromQuery(_query:QueryResource) {
     return undefined;
   }
 
@@ -273,7 +323,7 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
    * without modification.
    */
   protected get rawFilters():QueryFilterInstanceResource[] {
-    return this.lastUpdatedState.value || [];
+    return this.lastUpdatedState.value ?? [];
   }
 
   public get currentlyVisibleFilters():QueryFilterInstanceResource[] {

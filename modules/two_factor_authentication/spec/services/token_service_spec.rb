@@ -115,6 +115,24 @@ RSpec.describe TwoFactorAuthentication::TokenService do
         end
       end
 
+      context "when the only active device is non-default" do
+        let!(:device) { create(:two_factor_authentication_device_sms, user:, default: false) }
+
+        it "requires no token when 2FA is optional" do
+          expect(subject).not_to be_requires_token
+        end
+
+        context "when enforced" do
+          let(:enforced) { true }
+
+          it "uses the existing device for authentication" do
+            expect(subject.device).to eq(device)
+            expect(subject).not_to be_needs_registration
+            expect(result).to be_success
+          end
+        end
+      end
+
       context "when non-matching device exists" do
         let!(:device) { create(:two_factor_authentication_device_totp, user:, default: true) }
 

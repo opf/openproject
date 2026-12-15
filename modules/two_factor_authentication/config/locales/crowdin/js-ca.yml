@@ -24,4 +24,4 @@ ca:
   js:
     two_factor_authentication:
       errors:
-        aborted: The authentication was cancelled. Please try again.
+        aborted: S'ha cancel·lat l'autenticació. Torneu-ho a provar.

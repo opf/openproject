@@ -29,15 +29,18 @@ import { Controller } from '@hotwired/stimulus';
 import {
   renderStreamMessage,
   visit,
+  type FrameElement,
   type TurboBeforeMorphAttributeEvent,
   type TurboBeforeMorphElementEvent,
 } from '@hotwired/turbo';
 import { debounce } from 'lodash-es';
-import {
-  hideElement,
-  showElement,
-} from 'core-app/shared/helpers/dom-helpers';
 import { escapeFilterValue } from 'core-stimulus/helpers/filter-helpers';
+import {
+  frameResponded,
+  hideLoadingIndicator,
+  showLoadingIndicator,
+  withLoadingIndicator,
+} from 'core-stimulus/helpers/request-helpers';
 import { getMetaValue } from 'core-app/core/setup/globals/global-helpers';
 import { endOfDayISO, startOfDayISO } from 'core-common/local-datetime';
 import { PrimerMultiInputElement } from '@primer/view-components/app/lib/primer/forms/primer_multi_input';
@@ -146,6 +149,8 @@ export default class FiltersFormController extends Controller {
   private boundListener:() => void;
   private abortController?:AbortController;
   private sentFilters:string|null = null;
+  private streamAbortController:AbortController|null = null;
+  private rowRequests = new Map<string, AbortController>();
 
   initialize() {
     // Initialize runs anytime an element with a controller connected to the DOM for the first time
@@ -160,6 +165,7 @@ export default class FiltersFormController extends Controller {
     clearButton?.addEventListener('click', (event) => this.clearInputWithButton(event), { signal });
     this.element.addEventListener('turbo:before-morph-element', this.keepPendingRows, { signal });
     this.element.addEventListener('turbo:before-morph-attribute', this.keepPendingOptionsTaken, { signal });
+    document.addEventListener('turbo:before-cache', this.cancelRowRequests, { signal });
 
     // A restored page brings its markup back but not this controller's model, so a marker
     // already in the DOM here belongs to whoever was cached.
@@ -168,6 +174,9 @@ export default class FiltersFormController extends Controller {
 
   disconnect() {
     this.abortController?.abort();
+    this.streamAbortController?.abort();
+    this.rowRequests.forEach((request) => request.abort());
+    this.rowRequests.clear();
   }
 
   addFilterSelectTargetConnected() {
@@ -334,6 +343,10 @@ export default class FiltersFormController extends Controller {
     return this.turboStreamRequestValue || this.hasTurboFrameRequestValue || this.hasFiltersInputTarget;
   }
 
+  private get turboFrame():FrameElement|null {
+    return document.getElementById(this.turboFrameRequestValue) as FrameElement|null;
+  }
+
   private addChangeListener(target:HTMLElement) {
     if (!this.liveUpdatesEnabled) { return; }
 
@@ -356,25 +369,81 @@ export default class FiltersFormController extends Controller {
 
   addFilter(event:Event) {
     const filterName = (event.target as HTMLSelectElement).value;
-    this.addFilterByName(filterName);
+    void this.addFilterByName(filterName);
   }
 
-  addFilterByName(filterName:string) {
-    const selectedFilter = this.findTargetByName(filterName, this.filterTargets);
-    if (selectedFilter) {
-      selectedFilter.removeAttribute('hidden');
-      selectedFilter.setAttribute(PENDING_ATTRIBUTE, '');
-    }
+  async addFilterByName(filterName:string) {
     this.setFilterOptionTaken(filterName, true);
     this.addFilterSelectTarget.selectedIndex = 0;
+
+    const selectedFilter = this.findTargetByName(filterName, this.filterTargets) ?? await this.loadFilterRow(filterName);
+    if (!selectedFilter) return;
+
+    selectedFilter.removeAttribute('hidden');
+    selectedFilter.setAttribute(PENDING_ATTRIBUTE, '');
 
     this.focusFilterValueIfPossible(selectedFilter);
 
     this.sendFormLive();
   }
 
+  private async loadFilterRow(filterName:string):Promise<HTMLElement|undefined> {
+    const request = new AbortController();
+    this.rowRequests.set(filterName, request);
+
+    try {
+      const row = await this.fetchFilterRow(filterName, request.signal);
+      if (request.signal.aborted) return undefined;
+
+      const loadedMeanwhile = this.findTargetByName(filterName, this.filterTargets);
+      if (loadedMeanwhile) return loadedMeanwhile;
+
+      const addFilterControl = this.addFilterSelectTarget.closest('.FormControl-spacingWrapper');
+      if (row && addFilterControl) {
+        addFilterControl.before(row);
+        return row;
+      }
+    } catch (error:unknown) {
+      if (request.signal.aborted) return undefined;
+
+      console.error('Error:', error);
+    } finally {
+      if (this.rowRequests.get(filterName) === request) this.rowRequests.delete(filterName);
+    }
+
+    this.setFilterOptionTaken(filterName, false);
+    return undefined;
+  }
+
+  private async fetchFilterRow(filterName:string, signal:AbortSignal):Promise<HTMLElement|null> {
+    const rowsUrl = this.addFilterSelectTarget.dataset.rowsUrl;
+    if (!rowsUrl) return null;
+
+    const url = new URL(rowsUrl, window.location.href);
+    url.searchParams.set('filter_row', filterName);
+
+    const response = await fetch(url, { signal, headers: { Accept: 'text/html' } });
+    if (!response.ok) return null;
+
+    const template = document.createElement('template');
+    template.innerHTML = await response.text();
+    return template.content.querySelector<HTMLElement>(
+      `[data-filter--filters-form-target="filter"][data-filter-name="${CSS.escape(filterName)}"]`,
+    );
+  }
+
+  private readonly cancelRowRequests = () => {
+    this.rowRequests.forEach((request, filterName) => {
+      request.abort();
+      this.setFilterOptionTaken(filterName, false);
+    });
+    this.rowRequests.clear();
+  };
+
   focusFilterValueIfPossible(element:undefined|HTMLElement) {
-    const filterName = element?.getAttribute('data-filter-name');
+    if (!element) return;
+
+    const filterName = element.getAttribute('data-filter-name');
     if (!filterName) return;
 
     const operator = this.findTargetByName(filterName, this.operatorTargets);
@@ -401,6 +470,7 @@ export default class FiltersFormController extends Controller {
     if (target) {
       const destination = target;
       window.setTimeout(() => {
+        if (element.contains(document.activeElement)) return;
         if (canFocus(destination)) destination.focus();
       }, 250);
     }
@@ -610,51 +680,59 @@ export default class FiltersFormController extends Controller {
     const pathName = this.urlPathNameValue || window.location.pathname;
     const search = params.toString();
     const url = `${pathName}${search ? `?${search}` : ''}`;
-    const browserUrl = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
 
     if (this.hasTurboFrameRequestValue) {
-      // Turbo Drive shows its own progress bar for visits, so there is no need to
-      // toggle the global loading indicator here as the other branches below do.
-      visit(url, { frame: this.turboFrameRequestValue, action: 'advance' });
-      return;
-    }
-
-    const loadingIndicator = document.querySelector<HTMLElement>('#global-loading-indicator')!;
-    showElement(loadingIndicator);
-
-    if (this.turboStreamRequestValue) {
-      const previousFilters = this.sentFilters;
-      this.sentFilters = newFilters;
-
-      fetch(url, {
-        headers: {
-          Accept: 'text/vnd.turbo-stream.html',
-        },
-      })
-        .then((response:Response) => response.text())
-        .then((html:string) => {
-          if (this.sentFilters !== newFilters) return;
-
-          if (this.buildFiltersParam(this.currentFilters()) !== newFilters) {
-            this.sentFilters = previousFilters;
-            hideElement(loadingIndicator);
-            return;
-          }
-
-          renderStreamMessage(html);
-          window.history.replaceState(window.history.state, '', browserUrl);
-          hideElement(loadingIndicator);
-        })
-        .catch((error:Error) => {
-          if (this.sentFilters !== newFilters) return;
-
-          this.sentFilters = previousFilters;
-          console.error('Error:', error);
-          hideElement(loadingIndicator);
-        });
+      void this.visitFrame(url, newFilters);
+    } else if (this.turboStreamRequestValue) {
+      void this.fetchStream(url, newFilters);
     } else {
+      showLoadingIndicator();
       window.location.href = url;
     }
+  }
+
+  private visitFrame(url:string, newFilters:string):Promise<void> {
+    // visit() snapshots the page for history; keep a previous request's indicator out of it.
+    hideLoadingIndicator();
+    visit(url, { frame: this.turboFrameRequestValue, action: 'advance' });
+    this.sentFilters = newFilters;
+
+    const { turboFrame } = this;
+    const responded = turboFrame ? frameResponded(turboFrame) : Promise.resolve();
+    const settled = responded.then(() => { this.sentFilters = null; });
+    return withLoadingIndicator(settled);
+  }
+
+  private fetchStream(url:string, newFilters:string):Promise<void> {
+    const { pathname, hash } = window.location;
+    const browserUrl = `${pathname}${new URL(url, window.location.href).search}${hash}`;
+
+    this.streamAbortController?.abort();
+    const request = new AbortController();
+    this.streamAbortController = request;
+    this.sentFilters = newFilters;
+
+    const response = fetch(url, { signal: request.signal, headers: { Accept: 'text/vnd.turbo-stream.html' } })
+      .then(async (fetched) => {
+        const html = await fetched.text();
+        if (this.buildFiltersParam(this.currentFilters()) !== newFilters) return;
+
+        renderStreamMessage(html);
+        if (fetched.ok) {
+          window.history.replaceState(window.history.state, '', browserUrl);
+        }
+      })
+      .catch((error:unknown) => {
+        if (request.signal.aborted) return;
+
+        console.error('Error:', error);
+      })
+      .finally(() => {
+        if (this.streamAbortController === request) this.sentFilters = null;
+      });
+
+    // A newer request owns the indicator once it has replaced this one.
+    return withLoadingIndicator(response, () => this.streamAbortController === request);
   }
 
   private writeFiltersToHiddenInput() {

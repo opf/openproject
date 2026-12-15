@@ -110,19 +110,11 @@ module Pages
     end
 
     def click_row_action!(row, action)
-      action_menu_button = row.find(:link_or_button) { it.has_selector?("svg.octicon-kebab-horizontal") }
+      row.click_button(accessible_name: I18n.t(:button_actions))
 
-      action_menu_button.click
-
-      # quick and dirty fix for popover element not recognized as visible (and then as interactible)
-      # https://github.com/teamcapybara/capybara/issues/2755
-      # https://github.com/SeleniumHQ/selenium/issues/13700
-      anchored_position = action_menu_button.find(:xpath, "./ancestor::action-menu//anchored-position")
-      anchored_position.execute_script("this.removeAttribute('popover')")
-
-      row.click_on(action)
-
-      anchored_position.execute_script("this.setAttribute('popover', 'auto')")
+      within(:menu) do
+        find(:menuitem, action, exact: true).click
+      end
     end
 
     def find_dialog(title)
@@ -194,9 +186,9 @@ module Pages
     def has_group_membership?(user_name)
       user = find_user(user_name)
 
-      remove_dialog_id = user.find(:link_or_button, "Remove member", visible: false)["data-show-dialog-id"]
-      user.has_selector?(:link_or_button, "Manage roles", visible: false) &&
-        page.find("dialog##{remove_dialog_id}", visible: false).has_no_selector?(:button, "Remove", visible: false)
+      remove_dialog_id = user.find(:link_or_button, "Remove member", visible: :all)["data-show-dialog-id"]
+      user.has_selector?(:link_or_button, "Manage roles", visible: :all) &&
+        page.find("dialog##{remove_dialog_id}", visible: :all).has_no_selector?(:button, "Remove", visible: :all)
     end
 
     def has_roles?(user_name, roles, group: false)

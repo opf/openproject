@@ -45,7 +45,8 @@ module API
 
         property :position
 
-        property :backlog
+        property :backlog,
+                 writable: false
 
         associated_resource :meeting,
                             link: ->(*) {

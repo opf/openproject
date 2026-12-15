@@ -33,12 +33,11 @@ module Sprints::Scopes::OrderByActivity
   class_methods do
     def order_by_activity
       order(
-        Arel.sql("CASE status WHEN 'active' THEN 0 WHEN 'in_planning' THEN 1 ELSE 2 END"),
-        arel_table[:start_date].asc.nulls_last,
-        arel_table[:finish_date].asc.nulls_last,
-        arel_table[:name].asc,
-        arel_table[:id].asc
-      )
+        Arel::Nodes::Case.new
+          .when(arel_table[:completed_at].not_eq(nil)).then(2)
+          .when(arel_table[:started_at].not_eq(nil)).then(0)
+          .else(1).asc
+      ).order_by_date
     end
   end
 end

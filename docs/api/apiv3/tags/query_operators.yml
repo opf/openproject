@@ -18,4 +18,4 @@ description: |-
   | :--------------: | ------------------------------------------------------ | ----------- | -------------------------------- | -------------------- |
   | id               | Query operator id                                      | String      | not null                         | READ                 |
   | name             | Query operator name                                    | String      | not null                         | READ                 |
-name: Query Operators
+name: Query operators

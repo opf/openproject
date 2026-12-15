@@ -31,6 +31,56 @@ module AI
   module TextTransforms
     class ResultPaneComponent
       class Footer < Section
+        COPY_CONTROLLER = "ai-text-transform-copy"
+
+        private
+
+        def variant
+          done? && pane.copy_only? ? "copy_only" : state
+        end
+
+        def copy_button
+          copy = Primer::Beta::ClipboardCopy.new(
+            value: pane.applicable_text,
+            classes: "Button Button--primary Button--medium",
+            data: { controller: COPY_CONTROLLER, action: "clipboard-copy->#{COPY_CONTROLLER}#copied" }
+          )
+          render(copy) do
+            content_tag(:span, class: "Button-content") do
+              content_tag(:span, copy_labels, class: "Button-label op-ai-result-pane--copy-label")
+            end
+          end
+        end
+
+        def copy_labels
+          content_tag(:span, label(:copy), data: { "#{COPY_CONTROLLER}-target": "label" }) +
+            content_tag(:span, label(:copied), class: "v-hidden", data: { "#{COPY_CONTROLLER}-target": "copiedLabel" })
+        end
+
+        def state_data
+          {
+            **target(:state),
+            state:,
+            run: pane.run&.uuid,
+            seq: pane.last_seq,
+            request_id: pane.request_id,
+            poll_url:
+          }
+        end
+
+        def poll_url
+          ai_text_transform_pane_path(pane.uuid, **form_params) if pane.run
+        end
+
+        def form_params
+          { request_id: pane.request_id, scope: pane.scope, **pane.context_ids }
+        end
+
+        def pane_form(id:, url:, method:, fields: form_params)
+          form_with(url:, method:, id:) do
+            safe_join(fields.map { |name, value| hidden_field_tag(name, value, id: nil) })
+          end
+        end
       end
     end
   end

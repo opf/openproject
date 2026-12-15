@@ -31,6 +31,10 @@ class Category < ApplicationRecord
   belongs_to :project
   belongs_to :assigned_to, class_name: "Principal"
   has_many :work_packages, dependent: :nullify
+  has_many :work_package_categories, dependent: :delete_all
+  has_many :categorized_work_packages, through: :work_package_categories, source: :work_package
+
+  scope :alphabetical, -> { order(arel_table[:name].lower, arel_table[:id]) }
 
   validates :name,
             uniqueness: { scope: [:project_id], case_sensitive: false },
@@ -48,10 +52,17 @@ class Category < ApplicationRecord
   # Destroy the category
   # If a category is specified, issues are reassigned to this category
   def destroy(reassign_to = nil)
-    if reassign_to && reassign_to.is_a?(Category) && reassign_to.project == project
-      WorkPackage.where("category_id = #{id}").update_all("category_id = #{reassign_to.id}")
+    transaction do
+      work_package_ids = work_package_categories.pluck(:work_package_id) | work_packages.pluck(:id)
+
+      if reassign_to.is_a?(Category) && reassign_to.project == project
+        reassign_work_package_categories_to(reassign_to)
+      end
+
+      destroy_without_reassign.tap do |destroyed|
+        resync_first_category(work_package_ids) if destroyed
+      end
     end
-    destroy_without_reassign
   end
 
   def <=>(other)
@@ -59,4 +70,26 @@ class Category < ApplicationRecord
   end
 
   def to_s; name end
+
+  private
+
+  def reassign_work_package_categories_to(other)
+    work_package_categories
+      .where.not(work_package_id: other.work_package_categories.select(:work_package_id))
+      .update_all(category_id: other.id, updated_at: Time.current)
+  end
+
+  # TODO: remove on FND-288, together with the single-value category_id column it keeps in sync.
+  def resync_first_category(work_package_ids)
+    return if work_package_ids.empty?
+
+    first_category_id = WorkPackageCategory
+                          .joins(:category)
+                          .where(WorkPackageCategory.arel_table[:work_package_id].eq(WorkPackage.arel_table[:id]))
+                          .merge(Category.alphabetical)
+                          .limit(1)
+                          .select(:category_id)
+
+    WorkPackage.where(id: work_package_ids).update_all(["category_id = (?)", first_category_id])
+  end
 end

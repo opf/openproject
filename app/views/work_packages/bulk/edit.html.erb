@@ -38,7 +38,7 @@ See COPYRIGHT and LICENSE files for more details.
     )
   end
 %>
-<ul>
+<ul class="pl-4">
   <% @work_packages.each do |wp| %>
     <li>
       <%= link_to(h("#{wp.type} #{wp.formatted_id}"), work_package_path(wp)) %>:
@@ -122,14 +122,17 @@ See COPYRIGHT and LICENSE files for more details.
             </div>
           </div>
           <% if @project %>
+            <% multiple_categories = Setting::WorkPackageMultipleCategories.active? %>
             <div class="form--field">
-              <%= styled_label_tag :work_package_category_id, WorkPackage.human_attribute_name(:category) %>
+              <%= styled_label_tag :work_package_category_ids,
+                                   WorkPackage.human_attribute_name(multiple_categories ? :categories : :category) %>
               <div class="form--field-container">
                 <%= styled_select_tag(
-                      "work_package[category_id]",
+                      "work_package[category_ids][]",
                       content_tag("option", t(:label_none), value: "none") +
                       options_from_collection_for_select(@project.categories, :id, :name),
-                      include_blank: t(:label_no_change_option)
+                      include_blank: t(:label_no_change_option),
+                      multiple: multiple_categories
                     ) %>
               </div>
             </div>
@@ -174,20 +177,18 @@ See COPYRIGHT and LICENSE files for more details.
               </div>
             </div>
           <% end %>
-          <% if OpenProject::FeatureDecisions.work_package_labels_active? %>
-            <div class="form--field">
-              <%= styled_label_tag :work_package_label_ids, WorkPackage.human_attribute_name(:labels) %>
-              <div class="form--field-container">
-                <%= styled_select_tag(
-                      "work_package[label_ids][]",
-                      content_tag("option", t(:label_none), value: "none") +
-                      options_from_collection_for_select(Label.order(Arel.sql("LOWER(name)")), :id, :name),
-                      include_blank: t(:label_no_change_option),
-                      multiple: true
-                    ) %>
-              </div>
+          <div class="form--field">
+            <%= styled_label_tag :work_package_label_ids, WorkPackage.human_attribute_name(:labels) %>
+            <div class="form--field-container">
+              <%= styled_select_tag(
+                    "work_package[label_ids][]",
+                    content_tag("option", t(:label_none), value: "none") +
+                    options_from_collection_for_select(Label.order(Arel.sql("LOWER(name)")), :id, :name),
+                    include_blank: t(:label_no_change_option),
+                    multiple: true
+                  ) %>
             </div>
-          <% end %>
+          </div>
           <% @custom_fields.each do |custom_field| %>
             <div class="form--field">
               <%= blank_custom_field_label_tag("work_package", custom_field) %>

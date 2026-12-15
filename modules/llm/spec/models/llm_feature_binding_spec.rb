@@ -28,47 +28,53 @@
 #++
 
 require "spec_helper"
+require_module_spec_helper
 
 RSpec.describe LlmFeatureBinding do
-  let(:connection) { create(:llm_connection, :with_models) }
+  let(:provider) { create(:inference_provider, :with_models) }
+  let(:connection) { LlmConnection.current }
 
-  def bind(model_id)
-    connection.feature_bindings.new(feature_key: "description_assistant", model_id:)
+  let(:llm_model) { provider.models.find_by!(external_id: "qwen3.6-27b") }
+
+  def bind(llm_model)
+    connection.feature_bindings.new(feature_key: "description_assistant", llm_model:)
   end
 
   describe "the bound model" do
     it "may be one the connection offers" do
-      expect(bind("qwen3.6-27b")).to be_valid
+      expect(bind(llm_model)).to be_valid
     end
 
     it "may be left blank to inherit the connection default" do
       expect(bind(nil)).to be_valid
     end
 
-    it "must be one the connection offers" do
-      binding = bind("no-such-model")
+    it "must be a stored model" do
+      binding = connection.feature_bindings.new(feature_key: "description_assistant",
+                                                llm_model_id: LlmModel.maximum(:id).to_i + 1)
 
       expect(binding).not_to be_valid
-      expect(binding.errors.details[:model_id]).to include(error: :not_available)
+      expect(binding.errors.details[:llm_model_id]).to include(error: :not_available)
     end
 
     it "must not be one an administrator switched off" do
-      connection.models.find_by!(external_id: "qwen3.6-27b").update!(active: false)
+      llm_model.update!(active: false)
 
-      expect(bind("qwen3.6-27b")).not_to be_valid
+      expect(bind(llm_model)).not_to be_valid
     end
 
     # A catalogue that shrinks underneath a stored binding must not block every
     # later save of it; the page flags the binding as dangling instead.
     it "is not checked again while it stays the same" do
-      binding = bind("qwen3.6-27b").tap(&:save!)
-      connection.models.find_by!(external_id: "qwen3.6-27b").update!(active: false)
+      binding = bind(llm_model).tap(&:save!)
+      llm_model.update!(active: false)
 
       expect(binding.reload).to be_valid
+      expect(binding).to be_dangling
     end
 
     it "reports a missing connection instead of raising" do
-      binding = described_class.new(feature_key: "description_assistant", model_id: "qwen3.6-27b")
+      binding = described_class.new(feature_key: "description_assistant", llm_model:)
 
       expect(binding).not_to be_valid
       expect(binding.errors.details[:llm_connection]).to include(error: :blank)
@@ -76,52 +82,29 @@ RSpec.describe LlmFeatureBinding do
   end
 
   describe "inheriting the connection default" do
-    let(:connection) do
-      create(:llm_connection, :with_models,
+    let!(:provider) do
+      create(:inference_provider, :with_models,
              default_chat_model_identifier: "qwen3.6-27b",
              default_embedding_model_identifier: "bge-m3")
     end
 
-    it "resolves to the identifier the server knows the default model by" do
+    it "resolves to the default model" do
       binding = bind(nil).tap(&:save!)
 
-      expect(binding.resolved_model_id).to eq("qwen3.6-27b")
+      expect(binding.resolved_model).to eq(llm_model)
       expect(binding).not_to be_dangling
-    end
-
-    it "writes that identifier down when the binding is locked" do
-      binding = create(:llm_feature_binding, llm_connection: connection, feature_key: "semantic_search")
-
-      binding.update!(locked_at: Time.current)
-
-      expect(binding.reload.model_id).to eq("bge-m3")
     end
   end
 
-  describe "a binding locked on one deployment" do
-    let(:binding) do
-      bind("qwen3.6-27b").tap(&:save!).tap { it.update!(locked_at: Time.current) }
-    end
+  describe "the semantic index for a chat feature" do
+    include_context "with an embedding model offered"
 
-    it "remembers which deployment it was locked on" do
-      expect(binding.locked_deployment_fingerprint).to eq(connection.settings_fingerprint)
-    end
+    it "is rejected" do
+      binding = connection.feature_bindings.new(feature_key: "description_assistant",
+                                                semantic_index: create(:semantic_index, :ready))
 
-    it "is intact while the connection still points there" do
-      expect(binding).not_to be_dangling
-    end
-
-    it "dangles once the connection points elsewhere, although the model name is still offered" do
-      binding
-      connection.update_columns(base_url: "https://elsewhere.example/v1")
-
-      expect(binding.reload).to be_dangling
-    end
-
-    it "dangles when the lock does not say which deployment it was taken on" do
-      binding.update_columns(locked_deployment_fingerprint: nil)
-
-      expect(binding.reload).to be_dangling
+      expect(binding).not_to be_valid
+      expect(binding.errors.details[:semantic_index]).to contain_exactly({ error: :not_for_chat_feature })
     end
   end
 end

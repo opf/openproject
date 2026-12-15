@@ -26,12 +26,12 @@ pt-PT:
         select: Seleccionar ficheiros
         select_all: Selecionar tudo
         selection:
-          none: Select files to link
-          one: Link %{count} file
-          other: Link %{count} files
+          none: Selecionar ficheiros a vincular
+          one: Ligar %{count} ficheiro
+          other: Vincular %{count} ficheiros
         success_create:
-          one: Successfully created %{count} file link.
-          other: Successfully created %{count} file links.
+          one: "%{count} ligação de ficheiro criada com sucesso."
+          other: "%{count} ligações de ficheiros criadas com sucesso."
         tooltip:
           not_found: Este ficheiro não foi encontrado.
           not_logged_in: Inicie sessão no armazenamento para aceder a este ficheiro.

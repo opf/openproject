@@ -25,45 +25,54 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import {
-  attachClosestEdge,
-  type Edge,
-  extractClosestEdge,
-} from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
-import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import { formatURLsForExternal } from '@atlaskit/pragmatic-drag-and-drop/element/format-urls-for-external';
-import { preserveOffsetOnSource } from '@atlaskit/pragmatic-drag-and-drop/element/preserve-offset-on-source';
-import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
-import { preventUnhandled } from '@atlaskit/pragmatic-drag-and-drop/prevent-unhandled';
+import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge';
+import { extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge';
+import { type Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/types';
+import { combine } from '@atlaskit/pragmatic-drag-and-drop/utils/combine';
+import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
+import { formatURLsForExternal } from '@atlaskit/pragmatic-drag-and-drop/utils/format-urls-for-external';
+import { preserveOffsetOnSource } from '@atlaskit/pragmatic-drag-and-drop/utils/preserve-offset-on-source';
+import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview';
+import { getElementFromPointWithoutHoneypot } from '@atlaskit/pragmatic-drag-and-drop/get-element-from-point-without-honey-pot';
+import { preventUnhandled } from '@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled';
 import { type Input } from '@atlaskit/pragmatic-drag-and-drop/types';
 import { Controller, type ActionEvent } from '@hotwired/stimulus';
 import type { ActionMenuElement } from '@openproject/primer-view-components/app/components/primer/alpha/action_menu/action_menu_element';
+import { suspendDraggableWhileEditing } from 'core-common/drag-and-drop/suspend-draggable-while-editing';
+import { platformBadgesMultiUrlDrags } from 'core-common/platform';
 import { closestDragBlockingElement } from 'core-stimulus/helpers/interactive-element-helper';
 import {
+  clearDragSource,
+  isDragSource,
+  markDragSource,
   permittedDestinationsAllowDrop,
   isItemFromRoot,
-  sortableItemData,
+  sortableDragSourceData,
   sortableItemIdentity,
-  type RootAwareChild,
-  type SortableItemData,
+  type RegisteredRootAwareChild,
+  type SortableDragSourceData,
   type SortableListsRoot,
 } from './drag-and-drop';
 import {
+  dragDisabledByRoot,
   isMoveDirection,
   isOrderableItem,
   itemMobility,
   resolveItemExternalUrl,
   resolveItemLabel,
   sortableItemSelector,
+  type DestinationIdentity,
 } from './list-dom';
 import { webLinkHref } from './external-data';
+import { MenuEvents } from './menu-events';
+import { MoveMenu } from './move-menu';
 import { renderDragPreview } from './preview';
+import { RenderedMenuScope } from './rendered-menu-scope';
 
 type CleanupFn = () => void;
 
-export default class ItemController extends Controller<HTMLElement> implements RootAwareChild {
-  static targets = ['handle', 'preview', 'moveItem', 'moveMenu', 'moveDivider', 'focus'];
+export default class ItemController extends Controller<HTMLElement> implements RegisteredRootAwareChild {
+  static targets = ['handle', 'preview', 'moveItem', 'moveMenu', 'moveDivider', 'moveUnavailable', 'focus'];
   static elements = { menu: 'action-menu' };
 
   static values = {
@@ -92,6 +101,7 @@ export default class ItemController extends Controller<HTMLElement> implements R
   declare readonly moveMenuTarget:HTMLElement;
   declare readonly hasMoveMenuTarget:boolean;
   declare readonly moveDividerTarget:HTMLElement;
+  declare readonly moveUnavailableTargets:HTMLElement[];
   declare readonly hasMoveDividerTarget:boolean;
   declare readonly focusTarget:HTMLElement;
   declare readonly hasFocusTarget:boolean;
@@ -105,22 +115,24 @@ export default class ItemController extends Controller<HTMLElement> implements R
   private cleanupFn?:CleanupFn;
   private dropIndicatorElement?:HTMLElement;
   private root?:SortableListsRoot;
+  private moveRefreshScheduled = false;
+  // URLs this drag handed the platform; Pragmatic builds the external payload
+  // before the preview.
+  private externalUrlCount = 0;
 
-  private readonly onMenuToggle = (event:Event):void => {
-    // The toggle event does not bubble, so listen in capture phase; recompute
-    // availability whenever the card menu opens, since a reorder can have
-    // shifted siblings meanwhile. Read newState by duck typing rather than
-    // `instanceof ToggleEvent` so a browser without the ToggleEvent global
-    // cannot throw.
-    if ((event as ToggleEvent).newState === 'open') {
-      this.refreshMoveMenuAvailability();
-    }
-  };
+  private menus?:MenuEvents;
 
   connect():void {
     this.warnOnMissingValues();
     this.register();
-    this.element.addEventListener('toggle', this.onMenuToggle, true);
+    // An optimistic in-list drag leaves the server-rendered direction
+    // availability stale, so it is recomputed when the card's own menu opens.
+    this.menus = new MenuEvents(
+      this.element,
+      { opened: () => this.refreshMoveMenuAvailability() },
+      (menu) => this.hasMenuElement && menu === this.menuElement,
+    );
+    this.menus.start();
   }
 
   disconnect():void {
@@ -130,34 +142,41 @@ export default class ItemController extends Controller<HTMLElement> implements R
     this.clearDropIndicator();
     this.cleanupFn?.();
     this.cleanupFn = undefined;
-    this.element.removeEventListener('toggle', this.onMenuToggle, true);
+    this.menus?.stop();
+    this.menus = undefined;
     this.disconnectRoot();
   }
 
-  // A move item entering the DOM (inline or via a deferred fragment) triggers
-  // an availability refresh here, but `this.root` is usually still unset at
-  // this point (the outlet's connectRoot callback runs later), so this call
-  // typically no-ops. The menu-open toggle handler is what actually
-  // establishes correct availability, refreshing on every open once the root
-  // is connected and after any reorder has shifted siblings. No
-  // include-fragment knowledge, so both hooks work for any menu.
+  // Gates move items that arrive in a deferred menu fragment, after the
+  // open toggle has already refreshed availability. The callback fires for
+  // every item of the fragment, so the refresh waits for the last one.
   moveItemTargetConnected():void {
-    this.refreshMoveMenuAvailability();
+    if (this.moveRefreshScheduled) {
+      return;
+    }
+
+    this.moveRefreshScheduled = true;
+    queueMicrotask(() => {
+      this.moveRefreshScheduled = false;
+      this.refreshMoveMenuAvailability();
+    });
   }
 
   move(event:ActionEvent):void {
-    const item = event.currentTarget;
-    if (!isOrderableItem(this.element) || !this.hasMenuElement || !(item instanceof HTMLElement)) {
-      return;
-    }
-
-    if (this.menuElement.isItemDisabled(item) || this.menuElement.isItemHidden(item)) {
-      return;
-    }
+    const item = this.moveMenu()?.activatable(event.currentTarget);
+    if (!item || !isOrderableItem(this.element)) return;
 
     const { direction } = event.params;
     if (isMoveDirection(direction)) {
-      this.root?.moveInDirection(this.element, direction);
+      this.root?.moveInDirection(this.element, direction, RenderedMenuScope.of(item));
+    }
+  }
+
+  moveToDestination(event:ActionEvent):void {
+    const item = this.moveMenu()?.activatable(event.currentTarget);
+    const form = item?.querySelector('form');
+    if (form) {
+      this.root?.moveToDestination(form);
     }
   }
 
@@ -189,8 +208,9 @@ export default class ItemController extends Controller<HTMLElement> implements R
   private register():void {
     this.cleanupFn = combine(
       // A non-movable item registers no draggable but stays a drop target:
-      // its movable neighbors still anchor on it.
-      isOrderableItem(this.element) ? this.registerDraggable() : () => undefined,
+      // its movable neighbors still anchor on it. Nor does any item of a root
+      // that only selects.
+      isOrderableItem(this.element) && !dragDisabledByRoot(this.element) ? this.registerDraggable() : () => undefined,
       this.registerDropTarget(),
     );
   }
@@ -215,9 +235,8 @@ export default class ItemController extends Controller<HTMLElement> implements R
   }
 
   private registerDraggable():CleanupFn {
-    return draggable({
+    const draggableCleanup = draggable({
       element: this.element,
-      ...(this.hasHandleTarget ? { dragHandle: this.handleTarget } : {}),
       // Native drag data for consumers outside this window (other browser
       // windows, editors, chat apps). Optional: items without an external
       // URL expose nothing, exactly as before.
@@ -226,33 +245,56 @@ export default class ItemController extends Controller<HTMLElement> implements R
       } : {}),
       canDrag: ({ input }) => {
         const { root } = this;
-        if (root == null || root.busy || root.dragRefused(this.element)) {
+        if (root == null || root.busy || !this.canDragFromPoint(input.clientX, input.clientY)) {
           return false;
         }
-        return this.canDragFromPoint(input.clientX, input.clientY);
+
+        // After the point check: a press on a button inside the card must
+        // not announce an oversized batch for a drag that never starts.
+        return !root.beginDrag(this.element).refused;
       },
       getInitialData: () => this.getItemData(),
       onDragStart: () => {
-        this.root?.markDragBatch();
+        // The root's monitor starts its session and marks the batch. The item
+        // marks itself only when the root lost its session after permitting
+        // the drag, such as a disconnect in between.
+        if (!this.root?.dragSession) {
+          markDragSource(this.element);
+        }
         // Cancels drops landing outside registered drop targets. This also
         // guards the external data channel: a misdropped card carrying
         // text/uri-list would otherwise navigate the current tab to that URL.
         preventUnhandled.start();
-        this.element.setAttribute('data-dragging', 'source');
       },
       onDrop: () => {
+        this.externalUrlCount = 0;
         preventUnhandled.stop();
         this.clearDropIndicator();
-        this.element.removeAttribute('data-dragging');
+        // The root's monitor ends the session and clears every mark under
+        // it; the item cleans up only the mark it set itself above.
+        if (!this.root?.dragSession) {
+          clearDragSource(this.element);
+        }
       },
       onGenerateDragPreview: ({ location, nativeSetDragImage }) => {
-        // Pragmatic dispatches this before onDragStart, so the batch has to
-        // be frozen by the time the preview renders.
-        const batchSize = this.root?.freezeDragBatch(this.element) ?? 1;
+        // Pragmatic dispatches this before onDragStart, so the batch is
+        // frozen here, in time for the preview to show its size.
+        const dragSession = this.root?.dragSession;
+        dragSession?.freeze();
+        const batchSize = dragSession?.frozenSize ?? 1;
 
         if (!this.hasPreviewTarget) {
           return;
         }
+
+        const showBatchBadge = batchSize === 1 || !this.platformBadgesBatch(batchSize);
+        const sourceRect = this.previewTarget.getBoundingClientRect();
+        const badgeAnchor = batchSize > 1 && showBatchBadge
+          ? {
+            x: Math.max(0, Math.min(location.current.input.clientX - sourceRect.left, sourceRect.width)),
+            y: Math.max(0, Math.min(location.current.input.clientY - sourceRect.top, sourceRect.height)),
+          }
+          : undefined;
 
         setCustomNativeDragPreview({
           nativeSetDragImage,
@@ -278,10 +320,14 @@ export default class ItemController extends Controller<HTMLElement> implements R
             sourceElement: this.element,
             container,
             batchSize,
+            showBatchBadge,
+            badgeAnchor,
           }),
         });
       },
     });
+
+    return combine(suspendDraggableWhileEditing(this.element), draggableCleanup);
   }
 
   private registerDropTarget():CleanupFn {
@@ -302,7 +348,7 @@ export default class ItemController extends Controller<HTMLElement> implements R
         return isItemFromRoot(root.element, source.data)
           && source.data.itemId !== this.idValue
           && source.data.type === this.typeValue
-          && !this.element.hasAttribute('data-dragging')
+          && !isDragSource(this.element)
           && permittedDestinationsAllowDrop(source.data, this.root?.ownerDestinationOf(this.element) ?? null);
       },
       // Only the identity a drop needs; the batch-aware fields are computed
@@ -329,16 +375,22 @@ export default class ItemController extends Controller<HTMLElement> implements R
     });
   }
 
+  // Checks the handle itself instead of passing it to Pragmatic as
+  // `dragHandle`, which would bind the element present at registration and
+  // miss a handle that a render without a morph replaced.
   private canDragFromPoint(clientX:number, clientY:number):boolean {
-    const target = this.element.ownerDocument.elementFromPoint(clientX, clientY);
+    const target = getElementFromPointWithoutHoneypot({ x: clientX, y: clientY });
+
+    if (this.hasHandleTarget) {
+      return this.handleTarget.contains(target)
+        && closestDragBlockingElement(target, this.handleTarget) == null;
+    }
 
     if (!(target instanceof Element) || !this.element.contains(target)) {
       return true;
     }
 
-    const dragHandle = this.hasHandleTarget ? this.handleTarget : this.element;
-
-    return closestDragBlockingElement(target, dragHandle) == null;
+    return closestDragBlockingElement(target, this.element) == null;
   }
 
   // Stickiness bridges the gaps between rows so the drop indicator does not
@@ -361,14 +413,23 @@ export default class ItemController extends Controller<HTMLElement> implements R
       && input.clientY <= lastRow.getBoundingClientRect().bottom;
   }
 
+  // Our count would repeat the platform's only when every batch member
+  // became one of its dragged URLs.
+  private platformBadgesBatch(batchSize:number):boolean {
+    return platformBadgesMultiUrlDrags()
+      && this.externalUrlCount > 1
+      && this.externalUrlCount === batchSize;
+  }
+
   // Every member of the prospective batch, so an external drop receives the
   // whole block; text/html joins in as one link per labeled member.
   private externalDragData():Record<string, string> {
-    const members = this.root?.externalDragItems(this.element) ?? [this.element];
+    const members = this.root?.dragSession?.members ?? [this.element];
     const entries = members
       .map((member) => ({ url: resolveItemExternalUrl(member), label: resolveItemLabel(member) }))
       .filter((entry):entry is { url:string; label:string|null } => entry.url !== null);
     const urls = entries.map((entry) => entry.url);
+    this.externalUrlCount = urls.length;
     const data:Record<string, string> = {
       'text/uri-list': formatURLsForExternal(urls),
       'text/plain': urls.join('\n'),
@@ -391,18 +452,23 @@ export default class ItemController extends Controller<HTMLElement> implements R
     return data;
   }
 
-  private getItemData():SortableItemData {
-    return sortableItemData({
+  private getItemData():SortableDragSourceData {
+    const dragSession = this.root?.dragSession;
+
+    return sortableDragSourceData({
       itemId: this.idValue,
       type: this.typeValue,
       rootElement: this.root?.element ?? null,
-      // A rootless item can carry no batch, so its own mobility is the
-      // whole answer, and it can name no list either: anything short of free
-      // movement leaves it accepting nothing.
-      permittedDestinations: this.root
-        ? this.root.dragPermittedDestinations(this.element)
-        : (itemMobility(this.element) === 'free' ? null : []),
+      permittedDestinations: dragSession
+        ? dragSession.permittedDestinations()
+        : this.unbatchedPermittedDestinations(),
     });
+  }
+
+  // Without a session the item cannot name its own list, so anything short
+  // of free movement leaves it accepting nothing.
+  private unbatchedPermittedDestinations():DestinationIdentity[]|null {
+    return itemMobility(this.element) === 'free' ? null : [];
   }
 
   private renderDropIndicator(edge:Edge|null) {
@@ -432,7 +498,7 @@ export default class ItemController extends Controller<HTMLElement> implements R
     }
 
     let next = this.element.nextElementSibling;
-    while (next instanceof HTMLElement && next.matches(sortableItemSelector) && next.hasAttribute('data-dragging')) {
+    while (next instanceof HTMLElement && next.matches(sortableItemSelector) && isDragSource(next)) {
       next = next.nextElementSibling;
     }
 
@@ -464,7 +530,8 @@ export default class ItemController extends Controller<HTMLElement> implements R
 
   private refreshMoveMenuAvailability():void {
     const root = this.root;
-    if (!root || !this.hasMenuElement) {
+    const moveMenu = this.moveMenu();
+    if (!root || !moveMenu) {
       return;
     }
 
@@ -475,68 +542,28 @@ export default class ItemController extends Controller<HTMLElement> implements R
       return;
     }
 
-    let available = 0;
-    for (const item of this.moveItemTargets) {
-      // Outside a Stimulus action there is no event.params, so read the
-      // param's backing attribute directly.
-      const direction = item.getAttribute(`data-${this.identifier}-direction-param`);
-      const enabled = isMoveDirection(direction) && availability[direction];
-      this.setAvailability(item, enabled);
-      if (enabled) {
-        available += 1;
-      }
-    }
-
-    if (this.hasMoveMenuTarget) {
-      this.setAvailability(this.moveMenuTarget, available > 0);
-    }
-
-    this.refreshMoveDivider();
+    moveMenu.gate(availability, () => root.actionScopeFor(this.element).items.length);
   }
 
-  // The divider that opens the move group is rendered server-side from a
-  // permission check alone, so hiding the last entry below it would otherwise
-  // leave a separator with nothing to separate. It never goes through
-  // setAvailability: `disableItem` writes to the item's `.ActionListContent`,
-  // which a divider does not have — and in that mode the group stays visible
-  // anyway, only disabled.
-  private refreshMoveDivider():void {
-    if (!this.hasMoveDividerTarget || !this.hideUnavailableValue) {
-      return;
+  private moveMenu():MoveMenu|null {
+    if (!this.hasMenuElement) {
+      return null;
     }
 
-    const divider = this.moveDividerTarget;
-    let sibling = divider.nextElementSibling;
-
-    while (sibling) {
-      if (!sibling.hasAttribute('hidden')) {
-        divider.removeAttribute('hidden');
-        return;
-      }
-
-      sibling = sibling.nextElementSibling;
-    }
-
-    divider.setAttribute('hidden', 'hidden');
-  }
-
-  // Availability goes through the action-menu element's API: disableItem sets the
-  // ActionListItem--disabled class plus aria-disabled on the item's content, and
-  // hideItem toggles hidden. It operates on any descendant li, including the ones
-  // in the nested move submenu. Default is hide; hideUnavailable=false switches to disable.
-  private setAvailability(item:HTMLElement, available:boolean):void {
-    const menu = this.menuElement;
-
-    if (this.hideUnavailableValue) {
-      if (available) {
-        menu.showItem(item);
-      } else {
-        menu.hideItem(item);
-      }
-    } else if (available) {
-      menu.enableItem(item);
-    } else {
-      menu.disableItem(item);
-    }
+    return new MoveMenu(
+      this.menuElement,
+      {
+        items: this.moveItemTargets,
+        submenu: this.hasMoveMenuTarget ? this.moveMenuTarget : null,
+        divider: this.hasMoveDividerTarget ? this.moveDividerTarget : null,
+        explanations: this.moveUnavailableTargets,
+      },
+      {
+        hideUnavailable: this.hideUnavailableValue,
+        // Outside a Stimulus action there is no event.params, so the move
+        // menu reads the param's backing attribute directly.
+        directionAttribute: `data-${this.identifier}-direction-param`,
+      },
+    );
   }
 }

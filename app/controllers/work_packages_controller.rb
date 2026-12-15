@@ -142,7 +142,8 @@ class WorkPackagesController < ApplicationController
   def export_dialog
     respond_with_dialog WorkPackages::Exports::ModalDialogComponent.new(query: @query,
                                                                         project: @query.project,
-                                                                        title: params[:title])
+                                                                        title: params[:title],
+                                                                        pdf_export_type: params[:pdf_export_type])
   end
 
   def assign_to_me
@@ -173,15 +174,11 @@ class WorkPackagesController < ApplicationController
   end
 
   def work_package_exporter
-    case params[:template]
-    when "contract"
-      WorkPackage::PDFExport::DocumentGenerator.new(work_package, params)
-    when "artefact"
-      WorkPackage::PDFExport::Artefact.new(work_package, params)
-    else
-      # when "attributes"
-      WorkPackage::PDFExport::WorkPackageToPdf.new(work_package, params)
-    end
+    template_id = params[:template]
+    template = work_package.type_variant.pdf_export_templates.find(template_id)
+    exporter = template&.exporter || WorkPackage::PDFExport::WorkPackageToPdf
+
+    exporter.new(work_package, params)
   end
 
   def show_conflict_flash_message
@@ -286,7 +283,8 @@ class WorkPackagesController < ApplicationController
     return false if @query.new_record?
 
     relevant_keys = %i[format columns show_relations show_descriptions long_text_fields
-                       show_images gantt_mode gantt_width paper_size]
+                       show_images gantt_mode gantt_width gantt_include_without_dates gantt_repeat_id
+                       paper_size]
 
     user_settings = params.slice(*relevant_keys)
 
@@ -296,6 +294,8 @@ class WorkPackagesController < ApplicationController
 
     export_settings = @query.export_settings_for(user_settings[:format])
     export_settings.settings = user_settings
+    return export_settings.touch unless export_settings.changed?
+
     export_settings.save
   end
 

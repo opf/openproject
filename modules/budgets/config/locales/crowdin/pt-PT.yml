@@ -108,7 +108,7 @@ pt-PT:
   events:
     budget: Orçamento editado
   help_click_to_edit: Clique aqui para editar.
-  help_currency_format: Format of displayed currency values. %n is replaced with the currency value, %u is replaced with the currency unit.
+  help_currency_format: Formato dos valores de moeda apresentados. %n é substituído pelo valor da moeda e %u é substituído pela unidade monetária.
   help_override_rate: Insira um valor aqui para substituir a taxa por defeito.
   label_budget_available: Orçamento disponível
   label_budget_details: Detalhes do orçamento

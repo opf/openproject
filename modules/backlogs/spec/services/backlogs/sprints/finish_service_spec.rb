@@ -32,8 +32,8 @@ require "rails_helper"
 RSpec.describe Backlogs::Sprints::FinishService do
   create_shared_association_defaults_for_work_package_factory
 
-  shared_let(:open_status) { create(:status, is_closed: false) }
-  shared_let(:closed_status) { create(:status, is_closed: true) }
+  shared_let(:to_do_status) { create(:status, category: "to_do") }
+  shared_let(:closed_status) { create(:status, category: "closed") }
   shared_let(:project) do
     create(:project,
            enabled_module_names: %w[backlogs work_package_tracking],
@@ -45,8 +45,8 @@ RSpec.describe Backlogs::Sprints::FinishService do
              project => %i[view_work_packages view_sprints manage_sprint_items start_complete_sprint]
            })
   end
-  let(:sprint) { create(:sprint, project:, status: sprint_status) }
-  let(:sprint_status) { "active" }
+  let(:sprint) { create(:sprint, sprint_status, project:) }
+  let(:sprint_status) { :active }
   let(:instance) { described_class.new(user:, model: sprint) }
   let(:call_params) { {} }
 
@@ -73,8 +73,8 @@ RSpec.describe Backlogs::Sprints::FinishService do
     end
   end
 
-  context "when the sprint has a work package with an open-system-status configured as 'done' for the project" do
-    let!(:done_like_status) { create(:status, is_closed: false) }
+  context "when the sprint has a work package with an in_progress status configured as 'done' for the project" do
+    let!(:done_like_status) { create(:status, category: "in_progress") }
     let!(:done_like_wp) do
       # Add the non-closed status to the project's done_statuses so it is
       # treated as "finished" by the work packages scope.
@@ -93,7 +93,7 @@ RSpec.describe Backlogs::Sprints::FinishService do
 
   context "when the sprint has unfinished (open) work packages" do
     let!(:open_wp) do
-      create(:work_package, project:, sprint:, status: open_status)
+      create(:work_package, project:, sprint:, status: to_do_status)
     end
 
     context "without specifying a target sprint" do
@@ -107,7 +107,7 @@ RSpec.describe Backlogs::Sprints::FinishService do
     end
 
     context "when specifying a target sprint to move the work packages to" do
-      let(:target_sprint) { create(:sprint, project:, status: "in_planning") }
+      let(:target_sprint) { create(:sprint, :in_planning, project:) }
 
       let(:call_params) { { unfinished_action: "move_to_sprint", move_to_sprint_id: target_sprint.id } }
 
@@ -116,11 +116,21 @@ RSpec.describe Backlogs::Sprints::FinishService do
         expect(sprint.reload).to be_completed
         expect(open_wp.reload).to have_attributes(sprint: target_sprint)
       end
+
+      # The burndown measures the sprint up to completed_at. Were that stamped once the moves are
+      # done, the work would already have left and every finished sprint would report nothing
+      # remaining, whatever it actually finished with. Deliberately not frozen in time: the
+      # ordering is what is under test.
+      it "records the completion before the work leaves the sprint" do
+        expect(result).to be_success
+
+        expect(sprint.reload.completed_at).to be < open_wp.reload.journals.last.created_at
+      end
     end
 
     context "when specifying a target sprint not shared with the project" do
       let(:other_project) { create(:project, enabled_module_names: %w[backlogs work_package_tracking]) }
-      let(:target_sprint) { create(:sprint, project: other_project, status: "in_planning") }
+      let(:target_sprint) { create(:sprint, :in_planning, project: other_project) }
 
       let(:call_params) { { unfinished_action: "move_to_sprint", move_to_sprint_id: target_sprint.id } }
 
@@ -133,7 +143,7 @@ RSpec.describe Backlogs::Sprints::FinishService do
 
     context "when moving to the top of the backlog" do
       let!(:existing_backlog_wp) do
-        create(:work_package, project:, sprint: nil, status: open_status)
+        create(:work_package, project:, sprint: nil, status: to_do_status)
       end
 
       let(:call_params) { { unfinished_action: "move_to_top_of_backlog" } }
@@ -147,7 +157,7 @@ RSpec.describe Backlogs::Sprints::FinishService do
 
     context "when moving to the bottom of the backlog" do
       let!(:existing_backlog_wp) do
-        create(:work_package, project:, sprint: nil, status: open_status)
+        create(:work_package, project:, sprint: nil, status: to_do_status)
       end
 
       let(:call_params) { { unfinished_action: "move_to_bottom_of_backlog" } }
@@ -160,33 +170,75 @@ RSpec.describe Backlogs::Sprints::FinishService do
     end
   end
 
+  context "when the unfinished work package was last changed by the finishing user within the aggregation time",
+          with_settings: { journal_aggregation_time_minutes: 5 } do
+    let(:target_sprint) { create(:sprint, :in_planning, project:) }
+    let!(:open_wp) do
+      User.execute_as(user) { create(:work_package, project:, sprint:, status: to_do_status) }
+    end
+
+    def journaled_sprint_ids
+      open_wp.journals.reload.order(:version).map { it.data.sprint_id }
+    end
+
+    context "when moving to the top of the backlog" do
+      let(:call_params) { { unfinished_action: "move_to_top_of_backlog" } }
+
+      it "keeps the journal showing the work package in the sprint" do
+        expect(result).to be_success
+
+        expect(journaled_sprint_ids).to eq([sprint.id, nil])
+      end
+    end
+
+    context "when moving to the bottom of the backlog" do
+      let(:call_params) { { unfinished_action: "move_to_bottom_of_backlog" } }
+
+      it "keeps the journal showing the work package in the sprint" do
+        expect(result).to be_success
+
+        expect(journaled_sprint_ids).to eq([sprint.id, nil])
+      end
+    end
+
+    context "when moving to another sprint" do
+      let(:call_params) { { unfinished_action: "move_to_sprint", move_to_sprint_id: target_sprint.id } }
+
+      it "keeps the journal showing the work package in the sprint" do
+        expect(result).to be_success
+
+        expect(journaled_sprint_ids).to eq([sprint.id, target_sprint.id])
+      end
+    end
+  end
+
   context "when the sprint has multiple unfinished work packages also in other projects and a target sprint is given" do
-    let(:target_sprint) { create(:sprint, project:, status: "in_planning") }
+    let(:target_sprint) { create(:sprint, :in_planning, project:) }
     # Permissions are not necessary for this. The change is carried out regardless.
     let(:other_project) { create(:project) }
     let!(:open_wp1) do
-      create(:work_package, project:, sprint:, status: open_status)
+      create(:work_package, project:, sprint:, status: to_do_status)
     end
     let!(:open_wp2) do
-      create(:work_package, project:, sprint:, status: open_status)
+      create(:work_package, project:, sprint:, status: to_do_status)
     end
     let!(:open_wp3_target_sprint) do
-      create(:work_package, project:, sprint: target_sprint, status: open_status)
+      create(:work_package, project:, sprint: target_sprint, status: to_do_status)
     end
     let!(:open_wp4_target_sprint) do
-      create(:work_package, project:, sprint: target_sprint, status: open_status)
+      create(:work_package, project:, sprint: target_sprint, status: to_do_status)
     end
     let!(:open_wp5_backlog) do
-      create(:work_package, project:, sprint: nil, status: open_status)
+      create(:work_package, project:, sprint: nil, status: to_do_status)
     end
     let!(:open_wp1_other_project) do
-      create(:work_package, project: other_project, sprint:, status: open_status)
+      create(:work_package, project: other_project, sprint:, status: to_do_status)
     end
     let!(:open_wp2_other_project) do
-      create(:work_package, project: other_project, sprint:, status: open_status)
+      create(:work_package, project: other_project, sprint:, status: to_do_status)
     end
     let!(:open_wp3_other_project_backlog) do
-      create(:work_package, project: other_project, sprint: nil, status: open_status)
+      create(:work_package, project: other_project, sprint: nil, status: to_do_status)
     end
     let!(:closed_wp) do
       create(:work_package, project:, sprint:, status: closed_status)
@@ -279,13 +331,13 @@ RSpec.describe Backlogs::Sprints::FinishService do
       create(:work_package, project:, sprint:, status: closed_status)
     end
     let!(:open_wp1) do
-      create(:work_package, project:, sprint:, status: open_status)
+      create(:work_package, project:, sprint:, status: to_do_status)
     end
     let!(:open_wp2) do
-      create(:work_package, project:, sprint:, status: open_status)
+      create(:work_package, project:, sprint:, status: to_do_status)
     end
     let!(:backlog_wp) do
-      create(:work_package, project:, sprint: nil, status: open_status)
+      create(:work_package, project:, sprint: nil, status: to_do_status)
     end
 
     context "when moving to the bottom of the backlog" do
@@ -315,9 +367,9 @@ RSpec.describe Backlogs::Sprints::FinishService do
     end
 
     context "when moving to another sprint" do
-      let(:target_sprint) { create(:sprint, project:, status: "in_planning") }
+      let(:target_sprint) { create(:sprint, :in_planning, project:) }
       let!(:target_sprint_wp) do
-        create(:work_package, project:, sprint: target_sprint, status: open_status)
+        create(:work_package, project:, sprint: target_sprint, status: to_do_status)
       end
       let(:call_params) { { unfinished_action: "move_to_sprint", move_to_sprint_id: target_sprint.id } }
 
@@ -333,7 +385,7 @@ RSpec.describe Backlogs::Sprints::FinishService do
   end
 
   context "when the sprint is not active" do
-    let(:sprint_status) { "in_planning" }
+    let(:sprint_status) { :in_planning }
 
     it "returns failure and leaves the sprint unchanged", :aggregate_failures do
       expect(result).not_to be_success
@@ -343,7 +395,7 @@ RSpec.describe Backlogs::Sprints::FinishService do
   end
 
   context "when the sprint is already completed" do
-    let(:sprint_status) { "completed" }
+    let(:sprint_status) { :completed }
 
     it "returns failure and leaves the sprint unchanged", :aggregate_failures do
       expect(result).not_to be_success

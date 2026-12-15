@@ -102,11 +102,7 @@ class EditField
 
   def clear(with_backspace: false)
     if with_backspace
-      if using_cuprite?
-        clear_input_field_contents(input_element)
-      else
-        input_element.set(" ", fill_options: { clear: :backspace })
-      end
+      clear_input_field_contents(input_element)
     else
       input_element.native.clear
     end
@@ -132,7 +128,7 @@ class EditField
 
   def expect_display_value(value)
     expect(display_element)
-      .to have_content(value)
+      .to have_text(value)
   end
 
   def expect_selected_values(*names)
@@ -200,7 +196,7 @@ class EditField
 
   def expect_inactive!
     expect(context).to have_css("#{@selector} #{display_selector}", wait: 10)
-    expect(context).to have_no_selector("#{@selector} #{field_type}")
+    expect(context).to have_no_css("#{@selector} #{field_type}")
   end
 
   def expect_enabled!
@@ -232,9 +228,6 @@ class EditField
     scroll_to_element(input_element, block: :nearest)
     if autocompleter_field?
       autocomplete(content)
-    elsif using_cuprite?
-      clear_input_field_contents(input_element)
-      input_element.fill_in with: content
     else
       # A normal fill_in would cause the focus loss on the input for empty strings.
       # Thus the form would be submitted.
@@ -358,7 +351,7 @@ class EditField
       "op-user-autocompleter"
     when :priority, :status, :type, :category, :workPackage, :parent, :projectPhase
       "create-autocompleter"
-    when :targetVersions
+    when :targetVersions, :categories
       "ng-select"
     when :labels
       "op-labels-autocompleter"

@@ -77,12 +77,12 @@ RSpec.describe "Portfolios",
 
       expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-      expect(page).to have_current_path /\/projects\/foo-bar\/?/
-      expect(page).to have_content "Foo bar"
-
       portfolio = Project.last
+      expect(page).to have_current_path %r{/projects/#{portfolio.identifier}/?}
+      expect(page).to have_text "Foo bar"
+
+      expect(portfolio.name).to eq "Foo bar"
       expect(portfolio.workspace_type).to eq "portfolio"
-      expect(portfolio.identifier).to eq "foo-bar"
       expect(portfolio.parent).to be_nil
     end
 
@@ -101,7 +101,7 @@ RSpec.describe "Portfolios",
       it "cannot create the portfolio" do
         visit new_portfolio_path
 
-        expect(page).to have_content "[Error 403] You are not authorized to access this page."
+        expect(page).to have_text "[Error 403] You are not authorized to access this page."
       end
     end
   end

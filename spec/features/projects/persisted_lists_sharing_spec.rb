@@ -56,8 +56,7 @@ RSpec.describe "Project list sharing",
   shared_let(:project_role) { create(:project_role, permissions: %i[view_work_packages edit_work_packages]) }
   shared_let(:project_where_both_are_members) do
     create(:project,
-           name: "Shared project",
-           identifier: "shared-project") do |project|
+           name: "Shared project") do |project|
       create(:member, project:, user: sharer, roles: [project_role])
       create(:member, project:, user: shared_user, roles: [project_role])
       create(:member, project:, user: wildcard_user, roles: [project_role])
@@ -363,7 +362,7 @@ RSpec.describe "Project list sharing",
           visit projects_path(query_id: invalid_list.id)
 
           # The page should load and show the list
-          expect(page).to have_content("Invalid shared list")
+          expect(page).to have_text("Invalid shared list")
 
           # Open the share dialog
           projects_index_page.open_share_dialog

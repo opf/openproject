@@ -30,8 +30,7 @@
 require "spec_helper"
 
 RSpec.describe AI::TextTransforms::Execution,
-               with_flag: { ai_text_transform_actions: true },
-               with_settings: { ai_text_transform_actions_enabled: true } do
+               with_flag: { ai_text_actions: true } do
   let(:run) { create(:ai_text_transform_run) }
   let(:time) { { now: 0.0 } }
   let(:clock) { -> { time[:now] } }
@@ -61,6 +60,31 @@ RSpec.describe AI::TextTransforms::Execution,
                          ])
   end
 
+  describe "temperature" do
+    let(:gateway) { AI::TextTransforms::FakeGateway.new(deltas: %w[a]) }
+
+    it "sends none when neither the action nor the settings name one" do
+      execute(gateway)
+
+      expect(gateway.calls.last[:temperature]).to be_nil
+    end
+
+    it "sends the default temperature of the settings", with_settings: { ai_text_assistant_temperature: "0.3" } do
+      execute(gateway)
+
+      expect(gateway.calls.last[:temperature]).to eq(0.3)
+    end
+
+    it "sends the temperature of the action over the default",
+       with_settings: { ai_text_assistant_temperature: "0.3" } do
+      run.action.update!(temperature: 1.2)
+
+      execute(gateway)
+
+      expect(gateway.calls.last[:temperature]).to eq(1.2)
+    end
+  end
+
   it "builds the completed text from the deltas, not from the gateway's return value" do
     gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a b])
     allow(gateway).to receive(:stream).and_wrap_original do |original, **args, &block|
@@ -79,7 +103,8 @@ RSpec.describe AI::TextTransforms::Execution,
 
     execute(gateway)
 
-    expect(gateway.calls).to eq([{ system: run.system_prompt, user: run.input, timeout: described_class::BUDGET }])
+    expect(gateway.calls)
+      .to eq([{ system: run.system_prompt, user: run.input, timeout: described_class::BUDGET, temperature: nil }])
   end
 
   it "ends cancelled with only the status event when cancellation is requested between flushes" do
@@ -96,6 +121,37 @@ RSpec.describe AI::TextTransforms::Execution,
     expect(events).to eq([[1, "status", { "status" => "running" }]])
   end
 
+  it "ends cancelled on the first empty delta after cancellation is requested" do
+    received = 0
+    gateway = AI::TextTransforms::FakeGateway.new(deltas: ["", "", "", "a"],
+                                                  before_each: lambda {
+                                                    received += 1
+                                                    advance.call(0.6)
+                                                    run.update_column(:cancel_requested, true)
+                                                  })
+
+    execute(gateway)
+
+    expect(received).to eq(1)
+    expect(run).to be_cancelled
+    expect(events).to eq([[1, "status", { "status" => "running" }]])
+  end
+
+  it "fails with timeout on the first empty delta past the budget" do
+    received = 0
+    gateway = AI::TextTransforms::FakeGateway.new(deltas: ["", "", "a"],
+                                                  before_each: lambda {
+                                                    received += 1
+                                                    advance.call(200)
+                                                  })
+
+    execute(gateway)
+
+    expect(received).to eq(1)
+    expect(run).to be_failed
+    expect(events.last[1..]).to eq(["error", { "message" => "The AI service did not respond in time.", "reason" => "timeout" }])
+  end
+
   it "ends cancelled when cancellation is requested within the first flush window" do
     gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a],
                                                   before_each: -> { run.update_column(:cancel_requested, true) })
@@ -104,6 +160,70 @@ RSpec.describe AI::TextTransforms::Execution,
 
     expect(run).to be_cancelled
     expect(events).to eq([[1, "status", { "status" => "running" }]])
+  end
+
+  it "stops without touching a run that was failed as interrupted mid-stream" do
+    gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a b c],
+                                                  before_each: lambda {
+                                                    advance.call(0.6)
+                                                    AI::TextTransformRun.find(run.id).fail!(:interrupted)
+                                                  })
+
+    execute(gateway)
+
+    expect(run).to be_failed
+    expect(events.pluck(1)).to eq(%w[status error])
+    expect(events.last[2]).to include("reason" => "interrupted")
+  end
+
+  it "does not complete a run that was failed as interrupted after the final liveness check" do
+    gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a])
+    interrupted = false
+    allow(AI::TextTransformRun).to receive(:find_by).and_wrap_original do |original, *args|
+      original.call(*args).tap do
+        AI::TextTransformRun.find(run.id).fail!(:interrupted) unless interrupted
+        interrupted = true
+      end
+    end
+
+    execute(gateway)
+
+    expect(run).to be_failed
+    expect(events.pluck(1)).to include("error").and exclude("completed")
+  end
+
+  it "records no text after the run was failed between the liveness check and the flush" do
+    gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a])
+    allow(AI::TextTransformRun).to receive(:find_by).and_wrap_original do |original, *args|
+      original.call(*args).tap { AI::TextTransformRun.find(run.id).fail!(:interrupted) }
+    end
+
+    execute(gateway)
+
+    expect(events.pluck(1)).to eq(%w[status error])
+  end
+
+  it "records no running status after a run that another writer failed right after it started" do
+    gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a])
+    allow(run).to receive(:start!).and_wrap_original do |original|
+      original.call.tap { AI::TextTransformRun.find(run.id).fail!(:interrupted) }
+    end
+
+    execute(gateway)
+
+    expect(run).to be_failed
+    expect(events.pluck(1)).to eq(%w[status error])
+  end
+
+  it "does not start a run that is no longer queued" do
+    gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a])
+    AI::TextTransformRun.where(id: run.id).update_all(status: "failed")
+
+    execute(gateway)
+
+    expect(run).to be_failed
+    expect(gateway.calls).to be_empty
+    expect(events).to be_empty
   end
 
   it "stops silently when the run was deleted mid-stream" do
@@ -117,6 +237,18 @@ RSpec.describe AI::TextTransforms::Execution,
     expect(AI::TextTransformRun.exists?(run.id)).to be(false)
   end
 
+  it "stops silently when the user and with them the run were deleted before the upstream error" do
+    gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a b],
+                                                  error: AI::TextTransforms::Errors::Upstream.new("detail"),
+                                                  raise_after: 1,
+                                                  before_each: lambda {
+                                                    NotificationSetting.where(user_id: run.user_id).delete_all
+                                                    User.where(id: run.user_id).delete_all
+                                                  })
+
+    expect { described_class.new(AI::TextTransformRun.find(run.id), gateway:, clock:).call }.not_to raise_error
+  end
+
   it "fails with timeout when the budget is exceeded" do
     gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a b], before_each: -> { advance.call(200) })
 
@@ -128,9 +260,12 @@ RSpec.describe AI::TextTransforms::Execution,
   end
 
   {
-    AI::TextTransforms::Errors::NotAvailable => ["not_available", "The AI assistant is not available."],
+    AI::TextTransforms::Errors::NotAvailable => ["not_available", "The text assistant is not available."],
     AI::TextTransforms::Errors::ConnectionFailed => ["connection_failed", "The AI service could not be reached."],
     AI::TextTransforms::Errors::TimedOut => ["timeout", "The AI service did not respond in time."],
+    AI::TextTransforms::Errors::RateLimited => ["rate_limited", "The AI service is busy. Try again in a moment."],
+    AI::TextTransforms::Errors::ContextTooLong => ["context_too_long",
+                                                   "The text is too long for the AI model. Shorten it and try again."],
     AI::TextTransforms::Errors::Upstream => ["upstream_error", "The AI service returned an error."]
   }.each do |error_class, (reason, message)|
     it "maps #{error_class.name.demodulize} to #{reason} without the upstream text" do
@@ -168,6 +303,6 @@ RSpec.describe AI::TextTransforms::Execution,
 
     expect(run).to be_failed
     expect(gateway.calls).to be_empty
-    expect(events).to eq([[1, "error", { "message" => "The AI assistant is not available.", "reason" => "not_available" }]])
+    expect(events).to eq([[1, "error", { "message" => "The text assistant is not available.", "reason" => "not_available" }]])
   end
 end

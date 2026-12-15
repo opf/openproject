@@ -65,8 +65,8 @@ class Projects::Settings::CreationWizardController < Projects::SettingsControlle
     update_settings_for_tab("submission", submission_settings_params)
   end
 
-  def update_artifact_export_settings
-    update_settings_for_tab("export", artifact_export_settings_params)
+  def update_artefact_export_settings
+    update_settings_for_tab("export", artefact_export_settings_params)
   end
 
   def refresh_submission_form
@@ -80,13 +80,15 @@ class Projects::Settings::CreationWizardController < Projects::SettingsControlle
   end
 
   def toggle_project_custom_field
-    cf = ProjectCustomField.find(permitted_params.project_custom_field_project_mapping[:custom_field_id])
+    cf = ProjectCustomField
+           .visible(current_user, project: @project)
+           .find(permitted_params.project_custom_field_project_mapping[:custom_field_id])
     mapping = cf.project_custom_field_project_mappings.find_by(project: @project)
 
     if custom_field_toggleable?(cf) && toggle_mapping(mapping)
       render json: {}, status: :ok
     else
-      render json: {}, status: :unprocessable_entity
+      render json: {}, status: :unprocessable_content
     end
   end
 
@@ -181,7 +183,7 @@ class Projects::Settings::CreationWizardController < Projects::SettingsControlle
       redirect_to project_settings_creation_wizard_path(@project, tab:)
     else
       params[:tab] = tab
-      render action: :show, status: :unprocessable_entity
+      render action: :show, status: :unprocessable_content
     end
   end
 
@@ -202,7 +204,7 @@ class Projects::Settings::CreationWizardController < Projects::SettingsControlle
     )
   end
 
-  def artifact_export_settings_params
+  def artefact_export_settings_params
     params.expect(
       project: %i[project_creation_wizard_artifact_export_type
                   project_creation_wizard_artifact_export_storage]

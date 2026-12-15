@@ -2,9 +2,9 @@
 ---
 get:
   summary: View a week day
-  operationId: view_week_day
+  operationId: get_week_day
   tags:
-    - Work Schedule
+    - Work schedule
   description: |-
     View a week day and its attributes.
   parameters:

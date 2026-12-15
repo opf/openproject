@@ -144,6 +144,7 @@ RSpec.describe Workflows::MatrixController do
                       workflow: variant.workflow,
                       variant:,
                       readonly?: false,
+                      wizard?: false,
                       tab: "always",
                       roles: [role],
                       requested_status_ids: [status.id],
@@ -204,7 +205,7 @@ RSpec.describe Workflows::MatrixController do
       instance_double(Workflows::MatrixUpdateService, call: call_result).tap do |dbl|
         allow(Workflows::MatrixUpdateService)
           .to receive(:new)
-                .with(workflow: variant.workflow, roles:, tab: "always")
+                .with(context: matrix_context)
                 .and_return(dbl)
       end
     end
@@ -241,33 +242,13 @@ RSpec.describe Workflows::MatrixController do
       expect(response).to have_turbo_stream action: "flash", target: "op-primer-flash-component"
     end
 
-    context "with multiple roles" do
-      let(:role2) { build_stubbed(:project_role) }
-      let(:roles) { [role, role2] }
-
-      before do
-        allow(role_scope)
-          .to receive(:where)
-                .with(id: [role.id.to_s, role2.id.to_s])
-                .and_return(roles)
-      end
-
-      it "passes every selected role to the service" do
-        submit_matrix
-
-        expect(Workflows::MatrixUpdateService)
-          .to have_received(:new).with(workflow: variant.workflow, roles:, tab: "always")
-        expect(response).to have_turbo_stream action: "flash", target: "op-primer-flash-component"
-      end
-    end
-
     context "when the service fails" do
       let(:call_result) { ServiceResult.failure }
 
       it "responds unprocessable with a danger flash" do
         submit_matrix
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response).to have_turbo_stream action: "flash", target: "op-primer-flash-component"
       end
     end

@@ -79,7 +79,7 @@ module WorkPackageTypes
         render_error_flash_message_via_turbo_stream(
           message: I18n.t("types.edit.export_configuration.artefact_export.invalid_mode")
         )
-        return respond_with_turbo_streams(status: :unprocessable_entity)
+        return respond_with_turbo_streams(status: :unprocessable_content)
       end
 
       @variant.artefact_export_mode = mode
@@ -126,13 +126,18 @@ module WorkPackageTypes
         render_error_flash_message_via_turbo_stream(message: I18n.t(:error_invalid_list_move_anchor))
       end
 
-      respond_with_turbo_streams(status: moved ? :ok : :unprocessable_entity)
+      respond_with_turbo_streams(status: moved ? :ok : :unprocessable_content)
     end
 
     protected
 
     def permitted_settings
-      params.permit(*@template.settings_component.fields).to_h
+      component = @template.settings_component
+      scalar_fields = component.fields - component.array_fields
+      array_field_filters = component.array_fields.index_with { [] }.symbolize_keys
+
+      params.permit(*scalar_fields, **array_field_filters).to_h
+            .transform_values { it.is_a?(Array) ? it.compact_blank : it }
     end
 
     def save_settings!

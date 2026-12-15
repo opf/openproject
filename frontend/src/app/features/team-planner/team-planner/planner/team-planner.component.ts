@@ -35,6 +35,7 @@ import {
   EventInput,
 } from '@fullcalendar/core';
 import {
+  lastValueFrom,
   BehaviorSubject,
   combineLatest,
   Observable,
@@ -122,6 +123,7 @@ import {
   toDOMString,
 } from '@openproject/octicons-angular';
 import { IOPFieldSchema } from 'core-app/features/hal/interfaces';
+import { isRecord } from 'core-app/shared/helpers/type-guards';
 
 export type TeamPlannerViewOptionKey = 'resourceTimelineWorkWeek'|'resourceTimelineWeek'|'resourceTimelineTwoWeeks'|'resourceTimelineFourWeeks'|'resourceTimelineEightWeeks';
 export type TeamPlannerViewOptions = Record<TeamPlannerViewOptionKey, RawOptionsFromRefiners<Required<ViewOptionRefiners>>>;
@@ -222,13 +224,15 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
 
   showAddAssignee$ = new BehaviorSubject<boolean>(false);
 
-  private principalIds$ = this.wpTableFilters
+  protected principalIds$ = this.wpTableFilters
     .live$()
     .pipe(
       this.untilDestroyed(),
       map((queryFilters) => {
         const assigneeFilter = queryFilters.find((queryFilter) => queryFilter.id === 'assignee');
-        return ((assigneeFilter?.values || []) as HalResource[]).map((p) => p.id);
+        return ((assigneeFilter?.values ?? []) as HalResource[])
+          .map((principal) => principal.id)
+          .filter((id) => id !== null);
       }),
     );
 
@@ -281,10 +285,10 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
     .pipe(
       this.untilDestroyed(),
       filter((ids) => ids.length > 0),
-      map((ids) => ({
+      map((ids):ApiV3ListParameters => ({
         filters: [['id', '=', ids]],
         pageSize: MAGIC_PAGE_NUMBER,
-      }) as ApiV3ListParameters),
+      })),
     );
 
   isEmpty$ = combineLatest([
@@ -424,8 +428,8 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
 
     this.calendar.resize$
       .pipe(
-        this.untilDestroyed(),
         debounceTime(50),
+        this.untilDestroyed(),
       )
       .subscribe(() => {
         this.ucCalendar.getApi().updateSize();
@@ -442,8 +446,8 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
       this.showAddAssignee$,
     ])
       .pipe(
-        this.untilDestroyed(),
         debounceTime(0),
+        this.untilDestroyed(),
         filter(() => !!this.ucCalendar),
       )
       .subscribe(([principals, showAddAssignee]) => {
@@ -491,8 +495,7 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
   }
 
   private initializeCalendar() {
-    void this.weekdayService.loadWeekdays()
-      .toPromise()
+    void lastValueFrom(this.weekdayService.loadWeekdays(), { defaultValue: undefined })
       .then(() => {
         this.calendarOptions$.next(
           this.workPackagesCalendar.calendarOptions({
@@ -621,8 +624,8 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
         take(1),
         finalize(() => this.clearLoading()),
       )
-      .subscribe(
-        ([workPackages, projectAssignables]) => {
+      .subscribe({
+        next: ([workPackages, projectAssignables]) => {
           const events = this.mapToCalendarEvents(workPackages.elements, projectAssignables);
 
           this.workPackagesCalendar.warnOnTooManyResults(workPackages);
@@ -633,8 +636,8 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
 
           this.ucCalendar.getApi().render();
         },
-        failureCallback,
-      );
+        error: failureCallback,
+      });
   }
 
   public switchView(key:TeamPlannerViewOptionKey):void {
@@ -809,10 +812,21 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
 
   // Allow triggering the select from a event, as
   // this is otherwise not testable from selenium
-  @HostListener(
-    'document:teamPlannerSelectDate',
-    ['$event.detail.start', '$event.detail.end', '$event.detail.assignee'],
-  )
+  @HostListener('document:teamPlannerSelectDate', ['$event'])
+  selectDateFromEvent(event:Event):void {
+    if (!(event instanceof CustomEvent)) {
+      return;
+    }
+
+    const detail:unknown = event.detail;
+    if (isRecord(detail)
+      && typeof detail.start === 'string'
+      && typeof detail.end === 'string'
+      && typeof detail.assignee === 'string') {
+      this.openNewSplitCreate(detail.start, detail.end, detail.assignee);
+    }
+  }
+
   openNewSplitCreate(start:string, end:string, resourceHref:string, nonWorkingDays?:boolean):void {
     const basePath = this.urlParams.basePathWithoutDetails();
     const search = new URLSearchParams(window.location.search);
@@ -835,7 +849,7 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
     }
   }
 
-  onCardClicked({ workPackageId, event }:{ workPackageId:string, event:MouseEvent }):void {
+  onCardClicked({ workPackageId, event }:{ workPackageId:string, event:MouseEvent|KeyboardEvent }):void {
     this.workPackagesCalendar.onCardClicked({ workPackageId, event });
   }
 

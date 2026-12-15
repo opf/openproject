@@ -26,6 +26,10 @@ Production builds are triggered either through the `rake assets:precompile` rake
 the frontend along with the rest of the assets, or by running `npm run build` manually. That script
 builds with `--configuration production`, which enables ahead-of-time compilation.
 
+## Service worker
+
+The service worker is not part of the frontend build. It is its own package with its own build; see [packages/service-worker](../../packages/service-worker/README.md).
+
 ## Tests
 
 Tests run with `npm run test`, which uses the Angular CLI's `ng test` to build the specs and

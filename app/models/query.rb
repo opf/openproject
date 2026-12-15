@@ -28,6 +28,8 @@
 #++
 
 class Query < ApplicationRecord
+  DEFAULT_SORT_CRITERIA = [%w[id asc].freeze].freeze
+
   include Timelines
   include Timestamps
   include Highlighting
@@ -92,7 +94,7 @@ class Query < ApplicationRecord
   def set_default_sort
     return if sort_criteria.any?
 
-    self.sort_criteria = [%w[id asc]]
+    self.sort_criteria = DEFAULT_SORT_CRITERIA.deep_dup
   end
 
   def context
@@ -421,6 +423,14 @@ class Query < ApplicationRecord
       .join(" AND ")
   end
 
+  def statement_filters
+    if project
+      filters + [project_limiting_filter].compact
+    else
+      filters
+    end
+  end
+
   # Returns the result set
   def results
     Results.new(self)
@@ -500,14 +510,6 @@ class Query < ApplicationRecord
 
   def for_all?
     @for_all ||= project.nil?
-  end
-
-  def statement_filters
-    if project
-      filters + [project_limiting_filter].compact
-    else
-      filters
-    end
   end
 
   def allowed_timestamps

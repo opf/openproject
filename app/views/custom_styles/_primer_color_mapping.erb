@@ -4,6 +4,8 @@
   [data-color-mode] {
       --body-background: var(--bgColor-default);
       --body-font-color: var(--fgColor-default);
+      --fc-page-bg-color: var(--body-background) !important;
+      --fc-list-event-hover-bg-color: var(--control-transparent-bgColor-hover) !important;
   }
   /* Override Primer variable to ensure compatibility with currently
      configured design outside of high contrast mode  */
@@ -22,8 +24,6 @@
     --button-primary-bgColor-hover: var(--button--primary-background-hover-color) !important;
     --button-primary-bgColor-disabled: var(--button--primary-background-disabled-color) !important;
     --button-primary-borderColor-disabled: var(--button--primary-border-disabled-color) !important;
-    --fc-page-bg-color: var(--body-background) !important;
-    --fc-list-event-hover-bg-color: var(--control-transparent-bgColor-hover) !important;
   }
 
   /* Generic color mapping for content variables */
@@ -37,13 +37,14 @@
     --ck-color-list-background: var(--overlay-bgColor);
     --ck-color-base-border: var(--borderColor-default);
     --ck-color-button-default-hover-background: var(--button-default-bgColor-hover);
+    --ck-color-split-button-hover-background: var(--button-default-bgColor-hover);
     --ck-color-toolbar-background: var(--body-background);
     --ck-color-text: var(--body-font-color);
     --ck-content-font-color: var(--body-font-color);
     --ck-color-dropdown-panel-background: var(--overlay-bgColor);
     --ck-color-list-button-hover-background: var(--control-transparent-bgColor-hover);
-    --ck-color-panel-background: var(--overlay-bgColor);
-    --ck-color-input-background: var(--overlay-bgColor);
+    --ck-color-input-background: transparent;
+    --ck-color-input-text: var(--body-font-color);
     --status-selector-border-color: var(--button-default-borderColor-rest);
     --button--active-border-color: var(--button-default-borderColor-rest);
     --button--font-color: var(--button-default-fgColor-rest);
@@ -100,6 +101,7 @@
       --ck-color-labeled-field-label-background: var(--overlay-bgColor);
       --ck-color-input-disabled-background: var(--bgColor-disabled);
       --ck-color-link-default: var(--accent-color);
+      --ck-color-panel-background: var(--overlay-bgColor);
       --enterprise-upsell-text-color: #D55400;
   }
 

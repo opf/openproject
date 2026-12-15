@@ -34,7 +34,35 @@ module AI
         def ready? = ready
       end
 
-      def self.build = NullGateway.new
+      ThinkingOptions = Data.define(:kind, :choices)
+
+      ThinkingCheck = Data.define(:state, :reason) do
+        def accepted? = state == :accepted
+        def rejected? = state == :rejected
+
+        def reason_message
+          scope = "admin.text_actions.unchecked_reasons"
+          I18n.t(reason.to_s, scope:, default: I18n.t(:default, scope:))
+        end
+      end
+
+      TemperatureOptions = Data.define(:kind, :min, :max, :muted_by_thinking) do
+        def initialize(kind:, min:, max:, muted_by_thinking: false) = super
+      end
+
+      def thinking_options = ThinkingOptions.new(kind: :unavailable, choices: [])
+
+      def temperature_options = TemperatureOptions.new(kind: :unavailable, min: nil, max: nil)
+
+      def check_temperature(_value, **) = ThinkingCheck.new(state: :inconclusive, reason: :not_configured)
+
+      def check_thinking(_value) = ThinkingCheck.new(state: :inconclusive, reason: :not_configured)
+
+      class << self
+        attr_accessor :factory
+
+        def build = Gateway.factory&.call || NullGateway.new
+      end
     end
   end
 end

@@ -61,6 +61,7 @@ export class WidgetWpTableComponent extends AbstractWidgetComponent implements O
   public query$:Observable<QueryResource>;
 
   public configuration:Partial<WorkPackageTableConfiguration> = {
+    labelledBy: this.headingId,
     actionsColumnEnabled: false,
     columnMenuEnabled: false,
     hierarchyToggleEnabled: true,
@@ -78,6 +79,7 @@ export class WidgetWpTableComponent extends AbstractWidgetComponent implements O
     if (!this.resource.options.queryId) {
       this
         .createInitial()
+        .pipe(this.untilDestroyed())
         .subscribe((query) => {
           const changeset = this.setChangesetOptions({ queryId: query.id });
 
@@ -129,7 +131,7 @@ export class WidgetWpTableComponent extends AbstractWidgetComponent implements O
     }
   }
 
-  private saveQuery(query:QueryResource, form:QueryFormResource) {
+  private saveQuery(query:QueryResource, _form:QueryFormResource) {
     this.inFlight = true;
 
     this
@@ -137,10 +139,10 @@ export class WidgetWpTableComponent extends AbstractWidgetComponent implements O
       .queries
       .id(query)
       .patch(query, this.queryForm)
-      .subscribe(
-        () => this.inFlight = false,
-        () => this.inFlight = false,
-      );
+      .subscribe({
+        next: () => { this.inFlight = false; },
+        error: () => { this.inFlight = false; },
+      });
   }
 
   private createInitial():Observable<QueryResource> {

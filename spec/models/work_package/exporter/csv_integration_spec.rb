@@ -187,6 +187,30 @@ RSpec.describe WorkPackage::Exports::CSV, "integration" do
     end
   end
 
+  context "with the categories column",
+          with_flag: { work_package_multiple_categories: true },
+          with_settings: { work_package_multiple_categories: true } do
+    let(:backend) { create(:category, project:, name: "Backend") }
+    let(:frontend) { create(:category, project:, name: "Frontend") }
+    let!(:work_package) do
+      create(:work_package, project:, type: type_a).tap do |wp|
+        wp.category_ids_replacements = [backend.id, frontend.id]
+        wp.save!
+      end
+    end
+    let(:options) { {} }
+    let(:query) do
+      create(:query, project:, user:, column_names: %i(subject categories))
+    end
+
+    it "exports the joined category names" do
+      headers, values = CSV.parse instance.export!.content
+      pairs = headers.zip(values).to_h
+
+      expect(pairs["Categories"]).to eq "Backend; Frontend"
+    end
+  end
+
   context "with the deprecated version column (multiple versions feature off)",
           with_settings: { work_package_multiple_versions: false } do
     let(:version_one) { create(:version, project:, name: "1.0") }
@@ -217,6 +241,90 @@ RSpec.describe WorkPackage::Exports::CSV, "integration" do
 
       expect(headers.first).to eq "#{byte_order_mark}Subject"
       expect(values.first).to eq "No associations"
+    end
+  end
+
+  context "with a historic query containing a work package that is currently invisible",
+          with_ee: %i[baseline_comparison] do
+    let(:private_project) { create(:project) }
+    let(:historic_time) { 2.days.ago }
+    let(:move_time) { 1.day.ago }
+    let!(:work_package) do
+      create(
+        :work_package,
+        project: private_project,
+        subject: "Private subject",
+        description: "Private description",
+        journals: {
+          historic_time => {
+            project_id: project.id,
+            subject: "Historic subject",
+            description: "Historic description"
+          },
+          move_time => {
+            project_id: private_project.id,
+            subject: "Private subject",
+            description: "Private description"
+          }
+        }
+      )
+    end
+    let(:query) do
+      create(:query, project: nil, user:, column_names: %i(id project subject)).tap do |query|
+        query.timestamps = timestamps
+        query.save!(validate: false)
+      end
+    end
+
+    context "when exporting the historic state" do
+      let(:timestamps) { [Timestamp.new(historic_time + 1.hour)] }
+
+      it "does not export the currently invisible work package" do
+        _headers, *rows = CSV.parse(instance.export!.content)
+
+        expect(rows).to be_empty
+      end
+    end
+
+    context "when exporting a baseline whose final state is currently invisible" do
+      let(:timestamps) { [Timestamp.new(historic_time + 1.hour), Timestamp.now] }
+
+      it "does not export the currently invisible work package" do
+        _headers, *rows = CSV.parse(instance.export!.content)
+
+        expect(rows).to be_empty
+      end
+    end
+  end
+
+  context "with typed columns" do
+    let(:options) { { show_descriptions: false } }
+    let(:query) do
+      create(:query, project:, user:, column_names: %i(start_date done_ratio estimated_hours))
+    end
+
+    shared_let(:work_package) do
+      create(:work_package,
+             project:,
+             type: type_a,
+             start_date: Date.new(2026, 8, 24),
+             done_ratio: 25,
+             estimated_hours: 10.0)
+    end
+
+    subject(:header_value_pairs) do
+      headers, values = CSV.parse instance.export!.content
+      headers.zip(values)
+    end
+
+    it "keeps rendering formatted strings" do
+      expect(header_value_pairs).to eq [
+        ["#{byte_order_mark}Start date", "08/24/2026"],
+        ["% Complete", "0.25"],
+        ["Total % complete", ""],
+        ["Work", "10.0"],
+        ["Total work", ""]
+      ]
     end
   end
 

@@ -39,16 +39,18 @@ The header navigation in OpenProject is divided into **three sections**:
 
 Click the **gift icon** in the header to see what is new in the current release of OpenProject, for example *What's new in 18.0*.
 
+![OpenProject homepage, showing "what's new" teaser opened, listing new features that are released with the upcoming 18.0 release](openproject_user_guide_home_page_whats_new_teaser_opened.png)
+
 The menu shows:
 
 - A link to the **release video**, if one is available.
 - A list of the most important new features. Each feature has a short description and a link to the documentation, a blog post or a video.
 
-When a new release is available, a **red dot** shows on the gift icon. The red dot goes away when you open the menu.
+When a new release is available, a **red dot** shows on the gift icon. The red dot disappears when you open the menu.
 
 A **blue dot** marks each feature you have not opened yet. When you click a feature, the link opens in a new tab and the blue dot goes away.
 
-Seven days after you first open the menu, the gift icon goes away. It shows again with the next release.
+Seven days after you first open the menu, the gift icon disappears. It is displayed again with the next release.
 
 On mobile devices, the gift icon is not shown in the header. Open the menu through your **account avatar** and select **What's new in [version]**.
 

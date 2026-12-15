@@ -1,0 +1,10 @@
+---
+description: |-
+  Storages are external file storages (e.g. Nextcloud or OneDrive) connected to OpenProject. A storage
+  is activated for a project through a project storage, which also defines how the project folder is managed.
+  Files and folders of a storage can be listed, opened and uploaded through these endpoints; links between
+  work packages and storage files are managed via the `File Links` endpoints.
+
+  The properties and links of the resources are documented in the `StorageReadModel`, `ProjectStorageModel`
+  and `StorageFileModel` schemas.
+name: Storages

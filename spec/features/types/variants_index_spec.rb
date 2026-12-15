@@ -30,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "Work package variants index", :js do
+  include_context "with axe on Cuprite"
+
   shared_let(:admin) { create(:admin) }
   shared_let(:bug_type) { create(:type, name: "Bug") }
   shared_let(:feature_type) { create(:type, name: "Feature") }
@@ -46,6 +48,13 @@ RSpec.describe "Work package variants index", :js do
   end
 
   before { login_as(admin) }
+
+  it "is accessible" do
+    visit types_path(expand: bug_type.id)
+
+    expect(page).to have_heading bug_type.name, level: 3, count: 1
+    expect(page).to be_axe_clean
+  end
 
   it "makes only types draggable via a drag handle" do
     visit types_path
@@ -120,7 +129,7 @@ RSpec.describe "Work package variants index", :js do
         I18n.t(:button_configure),
         href: type_variant_settings_path(type_id: bug_type.id, variant_id: alfa_variant.id)
       )
-      expect(page).to have_button(I18n.t(:button_delete))
+      expect(page).to have_link(I18n.t(:button_delete))
     end
   end
 
@@ -200,6 +209,25 @@ RSpec.describe "Work package variants index", :js do
 
     expect(page).to have_text("Successful update.")
     expect(feature_type.reload.position).to be < bug_type.reload.position
+  end
+
+  it "stays on the index with the type still expanded after deleting an unused variant" do
+    visit types_path(expand: bug_type.id)
+
+    within(".Box-row", text: alfa_variant.variant_name) do
+      find("action-menu > button").click
+      click_on I18n.t(:button_delete)
+    end
+
+    within("#unused-variant-deletion-dialog[open]") do
+      click_on I18n.t(:button_delete)
+    end
+
+    expect(page).to have_text(I18n.t(:notice_successful_delete))
+    expect(page).to have_current_path(types_path, ignore_query: true)
+    expect(page).to have_link(zeta_variant.variant_name)
+    expect(page).to have_no_link(alfa_variant.variant_name)
+    expect(TypeVariant).not_to exist(id: alfa_variant.id)
   end
 
   describe "deleting a variant that projects still apply" do

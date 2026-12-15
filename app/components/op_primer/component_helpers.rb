@@ -37,16 +37,18 @@ module OpPrimer
       render(Primer::OpenProject::GridLayout.new(css_class:, **), &)
     end
 
-    def box_collection(**, &)
-      render(OpPrimer::BoxCollectionComponent.new(**), &)
-    end
-
     def component_collection(**, &)
       render(OpPrimer::ComponentCollectionComponent.new(**), &)
     end
 
     def border_box_container(**system_args, &)
       Primer::Beta::BorderBox.new(position: :relative, **system_args, &)
+    end
+
+    # Takes its arguments positionally so it can serve as a `component_wrapper`
+    # method, which hands the wrapper arguments to it as one hash.
+    def stack_item(wrapper_arguments, &)
+      render(Primer::Alpha::StackItem.new(**wrapper_arguments), &)
     end
 
     def border_box_row(wrapper_arguments, &)
@@ -75,10 +77,10 @@ module OpPrimer
     #       menu.with_item(label: "last in section")
     #     end
     #   end
-    def with_item_group(menu)
+    def with_item_group(menu, divider_arguments: {})
       pending_divider = menu.items.any? && menu.items.last[:type] != :divider
       if pending_divider
-        menu.with_divider
+        menu.with_divider(**divider_arguments)
       end
 
       size_before = menu.items.size

@@ -422,7 +422,7 @@ RSpec.describe Version do
 
     let(:project) { create(:project) }
     let(:version) { create(:version, project:) }
-    let(:closed_status) { create(:status, is_closed: true) }
+    let(:closed_status) { create(:status, category: "closed") }
 
     context "without a work package" do
       it "is 0 for completed_percent" do
@@ -543,6 +543,45 @@ RSpec.describe Version do
       it "is considers the weighted closed_percent using average for the estimated hours" do
         expect(version.closed_percent)
           .to eq 25.0 / 100.0 * 100
+      end
+    end
+  end
+
+  describe "#to_do_issues_count_percent, #in_progress_issues_count_percent and #closed_issues_count_percent" do
+    create_shared_association_defaults_for_work_package_factory
+
+    let(:project) { create(:project) }
+    let(:version) { create(:version, project:) }
+    let(:to_do_status) { create(:status, category: "to_do") }
+    let(:in_progress_status) { create(:status, category: "in_progress") }
+    let(:closed_status) { create(:status, category: "closed") }
+
+    context "without a work package" do
+      it "is 0 for all of them" do
+        expect(version.to_do_issues_count_percent).to eq 0
+        expect(version.in_progress_issues_count_percent).to eq 0
+        expect(version.closed_issues_count_percent).to eq 0
+      end
+    end
+
+    context "with work packages in every status category" do
+      before do
+        create(:work_package, status: to_do_status, version:)
+        create(:work_package, status: in_progress_status, version:, estimated_hours: 40)
+        create(:work_package, status: closed_status, version:)
+        create(:work_package, status: closed_status, version:)
+      end
+
+      it "is the share of to-do work packages by count" do
+        expect(version.to_do_issues_count_percent).to eq 25.0
+      end
+
+      it "is the share of in-progress work packages by count, ignoring estimated hours" do
+        expect(version.in_progress_issues_count_percent).to eq 25.0
+      end
+
+      it "is the share of closed work packages by count" do
+        expect(version.closed_issues_count_percent).to eq 50.0
       end
     end
   end

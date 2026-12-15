@@ -279,13 +279,8 @@ RSpec.describe "Automations", :js, with_ee: %i[custom_actions] do
       new_ca_page.set_button_label("Move project")
       # Add date custom action which has a different admin layout
 
-      ignore_ferrum_javascript_error do
-        select date_custom_field.name, from: "Add action"
-      end
-
-      ignore_ferrum_javascript_error do
-        select "on", from: date_custom_field.name
-      end
+      select date_custom_field.name, from: "Add action"
+      select "on", from: date_custom_field.name
 
       date = (Date.current + 5.days)
       find("#automation_actions_custom_field_#{date_custom_field.id}_visible").click
@@ -325,9 +320,8 @@ RSpec.describe "Automations", :js, with_ee: %i[custom_actions] do
     wp_page.expect_automation_order("Unassign", "Close", "Escalate", "Move project")
 
     within(".custom-actions") do
-      # When hovering over the button, the description is displayed
       expect(page)
-        .to have_button("Unassign", title: "Removes the assignee")
+        .to have_button("Unassign", accessible_description: "Removes the assignee")
     end
 
     wp_page.click_automation("Unassign")
@@ -637,6 +631,7 @@ RSpec.describe "Automations", :js, with_ee: %i[custom_actions] do
       previous_identifier = project.identifier
       project.update!(identifier: "RENAMED")
       project.handle_semantic_rename(previous_identifier)
+      work_package.reload
     end
 
     it "works when clicking two buttons" do

@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, Injector, OnInit, inject } from '@angular/core';
+import { Component, Injector, OnInit, inject } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TabComponent } from 'core-app/features/work-packages/components/wp-table/configuration-modal/tab-portal-outlet';
 import { WorkPackageViewTimelineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-timeline.service';
@@ -34,13 +34,15 @@ import { QueryColumn } from 'core-app/features/work-packages/components/wp-query
 import { zoomLevelOrder } from 'core-app/features/work-packages/components/wp-table/timeline/wp-timeline';
 import { TimelineLabels, TimelineZoomLevel } from 'core-app/features/hal/resources/query-resource';
 
+const TIMELINE_LABEL_KEYS:Record<keyof TimelineLabels, true> = {
+  left: true,
+  right: true,
+  farRight: true,
+};
+
 @Component({
   templateUrl: './timelines-tab.component.html',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WpTableConfigurationTimelinesTabComponent implements TabComponent, OnInit {
   readonly injector = inject(Injector);
@@ -54,7 +56,7 @@ export class WpTableConfigurationTimelinesTabComponent implements TabComponent, 
 
   public labels:TimelineLabels;
 
-  public availableLabels:string[];
+  public availableLabels:(keyof TimelineLabels)[];
 
   public zoomLevel:TimelineZoomLevel;
 
@@ -96,6 +98,13 @@ export class WpTableConfigurationTimelinesTabComponent implements TabComponent, 
     });
   }
 
+  public updateZoomLevel(value:string):void {
+    const level = this.availableZoomLevels.find((option) => option === value);
+    if (level !== undefined) {
+      this.zoomLevel = level;
+    }
+  }
+
   public updateLabels(key:keyof TimelineLabels, value:string|null) {
     if (value === '') {
       value = null;
@@ -113,7 +122,9 @@ export class WpTableConfigurationTimelinesTabComponent implements TabComponent, 
     // Current label models
     const { labels } = this.wpTableTimeline;
     this.labels = { ...labels };
-    this.availableLabels = Object.keys(this.labels);
+    this.availableLabels = Object.keys(this.labels).filter(
+      (key):key is keyof TimelineLabels => Object.hasOwn(TIMELINE_LABEL_KEYS, key),
+    );
 
     // Available labels
     const availableColumns = this.wpTableColumns

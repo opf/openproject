@@ -42,7 +42,7 @@ RSpec.describe "API v3 Work package resource",
            description: "lorem ipsum")
   end
   let(:project) do
-    create(:project, identifier: "test_project", public: false)
+    create(:project, public: false)
   end
   let(:role) { create(:project_role, permissions:) }
   let(:permissions) { %i[view_work_packages edit_work_packages assign_versions] }
@@ -145,6 +145,94 @@ RSpec.describe "API v3 Work package resource",
 
       it_behaves_like "API V3 collection response", 2, 2, "WorkPackage", "WorkPackageCollection" do
         let(:elements) { [exact_match, prefix_match] }
+      end
+    end
+
+    context "when filtering by id with semantic identifiers" do
+      let(:aliased_work_package) { create(:work_package, project:) }
+      let(:numeric_work_package) { create(:work_package, project:) }
+      let(:work_packages) { [work_package, aliased_work_package, numeric_work_package, other_work_package] }
+
+      let(:filters) do
+        [{ id: { operator: "=", values: ["TEST-42", "OLD-7", numeric_work_package.id.to_s] } }]
+      end
+      let(:path) { api_v3_paths.path_for :work_packages, filters:, sort_by: [%w[id asc]] }
+
+      before do
+        create(:work_package_semantic_alias, work_package:, identifier: "TEST-42")
+        create(:work_package_semantic_alias, work_package: aliased_work_package, identifier: "OLD-7")
+
+        get path
+      end
+
+      it_behaves_like "API V3 collection response", 3, 3, "WorkPackage", "WorkPackageCollection" do
+        let(:elements) { [work_package, aliased_work_package, numeric_work_package] }
+      end
+
+      context "with an identifier of a work package the user cannot see" do
+        let(:filters) { [{ id: { operator: "=", values: ["TEST-42", "INVISIBLE-1"] } }] }
+
+        before do
+          create(:work_package_semantic_alias, work_package: other_work_package, identifier: "INVISIBLE-1")
+
+          get path
+        end
+
+        it "rejects the filter" do
+          expect(last_response).to have_http_status(:bad_request)
+          expect(last_response.body)
+            .to be_json_eql("urn:openproject-org:api:v3:errors:InvalidQuery".to_json)
+            .at_path("errorIdentifier")
+        end
+      end
+    end
+
+    context "when filtering by project with identifiers" do
+      let(:second_project) { create(:project) }
+      let(:second_work_package) { create(:work_package, project: second_project) }
+      let(:work_packages) { [work_package, second_work_package, other_work_package] }
+      let(:filters) { [{ project: { operator: "=", values: } }] }
+      let(:path) { api_v3_paths.path_for :work_packages, filters:, sort_by: [%w[id asc]] }
+
+      before do
+        create(:member, project: second_project, principal: current_user, roles: [role])
+      end
+
+      context "with an identifier and an id" do
+        let(:values) { [project.identifier.swapcase, second_project.id.to_s] }
+
+        before { get path }
+
+        it_behaves_like "API V3 collection response", 2, 2, "WorkPackage", "WorkPackageCollection" do
+          let(:elements) { [work_package, second_work_package] }
+        end
+      end
+
+      context "with a former identifier" do
+        let(:values) { %w[former_project] }
+
+        before do
+          FriendlyId::Slug.create!(sluggable: project, slug: "former_project")
+
+          get path
+        end
+
+        it_behaves_like "API V3 collection response", 1, 1, "WorkPackage", "WorkPackageCollection" do
+          let(:elements) { [work_package] }
+        end
+      end
+
+      context "with the identifier of a project the user cannot see" do
+        let(:values) { [project.identifier, other_work_package.project.identifier] }
+
+        before { get path }
+
+        it "rejects the filter" do
+          expect(last_response).to have_http_status(:bad_request)
+          expect(last_response.body)
+            .to be_json_eql("urn:openproject-org:api:v3:errors:InvalidQuery".to_json)
+            .at_path("errorIdentifier")
+        end
       end
     end
 
@@ -498,8 +586,7 @@ RSpec.describe "API v3 Work package resource",
         end
       end
 
-      context "when the labels changed and the last timestamp is historic",
-              with_flag: { work_package_labels: true } do
+      context "when the labels changed and the last timestamp is historic" do
         let(:timestamps) { [Timestamp.parse("2015-01-01T00:00:00Z")] }
         let(:label_a) { create(:label) }
         let(:label_b) { create(:label) }

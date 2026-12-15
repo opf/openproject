@@ -103,7 +103,7 @@ describe('Filters form focus', () => {
     const addFilter = ctx.container.querySelector<HTMLSelectElement>('#add-filter')!;
     addFilter.value = 'test';
 
-    controller.addFilterByName('test');
+    void controller.addFilterByName('test');
     await vi.advanceTimersByTimeAsync(300);
 
     expect(row.hidden).toBe(false);
@@ -121,6 +121,17 @@ describe('Filters form focus', () => {
     expect(vi.getTimerCount()).toBe(0);
     await vi.advanceTimersByTimeAsync(300);
     expect(document.activeElement).toBe(previous);
+  });
+
+  it('keeps focus that moved into the row before the deferred focus', async () => {
+    const { controller, row } = await mount(`<input id="expected" ${target}><input id="picker">`, { noValue: true });
+    const picker = ctx.container.querySelector<HTMLInputElement>('#picker')!;
+
+    controller.focusFilterValueIfPossible(row);
+    picker.focus();
+    await vi.advanceTimersByTimeAsync(300);
+
+    expect(document.activeElement).toBe(picker);
   });
 
   it.each(['removed', 'hidden', 'disabled'])('does not focus a target that becomes %s', async (change) => {

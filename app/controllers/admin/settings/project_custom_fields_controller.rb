@@ -166,17 +166,14 @@ module Admin::Settings
     def drop
       return render_invalid_drop_request unless valid_drop_request?
 
-      result = ::CustomFields::DropService.new(user: current_user, custom_field: @custom_field).call(
-        list_id: drop_params[:list_id],
-        prev_id: drop_params[:prev_id]
-      )
+      result = drop_service.call(list_id: drop_params[:list_id], prev_id: drop_params[:prev_id])
 
       if result.success?
         drop_success_streams(result)
         respond_with_turbo_streams
       else
         render_error_flash_message_via_turbo_stream(message: join_flash_messages(result.errors))
-        respond_with_turbo_streams(status: :unprocessable_entity)
+        respond_with_turbo_streams(status: :unprocessable_content)
       end
     end
 
@@ -219,7 +216,8 @@ module Admin::Settings
       update_via_turbo_stream(
         component: Settings::ProjectCustomFields::ProjectCustomFieldMapping::TableComponent.new(
           query: project_custom_field_mappings_query,
-          params: params.merge({ custom_field: @custom_field, url_for_action: })
+          custom_field: @custom_field,
+          url_for_action:
         )
       )
     end
@@ -277,9 +275,13 @@ module Admin::Settings
       @custom_field = ProjectCustomField.find(params.expect(:id))
     end
 
+    def drop_service
+      ::CustomFields::DropService.new(user: current_user, custom_field: @custom_field)
+    end
+
     def render_invalid_drop_request
       render_error_flash_message_via_turbo_stream(message: I18n.t(:error_invalid_list_move_anchor))
-      respond_with_turbo_streams(status: :unprocessable_entity)
+      respond_with_turbo_streams(status: :unprocessable_content)
     end
 
     def drop_success_streams(call)

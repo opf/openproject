@@ -31,7 +31,7 @@ require "spec_helper"
 require "features/work_packages/work_packages_page"
 
 RSpec.describe "Query selection" do
-  let(:project) { create(:project, identifier: "test_project", public: false) }
+  let(:project) { create(:project, public: false) }
   let(:role) { create(:project_role, permissions: [:view_work_packages]) }
   let(:current_user) do
     create(:user, member_with_roles: { project => role })
@@ -70,7 +70,7 @@ RSpec.describe "Query selection" do
 
     it "shows the default (status) filter", :js do
       filters.expect_filter_count 1
-      filters.expect_filter_by "Status", "open", nil
+      filters.expect_filter_by "Status", "open (to-do + in progress)", nil
     end
   end
 

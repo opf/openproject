@@ -64,7 +64,7 @@ RSpec.describe "Boards",
 
       it "navigates to the global create form" do
         expect(page).to have_current_path new_work_package_board_path
-        expect(page).to have_content I18n.t("boards.label_create_new_board")
+        expect(page).to have_text I18n.t("boards.label_create_new_board")
       end
     end
   end
@@ -93,7 +93,6 @@ RSpec.describe "Boards",
       let(:control_project) do
         create(:project,
                name: "Unrelated Control Project",
-               identifier: "unrelated-control-project",
                enabled_module_names: %i[work_package_tracking board_view])
       end
 

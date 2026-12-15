@@ -4,13 +4,14 @@ sidebar_navigation:
   priority: 798
 description: Create a project menu item for a wiki page.
 keywords: wiki menu, wiki navigation
+
 ---
 
 # Wiki project navigation
 
 The project wiki sidebar displays the wiki page hierarchy for the project and makes it easy to navigate between wiki pages and sub-pages.
 
-You can also add a wiki page directly to the project menu as a separate menu item to have the page easily accessible for all team members.
+You can also [add a wiki page directly to the project menu](#add-a-wiki-page-to-the-project-menu) as a separate menu item to have the page easily accessible for all team members. If the wiki or a wiki page does not appear in the project menu, it has probably not been selected to be shown there. You can change this with **Configure menu item**.
 
 ![Wiki pages displayed as part of the project navigation menu in OpenProject](openproject_user_guide_wiki_name_project_navigation_wiki_menu.png)
 
@@ -26,7 +27,7 @@ When accessing a particular wiki page:
 - Its parent pages are expanded to show the location of the current page in the wiki hierarchy.
 - The current page is expanded to show its immediate sub-pages, if there are any.
 
-Select a wiki page in the sidebar to display it in the main content area.
+Select a wiki page in the sidebar to display it in the main content area. To create a new page, click **+ Wiki page** at the bottom of the sidebar. For details, see [Create a new wiki page](../create-edit-wiki/#create-a-new-wiki-page).
 
 
 ## Search the wiki hierarchy
@@ -39,9 +40,11 @@ When a matching wiki page is displayed, its parent pages are also listed in grey
 
 ## Add a wiki page to the project menu
 
-To add a wiki page as a menu item to the project menu, select the **More** functions button on top of a wiki page and choose the **Configure menu item** topic.
+To add a wiki page as a menu item to the project menu, open the **More** (three dots) menu of the wiki page and select **Configure menu item**.
 
-![Option to configure a menu item for a wiki page in OpenProject](openproject_user_guide_more_configure_menu.png)You can configure the menu items and choose between different visibility options.
+![Option to configure a menu item for a wiki page in OpenProject](openproject_user_guide_more_configure_menu.png)
+
+You can configure the menu items and choose between different visibility options.
 
 1. You can give the menu item in the project menu a different name than the wiki page itself by changing the **Name of menu item** in the list.
 2. You can set different **visibility** options:
@@ -55,12 +58,9 @@ To add a wiki page as a menu item to the project menu, select the **More** funct
 
 The wiki page is now displayed as a separate item in the project navigation.
 
-![Wiki page displayed as part of the project menu in an OpenProject](openproject_user_guide_wiki_name_project_navigation.png)
-
-The default option is **Do not show this wiki page in project navigation**. Check this option if you want to undo earlier changes and hide the wiki page from the project menu.
 
 ## Remove a wiki page from the project navigation 
 
-To remove a wiki page from the project navigation, open **Configure menu item** and select **Do not show this wiki page in project navigation**. This is the default setting. 
+To remove a wiki page from the project navigation, open **Configure menu item** and select **Do not show this wikipage in project navigation**. This is the default setting for new wiki pages. The start page of the wiki is shown in the project navigation by default.
 
 The wiki page remains available from the **Wiki** module but is no longer displayed as a separate menu item in the project navigation.

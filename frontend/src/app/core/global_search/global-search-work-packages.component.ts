@@ -67,6 +67,10 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
 
   @Input() public scope:'all'|'current_project'|'';
 
+  @Input() public semanticSearchAvailable = false;
+
+  @Input() public keywordSearch = false;
+
   public queryProps:Partial<QueryRequestParams>;
 
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -94,7 +98,21 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
   }
 
   ngOnInit():void {
+    this.wpTableFilters.showKeywordSearchCheckbox = this.semanticSearchAvailable;
+    this.wpTableFilters.textFilterId = this.searchFilterId;
     this.setQueryProps();
+  }
+
+  private get hybridSearch():boolean {
+    return this.semanticSearchAvailable && !this.keywordSearch;
+  }
+
+  private get searchFilterId():'search'|'hybridSearch' {
+    return this.hybridSearch ? 'hybridSearch' : 'search';
+  }
+
+  private get searchSortBy():[string, string][] {
+    return this.hybridSearch ? [['hybridScore', 'desc']] : [['updatedAt', 'desc']];
   }
 
   private setQueryProps():void {
@@ -111,7 +129,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
       });
     } else if (this.searchTerm.length > 0) {
       filters.push({
-        search: {
+        [this.searchFilterId]: {
           operator: '**',
           values: [this.searchTerm],
         },
@@ -140,7 +158,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
     this.queryProps = {
       'columns[]': columns,
       filters: JSON.stringify(filters),
-      sortBy: JSON.stringify([['updatedAt', 'desc']]),
+      sortBy: JSON.stringify(this.searchSortBy),
       showHierarchies: false,
     };
   }

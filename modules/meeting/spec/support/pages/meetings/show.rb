@@ -35,6 +35,10 @@ module Pages::Meetings
 
     attr_accessor :meeting
 
+    SECTION_MOVE_ACTIONS = %i[label_sort_highest label_sort_higher label_sort_lower label_sort_lowest]
+      .map { |key| I18n.t(key) }
+      .freeze
+
     def initialize(meeting)
       self.meeting = meeting
 
@@ -100,14 +104,20 @@ module Pages::Meetings
       click_link_or_button name
     end
 
-    def trigger_change_poll
-      script = <<~JS
-        var target = document.querySelector('#content-wrapper');
-        var controller = window.Stimulus.getControllerForElementAndIdentifier(target, 'poll-for-changes')
-        controller.triggerTurboStream();
-      JS
+    def trigger_change_poll(target: "#content-wrapper", times: 2)
+      # Turbo applies a stream on the next repaint, so the poll only counts as done after it
+      page.evaluate_async_script(<<~JS, target, times)
+        const [selector, times, done] = arguments;
+        const controller = window.Stimulus.getControllerForElementAndIdentifier(document.querySelector(selector), 'poll-for-changes');
+        const nextRepaint = (resolve) => (document.visibilityState === 'hidden' ? setTimeout(resolve) : requestAnimationFrame(resolve));
+        const poll = () => controller.triggerTurboStream().then(() => new Promise(nextRepaint));
 
-      page.execute_script(script)
+        let polls = Promise.resolve();
+        for (let i = 0; i < times; i++) {
+          polls = polls.then(poll);
+        }
+        polls.then(() => setTimeout(done));
+      JS
     end
 
     def add_agenda_item(type: MeetingAgendaItem, save: true, &)
@@ -350,8 +360,13 @@ module Pages::Meetings
         page.find(".Overlay")
       end
 
-      page.within(".Overlay") do
-        click_on action
+      if SECTION_MOVE_ACTIONS.include?(action)
+        click_menu_item(I18n.t(:button_move))
+        click_menu_item(action)
+      else
+        page.within(".Overlay") do
+          click_on action
+        end
       end
     end
 
@@ -579,8 +594,8 @@ module Pages::Meetings
       expect(page).to have_text(participant.name)
 
       if !editable
-        expect(page).to have_no_selector("[data-test-selector='attendance_button_#{participant.id}']", text: "Attended")
-        expect(page).to have_no_selector("[data-test-selector='attendance_button_#{participant.id}']", text: "Mark as attended")
+        expect(page).to have_no_css("[data-test-selector='attendance_button_#{participant.id}']", text: "Attended")
+        expect(page).to have_no_css("[data-test-selector='attendance_button_#{participant.id}']", text: "Mark as attended")
 
         return
       end
@@ -620,7 +635,7 @@ module Pages::Meetings
     end
 
     def uncheck_apply_to_upcoming
-      page.find('input[type="checkbox"][name="meeting_participant[apply_to_upcoming]"]').set(false)
+      page.find_field(type: "checkbox", name: "meeting_participant[apply_to_upcoming]").set(false)
     end
 
     def expect_apply_to_upcoming_checked
