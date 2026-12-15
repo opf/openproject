@@ -947,6 +947,27 @@ RSpec.describe "API v3 Work package form resource" do
                   end
                 end
               end
+
+              context "when a user custom field is set to a group the current user cannot see" do
+                let!(:user_custom_field) do
+                  create(:user_wp_custom_field, projects: [project], types: [work_package.type])
+                end
+                let(:invisible_group) { create(:group, member_with_roles: { create(:project) => create(:project_role) }) }
+                let(:params) do
+                  valid_params.merge(
+                    _links: { user_custom_field.attribute_name(:camel_case) => { href: api_v3_paths.group(invisible_group.id) } }
+                  )
+                end
+
+                include_context "with post request"
+
+                it "renders an empty link without the group's name or type" do
+                  expect(subject.body)
+                    .to be_json_eql({ href: nil, title: nil }.to_json)
+                    .at_path("_embedded/payload/_links/#{user_custom_field.attribute_name(:camel_case)}")
+                  expect(subject.body).not_to include(invisible_group.name)
+                end
+              end
             end
           end
         end
