@@ -114,17 +114,19 @@ module Redmine::MenuManager::TopMenuHelper
     return "".html_safe unless User.current.logged?
     return "".html_safe if Setting.notifications_hidden?
 
-    render(Primer::Beta::Button.new(tag: :a,
-                                    href: notifications_path,
-                                    classes: "op-app-menu--item op-app-header--primer-button op-ian-bell Button--iconOnly",
-                                    scheme: :invisible,
-                                    test_selector: "op-ian-bell",
-                                    aria: { label: I18n.t(:label_notification_center_plural) })) do |button|
-      button.with_leading_visual_icon(icon: :inbox)
-      angular_component_tag("opce-in-app-notification-bell",
-                            inputs: {
-                              interval: Setting.notifications_polling_interval
-                            })
+    content_tag(:div, class: "op-app-menu--item") do
+      render(Primer::Beta::Button.new(tag: :a,
+                                      href: notifications_path,
+                                      classes: "op-app-header--primer-button op-ian-bell Button--iconOnly",
+                                      scheme: :invisible,
+                                      test_selector: "op-ian-bell",
+                                      aria: { label: I18n.t(:label_notification_center_plural) })) do |button|
+        button.with_leading_visual_icon(icon: :inbox)
+        angular_component_tag("opce-in-app-notification-bell",
+                              inputs: {
+                                interval: Setting.notifications_polling_interval
+                              })
+      end
     end
   end
 
