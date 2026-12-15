@@ -42,42 +42,6 @@ module WorkPackage::Categories
     attr_accessor :category_ids_replacements
   end
 
-  class_methods do
-    def update_categories_from_deletion(category, reassign_to: nil)
-      return unless category.persisted?
-
-      silently do
-        referencing_category(category).find_each do |work_package|
-          replace_category(work_package, category, reassign_to)
-        end
-      end
-    end
-
-    private
-
-    # Deletions write the journal without notifying anyone or firing webhooks.
-    def silently(&)
-      Journal::NotificationConfiguration.with(false) do
-        Journal::EventConfiguration.with(false, &)
-      end
-    end
-
-    def replace_category(work_package, category, reassign_to)
-      OpenProject::Mutex.with_advisory_lock_transaction(work_package) do
-        work_package.reload
-        remaining_ids = work_package.work_package_categories.pluck(:category_id) - [category.id]
-        work_package.category_ids_replacements = remaining_ids | [reassign_to&.id].compact
-        work_package.save!(validate: false)
-      end
-    end
-
-    def referencing_category(category)
-      # TODO(FND-288): remove the single-value category_id branch
-      where(id: WorkPackageCategory.where(category_id: category.id).select(:work_package_id))
-        .or(where(category_id: category.id))
-    end
-  end
-
   def override_categories? = !category_ids_replacements.nil?
 
   def effective_categories
