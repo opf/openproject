@@ -42,7 +42,7 @@ const previewCalls:{
   getOffset?:(args:{ container:HTMLElement }) => { x:number; y:number };
 }[] = [];
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview', () => ({
   setCustomNativeDragPreview: (options:{
     getOffset?:(args:{ container:HTMLElement }) => { x:number; y:number };
   }) => {

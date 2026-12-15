@@ -55,7 +55,7 @@ RSpec.describe "Projects", "work packages settings menu", :js do
       it "displays the categories tab" do
         work_packages_settings_page.visit!
         expect(page).to have_css(".tabnav-tab", text: "Categories")
-        expect(page).to have_css("span", text: "There are currently no work package categories.")
+        expect(page).to have_heading("There are currently no work package categories.", level: 3)
       end
     end
 

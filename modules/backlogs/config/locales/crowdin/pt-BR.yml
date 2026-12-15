@@ -339,6 +339,9 @@ pt-BR:
               one: Gráfico de barras do tempo estimado comprometido e concluído na última sprint.
               other: Gráfico de barras do tempo estimado comprometido e concluído nas últimas %{count} sprints.
           summary_average: 'Velocidade média: %{average}.'
+          summary_story_points:
+            one: "%{value} ponto de história"
+            other: "%{value} pontos de história"
           title: Gráfico de velocidade
           velocity: "%{sprint}:"
           y_axis_title:

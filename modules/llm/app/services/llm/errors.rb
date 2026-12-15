@@ -66,8 +66,10 @@ module Llm
       end
     end
 
+    # The server refused the input itself, e.g. as malformed or too large.
+    class InvalidInputError < ApiError; end
     # The prompt exceeded the model's context window.
-    class ContextLengthError < ApiError; end
+    class ContextLengthError < InvalidInputError; end
     # The server is throttling us.
     class RateLimitedError < ApiError; end
 
@@ -90,6 +92,8 @@ module Llm
       end
     end
 
+    INVALID_INPUT_STATUSES = [400, 413, 422].freeze
+
     module_function
 
     # Maps anything RubyLLM or Faraday raised onto this taxonomy.
@@ -102,6 +106,8 @@ module Llm
       case error
       when Llm::Errors::Error
         error
+      when RubyLLM::ConnectionError
+        from_transport(error.cause || error)
       when RubyLLM::Error, RubyLLM::ConfigurationError, RubyLLM::ModelNotFoundError
         from_ruby_llm(error)
       when ->(e) { e.cause.is_a?(RubyLLM::Error) }
@@ -125,10 +131,11 @@ module Llm
         ConfigurationError.new("The connection is not usable as configured")
       else
         # Covers BadRequestError, PaymentRequiredError, ServerError,
-        # ServiceUnavailableError, OverloadedError and the middleware's catch-all
-        # -- the last of which is how 404/405/501 arrive, i.e. a server that does
-        # not implement the endpoint we asked for.
-        ApiError.new("Server responded with #{status || 'an error'}", status:)
+        # ServiceUnavailableError, OverloadedError and the middleware's catch-all,
+        # through which 413 and 422 arrive, as do the 404/405/501 of a server that
+        # does not implement the endpoint we asked for.
+        error_class = status.in?(INVALID_INPUT_STATUSES) ? InvalidInputError : ApiError
+        error_class.new("Server responded with #{status || 'an error'}", status:)
       end
     end
 
@@ -153,8 +160,8 @@ module Llm
     # connection.
     def transient?(error)
       case error
+      when InvalidInputError, SsrfError, InvalidUrlError then false
       when ApiError then transient_status?(error.status)
-      when SsrfError, InvalidUrlError then false
       else error.is_a?(ConnectionError)
       end
     end

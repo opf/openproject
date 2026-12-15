@@ -325,6 +325,8 @@ zh-TW:
             time:
               other: 最近 %{count} 個衝刺已承諾與已完成預估時間的長條圖。
           summary_average: 平均速度：%{average}。
+          summary_story_points:
+            other: "%{value} 故事點數"
           title: 速度圖
           velocity: "%{sprint}:"
           y_axis_title:

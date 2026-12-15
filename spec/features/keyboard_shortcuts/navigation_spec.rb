@@ -34,6 +34,7 @@ RSpec.describe "Navigation keyboard shortcuts", :js do
     create(:project, :with_internal_wiki, enabled_module_names: %w[work_package_tracking news wiki activity calendar_view]).reload
   end
   let(:permissions) { %i[view_work_packages view_news view_wiki_pages view_calendar] }
+  let!(:open_status) { create(:default_status) }
   let(:user) { create(:user, member_with_permissions: { project => permissions }) }
 
   before { login_as(user) }

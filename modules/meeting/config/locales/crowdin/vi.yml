@@ -139,6 +139,9 @@ vi:
   caption_meeting_template_select: Select a template to automatically copy its agenda items
   caption_template_project_select: Please select the project in which to create this meeting template
   description_attended: Đã tham dự
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Không thể gửi thông báo.
   error_notification_with_errors: 'Không thể gửi thông báo. Những người không thể nhận được thông báo: %{recipients}'
   events:
@@ -708,6 +711,7 @@ vi:
   text_agenda_backlog_clear_description: 'Bạn có chắc chắn muốn xóa tất cả các mục hiện có trong Backlog cuộc họp không? Hành động này không thể đảo ngược.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} cancelled meetings"
   text_agenda_item_dialog_skipping_cancelled_one: cancelled meeting on %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} closed meetings"
@@ -721,6 +725,7 @@ vi:
   text_agenda_item_no_available_occurrence: No upcoming occurrences are available.
   text_agenda_item_no_notes: Không có ghi chú nào được cung cấp
   text_agenda_item_not_editable_anymore: Mục chương trình nghị sự này không thể chỉnh sửa được nữa.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Mục chương trình nghị sự "%{title}"
   text_agenda_work_package_deleted: Mục chương trình nghị sự cho gói công việc đã xóa
   text_backlog_clear_error: Đã xảy ra một hoặc nhiều lỗi khi cố gắng xóa Backlog.
@@ -758,6 +763,7 @@ vi:
   text_meeting_template_blank_slate: You can create a new template for one-time meetings
   text_meeting_template_blank_slate_heading: There are no templates to display
   text_meeting_template_sharing_description: This template can be shared with subprojects or other projects in this instance. Only the agenda items and attachments will be copied.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Thư này chứa mục nhập ics cho cuộc họp bên dưới:'
   text_onetime_meeting_template_banner: You are currently editing a meeting template. You can use this template to create one-time meetings with a predefined agenda. Changes will not affect already-created meetings.
   text_onetime_meeting_template_empty_description: Add agenda items, sections and attachments here. They will be included in every meeting created using this template.

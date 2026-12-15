@@ -82,11 +82,11 @@ da:
         show:
           description: Vælg, om projektwikier skal være slået til eller fra
       oauth_application_info_component:
-        confirm_replace_oauth_application: De nuværende OAuth-legitimationsoplysninger nulstilles. Når du har bekræftet, skal du angive oplysningerne igen i din XWiki-installation, og alle brugere skal give tilladelse igen. Er du sikker på, at du vil fortsætte?
+        confirm_replace_oauth_application: De nuværende OAuth-oplysninger nulstilles. Når du har bekræftet, skal du angive oplysningerne igen i din XWiki-installation, og alle brugere skal give tilladelse igen. Er du sikker på, at du vil fortsætte?
         label_oauth_client_id: OAuth-klient-id
         replace_oauth_application: Erstat OpenProjects OAuth-program
       oauth_client_info_component:
-        confirm_replace_oauth_client: De nuværende OAuth-legitimationsoplysninger til XWiki nulstilles. Alle brugere skal give tilladelse til XWiki igen. Er du sikker på, at du vil fortsætte?
+        confirm_replace_oauth_client: De nuværende OAuth-oplysninger til XWiki nulstilles. Alle brugere skal give tilladelse til XWiki igen. Er du sikker på, at du vil fortsætte?
         label_oauth_client_id: OAuth-klient-id
         replace_oauth_client: Erstat XWikis OAuth-program
       redirect_uri_info_component:

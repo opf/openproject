@@ -106,7 +106,7 @@ module ::Webhooks
         end
 
         def render_events_list(items)
-          render(OpPrimer::ListComponent.new(ml: 0)) do |list|
+          render(OpPrimer::ListComponent.new) do |list|
             items.each do |resource, events|
               list.with_item do
                 component_collection do |list_item_parts|

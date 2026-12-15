@@ -8,7 +8,7 @@
     [model]="value"
     [id]="handler.htmlId"
     (change)="onModelChange($event)"
-    (cancel)="handler.handleUserCancel()"
+    (keydown)="handler.handleUserKeydown($event, true)"
     (userInvited)="onModelChange($event)"
    />
 }

@@ -190,21 +190,21 @@ es:
                 options:
                   name: Primeros pasos
                   text: |
-                    ¡Nos alegramos de tenerle con nosotros! Le sugerimos que pruebe algunas cosas para iniciarse en OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Descubra las características más importantes con nuestra [Visita guiada]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true).
+                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
-                    _Pruebe los siguientes pasos:_
+                    _Try the following steps:_
 
-                    1. *Invitar a nuevos miembros a su proyecto*: &rightarrow; Vaya a [Miembros]({{opSetting:base_url}}/projects/demo-project/members) en la navegación del proyecto.
-                    2. *Consultar el trabajo en su proyecto*: &rightarrow; Vaya a [Paquetes de trabajo]({{opSetting:base_url}}/projects/demo-project/work_packages) en la navegación del proyecto.
-                    3. *Crear un nuevo paquete de trabajo*: &rightarrow; Vaya a [Paquetes de trabajo &rightarrow; Crear]({{opSetting:base_url}}/projects/demo-project/work_packages/new).
-                    4. *Crear y actualizar un plan de proyecto*: &rightarrow; Vaya a [Plan de proyecto]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) en la navegación del proyecto.
-                    5. *Activar más módulos*: &rightarrow; Vaya a [Configuración del proyecto &rightarrow; Módulos]({{opSetting:base_url}}/projects/demo-project/settings/modules).
-                    6. *Completar sus tareas en el proyecto*: &rightarrow; Vaya a [Paquetes de trabajo &rightarrow; Tareas]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
+                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
+                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
+                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
-                    Aquí encontrará nuestras [Guías del usuario](https://www.openproject.org/docs/user-guide/).
-                    Háganos saber si tiene alguna pregunta o necesita ayuda. Póngase en contacto con nosotros: [support[at]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Paquetes de trabajo
@@ -278,14 +278,14 @@ es:
               wiki:
                 title: Versión 1.0
                 content: |
-                  ### Versión 1.0
+                  ### Release 1.0
 
-                  _Describa aquí el contenido de esta versión._
+                  _Please document here what this release contains._
 
-                  * Los paquetes de trabajo de esta versión son aquellos cuya versión objetivo es la 1.0.
-                  * La fecha de lanzamiento es la fecha del hito *Versión v1.0*.
-                  * Abra la [Hoja de ruta]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) para seguir el progreso de todas las versiones.
-                  * Abra [Configuración del proyecto &rightarrow; Versiones]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) para vincular otra página wiki a una versión.
+                  * The work packages of this release are the ones with the target version 1.0.
+                  * The release date is the date of the *Release v1.0* milestone.
+                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
+                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
           categories:
             item_0: Categoría 1 (a modificar en la configuración del proyecto)
           queries:
@@ -320,21 +320,21 @@ es:
                 options:
                   name: Primeros pasos
                   text: |
-                    ¡Nos alegra que se haya unido! Le sugerimos que pruebe algunas cosas para empezar a utilizar OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    _Siga estos pasos:_
+                    _Try the following steps:_
 
-                    1. *Invite a nuevos miembros a su proyecto*: &rightarrow; Vaya a [Miembros]({{opSetting:base_url}}/projects/your-scrum-project/members) en el menú de navegación del proyecto.
-                    2. *Consulte su Cartera de producto y sus Trabajos pendientes del sprint*: &rightarrow; Vaya a [Trabajos pendientes]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) en el menú de navegación del proyecto.
-                    3. *Cree un sprint*: &rightarrow; Vaya a [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) y haga clic en «+ Sprint» para crear un nuevo sprint. Traslade los paquetes de trabajo de los trabajos pendientes al sprint para planificar el trabajo que se va a realizar. Cuando esté todo listo, haga clic en «Iniciar sprint».
-                    4. *Consulte su tablero de sprint*: &rightarrow; Vaya a [Tableros]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Abra el tablero del sprint haciendo clic en el nombre del mismo.
-                    5. *Cree un nuevo paquete de trabajo*: &rightarrow; Vaya a [Paquetes de trabajo &rightarrow; Crear]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
-                    6. *Cree y actualice un plan de proyecto*: &rightarrow; Vaya a [Plan de proyecto](##query:scrum_project__query__project_plan) en la navegación del proyecto.
-                    7. *Active módulos adicionales*: &rightarrow; Vaya a [Configuración del proyecto &rightarrow; Módulos]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
+                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
+                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
+                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
+                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
+                    6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
+                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
-                    Aquí encontrará nuestras [Guías de usuario](https://www.openproject.org/docs/user-guide/).
-                    No dude en ponerse en contacto con nosotros si tiene alguna pregunta o necesita ayuda. Contacto: [support[at]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Paquetes de trabajo
@@ -393,51 +393,51 @@ es:
             item_16:
               subject: Release v2.0
           wiki: |
-            ### Reunión de planificación del Sprint
+            ### Sprint planning meeting
 
-            _Documente aquí los temas para la reunión de planificación del Sprint_
+            _Please document here topics to the Sprint planning meeting_
 
-            * Caja de tiempo (8 h)
-            * Entrada: Backlogs del producto
-            * Salida: Backlogs de Sprint
+            * Time boxed (8 h)
+            * Input: Product Backlog
+            * Output: Sprint Backlog
 
-            * Dividido en dos cajas de tiempo adicionales de 4 h:
+            * Divided into two additional time boxes of 4 h:
 
-                * El Propietario del producto presenta el [Backlog del Producto]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) y las prioridades al equipo y explica el Objetivo del Sprint, con el que el equipo debe estar de acuerdo. Juntos, priorizan los temas del Backlog de Producto de los que se ocupará el equipo en el siguiente sprint. El equipo se compromete a la entrega acordada.
-                * El equipo planifica de forma autónoma (sin el Propietario del producto) en detalle y desglosa las tareas a partir de los requisitos discutidos para consolidar un [Backlog de Sprint]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
-
-
-            ### Reunión diaria de Scrum
-
-            _Documente aquí los temas a tratar en la reunión diaria de Scrum_
-
-            * Breve reunión diaria de estado del equipo.
-            * Caja de tiempo (máx. 15 min).
-            * Reunión de pie para discutir los siguientes temas del Tablero de Tareas.
-                * ¿Qué tengo previsto hacer hasta el próximo Scrum Diario?
-                * ¿Qué ha bloqueado mi trabajo (Impedimentos)?
-            * El Scrum Master modera y anota los Impedimentos del Sprint.
-            * El Propietario del producto puede participar para mantenerse informado.
-
-            ### Reunión de Revisión del Sprint
-
-            _Documente aquí los temas para la reunión de Revisión del Sprint_
-
-            * Caja de tiempo (4 h).
-            * Un máximo de una hora de tiempo de preparación por persona.
-            * El equipo muestra al propietario del producto y a otras personas interesadas lo que se ha conseguido en este sprint.
-            * Importante: ¡nada de maniquíes ni de PowerPoint! Solo debe demostrarse la funcionalidad del producto terminado (incrementos).
-            * Los comentarios del propietario del producto, de las partes interesadas y de otras personas son bienvenidos y se incluirán en el trabajo posterior.
-            * Basándose en las funcionalidades demostradas, el Propietario del producto decide poner en marcha este incremento o desarrollarlo más. Esta posibilidad permite un ROI temprano.
+                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
+                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
-            ### Retrospectiva del sprint
+            ### Daily Scrum meeting
 
-            _Documente aquí los temas de la reunión de Retrospectiva del Sprint_.
+            _Please document here topics to the Daily Scrum meeting_
 
-            * Caja de tiempo (3 h).
-            * Después de la Revisión del Sprint, será moderada por el Scrum Master.
-            * El equipo discute el sprint: lo que fue bien, lo que hay que mejorar para ser más productivos para el próximo sprint o incluso divertirse más.
+            * Short, daily status meeting of the team.
+            * Time boxed (max. 15 min).
+            * Stand-up meeting to discuss the following topics from the Task board.
+                * What do I plan to do until the next Daily Scrum?
+                * What has blocked my work (Impediments)?
+            * Scrum Master moderates and notes down Sprint Impediments.
+            * Product Owner may participate may participate in order to stay informed.
+
+            ### Sprint Review meeting
+
+            _Please document here topics to the Sprint Review meeting_
+
+            * Time boxed (4 h).
+            * A maximum of one hour of preparation time per person.
+            * The team shows the product owner and other interested persons what has been achieved in this sprint.
+            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
+            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
+            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
+
+
+            ### Sprint Retrospective
+
+            _Please document here topics to the Sprint Retrospective meeting_
+
+            * Time boxed (3 h).
+            * After Sprint Review, will be moderated by Scrum Master.
+            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
       statuses:
         item_0:
           name: Nuevo

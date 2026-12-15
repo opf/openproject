@@ -30,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "Work package variants index", :js do
+  include_context "with axe on Cuprite"
+
   shared_let(:admin) { create(:admin) }
   shared_let(:bug_type) { create(:type, name: "Bug") }
   shared_let(:feature_type) { create(:type, name: "Feature") }
@@ -46,6 +48,13 @@ RSpec.describe "Work package variants index", :js do
   end
 
   before { login_as(admin) }
+
+  it "is accessible" do
+    visit types_path(expand: bug_type.id)
+
+    expect(page).to have_heading bug_type.name, level: 3, count: 1
+    expect(page).to be_axe_clean
+  end
 
   it "makes only types draggable via a drag handle" do
     visit types_path

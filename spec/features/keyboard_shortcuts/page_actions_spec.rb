@@ -36,6 +36,7 @@ RSpec.describe "Page action keyboard shortcuts", :js do
   let(:permissions) do
     %i[view_work_packages add_work_packages view_wiki_pages edit_wiki_pages view_wiki_edits view_news manage_news]
   end
+  let!(:open_status) { create(:default_status) }
   let(:user) { create(:user, member_with_permissions: { project => permissions }) }
 
   let(:top_menu) { Components::Projects::TopMenu.new }
