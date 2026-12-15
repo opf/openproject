@@ -27,26 +27,11 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class Journal::CausedByCategoryDeletion < CauseOfChange::Base
+class Journal::CausedByCategoryDeletion < Journal::CausedByRecordDeletion
+  TYPE = "category_deleted"
+  KEY_PREFIX = "category"
+
   def initialize(category_ids:, category_names:)
-    super("category_deleted", "category_ids" => category_ids, "category_names" => category_names)
-  end
-
-  def merge_into(predecessor_cause)
-    return unless category_deletion?(predecessor_cause)
-
-    merged = names_by_id(predecessor_cause).merge(names_by_id(to_hash))
-
-    self.class.new(category_ids: merged.keys, category_names: merged.values)
-  end
-
-  private
-
-  def category_deletion?(cause)
-    cause["type"] == type
-  end
-
-  def names_by_id(cause)
-    cause["category_ids"].zip(cause["category_names"]).to_h
+    super(category_ids, category_names)
   end
 end
