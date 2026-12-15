@@ -171,7 +171,6 @@ module WorkPackages
     validate :validate_active_priority
     validate :validate_priority_exists
 
-    validate :validate_category
     validate :validate_categories_length
     validate :validate_category_and_categories_consistent
 
@@ -392,14 +391,6 @@ module WorkPackages
 
     def validate_priority_exists
       errors.add :priority, :does_not_exist if model.priority.is_a?(Priority::InexistentPriority)
-    end
-
-    def validate_category
-      if inexistent_category?
-        errors.add :category, :does_not_exist
-      elsif category_not_of_project?
-        errors.add :category, :only_same_project_categories_allowed
-      end
     end
 
     def validate_categories_are_assignable
@@ -733,14 +724,6 @@ module WorkPackages
         model.parent.project != model.project &&
         !Setting.cross_project_work_package_relations? &&
         !model.parent.is_a?(WorkPackage::InexistentWorkPackage)
-    end
-
-    def inexistent_category?
-      model.category_id.present? && !model.category
-    end
-
-    def category_not_of_project?
-      model.category && (model.project.nil? || model.project.categories.exclude?(model.category))
     end
 
     def status_changed?
