@@ -192,7 +192,7 @@ dependencies:
         repo_id: 1259430237
     'pkgr/action@v2':
         ref: 'v2'
-        commit: 'sha1-abef97e58882532c2ca98e9fc0db9d3f41b110f2'
+        commit: 'sha1-6920e31910ddb146cbb7196826b080bdc491c15f'
         owner_id: 3832785
         repo_id: 808169102
     'pullpreview/action@v6.2.1':
