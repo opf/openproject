@@ -83,7 +83,7 @@ jobs:
             echo "channel=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
           fi
       - name: Package
-        uses: pkgr/action/package@v2
+        uses: pkgr/action/package@v2.0.1
         id: package
         with:
           target: ${{ matrix.target }}
@@ -94,7 +94,7 @@ jobs:
           env: |
             DATABASE_URL=postgres://app:p4ssw0rd@127.0.0.1:5432/app
       - name: Publish
-        uses: pkgr/action/publish@v2
+        uses: pkgr/action/publish@v2.0.1
         with:
           target: ${{ matrix.target }}
           token: ${{ secrets.PACKAGER_PUBLISH_TOKEN }}
