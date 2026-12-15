@@ -151,6 +151,9 @@ RSpec.describe Queries::WorkPackages::Filter::WatcherFilter do
 
       before do
         allow(Principal)
+          .to receive(:visible)
+          .and_return(Principal)
+        allow(Principal)
           .to receive(:where)
           .with(id: [user1.id.to_s])
           .and_return([user1])
