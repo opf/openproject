@@ -34,16 +34,28 @@ module Categories
     protected
 
     def persist(service_result)
-      @work_package_ids = []
+      return service_result unless lock_category
 
-      super.tap { |result| enqueue_journalization(@work_package_ids) if result.success? }
+      ids = affected_work_package_ids
+      super.tap { |result| enqueue_journalization(ids) if result.success? && ids.any? }
     end
 
     def destroy(category)
-      category.destroy(params[:reassign_to]) { |work_package_ids| @work_package_ids = work_package_ids }
+      category.destroy(params[:reassign_to])
     end
 
     private
+
+    def lock_category
+      model.lock!
+      true
+    rescue ActiveRecord::RecordNotFound
+      false
+    end
+
+    def affected_work_package_ids
+      model.work_package_categories.pluck(:work_package_id) | model.work_packages.pluck(:id)
+    end
 
     def enqueue_journalization(work_package_ids)
       work_package_ids.each_slice(WORK_PACKAGES_PER_JOB) do |slice|

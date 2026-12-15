@@ -31,7 +31,9 @@ require "spec_helper"
 require "services/base_services/behaves_like_delete_service"
 
 RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_time_minutes: 0 } do
-  it_behaves_like "BaseServices delete service"
+  it_behaves_like "BaseServices delete service" do
+    before { allow(model_instance).to receive(:lock!) }
+  end
 
   describe "with a real service call" do
     shared_let(:project) { create(:project) }
@@ -100,6 +102,15 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
         it "enqueues nothing" do
           service.call
 
+          expect(enqueued_jobs).to be_empty
+        end
+      end
+
+      context "when a concurrent request already deleted the category" do
+        before { Category.where(id: category.id).delete_all }
+
+        it "succeeds without enqueueing anything" do
+          expect(service.call).to be_success
           expect(enqueued_jobs).to be_empty
         end
       end
