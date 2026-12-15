@@ -51,4 +51,20 @@ RSpec.shared_examples "a formatter suppressing records named by the deletion cau
                       new: "<i>#{other_record.name}</i>"))
     end
   end
+
+  context "when the deletion cause belongs to another record type" do
+    let(:other_type) do
+      [Journal::CausedByLabelDeletion, Journal::CausedByCategoryDeletion]
+        .map { it::TYPE }
+        .find { it != deletion_cause["type"] }
+    end
+    let(:journal) do
+      build_stubbed(:work_package_journal, journable: work_package, cause: deletion_cause.merge("type" => other_type))
+    end
+
+    it "renders the removal" do
+      expect(instance.render(field, [record.id.to_s, nil]))
+        .to eq(I18n.t(:text_journal_deleted, label: field_label, old: "<strike><i>#{record.name}</i></strike>"))
+    end
+  end
 end

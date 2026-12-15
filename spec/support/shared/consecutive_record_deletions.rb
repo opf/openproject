@@ -29,10 +29,11 @@
 
 RSpec.shared_examples "consecutive record deletions within aggregation time" do
   describe "consecutive deletions within aggregation time", with_settings: { journal_aggregation_time_minutes: 5 } do
-    let(:deletion_type) { deletion_cause([1], ["A"]).type }
+    let(:first_cause) { deletion_cause([1], ["A"]) }
+    let(:deletion_type) { first_cause.type }
     let(:other_deletion_type) { other_deletion_cause.type }
-    let(:ids_key) { deletion_cause([1], ["A"]).class.ids_key }
-    let(:names_key) { deletion_cause([1], ["A"]).class.names_key }
+    let(:ids_key) { first_cause.class.ids_key }
+    let(:names_key) { first_cause.class.names_key }
 
     shared_let(:journable) do
       create(:work_package, journals: { 10.minutes.ago => { user: } })
@@ -47,7 +48,7 @@ RSpec.shared_examples "consecutive record deletions within aggregation time" do
     end
 
     before do
-      journalize(deletion_cause([1], ["A"]))
+      journalize(first_cause)
     end
 
     it "aggregates them into one journal listing every record" do
