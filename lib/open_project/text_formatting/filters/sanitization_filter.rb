@@ -60,6 +60,9 @@ module OpenProject::TextFormatting
       # TableOfContentsFilter when it assigns heading ids.
       FRAGMENT_ID_PREFIX = "op-frag-"
 
+      # A plain colour value (#hex, rgb()/rgba(), hsl()/hsla() or a colour name) for text_color_transformer.
+      TEXT_COLOR = /\A(?:#\h{3,8}|(?:rgb|hsl)a?\([\d\s.,%]+\)|[a-z]+)\z/i
+
       WEB_PROTOCOLS = ["http", "https", :relative].freeze
       CONTAINERS = { "li" => %w[ul ol] }.merge(%w[tr td th thead tbody tfoot].index_with { ["table"] }).freeze
       BASE_ALLOWLIST = {
@@ -107,7 +110,7 @@ module OpenProject::TextFormatting
 
         Sanitize::Config.merge(
           base,
-          elements: base[:elements] + %w[macro mention],
+          elements: base[:elements] + %w[macro mention u],
           # Strip SVG entirely (tag + all nested content). SVG is not on the allowlist, but
           # without remove_contents Sanitize would keep SVG child nodes as orphaned content.
           remove_contents: Array(base[:remove_contents]) | %w[svg style],
@@ -120,6 +123,8 @@ module OpenProject::TextFormatting
             ],
             # mentions
             "mention" => %w[data-type data-text data-id class],
+            # text colour; text_color_transformer keeps only the colour
+            "span" => ["style"],
             # add styles to tables
             "figure" => %w[class style],
             # allow inline image styles
@@ -136,7 +141,7 @@ module OpenProject::TextFormatting
           },
 
           # Add custom transformer logic for more complex modifications
-          transformers: base[:transformers] + transformers,
+          transformers: base[:transformers] + transformers + [text_color_transformer],
 
           # Restrict CSS to still allow some basic color and text styles
           # used within the CKEditor table layout plugins
@@ -162,6 +167,25 @@ module OpenProject::TextFormatting
       end
 
       private
+
+      # A span may carry a text colour (the editor's font colour) and nothing else:
+      # the CSS allowlist above would also let sizes, margins and floats through.
+      def text_color_transformer
+        lambda { |env|
+          node = env[:node]
+          next unless env[:node_name] == "span" && node["style"]
+
+          color = text_color(node["style"])
+          color ? node["style"] = "color: #{color}" : node.remove_attribute("style")
+        }
+      end
+
+      def text_color(style)
+        style.split(";").filter_map do |declaration|
+          name, value = declaration.split(":", 2).map { |part| part.to_s.strip }
+          value if name.casecmp?("color") && value.match?(TEXT_COLOR)
+        end.last
+      end
 
       def transformers
         [
