@@ -88,7 +88,7 @@ jobs:
         with:
           target: ${{ matrix.target }}
           version: ${{ steps.setup.outputs.version }}
-          pkgr_version: d557a3c9c163208892756e9ed07e0da3a32f686c
+          pkgr_version: 464bf8952136b6ff4d46088545d153e5290d2ad8
           debug: true
           cache_prefix: ${{ inputs.tag || github.ref_name }}
           env: |
