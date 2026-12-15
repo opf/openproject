@@ -114,13 +114,11 @@ OpenProject 18.1 brings more of your Jira data to OpenProject. The Jira migrator
 - Components, as categories
 - Story points, rounded up to whole numbers
 - Votes, in a new custom field "Votes migrated from Jira"
-- Web links and remote links, as external links
 - The Environment field, as a custom field
-- The reporter of an issue, in a new optional **Reporter** field on work packages
+- Web links and remote links, as external links (read-only)
+- The reporter of an issue, in a new optional **Reporter** field on work packages (read-only)
 
-Setting up a migration is also easier. **Test connection** is now the main button when you create or edit a Jira configuration. The results of the connection check are shown as a health report, and each failed check explains how to fix it. The migrator also checks your Jira version and warns you if it is not supported.
-
-![Jira connection check shown as a health report in OpenProject](openproject-18-1-jira-connection-health-report.png)
+**Test connection** button is now more visible when you create or edit a Jira configuration. 
 
 ### Move a parent work package with or without its children
 
