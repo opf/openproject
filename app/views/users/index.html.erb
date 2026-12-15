@@ -27,8 +27,9 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 <% html_title t(:label_administration), t(:label_user_plural) -%>
 
-<%= render Users::IndexPageHeaderComponent.new(query: @query) %>
-
-<%= render Users::IndexSubHeaderComponent.new(query: @query) %>
+<% content_for :content_header do %>
+  <%= render Users::IndexPageHeaderComponent.new(query: @query) %>
+  <%= render Users::IndexSubHeaderComponent.new(query: @query) %>
+<% end %>
 
 <%= render Users::TableComponent.new(rows: @query, current_user:) %>
