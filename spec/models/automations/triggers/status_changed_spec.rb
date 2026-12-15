@@ -44,6 +44,12 @@ RSpec.describe Automations::Triggers::StatusChanged do
     end
   end
 
+  describe ".configurable_in_form?" do
+    it "cannot be configured in the automations form yet" do
+      expect(described_class).not_to be_configurable_in_form
+    end
+  end
+
   describe "#matched_by?" do
     context "when the status changed from an existing value" do
       it "matches" do

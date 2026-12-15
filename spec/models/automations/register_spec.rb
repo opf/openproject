@@ -59,15 +59,13 @@ RSpec.describe Automations::Register do
   end
 
   describe ".user_configurable_triggers" do
-    context "with automations enabled", with_flag: { automations: true } do
-      it "offers the event triggers too" do
-        expect(described_class.user_configurable_triggers)
-          .to include(Automations::Triggers::Button, Automations::Triggers::StatusChanged)
-      end
+    it "offers only the manual button trigger by default" do
+      expect(described_class.user_configurable_triggers)
+        .to contain_exactly(Automations::Triggers::Button)
     end
 
-    context "with automations disabled (default)" do
-      it "offers only the manual button trigger" do
+    context "with automations enabled", with_flag: { automations: true } do
+      it "still excludes event triggers that are not form-ready" do
         expect(described_class.user_configurable_triggers)
           .to contain_exactly(Automations::Triggers::Button)
       end

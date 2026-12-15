@@ -50,6 +50,11 @@ module Automations
         []
       end
 
+      # Whether the automations form can render and configure this trigger.
+      def self.configurable_in_form?
+        false
+      end
+
       delegate :key, :human_name, :watches, to: :class
 
       def matched_by?(_context)
