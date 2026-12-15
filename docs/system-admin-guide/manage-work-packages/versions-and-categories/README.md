@@ -104,31 +104,67 @@ Before the conversion, clients that read or write only the single `version` link
 
 The **Category** field for work packages is renamed **Categories** and changes from a single-value to a multi-value field. A work package can be assigned to more than one category at a time, for example, when it affects both the backend and the user interface.
 
-Like multiple target versions, this conversion is enabled manually by an administrator and is **not reversible**. Once work packages can hold several categories, there is no unambiguous way to reduce them back to a single value.
+For existing instances, this conversion is not applied automatically yet. Administrators can enable it manually at a time of their choosing before it becomes automatic in a future release.
+
+> [!IMPORTANT]
+> Enabling multiple categories is **not reversible**. Once work packages can hold several categories, there is no unambiguous way to reduce them back to a single value.
 
 ### What is changing
 
-| Before                                                | After                                                  |
-| ----------------------------------------------------- | ------------------------------------------------------ |
-| Field is named **Category**                           | Field is named **Categories**                          |
-| A work package can have one category                  | A work package can have multiple categories            |
-| The API exposes `category` and a single-value `categories` | The API exposes only `categories`, accepting multiple values |
+| Before                               | After                                       |
+| ------------------------------------ | ------------------------------------------- |
+| Field is named **Category**          | Field is named **Categories**               |
+| A work package can have one category | A work package can have multiple categories |
 
-The field appears as **Categories** everywhere it was previously labeled **Category**. Existing assignments are untouched: a work package assigned to the category "Backend" before the change remains assigned to "Backend" afterward.
+### How this affects users
 
-### Enabling multiple categories
+- The field appears as **Categories** everywhere it was previously labeled **Category**.
+- The field accepts multiple values. Users who only ever assign one category can continue using the field in the same way as before.
+- Existing assignments are untouched: a work package assigned to the category "Backend" before the conversion remains assigned to "Backend" afterward.
 
-1. Navigate to _Administration → Work packages → Versions and categories_.
-2. In the **Categories** section, select **Enable multiple values**.
-3. In the confirmation dialog, check **I understand that this action is not reversible** and select **Enable**.
+### Migration guide
 
-The change applies immediately, and the **Categories** section then shows the recent changes. There is no way to undo it from the administration UI.
+The conversion happens in one of three ways:
 
-If the setting is configured through the configuration file or an environment variable, the settings page shows a hint instead of the **Enable multiple values** button. In that case, change the configuration to enable multiple categories.
+1. **Manually from the administration UI.** Navigate to _Administration → Work packages → Versions and categories_.
+
+While the conversion is still pending, the **Categories** section provides an **Enable multiple values** button. Selecting it opens a confirmation dialog explaining that the change cannot be reversed. After you confirm, the conversion applies immediately and the section shows the recent changes.
+
+2. **Through the configuration.** The 'work_package_multiple_categories' setting can also be configured through the configuration file or an environment variable, like any other setting (see [advanced configuration](../../../installation-and-operations/configuration/)). When overridden this way, the settings page indicates that the setting is controlled through the configuration, and the **Enable multiple values** button is not available.
+
+   ```shell
+   OPENPROJECT_WORK__PACKAGE__MULTIPLE__CATEGORIES=true
+   ```
+
+3. **Automatically.** A future OpenProject release will apply the conversion during the upgrade on instances that have not enabled it yet. Enabling multiple categories beforehand lets you choose when the conversion takes place and gives you time to validate your integrations.
 
 ### Updating API clients
 
-The **`categories`** link property, an array of category links, is already available in API v3 before you enable multiple categories; until then it holds at most one category and the work package schema announces `options.multiple` as `false`. The single-value **`category`** property is deprecated in favor of it. Once multiple categories are enabled, `category` is removed from work package responses, forms and schemas, and `options.multiple` becomes `true`. Clients must read and write `categories` instead.
+Work packages in API v3 carry categories in two link properties during the transition:
+
+- **`categories`** is the new authoritative property: an array of category links.
+- **`category`** is deprecated. While multiple categories are not yet enabled, it continues to hold a single category link derived from the categories. Once multiple categories are enabled, it disappears from work package responses, forms and schemas.
+
+Before the conversion, a work package response contains both:
+
+```json
+{
+  "_links": {
+    "category": {
+      "href": "/api/v3/categories/3",
+      "title": "Backend"
+    },
+    "categories": [
+      {
+        "href": "/api/v3/categories/3",
+        "title": "Backend"
+      }
+    ]
+  }
+}
+```
+
+To write categories, send the array in a form or PATCH request:
 
 ```json
 {
@@ -142,4 +178,4 @@ The **`categories`** link property, an array of category links, is already avail
 }
 ```
 
-The work package schema announces via `options.multiple` whether the field accepts several values, so schema-driven clients adapt automatically.
+Before the conversion, clients that read or write only the single `category` link keep working unchanged. After the conversion, the `category` property is removed from work package responses, forms and schemas; clients must read and write `categories` instead. The work package schema marks `category` as deprecated while it is still present and announces via `options.multiple` whether the field accepts several values, so schema-driven clients adapt automatically.
