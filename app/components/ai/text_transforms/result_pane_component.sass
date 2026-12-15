@@ -51,9 +51,10 @@
   &--scroll
     min-height: 0
 
+  // A long result would otherwise shrink the instruction along with it. The pane's height is often indefinite, so a percentage would not cap it.
   &--instruction
-    flex: 0 1 auto
-    max-height: 50%
+    flex: none
+    max-height: 40vh
     overflow: auto
     padding: var(--base-size-12) var(--base-size-16)
     border-bottom: var(--borderWidth-thin) solid var(--borderColor-muted)
