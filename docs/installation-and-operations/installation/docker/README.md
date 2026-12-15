@@ -98,17 +98,18 @@ The signed copy lives in the SBOM attestation above, so an operator can confirm 
 
 ### Verify the malware scan report
 
-Replace `sha256:...` with the digest of the image you plan to deploy. For a multi-platform image, use the digest of the image index. The example uses Cosign to verify OpenProject's signature and [jq](https://jqlang.org/) to decode the report in [Docker Scout's malware scan format](https://docs.docker.com/dhi/explore/malware-scanning/).
+Set `DIGEST` to the digest of the image you plan to deploy. For a multi-platform image, use the digest of the image index. The example uses Cosign to verify OpenProject's signature and [jq](https://jqlang.org/) to decode the report in [Docker Scout's malware scan format](https://docs.docker.com/dhi/explore/malware-scanning/).
 
 ```bash
 set -o pipefail
+DIGEST="sha256:..."
+
 cosign verify-attestation \
   --type https://scout.docker.com/virus/v0.1 \
   --certificate-identity-regexp '^https://github\.com/opf/openproject-flavours/\.github/workflows/.+$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  openproject/openproject@sha256:... \
+  "openproject/openproject@${DIGEST}" \
   | jq -er '.payload | @base64d | fromjson | .predicate.scanner | .uri, (.report | @base64d)'
-```
 
 Confirm that the verification output succeeds. The file count refers to the image blobs ClamAV scanned, including compressed layers. The report also includes the ClamAV engine version, signature database version and scan time.
 
