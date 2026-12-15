@@ -1,0 +1,21 @@
+diff --git a/node_modules/@ckeditor/ckeditor5-utils/dist/index.js b/node_modules/@ckeditor/ckeditor5-utils/dist/index.js
+index 223cbcc..7f38c45 100644
+--- a/node_modules/@ckeditor/ckeditor5-utils/dist/index.js
++++ b/node_modules/@ckeditor/ckeditor5-utils/dist/index.js
+@@ -3464,12 +3464,10 @@ var Rect = class Rect {
+ 	* Recalculates screen coordinates to coordinates relative to the positioned ancestor offset.
+ 	*/
+ 	toAbsoluteRect() {
+-		const { scrollX, scrollY } = globalVar.window;
+-		const absoluteRect = this.clone().moveBy(scrollX, scrollY);
+-		if (isDomElement(absoluteRect._source)) {
+-			const positionedAncestor = getPositionedAncestor(absoluteRect._source);
+-			if (positionedAncestor) shiftRectToCompensatePositionedAncestor(absoluteRect, positionedAncestor);
+-		}
++		const absoluteRect = this.clone();
++		const positionedAncestor = isDomElement(this._source) ? getPositionedAncestor(this._source) : null;
++		if (positionedAncestor) shiftRectToCompensatePositionedAncestor(absoluteRect, positionedAncestor);
++		else absoluteRect.moveBy(globalVar.window.scrollX, globalVar.window.scrollY);
+ 		return absoluteRect;
+ 	}
+ 	/**

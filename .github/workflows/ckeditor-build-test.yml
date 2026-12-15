@@ -1,0 +1,50 @@
+name: "CKEditor build / Tests"
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'extensions/ckeditor-build/**'
+      - '.github/workflows/ckeditor-build-test.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ./extensions/ckeditor-build
+
+jobs:
+  test:
+    name: Lint, typecheck, unit tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: extensions/ckeditor-build/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify build
+        run: npm run verify:build

@@ -1,0 +1,93 @@
+{
+  "name": "@openproject/ckeditor-build",
+  "version": "11.1.1",
+  "private": true,
+  "description": "CKEditor 5 build with CommonMark and the OpenProject plugins. Built into frontend/src/vendor/ckeditor.",
+  "license": "(GPL-2.0 OR LGPL-2.1 OR MPL-1.1)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opf/openproject.git",
+    "directory": "extensions/ckeditor-build"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "NODE_ENV=production node bin/build.mjs && node ./bin/build-ckeditor-translations.mjs && node ./bin/build-ckeditor-styles.mjs",
+    "postinstall": "patch-package",
+    "watch": "node bin/build.mjs --watch",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "verify:build": "node bin/verify-build.mjs",
+    "test": "jest .",
+    "setup": "npm ci --include=dev --no-audit --no-fund && npm run build"
+  },
+  "dependencies": {
+    "patch-package": "^8.0.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.10",
+    "@babel/plugin-transform-modules-commonjs": "^7.26.3",
+    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-typescript": "^7.29.7",
+    "@ckeditor/ckeditor5-adapter-ckfinder": "49.0.1",
+    "@ckeditor/ckeditor5-autoformat": "49.0.1",
+    "@ckeditor/ckeditor5-autosave": "49.0.1",
+    "@ckeditor/ckeditor5-basic-styles": "49.0.1",
+    "@ckeditor/ckeditor5-block-quote": "49.0.1",
+    "@ckeditor/ckeditor5-ckfinder": "49.0.1",
+    "@ckeditor/ckeditor5-core": "49.0.1",
+    "@ckeditor/ckeditor5-easy-image": "49.0.1",
+    "@ckeditor/ckeditor5-editor-classic": "49.0.1",
+    "@ckeditor/ckeditor5-editor-decoupled": "49.0.1",
+    "@ckeditor/ckeditor5-engine": "49.0.1",
+    "@ckeditor/ckeditor5-enter": "49.0.1",
+    "@ckeditor/ckeditor5-essentials": "49.0.1",
+    "@ckeditor/ckeditor5-heading": "49.0.1",
+    "@ckeditor/ckeditor5-horizontal-line": "49.0.1",
+    "@ckeditor/ckeditor5-image": "49.0.1",
+    "@ckeditor/ckeditor5-link": "49.0.1",
+    "@ckeditor/ckeditor5-list": "49.0.1",
+    "@ckeditor/ckeditor5-media-embed": "49.0.1",
+    "@ckeditor/ckeditor5-mention": "49.0.1",
+    "@ckeditor/ckeditor5-page-break": "49.0.1",
+    "@ckeditor/ckeditor5-paragraph": "49.0.1",
+    "@ckeditor/ckeditor5-paste-from-office": "49.0.1",
+    "@ckeditor/ckeditor5-remove-format": "49.0.1",
+    "@ckeditor/ckeditor5-table": "49.0.1",
+    "@ckeditor/ckeditor5-typing": "49.0.1",
+    "@ckeditor/ckeditor5-ui": "49.0.1",
+    "@ckeditor/ckeditor5-undo": "49.0.1",
+    "@ckeditor/ckeditor5-upload": "49.0.1",
+    "@ckeditor/ckeditor5-utils": "49.0.1",
+    "@ckeditor/ckeditor5-widget": "49.0.1",
+    "@eslint/js": "^9.16.0",
+    "@rails/request.js": "^0.0.13",
+    "@types/jest": "^29.5.14",
+    "@types/markdown-it": "^14.2.0",
+    "@types/turndown": "^5.0.6",
+    "babel-jest": "^29.7.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.23.0",
+    "eslint-plugin-jest": "^28.9.0",
+    "globals": "^15.9.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "lz-string": "^1.5.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "rxjs": "7.8.2",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.71.1"
+  },
+  "peerDependencies": {
+    "@rails/request.js": "^0.0.13"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
+  }
+}
