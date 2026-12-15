@@ -210,7 +210,7 @@ RSpec.describe "Projects", "editing settings", :js do
       within_section "Status" do
         fill_in_rich_text "Status description", with: "Light-years behind 🥺"
 
-        click_on "Update status description"
+        click_on "Update status", exact: true
       end
 
       expect_and_dismiss_flash type: :success, message: "Successful update."
