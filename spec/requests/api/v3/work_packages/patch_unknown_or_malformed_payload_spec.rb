@@ -160,7 +160,9 @@ RSpec.describe "API v3 write payload with unknown or malformed properties",
       end
     end
 
-    context "with a single link where a collection link is expected" do
+    # One object for a multi valued link is one value, so what is wrong here is only the href pointing at the
+    # collection instead of a version, which the link parser rejects.
+    context "with a single link pointing at the collection where a version is expected" do
       let(:params) do
         base_params.merge(_links: { targetVersions: { href: "#{patch_path}/targetVersions/-",
                                                       id: other_version.id.to_s } })
@@ -168,10 +170,7 @@ RSpec.describe "API v3 write payload with unknown or malformed properties",
 
       before { patch patch_path, params.to_json }
 
-      it "responds with an error instead of an internal error" do
-        expect(response).to have_http_status(:bad_request)
-        expect(response.body).to include("targetVersions")
-      end
+      it_behaves_like "a rejected payload", "targetVersions"
 
       it_behaves_like "target versions left alone"
     end
