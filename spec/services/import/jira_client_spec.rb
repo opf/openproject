@@ -643,6 +643,72 @@ RSpec.describe Import::JiraClient do
     end
   end
 
+  describe "#epic_issue_pages", :webmock do
+    include_context "with ssrf stubs"
+
+    let(:epic_issues_url) { "#{url}/rest/agile/1.0/epic/PROJ-1/issue" }
+
+    def stub_page(start_at, ids, total:)
+      stub_request(:get, epic_issues_url)
+        .with(query: { "startAt" => start_at.to_s, "maxResults" => "50" })
+        .to_return(status: 200, headers: { "Content-Type" => "application/json" },
+                   body: { "total" => total, "issues" => ids.map { { "id" => it.to_s } } }.to_json)
+    end
+
+    def ids_from_pages(pages)
+      pages.flat_map { |issues, _response, _next_start_at| issues.pluck("id") }
+    end
+
+    it "uses 'issues' key instead of 'values' for epic children endpoint" do
+      stub_page(0, [100, 101], total: 2)
+
+      expect(ids_from_pages(client.epic_issue_pages("PROJ-1"))).to eq(%w[100 101])
+    end
+
+    it "paginates using 'total' field when 'isLast' is not present" do
+      stub_page(0, [100, 101], total: 4)
+      stub_page(2, [102, 103], total: 4)
+
+      expect(ids_from_pages(client.epic_issue_pages("PROJ-1"))).to eq(%w[100 101 102 103])
+    end
+
+    it "stops when start_at reaches total" do
+      stub_page(0, [100], total: 1)
+
+      pages = client.epic_issue_pages("PROJ-1").to_a
+      expect(pages.size).to eq(1)
+    end
+
+    it "stops on empty page even if total suggests more" do
+      stub_page(0, [], total: 10)
+
+      expect(client.epic_issue_pages("PROJ-1").to_a).to be_empty
+    end
+
+    it "raises UnsupportedEndpointError when Jira has no Agile API" do
+      stub_request(:get, epic_issues_url).with(query: hash_including({})).to_return(status: 404)
+
+      expect { client.epic_issue_pages("PROJ-1").to_a }
+        .to raise_error(Import::JiraClient::UnsupportedEndpointError)
+    end
+
+    context "when response has both 'isLast' and 'total'" do
+      def stub_page_with_is_last(start_at, ids, total:, is_last:)
+        stub_request(:get, epic_issues_url)
+          .with(query: { "startAt" => start_at.to_s, "maxResults" => "50" })
+          .to_return(status: 200, headers: { "Content-Type" => "application/json" },
+                     body: { "total" => total, "isLast" => is_last, "issues" => ids.map { { "id" => it.to_s } } }.to_json)
+      end
+
+      it "prefers 'isLast' over 'total' when both are present" do
+        stub_page_with_is_last(0, [100, 101], total: 10, is_last: true)
+
+        pages = client.epic_issue_pages("PROJ-1").to_a
+        expect(pages.size).to eq(1)
+      end
+    end
+  end
+
   describe "#download_attachment", :webmock do
     include_context "with ssrf stubs"
 
