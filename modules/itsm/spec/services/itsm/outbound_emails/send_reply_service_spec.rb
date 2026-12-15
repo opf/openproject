@@ -161,7 +161,7 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
     it "adds the failure to the activity as the system" do
       expect(delivery_entries).to contain_exactly(
         have_attributes(user: User.system,
-                        cause: { "type" => "comment_delivery", "audience" => "email_reply",
+                        cause: { "type" => "comment_delivery", "audience" => "email_reply", "journal_id" => journal.id,
                                  "status" => "failed", "error_code" => "unreachable" })
       )
     end
@@ -201,7 +201,7 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
     it "adds the delivery to the activity" do
       expect(result).to be_success
       expect(delivery_entries.map(&:cause))
-        .to contain_exactly({ "type" => "comment_delivery", "audience" => "email_reply", "status" => "sent" })
+        .to contain_exactly({ "type" => "comment_delivery", "audience" => "email_reply", "journal_id" => journal.id, "status" => "sent" })
     end
   end
 

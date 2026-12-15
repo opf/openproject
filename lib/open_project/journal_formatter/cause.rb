@@ -73,8 +73,15 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     delivery = WorkPackages::CommentAudiences.find(cause["audience"])&.recorded_delivery(cause)
     return "" if delivery.nil?
 
-    label = html? ? content_tag(:strong, delivery.label) : delivery.label
-    [label, delivery.reason].compact.join(": ")
+    html? ? comment_delivery_html(delivery) : [delivery.label, delivery.reason].compact.join(": ")
+  end
+
+  def comment_delivery_html(delivery)
+    [content_tag(:strong, link_to(delivery.label, delivered_comment_path)), h(delivery.reason).presence].compact.join(": ")
+  end
+
+  def delivered_comment_path
+    "#{work_package_path(@journal.journable_id)}/activity#comment-#{cause['journal_id']}"
   end
 
   def caused_change
