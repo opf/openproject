@@ -74,22 +74,26 @@ RSpec.describe "Versions and categories admin settings" do
 
     it "shows the planned changes for target versions" do
       expect(page).to have_text("The “Version” field will be renamed “Target versions”.")
-      expect(page).to have_text(
-        "This field is currently single-value. It will be converted to allow multiple values."
-      )
-      expect(page).to have_text(
-        "This field is currently single-value. It will also be converted to allow multiple values."
-      )
+      within_test_selector("target-versions-section") do
+        expect(page).to have_text(
+          "This field is currently single-value. It will be converted to allow multiple values."
+        )
+      end
       expect(page).to have_text(
         "You can choose to manually run the conversion to enable multiple values before this automatic migration happens."
       )
     end
 
     it "shows the planned changes for categories" do
-      expect(page).to have_text("The “Category” field will be renamed “Categories”.")
-      expect(page).to have_text(
-        "You will be able to choose to enable multiple values before this automatic conversion happens."
-      )
+      within_test_selector("categories-section") do
+        expect(page).to have_text("The “Category” field will be renamed “Categories”.")
+        expect(page).to have_text(
+          "This field is currently single-value. It will be converted to allow multiple values."
+        )
+        expect(page).to have_text(
+          "You will be able to choose to enable multiple values before this automatic conversion happens."
+        )
+      end
     end
 
     it "shows the action required button" do
