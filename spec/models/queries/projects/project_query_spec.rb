@@ -119,6 +119,7 @@ RSpec.describe ProjectQuery do
       commentable = instance_double(ActiveRecord::Relation)
 
       allow(ProjectCustomField).to receive(:visible).and_return(all_scope)
+      allow(all_scope).to receive(:preload).with(:custom_options).and_return(all_scope)
       allow(all_scope).to receive(:pluck).with(:id).and_return([23, 42])
 
       allow(all_scope).to receive(:where).with(has_comment: true).and_return(commentable)

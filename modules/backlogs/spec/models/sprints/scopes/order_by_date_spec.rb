@@ -62,43 +62,40 @@ RSpec.describe Sprints::Scopes::OrderByDate do
     def at(date, hour) = date.in_time_zone + hour.hours
 
     it "prefers the actual start over the planned start date" do
-      started_late = create(:sprint, project:, name: "Started late",
-                                     start_date: day, finish_date: day + 30.days,
-                                     started_at: at(day + 19.days, 9))
-      started_between = create(:sprint, project:, name: "Started between",
-                                        start_date: day + 9.days, finish_date: day + 30.days,
-                                        started_at: at(day + 9.days, 9))
+      started_late = create(:sprint, :completed, project:, name: "Started late",
+                                                 start_date: day, finish_date: day + 30.days,
+                                                 started_at: at(day + 19.days, 9))
+      started_between = create(:sprint, :completed, project:, name: "Started between",
+                                                    start_date: day + 9.days, finish_date: day + 30.days)
 
       expect(Sprint.order_by_date.where(id: [started_late, started_between])).to eq([started_between, started_late])
     end
 
     it "orders overlapping sprints by their actual start, even if the earlier one completed later" do
-      long_running = create(:sprint, project:, name: "Long running",
-                                     start_date: day, finish_date: day + 30.days,
-                                     started_at: at(day, 9), completed_at: at(day + 30.days, 17))
-      short_in_between = create(:sprint, project:, name: "Short in between",
-                                         start_date: day + 9.days, finish_date: day + 14.days,
-                                         started_at: at(day + 9.days, 9), completed_at: at(day + 14.days, 17))
+      long_running = create(:sprint, :completed, project:, name: "Long running",
+                                                 start_date: day, finish_date: day + 30.days)
+      short_in_between = create(:sprint, :completed, project:, name: "Short in between",
+                                                     start_date: day + 9.days, finish_date: day + 14.days)
 
       expect(Sprint.order_by_date.where(id: [short_in_between, long_running])).to eq([long_running, short_in_between])
     end
 
     it "places sprints with an actual start before those without, even if the latter are planned to start earlier" do
-      started_late = create(:sprint, project:, name: "Started late",
-                                     start_date: day, finish_date: day + 5.days,
-                                     started_at: at(day + 11.days, 12))
-      planned_next = create(:sprint, project:, name: "Planned next",
-                                     start_date: day + 11.days, finish_date: day + 18.days)
+      started_late = create(:sprint, :active, project:, name: "Started late",
+                                              start_date: day, finish_date: day + 5.days,
+                                              started_at: at(day + 11.days, 12))
+      planned_next = create(:sprint, :in_planning, project:, name: "Planned next",
+                                                   start_date: day + 11.days, finish_date: day + 18.days)
 
       expect(Sprint.order_by_date.where(id: [planned_next, started_late])).to eq([started_late, planned_next])
     end
 
     it "prefers the actual completion over the planned finish date when the starts are equal" do
-      completed_early = create(:sprint, project:, name: "Completed early",
-                                        start_date: day, finish_date: day + 30.days,
-                                        completed_at: at(day + 4.days, 17))
-      planned_shorter = create(:sprint, project:, name: "Planned shorter",
-                                        start_date: day, finish_date: day + 9.days)
+      completed_early = create(:sprint, :completed, project:, name: "Completed early",
+                                                    start_date: day, finish_date: day + 30.days,
+                                                    completed_at: at(day + 4.days, 17))
+      planned_shorter = create(:sprint, :active, project:, name: "Planned shorter",
+                                                 start_date: day, finish_date: day + 9.days)
 
       expect(Sprint.order_by_date.where(id: [planned_shorter, completed_early])).to eq([completed_early, planned_shorter])
     end

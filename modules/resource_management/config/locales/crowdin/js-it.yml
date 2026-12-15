@@ -6,6 +6,6 @@ it:
       create_placeholder_user: Crea utente segnaposto con criteri di filtro
       hidden_user: Utente nascosto
       my_time_management:
-        finish_by: Finish by %{date}
-        finish_today: Finish today
-      show_allocations: Show resource allocations
+        finish_by: Da completare entro il %{date}
+        finish_today: Da completare oggi
+      show_allocations: Mostra le allocazioni delle risorse

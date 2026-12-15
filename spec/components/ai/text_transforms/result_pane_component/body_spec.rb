@@ -53,13 +53,6 @@ RSpec.describe AI::TextTransforms::ResultPaneComponent::Body, type: :component d
     it "has no visible banners" do
       expect(subject).to have_no_css(".Banner")
     end
-
-    it "prepares a hidden error banner for the pane controller" do
-      expect(subject).to have_css("[data-test-selector='ai-text-transform-pane-error']" \
-                                  "[data-ai-text-transform-pane-target='error'] " \
-                                  ".Banner--error [data-ai-text-transform-pane-target='errorMessage']",
-                                  visible: :hidden)
-    end
   end
 
   context "when done" do
@@ -71,6 +64,27 @@ RSpec.describe AI::TextTransforms::ResultPaneComponent::Body, type: :component d
 
     it "keeps no second copy of the raw markdown" do
       expect(subject).to have_no_css("template", visible: :all)
+    end
+  end
+
+  context "with a new mention in the output" do
+    let(:status) { "succeeded" }
+    let(:note) { subject.find("[data-test-selector='ai-text-transform-pane-mentions-converted']") }
+
+    before do
+      run.events.build(kind: "completed", payload: { "text" => %(Ask group#3 and user:"ann".) }, seq: 2)
+    end
+
+    it "tells the user that they can mention them again after Replace" do
+      expect(note.text.squish).to eq(I18n.t("ai.text_transform.pane.mentions_converted"))
+    end
+
+    context "with a copy only action" do
+      let(:action) { build(:ai_text_action, :copy_only) }
+
+      it "tells the user about the plain text without mentioning Replace" do
+        expect(note.text.squish).to eq(I18n.t("ai.text_transform.pane.mentions_converted_copy_only"))
+      end
     end
   end
 
@@ -116,17 +130,6 @@ RSpec.describe AI::TextTransforms::ResultPaneComponent::Body, type: :component d
     it "shows the warning banner without text" do
       expect(subject).to have_css(".Banner--warning", text: "Generation stopped")
       expect(subject).to have_no_css(".op-uc-container")
-    end
-  end
-
-  context "when rejected" do
-    let(:pane) do
-      AI::TextTransforms::ResultPaneState.rejected(message: "Too long", label: "Fix grammar", scope:,
-                                                   request_id: SecureRandom.uuid)
-    end
-
-    it "has no error banner for the pane controller" do
-      expect(subject).to have_no_test_selector("ai-text-transform-pane-error", visible: :all)
     end
   end
 

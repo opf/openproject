@@ -134,7 +134,7 @@ RSpec.describe "Work package navigation", :js do
     # Back to split screen using the button
     full_work_package.go_back
     global_work_packages.expect_work_package_listed(work_package)
-    expect(page).to have_current_path project_work_packages_path(project) + "/details/#{work_package.id}"
+    expect(page).to have_current_path project_work_packages_path(project) + "/details/#{work_package.display_id}"
 
     # Link to full screen from index
     global_work_packages.open_full_screen_by_link(work_package)
@@ -190,7 +190,7 @@ RSpec.describe "Work package navigation", :js do
 
     wait_for_network_idle
 
-    page.find(".wp-table--cell-td.id a", text: work_package.id, wait: 20).click
+    page.find(".wp-table--cell-td.id a", text: work_package.display_id, wait: 20).click
 
     full_page = Pages::FullWorkPackage.new work_package, work_package.project
     full_page.ensure_page_loaded
@@ -281,5 +281,16 @@ RSpec.describe "Work package navigation", :js do
 
     # Expect classes to be gone
     expect(page).to have_no_css("body.router--work-packages-base")
+  end
+
+  it "sets the browser title to the unescaped subject exactly once when it contains quotes (#OP-19066)" do
+    work_package.subject = %(Allow "quotes", 'quotes', and & in the title)
+    work_package.save!
+
+    full_work_package = Pages::FullWorkPackage.new(work_package, project)
+    full_work_package.visit!
+    full_work_package.expect_subject
+
+    project_html_title.expect_first_segment wp_title_segment
   end
 end

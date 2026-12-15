@@ -63,7 +63,7 @@ See COPYRIGHT and LICENSE files for more details.
           <% section.with_title(tag: :h4, font_size: 4) { t(:label_related_work_packages) } %>
           <% section.with_collapsible_content do %>
             <div>
-              <ul>
+              <ul class="pl-4">
                 <%- issues.each do |issue| -%>
                   <li><%= link_to_work_package(issue, display_project: (@project != issue.project)) %></li>
                 <%- end -%>

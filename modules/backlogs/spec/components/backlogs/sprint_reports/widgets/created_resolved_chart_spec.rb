@@ -47,7 +47,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::CreatedResolvedChart,
   let(:now) { monday.in_time_zone + 3.days + 12.hours }
 
   let(:sprint) do
-    create(:sprint, project:, start_date: monday, finish_date: second_friday, started_at: sprint_start)
+    create(:sprint, :active, project:, start_date: monday, finish_date: second_friday, started_at: sprint_start)
   end
 
   current_user { create(:user, member_with_roles: { project => role }) }
@@ -120,8 +120,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::CreatedResolvedChart,
 
     context "with sprints preceding this one" do
       let!(:earlier_sprint) do
-        create(:sprint, project:, start_date: monday - 42.days, finish_date: monday - 32.days,
-                        started_at: (monday - 42.days).in_time_zone + 9.hours)
+        create(:sprint, :completed, project:, start_date: monday - 42.days, finish_date: monday - 32.days)
       end
 
       it "opens the window with the earliest of them and samples by day over the longer span" do
@@ -132,7 +131,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::CreatedResolvedChart,
 
     context "when the sprint has not started yet" do
       let(:sprint) do
-        create(:sprint, project:, start_date: monday, finish_date: second_friday)
+        create(:sprint, :in_planning, project:, start_date: monday, finish_date: second_friday)
       end
       let(:now) { monday.in_time_zone - 7.days }
 
@@ -161,7 +160,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::CreatedResolvedChart,
 
   context "when the sprint takes more than a year" do
     let(:sprint) do
-      create(:sprint, project:, start_date: monday, finish_date: monday + 13.months, started_at: monday.in_time_zone + 9.hours)
+      create(:sprint, :active, project:, start_date: monday, finish_date: monday + 13.months)
     end
 
     before { create(:work_package, project:, sprint:) }

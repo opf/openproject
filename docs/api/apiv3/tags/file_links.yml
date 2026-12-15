@@ -1,4 +1,11 @@
 ---
 description: |-
-  TBD
+  File links connect a work package to a file or folder in an external storage (see `Storages`). A file link stores
+  the origin data of the linked file, such as its id, name, MIME type and size on the storage.
+
+  When file links are fetched, OpenProject requests live data from the storage and reports the current user's
+  permission on the origin file as the file link status. Links are provided to open the file or its location
+  and to download it directly on the storage.
+
+  The properties and links of the resource are documented in the `FileLinkReadModel` and `FileLinkOriginDataModel` schemas.
 name: File links

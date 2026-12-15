@@ -26,11 +26,19 @@
 //++
 
 import * as blockNoteLocales from '@blocknote/core/locales';
+import { DiagramDictionary, locales as diagramLocales } from '@blocknote/diagram-block';
+import { locales as mathLocales, MathDictionary } from '@blocknote/math-block';
 import { useMemo } from 'react';
+
+type BlockNoteLocale = keyof typeof blockNoteLocales;
 
 export interface BlockNoteLocaleResult {
   localeString:string; // e.g. 'en', 'de'
-  localeDictionary:typeof blockNoteLocales[keyof typeof blockNoteLocales];
+  localeDictionary:typeof blockNoteLocales[BlockNoteLocale] & { math:MathDictionary, diagram:DiagramDictionary };
+}
+
+function localeOrEnglish<T>(locales:{ en:T } & Record<string, T>, localeString:string):T {
+  return localeString in locales ? locales[localeString] : locales.en;
 }
 
 /*
@@ -38,8 +46,12 @@ export interface BlockNoteLocaleResult {
  */
 export function useBlockNoteLocale(userLocale:string):BlockNoteLocaleResult {
   return useMemo(() => {
-    const localeString = Object.keys(blockNoteLocales).includes(userLocale) ? userLocale : 'en';
-    const localeDictionary = blockNoteLocales[localeString as keyof typeof blockNoteLocales];
+    const localeString = (Object.keys(blockNoteLocales).includes(userLocale) ? userLocale : 'en') as BlockNoteLocale;
+    const localeDictionary = {
+      ...blockNoteLocales[localeString],
+      math: localeOrEnglish(mathLocales, localeString),
+      diagram: localeOrEnglish(diagramLocales, localeString),
+    };
     return { localeString, localeDictionary };
   }, [userLocale]);
 }

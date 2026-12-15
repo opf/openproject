@@ -65,7 +65,7 @@ get:
         That's why a 404 is returned here, even if a 403 might be more appropriate.*
       headers: {}
   tags:
-    - Projects
+    - Versions
   description: |-
     This endpoint lists the projects where the given version is available.
 

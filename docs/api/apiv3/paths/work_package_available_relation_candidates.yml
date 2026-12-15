@@ -4,7 +4,7 @@ get:
   summary: Available relation candidates
   operationId: list_available_relation_candidates
   tags:
-    - Work Packages
+    - Work packages
   description: ''
   parameters:
     - description: Project id

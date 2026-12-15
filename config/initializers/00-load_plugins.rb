@@ -48,7 +48,7 @@ CORE_PLUGINS.map { |name| Rails.root.join("lib_static/plugins", name).to_s }.eac
 
     initializer = File.join(directory, "init.rb")
     if File.file?(initializer)
-      eval(File.read(initializer), binding, initializer)
+      load initializer
     end
   end
 end

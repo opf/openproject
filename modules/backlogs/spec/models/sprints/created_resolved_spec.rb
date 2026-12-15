@@ -48,11 +48,12 @@ RSpec.describe Sprints::CreatedResolved do
   let(:before_sprint) { at_hour(first_monday - 3.days, 12) }
   let(:now) { at_hour(first_wednesday, 12) }
 
+  let(:sprint_status) { :active }
   let(:started_at) { sprint_start }
   let(:finish_date) { second_friday }
 
   let(:sprint) do
-    create(:sprint, project:, start_date: first_monday, finish_date:, started_at:)
+    create(:sprint, sprint_status, project:, start_date: first_monday, finish_date:, started_at:)
   end
 
   current_user { create(:user, member_with_roles: { project => role }) }
@@ -130,6 +131,7 @@ RSpec.describe Sprints::CreatedResolved do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -169,6 +171,7 @@ RSpec.describe Sprints::CreatedResolved do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -229,6 +232,7 @@ RSpec.describe Sprints::CreatedResolved do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { before_sprint }
 
@@ -244,7 +248,7 @@ RSpec.describe Sprints::CreatedResolved do
   # work has been piling up over the last few of them.
   describe "the sprints the window spans" do
     def preceding_sprint(start_date, finish_date = start_date + 11.days)
-      create(:sprint, project:, start_date:, finish_date:, started_at: at_hour(start_date, 9))
+      create(:sprint, :completed, project:, start_date:, finish_date:, started_at: at_hour(start_date, 9))
     end
 
     it "opens with the earliest sprint preceding this one" do
@@ -280,6 +284,7 @@ RSpec.describe Sprints::CreatedResolved do
     # The preceding sprints have been running all along, so there is something to show even
     # though this one has not begun.
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 1.day, 12) }
 

@@ -331,7 +331,7 @@ RSpec.describe CustomFieldFormBuilder do
                   .and_return(scope)
 
           allow(scope)
-            .to receive(:references)
+            .to receive(:preload)
                   .and_return([version1, version2])
         end
       end

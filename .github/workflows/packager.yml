@@ -28,7 +28,7 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         if: hashFiles('packaging/tests/teardown.sh') != ''
         with:
           node-version: '24.22.1'
@@ -47,7 +47,7 @@ jobs:
       contents: read
     services:
       postgres:
-        image: pgvector/pgvector:pg16-trixie
+        image: openproject/postgres:18
         env:
           POSTGRES_DB: app
           POSTGRES_USER: app

@@ -29,6 +29,8 @@
 
 class CustomValue::HierarchyStrategy < CustomValue::ARObjectStrategy
   def formatted_value
+    return "" if value.blank?
+
     item = cached_ar_object
 
     if item

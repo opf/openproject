@@ -4,21 +4,35 @@ import {
   findAttribute,
   formattedHtmlOf,
   formatAttributeValue,
+  linkedCollectionHref,
   listAttributes,
   principalsOf,
   sortByLabel,
+  usesDateTimeSettings,
   valueKindOf,
 } from '../../../../lib/components/WorkPackageAttribute/attributes';
+import type { FormatOptions } from '../../../../lib/components/WorkPackageAttribute/attributes';
 import type { WorkPackage } from '../../../../lib/openProjectTypes';
-import { mockAttributeSchema, mockAttributeWorkPackage, mockMilestoneSchema } from '../../../mocks/workPackageAttributes';
+import {
+  mockAttributeSchema,
+  mockAttributeWorkPackage,
+  mockMilestoneSchema,
+  mockSpentUnits,
+  SPENT_UNITS_HREF,
+} from '../../../mocks/workPackageAttributes';
 
 const workPackage = mockAttributeWorkPackage as unknown as WorkPackage;
-const options = {
+const options:FormatOptions = {
+  timeZone: 'Europe/Berlin',
   locale: 'en',
+  dateFormat: 'DD.MM.YYYY',
+  timeFormat: 'HH:mm',
   yes: 'Yes',
   no: 'No',
   days: (count:number) => `${count} days`,
 };
+
+const spentUnits = findAttribute(mockAttributeSchema, 'Spent units')!;
 
 function valueOf(reference:string) {
   return formatAttributeValue(workPackage, findAttribute(mockAttributeSchema, reference)!, options);
@@ -63,7 +77,7 @@ describe('listAttributes', () => {
     expect(attributes.map((attribute) => attribute.key)).toEqual([
       'subject', 'description', 'duration', 'startDate', 'dueDate', 'estimatedTime', 'percentageDone', 'createdAt',
       'assignee', 'responsible', 'type', 'status', 'priority', 'targetVersions',
-      'customField1', 'customField2', 'customField3', 'customField4', 'customField5',
+      'customField1', 'customField2', 'customField3', 'customField4', 'customField5', 'costsByType',
     ]);
   });
 
@@ -153,8 +167,31 @@ describe('formatAttributeValue', () => {
     expect(valueOf('responsible')).toBe(EMPTY_VALUE);
   });
 
-  it('formats dates without shifting them', () => {
-    expect(valueOf('startDate')).toBe('Sep 14, 2026');
+  it('formats dates in the date format of the user', () => {
+    expect(valueOf('startDate')).toBe('14.09.2026');
+  });
+
+  it('formats dates without shifting them in any time zone', () => {
+    const attribute = findAttribute(mockAttributeSchema, 'startDate')!;
+
+    expect(formatAttributeValue(workPackage, attribute, { ...options, timeZone: 'Pacific/Pago_Pago' })).toBe('14.09.2026');
+  });
+
+  it('formats date times in the formats and time zone of the user', () => {
+    expect(valueOf('createdAt')).toBe('01.09.2026 10:30');
+  });
+
+  it('formats dates in the format of the language when the user chose none', () => {
+    const attribute = findAttribute(mockAttributeSchema, 'createdAt')!;
+    const unset = { ...options, locale: 'en-US', dateFormat: null, timeFormat: null };
+
+    expect(formatAttributeValue(workPackage, attribute, unset)).toBe('9/1/2026 10:30 AM');
+  });
+
+  it('shows what is no date as it is', () => {
+    const attribute = findAttribute(mockAttributeSchema, 'startDate')!;
+
+    expect(formatAttributeValue({ ...workPackage, startDate: 'someday' } as WorkPackage, attribute, options)).toBe('someday');
   });
 
   it('formats work in hours and duration in days', () => {
@@ -184,8 +221,66 @@ describe('formatAttributeValue', () => {
   });
 
   it('formats in the given locale', () => {
-    const attribute = findAttribute(mockAttributeSchema, 'startDate')!;
-    expect(formatAttributeValue(workPackage, attribute, { ...options, locale: 'de' })).toBe('14.09.2026');
+    const attribute = findAttribute(mockAttributeSchema, 'Budget share')!;
+    expect(formatAttributeValue(workPackage, attribute, { ...options, locale: 'de' })).toBe('0,25');
+  });
+
+  describe('of a linked collection', () => {
+    const elements = mockSpentUnits._embedded.elements;
+
+    it('shows the spent units per cost type', () => {
+      expect(formatAttributeValue(workPackage, spentUnits, options, elements)).toBe('1 Work phone, 2.5 Car kilometers');
+    });
+
+    it('formats the units in the given locale', () => {
+      expect(formatAttributeValue(workPackage, spentUnits, { ...options, locale: 'de' }, elements))
+        .toBe('1 Work phone, 2,5 Car kilometers');
+    });
+
+    it('keeps every digit of the units, without the noise of summing floats', () => {
+      const units = (spentUnits:number) => [{ spentUnits, _links: { costType: { href: '/api/v3/cost_types/2', title: 'Car kilometers' } } }];
+
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(0.0004))).toBe('0.0004 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(1.23456))).toBe('1.23456 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, { ...options, locale: 'de' }, units(1234.5678)))
+        .toBe('1.234,5678 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(0.1 + 0.2))).toBe('0.3 Car kilometers');
+    });
+
+    it('shows elements of another kind by their title', () => {
+      const titled = [{ _links: { self: { href: '/api/v3/things/1', title: 'Thing' } } }, { name: 'Other' }];
+
+      expect(formatAttributeValue(workPackage, spentUnits, options, titled)).toBe('Thing, Other');
+    });
+
+    it('shows an empty or not yet loaded collection as empty', () => {
+      expect(formatAttributeValue(workPackage, spentUnits, options, [])).toBe(EMPTY_VALUE);
+      expect(formatAttributeValue(workPackage, spentUnits, options)).toBe(EMPTY_VALUE);
+    });
+  });
+});
+
+describe('linkedCollectionHref', () => {
+  it('tells where a collection the work package only links to is found', () => {
+    expect(linkedCollectionHref(workPackage, spentUnits)).toBe(SPENT_UNITS_HREF);
+  });
+
+  it('gives nothing for other attributes or a collection the user may not see', () => {
+    const unlinked = { ...workPackage, _links: { ...workPackage._links, costsByType: undefined } } as WorkPackage;
+
+    expect(linkedCollectionHref(workPackage, findAttribute(mockAttributeSchema, 'status')!)).toBeUndefined();
+    expect(linkedCollectionHref(unlinked, spentUnits)).toBeUndefined();
+  });
+});
+
+describe('usesDateTimeSettings', () => {
+  const uses = (reference:string) => usesDateTimeSettings(findAttribute(mockAttributeSchema, reference)!);
+
+  it('holds for dates and date times only', () => {
+    expect(uses('startDate')).toBe(true);
+    expect(uses('createdAt')).toBe(true);
+    expect(uses('status')).toBe(false);
+    expect(uses('estimatedTime')).toBe(false);
   });
 });
 

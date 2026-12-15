@@ -79,7 +79,7 @@ RSpec.describe "API v3 notification summary",
                 "revision" => match(/\A\d+:\d+\z/),
                 "title" => "Ada Lovelace mentioned you",
                 "body" => "#{work_package.formatted_id}: Fix the build",
-                "url" => "/notifications/details/#{work_package.id}/activity")
+                "url" => "/notifications/details/#{work_package.to_param}/activity")
       )
     end
 

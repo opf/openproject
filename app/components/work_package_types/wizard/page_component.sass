@@ -53,6 +53,12 @@
     overflow: auto
     min-height: 0
 
+  &--main
+    // Firefox on Windows renders the scrollbar over the content, see
+    // https://bugzilla.mozilla.org/show_bug.cgi?id=1980289
+    body.-browser-windows.-browser-firefox &
+      padding-inline-end: var(--base-size-16)
+
   @media screen and (max-width: $breakpoint-md)
     grid-template-columns: 220px 1fr
 
@@ -85,8 +91,14 @@
       white-space: nowrap
 
 .op-workflow-role-select-button
-  min-width: 0
   max-width: 250px
+
+.op-workflow-reference-button
+  max-width: 400px
+
+.op-workflow-role-select-button,
+.op-workflow-reference-button
+  min-width: 60px
 
   .Button-content
     min-width: 0
@@ -97,3 +109,9 @@
     overflow: hidden
     text-overflow: ellipsis
     white-space: nowrap
+
+// The SubHeader aligns its filter and action panes on their baselines; with
+// differing button stacks per pane that leaves the action buttons a few pixels
+// off. Center the toolbar instead so the panes line up regardless.
+#workflow-table .SubHeader
+  align-items: center

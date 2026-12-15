@@ -318,7 +318,7 @@ de:
         move_up: Nach oben verschieben
         remove: Entfernen
         remove_confirmation: Dieses Arbeitspaket aus der Ansicht entfernen?
-        see_allocation: Zuteilung anzeigen
+        see_allocation: Zuweisung anzeigen
       mobile_title: Arbeitspakete
       query_name: 'Arbeitspakete zur Ressourcenverwaltung: %{name}'
       subheader:

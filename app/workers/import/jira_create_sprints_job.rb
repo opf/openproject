@@ -31,6 +31,7 @@ module Import
   class JiraCreateSprintsJob < ProgressableJob
     include JiraOpenProjectReferenceCreation
     include JiraJobUtils
+    include JiraJobLogging
 
     ISSUE_BATCH_SIZE = 1_000
     ORIGIN_SOURCE = "jira_data_center"
@@ -40,11 +41,7 @@ module Import
       "closed" => "completed"
     }.freeze
 
-    on_complete do
-      tagged_log("jira_import_id:#{arguments[0]}", "jira_object_type:sprint") do
-        Rails.logger.debug "Creating sprints finished"
-      end
-    end
+    self.jira_object_type = "sprint"
 
     def text
       I18n.t(:"admin.jira.run.jobs.#{self.class.to_s.demodulize}.title")
@@ -63,7 +60,6 @@ module Import
 
     def build_enumerator(jira_import_id, cursor:)
       prepare_jira_import_ivars(jira_import_id)
-      log { Rails.logger.debug "Creating sprints started" }
       @issue_counts = issue_counts_by_sprint
 
       enumerator_builder.active_record_on_records(
@@ -85,14 +81,18 @@ module Import
     def import_sprint(jira_sprint, counts)
       existing_sprint = earlier_imported_sprint(jira_sprint)
       sprint = existing_sprint || create_sprint(jira_sprint, counts)
-      counts.each_key { |jira_project_id| enable_backlogs(op_project(jira_project_id)) }
+      counts.each_key { |jira_project_id| Import::ProjectSettings.enable_backlogs(op_project(jira_project_id)) }
       create_reference!(op_leg: sprint, jira_leg: jira_sprint, jira_import: @jira_import,
                         uses_existing: existing_sprint.present?)
     end
 
     def earlier_imported_sprint(jira_sprint)
       sprint = Sprint.find_by(origin_source: ORIGIN_SOURCE, origin_host:, origin_id: jira_sprint.origin_id)
-      log(jira_sprint.origin_id) { Rails.logger.debug "Reusing sprint of an earlier import" } if sprint
+      return if sprint.nil?
+
+      with_log_context(jira_object_id_or_name: jira_sprint.origin_id) do
+        Rails.logger.debug "Reusing sprint of an earlier import"
+      end
       sprint
     end
 
@@ -122,10 +122,13 @@ module Import
     def create_sprint(jira_sprint, counts)
       payload = jira_sprint.payload
       project = owning_project(counts)
-      attributes = sprint_attributes(payload)
-      allow_multiple_active_sprints(project) if attributes[:status] == "active"
+      sprint = Sprint.new(project:, **sprint_attributes(payload), **origin_attributes(jira_sprint))
+      normalize_sprint_status(sprint, payload)
+      if sprint.active? && Sprint.for_project(project).active.exists?
+        Import::ProjectSettings.allow_multiple_active_sprints(project)
+      end
 
-      sprint = Sprint.create!(project:, **attributes, **origin_attributes(jira_sprint))
+      sprint.save!
       create_goal(sprint, payload["goal"])
       sprint
     end
@@ -155,22 +158,24 @@ module Import
       start_date = to_date(payload["startDate"])
       finish_date = to_date(payload["endDate"])
       finish_date = [finish_date, start_date].max if start_date && finish_date
+      started_at = to_time(payload["activatedDate"])
+      completed_at = to_time(payload["completeDate"])
+      started_at ||= to_time(payload["startDate"]) || completed_at if completed_at
       {
         name: payload["name"].presence || "Sprint #{payload['id']}",
-        status: sprint_status(payload, start_date, finish_date),
-        start_date:,
-        finish_date:,
-        started_at: to_time(payload["activatedDate"]),
-        completed_at: to_time(payload["completeDate"])
+        start_date:, finish_date:, started_at:, completed_at:
       }
     end
 
-    def sprint_status(payload, start_date, finish_date)
-      status = STATUSES.fetch(payload["state"].to_s.downcase, "in_planning")
-      return status unless status == "active" && (start_date.nil? || finish_date.nil?)
+    def normalize_sprint_status(sprint, payload)
+      sprint.started_at = nil if sprint.active? && !sprint.date_range_set?
 
-      log(payload["id"]) { Rails.logger.warn "Active sprint without start or end date is imported as in planning" }
-      "in_planning"
+      state = payload["state"].to_s.downcase
+      return if STATUSES[state] == sprint.status
+
+      with_log_context(jira_object_id_or_name: payload["id"]) do
+        Rails.logger.warn "Sprint in Jira state #{state.inspect} is imported as #{sprint.status}"
+      end
     end
 
     def create_goal(sprint, goal)
@@ -179,29 +184,12 @@ module Import
       SprintGoal.create!(sprint:, project: sprint.project, text: goal.truncate(SprintGoal::TEXT_MAX_LENGTH))
     end
 
-    def allow_multiple_active_sprints(project)
-      return if project.allow_multiple_active_sprints? || !Sprint.for_project(project).active.exists?
-
-      project.update!(allow_multiple_active_sprints: true)
-      log { Rails.logger.warn "Project #{project.identifier} owns several active sprints, multiple active sprints are allowed" }
-    end
-
-    def enable_backlogs(project)
-      project.enabled_modules.create!(name: "backlogs") unless project.module_enabled?(:backlogs)
-    end
-
     def to_time(value)
       Import::JiraSprintValueParser.parse_time(value)
     end
 
     def to_date(value)
       Import::JiraSprintValueParser.parse_date(value)
-    end
-
-    def log(origin_id = nil, &)
-      tags = %W[jira_import_id:#{@jira_import.id} jira_object_type:sprint]
-      tags << "jira_object_id_or_name:#{origin_id}" if origin_id
-      tagged_log(*tags, &)
     end
   end
 end

@@ -66,7 +66,7 @@ da:
             host:
               authorization_header_missing: er ikke sat helt op. Nextcloud-installationen modtager ikke headeren "Authorization", som er nødvendig for at godkende API-forespørgsler med et bearer-token. Tjek konfigurationen af din HTTP-server.
               cannot_be_connected_to: kunne ikke nås. Sørg for, at værten kan nås, og at appen OpenProject Integration er installeret.
-              minimal_nextcloud_version_not_met: opfylder ikke minimumskravet til versionen (Nextcloud %{minimal_version} eller nyere er påkrævet, men %{detected_version} blev fundet)
+              minimal_nextcloud_version_not_met: opfylder ikke minimumskravet til versionen (Nextcloud %{minimal_version} eller nyere kræves, men %{detected_version} blev fundet)
               not_nextcloud_server: er ikke en Nextcloud-server
               op_application_not_installed: ser ikke ud til at have appen "OpenProject integration" installeret. Installer den først, og prøv igen.
             password:
@@ -252,8 +252,8 @@ da:
       redirect_uri_incomplete:
         one_drive: Gør opsætningen færdig med den korrekte omdirigerings-URI.
         sharepoint: Gør opsætningen færdig med den korrekte omdirigerings-URI.
-    confirm_replace_oauth_application: De nuværende OAuth-legitimationsoplysninger nulstilles. Når du har bekræftet, skal du angive oplysningerne igen hos lagerudbyderen, og alle eksterne brugere skal give tilladelse til OpenProject igen. Er du sikker på, at du vil fortsætte?
-    confirm_replace_oauth_client: De nuværende OAuth-legitimationsoplysninger nulstilles. Når du har bekræftet, skal du angive nye oplysninger fra lagerudbyderen, og alle brugere skal give tilladelse til %{provider_type} igen. Er du sikker på, at du vil fortsætte?
+    confirm_replace_oauth_application: De nuværende OAuth-oplysninger nulstilles. Når du har bekræftet, skal du angive oplysningerne igen hos lagerudbyderen, og alle eksterne brugere skal give tilladelse til OpenProject igen. Er du sikker på, at du vil fortsætte?
+    confirm_replace_oauth_client: De nuværende OAuth-oplysninger nulstilles. Når du har bekræftet, skal du angive nye oplysninger fra lagerudbyderen, og alle brugere skal give tilladelse til %{provider_type} igen. Er du sikker på, at du vil fortsætte?
     delete_warning:
       project_storage_delete_result_1: Alle links til de tilhørende filer og mapper fjernes
       project_storage_delete_result_2: Den automatisk administrerede projektmappe og alle filer i den slettes
@@ -497,7 +497,7 @@ da:
         storage_ready: Du kan nu føje projekter til %{storage}
     oauth_grant_nudge_modal:
       cancel_button_label: Det gør jeg senere
-      heading: Login på %{provider_type} er påkrævet
+      heading: Login på %{provider_type} kræves
       login_button_accessible_name: Log ind på %{storage} med %{provider_type}
       login_button_label: Log ind på %{provider_type}
       project_settings:

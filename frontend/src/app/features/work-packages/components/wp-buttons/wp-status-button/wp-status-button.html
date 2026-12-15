@@ -4,31 +4,33 @@
     [ngClass]="{'op-wp-status-button_small' : small}"
     data-test-selector="op-wp-status-button"
     >
-    <button
-      class="op-wp-status-button--button button"
-      [ngClass]="statusHighlightClass"
-      type="button"
-      [attr.aria-disabled]="!allowed || null"
-      title=""
-      opTooltip
-      [label]="text.status + ' ' + status.name"
-      [description]="disabledReason ?? undefined"
-      [tooltipWhenTruncated]="disabledReason ? undefined : statusText"
+    <op-action-menu
       wpStatusDropdown
       [wpStatusDropdown-workPackage]="workPackage"
+      [label]="text.status"
       >
-      @if (isReadonly) {
-        <span
-          class="op-wp-status-button--text button--text"
-          >
-          <op-icon icon-classes="button--icon icon-locked" />
+      <button
+        primerButton
+        opActionMenuTrigger
+        [size]="small ? 'small' : 'medium'"
+        class="op-wp-status-button--button"
+        [ngClass]="statusHighlightClass"
+        [attr.aria-disabled]="!allowed || null"
+        title=""
+        opTooltip
+        [label]="text.status + ' ' + status.name"
+        [description]="disabledReason ?? undefined"
+        [tooltipWhenTruncated]="disabledReason ? undefined : statusText"
+        >
+        @if (isReadonly) {
+          <svg lock-icon leadingVisual [size]="small ? 'xsmall' : 'small'"></svg>
+        }
+        <span #statusText class="op-wp-status-button--text">
+          <span class="sr-only">{{ text.status }} </span>
+          <span [textContent]="status.name"></span>
         </span>
-      }
-      <span #statusText class="op-wp-status-button--text button--text">
-        <span class="sr-only">{{ text.status }} </span>
-        <span [textContent]="status.name"></span>
-      </span>
-      <svg triangle-down-icon [size]="small ? 'xsmall' : 'small'" class="op-wp-status-button--caret"></svg>
-    </button>
+        <svg triangle-down-icon trailingAction [size]="small ? 'xsmall' : 'small'"></svg>
+      </button>
+    </op-action-menu>
   </div>
 }

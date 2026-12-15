@@ -29,6 +29,9 @@ Work package identifiers cannot be edited manually and remain associated with th
 
 </div>
 
+> [!TIP]
+> The same type can look different from project to project. For example, a *Bug* may show other fields or statuses in one project than in another, because administrators can adapt a type to the needs of individual projects. If a field or status you expect is missing, please contact your project administrator.
+
 Work packages can be displayed in a projects timeline, e.g. as a milestone or a phase. In order to use the work packages, the work package module has to be activated in the project settings.
 
 ## Overview

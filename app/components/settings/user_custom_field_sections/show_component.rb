@@ -42,7 +42,7 @@ module Settings
         @ordered_attributes = user_custom_field_section.attribute_order
         @custom_fields_by_key = user_custom_field_section.custom_fields_by_key
 
-        @other_sections = sections.reject { |section| section.id == user_custom_field_section.id }
+        @many_sections = sections.many?
       end
 
       def custom_field_row_component_class
@@ -52,7 +52,7 @@ module Settings
       private
 
       def available_formats
-        OpenProject::CustomFieldFormat.available_for_class_name("User").sort_by(&:name)
+        @available_formats ||= OpenProject::CustomFieldFormat.available_for_class_name("User").sort_by(&:name)
       end
 
       def wrapper_uniq_by

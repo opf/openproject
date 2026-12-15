@@ -5,7 +5,7 @@ get:
   operationId: list_ai_text_actions_by_work_package
   tags:
     - AI
-    - Work Packages
+    - Work packages
   description: |-
     Lists the active AI text actions that can be run on the description of the given
     work package: actions usable everywhere, actions scoped to all work package types and actions

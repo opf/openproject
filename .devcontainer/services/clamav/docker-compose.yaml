@@ -1,0 +1,12 @@
+services:
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    profiles:
+      - clamav
+    networks:
+      openproject:
+    volumes:
+      - clamav-db:/var/lib/clamav:Z
+volumes:
+  clamav-db:

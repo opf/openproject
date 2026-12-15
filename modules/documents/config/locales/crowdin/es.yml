@@ -48,7 +48,7 @@ es:
   documents:
     active_editors: Editores activos
     active_editors_count:
-      one: "%{count} active editor"
+      one: "%{count} editor activo"
       other: "%{count} editores activos"
     admin:
       collaboration_settings:
@@ -65,8 +65,8 @@ es:
           label: URL del servidor Hocuspocus
         page_header:
           description_html: |-
-            When enabled, real-time collaboration allows multiple users to edit a document at the same time.
-            It requires a working [Hocuspocus server](hocuspocus_server_link) to function.
+            Cuando está activada, la colaboración en tiempo real permite que varias personas editen un documento al mismo tiempo.
+            Requiere un [servidor Hocuspocus](hocuspocus_server_link) operativo para funcionar.
       disable_text_collaboration_dialog:
         confirmation_checkbox_message: Entiendo que podría perder los datos definitivamente
         confirmation_message: Es posible que ya no puedas acceder a ningún documento. Hazlo solo si quieres desactivar la colaboración en tiempo real y el editor BlockNote en esta instancia.
@@ -84,10 +84,9 @@ es:
     button_add_type: Tipo
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: La colaboración en tiempo real no está habilitada.
+        invalid_previous_token: El token de colaboración anterior no es válido, ya ha sido revocado o no pertenece a este documento y usuario.
+        not_collaborative: El documento no admite la colaboración en tiempo real.
     delete_dialog:
       confirmation_message_html: Este documento y todos los archivos adjuntos se eliminarán de forma definitiva. ¿Seguro que quieres hacerlo?
       heading: "¿Eliminar este documento?"
@@ -143,6 +142,9 @@ es:
         description_server_unavailable: |-
           No se puede abrir el documento porque no se puede acceder al servidor de colaboración de texto en tiempo real.
           Ponte en contacto con el administrador si el problema persiste.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Pestañas del documento
     subheader:
       filter:
@@ -161,6 +163,10 @@ es:
   label_document_title: Título
   label_document_type: Tipo
   label_documents: Documentos
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Administrar documentos
   permission_view_documents: Ver documentos
   plugin_openproject_documents:

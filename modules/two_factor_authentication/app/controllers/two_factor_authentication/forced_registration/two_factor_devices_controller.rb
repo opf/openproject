@@ -83,7 +83,7 @@ module ::TwoFactorAuthentication
           end
         else
           Rails.logger.warn { "User ##{target_user.id} forced to register failed for #{@device_type}." }
-          render "two_factor_authentication/two_factor_devices/new", status: :unprocessable_entity
+          render "two_factor_authentication/two_factor_devices/new", status: :unprocessable_content
         end
       end
 
@@ -105,21 +105,16 @@ module ::TwoFactorAuthentication
         authentication_stage_failure_path :two_factor_authentication
       end
 
-      ##
-      # Ensure the authentication stage from the core provided the authenticated user
       def require_authenticated_user
-        raise ArgumentError, "Missing param" unless session[:authenticated_user_force_2fa]
+        return redirect_to registration_failure_path unless session[:authentication_stages]&.first == :two_factor_authentication
 
         @authenticated_user = User.find(session[:authenticated_user_id])
-        true
+        return if ::TwoFactorAuthentication::TokenService.new(user: @authenticated_user).needs_registration?
+
+        redirect_to registration_failure_path
       rescue ActiveRecord::RecordNotFound
         Rails.logger.error "Failed to find authenticated_user for 2FA authentication."
         redirect_to registration_failure_path
-        false
-      rescue ArgumentError
-        Rails.logger.error "User tried to access forced registration without registration session param set."
-        redirect_to registration_failure_path
-        false
       end
     end
   end

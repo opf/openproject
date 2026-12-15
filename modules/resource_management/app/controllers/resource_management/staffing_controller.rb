@@ -76,7 +76,7 @@ module ::ResourceManagement
       if call.success?
         render_assign_success
       else
-        render_candidate_step(error: call.errors.full_messages.to_sentence, status: :unprocessable_entity)
+        render_candidate_step(error: call.errors.full_messages.to_sentence, status: :unprocessable_content)
       end
     end
 
@@ -159,7 +159,8 @@ module ::ResourceManagement
       ResourceAllocations::AssignmentListComponent.new(
         project: @project,
         allocations:,
-        visible_work_package_ids: visible_work_package_ids(allocations)
+        visible_work_package_ids: visible_work_package_ids(allocations),
+        editable_ids: ResourceAllocation.editable_ids(allocations, current_user, project: @project)
       )
     end
 
@@ -172,7 +173,8 @@ module ::ResourceManagement
 
       ResourceAllocations::GlobalAssignmentListComponent.new(
         sections: staffable_projects.map { |project| [project, by_project.fetch(project.id, [])] },
-        visible_work_package_ids: visible_work_package_ids(allocations)
+        visible_work_package_ids: visible_work_package_ids(allocations),
+        editable_ids: ResourceAllocation.editable_ids(allocations, current_user, project: nil)
       )
     end
 

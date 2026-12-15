@@ -10,11 +10,12 @@ keywords: XWiki, file storage, integration
 
 [feature: xwiki_integration ]
 
-| Topic                                                                       | Description                                                  |
-|-----------------------------------------------------------------------------|:-------------------------------------------------------------|
-| [Wikis](../../wikis)                                                        | Section about configuration of Wiki providers in OpenProject |
-| [XWiki: Set up](#set-up-the-xwiki-provider)                                 | How to set up an XWiki provider                              |
-| [XWiki: Replacing authentication](#replace-authentication-details)          | Replacing authentication details and its effects             |
+| Topic                                                        | Description                                            |
+| ------------------------------------------------------------ | :----------------------------------------------------- |
+| [Wikis](../../wikis)                                         | How to configure wiki providers in OpenProject         |
+| [XWiki: Set up](#set-up-the-xwiki-provider)                  | How to set up an XWiki provider                        |
+| [XWiki: Replace authentication](#replace-authentication-details) | How to replace authentication details and its effects  |
+| [XWiki: Link wiki pages to work packages](../../../user-guide/work-packages/edit-work-package/#link-to-or-create-a-wiki-page) | How to link wiki pages to work packages in OpenProject |
 
 ## Set up the XWiki provider
 

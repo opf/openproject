@@ -5,7 +5,7 @@ ca:
       add_widget: Afegeix widget
       configure: Configurar widget
       remove: Elimina els widgets
-      widget_menu_label: Show menu options for %{widgetName} widget
+      widget_menu_label: Mostra les opcions del menú del giny %{widgetName}
       widgets:
         custom_text:
           title: Text personalitzat
@@ -14,14 +14,14 @@ ca:
           title: Documents
         members:
           title: Membres
-        missing_permission: You don't have the necessary permissions to view this widget.
+        missing_permission: No teniu els permisos necessaris per veure aquest giny.
         news:
           title: Notícies
-        not_available: This widget is currently unavailable.
+        not_available: Aquest giny no està disponible ara mateix.
         project_description:
-          title: Description
+          title: Descripció
         project_favorites:
-          no_results: You currently have no favorite projects. Add one or multiple projects as favorite through their overview or in a project list.
+          no_results: Ara mateix no teniu cap projecte preferit. Marqueu un o diversos projectes com a preferits des de la seva visió general o des d'una llista de projectes.
           title: Projectes preferits
         project_status:
           at_risk: En risc
@@ -31,23 +31,23 @@ ca:
           not_started: No començat
           off_track: En mal camí
           on_track: Pel bon camí
-          title: Status
+          title: Estat
         project_timeline:
-          accessible_date_range: "%{start} to %{end}"
-          accessible_gate: 'Phase gate %{name}: %{date}'
-          accessible_milestone: 'Milestone %{name}: %{date}'
-          accessible_phase: 'Phase %{name}: %{date}'
-          accessible_sprint: 'Sprint %{name}: %{date}. Status: %{status}'
+          accessible_date_range: De %{start} a %{end}
+          accessible_gate: 'Porta de fase %{name}: %{date}'
+          accessible_milestone: 'Fita %{name}: %{date}'
+          accessible_phase: 'Fase %{name}: %{date}'
+          accessible_sprint: 'Sprint %{name}: %{date}. Estat: %{status}'
           sprint_status:
-            active: Active
-            completed: Completed
-            in_planning: In planning
-          tooltip_type_gate: Phase gate
-          tooltip_type_milestone: Milestone
-          tooltip_type_phase: Phase
+            active: Actiu
+            completed: Completat
+            in_planning: En planificació
+          tooltip_type_gate: Porta de fase
+          tooltip_type_milestone: Fita
+          tooltip_type_phase: Fase
           tooltip_type_sprint: Sprint
         subprojects:
-          title: Subitems
+          title: Subelements
         time_entries_current_user:
           displayed_days: Dies mostrats en el widget
           title: El meu temps invertit
@@ -63,7 +63,7 @@ ca:
         work_packages_created:
           title: Paquets de treball creats per vosté
         work_packages_graph:
-          summary: "%{chartType} chart showing work packages which are %{description}."
+          summary: Gràfic %{chartType} que mostra els paquets de treball que són %{description}.
           title: Gràfica de paquets de treball
         work_packages_overview:
           placeholder: Clica per editar...

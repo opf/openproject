@@ -281,6 +281,106 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
       end
     end
 
+    describe "when a descendant lives in a project the user may not move it from" do
+      let(:other_project) { create(:project, types: project_types) }
+      let(:other_project_permissions) { [] }
+      let!(:unauthorized_descendant) do
+        create(:work_package, project: other_project, parent: work_package, subject: "unauthorized descendant")
+      end
+
+      before do
+        create(:member,
+               user:,
+               project: other_project,
+               roles: [create(:project_role, permissions: other_project_permissions)])
+      end
+
+      it "moves the work package but leaves the descendant behind" do
+        expect(subject).to be_success
+
+        expect(work_package.reload.project).to eq(target_project)
+        expect(unauthorized_descendant.reload.project).to eq(other_project)
+        expect(unauthorized_descendant.parent_id).to eq(work_package.id)
+      end
+
+      context "with view and move_work_packages permission on the descendant's project" do
+        let(:other_project_permissions) { %i[view_work_packages move_work_packages] }
+
+        it "moves the descendant along with the work package" do
+          expect(subject).to be_success
+
+          expect(unauthorized_descendant.reload.project).to eq(target_project)
+        end
+      end
+
+      context "when the descendant's project is invisible to the user" do
+        before do
+          Member.where(principal: user, project: other_project).destroy_all
+        end
+
+        it "moves the work package but leaves the invisible descendant behind" do
+          expect(subject).to be_success
+
+          expect(unauthorized_descendant.reload.project).to eq(other_project)
+        end
+      end
+
+      describe "its time entries and memberships" do
+        let(:wp_role) { create(:work_package_role, permissions: [:view_work_packages]) }
+        let(:other_user) { create(:user) }
+        let!(:descendant_time_entry) do
+          create(:time_entry, project: other_project, entity: unauthorized_descendant)
+        end
+        let!(:descendant_membership) do
+          create(:member, project: other_project, entity: unauthorized_descendant, principal: other_user, roles: [wp_role])
+        end
+
+        it "does not move them to the target project" do
+          expect(subject).to be_success
+
+          expect(descendant_time_entry.reload.project_id).to eq(other_project.id)
+          expect(descendant_membership.reload.project_id).to eq(other_project.id)
+        end
+      end
+    end
+
+    describe "when move_descendants: false is passed explicitly" do
+      let!(:child_work_package) { super() }
+      let(:attributes) { { project_id: target_project.id, move_descendants: false } }
+
+      it "moves only the work package itself, even though the child is movable" do
+        expect(subject).to be_success
+
+        expect(work_package.reload.project).to eq(target_project)
+        expect(child_work_package.reload.project).to eq(project)
+        expect(child_work_package.parent_id).to eq(work_package.id)
+      end
+    end
+
+    describe "when cross-project work package relations are disabled",
+             with_settings: { cross_project_work_package_relations: false } do
+      let!(:child_work_package) { super() }
+
+      it "still moves the work package and its (same-project) child by default" do
+        expect(subject).to be_success
+
+        expect(work_package.reload.project).to eq(target_project)
+        expect(child_work_package.reload.project).to eq(target_project)
+      end
+
+      context "when move_descendants: false is passed explicitly" do
+        let(:attributes) { { project_id: target_project.id, move_descendants: false } }
+
+        it "fails instead of leaving the child behind in a different project than its parent" do
+          expect(subject).to be_failure
+          expect(subject.errors.symbols_for(:project_id)).to include(:descendants_would_cross_projects)
+
+          expect(work_package.reload.project).to eq(project)
+          expect(child_work_package.reload.project).to eq(project)
+        end
+      end
+    end
+
     describe "categories" do
       let(:category) do
         create(:category,
@@ -541,6 +641,90 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
       expect(subject).to be_success
       expect(work_package.reload.type).to eq(family_root)
       expect(work_package.status).to eq(default_status)
+    end
+  end
+
+  describe "changing the type and the status together" do
+    shared_let(:other_type) { create(:type, name: "Other type") }
+    shared_let(:closed_status) { create(:closed_status) }
+    shared_let(:other_role) { create(:project_role) }
+
+    before do
+      project.project_types.create!(type: other_type)
+
+      create(:workflow, type:, role:, old_status: default_status, new_status: non_default_status)
+      create(:workflow, type: other_type, role: other_role, old_status: default_status, new_status: closed_status)
+    end
+
+    context "when requesting a status the user's workflow does not allow" do
+      let(:attributes) { { type: other_type, status: closed_status } }
+
+      it "is rejected and leaves the work package unchanged" do
+        expect(subject).to be_failure
+        expect(subject.errors.symbols_for(:status)).to include(:changed_together_with_type)
+        expect(work_package.reload).to have_attributes(type:, status: default_status)
+      end
+    end
+
+    context "when changing only the type" do
+      let(:attributes) { { type: other_type } }
+
+      it "keeps the status without a cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause).to be_empty
+      end
+    end
+
+    context "when changing only the type to one the status is not valid for" do
+      let(:work_package) { create(:work_package, subject: "work_package", status: non_default_status) }
+      let(:attributes) { { type: other_type } }
+
+      it "updates the status and records the type change as the cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause)
+          .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+      end
+
+      context "with a cause given by the caller" do
+        let(:attributes) { { type: other_type, journal_cause: Journal::CausedByWorkPackageParentDeletion.new } }
+
+        it "keeps that cause" do
+          expect(subject).to be_success
+          expect(work_package.reload.journals.last.cause).to eq("type" => "work_package_parent_deleted")
+        end
+      end
+
+      context "with the status changed afterwards in a separate update within the aggregation time" do
+        let(:status_update) do
+          described_class
+            .new(user:, model: work_package.reload)
+            .call(status: closed_status, send_notifications: false)
+        end
+
+        before do
+          create(:workflow, type: other_type, role:, old_status: default_status, new_status: closed_status)
+        end
+
+        it "keeps the type change and its cause in a journal of its own" do
+          expect(subject).to be_success
+          expect(status_update).to be_success
+
+          type_change_journal, status_change_journal = work_package.reload.journals.last(2)
+
+          expect(type_change_journal.cause)
+            .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+          expect(type_change_journal.details)
+            .to include("type_id" => [type.id, other_type.id],
+                        "status_id" => [non_default_status.id, default_status.id])
+
+          expect(status_change_journal.cause).to be_empty
+          expect(status_change_journal.details)
+            .to include("status_id" => [default_status.id, closed_status.id])
+          expect(status_change_journal.details).not_to include("type_id")
+        end
+      end
     end
   end
 

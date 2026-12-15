@@ -1,0 +1,13 @@
+<span class="Button-content">
+  @if (leadingVisual()) {
+    <span class="Button-visual Button-leadingVisual">
+      <ng-content select="[leadingVisual]" />
+    </span>
+  }
+  <span class="Button-label"><ng-content /></span>
+</span>
+@if (trailingAction()) {
+  <span class="Button-visual Button-trailingAction">
+    <ng-content select="[trailingAction]" />
+  </span>
+}

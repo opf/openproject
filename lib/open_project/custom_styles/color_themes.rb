@@ -33,7 +33,6 @@ module OpenProject::CustomStyles
 
     OpenProject::CustomStyles::ColorThemes::DEFAULT_THEME_NAME = "OpenProject (default)"
 
-    DEPRECATED_MAIN_MENU_COLOR = "#333739"
     PRIMER_PRIMARY_BUTTON_COLOR = "#1F883D"
     ACCENT_COLOR = "#0F41B5"
     DEFAULT_HEADER_BG_COLOR = "#0F41B5"
@@ -47,7 +46,10 @@ module OpenProject::CustomStyles
           "header-bg-color" => DEFAULT_HEADER_BG_COLOR,
           "main-menu-bg-color" => "#FFFFFF",
           "main-menu-bg-selected-background" => "#0F41B5"
-        }
+        },
+        logo: "logo_openproject_white_big.png",
+        logo_dark: "logo_openproject_white_big.png",
+        logo_light_high_contrast: "logo_openproject.png"
       },
       {
         theme: "OpenProject Gray",
@@ -58,7 +60,8 @@ module OpenProject::CustomStyles
           "main-menu-bg-color" => "#ECECEC",
           "main-menu-bg-selected-background" => "#A9A9A9"
         },
-        logo: "logo_openproject.png"
+        logo: "logo_openproject.png",
+        logo_dark: "logo_openproject_white_big.png"
       },
       {
         theme: "OpenProject Navy Blue",

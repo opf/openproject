@@ -33,12 +33,9 @@ module Users
     validate :at_least_one_admin_is_active
     validate :user_limit_not_exceeded
 
-    ##
-    # Users can only be updated when
-    # - the user is editing herself
-    # - the user is an admin
-    # - the user has the global manage_user permission and is not editing an admin
     def allowed_to_update?
+      return false if model.builtin? || user.is_a?(AnonymousUser)
+
       editing_themself? || can_manage_user?
     end
 

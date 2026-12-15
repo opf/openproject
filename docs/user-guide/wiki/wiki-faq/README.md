@@ -10,31 +10,31 @@ keywords: wiki faq
 
 ## Is it possible to copy a wiki or a wiki page from one project into another project?
 
-Yes, you can do both, you have to export the wiki or the wiki page as a Markdown (or Atom), than copy the Markdown from the text editor. Now you have to create a new wiki in the project you want to copy the old one (or the page). In the section paragraph you have to change into the markdown modus, then paste the text from you have copied. Unfortunately pictures cannot be copied this way. You have to add them manually.
+Yes. Open the wiki page, select **Export** in its **More** (three dots) menu, and choose **Markdown**. Then create a new wiki page in the other project and paste the Markdown content into the editor. Images are not included in the Markdown export and need to be added again manually.
+
+To copy the complete wiki of a project, [duplicate the project](../../projects/project-settings/project-information/#duplicate-a-project) and select the wiki to be copied. This always creates a new project. It is not possible to copy a complete wiki into an existing project. For an existing project, copy the wiki pages one by one as described above.
 
 ## Which image formats can be used to include them on a wiki page?
 
-Currently supported are PNG and JPEG.
+You can use JPEG, PNG, GIF, BMP and WebP images on wiki pages.
 
 ## Can I include wiki pages in the left menu bar? What does "Configure menu item" mean?
 
-The option configure menu item was designed to ease the handling of page structures.
-After the initial creation of the page you can select the function. If you select Do not show this wiki page in project navigation the page will be excluded from the menu.
-Otherwise the page will appear in the project navigation and you can select, whether it shall be a subitem of an existing wiki page.
+Yes. Open the **More** (three dots) menu of a wiki page and select **Configure menu item**. There, you can choose whether the page is shown as a separate item in the project navigation and under which name. See [Add a wiki page to the project menu](../wiki-navigation/#add-a-wiki-page-to-the-project-menu).
 
 ## I created a wiki page but cannot find it anywhere in the menu - how can I access it?
 
-After saving a wiki page, you can create a referencing link for the page to easily access it - either by making it a wiki menu item (s.a.) or by referencing it with a link on the main wiki page. If this chance was missed you can reaccess the page at any time, by typing in the page’s URL in the browser:
-The example URL would be: `openproject.org/projects/your-projects-name/wiki/your-wiki-page’s-name`
-Also, you have the possibility to display the wiki’s Table of Contents, which you also can activate for each wiki page with “configure menu item” (s.a.). Here you see all wiki pages for the project.
+All wiki pages of a project are shown in the sidebar of the **Wiki** module, sorted by their [page hierarchy](../create-edit-wiki/#change-the-page-hierarchy). Use the search field at the top of the sidebar to find a page by its title. To see a list of all wiki pages, you can also select **Table of contents** in the **More** menu of any wiki page.
+
+If you want the page to be directly accessible from the project menu, [add it as a menu item](../wiki-navigation/#add-a-wiki-page-to-the-project-menu).
 
 ## I activated the wiki module in the project settings but cannot see any wiki in the project menu. What happened?
 
-You have probably unchecked the option “show as menu item in project navigation” within the wiki settings “configure menu item” (s.a.). Type in the URL of any wiki page in the browser: `https://www.openproject.org/projects/“project_name”/wiki` to open the wiki. Open “configure menu item” for this page and choose the way you want this wiki to be displayed in the menu bar.
+The start page of the wiki has probably been hidden from the project navigation. Open the wiki directly by adding `/wiki` to the URL of your project, for example `https://example.openproject.com/projects/your-project/wiki`. Then open the **More** menu of the start page, select **Configure menu item**, and choose **Show as menu item in project navigation**.
 
 ## What is the markup language of the wiki in OpenProject?
 
-The wiki syntax that is used internally in OpenProject is GitHub-flavored Markdown (GFM) + HTML for specific widgets. Prior to OpenProject 8.0, the platform used Textile. However, any legacy Textile content is automatically migrated to the GFM Markdown format during system upgrades.
+The wiki in OpenProject uses GitHub-flavored Markdown (GFM), with HTML for specific widgets.
 
 ## Can I use an external wiki instead of the internal wiki?
 

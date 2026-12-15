@@ -79,7 +79,7 @@ it:
         time_entry:
           attributes:
             base:
-              cannot_edit_time_entry: You don't have permissions to edit this time entry.
+              cannot_edit_time_entry: Non hai i permessi per modificare questa registrazione del tempo.
               cannot_log_for_this_work_package: Non disponi delle autorizzazioni necessarie per registrare tempo per questa macro-attività.
             entity:
               blank: Il campo Registrato per non può essere vuoto.
@@ -98,7 +98,7 @@ it:
               invalid_time: Orario non valido. L'orario deve essere compreso tra 00:00 e 23:59.
             user_id:
               format: "%{message}"
-              no_access_to_entity: The selected user doesn't have access to this work package.
+              no_access_to_entity: L'utente selezionato non ha accesso a questa macro-attività.
           duplicate_ongoing: È già in esecuzione un altro timer. Può essere attivo un solo timer alla volta.
         work_package:
           is_not_a_valid_target_for_cost_entries: 'La macro-attività (work package) #%{id} non è una destinazione valida per riassegnare le entrate del costo.'
@@ -182,13 +182,13 @@ it:
       cost_types:
         for_all_projects_hint: Questo tipo di costo è abilitato in tutti i progetti.
         heading: Tipo di costo
-        hint: Select which cost types are displayed in your project when members log their costs.
+        hint: Seleziona quali tipi di costo vengono visualizzati nel tuo progetto quando i membri registrano i costi.
         in_use_hint: Questo tipo di costo non può essere disabilitato perché i costi sono già stati registrati in questo progetto.
         none_active: Nessun tipo di costo è attualmente attivo in questo progetto.
       time_and_costs: Tempi e costi
       time_entry_activities:
         heading: Monitoraggio tempi
-        hint: Select which time tracking activities are displayed in your project when members log their time.
+        hint: Seleziona le attività da mostrare ai membri del progetto quando registrano il tempo impiegato.
   costs:
     widgets:
       actual_costs:

@@ -15,4 +15,4 @@ description: |-
   | :--------------: | ------------------------------------------------------ | ------------ | -------------------------------- | -------------------- |
   | name             | Describes the name attribute                           | Field schema | not null                         | READ                 |
   | filter           | QuerySortBy name                                       | Field schema | not null                         | READ                 |
-name: Query Filter Instance Schema
+name: Query filter instance schema

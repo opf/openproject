@@ -48,8 +48,8 @@ it:
   documents:
     active_editors: Editor attivi
     active_editors_count:
-      one: "%{count} active editor"
-      other: "%{count} editor attivi"
+      one: "%{count} persona sta modificando il documento"
+      other: "%{count} persone stanno modificando il documento"
     admin:
       collaboration_settings:
         banner:
@@ -83,10 +83,9 @@ it:
     button_add_type: Tipo
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: La collaborazione in tempo reale non è abilitata.
+        invalid_previous_token: Il token di collaborazione precedente non è valido, è già stato revocato o non è associato a questo documento e a questo account utente.
+        not_collaborative: Il documento non supporta la collaborazione in tempo reale.
     delete_dialog:
       confirmation_message_html: Questa operazione eliminerà definitivamente il documento e tutti gli allegati. Vuoi davvero procedere?
       heading: Eliminare questo documento?
@@ -142,6 +141,9 @@ it:
         description_server_unavailable: |-
           Impossibile aprire il documento perché il server della collaborazione in tempo reale sul testo non è raggiungibile.
           Se il problema persiste, contatta l'amministratore.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Schede dei documenti
     subheader:
       filter:
@@ -160,6 +162,10 @@ it:
   label_document_title: Titolo
   label_document_type: Tipo
   label_documents: Documenti
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Gestione documenti
   permission_view_documents: Visualizzare i documenti
   plugin_openproject_documents:

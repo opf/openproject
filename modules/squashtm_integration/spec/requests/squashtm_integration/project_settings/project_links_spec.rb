@@ -149,7 +149,7 @@ RSpec.describe "SquashTM project settings",
     it "requires a SquashTM project" do
       patch settings_path, params: { squashtm_project_link: { squashtm_project_id: "" } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include("can&#39;t be blank")
       expect(SquashTMIntegration::ProjectLink).not_to exist
     end
@@ -157,7 +157,7 @@ RSpec.describe "SquashTM project settings",
     it "shows the error when the SquashTM project does not exist" do
       patch settings_path, params: { squashtm_project_link: { squashtm_project_id: "99" } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include("The SquashTM project 99 does not exist or is not visible")
       expect(SquashTMIntegration::ProjectLink).not_to exist
     end
@@ -171,7 +171,7 @@ RSpec.describe "SquashTM project settings",
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Unlink the SquashTM project Integration Sandbox?")
-      dialog = Capybara.string(Nokogiri::HTML5.fragment(response.body).at_css("template").inner_html)
+      dialog = turbo_stream_templates
       expect(dialog).to have_button("Unlink")
       expect(dialog).to have_css(test_selector("squashtm--no-linked-work-packages"),
                                  text: "No work package is currently linked to a SquashTM requirement.")
@@ -189,7 +189,7 @@ RSpec.describe "SquashTM project settings",
 
       def dialog
         get "#{settings_path}/destroy_dialog", headers: { "Accept" => "text/vnd.turbo-stream.html" }
-        Capybara.string(Nokogiri::HTML5.fragment(response.body).at_css("template").inner_html)
+        turbo_stream_templates
       end
 
       it "lists the first three work packages, counts the others and asks to unlink them as well" do

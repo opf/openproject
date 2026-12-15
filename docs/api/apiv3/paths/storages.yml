@@ -4,7 +4,7 @@ get:
   summary: Get Storages
   operationId: list_storages
   tags:
-    - File links
+    - Storages
   description: Returns a collection of storages.
   responses:
     '200':
@@ -31,7 +31,7 @@ post:
   summary: Creates a storage.
   operationId: create_storage
   tags:
-    - File links
+    - Storages
   description: |-
     Creates a storage resource. When creating a storage, a confidential OAuth 2 provider application is created
     automatically. The oauth client id and secret of the created OAuth application are returned in the response.

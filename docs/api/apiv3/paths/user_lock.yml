@@ -5,6 +5,7 @@ delete:
   operationId: unlock_user
   tags:
     - Users
+    - Principals
   parameters:
     - description: User id
       example: 1
@@ -66,6 +67,7 @@ post:
   operationId: lock_user
   tags:
     - Users
+    - Principals
   parameters:
     - description: User id
       example: 1

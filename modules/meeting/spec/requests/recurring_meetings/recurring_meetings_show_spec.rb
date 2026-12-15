@@ -53,6 +53,18 @@ RSpec.describe "Recurring meetings show",
     login_as(current_user)
   end
 
+  context "when the series template is missing" do
+    before do
+      recurring_meeting.template.destroy!
+    end
+
+    it "returns not found" do
+      request
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   context "when user has permissions to access" do
     it "shows the recurring meetings" do
       get recurring_meeting_path(recurring_meeting)
@@ -182,7 +194,7 @@ RSpec.describe "Recurring meetings show",
              state: :open)
     end
 
-    it "does not show the meeting ended blankslate" do
+    it "does not show the meeting ended blankslate", with_settings: { session_ttl_enabled: false } do
       travel_to(Time.zone.today + 9.hours) do
         get project_recurring_meeting_path(project, recurring_meeting)
       end

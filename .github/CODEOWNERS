@@ -6,6 +6,16 @@
 /docker/prod/ @opf/devops
 /script/ci/ @opf/devops
 
+/app/contracts/import/ @opf/migrator
+/app/controllers/admin/import/ @opf/migrator
+/app/components/admin/import/ @opf/migrator
+/app/forms/admin/import/ @opf/migrator
+/app/models/import/ @opf/migrator
+/app/services/import/ @opf/migrator
+/app/views/admin/import/ @opf/migrator
+/app/workers/import/ @opf/migrator
+/spec/workers/import/ @opf/migrator
+
 /config/initializers/content_security_policy.rb @opf/security
 /config/initializers/session_store.rb @opf/security
 /config/initializers/cookies_serializer.rb @opf/security
@@ -18,7 +28,9 @@
 /config/initializers/bcrypt.rb @opf/security
 /config/initializers/filter_parameter_logging.rb @opf/security
 /config/brakeman.ignore @opf/security
+/.bundler-audit.yml @opf/security
 /SECURITY.md @opf/security
+/docs/security-and-privacy/ @opf/security
 /lib_static/open_project/authentication.rb @opf/security
 /lib_static/open_project/authentication/ @opf/security
 /app/services/authentication/ @opf/security
@@ -39,3 +51,25 @@
 /modules/storages @opf/titan
 /modules/webhooks @opf/titan
 /modules/wikis @opf/titan
+
+/app/components/op_primer @opf/dream-team
+/app/components/table_component.html.erb @opf/dream-team
+/app/components/table_component.rb @opf/dream-team
+/app/components/row_component.html.erb @opf/dream-team
+/app/components/row_component.rb @opf/dream-team
+/lookbook/docs @opf/dream-team
+/modules/grids/app/components/grids @opf/dream-team
+
+/modules/meeting @opf/sirius
+/app/models/type_variant.rb @opf/sirius
+/app/models/type_variant/ @opf/sirius
+/app/models/type_variants/ @opf/sirius
+/app/**/work_package_types/ @opf/sirius
+/spec/**/work_package_types/ @opf/sirius
+/app/models/workflow.rb @opf/sirius
+/app/models/workflows.rb @opf/sirius
+/app/**/workflows/ @opf/sirius
+/spec/**/workflows/ @opf/sirius
+/app/models/automation.rb @opf/sirius
+/app/**/automations/ @opf/sirius
+/spec/**/automations/ @opf/sirius

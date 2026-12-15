@@ -57,7 +57,7 @@ RSpec.describe "Editor Assistant result pane",
   end
 
   def run_assistant(within:)
-    within.find(".op-ai-actions .ck-splitbutton__action", text: "Fix grammar").click
+    within.find(".op-ai-actions .ck-splitbutton__action", text: "Fix grammar", visible: :all).click
     expect(page).to have_test_selector("ai-text-transform-result", text: "Generating…")
   end
 
@@ -105,6 +105,45 @@ RSpec.describe "Editor Assistant result pane",
     description.save!
     work_package_page.expect_and_dismiss_toaster(message: "Successful update.")
     expect(work_package.reload.description).to eq("Login page does **not** work.")
+  end
+
+  context "with a copy only action" do
+    before { fix_grammar.update!(result_mode: "copy") }
+
+    def stub_clipboard
+      page.execute_script(<<~JS)
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value: { writeText: (text) => { window.copiedText = text; return Promise.resolve(); } }
+        });
+      JS
+    end
+
+    it "copies the generated text without changing the description" do
+      description.activate!
+      run_assistant(within: description.field_container)
+      finish_run
+      stub_clipboard
+
+      page.within_test_selector("ai-text-transform-result") do
+        expect(page).to have_css("strong", text: "not")
+        expect(page).to have_no_button(I18n.t("ai.text_transform.pane.replace"))
+
+        copy = find(:button, I18n.t("ai.text_transform.pane.copy"))
+        copy.click
+
+        expect(copy).to have_text(I18n.t("ai.text_transform.pane.copied"), exact: true)
+        expect(page).to have_css("[data-clipboard-copy-feedback]", text: /\S/, visible: :all)
+        expect(page.evaluate_script("window.copiedText")).to eq("Login page does **not** work.")
+        expect(copy).to match_css(":focus")
+        expect(copy).to have_text(I18n.t("ai.text_transform.pane.copy"), exact: true)
+
+        click_button I18n.t("ai.text_transform.pane.close")
+      end
+      expect(page).not_to have_test_selector("ai-text-transform-result")
+
+      description.ckeditor.expect_value("Login page dont work.")
+    end
   end
 
   it "replaces only the selected paragraph" do
@@ -204,5 +243,43 @@ RSpec.describe "Editor Assistant result pane",
     expect(page).not_to have_test_selector("ai-text-transform-result")
     expect(AI::TextTransformRun.sole.cancel_requested).to be(true)
     description.ckeditor.expect_value("Login page dont work.")
+  end
+
+  context "with an editor inside the new work package dialog" do
+    shared_let(:status) { create(:default_status) }
+    shared_let(:priority) { create(:default_priority) }
+    shared_let(:forum) { create(:forum, project:) }
+    shared_let(:topic) { create(:message, forum:, subject: "Login", content: "Login page dont work.") }
+
+    let(:dialog_description) { Components::WysiwygEditor.new("#create-work-package-dialog") }
+
+    before do
+      visit project_forum_topic_path(project, forum, topic)
+      within_test_selector("message-actions-#{topic.id}") do
+        click_on accessible_name: "Message actions"
+        click_on "Add new work package"
+      end
+      page.find("#create-work-package-dialog .ck-content", text: "Login page dont work.")
+    end
+
+    it "shows the pane above the dialog and replaces the description from it" do
+      run_assistant(within: page.find_by_id("create-work-package-dialog"))
+
+      finish_run
+      replace
+
+      dialog_description.expect_value("Login page does not work.")
+      expect(page).to have_css("#create-work-package-dialog[open]")
+    end
+
+    it "closes the pane on Escape and keeps the dialog open" do
+      run_assistant(within: page.find_by_id("create-work-package-dialog"))
+
+      page.find(".op-ai-result-pane").send_keys(:escape)
+
+      expect(page).not_to have_test_selector("ai-text-transform-result")
+      expect(page).to have_css("#create-work-package-dialog[open]")
+      expect(AI::TextTransformRun.sole.cancel_requested).to be(true)
+    end
   end
 end
