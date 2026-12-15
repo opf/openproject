@@ -39,80 +39,26 @@ RSpec.describe Labels::DeleteService, type: :model do
     shared_let(:admin) { create(:admin) }
 
     let(:label) { create(:label) }
-    let(:instance) { described_class.new(user: admin, model: label) }
+    let(:service) { described_class.new(user: admin, model: label) }
 
     it "removes the label and its labelings" do
       labeling = create(:labeling, label:)
 
-      result = instance.call
-
-      expect(result).to be_success
+      expect(service.call).to be_success
       expect(Label.where(id: label.id)).not_to exist
       expect(Labeling.where(id: labeling.id)).not_to exist
-      expect(Labels::JournalizeDeletionJob)
-        .to have_been_enqueued.with(work_package_ids: [labeling.labelable_id],
-                                    label_id: label.id,
-                                    label_name: label.name,
-                                    user_id: admin.id)
     end
 
-    it "treats a label already deleted by a concurrent request as deleted" do
-      create(:labeling, label:)
-      Label.where(id: label.id).delete_all
+    it_behaves_like "a delete service journalizing the affected work packages" do
+      let(:record) { label }
+      let(:service_user) { admin }
+      let(:unaffected_record) { create(:label) }
+      let(:job_class) { Labels::JournalizeDeletionJob }
+      let(:job_arguments) { { label_id: label.id, label_name: label.name } }
+      let(:affected_work_package_ids) { [create(:labeling, label:).labelable_id] }
 
-      expect(instance.call).to be_success
-      expect(Labels::JournalizeDeletionJob).not_to have_been_enqueued
-    end
-
-    it "locks the label" do
-      create(:labeling, label:)
-      allow(label).to receive(:lock!).and_call_original
-
-      instance.call
-
-      expect(label).to have_received(:lock!)
-    end
-
-    it "enqueues the journalization in slices" do
-      stub_const("#{described_class}::WORK_PACKAGES_PER_JOB", 2)
-      labelings = create_list(:labeling, 3, label:)
-      slices = []
-      allow(Labels::JournalizeDeletionJob).to receive(:perform_later) { |work_package_ids:, **| slices << work_package_ids }
-
-      instance.call
-
-      expect(slices.map(&:size)).to eq([2, 1])
-      expect(slices.flatten).to match_array(labelings.map(&:labelable_id))
-    end
-
-    it "enqueues nothing for an unused label" do
-      instance.call
-
-      expect(Labels::JournalizeDeletionJob).not_to have_been_enqueued
-    end
-
-    context "when the label cannot be destroyed" do
-      before do
-        create(:labeling, label:)
-        allow(label).to receive(:destroy).and_return(false)
-      end
-
-      it "fails and enqueues nothing" do
-        expect(instance.call).to be_failure
-        expect(Labels::JournalizeDeletionJob).not_to have_been_enqueued
-      end
-    end
-
-    context "with a non-admin user" do
-      let(:instance) { described_class.new(user: create(:user), model: label) }
-
-      it "is unauthorized and leaves the label intact" do
-        result = instance.call
-
-        expect(result).to be_failure
-        expect(result.errors.symbols_for(:base)).to include(:error_unauthorized)
-        expect(Label.where(id: label.id)).to exist
-        expect(Labels::JournalizeDeletionJob).not_to have_been_enqueued
+      def add_affected_work_package
+        create(:labeling, label:).labelable_id
       end
     end
   end
