@@ -6,6 +6,7 @@ extend-exclude = [
   "**/fixtures/**",
   "**/vcr_cassettes/**",
   "frontend/src/vendor/**",
+  "extensions/ckeditor-build/src/mentions/emojis.json", # emoji names and keywords
   "frontend/patches/openapi-explorer+*.patch", # vendored dist bundle
   "vendor/**",
   "vendored-plugins/**",

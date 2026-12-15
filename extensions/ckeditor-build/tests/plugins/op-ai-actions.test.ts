@@ -57,19 +57,19 @@ function servicesWith(overrides: Partial<NonNullable<OpServices['aiActions']>> =
 	return { services: { i18n, aiActions: { actionsFor, run, ...overrides } }, actionsFor, run };
 }
 
-type Initialised = ReturnType<typeof fakeEditor> & { plugin: OpAiActionsPlugin };
+type Initialized = ReturnType<typeof fakeEditor> & { plugin: OpAiActionsPlugin };
 
 // `beforeLoad` runs after the UI is ready, but before the actions arrive.
-async function initialised(options: FakeEditorOptions, beforeLoad?: (fake: Initialised) => void) {
+async function initialized(options: FakeEditorOptions, beforeLoad?: (fake: Initialized) => void) {
 	const fake = fakeEditor(options);
-	const initialisedFake = { ...fake, plugin: new OpAiActionsPlugin(fake.editor) };
+	const initializedFake = { ...fake, plugin: new OpAiActionsPlugin(fake.editor) };
 
-	initialisedFake.plugin.init();
+	initializedFake.plugin.init();
 	fake.editor.ui.fire('ready');
-	beforeLoad?.(initialisedFake);
+	beforeLoad?.(initializedFake);
 	await flushPromises();
 
-	return initialisedFake;
+	return initializedFake;
 }
 
 function actionButton(plugin: OpAiActionsPlugin) {
@@ -115,7 +115,7 @@ describe('OpAiActionsPlugin', () => {
 	});
 
 	test('adds nothing when the core provides no service', async () => {
-		const { toolbar, plugin } = await initialised({});
+		const { toolbar, plugin } = await initialized({});
 
 		expect(toolbar.element!.childElementCount).toBe(1);
 		expect(plugin.dropdownView).toBeUndefined();
@@ -123,7 +123,7 @@ describe('OpAiActionsPlugin', () => {
 
 	test('adds nothing while the action list is empty', async () => {
 		const { services } = servicesWith({ actionsFor: () => Promise.resolve([]) });
-		const { toolbar, plugin } = await initialised({ services });
+		const { toolbar, plugin } = await initialized({ services });
 
 		expect(toolbar.element!.childElementCount).toBe(1);
 		expect(plugin.dropdownView).toBeUndefined();
@@ -132,7 +132,7 @@ describe('OpAiActionsPlugin', () => {
 
 	test('attaches a reachable split button behind the toolbar items that shows the first action', async () => {
 		const { services, actionsFor } = servicesWith();
-		const { toolbar, plugin } = await initialised({ services });
+		const { toolbar, plugin } = await initialized({ services });
 		const dropdownView = plugin.dropdownView!;
 
 		expect(actionsFor).toHaveBeenCalledWith(workPackage, 'description');
@@ -150,8 +150,8 @@ describe('OpAiActionsPlugin', () => {
 	});
 
 	test('shows the action the service prefers, else the first one', async () => {
-		const preferred = await initialised(servicesWith({ defaultAction: list => list[1] }));
-		const none = await initialised(servicesWith({ defaultAction: () => undefined }));
+		const preferred = await initialized(servicesWith({ defaultAction: list => list[1] }));
+		const none = await initialized(servicesWith({ defaultAction: () => undefined }));
 
 		expect(preferred.plugin.dropdownView!.buttonView.label).toBe('Make concise');
 		expect(none.plugin.dropdownView!.buttonView.label).toBe('Fix grammar');
@@ -159,7 +159,7 @@ describe('OpAiActionsPlugin', () => {
 
 	test('runs the shown action from its button and the picked one from the list', async () => {
 		const { services, run } = servicesWith();
-		const { editor, toolbar, plugin } = await initialised({ services });
+		const { editor, toolbar, plugin } = await initialized({ services });
 		const dropdownView = plugin.dropdownView!;
 
 		actionButton(plugin).click();
@@ -192,7 +192,7 @@ describe('OpAiActionsPlugin', () => {
 
 	test.each([false, true])('joins the arrow key navigation behind the toolbar items (grouping: %s)', async shouldGroupWhenFull => {
 		const { services } = servicesWith();
-		const { toolbar, plugin } = await initialised({ services, shouldGroupWhenFull });
+		const { toolbar, plugin } = await initialized({ services, shouldGroupWhenFull });
 
 		expect(toolbar.focusables.getIndex(plugin.dropdownView!)).toBe(toolbar.focusables.length - 1);
 
@@ -210,7 +210,7 @@ describe('OpAiActionsPlugin', () => {
 
 	test.each([false, true])('stays the last focusable when the toolbar items change (grouping: %s)', async shouldGroupWhenFull => {
 		const { services } = servicesWith();
-		const { editor, toolbar, plugin } = await initialised({ services, shouldGroupWhenFull });
+		const { editor, toolbar, plugin } = await initialized({ services, shouldGroupWhenFull });
 
 		toolbar.items.add(toolbarButton(editor.locale, 'Underline'));
 
@@ -220,8 +220,8 @@ describe('OpAiActionsPlugin', () => {
 
 	test('opens its menu towards the toolbar, mirrored for right-to-left languages', async () => {
 		const { services } = servicesWith();
-		const ltr = await initialised({ services });
-		const rtl = await initialised({ services, uiLanguage: 'ar' });
+		const ltr = await initialized({ services });
+		const rtl = await initialized({ services, uiLanguage: 'ar' });
 
 		expect(ltr.plugin.dropdownView!.panelPosition).toBe('sw');
 		expect(rtl.plugin.dropdownView!.panelPosition).toBe('se');
@@ -229,7 +229,7 @@ describe('OpAiActionsPlugin', () => {
 
 	test('closes the menu and refuses to run while the editor is read-only', async () => {
 		const { services, run } = servicesWith();
-		const { observable, plugin } = await initialised({ services });
+		const { observable, plugin } = await initialized({ services });
 		plugin.dropdownView!.isOpen = true;
 		const buttons = menuButtons(plugin);
 
@@ -247,7 +247,7 @@ describe('OpAiActionsPlugin', () => {
 
 	test('is disabled throughout source mode', async () => {
 		const { services } = servicesWith();
-		const { editor, plugin } = await initialised({ services });
+		const { editor, plugin } = await initialized({ services });
 
 		editor.fire('op:source-code-enabled');
 		expect(plugin.dropdownView!.isEnabled).toBe(false);
@@ -258,14 +258,14 @@ describe('OpAiActionsPlugin', () => {
 
 	test('stays disabled when actions resolve during source mode', async () => {
 		const { services } = servicesWith();
-		const { plugin } = await initialised({ services }, ({ editor }) => editor.fire('op:source-code-enabled'));
+		const { plugin } = await initialized({ services }, ({ editor }) => editor.fire('op:source-code-enabled'));
 
 		expect(plugin.dropdownView!.isEnabled).toBe(false);
 	});
 
 	test('ignores actions that resolve after the plugin was destroyed', async () => {
 		const { services } = servicesWith();
-		const { toolbar, plugin } = await initialised({ services }, fake => fake.plugin.destroy());
+		const { toolbar, plugin } = await initialized({ services }, fake => fake.plugin.destroy());
 
 		expect(toolbar.element!.childElementCount).toBe(1);
 		expect(plugin.dropdownView).toBeUndefined();
@@ -278,7 +278,7 @@ describe('OpAiActionsPlugin', () => {
 		test('attaches the dropdown once the new context has actions and runs them for its resource', async () => {
 			const actionsFor = jest.fn((resource: OpResource | undefined) => Promise.resolve(resource === projected ? actions : []));
 			const { services, run } = servicesWith({ actionsFor });
-			const { editor, toolbar, plugin } = await initialised({ services });
+			const { editor, toolbar, plugin } = await initialized({ services });
 
 			expect(plugin.dropdownView).toBeUndefined();
 
@@ -295,7 +295,7 @@ describe('OpAiActionsPlugin', () => {
 		test('replaces the list and stays the last focusable', async () => {
 			const actionsFor = jest.fn((resource: OpResource | undefined) => Promise.resolve(resource === projected ? other : actions));
 			const { services } = servicesWith({ actionsFor });
-			const { editor, toolbar, plugin } = await initialised({ services });
+			const { editor, toolbar, plugin } = await initialized({ services });
 			const first = plugin.dropdownView!;
 
 			editor.fire('op:ai-actions:context-changed', { resource: projected });
@@ -314,7 +314,7 @@ describe('OpAiActionsPlugin', () => {
 		test('removes the dropdown when the new context has no actions', async () => {
 			const actionsFor = jest.fn((resource: OpResource | undefined) => Promise.resolve(resource === projected ? [] : actions));
 			const { services } = servicesWith({ actionsFor });
-			const { editor, toolbar, plugin } = await initialised({ services });
+			const { editor, toolbar, plugin } = await initialized({ services });
 			const regroups = toolbar.regroups;
 
 			editor.fire('op:ai-actions:context-changed', { resource: projected });
@@ -331,7 +331,7 @@ describe('OpAiActionsPlugin', () => {
 				? new Promise<OpAiTextTransformAction[]>(() => {})
 				: Promise.resolve(actions)));
 			const { services, run } = servicesWith({ actionsFor });
-			const { editor, plugin } = await initialised({ services });
+			const { editor, plugin } = await initialized({ services });
 
 			editor.fire('op:ai-actions:context-changed', { resource: projected });
 			actionButton(plugin).click();
@@ -341,7 +341,7 @@ describe('OpAiActionsPlugin', () => {
 
 		test('reloads for the editor resource when the event carries none', async () => {
 			const { services, actionsFor } = servicesWith();
-			const { editor } = await initialised({ services });
+			const { editor } = await initialized({ services });
 
 			editor.fire('op:ai-actions:context-changed');
 			await flushPromises();
@@ -356,7 +356,7 @@ describe('OpAiActionsPlugin', () => {
 				? Promise.resolve(other)
 				: new Promise<OpAiTextTransformAction[]>(resolve => { answerFirst = resolve; })));
 			const { services } = servicesWith({ actionsFor });
-			const { toolbar, plugin } = await initialised({ services }, ({ editor }) => {
+			const { toolbar, plugin } = await initialized({ services }, ({ editor }) => {
 				editor.fire('op:ai-actions:context-changed', { resource: projected });
 			});
 
@@ -370,7 +370,7 @@ describe('OpAiActionsPlugin', () => {
 
 	test('removes the dropdown when destroyed', async () => {
 		const { services } = servicesWith();
-		const { toolbar, plugin } = await initialised({ services });
+		const { toolbar, plugin } = await initialized({ services });
 		const dropdownView = plugin.dropdownView!;
 
 		plugin.destroy();
