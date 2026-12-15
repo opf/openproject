@@ -313,7 +313,7 @@ GEM
       activerecord (>= 6.1)
     activerecord-nulldb-adapter (1.2.2)
       activerecord (>= 6.1, < 8.2)
-    activerecord-session_store (2.3.0)
+    activerecord-session_store (2.3.1)
       actionpack (>= 7.1)
       activerecord (>= 7.1)
       cgi (>= 0.3.6)
@@ -1570,7 +1570,7 @@ DEPENDENCIES
   active_record_doctor (~> 2.1.0)
   activerecord-import (~> 3.0.1)
   activerecord-nulldb-adapter (~> 1.2.2)
-  activerecord-session_store (~> 2.3.0)
+  activerecord-session_store (~> 2.3.1)
   acts_as_list (~> 1.2.6)
   acts_as_tree (~> 2.9.0)
   addressable (~> 2.10.0)
@@ -1828,7 +1828,7 @@ CHECKSUMS
   activerecord (8.1.4.1) sha256=bd65599ca0b5d210937f835d42c7aff69d271741c75aab022730be6cbce67e87
   activerecord-import (3.0.1) sha256=73cdc6ab0ccb83d2bc87aaf80d3402958f90b820fe23d4a24666908bc54dac9c
   activerecord-nulldb-adapter (1.2.2) sha256=01e0b2e49af11ad56a92e274a3d8c9fb3c50a12a5460218c4c4b45355d9ef968
-  activerecord-session_store (2.3.0) sha256=3e66ad3c4c51ae54931ec19a54d21c4ad7372395aff67c003e790588a93e80f6
+  activerecord-session_store (2.3.1) sha256=d2b00691a382fb32507bd9535d389f567af5839e220e80250a9fa2c6ce022b76
   activestorage (8.1.4.1) sha256=0f4e2f114f3584723a80a2c089aacc6170e765a0b2c385c9782e26ed78f05c66
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   acts_as_list (1.2.7) sha256=f883b8d151802e688de8d836a95c0cb5c74217595078d9b35fa796caf9e9079b
