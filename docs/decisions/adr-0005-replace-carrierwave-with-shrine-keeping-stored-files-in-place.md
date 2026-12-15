@@ -99,7 +99,7 @@ attachment record behind every `Attachment`.
   is a requirement anyway, as user-authored content depends on the rule.
 - Bad, because every mount needs a `<name>_data` column and a backfill: 1 for `Attachment`, 15 for `CustomStyle`, unless
   custom style assets are restructured first.
-- Bad, because every `attachment.file.*` call site and every spec that uploads files changes (`local_file`, `download_url`,
+- Bad, because every `attachment.file.*` call site — and every spec that uploads files — changes (`local_file`, `download_url`,
   `stream_to`, `readable?`, `copy_to`, direct-upload services).
 - Bad, because Shrine does not delete cached files after promotion. We need an S3 lifecycle rule on the cache prefix (a
   bucket change on the customer side) or an explicit delete after promotion.
