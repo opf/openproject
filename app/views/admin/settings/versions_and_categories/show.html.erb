@@ -65,4 +65,4 @@ See COPYRIGHT and LICENSE files for more details.
     component.with_heading(tag: :h3, size: :medium) { t("admin.settings.versions_and_categories.categories.heading") }
   end
 %>
-<%= render(WorkPackages::Admin::Settings::CategoriesSectionComponent.new) %>
+<%= render(WorkPackages::Admin::Settings::CategoriesSectionComponent.new(state: @categories_state)) %>
