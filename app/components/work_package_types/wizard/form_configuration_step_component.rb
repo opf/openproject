@@ -44,8 +44,13 @@ module WorkPackageTypes
       private
 
       def context
-        @context ||= WorkPackageTypes::FormConfiguration::EditorContext
-                       .for_variant(model, scope_project: helpers.variant_scope_project)
+        @context ||=
+          if form_mode == :new
+            WorkPackageTypes::FormConfiguration::EditorContext.new(form_configuration: model.form_configuration)
+          else
+            WorkPackageTypes::FormConfiguration::EditorContext
+              .for_variant(model, scope_project: helpers.variant_scope_project)
+          end
       end
 
       def reload_url
@@ -53,7 +58,7 @@ module WorkPackageTypes
       end
 
       def form_mode
-        started_id = helpers.params[:started_form_configuration_id].presence&.to_i
+        started_id = NamedReferences::DiscardStartedService.id_in(helpers.params, ::FormConfiguration)
         model.form_configuration_id == started_id ? :new : :existing
       end
 

@@ -67,11 +67,10 @@ export default class TimeEntryController extends Controller {
 
   initialize() {
     useAngularServices(this);
+    useMeta(this, { suffix: false });
   }
 
   connect() {
-    useMeta(this, { suffix: false });
-
     const workPackageAutocompleter = document.querySelector('opce-autocompleter[data-input-name*="time_entry[entity_id]"]');
     if (workPackageAutocompleter) {
       this.oldWorkPackageId = (workPackageAutocompleter as HTMLElement).dataset.inputValue ?? '';

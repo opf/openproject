@@ -4,7 +4,7 @@ get:
   summary: List open occurrences of a recurring meeting
   operationId: list_recurring_meeting_occurrences_open
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Returns a collection of open (instantiated, non-cancelled) occurrences for the given recurring meeting.
     Only persisted `ScheduledMeeting` records that have an associated meeting and are not cancelled are returned.

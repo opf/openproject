@@ -40,23 +40,18 @@ RSpec.describe "Velocity chart widget", :js, with_flag: :sprint_reports do
   end
 
   shared_let(:previous_sprint) do
-    create(:sprint,
+    create(:sprint, :completed,
            project:,
            name: "Sprint 1",
-           status: :completed,
            start_date: 4.weeks.ago.to_date,
-           finish_date: 2.weeks.ago.to_date,
-           started_at: 4.weeks.ago,
-           completed_at: 2.weeks.ago)
+           finish_date: 2.weeks.ago.to_date)
   end
   shared_let(:sprint) do
-    create(:sprint,
+    create(:sprint, :active,
            project:,
            name: "Sprint 2",
-           status: :active,
            start_date: 1.week.ago.to_date,
-           finish_date: 1.week.from_now.to_date,
-           started_at: 1.week.ago)
+           finish_date: 1.week.from_now.to_date)
   end
 
   current_user { user }
@@ -84,7 +79,15 @@ RSpec.describe "Velocity chart widget", :js, with_flag: :sprint_reports do
     within("#backlogs-sprint-reports-widgets-velocity-chart-box") do
       expect(page).to have_text("Sprint 2: 5 SP")
       expect(page).to have_text("Average of previous sprint: 3 SP")
-      expect(page).to have_css("opce-velocity-chart canvas")
+      expect(page).to have_css("opce-velocity-chart canvas", accessible_name: "Velocity chart")
+      expect(page).to have_table(
+        "Velocity chart: data",
+        visible: :all,
+        data_rows: [
+          { "Sprint" => "Sprint 1", "Committed (story points)" => "3", "Completed (story points)" => "3" },
+          { "Sprint" => "Sprint 2", "Committed (story points)" => "5", "Completed (story points)" => "5" }
+        ]
+      )
     end
   end
 
@@ -93,7 +96,14 @@ RSpec.describe "Velocity chart widget", :js, with_flag: :sprint_reports do
 
     within("#backlogs-sprint-reports-widgets-velocity-chart-box") do
       expect(page).to have_text("Sprint 1: 3 SP")
-      expect(page).to have_css("opce-velocity-chart canvas")
+      expect(page).to have_css("opce-velocity-chart canvas", accessible_name: "Velocity chart")
+      expect(page).to have_table(
+        "Velocity chart: data",
+        visible: :all,
+        data_rows: [
+          { "Sprint" => "Sprint 1", "Committed (story points)" => "3", "Completed (story points)" => "3" }
+        ]
+      )
       expect(page).to have_no_text("Average")
     end
   end

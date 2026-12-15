@@ -87,7 +87,6 @@ fa:
     collaboration_token:
       errors:
         collaboration_disabled: همکاری هم‌زمان فعال نیست.
-        collaboration_token_not_allowed: درخواست‌های احرازهویت‌شده با توکن همکاری نمی‌توانند درخواست صدور توکن همکاری بدهند.
         invalid_previous_token: توکن همکاری قبلی نامعتبر است، قبلاً باطل شده یا به این سند و کاربر تعلق ندارد.
         not_collaborative: این سند از همکاری هم‌زمان پشتیبانی نمی‌کند.
     delete_dialog:
@@ -145,6 +144,9 @@ fa:
         description_server_unavailable: |-
           سند باز نمی‌شود زیرا سرور همکاری متنی بلادرنگ در دسترس نیست.
           اگر مشکل ادامه داشت با مدیر سیستم تماس بگیرید.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: زبانه‌های سند
     subheader:
       filter:
@@ -163,6 +165,10 @@ fa:
   label_document_title: عنوان
   label_document_type: نوع
   label_documents: اسناد
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: مدیریت اسناد
   permission_view_documents: دیدن اسناد
   plugin_openproject_documents:

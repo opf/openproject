@@ -34,27 +34,29 @@ import {
   map,
   shareReplay,
   switchMap,
+  tap,
   withLatestFrom,
 } from 'rxjs/operators';
 import { take } from 'rxjs/internal/operators/take';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild, inject } from '@angular/core';
 
+import { SelectionControl } from 'core-app/shared/components/autocompleter/selection/selection-adapter';
+import { createQueryFilterSelectionAdapter } from '../filter-selection';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { ApiV3FilterBuilder } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import { ApiV3ResourceCollection } from 'core-app/core/apiv3/paths/apiv3-resource';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import { ApiV3Resource } from 'core-app/core/apiv3/cache/cachable-apiv3-resource';
-import { QueryFilterInstanceResource, QueryFilterValue, isQueryFilterValue } from 'core-app/features/hal/resources/query-filter-instance-resource';
+import { QueryFilterInstanceResource } from 'core-app/features/hal/resources/query-filter-instance-resource';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import { HalResourceNotificationService } from 'core-app/features/hal/services/hal-resource-notification.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import { CollectionResource } from 'core-app/features/hal/resources/collection-resource';
-import { compareByHref } from 'core-app/shared/helpers/angular/tracking-functions';
 import { MAGIC_FILTER_AUTOCOMPLETE_PAGE_SIZE } from 'core-app/core/apiv3/helpers/get-paginated-results';
-import { isRecord } from 'core-app/shared/helpers/type-guards';
+import { nameValuesByProject } from '../name-values-by-project';
 
 @Component({
   selector: 'op-filter-searchable-multiselect-value',
@@ -71,11 +73,22 @@ export class FilterSearchableMultiselectValueComponent extends UntilDestroyedMix
   protected currentUser = inject(CurrentUserService);
   readonly halNotification = inject(HalResourceNotificationService);
 
-  @Input() public filter:QueryFilterInstanceResource;
+  @Input() public set filter(filter:QueryFilterInstanceResource) {
+    this.currentFilter = filter;
+    this.selection.bridge.load(filter.values);
+  }
+
+  public get filter():QueryFilterInstanceResource {
+    return this.currentFilter;
+  }
+
+  private currentFilter:QueryFilterInstanceResource;
 
   @Input() public shouldFocus = false;
 
   @Output() public filterChanged = new EventEmitter<QueryFilterInstanceResource>();
+
+  readonly selection = createQueryFilterSelectionAdapter('searchable');
 
   private meValue = this.halResourceService.createHalResource({
     _links: {
@@ -90,10 +103,7 @@ export class FilterSearchableMultiselectValueComponent extends UntilDestroyedMix
 
   initialRequest$:Observable<CollectionResource>;
 
-  itemTracker = (item:unknown):unknown => {
-    if (!isRecord(item)) return undefined;
-    return item.href ?? item.id ?? item.name;
-  };
+  itemTracker = this.selection.bridge.trackBy;
 
   groupByFn = (item:HalResource):string|null => {
     if (!this.isVersionResource) return null;
@@ -101,17 +111,11 @@ export class FilterSearchableMultiselectValueComponent extends UntilDestroyedMix
     return project?.name ?? this.I18n.t('js.project.not_available');
   };
 
-  compareByHref = compareByHref;
-
   resourceType:'work_packages'|null = null;
 
   readonly text = {
     placeholder: this.I18n.t('js.placeholders.selection'),
   };
-
-  public get value():QueryFilterValue[] {
-    return this.filter.values;
-  }
 
   @ViewChild('ngSelectInstance', { static: true }) ngSelectInstance:NgSelectComponent;
 
@@ -188,7 +192,8 @@ export class FilterSearchableMultiselectValueComponent extends UntilDestroyedMix
     return (this.apiV3Service.collectionFromString(this.allowedValuesLink) as
       ApiV3ResourceCollection<HalResource, ApiV3Resource>)
       .filtered(filters, params)
-      .get();
+      .get()
+      .pipe(tap((collection) => nameValuesByProject(collection.elements, this.I18n)));
   }
 
   private createFilters(matching:string):ApiV3FilterBuilder {
@@ -201,22 +206,15 @@ export class FilterSearchableMultiselectValueComponent extends UntilDestroyedMix
     return filters;
   }
 
-  public setValues(val:unknown) {
+  public setValues(val:unknown, control?:SelectionControl) {
     if (val === undefined) { return; }
-    let values:unknown[];
 
-    if (typeof val === 'string') {
-      values = val.length > 0 ? [val] : [];
-    } else {
-      values = Array.isArray(val) ? val : [val];
+    const result = this.selection.bridge.accept(val, control);
+    if (result.ok) {
+      this.selection.setValue(result.value);
+      this.filter.values = result.value;
+      this.filterChanged.emit(this.filter);
     }
-
-    if (!values.every(isQueryFilterValue)) {
-      return;
-    }
-
-    this.filter.values = values;
-    this.filterChanged.emit(this.filter);
     this.cdRef.detectChanges();
   }
 

@@ -6,7 +6,7 @@ get:
   description: |-
     Retrieves the custom field with the given ID.
   tags:
-    - Custom Fields
+    - Custom fields
   parameters:
     - name: id
       description: The custom field's unique identifier

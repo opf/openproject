@@ -178,6 +178,25 @@ RSpec.describe Import::JiraFetchUsersJob do
         "JIRAUSER_EDITOR"
       )
     end
+
+    context "with mentions in the migrated wiki markup fields" do
+      let(:issue) do
+        instance_double(Import::JiraIssue, payload: {
+                          "fields" => {
+                            "description" => "ping [~jdoe]",
+                            "environment" => "staging, maintained by [~asmith]",
+                            "comment" => { "comments" => [{ "author" => { "key" => "JIRAUSER_COMMENTER" },
+                                                            "body" => "and [~bob]" }] }
+                          }
+                        })
+      end
+
+      it "collects the mentioned usernames from the description, the environment and the comments" do
+        job.send(:collect_user_keys_from_issue, user_keys, mention_usernames, issue)
+
+        expect(mention_usernames).to contain_exactly("jdoe", "asmith", "bob")
+      end
+    end
   end
 
   describe "#collect_markup_mentions" do
@@ -218,6 +237,150 @@ RSpec.describe Import::JiraFetchUsersJob do
 
     it "collects a mention from a panel inside a table cell" do
       expect(mentions_in("|{panel}[~jdoe]{panel}|b|")).to contain_exactly("jdoe")
+    end
+  end
+
+  describe "#collect_component_lead_user_keys" do
+    include_context "with jira project import data"
+
+    context "when component has assigneeType COMPONENT_LEAD with a lead" do
+      let!(:jira_component) do
+        create(:jira_component,
+               jira_import:,
+               jira_project:,
+               origin_id: "10100",
+               payload: {
+                 "id" => "10100",
+                 "name" => "Backend",
+                 "assigneeType" => "COMPONENT_LEAD",
+                 "lead" => { "key" => "JIRAUSER_LEAD", "name" => "Component Lead" }
+               })
+      end
+
+      it "adds the component lead user key" do
+        job.send(:collect_component_lead_user_keys, user_keys, jira_import)
+        expect(user_keys).to contain_exactly("JIRAUSER_LEAD")
+      end
+    end
+
+    context "when component has assigneeType PROJECT_LEAD" do
+      let!(:jira_component) do
+        create(:jira_component,
+               jira_import:,
+               jira_project:,
+               origin_id: "10100",
+               payload: {
+                 "id" => "10100",
+                 "name" => "Backend",
+                 "assigneeType" => "PROJECT_LEAD",
+                 "assignee" => { "key" => "JIRAUSER_PROJECT_LEAD" }
+               })
+      end
+
+      it "does not add any user key" do
+        job.send(:collect_component_lead_user_keys, user_keys, jira_import)
+        expect(user_keys).to be_empty
+      end
+    end
+
+    context "when component has assigneeType PROJECT_DEFAULT with a lead" do
+      let!(:jira_component) do
+        create(:jira_component,
+               jira_import:,
+               jira_project:,
+               origin_id: "10100",
+               payload: {
+                 "id" => "10100",
+                 "name" => "Backend",
+                 "assigneeType" => "PROJECT_DEFAULT",
+                 "lead" => { "key" => "JIRAUSER_LEAD" },
+                 "assignee" => { "key" => "JIRAUSER_DEFAULT" }
+               })
+      end
+
+      it "does not add any user key (lead is ignored for PROJECT_DEFAULT)" do
+        job.send(:collect_component_lead_user_keys, user_keys, jira_import)
+        expect(user_keys).to be_empty
+      end
+    end
+
+    context "when component has assigneeType UNASSIGNED" do
+      let!(:jira_component) do
+        create(:jira_component,
+               jira_import:,
+               jira_project:,
+               origin_id: "10100",
+               payload: {
+                 "id" => "10100",
+                 "name" => "Backend",
+                 "assigneeType" => "UNASSIGNED"
+               })
+      end
+
+      it "does not add any user key" do
+        job.send(:collect_component_lead_user_keys, user_keys, jira_import)
+        expect(user_keys).to be_empty
+      end
+    end
+
+    context "when component has no assigneeType" do
+      let!(:jira_component) do
+        create(:jira_component,
+               jira_import:,
+               jira_project:,
+               origin_id: "10100",
+               payload: { "id" => "10100", "name" => "Backend" })
+      end
+
+      it "does not add any user key" do
+        job.send(:collect_component_lead_user_keys, user_keys, jira_import)
+        expect(user_keys).to be_empty
+      end
+    end
+
+    context "when multiple components have COMPONENT_LEAD assigneeType" do
+      let!(:jira_component1) do
+        create(:jira_component,
+               jira_import:,
+               jira_project:,
+               origin_id: "10100",
+               payload: {
+                 "id" => "10100",
+                 "name" => "Backend",
+                 "assigneeType" => "COMPONENT_LEAD",
+                 "lead" => { "key" => "JIRAUSER_LEAD1" }
+               })
+      end
+
+      let!(:jira_component2) do
+        create(:jira_component,
+               jira_import:,
+               jira_project:,
+               origin_id: "10101",
+               payload: {
+                 "id" => "10101",
+                 "name" => "Frontend",
+                 "assigneeType" => "COMPONENT_LEAD",
+                 "lead" => { "key" => "JIRAUSER_LEAD2" }
+               })
+      end
+
+      let!(:jira_component3) do
+        create(:jira_component,
+               jira_import:,
+               jira_project:,
+               origin_id: "10102",
+               payload: {
+                 "id" => "10102",
+                 "name" => "API",
+                 "assigneeType" => "PROJECT_LEAD"
+               })
+      end
+
+      it "adds all COMPONENT_LEAD user keys" do
+        job.send(:collect_component_lead_user_keys, user_keys, jira_import)
+        expect(user_keys).to contain_exactly("JIRAUSER_LEAD1", "JIRAUSER_LEAD2")
+      end
     end
   end
 

@@ -4,7 +4,7 @@ get:
   summary: Open the project storage
   operationId: open_project_storage
   tags:
-    - File Links
+    - Storages
   description: |-
     Gets a redirect to the location of the project storage's remote origin. If the project storage has a project
     folder, it is opened at this location. If not, the storage root is opened.

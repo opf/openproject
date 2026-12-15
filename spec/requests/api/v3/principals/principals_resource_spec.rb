@@ -108,6 +108,33 @@ RSpec.describe "API v3 Principals resource" do
       it_behaves_like "API V3 collection response", 3, 3
     end
 
+    context "with a filter for a project the user is not member in" do
+      shared_let(:other_user_in_non_member_project) do
+        create(:member,
+               project: non_member_project,
+               principal: other_user,
+               roles: [create(:project_role, permissions: %i[view_project])])
+      end
+
+      context "with the = operator" do
+        let(:filter) do
+          [{ member: { operator: "=", values: [non_member_project.id.to_s] } }]
+        end
+
+        it_behaves_like "API V3 collection response", 0, 0
+      end
+
+      context "with the ! operator" do
+        let(:filter) do
+          [{ member: { operator: "!", values: [non_member_project.id.to_s] } }]
+        end
+
+        it_behaves_like "API V3 collection response", 4, 4 do
+          let(:elements) { [placeholder_user, group, other_user, user] }
+        end
+      end
+    end
+
     context "with a filter for principals mentionable on a forum message" do
       let(:message) { create(:message, forum: create(:forum, project:)) }
       let(:filter) do

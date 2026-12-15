@@ -64,7 +64,7 @@ get:
       description: Returned if the QuerySortBy does not exist.
       headers: {}
   tags:
-    - Query Sort Bys
+    - Query sort bys
   description: Retrieve an individual QuerySortBy as identified by the id parameter.
   operationId: get_query_sort_by
   summary: View Query Sort By

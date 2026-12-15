@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { linkToWorkPackage } from '../../../services/openProjectApi';
+import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 import styled from 'styled-components';
 import { defaultWpVariables, menuItemFocusStyles, menuSurfaceStyles } from '../../WorkPackage/atoms';
 import { useAnchoredPopover, PopoverPortal } from '../../WorkPackage/anchoredPopover';
@@ -66,10 +66,7 @@ const PopBtn = styled.button<{ $danger?:boolean }>`
   line-height: 1;
   &:hover,
   &:focus-visible {
-    background-color: var(
-      --bn-colors-highlights-gray-background,
-      #f5f5f5
-    );
+    background-color: var(--op-item-hover-bg);
   }
   ${menuItemFocusStyles}
   svg { flex-shrink: 0; }

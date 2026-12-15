@@ -108,7 +108,7 @@ get:
         **Required permission:** view workspace
       headers: {}
   tags:
-    - Work Packages
+    - Workspaces
   description: Gets a list of users that can be assigned to work packages in the given
     workspace.
   operationId: list_available_assignees_for_workspace

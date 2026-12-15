@@ -27,11 +27,11 @@ it:
         select_all: Seleziona tutto
         selection:
           none: Seleziona i files da collegare
-          one: Link %{count} file
+          one: Collega %{count} file
           other: Collega %{count} file
         success_create:
-          one: Successfully created %{count} file link.
-          other: "%{count} link di file creati correttamente."
+          one: Creato con successo %{count} collegamento a un file.
+          other: Creati con successo %{count} collegamenti a file.
         tooltip:
           not_found: Impossibile trovare questo file.
           not_logged_in: Effettua il login nella memoria per accedere a questo file.

@@ -28,22 +28,12 @@
 #++
 
 module Llm
-  # Re-checks the configured connection, so a server that dies after setup does
-  # not stay green until somebody happens to look.
-  #
-  # Deliberately does *not* set deep_health_check: the inference group spends a
-  # real completion, which is billed on a hosted provider. An unattended job must
-  # not run up a bill, so the schedule covers everything that is free -- an
-  # expired key, a withdrawn model, a binding that stopped resolving -- and the
-  # billed round trip stays behind the administrator's "Run checks".
   class HealthCheckJob < ApplicationJob
     CRON_JOB_KEY = name.to_sym
 
     queue_with_priority :low
 
     class << self
-      # Keeps the cron idle while there is nothing to check, rather than waking
-      # every six hours to find no connection.
       def toggle_cron_job
         if runnable?
           GoodJob::Setting.cron_key_enable(CRON_JOB_KEY) unless GoodJob::Setting.cron_key_enabled?(CRON_JOB_KEY)
@@ -62,9 +52,9 @@ module Llm
     def perform
       return unless self.class.runnable?
 
-      report = Llm::Validators::ConnectionValidator.new(LlmConnection.active_connection).call
-      report.save!
-      report
+      InferenceProvider.pluck(:id).each do |provider_id|
+        CheckProviderHealthJob.set(priority:).perform_later(provider_id, deep: false)
+      end
     end
   end
 end

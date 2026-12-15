@@ -115,7 +115,7 @@ get:
         **Required permission:** *log time* or *view time entries* or *edit time entries* or *edit own time entries* on any project
       headers: {}
   tags:
-    - Time Entries
+    - Time entries
   description: ''
   operationId: get_time_entry_schema
   summary: View time entry schema

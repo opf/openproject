@@ -6,6 +6,7 @@ da:
         oidc_group_name: OpenID-gruppe-id
       openid_connect/provider:
         acr_values: ACR-værdier
+        allow_remapping_of_existing_users: Tillad gentilknytning af eksisterende brugere
         authorization_endpoint: Autorisationsendepunkt
         claims: Claims
         client_id: Klient-id
@@ -38,7 +39,7 @@ da:
               format: URL til discovery-endepunkt %{message}
               response_is_not_json: " returnerer ikke en JSON-brødtekst."
               response_is_not_successful: " svarer med %{status}."
-              response_misses_required_attributes: " returnerer ikke de påkrævede attributter. Disse attributter mangler: %{missing_attributes}."
+              response_misses_required_attributes: " returnerer ikke de obligatoriske attributter. Disse attributter mangler: %{missing_attributes}."
           invalid_claims_essential: definerer ikke en boolesk værdi ved %{attribute}.
           invalid_claims_location: 'indeholder placeringer, der ikke understøttes: %{invalid}. Understøttede placeringer er: %{supported}.'
           invalid_claims_values: definerer ikke et array ved %{attribute}.
@@ -69,6 +70,9 @@ da:
         title: Test regulære udtryk
     instructions:
       acr_values: 'Anmod om claims, der ikke er essentielle, i et enklere format. Se [vores dokumentation om acr_values](docs_url) for at få flere oplysninger.
+
+        '
+      allow_remapping_of_existing_users: 'Hvis indstillingen er slået til, logger udbyderen eksisterende brugere ind, hvis deres login eller e-mail matcher – også administratorer. Slå den kun til, hvis du vil flytte eksisterende brugere over til denne udbyder, da den gør det muligt at overtage eksisterende konti, og det kan være en sikkerhedsrisiko.
 
         '
       claims: 'Du kan anmode om flere claims til endepunkterne for userinfo og ID-token. Se [vores dokumentation om OpenID Connect](docs_url) for at få flere oplysninger.

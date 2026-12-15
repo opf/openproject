@@ -62,12 +62,18 @@ module Admin
       def extra_tabs
         return [] unless @custom_field.is_a?(WorkPackageCustomField)
 
-        [{ name: "projects", path: projects_path(@custom_field), label: t(:label_project_plural) },
+        [projects_tab,
          { name: "attribute_help_text", path: attribute_help_text_path(@custom_field),
            label: AttributeHelpText.human_attribute_name(:help_text) },
          { name: "forms", path: forms_path(@custom_field), label: t("custom_fields.show.tabs.forms") },
          { name: "types_and_variants", path: types_and_variants_path(@custom_field),
            label: t("custom_fields.show.tabs.types_and_variants") }]
+      end
+
+      def projects_tab
+        if @custom_field.project_specific_values_supported?
+          { name: "projects", path: projects_path(@custom_field), label: t(:label_project_plural) }
+        end
       end
 
       def header_title

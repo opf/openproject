@@ -56,11 +56,13 @@ class ParseSchemaFilterParamsService
   private
 
   def check_error_in_filter(filter)
+    return :id_filter_required if filter.blank?
+
     if !filter.first["id"]
       :id_filter_required
     elsif filter.first["id"]["operator"] != "="
       :unsupported_operator
-    elsif filter.first["id"]["values"].any? { |id_string| !id_string.match(/\d+-\d+/) }
+    elsif filter.first["id"]["values"].any? { |id_string| !id_string.match(/\A\d+-\d+\z/) }
       :invalid_values
     end
   end

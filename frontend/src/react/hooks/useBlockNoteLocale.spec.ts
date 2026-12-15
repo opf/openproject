@@ -26,6 +26,8 @@
 //++
 
 import { renderHook } from '@testing-library/react';
+import { locales as diagramLocales } from '@blocknote/diagram-block';
+import { locales as mathLocales } from '@blocknote/math-block';
 import {
   useBlockNoteLocale,
 } from './useBlockNoteLocale';
@@ -43,5 +45,31 @@ describe('useBlockNoteLocale', () => {
 
     expect(result.current.localeString).toBe('en');
     expect(result.current.localeDictionary).toBeDefined();
+  });
+
+  it('includes the math strings of the same locale', () => {
+    const { result } = renderHook(() => useBlockNoteLocale('de'));
+
+    expect(result.current.localeDictionary.math).toBe(mathLocales.de);
+  });
+
+  it('falls back to the English math strings for a locale the math block does not translate', () => {
+    const { result } = renderHook(() => useBlockNoteLocale('tr'));
+
+    expect(result.current.localeString).toBe('tr');
+    expect(result.current.localeDictionary.math).toBe(mathLocales.en);
+  });
+
+  it('includes the diagram strings of the same locale', () => {
+    const { result } = renderHook(() => useBlockNoteLocale('de'));
+
+    expect(result.current.localeDictionary.diagram).toBe(diagramLocales.de);
+  });
+
+  it('falls back to the English diagram strings for a locale the diagram block does not translate', () => {
+    const { result } = renderHook(() => useBlockNoteLocale('tr'));
+
+    expect(result.current.localeString).toBe('tr');
+    expect(result.current.localeDictionary.diagram).toBe(diagramLocales.en);
   });
 });

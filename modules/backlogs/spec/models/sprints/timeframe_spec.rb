@@ -35,7 +35,7 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint has been started but not completed, before the planned finish" do
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :active,
                     start_date: 10.days.ago.to_date,
                     finish_date: 4.days.from_now.to_date,
                     started_at: 7.days.ago)
@@ -56,10 +56,9 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint has been started but not completed, after the planned finish has passed" do
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :active,
                     start_date: 20.days.ago.to_date,
-                    finish_date: 5.days.ago.to_date,
-                    started_at: 20.days.ago)
+                    finish_date: 5.days.ago.to_date)
     end
 
     it "runs up to now rather than the stale planned finish date" do
@@ -69,14 +68,17 @@ RSpec.describe Sprints::Timeframe do
     it "still reports the planned finish" do
       expect(timeframe.planned_finish).to eq sprint.finish_date.in_time_zone.end_of_day
     end
+
+    it "was executed" do
+      expect(timeframe).not_to be_never_executed
+    end
   end
 
   context "when the sprint was completed before its finish date" do
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :completed,
                     start_date: 20.days.ago.to_date,
                     finish_date: 5.days.from_now.to_date,
-                    started_at: 20.days.ago,
                     completed_at: 1.day.ago)
     end
 
@@ -87,10 +89,9 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint was completed after its finish date" do
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :completed,
                     start_date: 20.days.ago.to_date,
                     finish_date: 5.days.ago.to_date,
-                    started_at: 20.days.ago,
                     completed_at: 1.day.ago)
     end
 
@@ -104,7 +105,7 @@ RSpec.describe Sprints::Timeframe do
     subject(:timeframe) { described_class.new(sprint, zone: ActiveSupport::TimeZone["Asia/Kolkata"]) }
 
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :active,
                     start_date: Date.new(2026, 10, 12),
                     finish_date: Date.new(2026, 10, 23),
                     started_at: Time.utc(2026, 10, 12, 20))
@@ -129,7 +130,7 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint has not started yet" do
     let(:sprint) do
-      build_stubbed(:sprint, start_date: 3.days.from_now.to_date, finish_date: 10.days.from_now.to_date)
+      build_stubbed(:sprint, :in_planning, start_date: 3.days.from_now.to_date, finish_date: 10.days.from_now.to_date)
     end
 
     it "falls back to the beginning of the planned start date" do
@@ -138,6 +139,84 @@ RSpec.describe Sprints::Timeframe do
 
     it "falls back to the end of the planned finish date" do
       expect(timeframe.effective_finish).to eq sprint.finish_date.in_time_zone.end_of_day
+    end
+
+    it "has not begun" do
+      expect(timeframe).not_to be_begun
+    end
+
+    it "can still be executed, its planned finish being ahead" do
+      expect(timeframe).not_to be_never_executed
+    end
+
+    it "is reportable" do
+      expect(timeframe).to be_reportable
+    end
+  end
+
+  context "when the sprint has not been started although its planned start has passed" do
+    let(:sprint) do
+      build_stubbed(:sprint, :in_planning, start_date: 3.days.ago.to_date, finish_date: 10.days.from_now.to_date)
+    end
+
+    it "starts now, since it cannot have started any earlier" do
+      freeze_time do
+        expect(timeframe.effective_start).to eq Time.current
+      end
+    end
+
+    it "has not begun" do
+      expect(timeframe).not_to be_begun
+    end
+
+    it "falls back to the end of the planned finish date" do
+      expect(timeframe.effective_finish).to eq sprint.finish_date.in_time_zone.end_of_day
+    end
+  end
+
+  context "when the sprint has not been started although its planned start is today" do
+    let(:sprint) do
+      build_stubbed(:sprint, :in_planning, start_date: Time.zone.today, finish_date: 10.days.from_now.to_date)
+    end
+
+    it "starts now rather than at the beginning of the day" do
+      freeze_time do
+        expect(timeframe.effective_start).to eq Time.current
+      end
+    end
+  end
+
+  context "when the sprint was never started and its planned finish has passed" do
+    let(:sprint) do
+      build_stubbed(:sprint, :in_planning, start_date: 20.days.ago.to_date, finish_date: 10.days.ago.to_date)
+    end
+
+    it "falls back to the beginning of the planned start date" do
+      expect(timeframe.effective_start).to eq sprint.start_date.in_time_zone.beginning_of_day
+    end
+
+    it "falls back to the end of the planned finish date" do
+      expect(timeframe.effective_finish).to eq sprint.finish_date.in_time_zone.end_of_day
+    end
+
+    it "has begun, its planned timeframe standing in for the history it never had" do
+      expect(timeframe).to be_begun
+    end
+
+    it "was never executed" do
+      expect(timeframe).to be_never_executed
+    end
+
+    it "is not reportable, there being no history to report and none to come" do
+      expect(timeframe).not_to be_reportable
+    end
+  end
+
+  context "when the sprint has no dates planned" do
+    let(:sprint) { build_stubbed(:sprint, :in_planning, start_date: nil, finish_date: nil) }
+
+    it "is not reportable" do
+      expect(timeframe).not_to be_reportable
     end
   end
 end

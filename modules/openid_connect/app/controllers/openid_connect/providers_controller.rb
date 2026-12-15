@@ -88,6 +88,7 @@ module OpenIDConnect
     def update
       update_params = params
                         .expect(openid_connect_provider: [:display_name, :oidc_provider, :limit_self_registration,
+                                                          :allow_remapping_of_existing_users,
                                                           *OpenIDConnect::Provider.stored_attributes[:options]])
       call = OpenIDConnect::Providers::UpdateService
         .new(model: @provider, user: User.current, fetch_metadata: fetch_metadata?)
@@ -171,7 +172,7 @@ module OpenIDConnect
           render turbo_stream: resolve_turbo_streams
         end
         format.html do
-          render action: action_to_render, status: :unprocessable_entity
+          render action: action_to_render, status: :unprocessable_content
         end
       end
     end

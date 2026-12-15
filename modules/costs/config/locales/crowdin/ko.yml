@@ -79,7 +79,7 @@ ko:
         time_entry:
           attributes:
             base:
-              cannot_edit_time_entry: You don't have permissions to edit this time entry.
+              cannot_edit_time_entry: 이 시간 항목을 편집할 권한이 없습니다.
               cannot_log_for_this_work_package: 이 작업 패키지에 대한 시간을 기록할 권한이 없습니다.
             entity:
               blank: "'기록됨:'은 비워둘 수 없습니다."
@@ -98,7 +98,7 @@ ko:
               invalid_time: 시간이 잘못되었습니다. 시간은 00:00 ~ 23:59 사이여야 합니다.
             user_id:
               format: "%{message}"
-              no_access_to_entity: The selected user doesn't have access to this work package.
+              no_access_to_entity: 선택한 사용자는 이 작업 패키지에 액세스할 권한이 없습니다.
           duplicate_ongoing: 이미 다른 타이머가 실행 중입니다. 한 번에 하나의 타이머만 활성화할 수 있습니다.
         work_package:
           is_not_a_valid_target_for_cost_entries: '작업 패키지 #%{id}은(는) 비용 항목 재할당에 올바른 대상이 아닙니다.'
@@ -173,13 +173,13 @@ ko:
       cost_types:
         for_all_projects_hint: 이 비용 유형은 모든 프로젝트에서 활성화되었습니다.
         heading: 비용 유형
-        hint: Select which cost types are displayed in your project when members log their costs.
+        hint: 구성원이 비용을 기록할 때 프로젝트에 표시할 비용 유형을 선택하세요.
         in_use_hint: "- 이 프로젝트에서 해당 비용 유형에 대한 비용이 이미 기록되었으므로 해당 유형을 비활성화할 수 없습니다."
         none_active: 이 프로젝트에는 현재 활성화된 비용 유형이 없습니다.
       time_and_costs: 시간 및 비용
       time_entry_activities:
         heading: 시간 추적
-        hint: Select which time tracking activities are displayed in your project when members log their time.
+        hint: 구성원이 시간을 기록할 때 프로젝트에 표시할 시간 추적 활동을 선택하세요.
   costs:
     widgets:
       actual_costs:

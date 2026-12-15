@@ -340,6 +340,27 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
       expect(rendered).to have_button(accessible_name: "Edit list")
     end
 
+    it "renders an action menu in the actions area, apart from the header menu" do
+      rendered = render_inline(
+        described_class.new(container: "hdr-action-menu")
+      ) do |list|
+        list.with_header(title: "Actions") do |header|
+          header.with_action_menu(select_variant: :single) do |menu|
+            menu.with_show_button { "Side panel" }
+            menu.with_item(label: "Side panel", active: true)
+            menu.with_item(label: "Main area")
+          end
+          header.with_menu(button_aria_label: "List actions") do |menu|
+            menu.with_item(label: "Edit")
+          end
+        end
+        list.with_item { "row" }
+      end
+
+      expect(rendered).to have_css(".op-border-box-list-header--actions action-menu button", text: "Side panel")
+      expect(rendered).to have_css(".op-border-box-list-header--menu action-menu")
+    end
+
     it "renders a menu in the header" do
       rendered = render_inline(
         described_class.new(container: "hdr-menu")
@@ -1272,6 +1293,59 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
     end
   end
 
+  describe "interactivity" do
+    interactive_overrides = [nil, true, false]
+    empty_state_variants = [true, false]
+
+    { static: false, dynamic: false, none: false }.each do |behavior, default_interactive|
+      context "with #{behavior} empty-state behavior" do
+        interactive_overrides.each do |override|
+          context "when interactive is #{override.nil? ? 'omitted' : override}" do
+            let(:interactive) { override.nil? ? default_interactive : override }
+            let(:arguments) do
+              arguments = { container: "interactive-list", empty_state_behavior: behavior }
+              arguments[:interactive] = override unless override.nil?
+              arguments
+            end
+
+            it "uses the resolved interactivity for the header counter" do
+              rendered = render_inline(described_class.new(**arguments)) do |list|
+                list.with_header(title: "Items", count: 1)
+              end
+
+              expect(rendered).to have_css(".Counter", aria: { live: interactive ? "polite" : nil })
+            end
+
+            unless behavior == :none
+              empty_state_variants.each do |custom_empty_state|
+                it "uses the resolved interactivity for the #{custom_empty_state ? 'custom' : 'default'} empty state" do
+                  rendered = render_inline(described_class.new(**arguments)) do |list|
+                    list.with_empty_state(title: "Empty") if custom_empty_state
+                  end
+
+                  if interactive
+                    expect(rendered).to have_role(:status, aria: { live: "polite" })
+                  else
+                    expect(rendered).to have_no_role(:status)
+                    expect(rendered).to have_css(".blankslate", aria: { live: nil })
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+
+    it "preserves custom empty-state ARIA attributes with dynamic defaults" do
+      rendered = render_inline(described_class.new(container: "custom-aria", empty_state_behavior: :dynamic)) do |list|
+        list.with_empty_state(title: "Empty", role: "alert", aria: { live: "assertive", describedby: "empty-help" })
+      end
+
+      expect(rendered).to have_alert(aria: { live: "assertive", describedby: "empty-help" })
+    end
+  end
+
   describe ":dynamic markup" do
     # Capybara's `have_css` matcher always converts its target through
     # `Capybara.string`, which explicitly strips `<template>` inner HTML
@@ -1287,7 +1361,7 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
     end
 
     it "wraps the box and parks the placeholder in a template when populated" do
-      rendered = render_inline(described_class.new(container: "c", empty_state_behavior: :dynamic)) do |list|
+      rendered = render_inline(described_class.new(container: "c", empty_state_behavior: :dynamic, interactive: true)) do |list|
         list.with_empty_state(title: "Empty!")
         list.with_item { "Row" }
       end
@@ -1297,6 +1371,7 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
       placeholder = template_placeholder(rendered)
       expect(placeholder).not_to be_nil
       expect(placeholder.text).to include("Empty!")
+      expect(placeholder.at_css('.blankslate[role="status"][aria-live="polite"]')).not_to be_nil
     end
 
     it "renders the placeholder as the real row when empty and keeps a template prototype" do
@@ -1310,7 +1385,7 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
     end
 
     it "defaults the template prototype to the generic empty state when populated with no declared empty state" do
-      rendered = render_inline(described_class.new(container: "c", empty_state_behavior: :dynamic)) do |list|
+      rendered = render_inline(described_class.new(container: "c", empty_state_behavior: :dynamic, interactive: true)) do |list|
         list.with_item { "Row" }
       end
       # a client-side drain to zero rows must clone a real blankslate, not a
@@ -1318,8 +1393,21 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
       placeholder = template_placeholder(rendered)
       expect(placeholder).not_to be_nil
       expect(placeholder.text).to include(I18n.t(:label_nothing_display))
+      expect(placeholder.at_css('.blankslate[role="status"][aria-live="polite"]')).not_to be_nil
       expect(page).to have_css("ul > li", count: 1)
       expect(page).to have_no_css("ul [data-empty-list-item]")
+    end
+
+    it "keeps the template non-interactive when explicitly disabled" do
+      rendered = render_inline(
+        described_class.new(container: "c", empty_state_behavior: :dynamic, interactive: false)
+      ) do |list|
+        list.with_item { "Row" }
+      end
+
+      placeholder = template_placeholder(rendered)
+      expect(placeholder.at_css('.blankslate[role="status"]')).to be_nil
+      expect(placeholder.at_css(".blankslate[aria-live]")).to be_nil
     end
   end
 

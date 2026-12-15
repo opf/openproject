@@ -3,16 +3,16 @@ zh-TW:
   activerecord:
     attributes:
       oauth_client:
-        client_id: 客戶端 ID
-        client_secret: 客戶端金鑰
+        client_id: 用戶端 ID
+        client_secret: 用戶端金鑰
       project:
         project_folder_type: 專案資料夾類型
       storages/file_link:
-        origin: 来源
+        origin: 來源
         storage: 儲存空間
       storages/nextcloud_storage:
         authentication_methods:
-          oauth2_sso: 透過 OpenID Connect 身份提供者單一登入
+          oauth2_sso: 透過 OpenID Connect 身分提供者單一登入
           oauth2_sso_with_two_way_oauth2_fallback: 使用雙向 OAuth 2.0 作為備用的單一登入功能
           two_way_oauth2: 雙向 OAuth 2.0 授權程式碼流程
         storage_audience: 儲存受眾
@@ -24,30 +24,30 @@ zh-TW:
         storage_url: 儲存 URL
       storages/sharepoint_storage:
         host: Sharepoint 網站 URL
-        library: 圖書館 ID
+        library: 文件庫 ID
         name: 名稱
-        site: 站台ID
+        site: 網站 ID
       storages/storage:
         authentication_method: 驗證方式
         creator: 建立者
-        drive: Drive ID
+        drive: 磁碟機 ID
         file_link_origin: 檔案連結來源識別碼
         host: 主機
-        linkable_to_storage: 可連接至儲存裝置
-        linkable_to_storage_url: 可連結至儲存位置的網址
+        linkable_to_storage: 可連結至儲存空間
+        linkable_to_storage_url: 可連結至儲存空間的 URL
         name: 名稱
         password: 應用程式密碼
-        provider_type: 提供商類型
+        provider_type: 提供者類型
         storage: 儲存空間
         storage_url: 儲存網址
-        tenant: 目錄 (租戶) ID
+        tenant: 目錄（租使用者）ID
       work_package:
-        file_links: File links
+        file_links: 檔案連結
     errors:
       messages:
         invalid_host_url: 不是有效的 URL。
-        invalid_sharepoint_url: 不是有效的 SharePoint 站點、library 或文件 URL。
-        not_linked_to_project: 未鏈結至專案。
+        invalid_sharepoint_url: 不是有效的 SharePoint 網站、文件庫或檔案 URL。
+        not_linked_to_project: 未連結至專案。
       models:
         storages/file_link:
           attributes:
@@ -64,14 +64,14 @@ zh-TW:
         storages/storage:
           attributes:
             host:
-              authorization_header_missing: 未完全設置。Nextcloud 實例不會收到「Authorization」標頭，這是基於 Bearer 令牌(Token)API 請求授權所必需的。請仔細檢查您的 HTTP 服務器配置。
+              authorization_header_missing: 未完全設定。Nextcloud 實例未收到「Authorization」標頭，而以 Bearer 權杖授權 API 請求需要此標頭。請仔細檢查您的 HTTP 伺服器設定。
               cannot_be_connected_to: 無法連線。請確認主機可以連線，且已安裝 OpenProject 整合應用程式。
               minimal_nextcloud_version_not_met: 未符合最低版本要求（必須為 Nextcloud %{minimal_version} 或更高版本，但偵測到的是 %{detected_version}）
-              not_nextcloud_server: 不是一個 Nextcloud 的服務器
-              op_application_not_installed: 似乎沒有安裝應用「OpenProject 整合套件」。請先安裝，然後重試。
+              not_nextcloud_server: 不是一個 Nextcloud 的伺服器
+              op_application_not_installed: 似乎尚未安裝應用程式「Integration OpenProject」。請先安裝後再試一次。
             password:
               invalid_password: 無效。
-              unknown_error: 無法與檔案儲存提供者驗證。請確認連線運作正常。
+              unknown_error: 無法與儲存空間提供者驗證。請確認連線運作正常。
     models:
       storages/file_link:
         other: 檔案連結
@@ -87,19 +87,19 @@ zh-TW:
         other: 儲存空間
   api_v3:
     errors:
-      too_many_elements_created_at_once: 一次創建的元素過多。最多應為 %{max} 個，實際為 %{actual} 個。
-  external_file_storages: 外部存儲空間
+      too_many_elements_created_at_once: 一次建立的元素過多。上限為 %{max} 個，實際為 %{actual} 個。
+  external_file_storages: 外部檔案儲存空間
   permission_create_files: '自動管理專案資料夾 : 建立檔案'
   permission_create_files_explanation: 此權限僅適用於 Nextcloud 儲存裝置
   permission_delete_files: '自動管理專案資料夾 : 刪除檔案'
   permission_delete_files_explanation: 此權限僅適用於 Nextcloud 儲存裝置
-  permission_header_for_project_module_storages: 自動管理的專案文件夾
-  permission_manage_file_links: 管理文件鏈接
+  permission_header_for_project_module_storages: 自動管理的專案資料夾
+  permission_manage_file_links: 管理檔案連結
   permission_manage_files_in_project: 管理專案中的檔案
   permission_read_files: '自動管理專案資料夾 : 讀取檔案'
   permission_share_files: '自動管理專案資料夾: 分享檔案'
   permission_share_files_explanation:
-  permission_view_file_links: 查看文件鏈接
+  permission_view_file_links: 檢視檔案連結
   permission_write_files: '自動管理專案資料夾 : 寫入檔案'
   project_module_storages: 檔案
   project_storages:
@@ -107,13 +107,13 @@ zh-TW:
       label: 編輯專案資料夾
     open:
       contact_admin: 請聯絡您的管理員解決此錯誤。
-      remote_identity_error: 連線到儲存裝置時發生了意外錯誤。
+      remote_identity_error: 連線到儲存空間時發生了意外錯誤。
     project_folder_mode:
       automatic: 自動管理
-      inactive: 未指定文件夾
+      inactive: 未指定資料夾
       manual: 手動管理現有資料夾
     remove_project:
-      deletion_failure_flash: 從儲存裝置移除專案失敗. %{error}
+      deletion_failure_flash: 從儲存空間移除專案失敗. %{error}
       label: 移除專案
   services:
     attributes:
@@ -144,16 +144,16 @@ zh-TW:
       messages:
         error: 發生意外錯誤。請檢查 OpenProject 記錄以獲得更多資訊，或聯絡管理員
         folder_id_collision: 多個專案儲存空間正嘗試管理專案資料夾 %{folder}。其同步作業已被跳過。
-        forbidden: OpenProject 無法存取所要求的資源。請檢查您在儲存服務提供者上的權限設定。
-        invalid_response: OpenProject 無法處理從儲存供應商接收到的回應。請查閱 OpenProject 日誌以取得更多資訊，或聯絡系統管理員。
-        unauthorized: OpenProject 無法驗證儲存服務提供商。請確認您有存取權。
+        forbidden: OpenProject 無法存取所要求的資源。請檢查您在儲存空間提供者上的權限設定。
+        invalid_response: OpenProject 無法處理從儲存空間提供者接收到的回應。請查閱 OpenProject 日誌以取得更多資訊，或聯絡系統管理員。
+        unauthorized: OpenProject 無法驗證儲存空間提供者。請確認您有存取權。
       models:
         copy_project_folders_service:
           conflict: 資料夾 %{destination_path} 已經存在。中斷程序以避免覆寫。
           error: 發生意外錯誤。請檢查 OpenProject 記錄以獲得更多資訊，或聯絡管理員
-          forbidden: OpenProject 無法存取來源資料夾。請檢查您在儲存提供者上的權限設定
+          forbidden: OpenProject 無法存取來源資料夾。請檢查您在儲存空間提供者上的權限設定
           not_found: 未找到來源範本位置 %{source_path}。
-          unauthorized: OpenProject 無法與儲存提供者驗證。請檢查您的儲存設定
+          unauthorized: OpenProject 無法與儲存空間提供者驗證。請檢查您的儲存設定
         nextcloud_sync_service:
           attributes:
             add_user_to_group:
@@ -220,7 +220,7 @@ zh-TW:
               permission_not_set: 無法在 %{path}上設定權限。
           error: 發生意外錯誤。請確保 OneDrive/SharePoint 可以存取，並檢查 OpenProject Worker 日誌以取得更多資訊
           not_allowed: OpenProject 不允許存取您的 OneDrive 磁碟。請檢查 Azure 應用程式上設定的權限。
-          not_found: OpenProject 無法存取您的資料庫 %{drive_name}。請檢查您的 Sharepoint 網站文件庫。
+          not_found: OpenProject 無法存取您的文件庫 %{drive_name}。請檢查您的 Sharepoint 網站文件庫。
           unauthorized: OpenProject 無法與 OneDrive 同步。請檢查您的儲存空間和 Azure 應用程式設定。
           user_does_not_exist: "%{user} 在 Nextcloud 中不存在。"
         upload_link_service:
@@ -244,10 +244,10 @@ zh-TW:
         one_drive: 允許 OpenProject 使用 OAuth 連接 OneDrive/Sharepoint 存取 Azure 資料。
         sharepoint: 允許 OpenProject 使用 OAuth 存取 SharePoint 資料。
       redirect_uri_incomplete:
-        one_drive: 使用正確的 URI 重定向完成設定。
-        sharepoint: "「請輸入正確的 URI 重導位置以完成設定。」"
-    confirm_replace_oauth_application: 此操作將重設目前的 OAuth 憑證。 確認後，您必須在儲存空間提供商重新輸入憑證，並且所有遠端使用者都必須再次針對 OpenProject 進行授權。 您確定要繼續嗎？
-    confirm_replace_oauth_client: 此操作將重設目前的 OAuth 憑證。 確認後，您必須輸入儲存提供者的新憑證，並且所有使用者都必須再次針對 %{provider_type} 進行授權。 您確定要繼續嗎？
+        one_drive: 請使用正確的重新導向 URI 完成設定。
+        sharepoint: 請使用正確的重新導向 URI 完成設定。
+    confirm_replace_oauth_application: 此操作將重設目前的 OAuth 憑證。 確認後，您必須在儲存空間提供者重新輸入憑證，並且所有遠端使用者都必須再次針對 OpenProject 進行授權。 您確定要繼續嗎？
+    confirm_replace_oauth_client: 此操作將重設目前的 OAuth 憑證。 確認後，您必須輸入儲存空間提供者的新憑證，並且所有使用者都必須再次針對 %{provider_type} 進行授權。 您確定要繼續嗎？
     delete_warning:
       project_storage_delete_result_1: 所有相應檔案和資料夾的連結將被移除
       project_storage_delete_result_2: 自動管理的專案資料夾及其中的所有檔案都會刪除
@@ -255,7 +255,7 @@ zh-TW:
       storage_delete_result_1: 儲存空間將從目前使用的所有專案中移除
       storage_delete_result_2: 所有相應檔案和資料夾的連結將被移除
       storage_delete_result_3: 自動管理的專案資料夾及其中的所有檔案都會刪除
-      storage_html: Are you sure you want to delete %{file_storage} as an external file storage?
+      storage_html: 確定要刪除外部檔案儲存空間 %{file_storage} 嗎？
     dependencies:
       nextcloud:
         group_folders_app: 團隊資料夾
@@ -263,7 +263,7 @@ zh-TW:
     enabled_in_projects:
       setup_incomplete_description: 此儲存的設定不完整。請先完成設定，再於多個專案中啟用。
       setup_incomplete_header: 儲存設定不完整
-    error_invalid_provider_type: 請選擇有效的儲存空間提供商。
+    error_invalid_provider_type: 請選擇有效的儲存空間提供者。
     file_storage_view:
       access_management:
         automatic_management: 啟用自動管理存取和資料夾
@@ -274,7 +274,7 @@ zh-TW:
         setup_incomplete: 選擇使用者存取和資料夾建立的管理類型。
         subtitle: 資料夾和存取管理
       access_management_section: 存取和專案資料夾
-      automatically_managed_folders: 自動管理文件夾
+      automatically_managed_folders: 自動管理資料夾
       general_information: 基本資訊
       oauth_configuration: OAuth 設定
       one_drive:
@@ -284,16 +284,16 @@ zh-TW:
           manual_management: 只允許手動管理存取權限和資料夾
           manual_management_description: 使用此儲存空間的專案無法選擇自動管理方式。資料夾和存取必須手動管理。
       one_drive_oauth: Azure OAuth
-      openproject_oauth: OpenProject 開放授權 (OAuth)
+      openproject_oauth: OpenProject OAuth
       project_folders: 專案資料夾
       redirect_uri: 重新導向 URI
       sharepoint_oauth: Azure OAuth
       storage_audience_blank: 尚未設定受眾。
-      storage_audience_description: 正在為『%{audience}』交換存取令牌(Token)。
-      storage_audience_idp: 不論受眾為何，將使用登入時由身份提供者發出的存取令牌(Token)。
-      storage_oauth: 儲存服務器 OAuth
-      storage_provider: 儲存空間提供商
-      token_exchange: 令牌(Token)交換
+      storage_audience_description: 正在為『%{audience}』交換存取權杖。
+      storage_audience_idp: 不論受眾為何，將使用登入時由身分提供者發出的存取權杖。
+      storage_oauth: 儲存伺服器 OAuth
+      storage_provider: 儲存空間提供者
+      token_exchange: 權杖交換
     health:
       actions:
         download_report: 下載
@@ -307,89 +307,89 @@ zh-TW:
           drive_contents: 磁碟內容
           files_request: 擷取團隊資料夾檔案
           header: 自動管理的專案資料夾
-          project_folders_exist: Project folders exist
-          project_folders_linked: Project folders linked
-          team_folder_app: 依賴性：團隊文件夾
+          project_folders_exist: 專案資料夾存在
+          project_folders_linked: 專案資料夾已連結
+          team_folder_app: 相依項目：團隊資料夾
           team_folder_contents: 團隊資料夾內容
           team_folder_presence: 團隊資料夾存在
-          userless_access: 服務器端要求認證
+          userless_access: 伺服器端請求驗證
         authentication:
-          existing_token: 用戶令牌(Token)
+          existing_token: 使用者權杖
           header: 驗證
-          non_provisioned_user: 使用者由身分提供者（IDP）佈建
+          non_provisioned_user: 使用者由身分提供者（IdP）佈建
           offline_access: 設定的 OIDC 離線存取範圍
           provider_capabilities: 服務提供者的功能
           provisioned_user_provider: 使用者由身分提供者（OIDC）佈建
-          token_negotiable: 使用者令牌(Token)功能
+          token_negotiable: 使用者權杖功能
           user_bound_request: 依使用者身分進行請求驗證
         base_configuration:
-          capabilities_request: 遠端檔案儲存能力
-          client_id: 客戶端 ID
-          client_secret: 客戶端金鑰
-          dependencies_check: 依賴套件
-          dependencies_versions: 依賴(版本)
+          capabilities_request: 遠端檔案儲存空間功能
+          client_id: 用戶端 ID
+          client_secret: 用戶端金鑰
+          dependencies_check: 相依項目
+          dependencies_versions: 相依項目版本
           diagnostic_request: 檢查請求
-          drive_id_exists: 硬碟已存在
-          drive_id_format: 硬碟ID格式
-          header: 配置
+          drive_id_exists: 磁碟機存在
+          drive_id_format: 磁碟機 ID 格式
+          header: 設定
           host: 主機網址
           host_url_accessible: 主機URL可存取
           storage_configured: 設定完成
-          tenant_id: 租戶ID
+          tenant_id: 租使用者 ID
         errors:
-          client_id_invalid: The configured OAuth 2 client id is invalid. Please check the configuration.
-          client_secret_invalid: The configured OAuth 2 client secret is invalid. Please check the configuration.
-          nc_dependency_missing: 'A required dependency is missing on the file storage. Please add the following dependency: %{dependency}.'
-          nc_dependency_version_mismatch: The %{dependency} app version is not supported. Please update your Nextcloud server.
-          nc_host_not_found: No Nextcloud server found at the configured host url. Please check the configuration.
-          nc_oauth_request_not_found: The endpoint to fetch the currently connected user was not found. Please check the server logs for further information.
-          nc_oauth_request_unauthorized: The current user isn't authorized to access the remote file storage. Please check the server logs for further information.
-          nc_oauth_token_missing: OpenProject cannot test the user level communication with Nextcloud as the user did not yet link their Nextcloud account.
-          nc_project_folder_missing: The previously created project folder for project "%{project}" could not be found.
-          nc_team_folder_not_found: The team folder could not be found.
-          nc_unexpected_files: 'Unexpected files found in the managed team folder. For example: %{sample}'
-          nc_unlinked_project_folders: Not all project folders have been created yet (%{actual} / %{expected}). This can indicate errors during the AMPF background synchronization.
-          nc_userless_access_denied: The configured app password is invalid.
-          not_configured: The connection could not be validated. Please finish configuration first.
-          od_client_cant_delete_folder: The client is having trouble deleting folders. Please check the setup documentation for your storage.
-          od_client_write_permission_missing: The client seems to have write permissions missing. Please check the setup documentation for your storage.
-          od_drive_id_invalid: The configured drive id seems invalid. Please check the configuration.
-          od_drive_id_not_found: The configured drive id could not be found. Please check the configuration.
-          od_oauth_request_not_found: The endpoint to fetch the currently connected user was not found. Please check the server logs for further information.
-          od_oauth_request_unauthorized: The current user isn't authorized to access the remote file storage. Please check the server logs for further information.
-          od_oauth_token_missing: OpenProject cannot test the user level communication with OneDrive as the user did not yet link their Microsoft account.
-          od_tenant_id_wrong: The configured directory (tenant) id is invalid. Please check the configuration.
-          od_test_folder_exists: The folder %{folder_name} needed for testing already exists. Please delete it and try again.
-          od_unexpected_content: Unexpected content found in the drive.
-          offline_access_scope_missing: It is recommended to configure the OpenID Connect provider to request the offline_access scope. The integration may still work anyways, but make sure that refresh tokens do not expire.
-          oidc_cant_refresh_token: There was an error while trying to check your access to the storage. Please check the server logs for further information.
-          oidc_non_oidc_user: The current user, while provisioned, wasn't provisioned by an OpenID Connect (OIDC) Identity Provider. Please re-run the check with an OIDC provisioned user.
-          oidc_non_provisioned_user: The current user isn't provided by an OpenID Connect Identity Provider. Please re-run the check with a provided user.
-          oidc_provider_cant_exchange: The OpenID Connect provider does not seem to support token exchange, but token exchange was configured for the storage.
-          oidc_token_acquisition_failed: Your OpenID Connect setup doesn't provide the necessary audience, nor does it provide token exchange capabilities. Please check out our documentation for more information.
-          oidc_token_exchange_failed: There seems to be a problem with the Token Exchange setup on your OpenID Connect Provider. Please check its configuration and try again.
-          oidc_token_refresh_failed: There was an error while trying to check your access to the storage. Please check the server logs for further information.
-          sp_client_cant_delete_folder: The client is having trouble deleting folders in SharePoint. Please check the setup documentation for your storage.
-          sp_client_id_missing: The configured OAuth 2 client id is missing for SharePoint. Please check the configuration.
-          sp_client_secret_missing: The configured OAuth 2 client secret is missing for SharePoint. Please check the configuration.
-          sp_client_write_permission_missing: The client seems to have write permissions missing in SharePoint. Please check the setup documentation for your storage.
-          sp_existing_test_folder: The folder %{folder_name} needed for testing already exists in SharePoint. Please delete it and try again.
-          sp_oauth_request_error: The user-bound request to SharePoint failed. Please check the server logs for further information.
-          sp_oauth_request_unauthorized: The current user isn't authorized to access the remote file storage. Please check the server logs for further information.
-          sp_oauth_token_missing: OpenProject cannot test the user level communication with SharePoint as the user did not yet link their SharePoint account.
-          sp_tenant_id_missing: The configured directory (tenant) id is missing for SharePoint. Please check the configuration.
-          sp_unexpected_content: Unexpected content found in the SharePoint Document Library.
-          unknown_error: The connection could not be validated. An unknown error occurred. Please check the server logs for further information.
+          client_id_invalid: 設定的 OAuth 2 用戶端 ID 無效。請檢查設定。
+          client_secret_invalid: 設定的 OAuth 2 用戶端密鑰無效。請檢查設定。
+          nc_dependency_missing: 檔案儲存空間缺少必要的相依項目。請新增下列相依項目：%{dependency}。
+          nc_dependency_version_mismatch: 不支援此版本的 %{dependency} 應用程式。請更新您的 Nextcloud 伺服器。
+          nc_host_not_found: 在設定的主機 URL 找不到 Nextcloud 伺服器。請檢查設定。
+          nc_oauth_request_not_found: 找不到用來取得目前已連線使用者的端點。請查看伺服器記錄以取得更多資訊。
+          nc_oauth_request_unauthorized: 目前的使用者未獲授權存取遠端檔案儲存空間。請查看伺服器記錄以取得更多資訊。
+          nc_oauth_token_missing: 由於使用者尚未連結其 Nextcloud 帳號，OpenProject 無法測試與 Nextcloud 的使用者層級通訊。
+          nc_project_folder_missing: 找不到先前為專案「%{project}」建立的專案資料夾。
+          nc_team_folder_not_found: 找不到團隊資料夾。
+          nc_unexpected_files: 在受管理的團隊資料夾中發現非預期的檔案。例如：%{sample}
+          nc_unlinked_project_folders: 尚未建立所有專案資料夾（%{actual} / %{expected}）。這可能表示自動管理專案資料夾（AMPF）的背景同步發生錯誤。
+          nc_userless_access_denied: 設定的應用程式密碼無效。
+          not_configured: 無法驗證連線。請先完成設定。
+          od_client_cant_delete_folder: 用戶端無法順利刪除資料夾。請參閱您儲存空間的設定說明文件。
+          od_client_write_permission_missing: 用戶端似乎缺少寫入權限。請參閱您儲存空間的設定說明文件。
+          od_drive_id_invalid: 設定的磁碟機 ID 似乎無效。請檢查設定。
+          od_drive_id_not_found: 找不到設定的磁碟機 ID。請檢查設定。
+          od_oauth_request_not_found: 找不到用來取得目前已連線使用者的端點。請查看伺服器記錄以取得更多資訊。
+          od_oauth_request_unauthorized: 目前的使用者未獲授權存取遠端檔案儲存空間。請查看伺服器記錄以取得更多資訊。
+          od_oauth_token_missing: 由於使用者尚未連結其 Microsoft 帳號，OpenProject 無法測試與 OneDrive 的使用者層級通訊。
+          od_tenant_id_wrong: 設定的目錄（租使用者）ID 無效。請檢查設定。
+          od_test_folder_exists: 測試所需的資料夾 %{folder_name} 已存在。請刪除後再試一次。
+          od_unexpected_content: 在磁碟機中發現非預期的內容。
+          offline_access_scope_missing: 建議將 OpenID Connect 提供者設定為請求 offline_access 範圍。整合可能仍能運作，但請確認重新整理權杖不會過期。
+          oidc_cant_refresh_token: 檢查您對儲存空間的存取權時發生錯誤。請查看伺服器記錄以取得更多資訊。
+          oidc_non_oidc_user: 目前的使用者雖已佈建，但並非由 OpenID Connect（OIDC）身分提供者佈建。請以 OIDC 佈建的使用者重新執行檢查。
+          oidc_non_provisioned_user: 目前的使用者並非由 OpenID Connect 身分提供者提供。請以由其提供的使用者重新執行檢查。
+          oidc_provider_cant_exchange: OpenID Connect 提供者似乎不支援權杖交換，但此儲存空間已設定使用權杖交換。
+          oidc_token_acquisition_failed: 您的 OpenID Connect 設定既未提供必要的受眾，也不支援權杖交換。請參閱我們的說明文件以取得更多資訊。
+          oidc_token_exchange_failed: 您的 OpenID Connect 提供者的權杖交換設定似乎有問題。請檢查其設定後再試一次。
+          oidc_token_refresh_failed: 檢查您對儲存空間的存取權時發生錯誤。請查看伺服器記錄以取得更多資訊。
+          sp_client_cant_delete_folder: 用戶端無法順利刪除 SharePoint 中的資料夾。請參閱您儲存空間的設定說明文件。
+          sp_client_id_missing: SharePoint 缺少設定的 OAuth 2 用戶端 ID。請檢查設定。
+          sp_client_secret_missing: SharePoint 缺少設定的 OAuth 2 用戶端密鑰。請檢查設定。
+          sp_client_write_permission_missing: 用戶端在 SharePoint 中似乎缺少寫入權限。請參閱您儲存空間的設定說明文件。
+          sp_existing_test_folder: 測試所需的資料夾 %{folder_name} 已存在於 SharePoint 中。請刪除後再試一次。
+          sp_oauth_request_error: 以使用者身分向 SharePoint 發出的請求失敗。請查看伺服器記錄以取得更多資訊。
+          sp_oauth_request_unauthorized: 目前的使用者未獲授權存取遠端檔案儲存空間。請查看伺服器記錄以取得更多資訊。
+          sp_oauth_token_missing: 由於使用者尚未連結其 SharePoint 帳號，OpenProject 無法測試與 SharePoint 的使用者層級通訊。
+          sp_tenant_id_missing: SharePoint 缺少設定的目錄（租使用者）ID。請檢查設定。
+          sp_unexpected_content: 在 SharePoint 文件庫中發現非預期的內容。
+          unknown_error: 無法驗證連線，發生未知錯誤。請查看伺服器記錄以取得更多資訊。
       label_error: 錯誤
-      label_healthy: 健康的
+      label_healthy: 正常
       label_pending: 待處理
       no_report: 沒有報告
       no_report_description: 現在執行檢查，查看此檔案儲存的完整健康報告。
       open_report: 開啟完整健康報告
       project_folders:
-        subtitle: 自動管理的專案文件夾
-      since: 自從%{datetime}開始
-      synced: 'Last sync: %{datetime}'
+        subtitle: 自動管理的專案資料夾
+      since: 自 %{datetime} 起
+      synced: 上次同步：%{datetime}
       title: 健康狀況報告
     health_email_notifications:
       description_disabled: 當有重要更新時，管理員將不會透過電子郵件收到更新。
@@ -397,79 +397,79 @@ zh-TW:
       error_could_not_be_saved: 無法儲存電子郵件通知設定。 請再試一次。
       title: 以電子郵件更新管理員
     help_texts:
-      project_folder: 項目資料夾是該項目文件上傳的預設資料夾。 儘管如此，用戶仍然可以將文件上傳到其他位置。
+      project_folder: 專案資料夾是此專案上傳檔案的預設資料夾。不過，使用者仍可將檔案上傳到其他位置。
       project_folder_bulk: 專案資料夾是所有選取專案的預設檔案上傳資料夾。您可以在每個專案設定中個別修改。使用者仍可上傳檔案到其他位置。
     instructions:
       all_available_storages_already_added: 所有可用的儲存都已新增至專案。
       authentication_method: OpenProject 與儲存空間之間的要求驗證方式。
       automatic_folder: 這將自動為此專案建立一個根資料夾並管理每個專案成員的存取權限。
       empty_project_folder_validation: 必須選擇資料夾才能繼續。
-      existing_manual_folder: 您可以指定現有資料夾作為該專案的根資料夾。 然而，權限不會自動管理，管理員需要手動確保相關使用者俱有存取權限。 所選資料夾可由多個項目使用。
-      host: 請添加存儲區的主機地址，包括 https://。不應超過 255 個字符。
-      managed_project_folders_application_password_caption_html: 'Enable automatic managed folders by copying this value from: [%{integration}](provider_settings).'
-      name: 為您的存儲區命名，以便用戶可以區分多個存儲區。
-      new_storage_html: Read our documentation on [setting up a %{provider_name} file storage](docs_url) integration for more information.
+      existing_manual_folder: 您可以指定現有資料夾作為此專案的根資料夾。不過，權限不會自動管理，管理員需手動確保相關使用者具有存取權限。所選資料夾可由多個專案使用。
+      host: 請輸入儲存空間的主機位址，包含 https://。長度不得超過 255 個字元。
+      managed_project_folders_application_password_caption_html: 從 [%{integration}](provider_settings) 複製此值，以啟用自動管理的資料夾。
+      name: 為儲存空間命名，讓使用者能區分多個儲存空間。
+      new_storage_html: 如需更多資訊，請參閱[設定 %{provider_name} 檔案儲存空間](docs_url)整合的說明文件。
       nextcloud:
         integration: Nextcloud 管理 / OpenProject
-        oauth_configuration_html: Copy these values from [Nextcloud Administration / OpenProject](application_link).
-        provider_configuration_html: Please make sure you have administration privileges in your Nextcloud instance and the [application “Integration OpenProject”](application_link) is installed before doing the setup.
-        storage_audience: Nextcloud 實例用來與身份提供者通訊的用戶端 ID。
+        oauth_configuration_html: 從 [Nextcloud 管理 / OpenProject](application_link) 複製這些值。
+        provider_configuration_html: 開始設定前，請確認您在 Nextcloud 實例中具有管理權限，且已安裝[應用程式「Integration OpenProject」](application_link)。
+        storage_audience: Nextcloud 實例用來與身分提供者通訊的用戶端 ID。
         storage_audience_placeholder: 例如 nextcloud
-        token_exchange_scope: 進行令牌(Token)交換時應向身份提供者請求的授權範圍（scopes），每個範圍以空格分隔。
+        token_exchange_scope: 進行權杖交換時應向身分提供者請求的授權範圍（scopes），每個範圍以空格分隔。
       no_specific_folder: 預設情況下，每個使用者上傳檔案時都會從自己的主資料夾開始。
-      no_storage_set_up: 尚未設定檔案儲存區
-      not_logged_into_storage: 若要選擇項目資料夾，請先登入
-      oauth_application_details_html: The client secret value will not be accessible again after you close this window. Please copy these values into the [Nextcloud OpenProject Integration settings](oauth_application_details_link).
+      no_storage_set_up: 尚未設定檔案儲存空間
+      not_logged_into_storage: 若要選擇專案資料夾，請先登入
+      oauth_application_details_html: 關閉此視窗後將無法再存取用戶端密鑰值。請將這些值複製到 [Nextcloud 的 OpenProject 整合設定](oauth_application_details_link)中。
       one_drive:
         copy_redirect_uri: 複製重新導向 URI
-        drive_id_html: Please copy the ID from the desired drive by following the steps in the [OneDrive file storages documentation](drive_id_guide).
+        drive_id_html: 請依照 [OneDrive 檔案儲存空間說明文件](drive_id_guide)中的步驟，複製所需磁碟機的 ID。
         integration: OneDrive
         missing_client_id_for_redirect_uri: 請填寫 OAuth 值以產生 URI
-        oauth_client_redirect_uri: 請複製此值至 Redirect URIs 下的新網頁重定向 URI。
+        oauth_client_redirect_uri: 請將此值複製為「重新導向 URI」下的新 Web 重新導向 URI。
         oauth_client_secret: 如果客戶憑證下沒有應用程式客戶端金鑰，請建立一個新金鑰。
-        oauth_configuration_html: Copy these values from the desired application in the [Azure portal](application_link).
-        provider_configuration_html: Please make sure you have administration privileges in the [Azure portal](application_link) or contact your Microsoft administrator before doing the setup. In the portal, you also need to register an Azure application or use an existing one for authentication.
-        tenant_id_html: Please copy the Directory (tenant) ID from the desired application and App registrations in the [Azure portal](application_link).
-        tenant_id_placeholder: 姓名或UUID
-      setting_up_additional_storages: 額外設定檔案儲存裝置，請參閱
+        oauth_configuration_html: 從 [Azure 入口網站](application_link)中所需的應用程式複製這些值。
+        provider_configuration_html: 開始設定前，請確認您在 [Azure 入口網站](application_link)中具有管理權限，或聯絡您的 Microsoft 管理員。您還需要在入口網站中註冊 Azure 應用程式，或使用現有的應用程式進行驗證。
+        tenant_id_html: 請從 [Azure 入口網站](application_link)中所需的應用程式及「應用程式註冊」複製目錄（租使用者）ID。
+        tenant_id_placeholder: 名稱或 UUID
+      setting_up_additional_storages: 額外設定檔案儲存空間，請參閱
       setting_up_additional_storages_non_admin: 管理員可在 「管理」/「檔案儲存」 中設定額外的檔案儲存空間。
-      setting_up_storages: 設定檔案儲存裝置，請參閱
+      setting_up_storages: 設定檔案儲存空間，請參閱
       setting_up_storages_non_admin: 管理員可在 「管理」/「檔案儲存」 中設定檔案儲存空間。
       sharepoint:
         integration: SharePoint 管理 / OpenProject
-        oauth_configuration_html: Copy these values from the desired application in the [SharePoint site](application_link).
-        provider_configuration_html: Please make sure you have administration privileges in the [SharePoint site](application_link) or contact your Microsoft administrator before doing the setup. In the portal, you also need to register an Azure application or use an existing one for authentication.
-      type: 請確保您在 Nextcloud 實例中具有管理權限，並在進行設置之前安裝了以下應用程序：
-      type_link_text: "“整合 OpenProject”"
+        oauth_configuration_html: 從 [SharePoint 網站](application_link)中所需的應用程式複製這些值。
+        provider_configuration_html: 開始設定前，請確認您在 [SharePoint 網站](application_link)中具有管理權限，或聯絡您的 Microsoft 管理員。您還需要在入口網站中註冊 Azure 應用程式，或使用現有的應用程式進行驗證。
+      type: 開始設定前，請確認您在 Nextcloud 實例中具有管理權限，並已安裝下列應用程式：
+      type_link_text: "「Integration OpenProject」"
     label_active: 啟用
     label_add_new_storage: 新增檔案儲存空間
     label_automatic_folder: 自動管理資料夾權限
     label_creation_time: 建立時間
     label_creator: 建立者
-    label_delete_storage: 刪除儲存區
+    label_delete_storage: 刪除儲存空間
     label_edit_storage_access_management: 編輯儲存存取管理
     label_edit_storage_automatically_managed_folders: 編輯自動管理的儲存資料夾
     label_edit_storage_host: 編輯儲存主機
-    label_edit_token_exchange: 編輯令牌(Token)交換設定
+    label_edit_token_exchange: 編輯權杖交換設定
     label_existing_manual_folder: 具有手動管理權限的現有資料夾
-    label_file_storage: 文件儲存空間
+    label_file_storage: 檔案儲存空間
     label_host: 主機 URL
     label_inactive: 未啟用
     label_managed_project_folders:
       application_password: 應用程式密碼
-      automatically_managed_folders: 自動管理文件夾
+      automatically_managed_folders: 自動管理資料夾
     label_name: 名稱
-    label_new_file_storage: 新的 %{provider} 存儲
-    label_new_storage: 新儲存區
+    label_new_file_storage: 新的 %{provider} 儲存
+    label_new_storage: 新儲存空間
     label_no_selected_folder: 沒有設定資料夾
-    label_no_specific_folder: 未指定文件夾
-    label_oauth_client_id: OAuth 客戶端 ID
+    label_no_specific_folder: 未指定資料夾
+    label_oauth_client_id: OAuth 用戶端 ID
     label_openproject_oauth_application_id: OpenProject OAuth 用戶端 ID
-    label_openproject_oauth_application_secret: OpenProject OAuth 用戶端秘密
+    label_openproject_oauth_application_secret: OpenProject OAuth 用戶端密鑰
     label_project_folder: 專案資料夾
-    label_provider: 提供商
+    label_provider: 提供者
     label_redirect_uri: 重新導向 URI
-    label_show_storage_redirect_uri: 顯示重定向 URI
+    label_show_storage_redirect_uri: 顯示重新導向 URI
     label_status: 狀態
     label_storage: 儲存空間
     label_uri: URI
@@ -477,10 +477,10 @@ zh-TW:
       connected: 已連線
       connected_no_permissions: 使用者角色沒有儲存權限
       not_connectable: 無法連接。儲存需要透過 SSO 提供者登入，但使用者並未透過 SSO 登入。
-      not_connected_html: Not connected. The user should login to the storage via the following [link](storage_login).
-      not_connected_sso: 尚未連線，SSO 一旦查看檔案應該會自動連線，。
+      not_connected_html: 未連線。使用者應透過下列[連結](storage_login)登入儲存空間。
+      not_connected_sso: 尚未連線。使用者透過 SSO 檢視檔案時應會自動連線。
     members_no_results: 沒有可顯示的成員
-    no_results: 尚未設定檔案儲存區
+    no_results: 尚未設定檔案儲存空間
     oauth_access_granted_modal:
       access_granted: 已授權存取
       project_settings:
@@ -492,13 +492,13 @@ zh-TW:
     oauth_grant_nudge_modal:
       cancel_button_label: 稍後再做
       heading: 需要使用 %{provider_type} 登入
-      login_button_accessible_name: "%{provider_type} log in to %{storage}"
+      login_button_accessible_name: "%{provider_type} 登入至 %{storage}"
       login_button_label: "%{provider_type} 登入"
       project_settings:
         description: 若要存取專案資料夾，您需要登入 %{storage}。
       requesting_access_to: 請求存取 %{storage}
       storage_admin:
-        description: 為了將專案新增至儲存裝置，您需要登入 %{provider_type}。請重新登入。
+        description: 為了將專案新增至儲存空間，您需要登入 %{provider_type}。請重新登入。
     open_project_storage_modal:
       success:
         subtitle: 您正被重新導向
@@ -512,51 +512,49 @@ zh-TW:
     page_titles:
       file_storages:
         delete: 刪除檔案儲存空間？
-        subtitle: 新增外部檔案存儲空間，以便上傳、連結和管理工作套件中的文件。
+        subtitle: 新增外部檔案儲存空間，以便上傳、連結和管理任務中的檔案。
       managed_project_folders:
-        subtitle: |-
-          讓 OpenProject 自動為每個專案建立資料夾。建議這樣做，因為這樣可以確保每個團隊
-          成員總是有正確的存取權限。
+        subtitle: 讓 OpenProject 自動為每個專案建立資料夾。建議使用此選項，因為能確保每位團隊成員都擁有正確的存取權限。
         subtitle_short: 讓 OpenProject 自動為每個專案建立資料夾。
-        title: 自動管理的專案文件夾
+        title: 自動管理的專案資料夾
       project_settings:
-        edit: 編輯此專案中的儲存區
+        edit: 編輯此專案中的儲存空間
         members_connection_status: 成員連接狀態
-        new: 增加一個儲存區至此專案
+        new: 增加一個儲存空間至此專案
       project_storage_members:
-        subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.
+        subtitle_html: 檢查所有專案成員對儲存空間 %{storage_name_link} 的連線狀態。
         title: 成員連線狀態
       project_storages:
         delete: 從專案中移除檔案儲存空間？
     permission_header_explanation: 外部存儲器上的文件權限僅適用於自動管理的項目文件夾內的文件夾和文件。請注意，並非所有存儲提供商都支持所有文件權限。更多信息請查看<a target='_blank' href='https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/#file-storages-permissions'>文件存儲權限</a>文檔。
     provider_types:
-      label: 提供商類型
+      label: 提供者類型
       nextcloud:
-        label_oauth_client_id: Nextcloud OAuth 客户端 ID
-        label_oauth_client_secret: Nextcloud OAuth 客户端金鑰
+        label_oauth_client_id: Nextcloud OAuth 用戶端 ID
+        label_oauth_client_secret: Nextcloud OAuth 用戶端金鑰
         name: Nextcloud
         name_placeholder: 例如 Nextcloud
       one_drive:
-        label_oauth_client_id: Azure OAuth 應用程式(客戶端) ID
-        label_oauth_client_secret: Azure OAuth 客戶端密鑰值
+        label_oauth_client_id: Azure OAuth 應用程式(用戶端) ID
+        label_oauth_client_secret: Azure OAuth 用戶端密鑰值
         name: OneDrive
         name_placeholder: 例如 OneDrive
       sharepoint:
         drive_description: OpenProject 存取管理的文件庫
         label_oauth_client_id: Azure OAuth 應用程式 (用戶端) ID
-        label_oauth_client_secret: Azure OAuth 客戶端密鑰值
+        label_oauth_client_secret: Azure OAuth 用戶端密鑰值
         name: Sharepoint
         name_placeholder: 例如 SharePoint
     show_attachments_toggle:
-      description: 停用此選項將隱藏工作套件檔案索引標籤上的附件清單。工作套件說明中附加的檔案仍會上傳至內部附件儲存區。
-      label: 顯示與工作套件相關之附件
+      description: 停用此選項將隱藏任務「檔案」分頁上的附件清單。任務描述中附加的檔案仍會上傳至內部附件儲存空間。
+      label: 顯示與任務相關之附件
     storage_audience:
-      documentation_intro: 請參閱我們的文件，以瞭解以下選項及身份提供者的相關設定細節。
+      documentation_intro: 請參閱我們的說明文件，以瞭解以下選項及身分提供者的相關設定細節。
       idp:
-        helptext: OpenProject 將使用登入時由身份提供者發出的存取令牌(Token)來驗證對儲存空間的請求，不會嘗試取得其他的。
-        label: 使用使用者登入時取得的存取令牌(Token)
+        helptext: OpenProject 將使用登入時由身分提供者發出的存取權杖來驗證對儲存空間的請求，不會嘗試取得其他的。
+        label: 使用使用者登入時取得的存取權杖
       manual:
-        helptext: OpenProject 將針對指定的受眾（audience），與身份提供者進行令牌(Token)交換。
+        helptext: OpenProject 將針對指定的受眾（audience），與身分提供者進行權杖交換。
         label: 手動指定要交換存取令牌(Token)的受眾（audience）
     storage_list_blank_slate:
       description: 新增的儲存空間將在此顯示
@@ -564,12 +562,8 @@ zh-TW:
     successful_storage_connection: 儲存已成功連接！請記住在每個所需專案的專案索引標籤中啟動儲存，以便使用。
     upsell:
       one_drive:
-        description: |-
-          整合您的 OneDrive 磁碟機作為 OpenProject 的檔案儲存空間。上傳檔案並直接連結至專案中的
-          工作套件。
+        description: 將您的 OneDrive 磁碟機整合為 OpenProject 的檔案儲存空間。上傳檔案並直接連結至專案中的任務。
         title: OneDrive 整合
       sharepoint:
-        description: |-
-          將您的 SharePoint 網站整合為 OpenProject 的檔案儲存空間。上傳檔案並將其直接連結至專案中的
-          工作套件。
+        description: 將您的 SharePoint 網站整合為 OpenProject 的檔案儲存空間。上傳檔案並直接連結至專案中的任務。
         title: SharePoint 整合

@@ -4,6 +4,7 @@ get:
   summary: List placeholder users
   operationId: list_placeholder_users
   tags:
+    - Placeholder users
     - Principals
   description: |-
     List all placeholder users. This can only be accessed if the requesting user has the global permission
@@ -52,6 +53,7 @@ post:
   summary: Create placeholder user
   operationId: create_placeholder_user
   tags:
+    - Placeholder users
     - Principals
   description: |-
     Creates a new placeholder user. Only administrators and users with `manage_placeholder_user` global permission are

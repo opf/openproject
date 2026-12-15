@@ -152,9 +152,6 @@ import {
   WorkPackageWatchersTabComponent,
 } from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/watchers-tab.component';
 import {
-  WorkPackageWatcherEntryComponent,
-} from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/wp-watcher-entry.component';
-import {
   WorkPackageNewSplitViewComponent,
 } from 'core-app/features/work-packages/components/wp-new/wp-new-split-view.component';
 import {
@@ -222,9 +219,6 @@ import {
 import {
   WorkPackagesTableConfigMenuComponent,
 } from 'core-app/features/work-packages/components/wp-table/config-menu/config-menu.component';
-import {
-  WorkPackageViewDropdownMenuDirective,
-} from 'core-app/shared/components/op-context-menu/handlers/wp-view-dropdown-menu.directive';
 import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
 import {
   WorkPackageNotificationService,
@@ -412,10 +406,31 @@ import {
 } from 'core-app/features/work-packages/routing/wp-split-create/wp-split-create-entry.component';
 import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work-packages/components/wp-single-view-tabs/project-attributes-tab/op-project-attributes-tab.component';
 
+import {
+  PrimerButtonComponent,
+  PrimerButtonLeadingVisualDirective,
+  PrimerButtonTrailingActionDirective,
+} from 'core-app/shared/components/primer/button.component';
+import {
+  LinkIconComponent,
+  LockIconComponent,
+  OpSortByIconComponent,
+  PlusIconComponent,
+  TriangleDownIconComponent,
+} from '@openproject/octicons-angular';
+import { OcticonOutletDirective } from 'core-app/shared/components/primer/octicon-outlet.directive';
+
 @NgModule({
   imports: [
     // Commons
     OpSharedModule,
+    WorkPackageSingleContextMenuDirective,
+    OpTypesContextMenuDirective,
+    OpSettingsMenuDirective,
+    WorkPackageReminderContextMenuDirective,
+    WorkPackageGroupToggleDropdownMenuDirective,
+    WorkPackageCreateSettingsMenuDirective,
+    WorkPackageStatusDropdownDirective,
     NgSelectModule,
     // Display + Edit field functionality
     OpenprojectFieldsModule,
@@ -445,6 +460,15 @@ import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work
     OpSortableListsListDirective,
     OpSortableListsItemDirective,
     OpTooltipDirective,
+    OcticonOutletDirective,
+    PrimerButtonComponent,
+    PrimerButtonLeadingVisualDirective,
+    PrimerButtonTrailingActionDirective,
+    LinkIconComponent,
+    LockIconComponent,
+    OpSortByIconComponent,
+    PlusIconComponent,
+    TriangleDownIconComponent,
   ],
   providers: [
     // Notification service
@@ -543,15 +567,6 @@ import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work
     WorkPackageFilterContainerComponent,
     WorkPackageFilterButtonComponent,
 
-    // Context menus
-    OpTypesContextMenuDirective,
-    OpSettingsMenuDirective,
-    WorkPackageStatusDropdownDirective,
-    WorkPackageCreateSettingsMenuDirective,
-    WorkPackageSingleContextMenuDirective,
-    WorkPackageViewDropdownMenuDirective,
-    WorkPackageGroupToggleDropdownMenuDirective,
-
     // Timeline
     WorkPackageTimelineButtonComponent,
     WorkPackageTimelineHeaderController,
@@ -579,7 +594,6 @@ import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work
 
     // Watchers wp-tab-wrapper
     WorkPackageWatchersTabComponent,
-    WorkPackageWatcherEntryComponent,
 
     // Relations
     WorkPackageRelationsTabComponent,
@@ -606,7 +620,6 @@ import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work
     WorkPackageSplitViewToolbarComponent,
     WorkPackageWatcherButtonComponent,
     WorkPackageReminderButtonComponent,
-    WorkPackageReminderContextMenuDirective,
     WorkPackageShareButtonComponent,
     WorkPackageSubjectComponent,
 

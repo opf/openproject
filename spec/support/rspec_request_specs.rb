@@ -39,6 +39,11 @@ module CapybaraPage
   def page
     Capybara.string(response.body)
   end
+
+  # Capybara does not look inside <template>, where turbo streams carry their content.
+  def turbo_stream_templates
+    Capybara.string(Nokogiri::HTML5.fragment(response.body).css("turbo-stream > template").map(&:inner_html).join)
+  end
 end
 
 RSpec.configure do |config|

@@ -30,35 +30,10 @@
 Rails.application.routes.draw do
   scope "admin" do
     resource :llm_connection, only: %i[show update], controller: "admin/llm_connections" do
-      collection do
-        delete :api_key, action: :delete_api_key
-        get :delete_api_key_dialog
-        get :disconnect_dialog
-        post :disconnect
-      end
-
-      resource :health_status_report, only: %i[show create], controller: "admin/llm_health_status" do
-        post :create_health_status_report
-      end
+      post :setup
     end
 
-    resources :llm_models, only: %i[index new create edit update destroy], controller: "admin/llm_models" do
-      collection do
-        get :search, defaults: { format: :turbo_stream }
-        post :refresh
-        patch :defaults, action: :update_defaults
-      end
-
-      member do
-        get :delete_dialog
-      end
-    end
-
-    # Keyed by feature key rather than by record id: the binding is an attribute
-    # of a registered feature, and a feature may not have a row yet.
-    resources :llm_feature_bindings, only: %i[index update], controller: "admin/llm_feature_bindings"
-
-    resources :semantic_indexes, only: %i[create update destroy], controller: "admin/semantic_indexes" do
+    resources :inference_providers, only: %i[create update destroy], controller: "admin/inference_providers" do
       collection do
         get :new_dialog, defaults: { format: :turbo_stream }
         get :status, defaults: { format: :turbo_stream }
@@ -67,8 +42,46 @@ Rails.application.routes.draw do
       member do
         get :edit_dialog, defaults: { format: :turbo_stream }
         get :deletion_dialog, defaults: { format: :turbo_stream }
-        post :start_indexing
-        post :stop_indexing
+        get :delete_api_key_dialog, defaults: { format: :turbo_stream }
+        delete :api_key, action: :delete_api_key
+      end
+
+      resource :health_status_report, only: %i[show create], controller: "admin/llm_health_status" do
+        post :check, defaults: { format: :turbo_stream }
+      end
+    end
+
+    resources :llm_models, only: %i[index new create edit update destroy], controller: "admin/llm_models" do
+      collection do
+        get :search, defaults: { format: :turbo_stream }
+        post :refresh
+        patch :defaults, action: :update_defaults
+        post :refresh_defaults, defaults: { format: :turbo_stream }
+      end
+
+      member do
+        get :delete_dialog
+      end
+    end
+
+    resource :text_assistant, only: %i[update], controller: "admin/text_assistants" do
+      post :refresh_form, defaults: { format: :turbo_stream }
+    end
+
+    resource :semantic_search, only: %i[show], controller: "admin/semantic_searches"
+
+    resources :semantic_indexes, only: %i[create update destroy], controller: "admin/semantic_indexes" do
+      collection do
+        get :new_dialog, defaults: { format: :turbo_stream }
+        get :status, defaults: { format: :turbo_stream }
+        post :refresh_form, defaults: { format: :turbo_stream }
+      end
+
+      member do
+        get :edit_dialog, defaults: { format: :turbo_stream }
+        get :deletion_dialog, defaults: { format: :turbo_stream }
+        post :refresh_form, defaults: { format: :turbo_stream }
+        post :toggle_automatic_indexing
         get :activation_dialog, defaults: { format: :turbo_stream }
         post :activate
       end

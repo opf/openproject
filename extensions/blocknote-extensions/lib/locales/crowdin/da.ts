@@ -28,10 +28,10 @@ export const en = {
       'close': "Luk",
       'cancel': "Annuller",
       'create': "Opret",
-      'creating': "Opretter …",
-      'selectPlaceholder': "Vælg …",
-      'searchPlaceholder': "Skriv for at søge …",
-      'loading': "Indlæser …",
+      'creating': "Opretter …",
+      'selectPlaceholder': "Vælg …",
+      'searchPlaceholder': "Skriv for at søge …",
+      'loading': "Indlæser …",
       'noResults': "Ingen resultater",
       'filterBy': "Filtrér listen",
       'allValues': "Alle",
@@ -43,11 +43,11 @@ export const en = {
       'closeOptions': "Skjul valgmuligheder",
       'subjectPlaceholder': "Skriv emnet her",
       'subjectClipped': "Den markerede tekst var for lang og er afkortet til de første {{limit}} tegn.",
-      'projectPlaceholder': "Vælg et projekt …",
+      'projectPlaceholder': "Vælg et projekt …",
       'loadFailed': "Formularen til arbejdspakken kunne ikke indlæses: {{message}}",
       'notAllowed': "Du har ikke tilladelse til at oprette arbejdspakker.",
       'validationFailed': "Ret de fremhævede felter nedenfor.",
-      'requiredField': "Feltet er påkrævet.",
+      'requiredField': "Feltet er obligatorisk.",
       'notANumber': "Angiv et tal.",
       'notAWholeNumber': "Angiv et helt tal uden decimaltegn.",
       'unsupportedField': "\"{{field}}\" kan ikke angives her.",
@@ -90,7 +90,8 @@ export const en = {
       'openAriaLabel': "Åbn arbejdspakke {{id}} i ny fane",
       'inlineSizeLabel': "Størrelse i linjen",
       'blockSizeLabel': "Størrelse som blok",
-      'chipAriaLabel': "Arbejdspakke {{id}}"
+      'chipAriaLabel': "Arbejdspakke {{id}}",
+      'idDash': "bindestreg"
     },
     'preview': {
       'showAriaLabel': "Vis detaljer om arbejdspakke {{id}}"
@@ -122,7 +123,7 @@ export const en = {
       }
     },
     'hashMenu': {
-      'typeToSearch': "Skriv for at søge efter arbejdspakker …"
+      'typeToSearch': "Skriv for at søge efter arbejdspakker …"
     },
     'spinner': {
       'ariaLabel': "Indlæser"
@@ -141,15 +142,16 @@ export const en = {
       'options': {
         'menuAriaLabel': "Valgmuligheder for {{attribute}} i arbejdspakke {{id}}",
         'removeAriaLabel': "Fjern arbejdspakkeattribut",
-        'selectedDescription': "{{attribute}} i arbejdspakke {{id}}"
+        'selectedDescription': "{{attribute}} i arbejdspakke {{id}}",
+        'selectedValueDescription': "{{attribute}} i arbejdspakke {{id}}: {{value}}"
       },
       'dialog': {
         'title': "Indsæt arbejdspakkeattribut",
         'workPackage': "Arbejdspakke",
         'attribute': "Attribut",
-        'attributePlaceholder': "Vælg en attribut …",
+        'attributePlaceholder': "Vælg en attribut …",
         'attributeDisabled': "Vælg først en arbejdspakke",
-        'attributeLoading': "Indlæser attributter …",
+        'attributeLoading': "Indlæser attributter …",
         'attributeUnavailable': "Attributterne er ikke tilgængelige",
         'loadFailed': "Attributterne for {{id}} kunne ikke indlæses.",
         'retry': "Prøv igen",

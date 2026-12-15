@@ -42,7 +42,7 @@ get:
         **Required permission:** view work package in any project the custom option's custom field is active in.
       headers: {}
   tags:
-    - Custom Options
+    - Custom options
   description: ''
   operationId: get_custom_option
   summary: View Custom Option

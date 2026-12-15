@@ -25,54 +25,65 @@ ca:
     backlogs:
       action_menu:
         menu_label:
-          one: Work package actions
-          other: Actions for %{count} selected work packages
+          one: Accions del paquet de treball
+          other: Accions per als %{count} paquets de treball seleccionats
       announcements:
-        batch_too_large: Cannot move %{count} work packages at once. Select no more than %{max}.
-        fallback_item_label: Work package
-        fallback_list_name: another list
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
-        move_failed_check_position: Move failed. Check the work package's current position.
+        batch_too_large: No es poden moure %{count} paquets de treball alhora. Seleccioneu-ne %{max} com a màxim.
+        fallback_item_label: Paquet de treball
+        fallback_list_name: una altra llista
+        menu_scope_changed: La selecció del menú ha canviat. Torneu a obrir el menú abans de moure paquets de treball.
+        move_failed_check_position: No s'ha pogut moure. Comproveu la posició actual del paquet de treball.
         move_failed_check_positions_batch:
-          other: Move failed. Check the work packages' current positions.
-        move_failed_rolled_back: Move failed. %{label} returned to its previous position.
+          other: No s'han pogut moure. Comproveu les posicions actuals dels paquets de treball.
+        move_failed_rolled_back: No s'ha pogut moure. %{label} ha tornat a la posició anterior.
         move_failed_rolled_back_batch:
-          other: Move failed. %{count} work packages returned to their previous positions.
-        moved: "%{label} moved to position %{position} of %{total}"
+          other: No s'han pogut moure. %{count} paquets de treball han tornat a les posicions anteriors.
+        moved: "%{label} s'ha mogut a la posició %{position} de %{total}"
         moved_batch:
-          other: "%{count} work packages moved to positions %{first} through %{last} of %{total}"
+          other: "%{count} paquets de treball s'han mogut a les posicions %{first} a %{last} de %{total}"
         moved_batch_to_list:
-          other: "%{count} work packages moved to %{list}, positions %{first} through %{last} of %{total}"
-        moved_to_list: "%{label} moved to %{list}, position %{position} of %{total}"
+          other: "%{count} paquets de treball s'han mogut a %{list}, posicions %{first} a %{last} de %{total}"
+        moved_to_list: "%{label} s'ha mogut a %{list}, posició %{position} de %{total}"
       selection:
-        card_state: Selected
-        cleared: Selection cleared.
-        not_selectable: Selection unchanged. This work package takes no part in this list's ordering.
-        range_blocked: Selection unchanged. That range contains a work package that takes no part in this list's ordering.
+        card_state: Seleccionats
+        cleared: S'ha esborrat la selecció.
+        not_selectable: La selecció no ha canviat. Aquest paquet de treball no participa en l'ordenació d'aquesta llista.
+        range_blocked: La selecció no ha canviat. Aquest interval conté un paquet de treball que no participa en l'ordenació d'aquesta llista.
         range_restarted:
-          one: Could not extend the range. %{count} work package selected.
-          other: Could not extend the range. %{count} work packages selected.
-        range_unavailable: Selection unchanged. Expand this list to select that range.
+          one: No s'ha pogut ampliar l'interval. %{count} paquet de treball seleccionat.
+          other: No s'ha pogut ampliar l'interval. %{count} paquets de treball seleccionats.
+        range_unavailable: La selecció no ha canviat. Amplieu aquesta llista per seleccionar aquest interval.
         selected:
-          one: "%{count} work package selected."
-          other: "%{count} work packages selected."
+          one: "%{count} paquet de treball seleccionat."
+          other: "%{count} paquets de treball seleccionats."
     burndown_chart:
-      chart_day: 'Day %{day}: %{values}'
-      chart_label: Burndown chart
-      chart_summary: 'Burndown chart data: %{days}.'
-      chart_value: "%{label}: %{value}"
+      chart_label: Gràfica de burndown
     burnup_chart:
-      chart_day: 'Day %{day}: %{values}'
-      chart_label: Burnup chart
-      chart_summary: 'Burnup chart data: %{days}.'
-      chart_value: "%{label}: %{value}"
+      chart_label: Gràfica de burnup
     created_resolved_chart:
-      work_packages: Work packages
+      chart_label: Gràfic de creats i resolts
+      work_packages: Paquets de treball
     sprint_charts:
-      non_working_day: Non-working day
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Dades de %{label}: %{from} – %{to}. %{values}.'
+      description_value: "%{label}: %{value}"
+      non_working_day: Dia no laborable
+      unit:
+        story_points: punts d'història
+      value_with_unit:
+        story_points:
+          one: "%{value} punt d'història"
+          other: "%{value} punts d'història"
       y_axis_title:
-        story_points: Story points
-        time: Estimated time
+        story_points: Punts d'història
+        time: Temps estimat
+    sprint_work_package_graph:
+      chart_label: Gràfic de paquets de treball per estat
+      count_column: Paquets de treball
+      status_column: Estat
+    velocity_chart:
+      chart_label: Gràfica de velocitat
+      sprint_column: Sprint
     work_packages:
       properties:
         storyPoints: Punts d'història

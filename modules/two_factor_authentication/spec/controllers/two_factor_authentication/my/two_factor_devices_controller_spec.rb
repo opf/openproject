@@ -121,7 +121,7 @@ RSpec.describe TwoFactorAuthentication::My::TwoFactorDevicesController do
         let(:params) { { identifier: "foo" } }
 
         it "renders action new" do
-          expect(response).to have_http_status :unprocessable_entity
+          expect(response).to have_http_status :unprocessable_content
           expect(response).to render_template "new"
           expect(assigns[:device]).to be_invalid
         end
@@ -248,6 +248,23 @@ RSpec.describe TwoFactorAuthentication::My::TwoFactorDevicesController do
               end
             end
           end
+        end
+      end
+
+      describe "#head" do
+        let(:active_strategies) { [:totp] }
+        let!(:device) { create(:two_factor_authentication_device_totp, user:, active: false, default: false) }
+
+        it "does not activate the device with a correct token" do
+          # rubocop:disable-next RSpec/AnyInstance
+          allow_any_instance_of(TwoFactorAuthentication::TokenService)
+            .to receive(:verify)
+            .with("1234")
+            .and_return(ServiceResult.success)
+
+          head :confirm, params: { device_id: device.id, otp: "1234" }
+
+          expect(device.reload.active).to be false
         end
       end
     end

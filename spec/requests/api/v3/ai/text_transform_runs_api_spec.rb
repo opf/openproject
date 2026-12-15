@@ -144,7 +144,7 @@ RSpec.describe API::V3::AI::TextTransformRunsAPI,
       before { post_run(body.merge(content: "")) }
 
       it "answers 422 with the model error" do
-        expect(last_response).to have_http_status(:unprocessable_entity)
+        expect(last_response).to have_http_status(:unprocessable_content)
         expect(last_response.body).to be_json_eql("Input can't be blank.".to_json).at_path("message")
         expect(AI::TextTransformRun.count).to eq(0)
       end
@@ -238,6 +238,21 @@ RSpec.describe API::V3::AI::TextTransformRunsAPI,
         expect(last_response.body).to have_json_size(3).at_path("events")
         expect(last_response.body).to be_json_eql({ status: "running" }.to_json).at_path("events/0/payload")
         expect(last_response.body).to have_json_path("_links/cancel")
+      end
+    end
+
+    context "with a run whose job stopped writing for longer than the budget allows" do
+      before do
+        quiet = (AI::TextTransformRun::STALLED_AFTER + 1.minute).ago
+        run.update_columns(status: "running", updated_at: quiet)
+        run.events.update_all(created_at: quiet)
+        get api_v3_paths.ai_text_transform_run(run.uuid)
+      end
+
+      it "fails the run as interrupted" do
+        expect(run.reload).to be_failed
+        expect(last_response.body).to be_json_eql("failed".to_json).at_path("status")
+        expect(last_response.body).to be_json_eql("interrupted".to_json).at_path("events/3/payload/reason")
       end
     end
 

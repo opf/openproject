@@ -4,4 +4,4 @@ ca:
     work_packages:
       default_queries:
         milestones: Fites
-      label_gantt_chart_plural: Gantt charts
+      label_gantt_chart_plural: Diagrames de Gantt

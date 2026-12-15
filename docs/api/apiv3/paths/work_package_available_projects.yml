@@ -115,7 +115,7 @@ get:
         **Required permission:** view work package
       headers: {}
   tags:
-    - Work Packages
+    - Work packages
   description: Gets a list of projects that are available as projects to which the
     work package can be moved.
   operationId: list_available_projects_for_work_package

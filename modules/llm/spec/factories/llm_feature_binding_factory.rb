@@ -29,8 +29,19 @@
 
 FactoryBot.define do
   factory :llm_feature_binding do
-    llm_connection
+    transient do
+      model_identifier { nil }
+    end
+
+    llm_connection { LlmConnection.current }
     feature_key { "description_assistant" }
-    model_id { nil }
+    llm_model do
+      if model_identifier
+        provider = InferenceProvider.first || create(:inference_provider)
+
+        provider.models.find_by(external_id: model_identifier) ||
+          create(:llm_model, inference_provider: provider, external_id: model_identifier)
+      end
+    end
   end
 end

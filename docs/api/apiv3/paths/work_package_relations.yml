@@ -5,6 +5,7 @@ post:
   operationId: create_relation
   tags:
     - Relations
+    - Work packages
   description: |-
     Create a work package relation on the given work package. A successful creation will result in a relation between
     two work packages, thus appearing on both involved work package resources.

@@ -3,7 +3,7 @@ es:
   activerecord:
     attributes:
       placeholder_user:
-        resource_allocations: Resource allocations
+        resource_allocations: Asignaciones de recursos
         user_filter: Criterios de filtrado
       resource_allocation:
         allocated_hours: Horas
@@ -25,12 +25,12 @@ es:
         public: Público
         start_date: Fecha de inicio
       work_package:
-        allocated_principals: Allocated resources
-        allocated_time: Allocated
+        allocated_principals: Recursos asignados
+        allocated_time: Asignado
     errors:
       models:
         placeholder_user:
-          used_in_resource_allocations: This placeholder user is still used in resource allocations. Reassign or remove these allocations before deleting it.
+          used_in_resource_allocations: Este usuario ficticio todavía se utiliza en asignaciones de recursos. Reasigne o elimine estas asignaciones antes de eliminarlo.
         resource_allocation:
           attributes:
             end_date:
@@ -69,7 +69,7 @@ es:
         other: Calendarios de los paquetes de trabajo
   api_v3:
     undisclosed:
-      allocatedPrincipal: Undisclosed - The allocated user is invisible because of lacking permissions.
+      allocatedPrincipal: 'No revelado: la persona asignada no es visible debido a la falta de permisos.'
   button_next: Siguiente
   ee:
     features:
@@ -80,9 +80,9 @@ es:
         title: Gestión de recursos
   label_resource_management: Gestión de recursos
   permission_allocate_user_resources: Asignar recursos de usuario
-  permission_allocate_user_resources_explanation: Allows users to create, update, and delete resource allocations within a resource planner. This includes allocating users or placeholder users to work packages and adjusting the allocated time and date range.
-  permission_assign_users_to_generic_allocations: Assign users to placeholder user allocations
-  permission_assign_users_to_generic_allocations_explanation: Allows users to use the Staffing view to assign users to resource allocations that were made for a placeholder user. It does not allow creating or editing allocations.
+  permission_allocate_user_resources_explanation: Permite crear, actualizar y eliminar asignaciones de recursos dentro de un planificador de recursos. Esto incluye asignar personas usuarias o usuarios ficticios a paquetes de trabajo y ajustar el tiempo asignado y el rango de fechas.
+  permission_assign_users_to_generic_allocations: Asignar usuarios a asignaciones de usuarios ficticios
+  permission_assign_users_to_generic_allocations_explanation: Permite utilizar la vista de dotación de personal para asignar usuarios a asignaciones de recursos realizadas para un usuario ficticio. No permite crear ni editar asignaciones.
   permission_manage_public_global_resource_planners: Gestionar los planificadores de recursos globales públicos
   permission_manage_public_global_resource_planners_explanation: Permite a los usuarios publicar sus propios planificadores de recursos globales y gestionar los planificadores de recursos globales que otros usuarios hayan compartido públicamente. No permite a los usuarios consultar los planificadores de recursos globales que no se hayan compartido públicamente.
   permission_manage_public_resource_planners: Gestionar los planificadores de recursos públicos
@@ -107,7 +107,7 @@ es:
       criteria:
         empty: No se han establecido criterios.
         label: Criterios
-      deleted_assignee: The user assigned to this allocation has been deleted. You can keep the allocation as it is or pick someone else.
+      deleted_assignee: La persona asignada a esta asignación ha sido eliminada. Puede mantener la asignación tal como está o seleccionar a otra persona.
       missing_working_hours:
         none: El usuario seleccionado no tiene configuradas horas de trabajo para estas fechas, por lo que se considera que no tiene disponibilidad.
         partial: El usuario seleccionado no tiene configuradas horas de trabajo para %{dates}, por lo que se considera que no tiene disponibilidad en esas fechas.
@@ -115,14 +115,14 @@ es:
         description: Las fechas del recurso seleccionado, %{resource_dates}, están fuera de las fechas del paquete de trabajo, %{work_package_dates}.
       overbooking:
         description: El usuario seleccionado, %{user}, sería asignado más allá de su horario laboral durante este periodo.
-        overtime_summary_html: This allocation adds %{hours} between %{start_date} and %{end_date}, <strong>causing %{overtime} of overtime between %{overtime_start_date} and %{overtime_end_date}</strong>.
+        overtime_summary_html: Esta asignación añade %{hours} entre %{start_date} y %{end_date}, <strong>provocando %{overtime} de horas extraordinarias entre %{overtime_start_date} y %{overtime_end_date}</strong>.
         schedule_availability: "%{schedule} (%{factor}% disponible para trabajo de proyecto)"
         schedule_change: hasta %{date}, luego %{schedule}
         schedule_note: Este usuario trabaja %{schedule}.
         submit: Asignar horas extra
         title: "¿Quieres asignar horas extra al usuario?"
-        unplannable: "%{user} has no working day between %{start_date} and %{end_date}, so this allocation cannot be planned."
-      staffed_from: Staffed from placeholder user %{placeholder}
+        unplannable: "%{user} no tiene ningún día laborable entre %{start_date} y %{end_date}, por lo que esta asignación no se puede planificar."
+      staffed_from: Asignado a partir del usuario ficticio %{placeholder}
       submit: Asignar
       success_message: Recurso asignado.
       title: Asignar recurso
@@ -135,7 +135,7 @@ es:
       confirm_overtime: Asignar de todos modos
       filter_criteria: Criterios
       no_candidates:
-        description: No project member matches the criteria of this placeholder user.
+        description: Ningún miembro del proyecto cumple los criterios de este usuario ficticio.
         title: No hay miembros que coincidan
       no_schedule: Este usuario no tiene ningún programa de trabajo configurado, por lo que no podemos determinar si esta asignación es adecuada.
       overbooked_detail: Este usuario tiene %{available} disponible en este período, el paquete de trabajo requiere %{requested}.
@@ -186,7 +186,7 @@ es:
     staffing:
       assign: Asignar usuario
       blank:
-        description: All placeholder user allocations in this project have a user assigned.
+        description: Todas las asignaciones de usuarios ficticios en este proyecto tienen un usuario asignado.
         title: Nada para dotar de personal
       columns:
         dates: Fechas
@@ -261,8 +261,8 @@ es:
       no_work_schedule: No hay ningún cronograma de trabajo previsto para este usuario
       overbooked: Este usuario ha superado su asignación total en el periodo seleccionado.
       overbooked_tooltip:
-        dates: Beyond working hours on %{dates}
-        unplannable: This user has no working day in this period.
+        dates: Supera las horas laborables el %{dates}
+        unplannable: Este usuario no tiene ningún día laborable en este periodo.
       subheader:
         add_user: Añadir usuario
     view_types:
@@ -329,8 +329,8 @@ es:
     work_package_timeline:
       allocation_bar:
         matching_members_description:
-          one: "%{count} member of this project matches the criteria of the placeholder user."
-          other: "%{count} members of this project match the criteria of the placeholder user."
+          one: "%{count} miembro de este proyecto cumple los criterios del usuario ficticio."
+          other: "%{count} miembros de este proyecto cumplen los criterios del usuario ficticio."
       blank:
         add_work_package: Añadir paquete de trabajo
         configure_view: Configurar vista

@@ -63,6 +63,9 @@ Rails.application.configure do
   # Show notes first, all other panels next
   config.lookbook.preview_inspector.drawer_panels = [:notes, "*"]
 
+  # Lazy load everything when it's actually needed to speed up application boot
+  config.lookbook.lazy_load_previews_and_pages = Rails.env.local?
+
   # Custom inputs
   Lookbook.add_input_type(:octicon, "lookbook/previews/inputs/octicon")
   Lookbook.add_input_type(:medium_octicon, "lookbook/previews/inputs/medium_octicon")

@@ -108,7 +108,7 @@ get:
         **Required permission:** view project
       headers: {}
   tags:
-    - Work Packages
+    - Projects
   description: Gets a list of users that can be assigned to work packages in the given
     project.
 

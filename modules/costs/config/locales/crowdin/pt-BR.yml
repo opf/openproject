@@ -79,7 +79,7 @@ pt-BR:
         time_entry:
           attributes:
             base:
-              cannot_edit_time_entry: You don't have permissions to edit this time entry.
+              cannot_edit_time_entry: Você não tem permissões para editar esta entrada de tempo.
               cannot_log_for_this_work_package: Você não tem permissão para registrar horas para este pacote de trabalho.
             entity:
               blank: "“Registrado para” não pode ficar em branco."
@@ -98,7 +98,7 @@ pt-BR:
               invalid_time: Horário inválido. O horário deve estar entre 00:00 e 23:59.
             user_id:
               format: "%{message}"
-              no_access_to_entity: The selected user doesn't have access to this work package.
+              no_access_to_entity: O usuário selecionado não tem acesso a este pacote de trabalho.
           duplicate_ongoing: Outro cronômetro já está em execução. Apenas um cronômetro pode estar ativo por vez.
         work_package:
           is_not_a_valid_target_for_cost_entries: 'Pacote de trabalho #%{id} não é válido para reatribuir as entradas de custo.'
@@ -182,13 +182,13 @@ pt-BR:
       cost_types:
         for_all_projects_hint: Este tipo de custo está habilitado em todos os projetos.
         heading: Tipos de custo
-        hint: Select which cost types are displayed in your project when members log their costs.
+        hint: Selecione quais tipos de custo são exibidos no seu projeto quando os membros registram seus custos.
         in_use_hint: Este tipo de custo não pode ser desativado porque já há custos registrados para ele neste projeto.
         none_active: Nenhum tipo de custo está ativo neste projeto.
       time_and_costs: Tempo e custos
       time_entry_activities:
         heading: Controle de tempo
-        hint: Select which time tracking activities are displayed in your project when members log their time.
+        hint: Selecione quais atividades de controle de tempo são exibidas no seu projeto quando os membros registram seu tempo.
   costs:
     widgets:
       actual_costs:

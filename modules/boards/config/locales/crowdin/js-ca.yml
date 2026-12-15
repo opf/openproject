@@ -3,7 +3,7 @@ ca:
   ee:
     upsell:
       board_view:
-        description: T'agradaria automatitzar els teus processos de treball amb taulells? Els taulells avançats són una extensió de l'edició Enterprise. Si us plau, actualitza a un pla de pagament.
+        description: Voleu automatitzar els vostres fluxos de treball amb taulers? Els taulers avançats són un complement Enterprise. Passeu a un pla de pagament.
   js:
     boards:
       add_card: Afegeix una targeta

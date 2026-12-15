@@ -501,7 +501,7 @@ class CustomField < ApplicationRecord
 
   def possible_version_values_options(obj, options: {})
     possible_versions(obj, options:)
-      .references(:project)
+      .preload(:project)
       .sort
       .map { |u| [u.name, u.id.to_s, u.project.name] }
   end

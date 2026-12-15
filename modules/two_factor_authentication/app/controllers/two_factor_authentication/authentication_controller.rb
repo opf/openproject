@@ -68,10 +68,6 @@ module ::TwoFactorAuthentication
     def request_otp
       service = otp_service(@authenticated_user)
 
-      # Allow users to register their own devices if they try to authenticate with an
-      # non-existing 2nd factor.
-      session[:authenticated_user_force_2fa] = service.needs_registration?
-
       if service.needs_registration?
         redirect_to new_forced_2fa_device_path
       elsif !service.requires_token?

@@ -9,7 +9,7 @@ post:
     Starts an AI text action on the given content. The server assembles the prompt from
     the action and, when the action injects it, the work package type's description template, and
     hands the run to a background job. The response is the run in status `queued`; poll it with
-    [`GET /api/v3/ai_text_transform_runs/{id}`](#operation/view_ai_text_transform_run) to receive
+    [`GET /api/v3/ai_text_transform_runs/{id}`](#view-ai-text-transform-run) to receive
     the generated text.
 
     The context is optional. Pass `workPackageId` for the description of an existing work package,

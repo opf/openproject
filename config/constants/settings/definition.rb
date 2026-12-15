@@ -47,6 +47,19 @@ module Settings
         format: :string,
         default: nil
       },
+      ai_text_assistant_temperature: {
+        description: "The temperature the text assistant sends for actions without a temperature of their own. " \
+                     "Blank sends no temperature, so the model uses its own.",
+        format: :string,
+        default: ""
+      },
+      ai_text_assistant_thinking: {
+        description: "How much the text assistant lets the model think before it answers. " \
+                     "\"none\" turns thinking off where the model allows it, " \
+                     "any other value is sent to the model as its thinking effort.",
+        format: :string,
+        default: "none"
+      },
       ai_text_transform_run_retention_seconds: {
         description: "How long AI text transform runs and their events are kept before a cron job removes them. " \
                      "Applies to finished runs from their finish time and to unfinished runs from their creation time.",
@@ -396,6 +409,9 @@ module Settings
         default: "en",
         allowed: -> { Redmine::I18n.all_languages }
       },
+      default_projects_internal_comments: {
+        default: true
+      },
       default_projects_modules: {
         default: -> { OpenProject::AccessControl.default_project_modules.map(&:to_s) },
         allowed: -> { OpenProject::AccessControl.available_project_modules.map(&:to_s) }
@@ -651,7 +667,7 @@ module Settings
       },
       web_push_enabled: {
         format: :boolean,
-        default: true
+        default: false
       },
       web_push_vapid_private_key: {
         description: "The VAPID private key used to sign browser notification pushes, given as the " \
@@ -886,8 +902,8 @@ module Settings
         default: 60000
       },
       oauth_allow_remapping_of_existing_users: {
-        description: "When set to false, prevent users from other identity providers to take over accounts " \
-                     "that exist in OpenProject.",
+        description: "Deprecated. Only read once during the upgrade, to copy its value to the remapping option " \
+                     "of each existing identity provider.",
         format: :boolean,
         default: true
       },
@@ -1249,10 +1265,10 @@ module Settings
         default: "_open_project_session"
       },
       session_ttl_enabled: {
-        default: false
+        default: true
       },
       session_ttl: {
-        default: 120
+        default: 15
       },
       show_community_links: {
         description: "Enable or disable links to OpenProject community instances",
@@ -1496,6 +1512,11 @@ module Settings
         writable: false,
         default: 5_000
       },
+      work_package_multiple_categories: {
+        description: "Enable multiple category assignments on work packages.",
+        format: :boolean,
+        default: false
+      },
       work_package_multiple_versions: {
         description: "Enable multiple version assignments on work packages.",
         format: :boolean,
@@ -1520,7 +1541,7 @@ module Settings
                      "(e.g. 'PROJA-123').",
         format: :string,
         allowed: -> { Setting::WorkPackageIdentifier::ALLOWED_VALUES },
-        default: "classic"
+        default: "semantic"
       },
       work_package_list_default_highlighted_attributes: {
         default: ["status", "priority", "due_date"],

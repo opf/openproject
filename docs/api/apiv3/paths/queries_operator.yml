@@ -57,7 +57,7 @@ get:
       description: Returned if the QueryOperator does not exist.
       headers: {}
   tags:
-    - Query Operators
+    - Query operators
   description: Retrieve an individual QueryOperator as identified by the `id` parameter.
   operationId: get_query_operator
   summary: View Query Operator

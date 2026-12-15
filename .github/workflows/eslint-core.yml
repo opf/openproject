@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: '24.22.1'
           package-manager-cache: false
@@ -43,7 +43,7 @@ jobs:
           npm ci --ignore-scripts
           npm ci --prefix frontend
       - name: Run ESLint
-        uses: reviewdog/action-eslint@v1.36.1
+        uses: reviewdog/action-eslint@v1.37.0
         with:
           reporter: github-pr-annotations
           fail_level: any
@@ -51,8 +51,8 @@ jobs:
           eslint_flags: 'src/'
       - name: Run ESLint on JSON
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        uses: reviewdog/action-eslint@v1.36.1
+        uses: reviewdog/action-eslint@v1.37.0
         with:
           reporter: github-pr-annotations
           fail_level: any
-          eslint_flags: "'**/*.json' --ignore-pattern 'extensions/**'"
+          eslint_flags: "--config eslint.config.mjs '**/*.json' --ignore-pattern 'extensions/**'"

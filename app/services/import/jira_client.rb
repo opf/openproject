@@ -31,17 +31,35 @@ module Import
   class JiraClient
     class Error < StandardError
       def retryable? = false
+
+      def reason = :unexpected_error
+
+      def context = nil
     end
 
-    class ConnectionError < Error; end
+    class ConnectionError < Error
+      def reason = :unreachable
+    end
 
     class UnreachableError < ConnectionError
       def retryable? = true
     end
 
-    class SsrfError < ConnectionError; end
+    class SslError < UnreachableError
+      def reason = :ssl_error
+    end
 
-    class ParseError < Error; end
+    class ConnectionTimeoutError < UnreachableError
+      def reason = :timeout
+    end
+
+    class SsrfError < ConnectionError
+      def reason = :ssrf_blocked
+    end
+
+    class ParseError < Error
+      def reason = :invalid_response
+    end
 
     class ApiError < Error
       attr_reader :status, :response_body, :response_headers
@@ -67,9 +85,10 @@ module Import
         x-ratelimit-reset
       ].freeze
 
-      def initialize(message, status:, response_body:, response_headers:)
+      def initialize(message, status:, response_body:, response_headers:, reason: nil)
         super(message)
         @status = status
+        @reason = reason
         # Net::HTTP returns bodies as BINARY, whatever charset the response declares.
         @response_body = response_body.to_s.dup.force_encoding(Encoding::UTF_8).scrub
         @response_headers = response_headers.slice(*SAFE_RESPONSE_HEADERS)
@@ -82,14 +101,36 @@ module Import
       def retryable?
         status == 401 || status == 429 || status >= 500
       end
+
+      def reason
+        return @reason if @reason
+
+        case status
+        when 401 then :unauthorized
+        when 403 then :forbidden
+        when 404 then :not_found
+        else :api_error
+        end
+      end
+
+      def context = { status: status.to_s }
     end
+
+    class UnauthorizedError < ApiError; end
+
+    class ForbiddenError < ApiError; end
 
     # Raised when this Jira version does not provide the requested REST path at all, so we
     # can fall back to another route instead of failing the import.
     class UnsupportedEndpointError < Error; end
 
-    CONNECTION_ERRORS = [SsrfFilter::Error, SocketError, Errno::ECONNREFUSED, Errno::EHOSTUNREACH,
-                         OpenSSL::SSL::SSLError, Timeout::Error].freeze
+    UNREACHABLE_ERRORS = [SsrfFilter::UnresolvedHostname, SocketError, Errno::ECONNREFUSED, Errno::ECONNRESET,
+                          Errno::ECONNABORTED, Errno::EPIPE, Errno::EHOSTUNREACH, Errno::EHOSTDOWN, Errno::ENETUNREACH,
+                          EOFError, Net::HTTPBadResponse, Net::HTTPHeaderSyntaxError].freeze
+
+    TIMEOUT_ERRORS = [Timeout::Error, Errno::ETIMEDOUT].freeze
+
+    CONNECTION_ERRORS = [SsrfFilter::Error, OpenSSL::SSL::SSLError, *TIMEOUT_ERRORS, *UNREACHABLE_ERRORS].freeze
 
     HTTP_OPTIONS = {
       open_timeout: 30,
@@ -134,6 +175,10 @@ module Import
       }
     end
 
+    def myself
+      get("/rest/api/2/myself")
+    end
+
     def mypermissions
       get("/rest/api/2/mypermissions")
     end
@@ -164,6 +209,10 @@ module Import
 
     def issue_watchers(issue_id_or_key)
       get("/rest/api/2/issue/#{issue_id_or_key}/watchers")
+    end
+
+    def issue_remote_links(issue_id_or_key)
+      get("/rest/api/2/issue/#{issue_id_or_key}/remotelink")
     end
 
     def issues(jql: nil, start_at: 0, max_results: 100, fields: "*all", expand: "changelog")
@@ -197,6 +246,10 @@ module Import
             startAt: start_at,
             maxResults: max_results
           })
+    end
+
+    def project_components(project_id_or_key:)
+      get("/rest/api/2/project/#{project_id_or_key}/components")
     end
 
     def issue_types
@@ -494,10 +547,10 @@ module Import
       when SsrfFilter::PrivateIPAddress
         SsrfError.new(I18n.t("admin.jira.client.ssrf_blocked"))
       when OpenSSL::SSL::SSLError
-        UnreachableError.new(I18n.t("admin.jira.client.ssl_error", message: error.message))
-      when Timeout::Error
-        UnreachableError.new(I18n.t("admin.jira.client.connection_timeout", message: error.message))
-      when SsrfFilter::UnresolvedHostname, SocketError, Errno::ECONNREFUSED, Errno::EHOSTUNREACH
+        SslError.new(I18n.t("admin.jira.client.ssl_error", message: error.message))
+      when *TIMEOUT_ERRORS
+        ConnectionTimeoutError.new(I18n.t("admin.jira.client.connection_timeout", message: error.message))
+      when *UNREACHABLE_ERRORS
         UnreachableError.new(I18n.t("admin.jira.client.connection_error", message: error.message))
       else
         ConnectionError.new(I18n.t("admin.jira.client.connection_error", message: error.message))
@@ -509,12 +562,40 @@ module Import
       if response.is_a?(Net::HTTPSuccess)
         parse_json(response)
       else
-        raise ApiError.new(
+        raise api_error_class(response).new(
           I18n.t("admin.jira.client.#{status}_error", status:, default: :"admin.jira.client.api_error"),
           status:,
           response_body: response.body,
-          response_headers: response.to_hash
+          response_headers: response.to_hash,
+          reason: detected_reason(response)
         )
+      end
+    end
+
+    def api_error_class(response)
+      case response
+      when Net::HTTPUnauthorized then UnauthorizedError
+      when Net::HTTPForbidden then ForbiddenError
+      else ApiError
+      end
+    end
+
+    def detected_reason(response)
+      if captcha_challenge?(response)
+        :captcha_challenge
+      elsif no_application_access?(response)
+        :no_application_access
+      end
+    end
+
+    def captcha_challenge?(response)
+      response["X-Authentication-Denied-Reason"].to_s.start_with?("CAPTCHA_CHALLENGE")
+    end
+
+    def no_application_access?(response)
+      case response
+      when Net::HTTPUnauthorized then response["X-Seraph-LoginReason"] == "AUTHORISATION_FAILED"
+      when Net::HTTPForbidden then response["X-AUSERNAME"].present?
       end
     end
 

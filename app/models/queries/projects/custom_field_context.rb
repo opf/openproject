@@ -42,8 +42,11 @@ module Queries::Projects::CustomFieldContext
     end
 
     def custom_fields(_context = nil)
+      # NOTE: custom_field_class.visible returns an ActiveRecord_Relation, but does trigger
+      #       queries to build it. We want to cache those queries.
+      #       BUT: custom_fields still needs to return the Relation for subsequent use!
       RequestStore.fetch("#{self}.custom_fields") do
-        custom_field_class.visible
+        custom_field_class.visible.preload(:custom_options)
       end
     end
 

@@ -6,6 +6,7 @@ zh-CN:
         oidc_group_name: OpenID 群组标识符
       openid_connect/provider:
         acr_values: ACR 值
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: 授权端点
         claims: 申请
         client_id: 客户端ID
@@ -69,6 +70,9 @@ zh-CN:
       acr_values: '以更简单的格式请求非必要声明。更多信息，请参阅 [我们关于acr_value的文档](docs_url)。
 
         '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+
+        '
       claims: '您可以请求用户信息和 Id 令牌端点的附加声明。有关更多信息，请参阅 [我们的 OpenID Connect 文档](docs_url)。
 
         '
@@ -79,7 +83,7 @@ zh-CN:
       group_regexes: 每行一个正则表达式模式。有关如何操作的更多信息，请阅读[文档](docs_url)。
       group_regexes_detail_html: 可以选择使用正则表达式定义模式，以匹配群组声明中的群组名称。例如，输入类似 <code>^Level1/Level2/([\w/]+)$</code> 的模式将从包含“Level1/Level2/GroupName/SubGroup”的响应中提取群组“Groupname/SubGroup”。如果没有模式匹配，则会忽略该群组。留空可使用完整群组名称同步所有群组。
       group_regexes_testing: 点击“测试模式”，以根据样本 OIDC 用户信息测试正则表达式模式。
-      group_sync: Automatically extract and synchronize group membership information from the identity provider.
+      group_sync: 从身份提供商自动提取并同步群组成员信息。
       groups_claim: 指定预期表示用户所属群组名称的声明的名称。
       limit_self_registration: 如果启用，用户只能在提供商的配置允许的情况下使用该提供商进行注册。
       mapping_admin: '在用户信息响应中提供自定义映射，用于管理员状态。它期望返回一个布尔属性。

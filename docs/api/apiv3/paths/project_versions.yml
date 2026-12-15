@@ -101,6 +101,7 @@ get:
       headers: {}
   tags:
     - Versions
+    - Projects
   description: |-
     This endpoint lists the versions that are *available* in a given project.
     Note that due to sharing this might be more than the versions *defined* by that project.

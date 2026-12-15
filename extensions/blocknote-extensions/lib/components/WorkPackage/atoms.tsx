@@ -5,7 +5,7 @@ import {
   metaTextColor,
   typeTextColor,
 } from '../../services/colors';
-import { linkToWorkPackage } from '../../services/openProjectApi';
+import { linkToWorkPackage } from '../../services/openProjectApi/workPackages';
 
 /* lets a line break between two meta parts that are each kept unbroken  */
 export const WRAP_OPPORTUNITY = '\u200B';
@@ -65,6 +65,14 @@ export const nonSelectableStyles = css`
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+`;
+
+// BlockNote's node selection overlay would show up as a second ring inside our own.
+export const hideBlockNoteSelectionOverlay = css`
+  .ProseMirror-selectednode > .bn-block-content > &::after,
+  .ProseMirror-selectednode:has(> .bn-inline-content-section > &)::after {
+    content: none;
+  }
 `;
 
 export const WorkPackageId = styled.span.attrs({

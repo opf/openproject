@@ -31,6 +31,7 @@ require "open_project/scm/adapters/git"
 
 class Repository::Git < Repository
   validates :url, presence: true
+  validates :url, format: { with: %r{\A((file|https?|git)://.+|/.+)\z}i }, if: :url_changed?
   validate :validity_of_local_url
 
   def self.scm_adapter_class

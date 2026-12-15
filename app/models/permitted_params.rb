@@ -255,6 +255,7 @@ class PermittedParams
                                    :comments_sorting,
                                    :disable_keyboard_shortcuts,
                                    :require_double_click_for_inline_edit,
+                                   :search_mode,
                                    :warn_on_leaving_unsaved,
                                    :auto_hide_popups,
                                    immediate_reminders: %i[mentioned personal_reminder],
@@ -546,7 +547,9 @@ class PermittedParams
         new_work_package: [
           :assigned_to_id,
           { attachments: %i[file description] },
+          # TODO: remove once nothing posts category_id - FND-288
           :category_id,
+          { category_ids: [] },
           :description,
           :done_ratio,
           :due_date,
@@ -584,7 +587,8 @@ class PermittedParams
           { target_version_ids: [] },
           { observed_in_version_ids: [] },
           { label_ids: [] },
-          :priority_id
+          :priority_id,
+          :move_descendants
         ],
         placeholder_user: %i(
           name
@@ -619,7 +623,6 @@ class PermittedParams
           scope
           filter
           submit
-          search_mode
         ),
         status: %i(
           name

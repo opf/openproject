@@ -34,11 +34,11 @@ RSpec.describe LlmModels::CreateContract, :check_errors_i18n do
   include_context "ModelContract shared context"
 
   let(:current_user) { build_stubbed(:admin) }
-  let(:connection) { create(:llm_connection) }
+  let(:provider) { create(:inference_provider) }
   let(:llm_model) do
     LlmModel.new.extend(OpenProject::ChangedBySystem).tap do |model|
       model.change_by_system { model.manual = true }
-      model.assign_attributes(llm_connection: connection, external_id: "hand-typed", admin_context_window: "8192")
+      model.assign_attributes(inference_provider: provider, external_id: "hand-typed", admin_context_window: "8192")
     end
   end
   let(:contract) { described_class.new(llm_model, current_user) }
@@ -52,7 +52,7 @@ RSpec.describe LlmModels::CreateContract, :check_errors_i18n do
   end
 
   context "when the caller sets the origin itself" do
-    let(:llm_model) { LlmModel.new(llm_connection: connection, external_id: "hand-typed", manual: true) }
+    let(:llm_model) { LlmModel.new(inference_provider: provider, external_id: "hand-typed", manual: true) }
 
     include_examples "contract is invalid", manual: :error_readonly
   end

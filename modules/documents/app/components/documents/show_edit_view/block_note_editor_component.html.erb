@@ -54,7 +54,7 @@ See COPYRIGHT and LICENSE files for more details.
       tag.div(
         data: {
           controller: "documents--editor-connection",
-          action: "documents:connection-error@window->documents--editor-connection#showError " \
+          action: "documents:editor-blocked@window->documents--editor-connection#showBlocked " \
                   "documents:connection-recovery@window->documents--editor-connection#showEditor"
         }
       ) do
@@ -65,6 +65,12 @@ See COPYRIGHT and LICENSE files for more details.
               hidden: true,
               class: "op-document-view--editor-notice",
               data: { "documents--editor-connection-target": "error" }
+            ),
+            tag.div(
+              render(Documents::ShowEditView::SessionEndedNoticeComponent.new(document)),
+              hidden: true,
+              class: "op-document-view--editor-notice",
+              data: { "documents--editor-connection-target": "sessionEnded" }
             ),
             tag.div(data: { "documents--editor-connection-target": "editor" }) do
               primer_form_with(

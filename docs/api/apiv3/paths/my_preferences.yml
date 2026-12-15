@@ -62,7 +62,7 @@ get:
       description: Returned if no user is currently authenticated
       headers: {}
   tags:
-    - UserPreferences
+    - User preferences
   description: ''
   operationId: get_my_preferences
   summary: Show my preferences
@@ -153,7 +153,7 @@ patch:
         * Using an unknown time zone
       headers: {}
   tags:
-    - UserPreferences
+    - User preferences
   description: When calling this endpoint the client provides a single object, containing
     the properties that it wants to change, in the body.
   operationId: update_my_preferences

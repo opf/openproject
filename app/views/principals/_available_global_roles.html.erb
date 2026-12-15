@@ -32,9 +32,9 @@ See COPYRIGHT and LICENSE files for more details.
   <fieldset class="form--fieldset">
     <legend class="form--fieldset-legend"><%= t(:label_available_global_roles) %></legend>
     <% if available_roles.empty? %>
-      <span id="no_additional_principal_roles">
+      <div id="no_additional_principal_roles">
         <%= no_results_box %>
-      </span>
+      </div>
     <% else %>
       <span id="additional_principal_roles">
         <%= global_role_membership_form_for(principal, global_member) do %>

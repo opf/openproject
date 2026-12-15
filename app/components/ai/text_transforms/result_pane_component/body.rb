@@ -55,6 +55,10 @@ module AI
           done? && pane.mentions_converted?
         end
 
+        def mentions_converted_note
+          label(pane.copy_only? ? :mentions_converted_copy_only : :mentions_converted)
+        end
+
         def output
           helpers.format_text(pane.applicable_text, object: pane.work_package, project: pane.project,
                                                     untrusted_source: true, disable_macro_expansion: true)

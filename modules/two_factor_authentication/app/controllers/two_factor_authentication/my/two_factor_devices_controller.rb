@@ -88,14 +88,14 @@ module ::TwoFactorAuthentication
           end
         else
           Rails.logger.warn { "User ##{current_user.id} failed to register a device #{@device_type}." }
-          render "two_factor_authentication/two_factor_devices/new", status: :unprocessable_entity
+          render "two_factor_authentication/two_factor_devices/new", status: :unprocessable_content
         end
       end
 
       ##
       # Send a confirmation and request a OTP entry from the user to activate the device
       def confirm
-        if request.get?
+        if request.get? || request.head?
           request_device_confirmation_token
         else
           return unless ensure_token_parameter
