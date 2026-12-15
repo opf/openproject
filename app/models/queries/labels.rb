@@ -30,5 +30,6 @@
 module Queries::Labels
   ::Queries::Register.register(LabelQuery) do
     filter Filters::NameFilter
+    filter Filters::TypeaheadFilter
   end
 end
