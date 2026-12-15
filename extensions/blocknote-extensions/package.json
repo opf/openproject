@@ -66,7 +66,7 @@
     "@mantine/core": "^9.6.2",
     "@mantine/hooks": "^9.4.1",
     "@mantine/utils": "^6.0.22",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
     "@types/luxon": "^3.7.6",
