@@ -102,7 +102,7 @@ module OpenProject::Repositories
 
     extend_api_response(:v3, :work_packages, :work_package) do
       show_repositories = -> {
-        Repositories::Provider.exists? &&
+        RequestStore.fetch("repositories.any_provider") { Repositories::Provider.exists? } &&
           current_user.allowed_in_work_package?(:show_repository_content, represented)
       }
 
