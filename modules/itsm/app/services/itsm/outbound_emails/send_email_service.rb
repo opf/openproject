@@ -52,6 +52,8 @@ module ITSM
 
       private
 
+      attr_reader :previous_error_code
+
       def thread = raise(SubclassResponsibilityError)
 
       def sent_message = raise(SubclassResponsibilityError)
@@ -62,7 +64,9 @@ module ITSM
 
       def allowed = Success()
 
-      def message = @message ||= unsent_message
+      def message_updated = nil
+
+      def message = @message ||= unsent_message.tap { @previous_error_code = it.error_code }
 
       def steps
         yield allowed
@@ -124,6 +128,7 @@ module ITSM
 
       def sent(email)
         message.update!(status: :sent, to_addresses: Array(email.to), cc_addresses: Array(email.cc))
+        message_updated
         Success(message)
       end
 
@@ -131,6 +136,7 @@ module ITSM
         return service_failure(error.code, result: thread) unless thread && message.persisted?
 
         message.update!(status: retried?(error.code) ? :queued : :failed, error_code: error.code, error_message: error.payload)
+        message_updated
         service_failure(error.code, result: message)
       end
 

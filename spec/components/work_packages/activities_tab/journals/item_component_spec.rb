@@ -204,5 +204,27 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
         expect(page).to have_text(I18n.t("journals.caused_changes.comment_retracted"))
       end
     end
+
+    context "with a comment delivery cause" do
+      let(:journal) do
+        create(:work_package_journal, journable: work_package, user: User.system, notes: "", version: 2,
+                                      cause: Journal::CausedByCommentDelivery.new(audience: "letter", status: "failed").to_hash)
+      end
+      let(:letter) { instance_double(WorkPackages::CommentAudience, recorded_delivery: delivery) }
+      let(:delivery) { WorkPackages::CommentDelivery.new(state: :failed, label: "Letter not sent", icon: :alert) }
+      let(:notification) { nil }
+
+      before do
+        allow(WorkPackages::CommentAudiences).to receive(:find).and_call_original
+        allow(WorkPackages::CommentAudiences).to receive(:find).with("letter").and_return(letter)
+      end
+
+      it "renders the delivery as a detail instead of a comment" do
+        rendered_component
+
+        expect(page).to have_no_test_selector("op-journal-notes-body")
+        expect(page).to have_text("Letter not sent")
+      end
+    end
   end
 end

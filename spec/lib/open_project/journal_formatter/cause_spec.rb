@@ -247,6 +247,45 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
     end
   end
 
+  context "when the change was caused by delivering a comment" do
+    subject(:cause) do
+      {
+        "type" => "comment_delivery",
+        "audience" => "letter",
+        "status" => "failed"
+      }
+    end
+
+    let(:letter) { instance_double(WorkPackages::CommentAudience, recorded_delivery: delivery) }
+    let(:delivery) do
+      WorkPackages::CommentDelivery.new(state: :failed,
+                                        label: "Letter not sent",
+                                        icon: :alert,
+                                        reason: "The post office is closed.")
+    end
+
+    before do
+      allow(WorkPackages::CommentAudiences).to receive(:find).and_call_original
+      allow(WorkPackages::CommentAudiences).to receive(:find).with("letter").and_return(letter)
+    end
+
+    it do
+      expect(cause).to render_html_variant("<strong>Letter not sent</strong>: The post office is closed.")
+    end
+
+    it do
+      expect(cause).to render_raw_variant("Letter not sent: The post office is closed.")
+    end
+
+    context "when the audience no longer exists" do
+      let(:letter) { nil }
+
+      it do
+        expect(cause).to render_raw_variant("")
+      end
+    end
+  end
+
   context "when the change was caused by changing values within a child" do
     subject(:cause) do
       {

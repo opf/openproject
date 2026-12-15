@@ -46,6 +46,32 @@ module ITSM
 
       def build_email(message, mailbox, addresses) = HelpdeskMailer.reply(message, mailbox, addresses)
 
+      def message_updated
+        return unless journaled_delivery?
+
+        OpenProject::Mutex.with_advisory_lock_transaction(journal.journable) do
+          Journal::NotificationConfiguration.with(false) do
+            Journals::CreateService.new(journal.journable, User.system).call(cause: delivery_cause, skip_aggregation: true)
+          end
+        end
+      end
+
+      def journaled_delivery?
+        case message.status
+        in "queued" then previous_error_code.nil?
+        in "failed" then true
+        in "sent" then previous_error_code.present?
+        end
+      end
+
+      def delivery_cause
+        Journal::CausedByCommentDelivery.new(
+          audience: ReplyAudience.new.key,
+          status: message.status,
+          error_code: (message.error_code unless message.sent?)
+        )
+      end
+
       def allowed
         available = ReplyAvailability.new(work_package: journal.journable, user: journal.user).available?
 

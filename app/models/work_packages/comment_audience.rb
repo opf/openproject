@@ -62,6 +62,9 @@ module WorkPackages
     # Sends a comment again whose delivery failed for good. Returns a ServiceResult.
     def redeliver(_journal) = raise(SubclassResponsibilityError)
 
+    # How a delivery recorded as a Journal::CausedByCommentDelivery reads, nil if unknown.
+    def recorded_delivery(_cause) = nil
+
     # Comments whose delivery changed after the given time, so the activity can show the new state.
     def delivery_changed_journal_ids(work_package:, since:) = [] # rubocop:disable Lint/UnusedMethodArgument
   end
