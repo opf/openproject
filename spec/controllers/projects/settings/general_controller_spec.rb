@@ -50,7 +50,7 @@ RSpec.describe Projects::Settings::GeneralController do
     it "rejects a percentage above 100" do
       patch :update, params: { project_id: project.identifier, project: { progress_percent: "101" } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(project.reload.progress_percent).to be_nil
     end
   end
