@@ -40,7 +40,7 @@ RSpec.describe WorkPackageTypes::ExportTemplateListComponent, type: :component d
 
   subject(:rendered_component) { render_inline(described_class.new(variant:)) }
 
-  it_behaves_like "rendering Box", row_count: 3
+  it_behaves_like "rendering Box", row_count: 4
 
   def move_url
     id_placeholder = "__id__"
@@ -63,7 +63,7 @@ RSpec.describe WorkPackageTypes::ExportTemplateListComponent, type: :component d
   it_behaves_like "a sortable-lists list",
                   list_type: "pdf_export_templates",
                   name: I18n.t("types.edit.export_configuration.pdf_export_templates.label")
-  it_behaves_like "a Border Box sortable list", row_count: 3
+  it_behaves_like "a Border Box sortable list", row_count: 4
   it_behaves_like "no legacy drag-and-drop wiring"
 
   it "wires every row as a sortable item of type template", :aggregate_failures do

@@ -138,7 +138,7 @@ RSpec.describe WorkPackageTypes::SwitchToIndependentModeService do
         expect(result).to be_success
         expect(variant.reload).not_to be_linked(aspect)
         expect(variant.pdf_export_templates_config).to eq(TypeVariant.new.pdf_export_templates_config)
-        expect(variant.pdf_export_templates.list).to all(have_attributes(enabled: true))
+        expect(variant.pdf_export_templates.list_enabled.map(&:id)).to contain_exactly("attributes", "contract", "artefact")
       end
     end
 
