@@ -23,7 +23,7 @@
     "setup": "npm ci --include=dev --no-audit --no-fund && npm run build"
   },
   "dependencies": {
-    "patch-package": "^8.0.0"
+    "patch-package": "^8.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.26.10",
