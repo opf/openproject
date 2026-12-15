@@ -28,22 +28,10 @@
 #++
 
 class OpenProject::JournalFormatter::Categories < OpenProject::JournalFormatter::JoinedAssociation
-  def render(key, values, options = { html: true })
-    return if only_deleted_categories_removed?(values)
-
-    super
-  end
-
   private
 
-  def only_deleted_categories_removed?(values)
-    return false unless @journal.cause_type == "category_deleted"
-
-    old_ids, new_ids = values.map { |value| value.to_s.split(",").map(&:to_i) }
-    added = new_ids - old_ids
-    removed = old_ids - new_ids
-    deleted_ids = Array(@journal.cause_category_ids).map(&:to_i)
-    added.empty? && removed.any? && (removed - deleted_ids).empty?
+  def deletion_cause_class
+    Journal::CausedByCategoryDeletion
   end
 
   def name_or_placeholder(object)

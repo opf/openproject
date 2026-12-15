@@ -28,7 +28,31 @@
 #++
 
 class OpenProject::JournalFormatter::JoinedAssociation < JournalFormatter::NamedAssociation
+  def render(key, values, options = { html: true })
+    return if only_deleted_records_removed?(values)
+
+    super
+  end
+
   private
+
+  def deletion_cause_class
+    nil
+  end
+
+  def only_deleted_records_removed?(values)
+    cause_class = deletion_cause_class
+    return false if cause_class.nil? || @journal.cause_type != cause_class::TYPE
+
+    old_ids, new_ids = values.map { |value| value.to_s.split(",").map(&:to_i) }
+    removed = old_ids - new_ids
+
+    (new_ids - old_ids).empty? && removed.any? && (removed - deleted_ids(cause_class)).empty?
+  end
+
+  def deleted_ids(cause_class)
+    Array(@journal.cause["#{cause_class::KEY_PREFIX}_ids"]).map(&:to_i)
+  end
 
   def format_values(values, key)
     klass = class_from_field(key)
