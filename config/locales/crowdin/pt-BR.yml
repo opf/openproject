@@ -2515,6 +2515,7 @@ pt-BR:
         title: Resultado da IA
         try_again: Tentar novamente
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Conteúdo
     is_active: atualmente exibido
     is_inactive: não exibido atualmente
@@ -2563,6 +2564,8 @@ pt-BR:
         date: AAAA-MM-DD (somente data no formato ISO 8601)
         datetime: AAAA-MM-DDThh:mm:ss[.lll][+hh:mm] (qualquer data e hora compatível com a ISO 8601)
         duration: Duração ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: CONTENT-TYPE esperado '%{content_type}' mas '%{actual}' encontrado.
       invalid_format: 'Formato inválido para a propriedade ''%{property}'': Formato esperado como ''%{expected_format}'', mas tem ''%{actual}''.'
       invalid_json: A solicitação não pôde ser analisada como JSON.
@@ -6978,9 +6981,6 @@ pt-BR:
 
         '
       registration: Registro
-      remapping_existing_users_hint: 'Se ativado, permite que qualquer provedor de identidade configurado faça login de usuários existentes com base em seu nome de usuário, mesmo que o usuário nunca tenha acessado através desse provedor antes. Isso pode ser útil ao migrar a instância do OpenProject para um novo provedor SSO, mas não é recomendado ao usar um provedor que não seja confiável para todos os usuários da sua instância.
-
-        '
       sso: Login único (SSO)
     brute_force_prevention: Bloqueio automatizado de usuário
     date_format:

@@ -2513,6 +2513,7 @@ fa:
         title: نتیجه هوش مصنوعی
         try_again: تلاش دوباره
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: محتوا
     is_active: در حال حاضر نمایش داده می‌شود
     is_inactive: در حال حاضر نمایش داده نمی‌شود
@@ -2561,6 +2562,8 @@ fa:
         date: YYYY-MM-DD (فقط تاریخ ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (هر تاریخ‌وزمان سازگار با ISO 8601)
         duration: مدت‌زمان ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: انتظار می‌رفت CONTENT-TYPE برابر '%{content_type}' باشد، اما '%{actual}' دریافت شد.
       invalid_format: 'قالب ویژگی ''%{property}'' نامعتبر است: قالبی مانند ''%{expected_format}'' انتظار می‌رفت، اما ''%{actual}'' دریافت شد.'
       invalid_json: این درخواست را نمی توان به عنوان JSON تجزیه کرد.
@@ -6981,9 +6984,6 @@ fa:
 
         '
       registration: ثبت‌نام
-      remapping_existing_users_hint: 'در صورت فعال‌بودن، به هر ارائه‌دهنده هویت پیکربندی‌شده اجازه می‌دهد براساس نام کاربری، کاربران موجود را وارد کند حتی اگر کاربر قبلاً از طریق آن ارائه‌دهنده وارد نشده باشد. این گزینه هنگام مهاجرت نمونه OpenProject به ارائه‌دهنده SSO جدید مفید است، اما هنگام استفاده از ارائه‌دهنده‌ای که همه کاربران نمونه به آن اعتماد ندارند توصیه نمی‌شود.
-
-        '
       sso: ورود یکپارچه (SSO)
     brute_force_prevention: مسدودسازی خودکار کاربر
     date_format:
