@@ -31,8 +31,9 @@ require "spec_helper"
 
 # Mechanism-agnostic behavior net for "artefacts are produced when a work package's
 # status changes". Drives real status changes through WorkPackages::UpdateService and
-# asserts the observable outcomes, so it holds whether the dispatch happens via
-# WorkPackages::WorkflowJob (current) or the automation engine (after the cutover).
+# asserts the observable outcomes. These assertions were green against the legacy
+# WorkPackages::WorkflowJob and must stay green now that the seeded automation drives
+# it instead -- that equivalence is the point of the net.
 RSpec.describe "Artefacts on work package status change", type: :model do
   include ActiveJob::TestHelper
 
@@ -53,7 +54,10 @@ RSpec.describe "Artefacts on work package status change", type: :model do
     create(:work_package, project:, type:, status: status_new, subject: "A deliverable", author: user)
   end
 
-  before { login_as(user) }
+  before do
+    login_as(user)
+    BasicData::AutomationSeeder.new.seed!
+  end
 
   context "when the type variant has artefact export enabled in attachment mode" do
     before { type.default_variant.update!(artefact_export_mode: Type::ArtefactExport::ATTACHMENT) }
