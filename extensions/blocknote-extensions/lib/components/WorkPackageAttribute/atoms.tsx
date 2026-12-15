@@ -217,7 +217,7 @@ export const AttributeBlockFrame = styled.div.attrs({
   position: relative;
   padding: var(--spacer-m) var(--spacer-l);
   border: 1px solid var(--borderColor-default, #d1d9e0);
-  border-radius: var(--bn-border-radius-medium, 8px);
+  border-radius: ${CHIP_STYLES.radius};
   color: var(--bn-colors-editor-text);
   cursor: pointer;
   box-shadow: ${({ $selected }) => ($selected ? CHIP_STYLES.focusShadow : 'none')};

@@ -264,7 +264,7 @@ describe('Values of work package attributes', () => {
   });
 });
 
-const SELECTION_RING = 'rgb(100, 160, 255) 0px 0px 0px 2px inset';
+const SELECTION_RING = 'rgba(100, 160, 255, 0.3) 0px 0px 0px 2px inset';
 
 function selectInFirstParagraph(editor:AnyEditor, from:number, to:number) {
   editor.transact((tr) => {

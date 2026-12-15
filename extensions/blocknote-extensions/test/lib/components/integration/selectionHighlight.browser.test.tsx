@@ -148,6 +148,66 @@ describe('Work package elements - only their own selection ring (BNE-180)', () =
   });
 });
 
+const LEADING_COLOR = /^rgba?\([^)]*\)/;
+
+// The overlay we hide still computes BlockNote's look, so our ring can be compared against it.
+function blockNoteSelectionLook(ownElement:string) {
+  const element = document.querySelector(ownElement)!;
+  const overlay = [element, element.closest('.ProseMirror-selectednode')!]
+    .map((candidate) => getComputedStyle(candidate, '::after'))
+    .find((style) => style.borderRadius !== '0px')!;
+  const color = overlay.boxShadow === 'none' ? overlay.backgroundColor : LEADING_COLOR.exec(overlay.boxShadow)![0];
+  return { color, radius: overlay.borderRadius };
+}
+
+function ownSelectionLook(ringElement:string) {
+  const style = getComputedStyle(document.querySelector(ringElement)!);
+  return { color: LEADING_COLOR.exec(style.boxShadow)?.[0], radius: style.borderRadius };
+}
+
+describe('Work package elements - selection ring looks like BlockNote\'s (BNE-214)', () => {
+  it.each([
+    {
+      name: 'a block work package',
+      select: () => selectBlockWithArrowKey(
+        { type: 'openProjectWorkPackageBlock', props: { wpid: 123, size: 'm', displayId: '123' } },
+        '[data-testid="block-wp-wrapper"]',
+      ),
+      ownElement: '[data-testid="block-wp-wrapper"]',
+      ringElement: '[data-testid="block-wp-wrapper"]',
+    },
+    {
+      name: 'a work package attribute block',
+      select: () => selectBlockWithArrowKey(
+        {
+          type: 'openProjectWorkPackageAttributeBlock',
+          props: { wpid: '321', displayId: 'PROJ-321', attribute: 'description', display: 'value' },
+        },
+        '.op-bn-wp-attribute-block',
+      ),
+      ownElement: '.op-bn-wp-attribute-block',
+      ringElement: '.op-bn-wp-attribute-block',
+    },
+    {
+      name: 'an inline work package',
+      select: () => selectInlineWithArrowKey([{ type: 'paragraph', content: ['before ', inlineWorkPackage] }], '.op-bn-inline-wp'),
+      ownElement: '.op-bn-inline-wp',
+      ringElement: '.op-bn-inline-wp-base',
+    },
+    {
+      name: 'an inline work package attribute',
+      select: () => selectInlineWithArrowKey([{ type: 'paragraph', content: ['before ', inlineAttribute] }], '.op-bn-wp-attribute'),
+      ownElement: '.op-bn-wp-attribute',
+      ringElement: '.op-bn-wp-attribute',
+    },
+  ])('uses BlockNote\'s selection color and radius on $name', async ({ select, ownElement, ringElement }) => {
+    await select();
+    await expect.poll(() => document.querySelector(ownElement)?.closest('.ProseMirror-selectednode')).toBeTruthy();
+
+    await expect.poll(() => ownSelectionLook(ringElement)).toEqual(blockNoteSelectionLook(ownElement));
+  });
+});
+
 const blockSelectionRing = () =>
   getComputedStyle(document.querySelector('[data-testid="block-wp-wrapper"]')!).boxShadow;
 
