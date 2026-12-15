@@ -54,6 +54,15 @@ module Automations::Register
       ]
     end
 
+    # Triggers an admin can add through the automations form. Event triggers are
+    # gated behind the automations feature flag (their form support follows later);
+    # the engine itself always sees every registered trigger via .triggers.
+    def user_configurable_triggers
+      return [Automations::Triggers::Button] unless OpenProject::FeatureDecisions.automations_active?
+
+      triggers
+    end
+
     # The registered trigger classes that react to a change touching any of the
     # given attribute keys. Lets the engine short-circuit before hitting the database.
     def triggers_watching(change_keys)

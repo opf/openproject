@@ -31,8 +31,9 @@ require "spec_helper"
 
 RSpec.describe Automations::Register do
   describe ".triggers" do
-    it "includes the status changed trigger" do
-      expect(described_class.triggers).to include(Automations::Triggers::StatusChanged)
+    it "includes every implemented trigger" do
+      expect(described_class.triggers)
+        .to include(Automations::Triggers::Button, Automations::Triggers::StatusChanged)
     end
   end
 
@@ -54,6 +55,22 @@ RSpec.describe Automations::Register do
 
     it "is false when no changed key is watched" do
       expect(described_class.any_trigger_watches?(["subject"])).to be(false)
+    end
+  end
+
+  describe ".user_configurable_triggers" do
+    context "with automations enabled", with_flag: { automations: true } do
+      it "offers the event triggers too" do
+        expect(described_class.user_configurable_triggers)
+          .to include(Automations::Triggers::Button, Automations::Triggers::StatusChanged)
+      end
+    end
+
+    context "with automations disabled (default)" do
+      it "offers only the manual button trigger" do
+        expect(described_class.user_configurable_triggers)
+          .to contain_exactly(Automations::Triggers::Button)
+      end
     end
   end
 end

@@ -93,7 +93,7 @@ class Automation < ApplicationRecord
   end
 
   def available_triggers
-    ::Automations::Register.triggers
+    ::Automations::Register.user_configurable_triggers
   end
 
   def all_actions
