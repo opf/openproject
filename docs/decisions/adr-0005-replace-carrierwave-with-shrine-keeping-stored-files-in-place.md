@@ -197,7 +197,7 @@ end
 ```
 
 - Good, because existing files on S3 **and** local disk are read at their current locations after a DB-only backfill. For
-  S3, the key is `[*prefix, id].join("/")`. For local disk, `FileSystem#path(id)` is `directory.join(id)`, with no fan-out.
+  S3, the key is `[*prefix, id].join("/")`. For local disk, `FileSystem#path(id)` is `directory.join(id)`, with no extra directories in between.
 - Good, because the full location is persisted per record. Changing `generate_location` later never affects existing
   records.
 - Good, because the backfill needs no download: metadata comes from existing columns (`filesize`, `content_type`,
@@ -247,10 +247,12 @@ end
 - Good, because direct uploads go via presigned PUT straight to the final key, with `content-length` and MD5 signed into the
   URL. No staging object, no re-upload.
 - Good, because it uses `aws-sdk-s3` natively.
-- Bad, because local disk does not fit. `DiskService#path_for` is `root/<key[0..1]>/<key[2..3]>/<key>`, so existing files at
-  `<attachments_storage_path>/attachment/file/<id>/<name>` are not found. The ways out are moving files (violates the hard
-  constraint), a symlink trick, or a custom service overriding the private `folder_for` (violates the "no internals"
-  driver). Local disk is the default for packaged and Docker installations.
+- Bad, because local disk does not fit. `DiskService#path_for` inserts two prefix directories taken from the key's first
+  characters: `root/<key[0..1]>/<key[2..3]>/<key>`. A key `attachment/file/7/image.png` is looked up at
+  `root/at/ta/attachment/file/7/image.png`, so existing files at `<attachments_storage_path>/attachment/file/<id>/<name>`
+  are not found. The ways out are moving files (violates the hard constraint), a symlink trick, or a custom service
+  overriding the private `folder_for` (violates the "no internals" driver). Local disk is the default for packaged and
+  Docker installations.
 - Bad, because every `Attachment` gets a blob and an attachment record behind it, in addition to our own domain record.
   `CustomStyle` would get 15 `has_one_attached`.
 - Bad, because the stock `DirectUploadsController` always generates random keys. Keeping our key scheme for new files needs
@@ -265,7 +267,7 @@ end
 |                                                   | CarrierWave 3/4                                                  | Shrine                                  | ActiveStorage                                    |
 | ------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------ |
 | Existing S3 objects stay in place                 | ✅ no migration                                                  | ✅ DB backfill of `file_data`           | ✅ DB backfill of blob + attachment rows         |
-| Existing local-disk files stay in place           | ✅                                                               | ✅ `directory/id`, no fan-out           | ❌ `key[0..1]/key[2..3]` fan-out                 |
+| Existing local-disk files stay in place           | ✅                                                               | ✅ reads `<root>/<id>` as is            | ❌ inserts two prefix directories (`<root>/at/ta/<key>`) |
 | Full location persisted per record                | ❌ derived from `store_dir` at runtime                           | ✅                                      | ✅                                               |
 | Internals we would still patch                    | same as today                                                    | none known                              | `DiskService#folder_for` for local disk          |
 | Direct upload                                     | CW3: none in core; CW4 (RC): presigned PUT into an S3 cache      | presigned POST / PUT, multipart (Uppy)  | presigned PUT; custom controller for custom keys |
@@ -309,6 +311,30 @@ These do not change the choice of library, but must be settled before implementa
   release with a backfill job enqueued by a migration.
 - **Cache cleanup:** S3 lifecycle rule on the cache prefix (a customer-side bucket change) vs. explicit deletion after
   promotion.
+
+### Possible future change: spreading files over prefix directories
+
+On local disk, every attachment gets its own directory directly below `attachment/file/`. On large installations, that one
+directory holds one subdirectory per attachment. Spreading files over intermediate directories derived from the key keeps
+directory sizes bounded and is friendlier to backup and sync tooling:
+
+```text
+attachment/file/1234567/image.png      # today
+attachment/file/a3/f9/1234567/image.png  # spread, e.g. by a hash of the id
+```
+
+This is not part of this decision, and only matters for local disk. On S3, keys are not directories, so spreading brings
+no benefit there. How each option would support it:
+
+- **CarrierWave:** possible via `store_dir`, but only for all records at once, because the location is derived at runtime.
+  Changing `store_dir` would make every existing file unreachable unless all files are moved.
+- **Shrine:** no built-in option. The default location is a flat random hex id, and the `pretty_location` plugin produces
+  `model/id/attachment/…`. Spreading is a small change in our own `generate_location` (public API). Because the location
+  is stored per record, it applies to new files only: existing files stay where they are, and the directory tree is
+  mixed old/new from then on. It conflicts with keeping today's layout for dual-write or rollback compatibility, so it
+  only makes sense after CarrierWave is removed.
+- **ActiveStorage:** built into `DiskService` (`<root>/<key[0..1]>/<key[2..3]>/<key>`), always on and not configurable.
+  This is exactly what prevents it from reading today's files in place.
 
 ### References
 
