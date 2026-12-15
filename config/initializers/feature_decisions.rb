@@ -73,3 +73,7 @@ OpenProject::FeatureDecisions.add :progressive_web_app,
 OpenProject::FeatureDecisions.add :team_managed_sprints,
                                   description: "Enables tracking the sprint status individually per project (team)." \
                                                "See AGILE-446 for details."
+
+OpenProject::FeatureDecisions.add :work_package_concurrent_edit_merge,
+                                  description: "Saves edits of different work package attributes made by several " \
+                                               "users at the same time instead of refusing the later save as a conflict."
