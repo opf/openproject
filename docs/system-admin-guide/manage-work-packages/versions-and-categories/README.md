@@ -2,8 +2,8 @@
 sidebar_navigation:
   title: Multiple target versions
   priority: 650
-description: Enable multiple target versions on work packages and prepare API clients for the change.
-keywords: target versions, multiple versions, version field, versions and categories, migration
+description: Enable multiple target versions and multiple categories on work packages and prepare API clients for the change.
+keywords: target versions, multiple versions, version field, categories, multiple categories, category field, versions and categories, migration
 ---
 
 # Versions and categories
@@ -23,7 +23,7 @@ For existing instances, this conversion is not applied automatically yet. Admini
 | Field is named **Version**             | Field is named **Target versions**                    |
 | A work package can have one version | A work package can have multiple target versions |
 
-The **Category** field will undergo a similar change in a later release: it will be renamed **Categories** and support multiple values. The settings page already announces this upcoming change. No action is possible or required for categories yet.
+The **Category** field undergoes a similar change: it is renamed **Categories** and supports multiple values. See [Multiple categories](#multiple-categories) for details.
 
 ## How this affects users
 
@@ -100,3 +100,46 @@ Before the conversion, clients that read or write only the single `version` link
 - Once multiple target versions are enabled, an additional `targetVersion` filter is available with the same semantics.
 - Both filters support the usual list operators as well as the open, closed, and locked version status operators.
 
+## Multiple categories
+
+The **Category** field for work packages is renamed **Categories** and changes from a single-value to a multi-value field. A work package can be assigned to more than one category at a time, for example, when it affects both the backend and the user interface.
+
+Like multiple target versions, this conversion is enabled manually by an administrator and is **not reversible**. Once work packages can hold several categories, there is no unambiguous way to reduce them back to a single value.
+
+### What is changing
+
+| Before                                                | After                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------ |
+| Field is named **Category**                           | Field is named **Categories**                          |
+| A work package can have one category                  | A work package can have multiple categories            |
+| The API exposes `category` and a single-value `categories` | The API exposes only `categories`, accepting multiple values |
+
+The field appears as **Categories** everywhere it was previously labeled **Category**. Existing assignments are untouched: a work package assigned to the category "Backend" before the change remains assigned to "Backend" afterward.
+
+### Enabling multiple categories
+
+1. Navigate to _Administration → Work packages → Versions and categories_.
+2. In the **Categories** section, select **Enable multiple values**.
+3. In the confirmation dialog, check **I understand that this action is not reversible** and select **Enable**.
+
+The change applies immediately, and the **Categories** section then shows the recent changes. There is no way to undo it from the administration UI.
+
+If the setting is configured through the configuration file or an environment variable, the settings page shows a hint instead of the **Enable multiple values** button. In that case, change the configuration to enable multiple categories.
+
+### Updating API clients
+
+The **`categories`** link property, an array of category links, is already available in API v3 before you enable multiple categories; until then it holds at most one category and the work package schema announces `options.multiple` as `false`. The single-value **`category`** property is deprecated in favor of it. Once multiple categories are enabled, `category` is removed from work package responses, forms and schemas, and `options.multiple` becomes `true`. Clients must read and write `categories` instead.
+
+```json
+{
+  "lockVersion": 2,
+  "_links": {
+    "categories": [
+      { "href": "/api/v3/categories/3" },
+      { "href": "/api/v3/categories/7" }
+    ]
+  }
+}
+```
+
+The work package schema announces via `options.multiple` whether the field accepts several values, so schema-driven clients adapt automatically.
