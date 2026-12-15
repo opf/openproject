@@ -117,6 +117,7 @@ class Journal < ApplicationRecord
   ].freeze
 
   VALID_CAUSE_TYPES = (%w[
+    comment_delivery
     comment_retracted
     default_attribute_written
     email

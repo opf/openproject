@@ -50,6 +50,7 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     return forum_message_cause_message if forum_message_cause?
     return email_cause_message if email_cause?
     return caused_change if comment_retracted_cause?
+    return comment_delivery_message if comment_delivery_cause?
 
     "#{caused_change} #{cause_description}"
   end
@@ -62,6 +63,18 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
 
   def comment_retracted_cause?
     cause["type"] == Journal::CausedByCommentRetraction::TYPE
+  end
+
+  def comment_delivery_cause?
+    cause["type"] == Journal::CausedByCommentDelivery::TYPE
+  end
+
+  def comment_delivery_message
+    delivery = WorkPackages::CommentAudiences.find(cause["audience"])&.recorded_delivery(cause)
+    return "" if delivery.nil?
+
+    label = html? ? content_tag(:strong, delivery.label) : delivery.label
+    [label, delivery.reason].compact.join(": ")
   end
 
   def caused_change

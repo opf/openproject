@@ -70,15 +70,10 @@ module ITSM
       def delivery(journal)
         return unless ITSM.helpdesk_available?
 
-        status, error_code = reply_statuses(journal.journable_id)[journal.id]
-
-        case status
-        in "queued" then delivery_in(:pending, :clock, (reason(:retrying) if error_code))
-        in "sent" then delivery_in(:delivered, icon)
-        in "failed" then delivery_in(:failed, :alert, (reason(FAILURE_REASONS.fetch(error_code, :mailbox)) if error_code))
-        in nil then nil
-        end
+        delivery_of(*reply_statuses(journal.journable_id)[journal.id])
       end
+
+      def recorded_delivery(cause) = delivery_of(cause["status"], cause["error_code"])
 
       def redeliverable?(journal, user:)
         return false unless ITSM.helpdesk_available?
@@ -105,6 +100,15 @@ module ITSM
       end
 
       private
+
+      def delivery_of(status = nil, error_code = nil)
+        case status
+        in "queued" then delivery_in(:pending, :clock, (reason(:retrying) if error_code))
+        in "sent" then delivery_in(:delivered, icon)
+        in "failed" then delivery_in(:failed, :alert, (reason(FAILURE_REASONS.fetch(error_code, :mailbox)) if error_code))
+        in nil then nil
+        end
+      end
 
       def delivery_in(state, icon, reason = nil)
         WorkPackages::CommentDelivery.new(state:, icon:, reason:, label: I18n.t("itsm.reply_audience.delivery.#{state}"))

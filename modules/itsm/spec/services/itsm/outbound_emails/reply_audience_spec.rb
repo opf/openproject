@@ -160,6 +160,24 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     end
   end
 
+  describe "#recorded_delivery" do
+    it "reads a recorded failure with its reason" do
+      cause = Journal::CausedByCommentDelivery.new(audience: "email_reply", status: "failed", error_code: "recipient_rejected")
+
+      expect(audience.recorded_delivery(cause.to_hash))
+        .to have_attributes(state: :failed,
+                            label: "Could not be sent to the recipients by email",
+                            reason: "The mail server rejected a recipient's address.")
+    end
+
+    it "reads a recorded retry" do
+      cause = Journal::CausedByCommentDelivery.new(audience: "email_reply", status: "queued", error_code: "unreachable")
+
+      expect(audience.recorded_delivery(cause.to_hash))
+        .to have_attributes(state: :pending, reason: "The mail server can't be reached or is busy. Trying again.")
+    end
+  end
+
   describe "#delivery", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
     subject(:delivery) { audience.delivery(journal) }
 
