@@ -239,7 +239,7 @@ describe('AiActionsService', () => {
       expect(actions[0]).toEqual(fixGrammar);
     });
 
-    it('lists the personal actions before the instance actions, each ordered by position', async () => {
+    it('lists the instance actions before the personal actions, each ordered by position', async () => {
       const promise = service.actionsFor(existingWorkPackage, 'description');
 
       httpMock.expectOne('/api/v3/work_packages/123/ai_text_actions').flush(halCollection([
@@ -250,13 +250,13 @@ describe('AiActionsService', () => {
       ]));
 
       const actions = await promise;
-      expect(actions.map((action) => action.label)).toEqual(['Friendly reply', 'Shorten', 'Fix grammar', 'Summarize']);
-      expect(actions.map((action) => action.personal)).toEqual([true, true, false, false]);
+      expect(actions.map((action) => action.label)).toEqual(['Fix grammar', 'Summarize', 'Friendly reply', 'Shorten']);
+      expect(actions.map((action) => action.personal)).toEqual([false, false, true, true]);
       expect(actions.map((action) => 'group' in action && action.group)).toEqual([
+        false,
+        false,
         'js.editor.ai_actions.group_personal',
         'js.editor.ai_actions.group_personal',
-        'js.editor.ai_actions.group_instance',
-        'js.editor.ai_actions.group_instance',
       ]);
     });
 
@@ -268,14 +268,14 @@ describe('AiActionsService', () => {
       expect(await promise).toEqual([fixGrammar]);
     });
 
-    it('offers to write an instruction first and to manage the personal actions last when instructions are allowed', async () => {
+    it('offers to write an instruction and then to manage the personal actions after the actions when instructions are allowed', async () => {
       const promise = service.actionsFor(existingWorkPackage, 'description');
 
       httpMock
         .expectOne('/api/v3/work_packages/123/ai_text_actions')
         .flush({ ...halCollection([halAction(1, 'Fix grammar', 1)]), instructionsAllowed: true });
 
-      expect(await promise).toEqual([instructionEntry, fixGrammar, manageEntry]);
+      expect(await promise).toEqual([fixGrammar, instructionEntry, manageEntry]);
     });
 
     it('offers to write an instruction even without any action', async () => {

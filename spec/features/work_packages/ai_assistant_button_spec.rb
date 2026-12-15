@@ -63,7 +63,7 @@ RSpec.describe "Editor Assistant button",
     assistant = within.find(".op-ai-actions")
     expect(assistant).to have_css(".ck-splitbutton__action", text: labels.first, visible: :all)
 
-    entries = [I18n.t("js.editor.ai_actions.write_instruction"), *labels, I18n.t("js.editor.ai_actions.manage")]
+    entries = [*labels, I18n.t("js.editor.ai_actions.write_instruction"), I18n.t("js.editor.ai_actions.manage")]
     assistant.find(".ck-splitbutton__arrow").click
     expect(assistant).to have_css(".ck-list__item", count: entries.size)
     expect(assistant.all(".ck-list__item").map(&:text)).to eq(entries)
@@ -109,16 +109,16 @@ RSpec.describe "Editor Assistant button",
       shared_let(:own_action) { create(:ai_text_action, label: "Friendly bug reply", user:) }
       shared_let(:foreign_action) { create(:ai_text_action, label: "Someone else's action", user: create(:user)) }
 
-      it "lists the user's own personal actions first under their own heading and not those of other users" do
+      it "lists the user's own personal actions last under their own heading and not those of other users" do
         description = TextEditorField.new(work_package_page, "description")
         description.activate!
 
         expect_assistant_menu(within: description.field_container,
-                              labels: ["Friendly bug reply", "Fix grammar", "Sort into template"])
+                              labels: ["Fix grammar", "Sort into template", "Friendly bug reply"])
 
         assistant = description.field_container.find(".op-ai-actions")
         expect(assistant.all(".ck-list__group > .ck-label").map(&:text))
-          .to eq([I18n.t("js.editor.ai_actions.group_personal"), I18n.t("js.editor.ai_actions.group_instance")])
+          .to eq([I18n.t("js.editor.ai_actions.group_personal")])
       end
 
       it "opens the personal actions in a new tab without changing the Assistant's button" do
@@ -133,7 +133,7 @@ RSpec.describe "Editor Assistant button",
 
         within_window(new_window) { expect(page).to have_current_path(my_text_actions_path) }
         new_window.close
-        expect(assistant).to have_css(".ck-splitbutton__action", text: "Friendly bug reply", visible: :all)
+        expect(assistant).to have_css(".ck-splitbutton__action", text: "Fix grammar", visible: :all)
       end
     end
   end

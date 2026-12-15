@@ -238,7 +238,6 @@ en:
     editor:
       ai_actions:
         caption: "Assistant"
-        group_instance: "Instance actions"
         group_personal: "Your actions"
         manage: "Manage your actions"
         start_failed: "The Assistant could not start. Please try again."

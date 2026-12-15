@@ -195,15 +195,15 @@ export class AiActionsService {
         .map(({ id, label, position, injectsTypeTemplate, personal }) => ({
           id, label, position, injectsTypeTemplate, personal: personal === true,
         }))
-        .sort((a, b) => Number(b.personal) - Number(a.personal) || a.position - b.position));
+        .sort((a, b) => Number(a.personal) - Number(b.personal) || a.position - b.position));
 
       if (!collection.instructionsAllowed) {
         return actions;
       }
 
       return [
-        this.pseudoEntry(INSTRUCTION_ENTRY_ID, 'js.editor.ai_actions.write_instruction'),
         ...actions,
+        this.pseudoEntry(INSTRUCTION_ENTRY_ID, 'js.editor.ai_actions.write_instruction'),
         this.pseudoEntry(MANAGE_ENTRY_ID, 'js.editor.ai_actions.manage'),
       ];
     } catch {
@@ -411,15 +411,9 @@ export class AiActionsService {
     return action.id === INSTRUCTION_ENTRY_ID || action.id === MANAGE_ENTRY_ID;
   }
 
-  // Headings only help to tell the user's own actions from the shared ones.
   private grouped(actions:IAiTextAction[]):IAiTextAction[] {
-    if (!actions.some((action) => action.personal)) {
-      return actions;
-    }
-
     const personal = this.I18n.t('js.editor.ai_actions.group_personal');
-    const instance = this.I18n.t('js.editor.ai_actions.group_instance');
-    return actions.map((action) => ({ ...action, group: action.personal ? personal : instance }));
+    return actions.map((action) => (action.personal ? { ...action, group: personal } : action));
   }
 
   private rememberAction(action:IAiActionsEntry):void {

@@ -142,7 +142,7 @@ RSpec.describe "Editor Assistant instructions",
     assistant = description.field_container.find(".op-ai-actions")
     assistant.find(".ck-splitbutton__arrow").click
     expect(assistant.all(".ck-list__item").map(&:text))
-      .to eq([I18n.t("js.editor.ai_actions.write_instruction"), "Grammar fix", "Fix grammar",
+      .to eq(["Fix grammar", "Grammar fix", I18n.t("js.editor.ai_actions.write_instruction"),
               I18n.t("js.editor.ai_actions.manage")])
   end
 
