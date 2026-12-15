@@ -60,10 +60,7 @@ class Category < ApplicationRecord
       end
 
       destroy_without_reassign.tap do |destroyed|
-        if destroyed
-          resync_first_category(work_package_ids)
-          yield work_package_ids if block_given?
-        end
+        resync_first_category(work_package_ids) if destroyed
       end
     end
   end
