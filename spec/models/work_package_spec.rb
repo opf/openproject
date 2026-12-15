@@ -1039,7 +1039,6 @@ RSpec.describe WorkPackage do
             .to eq("Task: Hello world (##{caption_work_package.id})")
         end
       end
-
     end
 
     describe "for a project applying a named variant" do
@@ -1075,6 +1074,30 @@ RSpec.describe WorkPackage do
     it "raises ArgumentError for an unknown style" do
       expect { work_package.to_fs(:bogus) }
         .to raise_error(ArgumentError, /unknown format style/)
+    end
+  end
+
+  describe "#journal_editable_by?" do
+    let(:work_package) { build_stubbed(:work_package) }
+    let(:user) { build_stubbed(:user) }
+    let(:journal) { build_stubbed(:work_package_journal, journable: work_package, user:) }
+    let(:delivery) { nil }
+
+    before do
+      allow(user).to receive_messages(allowed_in_project?: true, allowed_in_work_package?: true)
+      allow(WorkPackages::CommentAudiences).to receive(:delivery).with(journal).and_return(delivery)
+    end
+
+    it "lets the author edit their comment" do
+      expect(work_package.journal_editable_by?(journal, user)).to be(true)
+    end
+
+    context "when the comment was sent to someone outside of OpenProject" do
+      let(:delivery) { WorkPackages::CommentDelivery.new(state: :pending, label: "Sending", icon: :clock) }
+
+      it "lets nobody edit it" do
+        expect(work_package.journal_editable_by?(journal, user)).to be(false)
+      end
     end
   end
 end
