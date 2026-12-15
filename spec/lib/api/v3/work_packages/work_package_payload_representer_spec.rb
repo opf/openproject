@@ -288,6 +288,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackagePayloadRepresenter do
         let(:other_user) { build_stubbed(:user) }
         let(:link) { "/api/v3/users/#{other_user.id}" }
 
+        before do
+          allow(other_user).to receive(:visible?).and_return(true)
+        end
+
         describe "assignee" do
           before do
             work_package.assigned_to = other_user

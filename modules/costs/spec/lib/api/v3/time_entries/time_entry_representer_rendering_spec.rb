@@ -209,6 +209,7 @@ RSpec.describe API::V3::TimeEntries::TimeEntryRepresenter, "rendering" do
                         custom_field:,
                         customized: time_entry,
                         value: "1",
+                        value_changed?: false,
                         typed_value: user,
                         available_in_project?: true)
       end

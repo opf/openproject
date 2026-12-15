@@ -590,11 +590,21 @@ module WorkPackages
       # would silently survive the move.
       return if id.nil? || id == 0 || (model.changed.exclude?(id_attribute) && !model.project_id_changed?)
 
-      unless principal_visible?(id, list)
-        errors.add attribute,
-                   I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
-                          property: I18n.t("attributes.#{attribute}"))
+      if changed_to_unknown_principal?(id_attribute, id)
+        errors.add attribute, :does_not_exist
+      elsif !principal_visible?(id, list)
+        add_not_assignable_error(attribute)
       end
+    end
+
+    def changed_to_unknown_principal?(id_attribute, id)
+      model.changed.include?(id_attribute) && !Principal.find_by(id:)&.visible?(user)
+    end
+
+    def add_not_assignable_error(attribute)
+      errors.add attribute,
+                 I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
+                        property: I18n.t("attributes.#{attribute}"))
     end
 
     def validate_duration_integer

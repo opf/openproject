@@ -482,8 +482,13 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
              custom_field.attribute_name => value)
     end
     let(:custom_value) do
-      instance_double(CustomValue, value: raw_value, typed_value:, available_in_project?: available)
+      instance_double(CustomValue,
+                      value: raw_value,
+                      typed_value:,
+                      value_changed?: value_changed,
+                      available_in_project?: available)
     end
+    let(:value_changed) { false }
     let(:available) { true }
     let(:raw_value) { nil }
     let(:typed_value) { raw_value }
@@ -516,6 +521,40 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
             expect(subject).to be_json_eql(type.classify.to_json).at_path("_embedded/#{cf_path}/_type")
             expect(subject).to be_json_eql(value.name.to_json).at_path("_embedded/#{cf_path}/name")
           end
+        end
+      end
+
+      context "with a principal the current user cannot see" do
+        let(:value) { build(:group, id: 2) }
+
+        before do
+          allow(value).to receive(:visible?).with(current_user).and_return(false)
+        end
+
+        context "when the value was already set" do
+          it_behaves_like "has a titled link" do
+            let(:link) { cf_path }
+            let(:href) { api_v3_paths.group 2 }
+            let(:title) { value.name }
+          end
+        end
+
+        context "when the value was just set" do
+          let(:value_changed) { true }
+
+          it "renders an empty link" do
+            expect(subject).to be_json_eql({ href: nil, title: nil }.to_json).at_path("_links/#{cf_path}")
+          end
+        end
+      end
+
+      context "when a value that does not exist was just set" do
+        let(:value) { nil }
+        let(:raw_value) { "2" }
+        let(:value_changed) { true }
+
+        it_behaves_like "has an empty link" do
+          let(:link) { cf_path }
         end
       end
 
@@ -785,7 +824,9 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
     let(:represented) do
       double("represented", available_custom_fields: [custom_field])
     end
-    let(:custom_value) { instance_double(CustomValue, value:, typed_value:, available_in_project?: true) }
+    let(:custom_value) do
+      instance_double(CustomValue, value:, typed_value:, value_changed?: false, available_in_project?: true)
+    end
     let(:value) { "" }
     let(:user) { build_stubbed(:user) }
     let(:typed_value) { value }

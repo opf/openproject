@@ -440,8 +440,15 @@ RSpec.describe "API v3 memberships resource", content_type: :json do
       }.to_json
     end
 
+    let(:shared_project) { create(:project) }
+    let(:principal_shares_project) { true }
+
     before do
       own_member
+      if principal_shares_project
+        create(:member, project: shared_project, principal: current_user, roles: [other_role])
+        create(:member, project: shared_project, principal:, roles: [other_role])
+      end
       login_as current_user
 
       perform_enqueued_jobs do
@@ -517,6 +524,22 @@ RSpec.describe "API v3 memberships resource", content_type: :json do
         it "sends no mail to the principal of the member" do
           expect(ActionMailer::Base.deliveries)
             .to be_empty
+        end
+      end
+
+      context "when the current user cannot see the user" do
+        let(:principal_shares_project) { false }
+
+        it "responds with 422 and does not create the member" do
+          expect(last_response).to have_http_status(:unprocessable_entity)
+          expect(last_response.body)
+            .to be_json_eql("principal".to_json)
+            .at_path("_embedded/details/attribute")
+          expect(Member.find_by(principal:, project:)).to be_nil
+        end
+
+        it "does not disclose the user's name" do
+          expect(last_response.body).not_to include(principal.name)
         end
       end
     end
