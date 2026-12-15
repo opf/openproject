@@ -207,9 +207,9 @@ RSpec.describe "API v3 write payload with unknown or malformed properties",
 
     before { post form_path, params.to_json }
 
-    it "reports the malformed link in errorResults" do
-      expect(response).to have_http_status(:ok)
-      expect(response.parsed_body["errorResults"].to_a).not_to be_empty
+    it "responds with an error naming the attribute" do
+      expect(response).to have_http_status(:bad_request)
+      expect(response.body).to include("targetVersions")
     end
   end
 end

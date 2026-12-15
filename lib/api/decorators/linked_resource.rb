@@ -80,10 +80,17 @@ module API
       def validate_links!(links)
         raise ::API::Errors::BadRequest.new(I18n.t("api_v3.errors.bad_request.links_not_an_object")) unless links.is_a?(Hash)
 
-        invalid, = links.find { |_, link| !(link.is_a?(Hash) || (link.is_a?(Array) && link.all?(Hash))) }
+        invalid, = links.find { |_, link| !valid_link?(link) }
         return if invalid.nil?
 
         raise ::API::Errors::BadRequest.new(I18n.t("api_v3.errors.bad_request.invalid_link", key: invalid))
+      end
+
+      def valid_link?(link)
+        link = [link] if link.is_a?(Hash)
+        return false unless link.is_a?(Array) && link.all?(Hash)
+
+        link.all? { |entry| entry.key?("href") || entry["title"].to_s.present? }
       end
 
       def associated_resource_default_link(represented,
