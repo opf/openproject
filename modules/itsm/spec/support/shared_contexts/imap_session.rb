@@ -32,7 +32,8 @@ RSpec.shared_context "with a connected IMAP session" do
   let(:imap_credentials) { ITSM::Mailbox::Credentials.new(username: "support@example.com", password: "secret") }
   let(:imap_auth_strategy) { ITSM::Adapters::AuthenticationStrategies::BasicAuth.new(imap_credentials) }
   let(:imap) do
-    instance_double(Net::IMAP, starttls: nil, login: nil, select: nil, logout: nil, disconnect: nil, disconnected?: false)
+    instance_double(Net::IMAP, capable?: true, starttls: nil, login: nil, select: nil, logout: nil, disconnect: nil,
+                               disconnected?: false)
   end
   let(:imap_rejection) do
     Net::IMAP::TaggedResponse.new("RUBY0001", "NO", Net::IMAP::ResponseText.new(nil, "Rejected"), "")
