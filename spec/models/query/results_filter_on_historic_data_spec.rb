@@ -279,10 +279,6 @@ RSpec.describe Query::Results,
         expect(subject).not_to include work_package
       end
 
-      it "includes the work package id in the ids matching at the timestamps" do
-        expect(results.work_package_ids_matching_at_timestamps.pluck(:id)).to include work_package.id
-      end
-
       it "includes the work package in the work packages including formerly visible ones" do
         expect(results.work_packages_including_formerly_visible).to include work_package
       end

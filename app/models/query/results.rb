@@ -45,7 +45,10 @@ class Query::Results
     self.query = query
   end
 
-  # Returns the work packages adhering to the filters and ordered by the provided criteria (grouping and sorting)
+  # Returns the work packages that match the filters, in the sort and group order of the query.
+  # The current user can see all of these work packages now.
+  # For a historic query, a work package is included if it matches the filters at one or more timestamps.
+  # Use this method by default.
   def work_packages
     if query.historic?
       work_packages_including_formerly_visible.visible
@@ -54,25 +57,17 @@ class Query::Results
     end
   end
 
-  # For historic/baseline queries, this also returns work packages that the user could see but cannot any longer.
-  # When using this method, it is important not to reveal current attributes. This is e.g., used in the API for showing removed entries.
+  # Returns the same work packages as #work_packages.
+  # For a historic query, it also returns work packages that the current user could see at a timestamp,
+  # but cannot see now.
+  # Do not show the current attributes of these work packages.
+  # The API shows them as deleted rows in the baseline comparison.
   def work_packages_including_formerly_visible
     if query.historic?
-      sorted_work_packages.where(id: work_package_ids_matching_at_timestamps)
+      sorted_work_packages.where(id: filtered_work_packages.visible.at_timestamp(query.timestamps))
     else
       sorted_work_packages_matching_the_filters_today
     end
-  end
-
-  # For historic queries, visibility is checked at each of the timestamps.
-  def work_package_ids_matching_at_timestamps
-    matching = if query.historic?
-                 filtered_work_packages.visible.at_timestamp(query.timestamps)
-               else
-                 sorted_work_packages_matching_the_filters_today
-               end
-
-    WorkPackage.where(id: matching).select(:id)
   end
 
   private

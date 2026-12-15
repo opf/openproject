@@ -1186,8 +1186,11 @@ RSpec.describe "API v3 Work package resource",
             "#{api_v3_paths.work_packages}?timestamps=#{timestamps_param}&select=total,elements/id,elements/subject"
           end
 
-          it "does not return the work package" do
-            expect(subject.body).to be_json_eql(0.to_json).at_path("total")
+          it "fails as timestamps in the past cannot be combined with select" do
+            expect(subject.status).to eq 400
+            expect(subject.body)
+              .to be_json_eql("urn:openproject-org:api:v3:errors:InvalidQuery".to_json)
+              .at_path("errorIdentifier")
             expect(subject.body).not_to include(work_package.subject)
           end
         end
