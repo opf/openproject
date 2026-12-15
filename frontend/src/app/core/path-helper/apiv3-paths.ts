@@ -45,7 +45,7 @@ export class ApiV3Paths {
    * Preview markup path
    *
    * Primarily used from ckeditor-augmented-textarea
-   * https://github.com/opf/commonmark-ckeditor-build/
+   * https://github.com/opf/openproject/tree/dev/extensions/ckeditor-build
    *
    * @param context
    */
@@ -86,7 +86,7 @@ export class ApiV3Paths {
    * Principals autocompleter path, or null when the resource offers no user mentions
    *
    * Primarily used from ckeditor-augmented-textarea
-   * https://github.com/opf/commonmark-ckeditor-build/
+   * https://github.com/opf/openproject/tree/dev/extensions/ckeditor-build
    *
    */
   public principals(resource:HalResource, term:string|null):string|null {

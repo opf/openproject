@@ -1,40 +1,23 @@
-# OpenProject CKEditor5 build repository
+# OpenProject CKEditor build
 
-This repository acts as a separated source for the custom CKEditor5 builds referenced in OpenProject.
-
-[https://github.com/opf/openproject](https://github.com/opf/openproject)
-
-[https://github.com/ckeditor/ckeditor5](https://github.com/ckeditor/ckeditor5)
-
-## Setup
-
-### Install the dependencies
-
-```shell
-# In this repository's root (commonmark-ckeditor-build)
-npm install
-# Or with docker:
-docker compose run --rm install
-```
-
-### Reference the link in OpenProject
-
-```shell
-export OPENPROJECT_CORE=/path/to/openproject/root
-```
-
-If using the docker compose services, the `OPENPROJECT_CORE` environment variable must be set in the `.env` file.
+The custom [CKEditor 5](https://github.com/ckeditor/ckeditor5) build of OpenProject: CKEditor with the CommonMark data
+processor and the OpenProject plugins. See the
+[WYSIWYG editor concept](../../docs/development/concepts/wysiwyg-editor/README.md) for how core uses it.
 
 ## Building
 
-To build for the OpenProject core, run `npm run build` or `docker compose run --rm build`. This will override the
-`frontend/src/vendor/ckeditor/*` contents in the core repository with the newest build. You need to run this
-before opening a pull request.
+The build writes `ckeditor.js`, its source map, `ckeditor.css` and the translations to `frontend/src/vendor/ckeditor/`.
+That folder is not committed.
 
-> [!IMPORTANT]
-> Please ensure that for any changes in this repository, you have a core repository pull request with the output
-> of `npm run build`, so that all core tests can run and confirm your changes. Both pull requests should _always_ be
-> merged at the same time, never alone.
+You do not usually build by hand: the `postinstall` script of `frontend/package.json` runs `npm run setup` here, which
+installs the dependencies and builds. To build again, run one of:
+
+```shell
+# In frontend/
+npm run ckeditor:setup
+# Or in this folder
+npm run build
+```
 
 ### Updating CKEditor
 
@@ -57,11 +40,16 @@ Remove the patch when updating CKEditor to 49.1.0 or later.
 
 ## Development
 
-- Run `npm run watch`
-- Alternatively, run `docker compose up -d watch`
+Run `npm run ckeditor:watch` in `frontend/`, or `npm run watch` in this folder. esbuild then rebuilds `ckeditor.js` on
+every change. Reload the page to see the change.
 
-Now esbuild is rebuilding the bundle on every change and writing it to `frontend/src/vendor/ckeditor/*` in the
-core repository, overriding anything in there.
+With the Docker development setup, run the watch in the frontend container:
+
+```shell
+docker compose exec frontend npm run ckeditor:watch
+```
+
+Change the source, the tests and the core code that depends on them in the same pull request.
 
 ### Type checking
 

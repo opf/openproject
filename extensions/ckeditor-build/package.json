@@ -1,18 +1,30 @@
 {
-  "name": "@openproject/commonmark-ckeditor-build",
-  "version": "v11.1.1",
-  "description": "CKEditor 5 editor build with CommonMark and plugins for OpenProject.",
-  "keywords": [
-    "ckeditor5",
-    "ckeditor5-build",
-    "text editor",
-    "WYSIWYG",
-    "rich-text editor"
-  ],
-  "main": "./build/ckeditor.js",
-  "files": [
-    "build"
-  ],
+  "name": "@openproject/ckeditor-build",
+  "version": "11.1.1",
+  "private": true,
+  "description": "CKEditor 5 build with CommonMark and the OpenProject plugins. Built into frontend/src/vendor/ckeditor.",
+  "license": "(GPL-2.0 OR LGPL-2.1 OR MPL-1.1)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opf/openproject.git",
+    "directory": "extensions/ckeditor-build"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "NODE_ENV=production node bin/build.mjs && node ./bin/build-ckeditor-translations.mjs && node ./bin/build-ckeditor-styles.mjs",
+    "postinstall": "patch-package",
+    "watch": "node bin/build.mjs --watch",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "verify:build": "node bin/verify-build.mjs",
+    "test": "jest .",
+    "setup": "npm ci --include=dev --no-audit --no-fund && npm run build"
+  },
+  "dependencies": {
+    "patch-package": "^8.0.0"
+  },
   "devDependencies": {
     "@babel/core": "^7.26.10",
     "@babel/plugin-transform-modules-commonjs": "^7.26.3",
@@ -71,32 +83,11 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.71.1"
   },
-  "engines": {
-    "node": ">=6.9.0",
-    "npm": ">=3.0.0"
-  },
-  "author": "CKSource (http://cksource.com/)",
-  "license": "(GPL-2.0 OR LGPL-2.1 OR MPL-1.1)",
-  "homepage": "https://ckeditor5.github.io",
-  "bugs": "https://github.com/ckeditor/ckeditor5-build-balloon/issues",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ckeditor/ckeditor5-build-balloon.git"
-  },
-  "scripts": {
-    "build": "NODE_ENV=production node bin/build.mjs && node ./bin/build-ckeditor-translations.mjs && node ./bin/build-ckeditor-styles.mjs",
-    "preversion": "npm run build; if [ -n \"$(git status src/ckeditor.js build/ --porcelain)\" ]; then git add -u src/ckeditor.js build/ && git commit -m 'Internal: Build.'; fi",
-    "postinstall": "patch-package",
-    "watch": "node bin/build.mjs --watch",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "verify:build": "node bin/verify-build.mjs",
-    "test": "jest ."
-  },
-  "dependencies": {
-    "patch-package": "^8.0.0"
-  },
   "peerDependencies": {
     "@rails/request.js": "^0.0.13"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
   }
 }

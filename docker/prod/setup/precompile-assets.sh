@@ -15,7 +15,7 @@ else
   if [ "$DOCKER" = "1" ]; then
     rm -rf /tmp/nulldb
     # Remove node_modules and entire frontend
-    rm -rf "$APP_PATH/node_modules/" "$APP_PATH/frontend/node_modules/"
+    rm -rf "$APP_PATH/node_modules/" "$APP_PATH/frontend/node_modules/" "$APP_PATH/extensions/ckeditor-build/node_modules/"
     # Remove angular cache
     rm -rf "$APP_PATH/frontend/.angular"
     # Clean cache in root

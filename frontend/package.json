@@ -213,7 +213,9 @@
     "typecheck": "npm run typecheck:app && npm run typecheck:spec",
     "typecheck:app": "ngc -p tsconfig.app.json --noEmit",
     "typecheck:spec": "ngc -p tsconfig.spec.json --noEmit",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package && npm run ckeditor:setup",
+    "ckeditor:setup": "npm --prefix ../extensions/ckeditor-build run setup",
+    "ckeditor:watch": "npm --prefix ../extensions/ckeditor-build run watch"
   },
   "overrides": {
     "@angular/build": {

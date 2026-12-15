@@ -1,6 +1,3 @@
-build/
 node_modules/
-.idea
-.direnv
-.env
 coverage/
+.env

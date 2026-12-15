@@ -6,15 +6,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as esbuild from 'esbuild';
-
-const core = process.env.OPENPROJECT_CORE;
-
-if (!core) {
-  throw new Error("Expected OPENPROJECT_CORE to be present, but wasn't.");
-}
+import { outputDir as outdir } from './output-dir.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const outdir = path.resolve(core, 'frontend', 'src', 'vendor', 'ckeditor');
 const production = process.env.NODE_ENV === 'production';
 const watch = process.argv.includes('--watch');
 

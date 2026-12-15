@@ -7,22 +7,24 @@ keywords: WYSIWYG, CKEditor, Markdown, editor, mentions
 
 # Development concept: WYSIWYG editor
 
-OpenProject uses the CKEditor 5 WYSIWYG editor. CKEditor is a WYSIWYG framework with a lot of functionality and great flexibility (custom builds, plugins...). OpenProject's custom CKEditor build and plugins are maintained in [opf/commonmark-ckeditor-build](https://github.com/opf/commonmark-ckeditor-build).
+OpenProject uses the CKEditor 5 WYSIWYG editor. CKEditor is a WYSIWYG framework with a lot of functionality and great flexibility (custom builds, plugins...). OpenProject's custom CKEditor build and plugins are maintained in [`extensions/ckeditor-build`](https://github.com/opf/openproject/tree/dev/extensions/ckeditor-build).
 
 CKEditor is used in OpenProject as an input for string fields that require formatting, for example the description of a task, a comment or a wiki page. The collaborative editor of the _Documents_ module is a separate editor based on [BlockNote](https://www.blocknotejs.org/) and is not covered here.
 
 ## Building and loading the editor
 
-The build repository bundles CKEditor together with the OpenProject plugins. Running `npm run build` there writes the bundle to `frontend/src/vendor/ckeditor/` in this repository, where it is committed. Changes to the build repository therefore always come with a core pull request containing the new bundle. See the [build repository README](https://github.com/opf/commonmark-ckeditor-build#building) for details and for a watch mode during development.
+`extensions/ckeditor-build` bundles CKEditor together with the OpenProject plugins. The `postinstall` script of `frontend/package.json` installs its dependencies and builds it into `frontend/src/vendor/ckeditor/`, which is not committed. An editor change and the core changes that depend on it therefore land in one pull request, and core CI tests them together.
+
+To rebuild on every change during development, run `npm run ckeditor:watch` in `frontend/`. To rebuild once, run `npm run ckeditor:setup`. See the [build README](https://github.com/opf/openproject/tree/dev/extensions/ckeditor-build#readme) for details.
 
 In the frontend, the [`CKEditorSetupService`](https://github.com/opf/openproject/blob/dev/frontend/src/app/shared/components/editor/components/ckeditor/ckeditor-setup.service.ts) loads the bundle dynamically from `core-vendor/ckeditor/ckeditor` when an editor is first needed.
 
 ## TypeScript declarations in OpenProject core
 
 > [!IMPORTANT]
-> Import CKEditor declarations with `import type` from version-pinned development dependencies. Runtime code must continue using the vendored build in `frontend/src/vendor/ckeditor/`; do not add runtime imports from the npm packages.
+> Import CKEditor declarations with `import type` from version-pinned development dependencies. Runtime code must continue using the build in `frontend/src/vendor/ckeditor/`; do not add runtime imports from the npm packages.
 >
-> When updating the vendored build, update all direct `@ckeditor/ckeditor5-*` development dependencies in `frontend/package.json` to the exact CKEditor version used by that build and regenerate `frontend/package-lock.json`.
+> When updating CKEditor in `extensions/ckeditor-build`, update all direct `@ckeditor/ckeditor5-*` development dependencies in `frontend/package.json` to the same exact version and regenerate `frontend/package-lock.json`.
 
 The version is also recorded in the vendored source map's `ckeditor5-utils` source. Run application/spec typechecks and the editor browser specs after updating.
 
@@ -32,7 +34,7 @@ The version is also recorded in the vendored source map's `ckeditor5-utils` sour
 
 All formatted string field values are saved in the backend in [Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) format.
 
-The `CommonMarkDataProcessor` class (`src/commonmark/commonmarkdataprocessor.ts` in the build repository) converts between the Markdown of the backend and the HTML that CKEditor needs:
+The `CommonMarkDataProcessor` class (`extensions/ckeditor-build/src/commonmark/commonmarkdataprocessor.ts`) converts between the Markdown of the backend and the HTML that CKEditor needs:
 
 - Its `toView` method turns Markdown into HTML using [markdown-it](https://github.com/markdown-it/markdown-it) (with task list support).
 - Its `toData` method turns the HTML output of CKEditor back into Markdown using [Turndown](https://github.com/mixmark-io/turndown) and the `turndown-plugin-gfm` plugin.
@@ -133,7 +135,7 @@ return editorClass.create({
 
 As an example, let's take a look at our mention feature that allows mentioning colleagues in CKEditor with an autocomplete. The backend will send them as mention tags inside the raw Markdown (i.e., `<mention class="mention" data-type="user" data-id="1" data-text="@userName">@userName</mention>`).
 
-The converters below are simplified excerpts. For the full code, including work package and emoji mentions, see `src/mentions/mentions-caster.ts` and `src/commonmark/commonmarkdataprocessor.ts` in the [build repository](https://github.com/opf/commonmark-ckeditor-build).
+The converters below are simplified excerpts. For the full code, including work package and emoji mentions, see `src/mentions/mentions-caster.ts` and `src/commonmark/commonmarkdataprocessor.ts` in `extensions/ckeditor-build`.
 
 In order to get it working, we did the following steps:
 

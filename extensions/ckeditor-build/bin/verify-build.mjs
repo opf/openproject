@@ -2,11 +2,12 @@
 /* eslint-env node */
 
 // Asserts that a directory holds a usable editor build. Without an argument,
-// checks the build in the OpenProject core checkout.
+// checks the build in frontend/src/vendor/ckeditor.
 // Usage: node bin/verify-build.mjs [build directory]
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { outputDir } from './output-dir.mjs';
 
 // The webpack build was 1.3 MB, and CKEditor 49 brought the build to 1.6 MB.
 // Fail well before a regression doubles it.
@@ -16,15 +17,7 @@ const MAX_BUNDLE_BYTES = 1_700_000;
 const MAX_SOURCE_MAP_BYTES = 9_000_000;
 const MIN_LOCALES = 50;
 
-const core = process.env.OPENPROJECT_CORE;
-const dir = process.argv[2]
-  ?? (core && path.resolve(core, 'frontend', 'src', 'vendor', 'ckeditor'));
-
-if (!dir) {
-  console.error('Usage: node bin/verify-build.mjs [build directory]');
-  console.error('Set OPENPROJECT_CORE to leave out the build directory.');
-  process.exit(1);
-}
+const dir = process.argv[2] ?? outputDir;
 
 const failures = [];
 
