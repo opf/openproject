@@ -107,8 +107,7 @@ module WorkPackages
         def delivery_icon_color
           case delivery.state
           in :failed then :danger
-          in :pending then :muted
-          in :delivered then :severe
+          in :pending | :delivered then :severe
           end
         end
 
