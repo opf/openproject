@@ -28,6 +28,12 @@
 #++
 
 RSpec.shared_examples "a delete service journalizing the affected work packages" do
+  def enqueued_work_package_ids
+    enqueued_jobs
+      .select { it["job_class"] == job_class.name }
+      .map { it["arguments"].first["work_package_ids"] }
+  end
+
   it "enqueues a single journalization job for them, on behalf of the service user" do
     ids = affected_work_package_ids
 
@@ -49,22 +55,26 @@ RSpec.shared_examples "a delete service journalizing the affected work packages"
   it "enqueues the journalization in slices" do
     stub_const("#{described_class}::WORK_PACKAGES_PER_JOB", 2)
     ids = affected_work_package_ids + [add_affected_work_package, add_affected_work_package]
-    slices = []
-    allow(job_class).to receive(:perform_later) { |work_package_ids:, **| slices << work_package_ids }
+    clear_enqueued_jobs
 
     service.call
 
-    expect(slices.map(&:size)).to eq([2, 1])
-    expect(slices.flatten).to match_array(ids)
+    expect(enqueued_work_package_ids.map(&:size)).to eq([2, 1])
+    expect(enqueued_work_package_ids.flatten).to match_array(ids)
   end
 
   context "when no work package is affected" do
     let(:service) { described_class.new(user: service_user, model: unaffected_record) }
 
+    before do
+      service
+      clear_enqueued_jobs
+    end
+
     it "enqueues nothing" do
       service.call
 
-      expect(job_class).not_to have_been_enqueued
+      expect(enqueued_jobs).to be_empty
     end
   end
 
@@ -72,11 +82,12 @@ RSpec.shared_examples "a delete service journalizing the affected work packages"
     before do
       affected_work_package_ids
       record.class.where(id: record.id).delete_all
+      clear_enqueued_jobs
     end
 
     it "succeeds without enqueueing anything" do
       expect(service.call).to be_success
-      expect(job_class).not_to have_been_enqueued
+      expect(enqueued_jobs).to be_empty
     end
   end
 
@@ -84,17 +95,23 @@ RSpec.shared_examples "a delete service journalizing the affected work packages"
     before do
       affected_work_package_ids
       allow(record).to receive(:destroy).and_return(false)
+      clear_enqueued_jobs
     end
 
     it "fails and enqueues nothing" do
       expect(service.call).to be_failure
-      expect(job_class).not_to have_been_enqueued
+      expect(enqueued_jobs).to be_empty
     end
   end
 
   context "without the permission" do
     let(:service) { described_class.new(user: create(:user), model: record) }
-    let!(:result) { service.call }
+    let!(:result) do
+      affected_work_package_ids
+      service
+      clear_enqueued_jobs
+      service.call
+    end
 
     it "fails as unauthorized" do
       expect(result).to be_failure
@@ -106,7 +123,7 @@ RSpec.shared_examples "a delete service journalizing the affected work packages"
     end
 
     it "enqueues nothing" do
-      expect(job_class).not_to have_been_enqueued
+      expect(enqueued_jobs).to be_empty
     end
   end
 end

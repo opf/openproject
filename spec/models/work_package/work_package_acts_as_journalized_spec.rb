@@ -1331,10 +1331,6 @@ RSpec.describe WorkPackage do
     end
 
     it_behaves_like "consecutive record deletions within aggregation time" do
-      let(:deletion_type) { "label_deleted" }
-      let(:key_prefix) { "label" }
-      let(:other_deletion_type) { "category_deleted" }
-
       def deletion_cause(ids, names)
         Journal::CausedByLabelDeletion.new(label_ids: ids, label_names: names)
       end
@@ -1345,10 +1341,6 @@ RSpec.describe WorkPackage do
     end
 
     it_behaves_like "consecutive record deletions within aggregation time" do
-      let(:deletion_type) { "category_deleted" }
-      let(:key_prefix) { "category" }
-      let(:other_deletion_type) { "label_deleted" }
-
       def deletion_cause(ids, names)
         Journal::CausedByCategoryDeletion.new(category_ids: ids, category_names: names)
       end
