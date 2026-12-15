@@ -65,24 +65,6 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
         end
       end
 
-      context "when the work package only has the single-value category set" do
-        before { WorkPackageCategory.where(work_package:).delete_all }
-
-        it "hands it to the job, which journals the removal" do
-          expect { call_and_journalize }
-            .to change { work_package.journals.count }.by(1)
-        end
-      end
-
-      context "when the work package only has the category in the join table" do
-        before { work_package.update_column(:category_id, nil) }
-
-        it "hands it to the job, which journals the removal" do
-          expect { call_and_journalize }
-            .to change { work_package.journals.count }.by(1)
-        end
-      end
-
       context "when more work packages have the category than fit in one job" do
         before do
           stub_const("#{described_class}::WORK_PACKAGES_PER_JOB", 1)
@@ -134,14 +116,6 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
       end
     end
 
-    describe "reassigning" do
-      it "moves the work package to the given category" do
-        service.call(reassign_to: other_category)
-
-        expect(work_package.reload.category).to eq other_category
-      end
-    end
-
     describe "journaling" do
       shared_examples "a journaled category deletion" do
         context "when deleting the category" do
@@ -162,6 +136,24 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
               .to eq [category.id.to_s, other_category.id.to_s]
             expect(journaled_category_ids(work_package)).to contain_exactly(other_category.id)
           end
+        end
+      end
+
+      context "when the work package only has the single-value category set" do
+        before { WorkPackageCategory.where(work_package:).delete_all }
+
+        it "journals the removal" do
+          expect { call_and_journalize }
+            .to change { work_package.journals.count }.by(1)
+        end
+      end
+
+      context "when the work package only has the category in the join table" do
+        before { work_package.update_column(:category_id, nil) }
+
+        it "journals the removal" do
+          expect { call_and_journalize }
+            .to change { work_package.journals.count }.by(1)
         end
       end
 

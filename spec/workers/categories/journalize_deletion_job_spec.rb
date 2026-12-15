@@ -57,6 +57,27 @@ RSpec.describe Categories::JournalizeDeletionJob, type: :job, with_settings: { j
     expect { perform }.not_to change(Journal, :count)
   end
 
+  context "when subscribed to journal creation events" do
+    let(:events) { [] }
+    let!(:subscription) { OpenProject::Notifications.subscribe(OpenProject::Events::JOURNAL_CREATED) { events << it } }
+
+    after { OpenProject::Notifications.unsubscribe(OpenProject::Events::JOURNAL_CREATED, subscription) }
+
+    it "publishes no event" do
+      perform
+
+      expect(events).to be_empty
+    end
+  end
+
+  context "when a work package was deleted before the job runs" do
+    before { work_packages.first.reload.destroy }
+
+    it "journals the remaining work package" do
+      expect { perform }.to change { work_packages.last.journals.count }.by(1)
+    end
+  end
+
   context "when another user saves the work package between the deletion and the job run" do
     let(:other_user) { create(:user) }
     let(:work_package) { work_packages.first.reload }
