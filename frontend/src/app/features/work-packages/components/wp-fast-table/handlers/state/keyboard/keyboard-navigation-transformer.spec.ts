@@ -920,6 +920,43 @@ describe('KeyboardNavigationTransformer', () => {
     });
   });
 
+  describe('on group sums rows without any sum shown', () => {
+    const mountWithoutShownSums = () => mount({
+      ...grouped,
+      columns: ['id', 'subject', 'status'],
+      configuration: { dragAndDropEnabled: true },
+      groups: grouped.groups!.map((group) => ({ ...group, sums: { estimatedTime: 3 } as never })),
+    });
+
+    it('marks every navigable cell as skipped', async () => {
+      const table = await mountWithoutShownSums();
+
+      expect(navigableCells(table.groupSums(0)).map((sumsCell) => sumsCell.hasAttribute(skippedCellAttribute)))
+        .toEqual([true, true, true]);
+    });
+
+    it('ArrowDown in cell focus passes over the row', async () => {
+      const table = await mountWithoutShownSums();
+      cell(table.row('2'), 1).focus();
+
+      pressActive('ArrowDown');
+
+      expect(cell(table.groupHeader(1), 0)).toHaveFocus();
+    });
+
+    it('ArrowUp and ArrowDown leave the row from a cell focused on it', async () => {
+      const table = await mountWithoutShownSums();
+      cell(table.groupSums(0), 1).focus();
+
+      pressActive('ArrowUp');
+      expect(cell(table.row('2'), 1)).toHaveFocus();
+
+      cell(table.groupSums(0), 1).focus();
+      pressActive('ArrowDown');
+      expect(cell(table.groupHeader(1), 0)).toHaveFocus();
+    });
+  });
+
   it('adoptOverlay keeps the return path for an overlay that already holds focus', async () => {
     const table = await mount();
     const origin = { key: wpOccurrenceKey('1'), cell: null, desiredColumn: null };

@@ -112,12 +112,15 @@ function moveRows(
 ):NavResult {
   const cellFocus = position.cell !== null;
   const visible = visibleIndexes(rows, cellFocus);
-  const at = visible.indexOf(currentIndex);
-  const target = visible[Math.min(Math.max(at + delta, 0), visible.length - 1)];
+  const above = visible.filter((index) => index < currentIndex).length;
+  const onStop = visible[above] === currentIndex;
 
-  if (at === -1 || target === currentIndex) {
+  if ((delta > 0 && above + (onStop ? 1 : 0) >= visible.length) || (delta < 0 && above === 0)) {
     return NONE;
   }
+
+  const step = above + delta - (!onStop && delta > 0 ? 1 : 0);
+  const target = visible[Math.min(Math.max(step, 0), visible.length - 1)];
 
   return toResult(landOn(rows[target], cellFocus, position.desiredColumn), position);
 }
@@ -276,7 +279,10 @@ export function reconcilePosition(
   const kept = rows[index];
 
   if (kept && !kept.hidden) {
-    const cell = previous.cell === null || kept.cellCount === 0 ? null : Math.min(previous.cell, kept.cellCount - 1);
+    const stops = stopsOf(kept);
+    const cell = previous.cell === null || stops.length === 0
+      ? null
+      : nearestStop(stops, Math.min(previous.cell, kept.cellCount - 1));
     return positionOn(kept, cell, previous.desiredColumn);
   }
 

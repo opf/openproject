@@ -271,6 +271,34 @@ describe('focus position model', () => {
       expect(computeNextPosition(rows, cell('C', 1), 'ArrowDown', 5)).toEqual(move(cell('totals', 1)));
       expect(computeNextPosition(rows, row('C'), 'ArrowDown', 5)).toEqual(move(row('0:sums')));
     });
+
+    it('cell focus on a row whose every cell is skipped still moves up and down', () => {
+      const rows = withSkippedSums([0, 1, 2, 3]);
+
+      expect(computeNextPosition(rows, cell('0:sums', 1), 'ArrowDown', 5)).toEqual(move(cell('totals', 1)));
+      expect(computeNextPosition(rows, cell('0:sums', 1), 'ArrowUp', 5)).toEqual(move(cell('C', 1)));
+      expect(computeNextPosition(rows, cell('0:sums', 1), 'PageUp', 2)).toEqual(move(cell('0:header', 0, 1)));
+      expect(computeNextPosition(rows, cell('0:sums', 1), 'PageDown', 5)).toEqual(move(cell('totals', 1)));
+    });
+
+    it('cell focus on a row whose every cell is skipped is none past the edges', () => {
+      const rows = buildRows().map((r) => (r.key === 'totals' || r.key === 'header' ? { ...r, skipped: [0, 1, 2] } : r));
+
+      expect(computeNextPosition(rows, cell('totals', 1), 'ArrowDown', 5)).toEqual({ type: 'none' });
+      expect(computeNextPosition(rows, cell('totals', 1), 'ArrowUp', 5)).toEqual(move(cell('0:sums', 1)));
+      expect(computeNextPosition(rows, cell('header', 1), 'ArrowUp', 5)).toEqual({ type: 'none' });
+      expect(computeNextPosition(rows, cell('header', 1), 'ArrowDown', 5)).toEqual(move(cell('A', 1)));
+    });
+
+    it('reconcilePosition moves a cell that is now skipped to the nearest stop', () => {
+      expect(reconcilePosition(withSkippedSums([1, 2]), cell('0:sums', 2), 5)).toEqual(cell('0:sums', 3, 2));
+      expect(reconcilePosition(withSkippedSums([1, 2]), cell('0:sums', 1), 5)).toEqual(cell('0:sums', 0, 1));
+    });
+
+    it('reconcilePosition falls back to row focus when every cell of the row is skipped', () => {
+      expect(reconcilePosition(withSkippedSums([0, 1, 2, 3]), cell('0:sums', 1), 5))
+        .toEqual({ ...row('0:sums'), desiredColumn: 1 });
+    });
   });
 
   it('computeNextPosition on a hidden current row is none for every key', () => {
