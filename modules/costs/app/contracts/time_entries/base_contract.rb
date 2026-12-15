@@ -49,7 +49,6 @@ module TimeEntries
     validate :validate_entity
     validate :validate_user
     validate :validate_user_can_access_entity
-    validate :validate_user_exists
 
     validates :spent_on,
               date: { before_or_equal_to: Proc.new { Date.new(9999, 12, 31) },
@@ -100,22 +99,17 @@ module TimeEntries
       errors.add :entity, :invalid if entity_invisible? || entity_not_in_project?
     end
 
-    def validate_user_exists
-      errors.add :user_id, :does_not_exist if model.user.is_a?(Users::InexistentUser)
-    end
-
     def validate_user
-      return unless model.user || model.user_id_changed?
-      return if model.user.is_a?(Users::InexistentUser)
+      return unless model.user_id_changed?
       return if model.user == model.logged_by
 
       if user_invisible?
-        errors.add :user_id, :invalid
+        errors.add :user_id, :does_not_exist
       end
     end
 
     def validate_user_can_access_entity
-      return unless existing_user? && model.entity
+      return unless known_user? && model.entity
       # The acting user's access is already covered by validate_entity
       return if model.user == user
       return unless user_or_entity_changed?
@@ -124,8 +118,8 @@ module TimeEntries
       errors.add :user_id, :no_access_to_entity
     end
 
-    def existing_user?
-      model.user.present? && !model.user.is_a?(Users::InexistentUser)
+    def known_user?
+      model.user.present? && !(model.user_id_changed? && user_invisible?)
     end
 
     def user_or_entity_changed?

@@ -56,7 +56,12 @@ module API
 
         def create_link_lambda(name, getter: "#{name}_id")
           ->(*) {
-            v3_path = API::V3::Principals::PrincipalType.for(represented.send(name))
+            principal = represented.send(name)
+            if represented.send(getter) && represented.send(:"#{getter}_changed?") && !principal&.visible?(current_user)
+              next({ href: nil })
+            end
+
+            v3_path = API::V3::Principals::PrincipalType.for(principal)
 
             instance_exec(&self.class.associated_resource_default_link_lambda(name,
                                                                               v3_path:,
@@ -66,10 +71,7 @@ module API
           }
         end
 
-        def create_setter_lambda(name,
-                                 property_name: name,
-                                 association: name,
-                                 namespaces: %i(groups users placeholder_users))
+        def create_setter_lambda(name, property_name: name, namespaces: %i(groups users placeholder_users))
           ->(fragment:, **) {
             ::API::Decorators::LinkObject
               .new(represented,
@@ -78,11 +80,6 @@ module API
                    getter: :"#{name}_id",
                    setter: :"#{name}_id=")
               .from_hash(fragment)
-
-            id = represented.send(:"#{name}_id")
-            if id && !Principal.find_by(id:)&.visible?(current_user)
-              represented.send(:"#{association}=", ::Users::InexistentUser.new)
-            end
           }
         end
 

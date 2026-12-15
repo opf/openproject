@@ -555,6 +555,21 @@ RSpec.describe "API v3 Work package resource",
                 let(:assigned_user) { placeholder_user }
               end
             end
+
+            context "with a user already set, although not visible" do
+              let(:hidden_user) { create(:user) }
+              let(:user_href) { api_v3_paths.user hidden_user.id }
+
+              before do
+                work_package.update_columns(assigned_to_id: hidden_user.id, responsible_id: hidden_user.id)
+              end
+
+              include_context "patch request"
+
+              it_behaves_like "valid user assignment" do
+                let(:assigned_user) { hidden_user }
+              end
+            end
           end
 
           describe "invalid" do
