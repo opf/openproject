@@ -1040,6 +1040,7 @@ tr:
       label_filter_add: Filtre ekle
       label_filter_by_text: Metne göre filtrele
       label_options: Ayarlar
+      label_related_information: Related information
       limited_results: Manuel sıralama modunda yalnızca %{count} iş paketi gösterilebilir. Lütfen filtreleyerek sonuçları azaltın veya otomatik sıralamaya geçin.
       message_error_during_bulk_delete: İş paketleri silinmeye çalışılırken bir hata oluştu.
       message_successful_bulk_delete: İş paketleri başarıyla silindi.

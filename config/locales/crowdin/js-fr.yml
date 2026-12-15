@@ -348,7 +348,7 @@ fr:
     general_text_no: non
     general_text_yes: oui
     global_search:
-      all_keywords_must_be_included: All keywords must be included
+      all_keywords_must_be_included: Tous les mots-clés doivent être inclus
       all_projects: Dans tous les projets
       close_search: Fermer la recherche
       current_project: Dans ce projet
@@ -971,8 +971,8 @@ fr:
         addition_label: Ajouté à la vue dans la période de temps de comparaison
         column_incompatible: Cette colonne n'affiche pas les changements en mode Référence.
         modification_label: Modifié dans la période de temps de comparaison
-        previous_date_tooltip: 'Previous date: %{date}'
-        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
+        previous_date_tooltip: 'Date précédente : %{date}'
+        previous_dates_tooltip: 'Dates précédentes : %{start_date} - %{finish_date}'
         removal_label: Retiré de la vue pendant la période de temps de comparaison
       bulk_actions:
         delete: Supprimer en bloc
@@ -1040,6 +1040,7 @@ fr:
       label_filter_add: Ajouter un filtre
       label_filter_by_text: Filtrer par texte
       label_options: Options
+      label_related_information: Informations connexes
       limited_results: Seuls %{count} lots de travaux peuvent être affichés en mode de tri manuel. Réduisez le nombre de résultats en appliquant des filtres ou passez au tri automatique.
       message_error_during_bulk_delete: Une erreur s'est produite lors de la tentative de suppression des lots de travaux.
       message_successful_bulk_delete: Les lots de travaux ont été supprimés.

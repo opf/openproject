@@ -34,8 +34,20 @@ module MemberHelper
     @send_notification = send_notification
 
     user_ids.each do |id|
-      yield permitted_params.member.merge(user_id: id, project: @project)
+      yield permitted_params.member.merge(user_id: id, project: @project), create_member_contract_class(id)
     end
+  end
+
+  def create_member_contract_class(user_id)
+    if invited_by_email_user_ids.include?(user_id.to_i)
+      Members::CreateWithoutVisibilityCheckContract
+    else
+      Members::CreateContract
+    end
+  end
+
+  def invited_by_email_user_ids
+    @invited_by_email_user_ids ||= Set.new
   end
 
   def user_ids
@@ -69,6 +81,7 @@ module MemberHelper
     return unless user_allowed_to_invite?(current_user) && enterprise_allow_new_users?
 
     user = User.find_by_mail(email) || UserInvitation.invite_new_user(email:, send_notification:)
+    invited_by_email_user_ids << user.id if user
     user&.id
   end
 

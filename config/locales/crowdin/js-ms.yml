@@ -1031,6 +1031,7 @@ ms:
       label_filter_add: Tambah penyaring
       label_filter_by_text: Menyaring secara teks
       label_options: Pilihan
+      label_related_information: Related information
       limited_results: Hanya %{count} pakej kerja boleh ditunjukkan dalam mod penyusunan manual. Sila kurangkan hasil dengan menyaring, atau tukar ke penyusunan secara automatik.
       message_error_during_bulk_delete: Ralat berlaku semasa cuba untuk memadam pakej kerja.
       message_successful_bulk_delete: Berjaya memadamkan pakej kerja.

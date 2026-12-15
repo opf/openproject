@@ -1040,6 +1040,7 @@ nl:
       label_filter_add: Filter toevoegen
       label_filter_by_text: Filter op tekst
       label_options: Opties
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Een fout is opgetreden bij het proberen verwijderen van werkpakketten.
       message_successful_bulk_delete: Werkpakketten succesvol verwijderd.

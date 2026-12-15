@@ -1040,6 +1040,7 @@ hy:
       label_filter_add: Ավելացնել զտիչ
       label_filter_by_text: Զտել ըստ տեքստի
       label_options: Ընտրանքներ
+      label_related_information: Related information
       limited_results: Ձեռքով դասավորման ռեժիմում կարող է ցուցադրվել միայն %{count} աշխատանքային փաթեթ։ Խնդրում ենք կրճատել արդյունքները զտման միջոցով կամ անցնել ավտոմատ դասավորման։
       message_error_during_bulk_delete: Աշխատանքային փաթեթները ջնջելու փորձի ժամանակ սխալ առաջացավ։
       message_successful_bulk_delete: Աշխատանքային փաթեթները հաջողությամբ ջնջվել են։

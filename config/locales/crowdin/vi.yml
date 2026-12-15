@@ -8354,6 +8354,9 @@ vi:
         link_message: Cấu hình các quy trình công việc trong quản trị.
         message: 'Không có quy trình làm việc nào được định cấu hình cho vai trò ''Trình chỉnh sửa gói công việc''. Nếu không có quy trình làm việc, nội dung được chia sẻ với người dùng không thể thay đổi trạng thái của gói công việc. Quy trình làm việc có thể được sao chép. Chọn loại nguồn (ví dụ: ''Nhiệm vụ'') và vai trò nguồn (ví dụ: ''Thành viên''). Sau đó chọn loại mục tiêu. Để bắt đầu, bạn có thể chọn tất cả các loại làm mục tiêu. Cuối cùng, chọn vai trò ''Trình chỉnh sửa gói công việc'' làm mục tiêu và nhấn ''Sao chép''. Sau khi đã tạo các giá trị mặc định, hãy tinh chỉnh quy trình làm việc như bạn thực hiện với mọi vai trò khác.'
         title: Thiếu luồng công việc để chia sẻ gói công việc
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

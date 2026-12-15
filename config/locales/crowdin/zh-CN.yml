@@ -8338,6 +8338,9 @@ zh-CN:
         link_message: 在管理中配置工作流。
         message: 没有为"工作包编辑者"角色配置工作流。没有工作流，共享用户就无法更改工作包的状态。工作流可以复制。选择一个源类型（例如"任务"）和源角色（例如"成员"）。然后选择目标类型。一开始，您可以将所有类型都选择为目标类型。最后，选择"工作包编辑者"角色作为目标，然后点击"复制"。在创建默认设置之后，像对其他角色一样进行微调，对工作流进行详细调整。
         title: 工作包共享缺少工作流
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

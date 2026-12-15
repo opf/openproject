@@ -1038,6 +1038,7 @@ es:
       label_filter_add: Añadir filtro
       label_filter_by_text: Filtrar por texto
       label_options: Opciones
+      label_related_information: Related information
       limited_results: En el modo de ordenación manual, solo puede mostrarse un máximo de %{count} paquetes de trabajo. Filtre para reducir el número de resultados, o bien cambie a ordenación automática.
       message_error_during_bulk_delete: Ha ocurrido un error intentado eliminar los paquetes de trabajo.
       message_successful_bulk_delete: Paquetes de trabajo eliminados exitosamente.

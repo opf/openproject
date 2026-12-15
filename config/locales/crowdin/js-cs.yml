@@ -1062,6 +1062,7 @@ cs:
       label_filter_add: Přidat filtr
       label_filter_by_text: Filtrovat podle textu
       label_options: Možnosti
+      label_related_information: Related information
       limited_results: Pouze %{count} pracovních balíčků může být zobrazeno v ručním režimu třídění. Snížte výsledky filtrováním, nebo přepněte na automatické třídění.
       message_error_during_bulk_delete: Při pokusu o odstranění pracovních balíčků došlo k chybě.
       message_successful_bulk_delete: Pracovní balíčky úspěšně odstraněny.

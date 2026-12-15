@@ -1058,6 +1058,7 @@ uk:
       label_filter_add: Додати фільтр
       label_filter_by_text: Фільтрування за текстом
       label_options: Опції
+      label_related_information: Related information
       limited_results: 'Показати в ручному режимі сортування можна лише стільки робочих пакетів: %{count}. Зменште кількість результатів за допомогою фільтрації або виберіть автоматичне сортування.'
       message_error_during_bulk_delete: Сталася помилка під час спроби вилучення пакету робіт.
       message_successful_bulk_delete: Успішно видалено пакет робіт.
