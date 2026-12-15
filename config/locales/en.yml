@@ -1096,6 +1096,7 @@ en:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: "The specified assignee does not exist."
               format: "%{message}"
             category:
               does_not_exist: "The specified category does not exist."
