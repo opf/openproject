@@ -42,7 +42,9 @@ module LlmConnections
       }.freeze
 
       def call
-        component_wrapper do
+        # The status column is multi-line so we opt out of the cell ellipsis (-no-ellipsis).
+        # We add a clipping wrapper to prevent overflows.
+        component_wrapper(style: "min-width: 0; overflow: hidden") do
           safe_join([status_line, progress_percentage, failed_work_packages, error_message].compact)
         end
       end
@@ -74,7 +76,7 @@ module LlmConnections
       def progress_bar
         return unless indexing_progress
 
-        render(Primer::Beta::ProgressBar.new(size: :small, flex: 1, style: "min-width: 10rem",
+        render(Primer::Beta::ProgressBar.new(size: :small, style: "width: 10rem",
                                              test_selector: "llm-semantic-index--progress-#{semantic_index.id}")) do |bar|
           bar.with_item(percentage: indexing_progress.percentage(indexing_progress.indexed_count), bg: :success_emphasis)
           bar.with_item(percentage: indexing_progress.percentage(indexing_progress.failed_count), bg: :danger_emphasis)
