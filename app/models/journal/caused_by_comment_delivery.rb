@@ -30,7 +30,7 @@
 class Journal::CausedByCommentDelivery < CauseOfChange::Base
   TYPE = "comment_delivery"
 
-  def initialize(audience:, status:, error_code: nil)
-    super(TYPE, { "audience" => audience, "status" => status, "error_code" => error_code }.compact)
+  def initialize(audience:, journal_id:, status:, error_code: nil)
+    super(TYPE, { "audience" => audience, "journal_id" => journal_id, "status" => status, "error_code" => error_code }.compact)
   end
 end

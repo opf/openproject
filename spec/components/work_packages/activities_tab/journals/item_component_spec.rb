@@ -208,7 +208,8 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
     context "with a comment delivery cause" do
       let(:journal) do
         create(:work_package_journal, journable: work_package, user: User.system, notes: "", version: 2,
-                                      cause: Journal::CausedByCommentDelivery.new(audience: "letter", status: "failed").to_hash)
+                                      cause: Journal::CausedByCommentDelivery.new(audience: "letter", journal_id: 1,
+                                                                                  status: "failed").to_hash)
       end
       let(:letter) { instance_double(WorkPackages::CommentAudience, recorded_delivery: delivery) }
       let(:delivery) { WorkPackages::CommentDelivery.new(state: :failed, label: "Letter not sent", icon: :alert) }
