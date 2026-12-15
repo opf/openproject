@@ -955,6 +955,7 @@ en:
               forbidden: "Timestamps contain forbidden values: %{values}"
               format: "%{message}"
               invalid: "Timestamps contain invalid values: %{values}"
+              not_combinable_with_select: "Timestamps in the past cannot be combined with select."
           can_only_be_modified_by_owner: "The query can only be modified by its owner."
           filters:
             custom_fields:
