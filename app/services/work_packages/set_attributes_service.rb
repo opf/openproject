@@ -466,6 +466,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     return work_package.category_ids_replacements if work_package.override_categories?
     # TODO: remove on FND-288
     return Array(work_package.category_id) if work_package.category_id_changed?
+    return Array(work_package.category_id) unless Setting::WorkPackageMultipleCategories.active?
 
     work_package.category_ids
   end
