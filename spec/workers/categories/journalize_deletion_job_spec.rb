@@ -81,6 +81,25 @@ RSpec.describe Categories::JournalizeDeletionJob, type: :job, with_settings: { j
     end
   end
 
+  context "when the journal already lists this category among two deleted ones",
+          with_settings: { journal_aggregation_time_minutes: 5 } do
+    let(:other_category) { create(:category, project: category.project) }
+    let(:work_package) { work_packages.first.reload }
+
+    before do
+      other_category.destroy
+      described_class.perform_now(work_package_ids: [work_package.id], category_id:, category_name:, user_id:)
+      described_class.perform_now(work_package_ids: [work_package.id],
+                                  category_id: other_category.id,
+                                  category_name: other_category.name,
+                                  user_id:)
+    end
+
+    it "adds no journal when run again for the first category" do
+      expect { perform }.not_to change { work_package.journals.count }
+    end
+  end
+
   context "when a work package was deleted before the job runs" do
     before { work_packages.first.reload.destroy }
 

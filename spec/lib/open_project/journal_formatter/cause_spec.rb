@@ -794,6 +794,14 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
           expect(cause).to render_html_variant("<strong>Categories removed:</strong> 'Frontend', 'Backend' were deleted")
         end
       end
+
+      context "when the cause has no names" do
+        subject(:cause) { { "type" => "category_deleted", "category_ids" => [42] } }
+
+        it "renders the heading" do
+          expect(cause).to render_html_variant(a_string_including("<strong>Category removed:</strong>"))
+        end
+      end
     end
 
     context "when the category name contains HTML" do
