@@ -257,11 +257,18 @@ class Notifications::CreateFromModelService
     potential_text = +""
     potential_text << journal.notes if journal.try(:notes)
 
-    %i[description subject content].each do |field|
+    (%i[description subject content] + text_custom_field_keys).each do |field|
       potential_text << "\n#{added_text(field)}" if journal.details[field].present?
     end
 
     potential_text.gsub(QUOTED_LINES_PATTERN, "")
+  end
+
+  def text_custom_field_keys
+    ids = journal.details.keys.grep(/\Acustom_fields_\d+\z/).map { |key| key.delete_prefix("custom_fields_").to_i }
+    return [] if ids.empty?
+
+    CustomField.where(id: ids, field_format: "text", admin_only: false).pluck(:id).map { |id| "custom_fields_#{id}" }
   end
 
   def added_text(field)
