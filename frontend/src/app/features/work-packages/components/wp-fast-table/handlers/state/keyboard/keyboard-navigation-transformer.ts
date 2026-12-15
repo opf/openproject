@@ -654,7 +654,7 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
     const occurrence = this.table.ledger.byKey(row.key);
     if (occurrence?.workPackageId) {
       this.wpTableHierarchies.toggle(occurrence.workPackageId);
-      if (occurrence.element) announceRowExpansion(this.table, occurrence.element);
+      announceRowExpansion(this.table, occurrence.element);
     }
   }
 

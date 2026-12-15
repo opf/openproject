@@ -25,16 +25,16 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { announceRowExpansion } from '../../helpers/row-expansion';
 import { Injector } from '@angular/core';
 import { States } from 'core-app/core/states/states.service';
 import { TableEventComponent, TableEventHandler } from 'core-app/features/work-packages/components/wp-fast-table/handlers/table-handler-registry';
 import { WorkPackageViewHierarchiesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy.service';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
+import { EventType } from 'core-app/features/work-packages/routing/wp-view-base/event-handling/event-handler-registry';
+import { announceRowExpansion } from '../../helpers/row-expansion';
 import { tableRowClassName } from '../../builders/rows/single-row-builder';
 import { WorkPackageTable } from '../../wp-fast-table';
 import { ClickOrEnterHandler } from '../click-or-enter-handler';
-import { EventType } from 'core-app/features/work-packages/routing/wp-view-base/event-handling/event-handler-registry';
 
 export class HierarchyClickHandler extends ClickOrEnterHandler implements TableEventHandler {
   // Injections
@@ -62,7 +62,7 @@ export class HierarchyClickHandler extends ClickOrEnterHandler implements TableE
     const wpId = element?.dataset.workPackageId ?? '';
 
     this.wpTableHierarchies.toggle(wpId);
-    if (element) announceRowExpansion(table, element);
+    announceRowExpansion(table, element);
 
     evt.stopImmediatePropagation();
     evt.preventDefault();

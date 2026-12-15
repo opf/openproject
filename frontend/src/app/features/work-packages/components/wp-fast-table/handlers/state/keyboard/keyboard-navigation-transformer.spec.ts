@@ -478,19 +478,35 @@ describe('KeyboardNavigationTransformer', () => {
       announce.mockRestore();
       region.remove();
     });
+    const spoken = () => announce.mock.calls.map(([message]) => message);
     const toggle = () => within(table.row('1')).getByRole('button', { name: 'js.work_packages.table.relations_button' });
     const redraw = table.nextRender();
     fireEvent.click(toggle());
     await redraw;
-    await waitFor(() => expect(announce).toHaveBeenCalledWith('Hierarchy expanded. follows relations expanded.', expect.anything()));
+    await waitFor(() => expect(spoken()).toEqual([
+      'Hierarchy expanded. follows relations expanded.',
+    ]));
 
     table.row('1').focus();
     pressActive('ArrowLeft');
-    await waitFor(() => expect(announce).toHaveBeenCalledWith('Hierarchy collapsed. follows relations expanded.', expect.anything()));
+    await waitFor(() => expect(spoken()).toEqual([
+      'Hierarchy expanded. follows relations expanded.',
+      'Hierarchy collapsed. follows relations expanded.',
+    ]));
 
     pressActive('ArrowRight');
+    await waitFor(() => expect(spoken()).toEqual([
+      'Hierarchy expanded. follows relations expanded.',
+      'Hierarchy collapsed. follows relations expanded.',
+      'Hierarchy expanded. follows relations expanded.',
+    ]));
     fireEvent.click(toggle());
-    await waitFor(() => expect(announce).toHaveBeenCalledWith('Hierarchy expanded. follows relations collapsed.', expect.anything()));
+    await waitFor(() => expect(spoken()).toEqual([
+      'Hierarchy expanded. follows relations expanded.',
+      'Hierarchy collapsed. follows relations expanded.',
+      'Hierarchy expanded. follows relations expanded.',
+      'Hierarchy expanded. follows relations collapsed.',
+    ]));
   });
 
   it('reports no expansion for a hierarchy parent without a rendered indicator', async () => {
