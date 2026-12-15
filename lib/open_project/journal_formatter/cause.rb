@@ -116,10 +116,10 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
       I18n.t("journals.cause_descriptions.#{cause['type']}")
     when "import"
       import_message
-    when "label_deleted"
-      label_deleted_message
-    when "category_deleted"
-      category_deleted_message
+    when Journal::CausedByLabelDeletion::TYPE
+      record_deletion_message(Journal::CausedByLabelDeletion)
+    when Journal::CausedByCategoryDeletion::TYPE
+      record_deletion_message(Journal::CausedByCategoryDeletion)
     else
       related_work_package_changed_message
     end
@@ -145,22 +145,14 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     html? ? message : Sanitize.fragment(message)
   end
 
-  def label_deleted_message
-    names = cause["label_names"]
+  def record_deletion_message(cause_class)
+    prefix = cause_class::KEY_PREFIX
+    names = cause["#{prefix}_names"]
     return if names.blank?
 
-    label_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
+    formatted_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
 
-    I18n.t("journals.cause_descriptions.label_deleted", count: names.size, label_names:)
-  end
-
-  def category_deleted_message
-    names = cause["category_names"]
-    return if names.blank?
-
-    category_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
-
-    I18n.t("journals.cause_descriptions.category_deleted", count: names.size, category_names:)
+    I18n.t("journals.cause_descriptions.#{cause_class::TYPE}", count: names.size, "#{prefix}_names": formatted_names)
   end
 
   def working_days_changed_message(changed_dates)
