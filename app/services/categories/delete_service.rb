@@ -43,12 +43,10 @@ module Categories
       model.work_package_categories.pluck(:work_package_id) | model.work_packages.pluck(:id)
     end
 
-    def journalization_job
-      Categories::JournalizeDeletionJob
-    end
-
-    def journalization_job_arguments
-      { category_id: model.id, category_name: model.name }
+    def enqueue_journalization_job(work_package_ids)
+      Categories::JournalizeDeletionJob.perform_later(
+        work_package_ids:, category_id: model.id, category_name: model.name, user_id: user.id
+      )
     end
   end
 end

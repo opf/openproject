@@ -37,12 +37,8 @@ module Labels
       Labeling.where(label_id: model.id, labelable_type: WorkPackage.name).pluck(:labelable_id)
     end
 
-    def journalization_job
-      Labels::JournalizeDeletionJob
-    end
-
-    def journalization_job_arguments
-      { label_id: model.id, label_name: model.name }
+    def enqueue_journalization_job(work_package_ids)
+      Labels::JournalizeDeletionJob.perform_later(work_package_ids:, label_id: model.id, label_name: model.name, user_id: user.id)
     end
   end
 end

@@ -50,7 +50,7 @@ module JournalizesRecordDeletion
 
   def enqueue_journalization(work_package_ids)
     work_package_ids.each_slice(self.class::WORK_PACKAGES_PER_JOB) do |slice|
-      journalization_job.perform_later(work_package_ids: slice, **journalization_job_arguments, user_id: user.id)
+      enqueue_journalization_job(slice)
     end
   end
 end
