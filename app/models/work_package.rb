@@ -64,7 +64,8 @@ class WorkPackage < ApplicationRecord
   belongs_to :responsible, class_name: "Principal", optional: true
   belongs_to :project_phase_definition, class_name: "Project::PhaseDefinition", optional: true
   belongs_to :priority, class_name: "IssuePriority"
-  belongs_to :category, class_name: "Category", optional: true
+  # replaced by has_many :categories @app/models/work_package/categories.rb
+  # belongs_to :category, class_name: "Category", optional: true
 
   has_many :time_entries, dependent: :delete_all, inverse_of: :entity, as: :entity
   has_many :file_links, dependent: :delete_all, class_name: "Storages::FileLink", as: :container
