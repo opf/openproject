@@ -50,7 +50,7 @@ module WorkPackages
 
     def available?(**) = false
 
-    # Called after the comment was saved, without asking available? first.
+    # Called after the comment was saved, which needs available? to be true.
     # Errors are logged, the comment stays in any case.
     def deliver(_journal) = nil
   end

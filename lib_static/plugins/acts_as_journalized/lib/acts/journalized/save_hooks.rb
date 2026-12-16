@@ -91,12 +91,6 @@ module Acts::Journalized
       self.journal_audience ||= audience || (internal ? Journal::INTERNAL_AUDIENCE : Journal::REGULAR_AUDIENCE)
     end
 
-    def journal_internal = journal_audience == Journal::INTERNAL_AUDIENCE
-
-    def journal_internal=(value)
-      self.journal_audience = ActiveModel::Type::Boolean.new.cast(value) ? Journal::INTERNAL_AUDIENCE : Journal::REGULAR_AUDIENCE
-    end
-
     private
 
     def with_ensured_journal_attributes

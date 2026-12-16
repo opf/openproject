@@ -577,6 +577,7 @@ en:
           false: "working days only"
           title: "Working days"
           true: "include non-working days"
+        journal_audience: Comment audience
         journal_internal: Internal Journal
         labels: "Labels"
         notify: "Notify" # used in custom actions

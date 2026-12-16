@@ -53,8 +53,6 @@ module ITSM
       end
 
       def deliver(journal)
-        return unless available?(work_package: journal.journable, user: journal.user)
-
         SendReplyService.new.call(journal:)
       end
     end
