@@ -31,9 +31,7 @@ module OpenProject
   module Common
     module MainMenu
       class NavListComponent < ApplicationComponent
-        include AccessibilityHelper
-        include OpPrimer::AttributesHelper
-        include SidebarNavList::ItemBuilder
+        include MenuItemBuilder
 
         def initialize(entries:, project:, selected_item_id:, heading:, descend_names: [], **system_arguments)
           super()
@@ -61,62 +59,13 @@ module OpenProject
         attr_reader :project
 
         def add_item(entry)
-          node = entry.node
-          add_sidebar_item(@nav_list, **item_arguments(entry)) do |item|
-            add_trailing_visual(item, node)
-            add_descend_action(item, node) if @descend_names.include?(node.name)
+          presentation = OpenProject::Menu::ItemPresentation.new(entry, project:)
+          selected_by_ids = SidebarNavList.selected_by_ids(entry.selected_by?(@selected_item_id))
+
+          add_list_item(@nav_list, **presentation.arguments, selected_by_ids:, data: { name: entry.name }) do |item|
+            presentation.add_trailing_visual(item)
+            add_descend_action(item, entry.node) if @descend_names.include?(entry.name)
           end
-        end
-
-        def label_component(node)
-          MenuItemLabelComponent.new(
-            caption: node.caption(project),
-            lang: menu_item_locale(node),
-            enterprise: node.enterprise_feature_missing?,
-            badge: node.badge(project:)
-          )
-        end
-
-        def item_arguments(entry)
-          node = entry.node
-
-          {
-            href: entry.href,
-            selected: entry.selected_by?(@selected_item_id),
-            icon: node.icon(project),
-            label: label_component(node),
-            content_arguments: content_arguments(node),
-            data: { name: node.name },
-            **registered_id(node)
-          }
-        end
-
-        def registered_id(node)
-          id = node.html_options[:id]
-          id.present? ? { id: } : {}
-        end
-
-        def content_arguments(node)
-          html = node.html_options
-          external = external_link_arguments(node)
-          data = merge_data({ data: html[:data] }, external)
-
-          {
-            **html.except(:id, :class, :data),
-            **external,
-            classes: html[:class],
-            data:
-          }
-        end
-
-        def external_link_arguments(node)
-          return {} unless node.icon_after.to_s == "link-external"
-
-          { target: "_blank", data: { allow_external_link: true } }
-        end
-
-        def add_trailing_visual(item, node)
-          item.with_trailing_visual_icon(icon: node.icon_after) if node.icon_after.present?
         end
 
         def add_descend_action(item, node)

@@ -92,8 +92,7 @@ module Redmine::MenuManager::TopMenu::HelpMenu
         content_arguments: {
           target: "_top",
           data: { controller: "async-dialog" }
-        },
-        test_selector: "op-menu--item-action"
+        }
       )
     end
   end
@@ -119,8 +118,7 @@ module Redmine::MenuManager::TopMenu::HelpMenu
                              target: "_blank",
                              rel: "noopener",
                              data: { allow_external_link: true }
-                           },
-                           test_selector: "op-menu--item-action")
+                           })
       menu_group.with_item(**link_options_for(:shortcuts))
       menu_group.with_item(**link_options_for(:forums))
       menu_group.with_item(**link_options_for(
