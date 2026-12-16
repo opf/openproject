@@ -1,6 +1,6 @@
 import { hashTargetForCount } from '../components/HashMenu/hashTrigger';
 import type { BlockWpSize, InlineWpSize } from '../components/WorkPackage/types';
-import { parseWorkPackageUrl, validWorkPackageId, WP_ID_URL_PATTERN } from '../services/openProjectApi/workPackages';
+import { parseWorkPackageUrl, validWorkPackageId, WP_ID_TEXT_PATTERN } from '../services/openProjectApi/workPackages';
 
 /** The forms a reference may take; a missing size means it cannot take that form. */
 export interface ReferenceSizes {
@@ -22,7 +22,7 @@ export const URL_REFERENCE_SIZES:ReferenceSizes = { inline: 's', block: 'm' };
 // The hash reference boundaries mirror OpenProject::TextFormatting::Matchers::ResourceLinksMatcher.
 const REFERENCE = new RegExp(
   String.raw`(?<url>https?://\S+)`
-  + String.raw`|(?<=^|[\s(,~\-\[>])(?<hashes>#+)(?<id>${WP_ID_URL_PATTERN})(?=$|[\s,~)\]<]|[^\w\s](?:\W|$))`,
+  + String.raw`|(?<=^|[\s(,~\-\[>])(?<hashes>#+)(?<id>${WP_ID_TEXT_PATTERN})(?=$|[\s,~)\]<]|[^\w\s](?:\W|$))`,
   'g'
 );
 

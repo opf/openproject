@@ -29,8 +29,8 @@ function isReference(part:PastePart):part is Reference {
 
 /**
  * Turns pasted work package references (URLs of this OpenProject instance and
- * `#id` style references) into card blocks (empty paragraph, reference only)
- * or inline chips (otherwise); surrounding text and non-work-package links are
+ * `#id` style references) into block WPs (empty paragraph, reference only)
+ * or inline WPs (otherwise); surrounding text and non-work-package links are
  * kept untouched.
  *
  * Inspects the pasted slice, not the ClipboardEvent: BlockNote's
@@ -118,6 +118,7 @@ function pasteParts(editor:AnyEditor, node:Node):PastePart[] {
     ? contentNodeToInlineContent(node, editor.schema.inlineContentSchema, editor.schema.styleSchema)
     : bareTextInlineContent(node);
 
+  const isCode = node.type.spec.code === true;
   const parts:PastePart[] = [];
   for (const item of inline) {
     if (isLinkInlineContent(item)) {
@@ -125,7 +126,7 @@ function pasteParts(editor:AnyEditor, node:Node):PastePart[] {
       parts.push(wp !== null ? { wp, sizes: URL_REFERENCE_SIZES, fallback: plainLink(item.href) } : { keep: item });
     }
     else if (isStyledTextInlineContent(item)) {
-      pushTextParts(parts, item);
+      pushTextParts(parts, item, isCode || Boolean(item.styles.code));
     }
     else {
       parts.push({ keep: item });
@@ -145,12 +146,12 @@ function bareTextInlineContent(node:Node):AnyInline[] {
 
 // Splits a plain text run around its work package references, keeping the
 // surrounding text (with its styles) intact. Code keeps its hashes literal.
-function pushTextParts(parts:PastePart[], item:StyledText<StyleSchema>):void {
+function pushTextParts(parts:PastePart[], item:StyledText<StyleSchema>, isCode:boolean):void {
   const textOf = (start:number, end?:number) => ({ ...item, text: item.text.slice(start, end) });
 
   let last = 0;
   for (const { wp, sizes, start, end, href } of findWorkPackageReferences(item.text)) {
-    if (item.styles.code && !href) continue;
+    if (isCode && !href) continue;
 
     if (start > last) parts.push({ keep: textOf(last, start) });
     parts.push({ wp, sizes, fallback: href ? plainLink(href) : textOf(start, end) });
@@ -211,12 +212,12 @@ function canInsertInlineWorkPackage(editor:AnyEditor):boolean {
 }
 
 /**
- * Swaps every resolved reference for a chip and keeps the surrounding content;
- * unresolvable references and those that cannot be inline keep their
- * fallback. A trailing space is added when a chip ends the run so the cursor
- * lands after it. Deliberately does not
- * reuse insertWpChip of HashMenu/editorUtils.ts: that helper strips a `#`
- * trigger, which on the paste path would delete a legitimate character.
+ * Swaps every resolved reference for an inline WP and keeps the surrounding
+ * content; unresolvable references and those that cannot be inline keep their
+ * fallback. A trailing space is added when an inline WP ends the run so the
+ * cursor lands after it. Deliberately does not reuse insertWpChip of
+ * HashMenu/editorUtils.ts: that helper strips a `#` trigger, which on the
+ * paste path would delete a legitimate character.
  */
 async function insertInlineWorkPackages(editor:AnyEditor, parts:PastePart[]):Promise<void> {
   const resolved = await Promise.all(

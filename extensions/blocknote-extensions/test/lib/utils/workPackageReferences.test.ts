@@ -33,7 +33,7 @@ describe('findWorkPackageReferences', () => {
     }
   );
 
-  it.each(['a#1', '!#1', '#1a', '#1.5', '#1-2', '#0', '#', 'C#'])('finds no reference in %s', (text) => {
+  it.each(['a#1', '!#1', '#1a', '#1.5', '#1-2', '#0', '#', 'C#', '#utf-8', '#Proj-1'])('finds no reference in %s', (text) => {
     expect(findWorkPackageReferences(text)).toEqual([]);
   });
 

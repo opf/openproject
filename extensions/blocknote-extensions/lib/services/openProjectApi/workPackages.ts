@@ -13,7 +13,10 @@ export function linkToNewWorkPackage(projectId?:string):string {
     : instanceUrl('/work_packages/new');
 }
 
-export const WP_ID_URL_PATTERN = '\\d+|[A-Za-z][A-Za-z0-9_]*-\\d+';
+const WP_ID_URL_PATTERN = '\\d+|[A-Za-z][A-Za-z0-9_]*-\\d+';
+
+// Case-sensitive, like the work package references of OpenProject's text formatting.
+export const WP_ID_TEXT_PATTERN = '\\d+|[A-Z][A-Z0-9_]*-\\d+';
 
 const WP_ID_REGEX = new RegExp(`^(?:${WP_ID_URL_PATTERN})$`);
 const WP_URL_REGEX = new RegExp(`^/(?:wp|(?:projects/[^/]+/)?work_packages)(?:/details)?/(${WP_ID_URL_PATTERN})(?:[/?#]|$)`);
