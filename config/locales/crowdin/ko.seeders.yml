@@ -190,21 +190,21 @@ ko:
                 options:
                   name: 시작하기
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    가입해 주셔서 감사합니다! OpenProject를 시작하려면 다음 몇 가지를 시도해 보시기 바랍니다.
 
-                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
+                    [가이드 투어]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true)에서 가장 중요한 기능을 알아볼 수 있습니다.
 
-                    _Try the following steps:_
+                    _다음 단계를 시도해 보세요._
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
-                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
-                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
-                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
-                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
-                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *프로젝트에 새 멤버 초대*: &rightarrow; 프로젝트 탐색에서 [멤버]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members)로 이동합니다.
+                    2. *프로젝트의 작업 보기*: &rightarrow; 프로젝트 탐색에서 [작업 패키지]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages)로 이동합니다.
+                    3. *새 작업 패키지 만들기*: &rightarrow; [작업 패키지 &rightarrow; 만들기]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new)로 이동합니다.
+                    4. *프로젝트 계획 만들기 및 업데이트*: &rightarrow; 프로젝트 탐색에서 [프로젝트 계획]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan)으로 이동합니다.
+                    5. *추가 모듈 활성화*: &rightarrow; [프로젝트 설정 &rightarrow; 모듈]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules)로 이동합니다.
+                    6. *프로젝트의 작업 완료*: &rightarrow; [작업 패키지 &rightarrow; 작업]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks)으로 이동합니다.
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    여기에서 [사용자 가이드](https://www.openproject.org/docs/user-guide/)를 확인할 수 있습니다.
+                    질문이 있거나 지원이 필요하면 알려 주세요. 연락처: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: 작업 패키지
@@ -278,14 +278,14 @@ ko:
               wiki:
                 title: 릴리스 1.0
                 content: |
-                  ### Release 1.0
+                  ### 릴리스 1.0
 
-                  _Please document here what this release contains._
+                  _이 릴리스에 포함된 내용을 여기에 작성하세요._
 
-                  * The work packages of this release are the ones with the target version 1.0.
-                  * The release date is the date of the *Release v1.0* milestone.
-                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
-                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
+                  * 이 릴리스의 작업 패키지는 대상 버전이 1.0인 작업 패키지입니다.
+                  * 릴리스 날짜는 *릴리스 v1.0* 마일스톤의 날짜입니다.
+                  * 모든 버전의 진행 상황을 확인하려면 [로드맵]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap)을 여세요.
+                  * 버전에 다른 위키 페이지를 연결하려면 [프로젝트 설정 &rightarrow; 버전]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions)을 여세요.
           categories:
             item_0: 카테고리 1(프로젝트 설정에서 변경)
           queries:
@@ -320,21 +320,21 @@ ko:
                 options:
                   name: 시작하기
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    가입해 주셔서 감사합니다! OpenProject를 시작하려면 다음 몇 가지를 시도해 보시기 바랍니다.
 
-                    _Try the following steps:_
+                    _다음 단계를 시도해 보세요._
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
-                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
-                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
-                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
-                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
-                    6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
-                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
+                    1. *프로젝트에 새 멤버 초대*: &rightarrow; 프로젝트 탐색에서 [멤버]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members)로 이동합니다.
+                    2. *제품 백로그 및 스프린트 백로그 보기*: &rightarrow; 프로젝트 탐색에서 [백로그]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)로 이동합니다.
+                    3. *스프린트 만들기*: &rightarrow; [백로그]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)로 이동한 후 '+ 스프린트'를 클릭하여 새 스프린트를 만듭니다. 백로그의 작업 패키지를 스프린트로 이동하여 수행할 작업을 계획합니다. 준비가 되면 '스프린트 시작'을 클릭합니다.
+                    4. *스프린트 보드 보기*: &rightarrow; [보드]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)로 이동합니다. &rightarrow; 스프린트 이름을 클릭하여 스프린트 보드를 엽니다.
+                    5. *새 작업 패키지 만들기*: &rightarrow; [작업 패키지 &rightarrow; 만들기]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new)로 이동합니다.
+                    6. *프로젝트 계획 만들기 및 업데이트*: &rightarrow; 프로젝트 탐색에서 [프로젝트 계획](##query:scrum_project__query__project_plan)으로 이동합니다.
+                    7. *추가 모듈 활성화*: &rightarrow; [프로젝트 설정 &rightarrow; 모듈]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules)로 이동합니다.
 
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    여기에서 [사용자 가이드](https://www.openproject.org/docs/user-guide/)를 확인할 수 있습니다.
+                    질문이 있거나 지원이 필요하면 알려 주세요. 연락처: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: 작업 패키지
@@ -393,51 +393,51 @@ ko:
             item_16:
               subject: 릴리스 v2.0
           wiki: |
-            ### Sprint planning meeting
+            ### 스프린트 계획 미팅
 
-            _Please document here topics to the Sprint planning meeting_
+            _스프린트 계획 미팅의 주제를 여기에 작성하세요_
 
-            * Time boxed (8 h)
-            * Input: Product Backlog
-            * Output: Sprint Backlog
+            * 타임 박스(8시간)
+            * 입력: 제품 백로그
+            * 출력: 스프린트 백로그
 
-            * Divided into two additional time boxes of 4 h:
+            * 4시간씩 두 개의 추가 타임 박스로 나뉩니다.
 
-                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
-                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
-
-
-            ### Daily Scrum meeting
-
-            _Please document here topics to the Daily Scrum meeting_
-
-            * Short, daily status meeting of the team.
-            * Time boxed (max. 15 min).
-            * Stand-up meeting to discuss the following topics from the Task board.
-                * What do I plan to do until the next Daily Scrum?
-                * What has blocked my work (Impediments)?
-            * Scrum Master moderates and notes down Sprint Impediments.
-            * Product Owner may participate may participate in order to stay informed.
-
-            ### Sprint Review meeting
-
-            _Please document here topics to the Sprint Review meeting_
-
-            * Time boxed (4 h).
-            * A maximum of one hour of preparation time per person.
-            * The team shows the product owner and other interested persons what has been achieved in this sprint.
-            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
-            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
-            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
+                * 제품 소유자가 팀에 [제품 백로그]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)와 우선순위를 제시하고, 팀이 동의해야 하는 스프린트 목표를 설명합니다. 제품 소유자와 팀은 함께 다음 스프린트에서 팀이 처리할 제품 백로그 주제의 우선순위를 정합니다. 팀은 논의된 결과물을 제공하기로 약속합니다.
+                * 팀은 제품 소유자 없이 자율적으로 세부 계획을 세우고, 논의된 요구 사항에서 작업을 세분화하여 [스프린트 백로그]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)를 확정합니다.
 
 
-            ### Sprint Retrospective
+            ### 일일 스크럼 미팅
 
-            _Please document here topics to the Sprint Retrospective meeting_
+            _일일 스크럼 미팅의 주제를 여기에 작성하세요_
 
-            * Time boxed (3 h).
-            * After Sprint Review, will be moderated by Scrum Master.
-            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
+            * 팀의 짧은 일일 현황 미팅입니다.
+            * 타임 박스(최대 15분).
+            * 작업 보드를 보며 다음 주제를 논의하는 스탠드업 미팅입니다.
+                * 다음 일일 스크럼까지 무엇을 할 계획입니까?
+                * 내 작업을 방해한 것은 무엇입니까(장애 요소)?
+            * 스크럼 마스터가 진행을 맡고 스프린트 장애 요소를 기록합니다.
+            * 제품 소유자는 최신 정보를 파악하기 위해 참여할 수 있습니다.
+
+            ### 스프린트 검토 미팅
+
+            _스프린트 검토 미팅의 주제를 여기에 작성하세요_
+
+            * 타임 박스(4시간).
+            * 1인당 준비 시간은 최대 1시간입니다.
+            * 팀은 이 스프린트에서 달성한 결과를 제품 소유자와 기타 관심 있는 사람들에게 보여 줍니다.
+            * 중요: 더미나 PowerPoint는 사용하지 않습니다! 완성된 제품 기능(증분)만 시연해야 합니다.
+            * 제품 소유자, 이해관계자 등의 피드백을 환영하며, 피드백은 이후 작업에 반영됩니다.
+            * 시연된 기능을 바탕으로 제품 소유자는 이 증분을 출시할지 추가로 개발할지 결정합니다. 이를 통해 조기에 ROI를 확보할 수 있습니다.
+
+
+            ### 스프린트 회고
+
+            _스프린트 회고 미팅의 주제를 여기에 작성하세요_
+
+            * 타임 박스(3시간).
+            * 스프린트 검토 후 스크럼 마스터가 진행합니다.
+            * 팀은 스프린트에 대해 논의합니다. 무엇이 잘되었는지, 다음 스프린트에서 생산성을 높이거나 더 즐겁게 일하려면 무엇을 개선해야 하는지 이야기합니다.
       statuses:
         item_0:
           name: 새로 만들기

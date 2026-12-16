@@ -1087,7 +1087,7 @@ de:
         work_package:
           attributes:
             assigned_to:
-              does_not_exist: The specified assignee does not exist.
+              does_not_exist: Die zugewiesene Person existiert nicht.
               format: "%{message}"
             category:
               does_not_exist: Die angegebene Kategorie existiert nicht.
@@ -3347,6 +3347,7 @@ de:
       department_created: Die Abteilung wurde erfolgreich erstellt.
       user_added: Der Benutzer wurde erfolgreich zur Abteilung hinzugefügt.
       user_removed: Der Benutzer wurde erfolgreich aus der Abteilung entfernt.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Benutzer verschieben
       description: "%{user} ist derzeit Mitglied von %{from_department}. Wenn Sie ihn verschieben wird er aus dieser Abteilung entfernt."
@@ -3454,7 +3455,7 @@ de:
       virus_scanning: Antivirus-Überprüfung
       weighted_item_lists: Gewichtete Listen
       work_package_query_relation_columns: Arbeitspaket-Relationsspalten
-      work_package_sharing: Teilen von Arbeitspaketen mit externen Nutzer:innen
+      work_package_sharing: Teilen von Arbeitspaketen mit externen Benutzern
       work_package_subject_generation: Arbeitspaket-Betreff Generierung
       xwiki_integration: XWiki Integration
     teaser:
@@ -4052,30 +4053,30 @@ de:
         '18_1':
           new_features_list:
             line_0:
-              description: Use project-specific values while maintaining central administrative control (Premium plan).
-              title: Custom fields
+              description: Verwenden Sie projektspezifische Werte und behalten Sie dabei die zentrale administrative Kontrolle (Premium-Tarif).
+              title: Benutzerdefinierte Felder
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Find work packages by meaning, not just keywords (Professional plan).
-              title: Semantic search
+              description: Suchen Sie nach Arbeitspaketen anhand ihrer Bedeutung und nicht nur anhand von Stichwörtern (Professional-Tarif).
+              title: Semantische Suche
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Visualize schedule changes with Baseline (Basic plan).
-              title: Gantt charts
+              description: Visualisieren Sie Terminänderungen mit „Baseline“ (Basis-Tarif).
+              title: Gantt-Diagramme
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
-              title: Documents
+              description: Bearbeiten Sie Dokumente auch im Offline-Modus; fügen Sie mathematische Formeln und Code-Blöcke mit Syntaxhervorhebung hinzu.
+              title: Dokumente
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
-              title: Text assistant
+              description: Optimieren Sie KI-generierte Antworten, indem Sie das Modell, den Denkaufwand und die Temperatur konfigurieren (Professional-Tarif).
+              title: Textassistent
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Migrate additional data, including story points, reporters and votes.
+              description: Migrieren Sie weitere Daten, darunter Story-Punkte, Reporter und Abstimmungen.
               title: Jira Migrator
               url: https://www.openproject.org/docs/release-notes/18-1-0/
-          new_features_title: 'The release contains various new features and improvements, such as:
+          new_features_title: 'Dieses Release enthält verschiedene neue Funktionen und Verbesserungen, wie z. B:
 
             '
         header: Lesen Sie über neue Funktionen und Updates.
@@ -6684,7 +6685,7 @@ de:
   setting_accessibility_mode_for_anonymous: Barrierefreien Modus für nicht angemeldete Nutzer aktivieren
   setting_activity_days_default: Anzahl Tage pro Seite der Projekt-Aktivität
   setting_after_first_login_redirect_url: Weiterleitung nach erster Anmeldung
-  setting_after_first_login_redirect_url_text_html: 'Legen Sie einen Pfad fest, an den Nutzer:innen nach der ersten Anmeldung weitergeleitet werden. Wenn leer, führt er auf die Startseite des Onboarding-Tours. <br/> Beispiel: <code>/my/page</code>
+  setting_after_first_login_redirect_url_text_html: 'Legen Sie einen Pfad fest, an den Nutzer nach der ersten Anmeldung weitergeleitet werden. Wenn leer, führt er auf die Startseite des Onboarding-Tours. <br/> Beispiel: <code>/my/page</code>
 
     '
   setting_after_login_default_redirect_url: Weiterleitung nach Anmeldung
@@ -6927,9 +6928,9 @@ de:
   setting_work_package_multiple_versions: Mehrere Zielversionen
   setting_work_package_properties: Arbeitspaket-Eigenschaften
   setting_work_package_startdate_is_adddate: Neue Arbeitspakete haben "Heute" als Anfangsdatum
-  setting_work_packages_identifier_classic: Instanzweite numerische Sequenz (Standard)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Jedes Arbeitspaket erhält eine sequentielle Nummer beginnend mit 1 (z.B. #1234). Die Nummern sind innerhalb dieser Instanz eindeutig. Sie bleiben also gleich, auch wenn Arbeitspakete zwischen Projekten verschoben werden.'
-  setting_work_packages_identifier_semantic: Projektspezifische semantische Kennungen
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Jedes Projekt hat eine eindeutige Projektkennung, die einer Zahl vorangestellt wird (z. B. PROJ-11). Die Nummerierung beginnt in jedem Projekt bei 1. Wenn ein Arbeitspaket in ein anderes Projekt verschoben wird, wird eine neue Kennung generiert, die alte bleibt jedoch weiterhin gültig.
   setting_work_packages_projects_export_limit: Arbeitspakete / Exportlimit für Projekte
   setting_work_packages_projects_export_limit_text: 'Maximale Anzahl von Arbeitspaketen oder Projekten, die in einem einzelnen Export enthalten sein können. Größere Exporte werden auf diesen Grenzwert gekürzt.
@@ -7183,28 +7184,28 @@ de:
     label_search_placeholder: Suche nach Benutzer oder E-Mail-Adresse
     label_toggle_all: Alle Freigaben umschalten
     project_queries:
-      access_warning: Die Nutzer:innen sehen nur die Projekte, auf welche sie Zugriff haben. Die gemeinsame Nutzung von Projektlisten hat keine Auswirkungen auf die Berechtigungen für einzelne Projekte.
+      access_warning: Den Benutzern werden nur die Projekte angezeigt, auf die sie Zugriff haben. Das Freigeben von Projektlisten hat keine Auswirkungen auf die Berechtigungen für einzelne Projekte.
       blank_state:
         private:
           description: Diese Projektliste wird derzeit mit niemandem geteilt. Nur Sie haben Zugriff.
           header: 'Nicht geteilt: Privat'
         public:
-          description: Alle Nutzer:innen können die Projektliste sehen. Sie können einzelne Nutzer:innen mit zusätzlichen Rechten hinzufügen.
-          header: Mit allen Nutzer:innen teilen
+          description: Alle Benutzer können die Projektliste sehen. Einzelne Benutzer können Sie mit zusätzlichen Rechten hinzufügen.
+          header: Für alle freigegeben
       permissions:
         edit: Bearbeiten
         edit_description: Kann diese Projektliste anzeigen, teilen und bearbeiten.
         view: Anzeigen
         view_description: Kann diese Projektliste ansehen.
       public_flag:
-        caption: Alle Nutzer:innen können diese Projektliste sehen. Diejenigen mit dem globalen Recht “Projektlisten bearbeiten” können diese Projektlisten bearbeiten.
-        label: Mit allen Nutzer:innen von %{instance_name} teilen
+        caption: Alle Benutzer können diese Projektliste sehen. Benutzer mit dem globalen Recht „Projektlisten bearbeiten“ können diese Projektliste bearbeiten.
+        label: Teilen Sie dies mit allen unter %{instance_name}
       publishing_denied: Ihnen fehlt die Berechtigung Projektlisten zu veröffentlichen.
       upsell:
         message: Das Teilen von Projektlisten mit einzelnen Nutzern ist ein Enterprise Add-on
       user_details:
         can_manage_public_lists: Kann die Liste aufgrund globaler Rechte modifizieren
-        can_view_because_public: Kann die Liste bereits sehen da die Liste mit allen Nutzer:innen geteilt wird.
+        can_view_because_public: Kann die Liste bereits sehen, da sie mit allen Benutzern geteilt wird
         owner: Besitzer der Liste
     remove: Entfernen
     share: Teilen
@@ -7478,6 +7479,8 @@ de:
     help_and_support: Hilfe und Support
   total_progress: Gesamtfortschritt
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Keine Einträge
   types:
     aspect_descriptions:

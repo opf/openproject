@@ -3387,6 +3387,7 @@ hu:
       department_created: Department was successfully created.
       user_added: User was successfully added to the department.
       user_removed: User was successfully removed from the department.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Move user
       description: "%{user} is currently a member of %{from_department}. Moving them will remove them from that department."
@@ -7028,9 +7029,9 @@ hu:
   setting_work_package_multiple_versions: Multiple target versions
   setting_work_package_properties: feladatcsoport tulajdonságok
   setting_work_package_startdate_is_adddate: Az aktuális dátum használata, mint kezdő dátuma az új feladatcsoportoknak
-  setting_work_packages_identifier_classic: Instance-wide numerical sequence (default)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Every work package gets a sequential number starting with 1 (for example, #1234). The numbers are unique within the instance and remain the same even if work packages are moved between projects.'
-  setting_work_packages_identifier_semantic: Project-based semantic identifiers
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Every project has a unique project identifier prefixed to a number (for example, PROJ-11). The numbering of each project starts at 1. If a work package is moved to another project, a new identifier is generated but the old one will continue to function.
   setting_work_packages_projects_export_limit: A munka csoportok / projektek exportjának a korlátozása
   setting_work_packages_projects_export_limit_text: 'Maximum number of work packages or projects that can be included in a single export. Larger exports are truncated to this limit.
@@ -7582,6 +7583,8 @@ hu:
     help_and_support: Súgó és támogatás
   total_progress: Teljes folyamat
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: No items
   types:
     aspect_descriptions:

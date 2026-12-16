@@ -3345,6 +3345,7 @@ ca:
       department_created: El departament s'ha creat correctament.
       user_added: L'usuari s'ha afegit correctament al departament.
       user_removed: L'usuari s'ha eliminat correctament del departament.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Mou l'usuari
       description: "%{user} és membre de %{from_department}. Si el moveu, deixarà de formar part d'aquest departament."
@@ -6911,9 +6912,9 @@ ca:
   setting_work_package_multiple_versions: Versions de destinació múltiples
   setting_work_package_properties: Propietats de paquet de treball
   setting_work_package_startdate_is_adddate: Utilitzar la data actual com a data d'inici dels paquets de treball nous
-  setting_work_packages_identifier_classic: Seqüència numèrica per a tota la instància (per defecte)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Cada paquet de treball rep un número seqüencial que comença per 1 (per exemple, #1234). Els números són únics dins de la instància i no canvien encara que els paquets de treball es moguin d''un projecte a un altre.'
-  setting_work_packages_identifier_semantic: Identificadors semàntics basats en el projecte
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Cada projecte té un identificador únic que precedeix un número (per exemple, PROJ-11). La numeració de cada projecte comença per 1. Si un paquet de treball es mou a un altre projecte, se'n genera un identificador nou, però l'antic continuarà funcionant.
   setting_work_packages_projects_export_limit: Límit d'exportació de paquets de treball/projectes
   setting_work_packages_projects_export_limit_text: 'Nombre màxim de paquets de treball o projectes que es poden incloure en una sola exportació. Les exportacions més grans es trunquen a aquest límit.
@@ -7467,6 +7468,8 @@ ca:
     help_and_support: Ajuda i suport
   total_progress: Progrés total
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: No hi ha cap element
   types:
     aspect_descriptions:

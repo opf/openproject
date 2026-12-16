@@ -6,7 +6,7 @@ ko:
         oidc_group_name: OpenID 그룹 식별자
       openid_connect/provider:
         acr_values: ACR 값
-        allow_remapping_of_existing_users: Allow remapping of existing users
+        allow_remapping_of_existing_users: 기존 사용자의 다시 매핑 허용
         authorization_endpoint: 권한 부여 엔드포인트
         claims: 클레임
         client_id: 클라이언트 ID
@@ -70,7 +70,7 @@ ko:
       acr_values: '필수적이지 않은 클레임은 더 간편한 형식으로 요청하세요. 자세한 내용은 [acr_values에 대한 문서](docs_url)를 참조하세요.
 
         '
-      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+      allow_remapping_of_existing_users: '활성화하면 이 공급자는 관리자를 포함하여 로그인 또는 이메일이 일치하는 기존 사용자를 로그인시킵니다. 기존 계정을 탈취할 수 있어 보안 위험이 될 수 있으므로, 기존 사용자를 이 공급자로 마이그레이션할 계획인 경우에만 활성화하세요.
 
         '
       claims: '사용자 정보 및 ID 토큰 엔드포인트에 대한 추가 클레임을 요청할 수 있습니다. 자세한 내용은 [OpenID Connect 문서](docs_url)를 참조하세요.
@@ -166,7 +166,7 @@ ko:
       delete_result_1: 사용 가능한 공급자 목록에서 공급자를 제거합니다.
       delete_result_direct: 이 공급자는 직접 로그인 공급자로 표시됩니다. 이 설정은 제거되며 사용자는 더 이상 로그인을 위해 해당 공급자로 리디렉션되지 않습니다.
       delete_result_user_count:
-        one: "%{count} user is currently still using this provider. They will need to be re-invited or logging in with another provider."
+        one: "%{count}명의 사용자가 이 공급자를 계속 사용하고 있습니다. 해당 사용자를 다시 초대하거나 다른 공급자로 로그인해야 합니다."
         other: "%{count}명의 사용자가 이 공급자를 계속 사용하고 있습니다. 해당 사용자를 다시 초대하거나 다른 공급자로 로그인해야 합니다."
         zero: 현재 이 공급자를 사용하는 사용자가 없습니다. 추가 조치가 필요하지 않습니다.
       input_delete_confirmation_html: 삭제를 확인하려면 공급자 이름 %{name}(을)를 입력하세요.

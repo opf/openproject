@@ -3347,6 +3347,7 @@ da:
       department_created: Afdelingen er oprettet.
       user_added: Brugeren er føjet til afdelingen.
       user_removed: Brugeren er fjernet fra afdelingen.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Flyt bruger
       description: "%{user} er i øjeblikket medlem af %{from_department}. Hvis brugeren flyttes, fjernes vedkommende fra den afdeling."
@@ -6919,9 +6920,9 @@ da:
   setting_work_package_multiple_versions: Flere målversioner
   setting_work_package_properties: Egenskaber for arbejdspakke
   setting_work_package_startdate_is_adddate: Brug dags dato som start for nye arbejdspakker
-  setting_work_packages_identifier_classic: Løbenummer for hele installationen (standard)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Hver arbejdspakke får et løbenummer, der begynder med 1 (fx #1234). Numrene er entydige i hele installationen og forbliver de samme, selv hvis arbejdspakker flyttes mellem projekter.'
-  setting_work_packages_identifier_semantic: Projektbaserede semantiske id'er
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Hvert projekt har et entydigt projekt-id, der sættes foran et nummer (fx PROJ-11). Nummereringen begynder ved 1 i hvert projekt. Flyttes en arbejdspakke til et andet projekt, dannes et nyt id, men det gamle virker fortsat.
   setting_work_packages_projects_export_limit: Eksportgrænse for arbejdspakker/projekter
   setting_work_packages_projects_export_limit_text: 'Det største antal arbejdspakker eller projekter, der kan være med i én eksport. Større eksporter afkortes til denne grænse.
@@ -7473,6 +7474,8 @@ da:
     help_and_support: Hjælp og support
   total_progress: Samlet fremdrift
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Ingen elementer
   types:
     aspect_descriptions:

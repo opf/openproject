@@ -3,7 +3,7 @@ sv:
   activerecord:
     attributes:
       saml/provider:
-        allow_remapping_of_existing_users: Allow remapping of existing users
+        allow_remapping_of_existing_users: Tillåt ommappning av befintliga användare
         allowed_clock_drift: Tillåten klockavvikelse
         assertion_consumer_service_url: URL för ACS (Assertion consumer service)
         authn_requests_signed: Signera SAML AuthnRequests

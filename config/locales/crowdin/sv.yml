@@ -90,7 +90,7 @@ sv:
         prompt: Prompt
         result_mode: Result
         temperature: Temperature
-        types: Work package types
+        types: Arbetspaketstyper
         usage_scope: Scope
       ai/text_transform_run:
         action: Åtgärd
@@ -491,7 +491,7 @@ sv:
         force_light_theme_contrast_caption: Använder versionen med hög kontrast av ljust läge när automatiskt färgläge har valts.
         header_alerts: Varningar
         header_look_and_feel: Utseende
-        header_search: Search
+        header_search: Sök
         impaired: Tillgänglighetsläge
         increase_contrast: Öka kontrasten
         increase_contrast_caption: Enables high-contrast mode for the chosen color mode.
@@ -1589,7 +1589,7 @@ sv:
         touch_icon:
           field: Touch icon
           field_description: The image should be 180x180px in PNG format and color background to avoid contrast problems.
-          title: Custom touch icon
+          title: Anpassad touch-ikon
           title_description: This is the icon that appears when bookmark in the tablets or mobiles home. By default the OpenProject touch icon is used, but if you upload a new touch icon the theme will automatically be changed to Custom theme.
       color_groups:
         base_colors: Basfärger
@@ -1745,7 +1745,7 @@ sv:
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
           unsupported_version: Jira %{version} is not a supported version. The import might not work as expected. Proceed at your own risk.
         form_values_checked: Checked the values in the form. They are not saved yet.
-        last_check: 'Last check: %{datetime}'
+        last_check: 'Senaste kontroll: %{datetime}'
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
@@ -1945,7 +1945,7 @@ sv:
               other: "%{count} users"
             work_packages:
               one: "%{count} work package"
-              other: "%{count} work packages"
+              other: "%{count} arbetspaket"
           revert_dialog:
             confirm: Jag förstår att den här återställningen raderar data permanent
             description: Detta tar bort alla importerade objekt (inklusive hela projekt).
@@ -2498,10 +2498,10 @@ sv:
         timeout: AI-tjänsten svarade inte i tid.
         upstream_error: AI-tjänsten returnerade ett fel.
       pane:
-        cancel: Cancel
-        close: Close
+        cancel: Avbryt
+        close: Stäng
         copied: Copied
-        copy: Copy
+        copy: Kopiera
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
@@ -2725,7 +2725,7 @@ sv:
     actions:
       add: Add action
       assigned_to:
-        executing_user_value: "(Assign to executing user)"
+        executing_user_value: "(Tilldela den inloggade användaren)"
       name: Actions
     conditions: Conditions
     edit: Edit automation %{name}
@@ -2733,7 +2733,7 @@ sv:
     plural: Automations
     summary:
       if: If
-      none: None
+      none: Ingen
       then: Then
       title: Summary
       when: When
@@ -3040,9 +3040,9 @@ sv:
         enable_all: Enable all
         enabled_values:
           all: All
-          none: None
+          none: Ingen
           some: "%{count} of %{total}"
-        filter: Filter by text
+        filter: Filtrera efter text
         filter_no_results:
           description: Change the filters to see more projects.
           title: No projects match this filter
@@ -3185,7 +3185,7 @@ sv:
         filter_placeholder: Filter by form name or description…
       tabs:
         forms: Forms
-        types_and_variants: Types and variants
+        types_and_variants: Typer och varianter
       types_and_variants:
         blank_slate:
           description: No type or variant shows this custom field yet.
@@ -3345,6 +3345,7 @@ sv:
       department_created: Avdelningen skapades.
       user_added: Användaren lades till i avdelningen.
       user_removed: Användaren togs bort från avdelningen.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Flytta användare
       description: "%{user} är för närvarande medlem i %{from_department}. Om användaren flyttas tas hen bort från den avdelningen."
@@ -3820,7 +3821,7 @@ sv:
       title: Change form
     default:
       label: Default
-      mark: Mark as default
+      mark: Ange som standard
       marked: "%{name} is now the default form. New types use it."
       name: Default form
     form:
@@ -3841,8 +3842,8 @@ sv:
       actions:
         create: Form
         edit: Edit form
-        menu: Actions for %{name}
-        rename: Edit name and description
+        menu: Åtgärder för %{name}
+        rename: Redigera namn och beskrivning
       blank_slate:
         description: Create a form to define the attribute groups a type or variant shows on its work packages.
         filtered_description: No form matches the current filters.
@@ -3851,7 +3852,7 @@ sv:
       columns:
         name: Form name
         projects: Projects
-        types_and_variants: Types and variants
+        types_and_variants: Typer och varianter
       description: Every named work package form in this instance, with the types and variants using it.
       filters:
         name: Form
@@ -3860,7 +3861,7 @@ sv:
       projects_count:
         one: "%{count} project"
         other: "%{count} projects"
-      types_and_variants_count: "%{types} (including %{variants})"
+      types_and_variants_count: "%{types} (inklusive %{variants})"
       types_count:
         one: "%{count} type"
         other: "%{count} types"
@@ -3883,7 +3884,7 @@ sv:
       label: Starting point
       scratch:
         caption: Start with the default attribute groups and arrange them yourself.
-        label: Start from scratch
+        label: Börja från grunden
       title: Configure a new form
     tab:
       read_only:
@@ -3894,11 +3895,11 @@ sv:
         title: Important changes
     usage:
       dialog:
-        button: View dependent types
+        button: Visa beroende typer
         caption_html: The form %{name} is used in the following types and variants.
         title: Form used in types
-        variant_of: Variant of %{type}
-        variant_of_html: Variant of %{type}
+        variant_of: Variant av %{type}
+        variant_of_html: Variant av %{type}
         variants: Variants
       unused: No type or variant uses this form yet.
       used_by_types:
@@ -3938,7 +3939,7 @@ sv:
       accepted_solutions_banner:
         one: 'Accepted solution:'
         other: 'Accepted solutions:'
-      add_work_package: Add new work package
+      add_work_package: Lägg till nytt arbetspaket
       edit_message: Edit message
       gap:
         load_previous:
@@ -4035,7 +4036,7 @@ sv:
         warning: Varning
   help_texts:
     views:
-      favoured: Mark this view as favorite and add to the saved views sidebar on the left.
+      favoured: Markera den här vyn som favorit och lägg till den i sidofältet med sparade vyer till vänster.
       project: "%{plural} är alltid kopplade till ett projekt. Här kan du bara välja projekt där modulen %{plural} är aktiv. När du har skapat en %{singular} kan du lägga till arbetspaket från andra projekt i den.\n"
       public: Publicera den här vyn så att andra användare kan komma åt den. Användare med behörigheten 'Hantera offentliga vyer' kan ändra eller ta bort offentliga frågor. Detta påverkar inte synligheten för arbetspaketsresultaten i vyn; beroende på sina behörigheter kan användare se olika resultat.
   homescreen:
@@ -5383,7 +5384,7 @@ sv:
         edit_time_entry: Edit time entry
         log_time_from_allocation: Log time from allocation
         open_project: Open project
-        open_work_package: Open work package
+        open_work_package: Öppna arbetspaket
       entries_filter:
         all: All entries
         allocated: Allocations only
@@ -5392,7 +5393,7 @@ sv:
     access_tokens:
       access_tokens: Åtkomstnycklar
       description: Leverantörstoken utfärdas av OpenProject och låter andra program komma åt OpenProject. Klienttoken utfärdas av andra program och låter OpenProject komma åt dem.
-      expired_on: Expired on %{date}
+      expired_on: Förföll den %{date}
       headers:
         action: Åtgärd
         expiration: Upphör
@@ -5748,7 +5749,7 @@ sv:
       api_v3_text: Applikationen kommer att få fullständig läs- och skrivåtkomst till OpenProject API v3 för att utföra åtgärder åt dig.
       explanations_admin:
         api_v3: Application will receive full read & write access to the OpenProject API v3 to perform actions on the user's behalf.
-        mcp: Application will receive access to the OpenProject MCP endpoints. They are a limited subset of APIv3, that's tailored for usage with AI agents.
+        mcp: Programmet får åtkomst till OpenProjects MCP-slutpunkter. De är en begränsad delmängd av APIv3 som är anpassad för användning med AI-agenter.
       mcp: Access to Model Context Protocol
       mcp_text: Programmet får åtkomst till OpenProjects MCP-slutpunkter. De är en begränsad delmängd av APIv3 som är anpassad för användning med AI-agenter.
   oauth_client:
@@ -5849,7 +5850,7 @@ sv:
   op_primer:
     work_package_card_component:
       drag_handle:
-        label: Drag to reorder
+        label: Dra för att ändra ordning
       menu:
         label_actions: Work package actions
       parent: Parent
@@ -5911,7 +5912,7 @@ sv:
         add: Add wiki pages
         caption: You can add one or more wiki pages that will be included at the end of the exported PDF.
         dialog_subtitle: Select the wiki page you would like to add
-        dialog_title: Add existing wiki page
+        dialog_title: Lägg till en befintlig wikisida
         manage_label: Manage and reorder wiki pages
         placeholder: Select a wiki page
         unavailable: Unavailable wiki page (%{reference})
@@ -6379,7 +6380,7 @@ sv:
             nothing_affected: Inga fält eller statusar påverkas.
             status_count:
               one: "%{count} work package"
-              other: "%{count} work packages"
+              other: "%{count} arbetspaket"
             table_suffix: "(tabell)"
             value_count:
               one: "%{count} work package has a value"
@@ -6429,14 +6430,14 @@ sv:
       headline: You’re offline
       headline_online: You’re back online
       reloading: Reloading…
-      retry: Retry
+      retry: Försök igen
       retrying: Retrying…
       status_checking: Checking your connection…
       status_restored: Connection restored. Reloading…
       status_still: Still offline. We’ll try again in a moment.
       title: Offline
     push:
-      all_read_title: No unread notifications
+      all_read_title: Inga olästa aviseringar
       fallback_title: New activity in OpenProject
       group_title:
         one: "%{count} update"
@@ -6623,7 +6624,7 @@ sv:
         other: 'This role is still attributed to %{count} members:'
       heading_unused: Vill du verkligen ta bort rollen ”%{name}”?
       losing_project_access:
-        one: Out of these users, %{count} will lose access to projects in which this was their only role. Are you sure you want to delete this role?
+        one: Av dessa användare förlorar %{count} åtkomsten till projekt där detta var deras enda roll. Vill du verkligen ta bort rollen?
         other: Av dessa användare förlorar %{count} åtkomsten till projekt där detta var deras enda roll. Vill du verkligen ta bort rollen?
         zero: Ingen av dessa användare förlorar åtkomsten till något av sina projekt. Vill du verkligen ta bort rollen?
       show_memberships: Visa alla medlemskap med den här rollen
@@ -6912,9 +6913,9 @@ sv:
   setting_work_package_multiple_versions: Flera målversioner
   setting_work_package_properties: Egenskaper för arbetspaket
   setting_work_package_startdate_is_adddate: Använda aktuellt datum som startdatum för nya arbetspaket
-  setting_work_packages_identifier_classic: Instansövergripande nummersekvens (standard)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Varje arbetspaket får ett löpnummer som börjar med 1 (till exempel #1234). Numren är unika inom instansen och förblir oförändrade även om arbetspaket flyttas mellan projekt.'
-  setting_work_packages_identifier_semantic: Projektbaserade semantiska identifierare
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Varje projekt har en unik projektidentifierare som läggs före ett nummer (till exempel PROJ-11). Numreringen i varje projekt börjar med 1. Om ett arbetspaket flyttas till ett annat projekt genereras en ny identifierare, men den gamla fortsätter att fungera.
   setting_work_packages_projects_export_limit: Exportgräns för arbetspaket/projekt
   setting_work_packages_projects_export_limit_text: 'Största antal arbetspaket eller projekt som kan ingå i en enskild export. Större exporter kapas vid denna gräns.
@@ -7090,7 +7091,7 @@ sv:
         heading: Ny fas
       no_gate: Ingen grind
       non_defined: Inga faser är definierade för närvarande.
-      order_changed: Order successfully changed.
+      order_changed: Ordningen har ändrats.
       phase_gates: Fasgrindar
       section_header: Faser
       start_gate: Startgrind
@@ -7114,7 +7115,7 @@ sv:
       label_open_move_to_section_dialog: Move to section…
       move_to_section_dialog_component:
         description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
-        title: Move to section
+        title: Flytta till avsnitt
       show_component:
         label_add_attribute: Lägg till ett användarattribut
         label_edit_section: Redigera titel
@@ -7462,6 +7463,8 @@ sv:
     help_and_support: Hjälp och support
   total_progress: Totalt klart
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Inga objekt
   types:
     aspect_descriptions:
@@ -7548,11 +7551,11 @@ sv:
           options_heading: Settings and objects
           options_intro: A type is made up of two kinds of building blocks.
           settings_description: Details, defaults, project attributes, projects and PDF export belong to the type itself. You configure them directly for this type.
-          settings_title: Settings
+          settings_title: Inställningar
         variant:
           heading: Skapa en ny variant
           inherit_description: The variant uses the parent type's settings. Any changes to the parent type are automatically reflected in the variant.
-          inherit_title: Use the same settings as the type
+          inherit_title: Använd samma inställningar som typen
           lead_html: You are about to create a new variant of <b>%{type_name}</b> in your instance. A variant is an alternative version of a work package type. It starts with the configuration of the original type and lets you adapt individual settings without creating an entirely new type.
           manual_description: Start with a copy of the parent type's current settings and customize them independently, or start from scratch. Changes to the parent type will not affect this configuration.
           manual_title: Manual configuration
@@ -7625,7 +7628,7 @@ sv:
             label_enable_all: Aktivera alla
             label_toggle_template: Växla %{template}
           label: Mallar för PDF-export
-          order_changed: Order successfully changed.
+          order_changed: Ordningen har ändrats.
         tab: Generera PDF
         templates:
           readonly_error: Kan inte ändras när den är länkad till en källtyp.
@@ -7806,7 +7809,7 @@ sv:
               label: Standardinställningar
             empty:
               caption: Konfigurera allt från grunden med en tom konfiguration.
-              label: Start from scratch
+              label: Börja från grunden
           success: Konfigurationsläget har bytts.
           title: Manuell konfiguration
         parent_suffix: "(överordnad)"
@@ -8416,7 +8419,7 @@ sv:
           invalid_timestamp: must be a date and time written as YYYY-MM-DDTHH:MM:SSZ.
           not_created: could not be created, and no reason was reported.
           too_many_cells: has %{count} cells but the header has %{expected}. A value containing the separator has to be quoted.
-          unknown: does not exist.
+          unknown: finns inte.
           unknown_in_project: does not exist in this project.
           unknown_user: does not match a user. Use the email address the user signs in with.
         template:
@@ -8542,7 +8545,7 @@ sv:
         message: Inget arbetsflöde är konfigurerat för rollen 'Arbetspaketsredigerare'. Utan ett arbetsflöde kan användaren som arbetspaketet delas med inte ändra dess status. Arbetsflöden kan kopieras. Välj en källtyp (t.ex. 'Uppgift') och en källroll (t.ex. 'Medlem'). Välj sedan måltyperna. Till att börja med kan du välja alla typer som mål. Välj slutligen rollen 'Arbetspaketsredigerare' som mål och klicka på 'Kopiera'. När standardinställningarna har skapats kan du finjustera arbetsflödena på samma sätt som för andra roller.
         title: Arbetsflöde saknas för delning av arbetspaket
     split_view:
-      new_work_package: New work package
+      new_work_package: Nytt arbetspaket
       work_package_details: Work package details
     summary:
       reports:
@@ -8574,7 +8577,7 @@ sv:
       select:
         caption: The type uses the status transitions of the workflow you pick here.
         label: Workflow
-        placeholder: Select a workflow…
+        placeholder: Välj ett arbetsflöde…
       title: Byt arbetsflöde
     copies:
       form:
@@ -8591,7 +8594,7 @@ sv:
         other: This workflow is currently used by %{count} types and variants. Please select a new workflow to replace it with.
       body_not_in_use: This workflow will be permanently deleted. This action is not reversible.
       button: Delete workflow
-      confirmation_checkbox_label: I understand that this action is not reversible.
+      confirmation_checkbox_label: Jag förstår att åtgärden inte kan ångras.
       no_replacement: This workflow is in use and cannot be deleted because there is no other workflow to replace it with.
       replace_caption: The selected workflow will be applied to all types and variants listed above.
       replace_label: Replace with workflow
@@ -8681,7 +8684,7 @@ sv:
         caption_html: Arbetsflödet %{name} används av följande typer och varianter.
         title: Arbetsflöde som används av typer
         variant_of: Variant av %{type}
-        variant_of_html: Variant of %{type}
+        variant_of_html: Variant av %{type}
         variants: Varianter
       unused: Ingen typ eller variant använder det här arbetsflödet ännu.
       used_by_types:

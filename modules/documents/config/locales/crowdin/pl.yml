@@ -151,8 +151,8 @@ pl:
           Nie można otworzyć dokumentu, ponieważ serwer współpracy tekstowej w czasie rzeczywistym jest nieosiągalny.
           Jeśli problem nie ustępuje, skontaktuj się z administratorem.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Zaloguj się
+        description: Twoja sesja wygasła. Zaloguj się ponownie, aby kontynuować edycję. Niezapisane zmiany są przechowywane w tej przeglądarce.
       tabs: Karty dokumentów
     subheader:
       filter:
