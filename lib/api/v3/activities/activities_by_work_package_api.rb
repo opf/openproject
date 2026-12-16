@@ -64,13 +64,13 @@ module API
               raise ::API::Errors::NotFound.new
             end
 
-            internal = to_boolean(params[:internal], false)
+            audience = to_boolean(params[:internal], false) ? Journal::INTERNAL_AUDIENCE : Journal::REGULAR_AUDIENCE
             call = AddWorkPackageNoteService
                        .new(user: current_user,
                             work_package: @work_package)
                        .call(params[:comment][:raw],
                              send_notifications: to_boolean(params[:notify], true),
-                             internal:)
+                             audience:)
 
             if call.success?
               Activities::ActivityRepresenter.new(call.result, current_user:)

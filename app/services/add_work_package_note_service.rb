@@ -43,9 +43,9 @@ class AddWorkPackageNoteService
     self.contract_class = WorkPackages::CreateNoteContract
   end
 
-  def call(notes, send_notifications: nil, internal: false, audience: nil)
+  def call(notes, send_notifications: nil, audience: Journal::REGULAR_AUDIENCE)
     in_context(work_package, send_notifications:) do
-      add_journal_to_work_package(notes, internal, audience)
+      add_journal_to_work_package(notes, audience)
       success, errors = save_journal_with_validation
 
       journal = fetch_latest_journal if success
@@ -56,8 +56,8 @@ class AddWorkPackageNoteService
 
   private
 
-  def add_journal_to_work_package(notes, internal, audience)
-    work_package.add_journal(user:, notes:, internal:, audience:)
+  def add_journal_to_work_package(notes, audience)
+    work_package.add_journal(user:, notes:, audience:)
   end
 
   def save_journal_with_validation
