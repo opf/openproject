@@ -30,7 +30,7 @@
 module WorkPackages
   module CommentAudiences
     class Internal < CommentAudience
-      def key = "internal"
+      def key = Journal::INTERNAL_AUDIENCE
 
       def label = I18n.t("activities.work_packages.activity_tab.internal_comment")
 
