@@ -158,6 +158,14 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
         expect(response).to have_turbo_stream(action: "replace", target: component_target)
         expect(response.body).to include("Action required")
       end
+
+      it "streams an error flash carrying the failure message" do
+        post :enable_multiple_versions, format: :turbo_stream
+
+        expect(response).to have_turbo_stream(action: "flash")
+        expect(response.body).to match(/not writable/i)
+        expect(Setting.work_package_multiple_versions?).to be(false)
+      end
     end
   end
 
@@ -252,6 +260,14 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
 
           expect(Rails.logger).to have_received(:error).with(/not writable/i)
           expect(response.body).to include("Action required")
+        end
+
+        it "streams an error flash carrying the failure message" do
+          post :enable_multiple_categories, format: :turbo_stream
+
+          expect(response).to have_turbo_stream(action: "flash")
+          expect(response.body).to match(/not writable/i)
+          expect(Setting.work_package_multiple_categories?).to be(false)
         end
       end
     end

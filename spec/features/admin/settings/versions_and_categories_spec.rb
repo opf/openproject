@@ -69,7 +69,7 @@ RSpec.describe "Versions and categories admin settings" do
     it "shows the target versions and categories subheads" do
       expect(page).to have_css("h3", text: "Target versions")
       expect(page).to have_css("h3", text: "Categories")
-      expect(page).to have_css("h4", text: "Action required")
+      expect(page).to have_heading("Action required")
     end
 
     it "shows the planned changes for target versions" do
@@ -210,7 +210,7 @@ RSpec.describe "Versions and categories admin settings" do
 
         it "requires action in the categories section" do
           within_test_selector("categories-section") do
-            expect(page).to have_css("h4", text: "Action required")
+            expect(page).to have_heading("Action required")
             expect(page).to have_link("Enable multiple values")
           end
         end
