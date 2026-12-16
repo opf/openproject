@@ -102,8 +102,11 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
       expect(stale).to be_empty, "binds tools that are not registered: #{stale.inspect}"
 
       missing = tool_names - bindings.keys
-      expect(missing).to be_empty,
-                         "add a binding for #{missing.inspect}, using operations: [] where the tool exposes no APIv3 surface"
+      expect(missing).to(
+        be_empty,
+        "has no bindings for #{missing.inspect}. " \
+        "(Add them to the spec, declare `operations: []` if the tool exposes no APIv3 surface.)"
+      )
     end
 
     it "resolves every declared operation and payload model" do
