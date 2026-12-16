@@ -53,7 +53,12 @@ module ResourceManagement
       private
 
       def overbooked_principal_ids
-        availabilities_by_principal.select { |_id, availability| availability.overbooked? }.keys.to_set
+        ResourceAllocation.allocated
+                          .where(principal_id: scheduled_principal_ids)
+                          .overbooked
+                          .distinct
+                          .pluck(:principal_id)
+                          .to_set
       end
 
       # Eager-load everything the resource cell reads off each user, so rendering
