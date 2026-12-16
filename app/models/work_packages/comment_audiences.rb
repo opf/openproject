@@ -54,7 +54,7 @@ module WorkPackages
           raise ArgumentError, "Only work package comments have an audience, not #{journal.journable_type} journals"
         end
 
-        registry.values.find { it.posted?(journal) } || default
+        find(journal.audience) || default
       end
 
       private
