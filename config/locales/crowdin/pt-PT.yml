@@ -2565,6 +2565,8 @@ pt-PT:
         date: AAAA-MM-DD (Data ISO 8601 apenas)
         datetime: AAAA-MM-DDThh:mm:ss[.lll][+hh:mm] (qualquer data ISO 8601 compatível)
         duration: Duração de ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Espera-se que CONTENT-TYPE saja '%{content_type}' mas tem '%{actual}'.
       invalid_format: 'Formato inválido para a propriedade ''%{property}'': esperado formato como ''%{expected_format}'', mas tem ''%{actual}''.'
       invalid_json: O pedido não pôde ser analisado como JSON.

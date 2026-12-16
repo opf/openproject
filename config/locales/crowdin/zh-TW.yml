@@ -213,7 +213,7 @@ zh-TW:
         label: 標籤
         query: 查詢
       grids/grid:
-        column_count: 欄數
+        column_count: 欄數：
         page: 頁面
         row_count: 列數
         widgets: 小工具
@@ -814,7 +814,7 @@ zh-TW:
         grids/grid:
           end_before_start: 結束值必須大於開始值。
           outside: 不在網格內。
-          overlaps: 重疊。
+          overlaps: 重疊
         group:
           attributes:
             parent_id:
@@ -2441,6 +2441,8 @@ zh-TW:
         date: YYYY-MM-DD (僅適用於 ISO 8601 日期)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm]（任何相容的 ISO 8601 日期時間）
         duration: ISO 8601 持續時間
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: 預期得到 '%{content_type}' 的內容類型，但得到了 '%{actual}'。
       invalid_format: "「%{property}」屬性的格式無效 ︰ 預期格式像 「%{expected_format}」，但 「%{actual}」。"
       invalid_json: 無法將請求解析為 JSON。
@@ -4287,7 +4289,7 @@ zh-TW:
   label_filter_add: 新增條件
   label_filter_any_name_attribute: 名稱屬性
   label_filter_by_column: 依 %{column} 篩選
-  label_filter_plural: 篩選條件
+  label_filter_plural: 篩選器
   label_filters_toggle: 顯示/隱藏篩選條件
   label_float: 浮點數
   label_folder: 資料夾
@@ -4309,10 +4311,10 @@ zh-TW:
   label_global_roles: 全域角色
   label_go_back: 回到上一層選單
   label_go_forward: 開啟 %{module} 子選單
-  label_greater_or_equal: 之前
+  label_greater_or_equal: ">="
   label_group: 群組
   label_group_attributes_plural: 群組屬性
-  label_group_by: 分類
+  label_group_by: 分組依據
   label_group_named: 群組名稱 %{name}
   label_group_new: 新增群組
   label_group_plural: 群組
@@ -4379,7 +4381,7 @@ zh-TW:
   label_ldap_auth_source_plural: LDAP 連線
   label_ldap_authentication: LDAP 認證
   label_learn_more: 了解更多
-  label_less_or_equal: 之後
+  label_less_or_equal: "<="
   label_less_than_ago: 幾天內
   label_life_cycle_step_plural: 專案生命週期
   label_link_url: 連結(URL)
@@ -4670,7 +4672,7 @@ zh-TW:
   label_storage_used_space: 已用磁碟空間
   label_string: 文字
   label_subitems: 子項目
-  label_subject_or_id: 名稱或 id
+  label_subject_or_id: 主旨或 id
   label_subproject: 子專案
   label_subproject_add: 新增子專案
   label_subproject_plural: 子專案

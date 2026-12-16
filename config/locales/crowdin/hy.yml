@@ -2563,6 +2563,8 @@ hy:
         date: YYYY-MM-DD (միայն ISO 8601 ամսաթիվ)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (ցանկացած համատեղելի ISO 8601 ամսաթիվ և ժամ)
         duration: ISO 8601 տևողություն
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Ակնկալվում էր, որ CONTENT-TYPE-ը կլինի '%{content_type}', սակայն ստացվել է '%{actual}'։
       invalid_format: Անվավեր ձևաչափ '%{property}' հատկության համար՝ ակնկալվում էր '%{expected_format}'-ի նման ձևաչափ, սակայն ստացվել է '%{actual}'։
       invalid_json: Հարցումը հնարավոր չեղավ վերլուծել որպես JSON։

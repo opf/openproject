@@ -22,15 +22,36 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program. If not, see <https://www.gnu.org/licenses/>.
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Sprints::Scopes::NotCompleted
-  extend ActiveSupport::Concern
+module API
+  module Errors
+    class InsufficientScope < ErrorBase
+      identifier "InsufficientScope"
+      code 403
 
-  def not_completed
-    !completed
+      def initialize(granted_scopes:, accepted_scopes:)
+        granted = format_scopes(granted_scopes)
+
+        message =
+          if accepted_scopes.one?
+            I18n.t("api_v3.errors.insufficient_scope", granted:, required: accepted_scopes.first)
+          else
+            I18n.t("api_v3.errors.insufficient_scope_any", granted:, accepted: format_scopes(accepted_scopes))
+          end
+
+        super(message)
+      end
+
+      private
+
+      def format_scopes(scopes)
+        scopes.map { |scope| "'#{scope}'" }.join(", ")
+      end
+    end
   end
 end

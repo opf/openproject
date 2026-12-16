@@ -99,11 +99,13 @@ module Import
       parent_wp = @jira_import.find_op_leg(parent_jira_issue)
 
       if child_wp.nil? || parent_wp.nil?
-        Rails.logger.warn "Work packages not found for hierarchy: child=#{child_wp&.id}, parent=#{parent_wp&.id}"
+        Rails.logger.warn(
+          "Work packages not found for hierarchy: child=#{child_wp&.formatted_id}, parent=#{parent_wp&.formatted_id}"
+        )
         return
       end
 
-      Rails.logger.debug { "Setting parent of #{child_wp.id} to #{parent_wp.id}" }
+      Rails.logger.debug { "Setting parent of #{child_wp.formatted_id} to #{parent_wp.formatted_id}" }
       call = preserving_updated_at(child_wp, parent_wp) do
         WorkPackages::UpdateService
           .new(user: User.system, model: child_wp, contract_class: EmptyContract)

@@ -2565,6 +2565,8 @@ fr:
         date: AAAA-MM-JJ (date ISO 8601 uniquement)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (n'importe quelle date heure compatible ISO 8601)
         duration: durée ISO 8601
+      insufficient_scope: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite la portée « %{required} ».
+      insufficient_scope_any: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite l'une des portées %{accepted}.
       invalid_content_type: CONTENT-TYPE attendu «%{content_type} » , mais est à «%{actual} ».
       invalid_format: 'Format invalide pour la propriété "%{property}" : un format de type "%{expected_format}" est requis, mais la valeur invalide "%{actual}" a été reçue.'
       invalid_json: La demande n'a pas pu être analysée au format JSON.

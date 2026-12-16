@@ -2565,6 +2565,8 @@ da:
         date: ÅÅÅÅ-MM-DD (kun ISO 8601-dato)
         datetime: ÅÅÅÅ-MM-DDThh:mm:ss[.lll][+hh:mm] (et kompatibelt ISO 8601-tidspunkt)
         duration: ISO 8601-varighed
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Forventet CONTENT-TYPE skal være '%{content_type}' men fik '%{actual}'.
       invalid_format: 'Ugyldigt format for egenskaben ''%{property}'': forventede format som ''%{expected_format}'', men fik ''%{actual}''.'
       invalid_json: Forespørgslen kunne ikke fortolkes som JSON.
@@ -4409,7 +4411,7 @@ da:
   label_duplicate: dublet
   label_duplicated_by: dubleret af
   label_duplicates: dublerer
-  label_edit: Rediger
+  label_edit: Redigér
   label_edit_x: 'Rediger: %{x}'
   label_empty_element: "(tom)"
   label_enable_multi_select: Slå flervalg til/fra

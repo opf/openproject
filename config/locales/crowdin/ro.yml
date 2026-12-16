@@ -2691,6 +2691,8 @@ ro:
         date: AAAA-MM-ZZ (doar formate ISO 8601)
         datetime: AAAA-LL-ZZZZH:mm:ss[.lll][+h:mm] (orice dăți compatibile ISO 8601 dată-oră)
         duration: Durată ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: CONTENT-TYPE așteptat '%{content_type}', dar am primit '%{actual}'.
       invalid_format: 'Format invalid pentru proprietatea ''%{property}'': format așteptat ''%{expected_format}'', dar am primit ''%{actual}''.'
       invalid_json: Cererea nu poate fi procesată ca JSON.
@@ -4571,7 +4573,7 @@ ro:
   label_duplicate: duplicat
   label_duplicated_by: dublat de
   label_duplicates: dublează
-  label_edit: Editează
+  label_edit: Editare
   label_edit_x: 'Editare: %{x}'
   label_empty_element: "(gol)"
   label_enable_multi_select: Comutare selecție multiplă
@@ -4638,7 +4640,7 @@ ro:
   label_greater_or_equal: ">="
   label_group: Grup
   label_group_attributes_plural: Group attributes
-  label_group_by: Grupează după
+  label_group_by: Grupare după
   label_group_named: Grup %{name}
   label_group_new: Grupare nouă
   label_group_plural: Grupuri
