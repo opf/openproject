@@ -54,7 +54,7 @@ module Acts::Journalized
       base.class_eval do
         after_save :save_journals
 
-        attr_accessor :journal_notes, :journal_user, :journal_internal, :journal_cause, :journal_skip_aggregation
+        attr_accessor :journal_notes, :journal_user, :journal_audience, :journal_cause, :journal_skip_aggregation
       end
     end
 
@@ -63,7 +63,7 @@ module Acts::Journalized
         create_call = Journals::CreateService
                       .new(self, @journal_user)
                       .call(notes: @journal_notes,
-                            internal: @journal_internal,
+                            audience: @journal_audience,
                             cause: @journal_cause,
                             skip_aggregation: @journal_skip_aggregation)
 
@@ -84,11 +84,17 @@ module Acts::Journalized
       save_journals
     end
 
-    def add_journal(user: User.current, notes: "", internal: false, cause: CauseOfChange::NoCause.new)
+    def add_journal(user: User.current, notes: "", internal: false, audience: nil, cause: CauseOfChange::NoCause.new)
       self.journal_user ||= user
       self.journal_notes ||= notes
       self.journal_cause ||= cause
-      self.journal_internal ||= internal
+      self.journal_audience ||= audience || (internal ? "internal" : "regular")
+    end
+
+    def journal_internal = journal_audience == "internal"
+
+    def journal_internal=(value)
+      self.journal_audience = ActiveModel::Type::Boolean.new.cast(value) ? "internal" : "regular"
     end
 
     private
@@ -97,14 +103,14 @@ module Acts::Journalized
       self.journal_user ||= User.current
       self.journal_notes ||= ""
       self.journal_cause ||= CauseOfChange::NoCause.new
-      self.journal_internal ||= false
+      self.journal_audience ||= "regular"
 
       yield
     ensure
       self.journal_user = nil
       self.journal_notes = nil
       self.journal_cause = nil
-      self.journal_internal = nil
+      self.journal_audience = nil
       self.journal_skip_aggregation = nil
     end
   end

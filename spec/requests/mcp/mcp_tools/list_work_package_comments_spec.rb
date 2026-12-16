@@ -159,7 +159,7 @@ RSpec.describe McpTools::ListWorkPackageComments do
 
     context "when there are internal comments" do
       before do
-        work_package.journals.last.update!(restricted: true)
+        work_package.journals.last.update!(internal: true)
       end
 
       it "shows the internal comments" do

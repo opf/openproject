@@ -990,9 +990,9 @@ RSpec.describe Query,
     end
 
     it "excludes internal comments", :aggregate_failures do
-      expect(work_package.journals.pluck(:restricted)).to contain_exactly(false, false, true)
+      expect(work_package.journals.pluck(:audience)).to contain_exactly("regular", "regular", "internal")
       expect(query.work_package_journals.count).to eq(2)
-      internal_journals = work_package.journals.where(restricted: true)
+      internal_journals = work_package.journals.where(audience: "internal")
       expect(query.work_package_journals).not_to include(internal_journals)
     end
   end
