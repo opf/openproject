@@ -35,7 +35,8 @@ module Admin::Settings
       :versions_and_categories
     end
 
-    before_action :require_multiple_categories_flag, only: %i[enable_multiple_categories confirm_categories_dialog]
+    before_action :require_multiple_categories_flag,
+                  only: %i[enable_multiple_categories confirm_categories_dialog enable_multiple_values confirm_values_dialog]
 
     def show
       @target_versions_state = target_versions_state
@@ -70,7 +71,31 @@ module Admin::Settings
       respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleCategoriesDialogComponent.new
     end
 
+    def enable_multiple_values
+      if combined_action_available?
+        result = Settings::UpdateService.new(user: current_user).call(
+          work_package_multiple_versions: "1",
+          work_package_multiple_categories: "1"
+        )
+        Rails.logger.error(result.message) unless result.success?
+      end
+
+      replace_page_via_turbo_stream
+      respond_with_turbo_streams
+    end
+
+    def confirm_values_dialog
+      respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleValuesDialogComponent.new
+    end
+
     private
+
+    def combined_action_available?
+      WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.combined_action_available?(
+        target_versions_state:,
+        categories_state:
+      )
+    end
 
     def require_multiple_categories_flag
       render_404 unless OpenProject::FeatureDecisions.work_package_multiple_categories_active?
