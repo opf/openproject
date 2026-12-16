@@ -28,8 +28,6 @@
 #++
 
 module LlmConnections
-  # The settings page while no inference provider exists: switching the AI
-  # features on and naming the first server are one save.
   class SetupForm < ApplicationForm
     include ::InferenceProviders::FormFields
 
@@ -63,15 +61,32 @@ module LlmConnections
         provider_fields(server, autofocus: false)
       end
 
-      # Primer hides an input through a wrapper the toggle cannot reach, so the
-      # button carries the class itself.
-      f.submit(
+      if features_enabled
+        f.submit(**save_button)
+      else
+        f.submit(**save_button_toggled_by_checkbox)
+      end
+    end
+
+    private
+
+    attr_reader :features_enabled
+
+    def save_button
+      {
         name: :submit,
         label: I18n.t(:button_save),
         scheme: :primary,
-        classes: ("d-none" unless features_enabled),
+        data: { "llm--connection-form-target": "submitButton" }
+      }
+    end
+
+    # Primer wraps the input in an element the toggle cannot reach, so the
+    # class sits on the button itself.
+    def save_button_toggled_by_checkbox
+      save_button.deep_merge(
+        classes: "d-none",
         data: {
-          "llm--connection-form-target": "submitButton",
           target_name: "llm_features_enabled",
           show_when_checked_target: "effect",
           show_when: "checked",
@@ -79,10 +94,6 @@ module LlmConnections
         }
       )
     end
-
-    private
-
-    attr_reader :features_enabled
 
     def features_caption
       return I18n.t("admin.llm_connections.form.llm_features_enabled_caption_env") unless Setting.llm_features_enabled_writable?
