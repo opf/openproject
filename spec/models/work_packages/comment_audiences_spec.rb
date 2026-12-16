@@ -38,9 +38,9 @@ RSpec.describe WorkPackages::CommentAudiences do
     instance_double(WorkPackages::CommentAudience,
                     key: "letter",
                     available?: true,
-                    delivered?: delivered)
+                    posted?: posted)
   end
-  let(:delivered) { true }
+  let(:posted) { true }
 
   before do
     allow(described_class).to receive(:registry).and_return(
@@ -98,16 +98,26 @@ RSpec.describe WorkPackages::CommentAudiences do
     end
   end
 
-  describe ".delivered_to" do
-    it "returns the audience the comment was delivered to" do
-      expect(described_class.delivered_to(journal)).to eq(letter)
+  describe ".of" do
+    let(:posted) { false }
+
+    it "is the regular comment when no other audience recognizes the comment" do
+      expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Regular)
     end
 
-    context "when the comment was delivered to no one outside of OpenProject" do
-      let(:delivered) { false }
+    context "with a comment posted to a registered audience" do
+      let(:posted) { true }
 
-      it "returns nothing" do
-        expect(described_class.delivered_to(journal)).to be_nil
+      it "returns that audience" do
+        expect(described_class.of(journal)).to eq(letter)
+      end
+    end
+
+    context "with an internal comment" do
+      let(:journal) { build_stubbed(:work_package_journal, internal: true) }
+
+      it "returns the internal audience" do
+        expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Internal)
       end
     end
 
@@ -115,7 +125,7 @@ RSpec.describe WorkPackages::CommentAudiences do
       let(:journal) { build_stubbed(:project_journal) }
 
       it "refuses it" do
-        expect { described_class.delivered_to(journal) }.to raise_error(ArgumentError, /Project journals/)
+        expect { described_class.of(journal) }.to raise_error(ArgumentError, /Project journals/)
       end
     end
   end

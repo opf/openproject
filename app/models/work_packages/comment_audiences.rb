@@ -49,12 +49,12 @@ module WorkPackages
         registry.values.select { it.available?(work_package:, user:) }
       end
 
-      def delivered_to(journal)
+      def of(journal)
         unless journal.journable_type == WorkPackage.name
-          raise ArgumentError, "Only work package comments are delivered, not #{journal.journable_type} journals"
+          raise ArgumentError, "Only work package comments have an audience, not #{journal.journable_type} journals"
         end
 
-        registry.values.find { it.delivered?(journal) }
+        registry.values.find { it.posted?(journal) } || default
       end
 
       private

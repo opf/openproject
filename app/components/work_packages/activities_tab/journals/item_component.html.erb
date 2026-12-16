@@ -90,13 +90,13 @@
                     end
                   end
 
-                  if delivered_to
+                  if comment_audience.highlight == :external
                     header_end_container.with_column(mr: 2) do
                       render(
                         Primer::Beta::Octicon.new(
-                          delivered_to.icon,
+                          comment_audience.icon,
                           size: :small,
-                          aria: { label: delivered_to.delivered_label },
+                          aria: { label: comment_audience.delivered_label },
                           data: { test_selector: "op-journal-delivered-icon" },
                           color: :severe
                         )

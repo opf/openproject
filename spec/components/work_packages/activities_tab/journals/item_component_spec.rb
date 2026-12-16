@@ -143,11 +143,11 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
     context "with a comment delivered to an audience outside of OpenProject" do
       let(:notification) { nil }
       let(:audience) do
-        instance_double(WorkPackages::CommentAudience, icon: :mail, delivered_label: "Sent by letter")
+        instance_double(WorkPackages::CommentAudience, icon: :mail, delivered_label: "Sent by letter", highlight: :external)
       end
 
       before do
-        allow(WorkPackages::CommentAudiences).to receive(:delivered_to).with(journal).and_return(audience)
+        allow(WorkPackages::CommentAudiences).to receive(:of).with(journal).and_return(audience)
       end
 
       it "renders the external-comment state" do
@@ -155,6 +155,10 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
         expect(page).to have_test_selector("op-journal-delivered-icon")
         expect(page).to have_css("[aria-label='Sent by letter']")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--container__external-comment")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--header__external-comment")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--journal-notes-body__external-comment")
+        expect(page).to have_no_css("[class*='__internal-comment']")
       end
     end
 

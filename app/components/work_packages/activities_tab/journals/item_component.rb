@@ -58,43 +58,23 @@ module WorkPackages
           journal.id
         end
 
-        def container_classes
-          [].tap do |classes|
-            if journal.internal?
-              classes << "work-packages-activities-tab-journals-item-component--container__internal-comment"
-            end
-            if delivered_to
-              classes << "work-packages-activities-tab-journals-item-component--container__external-comment"
-            end
-          end
-        end
+        def container_classes = highlight_classes("container")
 
-        def comment_header_classes
-          [].tap do |classes|
-            if journal.internal?
-              classes << "work-packages-activities-tab-journals-item-component--header__internal-comment"
-            end
-            if delivered_to
-              classes << "work-packages-activities-tab-journals-item-component--header__external-comment"
-            end
-          end
-        end
+        def comment_header_classes = highlight_classes("header")
 
         def comment_body_classes
-          ["work-packages-activities-tab-journals-item-component--journal-notes-body"].tap do |classes|
-            if journal.internal?
-              classes << "work-packages-activities-tab-journals-item-component--journal-notes-body__internal-comment"
-            end
-            if delivered_to
-              classes << "work-packages-activities-tab-journals-item-component--journal-notes-body__external-comment"
-            end
-          end
+          ["work-packages-activities-tab-journals-item-component--journal-notes-body", *highlight_classes("journal-notes-body")]
         end
 
-        def delivered_to
-          return @delivered_to if defined?(@delivered_to)
+        def highlight_classes(element)
+          highlight = comment_audience.highlight
+          return [] unless highlight
 
-          @delivered_to = WorkPackages::CommentAudiences.delivered_to(journal)
+          ["work-packages-activities-tab-journals-item-component--#{element}__#{highlight}-comment"]
+        end
+
+        def comment_audience
+          @comment_audience ||= WorkPackages::CommentAudiences.of(journal)
         end
 
         def show_comment_container?

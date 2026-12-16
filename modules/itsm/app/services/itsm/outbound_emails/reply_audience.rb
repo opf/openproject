@@ -60,7 +60,7 @@ module ITSM
         SendReplyService.new.call(journal:)
       end
 
-      def delivered?(journal)
+      def posted?(journal)
         return false unless ITSM.helpdesk_available?
 
         replied_journal_ids(journal.journable_id).include?(journal.id)

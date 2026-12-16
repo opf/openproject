@@ -98,8 +98,8 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     end
   end
 
-  describe "#delivered?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
-    subject { audience.delivered?(journal) }
+  describe "#posted?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject { audience.posted?(journal) }
 
     it { is_expected.to be(false) }
 
@@ -112,7 +112,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
         it { is_expected.to be(false) }
 
         it "looks nothing up" do
-          expect { audience.delivered?(journal) }.to have_a_query_limit(0)
+          expect { audience.posted?(journal) }.to have_a_query_limit(0)
         end
       end
     end
@@ -130,10 +130,10 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
 
       it { is_expected.to be(false) }
 
-      it "looks up the sent comments of the work package once per request" do
+      it "looks up the replies of the work package once per request" do
         journals = [journal, other_journal]
 
-        expect { journals.each { audience.delivered?(it) } }.to have_a_query_limit(1)
+        expect { journals.each { audience.posted?(it) } }.to have_a_query_limit(1)
       end
     end
   end

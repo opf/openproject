@@ -54,7 +54,7 @@ module WorkPackages
     # Errors are logged, the comment stays in any case.
     def deliver(_journal) = nil
 
-    def delivered?(_journal) = false
+    def posted?(_journal) = false
 
     def delivered_label = nil
   end
