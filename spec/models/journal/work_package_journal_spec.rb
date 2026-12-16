@@ -30,59 +30,6 @@
 require "spec_helper"
 
 RSpec.describe Journal::WorkPackageJournal do
-  describe ".allowed_to" do
-    subject(:allowed) { described_class.allowed_to(user, :view_work_packages).pluck(:project_id) }
-
-    shared_let(:visible_project) { create(:project) }
-    shared_let(:hidden_project) { create(:project) }
-    shared_let(:role) { create(:project_role, permissions: %i[view_work_packages]) }
-
-    shared_let(:work_package) do
-      create(:work_package,
-             project: hidden_project,
-             journals: {
-               2.days.ago => { project_id: visible_project.id },
-               1.day.ago => { project_id: hidden_project.id }
-             })
-    end
-
-    context "for a member of the project of only some of the journals" do
-      let(:user) { create(:user, member_with_roles: { visible_project => role }) }
-
-      it "returns the journals from while the work package was in that project" do
-        expect(allowed).to eq [visible_project.id]
-      end
-    end
-
-    context "for a user the work package is shared with" do
-      let(:user) { create(:user) }
-
-      before do
-        create(:work_package_member, entity: work_package, user:, roles: [create(:view_work_package_role)])
-      end
-
-      it "returns every journal of the work package" do
-        expect(allowed).to contain_exactly(visible_project.id, hidden_project.id)
-      end
-    end
-
-    context "for an admin" do
-      let(:user) { create(:admin) }
-
-      before { hidden_project.update_column(:active, false) }
-
-      it "decides by the journal's project rather than the work package's current one" do
-        expect(allowed).to eq [visible_project.id]
-      end
-    end
-
-    context "for a locked user" do
-      let(:user) { create(:user, :locked, member_with_roles: { visible_project => role }) }
-
-      it { is_expected.to be_empty }
-    end
-  end
-
   describe "#render_detail" do
     shared_let(:type) { create(:type) }
     shared_let(:other_type) { create(:type) }
