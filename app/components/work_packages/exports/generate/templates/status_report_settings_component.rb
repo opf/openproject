@@ -34,7 +34,11 @@ module WorkPackages
         class StatusReportSettingsComponent < BaseSettingsComponent
           TEMPLATE_ID = "status_report"
 
-          def self.fields = %w[hyphenation hyphenation_language]
+          def self.fields = %w[hyphenation hyphenation_language reporter_custom_field_id revision_custom_field_id]
+
+          def report_field_options(key)
+            StatusReporting::ReportFields.custom_fields_for(variant, key)
+          end
         end
       end
     end

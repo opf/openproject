@@ -41,17 +41,28 @@ class Automations::UpdateWorkPackageService
   end
 
   def call(work_package:, &)
-    apply_actions(work_package, action.actions)
+    deliveries, updates = action.actions.partition { |step| step.is_a?(::Automations::Actions::SendStatusReport) }
+    apply_actions(work_package, updates)
 
     result = ::WorkPackages::UpdateService
              .new(user:,
                   model: work_package)
              .call
 
+    result = deliver_reports(deliveries, work_package, result) if result.success?
     block_with_result(result, &)
   end
 
   private
+
+  def deliver_reports(deliveries, work_package, result)
+    deliveries.each do |delivery|
+      outcome = delivery.deliver(work_package: work_package.reload, user:)
+      return outcome if outcome.failure?
+    end
+
+    result
+  end
 
   def apply_actions(work_package, actions)
     changes_before = work_package.changes.dup

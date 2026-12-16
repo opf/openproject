@@ -28,9 +28,10 @@
 #++
 
 class WorkPackage::Exports::StatusReportJson
-  def initialize(work_package, current_user:)
+  def initialize(work_package, current_user:, delivery: false)
     @work_package = work_package
     @current_user = current_user
+    @delivery = delivery
     @data = WorkPackage::Exports::StatusReportData.new(work_package, current_user:)
   end
 
@@ -54,14 +55,21 @@ class WorkPackage::Exports::StatusReportJson
   delegate :project, to: :work_package
 
   def project_data
-    {
+    project_status.merge(
       id: project.id.to_s,
       identifier: project.identifier,
       name: project.name,
       description: project.description,
-      status: project.status_code,
-      progressPercent: project.progress_percent,
+      updatedAt: project.updated_at.iso8601(6),
       attributes: project_attributes
+    )
+  end
+
+  def project_status
+    {
+      status: project.status_code,
+      statusDescription: project.status_explanation,
+      progressPercent: project.progress_percent
     }
   end
 
@@ -73,15 +81,21 @@ class WorkPackage::Exports::StatusReportJson
   end
 
   def report_data
-    {
-      id: work_package.id.to_s,
-      identifier: work_package.display_id.to_s,
-      title: work_package.subject,
-      period: period,
-      workflowStatus: reference(work_package.status),
+    work_package_reference(work_package).merge(
+      period:,
       summary: work_package.description,
-      attributes: custom_attributes(work_package, report_fields)
-    }
+      attributes: custom_attributes(work_package, report_fields),
+      **report_signoff
+    )
+  end
+
+  def report_signoff
+    reporter = report_fields_configuration.reporter
+    { revision: report_fields_configuration.revision, reporter: reporter && person_reference(reporter) }.compact
+  end
+
+  def report_fields_configuration
+    @report_fields_configuration ||= StatusReporting::ReportFields.new(work_package, current_user:)
   end
 
   def period
@@ -89,12 +103,17 @@ class WorkPackage::Exports::StatusReportJson
   end
 
   def report_fields
+    field_ids = configured_report_field_ids
+    field_ids.delete(report_fields_configuration.reporter_field_id) if @delivery
+    work_package.available_custom_fields.select { |field| field_ids.include?(field.id) }
+  end
+
+  def configured_report_field_ids
     keys = work_package.type_variant.attribute_groups.grep(Type::AttributeGroup)
                        .flat_map { |group| group.active_members(project) }
-    custom_field_ids = keys.filter_map do |key|
+    keys.filter_map do |key|
       CustomField.id_from_attribute_name(key) if CustomField.custom_field_attribute?(key)
     end
-    work_package.available_custom_fields.select { |field| custom_field_ids.include?(field.id) }
   end
 
   def sections
@@ -108,15 +127,23 @@ class WorkPackage::Exports::StatusReportJson
   end
 
   def related_item(item, query)
+    work_package_reference(item).merge(
+      project: { identifier: item.project.identifier },
+      updatedAt: item.updated_at.iso8601(6),
+      startDate: item.start_date&.iso8601,
+      dueDate: item.due_date&.iso8601,
+      attributes: custom_attributes(item, related_fields(item, query)),
+      relations: data.relations_for(item)
+    )
+  end
+
+  def work_package_reference(item)
     {
       id: item.id.to_s,
       identifier: item.display_id.to_s,
       title: item.subject,
       type: reference(item.type),
-      workflowStatus: reference(item.status),
-      startDate: item.start_date&.iso8601,
-      dueDate: item.due_date&.iso8601,
-      attributes: custom_attributes(item, related_fields(item, query))
+      workflowStatus: reference(item.status)
     }
   end
 
@@ -126,11 +153,18 @@ class WorkPackage::Exports::StatusReportJson
   end
 
   def custom_attributes(object, fields)
+    project = object.is_a?(Project) ? object : object.project
     fields.filter_map do |field|
-      value = encode_value(object.typed_custom_value_for(field))
-      next if value.nil? || value == []
+      custom_attribute(object, field) if field.visible?(current_user, project:)
+    end
+  end
 
-      { id: field.id.to_s, name: field.name, fieldType: field.field_format, value: }
+  def custom_attribute(object, field)
+    value = encode_value(object.typed_custom_value_for(field))
+    return if !@delivery && (value.nil? || value == [])
+
+    { id: field.id.to_s, name: field.name, fieldType: field.field_format, value: }.tap do |attribute|
+      attribute[:semanticKey] = field.semantic_key if field.semantic_key.present?
     end
   end
 
@@ -138,11 +172,17 @@ class WorkPackage::Exports::StatusReportJson
     case value
     when Array then value.filter_map { |entry| encode_value(entry) }
     when Group then reference(value).merge(kind: "group")
-    when User then reference(value).merge(kind: "person")
+    when User then person_reference(value)
     when Version then reference(value).merge(kind: "version")
     when CustomField::Hierarchy::Item then { id: value.id.to_s, name: value.label, kind: "hierarchyItem" }
     when Date, Time, ActiveSupport::TimeWithZone then value.iso8601
     when String, Numeric, true, false then value
+    end
+  end
+
+  def person_reference(person)
+    reference(person).merge(kind: "person").tap do |reference|
+      reference[:login] = person.login if @delivery
     end
   end
 

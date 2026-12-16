@@ -762,6 +762,12 @@ Redmine::MenuManager.map :admin_menu do |menu|
             icon: :"git-compare",
             caption: :label_integrations
 
+  menu.push :status_reporting_connections,
+            { controller: "/admin/status_reporting_connections", action: "index" },
+            if: ->(_) { User.current.admin? },
+            parent: :admin_integrations,
+            caption: :"status_reporting.connections.title"
+
   menu.push :plugins,
             { controller: "/admin", action: "plugins" },
             if: ->(_) { User.current.admin? },

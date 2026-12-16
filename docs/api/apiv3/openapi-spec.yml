@@ -544,6 +544,12 @@ paths:
     $ref: "./paths/sprints.yml"
   "/api/v3/sprints/{id}":
     $ref: "./paths/sprint.yml"
+  "/api/v3/status_reporting":
+    $ref: "./paths/status_reporting.yml"
+  "/api/v3/status_reporting/projects":
+    $ref: "./paths/status_reporting_projects.yml"
+  "/api/v3/status_reporting/reports":
+    $ref: "./paths/status_reporting_reports.yml"
   "/api/v3/statuses":
     $ref: "./paths/statuses.yml"
   "/api/v3/statuses/{id}":
@@ -1205,6 +1211,10 @@ components:
       $ref: "./components/schemas/sprint_model.yml"
     Star_QueryModel:
       $ref: "./components/schemas/star_query_model.yml"
+    StatusReportingReceipt:
+      $ref: "./components/schemas/status_reporting_receipt.yml"
+    StatusReportingSource:
+      $ref: "./components/schemas/status_reporting_source.yml"
     StatusCollectionModel:
       $ref: "./components/schemas/status_collection_model.yml"
     StatusModel:
@@ -1317,6 +1327,14 @@ components:
     BasicAuth:
       type: http
       scheme: basic
+    StatusReportingOAuth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: /oauth/authorize
+          tokenUrl: /oauth/token
+          scopes:
+            api_v3: Perform requests with the permissions of the connected OpenProject user.
 tags:
   - $ref: "./tags/basic_objects.yml"
   - $ref: "./tags/collections.yml"
@@ -1372,6 +1390,7 @@ tags:
   - $ref: "./tags/schemas.yml"
   - $ref: "./tags/sprints.yml"
   - $ref: "./tags/statuses.yml"
+  - $ref: "./tags/status_reporting.yml"
   - $ref: "./tags/storages.yml"
   - $ref: "./tags/time_entries.yml"
   - $ref: "./tags/time_entry_activities.yml"
