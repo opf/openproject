@@ -39,6 +39,12 @@ module Projects
 
         delegate :parent_allowed?, to: :project
 
+        def reporting_connections
+          return [] unless current_user.allowed_in_project?(:edit_project, project)
+
+          StatusReporting::Connection.order(:name).to_a
+        end
+
         def initialize(project:, current_user:)
           super()
 

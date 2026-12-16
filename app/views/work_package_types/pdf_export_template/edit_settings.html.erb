@@ -43,7 +43,14 @@ See COPYRIGHT and LICENSE files for more details.
       url: update_settings_variant_pdf_export_template_path(variant_scope_project, @variant, @template.id),
       method: :patch
     ) do %>
-  <%= render(@template.settings_component.new(settings: @settings, disabled: @readonly, show_default_hint: true)) %>
+  <%= render(
+        @template.settings_component.new(
+          settings: @settings,
+          disabled: @readonly,
+          show_default_hint: true,
+          variant: @variant
+        )
+      ) %>
 
   <%= flex_layout(mt: 4) do |actions|
         actions.with_row do

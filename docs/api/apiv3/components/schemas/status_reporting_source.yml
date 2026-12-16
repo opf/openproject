@@ -1,0 +1,9 @@
+---
+type: object
+required: [system, namespace]
+properties:
+  system: { type: string, enum: [OpenProject] }
+  namespace:
+    type: string
+    description: Source installation UUID as a URN.
+    example: urn:uuid:db40575b-4728-4efb-950d-7c394796b821

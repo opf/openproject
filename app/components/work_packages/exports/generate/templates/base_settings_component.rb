@@ -38,14 +38,15 @@ module WorkPackages
           # Fields submitted as arrays; the rest are permitted as scalars.
           def self.array_fields = []
 
-          attr_reader :settings, :disabled, :show_default_hint
+          attr_reader :settings, :disabled, :show_default_hint, :variant
 
-          def initialize(settings: {}, disabled: false, show_default_hint: false)
+          def initialize(settings: {}, disabled: false, show_default_hint: false, variant: nil)
             super()
 
             @settings = settings
             @disabled = disabled
             @show_default_hint = show_default_hint
+            @variant = variant
           end
 
           def hyphenation_enabled

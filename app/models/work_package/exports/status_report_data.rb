@@ -56,14 +56,25 @@ class WorkPackage::Exports::StatusReportData
     group.work_packages.select { |candidate| related_work_package_ids.include?(candidate.id) }
   end
 
+  def relations_for(item)
+    visible_relations.filter_map do |relation|
+      if relation.from_id == item.id
+        { type: relation.relation_type, direction: "incoming", lag: relation.lag }
+      elsif relation.to_id == item.id
+        { type: relation.relation_type, direction: "outgoing", lag: relation.lag }
+      end
+    end
+  end
+
   private
 
   def related_work_package_ids
-    @related_work_package_ids ||= work_package.relations
-                                              .visible(@current_user)
-                                              .pluck(:from_id, :to_id)
-                                              .flatten
-                                              .to_set
-                                              .delete(work_package.id)
+    @related_work_package_ids ||= visible_relations.flat_map { |relation| [relation.from_id, relation.to_id] }
+                                                   .to_set
+                                                   .delete(work_package.id)
+  end
+
+  def visible_relations
+    @visible_relations ||= work_package.relations.visible(@current_user).to_a
   end
 end

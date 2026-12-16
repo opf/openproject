@@ -106,3 +106,46 @@ See COPYRIGHT and LICENSE files for more details.
     %>
   <% end %>
 <% end %>
+
+<% if (connections = reporting_connections).any? %>
+  <%= render(Primer::BaseComponent.new(tag: :section, mb: 4)) do %>
+    <%= render(Primer::Beta::Subhead.new) do |section| %>
+      <% section.with_heading(tag: :h3, size: :medium) { t("status_reporting.project_setup.heading") } %>
+    <% end %>
+
+    <% connected, unconnected = connections.partition { |connection| connection.connected?(current_user) } %>
+
+    <% if connected.any? %>
+      <%= primer_form_with(
+            url: provision_status_reporting_project_path(project_id: project),
+            method: :post,
+            data: { turbo: false }
+          ) do %>
+        <%= render(
+              Primer::Alpha::Select.new(
+                id: "status_reporting_connection_id",
+                name: "connection_id",
+                label: t("status_reporting.project_setup.destination"),
+                input_width: :large
+              )
+            ) do |select| %>
+          <% connected.each { |connection| select.option(value: connection.id, label: connection.name) } %>
+        <% end %>
+
+        <%= render(Primer::Beta::Button.new(type: :submit, mt: 2)) { t("status_reporting.project_setup.provision") } %>
+      <% end %>
+    <% end %>
+
+    <% unconnected.each do |connection| %>
+      <%= render(
+            Primer::Beta::Button.new(
+              tag: :a,
+              href: connection.authorization_path(destination_url: project_settings_general_path(project)),
+              data: { turbo: false },
+              mt: 2,
+              mr: 2
+            )
+          ) { t("status_reporting.project_setup.connect", destination: connection.name) } %>
+    <% end %>
+  <% end %>
+<% end %>

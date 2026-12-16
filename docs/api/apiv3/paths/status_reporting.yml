@@ -1,0 +1,18 @@
+---
+get:
+  operationId: get_status_reporting_capabilities
+  summary: Show status reporting capabilities
+  tags:
+    - Status Reporting
+  security: []
+  responses:
+    '200':
+      description: OpenReport format supported by the receiving installation.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [format, formatVersion]
+            properties:
+              format: { type: string, enum: [openreport] }
+              formatVersion: { type: string, enum: ['0.1'] }

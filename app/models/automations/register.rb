@@ -43,7 +43,8 @@ module Automations::Register
         Automations::Actions::EstimatedHours,
         Automations::Actions::StartDate,
         Automations::Actions::DueDate,
-        Automations::Actions::Date
+        Automations::Actions::Date,
+        Automations::Actions::SendStatusReport
       ]
     end
 

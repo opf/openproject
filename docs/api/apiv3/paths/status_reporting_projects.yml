@@ -1,0 +1,59 @@
+---
+post:
+  operationId: provision_status_reporting_project
+  summary: Provision a status reporting project
+  description: |-
+    Creates a project with the supplied OpenProject configuration, or matches a project with
+    a compatible configuration. Global definitions referenced by the document must already exist.
+  tags:
+    - Status Reporting
+  security:
+    - StatusReportingOAuth: [api_v3]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required: [format, formatVersion, source, project]
+          properties:
+            format: { type: string, enum: [openproject-project-configuration] }
+            formatVersion: { type: string, enum: ['0.1'] }
+            source:
+              $ref: "../components/schemas/status_reporting_source.yml"
+            project:
+              type: object
+              required: [id, identifier, name, enabledModules, fields, types]
+              properties:
+                id: { type: string }
+                identifier: { type: string }
+                name: { type: string }
+                parentIdentifier: { type: [string, "null"] }
+                enabledModules:
+                  type: array
+                  items: { type: string }
+                fields:
+                  type: array
+                  items: { type: object }
+                types:
+                  type: array
+                  items: { type: object }
+  responses:
+    '200':
+      description: The target project was created or matched.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [projectId, identifier]
+            properties:
+              projectId: { type: integer }
+              identifier: { type: string }
+    '401':
+      description: A user-bound OpenProject OAuth access token is required.
+    '403':
+      description: The connected user does not have the required project permissions.
+    '409':
+      description: The target project or source binding conflicts with an existing configuration.
+    '422':
+      description: The configuration is invalid or references missing definitions.
