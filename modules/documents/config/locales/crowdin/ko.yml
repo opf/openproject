@@ -138,6 +138,9 @@ ko:
         description_server_unavailable: |-
           실시간 텍스트 공동 작업 서버에 연결할 수 없으므로 문서를 열 수 없습니다.
           문제가 지속되면 관리자에게 문의하세요.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: 문서 탭
     subheader:
       filter:

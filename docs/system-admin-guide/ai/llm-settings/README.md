@@ -9,7 +9,7 @@ keywords: AI, LLM, large language model, models, health status
 
 # LLM settings
 
-Under _Administration_ > _Artificial Intelligence (AI)_ > _LLM settings_, you connect OpenProject to an LLM server and review the models it offers. The page has three tabs: **Connection**, **Models**, and **Feature configuration**.
+Under _Administration_ > _Artificial Intelligence (AI)_ > _LLM settings_, you connect OpenProject to an LLM server and review the models it offers. The page has two tabs: **Connection** and **Models**.
 
 ## Connection
 
@@ -78,10 +78,6 @@ Click **Save** to apply your changes.
 
 ![Page to edit a model in the LLM settings of OpenProject administration](openproject_system_admin_guide_ai_llm_settings_edit_model.png)
 
-## Feature configuration
+## Models for AI features
 
-![Feature configuration tab of the LLM settings in OpenProject administration with the model selection for the text assistant](openproject_system_admin_guide_ai_llm_settings_feature_configuration.png)
-
-On the **Feature configuration** tab, you choose which model each AI feature uses. Currently, this applies to the [text assistant](../text-assistant/).
-
-For each feature, select either **Use the default**, which uses the default chat model from the **Models** tab, or a specific model. Click **Save** to apply your choice.
+AI features use the default chat model from the **Models** tab unless you choose another one in their own settings. For the text assistant, you do this under [Text assistant](../text-assistant/#assistant-details).

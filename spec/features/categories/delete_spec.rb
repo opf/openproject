@@ -53,7 +53,7 @@ RSpec.describe "Deletion", :js do
   end
 
   shared_examples_for "deleted category" do
-    it { expect(page).to have_css("div.generic-table--no-results-container") }
+    it { expect(page).to have_heading(I18n.t("projects.settings.categories.no_results_title_text"), level: 3) }
 
     it { expect(page).to have_no_selector(delete_button) }
   end

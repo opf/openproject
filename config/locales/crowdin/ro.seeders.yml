@@ -190,21 +190,21 @@ ro:
                 options:
                   name: Începe
                   text: |
-                    Ne bucurăm că v-ați alăturat! Vă sugerăm să încercați câteva lucruri pentru a începe în OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Descoperă cele mai importante caracteristici cu [Turneul Ghidat]({{opSetting:base_url}}/proiecte/demo-proiect/work_packes/?start_onboarding_tour=true).
+                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
-                    _Încearcă următorii pași:_
+                    _Try the following steps:_
 
-                    1. *Invită noi membri la proiectul tău*: &rightarrow; Mergi la [Members]({{opSetting:base_url}}/proiecte/demo-proiect/membri) în navigarea proiectului.
-                    2. *Vezi lucrarea în proiectul tău*: &rightarrow; Mergi la [Pachete de lucru]({{opSetting:base_url}}/proiecte/demo-proiect/work_packes) în navigarea proiectului.
-                    3. *Creează un nou pachet de lucru*: &rightarrow; Mergeți la [Pachete de lucru &rightarrow; Creare]({{opSetting:base_url}}/proiecte/demo-proiect/work_packages/new).
-                    4. *Creați și actualizați un plan de proiect*: &rightarrow; Mergeți la [Planul de proiect]({{opSetting:base_url}}/proiects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) în navigația proiectului.
-                    5. *Activați modulele suplimentare*: &rightarrow; Mergeți la [Setările proiectului &rightarrow; module]({{opSetting:base_url}}/proiect/demo-proiect/setări/module).
-                    6. *Finalizează sarcinile în proiect*: &rightarrow; Mergeți la [Pachete de lucru &rightarrow; Sarcini]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
+                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
+                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
+                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
-                    Aici găsiți [Ghidurile de utilizatori](https://www.openproject.org/docs/user-guide/).
-                    Vă rugăm să ne informați dacă aveți întrebări sau aveți nevoie de sprijin. Contactaţi-ne: [suport[at]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Pachete de lucru
@@ -284,8 +284,8 @@ ro:
 
                   * The work packages of this release are the ones with the target version 1.0.
                   * The release date is the date of the *Release v1.0* milestone.
-                  * Open the [Roadmap]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) to follow the progress of all versions.
-                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) to link another wiki page to a version.
+                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
+                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
           categories:
             item_0: Category 1 (to be changed in Project settings)
           queries:
@@ -324,13 +324,13 @@ ro:
 
                     _Try the following steps:_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/your-scrum-project/members) in the project navigation.
-                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) in the project navigation.
-                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
-                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
-                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
+                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
+                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
+                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
+                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
                     6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
-                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
                     Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
@@ -393,7 +393,7 @@ ro:
             item_16:
               subject: Release v2.0
           wiki: |
-            ### Sprint plan meeting
+            ### Sprint planning meeting
 
             _Please document here topics to the Sprint planning meeting_
 
@@ -401,43 +401,43 @@ ro:
             * Input: Product Backlog
             * Output: Sprint Backlog
 
-            * Divizat în două cutii suplimentare de timp de 4 h:
+            * Divided into two additional time boxes of 4 h:
 
-                * The Product Owner prezintă [Product Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) și prioritățile pentru echipă și explică Obiectivul de printare, la care echipa trebuie să cadă de acord. Împreună, acestea prioritizează subiectele din lista de produse backlog de care echipa va avea grijă în primăvara următoare. Echipa se angajează să obțină rezultatele discutate.
-                * Echipa plănuiește autonom (fără proprietarul produsului) și descompune sarcinile din cerințele discutate pentru a consolida o [Sprint Backlog]({{opSetting:base_url}}/proiecte/proiectul-tău/backlog-uri).
-
-
-            ### Șirul Zilnic
-
-            _Te rugăm să documentezi aici subiectele la întâlnirea Zilnic Scrum
-
-            * Scurtă, întâlnirea zilnică de stare a echipei.
-            * Orar casat (max. 15 min).
-            * Întâlnire standard pentru a discuta următoarele subiecte din [Grupul de lucru](##sprint:scrum_project__version__sprint_1).
-                * Ce plănuiesc să fac până la următorul Daily Scrum?
-                * Ce mi-a blocat munca (impedimente)?
-            * Maestru Strălucitor moderează şi notează [Impulsionări print](##sprint:scrum_project__version__sprint_1).
-            * Proprietarul Produsului poate participa pentru a rămâne informat.
-
-            ### Întâlnire de Recenzie Amprentă
-
-            _Te rugăm să documentezi aici subiectele la întâlnirea de Recenzie Sprint
-
-            * Ora Căutată (4 h).
-            * Un maxim de o oră de preparare per persoană.
-            * Echipa arată proprietarului produsului şi altor persoane interesate ce s-a realizat în această primăvară.
-            * Important: nici un manechin şi nici o PowerPoint! Doar funcţionalitatea produselor finite (increments) ar trebui demonstrată.
-            * Este dorit un feedback din partea proprietarului de produse, a părților interesate și a altor părți interesate și va fi inclus în activitățile ulterioare.
-            * Pe baza funcționalităților demonstrate, proprietarul produsului decide să trăiască cu acest increment sau să-l dezvolte în continuare. Această posibilitate permite un ROI timpuriu.
+                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
+                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
-            ### Retrospective
+            ### Daily Scrum meeting
 
-            _Te rugăm să documentezi aici subiectele la întâlnirea Retrospectivă Sprint
+            _Please document here topics to the Daily Scrum meeting_
 
-            * Timp pus (3 h).
-            * După examinarea tipăririi, va fi moderat de către Maestrul Scrum.
-            * Echipa discută sprintul: ce a mers bine, ce trebuie îmbunătățit pentru a fi mai productiv pentru primăvara următoare sau chiar pentru a fi mai distractiv.
+            * Short, daily status meeting of the team.
+            * Time boxed (max. 15 min).
+            * Stand-up meeting to discuss the following topics from the Task board.
+                * What do I plan to do until the next Daily Scrum?
+                * What has blocked my work (Impediments)?
+            * Scrum Master moderates and notes down Sprint Impediments.
+            * Product Owner may participate may participate in order to stay informed.
+
+            ### Sprint Review meeting
+
+            _Please document here topics to the Sprint Review meeting_
+
+            * Time boxed (4 h).
+            * A maximum of one hour of preparation time per person.
+            * The team shows the product owner and other interested persons what has been achieved in this sprint.
+            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
+            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
+            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
+
+
+            ### Sprint Retrospective
+
+            _Please document here topics to the Sprint Retrospective meeting_
+
+            * Time boxed (3 h).
+            * After Sprint Review, will be moderated by Scrum Master.
+            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
       statuses:
         item_0:
           name: Nou

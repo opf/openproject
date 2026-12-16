@@ -367,6 +367,11 @@ pl:
               many: Wykres słupkowy szacowanego czasu pracy zaplanowanej i ukończonej w ostatnich %{count} sprintach.
               other: Wykres słupkowy szacowanego czasu pracy zaplanowanej i ukończonej w ciągu ostatnich %{count} sprintu.
           summary_average: 'Średnia prędkość: %{average}.'
+          summary_story_points:
+            one: "%{value} punkt historii"
+            few: "%{value} punkty historii"
+            many: "%{value} punktów historii"
+            other: "%{value} punktu historii"
           title: Wykres prędkości
           velocity: "%{sprint}:"
           y_axis_title:

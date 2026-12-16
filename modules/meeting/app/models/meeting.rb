@@ -273,6 +273,10 @@ class Meeting < ApplicationRecord
     !closed? && user.allowed_in_project?(:edit_meetings, project)
   end
 
+  def agenda_editable?(user = User.current)
+    !closed? && user.allowed_in_project?(:manage_agendas, project)
+  end
+
   def notify?
     return false if onetime_template?
 

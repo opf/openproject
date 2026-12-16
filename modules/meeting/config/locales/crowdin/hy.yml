@@ -148,6 +148,9 @@ hy:
   caption_meeting_template_select: Ընտրեք ձևանմուշ՝ դրա օրակարգի կետերն ավտոմատ պատճենելու համար
   caption_template_project_select: Խնդրում ենք ընտրել նախագիծը, որտեղ ստեղծվելու է հանդիպման այս ձևանմուշը
   description_attended: ներկա
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Ծանուցում ուղարկելը ձախողվեց։
   error_notification_with_errors: Չհաջողվեց ուղարկել ծանուցումը։ Հետևյալ ստացողները չհաջողվեց ծանուցել՝ %{recipients}
   events:
@@ -720,6 +723,7 @@ hy:
   text_agenda_backlog_clear_description: 'Համոզվա՞ծ եք, որ ցանկանում եք հեռացնել օրակարգի բեքլոգում ներկայումս առկա բոլոր տարրերը։ Այս գործողությունն անշրջելի է։
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} չեղարկված հանդիպում"
   text_agenda_item_dialog_skipping_cancelled_one: "%{date}-ի չեղարկված հանդիպումը"
   text_agenda_item_dialog_skipping_closed_many: "%{count} փակված հանդիպում"
@@ -733,6 +737,7 @@ hy:
   text_agenda_item_no_available_occurrence: Առաջիկա կրկնություններ հասանելի չեն։
   text_agenda_item_no_notes: Նշումներ տրամադրված չեն
   text_agenda_item_not_editable_anymore: Այս օրակարգի կետն այլևս խմբագրելի չէ։
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Օրակարգի կետ "%{title}"
   text_agenda_work_package_deleted: Ջնջված աշխատանքային փաթեթի օրակարգի կետ
   text_backlog_clear_error: Բեքլոգը մաքրելու փորձի ժամանակ տեղի է ունեցել մեկ կամ մի քանի սխալ։
@@ -770,6 +775,7 @@ hy:
   text_meeting_template_blank_slate: Դուք կարող եք ստեղծել նոր ձևանմուշ մեկանգամյա հանդիպումների համար
   text_meeting_template_blank_slate_heading: Ցուցադրելու ձևանմուշներ չկան
   text_meeting_template_sharing_description: Այս ձևանմուշը կարող է համօգտագործվել ենթանախագծերի կամ այս համակարգի այլ նախագծերի հետ։ Կպատճենվեն միայն օրակարգի կետերը և կցորդները։
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: Այս նամակը պարունակում է ստորև նշված հանդիպման ics գրառումը՝
   text_onetime_meeting_template_banner: Դուք ներկայումս խմբագրում եք հանդիպման ձևանմուշը։ Դուք կարող եք օգտագործել այս ձևանմուշը՝ նախապես սահմանված օրակարգով մեկանգամյա հանդիպումներ ստեղծելու համար։ Փոփոխությունները չեն ազդի արդեն ստեղծված հանդիպումների վրա։
   text_onetime_meeting_template_empty_description: Այստեղ ավելացրեք օրակարգի կետեր, բաժիններ և կցորդներ։ Դրանք կներառվեն այս ձևանմուշով ստեղծված յուրաքանչյուր հանդիպումում։

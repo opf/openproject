@@ -143,6 +143,9 @@ pt-PT:
         description_server_unavailable: |-
           Não é possível abrir o documento porque o servidor de colaboração de texto em tempo real não está acessível.
           Contacte o administrador se o problema persistir.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Separadores de documentos
     subheader:
       filter:

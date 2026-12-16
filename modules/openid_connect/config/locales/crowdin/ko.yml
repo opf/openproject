@@ -6,6 +6,7 @@ ko:
         oidc_group_name: OpenID 그룹 식별자
       openid_connect/provider:
         acr_values: ACR 값
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: 권한 부여 엔드포인트
         claims: 클레임
         client_id: 클라이언트 ID
@@ -67,6 +68,9 @@ ko:
         title: 정규 표현식 테스트
     instructions:
       acr_values: '필수적이지 않은 클레임은 더 간편한 형식으로 요청하세요. 자세한 내용은 [acr_values에 대한 문서](docs_url)를 참조하세요.
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: '사용자 정보 및 ID 토큰 엔드포인트에 대한 추가 클레임을 요청할 수 있습니다. 자세한 내용은 [OpenID Connect 문서](docs_url)를 참조하세요.

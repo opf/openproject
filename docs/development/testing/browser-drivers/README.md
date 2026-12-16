@@ -70,7 +70,6 @@ You can use JavaScript to read page state, such as the scroll position or the fo
 | Symptom | Cause | Approach |
 | --- | --- | --- |
 | No options appear after entering text in an autocompleter or search field | `Node#set` fires `blur` after setting the value. Components that close on blur lose the input. | Click the field and type the text, for example with `ng_enter_query`. |
-| A key press on an element other than an input has an unexpected effect | `Node#send_keys` clicks the element before typing. | Use `send_keys_without_click(element, :return)`. |
 | A helper does not retry when an element becomes stale | Capybara only retries the outermost `synchronize`. Wrapping a helper in `synchronize` or `retry_block` prevents retries within the helper. | Avoid wrapping helpers that already handle synchronization, such as `select_autocomplete`. |
 | A form or table row closes, or rows become stale, about 0.5 seconds after saving | The work package table refreshes after a debounce (`halEvents.aggregated$`). | Use `wait_for_request(%r{/queries/default\?}) { save }`. |
 | A click after `page.go_back` has no effect | Chrome restores the page from the back/forward cache. The application then starts a Turbo visit that replaces the body. | After `page.go_back`, wait with `expect(page).to have_no_css("html[aria-busy]")`. |

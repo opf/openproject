@@ -30,7 +30,11 @@
 module Llm
   module WorkPackages
     module SemanticSearch
+      ENTERPRISE_FEATURE = :semantic_search
+      QUERY_EMBEDDING_TIMEOUT = 3.seconds
+
       def self.available?
+        return false unless EnterpriseToken.allows_to?(ENTERPRISE_FEATURE)
         return false unless runtime.ready?
 
         active_semantic_index&.searchable? || false
@@ -42,8 +46,8 @@ module Llm
       end
 
       # Memoized per request: the query filter and the similarity sort both need it.
-      def self.query_vector(query)
-        RequestStore.fetch([:semantic_search_query_vector, query]) { fetch_query_vector(query) }
+      def self.query_vector(query, timeout: QUERY_EMBEDDING_TIMEOUT)
+        RequestStore.fetch([:semantic_search_query_vector, query]) { fetch_query_vector(query, timeout) }
       end
 
       # The index query embedding and result ranking run against.
@@ -51,16 +55,18 @@ module Llm
         RequestStore.fetch(:semantic_search_active_index) { SemanticIndex.active }
       end
 
-      private_class_method def self.fetch_query_vector(query)
+      private_class_method def self.fetch_query_vector(query, timeout)
         return if query.blank?
         return unless available?
 
-        embed(query)
+        embed(query, timeout)
       end
 
-      private_class_method def self.embed(query)
+      private_class_method def self.embed(query, timeout)
         vector = runtime.embed(query,
-                               dimensions: active_semantic_index.embedding_vector_dimensions).vectors
+                               dimensions: active_semantic_index.requested_dimensions,
+                               timeout: timeout.to_f,
+                               max_retries: 0).vectors
         WorkPackageEmbedding.vector_literal(vector) if vector.present?
       rescue Llm::Errors::Error
         nil

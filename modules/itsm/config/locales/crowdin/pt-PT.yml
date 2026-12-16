@@ -57,6 +57,7 @@ pt-PT:
               fetch_in_progress: A caixa de correio já está a ser verificada.
               inactive: A caixa de correio está em pausa.
               processing_failed: Não foi possível processar os e-mails. Permanecem na caixa de correio e será feita uma nova tentativa. Consulte os registos do trabalhador do OpenProject para obter mais detalhes.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'O servidor de correio devolveu um erro: %{server_message}'
               timeout: O servidor de correio deixou de responder.
               tls_failed: Não foi possível estabelecer uma ligação segura ao servidor de correio. Verifique o respetivo certificado.
@@ -114,6 +115,13 @@ pt-PT:
         greeting: Olá, %{name},
         received: recebemos o seu pedido "%{subject}" e registámo-lo como %{id}.
         reply: Para adicionar informações ao seu pedido, responda a este e-mail.
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
@@ -147,6 +155,7 @@ pt-PT:
         edit: Edit outgoing mail configuration
         title: Outgoing email
   label_email_without_subject: "(sem assunto)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Centro de apoio
   label_helpdesk_role: Serviço de apoio
   label_helpdesk_user: Serviço de apoio

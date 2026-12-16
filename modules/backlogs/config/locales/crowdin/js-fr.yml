@@ -57,25 +57,33 @@ fr:
           one: "%{count} lot de travaux sélectionné."
           other: "%{count} lots de travaux sélectionnés."
     burndown_chart:
-      chart_day: 'Jour %{day} : %{values}'
       chart_label: Graphique burndown
-      chart_summary: 'Données du graphique burndown : %{days}.'
-      chart_value: "%{label} : %{value}"
     burnup_chart:
-      chart_day: 'Jour %{day} : %{values}'
       chart_label: Graphique burnup
-      chart_summary: 'Données du graphique burnup : %{days}.'
-      chart_value: "%{label} : %{value}"
     created_resolved_chart:
       chart_label: Graphique des éléments créés et résolus
-      chart_summary: 'Données du graphique des éléments créés et résolus : %{from} – %{to}. %{values}.'
-      chart_value: "%{label} : %{value}"
       work_packages: Lots de travaux
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Données %{label} : %{from} – %{to}. %{values}.'
+      description_value: "%{label} : %{value}"
       non_working_day: Jour non travaillé
+      unit:
+        story_points: story points
+      value_with_unit:
+        story_points:
+          one: "%{value} story point"
+          other: "%{value} story points"
       y_axis_title:
         story_points: Story points
         time: Temps estimé
+    sprint_work_package_graph:
+      chart_label: Graphique des lots de travaux par statut
+      count_column: Lots de travaux
+      status_column: Statut
+    velocity_chart:
+      chart_label: Graphique de vélocité
+      sprint_column: Sprint
     work_packages:
       properties:
         storyPoints: Story points

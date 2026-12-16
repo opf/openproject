@@ -71,6 +71,9 @@ $advanced-filters--value-min-width: 256px
     &.--without-operator
       grid-template-columns: $advanced-filters--label-size calc(#{$advanced-filters--values-and-operator-size} + #{$advanced-filters--grid-gap}) $advanced-filters--close-icon-size
 
+    &.--without-name > .advanced-filters--filter-value
+      grid-column: 2
+
   .advanced-filters--filter-name,
   .advanced-filters--add-filter-label
     @include text-shortener
@@ -224,6 +227,9 @@ $advanced-filters--value-min-width: 256px
     .advanced-filters--filter-value
       grid-column: span 2
       order: 2
+
+    .advanced-filters--filter.--without-name > .advanced-filters--filter-value
+      grid-column: 1 / span 2
 
       .advanced-filters--text-field,
       .advanced-filters--select,

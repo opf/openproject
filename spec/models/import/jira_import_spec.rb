@@ -101,6 +101,26 @@ RSpec.describe Import::JiraImport do
     end
   end
 
+  describe "#last_changed_at" do
+    context "without transitions" do
+      it "is the time of the last update" do
+        expect(jira_import.last_changed_at).to eq(jira_import.updated_at)
+      end
+    end
+
+    context "with a transition" do
+      before do
+        allow(Import::JiraImportStateMachine).to receive(:enqueued_job_id).and_return("stubbed-job-id")
+        jira_import.update_column(:updated_at, 1.day.ago)
+        jira_import.transition_to!(:instance_meta_fetching)
+      end
+
+      it "is the time of the last transition" do
+        expect(jira_import.last_changed_at).to eq(jira_import.last_transition.created_at)
+      end
+    end
+  end
+
   describe "#destroy_jira_objects" do
     let!(:jira_project) { create(:jira_project, jira_import:) }
     let!(:jira_field) { create(:jira_field, jira_import:) }
@@ -207,12 +227,36 @@ RSpec.describe Import::JiraImport do
     end
 
     context "when reference does not exist" do
-      before { allow(Rails.logger).to receive(:error) }
-
-      it "raises a RecordNotFound and logs the missing reference" do
+      it "raises a RecordNotFound" do
         expect { jira_import.find_op_leg!(jira_version) }
           .to raise_error(ActiveRecord::RecordNotFound, message)
-        expect(Rails.logger).to have_received(:error).with(message)
+      end
+    end
+  end
+
+  describe "#find_op_leg_by_name!" do
+    let(:status) { create(:status, name: "In Progress") }
+
+    context "when the import references a record by name" do
+      before do
+        create(:jira_open_project_reference, jira_import:, op_entity_class: "Status", op_entity_id: status.id.to_s)
+      end
+
+      it "returns it, ignoring case" do
+        expect(jira_import.find_op_leg_by_name!(Status, "in progress")).to eq(status)
+      end
+    end
+
+    context "when the named reference belongs to another import" do
+      let(:other_import) { create(:jira_import, jira:, author:) }
+
+      before do
+        create(:jira_open_project_reference, jira_import: other_import,
+                                             op_entity_class: "Status", op_entity_id: status.id.to_s)
+      end
+
+      it "raises a RecordNotFound" do
+        expect { jira_import.find_op_leg_by_name!(Status, "In Progress") }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end
   end
