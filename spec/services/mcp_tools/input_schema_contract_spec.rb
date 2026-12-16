@@ -193,8 +193,9 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     return "leaves #{missing.count} payload properties undocumented and names no source" if source.nil?
     return "payload source #{source} is not a registered tool" if tool_names.exclude?(source)
 
-    "does not point at #{source}, where the payload properties are described" if
-      tool.default_description.to_s.exclude?(source)
+    if tool.default_description.to_s.exclude?(source)
+      "does not point at #{source}, where the payload properties are described"
+    end
   end
 
   def check_payload_properties_match_model(tool, binding)
@@ -227,7 +228,7 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     end
   end
 
-  def payload_properties(tool) = (tool.input_schema&.dig(:properties, :data) || {})[:properties] || {}
+  def payload_properties(tool) = tool.input_schema&.dig(:properties, :data, :properties) || {}
 
   def unadvertised_payload_properties(tool, payload)
     properties_of(documented_model(payload[:model])).keys - payload_properties(tool).keys - [:_links]
