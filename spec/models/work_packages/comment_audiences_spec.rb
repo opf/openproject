@@ -101,16 +101,32 @@ RSpec.describe WorkPackages::CommentAudiences do
     end
   end
 
-  describe ".delivery" do
-    it "returns how the comment was delivered" do
-      expect(described_class.delivery(journal)).to eq(delivery)
+  describe ".of" do
+    it "is the regular comment by default" do
+      expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Regular)
     end
 
-    context "when the comment was delivered to no one outside of OpenProject" do
-      let(:delivery) { nil }
+    context "with a comment posted to a registered audience" do
+      let(:journal) { build_stubbed(:work_package_journal, audience: "letter") }
 
-      it "returns nothing" do
-        expect(described_class.delivery(journal)).to be_nil
+      it "returns that audience" do
+        expect(described_class.of(journal)).to eq(letter)
+      end
+    end
+
+    context "with a comment posted to an audience that is no longer registered" do
+      let(:journal) { build_stubbed(:work_package_journal, audience: "pigeon") }
+
+      it "is the regular comment" do
+        expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Regular)
+      end
+    end
+
+    context "with an internal comment" do
+      let(:journal) { build_stubbed(:work_package_journal, internal: true) }
+
+      it "returns the internal audience" do
+        expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Internal)
       end
     end
 
@@ -118,12 +134,30 @@ RSpec.describe WorkPackages::CommentAudiences do
       let(:journal) { build_stubbed(:project_journal) }
 
       it "refuses it" do
-        expect { described_class.delivery(journal) }.to raise_error(ArgumentError, /Project journals/)
+        expect { described_class.of(journal) }.to raise_error(ArgumentError, /Project journals/)
+      end
+    end
+  end
+
+  describe ".delivery" do
+    let(:journal) { build_stubbed(:work_package_journal, audience: "letter") }
+
+    it "returns how the comment was delivered to its audience" do
+      expect(described_class.delivery(journal)).to eq(delivery)
+    end
+
+    context "with a regular comment" do
+      let(:journal) { build_stubbed(:work_package_journal) }
+
+      it "returns nothing" do
+        expect(described_class.delivery(journal)).to be_nil
       end
     end
   end
 
   describe ".redeliverable" do
+    let(:journal) { build_stubbed(:work_package_journal, audience: "letter") }
+
     it "returns the audience that can send the comment again for the user" do
       expect(described_class.redeliverable(journal, user:)).to eq(letter)
       expect(letter).to have_received(:redeliverable?).with(journal, user:)

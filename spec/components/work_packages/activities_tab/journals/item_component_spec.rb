@@ -142,18 +142,38 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
     context "with a comment posted to an audience outside of OpenProject" do
       let(:notification) { nil }
-      let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
+      let(:audience) do
+        instance_double(WorkPackages::CommentAudience,
+                        key: "letter", label: "Letter", icon: :mail, highlight: :external, delivery:)
+      end
+      let(:delivery) { nil }
 
       before do
-        allow(WorkPackages::CommentAudiences).to receive(:delivery).with(journal).and_return(delivery)
+        allow(WorkPackages::CommentAudiences).to receive(:of).with(journal).and_return(audience)
       end
 
       it "renders the external-comment state" do
         rendered_component
 
-        expect(page).to have_test_selector("op-journal-delivered-icon")
-        expect(page).to have_css("[aria-label='Sent by letter']")
-        expect(page).to have_css("tool-tip[for='op-journal-#{journal.id}-delivery']", text: "Sent by letter", visible: :all)
+        expect(page).to have_test_selector("op-journal-letter-icon")
+        expect(page).to have_css("[aria-label='Letter']")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--container__external-comment")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--header__external-comment")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--journal-notes-body__external-comment")
+        expect(page).to have_no_css("[class*='__internal-comment']")
+      end
+
+      context "when the comment was delivered" do
+        let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
+
+        it "shows the delivery instead of the audience icon" do
+          rendered_component
+
+          expect(page).to have_test_selector("op-journal-delivered-icon")
+          expect(page).to have_no_test_selector("op-journal-letter-icon")
+          expect(page).to have_css("[aria-label='Sent by letter']")
+          expect(page).to have_css("tool-tip[for='op-journal-#{journal.id}-delivery']", text: "Sent by letter", visible: :all)
+        end
       end
 
       context "when the comment could not be delivered" do
@@ -167,6 +187,17 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
           expect(page).to have_css("[aria-label='Letter lost. No such street.'].color-fg-danger")
           expect(page).to have_css("tool-tip", text: "Letter lost. No such street.", visible: :all)
         end
+      end
+    end
+
+    context "with a regular comment" do
+      let(:notification) { nil }
+
+      it "renders no audience icon or highlight" do
+        rendered_component
+
+        expect(page).to have_no_test_selector("op-journal-regular-icon")
+        expect(page).to have_no_css("[class*='__internal-comment'], [class*='__external-comment']")
       end
     end
 

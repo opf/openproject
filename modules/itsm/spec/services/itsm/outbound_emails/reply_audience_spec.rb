@@ -33,6 +33,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
   let(:work_package) { create(:work_package) }
   let(:user) { build_stubbed(:user) }
   let(:journal) { create(:work_package_journal, journable: work_package, notes: "We fixed it.", version: 2) }
+  let(:thread) { create(:itsm_email_thread, work_package:) }
 
   subject(:audience) { described_class.new }
 
