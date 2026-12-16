@@ -37,7 +37,7 @@ ruby File.read(File.expand_path(".ruby-version", __dir__)).strip
 
 gem "actionpack-xml_parser", "~> 2.0.0"
 gem "activerecord-import", "~> 3.0.1"
-gem "activerecord-session_store", "~> 2.3.0"
+gem "activerecord-session_store", "~> 2.3.1"
 gem "ox"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "responders", "~> 3.2"
@@ -154,7 +154,7 @@ gem "matrix", "~> 0.4.3"
 
 gem "mcp", "~> 1.11.0"
 
-gem "meta-tags", "~> 2.24.0"
+gem "meta-tags", "~> 2.25.0"
 
 gem "paper_trail", "~> 17.0.0"
 
@@ -195,7 +195,7 @@ gem "fog-aws"
 gem "ssrf_filter", "~> 1.6"
 gem "web-push", "~> 3.1"
 
-gem "aws-sdk-core", "~> 3.269"
+gem "aws-sdk-core", "~> 3.273"
 # File upload via fog + screenshots on travis
 gem "aws-sdk-s3", "~> 1.246"
 
@@ -254,7 +254,7 @@ gem "opentelemetry-instrumentation-redis", require: false
 
 gem "openproject-octicons", "~>19.38.0"
 gem "openproject-octicons_helper", "~>19.38.0"
-gem "openproject-primer_view_components", "~> 0.97.0"
+gem "openproject-primer_view_components", "~> 0.98.2"
 gem "view_component", "~> 4.25.0"
 
 # Lookbook
@@ -270,7 +270,7 @@ gem "factory_bot_rails", "~> 6.5.0", require: false
 gem "turbo_power", "~> 0.8.0"
 gem "turbo-rails", "~> 2.0.20"
 
-gem "httpx", "~> 1.9.0"
+gem "httpx", "~> 1.9.3"
 
 group :test do
   gem "launchy", "~> 3.1.0"

@@ -1085,6 +1085,7 @@ zh-CN:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 指定的类别不存在。
@@ -1699,8 +1700,8 @@ zh-CN:
             title: 创建自定义字段
           JiraCreateLabelsJob:
             title: 创建标签
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: 为 '%{jira_project_name}' 创建父子关系
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
           JiraCreateProjectCategoriesJob:
@@ -1718,7 +1719,7 @@ zh-CN:
           JiraCreateProjectWorkPackagesJob:
             title: 为 '%{jira_project_name}' 创建工作包
           JiraCreateRelationsJob:
-            title: 为 '%{jira_project_name}' 创建关系
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: 创建冲刺
           JiraCreateStatusesJob:
@@ -1731,6 +1732,8 @@ zh-CN:
             title: 下载 '%{jira_project_name}' 的工作包附件
           JiraFetchCustomFieldJob:
             title: 获取自定义字段
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: 获取问题类型
           JiraFetchPrioritiesJob:
@@ -1943,8 +1946,8 @@ zh-CN:
               rest_line_text: ''
               title: 获取 Jira 配置
             '10':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建关系
-              title: 创建关系
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: 正在为其他 %{projects_number} 个项目创建时间条目
               title: 创建时间条目
@@ -1973,8 +1976,8 @@ zh-CN:
               rest_line_text: 正在为其他 %{projects_number} 个项目创建工作包
               title: 创建工作包
             '9':
-              rest_line_text: 正在为其他 %{projects_number} 个项目基于子任务创建父子关系
-              title: 基于子任务创建父子关系
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: 基本身份验证密码无效。请检查配置中的凭据。
         basic_auth_username_invalid: 基本身份验证用户名无效。请检查配置中的凭据。
@@ -3880,6 +3883,10 @@ zh-CN:
         passed: 通过
         skipped: 已跳过
         warning: 警告
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: 将此视图标记为收藏项，并添加到左侧的已保存视图边栏中。
@@ -3896,37 +3903,33 @@ zh-CN:
     blocks:
       community: OpenProject 社区
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: 使用共享或项目特定的工作流和表单自定义类型。
-              title: 类型变体
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: 跟踪冲刺进度（社区版），并通过“已创建与已解决工作包对比”图和“长篇故事进度”图获取更深入的洞察（专业版方案）。
-              title: 敏捷报告
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: 直接在 OpenProject 中审校、重写和组织文本结构（专业版方案）。
-              title: AI 文本助手
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 更轻松地组织和查找相关工作包。
-              title: 工作包标签
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: 跨项目并使用占位符用户规划资源，管理工作包分配和个人日程规划（高级版方案）。
-              title: 扩展资源管理
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: 受益于改进的键盘导航、屏幕阅读器支持和颜色对比度检查。
-              title: 增强的无障碍功能
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: 将外部 AI 助手关联到 OpenProject。
-              title: 面向社区发布的 MCP 服务器
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: '此版本包含多项新功能和改进，例如：
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: 了解新功能和产品更新。
@@ -8340,6 +8343,9 @@ zh-CN:
         link_message: 在管理中配置工作流。
         message: 没有为"工作包编辑者"角色配置工作流。没有工作流，共享用户就无法更改工作包的状态。工作流可以复制。选择一个源类型（例如"任务"）和源角色（例如"成员"）。然后选择目标类型。一开始，您可以将所有类型都选择为目标类型。最后，选择"工作包编辑者"角色作为目标，然后点击"复制"。在创建默认设置之后，像对其他角色一样进行微调，对工作流进行详细调整。
         title: 工作包共享缺少工作流
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

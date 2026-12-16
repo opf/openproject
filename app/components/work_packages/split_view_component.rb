@@ -33,13 +33,14 @@ class WorkPackages::SplitViewComponent < ApplicationComponent
 
   def self.wrapper_key = :"work-package-details"
 
-  def initialize(id:, base_route:, tab: "overview")
+  def initialize(id:, base_route:, tab: "overview", aria_label: I18n.t("work_packages.split_view.work_package_details"))
     super
 
     @id = id
     @tab = tab
     @work_package = WorkPackage.visible.find_by_display_id(id)
     @base_route = base_route
+    @aria_label = aria_label
   end
 
   def wrapper_uniq_by

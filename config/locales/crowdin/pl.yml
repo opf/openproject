@@ -1091,6 +1091,7 @@ pl:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Podana kategoria nie istnieje.
@@ -2029,8 +2030,8 @@ pl:
             title: Utwórz pola niestandardowe
           JiraCreateLabelsJob:
             title: Utwórz etykiety
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Utwórz relacje nadrzędności i podrzędności dla projektu „%{jira_project_name}”
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
           JiraCreateProjectCategoriesJob:
@@ -2048,7 +2049,7 @@ pl:
           JiraCreateProjectWorkPackagesJob:
             title: Utwórz pakiety robocze dla projektu „%{jira_project_name}”
           JiraCreateRelationsJob:
-            title: Utwórz relacje dla projektu „%{jira_project_name}”
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Utwórz sprinty
           JiraCreateStatusesJob:
@@ -2061,6 +2062,8 @@ pl:
             title: Pobierz załączniki pakietów roboczych dla projektu „%{jira_project_name}”
           JiraFetchCustomFieldJob:
             title: Pobierz pola niestandardowe
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Pobierz typy zgłoszeń
           JiraFetchPrioritiesJob:
@@ -2300,8 +2303,8 @@ pl:
               rest_line_text: ''
               title: Pobierz konfigurację Jira
             '10':
-              rest_line_text: Tworzenie relacji dla jeszcze %{projects_number} projektów
-              title: Utwórz relacje
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Tworzenie wpisów czasu pracy dla jeszcze %{projects_number} projektów
               title: Utwórz wpisy czasu pracy
@@ -2330,8 +2333,8 @@ pl:
               rest_line_text: Tworzenie pakietów roboczych dla jeszcze %{projects_number} projektów
               title: Utwórz pakiety robocze
             '9':
-              rest_line_text: Tworzenie relacji nadrzędności i podrzędności na podstawie podzadań dla kolejnych projektów (%{projects_number})
-              title: Utwórz relacje nadrzędności i podrzędności na podstawie podzadań
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Nieprawidłowe hasło do uwierzytelniania podstawowego. Sprawdź dane uwierzytelniające w konfiguracji.
         basic_auth_username_invalid: Nieprawidłowa nazwa użytkownika uwierzytelniania podstawowego. Sprawdź swoje poświadczenia w konfiguracji.
@@ -4352,6 +4355,10 @@ pl:
         passed: Zaliczono
         skipped: Pominięto
         warning: Ostrzeżenie
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Oznacz ten widok jako ulubiony i dodaj do zapisanych widoków na pasku bocznym po lewej stronie.
@@ -4368,37 +4375,33 @@ pl:
     blocks:
       community: Społeczność OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Dostosuj typy za pomocą współdzielonych przepływów pracy i formularzy lub skonfiguruj je osobno dla poszczególnych projektów.
-              title: Warianty typów
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Śledź postęp sprintu (wersja Community) i analizuj go dokładniej dzięki wykresom „Utworzono i rozpoznano” oraz „Postęp epika” (plan Professional).
-              title: Raporty zwinne
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Sprawdzaj, przeredagowuj i porządkuj tekst bezpośrednio w OpenProject (plan Professional).
-              title: Asystent tekstowy SI
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Łatwiej porządkuj i wyszukuj powiązane pakiety robocze.
-              title: Etykiety pakietów roboczych
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planuj zasoby w projektach, korzystając z użytkowników zastępczych oraz zarządzaj przydziałami pakietów roboczych i planowaniem dnia pracy poszczególnych osób (plan Premium).
-              title: Rozszerzone zarządzanie zasobami
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Korzystaj z ulepszonej nawigacji za pomocą klawiatury, obsługi czytników ekranu i sprawdzania kontrastu kolorów.
-              title: Ulepszone ułatwienia dostępu
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Podłącz zewnętrzne asystenty SI do OpenProject.
-              title: Serwer MCP udostępniono w wersji Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Wydanie zawiera różne nowe funkcje i ulepszenia, takie jak:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Przeczytaj o nowych funkcjach i aktualizacjach produktów.
@@ -8987,6 +8990,9 @@ pl:
         link_message: Skonfiguruj przepływy pracy w administracji.
         message: Dla roli „Edytor pakietów roboczych” nie skonfigurowano przepływu pracy. Bez przepływu pracy użytkownik, któremu ją  udostępniono nie może zmienić statusu pakietu roboczego. Przepływy pracy można kopiować. Wybierz typ źródłowy (np. „Zadanie”) i rolę źródłową (np. „Członek”). Następnie wybierz typy docelowe. Na początek możesz wybrać wszystkie typy jako docelowe. Na koniec wybierz rolę  „Edytor pakietów roboczych”  jako cel i naciśnij przycisk „Kopiuj”. Po utworzeniu ustawień domyślnych dostosuj przepływy pracy tak, jak w przypadku każdej innej roli.
         title: Brak przepływu pracy udostępniania pakietu roboczego
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

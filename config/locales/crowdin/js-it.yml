@@ -1040,6 +1040,7 @@ it:
       label_filter_add: Aggiungi filtro
       label_filter_by_text: Filtra per testo
       label_options: Opzioni
+      label_related_information: Related information
       limited_results: Solo %{count} macro-attività possono essere visualizzate nella modalità di ordinamento manuale. Riduci i risultati filtrando o passa all'ordinamento automatico.
       message_error_during_bulk_delete: Errore durante il tentativo d'eliminazione della macro-attività.
       message_successful_bulk_delete: Macro-attività eliminata con successo.
@@ -1145,6 +1146,11 @@ it:
         title: Condividi macro-attività
       table:
         configure_button: Configura la tabella della macro-attività
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Azioni
         grid_baseline_header: Stato del confronto
         relations_button: Relazioni nella colonna %{column} per %{work_package}

@@ -478,7 +478,7 @@ de:
         avatar_type: Avatartyp
         button_update_alerts: Warnmeldungen aktualisieren
         button_update_look_and_feel: Erscheinungsbild und Bedienverhalten aktualisieren
-        button_update_search: Update search
+        button_update_search: Suche aktualisieren
         button_update_user_information: Profil aktualisieren
         comments_sorting: Arbeits­paket­aktivität anzeigen, sortiert nach
         daily_reminders: Tägliche Erinnerungen
@@ -499,11 +499,11 @@ de:
         mode_guideline: Einige Modi überschreiben benutzerdefinierte Theme-Farben zur Verbesserung von Barrierefreiheit und Lesbarkeit. Bitte wählen Sie den Hellmodus für die vollständige Unterstützung Ihres benutzerdefinierten Themes.
         require_double_click_for_inline_edit: Zum Bearbeiten von Feldern ist ein Doppelklick erforderlich
         require_double_click_for_inline_edit_caption: Wenn diese Option aktiviert ist, wird ein Feld durch einen einzelnen Klick nicht mehr zur Bearbeitung geöffnet. Dies erleichtert das Auswählen und Kopieren von Text, z. B. in einer Arbeitspaketbeschreibung.
-        search_mode: Default search mode
-        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_mode: Standard-Suchmodus
+        search_mode_caption: Hybrid-Suche fügt Arbeitspakete mit einer ähnlichen Bedeutung zu den Suchbegriffen hinzu. Sie können den Modus für eine einzelne Suche in den erweiterten Filtern immer noch ändern.
         search_modes:
           hybrid: Hybrid
-          keyword: Keyword
+          keyword: Schlüsselwort
         theme: Farbmodus
         time_format: Zeitformat
         time_zone: Zeitzone
@@ -619,7 +619,7 @@ de:
         blocked_domain: ist nicht als gültige Domain erlaubt. Bitte verwenden Sie eine E-Mail-Adresse aus einer anderen Domain.
         cannot_delete_mapping: ist erforderlich. Kann nicht gelöscht werden.
         cant_link_a_work_package_with_a_descendant: Ein Arbeitspaket kann nicht mit einer seiner Unteraufgaben verlinkt werden.
-        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
+        changed_together_with_type: kann nicht zusammen mit dem Typ geändert werden. Ändern Sie zuerst den Typ und dann den Status.
         circular_dependency: Diese Beziehung würde eine zyklische Abhängigkeit erzeugen.
         configured_via_env: Die Konfiguration dieses Objekts wird über Umgebungsvariablen verwaltet und kann zur Laufzeit nicht geändert werden.
         confirmation: stimmt nicht mit %{attribute} überein.
@@ -975,7 +975,7 @@ de:
           must_not_point_to_openproject_directory: darf nicht auf ein von OpenProject verwaltetes Repository-Verzeichnis zeigen.
           no_directory: ist kein Verzeichnis.
           not_available: SCM-Anbieter ist nicht verfügbar
-          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
+          not_in_allowed_local_paths: befindet sich nicht in einem Verzeichnis, das für lokale Repositorys zulässig ist.
           not_whitelisted: wird durch die Konfiguration nicht erlaubt.
         role:
           attributes:
@@ -1087,6 +1087,7 @@ de:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Die angegebene Kategorie existiert nicht.
@@ -1129,7 +1130,7 @@ de:
             priority_id:
               only_active_priorities_allowed: muss aktiv sein.
             project_id:
-              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
+              descendants_would_cross_projects: 'kann nicht geändert werden: Ein oder mehrere untergeordnete Arbeitspakete würden in einem anderen Projekt verbleiben als ihr übergeordnetes Element. Das ist nicht zulässig ist, solange projektübergreifende Arbeitspaketbeziehungen deaktiviert sind.'
             remaining_hours:
               cant_exceed_work: Kann nicht größer als der Aufwand sein.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: muss leer bleiben, wenn Aufwand gesetzt und % abgeschlossen 100% ist.
@@ -1809,8 +1810,8 @@ de:
             title: Benutzerdefinierte Felder erstellen
           JiraCreateLabelsJob:
             title: Labels erstellen
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Eltern-Kindbeziehungen für '%{jira_project_name}' erstellen
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Prioritäten erstellen
           JiraCreateProjectCategoriesJob:
@@ -1828,7 +1829,7 @@ de:
           JiraCreateProjectWorkPackagesJob:
             title: Arbeitspakete für ‚%{jira_project_name}‘ erstellen
           JiraCreateRelationsJob:
-            title: Beziehungen für '%{jira_project_name} ' erstellen
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Sprints erstellen
           JiraCreateStatusesJob:
@@ -1841,6 +1842,8 @@ de:
             title: Lade Anhänge des Arbeitspakets für '%{jira_project_name} ' herunter
           JiraFetchCustomFieldJob:
             title: Benutzerdefinierte Felder abrufen
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Ticket-Typen abrufen
           JiraFetchPrioritiesJob:
@@ -2062,8 +2065,8 @@ de:
               rest_line_text: ''
               title: Jira-Konfiguration abrufen
             '10':
-              rest_line_text: Beziehungen für %{projects_number} weitere Projekte erstellen
-              title: Beziehungen erstellen
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Zeiteinträge für %{projects_number} weitere Projekte erstellen
               title: Zeiteinträge erstellen
@@ -2092,8 +2095,8 @@ de:
               rest_line_text: Arbeitspaketen für %{projects_number} weitere Projekte erstellen
               title: Arbeitspakete erstellen
             '9':
-              rest_line_text: Eltern-Kind-Beziehungen für %{projects_number} weitere Projekte erstellen
-              title: Eltern-Kind-Beziehungen aus Unteraufgaben erstellen
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Ungültiges Passwort für die Basic-Authentifizierung. Bitte überprüfen Sie Ihre Anmeldedaten in der Konfiguration.
         basic_auth_username_invalid: Ungültiger Nutzername für die Basic-Authentifizierung. Bitte überprüfen Sie Ihre Anmeldedaten in der Konfiguration.
@@ -2515,7 +2518,7 @@ de:
         title: KI-Ergebnis
         try_again: Noch einmal versuchen
   announcements:
-    caption: This will also be visible to all users, including those who are not logged in.
+    caption: Dies wird für alle Benutzer sichtbar, einschließlich derer, die nicht angemeldet sind.
     content: Inhalt
     is_active: derzeit angezeigt
     is_inactive: derzeit nicht angezeigt
@@ -2564,8 +2567,8 @@ de:
         date: YYYY-MM-DD (Datum nach ISO 8601)
         datetime: JJJJ-MM-TTThh:mm:ss[.lll][+hh:mm] (kompatible ISO 8601-Datum)
         duration: ISO 8601 Zeitspanne
-      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
-      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
+      insufficient_scope: Das für diese Anfrage verwendete Zugriffstoken gewährt keinen Zugriff auf diese Ressource. Es gewährt lediglich den/die Geltungsbereich(e) „ %{granted}“, diese Anfrage erfordert jedoch den Geltungsbereich „%{required}“.
+      insufficient_scope_any: Das für diese Anfrage verwendete Zugriffstoken gewährt keinen Zugriff auf diese Ressource. Es gewährt lediglich den/die Geltungsbereich(e) %{granted}, diese Anfrage erfordert jedoch einen der Geltungsbereiche %{accepted}.
       invalid_content_type: Es wird der CONTENT-TYPE '%{content_type}' erwartet, es wurde aber der CONTENT-TYP '%{actual}' gesandt.
       invalid_format: 'Ungültiges Format für Eigenschaft ''%{property}'': Ein Format der Art ''%{expected_format}'' wurde erwartet, aber ''%{actual}'' wurde übergeben.'
       invalid_json: Die Anfrage konnte nicht als JSON geparsed werden.
@@ -3694,11 +3697,11 @@ de:
       heading: Demo-PDF
     dialog:
       columns:
-        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
+        input_caption_gantt: Wählen Sie bis zu %{count} Spalten aus, die im Diagramm angezeigt werden sollen. Langtextfelder stehen nicht zur Verfügung.
         input_caption_report: Standardmäßig sind alle Attribute, die als Spalten in der Arbeitspaketliste hinzugefügt wurden, ausgewählt. Langtextfelder sind in der Attributtabelle nicht verfügbar, können aber unterhalb der Tabelle angezeigt werden.
         input_caption_required: Es ist nicht möglich, die Ansicht ohne jede Spalte zu exportieren. Bitte fügen Sie mindestens eine Spalte hinzu.
         input_caption_table: Standardmäßig sind alle Attribute, die als Spalten in der Arbeitspaketliste hinzugefügt wurden, ausgewählt. Textfelder sind in tabellenbasierten Exporten nicht verfügbar.
-        input_label_gantt: Add columns next to the chart
+        input_label_gantt: Spalten neben dem Diagramm hinzufügen
         input_label_report: Spalten zur Attributtabelle hinzufügen
       format:
         label: Dateiformat
@@ -4034,6 +4037,10 @@ de:
         passed: Bestanden
         skipped: Übersprungen
         warning: Warnung
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Markiert diese Ansicht als Favoriten und fügt sie der Sidebar links hinzu.
@@ -4050,37 +4057,33 @@ de:
     blocks:
       community: OpenProject Community
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Typen mit gemeinsamen und projektspezifischen Workflows und Formularen konfigurieren.
-              title: Typvarianten
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Sprint Fortschritt (Community Edition) verstehen und tiefe Einblicke mittels Erstellte vs. Resolved and Epic progress Charts (Professional Plan) gewinnen.
-              title: Berichte für Agile
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Korrekturlesen, Überarbeiten und Strukturieren von Texten direkt in OpenProject (Professional-Plan).
-              title: AI Text Assistenz
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organisieren und finden Sie verwandte Arbeitspakete einfacher und einfacher.
-              title: Arbeitspaket-Label
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planen Sie Ressourcen projektübergreifend und mit Platzhalterbenutzern und verwalten Sie die Zuweisung von Arbeitspaketen sowie die persönliche Tagesplanung (Premium-Plan).
-              title: Erweitertes Ressourcenmanagement
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Profitieren Sie von einer verbesserten Tastaturnavigation, der Unterstützung von Bildschirmleseprogrammen und der Überprüfung des Farbkontrasts.
-              title: Verbesserte Barrierefreiheit
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Verbinden Sie externe KI-Assistenten mit OpenProject.
-              title: MCP-Server für die Community freigegeben
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Dieses Release enthält verschiedene neue Funktionen und Verbesserungen, wie z. B:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Lesen Sie über neue Funktionen und Updates.
@@ -4155,7 +4158,7 @@ de:
         totals_removed_from_childless_work_packages: Arbeits- und Fortschrittssummen werden bei der <a href="%{href}" target="_blank">Versionsaktualisierung</a> automatisch für nicht übergeordnete Arbeitspakete entfernt. Diese Änderung entstand durch ein Upgrade und kann ignoriert werden.
       total_percent_complete_mode_changed_to_simple_average: Arbeitswerte von Unteraufgaben werden ignoriert.
       total_percent_complete_mode_changed_to_work_weighted_average: Unteraufgaben ohne Arbeit werden ignoriert.
-      type_changed: to the default status of type %{type}
+      type_changed: auf den Standardstatus des Typs %{type}
       unaccessable_work_package_changed: nach Änderungen an einem zugehörigen Arbeitspaket
       work_package_children_changed_times: durch Änderungen an Unteraufgabe %{link}
       work_package_children_changed_values: durch Ändern von Werten innerhalb eines untergeordneten Arbeitspakets %{link}
@@ -4194,7 +4197,7 @@ de:
       system_update: 'OpenProject-Systemaktualisierung:'
       total_percent_complete_mode_changed_to_simple_average: Die Berechnung der Gesamtwerte für % abgeschlossen basiert jetzt auf dem einfachen Durchschnitt der % abgeschlossen-Werte.
       total_percent_complete_mode_changed_to_work_weighted_average: Die Berechnung der Gesamtwerte für % abgeschlossen wird jetzt nach Aufwand gewichtet.
-      type_changed: Status updated
+      type_changed: Status aktualisiert
       work_package_children_changed_values: Automatisch aktualisiert
       work_package_duplicate_closed: 'Dupliziertes Arbeitspaket aktualisiert:'
       work_package_parent_deleted: Elternelement entfernt
@@ -4383,12 +4386,12 @@ de:
   label_delete_project: Projekt löschen
   label_delete_user: Benutzer löschen
   label_deleted: gelöscht
-  label_deleted_category: "(deleted category)"
+  label_deleted_category: "(gelöschte Kategorie)"
   label_deleted_custom_field: "(gelöschtes benutzerdefiniertes Feld)"
   label_deleted_custom_item: "(gelöschter Wert)"
   label_deleted_custom_option: "(gelöschte Option)"
   label_deleted_label: "(gelöschte Bezeichnung)"
-  label_deleted_type: "(deleted type)"
+  label_deleted_type: "(gelöschter Typ)"
   label_deleted_version: "(gelöschte Version)"
   label_departments: Organisation
   label_departments_description_html: 'Definieren Sie die Struktur Ihres Unternehmens, indem Sie Abteilungen und Unterabteilungen in hierarchischer Form anlegen. So können Sie Berichtslinien abbilden und einen klaren, strukturierten Überblick über Ihre Organisation in OpenProject behalten. Sie können auch eine bestehende Organisationsstruktur über [eine synchronisierte LDAP-Abteilung](ldap_docs_article) importieren.
@@ -6775,8 +6778,8 @@ de:
     '
   setting_date_format: Datum
   setting_default_language: Standard-Sprache
-  setting_default_projects_internal_comments: Enable internal comments for new projects by default
-  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
+  setting_default_projects_internal_comments: Interne Kommentare für neue Projekte standardmäßig aktivieren
+  setting_default_projects_internal_comments_caption: Gilt für neue Projekte, die ohne Vorlage erstellt wurden. Für interne Kommentare ist das Enterprise-Add-on erforderlich.
   setting_default_projects_modules: Standardmäßig aktivierte Module für neue Projekte
   setting_default_projects_public: Neue Projekte sind standardmäßig öffentlich
   setting_default_projects_wiki: Aktiviere Wiki-Funktionalität für neue Projekte standardmäßig
@@ -8562,6 +8565,9 @@ de:
         link_message: Konfigurieren Sie die Workflows in der Administration.
         message: Es ist kein Workflow für die Rolle ‚Work package editor‘ konfiguriert. Nur mit einem solchen Workflow können Benutzer, mit denen ein Arbeitspaket geteilt wurde, den Status des Arbeitspakets ändern. Workflows lassen sich einfach kopieren. Wählen Sie dazu einen Quell-Typ (z. B. ‚Task‘) und eine Quell-Rolle (z. B. 'Member') aus. Wählen Sie dann die Ziel-Typen aus. Als ersten Schritt können Sie alle Typen als Ziel-Typen auswählen. Danach wählen Sie die Ziel-Rolle ‚Work package editor‘ aus und drücken Sie auf den Knopf ‚Kopieren‘. Nachdem Sie hiermit eine Grundlage geschaffen haben, können Sie danach diese Workflows weiter anpassen, ganz genau wie Sie es für jede andere Rolle bereits getan haben.
         title: Der Workflow für das Teilen von Arbeitspaketen fehlt
+    split_view:
+      new_work_package: Neues Arbeitspaket
+      work_package_details: Arbeitspaket-Details
     summary:
       reports:
         assigned_to:

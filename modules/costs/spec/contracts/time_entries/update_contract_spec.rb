@@ -157,7 +157,7 @@ RSpec.describe TimeEntries::UpdateContract do
 
       it "is invalid" do
         time_entry.user = new_user
-        expect_valid(false, user_id: %i(invalid))
+        expect_valid(false, user_id: %i(does_not_exist))
       end
     end
 

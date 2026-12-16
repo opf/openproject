@@ -391,7 +391,6 @@ fa:
       label_pending: در انتظار
       no_report: گزارشی در دسترس نیست
       no_report_description: برای دریافت گزارش کامل وضعیت سلامت این فضای ذخیره‌سازی فایل، بررسی‌ها را اکنون اجرا کنید.
-      open_report: بازکردن گزارش کامل سلامت
       project_folders:
         subtitle: پوشه‌های پروژه مدیریت‌شده خودکار
       since: از %{datetime}

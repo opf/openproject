@@ -142,8 +142,8 @@ fr:
           Impossible d'ouvrir le document, car le serveur de collaboration textuelle en temps réel est inaccessible.
           Veuillez contacter l'administrateur si le problème persiste.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Se connecter
+        description: Votre session a expiré. Reconnectez-vous pour continuer la modification. Les modifications qui n'ont pas encore été enregistrées sont conservées dans ce navigateur.
       tabs: Onglets du document
     subheader:
       filter:
@@ -164,8 +164,8 @@ fr:
   label_documents: Documents
   oauth:
     scopes:
-      op:resource:documents:read: Read documents
-      op:resource:documents:write: Write documents
+      op:resource:documents:read: Lire les documents
+      op:resource:documents:write: Écrire des documents
   permission_manage_documents: Gérer les documents
   permission_view_documents: Consulter les documents
   plugin_openproject_documents:

@@ -1087,6 +1087,7 @@ da:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Den angivne kategori findes ikke.
@@ -1809,8 +1810,8 @@ da:
             title: Opret brugerdefinerede felter
           JiraCreateLabelsJob:
             title: Opret mærkater
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Opret overordnet-underordnet-relationer for '%{jira_project_name}'
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Opret prioriteter
           JiraCreateProjectCategoriesJob:
@@ -1828,7 +1829,7 @@ da:
           JiraCreateProjectWorkPackagesJob:
             title: Opret arbejdspakker for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Opret relationer for '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Opret sprints
           JiraCreateStatusesJob:
@@ -1841,6 +1842,8 @@ da:
             title: Hent vedhæftede filer til arbejdspakker for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Hent brugerdefinerede felter
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Hent sagstyper
           JiraFetchPrioritiesJob:
@@ -2062,8 +2065,8 @@ da:
               rest_line_text: ''
               title: Hent Jira-konfiguration
             '10':
-              rest_line_text: Opretter relationer for %{projects_number} projekter mere
-              title: Opret relationer
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Opretter tidsregistreringer for %{projects_number} projekter mere
               title: Opret tidsregistreringer
@@ -2092,8 +2095,8 @@ da:
               rest_line_text: Opretter arbejdspakker for %{projects_number} projekter mere
               title: Opret arbejdspakker
             '9':
-              rest_line_text: Opretter overordnet-underordnet-relationer ud fra underopgaver for %{projects_number} projekter mere
-              title: Opret overordnet-underordnet-relationer ud fra underopgaver
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér loginoplysningerne i konfigurationen.
         basic_auth_username_invalid: Ugyldigt brugernavn til basic auth. Kontrollér loginoplysningerne i konfigurationen.
@@ -4036,6 +4039,10 @@ da:
         passed: Bestået
         skipped: Sprunget over
         warning: Advarsel
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Markér visningen som favorit, og føj den til sidepanelet med gemte visninger til venstre.
@@ -4052,37 +4059,33 @@ da:
     blocks:
       community: OpenProject-fællesskabet
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Tilpas typer med fælles eller projektspecifikke arbejdsgange og formularer.
-              title: Typevarianter
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Følg sprintens fremdrift (Community-udgaven), og få dybere indsigt med diagrammerne Oprettede og løste arbejdspakker og Fremdrift for epics (Professional-planen).
-              title: Agil rapportering
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Korrekturlæs, omskriv og strukturér tekst direkte i OpenProject (Professional-planen).
-              title: AI-tekstassistent
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organiser og find relaterede arbejdspakker lettere.
-              title: Mærkater på arbejdspakker
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planlæg ressourcer på tværs af projekter og med pladsholder-brugere, og administrer fordelinger af arbejdspakker og personlig dagsplanlægning (Premium-planen).
-              title: Udvidet ressourcestyring
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Få glæde af forbedret tastaturnavigation, understøttelse af skærmlæsere og tjek af farvekontrast.
-              title: Bedre tilgængelighed
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Forbind eksterne AI-assistenter med OpenProject.
-              title: MCP-server frigivet til Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Versionen indeholder en række nye funktioner og forbedringer, fx:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Læs om nye funktioner og produktopdateringer.
@@ -8557,6 +8560,9 @@ da:
         link_message: Konfigurer arbejdsgangene under administration.
         message: Der er ikke konfigureret nogen arbejdsgang for rollen 'Redaktør af arbejdspakker'. Uden en arbejdsgang kan den bruger, som arbejdspakken er delt med, ikke ændre arbejdspakkens status. Arbejdsgange kan kopieres. Vælg en kildetype (fx 'Opgave') og en kilderolle (fx 'Medlem'). Vælg derefter måltyperne. Til en start kan du vælge alle typer som mål. Vælg til sidst rollen 'Redaktør af arbejdspakker' som mål, og tryk på 'Kopiér'. Når standarderne er oprettet, kan du finjustere arbejdsgangene som for alle andre roller.
         title: Arbejdsgang mangler for deling af arbejdspakker
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

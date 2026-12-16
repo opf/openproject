@@ -63,6 +63,10 @@ ko:
               tls_failed: 메일 서버와의 보안 연결을 설정할 수 없습니다. 인증서를 확인하십시오.
               unreachable: 메일 서버에 연결할 수 없습니다.
               work_package_not_created: 기본값이 없는 필수 사용자 정의 필드 등의 이유로 이메일에서 작업 패키지를 생성할 수 없습니다. 이메일은 메일함에 그대로 남아 있으며 다시 시도됩니다. 자세한 내용은 OpenProject 작업자 로그를 확인하세요.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: The host must be a valid hostname or IP address.
     models:
       itsm/email_message:
         other: 이메일 메시지
@@ -91,9 +95,7 @@ ko:
       server_configuration_form:
         encryption: 암호화
         imap:
-          instruction: '수신 이메일을 작업 패키지로 변환하도록 IMAP 서버를 구성합니다. OpenProject에는 이메일 스푸핑을 방지하는 메커니즘이 없으므로, 구성된 메일 서버가 SPF, DKIM 및 DMARC 검사를 수행하고 실패한 이메일을 격리하도록 설정하십시오.
-
-            '
+          instruction: 수신 이메일을 작업 패키지로 변환하도록 IMAP 서버를 구성합니다. OpenProject에는 이메일 스푸핑을 방지하는 메커니즘이 없으므로, 구성된 메일 서버가 SPF, DKIM 및 DMARC 검사를 수행하고 실패한 이메일을 격리하도록 설정하십시오.
           title: IMAP 서버 구성
         name: 서버 이름
         port: 서버 포트
@@ -119,26 +121,16 @@ ko:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-
-            '
+          email_caption: The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
           incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
-
-            '
+          incoming_email_description: Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
         outgoing_mail_configuration_form_component:
           outgoing_email: Outgoing email
           outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
-
-            '
+          sender_email_caption: The email address of this mailbox will be visible as the sending address for outgoing emails.
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-
-          '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-
-          '
+        helpdesk_disabled: The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        mail_server_configuration_missing: The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
         mailbox_configuration: Mailbox configuration
       incoming_mail_configuration_component:
         description: Configure an IMAP mailbox for incoming emails.

@@ -1058,6 +1058,7 @@ uk:
       label_filter_add: Додати фільтр
       label_filter_by_text: Фільтрування за текстом
       label_options: Опції
+      label_related_information: Related information
       limited_results: 'Показати в ручному режимі сортування можна лише стільки робочих пакетів: %{count}. Зменште кількість результатів за допомогою фільтрації або виберіть автоматичне сортування.'
       message_error_during_bulk_delete: Сталася помилка під час спроби вилучення пакету робіт.
       message_successful_bulk_delete: Успішно видалено пакет робіт.
@@ -1167,6 +1168,11 @@ uk:
         title: Надати доступ до пакета робіт
       table:
         configure_button: Налаштуйте таблицю робочих пакетів
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Дії
         grid_baseline_header: Статус порівняння
         relations_button: Зв’язки для %{work_package} у стовпці %{column}

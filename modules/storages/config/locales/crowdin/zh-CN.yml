@@ -385,7 +385,6 @@ zh-CN:
       label_pending: 待处理
       no_report: 无可用报告
       no_report_description: 立即运行检查以获取此文件存储的完整运行状况报告。
-      open_report: 打开完整的健康报告
       project_folders:
         subtitle: 自动托管项目文件夹
       since: 自从 %{datetime}

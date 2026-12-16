@@ -642,6 +642,27 @@ RSpec.describe "API v3 time_entry resource" do
       end
     end
 
+    context "when sending back a user the current user cannot see, who is already set" do
+      let(:hidden_user) { create(:user) }
+      let(:time_entry) do
+        create(:time_entry, project:, entity: work_package, user: hidden_user, logged_by: current_user)
+      end
+      let(:additional_setup) { -> { Member.where(project:, user_id: hidden_user.id).destroy_all } }
+      let(:params) do
+        {
+          hours: "PT10H",
+          _links: {
+            user: { href: api_v3_paths.user(hidden_user.id) }
+          }
+        }
+      end
+
+      it "updates the time entry" do
+        expect(subject.status).to eq(200)
+        expect(time_entry.reload.hours).to eq 10
+      end
+    end
+
     context "if sending an activity the project disables" do
       let(:disable_activity) do
         TimeEntryActivitiesProject.insert({ activity_id: activity.id, project_id: project.id, active: false })

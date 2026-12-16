@@ -35,6 +35,8 @@ module OpenProject
         # Consume a message and let it be handled
         # by all handlers
         def log(exception, context = {}) # rubocop:disable Metrics/AbcSize, Metrics/PerceivedComplexity
+          exception = yield if block_given?
+
           # in case we're getting ActionController::Parameters
           context = if context.respond_to?(:to_unsafe_h)
                       context.to_unsafe_h
@@ -73,11 +75,12 @@ module OpenProject
         end
 
         %i(debug info warn error fatal unknown).each do |level|
-          define_method(level) do |*args|
-            message = args.shift
+          define_method(level) do |*args, &block|
+            message = args.shift unless block
             context = args.shift || {}
+            return if block && !context[:exception] && !level_enabled?(level)
 
-            log(message, context.merge(level:))
+            log(message, context.merge(level:), &block)
           end
         end
 
@@ -105,6 +108,10 @@ module OpenProject
         end
 
         private
+
+        def level_enabled?(level)
+          level == :unknown || Rails.logger.public_send(:"#{level}?")
+        end
 
         def default_handlers
           { rails_logger: method(:rails_logger_handler) }

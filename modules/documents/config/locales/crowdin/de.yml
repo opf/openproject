@@ -164,8 +164,8 @@ de:
   label_documents: Dokumente
   oauth:
     scopes:
-      op:resource:documents:read: Read documents
-      op:resource:documents:write: Write documents
+      op:resource:documents:read: Dokumente lesen
+      op:resource:documents:write: Dokumente schreiben
   permission_manage_documents: Dokumente verwalten
   permission_view_documents: Dokumente ansehen
   plugin_openproject_documents:

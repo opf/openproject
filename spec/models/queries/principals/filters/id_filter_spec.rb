@@ -22,42 +22,37 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program. If not, see <https://www.gnu.org/licenses/>.
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Repositories
-  module GitlabProviders
-    class BaseContract < ::BaseContract
-      include RequiresAdminGuard
+require "spec_helper"
 
-      attribute :name
-      attribute :url
-      attribute :gitlab_user_id
-      attribute :webhook_secret
+RSpec.describe Queries::Principals::Filters::IdFilter do
+  describe "#value_objects" do
+    shared_let(:role) { create(:project_role, permissions: %i[view_project]) }
+    shared_let(:visible_project) { create(:project) }
+    shared_let(:hidden_project) { create(:project) }
 
-      validates :url, presence: true, length: { maximum: 255 }
-      validates :url, url: true, unless: -> { url.blank? || errors.include?(:url) }
-      validate :url_unique, unless: -> { url.blank? || errors.include?(:url) }
-      validate :webhook_user_exists, if: -> { gitlab_user_id.present? }
+    shared_let(:current_user) { create(:user, member_with_roles: { visible_project => role }) }
+    shared_let(:visible_user) { create(:user, member_with_roles: { visible_project => role }) }
+    shared_let(:hidden_user) { create(:user, member_with_roles: { hidden_project => role }) }
 
-      private
-
-      def url_unique
-        normalized = normalize_url(url)
-        return if Repositories::GitlabProvider.where.not(id: model.id).none? { normalize_url(it.url) == normalized }
-
-        errors.add(:url, :taken)
+    let(:instance) do
+      described_class.create!.tap do |filter|
+        filter.values = [visible_user.id.to_s, hidden_user.id.to_s]
+        filter.operator = "="
       end
+    end
 
-      def normalize_url(value) = value.to_s.chomp("/").downcase
+    before do
+      login_as current_user
+    end
 
-      def webhook_user_exists
-        return if ::User.exists?(id: gitlab_user_id)
-
-        errors.add(:gitlab_user_id, :does_not_exist)
-      end
+    it "omits principals the current user cannot see" do
+      expect(instance.value_objects).to contain_exactly(visible_user)
     end
   end
 end

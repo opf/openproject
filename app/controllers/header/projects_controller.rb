@@ -55,7 +55,7 @@ class Header::ProjectsController < ApplicationController
   def children
     set_request_context
     parent = Project.visible.active.find(params.expect(:parent_id))
-    @path = JSON.parse(params[:path])
+    @path = JSON.parse(params.expect(:path))
 
     child_projects = Project.nearest_visible_descendants(parent, limit: MAX_NUMBER_OF_PROJECTS).to_a
     @favorited_ids = load_favorited_ids(child_projects)

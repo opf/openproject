@@ -1095,6 +1095,7 @@ uk:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Указана категорія не існує.
@@ -2033,8 +2034,8 @@ uk:
             title: Створити користувацькі поля
           JiraCreateLabelsJob:
             title: Створити мітки
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Створити ієрархічні зв’язки для «%{jira_project_name}»
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
           JiraCreateProjectCategoriesJob:
@@ -2052,7 +2053,7 @@ uk:
           JiraCreateProjectWorkPackagesJob:
             title: Створити пакети робіт для «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: Створити зв’язки для «%{jira_project_name}»
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Створення спринтів
           JiraCreateStatusesJob:
@@ -2065,6 +2066,8 @@ uk:
             title: Завантажити вкладення пакетів робіт для «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: Отримати користувацькі поля
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Отримати типи завдань
           JiraFetchPrioritiesJob:
@@ -2304,8 +2307,8 @@ uk:
               rest_line_text: ''
               title: Отримати конфігурацію Jira
             '10':
-              rest_line_text: Створення зв’язків для решти проєктів (%{projects_number})
-              title: Створити зв’язки
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Створення записів обліку часу для решти проєктів (%{projects_number})
               title: Створити записи обліку часу
@@ -2334,8 +2337,8 @@ uk:
               rest_line_text: Створення пакетів робіт для решти проєктів (%{projects_number})
               title: Створити пакети робіт
             '9':
-              rest_line_text: Створення ієрархічних зв’язків на основі підзавдань для решти проєктів (%{projects_number})
-              title: Створити ієрархічні зв’язки на основі підзавдань
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Неправильний пароль для базової автентифікації. Перевірте облікові дані в конфігурації.
         basic_auth_username_invalid: Неправильне ім’я користувача для базової автентифікації. Перевірте облікові дані в конфігурації.
@@ -4360,6 +4363,10 @@ uk:
         passed: Пройдено
         skipped: Пропущено
         warning: Попередження
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Позначте це подання як улюблене та додайте на бічну панель збережених подань ліворуч.
@@ -4376,37 +4383,33 @@ uk:
     blocks:
       community: Спільнота OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Налаштовуйте типи за допомогою спільних або окремих для кожного проєкту робочих процесів і форм.
-              title: Варіанти типів
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Відстежуйте перебіг спринту (редакція Community) та аналізуйте його докладніше за допомогою діаграм «Створені й закриті пакети робіт» і «Прогрес епіків» (план Professional).
-              title: Звітність для Agile-команд
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Вичитуйте, переформульовуйте та структуруйте текст безпосередньо в OpenProject (план Professional).
-              title: ШІ-помічник для роботи з текстом
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Легше впорядковуйте та знаходьте пов’язані пакети робіт.
-              title: Мітки пакетів робіт
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Плануйте ресурси для кількох проєктів, використовуйте прототипи користувачів, керуйте виділенням ресурсів для пакетів робіт і плануйте власний робочий день (план Premium).
-              title: Розширене керування ресурсами
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Скористайтеся покращеною навігацією з клавіатури, підтримкою програм зчитування з екрана та перевіркою контрастності кольорів.
-              title: Покращена доступність
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Підключайте зовнішніх ШІ-помічників до OpenProject.
-              title: Сервер MCP тепер доступний у редакції Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Цей випуск включає різноманітні нові функції і покращення, такі як:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Читайте про нові функції і оновлення продуктів.
@@ -9000,6 +9003,9 @@ uk:
         link_message: Налаштуйте робочі процеси на панелі адміністрування.
         message: Для ролі «Редактор пакета робіт» не налаштовано жодного робочого процесу. Без робочого процесу користувач, якому надано доступ, не може змінити статус пакета робіт. Робочі процеси можна копіювати. Виберіть вихідний тип (напр., «Завдання») і роль (напр., «Учасник»). Потім виберіть цільові типи. Для початку радимо вибирати всі типи як цільові. Нарешті, виберіть роль «Редактор пакета робіт» і натисніть «Копіювати». Після цього ви зможете налаштовувати робочі процеси для кожної ролі, як ви це зазвичай робите.
         title: Відсутній робочий процес для надання доступу до пакета робіт
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:
