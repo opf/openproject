@@ -204,9 +204,9 @@ RSpec.describe Settings::Definition, :settings_reset do
       end
 
       it "overriding range configuration from ENV with a value out of range",
-         with_env: { "OPENPROJECT_AUTH__PROVIDER__LOGIN__LOG__RETENTION__SECONDS" => "600" } do
+         with_env: { "OPENPROJECT_AUTH__PROVIDER__LOGIN__LOG__RETENTION__SECONDS" => "-1" } do
         expect { reset(:auth_provider_login_log_retention_seconds) }
-          .to raise_error(ArgumentError, /must be at least 3600 but is 600/)
+          .to raise_error(ArgumentError, /must be at least 0 but is -1/)
       end
 
       it "overriding configuration from ENV will set it to non writable",

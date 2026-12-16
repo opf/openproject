@@ -167,11 +167,11 @@ module Settings
       },
       auth_provider_login_log_retention_seconds: {
         description: "How long successful and failed logins through external authentication providers are kept " \
-                     "before a cron job removes them.",
+                     "before a cron job removes them. Set to 0 to turn off the login log.",
         format: :integer,
         writable: false,
         default: 1.day,
-        allowed: -> { 1.hour.to_i.. }
+        allowed: (0..)
       },
       auth_source_sso: {
         description: "Configuration for Header-based Single Sign-On",

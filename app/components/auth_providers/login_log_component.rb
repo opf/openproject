@@ -35,6 +35,10 @@ module AuthProviders
 
     alias_method :provider, :model
 
+    def render?
+      AuthProviderLoginLog.enabled?
+    end
+
     private
 
     def last_success

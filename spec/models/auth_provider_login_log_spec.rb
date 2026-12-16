@@ -54,6 +54,12 @@ RSpec.describe AuthProviderLoginLog do
         .with("Failed to record login for auth provider keycloak", exception: error)
     end
 
+    it "stores nothing when the login log is turned off",
+       with_config: { auth_provider_login_log_retention_seconds: 0 } do
+      expect { described_class.record(slug: "keycloak", success: true) }
+        .not_to change(described_class, :count)
+    end
+
     it "ignores unknown providers" do
       expect { described_class.record(slug: "developer", success: true) }
         .not_to change(described_class, :count)

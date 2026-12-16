@@ -35,7 +35,13 @@ class AuthProviderLoginLog < ApplicationRecord
   scope :failed, -> { where(success: false) }
   scope :newest_first, -> { order(created_at: :desc) }
 
+  def self.enabled?
+    OpenProject::Configuration[:auth_provider_login_log_retention_seconds].to_i.positive?
+  end
+
   def self.record(slug:, success:, error_type: nil, message: nil)
+    return unless enabled?
+
     provider = AuthProvider.find_by(slug:)
     return if provider.nil?
 

@@ -83,4 +83,12 @@ RSpec.describe "SAML provider login log",
       expect(page).to have_no_button(text: /Inspect/)
     end
   end
+
+  it "hides the login log when it is turned off",
+     with_config: { auth_provider_login_log_retention_seconds: 0 } do
+    visit saml_provider_path(provider)
+
+    expect(page).to have_heading(provider.display_name)
+    expect(page).not_to have_test_selector("auth-provider-login-log")
+  end
 end

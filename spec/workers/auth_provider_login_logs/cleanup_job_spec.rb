@@ -44,4 +44,13 @@ RSpec.describe AuthProviderLoginLogs::CleanupJob, with_config: { auth_provider_l
     expect(AuthProviderLoginLog.all).to contain_exactly(recent)
     expect(AuthProviderLoginLog.exists?(expired.id)).to be(false)
   end
+
+  it "deletes all entries when the login log is turned off",
+     with_config: { auth_provider_login_log_retention_seconds: 0 } do
+    log_entry(1.minute)
+
+    described_class.perform_now
+
+    expect(AuthProviderLoginLog.count).to eq 0
+  end
 end
