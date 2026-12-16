@@ -312,14 +312,13 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     Array(required).map(&:to_s) - (schema[:properties] || {}).keys.map(&:to_s)
   end
 
+  # An MCP tool may accept less than APIv3 model, but not more.
   def incompatible_type(name, advertised, model_property, model_name)
     advertised_types = type_names(advertised)
     model_types = type_names(model_property)
-    return if model_types.empty? || advertised_types.empty? || (model_types - advertised_types).empty?
-    # TODO: (timfel) accepts number where model says integer, consider tightening
-    return if advertised_types.include?("number") && model_types.all? { %w[integer number].include?(it) }
+    return if model_types.empty? || advertised_types.empty? || (advertised_types - model_types).empty?
 
-    "#{name} is advertised as #{advertised[:type].inspect}, #{model_types.inspect} in #{model_name}"
+    "#{name} is advertised as #{advertised[:type].inspect}, #{model_name} only accepts #{model_types.inspect}"
   end
 
   def type_names(definition) = Array(definition&.fetch(:type, nil)).map(&:to_s)
