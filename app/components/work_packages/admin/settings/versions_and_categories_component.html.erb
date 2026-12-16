@@ -31,7 +31,7 @@ See COPYRIGHT and LICENSE files for more details.
     <%= render(WorkPackages::Admin::Settings::NoticeBoxComponent.new(heading: scoped_t(:"recent_changes.heading"), heading_tag: :h2)) do |box| %>
       <% box.with_row(icon: :check, color: :success) { scoped_t(:"recent_changes.target_versions") } %>
       <% box.with_row(icon: :check, color: :success) { scoped_t(:"recent_changes.categories") } %>
-      <% box.with_row(icon: :info) { scoped_t(:"recent_changes.documentation_html", link: recent_changes_documentation_url) } %>
+      <% box.with_row(icon: :info) { scoped_t(:"recent_changes.documentation_html", link: documentation_url) } %>
     <% end %>
   <% else %>
     <%=
@@ -39,7 +39,7 @@ See COPYRIGHT and LICENSE files for more details.
         banner.with_action_button(
           tag: :a,
           scheme: :invisible,
-          href: banner_documentation_url,
+          href: documentation_url,
           target: "_blank",
           rel: "noopener"
         ) { scoped_t(:"banner.button_more_information") }

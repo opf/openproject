@@ -58,7 +58,7 @@ RSpec.describe "Versions and categories admin settings" do
       )
       expect(page).to have_link(
         "More information",
-        href: OpenProject::Static::Links.url_for(:multiple_versions_documentation)
+        href: OpenProject::Static::Links.url_for(:versions_and_categories_documentation)
       )
       expect(page).to have_css(
         "a.Button--invisible[target='_blank'][rel='noopener']",

@@ -46,14 +46,14 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
       it "assigns the planned categories state" do
         get :show
 
-        expect(assigns(:categories_state)).to eq(:planned)
+        expect(assigns(:page_component).categories_state).to eq(:planned)
       end
 
       context "and the setting on", with_settings: { work_package_multiple_categories: true } do
         it "still assigns the planned categories state" do
           get :show
 
-          expect(assigns(:categories_state)).to eq(:planned)
+          expect(assigns(:page_component).categories_state).to eq(:planned)
         end
       end
     end
@@ -63,7 +63,7 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
         it "assigns the action required categories state" do
           get :show
 
-          expect(assigns(:categories_state)).to eq(:action_required)
+          expect(assigns(:page_component).categories_state).to eq(:action_required)
         end
       end
 
@@ -71,7 +71,7 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
         it "assigns the completed categories state" do
           get :show
 
-          expect(assigns(:categories_state)).to eq(:completed)
+          expect(assigns(:page_component).categories_state).to eq(:completed)
         end
       end
     end

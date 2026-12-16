@@ -38,8 +38,7 @@ module Admin::Settings
     guard_feature_flag :work_package_multiple_categories, only: %i[enable_multiple_categories confirm_categories_dialog]
 
     def show
-      @target_versions_state = target_versions_state
-      @categories_state = categories_state
+      @page_component = page_component
     end
 
     def enable_multiple_versions
@@ -85,13 +84,15 @@ module Admin::Settings
       render_error_flash_message_via_turbo_stream(message: result.message)
     end
 
-    def replace_page_via_turbo_stream
-      replace_via_turbo_stream(
-        component: WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.new(
-          target_versions_state:,
-          categories_state:
-        )
+    def page_component
+      WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.new(
+        target_versions_state:,
+        categories_state:
       )
+    end
+
+    def replace_page_via_turbo_stream
+      replace_via_turbo_stream(component: page_component)
     end
 
     def target_versions_state
