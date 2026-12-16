@@ -375,6 +375,51 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
         end
       end
 
+      context "and the versions setting is not writable" do
+        before do
+          allow(Setting).to receive(:work_package_multiple_versions_writable?).and_return(false)
+        end
+
+        it "changes neither setting" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(Setting.work_package_multiple_versions?).to be(false)
+          expect(Setting.work_package_multiple_categories?).to be(false)
+        end
+      end
+
+      context "and both settings are already on" do
+        before do
+          Setting.work_package_multiple_versions = true
+          Setting.work_package_multiple_categories = true
+        end
+
+        it "keeps both on and streams the page without an error" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(Setting.work_package_multiple_versions?).to be(true)
+          expect(Setting.work_package_multiple_categories?).to be(true)
+          expect(response).to have_turbo_stream(action: "replace", target: component_target)
+          expect(response).not_to have_turbo_stream(action: "flash")
+        end
+      end
+
+      context "and the update fails" do
+        before do
+          failure = ServiceResult.failure(message: "Update exploded")
+          allow(Settings::UpdateService).to receive(:new).and_return(instance_double(Settings::UpdateService, call: failure))
+        end
+
+        it "streams an error flash carrying the failure message and leaves both settings off" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(response).to have_turbo_stream(action: "flash")
+          expect(response.body).to include("Update exploded")
+          expect(Setting.work_package_multiple_versions?).to be(false)
+          expect(Setting.work_package_multiple_categories?).to be(false)
+        end
+      end
+
       context "and target versions is already on" do
         before { Setting.work_package_multiple_versions = true }
 

@@ -76,7 +76,7 @@ module Admin::Settings
           work_package_multiple_versions: "1",
           work_package_multiple_categories: "1"
         )
-        Rails.logger.error(result.message) unless result.success?
+        report_failure(result)
       end
 
       replace_page_via_turbo_stream
