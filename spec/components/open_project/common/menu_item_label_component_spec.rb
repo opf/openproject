@@ -57,9 +57,9 @@ RSpec.describe OpenProject::Common::MenuItemLabelComponent, type: :component do
     let(:arguments) { { enterprise: true } }
 
     it "renders the labeled icon after the caption, separated by a space" do
-      expect(component.item_arguments).to be_empty
+      expect(component.item_arguments).to eq(label_arguments: { display: :flex, align_items: :center })
       expect(rendered).to have_octicon(:"op-enterprise-addons", aria: { label: "Enterprise edition" })
-      expect(rendered.native.to_html.gsub(/<!--.*?-->/m, "")).to match(/Shared\s+<svg/)
+      expect(rendered.native.to_html.gsub(/<!--.*?-->/m, "")).to match(%r{Shared(\s*</span>)+\s+<svg})
     end
   end
 
@@ -78,7 +78,7 @@ RSpec.describe OpenProject::Common::MenuItemLabelComponent, type: :component do
     around { |example| I18n.with_locale(:de) { example.run } }
 
     it "marks only the caption as English" do
-      expect(rendered).to have_element(lang: "en", text: "Shared", exact_text: true)
+      expect(rendered).to have_element(lang: "en", text: "Shared", exact_text: true, normalize_ws: true)
       expect(rendered).to have_primer_label(I18n.t(:label_new, locale: :de))
       expect(rendered).to have_no_css("[lang='en'] svg, [lang='en'] .Label")
     end
