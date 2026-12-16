@@ -202,7 +202,7 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
     around { |example| I18n.with_locale(:de) { example.run } }
 
     it "marks only the caption as English" do
-      expect(rendered_component).to have_element(lang: "en", text: "Thing", exact_text: true)
+      expect(rendered_component).to have_element(lang: "en", text: "Thing", exact_text: true, normalize_ws: true)
       expect(rendered_component).to have_no_element(lang: "en", text: I18n.t(:label_new, locale: :de))
       expect(rendered_component).to have_no_css("[lang='en'] svg")
     end

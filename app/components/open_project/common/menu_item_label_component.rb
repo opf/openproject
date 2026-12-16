@@ -44,7 +44,7 @@ module OpenProject
       end
 
       def item_arguments
-        return {} unless plain?
+        return { label_arguments: { display: :flex, align_items: :center } } unless plain?
 
         { label: caption, label_arguments: { lang: }.compact }
       end
