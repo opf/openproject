@@ -14,5 +14,5 @@ get:
             type: object
             required: [format, formatVersion]
             properties:
-              format: { type: string, enum: [openreport] }
-              formatVersion: { type: string, enum: ['0.1'] }
+              format: {type: string, enum: [openreport]}
+              formatVersion: {type: string, enum: ['0.1']}
