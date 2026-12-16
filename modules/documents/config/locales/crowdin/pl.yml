@@ -150,6 +150,9 @@ pl:
         description_server_unavailable: |-
           Nie można otworzyć dokumentu, ponieważ serwer współpracy tekstowej w czasie rzeczywistym jest nieosiągalny.
           Jeśli problem nie ustępuje, skontaktuj się z administratorem.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Karty dokumentów
     subheader:
       filter:

@@ -138,6 +138,9 @@ zh-CN:
         description_server_unavailable: |-
           无法打开文档，因为无法访问实时文本协作服务器。
           如果问题一直存在，请联系管理员。
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: "“文档”标签页"
     subheader:
       filter:

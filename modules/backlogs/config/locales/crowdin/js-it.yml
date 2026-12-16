@@ -57,25 +57,33 @@ it:
           one: "%{count} macro-attività selezionata."
           other: "%{count} macro-attività selezionate."
     burndown_chart:
-      chart_day: 'Giorno %{day}: %{values}'
       chart_label: Grafico Burndown
-      chart_summary: 'Dati del grafico burndown: %{days}.'
-      chart_value: "%{label}: %{value}"
     burnup_chart:
-      chart_day: 'Giorno %{day}: %{values}'
       chart_label: Grafico burnup
-      chart_summary: 'Dati del grafico burnup: %{days}.'
-      chart_value: "%{label}: %{value}"
     created_resolved_chart:
       chart_label: Grafico di confronto tra macro-attività create e risolte
-      chart_summary: 'Dati del grafico delle macro-attività create e risolte (da %{from} a %{to}): %{values}.'
-      chart_value: "%{label}: %{value}"
       work_packages: Macro-attività
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Dati per %{label}: %{from} – %{to}. %{values}.'
+      description_value: "%{label}: %{value}"
       non_working_day: Giorno non lavorativo
+      unit:
+        story_points: punti storia
+      value_with_unit:
+        story_points:
+          one: "%{value} punto storia"
+          other: "%{value} punti storia"
       y_axis_title:
         story_points: Punti story
         time: Tempo stimato
+    sprint_work_package_graph:
+      chart_label: Grafico delle macro-attività per stato
+      count_column: Macro-attività
+      status_column: Stato
+    velocity_chart:
+      chart_label: Grafico della velocità
+      sprint_column: Sprint
     work_packages:
       properties:
         storyPoints: Punti della storia

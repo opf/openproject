@@ -9,9 +9,9 @@
   @if (inReference) {
     <div
       class="wp-inline-create--reference-container">
-      <ndc-dynamic [ndcDynamicComponent]="referenceClass"
-        [ndcDynamicInjector]="injector"
-        [ndcDynamicOutputs]="referenceOutputs" />
+      <ng-container [ngComponentOutlet]="referenceClass"
+        [ngComponentOutletInjector]="injector"
+        [opDynamicOutputs]="referenceOutputs" />
     </div>
   }
 
@@ -39,7 +39,7 @@
 </div>
 
 @if (showEmptyResultsBox && isResultEmpty) {
-  <op-no-results icon="op-work-packages" [title]="text.noResults.title" [message]="text.noResults.description" />
+  <op-no-results [icon]="noResultsIcon" [title]="text.noResults.title" [message]="text.noResults.description" />
 }
 
 

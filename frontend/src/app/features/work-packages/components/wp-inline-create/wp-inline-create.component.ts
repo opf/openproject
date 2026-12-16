@@ -46,6 +46,7 @@ import { WorkPackageChangeset } from 'core-app/features/work-packages/components
 import { EditForm } from 'core-app/shared/components/fields/edit/edit-form/edit-form';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
+import { focusIsLost } from 'core-app/shared/helpers/focus-helpers';
 import { InlineCreateRowBuilder, inlineCreateRowClassName } from './inline-create-row-builder';
 import { InlineCreateCancelButton } from './inline-create-cancel-button';
 import { WorkPackageCreateService } from '../wp-new/wp-create.service';
@@ -55,6 +56,10 @@ import {
   HalResourceEditingService,
 } from 'core-app/shared/components/fields/edit/services/hal-resource-editing.service';
 
+export type EmptyStateDisplacement =
+  | { displaces:true }
+  | { displaces:false, returnFocus:boolean };
+
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '[wpInlineCreate]',
@@ -62,6 +67,8 @@ import {
   standalone: false,
   host: {
     '(keydown.escape)': 'cancelOnEscape($event)',
+    '(focusin)': 'standInFocusPending = false',
+    'data-wp-table-outside-grid': '',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -85,7 +92,11 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
 
   readonly projectIdentifier = input<string|null|undefined>();
 
+  readonly emptyStateShown = input(false);
+
   readonly showing = output<boolean>();
+
+  readonly emptyStateDisplacementChanged = output<EmptyStateDisplacement>();
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -115,6 +126,14 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
 
   readonly isActive = computed(() => this.mode() !== 'inactive');
 
+  private readonly displacesEmptyStateValue = signal(false);
+
+  protected readonly awaitingResults = signal(false);
+
+  protected standInFocusPending = false;
+
+  readonly displacesEmptyState = this.displacesEmptyStateValue.asReadonly();
+
   public focus = false;
 
   public focusTarget:'create'|'reference' = 'create';
@@ -138,6 +157,7 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
         this.modeValue.set('inactive');
         this.element.querySelector('.wp-row-new')?.remove();
         this.destroyCancelButton();
+        this.releaseEmptyState();
       });
     });
 
@@ -147,11 +167,12 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
       this.colspan();
       const canAdd = this.canAdd();
       const canReference = this.canReference();
-      const showing = canAdd || canReference;
+      const showing = (canAdd || canReference) && (!this.emptyStateShown() || this.displacesEmptyState());
       untracked(() => {
         this.mutateRow(() => {
           this.cdRef.detectChanges();
         });
+        if (this.mode() === 'inactive' && !this.emptyStateShown()) this.focus = false;
         if (this.lastShowing !== showing) {
           this.lastShowing = showing;
           this.showing.emit(showing);
@@ -186,6 +207,7 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
         if (this.currentWorkPackage?.__initialized_at === wp.__initialized_at) {
           // Remove row and focus
           this.resetRow();
+          this.awaitingResults.set(true);
 
           this.table().keyboardNavigation.rememberWorkPackageAfterRender(wp.id!);
 
@@ -213,8 +235,31 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
     return false;
   }
 
+  public hasTriggerFocus():boolean {
+    return this.mode() === 'inactive' && this.element.contains(document.activeElement);
+  }
+
+  public focusCreateTrigger():void {
+    this.focusTarget = 'create';
+    this.focus = true;
+  }
+
+  public resultsRendered():void {
+    if (!this.awaitingResults()) return;
+    const focusPending = this.standInFocusPending && focusIsLost();
+    this.stopAwaitingResults();
+    if (this.mode() !== 'inactive') return;
+    this.releaseEmptyState({ returnFocus: this.emptyStateShown() && (this.hasTriggerFocus() || focusPending) });
+  }
+
+  private stopAwaitingResults():void {
+    this.awaitingResults.set(false);
+    this.standInFocusPending = false;
+  }
+
   public handleReferenceClick() {
     this.focusTarget = 'reference';
+    this.displaceEmptyState();
     this.modeValue.set('reference');
     this.mutateRow(() => this.cdRef.detectChanges());
     return false;
@@ -230,7 +275,7 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
 
   public addWorkPackageRow() {
     if (this.element.querySelector(`.${inlineCreateRowClassName}`)) return;
-    this.invalidateCreation();
+    this.invalidateCreation({ keepStandIn: true });
     const request = this.creationRequest;
     const table = this.table();
     if (table.destroyed || this.destroyRef.destroyed) return;
@@ -277,12 +322,18 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
       && !table.destroyed && this.table() === table;
   }
 
-  private invalidateCreation():void {
+  private invalidateCreation({ keepStandIn = false } = {}):void {
     this.creationRequest += 1;
     this.editingSubscription?.unsubscribe();
     this.editingSubscription = undefined;
     clearTimeout(this.activationTimer);
     clearTimeout(this.resetTimer);
+    if (this.awaitingResults() && !keepStandIn) {
+      this.stopAwaitingResults();
+      if (this.mode() === 'inactive') {
+        this.releaseEmptyState({ returnFocus: this.emptyStateShown() && this.hasTriggerFocus() });
+      }
+    }
   }
 
   private refreshRow() {
@@ -306,6 +357,8 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
     const form = this.table().editing.startEditing(wp, builder.classIdentifier(wp));
 
     const [row] = builder.buildNew(wp, form);
+    this.stopAwaitingResults();
+    this.displaceEmptyState();
     this.mutateRow(() => this.element.append(row));
 
     return form;
@@ -360,14 +413,35 @@ export class WorkPackageInlineCreateComponent implements AfterViewInit {
   }
 
   public showRow() {
+    if (!focusIsLost() && !this.element.contains(document.activeElement)) this.focus = false;
     this.modeValue.set('inactive');
     this.mutateRow(() => this.cdRef.detectChanges());
+    if (this.awaitingResults()) {
+      this.standInFocusPending = this.focus;
+    } else {
+      this.releaseEmptyState({ returnFocus: this.focus && this.emptyStateShown() });
+    }
     this.focus = false;
   }
 
   public hideRow() {
     this.modeValue.set('create');
     this.mutateRow(() => this.cdRef.detectChanges());
+  }
+
+  private displaceEmptyState():void {
+    if (this.displacesEmptyStateValue()) return;
+    this.reportDisplacement({ displaces: true });
+  }
+
+  private releaseEmptyState({ returnFocus = false } = {}):void {
+    if (!this.displacesEmptyStateValue() && !returnFocus) return;
+    this.reportDisplacement({ displaces: false, returnFocus });
+  }
+
+  private reportDisplacement(displacement:EmptyStateDisplacement):void {
+    this.displacesEmptyStateValue.set(displacement.displaces);
+    if (!this.destroyRef.destroyed) this.emptyStateDisplacementChanged.emit(displacement);
   }
 
   private mutateRow(change:() => void):void {

@@ -325,6 +325,8 @@ ko:
             time:
               other: 최근 %{count}개 스프린트의 커밋 및 완료된 예상 시간 막대 차트입니다.
           summary_average: '평균 속도: %{average}.'
+          summary_story_points:
+            other: "%{value} 스토리 포인트"
           title: 속도 차트
           velocity: "%{sprint}:"
           y_axis_title:

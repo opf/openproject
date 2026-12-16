@@ -118,6 +118,7 @@ es:
       updated_at: Actualizado el %{date_time}.
       updated_by: Última actualización por %{name}.
     merge_request_component:
+      job_list_title: Jobs of the pipeline
       pipeline_statuses:
         canceled: Cancelado
         canceling: Cancelando
@@ -132,6 +133,7 @@ es:
         success: Correcto
         waiting_for_callback: Esperando respuesta
         waiting_for_resource: Esperando recurso
+      show_pipeline_details: Show pipeline details
       states:
         closed: Cerrado
         locked: Bloqueado

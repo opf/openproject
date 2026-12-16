@@ -3,6 +3,7 @@ zh-CN:
   activerecord:
     attributes:
       saml/provider:
+        allow_remapping_of_existing_users: Allow remapping of existing users
         allowed_clock_drift: 允许的时钟偏差
         assertion_consumer_service_url: ACS（断言消费者服务）URL
         authn_requests_signed: 签署 SAML AuthnRequests
@@ -46,6 +47,9 @@ zh-CN:
         '
       title: SAML 协议配置参数
     instructions:
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+
+        '
       allowed_clock_drift: '验证身份提供商响应时间戳时应用的容差（秒）。支持毫秒级精度。仅在确认 OpenProject 与身份提供商的时钟不同步时使用此设置，且请尽可能保持较低值（默认值：0）。
 
         '

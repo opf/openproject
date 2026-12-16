@@ -57,25 +57,33 @@ pt-BR:
           one: "%{count} pacote de trabalho selecionado."
           other: "%{count} pacotes de trabalho selecionados."
     burndown_chart:
-      chart_day: 'Dia %{day}: %{values}'
       chart_label: Gráfico de burndown
-      chart_summary: 'Dados do gráfico de burndown: %{days}.'
-      chart_value: "%{label}: %{value}"
     burnup_chart:
-      chart_day: 'Dia %{day}: %{values}'
       chart_label: Gráfico de burnup
-      chart_summary: 'Dados do gráfico de burnup: %{days}.'
-      chart_value: "%{label}: %{value}"
     created_resolved_chart:
       chart_label: Gráfico de criados vs. resolvidos
-      chart_summary: 'Dados do gráfico de criados vs. resolvidos: %{from} – %{to}. %{values}.'
-      chart_value: "%{label}: %{value}"
       work_packages: Pacotes de trabalho
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Dados de %{label}: %{from} – %{to}. %{values}.'
+      description_value: "%{label}: %{value}"
       non_working_day: Dia não útil
+      unit:
+        story_points: pontos de história
+      value_with_unit:
+        story_points:
+          one: "%{value} ponto de história"
+          other: "%{value} pontos de história"
       y_axis_title:
         story_points: Pontos de história
         time: Tempo estimado
+    sprint_work_package_graph:
+      chart_label: Gráfico de pacotes de trabalho por status
+      count_column: Pacotes de trabalho
+      status_column: Status
+    velocity_chart:
+      chart_label: Gráfico de velocidade
+      sprint_column: Sprint
     work_packages:
       properties:
         storyPoints: Pontos de História

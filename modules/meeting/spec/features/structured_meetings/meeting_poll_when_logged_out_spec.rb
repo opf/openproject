@@ -53,7 +53,7 @@ RSpec.describe "Meeting agenda polling when logged out", :js do
     expect(page).to have_css("#meetings-header-component")
 
     # Simulate logging out
-    page.driver.clear_cookies
+    page.driver.browser.cookies.clear
 
     show_page.trigger_change_poll
 

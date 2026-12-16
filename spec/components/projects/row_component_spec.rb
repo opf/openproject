@@ -27,7 +27,6 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-#
 require "rails_helper"
 
 RSpec.describe Projects::RowComponent, type: :component do
@@ -151,9 +150,7 @@ RSpec.describe Projects::RowComponent, type: :component do
 
   describe "custom comment columns" do
     let(:project) { create(:project) }
-    let(:custom_field) do
-      create(:string_project_custom_field, :has_comment, projects: [project])
-    end
+    let(:custom_field) { create(:string_project_custom_field, :has_comment, projects: [project]) }
     let(:columns) { [Queries::Projects::Selects::CustomComment.new(:"cfc_#{custom_field.id}")] }
 
     before do
@@ -177,6 +174,48 @@ RSpec.describe Projects::RowComponent, type: :component do
       it "leaves the custom comment cell empty" do
         expect(rendered_component).to have_css(".cfc_#{custom_field.id}", text: "")
         expect(rendered_component).to have_no_text("Visible project comment")
+      end
+    end
+  end
+
+  describe "custom field columns" do
+    let(:project) { create(:project) }
+    let(:user) { create(:user, member_with_permissions: { project => %i[view_project_attributes] }) }
+    let(:field) { "cf_#{custom_field.id}" }
+
+    let(:columns) { [Queries::Projects::Selects::CustomField.new(:"#{field}")] }
+
+    context "with a weighted item list", with_ee: :weighted_item_lists do
+      let(:custom_field) { create(:weighted_item_list_project_custom_field, projects: [project]) }
+
+      it "leaves the cell empty when no value was selected" do
+        expect(rendered_component).to have_css(".#{field}", exact_text: "", normalize_ws: true)
+      end
+
+      context "with a value" do
+        let(:item) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Something", weight: 5) }
+
+        before { create(:custom_value, customized: project, custom_field:, value: item.id) }
+
+        it "renders the item" do
+          expect(rendered_component).to have_css(".#{field}", text: "Something (5)")
+        end
+
+        context "when the item was deleted" do
+          before { item.destroy! }
+
+          it "renders not found" do
+            expect(rendered_component).to have_css(".#{field}", text: "#{item.id} not found")
+          end
+        end
+      end
+    end
+
+    context "with an empty hierarchy", with_ee: :custom_field_hierarchies do
+      let(:custom_field) { create(:hierarchy_project_custom_field, projects: [project]) }
+
+      it "leaves the cell empty when nothing was selected" do
+        expect(rendered_component).to have_css(".#{field}", exact_text: "", normalize_ws: true)
       end
     end
   end

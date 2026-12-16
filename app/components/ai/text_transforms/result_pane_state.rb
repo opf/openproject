@@ -63,6 +63,14 @@ module AI
         run.present? && run.failed?
       end
 
+      def copy_only?
+        run.present? && run.action.result_mode_copy?
+      end
+
+      def replaceable?
+        state == "done" && !copy_only?
+      end
+
       def text
         @text ||= completed_event ? completed_event.payload["text"].to_s : streamed_text
       end

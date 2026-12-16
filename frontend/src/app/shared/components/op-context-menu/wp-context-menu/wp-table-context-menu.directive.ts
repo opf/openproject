@@ -35,8 +35,14 @@ import { FocusPosition } from 'core-app/features/work-packages/components/wp-fas
 import { OpContextMenuCloseReason, OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
 import { wpMenuOcticon } from 'core-app/shared/components/op-context-menu/wp-context-menu/wp-menu-octicons';
 import { MoveDirection } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/row-mover';
-import type { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 import { forgetKeyboardMenuOpen } from 'core-app/features/work-packages/components/wp-fast-table/handlers/context-menu/context-menu-handler';
+import {
+  ChevronDownIconComponent,
+  ChevronUpIconComponent,
+  MoveToBottomIconComponent,
+  MoveToTopIconComponent,
+  OpArrowInIconComponent,
+} from '@openproject/octicons-angular';
 
 export class WorkPackageTableContextMenu extends WorkPackageViewContextMenu {
   @LazyInject() wpViewIndentation:WorkPackageViewHierarchyIdentationService;
@@ -66,15 +72,15 @@ export class WorkPackageTableContextMenu extends WorkPackageViewContextMenu {
     const directions = mover?.movableDirections(selection);
     if (!mover || !directions) return;
 
-    const entries:{ direction:MoveDirection, linkText:string, octicon:DynamicIconName }[] = [
-      { direction: 'top', linkText: I18n.t('js.label_sort_highest'), octicon: 'move-to-top' },
-      { direction: 'up', linkText: I18n.t('js.label_sort_higher'), octicon: 'chevron-up' },
-      { direction: 'down', linkText: I18n.t('js.label_sort_lower'), octicon: 'chevron-down' },
-      { direction: 'bottom', linkText: I18n.t('js.label_sort_lowest'), octicon: 'move-to-bottom' },
+    const entries:(Required<Pick<OpContextMenuItem, 'linkText'|'octicon'>> & { direction:MoveDirection })[] = [
+      { direction: 'top', linkText: I18n.t('js.label_sort_highest'), octicon: MoveToTopIconComponent },
+      { direction: 'up', linkText: I18n.t('js.label_sort_higher'), octicon: ChevronUpIconComponent },
+      { direction: 'down', linkText: I18n.t('js.label_sort_lower'), octicon: ChevronDownIconComponent },
+      { direction: 'bottom', linkText: I18n.t('js.label_sort_lowest'), octicon: MoveToBottomIconComponent },
     ];
     this.itemGroups.prepend('move', {
       linkText: I18n.t('js.button_move_to_position'),
-      octicon: 'op-arrow-in',
+      octicon: OpArrowInIconComponent,
       children: entries.map(({ direction, linkText, octicon }) => ({
         linkText,
         octicon,

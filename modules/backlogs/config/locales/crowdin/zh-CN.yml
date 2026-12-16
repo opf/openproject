@@ -325,6 +325,8 @@ zh-CN:
             time:
               other: 最近 %{count} 个冲刺的已提交和已完成预估时间的条形图。
           summary_average: 平均速率：%{average}。
+          summary_story_points:
+            other: "%{value} 个故事点"
           title: 速率图
           velocity: "%{sprint}："
           y_axis_title:

@@ -57,7 +57,7 @@ RSpec.describe ITSM::OutboundEmails::SendConfirmationService do
     expect(delivered).to have_attributes(from: ["support@example.com"],
                                          to: ["requester@customer.example"],
                                          cc: ["colleague@customer.example"],
-                                         subject: "[##{work_package.id}] Printer is broken",
+                                         subject: "[#{work_package.formatted_id}] Printer is broken",
                                          in_reply_to: "request@customer.example")
   end
 

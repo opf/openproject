@@ -68,7 +68,7 @@ Each import run enters a review mode and can be approved or reverted. After appr
 
 ## Which Jira versions can currently be imported?
 
-OpenProject supports Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira Cloud is not supported yet. If Jira Cloud is part of the scope, treat migration as a separate workstream and verify the latest status on the [Jira Migrator stream](https://community.openproject.org/projects/JIM) and the [OpenProject roadmap](https://www.openproject.org/roadmap/).
+OpenProject supports Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira 8 requires basic auth instead of a personal access token. For other versions, the Jira Migrator shows a warning, and you can still continue at your own risk. Jira Cloud is not supported yet. If Jira Cloud is part of the scope, treat migration as a separate workstream and verify the latest status on the [Jira Migrator stream](https://community.openproject.org/projects/JIM) and the [OpenProject roadmap](https://www.openproject.org/roadmap/).
 
 ## Which data can the Jira Migrator import automatically?
 
@@ -91,11 +91,10 @@ Review the [Jira migration guide](../) and [custom fields migration guide](../cu
 
 ## Which Jira data is not yet migrated automatically?
 
-The Jira Migrator is being expanded iteratively. OpenProject does not yet migrate every Jira configuration object or all ecosystem data. Important areas requiring particular attention include components, project-level workflows, permissions, schemas, boards, filters, dashboards, and data owned by marketplace apps.
+The Jira Migrator is being expanded iteratively. OpenProject does not yet migrate every Jira configuration object or all ecosystem data. Important areas requiring particular attention include project-level workflows, permissions, schemas, boards, filters, dashboards, and data owned by marketplace apps.
 
 Several of these areas are represented by roadmap items, including:
 
-- [Jira components](https://community.openproject.org/projects/JIM/work_packages/JIM-107/activity)
 - [Preserving references after a separate Confluence-to-XWiki migration](https://community.openproject.org/projects/JIM/work_packages/JIM-129/activity). This does not include migrating Confluence content.
 
 Roadmap inclusion does not mean that a capability is available in the version being evaluated. Verify the current status of each required item.

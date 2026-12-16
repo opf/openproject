@@ -117,8 +117,8 @@ RSpec.describe Queries::Projects::Filters::CustomFieldFilter do
   end
 
   describe ".key" do
-    it "is a regular expression" do
-      expect(described_class.key).to eql(/cf_(\d+)/)
+    it "is the custom field column name pattern" do
+      expect(described_class.key).to eq(CustomField::COLUMN_NAME_PATTERN)
     end
   end
 
@@ -336,8 +336,13 @@ RSpec.describe Queries::Projects::Filters::CustomFieldFilter do
 
   describe ".all_for" do
     before do
+      visible_scope = instance_double(ActiveRecord::Relation)
       allow(ProjectCustomField)
         .to receive(:visible)
+        .and_return(visible_scope)
+      allow(visible_scope)
+        .to receive(:preload)
+        .with(:custom_options)
         .and_return([list_project_custom_field,
                      bool_project_custom_field,
                      int_project_custom_field,

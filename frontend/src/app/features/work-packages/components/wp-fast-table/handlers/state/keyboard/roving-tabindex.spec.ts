@@ -42,9 +42,11 @@ import {
   internalSortColumn,
 } from '../../../builders/internal-sort-columns';
 import {
+  insideGrid,
   isNavigableColumn,
   navigableCellClassName,
   navigableCells,
+  outsideGridAttribute,
   paintRovingTabindex,
 } from './roving-tabindex';
 
@@ -161,7 +163,7 @@ describe('roving tabindex', () => {
       const trigger = table.container.querySelector('th.wp-table--configuration-modal--trigger');
 
       expect(trigger !== null).toBe(name === 'queryGroup' || consumerConfiguration(name).columnMenuEnabled === true);
-      expect(trigger?.querySelector('button.wp-table--columns-selection') != null).toBe(consumerConfiguration(name).columnMenuEnabled === true);
+      expect(within(table.container).queryByRole('button', { name: 'Configure view' }) !== null).toBe(consumerConfiguration(name).columnMenuEnabled === true);
     });
 
     it('renders the inline-create body only when inline create is on', async () => {
@@ -340,6 +342,18 @@ describe('roving tabindex', () => {
       paintRovingTabindex(table.container, table.row('1'));
       expect(input).toHaveAttribute('tabindex', '-1');
       expect(lateLink).toHaveAttribute('tabindex', '-1');
+    });
+
+    it('leaves controls marked outside the grid as their own Tab stops', async () => {
+      const table = await mount();
+      const outside = document.createElement('button');
+      outside.setAttribute(outsideGridAttribute, '');
+      table.row('1').append(outside);
+
+      paintRovingTabindex(table.container, table.row('2'));
+
+      expect(outside).not.toHaveAttribute('tabindex');
+      expect(insideGrid(table.container, outside)).toBe(false);
     });
 
     it('marks nothing when no element is focused', async () => {
