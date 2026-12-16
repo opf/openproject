@@ -945,6 +945,7 @@ zh-TW:
               forbidden: '時間值錯誤: %{values}'
               format: "%{message}"
               invalid: '時間值錯誤: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: 查詢只能由其所有者修改
           filters:
             custom_fields:
@@ -3203,6 +3204,7 @@ zh-TW:
       department_created: 已成功建立部門。
       user_added: 已成功將使用者加入部門。
       user_removed: 已成功將使用者從部門移除。
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: 移動使用者
       description: "%{user} 目前是 %{from_department} 的成員。移動後將從該部門移除。"
@@ -5811,6 +5813,7 @@ zh-TW:
   permission_export_work_packages: 匯出任務
   permission_header_for_project_module_work_package_tracking: 任務與甘特圖
   permission_import_work_packages: 匯入任務
+  permission_introspection: 讀取執行中的 OpenProject 核心版本和建立 SHA
   permission_invite_members_by_email: 透過電子郵件邀請會員
   permission_invite_members_by_email_explanation: '允許使用者透過電子郵件邀請新會員。受邀的使用者會收到一封電子郵件，內含設定密碼和啟動帳戶的連結。取決於管理會員的權限
 
@@ -6733,9 +6736,9 @@ zh-TW:
   setting_work_package_multiple_versions: 多個目標版本
   setting_work_package_properties: 任務屬性
   setting_work_package_startdate_is_adddate: 使用目前日期作為新任務的開始日期
-  setting_work_packages_identifier_classic: 全實例數字序列（預設）
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: '每個任務都會取得從 1 開始的序號（例如 #1234）。這些數字在實例內是唯一的，即使任務在專案間移動也維持不變。'
-  setting_work_packages_identifier_semantic: 以專案為基礎的語意識別碼
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: 每個專案都有唯一的專案識別碼，作為數字的前綴（例如 PROJ-11）。每個專案的編號從 1 開始。若任務移至其他專案，會產生新的識別碼，但舊識別碼仍可繼續使用。
   setting_work_packages_projects_export_limit: 任務/專案匯出數量限制
   setting_work_packages_projects_export_limit_text: '單次匯出可包含的任務或專案數量上限。超過此上限的匯出將被截斷。
@@ -7284,6 +7287,8 @@ zh-TW:
     help_and_support: 説明和支援
   total_progress: 總進度
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: 沒有項目
   types:
     aspect_descriptions:

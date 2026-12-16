@@ -143,8 +143,8 @@ es:
           No se puede abrir el documento porque no se puede acceder al servidor de colaboración de texto en tiempo real.
           Ponte en contacto con el administrador si el problema persiste.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Iniciar sesión
+        description: Tu sesión ha finalizado. Vuelve a iniciar sesión para seguir editando. Los cambios que aún no se han guardado se conservan en este navegador.
       tabs: Pestañas del documento
     subheader:
       filter:
@@ -165,8 +165,8 @@ es:
   label_documents: Documentos
   oauth:
     scopes:
-      op:resource:documents:read: Read documents
-      op:resource:documents:write: Write documents
+      op:resource:documents:read: Leer documentos
+      op:resource:documents:write: Escribir documentos
   permission_manage_documents: Administrar documentos
   permission_view_documents: Ver documentos
   plugin_openproject_documents:

@@ -66,7 +66,7 @@ de:
         itsm/mail_server:
           attributes:
             host:
-              invalid: The host must be a valid hostname or IP address.
+              invalid: Der Server-Name muss ein gültiger Hostname oder eine gültige IP-Adresse sein.
     models:
       itsm/email_message:
         one: E-Mail-Nachricht

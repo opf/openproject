@@ -57,7 +57,7 @@ pl:
               fetch_in_progress: Trwa już sprawdzanie skrzynki pocztowej.
               inactive: Obsługa skrzynki pocztowej jest wstrzymana.
               processing_failed: Nie udało się przetworzyć wiadomości e-mail. Pozostaną w skrzynce pocztowej, a próba ich przetworzenia zostanie ponowiona. Szczegóły znajdziesz w dziennikach pracowników w OpenProject.
-              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              reply_not_added: Nie udało się dodać odpowiedzi do pakietu roboczego. Przyczyną może być na przykład brak uprawnień użytkownika help desku do komentowania tego pakietu. Wiadomość pozostanie w skrzynce pocztowej, a próba jej przetworzenia zostanie ponowiona. Szczegóły znajdziesz w dziennikach pracowników w OpenProject.
               server_error: 'Serwer pocztowy zwrócił błąd: %{server_message}'
               timeout: Serwer pocztowy przestał odpowiadać.
               tls_failed: Nie udało się nawiązać bezpiecznego połączenia z serwerem pocztowym. Sprawdź jego certyfikat.
@@ -66,7 +66,7 @@ pl:
         itsm/mail_server:
           attributes:
             host:
-              invalid: The host must be a valid hostname or IP address.
+              invalid: Host musi być prawidłową nazwą hosta lub adresem IP.
     models:
       itsm/email_message:
         one: Wiadomość e-mail
@@ -130,36 +130,36 @@ pl:
         received: otrzymaliśmy Twoje zgłoszenie „%{subject}” i zarejestrowaliśmy je pod numerem %{id}.
         reply: Aby dodać informacje do zgłoszenia, odpowiedz na tę wiadomość e-mail.
     inbound_emails:
-      not_attached: 'Not attached: %{files}'
+      not_attached: 'Nie załączono: %{files}'
       not_attached_reasons:
-        failed: could not be saved
-        file_too_large: larger than %{size}
-        not_allowed: attachments not allowed on this work package
-        not_allowlisted: file type not allowed
+        failed: nie można zapisać
+        file_too_large: rozmiar większy niż %{size}
+        not_allowed: załączniki nie są dozwolone w tym pakiecie roboczym
+        not_allowlisted: niedozwolony typ pliku
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-          incoming_email: Incoming email
-          incoming_email_description: Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+          email_caption: Adres e-mail tej skrzynki pocztowej zostanie użyty do ustawienia nagłówka `reply_to` wychodzących e-maili.
+          incoming_email: Poczta przychodząca
+          incoming_email_description: Skonfiguruj skrzynkę pocztową IMAP jako pocztę przychodzącą. Pamiętaj, że OpenProject pozostawia w skrzynce odbiorczej e-maile, których nie można przetworzyć, a za przetworzenie pozostałych e-maili odpowiadają administratorzy projektu.
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: The email address of this mailbox will be visible as the sending address for outgoing emails.
+          outgoing_email: Poczta wychodząca
+          outgoing_email_description: Skonfiguruj dane serwera SMTP dla wychodzących e-maili.
+          sender_email_caption: Adres e-mail tej skrzynki pocztowej będzie widoczny jako adres nadawcy wychodzących e-maili.
       helpdesk_component:
-        helpdesk_disabled: The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-        mail_server_configuration_missing: The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-        mailbox_configuration: Mailbox configuration
+        helpdesk_disabled: Funkcja help desku jest wyłączona dla całej instancji. Skontaktuj się z administratorem systemu.
+        mail_server_configuration_missing: Konfiguracja serwerów pocztowych IMAP i SMTP jest niekompletna lub jej brakuje. Skontaktuj się z administratorem systemu.
+        mailbox_configuration: Konfiguracja skrzynki pocztowej
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
+        description: Skonfiguruj skrzynkę pocztową IMAP dla przychodzących e-maili.
+        edit: Edytuj konfigurację poczty przychodzącej
+        title: Poczta przychodząca
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Skonfiguruj skrzynkę pocztową SMTP dla wychodzących e-maili.
+        edit: Edytuj konfigurację poczty wychodzącej
+        title: Poczta wychodząca
   label_email_without_subject: "(brak tematu)"
-  label_email_without_text: "(no text)"
+  label_email_without_text: "(brak tekstu)"
   label_helpdesk: Pomoc techniczna
   label_helpdesk_role: Pomoc techniczna
   label_helpdesk_user: Pomoc techniczna

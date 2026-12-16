@@ -946,6 +946,7 @@ hy:
               forbidden: Ժամանակադրոշմները պարունակում են արգելված արժեքներ՝ %{values}
               format: "%{message}"
               invalid: Ժամանակադրոշմները պարունակում են անվավեր արժեքներ՝ %{values}
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Հարցումը կարող է փոփոխել միայն դրա սեփականատերը։
           filters:
             custom_fields:
@@ -3349,6 +3350,7 @@ hy:
       department_created: Ստորաբաժանումը հաջողությամբ ստեղծվել է։
       user_added: Օգտատերը հաջողությամբ ավելացվել է ստորաբաժանմանը։
       user_removed: Օգտատերը հաջողությամբ հեռացվել է ստորաբաժանումից։
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Տեղափոխել օգտատերը
       description: "%{user}-ը ներկայումս %{from_department} ստորաբաժանման անդամ է։ Տեղափոխելը կհեռացնի նրան այդ ստորաբաժանումից։"
@@ -5986,6 +5988,7 @@ hy:
   permission_export_work_packages: Արտահանել աշխատանքային փաթեթները
   permission_header_for_project_module_work_package_tracking: Աշխատանքային փաթեթներ և Գանտի գծապատկերներ
   permission_import_work_packages: Import work packages
+  permission_introspection: Ընթերցել OpenProject-ի աշխատող միջուկի տարբերակը և կառուցման SHA-ն
   permission_invite_members_by_email: Հրավիրել անդամներ էլ. փոստով
   permission_invite_members_by_email_explanation: 'Թույլ է տալիս օգտատերերին էլ. փոստով հրավիրել նոր անդամներ։ Հրավիրված օգտատերերը կստանան էլ. նամակ՝ գաղտնաբառը սահմանելու և հաշիվն ակտիվացնելու հղումով։ Կախված է անդամներին կառավարելու թույլտվությունից
 
@@ -6928,9 +6931,9 @@ hy:
   setting_work_package_multiple_versions: Multiple target versions
   setting_work_package_properties: Աշխատանքային փաթեթի հատկություններ
   setting_work_package_startdate_is_adddate: Օգտագործել ընթացիկ ամսաթիվը որպես նոր աշխատանքային փաթեթների սկզբի ամսաթիվ
-  setting_work_packages_identifier_classic: Համակարգի մասշտաբով թվային հաջորդականություն (կանխադրված)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Յուրաքանչյուր աշխատանքային փաթեթ ստանում է հերթական համար՝ սկսած 1-ից (օրինակ՝ #1234)։ Համարները եզակի են համակարգի շրջանակում և մնում են նույնը, նույնիսկ եթե աշխատանքային փաթեթները տեղափոխվում են նախագծերի միջև։'
-  setting_work_packages_identifier_semantic: Նախագծի հիմքով իմաստային նույնացուցիչներ
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Յուրաքանչյուր նախագիծ ունի եզակի նախագծի նույնացուցիչ, որը նախադասվում է համարին (օրինակ՝ PROJ-11)։ Յուրաքանչյուր նախագծի համարակալումը սկսվում է 1-ից։ Եթե աշխատանքային փաթեթը տեղափոխվում է այլ նախագիծ, ստեղծվում է նոր նույնացուցիչ, սակայն հինը կշարունակի գործել։
   setting_work_packages_projects_export_limit: Աշխատանքային փաթեթների / նախագծերի արտահանման սահմանաչափ
   setting_work_packages_projects_export_limit_text: 'Մեկ արտահանման մեջ ներառվող աշխատանքային փաթեթների կամ նախագծերի առավելագույն քանակը։ Ավելի մեծ արտահանումները կրճատվում են մինչև այս սահմանաչափը։
@@ -7484,6 +7487,8 @@ hy:
     help_and_support: Օգնություն և աջակցություն
   total_progress: Ընդհանուր առաջընթաց
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: No items
   types:
     aspect_descriptions:

@@ -4,7 +4,7 @@ export const en = {
       'title': 'Link existing work package',
       'subtext': 'Add a dynamic link to a single work package',
       'create': {
-        'title': 'Create new work package',
+        'title': "Skapa nytt arbetspaket",
         'subtext': 'Create a work package and link it here'
       },
       'aliases': {
@@ -21,12 +21,12 @@ export const en = {
       }
     },
     'formattingToolbar': {
-      'createWorkPackage': 'Create work package'
+      'createWorkPackage': "Skapa arbetspaket"
     },
     'createWorkPackage': {
-      'title': 'Create new work package',
-      'close': 'Close',
-      'cancel': 'Cancel',
+      'title': "Skapa nytt arbetspaket",
+      'close': "Stäng",
+      'cancel': "Avbryt",
       'create': 'Create',
       'creating': 'Creating…',
       'selectPlaceholder': 'Please select…',
@@ -41,7 +41,7 @@ export const en = {
       'removeValue': 'Remove {{value}}',
       'openOptions': 'Show options',
       'closeOptions': 'Hide options',
-      'subjectPlaceholder': 'Enter subject here',
+      'subjectPlaceholder': "Ange ämne här",
       'subjectClipped': 'The selected text was too long and has been shortened to the first {{limit}} characters.',
       'projectPlaceholder': 'Select a project…',
       'loadFailed': 'The work package form could not be loaded: {{message}}',
@@ -60,7 +60,7 @@ export const en = {
       'dropdownAriaLabel': 'Work package search results',
       'noResults': 'No results',
       'error': 'Error. Unable to load content.',
-      'createWorkPackage': 'Create new work package'
+      'createWorkPackage': "Skapa nytt arbetspaket"
     },
     'unavailableWorkPackage': {
       'loading': {
@@ -130,8 +130,8 @@ export const en = {
     },
     'workPackageAttribute': {
       'missing': '{{attribute}} unavailable',
-      'yes': 'Yes',
-      'no': 'No',
+      'yes': "Ja",
+      'no': "Nej",
       'days_one': '{{count}} day',
       'days_other': '{{count}} days',
       'display': {
