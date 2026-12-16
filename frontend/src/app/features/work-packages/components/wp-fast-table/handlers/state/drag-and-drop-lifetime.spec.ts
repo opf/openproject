@@ -158,7 +158,7 @@ describe('accepted table drag persistence lifetime', () => {
       { provide: HalResourceNotificationService, useValue: notify },
       { provide: SchemaCacheService, useValue: {
         of: () => ({ isAttributeEditable: () => true, ofProperty: () => undefined, mappedName: (name:string) => name }),
-        state: () => ({ value: undefined }),
+        state: (href:unknown) => ({ value: href === '/api/v3/work_packages/schemas/sums' ? {} : undefined }),
       } },
       { provide: ApiV3Service, useValue: {
         work_packages: {

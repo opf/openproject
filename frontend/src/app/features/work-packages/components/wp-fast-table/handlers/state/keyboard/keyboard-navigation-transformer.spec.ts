@@ -818,8 +818,22 @@ describe('KeyboardNavigationTransformer', () => {
     expect(editorControl).toHaveFocus();
   });
 
+  it('Ctrl+End lands on the last sum, not on the empty menu cell after it', async () => {
+    const table = await mount({
+      columns: ['id', 'subject', 'estimatedTime'],
+      totalSums: { estimatedTime: 3 },
+      configuration: { columnMenuEnabled: true },
+    });
+    cell(table.row('1'), 0).focus();
+
+    pressActive('End', { ctrlKey: true });
+
+    expect(navigableCells(table.totalsRow())).toHaveLength(4);
+    expect(cell(table.totalsRow(), 2)).toHaveFocus();
+  });
+
   it('focus movement never changes selection, anchor or the focus service', async () => {
-    const table = await mount();
+    const table = await mount({ totalSums: { subject: 3 } });
     table.click('2');
     table.row('1').focus();
 
@@ -1699,7 +1713,7 @@ describe('KeyboardNavigationTransformer', () => {
     });
 
     it('keeps focus on the totals row across a sums refresh', async () => {
-      const table = await mount();
+      const table = await mount({ totalSums: { subject: 3 } });
       const totals = table.totalsRow();
       navigableCells(totals)[1].focus();
 
