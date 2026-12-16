@@ -39,19 +39,30 @@ export default class extends Controller {
   declare readonly unverifiedWarningTargets:HTMLElement[];
   declare readonly validateLabelValue:string;
 
+  private editedSinceSubmit = false;
+
   connect():void {
     this.element.addEventListener('submit', this.showProgress);
     this.element.addEventListener('turbo:submit-end', this.hideProgress);
-    this.element.addEventListener('input', this.requireValidation);
+    this.element.addEventListener('input', this.noteEdit);
   }
 
   disconnect():void {
     this.element.removeEventListener('submit', this.showProgress);
     this.element.removeEventListener('turbo:submit-end', this.hideProgress);
-    this.element.removeEventListener('input', this.requireValidation);
+    this.element.removeEventListener('input', this.noteEdit);
+  }
+
+  // The footer offering "Save anyway" arrives by Turbo Stream once the server
+  // has answered. Values typed in the meantime are values it has not seen.
+  saveUnverifiedTargetConnected(flag:HTMLInputElement):void {
+    if (this.editedSinceSubmit && flag.value === '1') {
+      this.requireValidation();
+    }
   }
 
   private showProgress = ():void => {
+    this.editedSinceSubmit = false;
     this.progressBannerTarget.hidden = false;
 
     // aria-disabled rather than disabled: disabling a button while it holds
@@ -68,6 +79,11 @@ export default class extends Controller {
     this.submitButtonTargets.forEach((button:HTMLButtonElement) => {
       button.removeAttribute('aria-disabled');
     });
+  };
+
+  private noteEdit = ():void => {
+    this.editedSinceSubmit = true;
+    this.requireValidation();
   };
 
   // "Save anyway" holds for the values the server has seen, not for new ones.
