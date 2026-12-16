@@ -30,7 +30,7 @@
 module WorkPackages
   module CommentAudiences
     class Regular < CommentAudience
-      def key = "regular"
+      def key = Journal::REGULAR_AUDIENCE
 
       def label = I18n.t("activities.work_packages.activity_tab.regular_comment")
 

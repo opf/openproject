@@ -52,7 +52,7 @@ module Journals
       @associations = Association.for(journable)
     end
 
-    def call(notes: "", audience: "regular", cause: CauseOfChange::NoCause.new, skip_aggregation: false)
+    def call(notes: "", audience: Journal::REGULAR_AUDIENCE, cause: CauseOfChange::NoCause.new, skip_aggregation: false)
       raise CauseOfChange::InvalidCauseError.new(cause) unless cause.is_a?(CauseOfChange::Base)
 
       Journal.transaction do

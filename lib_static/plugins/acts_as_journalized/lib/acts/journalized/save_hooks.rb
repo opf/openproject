@@ -88,13 +88,13 @@ module Acts::Journalized
       self.journal_user ||= user
       self.journal_notes ||= notes
       self.journal_cause ||= cause
-      self.journal_audience ||= audience || (internal ? "internal" : "regular")
+      self.journal_audience ||= audience || (internal ? Journal::INTERNAL_AUDIENCE : Journal::REGULAR_AUDIENCE)
     end
 
-    def journal_internal = journal_audience == "internal"
+    def journal_internal = journal_audience == Journal::INTERNAL_AUDIENCE
 
     def journal_internal=(value)
-      self.journal_audience = ActiveModel::Type::Boolean.new.cast(value) ? "internal" : "regular"
+      self.journal_audience = ActiveModel::Type::Boolean.new.cast(value) ? Journal::INTERNAL_AUDIENCE : Journal::REGULAR_AUDIENCE
     end
 
     private
@@ -103,7 +103,7 @@ module Acts::Journalized
       self.journal_user ||= User.current
       self.journal_notes ||= ""
       self.journal_cause ||= CauseOfChange::NoCause.new
-      self.journal_audience ||= "regular"
+      self.journal_audience ||= Journal::REGULAR_AUDIENCE
 
       yield
     ensure

@@ -101,6 +101,9 @@ class Journal < ApplicationRecord
                  ],
                  prefix: true
 
+  REGULAR_AUDIENCE = "regular"
+  INTERNAL_AUDIENCE = "internal"
+
   MEETING_CAUSE_TYPES = %w[
     meeting_agenda_item_added
     meeting_agenda_item_removed
@@ -181,12 +184,13 @@ class Journal < ApplicationRecord
   scope :for_wiki_page, -> { where(journable_type: "WikiPage") }
   scope :for_work_package, -> { where(journable_type: "WorkPackage") }
   scope :for_meeting, -> { where(journable_type: "Meeting") }
+  scope :not_internal, -> { where.not(audience: INTERNAL_AUDIENCE) }
 
-  def internal? = audience == "internal"
+  def internal? = audience == INTERNAL_AUDIENCE
   alias_method :internal, :internal?
 
   def internal=(value)
-    self.audience = ActiveModel::Type::Boolean.new.cast(value) ? "internal" : "regular"
+    self.audience = ActiveModel::Type::Boolean.new.cast(value) ? INTERNAL_AUDIENCE : REGULAR_AUDIENCE
   end
 
   # In conjunction with the included Comparable module, allows comparison of journal records
