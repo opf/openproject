@@ -244,7 +244,7 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     return "paginates but advertises no page property" if page.nil?
 
     problems = []
-    problems << "page type #{page[:type].inspect} accepts fractional pages" if Array(page[:type]).exclude?("integer")
+    problems << "page type #{page[:type].inspect} accepts fractional pages" if Array(page[:type]) != %w[integer]
     problems << "page has no minimum, so page 0 becomes a negative offset" if page[:minimum].to_i < 1
     problems.join(" and ")
   end
