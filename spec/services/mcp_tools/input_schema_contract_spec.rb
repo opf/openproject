@@ -215,9 +215,8 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
 
   def payload_property_problems(advertised, properties, model_name)
     advertised.filter_map do |name, definition|
-      next "#{name} is not part of #{model_name}" if name != :_links && properties[name].nil?
+      next "#{name} is not part of #{model_name}" if properties[name].nil?
       next "#{name} has no description" if definition[:description].blank?
-      next if name == :_links
 
       incompatible_type(name, definition, properties[name], model_name)
     end
