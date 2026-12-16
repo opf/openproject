@@ -94,7 +94,6 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     Rails.root.glob("docs/api/apiv3/paths/*.yml").flat_map { File.read(it).scan(/^ *operationId: (\S+)/) }.flatten
   end
   let(:json_schema_types) { %w[object array string number integer boolean null] }
-  let(:search_tools) { McpTools.all.select { it.ancestors.include?(McpTools::SearchTool) } }
 
   describe "the binding table" do
     it "covers every registered tool" do
@@ -213,29 +212,6 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
       payload_link_problems(advertised, properties, model_name)).presence
   end
 
-  def payload_property_problems(advertised, properties, model_name)
-    advertised.filter_map do |name, definition|
-      next "#{name} is not part of #{model_name}" if properties[name].nil?
-      next "#{name} has no description" if definition[:description].blank?
-
-      incompatible_type(name, definition, properties[name], model_name)
-    end
-  end
-
-  def payload_link_problems(advertised, properties, model_name)
-    links = properties.dig(:_links, :properties) || {}
-
-    advertised.fetch(:_links, {}).fetch(:properties, {}).filter_map do |link, _|
-      "_links.#{link} is not part of #{model_name}" if links[link].nil?
-    end
-  end
-
-  def payload_properties(tool) = tool.input_schema&.dig(:properties, :data, :properties) || {}
-
-  def unadvertised_payload_properties(tool, payload)
-    properties_of(documented_model(payload[:model])).keys - payload_properties(tool).keys - [:_links]
-  end
-
   def check_page_is_bounded(tool, _binding)
     return unless tool.respond_to?(:pagination_enabled?) && tool.pagination_enabled?
 
@@ -277,6 +253,48 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
       advertised.exclude?(:level_of_detail)
   end
 
+  def unadvertised_payload_properties(tool, payload)
+    properties_of(documented_model(payload[:model])).keys - payload_properties(tool).keys - [:_links]
+  end
+
+  def payload_properties(tool) = tool.input_schema&.dig(:properties, :data, :properties) || {}
+
+  def payload_property_problems(advertised, properties, model_name)
+    advertised.filter_map do |name, definition|
+      next "#{name} is not part of #{model_name}" if properties[name].nil?
+      next "#{name} has no description" if definition[:description].blank?
+
+      incompatible_type(name, definition, properties[name], model_name)
+    end
+  end
+
+  def payload_link_problems(advertised, properties, model_name)
+    links = properties.dig(:_links, :properties) || {}
+
+    advertised.fetch(:_links, {}).fetch(:properties, {}).filter_map do |link, _|
+      "_links.#{link} is not part of #{model_name}" if links[link].nil?
+    end
+  end
+
+  def properties_of(schema)
+    branches = [schema[:properties], *schema.fetch(:allOf, []).filter_map { it[:properties] if it.is_a?(Hash) }]
+
+    branches.compact.reduce({}, :merge)
+  end
+
+  def documented_model(name) = documented_models[name]
+
+  # An MCP tool may accept less than APIv3 model, but not more.
+  def incompatible_type(name, advertised, model_property, model_name)
+    advertised_types = type_names(advertised)
+    model_types = type_names(model_property)
+    return if model_types.empty? || advertised_types.empty? || (advertised_types - model_types).empty?
+
+    "#{name} is advertised as #{advertised[:type].inspect}, #{model_name} only accepts #{model_types.inspect}"
+  end
+
+  def type_names(definition) = Array(definition&.fetch(:type, nil)).map(&:to_s)
+
   # Property paths are followed two levels deep: below that, a missing description costs the agent
   # little, while requiring it would push whole nested API models into the tool descriptions.
   def described_properties(properties, depth:)
@@ -312,17 +330,6 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     Array(required).map(&:to_s) - (schema[:properties] || {}).keys.map(&:to_s)
   end
 
-  # An MCP tool may accept less than APIv3 model, but not more.
-  def incompatible_type(name, advertised, model_property, model_name)
-    advertised_types = type_names(advertised)
-    model_types = type_names(model_property)
-    return if model_types.empty? || advertised_types.empty? || (advertised_types - model_types).empty?
-
-    "#{name} is advertised as #{advertised[:type].inspect}, #{model_name} only accepts #{model_types.inspect}"
-  end
-
-  def type_names(definition) = Array(definition&.fetch(:type, nil)).map(&:to_s)
-
   # The argument names a tool accepts, or nil where it takes arbitrary keywords that cannot be
   # enumerated. For search tools, the filters DSL and the scope parameters are the enumeration.
   def accepted_arguments(tool)
@@ -339,12 +346,4 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
   rescue StandardError
     []
   end
-
-  def properties_of(schema)
-    branches = [schema[:properties], *schema.fetch(:allOf, []).filter_map { it[:properties] if it.is_a?(Hash) }]
-
-    branches.compact.reduce({}, :merge)
-  end
-
-  def documented_model(name) = documented_models[name]
 end
