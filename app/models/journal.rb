@@ -185,7 +185,12 @@ class Journal < ApplicationRecord
   scope :for_work_package, -> { where(journable_type: "WorkPackage") }
   scope :for_meeting, -> { where(journable_type: "Meeting") }
 
-  alias_attribute :internal, :restricted
+  def internal? = audience == "internal"
+  alias_method :internal, :internal?
+
+  def internal=(value)
+    self.audience = ActiveModel::Type::Boolean.new.cast(value) ? "internal" : "regular"
+  end
 
   # In conjunction with the included Comparable module, allows comparison of journal records
   # based on their corresponding version numbers, creation timestamps and IDs.

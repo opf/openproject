@@ -30,6 +30,32 @@
 require "spec_helper"
 
 RSpec.describe Journal do
+  describe "#internal?" do
+    it "is true for an internal comment" do
+      expect(build_stubbed(:work_package_journal, audience: "internal")).to be_internal
+    end
+
+    it "is false for a comment to any other audience" do
+      expect(build_stubbed(:work_package_journal, audience: "email_reply")).not_to be_internal
+    end
+  end
+
+  describe "#internal=" do
+    let(:journal) { build_stubbed(:work_package_journal) }
+
+    it "makes the comment internal" do
+      journal.internal = true
+
+      expect(journal.audience).to eq("internal")
+    end
+
+    it "makes the comment regular" do
+      journal.internal = "false"
+
+      expect(journal.audience).to eq("regular")
+    end
+  end
+
   it_behaves_like "acts_as_attachable included" do
     let(:project) { create(:project) }
     let(:work_package) { create(:work_package, project:) }

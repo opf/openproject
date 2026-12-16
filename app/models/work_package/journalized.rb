@@ -34,7 +34,7 @@ module WorkPackage::Journalized
     def internal_journals_visible_condition(user = User.current)
       projects = Project.allowed_to(user, :view_internal_comments).with_internal_comments_enabled.select(:id)
 
-      "(#{Journal.table_name}.restricted = FALSE OR #{table_name}.project_id IN (#{projects.to_sql}))"
+      "(#{Journal.table_name}.audience <> 'internal' OR #{table_name}.project_id IN (#{projects.to_sql}))"
     end
   end
 
@@ -95,7 +95,7 @@ module WorkPackage::Journalized
         if proxy_association.owner.internal_journals_visible?
           all
         else
-          where(internal: false)
+          where.not(audience: "internal")
         end
       end
     }

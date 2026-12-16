@@ -75,7 +75,7 @@ RSpec.describe AddWorkPackageNoteService, type: :model do
     it "persists the value" do
       expect(subject).to be_success
       expect(work_package).to have_received(:add_journal)
-        .with(user: user, notes: "blubs", internal: false)
+        .with(user: user, notes: "blubs", internal: false, audience: nil)
       expect(work_package).to have_received(:save_journals)
     end
 
@@ -85,7 +85,7 @@ RSpec.describe AddWorkPackageNoteService, type: :model do
       it "persists the value" do
         expect(subject).to be_success
         expect(work_package).to have_received(:add_journal)
-          .with(user: user, notes: "blubs", internal: true)
+          .with(user: user, notes: "blubs", internal: true, audience: nil)
         expect(work_package).to have_received(:save_journals)
       end
     end

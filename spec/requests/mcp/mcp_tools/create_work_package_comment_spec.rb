@@ -113,7 +113,7 @@ RSpec.describe McpTools::CreateWorkPackageComment do
       it "creates an internal comment" do
         expect { mcp_request }.to change { work_package.reload.journals.count }.by(1)
 
-        expect(work_package.reload.journals.last).to be_restricted
+        expect(work_package.reload.journals.last).to be_internal
       end
     end
   end
