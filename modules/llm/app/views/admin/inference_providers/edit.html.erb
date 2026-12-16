@@ -28,6 +28,13 @@ See COPYRIGHT and LICENSE files for more details.
 
 <% html_title t(:label_administration), t("menus.admin.llm_connection"), @inference_provider.title %>
 
+<%# Turbo empties password fields when it caches a page. Restored from the cache,
+    the placeholder standing in for the stored key would be gone and a save would
+    remove the key. %>
+<% content_for :header_tags do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
 <%=
   render(Primer::OpenProject::PageHeader.new) do |header|
     header.with_title { @inference_provider.title }

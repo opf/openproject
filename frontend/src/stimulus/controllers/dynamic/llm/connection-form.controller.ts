@@ -28,15 +28,13 @@
 import { Controller } from '@hotwired/stimulus';
 
 // Saving the connection contacts the LLM server, which can take seconds. This
-// gives the administrator feedback while that happens, and keeps the typed API
-// key out of Turbo's page cache.
+// gives the administrator feedback while that happens.
 export default class extends Controller {
-  static targets = ['submitButton', 'progressBanner', 'secretInput', 'saveUnverified', 'unverifiedWarning'];
+  static targets = ['submitButton', 'progressBanner', 'saveUnverified', 'unverifiedWarning'];
   static values = { validateLabel: String };
 
   declare readonly submitButtonTargets:HTMLButtonElement[];
   declare readonly progressBannerTarget:HTMLElement;
-  declare readonly secretInputTargets:HTMLInputElement[];
   declare readonly saveUnverifiedTargets:HTMLInputElement[];
   declare readonly unverifiedWarningTargets:HTMLElement[];
   declare readonly validateLabelValue:string;
@@ -45,24 +43,13 @@ export default class extends Controller {
     this.element.addEventListener('submit', this.showProgress);
     this.element.addEventListener('turbo:submit-end', this.hideProgress);
     this.element.addEventListener('input', this.requireValidation);
-    document.addEventListener('turbo:before-cache', this.clearSecrets);
   }
 
   disconnect():void {
     this.element.removeEventListener('submit', this.showProgress);
     this.element.removeEventListener('turbo:submit-end', this.hideProgress);
     this.element.removeEventListener('input', this.requireValidation);
-    document.removeEventListener('turbo:before-cache', this.clearSecrets);
   }
-
-  // Turbo caches the rendered page for the back button. Without this the typed
-  // API key would be restored into the DOM on navigating back. The rendered
-  // value comes back instead of nothing: an emptied field removes a stored key.
-  private clearSecrets = ():void => {
-    this.secretInputTargets.forEach((input:HTMLInputElement) => {
-      input.value = input.defaultValue;
-    });
-  };
 
   private showProgress = ():void => {
     this.progressBannerTarget.hidden = false;

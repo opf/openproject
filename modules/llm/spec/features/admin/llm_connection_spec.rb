@@ -307,6 +307,20 @@ RSpec.describe "LLM connection administration",
       expect(stored.reload.api_key).to eq("sk-elsewhere")
     end
 
+    it "shows the placeholder for the stored key again after navigating back" do
+      visit edit_inference_provider_path(stored)
+
+      expect(page).to have_field("API key", with: Settings::Definition::SECRET_PLACEHOLDER)
+
+      # The sidebar is a Turbo Drive visit; the breadcrumbs load the page anew.
+      within("#menu-sidebar") { click_link I18n.t("menus.admin.llm_connection") }
+      expect(page).to have_test_selector("llm-inference-provider--row-#{stored.id}")
+
+      page.go_back
+
+      expect(page).to have_field("API key", with: Settings::Definition::SECRET_PLACEHOLDER)
+    end
+
     it "saves a provider nothing uses although its server refuses, but only when asked twice" do
       mock_llm_models_response(elsewhere, response_code: 401)
 

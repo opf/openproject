@@ -57,8 +57,7 @@ module InferenceProviders
         # comes back unchanged; an emptied field removes the key.
         value: model.api_key_stored? ? Settings::Definition::SECRET_PLACEHOLDER : nil,
         type: :password,
-        autocomplete: "off",
-        data: { "llm--connection-form-target": "secretInput" }
+        autocomplete: "off"
       )
     end
 
