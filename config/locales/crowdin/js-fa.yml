@@ -1146,6 +1146,11 @@ fa:
         title: اشتراک‌گذاری بسته کاری
       table:
         configure_button: پیکربندی جدول بسته کاری
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: عملیات
         grid_baseline_header: وضعیت مقایسه
         relations_button: روابط در %{column} برای %{work_package}

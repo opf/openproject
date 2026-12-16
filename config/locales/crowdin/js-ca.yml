@@ -1146,6 +1146,11 @@ ca:
         title: Comparteix el paquet de treball
       table:
         configure_button: Configura la taula de paquets de treball
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Accions
         grid_baseline_header: Estat de la comparació
         relations_button: Relacions a %{column} de %{work_package}

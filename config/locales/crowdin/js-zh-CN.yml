@@ -1135,6 +1135,11 @@ zh-CN:
         title: 共享工作包
       table:
         configure_button: 配置工作包表
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: 操作
         grid_baseline_header: 比较状态
         relations_button: "%{work_package} 在 %{column} 中的关联"

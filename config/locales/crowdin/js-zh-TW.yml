@@ -1135,6 +1135,11 @@ zh-TW:
         title: 參與任務
       table:
         configure_button: 設定任務
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: 動作
         grid_baseline_header: 比較狀態
         relations_button: "%{work_package} 在 %{column} 中的關聯"

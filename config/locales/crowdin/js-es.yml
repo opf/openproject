@@ -1144,6 +1144,11 @@ es:
         title: Compartir paquete de trabajo
       table:
         configure_button: Configurar tabla de paquetes de trabajo
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Acciones
         grid_baseline_header: Estado de la comparación
         relations_button: Relaciones en %{column} para %{work_package}

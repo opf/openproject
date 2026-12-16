@@ -4402,7 +4402,7 @@ sk:
               title: Text assistant
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Migrate additional data, including story points, reporters, votes, and external links.
+              description: Migrate additional data, including story points, reporters and votes.
               title: Jira Migrator
               url: https://www.openproject.org/docs/release-notes/18-1-0/
           new_features_title: 'The release contains various new features and improvements, such as:
