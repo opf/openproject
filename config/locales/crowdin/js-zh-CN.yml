@@ -1031,6 +1031,7 @@ zh-CN:
       label_filter_add: 添加筛选器
       label_filter_by_text: 按文本筛选
       label_options: 选项
+      label_related_information: Related information
       limited_results: 手动排序模式下只能显示 %{count} 个工作包。请通过筛选减少结果，或者切换到自动排序模式。
       message_error_during_bulk_delete: 试图删除工作包时出错。
       message_successful_bulk_delete: 已成功删除工作包。

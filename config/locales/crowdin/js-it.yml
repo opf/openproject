@@ -1040,6 +1040,7 @@ it:
       label_filter_add: Aggiungi filtro
       label_filter_by_text: Filtra per testo
       label_options: Opzioni
+      label_related_information: Related information
       limited_results: Solo %{count} macro-attività possono essere visualizzate nella modalità di ordinamento manuale. Riduci i risultati filtrando o passa all'ordinamento automatico.
       message_error_during_bulk_delete: Errore durante il tentativo d'eliminazione della macro-attività.
       message_successful_bulk_delete: Macro-attività eliminata con successo.

@@ -63,6 +63,10 @@ uk:
               tls_failed: Не вдалося встановити захищене з’єднання з поштовим сервером. Перевірте його сертифікат.
               unreachable: Не вдалося підключитися до поштового сервера.
               work_package_not_created: Не вдалося створити пакет робіт з електронного листа. Це може статися, наприклад, якщо для обов’язкового користувацького поля не задано значення за замовчуванням. Лист залишиться в поштовій скриньці, і система спробує обробити його знову. Докладні відомості можна знайти в журналах фонових процесів OpenProject.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: The host must be a valid hostname or IP address.
     models:
       itsm/email_message:
         one: Електронний лист
@@ -109,9 +113,7 @@ uk:
       server_configuration_form:
         encryption: Шифрування
         imap:
-          instruction: 'Налаштуйте IMAP-сервер, щоб створювати пакети робіт із вхідних електронних листів. OpenProject не має власного механізму захисту від підроблення адреси відправника. Переконайтеся, що налаштований поштовий сервер виконує перевірки SPF, DKIM і DMARC та поміщає в карантин листи, які не проходять ці перевірки.
-
-            '
+          instruction: Налаштуйте IMAP-сервер, щоб створювати пакети робіт із вхідних електронних листів. OpenProject не має власного механізму захисту від підроблення адреси відправника. Переконайтеся, що налаштований поштовий сервер виконує перевірки SPF, DKIM і DMARC та поміщає в карантин листи, які не проходять ці перевірки.
           title: Налаштування IMAP-сервера
         name: Ім’я сервера
         port: Порт сервера
@@ -137,26 +139,16 @@ uk:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-
-            '
+          email_caption: The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
           incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
-
-            '
+          incoming_email_description: Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
         outgoing_mail_configuration_form_component:
           outgoing_email: Outgoing email
           outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
-
-            '
+          sender_email_caption: The email address of this mailbox will be visible as the sending address for outgoing emails.
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-
-          '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-
-          '
+        helpdesk_disabled: The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        mail_server_configuration_missing: The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
         mailbox_configuration: Mailbox configuration
       incoming_mail_configuration_component:
         description: Configure an IMAP mailbox for incoming emails.

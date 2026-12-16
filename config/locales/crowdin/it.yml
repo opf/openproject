@@ -1087,6 +1087,7 @@ it:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: La categoria specificata non esiste.
@@ -1809,8 +1810,8 @@ it:
             title: Crea campi personalizzati
           JiraCreateLabelsJob:
             title: Crea etichette
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Crea relazioni tra macro-attività padre e figlie per “%{jira_project_name}”
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
           JiraCreateProjectCategoriesJob:
@@ -1828,7 +1829,7 @@ it:
           JiraCreateProjectWorkPackagesJob:
             title: Crea macro-attività per “%{jira_project_name}”
           JiraCreateRelationsJob:
-            title: Crea relazioni per "%{jira_project_name}"
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Crea gli sprint
           JiraCreateStatusesJob:
@@ -1841,6 +1842,8 @@ it:
             title: Scarica gli allegati delle macro-attività per “%{jira_project_name}”
           JiraFetchCustomFieldJob:
             title: Recupera i campi personalizzati
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Recupera i tipi di elementi di lavoro
           JiraFetchPrioritiesJob:
@@ -2062,8 +2065,8 @@ it:
               rest_line_text: ''
               title: Recupera la configurazione di Jira
             '10':
-              rest_line_text: Creazione di relazioni per altri %{projects_number} progetti
-              title: Crea relazioni
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creazione di registrazioni del tempo per altri %{projects_number} progetti
               title: Crea registrazioni del tempo
@@ -2092,8 +2095,8 @@ it:
               rest_line_text: Creazione di macro-attività per altri %{projects_number} progetti
               title: Crea macro-attività
             '9':
-              rest_line_text: Creazione di relazioni gerarchiche tra macro-attività a partire dalle sottoattività di altri %{projects_number} progetti
-              title: Crea relazioni gerarchiche tra macro-attività a partire dalle sottoattività
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Password per l'autenticazione di base non valida. Verifica le credenziali nella configurazione.
         basic_auth_username_invalid: Nome utente per l'autenticazione di base non valido. Verifica le credenziali nella configurazione.
@@ -4034,6 +4037,10 @@ it:
         passed: Superato
         skipped: Saltato
         warning: Avviso
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Segna questa vista come preferita e aggiungila alla barra laterale delle viste salvate a sinistra.
@@ -4050,37 +4057,33 @@ it:
     blocks:
       community: Comunità di OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personalizza i tipi con flussi di lavoro e moduli condivisi o specifici per progetto.
-              title: Varianti dei tipi
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Monitora l'avanzamento degli sprint (edizione Community) e approfondisci l'analisi con i grafici delle macro-attività create e risolte e di avanzamento delle epic (piano Professional).
-              title: Report agili
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Correggi, riscrivi e struttura i testi direttamente in OpenProject (piano Professional).
-              title: Assistente di scrittura IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organizza e trova più facilmente le macro-attività correlate.
-              title: Etichette delle macro-attività
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Pianifica le risorse su più progetti, anche con account segnaposto, e gestisci le allocazioni delle macro-attività e la pianificazione giornaliera personale (piano Premium).
-              title: Gestione avanzata delle risorse
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Usa le funzionalità migliorate per la navigazione da tastiera, il supporto per i lettori di schermo e la verifica del contrasto dei colori.
-              title: Accessibilità migliorata
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Collega assistenti IA esterni a OpenProject.
-              title: Server MCP disponibile nell'edizione Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Questa versione include diverse nuove funzionalità e miglioramenti, tra cui:
+              description: Migrate additional data, including story points, reporters, votes, and external links.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Informati sulle nuove funzionalità e sugli aggiornamenti dei prodotti.
@@ -8558,6 +8561,9 @@ it:
         link_message: Configura i flussi di lavoro nell'amministrazione.
         message: Nessun flusso di lavoro è configurato per il ruolo "Editor di macro-attività". Senza un flusso di lavoro, la condivisione con l'utente non può alterare lo stato della macro-attività. I flussi di lavoro possono essere copiati. Seleziona un tipo di origine (ad esempio "Attività") e un ruolo di origine (ad esempio "Membro"). Quindi seleziona i tipi obiettivo. Per cominciare, potresti selezionare tutti i tipi come obiettivi. Infine, seleziona il ruolo "Editor di macro-attività" come destinazione e premi "Copia". Dopo aver creato le impostazioni predefinite, perfeziona i flussi di lavoro come fai per ogni altro ruolo.
         title: Flusso di lavoro mancante per la condivisione di macro-attività
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

@@ -1087,6 +1087,7 @@ fr:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: La catégorie spécifiée n'existe pas.
@@ -1809,8 +1810,8 @@ fr:
             title: Créer les champs personnalisés
           JiraCreateLabelsJob:
             title: Créer les étiquettes
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Créer les relations parent-enfant pour « %{jira_project_name} »
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Créer les priorités
           JiraCreateProjectCategoriesJob:
@@ -1828,7 +1829,7 @@ fr:
           JiraCreateProjectWorkPackagesJob:
             title: Créer des lots de travaux pour « %{jira_project_name} »
           JiraCreateRelationsJob:
-            title: Créer les relations pour « %{jira_project_name} »
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Créer les sprints
           JiraCreateStatusesJob:
@@ -1841,6 +1842,8 @@ fr:
             title: Télécharger les pièces jointes des lots de travaux pour « %{jira_project_name} »
           JiraFetchCustomFieldJob:
             title: Récupérer les champs personnalisés
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Récupérer les types de tickets
           JiraFetchPrioritiesJob:
@@ -2062,8 +2065,8 @@ fr:
               rest_line_text: ''
               title: Récupérer la configuration de Jira
             '10':
-              rest_line_text: Création des relations pour %{projects_number} autres projets
-              title: Créer les relations
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Création des saisies de temps pour %{projects_number} autres projets
               title: Créer les saisies de temps
@@ -2092,8 +2095,8 @@ fr:
               rest_line_text: Création des lots de travaux pour %{projects_number} autres projets
               title: Créer les lots de travaux
             '9':
-              rest_line_text: Création des relations parent-enfant à partir des sous-tâches pour %{projects_number} autres projets
-              title: Créer les relations parent-enfant à partir des sous-tâches
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Mot de passe d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
         basic_auth_username_invalid: Nom d'utilisateur d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
@@ -4034,6 +4037,10 @@ fr:
         passed: Approuvé
         skipped: Ignoré
         warning: Avertissement
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Marquez cette vue comme favorite et ajoutez-la à la barre latérale des vues enregistrées, à gauche.
@@ -4050,37 +4057,33 @@ fr:
     blocks:
       community: Communauté OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personnalisez les types avec des flux de travail et des formulaires partagés ou propres au projet.
-              title: Variantes de type
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Suivez la progression des sprints (édition Community) et obtenez des analyses plus approfondies grâce aux graphiques des éléments créés et résolus et de progression des epics (offre Professional).
-              title: Rapports agiles
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Relisez, réécrivez et structurez du texte directement dans OpenProject (offre Professional).
-              title: Assistant de texte IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organisez et retrouvez plus facilement les lots de travaux associés.
-              title: Étiquettes de lots de travaux
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planifiez les ressources entre plusieurs projets et avec des utilisateurs fictifs, et gérez les allocations aux lots de travaux ainsi que la planification personnelle des journées (offre Premium).
-              title: Gestion étendue des ressources
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Bénéficiez d'une navigation au clavier améliorée, d'une meilleure prise en charge des lecteurs d'écran et d'une vérification du contraste des couleurs.
-              title: Accessibilité renforcée
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connectez des assistants IA externes à OpenProject.
-              title: Serveur MCP désormais disponible dans l'édition Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Cette version contient diverses nouveautés et améliorations, notamment :
+              description: Migrate additional data, including story points, reporters, votes, and external links.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Découvrez les nouvelles fonctionnalités et les mises à jour des produits.
@@ -8559,6 +8562,9 @@ fr:
         link_message: Configurez les flux de travail dans l'administration.
         message: Aucun flux de travail n'est configuré pour le rôle 'Éditeur de lots de travaux'. Sans flux de travail, le partage avec l'utilisateur ne permet pas de modifier l'état du lot de travaux. Les flux de travail peuvent être copiés. Sélectionnez un type de source (par exemple 'Tâche') et un rôle de source (par exemple 'Membre'). Sélectionnez ensuite les types cibles. Pour commencer, vous pouvez sélectionner tous les types comme cibles. Enfin, sélectionnez le rôle 'Éditeur de lot de travaux' comme cible et cliquez sur 'Copier'. Après avoir ainsi créé les valeurs par défaut, affinez les flux de travail comme vous le faites pour tous les autres rôles.
         title: Flux de travail manquant pour le partage de lots de travaux
+    split_view:
+      new_work_package: Nouveau lot de travaux
+      work_package_details: Vue détaillée du lot de travaux
     summary:
       reports:
         assigned_to:

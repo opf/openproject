@@ -1087,6 +1087,7 @@ de:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Die angegebene Kategorie existiert nicht.
@@ -1809,8 +1810,8 @@ de:
             title: Benutzerdefinierte Felder erstellen
           JiraCreateLabelsJob:
             title: Labels erstellen
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Eltern-Kindbeziehungen für '%{jira_project_name}' erstellen
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Prioritäten erstellen
           JiraCreateProjectCategoriesJob:
@@ -1828,7 +1829,7 @@ de:
           JiraCreateProjectWorkPackagesJob:
             title: Arbeitspakete für ‚%{jira_project_name}‘ erstellen
           JiraCreateRelationsJob:
-            title: Beziehungen für '%{jira_project_name} ' erstellen
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Sprints erstellen
           JiraCreateStatusesJob:
@@ -1841,6 +1842,8 @@ de:
             title: Lade Anhänge des Arbeitspakets für '%{jira_project_name} ' herunter
           JiraFetchCustomFieldJob:
             title: Benutzerdefinierte Felder abrufen
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Ticket-Typen abrufen
           JiraFetchPrioritiesJob:
@@ -2062,8 +2065,8 @@ de:
               rest_line_text: ''
               title: Jira-Konfiguration abrufen
             '10':
-              rest_line_text: Beziehungen für %{projects_number} weitere Projekte erstellen
-              title: Beziehungen erstellen
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Zeiteinträge für %{projects_number} weitere Projekte erstellen
               title: Zeiteinträge erstellen
@@ -2092,8 +2095,8 @@ de:
               rest_line_text: Arbeitspaketen für %{projects_number} weitere Projekte erstellen
               title: Arbeitspakete erstellen
             '9':
-              rest_line_text: Eltern-Kind-Beziehungen für %{projects_number} weitere Projekte erstellen
-              title: Eltern-Kind-Beziehungen aus Unteraufgaben erstellen
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Ungültiges Passwort für die Basic-Authentifizierung. Bitte überprüfen Sie Ihre Anmeldedaten in der Konfiguration.
         basic_auth_username_invalid: Ungültiger Nutzername für die Basic-Authentifizierung. Bitte überprüfen Sie Ihre Anmeldedaten in der Konfiguration.
@@ -4034,6 +4037,10 @@ de:
         passed: Bestanden
         skipped: Übersprungen
         warning: Warnung
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Markiert diese Ansicht als Favoriten und fügt sie der Sidebar links hinzu.
@@ -4050,37 +4057,33 @@ de:
     blocks:
       community: OpenProject Community
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Typen mit gemeinsamen und projektspezifischen Workflows und Formularen konfigurieren.
-              title: Typvarianten
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Sprint Fortschritt (Community Edition) verstehen und tiefe Einblicke mittels Erstellte vs. Resolved and Epic progress Charts (Professional Plan) gewinnen.
-              title: Berichte für Agile
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Korrekturlesen, Überarbeiten und Strukturieren von Texten direkt in OpenProject (Professional-Plan).
-              title: AI Text Assistenz
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organisieren und finden Sie verwandte Arbeitspakete einfacher und einfacher.
-              title: Arbeitspaket-Label
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planen Sie Ressourcen projektübergreifend und mit Platzhalterbenutzern und verwalten Sie die Zuweisung von Arbeitspaketen sowie die persönliche Tagesplanung (Premium-Plan).
-              title: Erweitertes Ressourcenmanagement
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Profitieren Sie von einer verbesserten Tastaturnavigation, der Unterstützung von Bildschirmleseprogrammen und der Überprüfung des Farbkontrasts.
-              title: Verbesserte Barrierefreiheit
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Verbinden Sie externe KI-Assistenten mit OpenProject.
-              title: MCP-Server für die Community freigegeben
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Dieses Release enthält verschiedene neue Funktionen und Verbesserungen, wie z. B:
+              description: Migrate additional data, including story points, reporters, votes, and external links.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Lesen Sie über neue Funktionen und Updates.
@@ -8562,6 +8565,9 @@ de:
         link_message: Konfigurieren Sie die Workflows in der Administration.
         message: Es ist kein Workflow für die Rolle ‚Work package editor‘ konfiguriert. Nur mit einem solchen Workflow können Benutzer, mit denen ein Arbeitspaket geteilt wurde, den Status des Arbeitspakets ändern. Workflows lassen sich einfach kopieren. Wählen Sie dazu einen Quell-Typ (z. B. ‚Task‘) und eine Quell-Rolle (z. B. 'Member') aus. Wählen Sie dann die Ziel-Typen aus. Als ersten Schritt können Sie alle Typen als Ziel-Typen auswählen. Danach wählen Sie die Ziel-Rolle ‚Work package editor‘ aus und drücken Sie auf den Knopf ‚Kopieren‘. Nachdem Sie hiermit eine Grundlage geschaffen haben, können Sie danach diese Workflows weiter anpassen, ganz genau wie Sie es für jede andere Rolle bereits getan haben.
         title: Der Workflow für das Teilen von Arbeitspaketen fehlt
+    split_view:
+      new_work_package: Neues Arbeitspaket
+      work_package_details: Arbeitspaket-Details
     summary:
       reports:
         assigned_to:

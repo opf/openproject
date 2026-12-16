@@ -1085,6 +1085,7 @@ zh-TW:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 指定的類別不存在
@@ -1699,8 +1700,8 @@ zh-TW:
             title: 建立自訂欄位
           JiraCreateLabelsJob:
             title: 建立標籤
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: 為「%{jira_project_name}」建立父子關聯
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
           JiraCreateProjectCategoriesJob:
@@ -1718,7 +1719,7 @@ zh-TW:
           JiraCreateProjectWorkPackagesJob:
             title: 為「%{jira_project_name}」建立任務
           JiraCreateRelationsJob:
-            title: 為「%{jira_project_name}」建立關聯
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: 建立衝刺
           JiraCreateStatusesJob:
@@ -1731,6 +1732,8 @@ zh-TW:
             title: 下載「%{jira_project_name}」的任務附件
           JiraFetchCustomFieldJob:
             title: 擷取自訂欄位
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: 擷取議題類型
           JiraFetchPrioritiesJob:
@@ -1943,8 +1946,8 @@ zh-TW:
               rest_line_text: ''
               title: 擷取 Jira 設定
             '10':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立關聯
-              title: 建立關聯
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: 正在為另外 %{projects_number} 個專案建立工時紀錄
               title: 建立工時紀錄
@@ -1973,8 +1976,8 @@ zh-TW:
               rest_line_text: 正在為另外 %{projects_number} 個專案建立任務
               title: 建立任務
             '9':
-              rest_line_text: 正在為另外 %{projects_number} 個專案從子任務建立父子關聯
-              title: 從子任務建立父子關聯
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: 基本驗證密碼無效。請檢查設定中的憑證。
         basic_auth_username_invalid: 基本驗證使用者名稱無效。請檢查設定中的憑證。
@@ -3873,6 +3876,10 @@ zh-TW:
         passed: 通過
         skipped: 已略過
         warning: 警告
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: 將此檢視標記為最愛，並加入左側的已儲存檢視側邊欄。
@@ -3889,37 +3896,33 @@ zh-TW:
     blocks:
       community: OpenProject 社群
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: 使用共用或專案特定的工作流程與表單來自訂類型。
-              title: 類型變體
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: 追蹤衝刺進度（社群版），並透過「已建立 vs. 已解決」與 Epic 進度圖表獲得更深入的洞察（專業版方案）。
-              title: 敏捷報表
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: 直接在 OpenProject 中校對、改寫和組織文字（專業版方案）。
-              title: AI 文字助理
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 更輕鬆地整理和尋找相關的任務。
-              title: 任務標籤
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: 跨專案及搭配佔位符使用者規劃資源，並管理任務分配與個人每日規劃（Premium 方案）。
-              title: 擴充的資源管理
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: 受益於改進的鍵盤導覽、螢幕閱讀器支援與色彩對比檢查。
-              title: 增強的無障礙功能
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: 將外部 AI 助理連接到 OpenProject。
-              title: MCP 伺服器開放社群版使用
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: '此版本包含多項新功能與改進，例如：
+              description: Migrate additional data, including story points, reporters, votes, and external links.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: 閱讀關於新功能和產品更新的資訊。
@@ -8335,6 +8338,9 @@ zh-TW:
         link_message: 在管理中配置工作流。
         message: "「任務編輯者」角色尚未設定工作流程。沒有工作流程時，共享給該角色的使用者無法變更任務的狀態。您可以複製其他工作流程：選擇來源類型（例如「任務」）和來源角色（例如「成員」）。接著選擇目標類型。初期建議選擇所有類型作為目標。最後，選擇「任務編輯者」角色作為目標，並按下「複製」。建立預設後，您可以像調整其他角色的工作流程一樣，進行細部調整。"
         title: 共用任務缺少工作流
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

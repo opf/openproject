@@ -1040,6 +1040,7 @@ sv:
       label_filter_add: Lägg till filter
       label_filter_by_text: Filtrera efter text
       label_options: Alternativ
+      label_related_information: Related information
       limited_results: Endast %{count} arbetspaket kan visas i manuellt sorteringsläge. Minska antalet resultat genom filtrering eller byt till automatisk sortering.
       message_error_during_bulk_delete: Ett fel uppstod vid försök att ta bort arbetspaket.
       message_successful_bulk_delete: Arbetspaket togs bort.

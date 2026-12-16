@@ -1031,6 +1031,7 @@ vi:
       label_filter_add: Thêm bộ lọc
       label_filter_by_text: Lọc bởi %text
       label_options: tùy chọn
+      label_related_information: Related information
       limited_results: Chỉ các gói công việc %{count} mới có thể được hiển thị ở chế độ sắp xếp thủ công. Vui lòng giảm kết quả bằng cách lọc hoặc chuyển sang sắp xếp tự động.
       message_error_during_bulk_delete: Đã xảy ra lỗi khi cố xóa gói công việc.
       message_successful_bulk_delete: Đã xóa thành công các gói công việc.

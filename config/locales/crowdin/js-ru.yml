@@ -1060,6 +1060,7 @@ ru:
       label_filter_add: Добавить фильтр
       label_filter_by_text: Фильтр по тексту
       label_options: Параметры
+      label_related_information: Related information
       limited_results: Только %{count} пакетов работ могут быть показаны в режиме ручной сортировки. Уменьшите результаты фильтрации или переключитесь на автоматическую сортировку.
       message_error_during_bulk_delete: Произошла ошибка при попытке удалить пакеты работ.
       message_successful_bulk_delete: Пакеты работ успешно удалены.

@@ -1031,6 +1031,7 @@ ja:
       label_filter_add: フィルタを追加
       label_filter_by_text: テキストで絞り込む
       label_options: オプション
+      label_related_information: Related information
       limited_results: 手動ソートモードで表示できるのは、 %{count} ワークパッケージだけです。フィルタリングするか、自動ソートに切り替えてください。
       message_error_during_bulk_delete: ワークパッケージを削除する際にエラーが発生しました。
       message_successful_bulk_delete: ワークパッケージが正常に削除されました。
