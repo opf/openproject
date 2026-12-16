@@ -1087,6 +1087,7 @@ es:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: La categoría especificada no existe.
@@ -4042,37 +4043,33 @@ es:
     blocks:
       community: OpenProject Community
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personalice tipos con flujos de trabajo y formularios compartidos o específicos del proyecto.
-              title: Variantes de tipo
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Siga el progreso del sprint (edición Community) y obtenga información más detallada con los gráficos de Creados frente a resueltos y de progreso de épicas (plan Professional).
-              title: Informes Agile
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Revise, reescriba y estructure texto directamente en OpenProject (plan Professional).
-              title: Asistente de texto de IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organice y encuentre paquetes de trabajo relacionados más fácilmente.
-              title: Etiquetas de paquetes de trabajo
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planifique recursos en varios proyectos y con usuarios marcadores de posición, y gestione las asignaciones de paquetes de trabajo y la planificación diaria personal (plan Premium).
-              title: Gestión de recursos ampliada
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Benefíciese de una navegación por teclado mejorada, compatibilidad con lectores de pantalla y comprobación del contraste de color.
-              title: Accesibilidad mejorada
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Conecte asistentes de IA externos a OpenProject.
-              title: Servidor MCP publicado para Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'El lanzamiento incluye varias funciones nuevas y mejoras, como las siguientes:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Obtenga información sobre nuevas funciones y actualizaciones de productos.

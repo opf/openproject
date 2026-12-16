@@ -1085,6 +1085,7 @@ ko:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 지정한 카테고리가 존재하지 않습니다.
@@ -3903,37 +3904,33 @@ ko:
     blocks:
       community: OpenProject 커뮤니티
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: 공유 또는 프로젝트별 워크플로 및 양식으로 유형을 사용자 정의하세요.
-              title: 유형 변형
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: 스프린트 진행률을 추적하고(Community 에디션), 생성 및 해결, 에픽 진행률 차트(Professional 플랜)를 통해 더 심층적인 인사이트를 얻으세요.
-              title: 애자일 보고
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: OpenProject에서 직접 텍스트를 교정하고 다시 작성하며 구조화할 수 있습니다(Professional 플랜).
-              title: AI 텍스트 어시스턴트
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 관련 작업 패키지를 더욱 쉽게 정리하고 찾을 수 있습니다.
-              title: 작업 패키지 레이블
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: 여러 프로젝트에 걸쳐 플레이스홀더 사용자와 함께 리소스를 계획하고 작업 패키지 할당 및 개인 일일 계획을 관리할 수 있습니다(Premium 플랜).
-              title: 확장된 리소스 관리
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: 개선된 키보드 탐색, 스크린 리더 지원 및 색상 대비 확인 기능을 활용해 보세요.
-              title: 접근성 강화
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: 외부 AI 어시스턴트를 OpenProject에 연결하세요.
-              title: MCP 서버 Community 에디션 출시
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: '이 릴리스에는 다음과 같은 다양한 새로운 기능과 개선 사항이 포함되어 있습니다.
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: 새로운 기능 및 제품 업데이트에 대해 알아보세요.

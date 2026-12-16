@@ -1087,6 +1087,7 @@ ca:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: La categoria especificada no existeix.
@@ -4046,37 +4047,33 @@ ca:
     blocks:
       community: Comunitat OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personalitzeu els tipus amb fluxos de treball i formularis compartits o específics de cada projecte.
-              title: Variants de tipus
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Seguiu el progrés de l'sprint (edició Community) i obteniu informació més detallada amb els gràfics de creats i resolts i de progrés de les èpiques (pla Professional).
-              title: Informes àgils
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Reviseu, reescriviu i estructureu text directament a OpenProject (pla Professional).
-              title: Assistent de text amb IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organitzeu i trobeu més fàcilment els paquets de treball relacionats.
-              title: Etiquetes dels paquets de treball
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planifiqueu recursos entre projectes i amb usuaris de marcador de posició, i gestioneu les assignacions dels paquets de treball i la planificació personal diària (pla Premium).
-              title: Gestió de recursos ampliada
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Aprofiteu la navegació amb el teclat millorada, la compatibilitat amb lectors de pantalla i la comprovació del contrast de colors.
-              title: Accessibilitat millorada
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connecteu assistents d'IA externs a OpenProject.
-              title: Servidor MCP disponible a l'edició Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'El llançament inclou diverses funcionalitats noves i millores, com ara:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Llegiu sobre les funcionalitats noves i les actualitzacions del producte.

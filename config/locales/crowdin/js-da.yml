@@ -1146,6 +1146,11 @@ da:
         title: Del arbejdspakke
       table:
         configure_button: Konfigurer tabellen med arbejdspakker
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Handlinger
         grid_baseline_header: Sammenligningsstatus
         relations_button: Relationer i %{column} for %{work_package}

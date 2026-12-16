@@ -1087,6 +1087,7 @@ da:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Den angivne kategori findes ikke.
@@ -4050,37 +4051,33 @@ da:
     blocks:
       community: OpenProject-fællesskabet
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Tilpas typer med fælles eller projektspecifikke arbejdsgange og formularer.
-              title: Typevarianter
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Følg sprintens fremdrift (Community-udgaven), og få dybere indsigt med diagrammerne Oprettede og løste arbejdspakker og Fremdrift for epics (Professional-planen).
-              title: Agil rapportering
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Korrekturlæs, omskriv og strukturér tekst direkte i OpenProject (Professional-planen).
-              title: AI-tekstassistent
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organiser og find relaterede arbejdspakker lettere.
-              title: Mærkater på arbejdspakker
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planlæg ressourcer på tværs af projekter og med pladsholder-brugere, og administrer fordelinger af arbejdspakker og personlig dagsplanlægning (Premium-planen).
-              title: Udvidet ressourcestyring
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Få glæde af forbedret tastaturnavigation, understøttelse af skærmlæsere og tjek af farvekontrast.
-              title: Bedre tilgængelighed
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Forbind eksterne AI-assistenter med OpenProject.
-              title: MCP-server frigivet til Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Versionen indeholder en række nye funktioner og forbedringer, fx:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Læs om nye funktioner og produktopdateringer.

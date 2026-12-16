@@ -1146,6 +1146,11 @@ it:
         title: Condividi macro-attività
       table:
         configure_button: Configura la tabella della macro-attività
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Azioni
         grid_baseline_header: Stato del confronto
         relations_button: Relazioni nella colonna %{column} per %{work_package}
