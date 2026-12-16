@@ -136,10 +136,16 @@ module Admin
     end
 
     def status
-      replace_via_turbo_stream(
-        component: LlmConnections::SemanticIndexes::BoxComponent.new,
-        method: :morph
-      )
+      box = LlmConnections::SemanticIndexes::BoxComponent.new
+
+      if params[:reference] == box.reference
+        box.indexing_semantic_indexes.each do |semantic_index|
+          update_via_turbo_stream(component: LlmConnections::SemanticIndexes::StatusComponent.new(semantic_index))
+        end
+      else
+        replace_via_turbo_stream(component: box, method: :morph)
+      end
+
       respond_with_turbo_streams
     end
 
