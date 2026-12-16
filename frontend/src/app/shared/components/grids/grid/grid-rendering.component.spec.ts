@@ -29,7 +29,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, Injector } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { DragDropModule } from '@angular/cdk/drag-drop';
-import { DynamicModule } from 'ng-dynamic-component';
+import { DynamicOutputsDirective } from 'core-app/shared/components/dynamic-component/dynamic-outputs.directive';
 import { Observable, of, Subject } from 'rxjs';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -104,7 +104,7 @@ describe('Grid rendering', () => {
     createResource = vi.fn<() => GridWidgetResource>();
     addError.mockClear();
     TestBed.configureTestingModule({
-      imports: [CommonModule, DragDropModule, DynamicModule, TestWidgetComponent],
+      imports: [CommonModule, DragDropModule, DynamicOutputsDirective, TestWidgetComponent],
       declarations: [GridComponent],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [

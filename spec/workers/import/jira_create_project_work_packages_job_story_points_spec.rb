@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
   include_context "with a jira demo issue"
 
   # Issue with values for all custom field types
@@ -42,8 +41,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
     let(:work_package) { WorkPackage.find("DPPP-6") }
 
     before do
-      create_project_role
-      create_project
+      set_up_project_for_work_packages
       create(:jira_field, jira_import:,
                           origin_id: "customfield_10500",
                           payload: {
@@ -115,6 +113,22 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         custom_field = WorkPackageCustomField.find_by!(name: "Story Points")
         expect(work_package.send(custom_field.attribute_getter)).to eq("8")
         expect(work_package.story_points).to eq(5)
+      end
+    end
+
+    context "when backlogs aren't enabled by default", with_settings: { default_projects_modules: %w[work_package_tracking] } do
+      let(:op_project) { Project.find_by!(identifier: jira_project_key) }
+
+      it "enables backlogs for the project" do
+        expect { create_work_packages }.to change { op_project.reload.module_enabled?(:backlogs) }.to(true)
+      end
+
+      context "without story points" do
+        let(:story_points_value) { nil }
+
+        it "does not enable for the project" do
+          expect { create_work_packages }.not_to change { op_project.reload.module_enabled?(:backlogs) }.from(false)
+        end
       end
     end
   end

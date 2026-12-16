@@ -7,5 +7,5 @@
         [label]="label"
         [attr.accesskey]="accessKey"
         (click)="performAction($event)">
-  <svg octicon [icon]="icon" size="small" aria-hidden="true"></svg>
+  <ng-container [opOcticonOutlet]="icon" />
 </button>

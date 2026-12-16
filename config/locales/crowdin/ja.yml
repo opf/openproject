@@ -88,6 +88,8 @@ ja:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
+        temperature: Temperature
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -476,6 +478,7 @@ ja:
         avatar_type: Avatar type
         button_update_alerts: アラートの更新
         button_update_look_and_feel: ルック＆フィールを更新
+        button_update_search: Update search
         button_update_user_information: Update profile
         comments_sorting: ワークパッケージのアクティビティを並べ替えて表示する
         daily_reminders: 毎日の通知
@@ -488,6 +491,7 @@ ja:
         force_light_theme_contrast_caption: Uses the high-contrast version of Light mode when automatic color mode is selected.
         header_alerts: アラート
         header_look_and_feel: ルック＆フィール
+        header_search: Search
         impaired: アクセシビリティモード
         increase_contrast: Increase contrast
         increase_contrast_caption: Enables high-contrast mode for the chosen color mode.
@@ -497,6 +501,11 @@ ja:
           完全なカスタムテーマを使用するにはライトモードを選択してください。
         require_double_click_for_inline_edit: Require double click to edit fields
         require_double_click_for_inline_edit_caption: When enabled, a single click no longer opens a field for editing. This makes it easier to select and copy text, e.g. in a work package description.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: カラーモード
         time_format: Time format
         time_zone: タイムゾーン
@@ -553,6 +562,7 @@ ja:
         duration: 期間
         end_deletion: 削除の終わり
         end_insertion: 挿入の終わり
+        external_links: External links
         identifier: Identifier
         ignore_non_working_days: 非営業日を無視
         include_non_working_days:
@@ -694,6 +704,14 @@ ja:
         user_in_ldap_managed_department: This user belongs to a department managed by LDAP synchronization and cannot be moved.
         wrong_length: は%{count}文字を入力してください。
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -929,6 +947,7 @@ ja:
               forbidden: タイムスタンプには禁止されている値が含まれている： %{values}
               format: "%{message}"
               invalid: タイムスタンプに無効な値が含まれている： %{values}
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: クエリは所有者によってのみ変更できます。
           filters:
             custom_fields:
@@ -967,6 +986,16 @@ ja:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: 期間は正の数字でなければなりません。
               hours_per_day_are_missing: 1日あたりの時間数を設定してください。
               hours_per_day_is_out_of_bounds: 1 日あたりの時間は 24 を超えることはできません
@@ -1059,6 +1088,7 @@ ja:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 指定されたカテゴリは存在しません。
@@ -1570,7 +1600,6 @@ ja:
       connection_check:
         authorization:
           administrator: Jira administrator
-          credentials_accepted: Credentials accepted
           header: Authorization
         configuration:
           credentials_present: Credentials
@@ -1590,9 +1619,12 @@ ja:
           basic_auth_password_missing: No password is entered for basic auth.
           basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
           basic_auth_username_missing: No username is entered for basic auth.
-          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: The server at this URL did not answer with JSON. Check the URL.
           invalid_url: Enter a valid URL that starts with http:// or https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
           not_found: The server at this URL has no Jira API. Check the URL.
           not_jira: The server at this URL did not answer like Jira. Check the URL.
@@ -1600,6 +1632,7 @@ ja:
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
           ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
           unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
@@ -1609,6 +1642,7 @@ ja:
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
+          credentials_accepted: Credentials accepted
           header: Jira server
           reachable: Server reachable
           responds_as_jira: Responds as Jira
@@ -1669,36 +1703,48 @@ ja:
             title: Create custom fields
           JiraCreateLabelsJob:
             title: Create labels
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Create parent-child relations for '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Create project '%{jira_project_name}'
           JiraCreateProjectRoleJob:
             title: Create 'JiraMember' project role
           JiraCreateProjectTimeEntriesJob:
             title: Create time entries for '%{jira_project_name}'
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Create versions for '%{jira_project_name}'
           JiraCreateProjectWorkPackagesJob:
             title: Create work packages for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Create users
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Fetch custom fields
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Fetch issue types
           JiraFetchPrioritiesJob:
             title: Fetch priorities
           JiraFetchProjectBoardsJob:
             title: Fetch boards for project '%{jira_project_name}'
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Fetch issues for project '%{jira_project_name}'
           JiraFetchProjectVersionsJob:
@@ -1903,8 +1949,8 @@ ja:
               rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -1912,8 +1958,8 @@ ja:
               rest_line_text: Downloading attachments for %{projects_number} more projects
               title: Download attachments
             '2':
-              rest_line_text: Fetching issues, boards and versions for %{projects_number} more projects
-              title: Fetch project issues, boards and versions
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Fetch users, sprints and custom fields
@@ -1922,19 +1968,19 @@ ja:
               title: Create users, groups and memberships
             '5':
               rest_line_text: ''
-              title: Create roles and custom fields
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: Creating %{projects_number} more projects
               title: Create projects
             '7':
-              rest_line_text: Creating versions and sprints for %{projects_number} more projects
-              title: Create project versions and sprints
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
@@ -2221,13 +2267,21 @@ ja:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
       index:
+        assistant_details_title: Assistant details
         description: The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions.
         label_add_action: Action
         label_aria_add_action: Add action
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Actions
       index_component:
         blank_slate:
@@ -2239,11 +2293,27 @@ ja:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
         scope_specific_work_package_types:
           other: "%{count} work package types"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: All work package types
         everywhere: Everywhere
@@ -2309,12 +2379,14 @@ ja:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -2323,6 +2395,7 @@ ja:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: 現在表示されています
     is_inactive: 現在表示されていません
@@ -2371,6 +2444,8 @@ ja:
         date: YYYY-MM-DD (ISO 8601 日付のみ)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+h:mm] (ISO 8601形式の日時)
         duration: ISO 8601 期間
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: コンテンツの種類は'%{content_type}'を期待されたが '%{actual}'を得ました。
       invalid_format: '不正なフォーマットのプロパティ ''%{property}'': 期待されるフォーマットは ''%{expected_format}'', ですが ''%{actual}''を受け取りました.'
       invalid_json: JSONとして要求を解析できませんでした。
@@ -3131,6 +3206,7 @@ ja:
       department_created: Department was successfully created.
       user_added: User was successfully added to the department.
       user_removed: User was successfully removed from the department.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Move user
       description: "%{user} is currently a member of %{from_department}. Moving them will remove them from that department."
@@ -3214,7 +3290,7 @@ ja:
       board_view: 高度なボード
       calculated_values: Calculated values
       capture_external_links: Capture External Links
-      custom_actions: カスタムアクション
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchies
       customize_life_cycle: ライフサイクルをカスタマイズ
       define_custom_style: カスタムテーマとロゴ
@@ -3476,9 +3552,11 @@ ja:
       heading: デモPDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: デフォルトでは、ワークパッケージリストの列として追加されたすべての属性が選択されます。 長いテキストフィールドは、属性テーブルでは使用できませんが、その下に表示することができます。
         input_caption_required: 列なしでビューをエクスポートすることはできません。少なくとも1つの列を追加してください。
         input_caption_table: デフォルトでは、ワークパッケージリストの列として追加されたすべての属性が選択されています。長いテキスト項目はテーブルベースのエクスポートでは使用できません。
+        input_label_gantt: Add columns next to the chart
         input_label_report: 属性テーブルに列を追加
       format:
         label: ファイル形式
@@ -3491,7 +3569,8 @@ ja:
             label: XLS
       pdf:
         column_width:
-          label: 表の列の幅
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: ミディアム
             narrow: 狭いです
@@ -3509,6 +3588,12 @@ ja:
             table:
               caption: ワークパッケージリストを目的の列とともにテーブルにエクスポートします。
               label: 表
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: グラフに表示される日付のズームレベルを選択します。
           label: ズームレベル
@@ -3797,6 +3882,10 @@ ja:
         passed: Passed
         skipped: Skipped
         warning: Warning
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Mark this view as favorite and add to the saved views sidebar on the left.
@@ -3813,36 +3902,32 @@ ja:
     blocks:
       community: OpenProject コミュニティ
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Customize types with shared or project-specific workflows and forms.
-              title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
-              title: Agile reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
-              title: AI Text Assistant
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organize and find related work packages more easily.
-              title: Work package labels
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
-              title: Extended resource management
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
-              title: Enhanced accessibility
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connect external AI assistants to OpenProject.
-              title: MCP Server released to Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
           new_features_title: 'The release contains various new features and improvements, such as:
 
             '
@@ -5732,6 +5817,7 @@ ja:
   permission_export_work_packages: ワークパッケージのエクスポート
   permission_header_for_project_module_work_package_tracking: ワークパッケージとガントチャート
   permission_import_work_packages: Import work packages
+  permission_introspection: OpenProjectコアバージョンの読み込みとSHAのビルド
   permission_invite_members_by_email: Invite members by email
   permission_invite_members_by_email_explanation: 'Allows users to invite new members by email. Invited users will receive an email with a link to set their password and activate their account. Depends on the permission to manage members
 
@@ -6420,6 +6506,8 @@ ja:
   setting_after_login_default_redirect_url_example_html: 'Set a default path to redirect users after login, if no back link was provided. Redirects to home page if not set. <br/> Example: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: 許可されたリンクプロトコル
   setting_allowed_link_protocols_text_html: これらのプロトコルを、ワークパッケージの説明、長文フィールド、およびコメント内でリンクとして表示できるようにします。例えば、%{tel_code} や %{element_code} などです。1行に1つのプロトコルを入力してください。<br/> %{http_code}、%{https_code}、および %{mailto_code} のプロトコルは常に許可されています。
   setting_antivirus_scan_action: 感染したファイルのアクション
@@ -6497,6 +6585,8 @@ ja:
     '
   setting_date_format: 日付
   setting_default_language: デフォルトの言語
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: 新規プロジェクトにおいてデフォルトで有効になるモジュール
   setting_default_projects_public: デフォルトで新しいプロジェクトは公開にする
   setting_default_projects_wiki: Enable wiki functionality for new projects by default
@@ -6650,9 +6740,9 @@ ja:
   setting_work_package_multiple_versions: Multiple target versions
   setting_work_package_properties: 項目名
   setting_work_package_startdate_is_adddate: 今日の日付を新しいワークパッケージの開始日とする
-  setting_work_packages_identifier_classic: Instance-wide numerical sequence (default)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Every work package gets a sequential number starting with 1 (for example, #1234). The numbers are unique within the instance and remain the same even if work packages are moved between projects.'
-  setting_work_packages_identifier_semantic: Project-based semantic identifiers
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Every project has a unique project identifier prefixed to a number (for example, PROJ-11). The numbering of each project starts at 1. If a work package is moved to another project, a new identifier is generated but the old one will continue to function.
   setting_work_packages_projects_export_limit: ワークパッケージ/プロジェクトのエクスポート制限
   setting_work_packages_projects_export_limit_text: 'Maximum number of work packages or projects that can be included in a single export. Larger exports are truncated to this limit.
@@ -6707,9 +6797,6 @@ ja:
 
         '
       registration: 参加登録
-      remapping_existing_users_hint: 'If enabled, allows any configured identity provider to login existing users based on their username, even if the user never signed in through that provider before. This can be useful when migrating the OpenProject instance to a new SSO provider, but is not recommended when using a provider that is not trusted by all users of your instance.
-
-        '
       sso: シングルサインオン（SSO）
     brute_force_prevention: 自動的にユーザをロック
     date_format:
@@ -6852,7 +6939,10 @@ ja:
         label_built_in_attribute_actions: Built-in attribute actions
       custom_field_row_component:
         label_user_custom_field_actions: User attribute actions
-      label_move_to_section: Move to %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Add a user attribute
         label_edit_section: Edit title
@@ -7205,6 +7295,8 @@ ja:
     help_and_support: ヘルプとサポート
   total_progress: 全体の進行状況
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: No items
   types:
     aspect_descriptions:
@@ -7989,6 +8081,13 @@ ja:
       relates_to_description: 追加の効果なしで2つのワークパッケージの間に表示されるリンクを作成します
       required_description: このワークパッケージを関連するものの要件としてマークする
       requires_description: このワークパッケージに対する要件として関連するワークパッケージをマークします
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} is now assigned to you."
@@ -8254,6 +8353,9 @@ ja:
         link_message: 管理画面でワークフローを構成します。
         message: "「ワークパッケージエディタ」ロールに対してワークフローが設定されていません。ワークフローがなければ、ユーザーと共有されたワークパッケージのステータスは変更できません。 ワークフローをコピーすることができます。ソースタイプ(例:「タスク」)とソースロール(例:「メンバー」)を選択します。 次に、ターゲットタイプを選択します。最初に、すべてのタイプをターゲットとして選択できます。 最後に、「ワークパッケージの編集」ロールをターゲットとして選択し、「コピー」を押します。 このようにしてデフォルトを作成した後、他のすべてのロールに対して行うようにワークフローを微調整します。"
         title: ワークパッケージの共有のためのワークフローがありません
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

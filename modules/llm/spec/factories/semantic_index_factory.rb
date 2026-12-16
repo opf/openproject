@@ -41,8 +41,37 @@ FactoryBot.define do
       provider.models.find_by(external_id: model_identifier) ||
         create(:llm_model, inference_provider: provider, external_id: model_identifier)
     end
+    automatic_updates { true }
     embedding_vector_dimensions { 1024 }
     context_token_length { 8192 }
     batch_size { 100 }
+
+    trait :ready do
+      after(:create) do |semantic_index|
+        create(:work_package_embedding, semantic_index:)
+      end
+    end
+
+    trait :indexing do
+      after(:create) do |semantic_index|
+        batch = GoodJob::Batch.new(semantic_index_id: semantic_index.id).tap(&:save)
+        GoodJob::Job.create!(id: SecureRandom.uuid, active_job_id: SecureRandom.uuid, batch_id: batch.id,
+                             job_class: Llm::EmbedWorkPackagesJob.name, queue_name: "default",
+                             serialized_params: { "arguments" => [semantic_index.id, []] },
+                             scheduled_at: 1.hour.from_now)
+        semantic_index.update!(indexing_batch_id: batch.id)
+      end
+    end
+
+    slot { SemanticIndex.free_slot }
+
+    trait :slot_assigned_by_system do
+      slot { nil }
+
+      after(:build) do |semantic_index|
+        semantic_index.extend(OpenProject::ChangedBySystem)
+        semantic_index.change_by_system { semantic_index.slot = SemanticIndex.free_slot }
+      end
+    end
   end
 end

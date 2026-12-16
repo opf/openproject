@@ -90,7 +90,7 @@ RSpec.describe "Linking SquashTM requirements to work packages",
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("squashtm--unlink-requirement-dialog")
-      dialog = Capybara.string(Nokogiri::HTML5.fragment(response.body).at_css("template").inner_html)
+      dialog = turbo_stream_templates
       expect(dialog).to have_button("Unlink")
     end
   end

@@ -158,7 +158,7 @@ RSpec.describe "SAML metadata refresh", :skip_csrf, :webmock,
     expect(flash[:error]).to eq(I18n.t("saml.providers.apply_metadata.expired"))
   end
 
-  it "rejects an expired preview" do
+  it "rejects an expired preview", with_settings: { session_ttl_enabled: false } do
     get refresh_metadata_saml_provider_path(provider)
     token = metadata_token
     original_options = provider.reload.options.deep_dup

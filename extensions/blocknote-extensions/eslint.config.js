@@ -2,6 +2,7 @@ import eslint from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import vitest from '@vitest/eslint-plugin';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import stylistic from '@stylistic/eslint-plugin';
@@ -9,6 +10,7 @@ import json from '@eslint/json';
 
 import { defineConfig, globalIgnores } from 'eslint/config';
 import { jsonConfig } from '../../frontend/eslint-json.mjs';
+import { jsxA11yConfig } from '../../frontend/eslint-jsx-a11y.mjs';
 
 export default defineConfig([
   {
@@ -152,19 +154,12 @@ export default defineConfig([
       '@stylistic/implicit-arrow-linebreak': 'off',
       '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
       '@stylistic/indent': 'off',
-      '@stylistic/type-annotation-spacing': [
-        'error',
-        {
-          before: false,
-          after: false,
-          overrides: {
-            arrow: { before: true, after: true },
-          },
-        },
-      ],
+      '@stylistic/type-annotation-spacing': ['error', { before: false, after: false }],
+      '@stylistic/arrow-spacing': ['error', { before: true, after: true }],
       '@stylistic/spaced-comment': 'off',
     },
   },
+  jsxA11yConfig(jsxA11y),
   jsonConfig(json),
   globalIgnores([
     'dist/',

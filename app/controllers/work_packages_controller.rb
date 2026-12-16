@@ -279,11 +279,11 @@ class WorkPackagesController < ApplicationController
   end
 
   def save_export_settings
-    # Saving export settings is only allowed for saved queries
-    return false if @query.new_record?
+    return false unless @query.editable_by?(current_user)
 
     relevant_keys = %i[format columns show_relations show_descriptions long_text_fields
-                       show_images gantt_mode gantt_width gantt_include_without_dates paper_size]
+                       show_images gantt_mode gantt_width gantt_include_without_dates gantt_repeat_id
+                       paper_size]
 
     user_settings = params.slice(*relevant_keys)
 

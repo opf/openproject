@@ -34,5 +34,7 @@ RSpec.shared_context "with an embedding model offered" do
   before do
     provider.capability_verdicts.create!(model_id: "bge-m3", capability: "embeddings",
                                          state: "supported", source: "probe", checked_at: Time.current)
+    provider.capability_verdicts.create!(model_id: "bge-m3", capability: "custom_dimensions",
+                                         state: "supported", source: "probe", checked_at: Time.current)
   end
 end

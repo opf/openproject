@@ -84,7 +84,6 @@ pt-BR:
     collaboration_token:
       errors:
         collaboration_disabled: A colaboração em tempo real não está ativada.
-        collaboration_token_not_allowed: Solicitações autenticadas com um token de colaboração não podem solicitar tokens de colaboração.
         invalid_previous_token: O token de colaboração anterior é inválido, já foi revogado ou não pertence a este documento e usuário.
         not_collaborative: O documento não suporta colaboração em tempo real.
     delete_dialog:
@@ -140,6 +139,9 @@ pt-BR:
         description_server_unavailable: |-
           Não foi possível abrir o documento porque o servidor de colaboração de texto em tempo real não está disponível.
           Se o problema persistir, entre em contato com o administrador.
+      session_ended_notice:
+        action: Entrar
+        description: Sua sessão terminou. Entre novamente para continuar editando. As alterações ainda não salvas são mantidas neste navegador.
       tabs: Abas de documento
     subheader:
       filter:
@@ -158,6 +160,10 @@ pt-BR:
   label_document_title: Título
   label_document_type: Tipo
   label_documents: Documentos
+  oauth:
+    scopes:
+      op:resource:documents:read: Ler documentos
+      op:resource:documents:write: Gravar documentos
   permission_manage_documents: Gerenciar documentos
   permission_view_documents: Visualizar documentos
   plugin_openproject_documents:

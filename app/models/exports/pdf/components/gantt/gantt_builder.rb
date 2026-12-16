@@ -48,11 +48,12 @@ module Exports::PDF::Components::Gantt
       init_defaults
     end
 
-    def build(work_packages, id_wp_meta_map, query, query_columns, cell_value:)
+    def build(work_packages, id_wp_meta_map, query, query_columns, cell_value:, repeat_id: false)
       @all_work_packages = work_packages
       @id_wp_meta_map = id_wp_meta_map
       @query = query
       @text_layout = GanttTextColumnLayout.new(@pdf, query, query_columns, cell_value:).measure(work_packages)
+      @repeated_id_layout = build_repeated_id_layout(work_packages, cell_value) if repeat_id
       dates = collect_column_dates(work_packages)
       entries = build_gantt_entries(work_packages)
       adjust_to_pages
@@ -80,6 +81,7 @@ module Exports::PDF::Components::Gantt
 
     # distribute empty spaces
     def adjust_to_pages
+      fit_repeated_id_column
       # distribute empty space right to the default column widths
       distribute_to_next_page_column
 
@@ -90,11 +92,27 @@ module Exports::PDF::Components::Gantt
       distribute_to_header_row
     end
 
+    def build_repeated_id_layout(work_packages, cell_value)
+      id_column = @query.displayable_columns.find { |column| column.name == :id }
+      GanttTextColumnLayout.new(@pdf, @query, [id_column], cell_value:).measure(work_packages)
+    end
+
+    def fit_repeated_id_column
+      return if @repeated_id_layout.nil?
+
+      @repeated_id_layout.fit(@pdf.bounds.width, @column_width)
+      @nr_columns = (next_page_width / @column_width).floor
+    end
+
+    def next_page_width
+      @pdf.bounds.width - (@repeated_id_layout&.total_width || 0)
+    end
+
     # distribute empty space right to the default column widths
     def distribute_to_next_page_column
-      gantt_columns_space_next_page = @pdf.bounds.width - (@nr_columns * @column_width)
+      gantt_columns_space_next_page = next_page_width - (@nr_columns * @column_width)
       @column_width += gantt_columns_space_next_page / @nr_columns
-      @nr_columns = (@pdf.bounds.width / @column_width).floor
+      @nr_columns = (next_page_width / @column_width).floor
     end
 
     def fit_text_area
@@ -203,15 +221,16 @@ module Exports::PDF::Components::Gantt
     # @param [Array<GanttDataEntry>] entries
     # @return [GanttDataPage]
     def build_page(dates, page_index, entries)
-      left = (page_index == 0 ? @text_area_width : 0)
+      text_layout = text_layout_for(page_index)
+      left = text_layout&.total_width || 0
       columns = build_columns(left, dates, entries)
       GanttDataPage.new(
         page_index,
         entries.map(&:id),
         build_header_cells(columns),
-        build_rows(columns, entries, page_index == 0),
+        build_rows(columns, entries, page_index),
         columns,
-        build_text_columns(page_index),
+        build_text_columns(text_layout),
         left + (dates.size * @column_width),
         @header_row_height + (@rows_per_page * GANTT_ROW_HEIGHT),
         @header_row_height
@@ -520,7 +539,7 @@ module Exports::PDF::Components::Gantt
     # @param [GanttDataLineInfo] source
     # @param [GanttDataLineInfo] target
     def build_multi_page_dep_line_forward_end(source, target)
-      source_left = target.start_row.page.columns.first.left - LINE_STEP
+      source_left = chart_left(target.start_row.page)
       source_top = source.finish_top
       approach = approach_left(target)
       target_top = target.start_top
@@ -677,13 +696,14 @@ module Exports::PDF::Components::Gantt
       [target.start_left - LINE_STEP, chart_left(target.start_row.page)].max
     end
 
-    # The text columns are only shown on the first page of each horizontal page group
-    # @param [Integer] page_index
-    # @return [Array<GanttDataTextColumn>]
-    def build_text_columns(page_index)
-      return [] unless page_index == 0
+    def text_layout_for(page_index)
+      page_index == 0 ? @text_layout : @repeated_id_layout
+    end
 
-      @text_layout.columns.map do |layout_column|
+    def build_text_columns(text_layout)
+      return [] if text_layout.nil?
+
+      text_layout.columns.map do |layout_column|
         GanttDataTextColumn.new(layout_column.caption, layout_column.left, layout_column.width, 0, @header_row_height)
       end
     end
@@ -691,11 +711,11 @@ module Exports::PDF::Components::Gantt
     # Builds the gantt rows for the given columns and work packages
     # @param [Array<GanttDataColumn>] columns
     # @param [Array<GantDataEntry>] entries
-    # @param [Boolean] with_text_column
+    # @param [Integer] page_index
     # @return [Array<GanttDataRow>]
-    def build_rows(columns, entries, with_text_column)
+    def build_rows(columns, entries, page_index)
       entries.each_with_index.map do |entry, row_index|
-        build_row(entry, row_index, columns, with_text_column)
+        build_row(entry, row_index, columns, page_index)
       end
     end
 
@@ -703,10 +723,11 @@ module Exports::PDF::Components::Gantt
     # @param [GanttDataEntry] entry
     # @param [Integer] row_index
     # @param [Array<GanttDataColumn>] columns
+    # @param [Integer] page_index
     # @return [GanttDataRow]
-    def build_row(entry, row_index, columns, with_text_column)
+    def build_row(entry, row_index, columns, page_index)
       top = @header_row_height + (row_index * GANTT_ROW_HEIGHT)
-      text_lines = with_text_column ? build_row_text_lines(entry, top) : []
+      text_lines = build_row_text_lines(entry, top, page_index)
       GanttDataRow.new(row_index, entry.id, build_row_shape(entry, top, columns), text_lines,
                        columns.first&.left || 0, top, GANTT_ROW_HEIGHT, entry.group?)
     end
@@ -725,12 +746,16 @@ module Exports::PDF::Components::Gantt
     # Builds the text cells of a row, or the group title for a group row
     # @param [GanttDataEntry] entry
     # @param [Float] top
+    # @param [Integer] page_index
     # @return [Array<GanttDataText>]
-    def build_row_text_lines(entry, top)
+    def build_row_text_lines(entry, top, page_index)
+      text_layout = text_layout_for(page_index)
+      return [] if text_layout.nil?
+      return [] if entry.group? && page_index > 0
       return [build_group_row_title(entry, top)] if entry.group?
 
-      @text_layout.columns.map do |layout_column|
-        build_text_cell(@text_layout.value(entry.work_package, layout_column.column),
+      text_layout.columns.map do |layout_column|
+        build_text_cell(text_layout.value(entry.work_package, layout_column.column),
                         layout_column.left, layout_column.right, top, TEXT_CELL_MAX_LINES)
       end
     end

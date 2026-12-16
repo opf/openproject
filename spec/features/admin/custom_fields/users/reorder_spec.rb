@@ -135,7 +135,7 @@ RSpec.describe "Reordering user attribute sections and fields", :js, :selenium d
     expect_fields_in_order(boolean_user_custom_field, string_user_custom_field, "login")
   end
 
-  it "moves a field and a built-in attribute to another section via the kebab 'Move to …' item" do
+  it "moves a field and a built-in attribute to another section via the kebab 'Move to section…' dialog" do
     section_for_input_fields.add_to_order("login")
     cf_index_page.visit!
 
@@ -161,10 +161,10 @@ RSpec.describe "Reordering user attribute sections and fields", :js, :selenium d
     end
   end
 
-  # The destination move posts the item's own form rather than going through
-  # the sortable controller, so it ends in a morph that replaces the control
-  # that submitted it: no move announcement, and focus falls to the body.
-  # Covered here as far as the move itself.
+  # The dialog posts its own form rather than going through the sortable
+  # controller, so it ends in a morph that replaces the row that opened it:
+  # no move announcement, and focus falls to the body. Covered here as far as
+  # the move itself.
   it "moves a field to another section with the keyboard alone" do
     cf_index_page.visit!
 
@@ -231,8 +231,9 @@ RSpec.describe "Reordering user attribute sections and fields", :js, :selenium d
 
   def move_field_to_section(custom_field, section:)
     within_user_custom_field_menu(custom_field) do
-      wait_for_turbo_stream { find(:menuitem, "Move to #{section.name}", exact: true).click }
+      find(:menuitem, "Move to section…", exact: true).click
     end
+    submit_move_to_section_dialog(section)
   end
 
   def move_field_to_section_by_keyboard(custom_field, section:)
@@ -240,15 +241,30 @@ RSpec.describe "Reordering user attribute sections and fields", :js, :selenium d
       page.find_test_selector("user-custom-field-action-menu").find("button").send_keys(:enter)
 
       within("anchored-position") do
-        wait_for_turbo_stream { find(:menuitem, "Move to #{section.name}", exact: true).send_keys(:enter) }
+        find(:menuitem, "Move to section…", exact: true).send_keys(:enter)
       end
     end
+
+    within(:dialog, "Move to section") do
+      find_field("Section").send_keys(section.name)
+      wait_for_turbo_stream { find_button("Move").send_keys(:enter) }
+    end
+    expect(page).to have_no_dialog("Move to section")
   end
 
   def move_built_in_to_section(key, section:)
     within_built_in_attribute_menu(key) do
-      wait_for_turbo_stream { find(:menuitem, "Move to #{section.name}", exact: true).click }
+      find(:menuitem, "Move to section…", exact: true).click
     end
+    submit_move_to_section_dialog(section)
+  end
+
+  def submit_move_to_section_dialog(section)
+    within(:dialog, "Move to section") do
+      select section.name, from: "Section"
+      wait_for_turbo_stream { click_on "Move" }
+    end
+    expect(page).to have_no_dialog("Move to section")
   end
 
   def field_row_selector(custom_field_or_key)

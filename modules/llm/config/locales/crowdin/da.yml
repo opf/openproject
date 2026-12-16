@@ -3,11 +3,11 @@ da:
   activerecord:
     attributes:
       inference_provider:
-        api_format: API format
-        api_key: API key
-        base_url: Host URL
-        custom_headers: Custom headers
-        title: Display name
+        api_format: API-format
+        api_key: API-nøgle
+        base_url: Værtens URL
+        custom_headers: Brugerdefinerede headere
+        title: Visningsnavn
       llm_capability_verdict:
         capability: Egenskab
         model_id: Model
@@ -17,7 +17,7 @@ da:
         default_embedding_model: Standard-embedding-model
         env_fingerprint: Anvendt miljøkonfiguration
         env_provisioned_at: Anvendt fra miljøet
-        identifier: Identifier
+        identifier: Id
         llm_features_enabled: Slå LLM'er til for denne installation
       llm_feature_binding:
         feature_key: Funktion
@@ -25,6 +25,7 @@ da:
         semantic_index: Semantisk indeks
       llm_model:
         admin_context_window: Kontekstvindue
+        capability_custom_dimensions: Brugerdefinerede dimensioner
         capability_function_calling: Værktøjskald
         capability_reasoning: Ræsonnering
         capability_structured_output: Struktureret output
@@ -35,48 +36,48 @@ da:
         raw_metadata: Metadata
         external: Modelnavn
       semantic_index:
+        automatic_updates: Automatiske opdateringer
+        batch_size: Batchstørrelse
         context_token_length: Kontekstlængde
         description: Beskrivelse
         embedding_vector_dimensions: Dimensioner
         llm_feature_bindings: Konfiguration af funktioner
         llm_model: Model
-        state: Status
+        status: Status
         title: Visningsnavn
     errors:
-      messages:
-        semantic_search_unavailable: er ikke tilgængelig i øjeblikket.
       models:
         inference_provider:
           attributes:
             api_format:
-              not_supported: needs credentials that OpenProject cannot store, such as a separate secret key or region.
+              not_supported: kræver loginoplysninger, som OpenProject ikke kan gemme, fx en separat hemmelig nøgle eller region.
             api_key:
-              invalid_api_key: was rejected by the LLM server.
+              invalid_api_key: blev afvist af LLM-serveren.
             base:
-              in_use: 'This provider can''t be deleted while its models are in use. Delete or move these indexes and choose other models for the rest: %{uses}'
+              in_use: 'Udbyderen kan ikke slettes, så længe dens modeller er i brug. Slet eller flyt disse indekser, og vælg andre modeller til resten: %{uses}'
             base_url:
-              cannot_be_connected_to: could not be reached. Please ensure the LLM server is running and reachable from OpenProject.
-              models_endpoint_missing: has no model list at this address, so the API key could not be verified either. Please check the URL, in particular that it includes the API version segment (for example https://example.com/v1).
-              not_openai_compatible: did not return a valid model list. Please ensure the URL points at an OpenAI-API-compatible endpoint, including the API version segment (for example https://example.com/v1).
-              request_timed_out: did not respond in time. Please ensure the LLM server is reachable and not overloaded.
-              ssl_error: could not be reached over a secure connection. Please check the LLM server's TLS certificate, or use an http:// URL if the server does not offer TLS.
-              ssrf_filtered: resolves to a blocked address. If the LLM server runs on an internal network, allow its IP via the %{env_name} environment variable.
+              cannot_be_connected_to: kunne ikke nås. Sørg for, at LLM-serveren kører og kan nås fra OpenProject.
+              models_endpoint_missing: har ingen modelliste på denne adresse, så API-nøglen kunne heller ikke kontrolleres. Tjek URL'en, især at den indeholder segmentet med API-versionen (fx https://example.com/v1).
+              not_openai_compatible: returnerede ikke en gyldig modelliste. Sørg for, at URL'en peger på et endepunkt, der er kompatibelt med OpenAI's API, inklusive segmentet med API-versionen (fx https://example.com/v1).
+              request_timed_out: svarede ikke i tide. Sørg for, at LLM-serveren kan nås og ikke er overbelastet.
+              ssl_error: kunne ikke nås via en sikker forbindelse. Tjek LLM-serverens TLS-certifikat, eller brug en http://-URL, hvis serveren ikke tilbyder TLS.
+              ssrf_filtered: peger på en blokeret adresse. Hvis LLM-serveren kører på et internt netværk, så tillad dens IP-adresse via miljøvariablen %{env_name}.
             custom_headers:
-              invalid: must map header names to plain text values.
+              invalid: skal knytte headernavne til værdier i almindelig tekst.
         llm_connection:
           attributes:
             default_chat_model_id:
               cannot_chat: er ifølge LLM-serveren en embedding-model og kan ikke bruges til chat.
-              not_available: is not offered by any inference provider.
+              not_available: tilbydes ikke af nogen inferensudbyder.
             default_embedding_model_id:
               cannot_embed: kan ifølge LLM-serveren ikke danne embeddings.
-              not_available: is not offered by any inference provider.
+              not_available: tilbydes ikke af nogen inferensudbyder.
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: hører ikke til en kendt AI-funktion.
             llm_model_id:
-              not_available: is not offered by any inference provider.
+              not_available: tilbydes ikke af nogen inferensudbyder.
             semantic_index:
               not_for_chat_feature: gælder kun funktioner, der danner embeddings.
         llm_model:
@@ -90,65 +91,68 @@ da:
         semantic_index:
           attributes:
             base:
-              active: Det semantiske indeks er aktivt. Aktivér et andet semantisk indeks først.
+              limit_reached: Der kan højst findes %{count} semantiske indekser. Slet et for at oprette et nyt.
               locked_while_indexing: kan ikke ændres, mens det bliver indekseret.
             llm_model_id:
-              locked_while_indexing: cannot be changed while the semantic index is being indexed.
-              not_offered: is not an embedding model offered by any inference provider.
+              custom_dimensions_unknown: kunne ikke kontrolleres for understøttelse af brugerdefinerede dimensioner. Angiv det i modellens indstillinger.
+              dimensions_too_large: har faste vektorer med %{size} dimensioner, hvilket er flere end de %{maximum}, der kan gemmes.
+              dimensions_unknown: har faste dimensioner, der ikke kendes. Angiv dem i modellens indstillinger.
+              locked_while_indexing: kan ikke ændres, mens det semantiske indeks bliver indekseret.
+              not_offered: er ikke en embedding-model, som nogen inferensudbyder tilbyder.
     models:
       inference_provider:
-        one: Inference provider
-        other: Inference providers
+        one: Inferensudbyder
+        other: Inferensudbydere
   admin:
     inference_providers:
       api_key:
-        none: None
-        stored: Stored
+        none: Ingen
+        stored: Gemt
       box:
-        empty_description: Add an inference provider to connect OpenProject to an LLM server.
-        empty_title: No inference provider yet
-        new: New provider
-        title: Inference providers
+        empty_description: Tilføj en inferensudbyder for at forbinde OpenProject med en LLM-server.
+        empty_title: Ingen inferensudbyder endnu
+        new: Ny udbyder
+        title: Inferensudbydere
       delete_api_key:
-        description: OpenProject will stop sending an API key to this server. Features will keep working only if the server requires no authentication. You can enter a new key at any time.
-        heading: Remove the stored API key?
-        menu_label: Remove API key
-        success: The API key has been removed.
-        title: Remove API key
+        description: OpenProject holder op med at sende en API-nøgle til denne server. Funktionerne virker kun fortsat, hvis serveren ikke kræver godkendelse. Du kan til enhver tid angive en ny nøgle.
+        heading: Vil du fjerne den gemte API-nøgle?
+        menu_label: Fjern API-nøgle
+        success: API-nøglen er fjernet.
+        title: Fjern API-nøgle
       destroy:
-        description: Its stored settings, including the API key, and its model list will be removed. This cannot be undone.
-        heading: Delete %{title}?
-        title: Delete inference provider
+        description: Udbyderens gemte indstillinger, herunder API-nøglen, og dens modelliste fjernes. Det kan ikke fortrydes.
+        heading: Vil du slette %{title}?
+        title: Slet inferensudbyder
         use: "%{use} (%{model})"
       dialog:
-        edit_title: Edit "%{title}"
-        new_title: New inference provider
+        edit_title: Rediger "%{title}"
+        new_title: Ny inferensudbyder
       form:
-        api_format_caption: Which API the server speaks. Choose OpenAI for most gateways and self-hosted servers.
-        api_format_caption_stored: Which API the server speaks. After changing it, refresh the model list on the Models tab.
-        api_key_caption: The key OpenProject authenticates with. Leave blank if the server requires no authentication.
-        api_key_caption_discarded: The key you entered was not saved and is not shown again. Enter it once more to save it.
-        api_key_remove: Remove key
-        base_url_caption: The base URL of the server, for example https://example.com/v1.
-        base_url_caption_locked: To use another server, create a new provider.
-        server_description: Connect OpenProject to a server that speaks the %{api_format} API, so AI features can use it. The host URL below decides which server that is.
-        title_caption: Leave blank to use a default for the server.
+        api_format_caption: Det API, som serveren bruger. Vælg OpenAI for de fleste gateways og selvhostede servere.
+        api_format_caption_stored: Det API, som serveren bruger. Opdater modellisten på fanen Modeller, når du har ændret det.
+        api_key_caption: Den nøgle, som OpenProject godkender sig med. Lad feltet stå tomt, hvis serveren ikke kræver godkendelse.
+        api_key_caption_discarded: Den nøgle, som du angav, blev ikke gemt og vises ikke igen. Angiv den igen for at gemme den.
+        api_key_remove: Fjern nøgle
+        base_url_caption: Serverens basis-URL, fx https://example.com/v1.
+        base_url_caption_locked: Opret en ny udbyder for at bruge en anden server.
+        server_description: Forbind OpenProject med en server, der bruger API'et %{api_format}, så AI-funktionerne kan bruge den. Værtens URL nedenfor afgør, hvilken server det er.
+        title_caption: Lad feltet stå tomt for at bruge et standardnavn for serveren.
       health:
-        caption: Health
-        checking_models: Checking models…
+        caption: Driftsstatus
+        checking_models: Kontrollerer modeller …
         failures:
-          one: 1 failure
-          other: "%{count} failures"
-        healthy: Healthy
-        never: Not checked yet
-        running_checks: Running checks…
+          one: 1 fejl
+          other: "%{count} fejl"
+        healthy: I orden
+        never: Ikke kontrolleret endnu
+        running_checks: Kører kontroller …
         warnings:
-          one: 1 warning
-          other: "%{count} warnings"
+          one: 1 advarsel
+          other: "%{count} advarsler"
       menu:
-        delete: Delete
-        results: Results
-        run_health_check: Run health check
+        delete: Slet
+        results: Resultater
+        run_health_check: Kør kontrol af driftsstatus
     semantic_indexes:
       activate:
         body_html: Semantisk søgning bruger <b>%{title}</b> med det samme.
@@ -158,6 +162,10 @@ da:
         success: '"%{title}" er nu det aktive semantiske indeks.'
         title: Vil du aktivere "%{title}"?
       active: Aktiv
+      automatic_indexing:
+        caption: Automatisk indeksering
+        disabled: Deaktiveret
+        enabled: Aktiveret
       box:
         empty_description: Opret et nyt semantisk indeks, så arbejdspakker kan findes ud fra betydning.
         empty_title: Der er endnu intet semantisk indeks
@@ -169,71 +177,90 @@ da:
         title: Slet semantisk indeks
       dialog:
         edit_title: Rediger "%{title}"
+        limit_reached: Der kan højst findes %{count} semantiske indekser. Slet et for at oprette et nyt.
         new_title: Nyt semantisk indeks
       form:
+        automatic_updates_caption: Når indstillingen er slået til, opdateres indekset automatisk i baggrunden, uden at brugerne skal gøre noget.
+        batch_size_caption: Antal arbejdspakker, der sendes til embedding-API'et pr. forespørgsel.
         context_token_length_caption: Det højeste antal tokens, der indlejres pr. arbejdspakke.
+        dimensions_custom_caption: Modellen understøtter brugerdefinerede dimensioner.
+        dimensions_fixed_caption: Fastlagt af modellen, som ikke understøtter brugerdefinerede dimensioner.
+        dimensions_unknown_caption: Understøttelse af brugerdefinerede dimensioner kunne ikke kontrolleres. Angiv det i modellens indstillinger.
         embedding_vector_dimensions_caption: Skal passe til den valgte model.
-        fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
-        locked_while_indexing: Model, context length and dimensions can't be changed while the semantic index is being indexed.
+        fixed_parameters: Kontekstlængde og dimensioner kan ikke ændres, efter indekset er oprettet. Brug kun en model, der er kompatibel med disse parametre.
+        locked_while_indexing: Model, kontekstlængde og dimensioner kan ikke ændres, mens det semantiske indeks bliver indekseret.
         model_caption: Kun modeller, der vides at kunne danne embeddings, vises.
+        option_too_large: "%{model} (vektorerne er for store)"
         option_unqualified: "%{model} (kan ikke længere bruges)"
       indexing:
-        failed_requests:
-          one: 1 anmodning mislykkedes.
-          other: "%{count} anmodninger mislykkedes."
+        failed_work_packages:
+          one: Indekseringen mislykkedes for 1 arbejdspakke.
+          other: Indekseringen mislykkedes for %{count} arbejdspakker.
         not_ready:
-          model_missing: The model %{model} is no longer offered by its inference provider.
-          no_connection: LLM features are switched off, or no inference provider is configured.
+          model_missing: Modellen %{model} tilbydes ikke længere af sin inferensudbyder.
+          no_connection: LLM-funktioner er slået fra, eller der er ikke konfigureret nogen inferensudbyder.
           pgvector_missing: Udvidelsen pgvector er ikke installeret. Installer den, og kør migreringerne igen for at starte indekseringen.
         progress: "%{percentage}% færdig"
+        run_failed: 'Indekseringen mislykkedes: %{error}'
       menu:
         delete: Slet
-        locked_while_active: Kan ikke slettes, mens det er aktivt.
+        disable_automatic_indexing: Deaktiver automatisk indeksering
+        enable_automatic_indexing: Aktivér automatisk indeksering
         locked_while_indexing: Kan ikke slettes under indeksering.
-      start_indexing:
-        button:
-          failed: Prøv indeksering igen
-          not_indexed: Start indeksering
-          ready: Indekser igen
-        not_indexable: Det semantiske indeks bliver allerede indekseret.
-        started: Indekseringen af "%{title}" er startet.
       states:
         failed: Mislykkedes
         indexing: Indekserer
         not_indexed: Ikke indekseret
         ready: Klar
-      stop_indexing:
-        button: Stop
-        not_indexing: Det semantiske indeks bliver ikke indekseret.
-        stopped: Indekseringen af "%{title}" er stoppet.
+      toggle_automatic_indexing:
+        disabled: Automatisk indeksering af "%{title}" er deaktiveret.
+        enabled: Automatisk indeksering af "%{title}" er aktiveret.
     llm_connections:
-      disabled_notice: LLM features need to be switched on and connected to an inference provider. Set that up here first.
+      disabled_notice: LLM-funktioner skal være slået til og forbundet med en inferensudbyder. Konfigurer det her først.
       form:
-        env_applied: The environment variables were applied on %{time}. The next database seed applies them again.
-        env_changed: The environment variables have changed since they were applied on %{time}. The new values take effect the next time the database is seeded.
-        env_pending: Environment variables configure an inference provider but have not been applied yet. The next database seed applies them.
+        env_applied: Miljøvariablerne blev anvendt %{time}. Næste gang startdata indlæses i databasen, anvendes de igen.
+        env_changed: Miljøvariablerne er ændret, siden de blev anvendt %{time}. De nye værdier træder i kraft, næste gang startdata indlæses i databasen.
+        env_pending: Miljøvariabler konfigurerer en inferensudbyder, men er ikke anvendt endnu. De anvendes, næste gang startdata indlæses i databasen.
         label_connecting: Kontakter LLM-serveren…
-        llm_features_enabled_caption: When turned off, all LLM-backed AI features stop working. The inference providers are kept.
-        llm_features_enabled_caption_env: This switch stays locked while the environment sets it.
+        llm_features_enabled_caption: Når indstillingen er slået fra, holder alle AI-funktioner, der bygger på LLM'er, op med at virke. Inferensudbyderne bevares.
+        llm_features_enabled_caption_env: Kontakten forbliver låst, så længe miljøet angiver den.
         server_group: Server
       header_description: Forbind OpenProject til en LLM-server, og se de modeller, den tilbyder.
       tabs:
-        connection: Inference providers
-        features: Konfiguration af funktioner
+        connection: Inferensudbydere
         models: Modeller
       update:
         disabled: Gemt. LLM-funktioner er slået fra i denne installation.
-        success: Saved. LLM features are switched on for this instance.
+        success: Gemt. LLM-funktioner er slået til i denne installation.
     llm_feature_bindings:
       dangling: "%{model} tilbydes ikke længere af LLM-serveren. Funktionen kører ikke, før der er valgt en anden model."
       form:
-        model_caption_ruled_out: Modeller, der vides at mangle en egenskab, som funktionen har brug for, tilbydes ikke.
-      inherit_with_default: Brug standarden (%{model})
-      inherit_without_default: Brug standarden (ingen angivet)
+        temperature:
+          caption: Højere værdier giver mere varierede svar. Hver handling kan tilsidesætte den.
+          caption_free_text: Højere værdier giver mere varierede svar. Hver handling kan tilsidesætte den. Når du gemmer, testes den med en kort forespørgsel.
+          muted_by_thinking: Sendes ikke, mens tænkning er slået til, da modellens udbyder ikke accepterer en temperatur sammen med et tænkeniveau.
+          unavailable: Gem en model, som LLM-serveren tilbyder, for at angive standardtemperaturen.
+          unsupported: Den valgte model tillader ikke en brugerdefineret temperatur.
+        thinking:
+          caption: Afvej svarenes kvalitet mod hastighed og omkostninger.
+          caption_free_text: Den værdi, som din model forventer, fx "low" eller "none" for fra. Lad feltet stå tomt for ikke at sende noget. Når du gemmer, testes den med en kort forespørgsel.
+          unavailable: Gem en model, som LLM-serveren tilbyder, for at angive tænkeniveauet.
+          unsupported: Den valgte model tillader ikke et brugerdefineret tænkeniveau.
+        thinking_levels:
+          high: Høj
+          low: Lav
+          max: Maksimal
+          medium: Mellem
+          minimal: Minimal
+          model_default: Modellens standard
+          'off': Fra
+          'on': Til
+          xhigh: Ekstra høj
+      inherit_with_default: Standardmodel (%{model})
+      inherit_without_default: Standardmodel (ingen angivet)
       option_unqualified: "%{model} (kan ikke længere bruges til denne funktion)"
       update:
-        model_incapable: Modellen til %{feature} er gemt, men serveren har netop oplyst, at den ikke understøtter %{capability}. Vælg en anden model, eller angiv egenskaben på modellen, hvis du ved bedre.
-        success: Modellen til %{feature} er gemt.
+        success_text_assistant: Tekstassistentens indstillinger er gemt.
     llm_health_status:
       create:
         success: 'Kontrollerne er kørt: %{passed} bestået, %{warnings} advarsler, %{failures} mislykkedes.'
@@ -241,10 +268,10 @@ da:
         success: Kontrollerne er kørt.
       show:
         blankslate_description: Kør kontrollerne for at finde ud af, om OpenProject kan nå LLM-serveren, om den accepterer API-nøglen, og om hver AI-funktion har en model, der kan bruges.
-        blankslate_heading: This provider has not been checked yet
+        blankslate_heading: Udbyderen er ikke kontrolleret endnu
         download: Hent rapport
         last_check: Senest kontrolleret %{datetime}.
-        provider: 'Inference provider: %{title}.'
+        provider: 'Inferensudbyder: %{title}.'
         run_checks: Kør kontroller
         running: Kører kontroller...
         summary: "%{passed} bestået, %{warnings} advarsler, %{failures} mislykkedes."
@@ -255,10 +282,13 @@ da:
         success: "%{model} er tilføjet."
       defaults:
         chat_caption: Embedding-modeller tilbydes ikke.
+        chat_caption_with_text_assistant: Embedding-modeller tilbydes ikke. Modellen til [tekstassistenten](text_assistant_url) angives på dens egen side.
+        chat_provider: Udbyder af chatmodel
         description: Bruges af AI-funktioner, der ikke selv vælger en model.
         embedding_caption: Der tilbydes kun modeller, der vides at kunne danne embeddings. [Læs mere](docs_url) om modeltyper.
         embedding_none: Ingen model vides at kunne danne embeddings. Hvis du ved, at en model kan, så åbn den i listen nedenfor, og sæt dens type til Embedding-model.
         embedding_option_unqualified: "%{model} (vides ikke at kunne danne embeddings)"
+        embedding_provider: Udbyder af embedding-model
         heading: Standardmodeller
         success: Standardmodellerne er gemt.
       destroy:
@@ -274,6 +304,7 @@ da:
         context_window: Kontekstvindue
         context_window_caption: Hvor mange tokens modellen accepterer. Lad feltet stå tomt, hvis du ikke ved det.
         context_window_known: Lad feltet stå tomt for at bruge %{value}, %{source}.
+        custom_dimensions_caption: Om funktioner kan anmode om vektorer med brugerdefinerede dimensioner.
         dimensions_caption: Hvor mange tal hver vektor har. Lad feltet stå tomt, hvis du ikke ved det.
         dimensions_known: Lad feltet stå tomt for at bruge %{value}, som blev målt, da modellens egenskaber blev tjekket.
         display_name_caption: Et valgfrit, letforståeligt navn, der vises i stedet for modellens id.
@@ -289,14 +320,14 @@ da:
       index:
         add_model: Model
         blank_description: Serveren oplyste ingen modeller. Opdater listen, når serveren kan nås, eller tilføj en manuelt.
-        blank_description_unfetched: This provider has no model list yet. It's fetched in the background after a provider is added. If it doesn't appear, use "Refresh models".
+        blank_description_unfetched: Udbyderen har endnu ingen modelliste. Den hentes i baggrunden, når en udbyder er tilføjet. Hvis den ikke vises, så brug "Opdater modeller".
         blank_title: Ingen tilgængelige modeller
         context_window: Kontekstvindue
         dimensions: Dimensioner
         filter_label: Filtrér modeller
         identifier: Model
         kind: Type
-        provider_label: Inference provider
+        provider_label: Inferensudbyder
         refresh: Opdater modeller
         source: Kilde
         source_discovered: Server
@@ -316,8 +347,17 @@ da:
       uses:
         semantic_index: Semantisk indeks "%{title}"
   attributes:
+    hybrid_score: Relevans
     semantic_similarity: Lighed
+  ee:
+    features:
+      semantic_search: Semantisk søgning
+    upsell:
+      semantic_search:
+        description: Find arbejdspakker ud fra betydning, ikke kun nøgleord. Beskriv med dine egne ord, hvad du leder efter.
+        title: Semantisk søgning
   label_search_by_meaning: Søg ud fra betydning
+  label_search_hybrid: Søg efter tekst og betydning
   llm:
     api_formats:
       anthropic: Anthropic
@@ -334,6 +374,8 @@ da:
       vertexai: Google Vertex AI
       xai: xAI
     capabilities:
+      custom_dimensions:
+        label: Brugerdefinerede dimensioner
       embeddings:
         label: Embeddings
       function_calling:
@@ -349,8 +391,7 @@ da:
       server: oplyst af serveren
     features:
       description_assistant:
-        caption: Udfører de teksthandlinger, som brugerne anvender på arbejdspakkers beskrivelser, fx korrekturlæsning, omskrivning og strukturering.
-        caption_with_link: Udfører de [teksthandlinger](text_actions_url), som brugerne anvender på arbejdspakkers beskrivelser, fx korrekturlæsning, omskrivning og strukturering.
+        caption: Kører teksthandlingerne på arbejdspakkers beskrivelser.
         label: Tekstassistent
       semantic_search:
         caption: Indekserer arbejdspakker, så de kan findes ud fra betydning frem for nøgleord.
@@ -360,7 +401,7 @@ da:
         api_format_supported: Endepunktets format kan bruges
         base_url_present: Endepunktet er konfigureret
         credentials_present: API-nøglen er gemt
-        enabled: LLM features are switched on
+        enabled: LLM-funktioner er slået til
         feature_flag: AI-funktioner er slået til
         header: Konfiguration
       errors:
@@ -368,12 +409,12 @@ da:
         catalogue_never_fetched: Modellisten er aldrig hentet fra serveren.
         catalogue_stale: Modellisten blev senest hentet %{fetched_at} og svarer måske ikke længere til det, som serveren tilbyder.
         chat_failed: Serveren afviste en forespørgsel til %{model} med status %{status}.
-        connection_disabled: The provider is configured, but LLM features are switched off, so no feature will use it.
+        connection_disabled: Udbyderen er konfigureret, men LLM-funktioner er slået fra, så ingen funktioner bruger den.
         connection_error: Serveren kunne ikke nås. Sørg for, at den kører og kan nås fra OpenProject.
         default_model_missing: "%{model} tilbydes ikke længere af serveren."
-        embedding_failed: The server refused an embedding request for %{model} with status %{status}.
+        embedding_failed: Serveren afviste en embedding-forespørgsel til %{model} med status %{status}.
         empty_completion: "%{model} svarede med en tom besked."
-        feature_flag_off: The LLM feature flag is switched off, so this provider is not used yet.
+        feature_flag_off: Funktionsflaget for LLM er slået fra, så udbyderen bruges ikke endnu.
         features_incapable: "%{features} kan ikke køre, fordi den valgte model ikke har: %{capabilities}."
         features_model_missing: "%{features} peger på en model, som serveren ikke længere tilbyder."
         invalid_api_key: Serveren afviste den gemte API-nøgle.
@@ -388,14 +429,17 @@ da:
         semantic_index_model_missing: Det aktive semantiske indeks "%{title}" er bygget med %{model}, som serveren ikke længere tilbyder. Aktivér et andet semantisk indeks, så søgning ud fra betydning bliver ved med at virke.
         server_error: Serveren svarede med status %{status}.
         ssrf_filtered: Endepunktet peger på en blokeret adresse.
-        unsupported_api_format: "%{api_format} kræver legitimationsoplysninger, som OpenProject ikke kan gemme."
+        text_assistant_settings_unfit: 'Disse indstillinger for tekstassistenten passer ikke til %{model}, så forespørgslerne tilpasser dem eller udelader dem: %{settings}. Ret dem på siden Tekstassistent.'
+        text_assistant_temperature_unused: 'Udbyderen af %{model} accepterer ikke en temperatur sammen med et tænkeniveau, så forespørgslerne udelader disse: %{settings}. Slå tænkning fra på siden Tekstassistent, eller ryd dem.'
+        unsupported_api_format: "%{api_format} kræver loginoplysninger, som OpenProject ikke kan gemme."
       features:
         active_semantic_index_intact: Det aktive semantiske indeks har stadig sin model
         bindings_resolvable: Hver funktion har en model, der kan bruges
         header: AI-funktioner
+        text_assistant_settings: Tekstassistentens indstillinger passer til dens model
       inference:
         chat_round_trip: Serveren besvarer en forespørgsel
-        embedding_round_trip: The server answers an embedding request
+        embedding_round_trip: Serveren besvarer en embedding-forespørgsel
         header: Inferens
       models:
         catalogue_fresh: Modellisten er opdateret
@@ -416,6 +460,8 @@ da:
     pgvector:
       admin_check: Databaseudvidelsen pgvector er slået til (valgfri)
       unavailable: Semantisk søgning er ikke tilgængelig, fordi udvidelsen pgvector ikke er opsat i databasen. Installer pgvector til PostgreSQL, og kør databasemigreringerne igen. [Læs mere](docs_url)
+    text_assistant_settings:
+      action_temperature: temperatur for handlingen %{action}
     verdict_states:
       supported: understøttet
       unknown: ikke kontrolleret
@@ -423,4 +469,5 @@ da:
   menus:
     admin:
       llm_connection: LLM-indstillinger
-  setting_llm_features_enabled: Enable LLMs for this instance
+      semantic_search: Semantisk søgning
+  setting_llm_features_enabled: Slå LLM'er til for denne installation

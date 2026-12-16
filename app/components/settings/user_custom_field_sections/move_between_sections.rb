@@ -34,44 +34,15 @@ module Settings
     module MoveBetweenSections
       private
 
-      def move_to_section_form(key)
-        form_with(
-          url: drop_admin_settings_user_custom_field_section_field_path(key),
-          method: :put,
-          id: move_to_section_form_id(key),
-          html: { hidden: true, role: :none }
-        ) do
-          safe_join(
-            [
-              hidden_field_tag("list_type", UserCustomFieldSection::FIELD_SORTABLE_LIST_TYPE, id: nil),
-              hidden_field_tag("prev_id", "", id: nil)
-            ]
-          )
-        end
-      end
+      def move_to_section_item(menu, key:)
+        return unless @many_sections
 
-      def move_to_section_form_id(key)
-        "move-user-field-#{key}-to-section"
-      end
-
-      def with_move_to_section_items(menu, key:, other_sections:)
-        other_sections.each do |section|
-          move_to_section_item(menu, key:, section:)
-        end
-      end
-
-      def move_to_section_item(menu, key:, section:)
         menu.with_item(
-          label: t("settings.user_custom_field_sections.label_move_to_section", name: section.name),
-          tag: :button,
-          content_arguments: {
-            type: :submit,
-            form: move_to_section_form_id(key),
-            name: "list_id",
-            value: section.id
-          }
+          label: t("settings.user_custom_field_sections.label_open_move_to_section_dialog"),
+          href: move_dialog_admin_settings_user_custom_field_section_field_path(key),
+          content_arguments: { data: { controller: "async-dialog" } }
         ) do |item|
-          item.with_leading_visual_icon(icon: :"arrow-right")
+          item.with_leading_visual_icon(icon: :"op-move")
         end
       end
     end

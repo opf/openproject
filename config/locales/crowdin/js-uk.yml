@@ -117,7 +117,6 @@ uk:
       toggle_title: Вихідний рівень
     breadcrumb: Ланцюжок навігації
     button_add: Додати
-    button_add_watcher: Додати спостерігача
     button_advanced_filter: Розширений фільтр
     button_back: Назад
     button_back_to_list_view: Повернутися до списку
@@ -349,6 +348,7 @@ uk:
     general_text_no: ні
     general_text_yes: так
     global_search:
+      all_keywords_must_be_included: Мають бути включені всі ключові слова
       all_projects: У всіх проектах
       close_search: Закрити пошук
       current_project: У цьому проекті
@@ -356,8 +356,6 @@ uk:
       direct_hit_available: Знайдено пакет робіт із точним ідентифікатором. Натисніть Enter, щоб відкрити його.
       items_available: 'Доступно стільки елементів: %{count}'
       recently_viewed: Нещодавно переглянуті
-      search_by_meaning: Шукати за змістом
-      search_mode: Режим пошуку
       search_placeholder_expanded: Шукайте пакети робіт за темою, проєктом, типом, статусом або ідентифікатором
       title:
         all_projects: всі проекти
@@ -969,11 +967,6 @@ uk:
       list: Таблиця
       timeline: Таблиця
     watchers:
-      label_add: Додати спостерігачів
-      label_discard: Скасувати вибір
-      label_error_loading: Під час завантаження спостерігачів сталася помилка
-      label_loading: завантаження спостерігачів...
-      label_search_watchers: Пошук спостерігачів
       typeahead_placeholder: Пошук можливих спостерігачів
     wiki_formatting:
       code: Інлайн-код
@@ -996,8 +989,8 @@ uk:
         addition_label: Додано до подання з періодом для порівняння
         column_incompatible: Цей стовпець не відображає зміни в режимі перегляду вихідного рівня.
         modification_label: Змінено в межах періоду для порівняння
-        previous_date_tooltip: 'Previous date: %{date}'
-        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
+        previous_date_tooltip: 'Попередня дата: %{date}'
+        previous_dates_tooltip: 'Попередні дати: %{start_date} - %{finish_date}'
         removal_label: Вилучено з подання з періодом для порівняння
       bulk_actions:
         delete: Масове видалення
@@ -1065,6 +1058,7 @@ uk:
       label_filter_add: Додати фільтр
       label_filter_by_text: Фільтрування за текстом
       label_options: Опції
+      label_related_information: Пов’язана інформація
       limited_results: 'Показати в ручному режимі сортування можна лише стільки робочих пакетів: %{count}. Зменште кількість результатів за допомогою фільтрації або виберіть автоматичне сортування.'
       message_error_during_bulk_delete: Сталася помилка під час спроби вилучення пакету робіт.
       message_successful_bulk_delete: Успішно видалено пакет робіт.
@@ -1174,6 +1168,11 @@ uk:
         title: Надати доступ до пакета робіт
       table:
         configure_button: Налаштуйте таблицю робочих пакетів
+        expansion:
+          hierarchy_collapsed: Ієрархію згорнуто.
+          hierarchy_expanded: Ієрархію розгорнуто.
+          relation_collapsed: Зв’язки стовпця %{column} згорнуто.
+          relation_expanded: Зв’язки стовпця %{column} розгорнуто.
         grid_actions_header: Дії
         grid_baseline_header: Статус порівняння
         relations_button: Зв’язки для %{work_package} у стовпці %{column}

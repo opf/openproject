@@ -30,9 +30,10 @@
 require "spec_helper"
 
 RSpec.describe Documents::OAuth::GenerateTokenService do
-  subject(:service_call) { described_class.new(user:).call }
+  subject(:service_call) { described_class.new(user:, readonly:).call }
 
   let(:user) { create(:user) }
+  let(:readonly) { false }
 
   describe "#call" do
     it "creates a new access token" do
@@ -50,6 +51,23 @@ RSpec.describe Documents::OAuth::GenerateTokenService do
 
       expect(token.resource_owner_id).to eq(user.id)
     end
+
+    it "creates a token that grants the read and write documents scopes" do
+      token = service_call.result
+
+      expect(token.scopes.to_a).to contain_exactly(OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE,
+                                                   OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE)
+    end
+
+    context "when readonly" do
+      let(:readonly) { true }
+
+      it "creates a token that only grants the read documents scope" do
+        token = service_call.result
+
+        expect(token.scopes.to_a).to eq([OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE])
+      end
+    end
   end
 
   context "with different users" do
@@ -57,8 +75,8 @@ RSpec.describe Documents::OAuth::GenerateTokenService do
     let(:user2) { create(:user) }
 
     it "creates separate tokens for different users" do
-      result1 = described_class.new(user: user1).call
-      result2 = described_class.new(user: user2).call
+      result1 = described_class.new(user: user1, readonly:).call
+      result2 = described_class.new(user: user2, readonly:).call
 
       expect(result1.result.resource_owner_id).to eq(user1.id)
       expect(result2.result.resource_owner_id).to eq(user2.id)

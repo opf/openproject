@@ -35,6 +35,7 @@ require_module_spec_helper
 RSpec.describe "Semantic index administration",
                :js, :llm_server_helpers, :selenium, :webmock,
                driver: :firefox_de,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
@@ -52,7 +53,7 @@ RSpec.describe "Semantic index administration",
   end
 
   it "fills in what the chosen model knows and keeps what was typed" do
-    visit llm_feature_bindings_path
+    visit semantic_search_path
     find_test_selector("llm-semantic-index--new-button").click
 
     within_test_selector("llm-semantic-index-dialog") do
@@ -79,8 +80,10 @@ RSpec.describe "Semantic index administration",
                                      admin_context_window: 2048)
     create(:llm_capability_verdict, inference_provider: other_provider, model_id: "nomic-embed",
                                     capability: "embeddings", state: "supported", source: "probe")
+    create(:llm_capability_verdict, inference_provider: other_provider, model_id: "nomic-embed",
+                                    capability: "custom_dimensions", state: "supported", source: "probe")
 
-    visit llm_feature_bindings_path
+    visit semantic_search_path
     find_test_selector("llm-semantic-index--new-button").click
 
     within_test_selector("llm-semantic-index-dialog") do

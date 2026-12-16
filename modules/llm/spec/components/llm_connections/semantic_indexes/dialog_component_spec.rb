@@ -36,7 +36,7 @@ RSpec.describe LlmConnections::SemanticIndexes::DialogComponent, type: :componen
   include_context "with an embedding model offered"
 
   subject(:rendered_component) do
-    with_request_url "/admin/llm_feature_bindings" do
+    with_request_url "/admin/semantic_search" do
       render_inline(described_class.new(semantic_index))
     end
   end
@@ -53,6 +53,33 @@ RSpec.describe LlmConnections::SemanticIndexes::DialogComponent, type: :componen
         text: I18n.t("button_create")
       )
       expect(page).to have_css("button[data-close-dialog-id='llm-semantic-index-dialog']", text: I18n.t("button_cancel"))
+    end
+  end
+
+  context "for a new semantic index when all slots are taken" do
+    let(:semantic_index) { SemanticIndex.new }
+
+    before { create_list(:semantic_index, SemanticIndex::SLOTS.size) }
+
+    it "explains the limit instead of offering the form" do
+      rendered_component
+
+      expect(page).to have_test_selector("llm-semantic-index--limit-reached",
+                                         text: "At most 5 semantic indexes can exist. Delete one to create another.")
+      expect(page).to have_no_css("##{LlmConnections::SemanticIndexes::FormComponent::FORM_ID}")
+      expect(page).to have_no_test_selector("llm-semantic-index--submit")
+      expect(page).to have_css("button[data-close-dialog-id='llm-semantic-index-dialog']", text: I18n.t("button_close"))
+    end
+  end
+
+  context "for a persisted semantic index when all slots are taken" do
+    let(:semantic_index) { create_list(:semantic_index, SemanticIndex::SLOTS.size).first }
+
+    it "offers the form" do
+      rendered_component
+
+      expect(page).to have_test_selector("llm-semantic-index--submit")
+      expect(page).to have_no_test_selector("llm-semantic-index--limit-reached")
     end
   end
 

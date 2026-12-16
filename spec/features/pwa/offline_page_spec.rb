@@ -30,7 +30,7 @@
 require "spec_helper"
 
 RSpec.describe "PWA offline page", :js, with_flag: { progressive_web_app: true } do
-  let(:network) { page.driver.browser.network }
+  let(:network) { page.driver.current_page.network }
 
   after do
     network.offline = false

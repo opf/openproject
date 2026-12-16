@@ -117,7 +117,6 @@ pl:
       toggle_title: Linia odniesienia
     breadcrumb: Ścieżka
     button_add: Dodaj
-    button_add_watcher: Dodaj obserwatora
     button_advanced_filter: Zaawansowane filtrowanie
     button_back: Wstecz
     button_back_to_list_view: Wróć do widoku listy
@@ -349,6 +348,7 @@ pl:
     general_text_no: nie
     general_text_yes: tak
     global_search:
+      all_keywords_must_be_included: Wszystkie słowa kluczowe muszą występować
       all_projects: We wszystkich projektach
       close_search: Zakończ wyszukiwanie
       current_project: W tym projekcie
@@ -356,8 +356,6 @@ pl:
       direct_hit_available: Znaleziono pakiet roboczy o dokładnym identyfikatorze. Aby go otworzyć, naciśnij klawisz Enter.
       items_available: 'Dostępne elementy: %{count}'
       recently_viewed: Ostatnio wyświetlane
-      search_by_meaning: Wyszukaj według znaczenia
-      search_mode: Tryb wyszukiwania
       search_placeholder_expanded: Wyszukuj pakiety robocze według tematu, projektu, typu, statusu lub identyfikatora
       title:
         all_projects: Wszystkie projekty
@@ -969,11 +967,6 @@ pl:
       list: Tabela
       timeline: Wykres Gantta
     watchers:
-      label_add: Dodawanie obserwatorów
-      label_discard: Odznacz wszystkie
-      label_error_loading: Wystąpił błąd podczas ładowania obserwatorów.
-      label_loading: ładowanie obserwatorów...
-      label_search_watchers: Szukaj obserwatorów
       typeahead_placeholder: Szukaj możliwych obserwatorów
     wiki_formatting:
       code: Inline Code
@@ -996,8 +989,8 @@ pl:
         addition_label: Dodano do wyświetlania w okresie objętym porównaniem
         column_incompatible: Ta kolumna nie pokazuje zmian w trybie Linia odniesienia.
         modification_label: Zmodyfikowano w okresie objętym porównaniem
-        previous_date_tooltip: 'Previous date: %{date}'
-        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
+        previous_date_tooltip: 'Poprzednia data: %{date}'
+        previous_dates_tooltip: 'Poprzednie daty: %{start_date} - %{finish_date}'
         removal_label: Usunięto z wyświetlania w okresie objętym porównaniem
       bulk_actions:
         delete: Masowe usuwanie
@@ -1065,6 +1058,7 @@ pl:
       label_filter_add: Dodaj filtr
       label_filter_by_text: Filtruj według tekstu
       label_options: Opcje
+      label_related_information: Powiązane informacje
       limited_results: W trybie sortowania ręcznego można pokazać tylko ograniczoną liczbę pakietów roboczych (%{count}). Zmniejsz liczbę wyników filtrowania lub przełącz na sortowanie automatyczne.
       message_error_during_bulk_delete: Wystąpił błąd podczas próby usunięcia zadania.
       message_successful_bulk_delete: Pomyślnie usunięto zadania.
@@ -1174,6 +1168,11 @@ pl:
         title: Udostępnij pakiet roboczy
       table:
         configure_button: Konfiguruj tabelę pakietów roboczych
+        expansion:
+          hierarchy_collapsed: Zwinięto hierarchię.
+          hierarchy_expanded: Rozwinięto hierarchię.
+          relation_collapsed: Zwinięto relacje w kolumnie %{column}.
+          relation_expanded: Rozwinięto relacje w kolumnie %{column}.
         grid_actions_header: Działania
         grid_baseline_header: Status porównania
         relations_button: Relacje w %{column} dla %{work_package}

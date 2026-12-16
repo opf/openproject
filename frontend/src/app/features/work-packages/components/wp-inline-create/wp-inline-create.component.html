@@ -11,27 +11,25 @@
           <button
             primerButton
             scheme="link"
-            leadingIcon="plus"
             [class.wp-inline-create--split-link]="hasReferenceClass"
             [opAutofocus]="focus && focusTarget === 'create'"
             opAutofocusOnlyWhenFocusLost
             (click)="handleAddRowClick()"
             aria-haspopup="true"
             data-test-selector="op-wp-inline-create"
-            >{{ text.create }}</button>
+            ><svg plus-icon leadingVisual size="small"></svg>{{ text.create }}</button>
         }
         @if (canReference()) {
           <button
             primerButton
             scheme="link"
-            leadingIcon="link"
             class="wp-inline-create--split-link"
             [opAutofocus]="focus && focusTarget === 'reference'"
             opAutofocusOnlyWhenFocusLost
             (click)="handleReferenceClick()"
             aria-haspopup="true"
             data-test-selector="op-wp-inline-create-reference"
-            >{{ text.reference }}</button>
+            ><svg link-icon leadingVisual size="small"></svg>{{ text.reference }}</button>
         }
       </td>
     </tr>

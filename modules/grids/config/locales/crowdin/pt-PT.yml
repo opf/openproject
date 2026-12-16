@@ -12,8 +12,8 @@ pt-PT:
       models:
         grids/grid:
           end_before_start: o valor final tem de ser maior que o valor inicial.
-          invalid_query: reference a query that does not belong to you and the project.
-          query_unchangeable: cannot have their query replaced once it is set.
+          invalid_query: faz referência a uma consulta que não pertence a si nem ao projeto.
+          query_unchangeable: não pode ter a sua consulta substituída depois de esta ser definida.
           outside: está fora da rede.
           overlaps: sobreposição.
     models:

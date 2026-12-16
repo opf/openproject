@@ -88,6 +88,8 @@ fa:
         injects_type_template: درج الگوی نوع بسته کاری
         label: برچسب
         prompt: پرامپت
+        result_mode: Result
+        temperature: Temperature
         types: انواع بسته کاری
         usage_scope: دامنه
       ai/text_transform_run:
@@ -476,6 +478,7 @@ fa:
         avatar_type: نوع آواتار
         button_update_alerts: هشدارهای به‌روزرسانی
         button_update_look_and_feel: به‌روزرسانی ظاهر
+        button_update_search: Update search
         button_update_user_information: به‌روزرسانی پروفایل
         comments_sorting: نمایش فعالیت بسته کاری مرتب‌شده بر اساس
         daily_reminders: یادآوری‌های روزانه
@@ -488,6 +491,7 @@ fa:
         force_light_theme_contrast_caption: هنگام انتخاب حالت رنگ خودکار، از نسخه با کنتراست بالای حالت روشن استفاده می‌کند.
         header_alerts: هشدارها
         header_look_and_feel: ظاهر
+        header_search: Search
         impaired: حالت دسترسی
         increase_contrast: افزایش کنتراست
         increase_contrast_caption: حالت کنتراست بالا را برای حالت رنگی انتخاب‌شده فعال می‌کند.
@@ -495,6 +499,11 @@ fa:
         mode_guideline: برخی حالت‌ها برای دسترس‌پذیری و خوانایی، رنگ‌های سفارشی پوسته را بازنویسی می‌کنند. برای پشتیبانی کامل از پوسته سفارشی، حالت روشن را انتخاب کنید.
         require_double_click_for_inline_edit: برای ویرایش فیلدها دوبار کلیک لازم باشد
         require_double_click_for_inline_edit_caption: در صورت فعال‌بودن این گزینه، یک کلیک دیگر فیلد را برای ویرایش باز نمی‌کند و انتخاب و کپی متن، مثلاً در توضیحات بسته کاری، آسان‌تر می‌شود.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: حالت رنگ
         time_format: قالب ساعت
         time_zone: منطقه زمانی
@@ -551,6 +560,7 @@ fa:
         duration: مدت
         end_deletion: پایان حذف
         end_insertion: پایان درج
+        external_links: External links
         identifier: شناسه
         ignore_non_working_days: نادیده‌گرفتن روزهای غیرکاری
         include_non_working_days:
@@ -690,6 +700,14 @@ fa:
         user_in_ldap_managed_department: این کاربر به واحد سازمانی‌ای تعلق دارد که با همگام‌سازی LDAP مدیریت می‌شود و قابل انتقال نیست.
         wrong_length: طول نادرست است (باید %{count} نویسه باشد).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -926,6 +944,7 @@ fa:
               forbidden: 'Timestampها دارای مقادیر ممنوع هستند: %{values}'
               format: "%{message}"
               invalid: 'Timestampها دارای مقادیر نامعتبر هستند: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Query فقط توسط مالک آن قابل تغییر است.
           filters:
             custom_fields:
@@ -964,6 +983,16 @@ fa:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: مدت‌زمان‌ها باید اعداد مثبت باشند.
               hours_per_day_are_missing: تعداد ساعات روزانه باید تعریف شود.
               hours_per_day_is_out_of_bounds: ساعات روزانه نمی‌تواند بیشتر از ۲۴ باشد
@@ -1057,6 +1086,7 @@ fa:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: دسته انتخاب شده وجود ندارد.
@@ -1676,7 +1706,6 @@ fa:
       connection_check:
         authorization:
           administrator: Jira administrator
-          credentials_accepted: Credentials accepted
           header: Authorization
         configuration:
           credentials_present: Credentials
@@ -1696,9 +1725,12 @@ fa:
           basic_auth_password_missing: No password is entered for basic auth.
           basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
           basic_auth_username_missing: No username is entered for basic auth.
-          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: The server at this URL did not answer with JSON. Check the URL.
           invalid_url: Enter a valid URL that starts with http:// or https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
           not_found: The server at this URL has no Jira API. Check the URL.
           not_jira: The server at this URL did not answer like Jira. Check the URL.
@@ -1706,6 +1738,7 @@ fa:
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
           ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
           unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
@@ -1715,6 +1748,7 @@ fa:
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
+          credentials_accepted: Credentials accepted
           header: Jira server
           reachable: Server reachable
           responds_as_jira: Responds as Jira
@@ -1775,36 +1809,48 @@ fa:
             title: ایجاد فیلدهای سفارشی
           JiraCreateLabelsJob:
             title: ایجاد برچسب‌ها
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: ایجاد روابط والد و فرزند برای «%{jira_project_name}»
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: ایجاد پروژه «%{jira_project_name}»
           JiraCreateProjectRoleJob:
             title: ایجاد نقش پروژه «JiraMember»
           JiraCreateProjectTimeEntriesJob:
             title: ایجاد ورودی‌های ثبت زمان برای «%{jira_project_name}»
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: ایجاد نسخه‌ها برای «%{jira_project_name}»
           JiraCreateProjectWorkPackagesJob:
             title: ایجاد بسته‌های کاری «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: ایجاد کاربران
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: دریافت پیوست‌های بسته‌های کاری «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: دریافت فیلدهای سفارشی
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: دریافت انواع مسئله
           JiraFetchPrioritiesJob:
             title: دریافت اولویت‌ها
           JiraFetchProjectBoardsJob:
             title: Fetch boards for project '%{jira_project_name}'
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: دریافت مسائل پروژه «%{jira_project_name}»
           JiraFetchProjectVersionsJob:
@@ -2018,8 +2064,8 @@ fa:
               rest_line_text: ''
               title: دریافت پیکربندی Jira
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -2027,8 +2073,8 @@ fa:
               rest_line_text: Downloading attachments for %{projects_number} more projects
               title: Download attachments
             '2':
-              rest_line_text: Fetching issues, boards and versions for %{projects_number} more projects
-              title: Fetch project issues, boards and versions
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Fetch users, sprints and custom fields
@@ -2037,19 +2083,19 @@ fa:
               title: ایجاد کاربران، گروه‌ها و عضویت‌ها
             '5':
               rest_line_text: ''
-              title: ایجاد نقش‌ها و فیلدهای سفارشی
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: در حال ایجاد %{projects_number} پروژه دیگر
               title: ایجاد پروژه‌ها
             '7':
-              rest_line_text: Creating versions and sprints for %{projects_number} more projects
-              title: Create project versions and sprints
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: در حال ایجاد بسته‌های کاری برای %{projects_number} پروژه دیگر
               title: ایجاد بسته‌های کاری
             '9':
-              rest_line_text: در حال ایجاد روابط والد و فرزند از زیرکارها برای %{projects_number} پروژه دیگر
-              title: ایجاد روابط والد و فرزند از زیرکارها
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: گذرواژه احراز هویت پایه نامعتبر است. اطلاعات ورود در پیکربندی را بررسی کنید.
         basic_auth_username_invalid: نام کاربری احراز هویت پایه نامعتبر است. اطلاعات ورود در پیکربندی را بررسی کنید.
@@ -2340,13 +2386,21 @@ fa:
       form:
         injects_type_template_caption: اگر فعال باشد، الگوی توضیحات نوع بسته کاری به‌طور خودکار به پرامپت افزوده می‌شود. پرامپت باید شامل دستورهایی درباره نحوه استفاده از الگو باشد.
         label_caption: این نامی است که کاربران در ویرایشگر خواهند دید.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: انتخاب انواع
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: انواع بسته کاری‌ای را اضافه کنید که این عملیات باید برای آن‌ها در دسترس باشد. همه گونه‌های موجود به‌طور خودکار شامل خواهند شد.
         usage_scope_caption: 'می‌توانید محل نمایش این عملیات را محدود کنید: همه‌جا (از جمله دیدگاه‌ها، ویکی‌ها و فیلدهای سفارشی)، برای همه انواع بسته کاری، یا فقط برای انواع مشخصی از بسته کاری.'
       index:
+        assistant_details_title: Assistant details
         description: دستیار متن، عملیات مبتنی بر مدل زبانی بزرگ (LLM) را برای کمک به نوشتن، سازمان‌دهی و بازبینی متن توضیحات بسته کاری در اختیار کاربران می‌گذارد. اینجا می‌توانید با پرامپت‌ها و دستورهای خود عملیات جدید بسازید.
         label_add_action: عملیات
         label_aria_add_action: افزودن عملیات
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: عملیات
       index_component:
         blank_slate:
@@ -2358,12 +2412,28 @@ fa:
         title: عملیات
       new:
         title: عملیات متنی جدید
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: منوی عملیات
         label_toggle: تغییر وضعیت %{label}
         scope_specific_work_package_types:
           one: "%{count} نوع بسته کاری"
           other: "%{count} نوع بسته کاری"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: همه انواع بسته کاری
         everywhere: همه‌جا
@@ -2431,12 +2501,14 @@ fa:
       pane:
         cancel: لغو
         close: بستن
+        copied: Copied
         copy: کپی
         discard: کنارگذاشتن
         editor_gone: ویرایشگر دیگر باز نیست؛ بنابراین متن قابل جایگزینی نیست، اما همچنان می‌توانید آن را کپی کنید.
         failed_title: تولید ناموفق بود
         generating: در حال تولید…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: جایگزینی
         request_failed: The request failed. Close the result and try again.
         selection_gone: متن انتخاب‌شده دیگر وجود ندارد و نمی‌توان آن را جایگزین کرد، اما همچنان می‌توانید کپی کنید.
@@ -2445,6 +2517,7 @@ fa:
         title: نتیجه هوش مصنوعی
         try_again: تلاش دوباره
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: محتوا
     is_active: در حال حاضر نمایش داده می‌شود
     is_inactive: در حال حاضر نمایش داده نمی‌شود
@@ -2493,6 +2566,8 @@ fa:
         date: YYYY-MM-DD (فقط تاریخ ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (هر تاریخ‌وزمان سازگار با ISO 8601)
         duration: مدت‌زمان ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: انتظار می‌رفت CONTENT-TYPE برابر '%{content_type}' باشد، اما '%{actual}' دریافت شد.
       invalid_format: 'قالب ویژگی ''%{property}'' نامعتبر است: قالبی مانند ''%{expected_format}'' انتظار می‌رفت، اما ''%{actual}'' دریافت شد.'
       invalid_json: این درخواست را نمی توان به عنوان JSON تجزیه کرد.
@@ -3273,6 +3348,7 @@ fa:
       department_created: واحد سازمانی با موفقیت ایجاد شد.
       user_added: کاربر با موفقیت به واحد سازمانی اضافه شد.
       user_removed: کاربر با موفقیت از واحد سازمانی حذف شد.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: انتقال کاربر
       description: "%{user} اکنون عضو %{from_department} است. انتقال او باعث حذف عضویت از آن واحد خواهد شد."
@@ -3356,7 +3432,7 @@ fa:
       board_view: بردهای پیشرفته
       calculated_values: مقادیر محاسبه‌شده
       capture_external_links: ثبت پیوندهای خارجی
-      custom_actions: اقدام‌های سفارشی
+      custom_actions: Automations
       custom_field_hierarchies: سلسله‌مراتب‌ها
       customize_life_cycle: سفارشی‌سازی چرخه عمر
       define_custom_style: پوسته و لوگوی سفارشی
@@ -3621,9 +3697,11 @@ fa:
       heading: PDF آزمایشی
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: به‌طور پیش‌فرض همه ویژگی‌هایی که به‌عنوان ستون در فهرست بسته کاری اضافه شده‌اند انتخاب می‌شوند. فیلدهای متن بلند در جدول ویژگی‌ها در دسترس نیستند، اما می‌توانند زیر آن نمایش داده شوند.
         input_caption_required: خروجی‌گرفتن از نما بدون هیچ ستونی ممکن نیست. لطفاً حداقل یک ستون اضافه کنید.
         input_caption_table: به‌طور پیش‌فرض همه ویژگی‌هایی که به‌عنوان ستون در فهرست بسته کاری اضافه شده‌اند انتخاب می‌شوند. فیلدهای متن بلند در خروجی‌های مبتنی بر جدول در دسترس نیستند.
+        input_label_gantt: Add columns next to the chart
         input_label_report: افزودن ستون‌ها به جدول ویژگی‌ها
       format:
         label: قالب فایل
@@ -3636,7 +3714,8 @@ fa:
             label: XLS
       pdf:
         column_width:
-          label: عرض ستون جدول
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: متوسط
             narrow: باریک
@@ -3654,6 +3733,12 @@ fa:
             table:
               caption: فهرست بسته‌های کاری را در جدولی با ستون‌های دلخواه خروجی بگیرید.
               label: جدول
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: سطح بزرگ‌نمایی تاریخ‌های نمایش‌داده‌شده در نمودار را انتخاب کنید.
           label: سطوح بزرگ‌نمایی
@@ -3952,6 +4037,10 @@ fa:
         passed: موفق
         skipped: ردشده
         warning: هشدار
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: این نما را به موارد دلخواه اضافه کنید تا در نوار کناری نماهای ذخیره‌شده در سمت چپ قرار گیرد.
@@ -3968,37 +4057,33 @@ fa:
     blocks:
       community: جامعه OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Customize types with shared or project-specific workflows and forms.
-              title: گونه‌های نوع
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
-              title: Agile reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
-              title: AI Text Assistant
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organize and find related work packages more easily.
-              title: Work package labels
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
-              title: Extended resource management
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
-              title: Enhanced accessibility
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connect external AI assistants to OpenProject.
-              title: MCP Server released to Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'این نسخه شامل قابلیت‌ها و بهبودهای جدید متنوعی است، از جمله:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: درباره قابلیت‌های جدید و به‌روزرسانی‌های محصول بخوانید.
@@ -5903,6 +5988,7 @@ fa:
   permission_export_work_packages: خروجی‌گرفتن از بسته‌های کاری
   permission_header_for_project_module_work_package_tracking: بسته‌های کاری و نمودارهای گانت
   permission_import_work_packages: واردسازی بسته‌های کاری
+  permission_introspection: خواندن نسخه در حال اجرای OpenProject Core و SHA ساخت
   permission_invite_members_by_email: دعوت اعضا از طریق ایمیل
   permission_invite_members_by_email_explanation: 'به کاربران اجازه می‌دهد اعضای جدید را از طریق ایمیل دعوت کنند. کاربران دعوت‌شده ایمیلی با پیوند تنظیم گذرواژه و فعال‌سازی حساب دریافت می‌کنند. وابسته به مجوز مدیریت اعضا است.
 
@@ -6611,6 +6697,8 @@ fa:
   setting_after_login_default_redirect_url_example_html: 'اگر Back Link ارائه نشده باشد، مسیر پیش‌فرضی برای Redirect کاربران پس از ورود تنظیم کنید. اگر تنظیم نشود به صفحه خانه هدایت می‌شود. <br/> نمونه: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: پروتکل‌های پیوند مجاز
   setting_allowed_link_protocols_text_html: اجازه دهید این پروتکل‌ها به‌صورت پیوند در توضیحات بسته کاری، فیلدهای متن بلند و دیدگاه‌ها Render شوند. برای مثال %{tel_code} یا %{element_code}. در هر خط یک پروتکل وارد کنید. <br/> پروتکل‌های %{http_code}، %{https_code} و %{mailto_code} همیشه مجاز هستند.
   setting_antivirus_scan_action: اقدام برای فایل آلوده
@@ -6688,6 +6776,8 @@ fa:
     '
   setting_date_format: تاریخ
   setting_default_language: زبان پیش‌فرض
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: ماژول‌های فعال پیش‌فرض برای پروژه‌های جدید
   setting_default_projects_public: پروژه‌های جدید به‌طور پیش‌فرض عمومی هستند
   setting_default_projects_wiki: فعال‌کردن قابلیت ویکی برای پروژه‌های جدید به‌صورت پیش‌فرض
@@ -6843,9 +6933,9 @@ fa:
   setting_work_package_multiple_versions: چند نسخه هدف
   setting_work_package_properties: ویژگی‌های بسته کاری
   setting_work_package_startdate_is_adddate: استفاده از تاریخ فعلی به‌عنوان تاریخ شروع بسته‌های کاری جدید
-  setting_work_packages_identifier_classic: توالی عددی سراسری نمونه (پیش‌فرض)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'هر بسته کاری یک شماره ترتیبی از ۱ دریافت می‌کند (برای مثال #1234). شماره‌ها در کل نمونه یکتا هستند و حتی با انتقال بسته کاری بین پروژه‌ها ثابت می‌مانند.'
-  setting_work_packages_identifier_semantic: شناسه‌های معنایی مبتنی بر پروژه
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: هر پروژه یک شناسه یکتای پروژه دارد که به ابتدای شماره افزوده می‌شود (برای مثال PROJ-11). شماره‌گذاری هر پروژه از ۱ شروع می‌شود. اگر بسته کاری به پروژه دیگری منتقل شود، شناسه جدید تولید می‌شود اما شناسه قبلی همچنان کار خواهد کرد.
   setting_work_packages_projects_export_limit: محدودیت صادرات بسته‌های کاری / پروژه‌ها
   setting_work_packages_projects_export_limit_text: 'حداکثر تعداد بسته‌های کاری یا پروژه‌هایی که می‌توان در یک خروجی قرار داد. خروجی‌های بزرگ‌تر تا این حد بریده می‌شوند.
@@ -6900,9 +6990,6 @@ fa:
 
         '
       registration: ثبت‌نام
-      remapping_existing_users_hint: 'در صورت فعال‌بودن، به هر ارائه‌دهنده هویت پیکربندی‌شده اجازه می‌دهد براساس نام کاربری، کاربران موجود را وارد کند حتی اگر کاربر قبلاً از طریق آن ارائه‌دهنده وارد نشده باشد. این گزینه هنگام مهاجرت نمونه OpenProject به ارائه‌دهنده SSO جدید مفید است، اما هنگام استفاده از ارائه‌دهنده‌ای که همه کاربران نمونه به آن اعتماد ندارند توصیه نمی‌شود.
-
-        '
       sso: ورود یکپارچه (SSO)
     brute_force_prevention: مسدودسازی خودکار کاربر
     date_format:
@@ -7045,7 +7132,10 @@ fa:
         label_built_in_attribute_actions: اقدام‌های ویژگی داخلی
       custom_field_row_component:
         label_user_custom_field_actions: اقدام‌های ویژگی کاربر
-      label_move_to_section: Move to %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: افزودن ویژگی کاربر
         label_edit_section: ویرایش عنوان
@@ -7399,6 +7489,8 @@ fa:
     help_and_support: راهنما و پشتیبانی
   total_progress: پیشرفت کل
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: موردی وجود ندارد
   types:
     aspect_descriptions:
@@ -8192,6 +8284,13 @@ fa:
       relates_to_description: یک پیوند قابل مشاهده بین دو بسته کاری بدون اثر اضافی ایجاد می‌کند
       required_description: این بسته کاری را به‌عنوان پیش‌نیاز مورد مرتبط علامت می‌زند
       requires_description: بسته کاری مرتبط را به‌عنوان پیش‌نیاز این مورد علامت می‌زند
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: بسته کاری %{work_package} اکنون به شما اختصاص داده شده است.
@@ -8471,6 +8570,9 @@ fa:
         link_message: گردش‌کارها را در بخش مدیریت پیکربندی کنید.
         message: برای نقش «ویرایشگر بسته کاری» گردش‌کاری پیکربندی نشده است. بدون گردش‌کار، کاربری که بسته با او به اشتراک گذاشته شده نمی‌تواند وضعیت بسته کاری را تغییر دهد. گردش‌کارها قابل کپی هستند. یک نوع منبع (مثلاً «وظیفه») و یک نقش منبع (مثلاً «عضو») انتخاب کنید، سپس نوع‌های مقصد را برگزینید. برای شروع می‌توانید همه نوع‌ها را به‌عنوان مقصد انتخاب کنید. در پایان نقش «ویرایشگر بسته کاری» را به‌عنوان مقصد انتخاب کرده و «کپی» را بزنید. پس از ایجاد مقادیر پیش‌فرض، گردش‌کارها را مانند سایر نقش‌ها تنظیم دقیق کنید.
         title: گردش‌کار اشتراک‌گذاری بسته کاری وجود ندارد
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

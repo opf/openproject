@@ -170,6 +170,55 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
     end
   end
 
+  it "highlights the syntax of a code block in the chosen language and stores the language" do
+    visit document_path(document)
+    expect(page).to have_test_selector("blocknote-document-description")
+
+    editor.insert_code_block("puts 'hello'", language: "Ruby")
+
+    expect(editor.element).to have_css("[data-content-type='codeBlock'] code span[style*='--shiki']")
+    expect(editor.code_block_language_picker_background).to start_with("rgba(0, 0, 0, 0) none")
+    editor.wait_for_autosave { document.reload.description&.include?("```ruby\nputs 'hello'\n```") }
+  end
+
+  it "renders a Mermaid diagram and stores its source as a mermaid code block" do
+    visit document_path(document)
+    expect(page).to have_test_selector("blocknote-document-description")
+
+    editor.insert_diagram
+
+    expect(editor.element).to have_css("[data-content-type='diagram'] svg")
+    editor.wait_for_autosave do
+      document.reload.description&.include?("```mermaid\ngraph TD\n    A[Start] --> B[Stop]\n```")
+    end
+  end
+
+  it "renders a Mermaid diagram without running the scripts in its source" do
+    visit document_path(document)
+    expect(page).to have_test_selector("blocknote-document-description")
+    page.execute_script("window.mermaidXssCalls = []; window.mermaidXss = () => window.mermaidXssCalls.push('called');")
+
+    malicious_lines = [
+      'C["<img src=x onerror=mermaidXss()>"]',
+      'D["<script>mermaidXss()</script>"]',
+      "click A call mermaidXss()",
+      'click B href "javascript:mermaidXss()"'
+    ]
+    editor.insert_diagram(malicious_lines.map { |line| "\n#{line}" }.join)
+
+    diagram = editor.element.find("[data-content-type='diagram']")
+    expect(diagram).to have_css("svg g[id*='flowchart-D-']")
+    expect(diagram).to have_no_css("img, script, foreignObject, [onerror]")
+    expect(diagram).to have_no_css("a[href^='javascript:'], a[*|href^='javascript:']")
+
+    diagram.find("svg g[id*='flowchart-A-']").click
+    expect(page.evaluate_script("window.mermaidXssCalls")).to be_empty
+
+    editor.wait_for_autosave do
+      document.reload.description&.include?("click B href \"javascript:mermaidXss()\"\n```")
+    end
+  end
+
   context "when running with a relative_url_root and non-proxied frontend assets",
           js: false,
           with_env: { "OPENPROJECT_DISABLE_DEV_ASSET_PROXY" => "1" } do

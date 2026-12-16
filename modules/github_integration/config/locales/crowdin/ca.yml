@@ -62,7 +62,6 @@ ca:
   label_github_webhook_secret: Secret del webhook
   notice_deploy_target_created: S'ha creat la destinació de desplegament
   notice_deploy_target_destroyed: S'ha suprimit la destinació de desplegament
-  permission_introspection: Llegir la versió del nucli d'OpenProject en execució i l'SHA de la compilació
   permission_show_github_content: Mostra el contingut de GitHub
   plugin_openproject_github_integration:
     description: Integra OpenProject i GitHub per a un flux de treball millor

@@ -45,8 +45,7 @@ import { QUERY_SORT_BY_ASC, QUERY_SORT_BY_DESC, QuerySortByResource } from 'core
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
 import { HAL_NEW_RESOURCE_ID } from 'core-app/features/hal/helpers/is-new-resource';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
-import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
-import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
+import { PrimerButtonComponent, PrimerButtonLeadingVisualDirective } from 'core-app/shared/components/primer/button.component';
 import { WorkPackageInlineCreateComponent } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.component';
 import { WorkPackageInlineCreateService } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.service';
 import { WorkPackageCreateService } from 'core-app/features/work-packages/components/wp-new/wp-create.service';
@@ -68,6 +67,14 @@ import { TextDisplayField } from 'core-app/shared/components/fields/display/fiel
 import { FocusHelperService } from 'core-app/shared/directives/focus/focus-helper';
 import { AutofocusDirective } from 'core-app/shared/directives/focus/autofocus.directive';
 import { NoResultsActionDirective, NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
+import { OcticonOutletDirective } from 'core-app/shared/components/primer/octicon-outlet.directive';
+import {
+  LinkIconComponent,
+  OpHierarchyIconComponent,
+  OpSortByIconComponent,
+  PlusIconComponent,
+  TriangleDownIconComponent,
+} from '@openproject/octicons-angular';
 import { nextFrame, nextTask } from 'core-common/testing/timing';
 import {
   buildColumn, buildQuery, FakeDragAndDropService, harnessProviders, initializeViewServices,
@@ -427,7 +434,19 @@ function configureTableModule():void {
   vi.spyOn(OpenprojectWorkPackagesModule, 'bootstrapAttributeGroups').mockImplementation(() => undefined);
   TestBed.overrideModule(OpenprojectWorkPackagesModule, {
     set: {
-      imports: [CommonModule, NoResultsComponent, NoResultsActionDirective, PrimerButtonComponent, DynamicIconDirective],
+      imports: [
+        CommonModule,
+        NoResultsComponent,
+        NoResultsActionDirective,
+        PrimerButtonComponent,
+        PrimerButtonLeadingVisualDirective,
+        PlusIconComponent,
+        LinkIconComponent,
+        OpSortByIconComponent,
+        OpHierarchyIconComponent,
+        OcticonOutletDirective,
+        TriangleDownIconComponent,
+      ],
       declarations: [WorkPackagesTableComponent, WorkPackageInlineCreateComponent, WorkPackageTableSumsRowController, SortHeaderDirective, AutofocusDirective],
       exports: [WorkPackagesTableComponent],
       providers: [
@@ -888,7 +907,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
       expect(sortStates()).toEqual([null, null, null]);
       expect(screen.getByRole('treegrid')).toHaveAccessibleDescription('Sorted manually.');
-      expect(headerRow().querySelector('svg.octicon-op-sort-by path')).toBeInTheDocument();
+      expect(headerRow().querySelector('svg[op-sort-by-icon].octicon-op-sort-by path')?.getAttribute('d')).toBeTruthy();
     });
   });
 
@@ -1025,7 +1044,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
       buttons.forEach((button) => {
         expect(button).toHaveClass('Button', 'Button--link');
-        expect(button.querySelector('.Button-leadingVisual svg.octicon')).toBeInTheDocument();
+        expect(button.querySelector('.Button-leadingVisual svg.octicon path')?.getAttribute('d')).toBeTruthy();
       });
     });
 
@@ -1060,6 +1079,12 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
     describe('with no results', () => {
       const blankslateAction = () => within(emptySection()!).getByRole('button', { name: 'Create new work package' });
+
+      it('shows the work packages icon in the blankslate', async () => {
+        await mount(inlineCreate, []);
+
+        expect(emptySection()!.querySelector('svg[op-work-packages-icon].blankslate-icon path')?.getAttribute('d')).toBeTruthy();
+      });
 
       it('never paints the blankslate and the create row together', async () => {
         await mount(inlineCreate, []);

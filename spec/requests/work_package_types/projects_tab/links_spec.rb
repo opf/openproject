@@ -47,8 +47,7 @@ RSpec.describe "Adding and removing a work package type's projects", :skip_csrf,
 
   def switch_dialog_id = WorkPackageTypes::ProjectsTab::SwitchConfirmDialogComponent::DIALOG_ID
 
-  # The dialog arrives inside a turbo-stream template, whose contents Capybara does not enter.
-  def streamed_dialog = Capybara.string(Nokogiri::HTML5.fragment(response.body).css("template").inner_html)
+  def streamed_dialog = turbo_stream_templates
 
   describe "GET link/new" do
     subject do

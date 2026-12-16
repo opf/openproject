@@ -117,7 +117,6 @@ eo:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Aldoni
-    button_add_watcher: Aldoni observanton
     button_advanced_filter: Altnivela filtrilo
     button_back: Reen
     button_back_to_list_view: Reen al la listo
@@ -349,6 +348,7 @@ eo:
     general_text_no: ne
     general_text_yes: jes
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: En ĉiuj projektoj
       close_search: Fermi serĉon
       current_project: En tiu ĉi projekto
@@ -356,8 +356,6 @@ eo:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} haveblaj aĵoj"
       recently_viewed: Lastatempe vidita
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: ĉiuj projektoj
@@ -951,11 +949,6 @@ eo:
       list: Tabelo
       timeline: Gantt
     watchers:
-      label_add: Aldoni observantojn
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Serĉi atentantojn
       typeahead_placeholder: Serĉi por eblaj atentantoj
     wiki_formatting:
       code: Enlinia Kodo
@@ -1047,6 +1040,7 @@ eo:
       label_filter_add: Aldoni filtrilon
       label_filter_by_text: Filtri laŭ teksto
       label_options: Opcioj
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: An error occurred while trying to delete work packages.
       message_successful_bulk_delete: Sukcese forigita laborpakaĵo.
@@ -1152,6 +1146,11 @@ eo:
         title: Share work package
       table:
         configure_button: Agordi laborpakaĵan tabelon
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

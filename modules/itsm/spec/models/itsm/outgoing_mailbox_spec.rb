@@ -82,6 +82,12 @@ RSpec.describe ITSM::OutgoingMailbox do
     it { is_expected.not_to be_valid }
   end
 
+  context "with an invalid sender email" do
+    let(:sender_email) { "support" }
+
+    it { is_expected.not_to be_valid }
+  end
+
   context "with a sender email in mixed case and surrounding whitespace" do
     let(:sender_email) { " Support@Example.COM " }
 

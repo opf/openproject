@@ -102,11 +102,7 @@ class EditField
 
   def clear(with_backspace: false)
     if with_backspace
-      if using_cuprite?
-        clear_input_field_contents(input_element)
-      else
-        input_element.set(" ", fill_options: { clear: :backspace })
-      end
+      clear_input_field_contents(input_element)
     else
       input_element.native.clear
     end
@@ -232,9 +228,6 @@ class EditField
     scroll_to_element(input_element, block: :nearest)
     if autocompleter_field?
       autocomplete(content)
-    elsif using_cuprite?
-      clear_input_field_contents(input_element)
-      input_element.fill_in with: content
     else
       # A normal fill_in would cause the focus loss on the input for empty strings.
       # Thus the form would be submitted.

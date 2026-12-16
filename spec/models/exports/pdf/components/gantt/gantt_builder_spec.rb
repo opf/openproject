@@ -80,6 +80,29 @@ RSpec.describe Exports::PDF::Components::Gantt::GanttBuilder do
       expect(page_width - page.width).to be < page.columns.first.width
     end
 
+    context "with the work package ID repeated" do
+      let(:pages) do
+        builder_class.new(pdf, column_width).build(work_packages, {}, query, query_columns, cell_value:, repeat_id: true)
+      end
+      let(:later_pages) { pages.reject { |page| page.index == 0 } }
+      let(:first_page_ids) { first_pages.first.rows.map { |row| row.text_lines.first.text } }
+
+      it "starts every later page with an ID column in front of the date columns", :aggregate_failures do
+        expect(later_pages).not_to be_empty
+        later_pages.each do |page|
+          expect(page.text_columns.map(&:caption)).to eq([WorkPackage.human_attribute_name(:id)])
+          expect(page.text_columns.first.left).to eq(0.0)
+          expect(text_area_width(page)).to be_within(0.001).of(page.text_columns.first.right)
+          expect(page.rows.map { |row| row.text_lines.sole.text }).to eq(first_page_ids)
+          expect(page.width).to be <= page_width + 0.001
+        end
+      end
+
+      it "keeps the date column width identical on every page" do
+        expect(date_column_widths(pages).size).to eq(1)
+      end
+    end
+
     context "with more rows than fit on one page" do
       let(:row_count) { 40 }
 

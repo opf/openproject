@@ -20,7 +20,15 @@ properties:
 
       # Conditions
 
-      **Permission** requires admin privileges
+      **Permission** requires admin privileges or introspection
+  coreSha:
+    type: string
+    description: |-
+      The commit SHA the instance was built from
+
+      # Conditions
+
+      **Permission** requires admin privileges or introspection
   _links:
     type: object
     required:
@@ -118,6 +126,7 @@ examples:
   - _type: Root
     instanceName: OpenProject
     coreVersion: 12.1.0
+    coreSha: b86f391bf02c345e934ca8a945d83fc82d2063ef
     _links:
       self:
         href: '/api/v3'

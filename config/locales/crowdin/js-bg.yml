@@ -117,7 +117,6 @@ bg:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Добави
-    button_add_watcher: Добавяне на наблюдател
     button_advanced_filter: Advanced filter
     button_back: Назад
     button_back_to_list_view: Back to list view
@@ -349,6 +348,7 @@ bg:
     general_text_no: Не
     general_text_yes: Да
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In all projects
       close_search: Close search
       current_project: In this project
@@ -356,8 +356,6 @@ bg:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: all projects
@@ -951,11 +949,6 @@ bg:
       list: Таблица
       timeline: Gantt
     watchers:
-      label_add: Добавяне на наблюдатели
-      label_discard: Отхвърляне на избора
-      label_error_loading: Възникна грешка при зареждане на наблюдатели
-      label_loading: Зареждане на наблюдаващи...
-      label_search_watchers: Търсене на наблюдатели
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Вложен код
@@ -1047,6 +1040,7 @@ bg:
       label_filter_add: Добавяне на филтър
       label_filter_by_text: Filter by text
       label_options: Опции
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Възникна грешка при опит за изтриване на работни пакети.
       message_successful_bulk_delete: Успешно изтрити работни пакети.
@@ -1152,6 +1146,11 @@ bg:
         title: Share work package
       table:
         configure_button: Configure work package table
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

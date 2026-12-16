@@ -70,19 +70,19 @@ module LlmConnections
       end
 
       def status
-        safe_join(
-          [
-            render(Primer::Beta::Label.new(scheme: STATE_LABEL_SCHEMES.fetch(semantic_index.state))) do
-              I18n.t("admin.semantic_indexes.states.#{semantic_index.state}")
-            end,
-            indexing_progress,
-            error_message
-          ].compact
-        )
+        safe_join([status_line, progress_percentage, failed_work_packages, error_message].compact)
+      end
+
+      def automatic_indexing
+        state = semantic_index.automatic_updates? ? :enabled : :disabled
+
+        render(Primer::Beta::Text.new(test_selector: "llm-semantic-index--automatic-indexing-#{semantic_index.id}")) do
+          I18n.t("admin.semantic_indexes.automatic_indexing.#{state}")
+        end
       end
 
       def button_links
-        [activate_button, start_indexing_button, stop_indexing_button, action_menu].compact
+        [activate_button, action_menu].compact
       end
 
       private
@@ -119,75 +119,58 @@ module LlmConnections
         end
       end
 
+      def status_line
+        render(Primer::Box.new(display: :flex, align_items: :center, flex_wrap: :wrap, classes: "gap-2")) do
+          safe_join([status_label, progress_bar].compact)
+        end
+      end
+
+      def status_label
+        render(Primer::Beta::Label.new(scheme: STATE_LABEL_SCHEMES.fetch(semantic_index.status))) do
+          I18n.t("admin.semantic_indexes.states.#{semantic_index.status}")
+        end
+      end
+
       def indexing_progress
-        return unless semantic_index.indexing?
+        return unless OpenProject::Llm::Pgvector.available?
 
-        render(Primer::Box.new(mt: 1, test_selector: "llm-semantic-index--progress-#{semantic_index.id}")) do
-          safe_join(
-            [
-              render(Primer::Beta::ProgressBar.new(size: :small)) do |bar|
-                bar.with_item(percentage: indexing_percentage, bg: :success_emphasis)
-              end,
-              render(Primer::Beta::Text.new(tag: :div, color: :subtle, font_size: :small, mt: 1)) do
-                I18n.t("admin.semantic_indexes.indexing.progress", percentage: indexing_percentage)
-              end
-            ]
-          )
+        @indexing_progress ||= Llm::IndexingProgress.new(semantic_index)
+      end
+
+      def progress_bar
+        return unless indexing_progress
+
+        render(Primer::Beta::ProgressBar.new(size: :small, flex: 1, style: "min-width: 10rem",
+                                             test_selector: "llm-semantic-index--progress-#{semantic_index.id}")) do |bar|
+          bar.with_item(percentage: indexing_progress.percentage(indexing_progress.indexed_count), bg: :success_emphasis)
+          bar.with_item(percentage: indexing_progress.percentage(indexing_progress.failed_count), bg: :danger_emphasis)
         end
       end
 
-      def indexing_percentage
-        @indexing_percentage ||= begin
-          batch = semantic_index.indexing_batch
-          batch ? Llm::IndexingProgress.new(batch).percentage : 0
+      def progress_percentage
+        return unless indexing_progress
+
+        render(Primer::Beta::Text.new(tag: :div, color: :subtle, font_size: :small, mt: 1)) do
+          percentage = indexing_progress.percentage(indexing_progress.done_count)
+          I18n.t("admin.semantic_indexes.indexing.progress", percentage:)
         end
       end
 
-      def start_indexing_button
-        return unless semantic_index.indexable?
+      def failed_work_packages
+        count = indexing_progress&.failed_count.to_i
+        return if count.zero?
 
-        helpers.form_with(url: start_indexing_semantic_index_path(semantic_index),
-                          method: :post,
-                          class: "d-inline-block") do
-          render(
-            Primer::Beta::Button.new(
-              type: :submit,
-              size: :small,
-              test_selector: "llm-semantic-index--start-indexing-#{semantic_index.id}"
-            )
-          ) do |button|
-            button.with_leading_visual_icon(icon: semantic_index.not_indexed? ? :play : :sync)
-            I18n.t(semantic_index.state, scope: "admin.semantic_indexes.start_indexing.button")
-          end
-        end
-      end
-
-      def stop_indexing_button
-        return unless semantic_index.indexing?
-
-        helpers.form_with(url: stop_indexing_semantic_index_path(semantic_index),
-                          method: :post,
-                          class: "d-inline-block") do
-          render(
-            Primer::Beta::Button.new(
-              type: :submit,
-              size: :small,
-              scheme: :danger,
-              test_selector: "llm-semantic-index--stop-indexing-#{semantic_index.id}"
-            )
-          ) do |button|
-            button.with_leading_visual_icon(icon: :stop)
-            I18n.t("admin.semantic_indexes.stop_indexing.button")
-          end
-        end
+        failure_message(I18n.t("admin.semantic_indexes.indexing.failed_work_packages", count:))
       end
 
       def error_message
-        return unless semantic_index.failed? && semantic_index.error_message.present?
+        return if semantic_index.error_message.blank?
 
-        render(Primer::Beta::Text.new(tag: :div, color: :danger, font_size: :small, mt: 1)) do
-          semantic_index.error_message
-        end
+        failure_message(semantic_index.error_message)
+      end
+
+      def failure_message(text)
+        render(Primer::Beta::Text.new(tag: :div, color: :danger, font_size: :small, mt: 1)) { text }
       end
 
       def action_menu
@@ -196,8 +179,33 @@ module LlmConnections
           menu.with_show_button(icon: "kebab-horizontal", "aria-label": I18n.t(:label_more), scheme: :invisible, size: :small)
 
           edit_item(menu)
+          toggle_automatic_indexing_item(menu)
           menu.with_divider
           delete_item(menu)
+        end
+      end
+
+      def toggle_automatic_indexing_item(menu)
+        if semantic_index.automatic_updates?
+          menu.with_item(
+            label: I18n.t("admin.semantic_indexes.menu.disable_automatic_indexing"),
+            tag: :a,
+            href: toggle_automatic_indexing_semantic_index_path(semantic_index),
+            content_arguments: { data: { turbo_method: :post,
+                                         test_selector: "llm-semantic-index--disable-automatic-indexing-#{semantic_index.id}" } }
+          ) do |item|
+            item.with_leading_visual_icon(icon: :"circle-slash")
+          end
+        else
+          menu.with_item(
+            label: I18n.t("admin.semantic_indexes.menu.enable_automatic_indexing"),
+            tag: :a,
+            href: toggle_automatic_indexing_semantic_index_path(semantic_index),
+            content_arguments: { data: { turbo_method: :post,
+                                         test_selector: "llm-semantic-index--enable-automatic-indexing-#{semantic_index.id}" } }
+          ) do |item|
+            item.with_leading_visual_icon(icon: :"check-circle")
+          end
         end
       end
 

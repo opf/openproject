@@ -128,7 +128,7 @@ RSpec.describe "authorization for BCF api",
 
     logout
 
-    page.driver.browser.network.authorize(user: "foo", password: "bar") do |request, _index, _total|
+    page.driver.current_page.network.authorize(user: "foo", password: "bar") do |request, _index, _total|
       request.continue
     end
 

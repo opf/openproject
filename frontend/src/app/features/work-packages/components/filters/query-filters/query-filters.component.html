@@ -4,7 +4,7 @@
     @if (showCloseFilter) {
       <button
         primerIconButton
-        icon="x"
+        [icon]="closeIcon"
         scheme="invisible"
         class="advanced-filters--close"
         tooltip-direction="se"
@@ -17,14 +17,28 @@
         <label
           for="filter-by-text-input"
           class="advanced-filters--filter-name"
-          [textContent]="filterByTextLabel"
-          [attr.title]="filterByTextLabel"
+          [textContent]="text.filter_by_text"
+          [attr.title]="text.filter_by_text"
         >
         </label>
         <div class="advanced-filters--filter-value">
           <wp-filter-by-text-input (deactivateFilter)="deactivateFilter($event)" />
         </div>
       </li>
+      @if (wpTableFilters.showKeywordSearchCheckbox) {
+        <li id="filter_keyword_search" class="advanced-filters--filter --without-operator --without-name">
+          <label class="advanced-filters--filter-value d-flex flex-items-center gap-1 text-normal">
+            <input
+              type="checkbox"
+              name="keyword_search"
+              data-test-selector="keyword-search-checkbox"
+              [checked]="wpTableFilters.keywordSearchEnabled"
+              (change)="toggleKeywordSearch($any($event.target).checked)"
+            />
+            {{ text.all_keywords_must_be_included }}
+          </label>
+        </li>
+      }
       <li class="advanced-filters--spacer"></li>
       @for (filter of filters; track filter.name; let index = $index) {
         @if (isFilterAvailable(filter)) {

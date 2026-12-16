@@ -273,6 +273,18 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
     end
   end
 
+  describe "with a request for a PDF gantt split on multiple horizontal pages and the ID repeated",
+           with_settings: { work_packages_identifier: "semantic" } do
+    let(:work_package_milestone_due) { Date.new(2024, 5, 8) }
+    let(:options) { super().merge(gantt_repeat_id: "true") }
+    let(:second_page) { pdf[:strings].split("1/2 #{export_date_formatted} #{query.name}").last.strip }
+
+    it "shows the semantic identifiers on the second page" do
+      expect(second_page).to start_with("#{WorkPackage.human_attribute_name(:id)} 2024 May")
+      expect(second_page).to include("#{work_package_task.identifier} #{work_package_milestone.identifier}")
+    end
+  end
+
   describe "with a request for a PDF gantt split on multiple horizontal and vertical pages", :classic_identifiers do
     let(:work_packages) do
       [work_package_task] + filler_work_packages + [work_package_milestone]
@@ -490,7 +502,7 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       export_pdf
 
       expect(builder).to have_received(:build)
-        .with(anything, anything, query, export.column_objects, cell_value: anything)
+        .with(anything, anything, query, export.column_objects, cell_value: anything, repeat_id: anything)
     end
   end
 

@@ -56,4 +56,14 @@ RSpec.describe "OAuth 2.0 Authorization Server Metadata", content_type: :json do
     get "/.well-known/oauth-authorization-server"
     expect(last_response.body).to match_json_schema(expected_schema)
   end
+
+  it "does not advertise internal scopes" do
+    allow(OpenProject::Authentication::OAuthScopes).to receive(:internal).and_return(["internal"])
+
+    get "/.well-known/oauth-authorization-server"
+
+    scopes_supported = JSON.parse(last_response.body)["scopes_supported"]
+    expect(scopes_supported).to include("api_v3")
+    expect(scopes_supported).not_to include("internal")
+  end
 end

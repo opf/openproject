@@ -446,6 +446,18 @@ RSpec.describe(
       end
     end
 
+    context "when the source project has internal comments disabled",
+            with_settings: { default_projects_internal_comments: true } do
+      before do
+        source.update!(enabled_internal_comments: false)
+      end
+
+      it "keeps internal comments disabled on the copy" do
+        expect(subject).to be_success
+        expect(project_copy.enabled_internal_comments).to be false
+      end
+    end
+
     context "with all modules selected" do
       let(:only_args) { all_modules }
       let(:storage1) { source_automatic_project_storage.storage }

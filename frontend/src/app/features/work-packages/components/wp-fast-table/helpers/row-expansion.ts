@@ -25,7 +25,10 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { announce } from '@primer/live-region-element';
+import { WorkPackageViewRelationColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-relation-columns.service';
 import { WorkPackageViewHierarchiesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy.service';
+import { relationCellIndicatorClassName } from '../builders/relation-cell-builder';
 import type { RenderedOccurrence } from '../rendered-occurrence-ledger';
 import type { WorkPackageTable } from '../wp-fast-table';
 import type { RowKind } from '../handlers/state/keyboard/focus-position';
@@ -52,4 +55,38 @@ export function expansionStateOf(
   }
 
   return null;
+}
+
+export function announceRowExpansion(table:WorkPackageTable, row:HTMLElement|null|undefined):void {
+  if (!row) return;
+
+  const id = row.dataset.workPackageId;
+  if (!id || row.dataset.expandable === undefined) return;
+
+  const buttons = row.querySelectorAll(`.${relationCellIndicatorClassName}`);
+  if (!buttons.length) return;
+
+  const occurrence = table.ledger.byKey(row.dataset.occurrenceKey ?? '');
+  if (!occurrence) return;
+
+  const hierarchies = table.injector.get(WorkPackageViewHierarchiesService);
+  const hierarchyExpanded = expansionStateOf(table, hierarchies, occurrence, 'workPackage');
+  const relations = table.injector.get(WorkPackageViewRelationColumnsService);
+  const expanded = relations.getExpandFor(id);
+  const messages = [table.I18n.t(hierarchyExpanded
+    ? 'js.work_packages.table.expansion.hierarchy_expanded'
+    : 'js.work_packages.table.expansion.hierarchy_collapsed')];
+
+  buttons.forEach((button) => {
+    const columnId = button.closest('td')?.dataset.columnId;
+    const column = columnId && relations.wpTableColumns.findById(columnId);
+    if (!column) return;
+
+    const key = expanded === columnId
+      ? 'js.work_packages.table.expansion.relation_expanded'
+      : 'js.work_packages.table.expansion.relation_collapsed';
+    messages.push(table.I18n.t(key, { column: column.name }));
+  });
+
+  void announce(messages.join(' '));
 }

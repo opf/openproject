@@ -156,6 +156,32 @@ RSpec.describe McpTools::CreateTimeEntry do
     end
   end
 
+  context "when the user is only allowed to log their own time" do
+    let(:user) do
+      create(:user, member_with_permissions: { work_package.project => %i[view_work_packages log_own_time] })
+    end
+    let(:call_args) do
+      {
+        data: {
+          hours: "PT2H30M",
+          spentOn: "2026-07-13",
+          comment: { raw: "My fancy comment" },
+          _links: { entity: { href: "/api/v3/work_packages/#{work_package.id}" } }
+        }
+      }
+    end
+
+    it "creates a time entry for the user" do
+      expect { mcp_request }.to change(TimeEntry, :count).from(0).to(1)
+
+      entry = TimeEntry.first
+      expect(entry.user).to eq(user)
+      expect(entry.entity).to eq(work_package)
+      expect(entry.spent_on).to eq(Date.iso8601("2026-07-13"))
+      expect(entry.hours).to eq(2.5)
+    end
+  end
+
   context "when passing a comment" do
     let(:call_args) do
       {

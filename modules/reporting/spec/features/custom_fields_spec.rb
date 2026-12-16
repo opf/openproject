@@ -105,7 +105,7 @@ RSpec.describe "Custom fields reporting", :js do
       within("#result-table") do
         expect(page).to have_no_css(".top.result", text: "12.50 hours")
       end
-      expect(page).to have_css(".generic-table--no-results-title")
+      expect(page).to have_heading(I18n.t(:no_results_title_text), level: 3)
 
       # Update filter to value the work package has
       select = find(custom_field_selector)

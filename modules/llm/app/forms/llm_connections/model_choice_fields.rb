@@ -42,12 +42,15 @@ module LlmConnections
                            **)
     end
 
-    def choice_autocompleter(form, name:, label:, options:, selected:, blank_label: nil, caption: nil, required: false, **inputs)
+    def choice_autocompleter(form, name:, label:, options:, selected:, blank_label: nil, caption: nil, required: false,
+                             validation_message: nil, input_width: nil, **inputs)
       form.autocompleter(
         name:,
         label:,
         caption:,
         required:,
+        validation_message:,
+        input_width:,
         autocomplete_options: { decorated: true, inputValue: selected&.id, placeholder: blank_label, **inputs }
       ) do |list|
         list.option(label: blank_label, value: "", selected: selected.nil?) if blank_label

@@ -39,6 +39,8 @@ module LlmConnections
 
       private
 
+      def limit_reached? = semantic_index.new_record? && SemanticIndex.limit_reached?
+
       def title
         if semantic_index.persisted?
           t("admin.semantic_indexes.dialog.edit_title", title: semantic_index.title)

@@ -46,7 +46,10 @@ RSpec.shared_examples "work package contract" do
   shared_let(:persisted_possible_assignee) do
     create(:user, member_with_permissions: { persisted_project => %i[view_work_packages work_package_assigned] })
   end
-  shared_let(:persisted_non_member) { create(:user) }
+  shared_let(:persisted_non_member) do
+    create(:user, member_with_permissions: { persisted_other_project => %i[view_work_packages] })
+  end
+  shared_let(:persisted_invisible_user) { create(:user) }
   shared_let(:persisted_user_role) do
     create(:project_role, permissions: %i[view_work_packages])
   end
@@ -166,6 +169,14 @@ RSpec.shared_examples "work package contract" do
                                             property: I18n.t("attributes.assignee"))
       end
 
+      context "if the assigned user is not visible to the user" do
+        before do
+          work_package.assigned_to = persisted_invisible_user
+        end
+
+        it_behaves_like "contract is invalid", assigned_to: :does_not_exist
+      end
+
       context "if the project is not set" do
         before do
           work_package.assigned_to = persisted_possible_assignee
@@ -195,6 +206,14 @@ RSpec.shared_examples "work package contract" do
         it_behaves_like "contract is invalid",
                         responsible: I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
                                             property: I18n.t("attributes.responsible"))
+      end
+
+      context "if the responsible user is not visible to the user" do
+        before do
+          work_package.responsible = persisted_invisible_user
+        end
+
+        it_behaves_like "contract is invalid", responsible: :does_not_exist
       end
 
       context "if the project is not set" do

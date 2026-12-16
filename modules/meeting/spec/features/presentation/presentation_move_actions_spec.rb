@@ -36,7 +36,7 @@ RSpec.describe "Meeting presentation mode move actions", :js do
   shared_let(:user) do
     create :user,
            preferences: { time_zone: "Etc/UTC" },
-           member_with_permissions: { project => %i[view_meetings edit_meetings manage_agendas] }
+           member_with_permissions: { project => %i[view_meetings edit_meetings manage_agendas manage_outcomes] }
   end
   shared_let(:series) do
     create :recurring_meeting,
@@ -108,6 +108,21 @@ RSpec.describe "Meeting presentation mode move actions", :js do
     expect(page).to have_text("1 of 1")
 
     expect(first_item.reload).to be_in_backlog
+  end
+
+  it "asks before moving an item to the backlog over an unsaved outcome" do
+    visit_presentation
+    show_page.add_outcome_from_menu(first_item)
+    outcome = TextEditorField.new(page, "Outcome", selector: test_selector("meeting-outcome-input-for-#{first_item.id}"))
+    outcome.type "Unsaved decision"
+
+    dismiss_confirm do
+      show_page.select_action(first_item, "Move to backlog")
+    end
+
+    outcome.expect_value "Unsaved decision"
+    expect(page).to have_text("1 of 2")
+    expect(first_item.reload).not_to be_in_backlog
   end
 
   it "moves an item to the next meeting, advances to the next slide and shows a banner" do

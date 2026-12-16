@@ -28,6 +28,10 @@
 #++
 
 class MeetingSection < ApplicationRecord
+  include Lists::MoveAfterAnchor
+
+  SORTABLE_LIST_TYPE = "meeting_section"
+
   self.table_name = "meeting_sections"
 
   belongs_to :meeting

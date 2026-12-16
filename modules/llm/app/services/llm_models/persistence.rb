@@ -73,10 +73,16 @@ module LlmModels
       embedding = params[:model_type].to_s == "embedding"
       assert(llm_model, :embeddings, embedding ? "supported" : "unsupported") if pin_type
 
-      Llm::Capabilities::CHAT.each do |capability|
-        next unless embedding || params.key?(:"capability_#{capability}")
+      assert_submitted(llm_model, Llm::Capabilities::CHAT, withdraw: embedding)
+      assert_submitted(llm_model, Llm::Capabilities::EMBEDDING_PARAMETERS, withdraw: pin_type && !embedding)
+    end
 
-        assert(llm_model, capability, embedding ? nil : params[:"capability_#{capability}"].presence)
+    def assert_submitted(llm_model, capabilities, withdraw:)
+      capabilities.each do |capability|
+        key = :"capability_#{capability}"
+        next unless withdraw || params.key?(key)
+
+        assert(llm_model, capability, withdraw ? nil : params[key].presence)
       end
     end
 

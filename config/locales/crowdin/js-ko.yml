@@ -117,7 +117,6 @@ ko:
       toggle_title: 기준선
     breadcrumb: 이동 경로
     button_add: 추가
-    button_add_watcher: 주시자 추가
     button_advanced_filter: 고급 필터
     button_back: 뒤로
     button_back_to_list_view: 목록으로 돌아가기
@@ -349,6 +348,7 @@ ko:
     general_text_no: 아니요
     general_text_yes: 예
     global_search:
+      all_keywords_must_be_included: 모든 키워드를 포함해야 합니다
       all_projects: 모든 프로젝트에서
       close_search: 검색 닫기
       current_project: 이 프로젝트에서
@@ -356,8 +356,6 @@ ko:
       direct_hit_available: 정확한 ID를 가진 작업 패키지를 찾았습니다. Enter 키를 눌러 여세요.
       items_available: "%{count}개 항목 사용 가능"
       recently_viewed: 최근에 조회됨
-      search_by_meaning: 의미로 검색
-      search_mode: 검색 모드
       search_placeholder_expanded: 제목, 프로젝트, 유형, 상태 또는 ID로 작업 패키지 검색
       title:
         all_projects: 모든 프로젝트
@@ -942,11 +940,6 @@ ko:
       list: 테이블
       timeline: Gantt
     watchers:
-      label_add: 주시자 추가
-      label_discard: 선택 취소
-      label_error_loading: 관찰자를 로드하는 동안 오류가 발생 했습니다.
-      label_loading: 관찰자 로딩 중...
-      label_search_watchers: 관찰자 검색
       typeahead_placeholder: 가능한 전문가를 검색합니다
     wiki_formatting:
       code: 인라인 코드
@@ -969,8 +962,8 @@ ko:
         addition_label: 비교 기간 내에서 보기에 추가됨
         column_incompatible: 이 열은 기준선 모드에서 변경 사항을 표시하지 않습니다.
         modification_label: 비교 기간 내에서 수정됨
-        previous_date_tooltip: 'Previous date: %{date}'
-        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
+        previous_date_tooltip: '이전 날짜: %{date}'
+        previous_dates_tooltip: '이전 날짜: %{start_date} - %{finish_date}'
         removal_label: 비교 기간 내에서 보기에서 제거됨
       bulk_actions:
         delete: 대량 삭제
@@ -1038,6 +1031,7 @@ ko:
       label_filter_add: 필터 추가
       label_filter_by_text: 텍스트로 필터링
       label_options: 옵션
+      label_related_information: 관련 정보
       limited_results: 수동 정렬 모드에서는 %{count}개 작업 패키지만 표시할 수 있습니다. 필터링으로 결과를 줄이거나 자동 정렬로 전환하세요.
       message_error_during_bulk_delete: 작업 패키지를 삭제하는 동안 오류가 발생했습니다.
       message_successful_bulk_delete: 성공적으로 작업 패키지를 삭제했습니다.
@@ -1141,6 +1135,11 @@ ko:
         title: 작업 패키지 공유
       table:
         configure_button: 작업 패키지 테이블 구성
+        expansion:
+          hierarchy_collapsed: 계층 구조가 축소되었습니다.
+          hierarchy_expanded: 계층 구조가 확장되었습니다.
+          relation_collapsed: "%{column} 관계가 축소되었습니다."
+          relation_expanded: "%{column} 관계가 확장되었습니다."
         grid_actions_header: 작업
         grid_baseline_header: 비교 상태
         relations_button: "%{work_package} 관련 %{column}의 관계"

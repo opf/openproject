@@ -59,7 +59,7 @@ module Llm
 
       # Same request the capability probe sends, so it is read the same way.
       def embedding_round_trip(model_id)
-        result = Llm::Probes::EmbeddingsProbe.new(subject).call(model_id)
+        result = Llm::Probes::EmbeddingsProbe.new(subject).call(model_id, skip_custom_dimensions: true).fetch(:embeddings)
         return pass_check(:embedding_round_trip) if result.state == :supported
 
         embedding_failure(model_id, result)

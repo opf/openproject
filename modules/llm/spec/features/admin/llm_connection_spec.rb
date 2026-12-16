@@ -85,7 +85,8 @@ RSpec.describe "LLM connection administration",
       expect(page).to have_field("Host URL")
     end
 
-    it "offers the models and feature tabs only once the connection is enabled" do
+    it "offers the models tab only once the connection is enabled",
+       with_flag: { llm_connection: true, semantic_search: true } do
       mock_llm_models_response(base_url)
 
       visit llm_connection_path
@@ -101,10 +102,23 @@ RSpec.describe "LLM connection administration",
       within_test_selector("llm-settings--tabs") { click_on "Models" }
 
       expect(page).to have_current_path(llm_models_path)
+      within_test_selector("llm-settings--tabs") { expect(page).to have_no_link("Feature configuration") }
+    end
 
-      within_test_selector("llm-settings--tabs") { click_on "Feature configuration" }
+    it "switches the features off again while no provider exists" do
+      Setting.llm_features_enabled = true
 
-      expect(page).to have_current_path(llm_feature_bindings_path)
+      visit llm_connection_path
+
+      expect(page).to have_field("Host URL")
+
+      uncheck "Enable LLMs for this instance"
+      click_on "Save"
+
+      expect(page).to have_text(I18n.t("admin.llm_connections.update.disabled"))
+      expect(page).to have_field("Enable LLMs for this instance", checked: false)
+      expect(page).to have_field("Host URL", visible: :hidden)
+      expect(Setting.llm_features_enabled?).to be(false)
     end
 
     it "creates the provider and switches the features on with one save" do
