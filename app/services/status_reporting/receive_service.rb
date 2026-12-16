@@ -98,7 +98,7 @@ module StatusReporting
     end
 
     def validated_namespace
-      source_data = @payload["source"] if @payload.is_a?(Hash)
+      source_data = @payload.is_a?(Hash) ? @payload["source"] : nil
       invalid!("invalid_source") unless source_data.is_a?(Hash) && source_data["system"] == "OpenProject"
 
       namespace = source_data["namespace"]

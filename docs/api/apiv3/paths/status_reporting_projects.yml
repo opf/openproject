@@ -1,6 +1,6 @@
 ---
 post:
-  operationId: provision_status_reporting_project
+  operationId: create_status_reporting_project
   summary: Provision a status reporting project
   description: |-
     Creates a project with the supplied OpenProject configuration, or matches a project with
