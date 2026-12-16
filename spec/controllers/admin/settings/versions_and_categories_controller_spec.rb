@@ -380,11 +380,12 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
           allow(Setting).to receive(:work_package_multiple_versions_writable?).and_return(false)
         end
 
-        it "changes neither setting" do
+        it "changes neither setting and shows no error" do
           post :enable_multiple_values, format: :turbo_stream
 
           expect(Setting.work_package_multiple_versions?).to be(false)
           expect(Setting.work_package_multiple_categories?).to be(false)
+          expect(response).not_to have_turbo_stream(action: "flash")
         end
       end
 
