@@ -45,6 +45,7 @@ module McpTools
           description: "JSON Representation of the work package to be created. The format is the same as accepted by APIv3.",
           properties: {
             _links: {
+              type: "object",
               description: "Contains related resources, such as projects, statuses, types, etc. They are represented as links, " \
                            "i.e. objects with an 'href' property."
             }

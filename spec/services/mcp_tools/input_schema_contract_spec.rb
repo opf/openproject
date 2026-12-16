@@ -294,7 +294,8 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
   end
 
   def type_problem(definition)
-    return if definition[:type].nil? || Array(definition[:type]).map(&:to_s).all? { json_schema_types.include?(it) }
+    return "has no type" if definition[:type].nil?
+    return if Array(definition[:type]).map(&:to_s).all? { json_schema_types.include?(it) }
 
     "type #{definition[:type].inspect} is not a JSON schema type"
   end

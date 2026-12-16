@@ -57,6 +57,7 @@ module McpTools
                            "re-read the work package and apply changes based on its new state."
             },
             _links: {
+              type: "object",
               description: "Contains related resources, such as projects, statuses, types, etc. They are represented as links, " \
                            "i.e. objects with an 'href' property."
             }
