@@ -43,17 +43,24 @@ module ResourceManagement
 
       private
 
+      # Users without a schedule are skipped, as their capacity is unknown.
+      def overbooking
+        @overbooking ||= ResourceAllocations::Overbooking.new(
+          users: users.select { |user| scheduled_principal_ids.include?(user.id) }
+        )
+      end
+
       def overbooked?(allocation)
-        availabilities_by_principal[allocation.principal_id]&.overbooked_allocation_ids&.include?(allocation.id) || false
+        overbooking.allocation_ids.include?(allocation.id)
       end
 
       def overbooked_dates_of(allocation)
-        availabilities_by_principal[allocation.principal_id]&.overbooked_dates_of(allocation) || []
+        overbooking.dates_of(allocation)
       end
 
       def overbooked_background_events
-        availabilities_by_principal.flat_map do |principal_id, availability|
-          availability.overbooked_dates.sort.slice_when { |previous, current| current != previous + 1 }.map do |run|
+        overbooking.dates_by_user_id.flat_map do |principal_id, dates|
+          dates.slice_when { |previous, current| current != previous + 1 }.map do |run|
             {
               resourceId: principal_id,
               start: run.first.iso8601,

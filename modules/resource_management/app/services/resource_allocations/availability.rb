@@ -33,22 +33,6 @@ module ResourceAllocations
       @user = user
     end
 
-    def overbooked?
-      overbooked_allocation_ids.any?
-    end
-
-    def overbooked_dates
-      @overbooked_dates ||= overbooked_entries.map(&:allocated_on).uniq.sort
-    end
-
-    def overbooked_dates_of(allocation)
-      overbooked_entries.select { |entry| entry.resource_allocation_id == allocation.id }.map(&:allocated_on).sort
-    end
-
-    def overbooked_allocation_ids
-      @overbooked_allocation_ids ||= ResourceAllocation.allocated.for_principal(@user).overbooked.pluck(:id).to_set
-    end
-
     # The allocation (or its changes) is not saved, so the stored schedule is
     # resumed with and without it from the earliest start it had or has: before
     # that day, it has no minutes placed in either variant.
@@ -70,15 +54,6 @@ module ResourceAllocations
     end
 
     private
-
-    def overbooked_entries
-      @overbooked_entries ||= ScheduledEntry
-                                .where(user: @user)
-                                .where(allocated_on: ScheduledEntry.where(user: @user).with_overtime
-                                                                   .select(:allocated_on))
-                                .select(:resource_allocation_id, :allocated_on)
-                                .to_a
-    end
 
     def resumed_fits(allocation, from)
       others = ResourceAllocation.allocated.for_principal(@user).where(end_date: from..).where.not(id: allocation.id).to_a
