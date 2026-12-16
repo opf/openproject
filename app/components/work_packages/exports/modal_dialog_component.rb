@@ -56,9 +56,8 @@ module WorkPackages
         end
       end
 
-      # Users can save their export settings, but only for saved queries.
       def offer_to_save_export_settings?
-        @query.persisted?
+        @query.export_settings_editable_by?(User.current)
       end
 
       def saved_export_settings?

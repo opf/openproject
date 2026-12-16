@@ -33,12 +33,13 @@ require "rails_helper"
 RSpec.describe "GET work packages list export", type: :rails_request do
   let(:project) { create(:project) }
   let(:query_owner) { create(:user) }
+  let(:permissions) { %i[view_work_packages export_work_packages] }
   let!(:export_setting) do
     ExportSetting.create!(query:, format: "csv", settings: { show_descriptions: "false" })
   end
 
   current_user do
-    create(:user, member_with_permissions: { project => %i[view_work_packages export_work_packages] })
+    create(:user, member_with_permissions: { project => permissions })
   end
 
   before do
@@ -50,8 +51,44 @@ RSpec.describe "GET work packages list export", type: :rails_request do
   context "when saving export settings for a public query" do
     let(:query) { create(:public_query, project:, user: query_owner) }
 
-    it "saves the export settings" do
-      expect(export_setting.reload.settings[:show_descriptions]).to eq("true")
+    context "with the permission to manage public queries" do
+      let(:permissions) { %i[view_work_packages export_work_packages manage_public_queries] }
+
+      it "saves the export settings" do
+        expect(export_setting.reload.settings[:show_descriptions]).to eq("true")
+      end
+    end
+
+    context "without the permission to manage public queries" do
+      it "still schedules the export" do
+        expect(response).to have_http_status(:redirect)
+      end
+
+      it "leaves the export settings unchanged" do
+        expect(export_setting.reload.settings[:show_descriptions]).to eq("false")
+      end
+    end
+  end
+
+  context "when saving export settings for the user's own private query" do
+    let(:query) { create(:private_query, project:, user: current_user) }
+
+    context "with the permission to save queries" do
+      let(:permissions) { %i[view_work_packages export_work_packages save_queries] }
+
+      it "saves the export settings" do
+        expect(export_setting.reload.settings[:show_descriptions]).to eq("true")
+      end
+    end
+
+    context "without the permission to save queries" do
+      it "still schedules the export" do
+        expect(response).to have_http_status(:redirect)
+      end
+
+      it "leaves the export settings unchanged" do
+        expect(export_setting.reload.settings[:show_descriptions]).to eq("false")
+      end
     end
   end
 
