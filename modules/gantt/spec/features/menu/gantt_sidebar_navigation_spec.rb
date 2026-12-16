@@ -53,7 +53,7 @@ RSpec.describe "Gantt sidebar navigation",
     wp_table.visit!
     loading_indicator_saveguard
 
-    find(".main-menu--arrow-left-to-project").click
+    find(:button, accessible_name: "Go back one menu level").click
 
     within ".main-menu" do
       gantt_link = find(:link, accessible_name: "Gantt charts")

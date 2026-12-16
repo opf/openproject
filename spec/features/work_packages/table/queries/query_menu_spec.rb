@@ -64,7 +64,9 @@ RSpec.describe "Query menu item", :js do
     it "shows the query menu with queries stored for the global page" do
       wp_table.visit!
       expect(page).to have_test_selector("op-submenu--body")
-      expect(page).to have_css(".op-submenu--item-action", wait: 20, minimum: 1)
+      within(:role, "group", accessible_name: "Submenu") do
+        expect(page).to have_link(wait: 20, minimum: 1)
+      end
 
       within ".op-submenu" do
         expect(page)
@@ -101,7 +103,9 @@ RSpec.describe "Query menu item", :js do
 
       find(".button", text: "Save").click
 
-      expect(page).to have_css(".op-submenu--item-action", text: "Some query name", wait: 20)
+      within(:role, "group", accessible_name: "Submenu") do
+        expect(page).to have_link("Some query name", wait: 20)
+      end
 
       last_query = Query.last
       expect(last_query.public).to be_truthy
@@ -118,7 +122,9 @@ RSpec.describe "Query menu item", :js do
       query_title.rename "My special query!123"
 
       query_title.expect_title "My special query!123"
-      expect(page).to have_css(".op-submenu--item-action", text: "My special query!123", wait: 20, count: 1)
+      within(:role, "group", accessible_name: "Submenu") do
+        expect(page).to have_link("My special query!123", wait: 20, count: 1)
+      end
     end
 
     it "allows filtering, saving, retrieving and altering the saved filter (Regression #25372)" do
@@ -154,7 +160,7 @@ RSpec.describe "Query menu item", :js do
       wp_table.expect_work_package_listed work_package_with_version, work_package_without_version
 
       # Locate query
-      query_item = page.find(".op-submenu--item-action", text: "Some query name")
+      query_item = find(:role, "group", accessible_name: "Submenu").find_link("Some query name")
       query_item.click
 
       # Overrides the query_props
@@ -172,7 +178,7 @@ RSpec.describe "Query menu item", :js do
       filters.expect_filter_count 1
       expect(page).to have_current_query_params("query_id" => last_query.id.to_s, "query_props" => be_present)
 
-      query_item = page.find(".op-submenu--item-action", text: "Some query name")
+      query_item = find(:role, "group", accessible_name: "Submenu").find_link("Some query name")
       query_item.click
 
       expect(page).to have_current_query_params("query_id" => last_query.id.to_s)
