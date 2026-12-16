@@ -48,8 +48,6 @@ module ITSM
         )
       end
 
-      def delivered_label = I18n.t("itsm.reply_audience.delivered_label")
-
       def available?(work_package:, user:)
         ReplyAvailability.new(work_package:, user:).available?
       end

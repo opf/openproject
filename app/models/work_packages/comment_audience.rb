@@ -55,7 +55,5 @@ module WorkPackages
     def deliver(_journal) = nil
 
     def posted?(_journal) = false
-
-    def delivered_label = nil
   end
 end

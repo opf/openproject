@@ -46,7 +46,6 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       key: "email_reply",
       label: "Reply to recipients",
       description: "Add a regular comment that will also trigger an email to the requester and recipients of this work package.",
-      delivered_label: "Sent to the recipients by email",
       icon: :"op-mail-sent",
       internal?: false,
       highlight: :external,

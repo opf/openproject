@@ -37,6 +37,11 @@ module WorkPackages
         include WorkPackages::ActivitiesTab::SharedHelpers
         include WorkPackages::ActivitiesTab::StimulusControllers
 
+        HIGHLIGHT_ICON_COLORS = {
+          internal: :attention,
+          external: :severe
+        }.freeze
+
         def initialize(journal:, filter:, grouped_emoji_reactions:, state: :show)
           super
 
