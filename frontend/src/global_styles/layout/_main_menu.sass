@@ -53,6 +53,10 @@
     @include styled-scroll-bar
     padding: 0 var(--main-menu-x-spacing) var(--main-menu-x-spacing) var(--main-menu-x-spacing)
 
+  a.TreeViewItemContent
+    &, &:visited, &:hover, &:focus, &:active
+      text-decoration: none
+
   .op-project-select--trigger-button
     &:hover, &:focus, &:active
       @include main-menu-hover
