@@ -1,6 +1,6 @@
 ---
 post:
-  operationId: import_status_report
+  operationId: create_status_reporting_report
   summary: Receive an OpenReport document
   description: |-
     Imports a report and its linked work packages into matching project configurations.
