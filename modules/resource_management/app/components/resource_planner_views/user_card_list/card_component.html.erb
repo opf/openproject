@@ -97,26 +97,13 @@ See COPYRIGHT and LICENSE files for more details.
 
     if utilization?
       card.with_row(mt: 3) do
-        flex_layout do |bar|
-          bar.with_row(mb: 1) do
-            flex_layout(justify_content: :space_between, align_items: :center) do |line|
-              line.with_column do
-                render(Primer::Beta::Text.new(font_size: :small)) do
-                  t("resource_management.user_card_list.utilization.label")
-                end
-              end
-              line.with_column do
-                render(Primer::Beta::Text.new(font_size: :small, color: :muted)) do
-                  utilization_label
-                end
-              end
-            end
-          end
-
-          bar.with_row do
-            render(ResourcePlannerViews::UserCardList::UtilizationBarComponent.new(value: @utilization))
-          end
-        end
+        render(
+          ResourceAllocations::HoursProgressComponent.new(
+            value_hours: @scheduled_minutes / 60.0,
+            total_hours: @capacity_minutes / 60.0,
+            title: t("resource_management.user_card_list.utilization.label")
+          )
+        )
       end
     end
   end
