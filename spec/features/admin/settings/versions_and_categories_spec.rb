@@ -58,7 +58,7 @@ RSpec.describe "Versions and categories admin settings" do
       )
       expect(page).to have_link(
         "More information",
-        href: OpenProject::Static::Links.url_for(:multiple_versions_documentation)
+        href: OpenProject::Static::Links.url_for(:versions_and_categories_documentation)
       )
       expect(page).to have_css(
         "a.Button--invisible[target='_blank'][rel='noopener']",
@@ -69,7 +69,7 @@ RSpec.describe "Versions and categories admin settings" do
     it "shows the target versions and categories subheads" do
       expect(page).to have_css("h3", text: "Target versions")
       expect(page).to have_css("h3", text: "Categories")
-      expect(page).to have_css("h4", text: "Action required")
+      expect(page).to have_heading("Action required")
     end
 
     it "shows the planned changes for target versions" do
@@ -246,7 +246,7 @@ RSpec.describe "Versions and categories admin settings" do
 
         it "requires action in the categories section" do
           within_test_selector("categories-section") do
-            expect(page).to have_css("h4", text: "Action required")
+            expect(page).to have_heading("Action required")
             expect(page).to have_link("Enable multiple values")
           end
         end

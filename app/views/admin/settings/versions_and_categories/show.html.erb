@@ -39,11 +39,4 @@ See COPYRIGHT and LICENSE files for more details.
   end
 %>
 
-<%=
-  render(
-    WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.new(
-      target_versions_state: @target_versions_state,
-      categories_state: @categories_state
-    )
-  )
-%>
+<%= render(@page_component) %>

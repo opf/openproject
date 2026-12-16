@@ -39,14 +39,13 @@ module Admin::Settings
                        only: %i[enable_multiple_categories confirm_categories_dialog enable_multiple_values confirm_values_dialog]
 
     def show
-      @target_versions_state = target_versions_state
-      @categories_state = categories_state
+      @page_component = page_component
     end
 
     def enable_multiple_versions
       unless Setting.work_package_multiple_versions?
         result = Settings::UpdateService.new(user: current_user).call(work_package_multiple_versions: "1")
-        Rails.logger.error(result.message) unless result.success?
+        report_failure(result)
       end
 
       replace_page_via_turbo_stream
@@ -60,7 +59,7 @@ module Admin::Settings
     def enable_multiple_categories
       unless Setting.work_package_multiple_categories?
         result = Settings::UpdateService.new(user: current_user).call(work_package_multiple_categories: "1")
-        Rails.logger.error(result.message) unless result.success?
+        report_failure(result)
       end
 
       replace_page_via_turbo_stream
@@ -100,16 +99,25 @@ module Admin::Settings
     def categories_state
       return :planned unless OpenProject::FeatureDecisions.work_package_multiple_categories_active?
 
-      Setting.work_package_multiple_categories? ? :completed : :action_required
+      Setting::WorkPackageMultipleCategories.active? ? :completed : :action_required
+    end
+
+    def report_failure(result)
+      return if result.success?
+
+      Rails.logger.error(result.message)
+      render_error_flash_message_via_turbo_stream(message: result.message)
+    end
+
+    def page_component
+      WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.new(
+        target_versions_state:,
+        categories_state:
+      )
     end
 
     def replace_page_via_turbo_stream
-      replace_via_turbo_stream(
-        component: WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.new(
-          target_versions_state:,
-          categories_state:
-        )
-      )
+      replace_via_turbo_stream(component: page_component)
     end
 
     def target_versions_state

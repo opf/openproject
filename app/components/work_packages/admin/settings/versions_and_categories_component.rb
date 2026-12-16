@@ -33,6 +33,9 @@ module WorkPackages
       class VersionsAndCategoriesComponent < ApplicationComponent
         include OpTurbo::Streamable
 
+        TARGET_VERSIONS_STATES = %i[action_required completed].freeze
+        CATEGORIES_STATES = %i[planned action_required completed].freeze
+
         attr_reader :target_versions_state, :categories_state
 
         def self.combined_action_available?(target_versions_state:, categories_state:)
@@ -43,6 +46,11 @@ module WorkPackages
         end
 
         def initialize(target_versions_state:, categories_state:)
+          raise ArgumentError, "Unknown target versions state: #{target_versions_state}" unless
+            TARGET_VERSIONS_STATES.include?(target_versions_state)
+          raise ArgumentError, "Unknown categories state: #{categories_state}" unless
+            CATEGORIES_STATES.include?(categories_state)
+
           super()
           @target_versions_state = target_versions_state
           @categories_state = categories_state
@@ -62,11 +70,7 @@ module WorkPackages
           t(key, scope: "admin.settings.versions_and_categories", **)
         end
 
-        def banner_documentation_url
-          OpenProject::Static::Links.url_for(:multiple_versions_documentation)
-        end
-
-        def recent_changes_documentation_url
+        def documentation_url
           OpenProject::Static::Links.url_for(:versions_and_categories_documentation)
         end
       end
