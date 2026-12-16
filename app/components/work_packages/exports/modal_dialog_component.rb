@@ -57,7 +57,7 @@ module WorkPackages
       end
 
       def offer_to_save_export_settings?
-        @query.export_settings_editable_by?(User.current)
+        @query.editable_by?(User.current)
       end
 
       def saved_export_settings?

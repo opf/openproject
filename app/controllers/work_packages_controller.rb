@@ -217,7 +217,7 @@ class WorkPackagesController < ApplicationController
   end
 
   def save_export_settings
-    return false unless @query.export_settings_editable_by?(current_user)
+    return false unless @query.editable_by?(current_user)
 
     relevant_keys = %i[format columns show_relations show_descriptions long_text_fields
                        show_images gantt_mode gantt_width paper_size]

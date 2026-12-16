@@ -454,7 +454,7 @@ class Query < ApplicationRecord
     export_settings.where(format:).first_or_initialize
   end
 
-  def export_settings_editable_by?(user)
+  def editable_by?(user)
     return false if new_record?
 
     if public?
