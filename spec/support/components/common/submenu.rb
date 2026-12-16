@@ -46,9 +46,9 @@ module Components
 
       within_submenu do
         if favorited.nil?
-          expect(page).to have_link(name, current:, visible:)
+          expect(page).to have_link(name, current:, exact_text: name, visible:)
         else
-          item = page.find_link(name, current:, visible:)
+          item = page.find_link(name, current:, exact_text: name, visible:)
 
           if favorited
             expect(item).to have_css(".op-primer--star-icon")

@@ -61,11 +61,7 @@ module Pages
 
     def expect_menu_item(text, selected: false)
       Components::Submenu.new.within_submenu do
-        if selected
-          expect(page).to have_link(text, current: "page")
-        else
-          expect(page).to have_link(text)
-        end
+        expect(page).to have_link(text, current: selected ? "page" : nil, exact_text: text)
       end
     end
 
