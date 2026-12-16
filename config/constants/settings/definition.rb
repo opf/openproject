@@ -165,6 +165,14 @@ module Settings
         env_alias: "OPENPROJECT_REST__API__ENABLED",
         format: :boolean
       },
+      auth_provider_login_log_retention_seconds: {
+        description: "How long successful and failed logins through external authentication providers are kept " \
+                     "before a cron job removes them.",
+        format: :integer,
+        writable: false,
+        default: 1.day,
+        allowed: -> { 1.hour.to_i.. }
+      },
       auth_source_sso: {
         description: "Configuration for Header-based Single Sign-On",
         format: :hash,
@@ -1698,7 +1706,8 @@ module Settings
       if valid_for?(value)
         self.writable = false
       else
-        raise ArgumentError, "Value for #{name} must be one of #{allowed.join(', ')} but is #{value}"
+        allowed_values = allowed.respond_to?(:join) ? allowed.join(", ") : allowed
+        raise ArgumentError, "Value for #{name} must be one of #{allowed_values} but is #{value}"
       end
     end
 
