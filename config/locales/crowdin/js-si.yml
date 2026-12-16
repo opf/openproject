@@ -348,6 +348,7 @@ si:
     general_text_no: නැත
     general_text_yes: ඔව්
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: සියලු ව්යාපෘති
       close_search: සෙවුම වසන්න
       current_project: මෙම ව්යාපෘතියේ
@@ -355,8 +356,6 @@ si:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: සියලු ව්යාපෘති
@@ -1041,6 +1040,7 @@ si:
       label_filter_add: පෙරහන් එකතු කරන්න
       label_filter_by_text: පෙළ අනුව පෙරහන්
       label_options: විකල්ප
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: වැඩ පැකේජ මකා දැමීමට උත්සාහ කරන අතරතුර දෝෂයක් සිදුවිය.
       message_successful_bulk_delete: සාර්ථකව මකා දැමූ වැඩ පැකේජ.
@@ -1146,6 +1146,11 @@ si:
         title: Share work package
       table:
         configure_button: වැඩ පැකේජ වගුව සකසන්න
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

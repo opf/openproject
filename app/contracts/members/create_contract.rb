@@ -46,9 +46,13 @@ module Members
     def principal_assignable
       return if principal.nil?
 
-      if principal.builtin? || principal.locked? || principal.deleted?
+      if principal.builtin? || principal.locked? || principal.deleted? || !principal_visible?
         errors.add(:principal, :unassignable)
       end
+    end
+
+    def principal_visible?
+      principal.visible?(user)
     end
   end
 end

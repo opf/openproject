@@ -88,7 +88,6 @@ ru:
     collaboration_token:
       errors:
         collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
         invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
         not_collaborative: The document does not support real-time collaboration.
     delete_dialog:
@@ -148,6 +147,9 @@ ru:
         description_server_unavailable: |-
           Невозможно открыть документ, потому что сервер совместной работы с текстом в реальном времени недоступен.
           Пожалуйста, свяжитесь с администратором, если проблема сохраняется.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Вкладки документа
     subheader:
       filter:
@@ -166,6 +168,10 @@ ru:
   label_document_title: Заголовок
   label_document_type: Тип
   label_documents: Документы
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Управление документами
   permission_view_documents: Просмотр документов
   plugin_openproject_documents:

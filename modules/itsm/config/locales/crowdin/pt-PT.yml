@@ -63,6 +63,10 @@ pt-PT:
               tls_failed: Não foi possível estabelecer uma ligação segura ao servidor de correio. Verifique o respetivo certificado.
               unreachable: Não foi possível contactar o servidor de correio.
               work_package_not_created: Não foi possível criar um pacote de trabalho a partir de um e-mail, por exemplo devido a um campo personalizado obrigatório sem valor predefinido. O e-mail permanece na caixa de correio e será feita uma nova tentativa. Consulte os registos do trabalhador do OpenProject para mais detalhes.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: The host must be a valid hostname or IP address.
     models:
       itsm/email_message:
         one: Mensagem de e-mail
@@ -97,9 +101,7 @@ pt-PT:
       server_configuration_form:
         encryption: Encriptação
         imap:
-          instruction: 'Configure o servidor IMAP para transformar os e-mails recebidos em pacotes de trabalho. Tenha em atenção que o OpenProject não tem nenhum mecanismo para impedir a falsificação de e-mails (spoofing); certifique-se de que o servidor de correio configurado efetua verificações SPF, DKIM e DMARC e coloca em quarentena os e-mails que falhem essas verificações.
-
-            '
+          instruction: Configure o servidor IMAP para transformar os e-mails recebidos em pacotes de trabalho. Tenha em atenção que o OpenProject não tem nenhum mecanismo para impedir a falsificação de e-mails (spoofing); certifique-se de que o servidor de correio configurado efetua verificações SPF, DKIM e DMARC e coloca em quarentena os e-mails que falhem essas verificações.
           title: Configuração do servidor IMAP
         name: Nome do servidor
         port: Porta do servidor
@@ -115,29 +117,26 @@ pt-PT:
         greeting: Olá, %{name},
         received: recebemos o seu pedido "%{subject}" e registámo-lo como %{id}.
         reply: Para adicionar informações ao seu pedido, responda a este e-mail.
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-
-            '
+          email_caption: The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
           incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
-
-            '
+          incoming_email_description: Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
         outgoing_mail_configuration_form_component:
           outgoing_email: Outgoing email
           outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
-
-            '
+          sender_email_caption: The email address of this mailbox will be visible as the sending address for outgoing emails.
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-
-          '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-
-          '
+        helpdesk_disabled: The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        mail_server_configuration_missing: The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
         mailbox_configuration: Mailbox configuration
       incoming_mail_configuration_component:
         description: Configure an IMAP mailbox for incoming emails.

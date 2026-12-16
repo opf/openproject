@@ -87,7 +87,6 @@ tr:
     collaboration_token:
       errors:
         collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
         invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
         not_collaborative: The document does not support real-time collaboration.
     delete_dialog:
@@ -145,6 +144,9 @@ tr:
         description_server_unavailable: |-
           Gerçek zamanlı metin işbirliği sunucusuna erişilemediği için belge açılamıyor.
           Sorun devam ederse lütfen yöneticiyle iletişime geçin.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Belge sekmeleri
     subheader:
       filter:
@@ -163,6 +165,10 @@ tr:
   label_document_title: Başlık
   label_document_type: Tür
   label_documents: Belgeler
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Belgeleri yönetme
   permission_view_documents: Belgeleri görüntüleme
   plugin_openproject_documents:

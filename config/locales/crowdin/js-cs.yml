@@ -348,6 +348,7 @@ cs:
     general_text_no: ne
     general_text_yes: ano
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Ve všech projektech
       close_search: Zavřít hledání
       current_project: V tomto projektu
@@ -355,8 +356,6 @@ cs:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} položek je k dispozici"
       recently_viewed: Nedávno zobrazené
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: všechny projekty
@@ -1063,6 +1062,7 @@ cs:
       label_filter_add: Přidat filtr
       label_filter_by_text: Filtrovat podle textu
       label_options: Možnosti
+      label_related_information: Related information
       limited_results: Pouze %{count} pracovních balíčků může být zobrazeno v ručním režimu třídění. Snížte výsledky filtrováním, nebo přepněte na automatické třídění.
       message_error_during_bulk_delete: Při pokusu o odstranění pracovních balíčků došlo k chybě.
       message_successful_bulk_delete: Pracovní balíčky úspěšně odstraněny.
@@ -1172,6 +1172,11 @@ cs:
         title: Sdílet pracovní balíček
       table:
         configure_button: Konfigurovat tabulku pracovních balíčků
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

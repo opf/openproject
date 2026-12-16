@@ -93,5 +93,14 @@ RSpec.describe "Work package show page" do
       wp_page.expect_attributes type: work_package.type.name.upcase
       expect(page).to be_axe_clean
     end
+
+    it "exposes the related information panel as a region landmark", :js do
+      wp_page = Pages::FullWorkPackage.new(work_package)
+      wp_page.visit!
+
+      within_main do
+        expect(page).to have_selector(:region, I18n.t("js.work_packages.label_related_information"))
+      end
+    end
   end
 end

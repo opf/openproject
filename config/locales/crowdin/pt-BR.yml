@@ -89,6 +89,7 @@ pt-BR:
         label: Rótulo
         prompt: Prompt
         result_mode: Result
+        temperature: Temperature
         types: Tipos de pacotes de trabalho
         usage_scope: Escopo
       ai/text_transform_run:
@@ -477,6 +478,7 @@ pt-BR:
         avatar_type: Tipo de avatar
         button_update_alerts: Atualizar alertas
         button_update_look_and_feel: Atualizar aparência e comportamento
+        button_update_search: Update search
         button_update_user_information: Atulizar perfil
         comments_sorting: Exibir atividade do pacote de trabalho classificada por
         daily_reminders: Lembretes diários
@@ -489,6 +491,7 @@ pt-BR:
         force_light_theme_contrast_caption: Usa a versão de alto contraste do modo Claro quando o modo de cor automático está selecionado.
         header_alerts: Alertas
         header_look_and_feel: Aparência e comportamento
+        header_search: Search
         impaired: Modo de acessibilidade
         increase_contrast: Aumentar contraste
         increase_contrast_caption: Ativa o modo de alto contraste para o modo de cor escolhido.
@@ -496,6 +499,11 @@ pt-BR:
         mode_guideline: Alguns modos substituirão as cores personalizadas do tema para melhorar acessibilidade e legibilidade. Selecione o modo Claro para suporte total ao tema personalizado.
         require_double_click_for_inline_edit: Exigir clique duplo para editar campos
         require_double_click_for_inline_edit_caption: Quando ativado, um único clique não abre mais um campo para edição. Isso facilita a seleção e a cópia de texto, por exemplo, na descrição de um pacote de trabalho.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: Modo de cor
         time_format: Formato de hora
         time_zone: Fuso horário
@@ -552,6 +560,7 @@ pt-BR:
         duration: Duração
         end_deletion: Final da exclusão
         end_insertion: Final da inserção
+        external_links: External links
         identifier: Identificador
         ignore_non_working_days: Ignorar dias não-úteis
         include_non_working_days:
@@ -693,6 +702,14 @@ pt-BR:
         user_in_ldap_managed_department: Este usuário pertence a um departamento gerenciado pela sincronização LDAP e não pode ser movido.
         wrong_length: é o tamanho errado (deve ser %{count} caracteres).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -967,6 +984,16 @@ pt-BR:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: As durações devem ser números positivos.
               hours_per_day_are_missing: O número de horas por dia deve ser definido.
               hours_per_day_is_out_of_bounds: As horas por dia não podem ultrapassar 24
@@ -1060,6 +1087,7 @@ pt-BR:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Categoria especificada não existe.
@@ -1782,36 +1810,48 @@ pt-BR:
             title: Criar campos personalizados
           JiraCreateLabelsJob:
             title: Criar rótulos
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Criar relações de pai e filho para "%{jira_project_name}"
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Criar projeto "%{jira_project_name}"
           JiraCreateProjectRoleJob:
             title: Criar função de projeto "JiraMember"
           JiraCreateProjectTimeEntriesJob:
             title: Criar entradas de tempo para "%{jira_project_name}"
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Criar versões para "%{jira_project_name}"
           JiraCreateProjectWorkPackagesJob:
             title: Criar pacotes de trabalho para "%{jira_project_name}"
           JiraCreateRelationsJob:
-            title: Criar relações para "%{jira_project_name}"
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Criar sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Criar usuários
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Baixar anexos do pacote de trabalho para "%{jira_project_name}"
           JiraFetchCustomFieldJob:
             title: Obter campos personalizados
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Obter tipos de issues
           JiraFetchPrioritiesJob:
             title: Obter prioridades
           JiraFetchProjectBoardsJob:
             title: Obter quadros do projeto "%{jira_project_name}"
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Obter issues do projeto "%{jira_project_name}"
           JiraFetchProjectVersionsJob:
@@ -2025,8 +2065,8 @@ pt-BR:
               rest_line_text: ''
               title: Obter configuração do Jira
             '10':
-              rest_line_text: Criando relações para mais %{projects_number} projetos
-              title: Criar relações
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Criando entradas de tempo para mais %{projects_number} projetos
               title: Criar entradas de tempo
@@ -2034,8 +2074,8 @@ pt-BR:
               rest_line_text: Baixando anexos para mais %{projects_number} projetos
               title: Baixar anexos
             '2':
-              rest_line_text: Buscando issues, quadros e versões para mais %{projects_number} projetos
-              title: Buscar issues, quadros e versões do projeto
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Buscar usuários, sprints e campos personalizados
@@ -2044,19 +2084,19 @@ pt-BR:
               title: Criar usuários, grupos e associações
             '5':
               rest_line_text: ''
-              title: Criar funções e campos personalizados
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: Criando mais %{projects_number} projetos
               title: Criar projetos
             '7':
-              rest_line_text: Criando versões e sprints para mais %{projects_number} projetos
-              title: Criar versões e sprints do projeto
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: Criando pacotes de trabalho para mais %{projects_number} projetos
               title: Criar pacotes de trabalho
             '9':
-              rest_line_text: Criando relações de pai e filho a partir das subtarefas para mais %{projects_number} projetos
-              title: Criar relações de pai e filho a partir das subtarefas
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Senha da autenticação básica inválida. Verifique suas credenciais na configuração.
         basic_auth_username_invalid: Nome de usuário da autenticação básica inválido. Verifique suas credenciais na configuração.
@@ -2349,12 +2389,19 @@ pt-BR:
         label_caption: Este é o nome que ficará visível para os usuários no editor.
         result_mode_caption: Choose what users can do with the generated text.
         select_types: Selecionar tipos
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Adicione tipos de pacote de trabalho para os quais esta ação deve estar disponível. Todas as variantes disponíveis serão incluídas automaticamente.
         usage_scope_caption: 'Você pode limitar onde esta ação fica visível: em todos os lugares (incluindo comentários, wikis e campos personalizados), para todos os tipos de pacote de trabalho ou para determinados tipos de pacote de trabalho.'
       index:
+        assistant_details_title: Assistant details
         description: O assistente de texto oferece aos usuários ações baseadas em LLM para ajudar a escrever, organizar e revisar o texto da descrição do pacote de trabalho. Aqui, você pode criar novas ações usando seus próprios prompts e instruções.
         label_add_action: Ação
         label_aria_add_action: Adicionar ação
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Ações
       index_component:
         blank_slate:
@@ -2379,6 +2426,15 @@ pt-BR:
         scope_specific_work_package_types:
           one: "%{count} tipo de pacote de trabalho"
           other: "%{count} tipos de pacote de trabalho"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: Todos os tipos de pacote de trabalho
         everywhere: Em todos os lugares
@@ -2462,6 +2518,7 @@ pt-BR:
         title: Resultado da IA
         try_again: Tentar novamente
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Conteúdo
     is_active: atualmente exibido
     is_inactive: não exibido atualmente
@@ -2510,6 +2567,8 @@ pt-BR:
         date: AAAA-MM-DD (somente data no formato ISO 8601)
         datetime: AAAA-MM-DDThh:mm:ss[.lll][+hh:mm] (qualquer data e hora compatível com a ISO 8601)
         duration: Duração ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: CONTENT-TYPE esperado '%{content_type}' mas '%{actual}' encontrado.
       invalid_format: 'Formato inválido para a propriedade ''%{property}'': Formato esperado como ''%{expected_format}'', mas tem ''%{actual}''.'
       invalid_json: A solicitação não pôde ser analisada como JSON.
@@ -3679,6 +3738,9 @@ pt-BR:
         gantt_include_without_dates:
           caption: Work packages without start and finish date are listed with empty chart cells.
           label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: Selecione o nível de ampliação para as datas exibidas no gráfico.
           label: Níveis de ampliação
@@ -3977,6 +4039,10 @@ pt-BR:
         passed: Aprovado
         skipped: Ignorando
         warning: Aviso
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Marque esta visualização como favorita e adicione-a à barra lateral de visualizações salvas à esquerda.
@@ -3993,37 +4059,33 @@ pt-BR:
     blocks:
       community: Comunidade do OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personalize tipos com fluxos de trabalho e formulários compartilhados ou específicos do projeto.
-              title: Variantes de tipo
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Acompanhe o progresso da sprint (edição Community) e obtenha insights mais detalhados com os gráficos de Criados x Resolvidos e Progresso do épico (plano Professional).
-              title: Relatórios ágeis
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Revise, reescreva e estruture texto diretamente no OpenProject (plano Professional).
-              title: Assistente de texto com IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organize e encontre pacotes de trabalho relacionados com mais facilidade.
-              title: Rótulos de pacotes de trabalho
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planeje recursos entre projetos e com usuários substitutos, gerencie a alocação de pacotes de trabalho e o planejamento de dias individuais (plano Premium).
-              title: Gerenciamento de recursos estendido
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Aproveite a navegação por teclado aprimorada, o suporte a leitores de tela e a verificação de contraste de cores.
-              title: Acessibilidade aprimorada
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Conecte assistentes de IA externos ao OpenProject.
-              title: Servidor MCP lançado para a Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'A versão inclui vários novos recursos e melhorias, como:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Leia sobre novos recursos e atualizações do produto.
@@ -6629,6 +6691,8 @@ pt-BR:
   setting_after_login_default_redirect_url_example_html: 'Defina um caminho padrão para redirecionar os usuários após o login, caso nenhum link de retorno tenha sido fornecido. Se não for definido, os usuários serão redirecionados para a página inicial. <br/> Exemplo: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: Protocolos de link permitidos
   setting_allowed_link_protocols_text_html: Permitir que esses protocolos sejam convertidos em links nas descrições dos pacotes de trabalho, nos campos de texto longo e nos comentários. Por exemplo, %{tel_code} ou %{element_code}. Insira um protocolo por linha. <br/>Os protocolos %{http_code}, %{https_code} e %{mailto_code} são sempre permitidos.
   setting_antivirus_scan_action: Ação do arquivo infectado
@@ -6706,6 +6770,8 @@ pt-BR:
     '
   setting_date_format: Data
   setting_default_language: Idioma padrão
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: Módulos habilitados por padrão para novos projetos
   setting_default_projects_public: Novos projetos são públicos por padrão
   setting_default_projects_wiki: Ative a funcionalidade de wiki por padrão para novos projetos
@@ -6918,9 +6984,6 @@ pt-BR:
 
         '
       registration: Registro
-      remapping_existing_users_hint: 'Se ativado, permite que qualquer provedor de identidade configurado faça login de usuários existentes com base em seu nome de usuário, mesmo que o usuário nunca tenha acessado através desse provedor antes. Isso pode ser útil ao migrar a instância do OpenProject para um novo provedor SSO, mas não é recomendado ao usar um provedor que não seja confiável para todos os usuários da sua instância.
-
-        '
       sso: Login único (SSO)
     brute_force_prevention: Bloqueio automatizado de usuário
     date_format:
@@ -8128,13 +8191,6 @@ pt-BR:
       note_placeholder: Por que você está configurando este lembrete?
       success_deletion_message: Lembrete excluído com sucesso.
       success_update_message: Lembrete atualizado com sucesso.
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Adicione relações com outros pacotes de trabalho para criar um vínculo entre eles.
@@ -8211,6 +8267,13 @@ pt-BR:
       relates_to_description: Cria um vínculo visível entre os dois pacotes de trabalho, sem efeitos adicionais
       required_description: Marca este pacote de trabalho como um requisito para o pacote de trabalho relacionado
       requires_description: Marca o pacote de trabalho relacionado como um pré-requisito para este
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} agora está atribuído a você."
@@ -8490,6 +8553,9 @@ pt-BR:
         link_message: Configure os fluxos de trabalho na administração.
         message: 'Nenhum fluxo de trabalho está configurado para a função "Editor de pacote de trabalho". Sem um fluxo de trabalho, o usuário compartilhado não pode alterar o status do pacote de trabalho. Os fluxos de trabalho podem ser copiados. Selecione um tipo de origem (ex.: "Tarefa") e uma função de origem (ex.: "Membro"). Em seguida, selecione os tipos de destino. Para começar, você pode selecionar todos os tipos como alvos. Por fim, selecione a função "Editor de pacote de trabalho" como o destino e pressione "Copiar". Depois de criar os padrões, ajuste os fluxos de trabalho da mesma forma que faz para todas as outras funções.'
         title: Fluxo de trabalho ausente para compartilhamento de pacotes de trabalho
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

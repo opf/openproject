@@ -348,6 +348,7 @@ ko:
     general_text_no: 아니요
     general_text_yes: 예
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: 모든 프로젝트에서
       close_search: 검색 닫기
       current_project: 이 프로젝트에서
@@ -355,8 +356,6 @@ ko:
       direct_hit_available: 정확한 ID를 가진 작업 패키지를 찾았습니다. Enter 키를 눌러 여세요.
       items_available: "%{count}개 항목 사용 가능"
       recently_viewed: 최근에 조회됨
-      search_by_meaning: 의미로 검색
-      search_mode: 검색 모드
       search_placeholder_expanded: 제목, 프로젝트, 유형, 상태 또는 ID로 작업 패키지 검색
       title:
         all_projects: 모든 프로젝트
@@ -1032,6 +1031,7 @@ ko:
       label_filter_add: 필터 추가
       label_filter_by_text: 텍스트로 필터링
       label_options: 옵션
+      label_related_information: Related information
       limited_results: 수동 정렬 모드에서는 %{count}개 작업 패키지만 표시할 수 있습니다. 필터링으로 결과를 줄이거나 자동 정렬로 전환하세요.
       message_error_during_bulk_delete: 작업 패키지를 삭제하는 동안 오류가 발생했습니다.
       message_successful_bulk_delete: 성공적으로 작업 패키지를 삭제했습니다.
@@ -1135,6 +1135,11 @@ ko:
         title: 작업 패키지 공유
       table:
         configure_button: 작업 패키지 테이블 구성
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: 작업
         grid_baseline_header: 비교 상태
         relations_button: "%{work_package} 관련 %{column}의 관계"

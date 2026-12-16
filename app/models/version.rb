@@ -177,6 +177,18 @@ class Version < ApplicationRecord
     @in_progress_issues_count ||= targeted_work_packages.merge(WorkPackage.with_status_in_progress).size
   end
 
+  def to_do_issues_count_percent
+    issues_count_percent(to_do_issues_count)
+  end
+
+  def in_progress_issues_count_percent
+    issues_count_percent(in_progress_issues_count)
+  end
+
+  def closed_issues_count_percent
+    issues_count_percent(closed_issues_count)
+  end
+
   def wiki_page
     if project.wiki && wiki_page_title.present?
       @wiki_page ||= project.wiki.find_page(wiki_page_title)
@@ -230,6 +242,12 @@ class Version < ApplicationRecord
       @estimated_average = average
     end
     @estimated_average
+  end
+
+  def issues_count_percent(count)
+    return 0 if issues_count.zero?
+
+    count.to_f / issues_count * 100
   end
 
   # Returns the total progress of open or closed issues.  The returned percentage takes into account

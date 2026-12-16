@@ -40,6 +40,7 @@ ro:
         origin_source: Origin source
         origin_url: Origin URL
         sharing: Partajare
+        started_at: Start time
         statuses:
           active: Activ
           completed: Finalizat

@@ -348,6 +348,7 @@ vi:
     general_text_no: không
     general_text_yes: Có
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Cho tất cả các dự án
       close_search: Đóng tìm kiếm
       current_project: Trong dự án này
@@ -355,8 +356,6 @@ vi:
       direct_hit_available: Gói công việc có ID chính xác được tìm thấy. Nhấn Enter để mở nó.
       items_available: "%{count} mặt hàng có sẵn"
       recently_viewed: Đã xem gần đây
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Tìm kiếm các gói công việc theo chủ đề, dự án, loại, trạng thái hoặc ID
       title:
         all_projects: mọi dự án
@@ -1032,6 +1031,7 @@ vi:
       label_filter_add: Thêm bộ lọc
       label_filter_by_text: Lọc bởi %text
       label_options: tùy chọn
+      label_related_information: Related information
       limited_results: Chỉ các gói công việc %{count} mới có thể được hiển thị ở chế độ sắp xếp thủ công. Vui lòng giảm kết quả bằng cách lọc hoặc chuyển sang sắp xếp tự động.
       message_error_during_bulk_delete: Đã xảy ra lỗi khi cố xóa gói công việc.
       message_successful_bulk_delete: Đã xóa thành công các gói công việc.
@@ -1135,6 +1135,11 @@ vi:
         title: Chia sẻ gói công việc
       table:
         configure_button: Cấu hình bảng gói công việc
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

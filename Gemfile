@@ -37,7 +37,7 @@ ruby File.read(File.expand_path(".ruby-version", __dir__)).strip
 
 gem "actionpack-xml_parser", "~> 2.0.0"
 gem "activerecord-import", "~> 3.0.1"
-gem "activerecord-session_store", "~> 2.3.0"
+gem "activerecord-session_store", "~> 2.3.1"
 gem "ox"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "responders", "~> 3.2"
@@ -154,7 +154,7 @@ gem "matrix", "~> 0.4.3"
 
 gem "mcp", "~> 1.11.0"
 
-gem "meta-tags", "~> 2.24.0"
+gem "meta-tags", "~> 2.25.0"
 
 gem "paper_trail", "~> 17.0.0"
 
@@ -179,7 +179,7 @@ group :production do
 end
 
 gem "i18n-js", "~> 4.2.4"
-gem "rails-i18n", "~> 8.1.0"
+gem "rails-i18n", "~> 8.1.2"
 
 gem "propshaft", "~> 1.3.2"
 
@@ -195,9 +195,9 @@ gem "fog-aws"
 gem "ssrf_filter", "~> 1.6"
 gem "web-push", "~> 3.1"
 
-gem "aws-sdk-core", "~> 3.269"
+gem "aws-sdk-core", "~> 3.273"
 # File upload via fog + screenshots on travis
-gem "aws-sdk-s3", "~> 1.244"
+gem "aws-sdk-s3", "~> 1.246"
 
 gem "openproject-token", "~> 8.17.0"
 
@@ -227,6 +227,7 @@ gem "yabeda-puma-plugin"
 gem "yabeda-rails"
 
 # opentelemetry
+gem "opentelemetry-api" # just the API, with no-op tracers
 gem "opentelemetry-exporter-otlp", "~> 0.37.1", require: false
 gem "opentelemetry-sdk", require: false
 # opentelemetry instrumentations, see config/initializers/opentelemetry.rb
@@ -262,7 +263,7 @@ gem "lookbook", "2.3.17"
 gem "inline_svg", "~> 1.10.0"
 
 # Require factory_bot for usage with openproject plugins testing
-gem "factory_bot", "~> 6.6.0", require: false
+gem "factory_bot", "~> 6.7.0", require: false
 # require factory_bot_rails for convenience in core development
 gem "factory_bot_rails", "~> 6.5.0", require: false
 
@@ -318,11 +319,11 @@ group :test do
   # Record your test suite's HTTP interactions and replay them during future test runs for fast, deterministic, accurate tests.
   gem "vcr"
   # Mock backend requests (for ruby tests)
-  gem "webmock", "~> 3.32", require: false
+  gem "webmock", "~> 3.42", require: false
 
   # Mock selenium requests through proxy (for feature tests)
   gem "puffing-billy", "~> 4.0.0"
-  gem "table_print", "~> 1.5.6"
+  gem "table_print", "~> 1.6.0"
 
   gem "equivalent-xml", "~> 0.6"
   gem "json_spec", "~> 1.1.4"
@@ -348,6 +349,8 @@ group :development do
 end
 
 group :development, :test do
+  gem "bootsnap", require: false
+
   gem "dotenv-rails"
 
   # Tracing and profiling gems

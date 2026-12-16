@@ -70,7 +70,7 @@
           <wp-single-view [workPackage]="workPackage" />
         </div>
       </div>
-      <div class="work-packages-full-view--split-right work-packages-tab-view--overflow">
+      <section [attr.aria-label]="text.relatedInformation" class="work-packages-full-view--split-right work-packages-tab-view--overflow">
         <div class="work-packages--panel-inner">
           <span class="sr-only" tabindex="-1"  [textContent]="focusAnchorLabel"></span>
           <op-wp-tabs [workPackage]="workPackage"
@@ -92,7 +92,7 @@
             [variableName]="'--full-view-split-right-width'"
           [localStorageKey]="'openProject-fullViewFlexBasis'" />
         </div>
-      </div>
+      </section>
     </div>
   </div>
 }

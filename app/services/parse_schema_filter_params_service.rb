@@ -62,7 +62,7 @@ class ParseSchemaFilterParamsService
       :id_filter_required
     elsif filter.first["id"]["operator"] != "="
       :unsupported_operator
-    elsif filter.first["id"]["values"].any? { |id_string| !id_string.match(/\d+-\d+/) }
+    elsif filter.first["id"]["values"].any? { |id_string| !id_string.match(/\A\d+-\d+\z/) }
       :invalid_values
     end
   end

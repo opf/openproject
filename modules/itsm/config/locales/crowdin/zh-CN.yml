@@ -63,6 +63,10 @@ zh-CN:
               tls_failed: 无法与邮件服务器建立安全连接。请检查其证书。
               unreachable: 无法连接到邮件服务器。
               work_package_not_created: 无法通过电子邮件创建工作包，例如必填自定义字段没有默认值等原因。电子邮件将保留在邮箱中，系统会再次尝试进行处理。请检查 OpenProject 工作日志以了解详细信息。
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: The host must be a valid hostname or IP address.
     models:
       itsm/email_message:
         other: 电子邮件消息
@@ -91,9 +95,7 @@ zh-CN:
       server_configuration_form:
         encryption: 加密
         imap:
-          instruction: '配置 IMAP 服务器以将收到的电子邮件转换为工作包。请注意，OpenProject 没有阻止电子邮件伪造的机制，请确保所配置的邮件服务器执行 SPF、DKIM 和 DMARC 检查，并隔离未通过检查的电子邮件。
-
-            '
+          instruction: 配置 IMAP 服务器以将收到的电子邮件转换为工作包。请注意，OpenProject 没有阻止电子邮件伪造的机制，请确保所配置的邮件服务器执行 SPF、DKIM 和 DMARC 检查，并隔离未通过检查的电子邮件。
           title: IMAP 服务器配置
         name: 服务器名称
         port: 服务器端口
@@ -109,29 +111,26 @@ zh-CN:
         greeting: 您好 %{name}，
         received: 我们已收到您的请求“%{subject}”，并将其记录为 %{id}。
         reply: 如需向您的请求添加信息，请回复此电子邮件。
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-
-            '
+          email_caption: The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
           incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
-
-            '
+          incoming_email_description: Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
         outgoing_mail_configuration_form_component:
           outgoing_email: Outgoing email
           outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
-
-            '
+          sender_email_caption: The email address of this mailbox will be visible as the sending address for outgoing emails.
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-
-          '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-
-          '
+        helpdesk_disabled: The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        mail_server_configuration_missing: The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
         mailbox_configuration: Mailbox configuration
       incoming_mail_configuration_component:
         description: Configure an IMAP mailbox for incoming emails.

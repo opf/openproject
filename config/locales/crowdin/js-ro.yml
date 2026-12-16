@@ -348,6 +348,7 @@ ro:
     general_text_no: nu
     general_text_yes: da
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In toate proiectele
       close_search: Închide căutarea
       current_project: În acest proiect
@@ -355,8 +356,6 @@ ro:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Vizualizate recent
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Caută pachetele de lucru după subiect, proiect, tip, stare sau ID
       title:
         all_projects: toate proiectele
@@ -1050,6 +1049,7 @@ ro:
       label_filter_add: Adaugă filtru
       label_filter_by_text: Filtrează după text
       label_options: Opțiuni
+      label_related_information: Related information
       limited_results: Numai pachetele de lucru %{count} pot fi afișate în modul de sortare manuală. Te rog să reduci rezultatele prin filtrare sau să treci la sortare automată.
       message_error_during_bulk_delete: A apărut o eroare la ștergerea pachetelor de lucru.
       message_successful_bulk_delete: Pachetele de lucru au fost șterse cu succes.
@@ -1157,6 +1157,11 @@ ro:
         title: Share work package
       table:
         configure_button: Configurarea tabelului pachetului de lucru
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

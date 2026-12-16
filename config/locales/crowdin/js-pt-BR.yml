@@ -348,6 +348,7 @@ pt-BR:
     general_text_no: não
     general_text_yes: sim
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Em todos os projetos
       close_search: Fechar pesquisa
       current_project: Neste projeto
@@ -355,8 +356,6 @@ pt-BR:
       direct_hit_available: Pacote de trabalho com ID exato encontrado. Pressione Enter para abri-lo.
       items_available: "%{count} itens disponíveis"
       recently_viewed: Visualizado recentemente
-      search_by_meaning: Pesquisar por significado
-      search_mode: Modo de pesquisa
       search_placeholder_expanded: Pesquisar pacotes de trabalho por assunto, projeto, tipo, status ou ID
       title:
         all_projects: todos os projetos
@@ -1041,6 +1040,7 @@ pt-BR:
       label_filter_add: Adicionar filtro
       label_filter_by_text: Filtrar por texto
       label_options: Opções
+      label_related_information: Related information
       limited_results: Apenas %{count} pacotes de trabalho podem ser exibidos no modo manual de classificação. Reduza os resultados através de filtragem ou alterando a ordenação automática.
       message_error_during_bulk_delete: Ocorreu um erro ao tentar excluir pacotes de trabalho.
       message_successful_bulk_delete: Pacotes de trabalho excluídos com sucesso.
@@ -1146,6 +1146,11 @@ pt-BR:
         title: Compartilhar pacote de trabalho
       table:
         configure_button: Configurar a tabela de pacote de trabalho
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Ações
         grid_baseline_header: Status da comparação
         relations_button: Relações em %{column} para %{work_package}

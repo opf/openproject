@@ -348,6 +348,7 @@ th:
     general_text_no: ไม่ใช่
     general_text_yes: ใช่
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In all projects
       close_search: Close search
       current_project: In this project
@@ -355,8 +356,6 @@ th:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: all projects
@@ -1032,6 +1031,7 @@ th:
       label_filter_add: เพิ่มตัวกรอง
       label_filter_by_text: Filter by text
       label_options: ตัวเลือก
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: An error occurred while trying to delete work packages.
       message_successful_bulk_delete: Successfully deleted work packages.
@@ -1135,6 +1135,11 @@ th:
         title: Share work package
       table:
         configure_button: Configure work package table
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

@@ -348,6 +348,7 @@ ms:
     general_text_no: tidak
     general_text_yes: ya
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Dalam semua projek
       close_search: Tutup carian
       current_project: Dalam projek ini
@@ -355,8 +356,6 @@ ms:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Dilihat baru-baru ini
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: semua projek
@@ -1032,6 +1031,7 @@ ms:
       label_filter_add: Tambah penyaring
       label_filter_by_text: Menyaring secara teks
       label_options: Pilihan
+      label_related_information: Related information
       limited_results: Hanya %{count} pakej kerja boleh ditunjukkan dalam mod penyusunan manual. Sila kurangkan hasil dengan menyaring, atau tukar ke penyusunan secara automatik.
       message_error_during_bulk_delete: Ralat berlaku semasa cuba untuk memadam pakej kerja.
       message_successful_bulk_delete: Berjaya memadamkan pakej kerja.
@@ -1135,6 +1135,11 @@ ms:
         title: Kongsi pakej kerja
       table:
         configure_button: Konfigurasi jadual pakej kerja
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

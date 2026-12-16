@@ -89,6 +89,7 @@ ko:
         label: 레이블
         prompt: 프롬프트
         result_mode: Result
+        temperature: Temperature
         types: 작업 패키지 유형
         usage_scope: 범위
       ai/text_transform_run:
@@ -477,6 +478,7 @@ ko:
         avatar_type: 아바타 유형
         button_update_alerts: 업데이트 알림
         button_update_look_and_feel: 모양과 느낌 업데이트
+        button_update_search: Update search
         button_update_user_information: 프로필 업데이트
         comments_sorting: '다음을 기준으로 작업 패키지 활동을 정렬하여 표시:'
         daily_reminders: 일일 미리 알림
@@ -489,6 +491,7 @@ ko:
         force_light_theme_contrast_caption: 자동 색상 모드를 선택하면 라이트 모드의 고대비 버전이 사용됩니다.
         header_alerts: 알림
         header_look_and_feel: 모양 및 느낌
+        header_search: Search
         impaired: 액세스 모드
         increase_contrast: 대비 증가
         increase_contrast_caption: 선택한 색상 모드에 대한 고대비 모드를 활성화합니다.
@@ -496,6 +499,11 @@ ko:
         mode_guideline: 일부 모드에서는 접근성과 가독성을 위해 사용자 지정 테마 색상을 덮어씁니다. 전체 사용자 지정 테마 지원을 위해서는 라이트 모드를 선택하세요.
         require_double_click_for_inline_edit: 필드를 편집하려면 더블 클릭 필요
         require_double_click_for_inline_edit_caption: 활성화하면 한 번 클릭하여 필드를 편집할 수 없게 됩니다. 이렇게 하면 작업 패키지 설명 등에서 텍스트를 선택하고 복사하기가 더 쉬워집니다.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: 색상 모드
         time_format: 시간 형식
         time_zone: 표준 시간대
@@ -552,6 +560,7 @@ ko:
         duration: 기간
         end_deletion: 삭제 끝
         end_insertion: 삽입 끝
+        external_links: External links
         identifier: 식별자
         ignore_non_working_days: 휴무일 무시
         include_non_working_days:
@@ -693,6 +702,14 @@ ko:
         user_in_ldap_managed_department: 이 사용자는 LDAP 동기화를 통해 관리되는 부서에 속해 있으므로 이동할 수 없습니다.
         wrong_length: 너무 짧습니다 (최소 %{count} 자 이상이어야 합니다).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -966,6 +983,16 @@ ko:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: 기간은 양수여야 합니다.
               hours_per_day_are_missing: 일별 시간을 정의해야 합니다.
               hours_per_day_is_out_of_bounds: 일별 시간은 24시간을 초과할 수 없습니다
@@ -1058,6 +1085,7 @@ ko:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 지정한 카테고리가 존재하지 않습니다.
@@ -1672,36 +1700,48 @@ ko:
             title: 사용자 정의 필드 생성
           JiraCreateLabelsJob:
             title: 레이블 생성
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: "'%{jira_project_name}' 프로젝트의 상위-하위 관계 생성"
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: "'%{jira_project_name}' 프로젝트 생성"
           JiraCreateProjectRoleJob:
             title: "'JiraMember' 프로젝트 역할 생성"
           JiraCreateProjectTimeEntriesJob:
             title: "'%{jira_project_name}'의 시간 항목 생성"
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: "'%{jira_project_name}'의 버전 생성"
           JiraCreateProjectWorkPackagesJob:
             title: "'%{jira_project_name}'의 작업 패키지 생성"
           JiraCreateRelationsJob:
-            title: "'%{jira_project_name}'의 관계 생성"
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: 스프린트 만들기
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: 사용자 만들기
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: "'%{jira_project_name}'의 작업 패키지 첨부 파일 다운로드"
           JiraFetchCustomFieldJob:
             title: 사용자 정의 필드 가져오기
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: 이슈 유형 가져오기
           JiraFetchPrioritiesJob:
             title: 우선순위 가져오기
           JiraFetchProjectBoardsJob:
             title: "'%{jira_project_name}' 프로젝트의 보드 가져오기"
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: "'%{jira_project_name}' 프로젝트의 이슈 가져오기"
           JiraFetchProjectVersionsJob:
@@ -1906,8 +1946,8 @@ ko:
               rest_line_text: ''
               title: Jira 구성 가져오기
             '10':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 관계 생성
-              title: 관계 생성
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: 추가 %{projects_number}개 프로젝트의 시간 항목 생성
               title: 시간 항목 생성
@@ -1915,8 +1955,8 @@ ko:
               rest_line_text: 추가 %{projects_number}개 프로젝트의 첨부 파일 다운로드
               title: 첨부 파일 다운로드
             '2':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 이슈, 보드 및 버전 가져오기
-              title: 프로젝트 이슈, 보드 및 버전 가져오기
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: 사용자, 스프린트 및 사용자 정의 필드 가져오기
@@ -1925,19 +1965,19 @@ ko:
               title: 사용자, 그룹 및 멤버십 생성
             '5':
               rest_line_text: ''
-              title: 역할 및 사용자 정의 필드 생성
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: 추가 %{projects_number}개 프로젝트 생성
               title: 프로젝트 만들기
             '7':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 버전 및 스프린트 생성
-              title: 프로젝트 버전 및 스프린트 생성
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: 추가 %{projects_number}개 프로젝트의 작업 패키지 생성
               title: 작업 패키지 생성
             '9':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 하위 태스크에서 상위-하위 관계 생성
-              title: 하위 태스크에서 상위-하위 관계 생성
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: 기본 인증 비밀번호가 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.
         basic_auth_username_invalid: 기본 인증 사용자 이름이 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.
@@ -2224,12 +2264,19 @@ ko:
         label_caption: 편집기에서 사용자에게 표시될 이름입니다.
         result_mode_caption: Choose what users can do with the generated text.
         select_types: 유형 선택
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: 이 작업을 사용할 수 있는 작업 패키지 유형을 추가합니다. 사용 가능한 모든 변형이 자동으로 포함됩니다.
         usage_scope_caption: 이 작업이 표시되는 위치를 모든 위치(댓글, 위키 및 사용자 정의 필드 포함), 모든 작업 패키지 유형 또는 특정 작업 패키지 유형으로 제한할 수 있습니다.
       index:
+        assistant_details_title: Assistant details
         description: 텍스트 어시스턴트는 사용자가 작업 패키지 설명 텍스트를 작성, 정리 및 검토하는 데 도움이 되는 LLM 기반 작업을 제공합니다. 여기에서 직접 프롬프트와 지침을 사용하여 새 작업을 만들 수 있습니다.
         label_add_action: 작업
         label_aria_add_action: 작업 추가
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: 작업
       index_component:
         blank_slate:
@@ -2253,6 +2300,15 @@ ko:
         label_toggle: "%{label} 전환"
         scope_specific_work_package_types:
           other: 작업 패키지 유형 %{count}개
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: 모든 작업 패키지 유형
         everywhere: 모든 위치
@@ -2334,6 +2390,7 @@ ko:
         title: AI 결과
         try_again: 다시 시도
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: 콘텐츠
     is_active: 현재 표시됨
     is_inactive: 현재 표시 안 됨
@@ -2382,6 +2439,8 @@ ko:
         date: YYYY-MM-DD(ISO 8601 날짜만)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm](호환되는 모든 ISO 8601 날짜/시간)
         duration: ISO 8601 기간
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: 예상되는 CONTENT-TYPE 은 '%{content_type}' 이지만, '%{actual}' 을 응답 받았습니다.
       invalid_format: "'%{property}' 속성에 대한 잘못된 형식: '%{expected_format}' 같은 형식이 필요하지만 '%{actual}'이(가) 있습니다."
       invalid_json: 요청을 JSON으로 구문 분석할 수 없습니다.
@@ -3542,6 +3601,9 @@ ko:
         gantt_include_without_dates:
           caption: Work packages without start and finish date are listed with empty chart cells.
           label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: 차트에 표시되는 날짜의 확대/축소 수준을 선택합니다.
           label: 확대/축소 수준
@@ -3830,6 +3892,10 @@ ko:
         passed: 통과함
         skipped: 건너뜀
         warning: 경고
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: 이 보기를 즐겨찾기로 표시하고 왼쪽의 저장된 보기 사이드바에 추가하십시오.
@@ -3846,37 +3912,33 @@ ko:
     blocks:
       community: OpenProject 커뮤니티
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: 공유 또는 프로젝트별 워크플로 및 양식으로 유형을 사용자 정의하세요.
-              title: 유형 변형
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: 스프린트 진행률을 추적하고(Community 에디션), 생성 및 해결, 에픽 진행률 차트(Professional 플랜)를 통해 더 심층적인 인사이트를 얻으세요.
-              title: 애자일 보고
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: OpenProject에서 직접 텍스트를 교정하고 다시 작성하며 구조화할 수 있습니다(Professional 플랜).
-              title: AI 텍스트 어시스턴트
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 관련 작업 패키지를 더욱 쉽게 정리하고 찾을 수 있습니다.
-              title: 작업 패키지 레이블
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: 여러 프로젝트에 걸쳐 플레이스홀더 사용자와 함께 리소스를 계획하고 작업 패키지 할당 및 개인 일일 계획을 관리할 수 있습니다(Premium 플랜).
-              title: 확장된 리소스 관리
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: 개선된 키보드 탐색, 스크린 리더 지원 및 색상 대비 확인 기능을 활용해 보세요.
-              title: 접근성 강화
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: 외부 AI 어시스턴트를 OpenProject에 연결하세요.
-              title: MCP 서버 Community 에디션 출시
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: '이 릴리스에는 다음과 같은 다양한 새로운 기능과 개선 사항이 포함되어 있습니다.
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: 새로운 기능 및 제품 업데이트에 대해 알아보세요.
@@ -6452,6 +6514,8 @@ ko:
   setting_after_login_default_redirect_url_example_html: '로그인 후 백링크가 제공되지 않은 경우 사용자를 리디렉션할 기본 경로를 설정합니다. 설정되지 않은 경우 홈 페이지로 리디렉션합니다. <br/> 예제: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: 허용된 링크 프로토콜
   setting_allowed_link_protocols_text_html: '이러한 프로토콜이 작업 패키지 설명, 긴 텍스트 필드 및 코멘트에서 링크로 렌더링되도록 허용합니다. 예: %{tel_code} 또는 %{element_code}. 라인별로 하나의 프로토콜을 입력합니다. <br/> %{http_code}, %{https_code} 및 %{mailto_code} 프로토콜은 항상 허용됩니다.'
   setting_antivirus_scan_action: 감염된 파일 작업
@@ -6527,6 +6591,8 @@ ko:
   setting_csv_escape_formulas_text: "=, +, - 또는 @ 같은 문자로 시작하는 셀 앞에 작은따옴표를 붙여서 CSV 내보내기에서 스프레드시트 수식을 이스케이프 처리하세요. 이렇게 하면 내보낸 파일을 Excel과 같은 스프레드시트 애플리케이션에서 열 때 CSV 수식 인젝션이 완화됩니다. 하지만 CSV 내부의 문자열 값을 수정해야 하는 단점이 있으므로, 다운스트림 도구에서 이스케이프되지 않은 정확한 셀 값을 요구하는 경우 이 기능을 비활성화할 수 있습니다.\n"
   setting_date_format: 날짜
   setting_default_language: 기본 언어
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: 새 프로젝트에 대해 기본적으로 활성화된 모듈
   setting_default_projects_public: 새 프로젝트는 기본적으로 공용입니다.
   setting_default_projects_wiki: 기본적으로 새 프로젝트에 대해 위키 기능을 활성화합니다.
@@ -6737,9 +6803,6 @@ ko:
 
         '
       registration: 등록
-      remapping_existing_users_hint: '활성화된 경우, 사용자가 이전에 해당 공급자를 통해 로그인한 적이 없더라도, 구성된 모든 ID 공급자가 사용자 이름을 기반으로 기존 사용자에 로그인하도록 허용합니다. 이 옵션은 OpenProject 인스턴스를 새 SSO 공급자로 마이그레이션할 때 유용할 수 있지만 인스턴스의 일부 사용자가 신뢰하지 않는 공급자를 이용할 때는 권장되지 않습니다.
-
-        '
       sso: SSO(Single Sign-On)
     brute_force_prevention: 자동화된 사용자 차단
     date_format:
@@ -7945,13 +8008,6 @@ ko:
       note_placeholder: 이 미리 알림을 설정하는 이유는 무엇입니까?
       success_deletion_message: 미리 알림이 삭제되었습니다.
       success_update_message: 미리 알림이 업데이트되었습니다.
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: 다른 작업 패키지에 관계를 추가하여 이러한 항목 간에 링크를 만드세요.
@@ -8028,6 +8084,13 @@ ko:
       relates_to_description: 추가 효과 없이 두 작업 패키지 간에 표시되는 링크를 만듭니다
       required_description: 이 작업 패키지를 관련 패키지에 대한 요구 사항으로 표시합니다
       requires_description: 관련 작업 패키지를 이 패키지에 대한 요구 사항으로 표시합니다
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: 이제 %{work_package}이(가) 회원님에게 배정되었습니다.
@@ -8293,6 +8356,9 @@ ko:
         link_message: 관리에서 워크플로를 구성하세요.
         message: "'작업 패키지 편집자' 역할에 대해 구성된 워크플로가 없습니다. 워크플로가 없으면 사용자와 공유된 워크플로는 작업 패키지의 상태를 변경할 수 없습니다. 워크플로를 복사할 수는 있습니다. 소스 유형(예: '작업')과 소스 역할(예: '멤버')을 선택하세요. 그런 다음 대상 유형을 선택하세요. 시작하기 위해 모든 유형을 대상으로 선택할 수 있습니다. 마지막으로 '작업 패키지 편집자' 역할을 대상으로 선택하고 '복사'를 누르세요. 기본값을 생성한 후 다른 모든 역할에 대해 수행하는 것처럼 워크플로를 미세 조정하세요."
         title: 작업 패키지 공유에 대한 워크플로 누락
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

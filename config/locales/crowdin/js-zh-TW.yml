@@ -348,6 +348,7 @@ zh-TW:
     general_text_no: 否
     general_text_yes: 是
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: 在所有的專案
       close_search: 關閉搜尋
       current_project: 目前專案
@@ -355,8 +356,6 @@ zh-TW:
       direct_hit_available: 找到具有精確 ID 的任務。按 Enter 開啟它。
       items_available: 有 %{count} 個項目
       recently_viewed: 最近檢視
-      search_by_meaning: 依語意搜尋
-      search_mode: 搜尋模式
       search_placeholder_expanded: 依主題、專案、類型、狀態或 ID 搜尋任務
       title:
         all_projects: 所有專案
@@ -1032,6 +1031,7 @@ zh-TW:
       label_filter_add: 新增條件
       label_filter_by_text: 用文字篩選
       label_options: 選項
+      label_related_information: Related information
       limited_results: 手動排序模式下只能顯示 %{count} 個任務。請通過篩選減少結果，或者切換到自動排序模式。
       message_error_during_bulk_delete: 刪除任務時發生錯誤。
       message_successful_bulk_delete: 成功刪除任務。
@@ -1135,6 +1135,11 @@ zh-TW:
         title: 參與任務
       table:
         configure_button: 設定任務
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: 動作
         grid_baseline_header: 比較狀態
         relations_button: "%{work_package} 在 %{column} 中的關聯"

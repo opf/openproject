@@ -348,6 +348,7 @@ pl:
     general_text_no: nie
     general_text_yes: tak
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: We wszystkich projektach
       close_search: Zakończ wyszukiwanie
       current_project: W tym projekcie
@@ -355,8 +356,6 @@ pl:
       direct_hit_available: Znaleziono pakiet roboczy o dokładnym identyfikatorze. Aby go otworzyć, naciśnij klawisz Enter.
       items_available: 'Dostępne elementy: %{count}'
       recently_viewed: Ostatnio wyświetlane
-      search_by_meaning: Wyszukaj według znaczenia
-      search_mode: Tryb wyszukiwania
       search_placeholder_expanded: Wyszukuj pakiety robocze według tematu, projektu, typu, statusu lub identyfikatora
       title:
         all_projects: Wszystkie projekty
@@ -1059,6 +1058,7 @@ pl:
       label_filter_add: Dodaj filtr
       label_filter_by_text: Filtruj według tekstu
       label_options: Opcje
+      label_related_information: Related information
       limited_results: W trybie sortowania ręcznego można pokazać tylko ograniczoną liczbę pakietów roboczych (%{count}). Zmniejsz liczbę wyników filtrowania lub przełącz na sortowanie automatyczne.
       message_error_during_bulk_delete: Wystąpił błąd podczas próby usunięcia zadania.
       message_successful_bulk_delete: Pomyślnie usunięto zadania.
@@ -1168,6 +1168,11 @@ pl:
         title: Udostępnij pakiet roboczy
       table:
         configure_button: Konfiguruj tabelę pakietów roboczych
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Działania
         grid_baseline_header: Status porównania
         relations_button: Relacje w %{column} dla %{work_package}

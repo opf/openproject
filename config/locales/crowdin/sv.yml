@@ -89,6 +89,7 @@ sv:
         label: Label
         prompt: Prompt
         result_mode: Result
+        temperature: Temperature
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -477,6 +478,7 @@ sv:
         avatar_type: Avatar type
         button_update_alerts: Uppdatera varningar
         button_update_look_and_feel: Uppdatera utseende
+        button_update_search: Update search
         button_update_user_information: Uppdatera profil
         comments_sorting: Visa arbetspaketsaktivitet sorterad efter
         daily_reminders: Dagliga påminnelser
@@ -489,6 +491,7 @@ sv:
         force_light_theme_contrast_caption: Använder versionen med hög kontrast av ljust läge när automatiskt färgläge har valts.
         header_alerts: Varningar
         header_look_and_feel: Utseende
+        header_search: Search
         impaired: Tillgänglighetsläge
         increase_contrast: Öka kontrasten
         increase_contrast_caption: Enables high-contrast mode for the chosen color mode.
@@ -496,6 +499,11 @@ sv:
         mode_guideline: I vissa lägen skrivs anpassade temafärger över av tillgänglighets- och läsbarhetsskäl. Välj Light-läge för fullt stöd för anpassade teman.
         require_double_click_for_inline_edit: Require double click to edit fields
         require_double_click_for_inline_edit_caption: When enabled, a single click no longer opens a field for editing. This makes it easier to select and copy text, e.g. in a work package description.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: Färgläge
         time_format: Time format
         time_zone: Tidszon
@@ -552,6 +560,7 @@ sv:
         duration: Varaktighet
         end_deletion: Slutet av raderingen
         end_insertion: Slutet av införandet
+        external_links: External links
         identifier: Identifierare
         ignore_non_working_days: Ignorera arbetsfria dagar
         include_non_working_days:
@@ -693,6 +702,14 @@ sv:
         user_in_ldap_managed_department: Den här användaren tillhör en avdelning som hanteras av LDAP-synkronisering och kan inte flyttas.
         wrong_length: har fel längd (måste vara %{count} tecken).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -967,6 +984,16 @@ sv:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: Varaktigheterna måste vara positiva tal.
               hours_per_day_are_missing: Antalet timmar per dag måste anges.
               hours_per_day_is_out_of_bounds: Antalet timmar per dag får inte överstiga 24
@@ -1060,6 +1087,7 @@ sv:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Den angivna kategorin finns inte.
@@ -1782,36 +1810,48 @@ sv:
             title: Create custom fields
           JiraCreateLabelsJob:
             title: Create labels
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Create parent-child relations for '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Create project '%{jira_project_name}'
           JiraCreateProjectRoleJob:
             title: Create 'JiraMember' project role
           JiraCreateProjectTimeEntriesJob:
             title: Create time entries for '%{jira_project_name}'
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Create versions for '%{jira_project_name}'
           JiraCreateProjectWorkPackagesJob:
             title: Create work packages for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Create users
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Fetch custom fields
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Fetch issue types
           JiraFetchPrioritiesJob:
             title: Fetch priorities
           JiraFetchProjectBoardsJob:
             title: Fetch boards for project '%{jira_project_name}'
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Fetch issues for project '%{jira_project_name}'
           JiraFetchProjectVersionsJob:
@@ -2025,8 +2065,8 @@ sv:
               rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -2034,8 +2074,8 @@ sv:
               rest_line_text: Downloading attachments for %{projects_number} more projects
               title: Download attachments
             '2':
-              rest_line_text: Fetching issues, boards and versions for %{projects_number} more projects
-              title: Fetch project issues, boards and versions
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Fetch users, sprints and custom fields
@@ -2044,19 +2084,19 @@ sv:
               title: Create users, groups and memberships
             '5':
               rest_line_text: ''
-              title: Create roles and custom fields
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: Creating %{projects_number} more projects
               title: Create projects
             '7':
-              rest_line_text: Creating versions and sprints for %{projects_number} more projects
-              title: Create project versions and sprints
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
@@ -2349,12 +2389,19 @@ sv:
         label_caption: This is the name that will be visible to users in the editor.
         result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
       index:
+        assistant_details_title: Assistant details
         description: The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions.
         label_add_action: Action
         label_aria_add_action: Add action
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Actions
       index_component:
         blank_slate:
@@ -2379,6 +2426,15 @@ sv:
         scope_specific_work_package_types:
           one: "%{count} work package type"
           other: "%{count} work package types"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: All work package types
         everywhere: Everywhere
@@ -2462,6 +2518,7 @@ sv:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: visas för tillfället
     is_inactive: visas ej för tillfället
@@ -2510,6 +2567,8 @@ sv:
         date: ÅÅÅÅ-MM-DD (endast datum enligt ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (valfritt kompatibelt ISO 8601-datum och -klockslag)
         duration: ISO 8601 varaktighet
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Förväntade att CONTENT-TYPE var "%{content_type}" men erhöll istället "%{actual}".
       invalid_format: 'Ogiltigt format för egenskapen ''%{property}'': förväntat format är ''%{expected_format}'', men fick ''%{actual}''.'
       invalid_json: Begäran kunde inte tolkas som JSON.
@@ -3677,6 +3736,9 @@ sv:
         gantt_include_without_dates:
           caption: Work packages without start and finish date are listed with empty chart cells.
           label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: Välj zoomnivå för datumen som visas i diagrammet.
           label: Zoomnivåer
@@ -3975,6 +4037,10 @@ sv:
         passed: Godkänd
         skipped: Överhoppad
         warning: Varning
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Mark this view as favorite and add to the saved views sidebar on the left.
@@ -3991,36 +4057,32 @@ sv:
     blocks:
       community: OpenProject community
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Customize types with shared or project-specific workflows and forms.
-              title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
-              title: Agile reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
-              title: AI Text Assistant
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organize and find related work packages more easily.
-              title: Work package labels
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
-              title: Extended resource management
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
-              title: Enhanced accessibility
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connect external AI assistants to OpenProject.
-              title: MCP Server released to Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
           new_features_title: 'The release contains various new features and improvements, such as:
 
             '
@@ -6622,6 +6684,8 @@ sv:
   setting_after_login_default_redirect_url_example_html: 'Ange en standardsökväg som användare ska omdirigeras till efter inloggning om ingen bakåtlänk angavs. Omdirigerar till startsidan om den inte anges. <br/> Exempel: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: Tillåtna länkprotokoll
   setting_allowed_link_protocols_text_html: Tillåt att dessa protokoll återges som länkar i beskrivningar av arbetspaket, långa textfält och kommentarer. Till exempel %{tel_code} eller %{element_code}. Ange ett protokoll per rad. <br/> Protokollen %{http_code}, %{https_code} och %{mailto_code} är alltid tillåtna.
   setting_antivirus_scan_action: Åtgärd för infekterad fil
@@ -6699,6 +6763,8 @@ sv:
     '
   setting_date_format: Datum
   setting_default_language: Standardspråk
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: Standardmoduler för nya projekt
   setting_default_projects_public: Nya projekt är offentliga som standard
   setting_default_projects_wiki: Aktivera Wiki-funktionalitet för nya projekt som standard
@@ -6911,9 +6977,6 @@ sv:
 
         '
       registration: Registrering
-      remapping_existing_users_hint: 'Om detta är aktiverat kan alla konfigurerade identitetsleverantörer logga in befintliga användare baserat på deras användarnamn, även om användaren aldrig tidigare har loggat in via den leverantören. Det kan vara användbart vid migrering av OpenProject-instansen till en ny SSO-leverantör, men rekommenderas inte om du använder en leverantör som inte är betrodd av alla användare i instansen.
-
-        '
       sso: Enkel inloggning (SSO)
     brute_force_prevention: Automatiserad användarblockering
     date_format:
@@ -8124,13 +8187,6 @@ sv:
       note_placeholder: Varför ställer du in den här påminnelsen?
       success_deletion_message: Påminnelsen har tagits bort.
       success_update_message: Påminnelsen har uppdaterats.
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Lägg till relationer till andra arbetspaket för att skapa en länk mellan dem.
@@ -8207,6 +8263,13 @@ sv:
       relates_to_description: Skapar en synlig länk mellan de två arbetspaketen utan ytterligare effekt
       required_description: Markerar detta arbetspaket som ett krav för det relaterade arbetspaketet
       requires_description: Markerar det relaterade arbetspaketet som ett krav för detta
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} is now assigned to you."
@@ -8486,6 +8549,9 @@ sv:
         link_message: Konfigurera arbetsflödena i administrationen.
         message: Inget arbetsflöde är konfigurerat för rollen 'Arbetspaketsredigerare'. Utan ett arbetsflöde kan användaren som arbetspaketet delas med inte ändra dess status. Arbetsflöden kan kopieras. Välj en källtyp (t.ex. 'Uppgift') och en källroll (t.ex. 'Medlem'). Välj sedan måltyperna. Till att börja med kan du välja alla typer som mål. Välj slutligen rollen 'Arbetspaketsredigerare' som mål och klicka på 'Kopiera'. När standardinställningarna har skapats kan du finjustera arbetsflödena på samma sätt som för andra roller.
         title: Arbetsflöde saknas för delning av arbetspaket
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

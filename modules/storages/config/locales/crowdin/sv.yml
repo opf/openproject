@@ -391,7 +391,6 @@ sv:
       label_pending: Väntande
       no_report: Ingen rapport tillgänglig
       no_report_description: Kör kontrollerna nu för en fullständig hälsostatusrapport för denna fillagring.
-      open_report: Öppna fullständig hälsorapport
       project_folders:
         subtitle: Automatiskt hanterade projektmappar
       since: sedan %{datetime}

@@ -348,6 +348,7 @@ sl:
     general_text_no: ne
     general_text_yes: da
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: V vseh projektih
       close_search: Zapri iskanje
       current_project: V tem projektu
@@ -355,8 +356,6 @@ sl:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: Vsi projekti
@@ -1069,6 +1068,7 @@ sl:
       label_filter_add: Dodaj filter
       label_filter_by_text: Filtreraj po besedilu
       label_options: Možnosti
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Med brisanjem delovnih paketov se je zgodila napaka.
       message_successful_bulk_delete: Delovni paketi so uspešno izbrisani.
@@ -1180,6 +1180,11 @@ sl:
         title: Share work package
       table:
         configure_button: Uredi tabelo delovnega paketa
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}
