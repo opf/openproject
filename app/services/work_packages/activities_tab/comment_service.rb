@@ -43,7 +43,7 @@ module WorkPackages
       def add
         AddWorkPackageNoteService
           .new(user:, work_package:)
-          .call(note_body(internal:), send_notifications:, internal:)
+          .call(note_body(internal:), send_notifications:, audience: audience.key)
           .on_success { deliver(it.result) }
       end
 

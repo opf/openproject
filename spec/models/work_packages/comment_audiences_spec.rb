@@ -37,10 +37,8 @@ RSpec.describe WorkPackages::CommentAudiences do
   let(:letter) do
     instance_double(WorkPackages::CommentAudience,
                     key: "letter",
-                    available?: true,
-                    posted?: posted)
+                    available?: true)
   end
-  let(:posted) { true }
 
   before do
     allow(described_class).to receive(:registry).and_return(
@@ -99,17 +97,23 @@ RSpec.describe WorkPackages::CommentAudiences do
   end
 
   describe ".of" do
-    let(:posted) { false }
-
-    it "is the regular comment when no other audience recognizes the comment" do
+    it "is the regular comment by default" do
       expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Regular)
     end
 
     context "with a comment posted to a registered audience" do
-      let(:posted) { true }
+      let(:journal) { build_stubbed(:work_package_journal, audience: "letter") }
 
       it "returns that audience" do
         expect(described_class.of(journal)).to eq(letter)
+      end
+    end
+
+    context "with a comment posted to an audience that is no longer registered" do
+      let(:journal) { build_stubbed(:work_package_journal, audience: "pigeon") }
+
+      it "is the regular comment" do
+        expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Regular)
       end
     end
 

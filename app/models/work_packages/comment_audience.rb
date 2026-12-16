@@ -53,7 +53,5 @@ module WorkPackages
     # Called after the comment was saved, without asking available? first.
     # Errors are logged, the comment stays in any case.
     def deliver(_journal) = nil
-
-    def posted?(_journal) = false
   end
 end
