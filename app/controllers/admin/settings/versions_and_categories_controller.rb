@@ -48,7 +48,7 @@ module Admin::Settings
         Rails.logger.error(result.message) unless result.success?
       end
 
-      replace_target_versions_section_via_turbo_stream(target_versions_state)
+      replace_page_via_turbo_stream
       respond_with_turbo_streams
     end
 
@@ -62,9 +62,7 @@ module Admin::Settings
         Rails.logger.error(result.message) unless result.success?
       end
 
-      replace_via_turbo_stream(
-        component: WorkPackages::Admin::Settings::CategoriesSectionComponent.new(state: categories_state)
-      )
+      replace_page_via_turbo_stream
       respond_with_turbo_streams
     end
 
@@ -84,9 +82,12 @@ module Admin::Settings
       Setting.work_package_multiple_categories? ? :completed : :action_required
     end
 
-    def replace_target_versions_section_via_turbo_stream(state)
+    def replace_page_via_turbo_stream
       replace_via_turbo_stream(
-        component: WorkPackages::Admin::Settings::TargetVersionsSectionComponent.new(state:)
+        component: WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.new(
+          target_versions_state:,
+          categories_state:
+        )
       )
     end
 

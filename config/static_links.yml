@@ -273,6 +273,8 @@ user_guide:
     import:
       columns:
         href: https://www.openproject.org/docs/user-guide/work-packages/importing/#column-reference
+versions_and_categories_documentation:
+  href: https://www.openproject.org/docs/system-admin-guide/manage-work-packages/versions-and-categories/
 wcag_contrast_minimum:
   href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
   label: colors.contrast.wcag_rule

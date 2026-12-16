@@ -182,6 +182,26 @@ RSpec.describe "Versions and categories admin settings" do
   end
 
   context "when multiple categories is available", with_flag: { work_package_multiple_categories: true } do
+    context "when both settings are on",
+            with_settings: { work_package_multiple_versions: true, work_package_multiple_categories: true } do
+      before do
+        visit "/admin/settings/versions_and_categories"
+      end
+
+      it "shows only the merged recent changes" do
+        expect(page).to have_heading("Recent changes", count: 1)
+        expect(page).to have_text("The “Version” field has now been renamed “Target versions” and allows multiple values.")
+        expect(page).to have_text("The “Category” field has now been renamed “Categories” and allows multiple values.")
+        expect(page).to have_link(
+          "our documentation",
+          href: OpenProject::Static::Links.url_for(:versions_and_categories_documentation)
+        )
+        expect(page).to have_no_text("There are important upcoming changes")
+        expect(page).to have_no_heading("Target versions")
+        expect(page).to have_no_heading("Categories")
+      end
+    end
+
     context "when categories is off" do
       context "when target versions is on", with_settings: { work_package_multiple_versions: true } do
         before do
@@ -234,17 +254,22 @@ RSpec.describe "Versions and categories admin settings" do
           end
         end
 
-        it "shows the recent changes in the categories section" do
-          within_dialog "Enable multiple categories" do
-            confirm_irreversible_action
-            click_button "Enable"
-          end
+        context "when target versions is already on", with_settings: { work_package_multiple_versions: true } do
+          it "collapses the page into the merged recent changes" do
+            within_dialog "Enable multiple categories" do
+              confirm_irreversible_action
+              click_button "Enable"
+            end
 
-          within_test_selector("categories-section") do
-            expect(page).to have_text("The “Categories” field now allows multiple values.")
-            expect(page).to have_no_link("Enable multiple values")
+            expect(page).to have_no_dialog("Enable multiple categories")
+            within_test_selector("versions-and-categories") do
+              expect(page).to have_heading("Recent changes")
+              expect(page).to have_text("The “Category” field has now been renamed “Categories” and allows multiple values.")
+              expect(page).to have_no_text("There are important upcoming changes")
+              expect(page).to have_no_link("Enable multiple values")
+            end
+            expect(Setting.find_by(name: "work_package_multiple_categories")).to have_attributes(value: true)
           end
-          expect(Setting.find_by(name: "work_package_multiple_categories")).to have_attributes(value: true)
         end
       end
     end

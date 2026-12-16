@@ -89,11 +89,11 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
 
   # Persisted rather than stubbed so the request's write is observable.
   describe "POST #enable_multiple_versions" do
-    let(:component_target) { "work-packages-admin-settings-target-versions-section-component" }
+    let(:component_target) { "work-packages-admin-settings-versions-and-categories-component" }
 
     before { Setting.work_package_multiple_versions = false }
 
-    it "flips the setting and streams the section in the completed state" do
+    it "flips the setting and streams the page in the completed state" do
       expect do
         post :enable_multiple_versions, format: :turbo_stream
       end.to change(Setting, :work_package_multiple_versions?).from(false).to(true)
@@ -113,6 +113,19 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
 
         expect(response).to have_turbo_stream(action: "replace", target: component_target)
         expect(response.body).to include("Recent changes")
+      end
+    end
+
+    context "when categories is already on", with_flag: { work_package_multiple_categories: true } do
+      before { Setting.work_package_multiple_categories = true }
+
+      it "streams the merged recent changes" do
+        post :enable_multiple_versions, format: :turbo_stream
+
+        expect(response).to have_turbo_stream(action: "replace", target: component_target)
+        expect(response.body.scan("Recent changes").size).to eq(1)
+        expect(response.body).to include("The “Category” field has now been renamed “Categories” and allows multiple values.")
+        expect(response.body).not_to include("There are important upcoming changes")
       end
     end
 
@@ -158,7 +171,7 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
   end
 
   describe "POST #enable_multiple_categories" do
-    let(:component_target) { "work-packages-admin-settings-categories-section-component" }
+    let(:component_target) { "work-packages-admin-settings-versions-and-categories-component" }
 
     context "with the feature flag off", with_flag: { work_package_multiple_categories: false } do
       it "renders 404 and leaves the setting off" do
@@ -173,14 +186,30 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
     context "with the feature flag on", with_flag: { work_package_multiple_categories: true } do
       before { Setting.work_package_multiple_categories = false }
 
-      it "flips the setting and streams the section in the completed state" do
+      it "flips the setting and streams the page with the categories completed" do
+        Setting.work_package_multiple_versions = false
+
         expect do
           post :enable_multiple_categories, format: :turbo_stream
         end.to change(Setting, :work_package_multiple_categories?).from(false).to(true)
 
         expect(response).to have_http_status(:ok)
         expect(response).to have_turbo_stream(action: "replace", target: component_target)
-        expect(response.body).to include("Recent changes")
+        expect(response.body).to include("The “Categories” field now allows multiple values.")
+        expect(response.body).to include("There are important upcoming changes")
+      end
+
+      context "and target versions is already on" do
+        before { Setting.work_package_multiple_versions = true }
+
+        it "streams the merged recent changes" do
+          post :enable_multiple_categories, format: :turbo_stream
+
+          expect(response).to have_turbo_stream(action: "replace", target: component_target)
+          expect(response.body.scan("Recent changes").size).to eq(1)
+          expect(response.body).to include("The “Category” field has now been renamed “Categories” and allows multiple values.")
+          expect(response.body).not_to include("There are important upcoming changes")
+        end
       end
 
       context "and the current user is not an admin" do
