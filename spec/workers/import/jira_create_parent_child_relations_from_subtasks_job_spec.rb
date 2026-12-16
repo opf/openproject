@@ -109,6 +109,16 @@ RSpec.describe Import::JiraCreateParentChildRelationsFromSubtasksJob do
       expect(child_wp.parent_id).to eq(parent_id)
     end
 
+    it "does not create a journal entry for the parent change (JIM-392)" do
+      child_wp = WorkPackage.find("DPPP-7")
+      journal_count_before = child_wp.journals.count
+
+      create_parent_child_relations
+
+      child_wp.reload
+      expect(child_wp.journals.count).to eq(journal_count_before)
+    end
+
     context "when the parent Jira issue does not exist" do
       before do
         # Point to a non-existent parent

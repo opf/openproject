@@ -32,7 +32,7 @@ require "spec_helper"
 RSpec.describe Journal::EventConfiguration do
   describe ".with" do
     let!(:trigger_callbacks_before) { described_class.active? }
-    let!(:proc_called_counter) { OpenStruct.new called: false, trigger_callbacks: trigger_callbacks_before } # rubocop:disable Style/OpenStructUse
+    let!(:proc_called_counter) { Struct.new(:called, :trigger_callbacks).new(false, trigger_callbacks_before) }
     let(:proc) do
       Proc.new do
         proc_called_counter.called = true
@@ -70,8 +70,10 @@ RSpec.describe Journal::EventConfiguration do
     end
 
     context "with nested calls" do
+      let(:logged_messages) { [] }
+
       before do
-        allow(Rails.logger).to receive(:debug)
+        allow(Rails.logger).to receive(:debug) { |&block| logged_messages << block.call }
 
         described_class.with outer_call_value do
           described_class.with inner_call_value, &proc
@@ -93,9 +95,8 @@ RSpec.describe Journal::EventConfiguration do
         end
 
         it "logs a debug message" do
-          expect(Rails.logger).to have_received(:debug)
-            .with("Ignoring setting journal event callbacks to '#{inner_call_value}' " \
-                  "as a parent block already set it to #{outer_call_value}")
+          expect(logged_messages).to include("Ignoring setting journal event configuration to '#{inner_call_value}' " \
+                                             "as a parent block already set it to #{outer_call_value}")
         end
       end
 
@@ -104,7 +105,7 @@ RSpec.describe Journal::EventConfiguration do
         let(:inner_call_value) { outer_call_value }
 
         it "does not log any debug messages" do
-          expect(Rails.logger).not_to have_received(:debug)
+          expect(logged_messages).to be_empty
         end
       end
 
@@ -123,7 +124,7 @@ RSpec.describe Journal::EventConfiguration do
         end
 
         it "does not log any debug messages" do
-          expect(Rails.logger).not_to have_received(:debug)
+          expect(logged_messages).to be_empty
         end
       end
 
@@ -142,7 +143,7 @@ RSpec.describe Journal::EventConfiguration do
         end
 
         it "does not log any debug messages" do
-          expect(Rails.logger).not_to have_received(:debug)
+          expect(logged_messages).to be_empty
         end
       end
     end

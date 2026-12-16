@@ -59,6 +59,8 @@ module Acts::Journalized
     end
 
     def save_journals
+      return true unless Journal::CreationConfiguration.active?
+
       with_ensured_journal_attributes do
         create_call = Journals::CreateService
                       .new(self, @journal_user)
