@@ -330,6 +330,22 @@ RSpec.describe "Work package table keyboard navigation", :js do
       wp_table.expect_focus_on_row(child)
       expect(fully_visible_row_ids).to include(child.id.to_s)
     end
+
+    it "scrolls back to the top when PageUp reaches the header row" do
+      wp_table.focus_row_by_keyboard(child)
+      wp_table.press_keys(:end)
+      wp_table.expect_focus_on_row(tasks.last)
+      expect(fully_visible_row_ids).not_to include(child.id.to_s)
+
+      table_order_ids.size.times do
+        break if page.has_css?("#content .work-package-table--container thead tr:focus", wait: 0)
+
+        wp_table.press_keys(:page_up)
+      end
+
+      expect(wp_table.table_container).to have_css("thead tr", focused: true)
+      expect(fully_visible_row_ids).to include(child.id.to_s)
+    end
   end
 
   context "with a read-only column" do

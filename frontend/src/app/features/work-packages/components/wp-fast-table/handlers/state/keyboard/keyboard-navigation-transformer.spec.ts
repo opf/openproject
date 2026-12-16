@@ -885,6 +885,21 @@ describe('KeyboardNavigationTransformer', () => {
     }
   });
 
+  it('scrolls the table to the top when PageUp lands on the sticky header row', async () => {
+    const table = await mount({ workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })) });
+    const { scrollContainer } = table.table;
+    scrollContainer.style.height = '60px';
+    scrollContainer.style.overflow = 'auto';
+    table.row('1').focus();
+    scrollContainer.scrollTop = 40;
+    expect(scrollContainer.scrollTop).toBe(40);
+
+    pressActive('PageUp');
+
+    expect(table.headerRow()).toHaveFocus();
+    expect(scrollContainer.scrollTop).toBe(0);
+  });
+
   it('PageDown with every group collapsed moves one group header', async () => {
     const table = await mount(grouped);
     const collapsedGroups = table.injector.get(WorkPackageViewCollapsedGroupsService);

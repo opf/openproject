@@ -742,6 +742,9 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
   private scrollIntoView(element:HTMLElement):void {
     if (this.table.tbody.contains(element)) {
       element.style.scrollMarginTop = `${this.headerHeight()}px`;
+    } else if (headerRowOf(this.table)?.contains(element)) {
+      // The sticky header is always in view, so scrollIntoView alone never reveals the rows above.
+      this.table.scrollContainer.scrollTop = 0;
     }
     element.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
