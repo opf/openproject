@@ -438,6 +438,14 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
         -> { ActiveRecord::QueryRecorder.new { get_events }.log.grep_v(/FROM "settings"/).size }
       end
 
+      # Overbooked from the start, so the first request already formats overbooked
+      # dates and loads the viewer's date format.
+      before do
+        create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
+                                     start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 1),
+                                     allocated_time: 2 * 60)
+      end
+
       it "takes the same number of queries" do
         get_events
         baseline = query_count.call

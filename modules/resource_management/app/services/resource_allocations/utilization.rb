@@ -32,7 +32,7 @@ module ResourceAllocations
     def initialize(users:, range:)
       @users = users
       @range = range
-      @capacity_minutes = {}
+      @calendars = WorkingTimeCalendars.new(users:, range:)
     end
 
     def scheduled_minutes(user)
@@ -41,31 +41,10 @@ module ResourceAllocations
 
     # Nil for a user without a working schedule, whose capacity is unknown.
     def capacity_minutes(user)
-      working_hours = working_hours_by_user[user.id]
-      return if working_hours.nil?
-
-      @capacity_minutes[user.id] ||=
-        WorkingTimeCalendar.new(user:, range: @range, working_hours:, global_non_working_days:,
-                                non_working_ranges: non_working_ranges_by_user.fetch(user.id, []))
-                           .total
+      @calendars.for(user)&.total
     end
 
     private
-
-    def working_hours_by_user
-      @working_hours_by_user ||= UserWorkingHours.where(user: @users).order(:valid_from).group_by(&:user_id)
-    end
-
-    def non_working_ranges_by_user
-      @non_working_ranges_by_user ||=
-        UserNonWorkingTime.where(user: @users).overlapping(@range)
-                          .group_by(&:user_id)
-                          .transform_values { |times| times.map { |time| time.start_date..time.end_date } }
-    end
-
-    def global_non_working_days
-      @global_non_working_days ||= NonWorkingDay.for_dates(@range).pluck(:date).to_set
-    end
 
     def scheduled_minutes_by_user
       @scheduled_minutes_by_user ||= ScheduledEntry.where(user: @users, allocated_on: @range).group(:user_id).sum(:minutes)

@@ -79,12 +79,15 @@ module ResourceManagement
       def working_day_background_events
         return [] unless visible_range
 
-        users.flat_map { |user| working_day_background_events_for(user, visible_range) }
+        calendars = ResourceAllocations::WorkingTimeCalendars.new(users:, range: visible_range)
+
+        users.flat_map do |user|
+          calendar = calendars.for(user)
+          calendar ? working_day_background_events_for(user, visible_range, calendar) : []
+        end
       end
 
-      def working_day_background_events_for(user, range)
-        calendar = ResourceAllocations::WorkingTimeCalendar.new(user:, range:, global_non_working_days:)
-
+      def working_day_background_events_for(user, range, calendar)
         working_day_runs(range, calendar).map do |run_start, run_end|
           {
             resourceId: user.id,
@@ -96,10 +99,6 @@ module ResourceManagement
             classNames: ["op-rm-timeline-active"]
           }
         end
-      end
-
-      def global_non_working_days
-        @global_non_working_days ||= NonWorkingDay.for_dates(visible_range).pluck(:date).to_set
       end
 
       def working_day_runs(range, calendar)
