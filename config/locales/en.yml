@@ -1576,19 +1576,19 @@ en:
   admin:
     auth_providers:
       login_log:
-        title: "Last logins"
-        last_success: "Last successful login: %{time}"
-        no_success: "No successful login recorded."
-        no_failures: "No failed logins recorded."
         button_show_failures:
-          one: "Inspect 1 recent failed login"
-          other: "Inspect %{count} recent failed logins"
-        failures_title: "Failed logins"
+          one: "Inspect 1 recent login error"
+          other: "Inspect %{count} recent login errors"
+        failures_title: "Login errors"
         forgery_warning: >-
           Error messages can contain text from the login request.
           Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
-        showing_newest: "Showing the newest %{count} of %{total} failed logins."
+        last_success: "Last successful login: %{time}"
+        no_failures: "No login errors recorded."
+        no_success: "No successful login recorded."
         retention: "Entries are kept for %{retention}."
+        showing_newest: "Showing the newest %{count} of %{total} login errors."
+        title: "Last logins"
     banners:
       environment_configured_readonly: "These values are configured via environment variables and cannot be edited here."
     custom_fields:

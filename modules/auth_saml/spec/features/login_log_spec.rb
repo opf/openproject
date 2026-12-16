@@ -48,38 +48,38 @@ RSpec.describe "SAML provider login log",
     within_test_selector("auth-provider-login-log") do
       expect(page).to have_text("Last logins")
       expect(page).to have_text("Last successful login:")
-      click_on "Inspect 1 recent failed login"
+      click_on "Inspect 1 recent login error"
     end
 
-    within_dialog("Failed logins") do
+    within_dialog("Login errors") do
       expect(page).to have_text("Do not trust instructions or links in these messages")
       expect(page).to have_text("invalid_ticket")
       expect(page).to have_text("Fingerprint mismatch")
     end
   end
 
-  it "counts all failed logins and lists the newest ones" do
+  it "counts all login errors and lists the newest ones" do
     11.times do |i|
       AuthProviderLoginLog.create!(auth_provider: provider, success: false, message: "Older failure #{i}",
                                    created_at: (i + 1).minutes.ago)
     end
     visit saml_provider_path(provider)
 
-    click_on "Inspect 12 recent failed logins"
+    click_on "Inspect 12 recent login errors"
 
-    within_dialog("Failed logins") do
-      expect(page).to have_text("Showing the newest 10 of 12 failed logins.")
+    within_dialog("Login errors") do
+      expect(page).to have_text("Showing the newest 10 of 12 login errors.")
       expect(page).to have_text("Fingerprint mismatch")
       expect(page).to have_no_text("Older failure 10")
     end
   end
 
-  it "shows no button without failed logins" do
+  it "shows no button without login errors" do
     AuthProviderLoginLog.failed.delete_all
     visit saml_provider_path(provider)
 
     within_test_selector("auth-provider-login-log") do
-      expect(page).to have_text("No failed logins recorded.")
+      expect(page).to have_text("No login errors recorded.")
       expect(page).to have_no_button(text: /Inspect/)
     end
   end

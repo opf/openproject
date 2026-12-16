@@ -49,10 +49,10 @@ RSpec.describe "OpenID Connect provider login log",
       expect(page).to have_text("Last logins")
       expect(page).to have_text("No successful login recorded.")
       expect(page).to have_no_text("AADSTS7000222")
-      click_on "Inspect 1 recent failed login"
+      click_on "Inspect 1 recent login error"
     end
 
-    within_dialog("Failed logins") do
+    within_dialog("Login errors") do
       expect(page).to have_text("Do not trust instructions or links in these messages")
       expect(page).to have_text("invalid_credentials")
       expect(page).to have_text("invalid_client | #{error_description}")
