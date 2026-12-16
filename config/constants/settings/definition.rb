@@ -1706,8 +1706,7 @@ module Settings
       if valid_for?(value)
         self.writable = false
       else
-        allowed_values = allowed.respond_to?(:join) ? allowed.join(", ") : allowed
-        raise ArgumentError, "Value for #{name} must be one of #{allowed_values} but is #{value}"
+        raise ArgumentError, "Value for #{name} must be #{allowed_description} but is #{value}"
       end
     end
 
@@ -2088,6 +2087,18 @@ module Settings
       else
         value
       end
+    end
+
+    def allowed_description
+      return range_description(allowed) if allowed.is_a?(Range)
+
+      "one of #{allowed.respond_to?(:join) ? allowed.join(', ') : allowed}"
+    end
+
+    def range_description(range)
+      lower = "at least #{range.begin}" if range.begin
+      upper = "#{range.exclude_end? ? 'less than' : 'at most'} #{range.end}" if range.end
+      [lower, upper].compact.join(" and ")
     end
   end
 end
