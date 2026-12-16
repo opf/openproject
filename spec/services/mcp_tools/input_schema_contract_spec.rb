@@ -286,9 +286,10 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     properties.flat_map do |name, definition|
       next [] unless definition.is_a?(Hash)
 
+      named = [type_problem(definition), description_problem(definition)].compact.map { "#{name} #{it}" }
       nested = described_properties(definition[:properties] || {}, depth: depth + 1).map { "#{name}.#{it}" }
 
-      [type_problem(definition), description_problem(definition), *nested].compact
+      [*named, *nested]
     end
   end
 
