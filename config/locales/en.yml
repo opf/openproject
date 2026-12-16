@@ -1574,6 +1574,18 @@ en:
       status_changed: "phase changed from %{from} to %{to}"
 
   admin:
+    auth_providers:
+      login_log:
+        title: "Last logins"
+        last_success: "Last successful login: %{time}"
+        no_success: "No successful login recorded."
+        no_failures: "No failed logins recorded."
+        button_show_failures:
+          one: "Inspect 1 recent failed login"
+          other: "Inspect %{count} recent failed logins"
+        failures_title: "Failed logins"
+        showing_newest: "Showing the newest %{count} of %{total} failed logins."
+        retention: "Entries are kept for %{retention}."
     banners:
       environment_configured_readonly: "These values are configured via environment variables and cannot be edited here."
     custom_fields:
