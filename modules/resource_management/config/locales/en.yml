@@ -258,7 +258,6 @@ en:
       blank_in_timeframe: This user has no allocated work packages in the selected time frame.
       hidden_work_package: Work package not visible to you
       title: Utilization
-      total_time: "%{hours} total"
     user_card_list:
       add_user_dialog:
         title: Add user
