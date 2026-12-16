@@ -56,7 +56,12 @@ module API
 
         def create_link_lambda(name, getter: "#{name}_id")
           ->(*) {
-            v3_path = API::V3::Principals::PrincipalType.for(represented.send(name))
+            principal = represented.send(name)
+            if represented.send(getter) && represented.send(:"#{getter}_changed?") && !principal&.visible?(current_user)
+              next({ href: nil })
+            end
+
+            v3_path = API::V3::Principals::PrincipalType.for(principal)
 
             instance_exec(&self.class.associated_resource_default_link_lambda(name,
                                                                               v3_path:,

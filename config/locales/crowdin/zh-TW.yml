@@ -1085,6 +1085,7 @@ zh-TW:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 指定的類別不存在
@@ -3887,37 +3888,33 @@ zh-TW:
     blocks:
       community: OpenProject 社群
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: 使用共用或專案特定的工作流程與表單來自訂類型。
-              title: 類型變體
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: 追蹤衝刺進度（社群版），並透過「已建立 vs. 已解決」與 Epic 進度圖表獲得更深入的洞察（專業版方案）。
-              title: 敏捷報表
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: 直接在 OpenProject 中校對、改寫和組織文字（專業版方案）。
-              title: AI 文字助理
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 更輕鬆地整理和尋找相關的任務。
-              title: 任務標籤
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: 跨專案及搭配佔位符使用者規劃資源，並管理任務分配與個人每日規劃（Premium 方案）。
-              title: 擴充的資源管理
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: 受益於改進的鍵盤導覽、螢幕閱讀器支援與色彩對比檢查。
-              title: 增強的無障礙功能
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: 將外部 AI 助理連接到 OpenProject。
-              title: MCP 伺服器開放社群版使用
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: '此版本包含多項新功能與改進，例如：
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: 閱讀關於新功能和產品更新的資訊。

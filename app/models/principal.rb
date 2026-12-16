@@ -226,7 +226,7 @@ class Principal < ApplicationRecord
 
   # Returns true if usr or current user is allowed to view the user
   def visible?(usr = User.current)
-    User.visible(usr).exists?(id: id)
+    self.class.visible(usr).exists?(id: id)
   end
 
   def <=>(other)
