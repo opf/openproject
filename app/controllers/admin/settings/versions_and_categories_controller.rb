@@ -35,7 +35,7 @@ module Admin::Settings
       :versions_and_categories
     end
 
-    before_action :require_multiple_categories_flag, only: %i[enable_multiple_categories confirm_categories_dialog]
+    guard_feature_flag :work_package_multiple_categories, only: %i[enable_multiple_categories confirm_categories_dialog]
 
     def show
       @target_versions_state = target_versions_state
@@ -73,10 +73,6 @@ module Admin::Settings
     end
 
     private
-
-    def require_multiple_categories_flag
-      render_404 unless OpenProject::FeatureDecisions.work_package_multiple_categories_active?
-    end
 
     def categories_state
       return :planned unless OpenProject::FeatureDecisions.work_package_multiple_categories_active?
