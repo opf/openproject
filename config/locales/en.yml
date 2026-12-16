@@ -1584,6 +1584,9 @@ en:
           one: "Inspect 1 recent failed login"
           other: "Inspect %{count} recent failed logins"
         failures_title: "Failed logins"
+        forgery_warning: >-
+          Error messages can contain text from the login request.
+          Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
         showing_newest: "Showing the newest %{count} of %{total} failed logins."
         retention: "Entries are kept for %{retention}."
     banners:

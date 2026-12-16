@@ -60,6 +60,12 @@ See COPYRIGHT and LICENSE files for more details.
 
             dialog.with_body do
               flex_layout do |body|
+                body.with_row(mb: 3) do
+                  render(Primer::Alpha::Banner.new(scheme: :warning, icon: :alert)) do
+                    t("admin.auth_providers.login_log.forgery_warning")
+                  end
+                end
+
                 if failure_count > failures.size
                   body.with_row(mb: 2) do
                     render(Primer::Beta::Text.new(color: :muted)) do

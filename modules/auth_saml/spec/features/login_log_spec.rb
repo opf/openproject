@@ -52,6 +52,7 @@ RSpec.describe "SAML provider login log",
     end
 
     within_dialog("Failed logins") do
+      expect(page).to have_text("Do not trust instructions or links in these messages")
       expect(page).to have_text("invalid_ticket")
       expect(page).to have_text("Fingerprint mismatch")
     end
