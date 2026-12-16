@@ -84,7 +84,6 @@ export class ConfirmDialogModalComponent extends OpModalComponent {
     text: this.I18n.t('js.modals.form_submit.text'),
     button_continue: this.I18n.t('js.button_continue'),
     button_cancel: this.I18n.t('js.button_cancel'),
-    close_popup: this.I18n.t('js.close_popup_title'),
   };
 
   public icon:{continue:'trash'|'unlink'} = {

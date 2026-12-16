@@ -13,9 +13,14 @@
       <div class="op-toast -warning">
         <div class="op-toast--content">
           <p>{{ alertText | async }}</p>
-          <button class="spot-link op-toast--close" (click)="closeAlert()">
-            <svg x-icon size="small"></svg>
-          </button>
+          <button
+            primerIconButton
+            icon="x"
+            scheme="invisible"
+            class="op-toast--close"
+            [label]="text.buttons.close"
+            (click)="closeAlert()"
+          ></button>
         </div>
       </div>
     }

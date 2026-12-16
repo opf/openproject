@@ -117,12 +117,8 @@ $nm-upload-box-padding: rem-calc(15) rem-calc(25)
 
   .op-toast--close
     position: absolute
-    color: var(--button-invisible-iconColor-rest)
-    top: $spot-spacing-0_75
-    right: $spot-spacing-0_5
-
-    &:hover
-      text-decoration: none
+    top: var(--base-size-4)
+    right: var(--base-size-8)
 
   &.-error,
   &.-success,
@@ -350,13 +346,6 @@ $nm-upload-box-padding: rem-calc(15) rem-calc(25)
   ul
     font-size: $nm-font-size
     margin: 0 0 0 30px
-
-  .close-handler
-    float: none
-    position: absolute
-    right: rem-calc(11)
-    top: rem-calc(11)
-    cursor: pointer
 
   &::before
     @include messages-icon

@@ -85,7 +85,6 @@ export class QueryGetIcalUrlModalComponent extends OpModalComponent implements O
     token_name_already_in_use_error_text: this.I18n.t('js.ical_sharing_modal.token_name_already_in_use_error_text'),
     button_copy: this.I18n.t('js.ical_sharing_modal.copy_url_label'),
     button_cancel: this.I18n.t('js.button_cancel'),
-    close_popup: this.I18n.t('js.close_popup_title'),
   };
 
   public tokenNameForm = new UntypedFormGroup({

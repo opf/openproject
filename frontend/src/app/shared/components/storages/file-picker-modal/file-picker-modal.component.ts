@@ -75,6 +75,7 @@ export class FilePickerModalComponent extends FilePickerBaseModalComponent {
         ? this.i18n.t('js.storages.file_links.selection.none')
         : this.i18n.t('js.storages.file_links.selection', { count })),
       cancel: this.i18n.t('js.button_cancel'),
+      close: this.i18n.t('js.button_close'),
       selectAll: this.i18n.t('js.storages.file_links.select_all'),
     },
     tooltip: {

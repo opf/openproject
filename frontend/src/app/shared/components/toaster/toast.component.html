@@ -68,14 +68,13 @@
     </div>
     @if (removable) {
       <button
-        type="button"
-        class="spot-link op-toast--close"
-        opTooltip
-        [label]="text.close_popup"
+        primerIconButton
+        icon="x"
+        scheme="invisible"
+        class="op-toast--close"
+        [label]="text.close"
         (click)="remove()"
-        >
-        <svg x-icon size="small"></svg>
-      </button>
+      ></button>
     }
   </div>
 </div>

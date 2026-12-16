@@ -133,7 +133,7 @@ RSpec.describe "Query name inline edit", :js do
     query_title.press_save_button
 
     wp_table.expect_toast message: "Successful update."
-    expect(page).to have_button(accessible_name: "Close popup")
+    expect(page.find(".op-toast")).to have_button(accessible_name: "Close")
     expect(page).to be_axe_clean.within(".op-toast")
   end
 

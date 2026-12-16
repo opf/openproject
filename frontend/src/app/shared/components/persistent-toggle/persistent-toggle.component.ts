@@ -65,10 +65,12 @@ export class PersistentToggleComponent implements OnInit {
         ?.querySelector('.persistent-toggle--click-handler')
         ?.addEventListener('click', () => this.toggle(!this.isHidden));
 
-      // Register target toaster close icon
-      this.targetNotification
-        .querySelector('.op-toast--close')
-        ?.addEventListener('click', () => this.toggle(true));
+      const banner = this.targetNotification.closest<HTMLElement>('x-banner');
+      banner?.addEventListener('banner:dismiss', () => {
+        // x-banner hides itself on dismiss, which the toggle could not undo when reopening.
+        banner.style.removeProperty('display');
+        this.toggle(true);
+      });
     }
   }
 
