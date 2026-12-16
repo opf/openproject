@@ -64,9 +64,17 @@ module ResourceManagement
           .call
       end
 
+      def utilization
+        return unless visible_range
+
+        @utilization ||= ResourceAllocations::Utilization.new(users:, range: visible_range)
+      end
+
       def render_cell(user, overbooked:, schedule_missing:)
         ResourcePlannerViews::UserTimeline::ResourceCellComponent
           .new(user:, overbooked:, schedule_missing:,
+               scheduled_minutes: utilization&.scheduled_minutes(user),
+               capacity_minutes: utilization&.capacity_minutes(user),
                project: @project, resource_planner: @resource_planner, view: @view)
           .render_in(view_context)
       end

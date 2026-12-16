@@ -128,6 +128,60 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
 
       expect(response).to have_http_status(:not_found).or have_http_status(:forbidden)
     end
+
+    describe "utilization" do
+      # Two working weeks, 80h for the assignee; FullCalendar sends local
+      # timestamps with the end exclusive.
+      let(:period) { { start: "2026-06-01T00:00:00+02:00", end: "2026-06-15T00:00:00+02:00" } }
+
+      subject(:html_by_user_id) do
+        get project_resource_planner_view_user_timeline_resources_path(project, planner, view, format: :json, **period)
+        response.parsed_body["resources"].to_h { |resource| [resource["id"].to_i, resource.dig("extendedProps", "html")] }
+      end
+
+      before do
+        create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
+                                     start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 5),
+                                     allocated_time: 24 * 60)
+      end
+
+      it "shows the time booked against the working time in the requested period" do
+        expect(html_by_user_id[assignee.id]).to include("24h / 80h")
+        expect(html_by_user_id[assignee.id]).to include("30%")
+      end
+
+      context "with a holiday in the period" do
+        before { create(:non_working_day, date: Date.new(2026, 6, 10)) }
+
+        it "reduces the working time" do
+          expect(html_by_user_id[assignee.id]).to include("24h / 72h")
+        end
+      end
+
+      context "when the user is absent for the whole period" do
+        before do
+          create(:user_non_working_time, user: assignee, start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 14))
+        end
+
+        it "shows a hint instead of the bar" do
+          expect(html_by_user_id[assignee.id]).to include(I18n.t("resource_management.user_timeline.no_working_time"))
+          expect(html_by_user_id[assignee.id]).not_to include("Progress-item")
+        end
+      end
+
+      it "shows nothing for a user without a work schedule" do
+        expect(html_by_user_id[user.id]).not_to include("Progress-item")
+        expect(html_by_user_id[user.id]).not_to include(I18n.t("resource_management.user_timeline.no_working_time"))
+      end
+
+      context "without a requested period" do
+        let(:period) { {} }
+
+        it "shows no utilization" do
+          expect(html_by_user_id[assignee.id]).not_to include("Progress-item")
+        end
+      end
+    end
   end
 
   describe "events" do
