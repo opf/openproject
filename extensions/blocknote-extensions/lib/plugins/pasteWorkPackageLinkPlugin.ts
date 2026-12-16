@@ -5,6 +5,7 @@ import type { InlineContent, StyleSchema, StyledText } from '@blocknote/core';
 import type { AnyEditor } from '../editorTypes';
 import type { WorkPackageBlockProps } from '../components/BlockWorkPackage/externalHtml';
 import { fetchWorkPackage, parseWorkPackageUrl } from '../services/openProjectApi/workPackages';
+import { findWorkPackageReferences, URL_REFERENCE_SIZES, type ReferenceSizes } from '../utils/workPackageReferences';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent';
 import { insertBlockInLine } from '../utils/blockInLine';
 import { BLOCK_WP_TYPE } from '../utils/nodeTypes';
@@ -13,9 +14,13 @@ import { moveCursorAfterBlock } from '../utils/cursor';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyInline = InlineContent<any, StyleSchema>;
 
-interface Reference { wp:string; href:string }
+interface Reference {
+  wp:string;
+  sizes:ReferenceSizes;
+  // What stays when the work package cannot be resolved: a URL its link, a hash reference its text.
+  fallback:AnyInline;
+}
 
-// `href` is kept so an unresolvable reference can fall back to a plain link.
 type PastePart = Reference | { keep:AnyInline };
 
 function isReference(part:PastePart):part is Reference {
@@ -23,9 +28,10 @@ function isReference(part:PastePart):part is Reference {
 }
 
 /**
- * Turns pasted work package references of this OpenProject instance into card
- * blocks (empty paragraph, reference only) or inline chips (otherwise);
- * surrounding text and non-work-package links are kept untouched.
+ * Turns pasted work package references (URLs of this OpenProject instance and
+ * `#id` style references) into card blocks (empty paragraph, reference only)
+ * or inline chips (otherwise); surrounding text and non-work-package links are
+ * kept untouched.
  *
  * Inspects the pasted slice, not the ClipboardEvent: BlockNote's
  * pasteFromClipboard re-dispatches text/markdown through `pasteText`/`pasteHTML`,
@@ -58,7 +64,7 @@ export function pasteWorkPackageLinkPlugin(editor:AnyEditor):Plugin {
         if (!block || block.type === 'codeBlock') return false;
 
         const sole = soleReference(parts);
-        if (sole && canBlockWorkPackageReplaceCurrentBlock(editor)) {
+        if (sole?.sizes.block && canBlockWorkPackageReplaceCurrentBlock(editor)) {
           void insertBlockWorkPackage(editor, sole, block.id);
           return true;
         }
@@ -116,7 +122,7 @@ function pasteParts(editor:AnyEditor, node:Node):PastePart[] {
   for (const item of inline) {
     if (isLinkInlineContent(item)) {
       const wp = parseWorkPackageUrl(item.href);
-      parts.push(wp !== null ? { wp, href: item.href } : { keep: item });
+      parts.push(wp !== null ? { wp, sizes: URL_REFERENCE_SIZES, fallback: plainLink(item.href) } : { keep: item });
     }
     else if (isStyledTextInlineContent(item)) {
       pushTextParts(parts, item);
@@ -137,28 +143,21 @@ function bareTextInlineContent(node:Node):AnyInline[] {
   return [{ type: 'text', text: node.text ?? '', styles: {} }];
 }
 
-// Splits a plain text run around any bare work package URLs, keeping the
-// surrounding text (with its styles) intact.
+// Splits a plain text run around its work package references, keeping the
+// surrounding text (with its styles) intact. Code keeps its hashes literal.
 function pushTextParts(parts:PastePart[], item:StyledText<StyleSchema>):void {
-  const text = item.text;
-  const urls = /https?:\/\/[^\s]+/g;
+  const textOf = (start:number, end?:number) => ({ ...item, text: item.text.slice(start, end) });
 
   let last = 0;
-  let match:RegExpExecArray | null;
-  while ((match = urls.exec(text)) !== null) {
-    const token = match[0].replace(/[.,;:!?)\]}'"]+$/, '');
-    const wp = parseWorkPackageUrl(token);
-    if (wp === null) continue;
+  for (const { wp, sizes, start, end, href } of findWorkPackageReferences(item.text)) {
+    if (item.styles.code && !href) continue;
 
-    const before = text.slice(last, match.index);
-    if (before) parts.push({ keep: { ...item, text: before } });
-    parts.push({ wp, href: token });
-    last = match.index + token.length;
-    urls.lastIndex = last;
+    if (start > last) parts.push({ keep: textOf(last, start) });
+    parts.push({ wp, sizes, fallback: href ? plainLink(href) : textOf(start, end) });
+    last = end;
   }
 
-  const rest = text.slice(last);
-  if (rest) parts.push({ keep: { ...item, text: rest } });
+  if (last < item.text.length) parts.push({ keep: textOf(last) });
 }
 
 /**
@@ -188,21 +187,20 @@ async function resolveReference(identifier:string):Promise<{ wpid:number; displa
   }
 }
 
-// A plain link inline node, used as the fallback for a reference that cannot be resolved.
-function plainLink(href:string) {
+function plainLink(href:string):AnyInline {
   return { type: 'link', href, content: [{ type: 'text', text: href, styles: {} }] };
 }
 
 async function insertBlockWorkPackage(editor:AnyEditor, reference:Reference, blockId:string):Promise<void> {
   const resolved = await resolveReference(reference.wp);
   if (!resolved) {
-    const fallback = [{ type: 'paragraph', content: [plainLink(reference.href)] }];
+    const fallback = [{ type: 'paragraph', content: [reference.fallback] }];
     editor.replaceBlocks([blockId], fallback as Parameters<typeof editor.replaceBlocks>[1]);
     return;
   }
   const { insertedBlocks } = editor.replaceBlocks([blockId], [{
     type: BLOCK_WP_TYPE,
-    props: { wpid: resolved.wpid, displayId: resolved.displayId },
+    props: { wpid: resolved.wpid, displayId: resolved.displayId, size: reference.sizes.block },
   } as Parameters<typeof editor.replaceBlocks>[1][number]]);
 
   moveCursorAfterBlock(editor, insertedBlocks[0].id);
@@ -214,14 +212,15 @@ function canInsertInlineWorkPackage(editor:AnyEditor):boolean {
 
 /**
  * Swaps every resolved reference for a chip and keeps the surrounding content;
- * unresolvable references fall back to a plain link. A trailing space is added
- * when a chip ends the run so the cursor lands after it. Deliberately does not
+ * unresolvable references and those that cannot be inline keep their
+ * fallback. A trailing space is added when a chip ends the run so the cursor
+ * lands after it. Deliberately does not
  * reuse insertWpChip of HashMenu/editorUtils.ts: that helper strips a `#`
  * trigger, which on the paste path would delete a legitimate character.
  */
 async function insertInlineWorkPackages(editor:AnyEditor, parts:PastePart[]):Promise<void> {
   const resolved = await Promise.all(
-    parts.map((part) => (isReference(part) ? resolveReference(part.wp) : Promise.resolve(null)))
+    parts.map((part) => (isReference(part) && part.sizes.inline ? resolveReference(part.wp) : Promise.resolve(null)))
   );
 
   const content:unknown[] = [];
@@ -234,11 +233,11 @@ async function insertInlineWorkPackages(editor:AnyEditor, parts:PastePart[]):Pro
     }
     const wp = resolved[index];
     if (wp) {
-      content.push({ type: 'openProjectWorkPackageInline', props: { wpid: String(wp.wpid), size: 's', displayId: wp.displayId } });
+      content.push({ type: 'openProjectWorkPackageInline', props: { wpid: String(wp.wpid), size: part.sizes.inline, displayId: wp.displayId } });
       lastIsChip = true;
     }
     else {
-      content.push(plainLink(part.href));
+      content.push(part.fallback);
       lastIsChip = false;
     }
   });
