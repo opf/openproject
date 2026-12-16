@@ -63,6 +63,10 @@ export default class OpShowWhenValueSelectedController extends ApplicationContro
   }
 
   private willDisable(el:HTMLElement, value:string):boolean {
+    if (el.dataset.values) {
+      return !el.dataset.values.split(' ').includes(value);
+    }
+
     if (el.dataset.notValue) {
       return el.dataset.notValue === value;
     }
