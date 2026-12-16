@@ -75,20 +75,6 @@
                     end
                   end
 
-                  if comment_audience.highlight
-                    header_end_container.with_column(mr: 2) do
-                      render(
-                        Primer::Beta::Octicon.new(
-                          comment_audience.icon,
-                          size: :small,
-                          aria: { label: I18n.t("activities.work_packages.activity_tab.internal_comment") },
-                          data: { test_selector: "op-journal-internal-icon" },
-                          color: (journal.internal? ? :attention : :default)
-                        )
-                      )
-                    end
-                  end
-
                   if delivery
                     header_end_container.with_column(mr: 2) do
                       render(
@@ -107,6 +93,18 @@
                           type: :label,
                           text: delivery.description,
                           direction: :s
+                        )
+                      )
+                    end
+                  elsif comment_audience.highlight
+                    header_end_container.with_column(mr: 2) do
+                      render(
+                        Primer::Beta::Octicon.new(
+                          comment_audience.icon,
+                          size: :small,
+                          aria: { label: comment_audience.label },
+                          data: { test_selector: "op-journal-#{comment_audience.key}-icon" },
+                          color: HIGHLIGHT_ICON_COLORS.fetch(comment_audience.highlight)
                         )
                       )
                     end

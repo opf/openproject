@@ -51,16 +51,19 @@ module WorkPackages
         registry.values.select { it.available?(work_package:, user:) }
       end
 
-      def delivery(journal)
+      def of(journal)
         unless journal.journable_type == WorkPackage.name
           raise ArgumentError, "Only work package comments have an audience, not #{journal.journable_type} journals"
         end
 
-        registry.values.lazy.filter_map { it.delivery(journal) }.first
+        find(journal.audience) || default
       end
 
+      def delivery(journal) = of(journal).delivery(journal)
+
       def redeliverable(journal, user:)
-        registry.values.find { it.redeliverable?(journal, user:) }
+        audience = of(journal)
+        audience if audience.redeliverable?(journal, user:)
       end
 
       def delivery_changed_journal_ids(work_package:, since:)
