@@ -112,15 +112,15 @@ function moveRows(
 ):NavResult {
   const cellFocus = position.cell !== null;
   const visible = visibleIndexes(rows, cellFocus);
-  const above = visible.filter((index) => index < currentIndex).length;
-  const onStop = visible[above] === currentIndex;
+  const ahead = delta > 0
+    ? visible.filter((index) => index > currentIndex)
+    : visible.filter((index) => index < currentIndex).reverse();
 
-  if ((delta > 0 && above + (onStop ? 1 : 0) >= visible.length) || (delta < 0 && above === 0)) {
+  if (ahead.length === 0) {
     return NONE;
   }
 
-  const step = above + delta - (!onStop && delta > 0 ? 1 : 0);
-  const target = visible[Math.min(Math.max(step, 0), visible.length - 1)];
+  const target = ahead[Math.min(Math.abs(delta), ahead.length) - 1];
 
   return toResult(landOn(rows[target], cellFocus, position.desiredColumn), position);
 }

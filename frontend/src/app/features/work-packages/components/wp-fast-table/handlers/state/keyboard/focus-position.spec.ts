@@ -281,6 +281,20 @@ describe('focus position model', () => {
       expect(computeNextPosition(rows, cell('0:sums', 1), 'PageDown', 5)).toEqual(move(cell('totals', 1)));
     });
 
+    it('PageDown from a row whose every cell is skipped counts only the rows with stops below it', () => {
+      const rows = buildRows().map((r) => (r.key === 'A' ? { ...r, skipped: [0, 1, 2] } : r));
+
+      expect(computeNextPosition(rows, cell('A', 1), 'PageDown', 2)).toEqual(move(cell('C', 1)));
+      expect(computeNextPosition(rows, cell('A', 1), 'PageDown', 3)).toEqual(move(cell('0:sums', 1)));
+      expect(computeNextPosition(rows, cell('A', 1), 'PageDown', 10)).toEqual(move(cell('totals', 1)));
+    });
+
+    it('PageDown passes over a row whose every cell is skipped without counting it', () => {
+      const rows = withSkippedSums([0, 1, 2, 3]);
+
+      expect(computeNextPosition(rows, cell('0:header', 0, 1), 'PageDown', 2)).toEqual(move(cell('totals', 1)));
+    });
+
     it('cell focus on a row whose every cell is skipped is none past the edges', () => {
       const rows = buildRows().map((r) => (r.key === 'totals' || r.key === 'header' ? { ...r, skipped: [0, 1, 2] } : r));
 
