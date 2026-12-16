@@ -452,14 +452,16 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       expect(provider.reload.api_format).to eq("openai")
     end
 
-    it "offers saving on the page as well, when Turbo is not asking" do
-      mock_llm_models_response(base_url, timeout: true)
+    it "renders the page without the offer when Turbo is not asking, as the typed values are gone" do
+      mock_llm_models_response(base_url, response_code: 401)
 
-      patch inference_provider_path(provider), params: { inference_provider: { api_format: "openrouter" } }
+      patch inference_provider_path(provider), params: { inference_provider: { api_key: "" } }
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.parsed_body.at_css("input[name='inference_provider[save_unverified]']")["value"]).to eq("1")
-      expect(response.body).to include("Save anyway")
+      expect(response.parsed_body.at_css("input[name='inference_provider[save_unverified]']")["value"]).to eq("0")
+      expect(response.body).not_to include("Save anyway")
+      expect(response.body).to include("was rejected by the LLM server")
+      expect(provider.reload.api_key).to eq("sk-stored-key")
     end
 
     it "saves anyway when asked to, without probing, and checks the provider" do

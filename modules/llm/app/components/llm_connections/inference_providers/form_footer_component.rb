@@ -33,8 +33,10 @@ module LlmConnections
       include OpPrimer::ComponentHelpers
       include OpTurbo::Streamable
 
+      # Only the footer swapped in by Turbo Stream offers the unverified save: the
+      # typed values stay in place there, while a page rendered anew loses them.
       def save_anyway?
-        model.probe_failed? && model.may_save_unverified? && model.errors.size == 1
+        options[:offer_unverified] && model.probe_failed? && model.may_save_unverified? && model.errors.size == 1
       end
 
       private

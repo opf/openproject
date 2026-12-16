@@ -103,11 +103,9 @@ module Admin
       return redirect_with(notice:) if result.success?
 
       @inference_provider = result.result
-      footer = LlmConnections::InferenceProviders::FormFooterComponent.new(@inference_provider)
+      footer = LlmConnections::InferenceProviders::FormFooterComponent.new(@inference_provider, offer_unverified: true)
 
       if footer.save_anyway?
-        # Only the footer changes, so the fields keep what was typed, the key
-        # included, which no re-render could give back.
         replace_via_turbo_stream(component: footer)
         respond_with_turbo_streams(status: :unprocessable_content) do |format|
           format.html { render failure, status: :unprocessable_content }
