@@ -32,6 +32,15 @@ module OpPrimer
   class AttributesGroupComponentPreview < Lookbook::Preview
     def default; end
 
+    # @param padding [Symbol] select [default, condensed]
+    # @param scheme [Symbol] select [default, muted]
+    def playground(padding: :default, scheme: :default)
+      render(OpPrimer::AttributesGroupComponent.new(padding: padding.to_sym, scheme: scheme.to_sym)) do |component|
+        component.with_attribute(key: "Some key") { "A value" }
+        component.with_attribute(key: "A considerably longer key") { "Another value" }
+      end
+    end
+
     def with_header; end
 
     def with_long_values; end

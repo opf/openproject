@@ -31,3 +31,25 @@
 
     @media screen and (max-width: $breakpoint-sm)
       flex-basis: auto
+
+.AttributesGroup--muted
+  .AttributesGroupItem-key
+    color: var(--fgColor-muted)
+    font-weight: var(--base-text-weight-normal, 400)
+
+.AttributesGroup--condensed
+  .AttributesGroupItem
+    .AttributesGroupItem-key,
+    .AttributesGroupItem-value
+      padding: var(--base-size-2) 0
+
+    .AttributesGroupItem-key
+      @media screen and (min-width: $breakpoint-sm)
+        flex-basis: 100px
+        padding-right: var(--base-size-16)
+
+      @media screen and (min-width: $breakpoint-md)
+        flex-basis: 120px
+
+      @media screen and (min-width: $breakpoint-lg)
+        flex-basis: 160px

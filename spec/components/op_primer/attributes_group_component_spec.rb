@@ -70,6 +70,48 @@ RSpec.describe OpPrimer::AttributesGroupComponent, type: :component do
     expect(pairs).to eq([["First", "One"], ["Second", "Two"]])
   end
 
+  it "renders the default style without modifier classes" do
+    render_inline(described_class.new) do |component|
+      component.with_attribute(key: "Key") { "Value" }
+    end
+
+    expect(page).to have_css(".AttributesGroup")
+    expect(page).to have_no_css(".AttributesGroup--condensed")
+    expect(page).to have_no_css(".AttributesGroup--muted")
+  end
+
+  it "applies the condensed padding" do
+    render_inline(described_class.new(padding: :condensed)) do |component|
+      component.with_attribute(key: "Key") { "Value" }
+    end
+
+    expect(page).to have_css(".AttributesGroup.AttributesGroup--condensed")
+  end
+
+  it "applies the muted scheme" do
+    render_inline(described_class.new(scheme: :muted)) do |component|
+      component.with_attribute(key: "Key") { "Value" }
+    end
+
+    expect(page).to have_css(".AttributesGroup.AttributesGroup--muted")
+  end
+
+  it "falls back to the default padding for unknown values" do
+    render_inline(described_class.new(padding: :unknown)) do |component|
+      component.with_attribute(key: "Key") { "Value" }
+    end
+
+    expect(page).to have_no_css(".AttributesGroup--condensed")
+  end
+
+  it "falls back to the default scheme for unknown values" do
+    render_inline(described_class.new(scheme: :unknown)) do |component|
+      component.with_attribute(key: "Key") { "Value" }
+    end
+
+    expect(page).to have_no_css(".AttributesGroup--muted")
+  end
+
   it "renders content when provided" do
     render_inline(described_class.new) do |component|
       component.with_header(title: "A Title")
