@@ -18,33 +18,33 @@ post:
           type: object
           required: [format, formatVersion, source, project, report, sections]
           properties:
-            format: { type: string, enum: [openreport] }
-            formatVersion: { type: string, enum: ['0.1'] }
+            format: {type: string, enum: [openreport]}
+            formatVersion: {type: string, enum: ['0.1']}
             source:
               $ref: "../components/schemas/status_reporting_source.yml"
             project:
               type: object
               required: [id, identifier, updatedAt]
               properties:
-                id: { type: string }
-                identifier: { type: string }
-                updatedAt: { type: string, format: date-time }
+                id: {type: string}
+                identifier: {type: string}
+                updatedAt: {type: string, format: date-time}
             report:
               type: object
               required: [id, title, type, workflowStatus, reporter, revision, period]
               properties:
-                id: { type: string }
-                title: { type: string }
-                type: { type: object }
-                workflowStatus: { type: object }
-                reporter: { type: object }
-                revision: { type: integer, minimum: 1 }
+                id: {type: string}
+                title: {type: string}
+                type: {type: object}
+                workflowStatus: {type: object}
+                reporter: {type: object}
+                revision: {type: integer, minimum: 1}
                 period:
                   type: object
                   required: [start, end]
                   properties:
-                    start: { type: string, format: date }
-                    end: { type: string, format: date }
+                    start: {type: string, format: date}
+                    end: {type: string, format: date}
             sections:
               type: array
               items:
@@ -53,7 +53,7 @@ post:
                 properties:
                   items:
                     type: array
-                    items: { type: object }
+                    items: {type: object}
   responses:
     '200':
       description: The target report was revised, or a previously received revision was replayed.

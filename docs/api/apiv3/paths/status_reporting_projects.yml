@@ -17,27 +17,27 @@ post:
           type: object
           required: [format, formatVersion, source, project]
           properties:
-            format: { type: string, enum: [openproject-project-configuration] }
-            formatVersion: { type: string, enum: ['0.1'] }
+            format: {type: string, enum: [openproject-project-configuration]}
+            formatVersion: {type: string, enum: ['0.1']}
             source:
               $ref: "../components/schemas/status_reporting_source.yml"
             project:
               type: object
               required: [id, identifier, name, enabledModules, fields, types]
               properties:
-                id: { type: string }
-                identifier: { type: string }
-                name: { type: string }
-                parentIdentifier: { type: [string, "null"] }
+                id: {type: string}
+                identifier: {type: string}
+                name: {type: string}
+                parentIdentifier: {type: [string, "null"]}
                 enabledModules:
                   type: array
-                  items: { type: string }
+                  items: {type: string}
                 fields:
                   type: array
-                  items: { type: object }
+                  items: {type: object}
                 types:
                   type: array
-                  items: { type: object }
+                  items: {type: object}
   responses:
     '200':
       description: The target project was created or matched.
@@ -47,8 +47,8 @@ post:
             type: object
             required: [projectId, identifier]
             properties:
-              projectId: { type: integer }
-              identifier: { type: string }
+              projectId: {type: integer}
+              identifier: {type: string}
     '401':
       description: A user-bound OpenProject OAuth access token is required.
     '403':

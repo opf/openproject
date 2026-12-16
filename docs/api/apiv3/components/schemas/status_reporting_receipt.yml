@@ -2,5 +2,5 @@
 type: object
 required: [workPackageId, replayed]
 properties:
-  workPackageId: { type: integer }
-  replayed: { type: boolean }
+  workPackageId: {type: integer}
+  replayed: {type: boolean}
