@@ -135,6 +135,15 @@ RSpec.describe Backlogs::Sprints::StartContract do
       it_behaves_like "contract is valid"
     end
 
+    context "when an active leftover sprint exists in the project" do
+      before do
+        leftover_sprint = create(:sprint, :active, project: create(:project))
+        create(:work_package, project:, sprint: leftover_sprint)
+      end
+
+      it_behaves_like "contract is valid"
+    end
+
     context "when an active sprint is shared into the project from a share_subprojects ancestor" do
       let(:parent) { create(:project, sprint_sharing: "share_subprojects") }
       let(:project) { create(:project, parent:, sprint_sharing: "receive_shared") }

@@ -54,6 +54,10 @@ module Backlogs
       @visible_sprint_ids ||= sprints.map(&:id)
     end
 
+    def leftover_sprint_ids
+      @leftover_sprint_ids ||= Sprint.leftover_for(project).where(id: visible_sprint_ids).pluck(:id)
+    end
+
     def total
       @total ||= work_packages_by_sprint_id.values.sum(&:count)
     end

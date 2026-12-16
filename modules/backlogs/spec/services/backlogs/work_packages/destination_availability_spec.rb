@@ -189,6 +189,16 @@ RSpec.describe Backlogs::WorkPackages::DestinationAvailability, type: :model do
       expect(result.candidate?(Backlogs::Target.for(completed_sprint))).to be false
     end
 
+    it "rejects leftover sprints" do
+      leftover_sprint = create(:sprint, project: create(:project))
+      create(:work_package, project:, type:, sprint: leftover_sprint)
+
+      result = availability([work_package])
+
+      expect(result.sprints).not_to include(leftover_sprint)
+      expect(result.candidate?(Backlogs::Target.for(leftover_sprint))).to be false
+    end
+
     it "rejects buckets outside the batch project" do
       result = availability([work_package])
 

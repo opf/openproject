@@ -57,6 +57,7 @@ class Sprint < ApplicationRecord
 
   scopes :assignable,
          :for_project,
+         :leftover,
          :order_by_activity,
          :order_by_date,
          :preceding,
@@ -114,7 +115,11 @@ class Sprint < ApplicationRecord
   end
 
   def shared_with?(project)
-    self.class.for_project(project).exists?(id:) && !owned_by?(project)
+    !owned_by?(project) && self.class.native_to_sprint_source(project).exists?(id:)
+  end
+
+  def leftover_in?(project)
+    self.class.leftover_for(project).exists?(id:)
   end
 
   def visible_to?(project)
@@ -134,7 +139,7 @@ class Sprint < ApplicationRecord
   private
 
   def validate_only_one_active_sprint
-    return unless self.class.for_project(project).active.where.not(id:).exists?
+    return unless self.class.native_to_sprint_source(project).active.where.not(id:).exists?
 
     errors.add :status, :only_one_active_sprint_allowed
   end

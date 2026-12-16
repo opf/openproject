@@ -79,7 +79,7 @@ module OpenProject::Backlogs::Patches::SetAttributesServicePatch
     def moved_to_project_that_has_no_access_to_sprint?
       moved_to_another_project? &&
         work_package.sprint_id &&
-        !work_package.sprint.visible_to?(work_package.project)
+        !Sprint.native_to_sprint_source(work_package.project).exists?(id: work_package.sprint_id)
     end
   end
 end

@@ -55,6 +55,7 @@ import {
 } from './drag-and-drop';
 import {
   dragDisabledByRoot,
+  isInDisplayOnlyList,
   isMoveDirection,
   isOrderableItem,
   itemMobility,
@@ -344,10 +345,12 @@ export default class ItemController extends Controller<HTMLElement> implements R
         // needs no list lookup. This assumes every item's type is among its
         // list's accepted types; if a mixed-type list ever held an item of a
         // non-accepted type, this target would accept a drop the list rejects,
-        // resolving to a silent no-op. Holds today (one type per list).
+        // resolving to a silent no-op. Holds today (one type per list), except
+        // for display-only lists, which accept no type at all.
         return isItemFromRoot(root.element, source.data)
           && source.data.itemId !== this.idValue
           && source.data.type === this.typeValue
+          && !isInDisplayOnlyList(this.element)
           && !isDragSource(this.element)
           && permittedDestinationsAllowDrop(source.data, this.root?.ownerDestinationOf(this.element) ?? null);
       },

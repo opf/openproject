@@ -277,6 +277,19 @@ RSpec.describe Backlogs::Projects::BacklogSettingsContract, type: :model, with_e
         it_behaves_like "contract is invalid", allow_multiple_active_sprints: :locked_by_multiple_active_sprints
       end
 
+      context "when toggling allow_multiple_active_sprints while one active sprint and an active leftover sprint exist" do
+        let(:project) { create(:project, allow_multiple_active_sprints: true) }
+
+        before do
+          create(:sprint, :active, project:)
+          leftover_sprint = create(:sprint, :active, project: create(:project))
+          create(:work_package, project:, sprint: leftover_sprint)
+          project.allow_multiple_active_sprints = false
+        end
+
+        it_behaves_like "contract is valid"
+      end
+
       context "when toggling allow_multiple_active_sprints while only one active sprint exists" do
         let(:project) { create(:project, allow_multiple_active_sprints: true) }
 
