@@ -1058,6 +1058,7 @@ sk:
       label_filter_add: Pridať filter
       label_filter_by_text: Filtrovať podľa textu
       label_options: Voľby
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Chyba pri pokuse o odstránenie pracovných balíčkov.
       message_successful_bulk_delete: Pracovné balíčky boli úspešne odstránené.
@@ -1167,6 +1168,11 @@ sk:
         title: Share work package
       table:
         configure_button: Konfigurovať tabuľku pracovného balíčka
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

@@ -1087,6 +1087,7 @@ it:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: La categoria specificata non esiste.
@@ -2515,6 +2516,7 @@ it:
         title: Risultato dell'IA
         try_again: Riprova
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Contenuto
     is_active: attualmente visualizzato
     is_inactive: attualmente non visualizzato
@@ -4047,37 +4049,33 @@ it:
     blocks:
       community: Comunità di OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personalizza i tipi con flussi di lavoro e moduli condivisi o specifici per progetto.
-              title: Varianti dei tipi
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Monitora l'avanzamento degli sprint (edizione Community) e approfondisci l'analisi con i grafici delle macro-attività create e risolte e di avanzamento delle epic (piano Professional).
-              title: Report agili
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Correggi, riscrivi e struttura i testi direttamente in OpenProject (piano Professional).
-              title: Assistente di scrittura IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organizza e trova più facilmente le macro-attività correlate.
-              title: Etichette delle macro-attività
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Pianifica le risorse su più progetti, anche con account segnaposto, e gestisci le allocazioni delle macro-attività e la pianificazione giornaliera personale (piano Premium).
-              title: Gestione avanzata delle risorse
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Usa le funzionalità migliorate per la navigazione da tastiera, il supporto per i lettori di schermo e la verifica del contrasto dei colori.
-              title: Accessibilità migliorata
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Collega assistenti IA esterni a OpenProject.
-              title: Server MCP disponibile nell'edizione Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Questa versione include diverse nuove funzionalità e miglioramenti, tra cui:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Informati sulle nuove funzionalità e sugli aggiornamenti dei prodotti.
@@ -6982,9 +6980,6 @@ it:
 
         '
       registration: Registrazione
-      remapping_existing_users_hint: 'Se abilitata, consente a qualsiasi provider di identità configurato di far accedere gli utenti esistenti in base al loro nome utente, anche se l''utente non ha mai effettuato l''accesso tramite quel provider in precedenza. Questo può essere utile durante la migrazione dell''istanza OpenProject a un nuovo provider SSO, ma non è raccomandato quando si utilizza un provider non considerato affidabile da tutti gli utenti dell''istanza.
-
-        '
       sso: Single Sign-On (SSO)
     brute_force_prevention: Blocco automatico degli utenti
     date_format:
@@ -8558,6 +8553,9 @@ it:
         link_message: Configura i flussi di lavoro nell'amministrazione.
         message: Nessun flusso di lavoro è configurato per il ruolo "Editor di macro-attività". Senza un flusso di lavoro, la condivisione con l'utente non può alterare lo stato della macro-attività. I flussi di lavoro possono essere copiati. Seleziona un tipo di origine (ad esempio "Attività") e un ruolo di origine (ad esempio "Membro"). Quindi seleziona i tipi obiettivo. Per cominciare, potresti selezionare tutti i tipi come obiettivi. Infine, seleziona il ruolo "Editor di macro-attività" come destinazione e premi "Copia". Dopo aver creato le impostazioni predefinite, perfeziona i flussi di lavoro come fai per ogni altro ruolo.
         title: Flusso di lavoro mancante per la condivisione di macro-attività
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

@@ -165,7 +165,7 @@ ru:
     button_start_timer: Запустить таймер
     button_stop_timer: Остановить таймер
     button_uncheck_all: Снять все отметки
-    button_update: Обновление
+    button_update: Обновить
     button_view_markdown: View Markdown
     caption_rate_history: История оценок
     card:
@@ -1060,6 +1060,7 @@ ru:
       label_filter_add: Добавить фильтр
       label_filter_by_text: Фильтр по тексту
       label_options: Параметры
+      label_related_information: Related information
       limited_results: Только %{count} пакетов работ могут быть показаны в режиме ручной сортировки. Уменьшите результаты фильтрации или переключитесь на автоматическую сортировку.
       message_error_during_bulk_delete: Произошла ошибка при попытке удалить пакеты работ.
       message_successful_bulk_delete: Пакеты работ успешно удалены.
@@ -1169,6 +1170,11 @@ ru:
         title: Поделиться пакетом работ
       table:
         configure_button: Настроить таблицу пакета работ
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

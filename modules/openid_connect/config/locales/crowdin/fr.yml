@@ -6,6 +6,7 @@ fr:
         oidc_group_name: Identifiant de groupe OpenID
       openid_connect/provider:
         acr_values: Valeurs ACR
+        allow_remapping_of_existing_users: Permettre le remappage des utilisateurs existants
         authorization_endpoint: Point de terminaison d'autorisation
         claims: Revendications
         client_id: ID du client
@@ -69,6 +70,9 @@ fr:
         title: Tester les expressions régulières
     instructions:
       acr_values: 'Envoyez des requêtes non essentielles dans un format plus simple. Consultez [notre documentation sur acr_values](docs_url) pour obtenir plus d''informations.
+
+        '
+      allow_remapping_of_existing_users: 'Si cette option est activée, ce fournisseur connecte les utilisateurs existants dont l''identifiant ou l''adresse e-mail correspond, y compris les administrateurs. Ne l''activez que si vous prévoyez de migrer des utilisateurs existants vers ce fournisseur, car elle permet la prise de contrôle de comptes existants, ce qui peut constituer un risque de sécurité.
 
         '
       claims: 'Vous pouvez demander des réclamations supplémentaires pour les points de terminaison userinfo et id token. Veuillez consulter [notre documentation OpenID Connect](docs_url) pour obtenir plus d''informations.

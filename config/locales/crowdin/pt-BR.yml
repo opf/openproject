@@ -1087,6 +1087,7 @@ pt-BR:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Categoria especificada não existe.
@@ -2515,6 +2516,7 @@ pt-BR:
         title: Resultado da IA
         try_again: Tentar novamente
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Conteúdo
     is_active: atualmente exibido
     is_inactive: não exibido atualmente
@@ -4049,37 +4051,33 @@ pt-BR:
     blocks:
       community: Comunidade do OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personalize tipos com fluxos de trabalho e formulários compartilhados ou específicos do projeto.
-              title: Variantes de tipo
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Acompanhe o progresso da sprint (edição Community) e obtenha insights mais detalhados com os gráficos de Criados x Resolvidos e Progresso do épico (plano Professional).
-              title: Relatórios ágeis
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Revise, reescreva e estruture texto diretamente no OpenProject (plano Professional).
-              title: Assistente de texto com IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organize e encontre pacotes de trabalho relacionados com mais facilidade.
-              title: Rótulos de pacotes de trabalho
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planeje recursos entre projetos e com usuários substitutos, gerencie a alocação de pacotes de trabalho e o planejamento de dias individuais (plano Premium).
-              title: Gerenciamento de recursos estendido
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Aproveite a navegação por teclado aprimorada, o suporte a leitores de tela e a verificação de contraste de cores.
-              title: Acessibilidade aprimorada
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Conecte assistentes de IA externos ao OpenProject.
-              title: Servidor MCP lançado para a Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'A versão inclui vários novos recursos e melhorias, como:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Leia sobre novos recursos e atualizações do produto.
@@ -6978,9 +6976,6 @@ pt-BR:
 
         '
       registration: Registro
-      remapping_existing_users_hint: 'Se ativado, permite que qualquer provedor de identidade configurado faça login de usuários existentes com base em seu nome de usuário, mesmo que o usuário nunca tenha acessado através desse provedor antes. Isso pode ser útil ao migrar a instância do OpenProject para um novo provedor SSO, mas não é recomendado ao usar um provedor que não seja confiável para todos os usuários da sua instância.
-
-        '
       sso: Login único (SSO)
     brute_force_prevention: Bloqueio automatizado de usuário
     date_format:
@@ -8550,6 +8545,9 @@ pt-BR:
         link_message: Configure os fluxos de trabalho na administração.
         message: 'Nenhum fluxo de trabalho está configurado para a função "Editor de pacote de trabalho". Sem um fluxo de trabalho, o usuário compartilhado não pode alterar o status do pacote de trabalho. Os fluxos de trabalho podem ser copiados. Selecione um tipo de origem (ex.: "Tarefa") e uma função de origem (ex.: "Membro"). Em seguida, selecione os tipos de destino. Para começar, você pode selecionar todos os tipos como alvos. Por fim, selecione a função "Editor de pacote de trabalho" como o destino e pressione "Copiar". Depois de criar os padrões, ajuste os fluxos de trabalho da mesma forma que faz para todas as outras funções.'
         title: Fluxo de trabalho ausente para compartilhamento de pacotes de trabalho
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

@@ -12,8 +12,8 @@ de:
       models:
         grids/grid:
           end_before_start: der Endwert muss größer sein als der Startwert.
-          invalid_query: reference a query that does not belong to you and the project.
-          query_unchangeable: cannot have their query replaced once it is set.
+          invalid_query: referenziert eine Ansicht, die ihnen nicht gehört und die nicht in diesem Projekt ist.
+          query_unchangeable: ist, sobald einmal gesetzt, unveränderbar.
           outside: ist außerhalb des Rasters.
           overlaps: überlappen.
     models:

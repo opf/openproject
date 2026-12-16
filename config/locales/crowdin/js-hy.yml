@@ -1040,6 +1040,7 @@ hy:
       label_filter_add: Ավելացնել զտիչ
       label_filter_by_text: Զտել ըստ տեքստի
       label_options: Ընտրանքներ
+      label_related_information: Related information
       limited_results: Ձեռքով դասավորման ռեժիմում կարող է ցուցադրվել միայն %{count} աշխատանքային փաթեթ։ Խնդրում ենք կրճատել արդյունքները զտման միջոցով կամ անցնել ավտոմատ դասավորման։
       message_error_during_bulk_delete: Աշխատանքային փաթեթները ջնջելու փորձի ժամանակ սխալ առաջացավ։
       message_successful_bulk_delete: Աշխատանքային փաթեթները հաջողությամբ ջնջվել են։
@@ -1145,6 +1146,11 @@ hy:
         title: Համօգտագործել աշխատանքային փաթեթը
       table:
         configure_button: Կազմաձևել աշխատանքային փաթեթների աղյուսակը
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

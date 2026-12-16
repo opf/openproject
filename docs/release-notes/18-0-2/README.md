@@ -16,9 +16,19 @@ Below you will find a complete list of all changes and bug fixes.
 <!-- BEGIN SECURITY FIXES AUTOMATED SECTION -->
 ## Security fixes
 
-This release contains 4 security fixes (1 high, 2 medium, 1 low). We strongly recommend that you update immediately.
-To give you time to update, we will publish the details 24 hours after this release.
-For more information, please see our [statement on security](https://www.openproject.org/docs/security-and-privacy/statement-on-security/).
+### GHSA-2292-2q7f-ghgj - Historical CSV export reveals current private work-package fields after cross-project move
+In OpenProject v18.0.1, a member of project A can export a historical work-package view from when a package belonged to A and receive the current subject and description added after that package moved to private project B. The member has no access to B. A fresh direct GET for the package returns 404, and a current-time query/CSV control run under that user excludes it. The historical CSV nevertheless contains B-only text.
+
+This report has been responsibly disclosed by GitHub user [jakebg321](https://github.com/jakebg321) through GitHub advisories.
+
+For more information, please see the [GitHub advisory #GHSA-2292-2q7f-ghgj](https://github.com/opf/openproject/security/advisories/GHSA-2292-2q7f-ghgj)
+
+### GHSA-ccqh-mp23-2g6g - Deleting a detached work package custom field exposes previously denied journal values
+On OpenProject 17.9.7, an administrator&#x27;s deletion of a work package custom field after its removal from a type exposes historical values that a fresh activity-page request denied before deletion. The same denial-to-disclosure transition occurs for a member who joins the project only after that type exclusion.
+
+This report has been responsibly disclosed by GitHub user [turboflexer](https://github.com/turboflexer) through GitHub advisories.
+
+For more information, please see the [GitHub advisory #GHSA-ccqh-mp23-2g6g](https://github.com/opf/openproject/security/advisories/GHSA-ccqh-mp23-2g6g)
 
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
 <!--more-->

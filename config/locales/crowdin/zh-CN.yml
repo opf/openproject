@@ -216,7 +216,7 @@ zh-CN:
         column_count: 列数
         page: 页
         row_count: 行数
-        widgets: 小部件
+        widgets: 微件
       group:
         avatar_color: 备用颜色
         avatar_text: 头像文本
@@ -1085,6 +1085,7 @@ zh-CN:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 指定的类别不存在。
@@ -1537,7 +1538,7 @@ zh-CN:
         title: 删除企业令牌
       enterprise_link: 如需了解详细信息，请单击此处。
       get_quote: 获取报价
-      order: 订购本地部署的 Enterprise edition
+      order: 订购本地部署版的 Enterprise edition
       paste: 粘贴您企业版的支持令牌
       replace_token: 替换您当前的支持令牌
       required_for_feature: 此功能仅限具激活的企业版支持令牌的订阅者使用。
@@ -2396,6 +2397,7 @@ zh-CN:
         title: AI 结果
         try_again: 重试
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: 目录
     is_active: 当前已显示
     is_inactive: 当前未显示
@@ -3893,37 +3895,33 @@ zh-CN:
     blocks:
       community: OpenProject 社区
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: 使用共享或项目特定的工作流和表单自定义类型。
-              title: 类型变体
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: 跟踪冲刺进度（社区版），并通过“已创建与已解决工作包对比”图和“长篇故事进度”图获取更深入的洞察（专业版方案）。
-              title: 敏捷报告
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: 直接在 OpenProject 中审校、重写和组织文本结构（专业版方案）。
-              title: AI 文本助手
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 更轻松地组织和查找相关工作包。
-              title: 工作包标签
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: 跨项目并使用占位符用户规划资源，管理工作包分配和个人日程规划（高级版方案）。
-              title: 扩展资源管理
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: 受益于改进的键盘导航、屏幕阅读器支持和颜色对比度检查。
-              title: 增强的无障碍功能
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: 将外部 AI 助手关联到 OpenProject。
-              title: 面向社区发布的 MCP 服务器
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: '此版本包含多项新功能和改进，例如：
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: 了解新功能和产品更新。
@@ -4627,7 +4625,7 @@ zh-CN:
   label_revision_plural: 修订
   label_roadmap: 路线图
   label_roadmap_due_in: "%{value} 到期"
-  label_roadmap_edit: 编辑路线图 %{name}
+  label_roadmap_edit: 编辑路线图%{name}
   label_roadmap_no_work_packages: 该版本没有工作包。
   label_roadmap_overdue: "%{value} 超时"
   label_role_and_permissions: 角色和权限
@@ -6413,7 +6411,7 @@ zh-CN:
       setup_documentation_details: 如果您在配置新文件存储方面需要帮助，请查看文档：
       setup_documentation_details_link_text: 文件存储设置
       show_warning_details: 要使用此文件存储，请记得在每个所需项目的项目设置中激活模块和特定存储。
-      update_timeout: 在 N 分钟内保留存储库最后所需磁盘空间的信息。由于计算存储库所需的磁盘空间可能增加系统开销，增加该值可以减少性能影响。
+      update_timeout: 在 N 分钟内保留存储库最后所需的磁盘空间信息。由于计算存储库所需的磁盘空间可能增加系统开销，增加该值可以减少性能影响。
     subversion:
       existing_introduction: 如果您已有本地 Git 存储库，可以将其链接到 OpenProject 来访问。
       existing_title: 现有的 Subversion 存储库
@@ -6692,7 +6690,7 @@ zh-CN:
   setting_smtp_user_name: SMTP 用户名
   setting_start_of_week: 一周起始日
   setting_sys_api_description: 存储库管理网页服务提供了集成的，用户授权的存储库访问。
-  setting_sys_api_enabled: 启用版本库管理 web 服务
+  setting_sys_api_enabled: 启用存储库管理网页服务
   setting_sys_api_key: API 密钥
   setting_time_format: 时间
   setting_total_percent_complete_mode: 计算 完成% 层次结构总数
@@ -6785,9 +6783,6 @@ zh-CN:
 
         '
       registration: 注册
-      remapping_existing_users_hint: '如果启用，则允许任何已配置的身份提供商基于用户名登录现有用户，即使用户此前从未通过该提供商登录过。在将 OpenProject 实例迁移到新的 SSO 提供商时，此功能会有一定的帮助，但如果使用的提供商并未受到您的实例所有用户的信任，则不建议启用。
-
-        '
       sso: 单点登录（SSO）
     brute_force_prevention: 自动帐号锁定
     date_format:
@@ -7932,7 +7927,7 @@ zh-CN:
   warning_user_limit_reached_admin_html: '添加额外的用户将超出当前限值。请[升级您的方案](upgrade_url)，以确保外部用户能够访问此实例。
 
     '
-  warning_user_limit_reached_instructions: '您达到了用户限制（%{current}/%{max}活跃用户）。 请联系sales@openproject.com以升级您的Enterprise edition计划并添加其他用户。
+  warning_user_limit_reached_instructions: '您已达到用户限制（%{current}/%{max} 活跃用户）。请联系 sales@openproject.com 升级您的企业版计划以添加额外用户。
 
     '
   wiki:
@@ -8340,6 +8335,9 @@ zh-CN:
         link_message: 在管理中配置工作流。
         message: 没有为"工作包编辑者"角色配置工作流。没有工作流，共享用户就无法更改工作包的状态。工作流可以复制。选择一个源类型（例如"任务"）和源角色（例如"成员"）。然后选择目标类型。一开始，您可以将所有类型都选择为目标类型。最后，选择"工作包编辑者"角色作为目标，然后点击"复制"。在创建默认设置之后，像对其他角色一样进行微调，对工作流进行详细调整。
         title: 工作包共享缺少工作流
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

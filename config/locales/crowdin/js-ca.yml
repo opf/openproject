@@ -165,7 +165,7 @@ ca:
     button_start_timer: Inicia el temporitzador
     button_stop_timer: Atura el temporitzador
     button_uncheck_all: Desmarca-ho tot
-    button_update: Actualitza
+    button_update: Actualitzar
     button_view_markdown: Mostra el Markdown
     caption_rate_history: Història d'índex
     card:
@@ -348,7 +348,7 @@ ca:
     general_text_no: 'no'
     general_text_yes: sí
     global_search:
-      all_keywords_must_be_included: All keywords must be included
+      all_keywords_must_be_included: Han d'aparèixer totes les paraules clau
       all_projects: En tots els projectes
       close_search: Tanca la cerca
       current_project: En aquest projecte
@@ -1040,6 +1040,7 @@ ca:
       label_filter_add: Afegir un filtre
       label_filter_by_text: Filtrar per text
       label_options: Opcions
+      label_related_information: Related information
       limited_results: Només %{count} paquets de treball es poden mostrar en el mode d'ordenació manual. Si us plau, redueix els resultats filtrant-los o canviant a ordenació automàtica.
       message_error_during_bulk_delete: S'ha produït un error en intentar eliminar els paquets de treball.
       message_successful_bulk_delete: Paquets de treball eliminats correctament.
@@ -1145,6 +1146,11 @@ ca:
         title: Comparteix el paquet de treball
       table:
         configure_button: Configura la taula de paquets de treball
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Accions
         grid_baseline_header: Estat de la comparació
         relations_button: Relacions a %{column} de %{work_package}

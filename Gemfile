@@ -227,6 +227,7 @@ gem "yabeda-puma-plugin"
 gem "yabeda-rails"
 
 # opentelemetry
+gem "opentelemetry-api" # just the API, with no-op tracers
 gem "opentelemetry-exporter-otlp", "~> 0.37.1", require: false
 gem "opentelemetry-sdk", require: false
 # opentelemetry instrumentations, see config/initializers/opentelemetry.rb
@@ -253,7 +254,7 @@ gem "opentelemetry-instrumentation-redis", require: false
 
 gem "openproject-octicons", "~>19.38.0"
 gem "openproject-octicons_helper", "~>19.38.0"
-gem "openproject-primer_view_components", "~> 0.97.0"
+gem "openproject-primer_view_components", "~> 0.98.2"
 gem "view_component", "~> 4.25.0"
 
 # Lookbook

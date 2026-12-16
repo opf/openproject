@@ -72,7 +72,7 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
           expect(response).to have_http_status(:ok)
           expect(page).to have_field(features_switch, disabled: false, checked: false)
           expect(page).to have_field("inference_provider[base_url]", visible: :hidden)
-          expect(page).to have_css("form[action='#{setup_llm_connection_path}']")
+          expect(page).to have_css("form[action='#{setup_llm_connection_path}'] button[name=submit].d-none")
           expect(response.body).not_to include("llm-settings--tabs")
         end
 
@@ -83,6 +83,14 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
           expect(page).to have_field(features_switch, checked: true)
           expect(page).to have_field("inference_provider[base_url]")
           expect(response.body).not_to include("llm-settings--tabs")
+        end
+
+        it "keeps the Save button once the features are on, so unticking the box can be saved",
+           with_settings: { llm_features_enabled: true } do
+          get llm_connection_path
+
+          expect(page).to have_css("form[action='#{setup_llm_connection_path}'] button[name=submit]:not(.d-none)")
+          expect(page).to have_no_css("button[name=submit][data-show-when-checked-target]")
         end
       end
 

@@ -1085,6 +1085,7 @@ ko:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 지정한 카테고리가 존재하지 않습니다.
@@ -2387,6 +2388,7 @@ ko:
         title: AI 결과
         try_again: 다시 시도
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: 콘텐츠
     is_active: 현재 표시됨
     is_inactive: 현재 표시 안 됨
@@ -3902,37 +3904,33 @@ ko:
     blocks:
       community: OpenProject 커뮤니티
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: 공유 또는 프로젝트별 워크플로 및 양식으로 유형을 사용자 정의하세요.
-              title: 유형 변형
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: 스프린트 진행률을 추적하고(Community 에디션), 생성 및 해결, 에픽 진행률 차트(Professional 플랜)를 통해 더 심층적인 인사이트를 얻으세요.
-              title: 애자일 보고
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: OpenProject에서 직접 텍스트를 교정하고 다시 작성하며 구조화할 수 있습니다(Professional 플랜).
-              title: AI 텍스트 어시스턴트
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 관련 작업 패키지를 더욱 쉽게 정리하고 찾을 수 있습니다.
-              title: 작업 패키지 레이블
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: 여러 프로젝트에 걸쳐 플레이스홀더 사용자와 함께 리소스를 계획하고 작업 패키지 할당 및 개인 일일 계획을 관리할 수 있습니다(Premium 플랜).
-              title: 확장된 리소스 관리
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: 개선된 키보드 탐색, 스크린 리더 지원 및 색상 대비 확인 기능을 활용해 보세요.
-              title: 접근성 강화
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: 외부 AI 어시스턴트를 OpenProject에 연결하세요.
-              title: MCP 서버 Community 에디션 출시
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: '이 릴리스에는 다음과 같은 다양한 새로운 기능과 개선 사항이 포함되어 있습니다.
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: 새로운 기능 및 제품 업데이트에 대해 알아보세요.
@@ -6797,9 +6795,6 @@ ko:
 
         '
       registration: 등록
-      remapping_existing_users_hint: '활성화된 경우, 사용자가 이전에 해당 공급자를 통해 로그인한 적이 없더라도, 구성된 모든 ID 공급자가 사용자 이름을 기반으로 기존 사용자에 로그인하도록 허용합니다. 이 옵션은 OpenProject 인스턴스를 새 SSO 공급자로 마이그레이션할 때 유용할 수 있지만 인스턴스의 일부 사용자가 신뢰하지 않는 공급자를 이용할 때는 권장되지 않습니다.
-
-        '
       sso: SSO(Single Sign-On)
     brute_force_prevention: 자동화된 사용자 차단
     date_format:
@@ -8353,6 +8348,9 @@ ko:
         link_message: 관리에서 워크플로를 구성하세요.
         message: "'작업 패키지 편집자' 역할에 대해 구성된 워크플로가 없습니다. 워크플로가 없으면 사용자와 공유된 워크플로는 작업 패키지의 상태를 변경할 수 없습니다. 워크플로를 복사할 수는 있습니다. 소스 유형(예: '작업')과 소스 역할(예: '멤버')을 선택하세요. 그런 다음 대상 유형을 선택하세요. 시작하기 위해 모든 유형을 대상으로 선택할 수 있습니다. 마지막으로 '작업 패키지 편집자' 역할을 대상으로 선택하고 '복사'를 누르세요. 기본값을 생성한 후 다른 모든 역할에 대해 수행하는 것처럼 워크플로를 미세 조정하세요."
         title: 작업 패키지 공유에 대한 워크플로 누락
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

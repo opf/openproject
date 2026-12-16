@@ -1058,6 +1058,7 @@ pl:
       label_filter_add: Dodaj filtr
       label_filter_by_text: Filtruj według tekstu
       label_options: Opcje
+      label_related_information: Related information
       limited_results: W trybie sortowania ręcznego można pokazać tylko ograniczoną liczbę pakietów roboczych (%{count}). Zmniejsz liczbę wyników filtrowania lub przełącz na sortowanie automatyczne.
       message_error_during_bulk_delete: Wystąpił błąd podczas próby usunięcia zadania.
       message_successful_bulk_delete: Pomyślnie usunięto zadania.
@@ -1167,6 +1168,11 @@ pl:
         title: Udostępnij pakiet roboczy
       table:
         configure_button: Konfiguruj tabelę pakietów roboczych
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Działania
         grid_baseline_header: Status porównania
         relations_button: Relacje w %{column} dla %{work_package}

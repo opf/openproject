@@ -1040,6 +1040,7 @@ bg:
       label_filter_add: Добавяне на филтър
       label_filter_by_text: Filter by text
       label_options: Опции
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Възникна грешка при опит за изтриване на работни пакети.
       message_successful_bulk_delete: Успешно изтрити работни пакети.
@@ -1145,6 +1146,11 @@ bg:
         title: Share work package
       table:
         configure_button: Configure work package table
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

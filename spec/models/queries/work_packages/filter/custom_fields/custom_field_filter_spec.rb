@@ -560,6 +560,9 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
 
         before do
           allow(Principal)
+            .to receive(:visible)
+            .and_return(Principal)
+          allow(Principal)
             .to receive(:where)
             .with(id: [user1.id.to_s, user2.id.to_s])
             .and_return([user1, user2])
