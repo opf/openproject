@@ -20,7 +20,8 @@ description: |-
   ## Local Properties
 
   | Property                  | Description                                          | Type       | Condition                                | Supported operations |
-  | :-----------------------: | ---------------------------------------------------- | ---------- | ---------------------------------        | -------------------- |
-  | instanceName              | The name of the OpenProject instance                 | String     |                                          | READ                 |
-  | coreVersion               | The OpenProject core version number for the instance | String     | **Permission** requires admin privileges | READ                 |
+  | :-----------------------: | ---------------------------------------------------- | ---------- | ------------------------------------------------------------ | -------------------- |
+  | instanceName              | The name of the OpenProject instance                 | String     |                                                              | READ                 |
+  | coreVersion               | The OpenProject core version number for the instance | String     | **Permission** requires admin privileges or introspection    | READ                 |
+  | coreSha                   | The commit SHA the instance was built from           | String     | **Permission** requires admin privileges or introspection    | READ                 |
 name: Root

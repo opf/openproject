@@ -105,6 +105,22 @@ RSpec.describe "LLM connection administration",
       within_test_selector("llm-settings--tabs") { expect(page).to have_no_link("Feature configuration") }
     end
 
+    it "switches the features off again while no provider exists" do
+      Setting.llm_features_enabled = true
+
+      visit llm_connection_path
+
+      expect(page).to have_field("Host URL")
+
+      uncheck "Enable LLMs for this instance"
+      click_on "Save"
+
+      expect(page).to have_text(I18n.t("admin.llm_connections.update.disabled"))
+      expect(page).to have_field("Enable LLMs for this instance", checked: false)
+      expect(page).to have_field("Host URL", visible: :hidden)
+      expect(Setting.llm_features_enabled?).to be(false)
+    end
+
     it "creates the provider and switches the features on with one save" do
       mock_llm_models_response(base_url)
 

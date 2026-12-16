@@ -32,7 +32,7 @@ module Migration
     class ModuleRenamer
       class << self
         def add_to_enabled(new_module, old_modules)
-          execute <<~SQL
+          execute <<~SQL.squish
             INSERT INTO
               enabled_modules (
                 project_id,
@@ -45,11 +45,17 @@ module Migration
               enabled_modules
             WHERE
               name IN (#{comma_separated_strings(old_modules)})
+              AND NOT EXISTS (
+                SELECT 1
+                FROM enabled_modules existing
+                WHERE existing.project_id = enabled_modules.project_id
+                  AND existing.name = '#{new_module}'
+              )
           SQL
         end
 
         def remove_from_enabled(modules)
-          execute <<~SQL
+          execute <<~SQL.squish
             DELETE FROM
               enabled_modules
             WHERE
@@ -60,18 +66,19 @@ module Migration
         def add_to_default(new_modules, old_modules)
           # avoid creating the settings implicitly on new installations
           setting = Setting.find_by(name: "default_projects_modules")
+          return if setting.nil?
 
-          return unless setting
-
-          cleaned_setting = setting.value - Array(old_modules)
-
-          if setting.value != cleaned_setting
-            Setting.default_projects_modules = cleaned_setting + Array(new_modules)
+          if setting.value.intersect?(Array(old_modules))
+            Setting.default_projects_modules = setting.value | Array(new_modules)
           end
         end
 
-        def remove_from_default(name)
-          add_to_default([], name)
+        def remove_from_default(names)
+          # avoid creating the settings implicitly on new installations
+          setting = Setting.find_by(name: "default_projects_modules")
+          return if setting.nil?
+
+          Setting.default_projects_modules = setting.value - Array(names)
         end
 
         private

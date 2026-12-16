@@ -202,7 +202,7 @@ RSpec.describe WorkPackagesController do
 
         before do
           mock_permissions_for(current_user) do |mock|
-            mock.allow_in_project :view_work_packages, :export_work_packages, project:
+            mock.allow_in_project :view_work_packages, :export_work_packages, :save_queries, project:
           end
 
           service_instance = instance_double(WorkPackages::Exports::ScheduleService)

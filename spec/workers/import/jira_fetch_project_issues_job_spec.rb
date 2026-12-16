@@ -40,7 +40,7 @@ RSpec.describe Import::JiraFetchProjectIssuesJob do
     Array.new(count) { |index| { "id" => index.to_s } }
   end
 
-  def issue(id, worklogs:, total: worklogs.size)
+  def issue(id, worklogs: [], total: worklogs.size)
     {
       "id" => id,
       "key" => "DPPP-#{id}",
@@ -58,7 +58,9 @@ RSpec.describe Import::JiraFetchProjectIssuesJob do
   end
 
   describe "#perform" do
-    subject(:perform) { described_class.perform_now(jira_import.id, jira_project.id) }
+    subject(:perform) { job.perform_now }
+
+    let(:job) { described_class.new(jira_import.id, jira_project.id) }
 
     before do
       allow(Import::JiraClient).to receive(:new).and_return(jira_client)
@@ -165,6 +167,33 @@ RSpec.describe Import::JiraFetchProjectIssuesJob do
         expect { perform }.to not_change(Import::JiraIssue, :count)
         expect(jira_client).to have_received(:issues)
           .with(jql: "project = 'DPPP' ORDER BY id ASC", max_results: 50, start_at: 0)
+      end
+    end
+
+    context "with issues spanning several pages" do
+      let(:first_page) { Array.new(50) { issue((10_000 + it).to_s) } }
+      let(:last_page) { [issue("10050"), issue("10051")] }
+
+      before do
+        allow(jira_client).to receive(:issues).with(hash_including(start_at: 0))
+          .and_return({ "issues" => first_page, "total" => 52 })
+        allow(jira_client).to receive(:issues).with(hash_including(start_at: 50))
+          .and_return({ "issues" => last_page, "total" => 52 })
+        allow(jira_client).to receive(:issues).with(hash_including(start_at: 52))
+          .and_return({ "issues" => [], "total" => 52 })
+      end
+
+      it "reports all issues as fetched once finished" do
+        expect(job.progress).to eq({ current: 0, total: 0, percentage: 0 })
+        perform
+        expect(job.progress).to eq({ current: 52, total: 52, percentage: 100 })
+      end
+
+      it "resumes after the last fetched page" do
+        jira_import.set_job_cursor(job, { "start_at" => 50, "total" => 52 })
+
+        expect { perform }.to change(Import::JiraIssue, :count).by(2)
+        expect(jira_client).not_to have_received(:issues).with(hash_including(start_at: 0))
       end
     end
   end
