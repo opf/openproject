@@ -30,7 +30,7 @@
 require "spec_helper"
 require "contracts/shared/model_contract_shared_context"
 
-RSpec.describe Repositories::GitlabProviders::BaseContract do
+RSpec.describe Repositories::Providers::BaseContract do
   include_context "ModelContract shared context"
 
   let(:current_user) { build_stubbed(:admin) }
@@ -63,6 +63,12 @@ RSpec.describe Repositories::GitlabProviders::BaseContract do
     it_behaves_like "contract is invalid", url: :taken
   end
 
+  context "with the URL of a provider of another type" do
+    before { Repositories::GithubProvider.create!(name: "GitHub", url: "https://gitlab.example.com") }
+
+    it_behaves_like "contract is invalid", url: :taken
+  end
+
   context "when updating a provider without changing its URL" do
     let(:provider) { create(:repository_provider, url: "https://gitlab.example.com") }
 
@@ -72,14 +78,14 @@ RSpec.describe Repositories::GitlabProviders::BaseContract do
   context "with a webhook user" do
     let(:user) { create(:user) }
 
-    before { provider.gitlab_user_id = user.id }
+    before { provider.webhook_user_id = user.id }
 
     it_behaves_like "contract is valid"
   end
 
   context "with a webhook user that does not exist" do
-    before { provider.gitlab_user_id = 0 }
+    before { provider.webhook_user_id = 0 }
 
-    it_behaves_like "contract is invalid", gitlab_user_id: :does_not_exist
+    it_behaves_like "contract is invalid", webhook_user_id: :does_not_exist
   end
 end
