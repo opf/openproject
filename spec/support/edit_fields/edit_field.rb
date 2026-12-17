@@ -349,9 +349,9 @@ class EditField
       "version-autocompleter"
     when :assignee, :responsible, :user
       "op-user-autocompleter"
-    when :priority, :status, :type, :category, :workPackage, :parent, :projectPhase
+    when :priority, :status, :type, :workPackage, :parent, :projectPhase
       "create-autocompleter"
-    when :targetVersions, :categories
+    when :targetVersions, :category, :categories
       "ng-select"
     when :labels
       "op-labels-autocompleter"
