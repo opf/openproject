@@ -25,7 +25,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
-<%= render Projects::Settings::IndexPageHeaderComponent.new(project: @project) %>
+<% content_for :content_header do %>
+  <%= render Projects::Settings::IndexPageHeaderComponent.new(project: @project) %>
+<% end %>
 
 <%=
   if @project.public?
@@ -39,7 +41,7 @@ See COPYRIGHT and LICENSE files for more details.
         tag: :a,
         href: toggle_public_dialog_project_settings_general_path(@project),
         data: { turbo_stream: true },
-        size: :medium,
+        size: :medium
       ) { @project.public? ? t(:button_unpublish) : t(:button_publish) }
 
       I18n.t("projects.settings.public_warning")
