@@ -31,6 +31,7 @@ module OpenProject
   module Common
     module MainMenu
       class PanelComponent < ApplicationComponent
+        include Primer::AttributesHelper
         include Primer::ClassNameHelper
         include AccessibilityHelper
 
@@ -41,6 +42,8 @@ module OpenProject
           @selected_item_id = selected_item_id
           @system_arguments = system_arguments.except(:tag)
           @system_arguments[:tag] = :section
+          @system_arguments[:role] = :group
+          @system_arguments[:aria] = merge_aria(@system_arguments, { aria: { labelledby: heading_id } })
           @system_arguments[:classes] = class_names(
             @system_arguments[:classes],
             "op-main-menu-panel"
@@ -54,6 +57,8 @@ module OpenProject
         def node = entry.node
 
         def caption = node.caption(project)
+
+        def heading_id = "main-menu-panel-heading-#{node.name}"
 
         def header_link_data
           node.html_options[:data] || {}

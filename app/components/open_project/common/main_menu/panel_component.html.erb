@@ -13,15 +13,16 @@
             aria: { label: t(:label_go_back) }
           )
         ) %>
-    <%= render(
-          Primer::Beta::Link.new(
-            href: entry.href,
-            lang: menu_item_locale(node),
-            font_weight: :bold,
-            data: header_link_data,
-            classes: "main-menu--parent-node ellipsis"
-          )
-        ) { caption } %>
+    <%= render(Primer::Beta::Heading.new(tag: :h2, id: heading_id, classes: "main-menu--panel-heading ellipsis")) do %>
+      <%= render(
+            Primer::Beta::Link.new(
+              href: entry.href,
+              lang: menu_item_locale(node),
+              data: header_link_data,
+              classes: "main-menu--parent-node"
+            )
+          ) { caption } %>
+    <% end %>
   <% end %>
 
   <%= render(
