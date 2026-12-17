@@ -4237,6 +4237,9 @@ en:
   journals:
     cause_descriptions:
       budget_deleted: Budget has been deleted
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(deleted)"
       import:
         changed_with_diff: "%{field} changed (%{link})"
@@ -4303,6 +4306,9 @@ en:
           working: "%{day} is now working"
     caused_changes:
       budget_deleted: "Budget has been deleted"
+      category_deleted:
+        one: "Category removed:"
+        other: "Categories removed:"
       comment_retracted: "Comment retracted"
       dates_changed: "Dates changed"
       default_attribute_written: "Read-only attributes written"
