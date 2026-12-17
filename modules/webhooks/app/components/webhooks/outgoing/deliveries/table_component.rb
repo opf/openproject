@@ -30,25 +30,35 @@
 module ::Webhooks
   module Outgoing
     module Deliveries
-      class TableComponent < ::TableComponent
+      class TableComponent < OpPrimer::BorderBoxTableComponent
         columns :id, :event_name, :time, :response_code, :response_body
+        mobile_columns :id, :event_name, :response_code, :response_body
+        mobile_labels :response_code
 
-        def sortable?
-          false
-        end
-
-        def empty_row_message
-          I18n.t "webhooks.outgoing.deliveries.no_results_table"
+        def row_class
+          RowComponent
         end
 
         def headers
           [
-            ["id", { caption: I18n.t("attributes.id") }],
-            ["event_name", { caption: ::Webhooks::Log.human_attribute_name("event_name") }],
-            ["time", { caption: I18n.t("webhooks.outgoing.deliveries.time") }],
-            ["response_code", { caption: ::Webhooks::Log.human_attribute_name("response_code") }],
-            ["response_body", { caption: ::Webhooks::Log.human_attribute_name("response_body") }]
+            [:id, { caption: I18n.t("attributes.id") }],
+            [:event_name, { caption: ::Webhooks::Log.human_attribute_name(:event_name) }],
+            [:time, { caption: I18n.t("webhooks.outgoing.deliveries.time") }],
+            [:response_code, { caption: ::Webhooks::Log.human_attribute_name(:response_code) }],
+            [:response_body, { caption: ::Webhooks::Log.human_attribute_name(:response_body) }]
           ]
+        end
+
+        def mobile_title
+          I18n.t("webhooks.outgoing.deliveries.title")
+        end
+
+        def blank_title
+          I18n.t("webhooks.outgoing.deliveries.no_results_table")
+        end
+
+        def blank_icon
+          :history
         end
       end
     end

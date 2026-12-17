@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -28,6 +30,34 @@
 require "spec_helper"
 
 RSpec.describe Webhooks::Outgoing::Deliveries::TableComponent, type: :component do
+  context "with no deliveries" do
+    subject(:rendered_component) { render_inline described_class.new(rows: []) }
+
+    it_behaves_like "rendering Blank Slate",
+                    heading: "No deliveries have been made for this webhook in the past days.",
+                    icon: :history
+  end
+
+  context "with deliveries" do
+    subject(:rendered_component) { render_inline described_class.new(rows: deliveries) }
+
+    let(:deliveries) { create_list(:webhook_log, 2) }
+
+    it_behaves_like "rendering Border Box Grid heading", text: "ID"
+    it_behaves_like "rendering Border Box Grid heading", text: "Event name"
+    it_behaves_like "rendering Border Box Grid heading", text: "Delivery time"
+    it_behaves_like "rendering Border Box Grid heading", text: "Response code"
+    it_behaves_like "rendering Border Box Grid heading", text: "Response"
+    it_behaves_like "rendering Border Box Grid mobile heading", text: "Recent deliveries"
+    it_behaves_like "rendering Border Box Grid rows", row_count: 2, col_count: 5
+
+    it "renders one row per delivery" do
+      deliveries.each do |delivery|
+        expect(rendered_component).to have_test_selector("webhook-delivery-row-#{delivery.id}")
+      end
+    end
+  end
+
   it "escapes response body html" do
     delivery = create(:webhook_log, response_body: "Hello <b>world<b/>!")
     render_inline described_class.new(rows: [delivery])

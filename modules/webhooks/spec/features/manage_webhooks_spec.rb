@@ -124,12 +124,11 @@ RSpec.describe "Manage webhooks through UI", :js do
         click_on "testing"
 
         expect(page).to have_css(".on-off-status.-enabled")
-        expect(page).to have_css("td.event_name", text: "foo")
-        expect(page).to have_css("td.response_code", text: "200")
+        expect(page).to have_css(".event_name", text: "foo")
+        expect(page).to have_css(".response_code", text: "200")
 
         # Open modal
-        SeleniumHubWaiter.wait
-        find("td.response_body").click_on "Show"
+        find(".response_body").click_on "Show"
 
         page.within(".spot-modal") do
           expect(page).to have_css(".webhooks--response-headers strong", text: "test")
@@ -144,15 +143,9 @@ RSpec.describe "Manage webhooks through UI", :js do
         it "shows the response of the log being clicked" do
           visit admin_outgoing_webhook_path(webhook)
 
-          # Open modal
-          SeleniumHubWaiter.wait
-
-          all("tbody tr").each do |row_element|
-            matching_log = nil
-            within(row_element) do
-              id = find("td.id").text.to_i
-              matching_log = [log, log2, log3].find { |l| l.id == id }
-              find("td.response_body").click_on "Show"
+          [log, log2, log3].each do |matching_log|
+            within_test_selector("webhook-delivery-row-#{matching_log.id}") do
+              find(".response_body").click_on "Show"
             end
 
             page.within(".spot-modal") do
