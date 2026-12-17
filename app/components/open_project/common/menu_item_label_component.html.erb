@@ -1,10 +1,10 @@
 <%= render(Primer::Beta::Truncate.new(lang:)) { caption } -%>
 <%- if enterprise -%>
- <%= render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", flex_shrink: 0, ml: 1, aria: { label: t(:label_enterprise_edition) }, classes: "upsell-colored")) -%>
+ <%= render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", flex_shrink: 0, ml: 2, aria: { label: t(:label_enterprise_edition) }, classes: "upsell-colored")) -%>
 <%- end -%>
 <%- if favorited -%>
- <%= render(Primer::Beta::Octicon.new(icon: :"star-fill", flex_shrink: 0, ml: 1, aria: { label: t(:label_favorite) }, classes: "op-primer--star-icon")) -%>
+ <%= render(Primer::Beta::Octicon.new(icon: :"star-fill", flex_shrink: 0, ml: 2, aria: { label: t(:label_favorite) }, classes: "op-primer--star-icon")) -%>
 <%- end -%>
 <%- if badge.present? -%>
- <%= render(Primer::Beta::Label.new(scheme: :accent, flex_shrink: 0, ml: 1)) { t(badge) } -%>
+ <%= render(Primer::Beta::Label.new(scheme: :accent, flex_shrink: 0, ml: 2)) { t(badge) } -%>
 <%- end -%>
