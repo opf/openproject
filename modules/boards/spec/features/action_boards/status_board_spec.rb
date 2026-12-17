@@ -116,24 +116,18 @@ RSpec.describe "Status action board",
 
       board_index.visit!
 
-      # Create new board with an "Open" and a "Closed" list
       board_page = board_index.create_board action: "Kanban"
       board_page.expect_list "Open"
 
       board_page.add_list option: "Closed"
       board_page.expect_list "Closed"
 
-      # Add a card to the "Open" column
       board_page.add_card "Open", "Task 1"
       wp = WorkPackage.find_by!(subject: "Task 1")
 
       board_page.expect_card("Open", "Task 1", present: true)
       board_page.expect_card("Closed", "Task 1", present: false)
 
-      # Open the work package in the split view and run the custom action that
-      # changes the status. Custom actions are executed server-side and have no
-      # Angular changeset, so the board only learns about the change through the
-      # HAL event the action emits (see Bug #AGILE-178).
       card = board_page.card_for(wp)
       split_view = card.open_details_view
       split_view.expect_subject
@@ -143,8 +137,6 @@ RSpec.describe "Status action board",
       wp.reload
       expect(wp.status).to eq(closed_status)
 
-      # The board must move the card to the matching column on its own, while the
-      # split view is still open and without a manual page reload.
       board_page.expect_card("Closed", "Task 1", present: true)
       board_page.expect_card("Open", "Task 1", present: false)
     end

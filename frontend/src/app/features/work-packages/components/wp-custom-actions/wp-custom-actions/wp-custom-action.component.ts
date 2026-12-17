@@ -45,7 +45,6 @@ import {
 } from 'core-app/features/work-packages/components/wp-single-view-tabs/activity-panel/wp-activity.service';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 
-// A raw `_links` entry of a HAL source: either a single link or a collection of links.
 interface HalSourceLink { href?:string|null }
 type HalLinkValue = HalSourceLink|HalSourceLink[];
 
@@ -128,10 +127,7 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
           // project or type.
           void this.apiV3Service.work_packages.cache.updateWorkPackage(savedWp).then(() => {
             this.halEditing.stopEditing(savedWp);
-            // Custom actions are executed server-side and thus have no Angular
-            // changeset. Attach a commit describing the changed link attributes
-            // (e.g. status, assignee, version) so that action boards can detect
-            // the change and move the card to the correct column.
+            // Custom actions run server-side without a changeset, so boards need an explicit commit (AGILE-178).
             this.halEvents.push(savedWp, {
               eventType: 'updated',
               commit: this.commitFor(previousWp, savedWp),
@@ -148,18 +144,11 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
       });
   }
 
-  // Build a commit describing the link attributes that the custom action
-  // changed, by diffing the work package before and after execution. Only the
-  // `changes` map is consumed by the action board listener, where each entry's
-  // `from`/`to` is compared against the column's value via its `href`
-  // (link collections contribute the href of each of their entries).
   private commitFor(previous:WorkPackageResource, saved:WorkPackageResource):ResourceChangesetCommit<WorkPackageResource> {
     const previousLinks = this.linksOf(previous);
     const savedLinks = this.linksOf(saved);
     const changes:ChangeMap = {};
 
-    // Union of both key sets, so that attributes which were removed by the
-    // action (present before, absent after) are reported as changed as well.
     const attributes = new Set([...Object.keys(previousLinks), ...Object.keys(savedLinks)]);
 
     attributes.forEach((attribute) => {
@@ -192,12 +181,9 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
       return [];
     }
 
-    // Link collections (e.g. `targetVersions`) are arrays of link objects.
     return (Array.isArray(value) ? value : [value]).map((link) => link?.href);
   }
 
-  // `$source` is untyped (`any`), so narrow it before reading the HAL `_links`
-  // object. Entries are either a single link or a collection of links.
   private linksOf(workPackage:WorkPackageResource):Record<string, HalLinkValue> {
     const source = workPackage.$source as { _links?:Record<string, HalLinkValue> };
     return source._links ?? {};
