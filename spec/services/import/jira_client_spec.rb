@@ -797,7 +797,7 @@ RSpec.describe Import::JiraClient do
 
       it "raises ConnectionError for API requests" do
         expect { client.projects }
-          .to raise_error(Import::JiraClient::ConnectionError)
+          .to raise_error(Import::JiraClient::ConnectionError, /OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST/)
       end
 
       it "raises ConnectionError for download_attachment" do

@@ -100,6 +100,10 @@ RSpec.describe HealthReports::ResultComponent, type: :component do
       expect(page).to have_test_selector("op-health-report--result-status")
     end
 
+    it "wraps words that are longer than the line" do
+      expect(page).to have_css(".wb-break-word", text: "Translated error")
+    end
+
     context "without a documentation page" do
       let(:docs_href) { false }
 
