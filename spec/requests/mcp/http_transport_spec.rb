@@ -80,4 +80,31 @@ RSpec.describe "MCP HTTP transport" do
       expect(JSON.parse(last_response.body).dig("result", "tools")).not_to be_empty
     end
   end
+
+  describe "exception reporting" do
+    before do
+      allow(OpenProject::Appsignal).to receive(:enabled?).and_return(true)
+      allow(OpenProject::Appsignal).to receive(:trace_exception)
+      allow(OpenProject::Appsignal).to receive(:increment_counter)
+    end
+
+    it "does not trace an error the client caused" do
+      post_mcp({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "does_not_exist" } })
+
+      expect(last_response).to have_http_status(200)
+      expect(OpenProject::Appsignal).not_to have_received(:trace_exception)
+      expect(OpenProject::Appsignal).to have_received(:increment_counter)
+        .with("mcp.client_errors", 1, { type: "invalid_params" })
+    end
+
+    it "traces an error raised inside a tool" do
+      allow(McpTools::SearchProjects).to receive(:new).and_raise(ActiveRecord::RecordNotFound)
+      post_mcp({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "search_projects" } })
+
+      expect(last_response).to have_http_status(200)
+      expect(OpenProject::Appsignal).to have_received(:trace_exception)
+        .with(an_instance_of(ActiveRecord::RecordNotFound), anything)
+      expect(OpenProject::Appsignal).not_to have_received(:increment_counter)
+    end
+  end
 end
