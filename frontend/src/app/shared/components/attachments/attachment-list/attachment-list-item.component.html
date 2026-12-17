@@ -25,7 +25,16 @@
         class="spot-list--item-title op-file-list--item-title"
         data-test-selector="op-files-tab--file-list-item-title"
       >
-        @if (attachment.status === 'quarantined') {
+        @if (thumbnailUrl) {
+          <img
+            class="op-file-list--item-thumbnail"
+            data-test-selector="op-files-tab--file-list-item-thumbnail"
+            alt=""
+            loading="lazy"
+            draggable="false"
+            [src]="thumbnailUrl"
+          >
+        } @else if (attachment.status === 'quarantined') {
           <svg bug-icon size="small" class="op-files-tab--icon op-files-tab--icon_{{fileIcon.clazz}}"></svg>
         } @else {
           @switch (fileIcon.icon) {
@@ -99,10 +108,15 @@
       </div>
 
       @if (showTimestamp) {
-        <span class="op-file-list--item-text hide-when-print" [textContent]="timestampText"></span>
+        <span
+          class="op-file-list--item-text hide-when-print"
+          data-test-selector="op-files-tab--file-list-item-timestamp"
+          [title]="timestampTitle"
+          [textContent]="timestampText"
+        ></span>
       }
 
-      <div #avatar class="op-file-list--item-avatar"></div>
+      <div #avatar class="op-file-list--item-avatar" [title]="authorName"></div>
     </a>
 
     <div class="spot-list--item-floating-actions op-file-list--item-floating-actions hidden-for-mobile">
