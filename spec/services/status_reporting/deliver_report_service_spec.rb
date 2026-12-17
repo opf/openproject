@@ -30,25 +30,32 @@
 require "spec_helper"
 
 RSpec.describe StatusReporting::DeliverReportService do
-  let(:type) { create(:type, name: "Status report") }
-  let(:project) { create(:project, types: [type]) }
-  let(:user) do
-    create(:user, member_with_permissions: { project => %i[view_work_packages edit_work_packages export_work_packages] })
+  let(:type) { create(:type, name: Type::STATUS_REPORT_NAME, system_key: Type::STATUS_REPORT_KEY) }
+  let(:role) do
+    create(:project_role, permissions: %i[view_work_packages edit_work_packages export_work_packages])
   end
+  let(:user) { create(:user) }
+  let(:project) do
+    create(:project,
+           types: [type],
+           member_with_roles: { user => role },
+           enabled_module_names: %w[work_package_tracking status_reporting])
+  end
+  let(:ready) { create(:status, system_key: StatusReporting::Workflow::READY, category: :in_progress) }
+  let(:sent) { create(:closed_status, system_key: StatusReporting::Workflow::SENT) }
   let(:reporter) { user }
-  let(:recorder) { create(:work_package_custom_field, name: "Reporter", field_format: "user", is_for_all: true) }
-  let(:revision) { create(:work_package_custom_field, name: "Revision", field_format: "int", is_for_all: true) }
   let(:report) do
     create(:work_package,
            project:,
            type:,
+           status: ready,
+           reporter:,
            start_date: Date.new(2026, 12, 1),
-           due_date: Date.new(2026, 12, 31),
-           custom_values: { revision.id => 2, recorder.id => reporter.id })
+           due_date: Date.new(2026, 12, 31))
   end
   let(:connection) do
     StatusReporting::Connection.create!(
-      url: "https://target.example.com",
+      url: "https://target.example.com/team(ops)/openproject",
       name: "Receiving instance",
       client_id: "source-application",
       client_secret: "source-secret"
@@ -56,40 +63,109 @@ RSpec.describe StatusReporting::DeliverReportService do
   end
   let(:remote) { instance_double(StatusReporting::RemoteClient) }
   let(:service) { described_class.new(user:, work_package: report) }
+  let(:receipt) { ServiceResult.success(result: { "workPackageId" => "17" }) }
 
   before do
     login_as(user)
-    variant = type.default_variant
-    reporting_fields = [revision.attribute_name, recorder.attribute_name]
-    variant.attribute_groups = variant.default_attribute_groups + [["Reporting", reporting_fields]]
-    variant.pdf_export_templates.toggle("status_report")
-    variant.pdf_export_templates.update_settings(
-      "status_report",
-      revision_custom_field_id: revision.id,
-      reporter_custom_field_id: recorder.id
-    )
-    variant.save!
-
+    create(:status_transition, workflow: project.type_variant(type).workflow, role:, old_status: ready, new_status: sent)
     allow(StatusReporting::RemoteClient).to receive(:new).with(connection:, user:).and_return(remote)
-    allow(remote).to receive(:post_report).and_return(ServiceResult.success(result: { "workPackageId" => "17" }))
+    allow(remote).to receive(:post_report).and_return(receipt)
   end
 
-  it "sends the selected reporter and revision and records a single source activity on retry" do
-    2.times { expect(service.call(connection_id: connection.id)).to be_success }
+  it "archives the exact bytes and confirms Sent through the automation", :aggregate_failures do
+    automation = create(:automation, :with_button_trigger)
+    automation.actions << Automations::Actions::SendStatusReport.new(values: [connection.id])
+    expect(report.automations(user)).to include(automation)
 
-    expect(remote).to have_received(:post_report).with(
-      hash_including(format: "openreport", report: hash_including(reporter: hash_including(id: user.id.to_s), revision: 2))
-    ).twice
+    result = Automations::UpdateWorkPackageService.new(user:, action: automation).call(work_package: report)
 
-    expect(report.journals.reload.pluck(:notes).grep(/delivered to Receiving instance/)).to contain_exactly(
-      "Status report revision 2 was delivered to Receiving instance."
+    expect(result).to be_success
+    delivery = StatusReporting::Delivery.archived.sole
+    expect(remote).to have_received(:post_report).with(delivery.snapshot)
+    expect(JSON.parse(delivery.snapshot)).to include(
+      "deliveryId" => delivery.delivery_id,
+      "report" => hash_including("reporter" => hash_including("id" => user.id.to_s), "revision" => 1)
     )
+    expect(report.reload.status).to eq(sent)
+    note = report.journals.pluck(:notes).grep(/delivered to Receiving instance/).sole
+    expect(delivery.target_work_package_id).to eq(17)
+    expect(note).to include("Status report was delivered to Receiving instance.")
+    expect(note).to include(
+      "[Open the report in the target system](<https://target.example.com/team(ops)/openproject/work_packages/17>)"
+    )
+    expect(note).to include("[Download the sent JSON](/status_reporting/deliveries/#{delivery.delivery_id})")
+    expect(report.automations(user)).not_to include(automation)
   end
 
-  it "leaves the activity unchanged if the target rejects the report" do
-    allow(remote).to receive(:post_report).and_return(ServiceResult.failure(message: "Missing target permission"))
+  it "reuses the same delivery ID and payload when the outcome of the first attempt is unknown", :aggregate_failures do
+    allow(remote).to receive(:post_report).and_return(ServiceResult.failure(result: :unavailable, message: "Timeout"), receipt)
+    initial = service.call(connection_id: connection.id)
+    snapshot = StatusReporting::Delivery.sole.snapshot
 
-    expect { service.call(connection_id: connection.id) }.not_to change { report.journals.count }
+    expect(initial).to be_failure
+    expect(report.reload.status).to eq(ready)
+    expect(StatusReporting::Delivery.archived).to be_empty
+
+    expect(service.call(connection_id: connection.id)).to be_success
+    expect(StatusReporting::Delivery.count).to eq(1)
+    expect(remote).to have_received(:post_report).with(snapshot).twice
+    expect(report.reload.status).to eq(sent)
+  end
+
+  it "keeps the previous snapshot and leaves a concurrently edited report Ready", :aggregate_failures do
+    original = report.subject
+    allow(remote).to receive(:post_report) do
+      WorkPackage.find(report.id).update!(subject: "Changed during delivery")
+      receipt
+    end
+
+    result = service.call(connection_id: connection.id)
+
+    expect(result).to be_failure
+    expect(report.reload.status).to eq(ready)
+    first_delivery = StatusReporting::Delivery.archived.sole
+    expect(JSON.parse(first_delivery.snapshot).dig("report", "title")).to eq(original)
+    expect(report.journals.pluck(:notes).join).to include(first_delivery.delivery_id)
+
+    allow(remote).to receive(:post_report).and_return(receipt)
+    expect(service.call(connection_id: connection.id)).to be_success
+    second_delivery = StatusReporting::Delivery.archived.order(:revision).last
+    expect(second_delivery.revision).to eq(2)
+    expect(JSON.parse(second_delivery.snapshot).dig("report", "title")).to eq("Changed during delivery")
+    expect(report.reload.status).to eq(sent)
+  end
+
+  it "records a successful reply even if the first attempt to record the Activity fails", :aggregate_failures do
+    note_service = instance_double(AddWorkPackageNoteService,
+                                   call: ServiceResult.failure(errors: report.errors))
+    allow(AddWorkPackageNoteService).to receive(:new).and_return(note_service)
+
+    expect(service.call(connection_id: connection.id)).to be_failure
+    expect(StatusReporting::Delivery.archived.sole).to be_acknowledged
+    expect(report.reload.status).to eq(ready)
+
+    allow(AddWorkPackageNoteService).to receive(:new).and_call_original
+    expect(service.call(connection_id: connection.id)).to be_success
+    expect(remote).to have_received(:post_report).once
+    note = report.reload.journals.pluck(:notes).grep(/delivered to Receiving instance/).sole
+    expect(note).to include("<#{connection.url}/work_packages/17>")
+    expect(report.status).to eq(sent)
+  end
+
+  it "rejects a reply that cannot identify a target work package", :aggregate_failures do
+    allow(remote).to receive(:post_report).and_return(ServiceResult.success(result: { "workPackageId" => "../settings" }))
+
+    expect(service.call(connection_id: connection.id)).to be_failure
+    expect(StatusReporting::Delivery.archived).to be_empty
+    expect(report.reload.status).to eq(ready)
+  end
+
+  it "does not send if Status Reporting is disabled for the project", :aggregate_failures do
+    project.update!(enabled_module_names: %w[work_package_tracking])
+
+    expect(service).not_to be_available
+    expect(service.call(connection_id: connection.id)).to be_failure
+    expect(remote).not_to have_received(:post_report)
   end
 
   context "when the assigned reporter differs from the sender" do

@@ -38,6 +38,10 @@ class Automations::Actions::SendStatusReport < Automations::Actions::Base
 
   def self.key = :send_status_report
 
+  def available_for?(work_package:, user:)
+    StatusReporting::DeliverReportService.new(user:, work_package:).available?
+  end
+
   def deliver(work_package:, user:)
     StatusReporting::DeliverReportService.new(user:, work_package:).call(connection_id: values.first)
   end

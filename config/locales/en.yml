@@ -969,6 +969,7 @@ en:
             base:
               error_not_deletable: "This relation cannot be deleted because you do not have edit permissions for the selected work package."
               error_not_editable: "This relation cannot be edited because you do not have edit permissions for the selected work package."
+              readonly_status: "Reopen the sent status report before changing its relations."
             from_id:
               error_not_found: "could not be found."
               error_not_manageable: "cannot be added because you do not have edit permissions for the selected work package."
@@ -1015,6 +1016,8 @@ en:
               working_days_are_missing: "At least one day of the week must be defined as a working day."
         status:
           attributes:
+            base:
+              built_in_status: "This status is used by the Status Reporting workflow and cannot be deleted."
             default_done_ratio:
               inclusion: "must be between 0 and 100."
           readonly_default_exlusive: "can not be activated for statuses that are marked default."
@@ -1031,9 +1034,14 @@ en:
         type:
           attributes:
             base:
+              built_in_type: "This built-in type cannot be deleted."
               in_use_by_work_packages: "This type cannot be deleted while work packages still use it."
+            name:
+              built_in_type: "cannot be changed for this built-in type."
         type_variant:
           attributes:
+            enabled_in_new_projects:
+              managed_by_status_reporting_module: "is managed by the Status Reporting module."
             base:
               is_default_variant: "The default configuration of a type cannot be deleted."
               project_variants_not_allowed: "This type does not allow creation of variants inside projects."
@@ -6375,6 +6383,7 @@ en:
   project_module_forums: "Forums"
   project_module_news: "News"
   project_module_repository: "SVN/Git Repository (deprecated)"
+  project_module_status_reporting: "Status Reporting"
   project_module_wiki: "Wiki"
   project_module_work_package_tracking: "Work packages"
 
@@ -7548,17 +7557,23 @@ en:
       title: "Status Reporting"
       url: "OpenProject URL"
     delivery:
-      activity: "Status report revision %{revision} was delivered to %{destination}."
+      activity_with_snapshot: "Status report was delivered to %{destination}. [Open the report in the target system](<%{target}>) · [Download the sent JSON](%{path})"
       errors:
+        changed_during_delivery: "The confirmed delivery was recorded in Activity. The report changed during delivery. Send it again when it is ready."
         export_forbidden: "You need permission to edit and export this work package to send it."
+        legacy_revision_used: "The contents of this revision have changed. Increase the report revision before sending it again."
         missing_connection: "The configured status reporting connection could not be found."
+        module_disabled: "Enable the Status Reporting project module before sending a report."
+        must_be_ready: "The status report must be Ready before it can be sent."
         period_required: "Set a start and finish date for the reporting period before sending this report."
+        previous_sender_required: "The reporter who started this delivery must retry it to confirm its outcome."
         receipt_missing: "The target did not confirm that the status report was saved."
         remote_error: "The status report could not be delivered. %{message}"
         report_type_required: "Enable the Status Report export template for this work package type variant before sending a report."
         reporter_mismatch: "Only the reporter assigned to this work package can send this report."
         reporter_required: "Configure and select a reporter before sending this report."
         revision_required: "Configure and set a positive report revision before sending this report."
+        transition_forbidden: "You need permission to move the report from Ready to Sent."
       fields:
         reporter: "Reporter field"
         revision: "Report revision field"
@@ -7567,6 +7582,7 @@ en:
       denied: "You need permission to edit this project and view its parent to transfer its configuration."
       destination: "Target instance"
       heading: "Status reporting"
+      module_disabled: "Enable Status Reporting in the project's Modules settings to set up a target project."
       provision: "Set up target project"
       provisioned: "The project is ready for status reporting on %{destination}."
   status_reporting_import:
@@ -7586,6 +7602,7 @@ en:
       missing_reference: "The target is missing a matching definition for %{name}."
       missing_status_report_variant: "The status report is not enabled for the target type %{name}."
     imported_revision: "Status report revision %{revision} received from OpenProject."
+    received_report: "Status report received from OpenProject. Delivery ID %{delivery_id}."
   status_reporting_project_provisioning:
     ambiguous_reference: "The target has more than one %{kind} named '%{name}'."
     different_form: "Embedded tables in the target form '%{name}' differ from the source."
@@ -8008,6 +8025,7 @@ en:
         inherited_from_type_html: "Inherited from type <b>%{type}</b>."
         tab: "Details"
         type_color_text: The selected color distinguishes different types in Gantt charts or work packages tables. It is therefore recommended to use a strong color.
+        built_in_name_caption: "The name of this built-in type is fixed."
         variant_name_caption_html: "This is an internal name only visible to administrators. Variants replace the original parent type, so if this variant is used in a project, it will appear as <b>%{type}</b> to all members."
       export_configuration:
         artefact_export:

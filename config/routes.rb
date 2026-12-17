@@ -944,9 +944,17 @@ Rails.application.routes.draw do
     end
   end
 
+  get "projects/:project_id/status_reporting",
+      to: "status_reporting/reports#index",
+      as: :project_status_reporting
+
   post "projects/:project_id/settings/status_reporting/provision",
        to: "status_reporting/project_provisions#create",
        as: :provision_status_reporting_project
+
+  namespace :status_reporting do
+    resources :deliveries, only: :show
+  end
 
   get "status_reporting/oauth/callback", to: "status_reporting/oauth_connections#callback",
                                          as: :status_reporting_oauth_callback

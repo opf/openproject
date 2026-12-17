@@ -31,6 +31,7 @@ module StatusReporting
   class ProjectProvisionsController < ApplicationController
     before_action :require_login
     load_and_authorize_with_permission_in_project :edit_project
+    before_action :require_status_reporting
 
     def create
       configuration = ProjectConfiguration.new(@project, current_user:).export
@@ -43,6 +44,12 @@ module StatusReporting
     end
 
     private
+
+    def require_status_reporting
+      return if @project.module_enabled?(:status_reporting)
+
+      redirect_to settings_path, alert: t("status_reporting.project_setup.module_disabled"), status: :see_other
+    end
 
     def provision_flash(result, connection)
       if result.success?

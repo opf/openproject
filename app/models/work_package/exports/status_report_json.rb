@@ -104,7 +104,11 @@ class WorkPackage::Exports::StatusReportJson
 
   def report_fields
     field_ids = configured_report_field_ids
-    field_ids.delete(report_fields_configuration.reporter_field_id) if @delivery
+    if work_package.status_report?
+      field_ids -= [report_fields_configuration.reporter_field_id, report_fields_configuration.revision_field_id]
+    elsif @delivery
+      field_ids.delete(report_fields_configuration.reporter_field_id)
+    end
     work_package.available_custom_fields.select { |field| field_ids.include?(field.id) }
   end
 
@@ -142,8 +146,8 @@ class WorkPackage::Exports::StatusReportJson
       id: item.id.to_s,
       identifier: item.display_id.to_s,
       title: item.subject,
-      type: reference(item.type),
-      workflowStatus: reference(item.status)
+      type: reference(item.type, system_key: item.type.system_key),
+      workflowStatus: reference(item.status, system_key: StatusReporting::Workflow.key_for(item.status))
     }
   end
 
@@ -186,7 +190,7 @@ class WorkPackage::Exports::StatusReportJson
     end
   end
 
-  def reference(record)
-    { id: record.id.to_s, name: record.name }
+  def reference(record, system_key: nil)
+    { id: record.id.to_s, name: record.name, systemKey: system_key }.compact
   end
 end

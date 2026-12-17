@@ -92,6 +92,62 @@ RSpec.describe "API v3 Status Reporting" do
     expect(StatusReporting::Source.count).to eq(0)
   end
 
+  context "with the built-in report type" do
+    let(:type) { create(:type, name: "Status Report", system_key: Type::STATUS_REPORT_KEY) }
+    let(:status) { create(:status, name: "Ready to send", system_key: StatusReporting::Workflow::READY) }
+    let(:delivery_id) { "a3e49c98-9c08-4aa3-8db6-b00dd7a8796c" }
+
+    before do
+      create(:priority, is_default: true)
+      variant = project.type_variant(type)
+      variant.pdf_export_templates.toggle("status_report")
+      variant.save!
+      payload[:deliveryId] = delivery_id
+      payload[:report][:type] = { name: "Statusbericht", systemKey: Type::STATUS_REPORT_KEY }
+      payload[:report][:workflowStatus] = { name: "Bereit zum Versand", systemKey: StatusReporting::Workflow::READY }
+      payload[:report].delete(:attributes)
+    end
+
+    it "maps by system key, sets the native reporter and journals the delivery ID", :aggregate_failures do
+      send_report
+
+      expect(last_response).to have_http_status(:created), last_response.body
+      report = received_report
+      expect(report).to have_attributes(author: user, reporter: user, type:, status:)
+      expect(report.journals.last).to have_attributes(user:, notes: /#{delivery_id}/)
+      expect(StatusReporting::Revision.sole.delivery_id).to eq(delivery_id)
+
+      expect { send_report }.not_to change(Journal, :count)
+      expect(last_response).to have_http_status(:ok)
+      expect(JSON.parse(last_response.body)).to include("replayed" => true)
+
+      payload[:report].merge!(revision: 2, summary: "Changed")
+      send_report
+      expect(last_response).to have_http_status(:conflict)
+      expect(report.reload.description).to eq("First version")
+
+      payload[:deliveryId] = "8444ed4c-1376-4b89-a4e4-f3a0dac665b2"
+      send_report
+      expect(last_response).to have_http_status(:ok), last_response.body
+      expect(received_report).to eq(report)
+      expect(report.reload.description).to eq("Changed")
+    end
+
+    it "updates the native reporter through the normal work package API" do
+      report = create(:work_package, project:, type:, status:)
+      header "Content-Type", "application/json"
+      header "Authorization", "Bearer #{token.plaintext_token}"
+
+      patch "/api/v3/work_packages/#{report.id}", {
+        lockVersion: report.lock_version,
+        _links: { reporter: { href: "/api/v3/users/#{user.id}" } }
+      }.to_json
+
+      expect(last_response).to have_http_status(:ok), last_response.body
+      expect(report.reload.reporter).to eq(user)
+    end
+  end
+
   context "with a user-bound OAuth token" do
     before do
       create(:priority, is_default: true)

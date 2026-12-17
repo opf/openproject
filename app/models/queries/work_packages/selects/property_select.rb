@@ -34,6 +34,20 @@ class Queries::WorkPackages::Selects::PropertySelect < Queries::WorkPackages::Se
 
   class_attribute :property_selects
 
+  def self.due_date_sortable(query)
+    date = "#{WorkPackage.table_name}.due_date"
+    return date unless query&.sort_criteria&.include?(%w[due_date desc]) && status_report_listing?(query)
+
+    ["#{date} IS NOT NULL", date]
+  end
+
+  def self.status_report_listing?(query)
+    return false unless query.project&.module_enabled?(:status_reporting)
+
+    filter = query.find_active_filter(:type_id)
+    filter&.operator == "=" && filter.values.one? && filter.value_objects.one?(&:status_report?)
+  end
+
   def self.versions_sortable(kind)
     [
       <<~SQL.squish,
@@ -225,7 +239,7 @@ class Queries::WorkPackages::Selects::PropertySelect < Queries::WorkPackages::Se
     },
     due_date: {
       highlightable: true,
-      sortable: "#{WorkPackage.table_name}.due_date"
+      sortable: method(:due_date_sortable)
     },
     estimated_hours: {
       sortable: "#{WorkPackage.table_name}.estimated_hours",

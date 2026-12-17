@@ -40,7 +40,7 @@ module Projects
         delegate :parent_allowed?, to: :project
 
         def reporting_connections
-          return [] unless current_user.allowed_in_project?(:edit_project, project)
+          return [] unless project.module_enabled?(:status_reporting) && current_user.allowed_in_project?(:edit_project, project)
 
           StatusReporting::Connection.order(:name).to_a
         end

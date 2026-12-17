@@ -62,7 +62,8 @@ module TypeVariants
     def attribute_groups
       return form_attribute_groups if attribute_groups_changed?
 
-      without_excluded_elements(form_attribute_groups)
+      groups = without_excluded_elements(form_attribute_groups)
+      type&.status_report? ? StatusReporting::ReportAttributeGroups.new(self).call(groups) : groups
     end
 
     def required_attributes

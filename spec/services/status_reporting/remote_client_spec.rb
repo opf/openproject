@@ -65,6 +65,17 @@ RSpec.describe StatusReporting::RemoteClient, :disable_ssrf_filter, :webmock do
     expect(client.check.result).to eq(:connected)
   end
 
+  it "sends the archived JSON without changing its bytes" do
+    connection.oauth_client.oauth_client_tokens.create!(user:, access_token: "token")
+    snapshot = JSON.pretty_generate(format: "openreport", report: { revision: 1 })
+    request = stub_request(:post, "#{connection.url}/api/v3/status_reporting/reports")
+      .with { |received| received.headers["Content-Type"] == "application/json" && received.body == snapshot }
+      .to_return_json(body: { workPackageId: 17 })
+
+    expect(client.post_report(snapshot)).to be_success
+    expect(request).to have_been_requested.once
+  end
+
   it "reports missing definitions from the target without treating the request as successful" do
     connection.oauth_client.oauth_client_tokens.create!(user:, access_token: "token")
     stub_request(:post, "#{connection.url}/api/v3/status_reporting/projects")

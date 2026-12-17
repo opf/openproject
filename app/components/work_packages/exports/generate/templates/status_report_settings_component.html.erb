@@ -7,7 +7,7 @@
       )
     ) %>
 
-<% if variant %>
+<% if variant && !variant.type.status_report? %>
   <% StatusReporting::ReportFields::FORMATS.each_key do |key| %>
     <% name = StatusReporting::ReportFields.setting(key) %>
     <%= render(
