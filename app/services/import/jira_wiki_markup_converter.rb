@@ -29,14 +29,13 @@
 
 module Import
   class JiraWikiMarkupConverter
-    def initialize(text, attachment_paths_by_name: {}, users_by_username: {})
-      @text = text
+    def initialize(attachment_paths_by_name: {}, users_by_username: {})
       @attachment_paths_by_name = attachment_paths_by_name
       @users_by_username = users_by_username
     end
 
-    def convert
-      ast = JiraWikiMarkup::Parser.new(@text).parse
+    def convert(text)
+      ast = JiraWikiMarkup::Parser.new(text).parse
       JiraWikiMarkup::Renderer.new(ast,
                                    attachment_paths_by_name: @attachment_paths_by_name,
                                    users_by_username: @users_by_username).render
