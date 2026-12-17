@@ -64,6 +64,19 @@ RSpec.describe MeetingAgendaItems::FormComponent, type: :component do
     end
   end
 
+  it "does not mark a fresh form as an unsaved draft" do
+    expect(rendered_component).to have_no_css "[data-meetings-unsaved-draft]"
+  end
+
+  context "when re-rendered with the errors of a rejected save" do
+    before { meeting_agenda_item.errors.add(:base, :error_conflict) }
+
+    it "marks the form as an unsaved draft" do
+      expect(rendered_component).to have_element id: "meeting-agenda-items-form-component-#{meeting_agenda_item.id}",
+                                                 "data-meetings-unsaved-draft": "true"
+    end
+  end
+
   it "renders form" do
     expect(rendered_component).to have_element :form, method:, action: submit_path
   end

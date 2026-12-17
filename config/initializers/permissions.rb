@@ -305,6 +305,7 @@ Rails.application.reloader.to_prepare do
                        "work_packages/menus": %i[show],
                        "work_packages/hover_card": %i[show],
                        work_package_relations_tab: %i[index],
+                       work_package_watchers_tab: %i[index],
                        "work_packages/reminders": %i[modal_body create update destroy],
                        "work_packages/project_attributes_tab": %i[index]
                      },
@@ -420,7 +421,7 @@ Rails.application.reloader.to_prepare do
                      {
                        "projects/settings/work_packages": %i[show],
                        "projects/settings/work_packages/types": %i[index new create destroy],
-                       "projects/settings/work_packages/custom_fields": %i[show]
+                       "projects/settings/work_packages/custom_fields": %i[index]
                      },
                      permissible_on: :project,
                      require: :member
@@ -431,9 +432,10 @@ Rails.application.reloader.to_prepare do
                      {
                        "projects/settings/work_packages": %i[show],
                        "projects/settings/work_packages/types": %i[index],
-                       "projects/settings/work_packages/custom_fields": %i[show],
+                       "projects/settings/work_packages/custom_fields": %i[index],
                        "projects/settings/work_packages/types/switches": %i[new create],
                        "projects/settings/work_packages/types/switches/impacts": %i[create],
+                       "projects/settings/work_packages/types/switches/confirmations": %i[new],
                        "work_package_types/settings_tab": %i[index],
                        "work_package_types/variants": %i[destroy menu],
                        "work_package_types/creation_wizard": %i[new create show update],
@@ -451,6 +453,17 @@ Rails.application.reloader.to_prepare do
                        "work_package_types/configuration_independence": %i[dialog confirm switch],
                        "work_package_types/configuration_copies": %i[dialog confirm copy],
                        "workflows/matrix": %i[show]
+                     },
+                     permissible_on: :project,
+                     require: :member
+
+      wpt.permission :manage_work_package_custom_field_values,
+                     {
+                       "projects/settings/work_packages": %i[show],
+                       "projects/settings/work_packages/custom_fields": %i[index],
+                       "projects/settings/work_packages/custom_fields/values": %i[index new create edit update destroy
+                                                                                  toggle make_global deletion_dialog
+                                                                                  enable_all disable_all]
                      },
                      permissible_on: :project,
                      require: :member
@@ -512,12 +525,16 @@ Rails.application.reloader.to_prepare do
                      dependencies: :view_work_packages
 
       wpt.permission :add_work_package_watchers,
-                     {},
+                     {
+                       work_package_watchers: %i[new create]
+                     },
                      permissible_on: :project,
                      dependencies: :view_work_packages
 
       wpt.permission :delete_work_package_watchers,
-                     {},
+                     {
+                       work_package_watchers: %i[destroy]
+                     },
                      permissible_on: :project,
                      dependencies: :view_work_packages
 

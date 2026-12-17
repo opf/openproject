@@ -31,12 +31,22 @@ import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-
 describe('BorderBoxListController', () => {
   let ctx:StimulusTestContext;
 
+  const EMPTY_STATE = `
+    <li class="Box-row" data-empty-list-item="true">
+      <div class="blankslate" role="status" aria-live="polite">
+        <h4>Nothing here</h4>
+        <p>Add some items</p>
+        <a href="/items/new">Create item</a>
+      </div>
+    </li>`;
+
   const HTML = `
 <div data-controller="border-box-list">
+  <input type="text" aria-label="Filter items">
   <div class="Box"><ul data-border-box-list-target="list">
     <li class="Box-row">one</li><li class="Box-row">two</li>
   </ul></div>
-  <template data-border-box-list-target="emptyStateTemplate"><li class="Box-row" data-empty-list-item="true">empty</li></template>
+  <template data-border-box-list-target="emptyStateTemplate">${EMPTY_STATE}</template>
 </div>`;
 
   // Mirrors a server-rendered empty :dynamic list: the ul contains only the
@@ -44,9 +54,9 @@ describe('BorderBoxListController', () => {
   const EMPTY_HTML = `
 <div data-controller="border-box-list">
   <div class="Box"><ul data-border-box-list-target="list">
-    <li class="Box-row" data-empty-list-item="true">empty</li>
+    ${EMPTY_STATE}
   </ul></div>
-  <template data-border-box-list-target="emptyStateTemplate"><li class="Box-row" data-empty-list-item="true">empty</li></template>
+  <template data-border-box-list-target="emptyStateTemplate">${EMPTY_STATE}</template>
 </div>`;
 
   const flush = async () => { await new Promise((resolve) => { setTimeout(resolve); }); };
@@ -114,5 +124,50 @@ describe('BorderBoxListController', () => {
     row.remove();
     await flush();
     expect(placeholder()).not.toBeNull();
+  });
+
+  it('preserves status semantics and filter focus across repeated empty-state transitions', async () => {
+    const filter = ctx.screen.getByRole('textbox', { name: 'Filter items' });
+    const rows = Array.from(list().children);
+    filter.focus();
+
+    for (let cycle = 0; cycle < 2; cycle += 1) {
+      rows.forEach((row) => row.setAttribute('hidden', ''));
+
+      await vi.waitFor(() => {
+        expect(ctx.screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
+        expect(ctx.screen.getByRole('heading', { level: 4, name: 'Nothing here' })).toBeVisible();
+        expect(ctx.screen.getByRole('link', { name: 'Create item' })).toHaveAttribute('href', '/items/new');
+        expect(filter).toHaveFocus();
+      });
+
+      rows.forEach((row) => row.removeAttribute('hidden'));
+
+      await vi.waitFor(() => {
+        expect(ctx.screen.queryByRole('status')).not.toBeInTheDocument();
+        expect(filter).toHaveFocus();
+      });
+    }
+  });
+
+  it('preserves an explicitly non-interactive empty state', async () => {
+    await remount(HTML.replace('role="status" aria-live="polite"', ''));
+    list().replaceChildren();
+
+    await vi.waitFor(() => {
+      expect(ctx.screen.getByRole('heading', { level: 4, name: 'Nothing here' })).toBeVisible();
+    });
+
+    expect(ctx.screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(placeholder()?.querySelector('[aria-live]')).not.toBeInTheDocument();
+  });
+
+  it('preserves custom role and live-region overrides', async () => {
+    await remount(HTML.replace('role="status" aria-live="polite"', 'role="alert" aria-live="assertive"'));
+    list().replaceChildren();
+
+    await vi.waitFor(() => {
+      expect(ctx.screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
+    });
   });
 });

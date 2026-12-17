@@ -37,6 +37,7 @@ import { OPContextMenuService } from 'core-app/shared/components/op-context-menu
 import { WorkPackageContextMenuHelperService } from 'core-app/features/work-packages/components/wp-table/context-menu-helper/wp-context-menu-helper.service';
 import { WorkPackageViewSelectionService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-selection.service';
 import { WorkPackageViewContextMenu } from './wp-view-context-menu.directive';
+import { TrashIconComponent } from '@openproject/octicons-angular';
 
 describe('WorkPackageViewContextMenu', () => {
   let injector:Injector;
@@ -95,7 +96,7 @@ describe('WorkPackageViewContextMenu', () => {
 
     expect(items.length).toBeGreaterThan(2);
     expect(items.every((item) => item.icon === undefined)).toBe(true);
-    expect(items.find((item) => item.linkText === 'Delete')?.octicon).toBe('trash');
+    expect(items.find((item) => item.linkText === 'Delete')?.octicon).toBe(TrashIconComponent);
     expect(items.find((item) => item.linkText === 'Plugin')?.octicon).toBeUndefined();
   });
 

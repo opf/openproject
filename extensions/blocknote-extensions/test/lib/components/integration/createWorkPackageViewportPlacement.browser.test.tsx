@@ -43,7 +43,7 @@ const openTheFormOnAPhone = async () => {
 
 const openTheSupervisorList = () => openPicker('Supervisor *', 'Anna Kovalenko');
 
-describe('Create work package - suggestions and the visual viewport', () => {
+describe('Create work package - suggestions and the visual viewport', { tags: ['webkit'] }, () => {
   it('flips the suggestions above the field once the keyboard covers the room below it', async () => {
     const { viewport, field } = await openTheFormOnAPhone();
     await openTheSupervisorList();

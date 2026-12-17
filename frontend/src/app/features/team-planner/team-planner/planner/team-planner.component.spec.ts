@@ -26,7 +26,13 @@
 //++
 
 import { CommonModule } from '@angular/common';
+import { Component, Directive, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FullCalendarModule } from '@fullcalendar/angular';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import { within } from '@testing-library/dom';
+import { page, userEvent } from 'vitest/browser';
+import { onTestFinished } from 'vitest';
 import { BehaviorSubject, firstValueFrom, of } from 'rxjs';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
@@ -56,6 +62,17 @@ import { OpenprojectHalModule } from 'core-app/features/hal/openproject-hal.modu
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { OpIconComponent } from 'core-app/shared/components/icon/icon.component';
+import { NoResultsActionDirective, NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
+import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
+
+@Component({ selector: 'op-add-existing-pane', template: '' })
+class AddExistingPaneStubComponent {}
+
+@Directive({ selector: '[opTeamPlannerViewSelectDropdown]' })
+class ViewSelectStubDirective {
+  readonly viewOptions = input<unknown>();
+}
 
 describe('TeamPlannerComponent resource and event contracts', () => {
   const filters = new BehaviorSubject<QueryFilterInstanceResource[]>([]);
@@ -74,8 +91,9 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     onCardClicked.mockClear();
     filters.next([]);
     TestBed.configureTestingModule({
-      imports: [CommonModule, OpenprojectHalModule],
-      declarations: [TeamPlannerComponent],
+      imports: [CommonModule, OpenprojectHalModule, FullCalendarModule, NoResultsComponent, NoResultsActionDirective,
+        AddExistingPaneStubComponent, ViewSelectStubDirective, OpTooltipDirective],
+      declarations: [TeamPlannerComponent, OpIconComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -98,10 +116,9 @@ describe('TeamPlannerComponent resource and event contracts', () => {
         { provide: ActionsService, useValue: {} },
         { provide: ToastService, useValue: {} },
         { provide: WeekdayService, useValue: {} },
-        { provide: DeviceService, useValue: {} },
+        { provide: DeviceService, useValue: { isMobile: true } },
       ],
     });
-    TestBed.overrideComponent(TeamPlannerComponent, { set: { template: '' } });
   });
 
   function assigneeFilter(ids:(string|null)[]):void {
@@ -113,6 +130,121 @@ describe('TeamPlannerComponent resource and event contracts', () => {
   function component():TeamPlannerComponent {
     return TestBed.runInInjectionContext(() => new TeamPlannerComponent());
   }
+
+  function renderPlanner() {
+    const fixture = TestBed.createComponent(TeamPlannerComponent);
+    fixture.detectChanges();
+    fixture.componentInstance.calendarOptions$.next({
+      plugins: [dayGridPlugin],
+      initialView: 'dayGridMonth',
+      initialDate: '2026-12-01',
+    });
+    fixture.detectChanges();
+
+    return { fixture, host: fixture.nativeElement as HTMLElement, view: within(fixture.nativeElement as HTMLElement) };
+  }
+
+  it('keeps the empty-state status mounted across assignee changes without moving focus', async () => {
+    const { fixture, host, view } = renderPlanner();
+    const status = view.getByRole('status');
+    const filterButton = document.createElement('button');
+    filterButton.textContent = 'Filter assignees';
+    host.prepend(filterButton);
+    filterButton.focus();
+
+    expect(status).toHaveAttribute('aria-live', 'polite');
+    expect(status).toBeEmptyDOMElement();
+
+    for (let cycle = 0; cycle < 2; cycle += 1) {
+      await vi.waitFor(() => expect(status).toHaveTextContent('js.team_planner.no_data'));
+      expect(view.getByRole('status')).toBe(status);
+      expect(within(status).getByRole('heading', { level: 3, name: 'js.team_planner.no_data' })).toHaveClass('blankslate-heading');
+      expect(filterButton).toHaveFocus();
+      expect(status.querySelector('img')).toHaveAttribute('alt', '');
+
+      assigneeFilter(['23']);
+      fixture.detectChanges();
+
+      await vi.waitFor(() => expect(status).toBeEmptyDOMElement());
+      expect(view.getByRole('status')).toBe(status);
+      expect(filterButton).toHaveFocus();
+
+      filters.next([]);
+      fixture.detectChanges();
+    }
+  });
+
+  it('keeps the empty-state Add assignee action keyboard operable', async () => {
+    const { fixture, view } = renderPlanner();
+    const status = view.getByRole('status');
+    await vi.waitFor(() => expect(status).toHaveTextContent('js.team_planner.no_data'));
+    const button = within(status).getByRole('button', { name: 'js.team_planner.add_assignee' });
+    expect(button.closest('.blankslate-action')).not.toBeNull();
+    button.focus();
+
+    await userEvent.keyboard('{Enter}');
+
+    expect(fixture.componentInstance.showAddAssignee$.value).toBe(true);
+    await vi.waitFor(() => expect(status).toBeEmptyDOMElement());
+  });
+
+  it.each([1200, 390])('keeps the empty-state content readable and contained at %ipx', async (width) => {
+    TestBed.overrideProvider(I18nService, { useValue: { t: (key:string) => (
+      key === 'js.team_planner.no_data' ? 'Add assignees to set up your team planner.' : key
+    ) } });
+    const { fixture, host, view } = renderPlanner();
+    host.style.width = `${width}px`;
+    host.style.height = '800px';
+    const status = view.getByRole('status');
+    await vi.waitFor(() => expect(status).toHaveTextContent('Add assignees to set up your team planner.'));
+    await fixture.whenStable();
+
+    const heading = within(status).getByRole('heading', { level: 3, name: 'Add assignees to set up your team planner.' });
+    const pane = host.querySelector('.op-team-planner--calendar-pane')!;
+    const blankslate = status.querySelector('op-no-results')!;
+    const paneRect = pane.getBoundingClientRect();
+    const statusRect = status.getBoundingClientRect();
+    const blankslateRect = blankslate.getBoundingClientRect();
+    const headingRect = heading.getBoundingClientRect();
+
+    expect(statusRect.width).toBeGreaterThan(paneRect.width / 2);
+    expect(statusRect.width).toBeLessThanOrEqual(paneRect.width);
+    expect(blankslateRect.width).toBeCloseTo(status.clientWidth);
+    expect(headingRect.height).toBeLessThan(100);
+    expect(headingRect.left).toBeGreaterThanOrEqual(statusRect.left);
+    expect(headingRect.right).toBeLessThanOrEqual(statusRect.right);
+    expect(headingRect.top).toBeGreaterThanOrEqual(statusRect.top);
+    expect(headingRect.bottom).toBeLessThanOrEqual(statusRect.bottom);
+  });
+
+  it('keeps Add existing visible when resizing with its pane open', async () => {
+    const { innerWidth, innerHeight } = window;
+    onTestFinished(() => page.viewport(innerWidth, innerHeight));
+    await page.viewport(1280, 844);
+    TestBed.overrideProvider(DeviceService, { useValue: { isMobile: false } });
+    vi.spyOn(TeamPlannerComponent.prototype, 'currentViewTitle', 'get').mockReturnValue('Work week');
+    const { fixture, host, view } = renderPlanner();
+    fixture.componentInstance.text.noData = 'Add assignees to set up your team planner.';
+    fixture.componentInstance.showAddExistingPane.next(true);
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(view.getByRole('status')).toHaveTextContent('Add assignees to set up your team planner.'));
+    await fixture.whenStable();
+    const pane = host.querySelector('op-add-existing-pane');
+    const toggle = view.getByRole('button', { name: 'js.team_planner.add_existing' });
+    expect(pane).toBeVisible();
+    expect(toggle).toBeVisible();
+
+    await page.viewport(390, 844);
+    await fixture.whenStable();
+    expect(pane).toBeVisible();
+    expect(toggle).toBeVisible();
+    expect(host.querySelector('op-add-existing-pane')).toBe(pane);
+
+    await page.viewport(1280, 844);
+    expect(pane).toBeVisible();
+    expect(toggle).toBeVisible();
+    expect(host.querySelector('op-add-existing-pane')).toBe(pane);
+  });
 
   it('looks up only persisted selected principals in their original order', async () => {
     assigneeFilter(['23', null, '7']);

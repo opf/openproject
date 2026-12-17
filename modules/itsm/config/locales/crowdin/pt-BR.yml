@@ -57,6 +57,7 @@ pt-BR:
               fetch_in_progress: A caixa de correio já está sendo verificada.
               inactive: A caixa de correio está pausada.
               processing_failed: Não foi possível processar os e-mails. Eles permanecem na caixa de entrada e serão processados novamente. Consulte os logs do worker do OpenProject para obter mais detalhes.
+              reply_not_added: Não foi possível adicionar uma resposta ao pacote de trabalho correspondente, por exemplo, porque o usuário da central de atendimento não tem permissão para comentar nele. O e-mail permanece na caixa de entrada e será processado novamente. Consulte os logs do worker do OpenProject para obter mais detalhes.
               server_error: 'O servidor de e-mail retornou um erro: %{server_message}'
               timeout: O servidor de e-mail parou de responder.
               tls_failed: Não foi possível estabelecer uma conexão segura com o servidor de e-mail. Verifique o certificado dele.
@@ -114,39 +115,47 @@ pt-BR:
         greeting: Olá, %{name},
         received: recebemos sua solicitação "%{subject}" e a registramos como %{id}.
         reply: Para adicionar informações à sua solicitação, responda a este e-mail.
+    inbound_emails:
+      not_attached: 'Não anexados: %{files}'
+      not_attached_reasons:
+        failed: não foi possível salvar
+        file_too_large: maior que %{size}
+        not_allowed: anexos não permitidos neste pacote de trabalho
+        not_allowlisted: tipo de arquivo não permitido
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+          email_caption: 'O endereço de e-mail desta caixa de correio será usado para definir o cabeçalho `reply_to` dos e-mails enviados.
 
             '
-          incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+          incoming_email: E-mail de entrada
+          incoming_email_description: 'Configure uma caixa de correio IMAP como e-mail de entrada. Observe que o OpenProject mantém na caixa de entrada os e-mails que não podem ser processados e que é responsabilidade dos administradores do projeto processar os e-mails restantes.
 
             '
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+          outgoing_email: E-mail de saída
+          outgoing_email_description: Configure os detalhes de um servidor SMTP para e-mails enviados.
+          sender_email_caption: 'O endereço de e-mail desta caixa de correio será exibido como endereço de envio dos e-mails enviados.
 
             '
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        helpdesk_disabled: 'A funcionalidade de central de atendimento está desativada para toda a instância. Entre em contato com a administração do sistema.
 
           '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+        mail_server_configuration_missing: 'A configuração dos servidores de e-mail IMAP e SMTP está incompleta ou ausente. Entre em contato com a administração do sistema.
 
           '
-        mailbox_configuration: Mailbox configuration
+        mailbox_configuration: Configuração da caixa de correio
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
+        description: Configure uma caixa de correio IMAP para e-mails recebidos.
+        edit: Editar configuração de e-mail de entrada
+        title: E-mail de entrada
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Configure uma caixa de correio SMTP para e-mails enviados.
+        edit: Editar configuração de e-mail de saída
+        title: E-mail de saída
   label_email_without_subject: "(sem assunto)"
+  label_email_without_text: "(sem texto)"
   label_helpdesk: Central de ajuda
   label_helpdesk_role: Central de atendimento
   label_helpdesk_user: Central de atendimento

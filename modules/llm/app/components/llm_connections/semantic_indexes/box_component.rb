@@ -36,7 +36,9 @@ module LlmConnections
       POLL_INTERVAL_MS = 2000
 
       def semantic_indexes
-        @semantic_indexes ||= options.fetch(:semantic_indexes) { SemanticIndex.order(:created_at) }
+        @semantic_indexes ||= options.fetch(:semantic_indexes) do
+          SemanticIndex.includes(llm_model: :inference_provider).order(:created_at)
+        end
       end
 
       def rows
@@ -44,14 +46,23 @@ module LlmConnections
         active + others
       end
 
+      def indexing_semantic_indexes
+        @indexing_semantic_indexes ||= semantic_indexes.select(&:indexing?)
+      end
+
+      def reference
+        Digest::SHA256.hexdigest([semantic_indexes.map(&:id), indexing_semantic_indexes.map(&:id)].to_json)
+      end
+
       def wrapper_data_attrs
-        data = { test_selector: "llm-semantic-index--box" }
-        return { data: } unless semantic_indexes.any?(&:indexing?)
+        data = { test_selector: "llm-semantic-index--box", controller: "llm--semantic-index-box" }
+        return { data: } if indexing_semantic_indexes.none?
 
         data.merge!(
-          controller: "poll-for-changes",
+          controller: "llm--semantic-index-box poll-for-changes",
           poll_for_changes_url_value: status_semantic_indexes_path,
           poll_for_changes_interval_value: POLL_INTERVAL_MS,
+          poll_for_changes_reference_value: reference,
           poll_for_changes_continuous_value: true
         )
         { data: }

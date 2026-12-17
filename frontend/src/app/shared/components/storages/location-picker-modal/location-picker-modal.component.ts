@@ -26,6 +26,7 @@
 //++
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FileDirectoryFillIconComponent } from '@openproject/octicons-angular';
 
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
@@ -50,6 +51,7 @@ import { map } from 'rxjs/operators';
   standalone: false,
 })
 export class LocationPickerModalComponent extends FilePickerBaseModalComponent {
+  protected readonly noResultsIcon = FileDirectoryFillIconComponent;
   private readonly i18n = inject(I18nService);
   private readonly timezoneService = inject(TimezoneService);
 

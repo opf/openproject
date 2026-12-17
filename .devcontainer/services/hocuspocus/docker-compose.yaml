@@ -1,0 +1,25 @@
+services:
+  hocuspocus:
+    profiles:
+      - hocuspocus
+    image: openproject/hocuspocus:latest
+    depends_on:
+      ca-bundle:
+        condition: service_completed_successfully
+    networks:
+      openproject:
+    ports:
+      - "127.0.0.1:1234:1234"
+      - "[::1]:1234:1234"
+    volumes:
+      - cacert:/tls:ro,z
+    environment:
+      SECRET: "${OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET:-secret12345}"
+      NODE_EXTRA_CA_CERTS: /tls/root_ca.crt
+    labels:
+      - "traefik.enable=true"
+
+      - "traefik.http.routers.hocuspocus.rule=Host(`hocuspocus.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`)"
+      - "traefik.http.routers.hocuspocus.entrypoints=websecure"
+      - "traefik.http.routers.hocuspocus.service=hocuspocus"
+      - "traefik.http.services.hocuspocus.loadbalancer.server.port=1234"

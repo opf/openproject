@@ -12,8 +12,8 @@ ko:
       models:
         grids/grid:
           end_before_start: 종료 값은 시작 값보다 커야 합니다.
-          invalid_query: reference a query that does not belong to you and the project.
-          query_unchangeable: cannot have their query replaced once it is set.
+          invalid_query: 본인 및 프로젝트에 속하지 않는 쿼리를 참조할 수 없습니다.
+          query_unchangeable: 쿼리가 설정된 후에는 쿼리를 교체할 수 없습니다.
           outside: "- 그리드의 외부에 있습니다."
           overlaps: 오버랩
     models:

@@ -36,7 +36,7 @@ See COPYRIGHT and LICENSE files for more details.
       end
       if mentions_converted?
         body.with_row(mb: 3, test_selector: "ai-text-transform-pane-mentions-converted", data: target(:notice)) do
-          render(Primer::Alpha::Banner.new(scheme: :warning)) { label(:mentions_converted) }
+          render(Primer::Alpha::Banner.new(scheme: :warning)) { mentions_converted_note }
         end
       end
       if text?

@@ -204,7 +204,7 @@ export class WorkPackageViewHierarchyIdentationService {
       if (stopped()) return 'stopped';
 
       sent = true;
-      await this.wpRelationHierarchy.changeParent(workPackage, parentId, { notify: false, origin: this.querySpace });
+      await this.wpRelationHierarchy.changeParent(workPackage, parentId, { notify: false, origin: this.querySpace, response: 'minimal' });
       return stopped() ? 'stopped' : 'saved';
     })();
 

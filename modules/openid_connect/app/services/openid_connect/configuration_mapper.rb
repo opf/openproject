@@ -52,6 +52,7 @@ module OpenIDConnect
         "tenant" => options["tenant"],
         "post_logout_redirect_uri" => options["post_logout_redirect_uri"],
         "limit_self_registration" => options["limit_self_registration"],
+        "allow_remapping_of_existing_users" => options["allow_remapping_of_existing_users"],
         "use_graph_api" => options["use_graph_api"],
         "acr_values" => options["acr_values"],
         "additional_form_action_urls" => options["additional_form_action_urls"],

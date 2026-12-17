@@ -1,4 +1,4 @@
-import { fetchNonWorkingDays, fetchWeekdays } from '../../services/openProjectApi';
+import { fetchNonWorkingDays, fetchWeekdays } from '../../services/openProjectApi/resources';
 import { isoDateOf } from '../../utils/dateTime';
 
 let weekdaysOff = new Set<number>();

@@ -32,7 +32,7 @@
       ) %>
 <% end %>
 
-<ul>
+<ul class="pl-4">
   <% erroneous_results.each do |call| %>
     <% source_id = call.state.copied_from_work_package_id %>
     <% wp = source_id ? source_work_packages_by_id[source_id] : call.result %>

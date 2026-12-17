@@ -48,10 +48,7 @@ module Backlogs
     end
 
     def index
-      @sprints = Sprint.for_project(@project)
-                       .order_by_activity
-                       .page(helpers.page_param(params))
-                       .per_page(helpers.per_page_param)
+      @sprints = helpers.paginate_within_bounds(Sprint.for_project(@project).order_by_activity)
 
       @work_package_counts = WorkPackage
                                .where(sprint: @sprints, project: @project)
@@ -254,7 +251,7 @@ module Backlogs
     def respond_with_start_finish_failure(message:)
       render_error_flash_message_via_turbo_stream(message:)
 
-      respond_with_turbo_streams(status: :unprocessable_entity) do |format|
+      respond_with_turbo_streams(status: :unprocessable_content) do |format|
         fallback_responses_for(format, alert: message)
       end
     end
