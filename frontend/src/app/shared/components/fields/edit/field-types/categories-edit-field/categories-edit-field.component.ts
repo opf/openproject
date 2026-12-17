@@ -139,7 +139,7 @@ export class CategoriesEditFieldComponent extends MultiSelectEditFieldComponent 
 
     if (addedCategories.length === 0 || !this.change.isWritable('assignee')) return;
 
-    const run:Promise<void> = this.resolveAssignee(addedCategories).finally(() => {
+    const run:Promise<void> = (this.resolution ?? Promise.resolve()).then(() => this.resolveAssignee(addedCategories)).finally(() => {
       if (this.resolution === run) this.resolution = null;
     });
     this.resolution = run;
@@ -156,23 +156,19 @@ export class CategoriesEditFieldComponent extends MultiSelectEditFieldComponent 
 
     if (!project?.href || !needsAssigneeResolution(addedCategories as CategoryLike[], assignee?.href)) return;
 
-    try {
-      const outcome = await this.conflicts.resolve(
-        idFromHref(project.href),
-        this.selectedCategories().map((category) => idFromHref(category.href!)),
-        assignee?.href ? idFromHref(assignee.href) : null,
-      );
+    const outcome = await this.conflicts.resolve(
+      idFromHref(project.href),
+      this.selectedCategories().map((category) => idFromHref(category.href!)),
+      assignee?.href ? idFromHref(assignee.href) : null,
+    );
 
-      if (outcome.action === 'assign') {
-        this.change.setValue('assignee', outcome.assignee);
-        this.change.push();
-      }
+    if (outcome.action === 'assign') {
+      this.change.setValue('assignee', outcome.assignee);
+      this.change.push();
+    }
 
-      if (outcome.action !== 'none' && this.change instanceof WorkPackageChangeset && isNewResource(this.change.pristineResource)) {
-        this.change.skipDefaultAssignee = true;
-      }
-    } finally {
-      if (!this.componentDestroyed) this.handler.focus();
+    if (outcome.action !== 'none' && this.change instanceof WorkPackageChangeset && isNewResource(this.change.pristineResource)) {
+      this.change.skipDefaultAssignee = true;
     }
   }
 
