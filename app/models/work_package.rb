@@ -142,6 +142,8 @@ class WorkPackage < ApplicationRecord
   before_save :close_duplicates, :update_done_ratio_from_status
   before_create :default_assign
 
+  attr_accessor :skip_default_assignee
+
   acts_as_customizable validate_on: :saving_custom_fields
 
   acts_as_searchable columns: ["subject",
@@ -677,11 +679,14 @@ class WorkPackage < ApplicationRecord
     value
   end
 
-  # Default assignment based on category
   def default_assign
-    if assigned_to.nil? && category&.assigned_to
-      self.assigned_to = category.assigned_to
-    end
+    return if skip_default_assignee || assigned_to_id
+
+    category_ids = category_ids_to_persist
+    return if category_ids.empty?
+
+    default_assignees = Category.eligible_default_assignees(category_ids, project).take(2)
+    self.assigned_to = default_assignees.first if default_assignees.one?
   end
 
   # Closes duplicates if the work_package is being closed
