@@ -1080,13 +1080,13 @@ GEM
       afm (>= 0.2.1, < 2)
       hashery (~> 2.0)
       ttfunk
-    pg (1.7.0)
-    pg (1.7.0-aarch64-linux)
-    pg (1.7.0-aarch64-linux-musl)
-    pg (1.7.0-arm64-darwin)
-    pg (1.7.0-x86_64-darwin)
-    pg (1.7.0-x86_64-linux)
-    pg (1.7.0-x86_64-linux-musl)
+    pg (1.7.1)
+    pg (1.7.1-aarch64-linux)
+    pg (1.7.1-aarch64-linux-musl)
+    pg (1.7.1-arm64-darwin)
+    pg (1.7.1-x86_64-darwin)
+    pg (1.7.1-x86_64-linux)
+    pg (1.7.1-x86_64-linux-musl)
     plaintext (0.4.0)
       activesupport (> 2.2.1)
       nokogiri (~> 1.10, >= 1.10.4)
@@ -1727,7 +1727,7 @@ DEPENDENCIES
   paper_trail (~> 17.0.0)
   parallel_tests (~> 5.9)
   pdf-inspector (~> 1.2)
-  pg (~> 1.7.0)
+  pg (~> 1.7.1)
   plaintext (~> 0.4.0)
   prawn (~> 2.4)
   propshaft (~> 1.3.2)
@@ -2161,13 +2161,13 @@ CHECKSUMS
   pdf-core (0.9.0) sha256=4f368b2f12b57ec979872d4bf4bd1a67e8648e0c81ab89801431d2fc89f4e0bb
   pdf-inspector (1.3.0) sha256=fc107579d6f29b636e2da3d6743479b2624d9e390bf2d84beef8fd4ebe1a05bd
   pdf-reader (2.16.0) sha256=bf1b5564c085264d8279bde3cf1467778b75841494d20c0fe7da3dad475f3732
-  pg (1.7.0) sha256=f7b536501284e883d4c9ef86dbde0313063e4aaafc23575b0017b0d572a26afb
-  pg (1.7.0-aarch64-linux) sha256=101dd3a261000eb64b03ff41a5890674b735b626dbdce88652969b59fb0b1157
-  pg (1.7.0-aarch64-linux-musl) sha256=5ca4d4619a1a39fb22de47350130956ece69cf0512858ee68dca926e46f65e4a
-  pg (1.7.0-arm64-darwin) sha256=9fa895bbe28bdd579b83ccc80464c01d1015ea7549a7919134c9f8f10c060e4b
-  pg (1.7.0-x86_64-darwin) sha256=7b726ba6eab8b143fb803d3b4173b0a3e4b0b032025032212f90d436785022db
-  pg (1.7.0-x86_64-linux) sha256=d0a24f448b3c874c8b2658d4efbbbefce7315c228ede84f6f6f42089d1d704b6
-  pg (1.7.0-x86_64-linux-musl) sha256=0c9bc93b6e0aca2a5b07daef00b7ec4f9882bfe21ef3872b4371f8ecffe1f1e1
+  pg (1.7.1) sha256=e03adf331a67554b3123289a562878089f630d434a00c6980098ef54c2a70f42
+  pg (1.7.1-aarch64-linux) sha256=0f948a6a3d9d2efe22bbcd85a41d43b7dc2e576da18f6348c014fece0fed6c5b
+  pg (1.7.1-aarch64-linux-musl) sha256=6b4c95bba9eedd44d59675406b51bc52533bdc8cdccbe2efb06266117d053993
+  pg (1.7.1-arm64-darwin) sha256=5b50373b222910a1020da446e1536c6628824b6588644dcc29e070cb245d5502
+  pg (1.7.1-x86_64-darwin) sha256=b4a1ad7059381df54bfa1d9fce9080933f2a056a0c98f954fb7fa133b8ccb4a0
+  pg (1.7.1-x86_64-linux) sha256=38fb454ea0858eb76585c93807bfc4c7660d8edca7f098cdb422368511ba5c2f
+  pg (1.7.1-x86_64-linux-musl) sha256=989fede0ee7968e1254533c7e72aead89bdf82b7e8bc0d2e437b75d82b24b968
   plaintext (0.4.0) sha256=c41ecbcc64e0cb46bcb7bb032885f77ab3e0727d8c636e330ca03fcac359e866
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   prawn (2.4.0) sha256=82062744f7126c2d77501da253a154271790254dfa8c309b8e52e79bc5de2abd

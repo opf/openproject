@@ -948,6 +948,7 @@ ru:
               forbidden: 'Временные метки содержат запрещенные значения: %{values}'
               format: "%{message}"
               invalid: 'Временные метки содержат недопустимые значения: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Запрос может быть изменен только его владельцем.
           filters:
             custom_fields:
@@ -3649,6 +3650,7 @@ ru:
       department_created: Подразделение было успешно создано.
       user_added: Пользователь успешно добавлен в подразделение.
       user_removed: Пользователь успешно удалён из подразделения.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Переместить пользователя
       description: "%{user} в настоящее время является членом %{from_department}. Перемещение удалит их из этого подразделения."
@@ -6341,6 +6343,7 @@ ru:
   permission_export_work_packages: Экспорт пакетов работ
   permission_header_for_project_module_work_package_tracking: Пакеты работ и диаграммы Гантта
   permission_import_work_packages: Import work packages
+  permission_introspection: Ознакомьтесь с версией ядра OpenProject и сборкой SHA
   permission_invite_members_by_email: Пригласить участников по электронной почте
   permission_invite_members_by_email_explanation: 'Позволяет пользователям приглашать новых пользователей по электронной почте. Приглашенные пользователи получат письмо со ссылкой для установки пароля и активации учетной записи. Зависит от разрешения на управление участниками
 
@@ -7309,9 +7312,9 @@ ru:
   setting_work_package_multiple_versions: Несколько целевых версий
   setting_work_package_properties: Свойства пакета работ
   setting_work_package_startdate_is_adddate: Использовать текущую дату как дату начала для новых пакетов работ
-  setting_work_packages_identifier_classic: Числовая последовательность для всего экземпляра (по умолчанию)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Каждый пакет работ получает последовательное число, начинающееся с 1 (например, #1234). Номера уникальны внутри экземпляра и остаются такими же, даже если пакеты работ перемещаются между проектами.'
-  setting_work_packages_identifier_semantic: Семантические идентификаторы на основе проекта
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Каждый проект имеет уникальный идентификатор проекта, начинающийся префикса и номера (например, PROJ-11). Нумерация каждого проекта начинается с 1. Если пакет работ перемещается в другой проект, создается новый идентификатор, но старый будет продолжать работать.
   setting_work_packages_projects_export_limit: Ограничение экспорта пакетов работ / проектов
   setting_work_packages_projects_export_limit_text: 'Максимальное количество пакетов работ или проектов, которые могут быть включены в один экспорт. Более крупный экспорт сокращается до этого предела.
@@ -7863,6 +7866,8 @@ ru:
     help_and_support: Помощь и поддержка
   total_progress: Общий прогресс
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Нет элементов
   types:
     aspect_descriptions:

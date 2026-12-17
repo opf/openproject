@@ -44,13 +44,8 @@ class LlmServerValidator < ActiveModel::EachValidator
   # wrong URL save silently, along with an API key nothing had checked.
   MODELS_ENDPOINT_ABSENT = [405, 501].freeze
 
-  # The address check and the model-list probe are independent: where the server
-  # lives is worth refusing whatever dialect it speaks, and a registry-backed
-  # format still has inference sent to this URL. Only the probe is skipped for
-  # the formats that have no catalogue here.
   def validate_each(contract, attribute, value)
     return if value.blank?
-    return unless host_allowed?(contract, attribute, value)
     return unless queries_the_server?(contract)
     return if saving_unverified?(contract)
 
@@ -67,33 +62,6 @@ class LlmServerValidator < ActiveModel::EachValidator
 
   def saving_unverified?(contract)
     contract.model.save_unverified? && contract.model.may_save_unverified?
-  end
-
-  def host_allowed?(contract, attribute, value)
-    host = URI.parse(value).hostname
-    return false if host.blank?
-
-    addresses = resolve(host)
-    if addresses.empty?
-      # Nothing resolved: a typo or a DNS problem, not a policy decision.
-      contract.errors.add(attribute, :cannot_be_connected_to)
-      return false
-    end
-
-    return true if addresses.all? { |address| OpenProject::SsrfProtection.safe_ip?(address) }
-
-    contract.errors.add(attribute, :ssrf_filtered, env_name: ssrf_allowlist_env_name)
-    false
-  rescue URI::InvalidURIError
-    false
-  end
-
-  def resolve(host)
-    return [IPAddr.new(host)] if host.match?(Resolv::IPv4::Regex) || host.match?(Resolv::IPv6::Regex)
-
-    OpenProject::SsrfProtection.resolver.call(host)
-  rescue Resolv::ResolvError, IPAddr::InvalidAddressError
-    []
   end
 
   def ssrf_allowlist_env_name

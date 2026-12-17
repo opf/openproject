@@ -1147,10 +1147,10 @@ fr:
       table:
         configure_button: Configurer le tableau des lots de travaux
         expansion:
-          hierarchy_collapsed: Hierarchy collapsed.
-          hierarchy_expanded: Hierarchy expanded.
-          relation_collapsed: "%{column} relations collapsed."
-          relation_expanded: "%{column} relations expanded."
+          hierarchy_collapsed: Hiérarchie réduite.
+          hierarchy_expanded: Hiérarchie développée.
+          relation_collapsed: Relations %{column} réduites.
+          relation_expanded: Relations %{column} développées.
         grid_actions_header: Actions
         grid_baseline_header: Statut de comparaison
         relations_button: Relations dans %{column} pour %{work_package}

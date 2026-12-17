@@ -950,6 +950,7 @@ cs:
               forbidden: 'Časová razítka obsahují zakázané hodnoty: %{values}'
               format: "%{message}"
               invalid: 'Časová razítka obsahují neplatné hodnoty: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Dotaz může být upraven pouze jeho vlastníkem.
           filters:
             custom_fields:
@@ -3649,6 +3650,7 @@ cs:
       department_created: Oddělení bylo úspěšně vytvořeno.
       user_added: Uživatel byl úspěšně přidán do oddělení.
       user_removed: Uživatel byl úspěšně odstraněn z oddělení.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Přesunout uživatele
       description: "%{user} je v současné době členem %{from_department}. Jejich přesunutím dojde k jejich odstranění z tohoto oddělení."
@@ -6348,6 +6350,7 @@ cs:
   permission_export_work_packages: Exportovat pracovní balíčky
   permission_header_for_project_module_work_package_tracking: Pracovní balíčky a Ganttovy diagramy
   permission_import_work_packages: Import work packages
+  permission_introspection: Přečíst verzi jádra OpenProject a build SHA
   permission_invite_members_by_email: Pozvat členy e-mailem
   permission_invite_members_by_email_explanation: 'Umožní uživatelům pozvat nové členy e-mailem. Pozvaní uživatelé obdrží e-mail s odkazem pro nastavení jejich hesla a aktivaci jejich účtu. Závisí na oprávnění ke správě členů
 
@@ -7328,9 +7331,9 @@ cs:
   setting_work_package_multiple_versions: Multiple target versions
   setting_work_package_properties: Vlastnosti pracovního balíčku
   setting_work_package_startdate_is_adddate: Použít aktuální datum jako počáteční datum pro nové úkoly
-  setting_work_packages_identifier_classic: Instance-wide numerical sequence (default)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Every work package gets a sequential number starting with 1 (for example, #1234). The numbers are unique within the instance and remain the same even if work packages are moved between projects.'
-  setting_work_packages_identifier_semantic: Project-based semantic identifiers
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Every project has a unique project identifier prefixed to a number (for example, PROJ-11). The numbering of each project starts at 1. If a work package is moved to another project, a new identifier is generated but the old one will continue to function.
   setting_work_packages_projects_export_limit: Limit exportu pracovních balíčků / projektů
   setting_work_packages_projects_export_limit_text: 'Maximum number of work packages or projects that can be included in a single export. Larger exports are truncated to this limit.
@@ -7888,6 +7891,8 @@ cs:
     help_and_support: Pomoc a podpora
   total_progress: Celkový průběh
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: No items
   types:
     aspect_descriptions:

@@ -40,7 +40,7 @@ zh-CN:
         origin_source: 源来源
         origin_url: 源 URL
         sharing: 共享中
-        started_at: Start time
+        started_at: 开始时间
         statuses:
           active: 激活
           completed: 已完成
@@ -232,20 +232,20 @@ zh-CN:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: 冲刺中有包含估计时间的未完成工作包后，燃尽图将显示在此处。
               heading: 没有可显示的工作
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: 冲刺包含已估算故事点的未完成工作包后，燃尽图将显示在此处。
               heading: 没有可显示的工作
             not_started:
               description: 冲刺开始后，燃尽图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: 冲刺开始后，且冲刺中有包含估计时间的未完成工作包时，燃尽图将显示在此处。
+              heading: 没有可显示的工作
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: 冲刺开始后，且冲刺包含已估算故事点的未完成工作包时，燃尽图将显示在此处。
+              heading: 没有可显示的工作
             too_long:
               description: 冲刺持续时间超过了燃尽图 1 年的时间跨度限制。
               heading: 没有可显示的图表
@@ -261,20 +261,20 @@ zh-CN:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: 冲刺中有包含估计时间的工作包后，燃起图将显示在此处。
               heading: 没有可显示的工作
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: 冲刺包含已估算故事点的工作包后，燃起图将显示在此处。
               heading: 没有可显示的工作
             not_started:
               description: 冲刺开始后，燃起图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: 冲刺开始后，且冲刺中有包含估计时间的工作包时，燃起图将显示在此处。
+              heading: 没有可显示的工作
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: 冲刺开始后，且冲刺包含已估算故事点的工作包时，燃起图将显示在此处。
+              heading: 没有可显示的工作
             too_long:
               description: 冲刺持续时间超过了燃起图 1 年的时间跨度限制。
               heading: 没有可显示的图表
@@ -372,7 +372,7 @@ zh-CN:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: 冲刺开始后添加的工作包将显示在此处。
               not_started:
                 description: 冲刺开始后，添加的工作包将显示在此处。
             title: 冲刺开始后范围增大
@@ -388,7 +388,7 @@ zh-CN:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: 冲刺开始后移除的工作包将显示在此处。
               not_started:
                 description: 在冲刺开始后移除的工作包将显示在此处。
             title: 冲刺开始后范围缩小
@@ -526,8 +526,8 @@ zh-CN:
             caption: 卡片和图表将显示故事点。
             label: 故事点
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: 卡片和图表将显示估计时间。
+            label: 估计时间
       backlog_sharing:
         options:
           no_sharing:

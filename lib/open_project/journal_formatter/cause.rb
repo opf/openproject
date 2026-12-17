@@ -67,12 +67,19 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
   def caused_change
     caused_change_text = I18n.t("journals.caused_changes.#{caused_change_key}",
                                 default: mapped_cause_type,
-                                status_name: cause["status_name"])
+                                status_name: cause["status_name"],
+                                count: caused_change_count)
     if html?
       content_tag(:strong, caused_change_text)
     else
       caused_change_text
     end
+  end
+
+  def caused_change_count
+    return 1 unless cause["type"] == "category_deleted" && Setting::WorkPackageMultipleCategories.active?
+
+    Array(cause["category_names"]).size.clamp(1..)
   end
 
   def caused_change_key
@@ -111,6 +118,8 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
       import_message
     when "label_deleted"
       label_deleted_message
+    when "category_deleted"
+      category_deleted_message
     else
       related_work_package_changed_message
     end
@@ -143,6 +152,15 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     label_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
 
     I18n.t("journals.cause_descriptions.label_deleted", count: names.size, label_names:)
+  end
+
+  def category_deleted_message
+    names = cause["category_names"]
+    return if names.blank?
+
+    category_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
+
+    I18n.t("journals.cause_descriptions.category_deleted", count: names.size, category_names:)
   end
 
   def working_days_changed_message(changed_dates)

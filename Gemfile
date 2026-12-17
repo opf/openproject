@@ -432,7 +432,7 @@ gem "dentaku", "~> 4.2.0"
 gem "counter_culture", "~> 3.14"
 
 group :postgres do
-  gem "pg", "~> 1.7.0"
+  gem "pg", "~> 1.7.1"
 end
 
 # Support application loading when no database exists yet.

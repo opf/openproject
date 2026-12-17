@@ -66,7 +66,7 @@ da:
         itsm/mail_server:
           attributes:
             host:
-              invalid: The host must be a valid hostname or IP address.
+              invalid: Værten skal være et gyldigt værtsnavn eller en gyldig IP-adresse.
     models:
       itsm/email_message:
         one: E-mail

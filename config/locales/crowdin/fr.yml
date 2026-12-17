@@ -946,6 +946,7 @@ fr:
               forbidden: 'Les horodatages contiennent des valeurs interdites : %{values}'
               format: "%{message}"
               invalid: 'Les horodatages contiennent des valeurs non valides : %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: La requête ne peut être modifiée que par son propriétaire.
           filters:
             custom_fields:
@@ -1087,7 +1088,7 @@ fr:
         work_package:
           attributes:
             assigned_to:
-              does_not_exist: The specified assignee does not exist.
+              does_not_exist: La personne responsable indiquée n'existe pas.
               format: "%{message}"
             category:
               does_not_exist: La catégorie spécifiée n'existe pas.
@@ -1811,7 +1812,7 @@ fr:
           JiraCreateLabelsJob:
             title: Créer les étiquettes
           JiraCreateParentChildRelationsJob:
-            title: Create parent-child relations for '%{jira_project_name}'
+            title: Créer les relations parent-enfant pour « %{jira_project_name} »
           JiraCreatePrioritiesJob:
             title: Créer les priorités
           JiraCreateProjectCategoriesJob:
@@ -1829,7 +1830,7 @@ fr:
           JiraCreateProjectWorkPackagesJob:
             title: Créer des lots de travaux pour « %{jira_project_name} »
           JiraCreateRelationsJob:
-            title: Create other relations for '%{jira_project_name}'
+            title: Créer les autres relations pour « %{jira_project_name} »
           JiraCreateSprintsJob:
             title: Créer les sprints
           JiraCreateStatusesJob:
@@ -1843,7 +1844,7 @@ fr:
           JiraFetchCustomFieldJob:
             title: Récupérer les champs personnalisés
           JiraFetchEpicChildrenJob:
-            title: Fetch epic children
+            title: Récupérer les éléments enfants des epics
           JiraFetchIssueTypesJob:
             title: Récupérer les types de tickets
           JiraFetchPrioritiesJob:
@@ -2065,8 +2066,8 @@ fr:
               rest_line_text: ''
               title: Récupérer la configuration de Jira
             '10':
-              rest_line_text: Creating other relations for %{projects_number} more projects
-              title: Create other relations
+              rest_line_text: Création des autres relations pour %{projects_number} projets supplémentaires
+              title: Créer les autres relations
             '11':
               rest_line_text: Création des saisies de temps pour %{projects_number} autres projets
               title: Créer les saisies de temps
@@ -2095,8 +2096,8 @@ fr:
               rest_line_text: Création des lots de travaux pour %{projects_number} autres projets
               title: Créer les lots de travaux
             '9':
-              rest_line_text: Creating parent-child relations for %{projects_number} more projects
-              title: Create parent-child relations
+              rest_line_text: Création des relations parent-enfant pour %{projects_number} autres projets
+              title: Créer les relations parent-enfant
       test:
         basic_auth_password_invalid: Mot de passe d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
         basic_auth_username_invalid: Nom d'utilisateur d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
@@ -3349,6 +3350,7 @@ fr:
       department_created: Le service a été créé.
       user_added: L'utilisateur a été ajouté au service.
       user_removed: L'utilisateur a été supprimé du service.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Déplacer l'utilisateur
       description: L'utilisateur %{user} est actuellement membre du service %{from_department}. Si vous le déplacez, il sera retiré de ce service.
@@ -4038,9 +4040,9 @@ fr:
         skipped: Ignoré
         warning: Avertissement
     summary_component:
-      last_check: 'Last check: %{datetime}'
-      open_report: Open full health report
-      run_checks: Run checks now
+      last_check: 'Dernière vérification : %{datetime}'
+      open_report: Ouvrir le bilan de santé complet
+      run_checks: Lancer les vérifications maintenant
   help_texts:
     views:
       favoured: Marquez cette vue comme favorite et ajoutez-la à la barre latérale des vues enregistrées, à gauche.
@@ -4060,30 +4062,30 @@ fr:
         '18_1':
           new_features_list:
             line_0:
-              description: Use project-specific values while maintaining central administrative control (Premium plan).
-              title: Custom fields
+              description: Utilisez des valeurs spécifiques au projet tout en conservant un contrôle administratif centralisé (offre Premium).
+              title: Champs personnalisés
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Find work packages by meaning, not just keywords (Professional plan).
-              title: Semantic search
+              description: Trouvez des lots de travaux par leur sens, et pas seulement par mots-clés (offre Professional).
+              title: Recherche sémantique
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Visualize schedule changes with Baseline (Basic plan).
-              title: Gantt charts
+              description: Visualisez les modifications du planning avec Baseline (offre Basic).
+              title: Diagrammes de Gantt
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              description: Modifiez des documents même hors ligne ; ajoutez des formules mathématiques et des blocs de code avec coloration syntaxique.
               title: Documents
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
-              title: Text assistant
+              description: Affinez les réponses générées par l'IA en configurant le modèle, le niveau de réflexion et la température (offre Professional).
+              title: Assistant de texte
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Migrate additional data, including story points, reporters and votes.
+              description: Migrez des données supplémentaires, notamment les story points, les rapporteurs et les votes.
               title: Jira Migrator
               url: https://www.openproject.org/docs/release-notes/18-1-0/
-          new_features_title: 'The release contains various new features and improvements, such as:
+          new_features_title: 'Cette version contient diverses nouvelles fonctionnalités et améliorations, notamment :
 
             '
         header: Découvrez les nouvelles fonctionnalités et les mises à jour des produits.
@@ -5990,6 +5992,7 @@ fr:
   permission_export_work_packages: Exporter les lots de travaux
   permission_header_for_project_module_work_package_tracking: Lots de travaux et diagrammes de Gantt
   permission_import_work_packages: Importer des lots de travaux
+  permission_introspection: Consulter la version principale d'OpenProject et du build SHA en cours d'exécution
   permission_invite_members_by_email: Inviter des membres par e-mail
   permission_invite_members_by_email_explanation: 'Permet aux utilisateurs d''inviter de nouveaux membres par e-mail. Les utilisateurs invités recevront un e-mail contenant un lien leur permettant de définir leur mot de passe et d''activer leur compte. Cela dépend de l''autorisation de gérer les membres
 
@@ -6932,9 +6935,9 @@ fr:
   setting_work_package_multiple_versions: Plusieurs versions cibles
   setting_work_package_properties: Propriétés du lot de travaux
   setting_work_package_startdate_is_adddate: Utiliser la date actuelle comme date de début des nouveaux lots de travaux
-  setting_work_packages_identifier_classic: Séquence numérique à l'échelle de l'instance (par défaut)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Chaque lot de travaux reçoit un numéro séquentiel commençant à 1 (par exemple, #1234). Les numéros sont uniques au sein de l''instance et restent identiques même si les lots de travaux sont déplacés entre des projets.'
-  setting_work_packages_identifier_semantic: Identifiants sémantiques propres aux projets
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Chaque projet possède un identifiant de projet unique préfixé à un numéro (par exemple, PROJ-11). La numérotation de chaque projet commence à 1. Si un lot de travaux est déplacé vers un autre projet, un nouvel identifiant est généré, mais l'ancien continuera de fonctionner.
   setting_work_packages_projects_export_limit: Limite d'exportation des lots de travaux/projets
   setting_work_packages_projects_export_limit_text: 'Nombre maximal de lots de travaux ou de projets pouvant être inclus dans une même exportation. Les exportations plus volumineuses sont tronquées à cette limite.
@@ -7483,6 +7486,8 @@ fr:
     help_and_support: Aide et support
   total_progress: Progression totale
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Aucun élément
   types:
     aspect_descriptions:

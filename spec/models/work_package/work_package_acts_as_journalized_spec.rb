@@ -1369,6 +1369,33 @@ RSpec.describe WorkPackage do
       end
     end
 
+    context "on consecutive category deletions within aggregation time", with_settings: { journal_aggregation_time_minutes: 5 } do
+      shared_let(:journable) do
+        create(:work_package, journals: { 10.minutes.ago => { user: } })
+      end
+
+      def journalize(cause)
+        Journals::CreateService.new(journable, user).call(cause:)
+      end
+
+      before do
+        journalize(Journal::CausedByCategoryDeletion.new(category_ids: [1], category_names: ["A"]))
+      end
+
+      it "aggregates consecutive category deletions into one journal listing every category" do
+        expect { journalize(Journal::CausedByCategoryDeletion.new(category_ids: [2], category_names: ["B"])) }
+          .not_to change { journable.journals.count }
+
+        expect(journable.journals.reload.last.cause)
+          .to eq("type" => "category_deleted", "category_ids" => [1, 2], "category_names" => %w[A B])
+      end
+
+      it "does not aggregate a label deletion into the category deletion journal" do
+        expect { journalize(Journal::CausedByLabelDeletion.new(label_ids: [1], label_names: ["A"])) }
+          .to change { journable.journals.count }.by(1)
+      end
+    end
+
     context "on a comment within aggregation time after a journal with a meeting cause" do
       let(:meeting_cause) { { "type" => "meeting_agenda_item_added", "meeting_id" => 42 } }
 
