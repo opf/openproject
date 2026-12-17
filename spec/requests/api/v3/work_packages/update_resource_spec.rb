@@ -101,6 +101,20 @@ RSpec.describe "API v3 Work package resource",
 
         it_behaves_like "unauthorized access"
       end
+
+      context "with only the permission to change the status when removing all attachments" do
+        let(:permissions) { %i[view_work_packages change_work_package_status] }
+        let!(:existing_attachment) { create(:attachment, container: work_package) }
+        let(:params) { valid_params.merge(_links: { attachments: [] }) }
+
+        include_context "patch request"
+
+        it_behaves_like "read-only violation", "attachments", WorkPackage
+
+        it "keeps the existing attachment" do
+          expect(work_package.reload.attachments).to contain_exactly(existing_attachment)
+        end
+      end
     end
 
     context "user with needed permissions" do
