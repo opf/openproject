@@ -33,6 +33,9 @@ import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 
 export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource> {
+  /** Set once the user settled the assignee, so the server must not apply a category default on create. */
+  public skipDefaultAssignee = false;
+
   public setValue(key:string, val:unknown) {
     super.setValue(key, val);
 
@@ -75,7 +78,14 @@ export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource>
       }
     }
 
-    return this.applyLabelLinks(super.applyChanges(payload));
+    const result = this.applyLabelLinks(super.applyChanges(payload));
+
+    if (this.skipDefaultAssignee) {
+      const meta = (result as { _meta?:Record<string, unknown> })._meta ?? {};
+      (result as { _meta?:Record<string, unknown> })._meta = { ...meta, skipDefaultAssignee: true };
+    }
+
+    return result;
   }
 
   private applyLabelLinks(payload:ChangesetPayload):ChangesetPayload {
