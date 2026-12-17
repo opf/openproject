@@ -125,7 +125,6 @@ OpenProject 18.1 brings more of your Jira data to OpenProject. The Jira migrator
 - Story points, rounded up to whole numbers
 - Votes, in a new custom field "Votes migrated from Jira"
 - The Environment field, as a custom field
-- Web links and remote links, as external links (read-only)
 - The reporter of an issue, in a new optional **Reporter** field on work packages (read-only)
 
 **Test connection** button is now more visible when you create or edit a Jira configuration. 
