@@ -8650,6 +8650,23 @@ en:
       descendants_choice:
         heading: "The selected work packages have descendants. Do you want to move them as well?"
         self_only_label: "Move just the selected work packages"
+    category_assignee_conflict:
+      title: "Choose an assignee"
+      unassigned: "This work package has no assignee yet."
+      assigned_to: "This work package is assigned to"
+      different_default_assignees: "These categories have different default assignees. Who should be assigned?"
+      different_default_assignee: "The category %{category} has a different default assignee. Who should be assigned?"
+      keep_empty: "Keep assignee empty"
+      keep_assignee: "Keep %{name}"
+      keep_caption:
+        one: "The default assignee of the selected category is ignored"
+        other: "The default assignees of the selected categories are ignored"
+      assign_to: "Assign to"
+      assign_to_caption:
+        one: "Assigns the default assignee of the category"
+        other: "Select which of the default assignees to use"
+      assignee_select_label: "Default assignee"
+      candidate_option: "%{name} (%{categories})"
     datepicker_modal:
       banner:
         description:
