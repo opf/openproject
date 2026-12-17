@@ -287,7 +287,7 @@ group :test do
   gem "rspec-rails", "~> 8.1.0", group: :development
 
   # Retry failures within the same environment
-  gem "retriable", "~> 4.2.0"
+  gem "retriable", "~> 5.0.1"
   gem "rspec-retry", "~> 0.6.1"
 
   # Accessibility tests
