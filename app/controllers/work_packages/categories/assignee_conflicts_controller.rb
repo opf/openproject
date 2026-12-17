@@ -50,7 +50,7 @@ module WorkPackages
       end
 
       def category_ids
-        Array(params[:category_ids]).compact_blank
+        params.permit(category_ids: [])[:category_ids].to_a.compact_blank
       end
 
       def assignee

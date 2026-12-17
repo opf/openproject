@@ -77,6 +77,12 @@ RSpec.describe "Category assignee conflicts", type: :rails_request do
       end
     end
 
+    context "when category_ids is malformed" do
+      let(:category_ids) { { "a" => alice_category.id } }
+
+      it { expect(body).to eq("resolution" => "none", "assignee" => nil) }
+    end
+
     context "when the default assignees differ" do
       let(:category_ids) { [alice_category.id, bob_category.id] }
 
