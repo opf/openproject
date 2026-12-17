@@ -42,6 +42,40 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
       expect(response).to render_template(:show)
     end
 
+    context "with the multiple categories feature flag off", with_flag: { work_package_multiple_categories: false } do
+      it "assigns the planned categories state" do
+        get :show
+
+        expect(assigns(:categories_state)).to eq(:planned)
+      end
+
+      context "and the setting on", with_settings: { work_package_multiple_categories: true } do
+        it "still assigns the planned categories state" do
+          get :show
+
+          expect(assigns(:categories_state)).to eq(:planned)
+        end
+      end
+    end
+
+    context "with the multiple categories feature flag on", with_flag: { work_package_multiple_categories: true } do
+      context "and the setting off", with_settings: { work_package_multiple_categories: false } do
+        it "assigns the action required categories state" do
+          get :show
+
+          expect(assigns(:categories_state)).to eq(:action_required)
+        end
+      end
+
+      context "and the setting on", with_settings: { work_package_multiple_categories: true } do
+        it "assigns the completed categories state" do
+          get :show
+
+          expect(assigns(:categories_state)).to eq(:completed)
+        end
+      end
+    end
+
     context "when the current user is not an admin" do
       current_user { create(:user) }
 
@@ -111,6 +145,14 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
         expect(response).to have_turbo_stream(action: "replace", target: component_target)
         expect(response.body).to include("Action required")
       end
+
+      it "streams an error flash carrying the failure message" do
+        post :enable_multiple_versions, format: :turbo_stream
+
+        expect(response).to have_turbo_stream(action: "flash")
+        expect(response.body).to match(/not writable/i)
+        expect(Setting.work_package_multiple_versions?).to be(false)
+      end
     end
   end
 
@@ -120,6 +162,114 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Enable multiple target versions?")
+    end
+  end
+
+  describe "POST #enable_multiple_categories" do
+    let(:component_target) { "work-packages-admin-settings-categories-section-component" }
+
+    context "with the feature flag off", with_flag: { work_package_multiple_categories: false } do
+      it "renders 404 and leaves the setting off" do
+        expect do
+          post :enable_multiple_categories, format: :turbo_stream
+        end.not_to change(Setting, :work_package_multiple_categories?).from(false)
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    context "with the feature flag on", with_flag: { work_package_multiple_categories: true } do
+      before { Setting.work_package_multiple_categories = false }
+
+      it "flips the setting and streams the section in the completed state" do
+        expect do
+          post :enable_multiple_categories, format: :turbo_stream
+        end.to change(Setting, :work_package_multiple_categories?).from(false).to(true)
+
+        expect(response).to have_http_status(:ok)
+        expect(response).to have_turbo_stream(action: "replace", target: component_target)
+        expect(response.body).to include("Recent changes")
+      end
+
+      context "and the current user is not an admin" do
+        current_user { create(:user) }
+
+        it "renders 403 and leaves the setting off" do
+          expect do
+            post :enable_multiple_categories, format: :turbo_stream
+          end.not_to change(Setting, :work_package_multiple_categories?).from(false)
+
+          expect(response).to have_http_status(:forbidden)
+        end
+      end
+
+      context "and the setting is already on" do
+        before { Setting.work_package_multiple_categories = true }
+
+        it "is a no-op and streams the completed state" do
+          expect do
+            post :enable_multiple_categories, format: :turbo_stream
+          end.not_to change(Setting, :work_package_multiple_categories?).from(true)
+
+          expect(response).to have_turbo_stream(action: "replace", target: component_target)
+          expect(response.body).to include("Recent changes")
+        end
+      end
+
+      context "and the setting is not writable" do
+        before do
+          allow(Settings::Definition[:work_package_multiple_categories])
+            .to receive_messages(writable?: false, value: false)
+        end
+
+        it "leaves the setting off, logs the failure, and streams the action_required state" do
+          allow(Rails.logger).to receive(:error)
+
+          expect do
+            post :enable_multiple_categories, format: :turbo_stream
+          end.not_to change(Setting, :work_package_multiple_categories?).from(false)
+
+          expect(Rails.logger).to have_received(:error).with(/not writable/i)
+          expect(response.body).to include("Action required")
+        end
+
+        it "streams an error flash carrying the failure message" do
+          post :enable_multiple_categories, format: :turbo_stream
+
+          expect(response).to have_turbo_stream(action: "flash")
+          expect(response.body).to match(/not writable/i)
+          expect(Setting.work_package_multiple_categories?).to be(false)
+        end
+      end
+    end
+  end
+
+  describe "GET #confirm_categories_dialog" do
+    context "with the feature flag off", with_flag: { work_package_multiple_categories: false } do
+      it "renders 404" do
+        get :confirm_categories_dialog, format: :turbo_stream
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    context "with the feature flag on", with_flag: { work_package_multiple_categories: true } do
+      it "renders the dialog turbo stream" do
+        get :confirm_categories_dialog, format: :turbo_stream
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Enable multiple categories?")
+      end
+
+      context "and the current user is not an admin" do
+        current_user { create(:user) }
+
+        it "renders 403" do
+          get :confirm_categories_dialog, format: :turbo_stream
+
+          expect(response).to have_http_status(:forbidden)
+        end
+      end
     end
   end
 end

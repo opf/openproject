@@ -31,10 +31,32 @@ module WorkPackages
   module Admin
     module Settings
       class CategoriesSectionComponent < ApplicationComponent
+        include OpTurbo::Streamable
+
+        STATES = %i[planned action_required completed].freeze
+
+        attr_reader :state
+
+        def initialize(state:)
+          raise ArgumentError, "Unknown state: #{state}" unless STATES.include?(state)
+
+          super()
+          @state = state
+        end
+
         private
+
+        def planned? = state == :planned
+        def action_required? = state == :action_required
+
+        def multiple_categories_writable? = Setting.work_package_multiple_categories_writable?
 
         def scoped_t(key, **)
           t(key, scope: "admin.settings.versions_and_categories.categories", **)
+        end
+
+        def documentation_url
+          OpenProject::Static::Links.url_for(:multiple_categories_documentation)
         end
       end
     end
