@@ -65,8 +65,17 @@ module API
 
       response = server.handle_json(request.body.read)
 
+      # Per spec a notification (which has no response) must be answered with 202. We've seen clients (Copilot Studio
+      # and Codex in VS Code) refuse the handshake when the return code is anything but 202
+      if response.nil?
+        status 202
+        # setting 'binary' as format stops Grape from sending the empty string through JSON serialization
+        env["api.format"] = :binary
+        return ""
+      end
+
       # HACK: Grape is JSON-serializing whatever we return here, but handle_json already returns serialized JSON
-      response && JSON.parse(response)
+      JSON.parse(response)
     end
   end
 end
