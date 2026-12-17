@@ -134,7 +134,7 @@ module IncomingEmails::Handlers
 
     def update_work_package(work_package)
       attributes = collect_wp_attributes_from_email_on_update(work_package)
-      attributes[:attachment_ids] = work_package.attachment_ids + add_attachments(work_package).map(&:id)
+      add_attachments(work_package)
 
       WorkPackages::UpdateService
         .new(user: user,
