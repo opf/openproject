@@ -14,7 +14,7 @@ The OpenProject security team scores every confirmed vulnerability with the [CVS
 
 - We score a vulnerability against a **default installation** of the **latest stable** version of OpenProject.
 - If an attack only works with a non-default configuration, the configuration lowers the score (see [Attack complexity](#attack-complexity-ac)). If it relies on a voluntarily downgraded configuration or on settings we do not recommend, we usually do not treat it as a vulnerability (see [criteria for security vulnerabilities](../statement-on-security/#criteria-for-security-vulnerabilities)).
-- Roles and their permissions are not part of the default configuration. The roles that come with a new installation are only a suggestion, and organizations set up roles that fit their own needs. An attack that requires a particular combination of permissions is therefore scored as working against a default installation.
+  - Seeded Roles and their configuration of permissions are not part of the default configuration. The roles that come with a new installation are only a suggestion, and we encourage organizations to set up roles that fit their own needs or modify the permissions as they intend the roles to be used.
 - We score what has been demonstrated. If a worse outcome would require an additional step that has not been shown to exist in OpenProject, we mention that outcome in our assessment, but it does not determine the score.
 - When several vulnerabilities are chained, we score the chain only if every step works on its own against a default installation.
 
@@ -32,7 +32,7 @@ The OpenProject security team scores every confirmed vulnerability with the [CVS
 | Value | When we use it |
 |---|---|
 | **Low (L)** | The attacker can repeat the attack reliably at will. This includes attacks that need IDs of objects, as long as these IDs are sequential, guessable, or visible to the attacker. |
-| **High (H)** | Success depends on conditions outside the attacker's control. Examples are winning a race condition, knowing a value the attacker cannot obtain, such as a secret, a token, or a per-request nonce, or an instance setting that differs from the default or recommended settings. A role with a particular combination of permissions does not count as such a setting (see [Baseline](#baseline)). |
+| **High (H)** | Success depends on conditions outside the attacker's control. Examples are winning a race condition, knowing a value the attacker cannot obtain, such as a secret, a token, or a per-request nonce, or an instance setting that differs from the default or recommended settings. |
 
 ## Privileges required (PR)
 
