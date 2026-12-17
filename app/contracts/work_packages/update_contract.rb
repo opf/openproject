@@ -71,6 +71,8 @@ module WorkPackages
 
     validate :user_allowed_to_edit
 
+    validate :user_allowed_to_replace_attachments
+
     validate :user_allowed_to_move_from_source_project
 
     validate :can_move_to_milestone
@@ -86,6 +88,16 @@ module WorkPackages
         next if allowed_journal_addition?
 
         errors.add :base, :error_unauthorized
+      end
+    end
+
+    def user_allowed_to_replace_attachments
+      return if model.attachments_replacements.nil?
+
+      with_unchanged_project_id do
+        next if user.allowed_in_work_package?(:edit_work_packages, model)
+
+        errors.add :attachments, :error_readonly
       end
     end
 
