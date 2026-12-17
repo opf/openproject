@@ -371,13 +371,13 @@ RSpec.describe Users::ReplaceMentionsService, "integration" do
     end
 
     context "for work package journal description" do
-      it_behaves_like "rewritten mention", :journal_work_package_journal, :description
+      it_behaves_like "rewritten mention", :journal_work_package_journal, :description do
+        let!(:model) { create(:work_package, description: text).journals.last.data }
+      end
     end
 
     context "for journal notes" do
-      it_behaves_like "rewritten mention", :journal, :notes do
-        let(:additional_properties) { { data_id: 5, data_type: "Foobar" } }
-      end
+      it_behaves_like "rewritten mention", :journal, :notes
     end
 
     context "for comment comments" do
@@ -394,7 +394,7 @@ RSpec.describe Users::ReplaceMentionsService, "integration" do
       it_behaves_like "rewritten mention", :journal_customizable_journal, :value do
         let(:additional_properties) do
           {
-            journal: create(:journal, data_id: 5, data_type: "Foobar"),
+            journal: create(:journal),
             custom_field: create(:text_wp_custom_field)
           }
         end
@@ -411,7 +411,7 @@ RSpec.describe Users::ReplaceMentionsService, "integration" do
 
     context "for message_journals content" do
       it_behaves_like "rewritten mention", :journal_message_journal, :content do
-        let(:additional_properties) { { forum_id: 1 } }
+        let!(:model) { create(:message, content: text).journals.last.data }
       end
     end
 
@@ -420,10 +420,8 @@ RSpec.describe Users::ReplaceMentionsService, "integration" do
     end
 
     context "for news_journals description" do
-      shared_let(:author) { create(:user) }
-
       it_behaves_like "rewritten mention", :journal_news_journal, :description do
-        let(:additional_properties) { { author_id: author.id } }
+        let!(:model) { create(:news, description: text).journals.last.data }
       end
     end
 
@@ -440,7 +438,9 @@ RSpec.describe Users::ReplaceMentionsService, "integration" do
     end
 
     context "for wiki_content_journals text" do
-      it_behaves_like "rewritten mention", :journal_wiki_page_journal, :text
+      it_behaves_like "rewritten mention", :journal_wiki_page_journal, :text do
+        let!(:model) { create(:wiki_page, text:).journals.last.data }
+      end
     end
 
     context "for a group for to" do

@@ -106,7 +106,7 @@ RSpec.describe OpenProject::Bim::BcfXml::IssueWriter do
   current_user { create(:user) }
 
   before do
-    first_journal.update_columns(validity_period: first_journal.created_at...comment_journal.created_at)
+    first_journal.data.update_columns(validity_period: first_journal.created_at...comment_journal.created_at)
     comment_journal.update_columns(journable_id: work_package.id, version: 2)
   end
 

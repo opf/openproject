@@ -41,8 +41,8 @@
 #   * Attribute/data changes (compares work_package_journals columns with immediate predecessor)
 #
 # Each journal's immediate predecessor is resolved once, in a CTE named `journals` that
-# shadows the table and exposes `predecessor_id` / `predecessor_data_id` columns. Every
-# change-detection branch then reads those columns instead of re-seeking the predecessor.
+# shadows the table and exposes a `predecessor_id` column. Every change-detection branch
+# then reads that column instead of re-seeking the predecessor.
 # Changeset journals carry no detectable attribute history and are always included.
 class WorkPackages::ActivitiesTab::Paginator::JournalChangesFilter
   class << self
@@ -56,19 +56,18 @@ class WorkPackages::ActivitiesTab::Paginator::JournalChangesFilter
 
     private
 
-    # Enrich each journal row with its immediate predecessor's id and data_id. The
+    # Enrich each journal row with its immediate predecessor's id. The
     # predecessor is the highest version below the current one, located through the
     # (journable_type, journable_id, version) index; versions are incremental but may
     # have gaps, so the seek matches on `< version` rather than `version - 1`. A LEFT
-    # JOIN keeps initial (version = 1) journals, whose predecessor columns stay NULL.
+    # JOIN keeps initial (version = 1) journals, whose predecessor column stays NULL.
     def enriched_journals_sql(membership)
       <<~SQL.squish
         SELECT curr.*,
-               predecessor.id AS predecessor_id,
-               predecessor.data_id AS predecessor_data_id
+               predecessor.id AS predecessor_id
         FROM (#{membership.to_sql}) curr
         LEFT JOIN LATERAL (
-          SELECT p.id, p.data_id
+          SELECT p.id
           FROM journals p
           WHERE p.journable_id = curr.journable_id
             AND p.journable_type = curr.journable_type
@@ -98,8 +97,8 @@ class WorkPackages::ActivitiesTab::Paginator::JournalChangesFilter
       <<~SQL.squish
         SELECT 1
           FROM work_package_journals pred_data
-          INNER JOIN work_package_journals curr_data ON curr_data.id = journals.data_id
-          WHERE pred_data.id = journals.predecessor_data_id
+          INNER JOIN work_package_journals curr_data ON curr_data.journal_id = journals.id
+          WHERE pred_data.journal_id = journals.predecessor_id
             AND (#{data_changes_condition_sql})
       SQL
     end
@@ -157,7 +156,7 @@ class WorkPackages::ActivitiesTab::Paginator::JournalChangesFilter
     end
 
     def data_changes_condition_sql
-      data_change_columns = Journal::WorkPackageJournal.column_names - ["id"]
+      data_change_columns = Journal::WorkPackageJournal.journaled_attributes
 
       data_change_columns.map do |column_name|
         "pred_data.#{column_name} IS DISTINCT FROM curr_data.#{column_name}"

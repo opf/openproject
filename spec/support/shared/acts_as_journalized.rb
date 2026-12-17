@@ -92,7 +92,7 @@ RSpec.shared_examples_for "journaled values for" do |new_values_set:,
     it "has the updated_at of the journable as the lower bound for validity_period and no upper bound" do
       journable.save!
 
-      expect(journable.last_journal.validity_period)
+      expect(journable.last_journal.data.validity_period)
         .to eql(journable.reload.updated_at...)
     end
 
@@ -102,7 +102,7 @@ RSpec.shared_examples_for "journaled values for" do |new_values_set:,
         journable.save!
 
         former_last_journal = journable.journals.reload[-2]
-        expect(former_last_journal.validity_period)
+        expect(former_last_journal.data.validity_period)
           .to eql(former_last_journal.created_at...journable.last_journal.created_at)
       end
 
@@ -137,7 +137,7 @@ RSpec.shared_examples_for "journaled values for" do |new_values_set:,
     it "keeps created_at of the journal as the lower bound for validity_period and no upper bound" do
       journable.save!
 
-      expect(journable.last_journal.validity_period)
+      expect(journable.last_journal.data.validity_period)
         .to eql(journable.last_journal.created_at...)
     end
   end

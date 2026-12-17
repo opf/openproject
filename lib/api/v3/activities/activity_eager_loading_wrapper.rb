@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -63,13 +65,11 @@ module API
             end
           end
 
+          # Assumes that previous has already been loaded by #set_predecessor.
           def set_data(journals)
-            data = data_by_type_and_id(journals)
-
-            journals.each do |journal|
-              journal.data = data[journal.data_type][journal.data_id]
-              journal.previous.data = data[journal.data_type][journal.previous.data_id] if journal.previous.present?
-            end
+            ActiveRecord::Associations::Preloader
+              .new(records: journals + journals.filter_map(&:previous), associations: :data)
+              .call
           end
 
           def set_notifications(journals)
@@ -103,20 +103,6 @@ module API
             journable_type == "Project" ? [:project_custom_field_project_mappings] : [:project]
           end
 
-          def data_by_type_and_id(journals)
-            # Assuming that
-            # * the journable has already been loaded by #set_journable
-            # * previous has already been loaded by #set_predecessor
-            journals
-              .group_by(&:data_type)
-              .each_with_object({}) do |(data_type, data_type_journals), hash|
-                hash[data_type] = data_type
-                                    .constantize
-                                    .find(data_ids(data_type_journals))
-                                    .index_by(&:id)
-              end
-          end
-
           def predecessors_by_type_and_id(journals)
             predecessor_journals(journals)
               .group_by(&:journable_type)
@@ -125,10 +111,6 @@ module API
                 .group_by(&:journable_id)
                 .transform_values { |j| j.sort_by(&:version).reverse }
             end
-          end
-
-          def data_ids(journals)
-            journals.map { |j| [j.data_id, j.previous&.data_id] }.flatten.compact
           end
 
           def predecessor_journals(journals)

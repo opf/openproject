@@ -158,12 +158,10 @@ module Journals
     # * OR a predecessor is replaced
     #
     # If a change has been identified (not for a note or a cause) and a predecessor to aggregate with exists, the predecessor's
-    # data is stripped. this is done by the CTEs 'cleanup_predecessor_data' and the ones for the associated data,
-    # 'cleanup_predecessor_XYZ' (where XYZ is e.g. attachable or customizable). If no predecessor exists,
-    # a noop SQL statement is run instead.
-    # To strip the information from the journal, the data record (e.g. from work_packages_journals) as well as the
-    # associated data information is removed. The journal itself is kept and will later on have its
-    # updated_at and possibly its notes property updated.
+    # associated data is stripped by the CTEs 'cleanup_predecessor_XYZ' (where XYZ is e.g. attachable or customizable).
+    # If no predecessor exists, a noop SQL statement is run instead. The predecessor's data record (e.g. from
+    # work_package_journals) is kept and overwritten in place later on (`insert_data`). The journal itself is kept as well
+    # and will later on have its updated_at and possibly its notes property updated.
     #
     # To enforce consistent timestamps throughout the data structure of journable and journal, the time used for further timestamp
     # setting is then calculated once between the two CTEs `touch_journable` and `fetch_time`. The auxiliary tables
@@ -180,34 +178,36 @@ module Journals
     # of the `fetch_time` CTE to be used in the later stages of the SQL. In both cases, the time is forced past the
     # timestamp of the most recent journal so that the journals of a journable remain strictly ordered.
     #
-    # After the SQL is run, the timestamps of the journable, the predecessor journal and the newly created journal will have
-    # interdependencies:
+    # The validity_period is kept on the data record (e.g. in work_package_journals), as is an updated_at marking the
+    # last change of state. After the SQL is run, the timestamps of the journable, the journals and their data records
+    # will have interdependencies:
     # * If a new journal is created (i.e. no predecessor is aggregated):
-    #   * The updated_at of the journable, the newly created journal's created_at, updated_at and the lower bound of its
-    #     validity_period as well as the upper bound of the predecessor's validity_period will be the same (`fetch_time` value).
-    #   * The upper bound of the newly created journal's validity_period will be NULL meaning that it does not end yet.
+    #   * The updated_at of the journable, the newly created journal's created_at and updated_at, its data record's
+    #     updated_at and the lower bound of its validity_period as well as the upper bound of the predecessor's
+    #     validity_period will be the same (`fetch_time` value).
+    #   * The upper bound of the newly created data record's validity_period will be NULL meaning that it does not end yet.
     # * If a predecessor is aggregated:
-    #   * The updated_at of the journable and the aggregated journal's updated_at will be the same.
-    #   * The created_at of the aggregated journal as well as its lower bound of the validity_period will be the same as
-    #     before.
-    # The timestamps are updated by `touch_journable` and `update_predecessor` respectively.
+    #   * The updated_at of the journable and the aggregated journal's updated_at will be the same. So will the
+    #     updated_at of its data record, but only if the state changed.
+    #   * The created_at of the aggregated journal as well as the lower bound of its data record's validity_period will
+    #     be the same as before.
+    # The timestamps are updated by `touch_journable`, `update_predecessor` and `insert_data`.
     #
-    # In case of no aggregation, the preceding journal will now have values for both the upper as well as the lower bound
-    # of its validity_range. Such a journal can then be considered closed.
+    # In case of no aggregation, the preceding journal's data record will now have values for both the upper as well as
+    # the lower bound of its validity_period. Such a journal can then be considered finalized.
     #
     # The `inserted_journal` will either update the updated_at value of the aggregated predecessor or, in the absence
-    # of an aggregated predecessor create a new journal with the timestamps as described above. Both rely on the return
-    # value of `insert_data'. That CTE, on the basis of what was identified in `changes` (and only if there are some)
-    # writes the snapshot of the journables column into the correct data journal (e.g work_package_journals for a
-    # WorkPackage). The return values of the `insert_data` is relevant also for the `inserted_data` CTE as the `data_id` field
-    # needs to be inserted into the journal. This is also the reason why the `insert_data` CTE is run before
-    # the `inserted_journal`.
+    # of an aggregated predecessor create a new journal with the timestamps as described above. Both happen only if
+    # there is a change (as identified in `changes`), a note or a cause.
     #
     # All cases (having a change, a note or a cause) can at this point be identified by a journal having been created
     # or replaced which are treated the same.
     # Therefore, the return value of the `inserted_journal` is further on used to identify whether the next statements
-    # (`insert_attachable`, `insert_customizable` and `insert_storable`) should actually insert data. It is additionally
-    # used as the values returned by the overall SQL statement so that an AR instance can be instantiated with it.
+    # (`insert_data`, `insert_attachable`, `insert_customizable` and `insert_storable`) should actually insert data.
+    # `insert_data` writes the snapshot of the journable's columns into the correct data journal (e.g
+    # work_package_journals for a WorkPackage), referencing the journal by its id. For an aggregated predecessor, it
+    # overwrites the predecessor's data record instead. The return value of `inserted_journal` is additionally used as
+    # the values returned by the overall SQL statement so that an AR instance can be instantiated with it.
     #
     def create_journal_sql(predecessor, notes, internal, cause)
       journal_modifications = journal_modification_sql(predecessor, notes, internal, cause)
@@ -228,18 +228,16 @@ module Journals
           #{select_max_journal_sql}
         ), changes AS (
           #{select_changed_sql}
-        ), cleanup_predecessor_data AS (
-          #{cleanup_predecessor_data_sql(predecessor, notes, cause)}
         ), touch_journable AS (
           #{touch_journable_sql(notes, cause)}
         ), fetch_time AS (
           #{fetch_time_sql}
-        ), insert_data AS (
-          #{insert_data_sql(notes, cause)}
         ), update_predecessor AS (
           #{update_predecessor_sql(predecessor, notes, cause)}
         ), inserted_journal AS (
           #{update_or_insert_journal_sql(predecessor, notes, internal, cause)}
+        ), insert_data AS (
+          #{update_or_insert_data_sql(predecessor)}
         )
       SQL
     end
@@ -267,8 +265,7 @@ module Journals
           :journable_type journable_type,
           updated_at,
           COALESCE(journals.version, fallback.version) AS version,
-          COALESCE(journals.id, 0) id,
-          COALESCE(journals.data_id, 0) data_id
+          COALESCE(journals.id, 0) id
         FROM
           journals
         RIGHT OUTER JOIN
@@ -303,15 +300,6 @@ module Journals
       end
 
       sql
-    end
-
-    def cleanup_predecessor_data_sql(predecessor, notes, cause)
-      cleanup_predecessor_for(predecessor,
-                              notes,
-                              cause,
-                              data_table_name,
-                              :id,
-                              :data_id)
     end
 
     # Updates the updated_at timestamp of the journable.
@@ -386,25 +374,67 @@ module Journals
       SQL
     end
 
-    def insert_data_sql(notes, cause)
+    def update_or_insert_data_sql(predecessor)
+      if predecessor
+        update_data_sql(predecessor)
+      else
+        insert_data_sql
+      end
+    end
+
+    # The data row references the journal, so it is written after the journal and only if one was written.
+    # Its validity_period starts with the journal and stays open until a successor is created.
+    def insert_data_sql
       sanitize(<<~SQL, journable_id:)
         INSERT INTO
           #{data_table_name} (
-            #{data_sink_columns}
+            #{data_sink_columns},
+            journal_id,
+            journable_id,
+            validity_period,
+            updated_at
           )
         SELECT
-          #{data_source_columns}
+          #{data_source_columns},
+          #{id_from_inserted_journal_sql},
+          :journable_id,
+          tstzrange((SELECT updated_at FROM fetch_time), NULL),
+          (SELECT updated_at FROM fetch_time)
         FROM #{journable_table_name}
         #{journable_data_sql_addition}
         WHERE
           #{journable_table_name}.id = :journable_id
-          #{only_on_changed_or_forced_condition_sql(notes, cause)}
-        RETURNING *
+          AND #{only_if_created_sql}
+        RETURNING id
       SQL
     end
 
-    # Sets the validity_period's upper boundary of the preceding journal to the created_at timestamp of the inserted journal.
-    # The upper bound set is not included.
+    # When aggregating, the predecessor's data row is overwritten in place, keeping its journal_id and the
+    # lower bound of its validity_period. Without a change, the row already holds the current state.
+    def update_data_sql(predecessor)
+      sanitize(<<~SQL, journable_id:, predecessor_id: predecessor.id)
+        UPDATE
+          #{data_table_name}
+        SET
+          (#{data_sink_columns}) = (
+            SELECT
+              #{data_source_columns}
+            FROM #{journable_table_name}
+            #{journable_data_sql_addition}
+            WHERE
+              #{journable_table_name}.id = :journable_id
+          ),
+          updated_at = (SELECT updated_at FROM fetch_time)
+        WHERE
+          journal_id = :predecessor_id
+          AND #{only_if_created_sql}
+          AND EXISTS (SELECT * FROM changes)
+        RETURNING id
+      SQL
+    end
+
+    # Sets the validity_period's upper boundary of the preceding journal's data row to the created_at timestamp of
+    # the inserted journal. The upper bound set is not included.
     # If there is a predecessor (meaning we are aggregating/updating an existing journal), nothing is done.
     # In that case, the preceding journal is the one we are currently aggregating with so it will still remain
     # the most recent one.
@@ -413,11 +443,11 @@ module Journals
 
       <<~SQL
         UPDATE
-          journals
+          #{data_table_name}
         SET
           validity_period = tstzrange(lower(validity_period), (SELECT updated_at FROM fetch_time), '[)')
         WHERE
-          id = (SELECT id from max_journals)
+          journal_id = (SELECT id from max_journals)
           #{only_on_changed_or_forced_condition_sql(notes, cause)}
       SQL
     end
@@ -447,9 +477,7 @@ module Journals
         SET
           notes = :notes,
           updated_at = (SELECT updated_at FROM fetch_time),
-          data_id = insert_data.id,
           cause = :cause
-        FROM insert_data
         WHERE journals.id = :predecessor_id
         #{only_on_changed_or_forced_condition_sql(notes, cause)}
         RETURNING
@@ -474,10 +502,7 @@ module Journals
             restricted,
             created_at,
             updated_at,
-            data_id,
-            data_type,
-            cause,
-            validity_period
+            cause
           )
         SELECT
           :journable_id,
@@ -488,11 +513,10 @@ module Journals
           :restricted,
           (SELECT updated_at FROM fetch_time),
           (SELECT updated_at FROM fetch_time),
-          insert_data.id,
-          :data_type,
-          :cause,
-          tstzrange((SELECT updated_at FROM fetch_time), NULL)
-        FROM max_journals, insert_data
+          :cause
+        FROM max_journals
+        WHERE TRUE
+          #{only_on_changed_or_forced_condition_sql(notes, cause)}
         RETURNING *
       SQL
 
@@ -502,8 +526,7 @@ module Journals
                cause: cause_sql(cause),
                journable_id:,
                journable_type:,
-               user_id: user.id,
-               data_type: journable.class.journal_class.name)
+               user_id: user.id)
     end
 
     def changes_data_sql
@@ -513,11 +536,11 @@ module Journals
         FROM
           (SELECT * FROM #{journable_table_name} #{journable_data_sql_addition}) #{journable_table_name}
         LEFT JOIN
-          (SELECT * FROM max_journals
+          (SELECT #{data_table_name}.* FROM max_journals
            JOIN
              #{data_table_name}
            ON
-             #{data_table_name}.id = max_journals.data_id) #{data_table_name}
+             #{data_table_name}.journal_id = max_journals.id) #{data_table_name}
         ON
           #{journable_table_name}.id = #{data_table_name}.journable_id
         WHERE

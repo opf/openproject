@@ -332,15 +332,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::WorkPackageOverview, type: :com
 
     let!(:work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 5,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
-    end
-
-    before do
-      work_package.last_journal.update_columns(
-        created_at: work_package.created_at,
-        updated_at: work_package.created_at,
-        validity_period: work_package.created_at..Float::INFINITY
-      )
+                            journals: { sprint.start_date - 1.day => {} })
     end
 
     def block_count(heading)

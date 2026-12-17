@@ -32,11 +32,11 @@
 #   E.g.: `relation.kind_of? ActiveRecord::Relation`
 
 # In the context of the baseline-comparison feature, this module adds the `at_timestamp`
-# scope to the `Journal` class.
+# scope to the journal data classes, which carry the validity period.
 #
 # Usage:
 #
-#     work_package.journals.at_timestamp(1.year.ago)
+#     Journal::WorkPackageJournal.where(journable_id: work_package.id).at_timestamp(1.year.ago)
 #
 # See also:
 #
@@ -47,7 +47,7 @@ module Journal::Timestamps
   extend ActiveSupport::Concern
 
   class_methods do
-    # Select all journals that are the most current at the given timestamp
+    # Select all journal data rows that are the most current at the given timestamp
     # for their respective journables.
     #
     # Suppose, all journables have three journals: One for Monday, one for Wednesday,
@@ -60,7 +60,7 @@ module Journal::Timestamps
     # `at_timestamp(thursday)` will return the Wednesday journals
     # `at_timestamp(friday)` will return the Friday journals
     #
-    # You may use this to find the journal that represents the data state of
+    # You may use this to find the data row that represents the state of
     # a journable at a given timestamp.
     #
     def at_timestamp(timestamp)
@@ -77,7 +77,16 @@ module Journal::Timestamps
       # in order to force postgres to use UTC instead of the session's timezone.
 
       timestamp = timestamp.utc.to_s
-      where(OpenProject::SqlSanitization.sanitize("validity_period @> timestamp with time zone :timestamp", timestamp:))
+      period = "#{table_name}.validity_period"
+
+      # Spelled out with the bounds instead of `@>`: the planner otherwise picks the exclusion
+      # constraint's gist index on its non-leading column, which is much slower than the btree
+      # indexes the other conditions can use.
+      # https://community.openproject.org/wp/PERF-14
+      where(OpenProject::SqlSanitization.sanitize(<<~SQL.squish, timestamp:))
+        lower(#{period}) <= timestamp with time zone :timestamp
+        AND (upper_inf(#{period}) OR upper(#{period}) > timestamp with time zone :timestamp)
+      SQL
     end
   end
 end

@@ -47,7 +47,7 @@ RSpec.describe Import::JiraImportJournals, "integration" do
   describe "#set_creation_time" do
     let(:import_date) { "2022-03-15T10:00:00.000+0000" }
 
-    it "updates created_at, updated_at and validity_period of the first journal" do
+    it "updates created_at and updated_at of the first journal and the validity_period of its data" do
       service.set_creation_time(date_time: import_date)
 
       journal = work_package.journals.reload.first
@@ -55,7 +55,8 @@ RSpec.describe Import::JiraImportJournals, "integration" do
 
       expect(journal.created_at).to be_within(1.second).of(expected_time)
       expect(journal.updated_at).to be_within(1.second).of(expected_time)
-      expect(journal.validity_period.begin).to be_within(1.second).of(expected_time)
+      expect(journal.data.validity_period.begin).to be_within(1.second).of(expected_time)
+      expect(journal.data.updated_at).to be_within(1.second).of(expected_time)
     end
 
     it "sets created_at of the work package" do

@@ -76,9 +76,10 @@ FactoryBot.define do
       updated_at { created_at }
 
       callback(:after_create) do |work_package|
-        work_package.journals.first.update_columns(created_at: work_package.created_at,
-                                                   updated_at: work_package.created_at,
-                                                   validity_period: work_package.created_at..Float::INFINITY)
+        journal = work_package.journals.first
+        journal.update_columns(created_at: work_package.created_at, updated_at: work_package.created_at)
+        journal.data.update_columns(updated_at: work_package.created_at,
+                                    validity_period: work_package.created_at..Float::INFINITY)
       end
     end
 
@@ -136,7 +137,7 @@ FactoryBot.define do
           category_attributes = category_ids.map { { category_id: it } }
 
           data_attributes = work_package_attributes
-                              .extract!(*Journal::WorkPackageJournal.attribute_names)
+                              .extract!(*Journal::WorkPackageJournal.journaled_attributes.map(&:to_s))
                               .symbolize_keys
                               .merge(attributes)
 

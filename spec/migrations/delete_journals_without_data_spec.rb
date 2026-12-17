@@ -31,6 +31,8 @@ require "spec_helper"
 require Rails.root.join("db/migrate/20261217120000_delete_journals_without_data.rb")
 
 RSpec.describe DeleteJournalsWithoutData, type: :model do
+  include_context "with journal data on journals"
+
   subject(:execute_migration) { ActiveRecord::Migration.suppress_messages { described_class.new.up } }
 
   let(:work_package) do
@@ -41,8 +43,18 @@ RSpec.describe DeleteJournalsWithoutData, type: :model do
              1.day.ago => { subject: "Third" }
            })
   end
-  let!(:journals) { work_package.journals.order(:version).to_a }
+  let(:other_work_package) { nil }
+  let(:attachment) { nil }
+  let(:journals) { work_package.journals.order(:version).to_a }
   let(:periods_before) { journals.map(&:validity_period) }
+
+  before do
+    work_package
+    other_work_package
+    attachment
+    move_journal_data_back_to_journals
+    journals
+  end
 
   def break_journal(journal)
     Journal::WorkPackageJournal.where(id: journal.data_id).delete_all
@@ -63,6 +75,7 @@ RSpec.describe DeleteJournalsWithoutData, type: :model do
 
   context "when a journal in the middle has no data" do
     let(:custom_field) { create(:string_wp_custom_field) }
+    let(:attachment) { create(:attachment, container: work_package) }
 
     before do
       periods_before
@@ -72,7 +85,7 @@ RSpec.describe DeleteJournalsWithoutData, type: :model do
       create(:notification, journal: broken, resource: work_package)
       create(:emoji_reaction, reactable: broken)
       create(:emoji_reaction, reactable: journals[0])
-      create(:attachment, container: work_package).update_columns(container_type: "Journal", container_id: broken.id)
+      attachment.update_columns(container_type: "Journal", container_id: broken.id)
 
       break_journal(broken)
     end

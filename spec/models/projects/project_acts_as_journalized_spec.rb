@@ -606,7 +606,7 @@ RSpec.describe Project, "acts_as_journalized" do
     end
 
     it "removes the journal data" do
-      expect(Journal::ProjectJournal.find_by(id: journal.data_id))
+      expect(Journal::ProjectJournal.find_by(journal_id: journal.id))
         .to be_nil
     end
 

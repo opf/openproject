@@ -95,7 +95,6 @@ class WorkPackages::JournalTimeline
 
   def filtered_journals
     filters
-      .joins(:journal)
       .where(interval_condition)
       .select(journal_selects)
   end
@@ -103,15 +102,12 @@ class WorkPackages::JournalTimeline
   def journal_selects
     [
       "#{journal_class.table_name}.*",
-      "#{Journal.table_name}.journable_id AS work_package_id",
-      "#{Journal.table_name}.id AS journal_id",
-      "#{Journal.table_name}.validity_period",
-      "#{Journal.table_name}.updated_at"
+      "#{journal_class.table_name}.journable_id AS work_package_id"
     ]
   end
 
   def interval_condition
-    sanitize("#{Journal.table_name}.validity_period && tstzrange(:from, :to, '[]')",
+    sanitize("#{journal_class.table_name}.validity_period && tstzrange(:from, :to, '[]')",
              from: ticks.min,
              to: ticks.max)
   end

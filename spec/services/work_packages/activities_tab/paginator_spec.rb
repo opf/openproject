@@ -875,7 +875,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator,
       context "with category changes" do
         let(:category_a) { create(:category, project:) }
         let(:category_b) { create(:category, project:) }
-        let(:data_attributes) { work_package.journals.first.data.attributes.except("id") }
+        let(:data_attributes) { work_package.journals.first.data.journaled_attributes }
 
         let!(:journal_with_first_category) { create_journal(version: 2, categories: [category_a]) }
         let!(:journal_with_second_category_added) { create_journal(version: 3, categories: [category_a, category_b]) }

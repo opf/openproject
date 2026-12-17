@@ -115,6 +115,15 @@ class MoveJournalPeriodsToDataTables < ActiveRecord::Migration[8.1]
               include: %i[status_id validity_period],
               name: "index_work_package_journals_on_timeline"
 
+    # Without it, the planner guesses the selectivity of the historic timestamp condition
+    # (lower/upper/upper_inf of the period) and overestimates the matching rows severalfold.
+    execute <<~SQL.squish
+      CREATE STATISTICS work_package_journals_validity_period_stats
+      ON (lower(validity_period)), (upper(validity_period)), (upper_inf(validity_period))
+      FROM work_package_journals
+    SQL
+    execute "ANALYZE work_package_journals"
+
     remove_columns :journals, :validity_period, :data_id, :data_type
   end
 

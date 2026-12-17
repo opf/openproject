@@ -243,17 +243,73 @@ RSpec.describe Journal do
     end
   end
 
-  describe "#create" do
-    context "without a data foreign key" do
-      subject { create(:work_package_journal, data: nil) }
+  describe "#data" do
+    let(:work_package) { create(:work_package) }
+    let(:wiki_page) { create(:wiki_page) }
+    let(:work_package_journal) { work_package.journals.first }
+    let(:wiki_page_journal) { wiki_page.journals.first }
 
-      it "raises an error and does not create a database record" do
-        expect { subject }
-          .to raise_error(ActiveRecord::NotNullViolation)
+    it "derives the data type from the journable type when loaded" do
+      expect(described_class.find(work_package_journal.id).data_type)
+        .to eq "Journal::WorkPackageJournal"
+    end
 
-        expect(described_class.count)
-          .to eq 0
+    it "does not mark the loaded journal as changed" do
+      expect(described_class.find(work_package_journal.id))
+        .not_to be_changed
+    end
+
+    it "does not touch the journal when saving it unchanged" do
+      journal = described_class.find(work_package_journal.id)
+
+      expect { journal.save! }
+        .not_to change { journal.reload.updated_at }
+    end
+
+    it "loads without the journable type being selected" do
+      expect(described_class.select(:id).find(work_package_journal.id).data_type)
+        .to be_nil
+    end
+
+    it "has no data type for a journable type that no longer exists" do
+      journal = create(:work_package_journal, journable: work_package, version: 2)
+      journal.update_column(:journable_type, "MeetingContent")
+
+      expect(described_class.find(journal.id).data_type)
+        .to be_nil
+    end
+
+    it "is the data row referencing the journal" do
+      expect(described_class.find(work_package_journal.id).data)
+        .to eq Journal::WorkPackageJournal.find_by(journal_id: work_package_journal.id)
+    end
+
+    it "preloads the data of journals of different types with one query per data table" do
+      ids = [work_package_journal.id, wiki_page_journal.id]
+
+      queries = []
+      subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+        queries << payload[:sql] if payload[:sql].include?("_journals")
       end
+
+      journals = described_class.where(id: ids).includes(:data).to_a
+      journals.each(&:data)
+
+      ActiveSupport::Notifications.unsubscribe(subscriber)
+
+      expect(journals.map { it.data.class })
+        .to contain_exactly(Journal::WorkPackageJournal, Journal::WikiPageJournal)
+      expect(queries.grep(/FROM "(work_package|wiki_page)_journals"/).size)
+        .to eq 2
+    end
+
+    it "is deleted along with the journal" do
+      data_id = work_package_journal.data.id
+
+      work_package_journal.destroy
+
+      expect(Journal::WorkPackageJournal.where(id: data_id))
+        .to be_empty
     end
   end
 end

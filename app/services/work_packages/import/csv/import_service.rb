@@ -160,14 +160,23 @@ module WorkPackages
 
           changes = journal_columns(columns)
           journal.update_columns(changes) if changes.any?
-          journal.data.update_columns(columns.slice(:author_id)) if columns.key?(:author_id)
+
+          data_changes = journal_data_columns(columns)
+          journal.data.update_columns(data_changes) if data_changes.any?
         end
 
         def journal_columns(columns)
           created_at = columns[:created_at]
-          dates = created_at ? { created_at:, updated_at: created_at, validity_period: (created_at..) } : {}
+          dates = created_at ? { created_at:, updated_at: created_at } : {}
 
           columns.slice(:author_id).transform_keys(author_id: :user_id).merge(dates)
+        end
+
+        def journal_data_columns(columns)
+          created_at = columns[:created_at]
+          dates = created_at ? { updated_at: created_at, validity_period: (created_at..) } : {}
+
+          columns.slice(:author_id).merge(dates)
         end
 
         def create_work_package(attributes)
