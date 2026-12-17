@@ -46,7 +46,7 @@ RSpec.describe Query::Results, "Comment filter integration", with_ee: %i[interna
   end
 
   def add_note(work_package, notes, internal:)
-    work_package.add_journal(user: create(:admin), notes:, internal:)
+    work_package.add_journal(user: create(:admin), notes:, audience: Journal.audience_for(internal:))
     work_package.save!(validate: false)
   end
 

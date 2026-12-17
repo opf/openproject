@@ -40,19 +40,23 @@ RSpec.describe Journal do
     end
   end
 
-  describe "#internal=" do
-    let(:journal) { build_stubbed(:work_package_journal) }
+  describe ".audience_for" do
+    it "maps the internal flag of the API onto an audience" do
+      expect(described_class.audience_for(internal: true)).to eq("internal")
+      expect(described_class.audience_for(internal: false)).to eq("regular")
+    end
+  end
 
-    it "makes the comment internal" do
-      journal.internal = true
+  describe "#audience" do
+    it "rejects an audience that doesn't exist" do
+      journal = build_stubbed(:work_package_journal, audience: "letter")
 
-      expect(journal.audience).to eq("internal")
+      expect(journal).not_to be_valid
+      expect(journal.errors.symbols_for(:audience)).to include(:inclusion)
     end
 
-    it "makes the comment regular" do
-      journal.internal = "false"
-
-      expect(journal.audience).to eq("regular")
+    it "has a registered comment audience for every value" do
+      expect(described_class.audiences.values.map { WorkPackages::CommentAudiences.find(it) }).to all(be_present)
     end
   end
 
@@ -70,7 +74,7 @@ RSpec.describe Journal do
 
     describe "#attachments_visible?" do
       context "with a internal journal" do
-        let(:internal_journal) { build_stubbed(:work_package_journal, journable: work_package, internal: true) }
+        let(:internal_journal) { build_stubbed(:work_package_journal, journable: work_package, audience: :internal) }
 
         context "with the user having the internal permission" do
           let(:user_with_internal_permission) do
@@ -110,7 +114,7 @@ RSpec.describe Journal do
         end
 
         context "when the journal is internal" do
-          let(:journal) { create(:work_package_journal, journable: work_package, version: 2, internal: true) }
+          let(:journal) { create(:work_package_journal, journable: work_package, version: 2, audience: :internal) }
 
           it "is not visible without the internal comments permission" do
             expect(journal).not_to be_attachments_visible(shared_user)
@@ -137,7 +141,7 @@ RSpec.describe Journal do
 
     context "with a internal journal" do
       before do
-        journal.update!(internal: true)
+        journal.update!(audience: :internal)
       end
 
       context "with the user having view permission for internal journals" do
@@ -163,7 +167,7 @@ RSpec.describe Journal do
 
     context "with a journal that is not internal" do
       before do
-        journal.update!(internal: false)
+        journal.update!(audience: :regular)
         login_as(user_with_view_work_packages_permission)
       end
 

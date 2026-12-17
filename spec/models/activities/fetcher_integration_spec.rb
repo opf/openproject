@@ -65,7 +65,7 @@ RSpec.describe Activities::Fetcher, "integration", with_config: { scm: { subvers
              journable: work_package,
              user: admin,
              notes: "Internal comment",
-             internal: true,
+             audience: :internal,
              version: 2,
              data: build(:journal_work_package_journal,
                          subject: work_package.subject,
@@ -162,7 +162,7 @@ RSpec.describe Activities::Fetcher, "integration", with_config: { scm: { subvers
         end
 
         it "does not find events with internal journals" do
-          expect(instance.events.map(&:journal).select(&:internal)).to be_empty
+          expect(instance.events.map(&:journal).select(&:internal?)).to be_empty
         end
       end
 
@@ -173,7 +173,7 @@ RSpec.describe Activities::Fetcher, "integration", with_config: { scm: { subvers
         end
 
         it "finds events with internal journals" do
-          expect(instance.events.map(&:journal).select(&:internal)).to include(internal_note)
+          expect(instance.events.map(&:journal).select(&:internal?)).to include(internal_note)
         end
       end
     end
@@ -226,7 +226,7 @@ RSpec.describe Activities::Fetcher, "integration", with_config: { scm: { subvers
         end
 
         it "does not find events with internal journals" do
-          expect(instance.events.map(&:journal).select(&:internal)).to be_empty
+          expect(instance.events.map(&:journal).select(&:internal?)).to be_empty
         end
       end
 
@@ -237,7 +237,7 @@ RSpec.describe Activities::Fetcher, "integration", with_config: { scm: { subvers
         end
 
         it "finds events with internal journals" do
-          expect(instance.events.map(&:journal).select(&:internal)).to include(internal_note)
+          expect(instance.events.map(&:journal).select(&:internal?)).to include(internal_note)
         end
       end
     end

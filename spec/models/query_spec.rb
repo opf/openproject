@@ -983,9 +983,9 @@ RSpec.describe Query,
     before do
       allow(User).to receive(:current).and_return(user)
 
-      work_package.add_journal(user:, notes: "This is a public note", internal: false)
+      work_package.add_journal(user:, notes: "This is a public note", audience: :regular)
       work_package.save(validate: false)
-      work_package.add_journal(user:, notes: "This is an internal note", internal: true)
+      work_package.add_journal(user:, notes: "This is an internal note", audience: :internal)
       work_package.save(validate: false)
     end
 

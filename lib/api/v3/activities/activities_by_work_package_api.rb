@@ -64,7 +64,7 @@ module API
               raise ::API::Errors::NotFound.new
             end
 
-            audience = to_boolean(params[:internal], false) ? Journal::INTERNAL_AUDIENCE : Journal::REGULAR_AUDIENCE
+            audience = Journal.audience_for(internal: to_boolean(params[:internal], false))
             call = AddWorkPackageNoteService
                        .new(user: current_user,
                             work_package: @work_package)

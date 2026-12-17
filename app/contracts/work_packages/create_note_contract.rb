@@ -39,7 +39,7 @@ module WorkPackages
     end
 
     attribute :journal_audience do
-      audience = WorkPackages::CommentAudiences.find(model.journal_audience || Journal::REGULAR_AUDIENCE)
+      audience = WorkPackages::CommentAudiences.find(model.journal_audience || :regular)
 
       if audience.nil?
         errors.add(:journal_audience, :inclusion)

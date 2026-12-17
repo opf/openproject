@@ -81,7 +81,7 @@ RSpec.describe WorkPackage, "search" do
 
     before do
       project.update!(enabled_internal_comments: true)
-      work_package.add_journal(user: create(:admin), notes: "A #{searchword} remark", internal: true)
+      work_package.add_journal(user: create(:admin), notes: "A #{searchword} remark", audience: :internal)
       work_package.save!(validate: false)
     end
 
@@ -120,7 +120,7 @@ RSpec.describe WorkPackage, "search" do
       end
 
       before do
-        other_work_package.add_journal(user: create(:admin), notes: "Another #{searchword} remark", internal: true)
+        other_work_package.add_journal(user: create(:admin), notes: "Another #{searchword} remark", audience: :internal)
         other_work_package.save!(validate: false)
       end
 
@@ -154,7 +154,7 @@ RSpec.describe WorkPackage, "search" do
 
     before do
       project.update!(enabled_internal_comments: true)
-      work_package.add_journal(user: create(:admin), notes: "A #{searchword} remark", internal: true)
+      work_package.add_journal(user: create(:admin), notes: "A #{searchword} remark", audience: :internal)
       work_package.save!(validate: false)
     end
 

@@ -166,7 +166,7 @@ class Activities::BaseActivityProvider
     query.where(
       projects_table[:id]
         .in(Project.allowed_to(user, :view_internal_comments).select(:id).arel)
-        .or(journals_table[:audience].not_eq(Journal::INTERNAL_AUDIENCE))
+        .or(journals_table[:audience].not_eq(Journal.audiences[:internal]))
     )
   end
 

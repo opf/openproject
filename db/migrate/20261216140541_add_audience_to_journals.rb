@@ -27,16 +27,16 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class ReplaceRestrictedWithAudienceOnJournals < ActiveRecord::Migration[8.1]
+class AddAudienceToJournals < ActiveRecord::Migration[8.1]
   def up
-    add_column :journals, :audience, :string, null: false, default: "regular"
+    create_enum :journal_audience, %w[regular internal email_reply]
+    add_column :journals, :audience, :enum, enum_type: :journal_audience, null: false, default: "regular"
     execute "UPDATE journals SET audience = 'internal' WHERE restricted"
-    remove_column :journals, :restricted
   end
 
   def down
-    add_column :journals, :restricted, :boolean, null: false, default: false
-    execute "UPDATE journals SET restricted = TRUE WHERE audience = 'internal'"
+    execute "UPDATE journals SET restricted = (audience = 'internal')"
     remove_column :journals, :audience
+    drop_enum :journal_audience
   end
 end

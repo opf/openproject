@@ -34,7 +34,7 @@ module WorkPackage::Journalized
     def internal_journals_visible_condition(user = User.current)
       projects = Project.allowed_to(user, :view_internal_comments).with_internal_comments_enabled.select(:id)
 
-      not_internal = Journal.arel_table[:audience].not_eq(Journal::INTERNAL_AUDIENCE).to_sql
+      not_internal = Journal.arel_table[:audience].not_eq(Journal.audiences[:internal]).to_sql
 
       "(#{not_internal} OR #{table_name}.project_id IN (#{projects.to_sql}))"
     end

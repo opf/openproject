@@ -75,7 +75,7 @@ RSpec.describe API::V3::Activities::ActivitiesByWorkPackageAPI, with_ee: [:inter
                  journable: work_package,
                  user: admin,
                  notes: "Internal comment",
-                 internal: true,
+                 audience: :internal,
                  version: 2)
         end
 
