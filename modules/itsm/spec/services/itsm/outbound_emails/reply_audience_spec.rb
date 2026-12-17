@@ -102,11 +102,18 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: true) }
 
     before do
-      create(:itsm_email_message, thread:, journal:, direction: "outbound", status:, error_code:)
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status:, error_code:) if status
       allow(ITSM::OutboundEmails::ReplyAvailability).to receive(:new).with(work_package:, user:).and_return(availability)
     end
 
     it { is_expected.to be(true) }
+
+    context "when the email was never queued" do
+      let(:status) { nil }
+      let(:error_code) { nil }
+
+      it { is_expected.to be(true) }
+    end
 
     context "when the email is still being sent or retried" do
       let(:status) { "queued" }
@@ -160,6 +167,19 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
         expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
       end
     end
+
+    context "when the email was never queued" do
+      let!(:failed_reply) { nil }
+
+      before { thread }
+
+      it "queues it and sends it in the background" do
+        expect(audience.redeliver(journal)).to be_success
+
+        expect(ITSM::EmailMessage.replies_to(journal)).to contain_exactly(have_attributes(status: "queued"))
+        expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
+      end
+    end
   end
 
   describe "#recorded_delivery" do
@@ -185,7 +205,9 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
   describe "#delivery", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
     subject(:delivery) { audience.delivery(journal) }
 
-    it { is_expected.to be_nil }
+    it "failed when the email was never queued" do
+      expect(delivery).to have_attributes(state: :failed, reason: "An unexpected error occurred. Ask an administrator.")
+    end
 
     context "with a sent email for the comment" do
       before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent") }
@@ -259,7 +281,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     context "with an inbound email for the comment" do
       before { create(:itsm_email_message, thread:, journal:) }
 
-      it { is_expected.to be_nil }
+      it { is_expected.to have_attributes(state: :failed) }
     end
 
     context "with an outbound email for another comment of the work package" do
@@ -267,7 +289,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
 
       before { create(:itsm_email_message, thread:, journal: other_journal, direction: "outbound", status: "sent") }
 
-      it { is_expected.to be_nil }
+      it { is_expected.to have_attributes(state: :failed) }
 
       it "looks up the replies of the work package once per request" do
         journals = [journal, other_journal]

@@ -72,7 +72,10 @@ module ITSM
       def delivery(journal)
         return unless ITSM.helpdesk_available?
 
-        delivery_of(*reply_statuses(journal.journable_id)[journal.id])
+        status, error_code = reply_statuses(journal.journable_id)[journal.id]
+        return delivery_in(:failed, :alert, reason(:unexpected)) unless status
+
+        delivery_of(status, error_code)
       end
 
       def recorded_delivery(cause) = delivery_of(cause["status"], cause["error_code"])
@@ -82,14 +85,16 @@ module ITSM
 
         status, error_code = reply_statuses(journal.journable_id)[journal.id]
 
-        status == "failed" && UNRESENDABLE_ERRORS.exclude?(error_code) && available?(work_package: journal.journable, user:)
+        [nil, "failed"].include?(status) && UNRESENDABLE_ERRORS.exclude?(error_code) &&
+          available?(work_package: journal.journable, user:)
       end
 
       def redeliver(journal)
         RequestStore.delete(reply_statuses_key(journal.journable_id))
 
-        EmailMessage.transaction do
-          next ServiceResult.failure unless EmailMessage.replies_to(journal).failed.lock.exists?
+        Journal.transaction do
+          journal.lock!
+          next ServiceResult.failure if EmailMessage.replies_to(journal).where.not(status: :failed).exists?
 
           deliver(journal)
         end
