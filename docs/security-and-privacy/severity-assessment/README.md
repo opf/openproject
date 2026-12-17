@@ -32,7 +32,7 @@ The OpenProject security team scores every confirmed vulnerability with the [CVS
 | Value | When we use it |
 |---|---|
 | **Low (L)** | The attacker can repeat the attack reliably at will. This includes attacks that need IDs of objects, as long as these IDs are sequential, guessable, or visible to the attacker. |
-| **High (H)** | Success depends on conditions outside the attacker's control. Examples are winning a race condition, knowing a value the attacker cannot obtain, such as a secret, a token, or a per-request nonce, or an instance setting that differs from the default or recommended settings. |
+| **High (H)** | Success depends on conditions outside the attacker's control. Examples are winning a race condition, knowing a value the attacker cannot obtain, such as a secret, a token, or a per-request nonce, or an instance configuration that differs from the default or recommended settings. |
 
 ## Privileges required (PR)
 
