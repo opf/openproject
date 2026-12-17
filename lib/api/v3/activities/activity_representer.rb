@@ -87,6 +87,8 @@ module API
 
         property :version, render_nil: true
 
+        property :audience
+
         property :internal,
                  exec_context: :decorator,
                  getter: ->(*) { represented.internal? }

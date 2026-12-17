@@ -20,6 +20,16 @@ properties:
     type: array
     items:
       $ref: './formattable.yml'
+  audience:
+    type: string
+    enum:
+      - regular
+      - internal
+      - email_reply
+    description: |-
+      Who the comment is for: `regular` comments are visible to everyone who can see the work package,
+      `internal` ones only to users with the view_internal_comments permission, and `email_reply` ones
+      were also emailed to the requester and recipients of a help desk work package.
   internal:
     type: boolean
     description: Whether this activity is internal (only visible to users with view_internal_comments permission)
