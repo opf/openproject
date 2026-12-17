@@ -93,7 +93,7 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   #
   # A statement on work packages might then look like this:
   #
-  # WITH work_packages AS (
+  # WITH work_packages AS NOT MATERIALIZED (
   #     [SQL join on work_package_journals, journals and work_packages]
   #   ),
   #   other_cte AS ([...with a FROM work_packages...])
@@ -111,8 +111,12 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   private
 
   def add_historic_model_cte(arel)
-    historic_models_cte = Arel::Nodes::As.new(Arel::Table.new(model.table_name),
-                                              historic_models_statement.arel)
+    # Queries reference the CTE more than once (filters, visibility). Materialized, it would hold every
+    # record at the timestamps without any of their conditions applied.
+    # https://community.openproject.org/wp/PERF-20
+    historic_models_cte = Arel::Nodes::Cte.new(model.table_name,
+                                               historic_models_statement.arel,
+                                               materialized: false)
 
     if arel.ast.with
       arel.ast.with.expr.unshift(historic_models_cte)
