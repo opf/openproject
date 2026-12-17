@@ -97,7 +97,7 @@ Documents also get more options for technical content:
 
 - **Syntax highlighting**: Code blocks highlight the syntax of common programming languages.
 - **Math formulas**: Add math formulas and equations with KaTeX, also with slash commands.
-- **More search results**: When you link a work package in a document, up to 10 results are now shown.
+- **More search results**: When you link a work package in a document, the search now shows up to 10 results.
 
 ### More control over the AI Text Assistant
 
