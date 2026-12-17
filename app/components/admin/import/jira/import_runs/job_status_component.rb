@@ -68,7 +68,10 @@ module Admin::Import::Jira::ImportRuns
               )
               concat(
                 render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |c|
-                  c.with_item(percentage: @job.status == :succeeded ? 100 : @percentage)
+                  c.with_item(
+                    percentage: @job.status == :succeeded ? 100 : @percentage,
+                    bg: @job.status == :discarded ? :danger_emphasis : :success_emphasis
+                  )
                 end
               )
             end)
