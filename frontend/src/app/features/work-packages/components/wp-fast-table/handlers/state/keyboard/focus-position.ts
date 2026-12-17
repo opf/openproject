@@ -38,7 +38,6 @@ export interface NavigableRow {
   kind:RowKind;
   hidden:boolean;
   cellCount:number;
-  /** Cells that keep their column but that arrow keys pass over; every cell is a stop when absent. */
   skipped?:readonly number[];
   expanded:boolean|null;
   groupIdentifier?:string;

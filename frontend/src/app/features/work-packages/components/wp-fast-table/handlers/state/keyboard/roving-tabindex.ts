@@ -35,7 +35,6 @@ import {
 } from 'core-app/features/work-packages/components/wp-fast-table/builders/internal-sort-columns';
 
 export const navigableCellClassName = 'wp-table--navigable-cell';
-/** Marks a navigable cell that keeps its column but that arrow keys pass over, such as an empty sum. */
 export const skippedCellAttribute = 'data-wp-table-skipped-cell';
 export const inlineCreateSelector = 'tbody[wpInlineCreate]';
 export const outsideGridAttribute = 'data-wp-table-outside-grid';
