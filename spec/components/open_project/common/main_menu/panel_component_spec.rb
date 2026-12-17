@@ -50,7 +50,9 @@ RSpec.describe OpenProject::Common::MainMenu::PanelComponent, type: :component d
   let(:system_arguments) { { data: { menus__main_target: "panel", name: "gantt" } } }
 
   before do
-    resolver = ActionView::FixtureResolver.new("test/_menu.html.erb" => "<p><%= name %>/<%= parent_name %></p>")
+    resolver = ActionView::FixtureResolver.new(
+      "test/_menu.html.erb" => "<%# locals: (name:, parent_name:) %><p><%= name %>/<%= parent_name %></p>"
+    )
     vc_test_controller.prepend_view_path(resolver)
   end
 
@@ -61,8 +63,11 @@ RSpec.describe OpenProject::Common::MainMenu::PanelComponent, type: :component d
     page
   end
 
-  it "renders an unlabeled section passing system arguments through" do
+  it "renders a section passing system arguments through, grouped under the parent caption heading" do
     expect(rendered_component).to have_css("section[data-menus--main-target=panel][data-name=gantt]")
+    expect(rendered_component).to have_selector(:role, "group", accessible_name: "Gantt charts") do |group|
+      group.tag_name == "section"
+    end
     expect(rendered_component).to have_no_css("section[aria-label]")
   end
 
@@ -87,6 +92,12 @@ RSpec.describe OpenProject::Common::MainMenu::PanelComponent, type: :component d
       button["data-action"] == "menus--main#ascend" &&
         button["data-menus--main-name-param"] == "gantt" &&
         button["data-tour-selector"] == "main-menu--arrow-left_gantt"
+    end
+  end
+
+  it "links the parent to the entry target from within a heading" do
+    expect(rendered_component).to have_heading("Gantt charts", level: 2) do |heading|
+      heading.has_link?("Gantt charts", href: "/gantt_target")
     end
   end
 
