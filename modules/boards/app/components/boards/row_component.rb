@@ -66,9 +66,7 @@ module Boards
             "test-selector": "board-remove-#{model.id}"
           },
           title: t(:button_delete),
-          aria: {
-            label: t(:button_delete_item, item: model.name)
-          }
+          aria: { label: t(:button_delete_item, item: model.name) }
         )
       end
     end

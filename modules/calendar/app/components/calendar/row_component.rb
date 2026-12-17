@@ -60,7 +60,8 @@ module Calendar
             turbo_confirm: I18n.t(:text_are_you_sure),
             "test-selector": "calendar-remove-#{query.id}"
           },
-          title: t(:button_delete)
+          title: t(:button_delete),
+          aria: { label: t(:button_delete_item, item: model.name) }
         )
       end
     end

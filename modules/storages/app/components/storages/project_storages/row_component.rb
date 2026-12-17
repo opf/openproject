@@ -77,7 +77,8 @@ module Storages::ProjectStorages
               class: "icon icon-delete",
               title: I18n.t(:button_delete),
               data: { controller: "async-dialog" },
-              method: :get
+              method: :get,
+              aria: { label: t(:button_delete_item, item: name) }
     end
   end
 end
