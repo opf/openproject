@@ -29,26 +29,30 @@
 
 module LlmConnections
   module InferenceProviders
-    class DialogComponent < ApplicationComponent
-      include OpTurbo::Streamable
+    class FormFooterComponent < ApplicationComponent
       include OpPrimer::ComponentHelpers
+      include OpTurbo::Streamable
 
-      DIALOG_ID = "llm-inference-provider-dialog"
-
-      alias_method :inference_provider, :model
+      # Only the footer swapped in by Turbo Stream offers the unverified save: the
+      # typed values stay in place there, while a page rendered anew loses them.
+      def save_anyway?
+        options[:offer_unverified] && model.probe_failed? && model.may_save_unverified? && model.errors.size == 1
+      end
 
       private
 
-      def title
-        if inference_provider.persisted?
-          t("admin.inference_providers.dialog.edit_title", title: inference_provider.title)
-        else
-          t("admin.inference_providers.dialog.new_title")
-        end
+      def warning
+        I18n.t("admin.inference_providers.form.unverified_warning", reason: model.errors.full_messages.first)
       end
 
-      def button_caption
-        inference_provider.persisted? ? t(:button_save) : t(:button_create)
+      def label
+        if save_anyway?
+          I18n.t("admin.inference_providers.form.save_anyway")
+        elsif model.persisted?
+          I18n.t("admin.inference_providers.form.validate_and_save")
+        else
+          I18n.t(:button_create)
+        end
       end
     end
   end
