@@ -41,14 +41,14 @@ RSpec.describe StatusReporting::DeliverReportService do
            member_with_roles: { user => role },
            enabled_module_names: %w[work_package_tracking status_reporting])
   end
-  let(:ready) { create(:status, system_key: StatusReporting::Workflow::READY, category: :in_progress) }
+  let(:in_progress) { create(:status, category: :in_progress) }
   let(:sent) { create(:closed_status, system_key: StatusReporting::Workflow::SENT) }
   let(:reporter) { user }
   let(:report) do
     create(:work_package,
            project:,
            type:,
-           status: ready,
+           status: in_progress,
            reporter:,
            start_date: Date.new(2026, 12, 1),
            due_date: Date.new(2026, 12, 31))
@@ -64,27 +64,54 @@ RSpec.describe StatusReporting::DeliverReportService do
   let(:remote) { instance_double(StatusReporting::RemoteClient) }
   let(:service) { described_class.new(user:, work_package: report) }
   let(:receipt) { ServiceResult.success(result: { "workPackageId" => "17" }) }
+  let!(:sent_transition) do
+    create(:status_transition, workflow: project.type_variant(type).workflow, role:, old_status: in_progress, new_status: sent)
+  end
+  let(:automation) do
+    create(:automation, :with_button_trigger).tap do |action|
+      action.actions << Automations::Actions::SendStatusReport.new(values: [connection.id])
+    end
+  end
+  let(:run_automation) { Automations::UpdateWorkPackageService.new(user:, action: automation) }
 
   before do
     login_as(user)
-    create(:status_transition, workflow: project.type_variant(type).workflow, role:, old_status: ready, new_status: sent)
     allow(StatusReporting::RemoteClient).to receive(:new).with(connection:, user:).and_return(remote)
     allow(remote).to receive(:post_report).and_return(receipt)
   end
 
-  it "archives the exact bytes and confirms Sent through the automation", :aggregate_failures do
-    automation = create(:automation, :with_button_trigger)
-    automation.actions << Automations::Actions::SendStatusReport.new(values: [connection.id])
+  it "follows the automation status condition when offering the button", :aggregate_failures do
+    automation.conditions = []
+    automation.save!
     expect(report.automations(user)).to include(automation)
 
-    result = Automations::UpdateWorkPackageService.new(user:, action: automation).call(work_package: report)
+    automation.conditions = [Automations::Conditions::Status.new([sent.id])]
+    automation.save!
+    expect(report.automations(user)).not_to include(automation)
+    expect(automation).not_to be_conditions_fulfilled(report, user)
+
+    automation.conditions = [Automations::Conditions::Status.new([in_progress.id])]
+    automation.save!
+    expect(report.automations(user)).to include(automation)
+    expect(automation).to be_conditions_fulfilled(report, user)
+  end
+
+  it "archives the exact bytes and applies the configured Sent status after delivery", :aggregate_failures do
+    automation.actions << Automations::Actions::Status.new(values: [sent.id])
+    expect(report.automations(user)).to include(automation)
+
+    result = run_automation.call(work_package: report)
 
     expect(result).to be_success
     delivery = StatusReporting::Delivery.archived.sole
     expect(remote).to have_received(:post_report).with(delivery.snapshot)
     expect(JSON.parse(delivery.snapshot)).to include(
       "deliveryId" => delivery.delivery_id,
-      "report" => hash_including("reporter" => hash_including("id" => user.id.to_s), "revision" => 1)
+      "report" => hash_including(
+        "reporter" => hash_including("id" => user.id.to_s),
+        "revision" => 1,
+        "workflowStatus" => hash_including("id" => in_progress.id.to_s)
+      )
     )
     expect(report.reload.status).to eq(sent)
     note = report.journals.pluck(:notes).grep(/delivered to Receiving instance/).sole
@@ -97,38 +124,56 @@ RSpec.describe StatusReporting::DeliverReportService do
     expect(report.automations(user)).not_to include(automation)
   end
 
+  it "retains the report status when the automation only sends the report", :aggregate_failures do
+    expect(run_automation.call(work_package: report)).to be_success
+    expect(StatusReporting::Delivery.archived.sole).to be_acknowledged
+    expect(report.reload.status).to eq(in_progress)
+  end
+
+  it "applies a configured status other than Sent after delivery", :aggregate_failures do
+    draft = create(:status, system_key: StatusReporting::Workflow::DRAFT, category: :in_progress)
+    create(:status_transition, workflow: sent_transition.workflow, role:, old_status: in_progress, new_status: draft)
+    automation.actions << Automations::Actions::Status.new(values: [draft.id])
+
+    expect(run_automation.call(work_package: report)).to be_success
+    expect(StatusReporting::Delivery.archived.sole).to be_acknowledged
+    expect(report.reload.status).to eq(draft)
+  end
+
   it "reuses the same delivery ID and payload when the outcome of the first attempt is unknown", :aggregate_failures do
+    automation.actions << Automations::Actions::Status.new(values: [sent.id])
     allow(remote).to receive(:post_report).and_return(ServiceResult.failure(result: :unavailable, message: "Timeout"), receipt)
-    initial = service.call(connection_id: connection.id)
+    initial = run_automation.call(work_package: report)
     snapshot = StatusReporting::Delivery.sole.snapshot
 
     expect(initial).to be_failure
-    expect(report.reload.status).to eq(ready)
+    expect(report.reload.status).to eq(in_progress)
     expect(StatusReporting::Delivery.archived).to be_empty
 
-    expect(service.call(connection_id: connection.id)).to be_success
+    expect(run_automation.call(work_package: report)).to be_success
     expect(StatusReporting::Delivery.count).to eq(1)
     expect(remote).to have_received(:post_report).with(snapshot).twice
     expect(report.reload.status).to eq(sent)
   end
 
-  it "keeps the previous snapshot and leaves a concurrently edited report Ready", :aggregate_failures do
+  it "keeps the previous snapshot and retains the status of a concurrently edited report", :aggregate_failures do
+    automation.actions << Automations::Actions::Status.new(values: [sent.id])
     original = report.subject
     allow(remote).to receive(:post_report) do
       WorkPackage.find(report.id).update!(subject: "Changed during delivery")
       receipt
     end
 
-    result = service.call(connection_id: connection.id)
+    result = run_automation.call(work_package: report)
 
     expect(result).to be_failure
-    expect(report.reload.status).to eq(ready)
+    expect(report.reload.status).to eq(in_progress)
     first_delivery = StatusReporting::Delivery.archived.sole
     expect(JSON.parse(first_delivery.snapshot).dig("report", "title")).to eq(original)
     expect(report.journals.pluck(:notes).join).to include(first_delivery.delivery_id)
 
     allow(remote).to receive(:post_report).and_return(receipt)
-    expect(service.call(connection_id: connection.id)).to be_success
+    expect(run_automation.call(work_package: report)).to be_success
     second_delivery = StatusReporting::Delivery.archived.order(:revision).last
     expect(second_delivery.revision).to eq(2)
     expect(JSON.parse(second_delivery.snapshot).dig("report", "title")).to eq("Changed during delivery")
@@ -142,14 +187,40 @@ RSpec.describe StatusReporting::DeliverReportService do
 
     expect(service.call(connection_id: connection.id)).to be_failure
     expect(StatusReporting::Delivery.archived.sole).to be_acknowledged
-    expect(report.reload.status).to eq(ready)
+    expect(report.reload.status).to eq(in_progress)
 
     allow(AddWorkPackageNoteService).to receive(:new).and_call_original
     expect(service.call(connection_id: connection.id)).to be_success
     expect(remote).to have_received(:post_report).once
     note = report.reload.journals.pluck(:notes).grep(/delivered to Receiving instance/).sole
     expect(note).to include("<#{connection.url}/work_packages/17>")
-    expect(report.status).to eq(sent)
+    expect(report.status).to eq(in_progress)
+  end
+
+  it "reuses the confirmed delivery when retrying after an invalid status transition", :aggregate_failures do
+    automation.actions << Automations::Actions::Status.new(values: [sent.id])
+    sent_transition.destroy!
+
+    expect(run_automation.call(work_package: report)).to be_failure
+    delivery = StatusReporting::Delivery.archived.sole
+    expect(report.reload.status).to eq(in_progress)
+
+    create(:status_transition, workflow: sent_transition.workflow, role:, old_status: in_progress, new_status: sent)
+    expect(run_automation.call(work_package: report)).to be_success
+
+    expect(StatusReporting::Delivery.archived.sole).to eq(delivery)
+    expect(remote).to have_received(:post_report).with(delivery.snapshot).once
+    expect(report.reload.status).to eq(sent)
+    notes = report.journals.pluck(:notes).grep(/delivered to Receiving instance/)
+    expect(notes.sole).to include("<#{connection.url}/work_packages/17>", delivery.delivery_id)
+  end
+
+  it "requires a sent report to be unlocked before sending again", :aggregate_failures do
+    report.update!(status: sent)
+
+    expect(service).not_to be_available
+    expect(service.call(connection_id: connection.id)).to be_failure
+    expect(remote).not_to have_received(:post_report)
   end
 
   it "rejects a reply that cannot identify a target work package", :aggregate_failures do
@@ -157,7 +228,7 @@ RSpec.describe StatusReporting::DeliverReportService do
 
     expect(service.call(connection_id: connection.id)).to be_failure
     expect(StatusReporting::Delivery.archived).to be_empty
-    expect(report.reload.status).to eq(ready)
+    expect(report.reload.status).to eq(in_progress)
   end
 
   it "does not send if Status Reporting is disabled for the project", :aggregate_failures do

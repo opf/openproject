@@ -7559,21 +7559,20 @@ en:
     delivery:
       activity_with_snapshot: "Status report was delivered to %{destination}. [Open the report in the target system](<%{target}>) · [Download the sent JSON](%{path})"
       errors:
-        changed_during_delivery: "The confirmed delivery was recorded in Activity. The report changed during delivery. Send it again when it is ready."
+        changed_during_delivery: "The confirmed delivery was recorded in Activity. The report changed during delivery. Run the automation again to send the latest version."
         export_forbidden: "You need permission to edit and export this work package to send it."
         legacy_revision_used: "The contents of this revision have changed. Increase the report revision before sending it again."
         missing_connection: "The configured status reporting connection could not be found."
         module_disabled: "Enable the Status Reporting project module before sending a report."
-        must_be_ready: "The status report must be Ready before it can be sent."
         period_required: "Set a start and finish date for the reporting period before sending this report."
         previous_sender_required: "The reporter who started this delivery must retry it to confirm its outcome."
         receipt_missing: "The target did not confirm that the status report was saved."
         remote_error: "The status report could not be delivered. %{message}"
+        report_locked: "Reopen the status report before sending it again."
         report_type_required: "Enable the Status Report export template for this work package type variant before sending a report."
         reporter_mismatch: "Only the reporter assigned to this work package can send this report."
         reporter_required: "Configure and select a reporter before sending this report."
         revision_required: "Configure and set a positive report revision before sending this report."
-        transition_forbidden: "You need permission to move the report from Ready to Sent."
       fields:
         reporter: "Reporter field"
         revision: "Report revision field"

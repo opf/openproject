@@ -387,8 +387,7 @@ module WorkPackages
     end
 
     def confirmed_status_report_delivery?
-      @options[:confirm_status_report_delivery] && model.persisted? && !model.type_id_changed? &&
-        model.status_id_in_database == StatusReporting::Workflow.ready&.id
+      @options[:confirm_status_report_delivery] && model.persisted? && !model.type_id_changed?
     end
 
     def hide_sent_status?(status)

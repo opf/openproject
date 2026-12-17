@@ -56,7 +56,7 @@ module StatusReporting
       activity = record_activity(delivery)
       return activity if activity.failure?
 
-      built_in_report? ? confirm_sent(delivery) : success
+      built_in_report? ? validate_snapshot(delivery) : success
     end
 
     private
@@ -67,7 +67,7 @@ module StatusReporting
       return :module_disabled unless work_package.project.module_enabled?(:status_reporting)
       return :export_forbidden unless can_export_and_edit?
       return :report_type_required unless report_type?
-      return :must_be_ready if built_in_report? && !ready?
+      return :report_locked if work_package.readonly_status?
 
       reporter_error
     end
@@ -90,8 +90,6 @@ module StatusReporting
     end
 
     def built_in_report? = work_package.type.status_report?
-    def ready? = work_package.status_id == Workflow.ready&.id
-    def sent? = work_package.status_id == Workflow.sent&.id
 
     def prepare(connection)
       with_report_lock do
@@ -114,14 +112,6 @@ module StatusReporting
       result
     end
 
-    def can_confirm_sent?
-      status = Workflow.sent
-      return false unless status
-
-      contract = WorkPackages::UpdateContract.new(work_package, user, options: { confirm_status_report_delivery: true })
-      contract.assignable_statuses.exists?(status.id)
-    end
-
     def prepare_delivery(connection)
       deliveries = delivery_scope(connection)
       pending = deliveries.awaiting_completion.order(:revision).first
@@ -131,8 +121,6 @@ module StatusReporting
     end
 
     def prepare_current_delivery(connection, deliveries)
-      return failure(:transition_forbidden) if built_in_report? && !can_confirm_sent?
-
       payload = export_payload
       report = payload.fetch(:report)
       error = validation_error(report)
@@ -275,15 +263,9 @@ module StatusReporting
       I18n.t("status_reporting.delivery.activity_with_snapshot", destination:, target: delivery.target_work_package_url, path:)
     end
 
-    def confirm_sent(delivery)
+    def validate_snapshot(delivery)
       with_report_lock do
-        next success if sent?
-        next failure(:changed_during_delivery) unless current_snapshot?(delivery)
-        next failure(:transition_forbidden) unless can_confirm_sent?
-
-        WorkPackages::UpdateService
-          .new(user:, model: work_package, contract_options: { confirm_status_report_delivery: true })
-          .call(status_id: Workflow.sent.id, send_notifications: false)
+        current_snapshot?(delivery) ? success : failure(:changed_during_delivery)
       end
     end
 
