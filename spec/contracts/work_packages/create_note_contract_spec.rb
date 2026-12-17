@@ -101,7 +101,7 @@ RSpec.describe WorkPackages::CreateNoteContract do
             expect(contract.validate).to be(false)
 
             expect(contract.errors.full_messages)
-              .to eq(["Internal Journal requires at least the Professional enterprise plan."])
+              .to eq(["Comment audience requires at least the Professional enterprise plan."])
           end
         end
 
@@ -110,7 +110,7 @@ RSpec.describe WorkPackages::CreateNoteContract do
             allow(project).to receive(:enabled_internal_comments).and_return(false)
           end
 
-          it_behaves_like "contract is invalid", journal_internal: :feature_disabled_for_project
+          it_behaves_like "contract is invalid", journal_audience: :feature_disabled_for_project
         end
       end
 
@@ -129,7 +129,7 @@ RSpec.describe WorkPackages::CreateNoteContract do
           work_package.journal_audience = "internal"
         end
 
-        it_behaves_like "contract is invalid", journal_internal: :error_unauthorized
+        it_behaves_like "contract is invalid", journal_audience: :error_unauthorized
       end
 
       context "with a regular comment and lacking permissions" do
