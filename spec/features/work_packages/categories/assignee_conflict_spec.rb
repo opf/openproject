@@ -95,10 +95,13 @@ RSpec.describe "Category default assignee resolution", :js do
         click_button I18n.t(:button_apply)
       end
 
+      categories_field.unset_value(ben_category.name, multi: true)
+      expect(page).to have_no_dialog
+
       create_page.save!
       toaster.expect_success("Successful creation.")
 
-      expect(WorkPackage.find_by!(subject: "Categorized")).to have_attributes(assigned_to: nil)
+      expect(WorkPackage.find_by!(subject: "Categorized")).to have_attributes(assigned_to: nil, categories: [ann_category])
     end
 
     it "assigns the chosen default assignee when adding a category with a different default assignee" do
