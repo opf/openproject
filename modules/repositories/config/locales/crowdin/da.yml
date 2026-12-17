@@ -8,7 +8,7 @@ da:
       repositories/provider:
         created_at: Oprettet
         name: Navn
-        webhook_user: Webhook user
+        webhook_user: Webhook-bruger
     errors:
       models: {}
     models:
