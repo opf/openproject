@@ -947,6 +947,7 @@ he:
               forbidden: 'Timestamps contain forbidden values: %{values}'
               format: "%{message}"
               invalid: 'Timestamps contain invalid values: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: The query can only be modified by its owner.
           filters:
             custom_fields:
@@ -1920,7 +1921,7 @@ he:
             title: Create custom fields
           JiraCreateLabelsJob:
             title: Create labels
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
@@ -1939,7 +1940,7 @@ he:
           JiraCreateProjectWorkPackagesJob:
             title: Create work packages for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
           JiraCreateStatusesJob:
@@ -1952,6 +1953,8 @@ he:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Fetch custom fields
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Fetch issue types
           JiraFetchPrioritiesJob:
@@ -2182,8 +2185,8 @@ he:
               rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -2212,8 +2215,8 @@ he:
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
@@ -2691,6 +2694,8 @@ he:
         date: YYYY-MM-DD (ISO 8601 date only)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (any compatible ISO 8601 datetime)
         duration: ISO 8601 duration
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: '"סוג התוכן" הצפוי תריך להיות ''%{content_type}'' אבל הוזן ''%{actual}''.'
       invalid_format: 'תבנית לא חוקית של מאפיין ''%{property}'': תבנית צפוייה לדוגמה ''%{expected_format}'', אבל נכתב ''%{actual}''.'
       invalid_json: The request could not be parsed as JSON.
@@ -4197,6 +4202,10 @@ he:
         passed: Passed
         skipped: Skipped
         warning: Warning
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Mark this view as favorite and add to the saved views sidebar on the left.
@@ -6162,6 +6171,7 @@ he:
   permission_export_work_packages: Export work packages
   permission_header_for_project_module_work_package_tracking: Work packages and Gantt charts
   permission_import_work_packages: Import work packages
+  permission_introspection: Read running OpenProject core version and build SHA
   permission_invite_members_by_email: Invite members by email
   permission_invite_members_by_email_explanation: 'Allows users to invite new members by email. Invited users will receive an email with a link to set their password and activate their account. Depends on the permission to manage members
 

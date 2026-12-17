@@ -946,6 +946,7 @@ fr:
               forbidden: 'Les horodatages contiennent des valeurs interdites : %{values}'
               format: "%{message}"
               invalid: 'Les horodatages contiennent des valeurs non valides : %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: La requête ne peut être modifiée que par son propriétaire.
           filters:
             custom_fields:
@@ -1810,7 +1811,7 @@ fr:
             title: Créer les champs personnalisés
           JiraCreateLabelsJob:
             title: Créer les étiquettes
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Créer les relations parent-enfant pour « %{jira_project_name} »
           JiraCreatePrioritiesJob:
             title: Créer les priorités
@@ -1829,7 +1830,7 @@ fr:
           JiraCreateProjectWorkPackagesJob:
             title: Créer des lots de travaux pour « %{jira_project_name} »
           JiraCreateRelationsJob:
-            title: Créer les relations pour « %{jira_project_name} »
+            title: Créer les autres relations pour « %{jira_project_name} »
           JiraCreateSprintsJob:
             title: Créer les sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1843,8 @@ fr:
             title: Télécharger les pièces jointes des lots de travaux pour « %{jira_project_name} »
           JiraFetchCustomFieldJob:
             title: Récupérer les champs personnalisés
+          JiraFetchEpicChildrenJob:
+            title: Récupérer les éléments enfants des epics
           JiraFetchIssueTypesJob:
             title: Récupérer les types de tickets
           JiraFetchPrioritiesJob:
@@ -2063,8 +2066,8 @@ fr:
               rest_line_text: ''
               title: Récupérer la configuration de Jira
             '10':
-              rest_line_text: Création des relations pour %{projects_number} autres projets
-              title: Créer les relations
+              rest_line_text: Création des autres relations pour %{projects_number} projets supplémentaires
+              title: Créer les autres relations
             '11':
               rest_line_text: Création des saisies de temps pour %{projects_number} autres projets
               title: Créer les saisies de temps
@@ -2093,8 +2096,8 @@ fr:
               rest_line_text: Création des lots de travaux pour %{projects_number} autres projets
               title: Créer les lots de travaux
             '9':
-              rest_line_text: Création des relations parent-enfant à partir des sous-tâches pour %{projects_number} autres projets
-              title: Créer les relations parent-enfant à partir des sous-tâches
+              rest_line_text: Création des relations parent-enfant pour %{projects_number} autres projets
+              title: Créer les relations parent-enfant
       test:
         basic_auth_password_invalid: Mot de passe d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
         basic_auth_username_invalid: Nom d'utilisateur d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
@@ -2565,6 +2568,8 @@ fr:
         date: AAAA-MM-JJ (date ISO 8601 uniquement)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (n'importe quelle date heure compatible ISO 8601)
         duration: durée ISO 8601
+      insufficient_scope: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite la portée « %{required} ».
+      insufficient_scope_any: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite l'une des portées %{accepted}.
       invalid_content_type: CONTENT-TYPE attendu «%{content_type} » , mais est à «%{actual} ».
       invalid_format: 'Format invalide pour la propriété "%{property}" : un format de type "%{expected_format}" est requis, mais la valeur invalide "%{actual}" a été reçue.'
       invalid_json: La demande n'a pas pu être analysée au format JSON.
@@ -4034,6 +4039,10 @@ fr:
         passed: Approuvé
         skipped: Ignoré
         warning: Avertissement
+    summary_component:
+      last_check: 'Dernière vérification : %{datetime}'
+      open_report: Ouvrir le bilan de santé complet
+      run_checks: Lancer les vérifications maintenant
   help_texts:
     views:
       favoured: Marquez cette vue comme favorite et ajoutez-la à la barre latérale des vues enregistrées, à gauche.
@@ -5983,6 +5992,7 @@ fr:
   permission_export_work_packages: Exporter les lots de travaux
   permission_header_for_project_module_work_package_tracking: Lots de travaux et diagrammes de Gantt
   permission_import_work_packages: Importer des lots de travaux
+  permission_introspection: Consulter la version principale d'OpenProject et du build SHA en cours d'exécution
   permission_invite_members_by_email: Inviter des membres par e-mail
   permission_invite_members_by_email_explanation: 'Permet aux utilisateurs d''inviter de nouveaux membres par e-mail. Les utilisateurs invités recevront un e-mail contenant un lien leur permettant de définir leur mot de passe et d''activer leur compte. Cela dépend de l''autorisation de gérer les membres
 

@@ -87,7 +87,6 @@ hu:
     collaboration_token:
       errors:
         collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
         invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
         not_collaborative: The document does not support real-time collaboration.
     delete_dialog:
@@ -166,6 +165,10 @@ hu:
   label_document_title: Cím
   label_document_type: Típus
   label_documents: Dokumentumok
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Dokumentumok kezelése
   permission_view_documents: Dokumetumok megtekintése
   plugin_openproject_documents:

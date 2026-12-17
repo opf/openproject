@@ -946,6 +946,7 @@ es:
               forbidden: 'Las marcas de tiempo contienen valores prohibidos: %{values}'
               format: "%{message}"
               invalid: 'Las marcas de tiempo contienen valores no válidos: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: La vista sólo puede ser modificada por su propietario.
           filters:
             custom_fields:
@@ -1810,7 +1811,7 @@ es:
             title: Crear campos personalizados
           JiraCreateLabelsJob:
             title: Crear etiquetas
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Crear relaciones principal-secundaria para «%{jira_project_name}»
           JiraCreatePrioritiesJob:
             title: Crear prioridades
@@ -1829,7 +1830,7 @@ es:
           JiraCreateProjectWorkPackagesJob:
             title: Crear paquetes de trabajo para «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: Crear relaciones para «%{jira_project_name}»
+            title: Crear otras relaciones para «%{jira_project_name}»
           JiraCreateSprintsJob:
             title: Crear sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1843,8 @@ es:
             title: Descargar archivos adjuntos de paquetes de trabajo para «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: Obtener campos personalizados
+          JiraFetchEpicChildrenJob:
+            title: Obtener elementos secundarios de épicas
           JiraFetchIssueTypesJob:
             title: Obtener tipos de incidencias
           JiraFetchPrioritiesJob:
@@ -2063,8 +2066,8 @@ es:
               rest_line_text: ''
               title: Obtener configuración de Jira
             '10':
-              rest_line_text: Creando relaciones para %{projects_number} proyectos más
-              title: Crear relaciones
+              rest_line_text: Creando otras relaciones para %{projects_number} proyectos más
+              title: Crear otras relaciones
             '11':
               rest_line_text: Creando registros de tiempo para %{projects_number} proyectos más
               title: Crear registros de tiempo
@@ -2093,8 +2096,8 @@ es:
               rest_line_text: Creando paquetes de trabajo para %{projects_number} proyectos más
               title: Crear paquetes de trabajo
             '9':
-              rest_line_text: Creando relaciones principal-secundaria a partir de subtareas para %{projects_number} proyectos más
-              title: Crear relaciones principal-secundaria a partir de subtareas
+              rest_line_text: Creando relaciones principal-secundaria para %{projects_number} proyectos más
+              title: Crear relaciones principal-secundaria
       test:
         basic_auth_password_invalid: Contraseña de autenticación básica no válida. Compruebe sus credenciales en la configuración.
         basic_auth_username_invalid: Nombre de usuario de autenticación básica no válido. Compruebe sus credenciales en la configuración.
@@ -2565,6 +2568,8 @@ es:
         date: AAAA-MM-DD (ISO 8601 fecha solamente)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (cualquier valor de fecha/hora compatible con el formato ISO 8601)
         duration: Duración de la ISO 8601
+      insufficient_scope: 'El token de acceso utilizado para esta solicitud no concede acceso a este recurso. Solo concede los siguientes ámbitos: %{granted}, pero esta solicitud requiere el ámbito «%{required}».'
+      insufficient_scope_any: 'El token de acceso utilizado para esta solicitud no concede acceso a este recurso. Solo concede los siguientes ámbitos: %{granted}, pero esta solicitud requiere uno de los ámbitos %{accepted}.'
       invalid_content_type: Se esperaba que el CONTENT-TYPE fuera '%{content_type}' pero se obtuvo '%{actual}'.
       invalid_format: 'Formato inválido para la propiedad ''%{property}'': Formato esperado como ''%{expected_format}'', pero se recibió ''%{actual}''.'
       invalid_json: La solicitud no se pudo analizar como JSON.
@@ -4028,6 +4033,10 @@ es:
         passed: Aprobado
         skipped: Omitido
         warning: Alerta
+    summary_component:
+      last_check: 'Última comprobación: %{datetime}'
+      open_report: Abrir informe completo de salud
+      run_checks: Realizar comprobaciones ahora
   help_texts:
     views:
       favoured: Marque esta vista como favorita y agréguela a la barra lateral de vistas guardadas de la izquierda.
@@ -5974,6 +5983,7 @@ es:
   permission_export_work_packages: Exportar Paquetes de Trabajo
   permission_header_for_project_module_work_package_tracking: Paquetes de trabajo y diagramas de Gantt
   permission_import_work_packages: Importar paquetes de trabajo
+  permission_introspection: Leer la versión del núcleo de OpenProject en ejecución y construir SHA
   permission_invite_members_by_email: Invitar a miembros por correo electrónico
   permission_invite_members_by_email_explanation: 'Permite a los usuarios invitar a nuevos miembros por correo electrónico. Los usuarios invitados recibirán un correo electrónico con un enlace para establecer su contraseña y activar su cuenta. Depende del permiso para gestionar miembros
 
@@ -8327,7 +8337,7 @@ es:
           automatic_with_children: Fechas determinadas por paquetes de trabajo secundarios.
           automatic_with_predecessor: La fecha de inicio la fija un predecesor.
           manual_mobile: Programado manualmente.
-          manually_scheduled: Programado manualmente. No afectadas por relaciones.
+          manually_scheduled: Programado manualmente. Fechas no afectadas por relaciones.
       blankslate:
         description: Para activar la programación automática, este paquete de trabajo debe tener al menos un predecesor. Entonces se programará automáticamente para que comience después del predecesor más cercano.
         title: Sin predecesores

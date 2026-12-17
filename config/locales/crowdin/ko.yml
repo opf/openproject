@@ -945,6 +945,7 @@ ko:
               forbidden: '타임스탬프에 금지된 값이 포함되어 있습니다: %{values}'
               format: "%{message}"
               invalid: '타임스탬프에 잘못된 값이 포함되어 있습니다: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: 쿼리는 소유자만 수정할 수 있습니다.
           filters:
             custom_fields:
@@ -1700,7 +1701,7 @@ ko:
             title: 사용자 정의 필드 생성
           JiraCreateLabelsJob:
             title: 레이블 생성
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: "'%{jira_project_name}' 프로젝트의 상위-하위 관계 생성"
           JiraCreatePrioritiesJob:
             title: 우선순위 생성
@@ -1719,7 +1720,7 @@ ko:
           JiraCreateProjectWorkPackagesJob:
             title: "'%{jira_project_name}'의 작업 패키지 생성"
           JiraCreateRelationsJob:
-            title: "'%{jira_project_name}'의 관계 생성"
+            title: "'%{jira_project_name}' 프로젝트의 기타 관계 생성"
           JiraCreateSprintsJob:
             title: 스프린트 만들기
           JiraCreateStatusesJob:
@@ -1732,6 +1733,8 @@ ko:
             title: "'%{jira_project_name}'의 작업 패키지 첨부 파일 다운로드"
           JiraFetchCustomFieldJob:
             title: 사용자 정의 필드 가져오기
+          JiraFetchEpicChildrenJob:
+            title: 에픽 하위 항목 가져오기
           JiraFetchIssueTypesJob:
             title: 이슈 유형 가져오기
           JiraFetchPrioritiesJob:
@@ -1944,8 +1947,8 @@ ko:
               rest_line_text: ''
               title: Jira 구성 가져오기
             '10':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 관계 생성
-              title: 관계 생성
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 기타 관계 생성
+              title: 기타 관계 생성
             '11':
               rest_line_text: 추가 %{projects_number}개 프로젝트의 시간 항목 생성
               title: 시간 항목 생성
@@ -1974,8 +1977,8 @@ ko:
               rest_line_text: 추가 %{projects_number}개 프로젝트의 작업 패키지 생성
               title: 작업 패키지 생성
             '9':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 하위 태스크에서 상위-하위 관계 생성
-              title: 하위 태스크에서 상위-하위 관계 생성
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 상위-하위 관계 생성
+              title: 상위-하위 관계 생성
       test:
         basic_auth_password_invalid: 기본 인증 비밀번호가 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.
         basic_auth_username_invalid: 기본 인증 사용자 이름이 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.
@@ -2437,6 +2440,8 @@ ko:
         date: YYYY-MM-DD(ISO 8601 날짜만)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm](호환되는 모든 ISO 8601 날짜/시간)
         duration: ISO 8601 기간
+      insufficient_scope: 이 요청에 사용된 액세스 토큰으로는 이 리소스에 액세스할 수 없습니다. 이 토큰에 부여된 범위는 %{granted}뿐이지만, 이 요청에는 '%{required}' 범위가 필요합니다.
+      insufficient_scope_any: '이 요청에 사용된 액세스 토큰으로는 이 리소스에 액세스할 수 없습니다. 이 토큰에 부여된 범위는 %{granted}뿐이지만, 이 요청에는 다음 범위 중 하나가 필요합니다: %{accepted}'
       invalid_content_type: 예상되는 CONTENT-TYPE 은 '%{content_type}' 이지만, '%{actual}' 을 응답 받았습니다.
       invalid_format: "'%{property}' 속성에 대한 잘못된 형식: '%{expected_format}' 같은 형식이 필요하지만 '%{actual}'이(가) 있습니다."
       invalid_json: 요청을 JSON으로 구문 분석할 수 없습니다.
@@ -3889,6 +3894,10 @@ ko:
         passed: 통과함
         skipped: 건너뜀
         warning: 경고
+    summary_component:
+      last_check: '마지막 확인: %{datetime}'
+      open_report: 전체 상태 보고서 열기
+      run_checks: 지금 검사 실행
   help_texts:
     views:
       favoured: 이 보기를 즐겨찾기로 표시하고 왼쪽의 저장된 보기 사이드바에 추가하십시오.
@@ -5824,6 +5833,7 @@ ko:
   permission_export_work_packages: 작업 패키지 내보내기
   permission_header_for_project_module_work_package_tracking: 작업 패키지 및 Gantt 차트
   permission_import_work_packages: 작업 패키지 가져오기
+  permission_introspection: 실행 중인 OpenProject 코어 버전 읽기 및 SHA 빌드
   permission_invite_members_by_email: 이메일로 멤버 초대
   permission_invite_members_by_email_explanation: '사용자가 이메일로 새로운 멤버를 초대할 수 있습니다. 초대된 사용자는 암호를 설정하고 계정을 활성화하는 링크가 포함된 이메일을 받게 됩니다. 멤버를 관리하는 권한에 따라 다릅니다
 

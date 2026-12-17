@@ -946,6 +946,7 @@ sv:
               forbidden: 'Tidsstämplarna innehåller förbjudna värden: %{values}'
               format: "%{message}"
               invalid: 'Tidsstämplarna innehåller ogiltiga värden: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Frågan kan endast ändras av dess ägare.
           filters:
             custom_fields:
@@ -1810,8 +1811,8 @@ sv:
             title: Create custom fields
           JiraCreateLabelsJob:
             title: Create labels
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Skapa relationer mellan överordnade och underordnade arbetspaket för '%{jira_project_name}'
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
           JiraCreateProjectCategoriesJob:
@@ -1829,7 +1830,7 @@ sv:
           JiraCreateProjectWorkPackagesJob:
             title: Create work packages for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Skapa relationer för '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1843,8 @@ sv:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Fetch custom fields
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Fetch issue types
           JiraFetchPrioritiesJob:
@@ -2063,8 +2066,8 @@ sv:
               rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Skapar relationer i ytterligare %{projects_number} projekt
-              title: Skapa relationer
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -2093,8 +2096,8 @@ sv:
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
             '9':
-              rest_line_text: Skapar relationer mellan överordnade och underordnade arbetspaket utifrån deluppgifter i ytterligare %{projects_number} projekt
-              title: Skapa relationer mellan överordnade och underordnade arbetspaket utifrån deluppgifter
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
@@ -2565,6 +2568,8 @@ sv:
         date: ÅÅÅÅ-MM-DD (endast datum enligt ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (valfritt kompatibelt ISO 8601-datum och -klockslag)
         duration: ISO 8601 varaktighet
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Förväntade att CONTENT-TYPE var "%{content_type}" men erhöll istället "%{actual}".
       invalid_format: 'Ogiltigt format för egenskapen ''%{property}'': förväntat format är ''%{expected_format}'', men fick ''%{actual}''.'
       invalid_json: Begäran kunde inte tolkas som JSON.
@@ -4034,6 +4039,10 @@ sv:
         passed: Godkänd
         skipped: Överhoppad
         warning: Varning
+    summary_component:
+      last_check: 'Senaste kontroll: %{datetime}'
+      open_report: Öppna hela hälsorapporten
+      run_checks: Kör kontroller nu
   help_texts:
     views:
       favoured: Markera den här vyn som favorit och lägg till den i sidofältet med sparade vyer till vänster.
@@ -5979,6 +5988,7 @@ sv:
   permission_export_work_packages: Exportera arbetspaket
   permission_header_for_project_module_work_package_tracking: Arbetspaket och Gantt-diagram
   permission_import_work_packages: Import work packages
+  permission_introspection: Läs körande OpenProject-kärnversion och build-SHA
   permission_invite_members_by_email: Bjud in medlemmar via e-post
   permission_invite_members_by_email_explanation: 'Tillåter användare att bjuda in nya medlemmar via e-post. Inbjudna användare får ett e-postmeddelande med en länk där de kan ange sitt lösenord och aktivera kontot. Kräver behörighet att hantera medlemmar
 

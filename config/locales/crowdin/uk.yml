@@ -952,6 +952,7 @@ uk:
               forbidden: 'Мітки часу містять заборонені значення: %{values}'
               format: "%{message}"
               invalid: 'Мітки часу містять неприпустимі значення: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Запит може змінити лише його власник.
           filters:
             custom_fields:
@@ -2034,7 +2035,7 @@ uk:
             title: Створити користувацькі поля
           JiraCreateLabelsJob:
             title: Створити мітки
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Створити ієрархічні зв’язки для «%{jira_project_name}»
           JiraCreatePrioritiesJob:
             title: Створити пріоритети
@@ -2053,7 +2054,7 @@ uk:
           JiraCreateProjectWorkPackagesJob:
             title: Створити пакети робіт для «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: Створити зв’язки для «%{jira_project_name}»
+            title: Створити інші зв’язки для «%{jira_project_name}»
           JiraCreateSprintsJob:
             title: Створення спринтів
           JiraCreateStatusesJob:
@@ -2066,6 +2067,8 @@ uk:
             title: Завантажити вкладення пакетів робіт для «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: Отримати користувацькі поля
+          JiraFetchEpicChildrenJob:
+            title: Отримати дочірні елементи епіків
           JiraFetchIssueTypesJob:
             title: Отримати типи завдань
           JiraFetchPrioritiesJob:
@@ -2305,8 +2308,8 @@ uk:
               rest_line_text: ''
               title: Отримати конфігурацію Jira
             '10':
-              rest_line_text: Створення зв’язків для решти проєктів (%{projects_number})
-              title: Створити зв’язки
+              rest_line_text: Створення інших зв’язків для решти проєктів (%{projects_number})
+              title: Створити інші зв’язки
             '11':
               rest_line_text: Створення записів обліку часу для решти проєктів (%{projects_number})
               title: Створити записи обліку часу
@@ -2335,8 +2338,8 @@ uk:
               rest_line_text: Створення пакетів робіт для решти проєктів (%{projects_number})
               title: Створити пакети робіт
             '9':
-              rest_line_text: Створення ієрархічних зв’язків на основі підзавдань для решти проєктів (%{projects_number})
-              title: Створити ієрархічні зв’язки на основі підзавдань
+              rest_line_text: Створення ієрархічних зв’язків для решти проєктів (%{projects_number})
+              title: Створити ієрархічні зв’язки
       test:
         basic_auth_password_invalid: Неправильний пароль для базової автентифікації. Перевірте облікові дані в конфігурації.
         basic_auth_username_invalid: Неправильне ім’я користувача для базової автентифікації. Перевірте облікові дані в конфігурації.
@@ -2821,6 +2824,8 @@ uk:
         date: YYYY-MM-DD (ISO 8601 date only)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (будь-який сумісний формат ISO 8601 дати й часу)
         duration: ISO 8601 тривалість
+      insufficient_scope: Маркер доступу, використаний для цього запиту, не надає доступу до цього ресурсу. Він надає лише область (області) %{granted}, а для цього запиту потрібна область «%{required}».
+      insufficient_scope_any: Маркер доступу, використаний для цього запиту, не надає доступу до цього ресурсу. Він надає лише область (області) %{granted}, а для цього запиту потрібна одна з областей %{accepted}.
       invalid_content_type: Очікуваний тип CONTENT-TYPE %{content_type} але отримав %{actual}.
       invalid_format: 'Недійсний формат властивості %{property}: Очікуваний формат на зразок %{expected_format} but got %{actual}'
       invalid_json: Запит не може бути проаналізований як JSON.
@@ -4360,6 +4365,10 @@ uk:
         passed: Пройдено
         skipped: Пропущено
         warning: Попередження
+    summary_component:
+      last_check: 'Остання перевірка: %{datetime}'
+      open_report: Відкрити комплексний звіт про стан справності
+      run_checks: Запустити перевірки зараз
   help_texts:
     views:
       favoured: Позначте це подання як улюблене та додайте на бічну панель збережених подань ліворуч.
@@ -4838,7 +4847,7 @@ uk:
   label_index_by_title: Індекс за назвою
   label_information: Інформація
   label_information_plural: Інформація
-  label_installation_guides: Інструкції із встановлення
+  label_installation_guides: Інструкції зі встановлення
   label_integer: Ціле число
   label_integrations: Інтеграції
   label_interface: Інтерфейс
@@ -6336,6 +6345,7 @@ uk:
   permission_export_work_packages: Експорт робочих пакетів
   permission_header_for_project_module_work_package_tracking: Пакети робіт і діаграми Ґанта
   permission_import_work_packages: Імпортувати пакети робіт
+  permission_introspection: Зчитування даних про запущену версію ядра OpenProject і SHA складання
   permission_invite_members_by_email: Запрошення учасників електронною поштою
   permission_invite_members_by_email_explanation: 'Дозвольте запрошувати нових користувачів електронною поштою. Запрошені користувачі отримають лист із посиланням для встановлення пароля й активації облікового запису. На це налаштування впливає дозвіл на керування користувачами.
 

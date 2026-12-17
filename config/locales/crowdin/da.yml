@@ -946,6 +946,7 @@ da:
               forbidden: 'Tidsstemplerne indeholder ikke-tilladte værdier: %{values}'
               format: "%{message}"
               invalid: 'Tidsstemplerne indeholder ugyldige værdier: %{values}'
+              not_combinable_with_select: Tidsstempler i fortiden kan ikke kombineres med select.
           can_only_be_modified_by_owner: Visningen kan kun ændres af sin ejer.
           filters:
             custom_fields:
@@ -1810,8 +1811,8 @@ da:
             title: Opret brugerdefinerede felter
           JiraCreateLabelsJob:
             title: Opret mærkater
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Opret overordnet-underordnet-relationer for '%{jira_project_name}'
+          JiraCreateParentChildRelationsJob:
+            title: Opret relationer mellem overordnede og underordnede for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Opret prioriteter
           JiraCreateProjectCategoriesJob:
@@ -1829,7 +1830,7 @@ da:
           JiraCreateProjectWorkPackagesJob:
             title: Opret arbejdspakker for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Opret relationer for '%{jira_project_name}'
+            title: Opret andre relationer for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Opret sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1843,8 @@ da:
             title: Hent vedhæftede filer til arbejdspakker for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Hent brugerdefinerede felter
+          JiraFetchEpicChildrenJob:
+            title: Hent underordnede til epics
           JiraFetchIssueTypesJob:
             title: Hent sagstyper
           JiraFetchPrioritiesJob:
@@ -2063,8 +2066,8 @@ da:
               rest_line_text: ''
               title: Hent Jira-konfiguration
             '10':
-              rest_line_text: Opretter relationer for %{projects_number} projekter mere
-              title: Opret relationer
+              rest_line_text: Opretter andre relationer for %{projects_number} projekter mere
+              title: Opret andre relationer
             '11':
               rest_line_text: Opretter tidsregistreringer for %{projects_number} projekter mere
               title: Opret tidsregistreringer
@@ -2093,8 +2096,8 @@ da:
               rest_line_text: Opretter arbejdspakker for %{projects_number} projekter mere
               title: Opret arbejdspakker
             '9':
-              rest_line_text: Opretter overordnet-underordnet-relationer ud fra underopgaver for %{projects_number} projekter mere
-              title: Opret overordnet-underordnet-relationer ud fra underopgaver
+              rest_line_text: Opretter relationer mellem overordnede og underordnede for %{projects_number} projekter mere
+              title: Opret relationer mellem overordnede og underordnede
       test:
         basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér loginoplysningerne i konfigurationen.
         basic_auth_username_invalid: Ugyldigt brugernavn til basic auth. Kontrollér loginoplysningerne i konfigurationen.
@@ -2565,6 +2568,8 @@ da:
         date: ÅÅÅÅ-MM-DD (kun ISO 8601-dato)
         datetime: ÅÅÅÅ-MM-DDThh:mm:ss[.lll][+hh:mm] (et kompatibelt ISO 8601-tidspunkt)
         duration: ISO 8601-varighed
+      insufficient_scope: 'Det adgangstoken, der er brugt til forespørgslen, giver ikke adgang til denne ressource. Det giver kun følgende omfang: %{granted}, men forespørgslen kræver omfanget ''%{required}''.'
+      insufficient_scope_any: 'Det adgangstoken, der er brugt til forespørgslen, giver ikke adgang til denne ressource. Det giver kun følgende omfang: %{granted}, men forespørgslen kræver et af disse omfang: %{accepted}.'
       invalid_content_type: Forventet CONTENT-TYPE skal være '%{content_type}' men fik '%{actual}'.
       invalid_format: 'Ugyldigt format for egenskaben ''%{property}'': forventede format som ''%{expected_format}'', men fik ''%{actual}''.'
       invalid_json: Forespørgslen kunne ikke fortolkes som JSON.
@@ -4036,6 +4041,10 @@ da:
         passed: Bestået
         skipped: Sprunget over
         warning: Advarsel
+    summary_component:
+      last_check: 'Seneste kontrol: %{datetime}'
+      open_report: Åbn hele driftsstatusrapporten
+      run_checks: Kør kontroller nu
   help_texts:
     views:
       favoured: Markér visningen som favorit, og føj den til sidepanelet med gemte visninger til venstre.
@@ -4410,7 +4419,7 @@ da:
   label_duplicate: dublet
   label_duplicated_by: dubleret af
   label_duplicates: dublerer
-  label_edit: Rediger
+  label_edit: Redigér
   label_edit_x: 'Rediger: %{x}'
   label_empty_element: "(tom)"
   label_enable_multi_select: Slå flervalg til/fra
@@ -5982,6 +5991,7 @@ da:
   permission_export_work_packages: Eksportér arbejdspakker
   permission_header_for_project_module_work_package_tracking: Arbejdspakker og Gantt-diagrammer
   permission_import_work_packages: Importér arbejdspakker
+  permission_introspection: Læs kørende OpenProject-kerneversion og build SHA
   permission_invite_members_by_email: Inviter medlemmer via e-mail
   permission_invite_members_by_email_explanation: 'Giver brugerne mulighed for at invitere nye medlemmer via e-mail. Inviterede brugere får en e-mail med et link, hvor de kan angive deres adgangskode og aktivere deres konto. Kræver tilladelsen til at administrere medlemmer
 

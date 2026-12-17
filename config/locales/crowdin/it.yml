@@ -946,6 +946,7 @@ it:
               forbidden: 'Le marche orarie contengono valori proibiti: %{values}'
               format: "%{message}"
               invalid: 'Le marche orarie contengono valori non validi: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: La query può essere modificata solo dal suo proprietario.
           filters:
             custom_fields:
@@ -1810,8 +1811,8 @@ it:
             title: Crea campi personalizzati
           JiraCreateLabelsJob:
             title: Crea etichette
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Crea relazioni tra macro-attività padre e figlie per “%{jira_project_name}”
+          JiraCreateParentChildRelationsJob:
+            title: Crea relazioni gerarchiche per "%{jira_project_name}"
           JiraCreatePrioritiesJob:
             title: Crea priorità
           JiraCreateProjectCategoriesJob:
@@ -1829,7 +1830,7 @@ it:
           JiraCreateProjectWorkPackagesJob:
             title: Crea macro-attività per “%{jira_project_name}”
           JiraCreateRelationsJob:
-            title: Crea relazioni per "%{jira_project_name}"
+            title: Crea altre relazioni per "%{jira_project_name}"
           JiraCreateSprintsJob:
             title: Crea gli sprint
           JiraCreateStatusesJob:
@@ -1842,6 +1843,8 @@ it:
             title: Scarica gli allegati delle macro-attività per “%{jira_project_name}”
           JiraFetchCustomFieldJob:
             title: Recupera i campi personalizzati
+          JiraFetchEpicChildrenJob:
+            title: Recupera gli elementi figli delle epic
           JiraFetchIssueTypesJob:
             title: Recupera i tipi di elementi di lavoro
           JiraFetchPrioritiesJob:
@@ -2063,8 +2066,8 @@ it:
               rest_line_text: ''
               title: Recupera la configurazione di Jira
             '10':
-              rest_line_text: Creazione di relazioni per altri %{projects_number} progetti
-              title: Crea relazioni
+              rest_line_text: Creazione di altre relazioni per altri %{projects_number} progetti
+              title: Crea altre relazioni
             '11':
               rest_line_text: Creazione di registrazioni del tempo per altri %{projects_number} progetti
               title: Crea registrazioni del tempo
@@ -2093,8 +2096,8 @@ it:
               rest_line_text: Creazione di macro-attività per altri %{projects_number} progetti
               title: Crea macro-attività
             '9':
-              rest_line_text: Creazione di relazioni gerarchiche tra macro-attività a partire dalle sottoattività di altri %{projects_number} progetti
-              title: Crea relazioni gerarchiche tra macro-attività a partire dalle sottoattività
+              rest_line_text: Creazione di relazioni gerarchiche per altri %{projects_number} progetti
+              title: Crea relazioni gerarchiche
       test:
         basic_auth_password_invalid: Password per l'autenticazione di base non valida. Verifica le credenziali nella configurazione.
         basic_auth_username_invalid: Nome utente per l'autenticazione di base non valido. Verifica le credenziali nella configurazione.
@@ -2565,6 +2568,8 @@ it:
         date: AAAA-MM-GG (solo date ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (qualsiasi formato data e ora compatibile con ISO 8601)
         duration: Durata ISO 8601
+      insufficient_scope: Il token di accesso usato per questa richiesta non consente l'accesso a questa risorsa. Concede solo gli ambiti %{granted}, ma questa richiesta richiede l'ambito "%{required}".
+      insufficient_scope_any: Il token di accesso usato per questa richiesta non consente l'accesso a questa risorsa. Concede solo gli ambiti %{granted}, ma questa richiesta richiede uno degli ambiti %{accepted}.
       invalid_content_type: Il CONTENT-TYPE avrebbe dovuto essere '%{content_type}', ma si è ottenuto '%{actual}'.
       invalid_format: 'Formato non valido per la proprietà ''%{property}'': previsto un formato del tipo ''%{expected_format}'', rispetto al tipo attuale ''%{actual}''.'
       invalid_json: La richiesta non può essere analizzata come JSON.
@@ -4034,6 +4039,10 @@ it:
         passed: Superato
         skipped: Saltato
         warning: Avviso
+    summary_component:
+      last_check: 'Ultima verifica: %{datetime}'
+      open_report: Apri il report completo sullo stato
+      run_checks: Esegui i controlli ora
   help_texts:
     views:
       favoured: Segna questa vista come preferita e aggiungila alla barra laterale delle viste salvate a sinistra.
@@ -5982,6 +5991,7 @@ it:
   permission_export_work_packages: Esportare macro-attività
   permission_header_for_project_module_work_package_tracking: Macro-attività e diagrammi di Gantt
   permission_import_work_packages: Importa macro-attività
+  permission_introspection: Leggi la versione core di OpenProject e crea SHA
   permission_invite_members_by_email: Invita i membri via email
   permission_invite_members_by_email_explanation: 'Consente agli utenti di invitare nuovi membri tramite email. Gli utenti invitati riceveranno un''email con un link per impostare la password e attivare il proprio account. Dipende dall''autorizzazione a gestire i membri
 

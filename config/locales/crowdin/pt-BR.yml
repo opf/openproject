@@ -946,6 +946,7 @@ pt-BR:
               forbidden: 'Os carimbos de data/hora contêm valores proibidos: %{values}'
               format: "%{message}"
               invalid: 'Os carimbos de data/hora contêm valores inválidos: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: A consulta só pode ser modificada por seu dono.
           filters:
             custom_fields:
@@ -1810,7 +1811,7 @@ pt-BR:
             title: Criar campos personalizados
           JiraCreateLabelsJob:
             title: Criar rótulos
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Criar relações de pai e filho para "%{jira_project_name}"
           JiraCreatePrioritiesJob:
             title: Criar prioridades
@@ -1829,7 +1830,7 @@ pt-BR:
           JiraCreateProjectWorkPackagesJob:
             title: Criar pacotes de trabalho para "%{jira_project_name}"
           JiraCreateRelationsJob:
-            title: Criar relações para "%{jira_project_name}"
+            title: Criar outras relações para "%{jira_project_name}"
           JiraCreateSprintsJob:
             title: Criar sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1843,8 @@ pt-BR:
             title: Baixar anexos do pacote de trabalho para "%{jira_project_name}"
           JiraFetchCustomFieldJob:
             title: Obter campos personalizados
+          JiraFetchEpicChildrenJob:
+            title: Buscar filhos de épicos
           JiraFetchIssueTypesJob:
             title: Obter tipos de issues
           JiraFetchPrioritiesJob:
@@ -2063,8 +2066,8 @@ pt-BR:
               rest_line_text: ''
               title: Obter configuração do Jira
             '10':
-              rest_line_text: Criando relações para mais %{projects_number} projetos
-              title: Criar relações
+              rest_line_text: Criando outras relações para mais %{projects_number} projetos
+              title: Criar outras relações
             '11':
               rest_line_text: Criando entradas de tempo para mais %{projects_number} projetos
               title: Criar entradas de tempo
@@ -2093,8 +2096,8 @@ pt-BR:
               rest_line_text: Criando pacotes de trabalho para mais %{projects_number} projetos
               title: Criar pacotes de trabalho
             '9':
-              rest_line_text: Criando relações de pai e filho a partir das subtarefas para mais %{projects_number} projetos
-              title: Criar relações de pai e filho a partir das subtarefas
+              rest_line_text: Criando relações de pai e filho para mais %{projects_number} projetos
+              title: Criar relações de pai e filho
       test:
         basic_auth_password_invalid: Senha da autenticação básica inválida. Verifique suas credenciais na configuração.
         basic_auth_username_invalid: Nome de usuário da autenticação básica inválido. Verifique suas credenciais na configuração.
@@ -2565,6 +2568,8 @@ pt-BR:
         date: AAAA-MM-DD (somente data no formato ISO 8601)
         datetime: AAAA-MM-DDThh:mm:ss[.lll][+hh:mm] (qualquer data e hora compatível com a ISO 8601)
         duration: Duração ISO 8601
+      insufficient_scope: O token de acesso usado nesta solicitação não concede acesso a este recurso. Os escopos concedidos são apenas %{granted}, mas esta solicitação requer o escopo "%{required}".
+      insufficient_scope_any: O token de acesso usado nesta solicitação não concede acesso a este recurso. Os escopos concedidos são apenas %{granted}, mas esta solicitação requer um dos escopos %{accepted}.
       invalid_content_type: CONTENT-TYPE esperado '%{content_type}' mas '%{actual}' encontrado.
       invalid_format: 'Formato inválido para a propriedade ''%{property}'': Formato esperado como ''%{expected_format}'', mas tem ''%{actual}''.'
       invalid_json: A solicitação não pôde ser analisada como JSON.
@@ -4036,6 +4041,10 @@ pt-BR:
         passed: Aprovado
         skipped: Ignorando
         warning: Aviso
+    summary_component:
+      last_check: 'Última verificação: %{datetime}'
+      open_report: Abrir relatório completo de integridade
+      run_checks: Executar as verificações agora
   help_texts:
     views:
       favoured: Marque esta visualização como favorita e adicione-a à barra lateral de visualizações salvas à esquerda.
@@ -5984,6 +5993,7 @@ pt-BR:
   permission_export_work_packages: Exportar pacotes de trabalho
   permission_header_for_project_module_work_package_tracking: Pacotes de trabalho e gráficos de Gantt
   permission_import_work_packages: Importar pacotes de trabalho
+  permission_introspection: Leia a versão principal do OpenProject em execução e construa o SHA.
   permission_invite_members_by_email: Convidar membros por e-mail
   permission_invite_members_by_email_explanation: 'Permite que usuários convidem novos membros por e-mail. Os usuários convidados receberão um e-mail com um link para definir sua senha e ativar a conta. Depende da permissão para gerenciar membros
 

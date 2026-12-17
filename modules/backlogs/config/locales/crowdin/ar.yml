@@ -40,6 +40,7 @@ ar:
         origin_source: مصدر المنشأ
         origin_url: رابط المنشأ
         sharing: المشاركة
+        started_at: Start time
         statuses:
           active: نشط
           completed: مكتمل
