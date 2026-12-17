@@ -121,6 +121,82 @@ RSpec.describe StatusReporting::ProvisionProjectService do
     expect(provision.result).to eq(first.result)
   end
 
+  it "resolves the built-in Status Report type by system key when provisioning", :aggregate_failures do
+    type = Type.status_report || create(:type, name: Type::STATUS_REPORT_NAME, system_key: Type::STATUS_REPORT_KEY)
+    source.enabled_module_names = %w[work_package_tracking status_reporting]
+    definitions = document.dig("project", "types")
+    report_definition = definitions.find { |definition| definition["systemKey"] == Type::STATUS_REPORT_KEY }
+    expect(report_definition).to be_present
+    report_definition["type"] = "Source display name"
+
+    result = provision
+
+    expect(result).to be_success
+    expect(result.result).to be_module_enabled(:status_reporting)
+    expect(result.result.project_types.find_by(type:)&.variant).to eq(type.default_variant)
+    expect(provision.result).to eq(result.result)
+  end
+
+  it "provisions a built-in report independently of historical mapped fields", :aggregate_failures do
+    type = Type.status_report || create(:type, name: Type::STATUS_REPORT_NAME, system_key: Type::STATUS_REPORT_KEY)
+    variant = type.default_variant
+    shared_field = create(:work_package_custom_field, name: "Required review note")
+    source_reporter = create(:work_package_custom_field, field_format: "user", name: "Legacy source reporter")
+    source_revision = create(:work_package_custom_field, field_format: "int", name: "Legacy source revision")
+    configure_report_form(variant, reporter: source_reporter, revision: source_revision, shared_field:)
+    source.enabled_module_names = %w[work_package_tracking status_reporting]
+
+    transferred = document.dig("project", "types").find { |definition| definition["systemKey"] == Type::STATUS_REPORT_KEY }
+    shared_reference = StatusReporting::VariantConfiguration.field_reference(shared_field).stringify_keys
+    expect(transferred).to include(
+      "formFields" => [shared_reference],
+      "excludedElements" => [],
+      "requiredAttributes" => [{ "field" => shared_reference }],
+      "reporterField" => nil, "revisionField" => nil
+    )
+
+    target_reporter = create(:work_package_custom_field, field_format: "user", name: "Legacy target reporter")
+    target_revision = create(:work_package_custom_field, field_format: "int", name: "Legacy target revision")
+    configure_report_form(variant, reporter: target_reporter, revision: target_revision, shared_field:)
+    expect(provision).to be_success
+
+    # Versions of the source that still list the legacy fields can provision against the same target.
+    legacy_fields = [source_reporter, source_revision].map do |field|
+      StatusReporting::VariantConfiguration.field_reference(field).stringify_keys
+    end
+    transferred["reporterField"], transferred["revisionField"] = legacy_fields
+    transferred["formFields"].concat(legacy_fields)
+
+    expect(provision).to be_success
+  end
+
+  it "compares built-in report workflow statuses by system key", :aggregate_failures do
+    type = Type.status_report || create(:type, name: Type::STATUS_REPORT_NAME, system_key: Type::STATUS_REPORT_KEY)
+    draft = StatusReporting::Workflow.draft || create(:status, name: "Source Draft", system_key: StatusReporting::Workflow::DRAFT)
+    ordinary_status = create(:status, name: "External review")
+    type.default_variant.workflow.status_transitions.create!(
+      role: create(:project_role), old_status: ordinary_status, new_status: draft
+    )
+    source.enabled_module_names = %w[work_package_tracking status_reporting]
+    transferred = document.dig("project", "types").find { |definition| definition["systemKey"] == Type::STATUS_REPORT_KEY }
+
+    expect(transferred["statuses"]).to include(StatusReporting::Workflow::DRAFT, ordinary_status.name)
+    expect(transferred["statuses"]).not_to include(draft.name)
+    draft.update!(name: "Renamed target Draft")
+
+    expect(provision).to be_success
+  end
+
+  def configure_report_form(variant, reporter:, revision:, shared_field:)
+    variant.form_configuration.reload.custom_fields = [reporter, revision, shared_field]
+    variant.assign_attributes(required_attributes: [reporter.attribute_name, shared_field.attribute_name],
+                              form_configuration_excluded_elements: [revision.attribute_name])
+    variant.pdf_export_templates.update_settings(
+      "status_report", reporter_custom_field_id: reporter.id, revision_custom_field_id: revision.id
+    )
+    variant.save!
+  end
+
   it "collects missing definitions before creating anything", :aggregate_failures do
     type = create(:type)
     source.project_types.create!(type:, variant: type.default_variant)

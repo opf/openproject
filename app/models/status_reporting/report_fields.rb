@@ -38,19 +38,25 @@ module StatusReporting
     end
 
     def reporter
-      return @work_package.reporter if @settings[self.class.setting(:reporter)].blank?
+      return @work_package.reporter if @work_package.status_report? || reporter_field_id.nil?
 
       value = field_value(:reporter)
       value if value.is_a?(User)
     end
 
     def revision
+      return if @work_package.status_report?
+
       value = field_value(:revision)
       value if value.is_a?(Integer) && value.positive?
     end
 
     def reporter_field_id
       @settings[self.class.setting(:reporter)].presence&.to_i
+    end
+
+    def revision_field_id
+      @settings[self.class.setting(:revision)].presence&.to_i
     end
 
     def self.setting(key) = :"#{key}_custom_field_id"

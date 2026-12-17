@@ -298,6 +298,8 @@ Rails.application.reloader.to_prepare do
                      permissible_on: :global
     end
 
+    map.project_module :status_reporting, dependencies: :work_package_tracking
+
     map.project_module :work_package_tracking, order: 90 do |wpt|
       wpt.enabled_by_default!
 

@@ -93,7 +93,13 @@ module StatusReporting
       token = access_token
       return failure(:authorization_needed) if token.failure?
 
-      response = session(token.value!).post(@connection.endpoint(path), json: payload)
+      client = session(token.value!)
+      endpoint = @connection.endpoint(path)
+      response = if payload.is_a?(String)
+                   client.post(endpoint, headers: { "Content-Type" => "application/json" }, body: payload)
+                 else
+                   client.post(endpoint, json: payload)
+                 end
       interpret_response(response)
     end
 

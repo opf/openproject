@@ -4,8 +4,8 @@ post:
   summary: Receive an OpenReport document
   description: |-
     Imports a report and its linked work packages into matching project configurations.
-    The connected user becomes the author when a report is created and appears in its revision journal.
-    The same accepted revision can be replayed idempotently.
+    The connected user becomes the author when a report is created and appears in its journal.
+    The same accepted delivery can be replayed idempotently.
   tags:
     - Status Reporting
   security:
@@ -20,6 +20,7 @@ post:
           properties:
             format: {type: string, enum: [openreport]}
             formatVersion: {type: string, enum: ['0.1']}
+            deliveryId: {type: string, format: uuid}
             source:
               $ref: "../components/schemas/status_reporting_source.yml"
             project:
@@ -56,7 +57,7 @@ post:
                     items: {type: object}
   responses:
     '200':
-      description: The target report was revised, or a previously received revision was replayed.
+      description: The target report was updated, or a previously received delivery was replayed.
       content:
         application/json:
           schema:

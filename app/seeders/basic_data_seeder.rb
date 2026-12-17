@@ -45,6 +45,7 @@ class BasicDataSeeder < CompositeSeeder
       ::BasicData::TypeSeeder,
       ::BasicData::WorkflowSeeder,
       ::BasicData::DefaultFormConfigurationSeeder,
+      ::BasicData::StatusReportingTypeSeeder,
       ::BasicData::PrioritySeeder,
       ::BasicData::SettingSeeder,
       ::BasicData::ProjectCustomFieldSectionSeeder,

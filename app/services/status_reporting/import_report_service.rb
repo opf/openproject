@@ -32,6 +32,7 @@ require "digest"
 module StatusReporting
   class ImportReportService
     Result = Data.define(:work_package, :replayed, :created)
+    DELIVERY_ID_FORMAT = /\A[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\z/i
 
     def initialize(user:, payload:, transfer:)
       @user = user
@@ -45,7 +46,7 @@ module StatusReporting
       project = target_project(@payload["project"]["identifier"])
       @project_reference = @transfer.bind_project(project)
       reference = report_reference
-      if (revision = reference.revisions.find_by(number: @revision))
+      if (revision = received_revision(reference))
         return replay(reference, revision)
       end
 
@@ -55,6 +56,15 @@ module StatusReporting
     end
 
     private
+
+    def received_revision(reference)
+      if @delivery_id && (revision = Revision.find_by(delivery_id: @delivery_id))
+        @transfer.conflict! unless revision.work_package_reference == reference
+        return revision
+      end
+
+      reference.revisions.find_by(number: @revision)
+    end
 
     def import_revision(reference, project)
       type = report_type(project)
@@ -84,6 +94,7 @@ module StatusReporting
       end
 
       validate_revision
+      validate_delivery_id
       validate_period
     end
 
@@ -91,6 +102,15 @@ module StatusReporting
       @revision = @report["revision"]
       unless @revision.is_a?(Integer) && @revision.between?(1, 2_147_483_647) && document_reference?(@report["reporter"])
         @transfer.invalid!("invalid_revision")
+      end
+    end
+
+    def validate_delivery_id
+      return unless @payload.key?("deliveryId")
+
+      @delivery_id = @payload["deliveryId"]
+      unless @delivery_id.is_a?(String) && DELIVERY_ID_FORMAT.match?(@delivery_id)
+        @transfer.invalid!("invalid_payload")
       end
     end
 
@@ -169,7 +189,14 @@ module StatusReporting
     end
 
     def set_report_fields(attributes, project, type)
-      work_package = WorkPackage.new(project:, type:)
+      if type.status_report?
+        attributes[:reporter_id] = @user.id
+      else
+        set_legacy_report_fields(attributes, WorkPackage.new(project:, type:))
+      end
+    end
+
+    def set_legacy_report_fields(attributes, work_package)
       settings = work_package.type_variant.pdf_export_templates.settings_for("status_report")
       configured = {
         revision_custom_field_id: ["int", @revision],
@@ -294,11 +321,15 @@ module StatusReporting
     end
 
     def record_revision(report, reference)
-      note = I18n.t("status_reporting_import.imported_revision", revision: @revision)
+      note = if @delivery_id
+               I18n.t("status_reporting_import.received_report", delivery_id: @delivery_id)
+             else
+               I18n.t("status_reporting_import.imported_revision", revision: @revision)
+             end
       journal = Journals::CreateService.new(report, @user).call(notes: note, skip_aggregation: true)
       @transfer.ensure_success(journal)
       reference.update!(work_package: report, revision: @revision)
-      reference.revisions.create!(number: @revision, payload_digest:)
+      reference.revisions.create!(number: @revision, delivery_id: @delivery_id, payload_digest:)
     end
 
     def timestamp(value)

@@ -30,7 +30,7 @@
 require "spec_helper"
 
 RSpec.describe "Project status reporting settings", :skip_csrf, type: :rails_request do
-  let(:project) { create(:project, identifier: "DELIVERY") }
+  let(:project) { create(:project, identifier: "DELIVERY", enabled_module_names: %w[work_package_tracking status_reporting]) }
   let!(:connection) do
     StatusReporting::Connection.create!(
       name: "Receiving instance",
@@ -58,14 +58,26 @@ RSpec.describe "Project status reporting settings", :skip_csrf, type: :rails_req
 
       post provision_status_reporting_project_path(project_id: project), params: { connection_id: connection.id }
 
+      expect(response).to redirect_to(project_settings_general_path(project))
+      expect(flash[:notice]).to eq("The project is ready for status reporting on Receiving instance.")
       expect(remote).to have_received(:provision_project).with(
         hash_including(
           format: "openproject-project-configuration",
           project: hash_including(identifier: project.identifier)
         )
       )
+    end
+
+    it "hides provisioning and explains the missing module on direct access", :aggregate_failures do
+      project.enabled_module_names = %w[work_package_tracking]
+      get project_settings_general_path(project)
+
+      expect(response.body).not_to include("Connect account for Receiving instance")
+
+      post provision_status_reporting_project_path(project_id: project), params: { connection_id: connection.id }
+
       expect(response).to redirect_to(project_settings_general_path(project))
-      expect(flash[:notice]).to eq("The project is ready for status reporting on Receiving instance.")
+      expect(flash[:alert]).to include("Enable Status Reporting")
     end
   end
 

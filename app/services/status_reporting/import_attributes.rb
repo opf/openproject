@@ -54,9 +54,7 @@ module StatusReporting
     end
 
     def work_package_attributes(data, project, type)
-      reference = data["workflowStatus"]
-      status_name = reference["name"] if reference.is_a?(Hash)
-      status = unique_match(Status.where(name: status_name), status_name || "status")
+      status = match_reference(Status.all, data["workflowStatus"], "status")
       work_package = WorkPackage.new(project:, type:)
       mapped = standard_attributes(data, WORK_PACKAGE_ATTRIBUTES)
       mapped.merge(type_id: type.id, status_id: status.id)
@@ -64,12 +62,21 @@ module StatusReporting
     end
 
     def work_package_type(data, project)
-      reference = data["type"]
-      name = reference["name"] if reference.is_a?(Hash)
-      unique_match(project.enabled_types.where(name:), name || "type")
+      match_reference(project.enabled_types, data["type"], "type")
     end
 
     private
+
+    def match_reference(collection, reference, fallback_name)
+      @transfer.invalid!("invalid_payload") unless reference.is_a?(Hash)
+
+      name = reference["name"]
+      system_key = reference["systemKey"]
+      @transfer.invalid!("invalid_payload") unless name.is_a?(String) && (system_key.nil? || system_key.is_a?(String))
+
+      criteria = system_key.present? ? { system_key: } : { name: }
+      unique_match(collection.where(criteria), name.presence || fallback_name)
+    end
 
     def standard_attributes(data, mapping)
       mapping.each_with_object({}) do |(source, target), attributes|

@@ -33,6 +33,8 @@ class WorkPackage::Exports::StatusReportData
   attr_reader :work_package
 
   def self.enabled_for?(work_package)
+    return false if work_package.status_report? && !work_package.project&.module_enabled?(:status_reporting)
+
     variant = work_package.type_variant
     return false if variant.nil?
 

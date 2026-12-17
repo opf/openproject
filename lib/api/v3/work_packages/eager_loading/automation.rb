@@ -49,7 +49,7 @@ module API
           def automations
             @automations ||= ::Automation
                              .available_conditions
-                             .inject(::Automation.with_button_trigger.includes(:triggers)) do |scope, condition|
+                             .inject(::Automation.with_button_trigger.includes(:actions, :triggers)) do |scope, condition|
               scope.merge(condition.automation_scope(work_packages, User.current))
             end
           end

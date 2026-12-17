@@ -99,7 +99,7 @@ module StatusReporting
 
     def valid_variant_attributes?(variant)
       %w[type workflow form].all? { |key| nonempty_string?(variant[key]) } &&
-        optional_strings?(variant, %w[name description]) &&
+        optional_strings?(variant, %w[name description systemKey]) &&
         %w[projectOwned statusReportEnabled].all? { |key| boolean?(variant[key]) } &&
         list?(variant["statuses"]) { |name| nonempty_string?(name) }
     end
@@ -151,9 +151,10 @@ module StatusReporting
 
     def resolve_variants
       definitions = data.fetch("types")
-      error(:duplicate_types) if definitions.pluck("type").map(&:downcase).tally.values.any? { |count| count > 1 }
-
-      definitions.map { |definition| resolve_variant(definition) }
+      variants = definitions.filter_map { |definition| resolve_variant(definition) }
+      type_ids = variants.map { |variant| (variant[:type] || variant.fetch(:variant).type).id }
+      error(:duplicate_types) if type_ids.uniq.size != type_ids.size
+      variants
     end
 
     def existing_project
@@ -164,11 +165,28 @@ module StatusReporting
       return unauthorized unless user.allowed_in_project?(:edit_project, project)
 
       configuration = ProjectConfiguration.new(project, current_user: user).configuration.deep_stringify_keys
-      if project.project? && configuration == data.slice(*configuration.keys)
+      if project.project? && configurations_match?(configuration)
         ServiceResult.success(result: project)
       else
         conflict(:project_conflict, name: data.fetch("identifier"))
       end
+    end
+
+    def configurations_match?(configuration)
+      expected = data.slice(*configuration.keys)
+      configuration.except("types") == expected.except("types") &&
+        comparable_variants(configuration.fetch("types")) == comparable_variants(expected.fetch("types"))
+    end
+
+    def comparable_variants(variants)
+      variants.map { |definition| comparable_variant(definition) }.sort_by { |definition| definition.fetch("type") }
+    end
+
+    def comparable_variant(definition)
+      key = definition["systemKey"]
+      return definition unless key == Type::STATUS_REPORT_KEY
+
+      VariantConfiguration.without_legacy_report_fields(definition).merge("type" => key)
     end
 
     def find_parent
@@ -198,12 +216,13 @@ module StatusReporting
     end
 
     def resolve_variant(definition)
-      type = named_reference(Type.all, :type, definition.fetch("type"))
-      workflow = named_reference(Workflow.all, :workflow, definition.fetch("workflow"))
+      type = resolve_type(definition)
+      workflow = named_reference(::Workflow.all, :workflow, definition.fetch("workflow"))
       form = named_reference(FormConfiguration.all, :form, definition.fetch("form"))
-      validate_workflow(workflow, definition.fetch("statuses")) if workflow
+      validate_workflow(workflow, type, definition.fetch("statuses")) if workflow
       return unless type && workflow && form
 
+      definition = VariantConfiguration.without_legacy_report_fields(definition) if type.status_report?
       if definition.fetch("projectOwned")
         resolve_project_variant(type, workflow, form, definition)
       else
@@ -211,8 +230,17 @@ module StatusReporting
       end
     end
 
-    def validate_workflow(workflow, names)
-      available = workflow.statuses.pluck(:name)
+    def resolve_type(definition)
+      name = definition.fetch("type")
+      if (key = definition["systemKey"]).present?
+        unique_reference(Type.where(system_key: key), :type, name)
+      else
+        named_reference(Type.all, :type, name)
+      end
+    end
+
+    def validate_workflow(workflow, type, names)
+      available = VariantConfiguration.workflow_statuses(workflow, type:)
       (names - available).each { |name| error(:missing_status, name:, workflow: workflow.name) }
       error(:different_workflow, name: workflow.name) if (available - names).present?
     end
@@ -226,9 +254,15 @@ module StatusReporting
                 end
       return unless variant
 
-      configuration = VariantConfiguration.new(variant, current_user: user).export.deep_stringify_keys
-      error(:different_variant, name: variant.composite_name) if configuration != definition
+      error(:different_variant, name: variant.composite_name) unless global_variant_matches?(variant, definition)
       { variant: }
+    end
+
+    def global_variant_matches?(variant, definition)
+      configuration = VariantConfiguration.new(variant, current_user: user).export.deep_stringify_keys
+      return configuration.except("systemKey") == definition unless definition.key?("systemKey")
+
+      comparable_variant(configuration) == comparable_variant(definition)
     end
 
     def resolve_project_variant(type, workflow, form, definition)
@@ -310,30 +344,34 @@ module StatusReporting
     end
 
     def create_project
+      identifier, name, description, status_code, status_explanation, progress_percent =
+        data.values_at("identifier", "name", "description", "status", "statusDescription", "progressPercent")
       ::Projects::CreateService.new(user:).call(
         workspace_type: "project",
-        identifier: data.fetch("identifier"),
-        name: data.fetch("name"),
-        description: data["description"],
-        status_code: data["status"],
-        status_explanation: data["statusDescription"],
-        progress_percent: data["progressPercent"],
+        identifier:,
+        name:,
+        description:,
+        status_code:,
+        status_explanation:,
+        progress_percent:,
         parent:,
         public: false,
+        enabled_module_names: Setting.default_projects_modules - ["status_reporting"],
         project_types: [],
         send_notifications: false
       )
     end
 
     def configure_project(project, fields, variants)
-      configure_modules(project)
+      modules = data.fetch("enabledModules")
+      configure_modules(project, modules - ["status_reporting"])
         .bind { configure_project_fields(project, fields) }
         .bind { configure_variants(project, variants) }
+        .bind { configure_modules(project, modules) }
         .map { project }
     end
 
-    def configure_modules(project)
-      modules = data.fetch("enabledModules")
+    def configure_modules(project, modules)
       return ServiceResult.success if project.enabled_module_names.sort == modules.sort
 
       ::Projects::EnabledModulesService.new(user:, model: project).call(enabled_modules: modules)

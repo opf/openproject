@@ -112,7 +112,11 @@ class Automation < ApplicationRecord
   end
 
   def conditions_fulfilled?(work_package, user)
-    conditions.all? { |c| c.fulfilled_by?(work_package, user) }
+    conditions.all? { |c| c.fulfilled_by?(work_package, user) } && actions_available?(work_package, user)
+  end
+
+  def actions_available?(work_package, user)
+    actions.grep(Automations::Actions::SendStatusReport).all? { |step| step.available_for?(work_package:, user:) }
   end
 
   def self.available_conditions

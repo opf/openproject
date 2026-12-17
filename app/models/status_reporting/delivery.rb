@@ -31,7 +31,25 @@ module StatusReporting
   class Delivery < ApplicationRecord
     self.table_name = "status_reporting_deliveries"
 
-    belongs_to :connection
+    belongs_to :connection, optional: true
     belongs_to :work_package
+    belongs_to :actor, class_name: "User", optional: true
+
+    attr_readonly :delivery_id, :snapshot, :content_digest, :destination_name, :destination_url,
+                  :actor_id, :work_package_id, :revision, :period_start, :period_end
+
+    scope :archived, -> { with_snapshot.where.not(acknowledged_at: nil) }
+    scope :with_snapshot, -> { where.not(snapshot: nil) }
+    scope :awaiting_completion, -> { where(activity_recorded_at: nil, rejected_at: nil) }
+
+    def acknowledged? = acknowledged_at.present?
+
+    def target_work_package_url
+      return unless target_work_package_id && destination_url.present?
+
+      uri = URI.parse(destination_url)
+      uri.path = "#{uri.path.chomp('/')}/work_packages/#{target_work_package_id}"
+      uri.to_s
+    end
   end
 end

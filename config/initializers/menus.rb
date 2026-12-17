@@ -848,6 +848,17 @@ Redmine::MenuManager.map :project_menu do |menu|
             last: true,
             caption: :label_all_open_wps
 
+  menu.push :status_reporting,
+            ->(project) { Rails.application.routes.url_helpers.project_status_reporting_path(project) },
+            caption: :project_module_status_reporting,
+            after: :work_packages,
+            icon: "checklist",
+            skip_permissions_check: true,
+            if: ->(project) {
+              project.module_enabled?(:status_reporting) &&
+                User.current.allowed_in_project?(:view_work_packages, project)
+            }
+
   menu.push :news,
             { controller: "/news", action: "index" },
             caption: :label_news_plural,

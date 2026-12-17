@@ -90,6 +90,7 @@ class TypeVariant < ApplicationRecord
   validate :only_one_variant_enabled_in_new_projects
   validate :base_variant_is_never_owned
   validate :owned_variant_is_never_enabled_in_new_projects
+  validate :status_report_is_enabled_by_project_module
 
   scopes :switch_targets
 
@@ -202,6 +203,10 @@ class TypeVariant < ApplicationRecord
 
   private
 
+  def default_group_key(key)
+    type&.status_report? && key.to_s == "reporter" ? :people : super
+  end
+
   def base_variant_has_no_name
     return if is_default_variant? == variant_name.nil?
 
@@ -224,6 +229,12 @@ class TypeVariant < ApplicationRecord
     return unless enabled_in_new_projects? && project_id.present?
 
     errors.add(:enabled_in_new_projects, :not_available_to_project_owned_variant)
+  end
+
+  def status_report_is_enabled_by_project_module
+    if enabled_in_new_projects? && type&.status_report?
+      errors.add(:enabled_in_new_projects, :managed_by_status_reporting_module)
+    end
   end
 
   # A type's own configuration belongs to the type, so no single project may own it.

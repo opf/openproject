@@ -59,6 +59,47 @@ RSpec.describe WorkPackages::UpdateContract do
   let(:user) { persisted_user }
   let(:permissions) { %i[view_work_packages edit_work_packages assign_versions] }
 
+  describe "a built-in status report" do
+    shared_let(:report_type) { create(:type, name: "Status Report", system_key: Type::STATUS_REPORT_KEY) }
+    shared_let(:draft) { create(:status, name: "Draft", system_key: StatusReporting::Workflow::DRAFT) }
+    shared_let(:ready) { create(:status, name: "Ready to send", system_key: StatusReporting::Workflow::READY) }
+    shared_let(:sent) { create(:status, name: "Sent", system_key: StatusReporting::Workflow::SENT) }
+    let(:work_package) { create(:work_package, project: persisted_project, type: report_type, status: ready) }
+
+    before do
+      persisted_project.project_types.find_or_create_by!(type: report_type)
+      role = user.roles_for_work_package(work_package).first
+      workflow = report_type.default_variant.workflow
+      create(:status_transition, workflow:, role:, old_status: ready, new_status: sent)
+      create(:status_transition, workflow:, role:, old_status: sent, new_status: draft)
+    end
+
+    it "allows the native reporter to be set" do
+      work_package.reporter = user
+
+      expect(described_class.new(work_package, user)).to be_valid
+    end
+
+    it "reserves Sent for confirmed deliveries", :aggregate_failures do
+      expect(described_class.new(work_package, user).assignable_statuses).not_to include(sent)
+
+      work_package.status = sent
+      expect(described_class.new(work_package, user)).not_to be_valid
+      expect(described_class.new(work_package, user, options: { confirm_status_report_delivery: true })).to be_valid
+    end
+
+    it "allows a permitted reopen and rejects content changes to a sent report in the same update", :aggregate_failures do
+      work_package.update!(status: sent)
+      work_package.status = draft
+      contract = described_class.new(work_package, user)
+      expect(contract).to be_valid
+
+      work_package.subject = "Changed before reopening"
+      expect(contract).not_to be_valid
+      expect(contract.errors.symbols_for(:base)).to include(:readonly_status)
+    end
+  end
+
   describe "validations" do
     describe "general authorization" do
       context "without read access" do

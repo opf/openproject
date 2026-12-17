@@ -30,5 +30,9 @@
 module WorkPackages
   class DeleteContract < ::DeleteContract
     delete_permission :delete_work_packages
+
+    validate do
+      errors.add :base, :readonly_status if model.sent_status_report?
+    end
   end
 end
