@@ -292,6 +292,7 @@ RSpec.describe WorkPackages::UpdateContract do
 
     describe "attachments" do
       shared_let(:existing_attachment) { create(:attachment, container: persisted_work_package) }
+      let(:work_package) { WorkPackage.find(persisted_work_package.id) }
       let(:own_uncontainered_attachment) { create(:attachment, container: nil, author: user) }
 
       shared_examples_for "attachment replacement" do |permission:, valid:|
