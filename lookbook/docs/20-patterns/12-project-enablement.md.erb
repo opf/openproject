@@ -1,6 +1,6 @@
-Many objects in the administration are not available everywhere but only in a selection of projects: work package
+Many objects in the administration are only enabled in a subset of projects: work package
 types, custom fields, project attributes, users and more. Administrators need a way to see in which projects such an
-object is active, to add it to further projects and to remove it again.
+object is enabled in, to add it to further projects and to disable it again.
 
 This page describes the pattern to use for that. The reference implementation is the *Projects* tab of a work
 package type (`/admin/types/:id/projects/edit`, see `app/components/work_package_types/projects_tab`).
@@ -24,10 +24,13 @@ Use `Primer::OpenProject::SubHeader` (or `OpPrimer::QuickFilter::SubHeader` when
 table via a query, as in the reference implementation).
 
 - **Search field**: filters the table by project name and identifier.
-- **Primary action**: a button with a `plus` icon and the visible text "Project". It opens the [add dialog](#add-dialog) asynchronously, see [Dialogs](/lookbook/pages/patterns/dialogs).
-- **Secondary action**: "Enable for all projects" assigns the object to every active project in one step. Once the
-  object is active in all projects, the button turns into "Disable for all projects" (icon `x-circle` instead of
-  `check-circle`) and removes it from all of them. Archived projects are left out in both directions.
+- **Primary action**: a button with a `plus` icon and the visible text "Project". Its `label` (used as the accessible
+  name) is "Add project": it has to contain the visible text, otherwise screen reader and voice control users cannot
+  address the button by what they see. It opens the [add dialog](#add-dialog) asynchronously, see
+  [Dialogs](/lookbook/pages/patterns/dialogs).
+- **Secondary action**: "Enable for all projects" enables the object in every active project in one step. If the
+  object is enabled in all active projects, the button changes to "Disable for all projects" (icon `x-circle` instead
+  of `check-circle`), which removes the object from all of them. Archived projects are not affected by either action.
 
 Leave out the secondary action where enabling everywhere makes no sense for the object.
 
@@ -42,7 +45,7 @@ Leave out the secondary action where enabling everywhere makes no sense for the 
 - The same menu opens on **right-click** on the row and via Shift+F10 or the Context Menu key, see
   [Contextual action menu](/lookbook/pages/patterns/contextual_action_menu).
 - Further columns are optional and only added when they carry object-specific information (e.g. the variant of a
-  type that is used in that project).
+  type that is enabled in that project).
 - Provide a blankslate. Distinguish an empty table ("Not used in any project yet" with a hint to add a project)
   from an empty search result ("No matching projects."), since inviting to add a project is misleading when the table is only
   empty because of the search.
@@ -62,7 +65,7 @@ Leave out the secondary action where enabling everywhere makes no sense for the 
 - The tree is a **multi-select** (`select_variant: :multiple`, the default), so several projects can be added in
   one go. Selections survive changing the search term.
 - Use `select_strategy: :self` on sub trees: selecting a parent does not implicitly select its children. Users who
-  want a whole branch tick the tree's "Include sub-nodes" checkbox instead. The form then submits
+  want a whole branch tick the tree's "Include sub-items" checkbox instead. The form then submits
   `include_sub_items=1` and the controller expands each chosen project to its active descendants.
 - Each selected node is submitted as a JSON payload (`{"nodeId":"42"}`), not as a bare id. Parse the `nodeId` on the
   server and ignore payloads that do not parse.
@@ -73,9 +76,9 @@ See the [FilterableTreeView documentation](/lookbook/pages/components/tree_view/
 details of the tree and [TreeView](/lookbook/pages/components/tree_view/tree_view#submitting-selections-in-a-form)
 for how selected nodes are submitted.
 
-## Selecting projects
-
-Rows can be selected one at a time or several at once, so that an action from the row menu applies to all of them.
+## Selecting projects in the table
+The table described above can also support selecting rows so that administrators can act on several projects at once.
+This is separate from choosing projects in the add dialog. The preview above does not include selection; see the *Projects* tab of a work package type for a working example.
 
 **Behavior**
 
