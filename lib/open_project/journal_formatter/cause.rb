@@ -79,7 +79,7 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
   def caused_change_count
     return 1 unless cause["type"] == Journal::CausedByCategoryDeletion::TYPE && Setting::WorkPackageMultipleCategories.active?
 
-    Array(cause["category_names"]).size.clamp(1..)
+    Array(cause[Journal::CausedByCategoryDeletion.names_key]).size.clamp(1..)
   end
 
   def caused_change_key

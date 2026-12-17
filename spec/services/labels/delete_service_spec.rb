@@ -55,7 +55,7 @@ RSpec.describe Labels::DeleteService, type: :model do
       let(:unaffected_record) { create(:label) }
       let(:job_class) { Labels::JournalizeDeletionJob }
       let(:job_arguments) { { label_id: label.id, label_name: label.name } }
-      let(:affected_work_package_ids) { [create(:labeling, label:).labelable_id] }
+      let(:affected_work_package_ids) { [add_affected_work_package] }
 
       def add_affected_work_package
         create(:labeling, label:).labelable_id
