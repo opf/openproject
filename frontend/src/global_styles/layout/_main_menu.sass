@@ -97,6 +97,11 @@
     flex: 1 1 auto
     min-height: 0
 
+  // Panels that scroll as a whole (BIM) would stick the search over the
+  // sticky header, so it scrolls away with the list instead.
+  .op-submenu--search
+    position: static
+
   // Primer draws the active marker outside the item; keep it inside the
   // scroll container so it isn't clipped.
   > .op-sidebar-nav-list
@@ -106,7 +111,8 @@
 .main-menu--children-menu-header
   position: sticky
   top: 0
-  z-index: 1
+  // Above Primer's list items, which sit at z-index 1.
+  z-index: 2
   display: flex
   align-items: center
   gap: var(--base-size-8)
