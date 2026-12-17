@@ -31,37 +31,12 @@ module Wikis
   module Admin
     module SidePanel
       class HealthStatusComponent < ApplicationComponent
-        include ApplicationHelper
         include OpTurbo::Streamable
-        include OpPrimer::ComponentHelpers
 
         private
 
         def report
           model.health_reports.order(created_at: :asc).last
-        end
-
-        def summary_header
-          case report.tally
-          in { failure: 1.. }
-            { scheme: :critical, text: I18n.t("health_reports.common.checks.failures", count: report.tally[:failure]) }
-          in { warning: 1.. }
-            { scheme: :warning, text: I18n.t("health_reports.common.checks.warnings", count: report.tally[:warning]) }
-          else
-            { scheme: :success, text: I18n.t("health_reports.common.checks.success") }
-          end
-        end
-
-        def summary_description
-          text = if report.healthy?
-                   I18n.t("health_reports.common.summary.success")
-                 elsif report.unhealthy?
-                   I18n.t("health_reports.common.summary.failure")
-                 else
-                   I18n.t("health_reports.common.summary.warning")
-                 end
-
-          "#{text} #{t('.last_check', datetime: helpers.format_time(report.created_at))}"
         end
       end
     end

@@ -33,9 +33,17 @@ RSpec.describe OpenProject::InplaceEdit::SystemArguments do
   let(:arguments) { { truncated: true, rich_text_options: { macros: "wiki" } } }
 
   describe ".verify" do
-    it "returns the signed arguments with symbolized top-level keys" do
+    it "returns the signed arguments with deeply symbolized keys" do
       expect(described_class.verify(described_class.sign(arguments)))
-        .to eq(truncated: true, rich_text_options: { "macros" => "wiki" })
+        .to eq(truncated: true, rich_text_options: { macros: "wiki" })
+    end
+
+    it "can sign the verified arguments again after nested options were added" do
+      verified = described_class.verify(described_class.sign(arguments))
+      verified[:rich_text_options][:macros] = "none"
+
+      expect(described_class.verify(described_class.sign(verified)))
+        .to eq(truncated: true, rich_text_options: { macros: "none" })
     end
 
     it "returns an empty hash for a tampered token" do

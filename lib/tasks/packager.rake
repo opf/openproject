@@ -25,14 +25,13 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "open3"
 namespace :packager do
-  def shell_setup(cmd, raise_on_error: true)
-    out_and_err, status = Open3.capture2e(ENV.fetch("APP_NAME", nil), *cmd)
-
-    if status.exitstatus != 0 && raise_on_error
-      raise "Aborting packager setup due to error in installation. Output: #{out_and_err}"
-    end
+  # These tasks run as the app user, which may not write the configuration:
+  # only root does, because root loads it. Print each setting instead.
+  # packaging/addons/openproject/bin/postinstall, which runs as root, checks
+  # it and stores it with `config:set`.
+  def packager_config_set(key, value)
+    puts "OPENPROJECT_PACKAGER_CONFIG_SET #{key}=#{value}"
   end
 
   ##
@@ -52,7 +51,7 @@ namespace :packager do
 
       # Unset rails request to recompile
       # but keep RECOMPILE_ANGULAR_ASSETS as it's user defined
-      shell_setup(["config:set", 'RECOMPILE_RAILS_ASSETS=""'])
+      packager_config_set("RECOMPILE_RAILS_ASSETS", "")
     end
 
     # Clear any caches
@@ -64,7 +63,7 @@ namespace :packager do
     env_host_name = ENV["SERVER_HOSTNAME"]
     # Write the ENV provided host name as a setting so it is no longer writable
     if env_host_name.present?
-      shell_setup(["config:set", "OPENPROJECT_HOST__NAME=#{env_host_name}"])
+      packager_config_set("OPENPROJECT_HOST__NAME", env_host_name)
     end
 
     # SERVER_PROTOCOL is set by the packager apache2 addon
@@ -72,16 +71,16 @@ namespace :packager do
     if ENV["SERVER_PROTOCOL_HTTPS_NO_HSTS"]
       # Allow setting only HTTPS setting without enabling FORCE__SSL
       # due to external proxy configuration. This avoids activation of HSTS headers.
-      shell_setup(["config:set", "OPENPROJECT_HTTPS=true"])
-      shell_setup(["config:set", "OPENPROJECT_HSTS=false"])
+      packager_config_set("OPENPROJECT_HTTPS", "true")
+      packager_config_set("OPENPROJECT_HSTS", "false")
     elsif ENV["SERVER_PROTOCOL_FORCE_HTTPS"] || ENV.fetch("SERVER_PROTOCOL", Setting.protocol) == "https"
       # Allow overriding the protocol setting from ENV
       # to allow instances where SSL is terminated earlier to respect that setting
-      shell_setup(["config:set", "OPENPROJECT_HTTPS=true"])
-      shell_setup(["config:set", "OPENPROJECT_HSTS=true"])
+      packager_config_set("OPENPROJECT_HTTPS", "true")
+      packager_config_set("OPENPROJECT_HSTS", "true")
     else
-      shell_setup(["config:set", "OPENPROJECT_HTTPS=false"])
-      shell_setup(["config:set", "OPENPROJECT_HSTS=false"])
+      packager_config_set("OPENPROJECT_HTTPS", "false")
+      packager_config_set("OPENPROJECT_HSTS", "false")
     end
 
     # Run customization step, if it is defined.
@@ -102,7 +101,7 @@ namespace :packager do
         # but most of our packager setup scripts require it, thus remove it here.
         new_root = relative_root.chomp("/")
 
-        shell_setup(["config:set", "RAILS_RELATIVE_URL_ROOT=#{new_root}"])
+        packager_config_set("RAILS_RELATIVE_URL_ROOT", new_root)
       end
     end
 
