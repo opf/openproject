@@ -68,6 +68,21 @@ RSpec.describe WorkPackages::CommentAudiences do
     end
   end
 
+  describe ".resolve" do
+    it "is the regular comment when no audience is asked for" do
+      expect(described_class.resolve(nil)).to be_a(WorkPackages::CommentAudiences::Regular)
+      expect(described_class.resolve("")).to be_a(WorkPackages::CommentAudiences::Regular)
+    end
+
+    it "finds the audience asked for" do
+      expect(described_class.resolve("letter")).to eq(letter)
+    end
+
+    it "finds nothing for an unknown key instead of falling back" do
+      expect(described_class.resolve("Internal")).to be_nil
+    end
+  end
+
   describe ".default" do
     it "is the regular comment" do
       expect(described_class.default).to be_a(WorkPackages::CommentAudiences::Regular)

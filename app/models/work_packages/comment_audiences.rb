@@ -41,6 +41,8 @@ module WorkPackages
         registry[key.to_s]
       end
 
+      def resolve(key) = key.blank? ? default : find(key)
+
       def default
         registry.fetch("regular")
       end
