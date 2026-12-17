@@ -68,9 +68,14 @@ RSpec.describe Journal do
   end
 
   describe ".unrestricted" do
+    let(:work_package) { create(:work_package) }
+    let!(:regular) { create(:work_package_journal, journable: work_package, version: 2, audience: :regular) }
+    let!(:internal) { create(:work_package_journal, journable: work_package, version: 3, audience: :internal) }
+    let!(:email_reply) { create(:work_package_journal, journable: work_package, version: 4, audience: :email_reply) }
+
     it "finds the comments everyone who can see the work package can see" do
-      expect(described_class.unrestricted.to_sql).to include("'regular'", "'email_reply'")
-      expect(described_class.unrestricted.to_sql).not_to include("'internal'")
+      expect(work_package.journals.unrestricted).to include(regular, email_reply)
+      expect(work_package.journals.unrestricted).not_to include(internal)
     end
   end
 

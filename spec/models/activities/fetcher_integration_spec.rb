@@ -73,6 +73,19 @@ RSpec.describe Activities::Fetcher, "integration", with_config: { scm: { subvers
                          type_id: work_package.type_id,
                          project_id: work_package.project_id))
     end
+    let(:email_reply) do
+      create(:work_package_journal,
+             journable: work_package,
+             user: admin,
+             notes: "Reply to the requester",
+             audience: :email_reply,
+             version: 3,
+             data: build(:journal_work_package_journal,
+                         subject: work_package.subject,
+                         status_id: work_package.status_id,
+                         type_id: work_package.type_id,
+                         project_id: work_package.project_id))
+    end
 
     subject(:event_journables) { instance.events(from: 30.days.ago, to: 1.day.from_now).map { it.journal.journable } }
 
@@ -159,10 +172,15 @@ RSpec.describe Activities::Fetcher, "integration", with_config: { scm: { subvers
 
           # make sure internal_note is created
           internal_note
+          email_reply
         end
 
         it "does not find events with internal journals" do
           expect(instance.events.map(&:journal).select(&:internal?)).to be_empty
+        end
+
+        it "finds events with email replies" do
+          expect(instance.events.map(&:journal)).to include(email_reply)
         end
       end
 
