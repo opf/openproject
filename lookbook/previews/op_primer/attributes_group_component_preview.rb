@@ -44,5 +44,19 @@ module OpPrimer
     def with_header; end
 
     def with_long_values; end
+
+    def condensed
+      render(OpPrimer::AttributesGroupComponent.new(padding: :condensed)) do |component|
+        component.with_attribute(key: "Some key") { "A value" }
+        component.with_attribute(key: "A considerably longer key") { "Another value" }
+      end
+    end
+
+    def muted
+      render(OpPrimer::AttributesGroupComponent.new(scheme: :muted)) do |component|
+        component.with_attribute(key: "Some key") { "A value" }
+        component.with_attribute(key: "A considerably longer key") { "Another value" }
+      end
+    end
   end
 end

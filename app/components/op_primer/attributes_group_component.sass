@@ -1,5 +1,11 @@
+.AttributesGroupWrap
+  display: flex
+  flex-direction: column
+  row-gap: var(--stack-gap-normal)
+
 .AttributesGroupItem
   display: flex
+  column-gap: var(--base-size-16)
   overflow: hidden
 
   @media screen and (max-width: $breakpoint-sm)
@@ -9,7 +15,6 @@
     display: flex
     flex-basis: 140px
     flex-grow: 1
-    padding: var(--stack-padding-condensed) 0
     font-weight: var(--base-text-weight-semibold, 600)
     overflow-wrap: break-word
     hyphens: auto
@@ -25,7 +30,6 @@
 
   .AttributesGroupItem-value
     flex: 100 1 260px
-    padding: var(--stack-padding-condensed) 0
     height: 100%
     @include text-shortener(false)
 
@@ -38,18 +42,15 @@
     font-weight: var(--base-text-weight-normal, 400)
 
 .AttributesGroup--condensed
-  .AttributesGroupItem
-    .AttributesGroupItem-key,
-    .AttributesGroupItem-value
-      padding: var(--base-size-2) 0
+  .AttributesGroupWrap
+    row-gap: var(--stack-gap-condensed)
 
-    .AttributesGroupItem-key
-      @media screen and (min-width: $breakpoint-sm)
-        flex-basis: 100px
-        padding-right: var(--base-size-16)
+  .AttributesGroupItem-key
+    @media screen and (min-width: $breakpoint-sm)
+      flex-basis: 100px
 
-      @media screen and (min-width: $breakpoint-md)
-        flex-basis: 120px
+    @media screen and (min-width: $breakpoint-md)
+      flex-basis: 120px
 
-      @media screen and (min-width: $breakpoint-lg)
-        flex-basis: 160px
+    @media screen and (min-width: $breakpoint-lg)
+      flex-basis: 160px
