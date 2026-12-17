@@ -149,6 +149,17 @@ RSpec.describe FillFromGithub, type: :model do
       expect(provider.options).not_to have_key("github_access_token")
     end
 
+    context "with blank webhook user and access token", with_settings: {
+      plugin_openproject_github_integration: { github_user_id: "", webhook_secret: "it's s3cret" }
+    } do
+      it "marks the webhook user and API token as configured without values" do
+        migrate
+        expect(provider.options).to include("webhook_user_id" => nil, "api_token" => nil)
+        expect(provider).to be_webhook_user_configured
+        expect(provider).to be_api_token_configured
+      end
+    end
+
     it "copies duplicated GitHub users only once, keeping the most recently updated one" do
       migrate
       expect(Repositories::User.where(external_id: alice.github_id.to_s).sole).to have_attributes(

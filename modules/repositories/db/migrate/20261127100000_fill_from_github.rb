@@ -69,10 +69,11 @@ class FillFromGithub < ActiveRecord::Migration[8.1]
   end
 
   def provider_options(settings, base_url)
-    options = settings.except("github_user_id", "github_access_token").merge("url" => base_url)
-    options["webhook_user_id"] = settings["github_user_id"] if settings.key?("github_user_id")
-    options["api_token"] = settings["github_access_token"] if settings["github_access_token"].present?
-    options
+    settings.except("github_user_id", "github_access_token").merge(
+      "url" => base_url,
+      "webhook_user_id" => settings["github_user_id"].presence,
+      "api_token" => settings["github_access_token"].presence
+    )
   end
 
   def insert_users(provider_id)
