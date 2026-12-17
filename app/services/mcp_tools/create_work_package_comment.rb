@@ -59,7 +59,7 @@ module McpTools
       work_package = WorkPackage.visible(current_user).find_by_display_id(work_package_id)
       return Failure("The given work package could not be found.") if work_package.nil?
 
-      audience = internal ? Journal::INTERNAL_AUDIENCE : Journal::REGULAR_AUDIENCE
+      audience = Journal.audience_for(internal:)
       result = AddWorkPackageNoteService.new(user: current_user, work_package:).call(comment, send_notifications: true, audience:)
 
       format_result(result)

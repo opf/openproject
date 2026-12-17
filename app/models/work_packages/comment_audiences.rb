@@ -42,7 +42,7 @@ module WorkPackages
       end
 
       def default
-        registry.fetch(Journal::REGULAR_AUDIENCE)
+        registry.fetch("regular")
       end
 
       def available_for(work_package:, user:)

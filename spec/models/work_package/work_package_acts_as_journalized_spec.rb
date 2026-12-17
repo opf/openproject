@@ -1779,7 +1779,7 @@ RSpec.describe WorkPackage do
              user: admin,
              notes: "First comment by admin",
              journable: work_package,
-             internal: true,
+             audience: :internal,
              version: 2)
     end
 
@@ -1788,7 +1788,7 @@ RSpec.describe WorkPackage do
              user:,
              notes: "First comment by user",
              journable: work_package,
-             internal: false,
+             audience: :regular,
              version: 3)
     end
 
@@ -1872,9 +1872,9 @@ RSpec.describe WorkPackage do
     subject(:journal) { described_class.includes(:journals).find(work_package.id).last_loaded_visible_journal(user) }
 
     before do
-      work_package.add_journal(user: create(:admin), notes: "A public comment", internal: false)
+      work_package.add_journal(user: create(:admin), notes: "A public comment", audience: :regular)
       work_package.save!(validate: false)
-      work_package.add_journal(user: create(:admin), notes: "An internal comment", internal: true)
+      work_package.add_journal(user: create(:admin), notes: "An internal comment", audience: :internal)
       work_package.save!(validate: false)
     end
 

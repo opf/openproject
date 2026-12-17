@@ -102,15 +102,18 @@ RSpec.describe WorkPackages::CommentAudiences do
     end
 
     context "with a comment posted to a registered audience" do
-      let(:journal) { build_stubbed(:work_package_journal, audience: "letter") }
+      let(:reply) { instance_double(WorkPackages::CommentAudience, key: "email_reply") }
+      let(:journal) { build_stubbed(:work_package_journal, audience: :email_reply) }
+
+      before { described_class.register(reply) }
 
       it "returns that audience" do
-        expect(described_class.of(journal)).to eq(letter)
+        expect(described_class.of(journal)).to eq(reply)
       end
     end
 
-    context "with a comment posted to an audience that is no longer registered" do
-      let(:journal) { build_stubbed(:work_package_journal, audience: "pigeon") }
+    context "with a comment posted to an audience that is not registered" do
+      let(:journal) { build_stubbed(:work_package_journal, audience: :email_reply) }
 
       it "is the regular comment" do
         expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Regular)
@@ -118,7 +121,7 @@ RSpec.describe WorkPackages::CommentAudiences do
     end
 
     context "with an internal comment" do
-      let(:journal) { build_stubbed(:work_package_journal, internal: true) }
+      let(:journal) { build_stubbed(:work_package_journal, audience: :internal) }
 
       it "returns the internal audience" do
         expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Internal)

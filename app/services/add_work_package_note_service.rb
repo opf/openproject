@@ -43,7 +43,7 @@ class AddWorkPackageNoteService
     self.contract_class = WorkPackages::CreateNoteContract
   end
 
-  def call(notes, send_notifications: nil, audience: Journal::REGULAR_AUDIENCE)
+  def call(notes, send_notifications: nil, audience: :regular)
     in_context(work_package, send_notifications:) do
       add_journal_to_work_package(notes, audience)
       success, errors = save_journal_with_validation

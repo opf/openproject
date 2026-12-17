@@ -84,11 +84,11 @@ module Acts::Journalized
       save_journals
     end
 
-    def add_journal(user: User.current, notes: "", internal: false, audience: nil, cause: CauseOfChange::NoCause.new)
+    def add_journal(user: User.current, notes: "", audience: :regular, cause: CauseOfChange::NoCause.new)
       self.journal_user ||= user
       self.journal_notes ||= notes
       self.journal_cause ||= cause
-      self.journal_audience ||= audience || (internal ? Journal::INTERNAL_AUDIENCE : Journal::REGULAR_AUDIENCE)
+      self.journal_audience ||= audience
     end
 
     private
@@ -97,7 +97,7 @@ module Acts::Journalized
       self.journal_user ||= User.current
       self.journal_notes ||= ""
       self.journal_cause ||= CauseOfChange::NoCause.new
-      self.journal_audience ||= Journal::REGULAR_AUDIENCE
+      self.journal_audience ||= :regular
 
       yield
     ensure
