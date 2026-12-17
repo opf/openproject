@@ -27,6 +27,8 @@
 
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
+import { PencilIconComponent } from '@openproject/octicons-angular';
 
 import { IconModule } from 'core-app/shared/components/icon/icon.module';
 import { OpSpotModule } from 'core-app/spot/spot.module';
@@ -35,18 +37,24 @@ import { OpAttachmentsComponent } from './attachments.component';
 import { OpAttachmentListComponent } from './attachment-list/attachment-list.component';
 import { OpAttachmentListItemComponent } from './attachment-list/attachment-list-item.component';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
+import { FocusModule } from 'core-app/shared/directives/focus/focus.module';
+import { OpAttachmentEditModalComponent } from './attachment-list/attachment-edit.modal';
 
 @NgModule({
   imports: [
     CommonModule,
+    ReactiveFormsModule,
     IconModule,
     OpSpotModule,
     OpTooltipDirective,
+    FocusModule,
+    PencilIconComponent,
   ],
   declarations: [
     OpAttachmentsComponent,
     OpAttachmentListComponent,
     OpAttachmentListItemComponent,
+    OpAttachmentEditModalComponent,
   ],
   exports: [
     OpAttachmentListComponent,

@@ -46,7 +46,7 @@ class Attachment < ApplicationRecord
   belongs_to :author, class_name: "User"
 
   validates :author, :content_type, :filesize, :status, presence: true
-  validates :description, length: { maximum: 255 }
+  validates :description, :display_name, length: { maximum: 255 }
 
   validate :container_changed_more_than_once
 
@@ -237,7 +237,11 @@ class Attachment < ApplicationRecord
   end
 
   def filename
-    attributes["file"] || super
+    display_name.presence || stored_filename
+  end
+
+  def stored_filename
+    attributes["file"] || self[:filename]
   end
 
   ##

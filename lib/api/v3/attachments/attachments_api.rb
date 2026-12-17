@@ -57,6 +57,8 @@ module API
               AttachmentRepresenter.new(@attachment, embed_links: true, current_user:)
             end
 
+            patch &::API::V3::Utilities::Endpoints::Update.new(model: Attachment).mount
+
             delete &::API::V3::Utilities::Endpoints::Delete.new(model: Attachment).mount
 
             namespace :content, &::API::Helpers::AttachmentRenderer.content_endpoint(&-> {
