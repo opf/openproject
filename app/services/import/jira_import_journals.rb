@@ -35,9 +35,10 @@ module Import
 
     attr_reader :work_package
 
-    def initialize(work_package:, attachment_paths_by_name: {})
+    def initialize(work_package:, attachment_paths_by_name: {}, users_by_username: {})
       @work_package = work_package
       @attachment_paths_by_name = attachment_paths_by_name
+      @users_by_username = users_by_username
       @pending_entries = []
     end
 
@@ -204,7 +205,9 @@ module Import
     def convert_rich_text(description)
       return "" if description.blank?
 
-      Import::JiraWikiMarkupConverter.new(description, attachment_paths_by_name: @attachment_paths_by_name).convert
+      Import::JiraWikiMarkupConverter.new(description,
+                                          attachment_paths_by_name: @attachment_paths_by_name,
+                                          users_by_username: @users_by_username).convert
     end
   end
 end

@@ -1256,6 +1256,54 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
         end
       end
 
+      context "with mentions of a jira user whose username is taken in OpenProject" do
+        let(:work_package) { WorkPackage.find("DPPP-6") }
+        let(:jira_user_payload) { super().merge("name" => "jdoe") }
+        let(:op_user) { create(:user, login: "jdoe+JIRAUSER10000") }
+        let(:jira_issue_payload) do
+          super().tap do |payload|
+            payload["fields"]["description"] = "Please check [~jdoe]"
+            payload["fields"]["environment"] = "Server of [~jdoe]"
+            payload["fields"]["comment"]["comments"].first["body"] = "Thanks [~jdoe]"
+          end
+        end
+
+        before { create(:user, login: "jdoe") }
+
+        it "mentions the imported user in the description" do
+          create_work_packages
+
+          expect(work_package.description).to include(%(data-id="#{op_user.id}"))
+        end
+
+        it "mentions the imported user in the environment" do
+          create_work_packages
+
+          expect(work_package.send(environment_cf.attribute_getter)).to include(%(data-id="#{op_user.id}"))
+        end
+
+        it "mentions the imported user in a comment" do
+          create_work_packages
+
+          expect(work_package.journals.pluck(:notes)).to include(/data-id="#{op_user.id}"/)
+        end
+
+        context "when only another import has a jira user of that username" do
+          let(:jira_user_payload) { super().merge("name" => "someone.else") }
+
+          before do
+            other_import = create(:jira_import, jira:, author:)
+            create(:jira_user, jira_import: other_import, origin_id: jira_user.origin_id, payload: { "name" => "jdoe" })
+          end
+
+          it "keeps the username as text" do
+            create_work_packages
+
+            expect(work_package.description).to eq("Please check @jdoe")
+          end
+        end
+      end
+
       context "with watchers" do
         let(:locked_op_user) { create(:user, status: :locked) }
         let(:jira_issue_payload) do

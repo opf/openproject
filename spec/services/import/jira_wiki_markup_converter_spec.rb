@@ -30,9 +30,10 @@
 require "spec_helper"
 
 RSpec.describe Import::JiraWikiMarkupConverter do
-  subject(:result) { described_class.new(input, attachment_paths_by_name:).convert }
+  subject(:result) { described_class.new(input, attachment_paths_by_name:, users_by_username:).convert }
 
   let(:attachment_paths_by_name) { {} }
+  let(:users_by_username) { {} }
 
   describe "edge cases" do
     context "with nil-like blank input" do
@@ -226,8 +227,9 @@ RSpec.describe Import::JiraWikiMarkupConverter do
   end
 
   describe "user mentions" do
-    context "when the user exists" do
-      let!(:user) { create(:user, login: "john.doe", firstname: "John", lastname: "Doe") }
+    context "when the user was imported" do
+      let(:user) { build_stubbed(:user, firstname: "John", lastname: "Doe") }
+      let(:users_by_username) { { "john.doe" => user } }
       let(:input) { "Assigned to [~john.doe] for review." }
 
       it "converts to an OpenProject mention tag" do
@@ -237,9 +239,17 @@ RSpec.describe Import::JiraWikiMarkupConverter do
         expect(result).to include('data-text="@John Doe"')
         expect(result).to include(">@John Doe</mention>")
       end
+
+      context "with the mention in a table cell" do
+        let(:input) { "|[~john.doe]|reviewer|" }
+
+        it "converts to an OpenProject mention tag" do
+          expect(result).to include(%(data-id="#{user.id}"))
+        end
+      end
     end
 
-    context "when the user does not exist" do
+    context "when the user was not imported" do
       let(:input) { "Assigned to [~unknown.user] for review." }
 
       it "falls back to @username" do

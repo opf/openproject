@@ -209,7 +209,7 @@ module Import
     def convert_system_field_value(field, raw, attachment_paths_by_name:)
       case SYSTEM_FIELD_CUSTOM_FIELDS.dig(field, :field_format)
       when "datetime" then Time.zone.parse(raw).iso8601
-      when "text" then Import::JiraWikiMarkupConverter.new(raw.to_s, attachment_paths_by_name:).convert
+      when "text" then Import::JiraWikiMarkupConverter.new(raw.to_s, attachment_paths_by_name:, users_by_username:).convert
       else raw
       end
     end
@@ -279,7 +279,8 @@ module Import
       due_date = jira_issue.payload.dig("fields", "duedate")&.to_date
       author, reporter, assigned_to = resolve_users(jira_issue:)
       create_members(project, [author, reporter, assigned_to])
-      custom_field_attrs = collect_custom_field_attributes(custom_field_registry, jira_issue, attachment_paths_by_name:)
+      custom_field_attrs = collect_custom_field_attributes(custom_field_registry, jira_issue,
+                                                           attachment_paths_by_name:, users_by_username:)
                              .merge(system_field_cf_attrs(jira_issue, attachment_paths_by_name:))
 
       original_estimate_seconds = jira_issue.payload.dig("fields", "timetracking", "originalEstimateSeconds")
@@ -314,7 +315,8 @@ module Import
             project:,
             subject: jira_issue.payload["fields"]["summary"],
             description: Import::JiraWikiMarkupConverter.new(jira_issue.payload["fields"]["description"] || "",
-                                                             attachment_paths_by_name:).convert,
+                                                             attachment_paths_by_name:,
+                                                             users_by_username:).convert,
             attachment_ids:,
             type:,
             priority:,
@@ -381,6 +383,13 @@ module Import
       assignee_key = jira_issue.payload.dig("fields", "assignee", "key")
       assigned_to = find_user(assignee_key)
       [author, reporter, assigned_to]
+    end
+
+    def users_by_username
+      @users_by_username ||= Hash.new do |cache, username|
+        jira_user_key = Import::JiraUser.where(jira_import: @jira_import).with_username(username).pick(:origin_id)
+        cache[username] = find_imported_user(jira_user_key)
+      end
     end
 
     def sprint_for(jira_issue)
@@ -468,7 +477,7 @@ module Import
 
     # rubocop:disable-next Metrics/AbcSize
     def create_work_package_history(work_package, jira_issue, project, attachment_paths_by_name)
-      journal_service = Import::JiraImportJournals.new(work_package:, attachment_paths_by_name:)
+      journal_service = Import::JiraImportJournals.new(work_package:, attachment_paths_by_name:, users_by_username:)
 
       jira_created_at = jira_issue.payload.dig("fields", "created")
       jira_updated_at = jira_issue.payload.dig("fields", "updated")
