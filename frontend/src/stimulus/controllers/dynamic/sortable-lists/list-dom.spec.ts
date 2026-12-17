@@ -1013,6 +1013,26 @@ describe('resolveItemLabel', () => {
     expect(resolveItemLabel(labeled)).toEqual('Story one');
     expect(resolveItemLabel(bare)).toBeNull();
   });
+
+  it('prefers the current text of the labeling element and falls back while it is absent', () => {
+    const title = document.createElement('span');
+    title.id = 'section-title';
+    title.textContent = ' Renamed section ';
+    document.body.appendChild(title);
+    const row = document.createElement('li');
+    row.setAttribute('data-sortable-lists--item-id-value', '1');
+    row.setAttribute('data-sortable-lists--item-label-value', 'Old section');
+    row.setAttribute('data-sortable-lists--item-labelledby-value', 'section-title');
+
+    try {
+      expect(resolveItemLabel(row)).toEqual('Renamed section');
+
+      title.remove();
+      expect(resolveItemLabel(row)).toEqual('Old section');
+    } finally {
+      title.remove();
+    }
+  });
 });
 
 describe('resolveItemType', () => {

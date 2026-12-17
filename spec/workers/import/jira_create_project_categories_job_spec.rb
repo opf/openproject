@@ -142,7 +142,7 @@ RSpec.describe Import::JiraCreateProjectCategoriesJob,
                payload: jira_user_payload)
       end
 
-      let!(:op_user) { create(:user, login: "component.lead", mail: "component.lead@example.com") }
+      let!(:op_user) { create(:user, :locked, login: "component.lead", mail: "component.lead@example.com") }
 
       let!(:jira_user_reference) do
         create(:jira_open_project_reference,
@@ -177,11 +177,13 @@ RSpec.describe Import::JiraCreateProjectCategoriesJob,
         expect(category.assigned_to).to eq(op_user)
       end
 
-      it "makes the component lead a project member" do
+      it "makes the component lead a project member, but 'hidden'" do
         create_categories
 
         project = Project.find_by!(identifier: jira_project_key)
-        expect(project.users).to include(op_user)
+        expect(project.users).to eq([]) # returns not_locked by default
+        expect(project.memberships.count).to eq(1)
+        expect(project.memberships.first.user_id).to eq(op_user.id)
       end
     end
 

@@ -23,7 +23,7 @@ sv:
   repositories:
     admin:
       buttons:
-        save_and_continue: Save and continue
+        save_and_continue: Spara och fortsätt
       destroy_confirmation_dialog_component:
         delete_result:
           branches_and_commits: All branches and commits received from this provider and their links to work packages.
@@ -40,7 +40,7 @@ sv:
       label_new_provider: New %{provider_type} provider
       label_provider: Repository provider
       menu: Repositories
-      open_provider: Open
+      open_provider: Öppna
       regenerate_webhook_secret_dialog_component:
         confirm_button: Regenerate secret
         description: The current webhook secret will stop working immediately. You have to enter the new secret in all webhooks of this provider.
@@ -114,7 +114,7 @@ sv:
     issue_component:
       states:
         closed: Closed
-        opened: Open
+        opened: Öppna
       updated_at: Updated on %{date_time}.
       updated_by: Last updated by %{name}.
     merge_request_component:
@@ -138,7 +138,7 @@ sv:
         closed: Closed
         locked: Locked
         merged: Merged
-        opened: Open
+        opened: Öppna
       updated_at: Updated on %{date_time}.
       updated_by: Last updated by %{name}.
     provider_types:

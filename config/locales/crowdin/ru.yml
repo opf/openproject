@@ -1091,6 +1091,7 @@ ru:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: Указанная категория не существует.
@@ -3644,6 +3645,7 @@ ru:
       department_created: Подразделение было успешно создано.
       user_added: Пользователь успешно добавлен в подразделение.
       user_removed: Пользователь успешно удалён из подразделения.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Переместить пользователя
       description: "%{user} в настоящее время является членом %{from_department}. Перемещение удалит их из этого подразделения."
@@ -4372,36 +4374,32 @@ ru:
     blocks:
       community: OpenProject сообщество
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Customize types with shared or project-specific workflows and forms.
-              title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
-              title: Agile reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
-              title: AI Text Assistant
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organize and find related work packages more easily.
-              title: Work package labels
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
-              title: Extended resource management
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
-              title: Enhanced accessibility
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connect external AI assistants to OpenProject.
-              title: MCP Server released to Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
           new_features_title: 'The release contains various new features and improvements, such as:
 
             '
@@ -7304,9 +7302,9 @@ ru:
   setting_work_package_multiple_versions: Несколько целевых версий
   setting_work_package_properties: Свойства пакета работ
   setting_work_package_startdate_is_adddate: Использовать текущую дату как дату начала для новых пакетов работ
-  setting_work_packages_identifier_classic: Числовая последовательность для всего экземпляра (по умолчанию)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Каждый пакет работ получает последовательное число, начинающееся с 1 (например, #1234). Номера уникальны внутри экземпляра и остаются такими же, даже если пакеты работ перемещаются между проектами.'
-  setting_work_packages_identifier_semantic: Семантические идентификаторы на основе проекта
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Каждый проект имеет уникальный идентификатор проекта, начинающийся префикса и номера (например, PROJ-11). Нумерация каждого проекта начинается с 1. Если пакет работ перемещается в другой проект, создается новый идентификатор, но старый будет продолжать работать.
   setting_work_packages_projects_export_limit: Ограничение экспорта пакетов работ / проектов
   setting_work_packages_projects_export_limit_text: 'Максимальное количество пакетов работ или проектов, которые могут быть включены в один экспорт. Более крупный экспорт сокращается до этого предела.
@@ -7858,6 +7856,8 @@ ru:
     help_and_support: Помощь и поддержка
   total_progress: Общий прогресс
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Нет элементов
   types:
     aspect_descriptions:
@@ -8985,6 +8985,9 @@ ru:
         link_message: Настройка рабочих процессов в администрации.
         message: Рабочий процесс не настроен для роли 'Редактора пакетов работ'. Без рабочего процесса, общий с пользователем не может изменить статус пакета работ. Рабочие процессы могут быть скопированы. Выберите исходный тип (например, «Задача») и исходную роль (например, «Участник»). Затем выберите нужные типы. Чтобы начать, можно выбрать все типы в качестве целей. Наконец, выберите роль 'Редактор пакетов работ' в качестве цели и нажмите 'Копировать'. После создания таким образом по умолчанию, тонкая настройка рабочих процессов как вы делаете для каждой другой роли.
         title: Отсутствует рабочий процесс для совместного использования пакета работ
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

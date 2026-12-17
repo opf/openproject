@@ -144,8 +144,8 @@ pt-PT:
           Não é possível abrir o documento porque o servidor de colaboração de texto em tempo real não está acessível.
           Contacte o administrador se o problema persistir.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Iniciar sessão
+        description: A sua sessão terminou. Inicie sessão novamente para continuar a editar. As alterações ainda não guardadas são mantidas neste navegador.
       tabs: Separadores de documentos
     subheader:
       filter:

@@ -735,6 +735,29 @@ RSpec.describe "POST /api/v3/queries/form",
     end
   end
 
+  describe "with an assignee filter on a user the current user cannot see" do
+    let(:user) { create(:user) }
+    let(:invisible_user) { create(:user, member_with_roles: { create(:project) => create(:project_role) }) }
+    let(:parameters) do
+      {
+        name: "Some Query",
+        filters: [
+          {
+            _links: {
+              filter: { href: "/api/v3/queries/filters/assignee" },
+              operator: { href: "/api/v3/queries/operators/=" },
+              values: [{ href: api_v3_paths.user(invisible_user.id) }]
+            }
+          }
+        ]
+      }
+    end
+
+    it "does not disclose the user's name" do
+      expect(last_response.body).not_to include(invisible_user.name)
+    end
+  end
+
   describe "posting to a project-query form with a CF present only there (Regression #29873)" do
     let(:custom_field) do
       create(

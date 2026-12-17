@@ -40,7 +40,7 @@ module Queries::WorkPackages::Filter::MeValueFilterMixin
   ##
   # Return the AR principal values with the me_value being replaced
   def value_objects
-    principals = Principal.where(id: no_me_values).to_a
+    principals = Principal.visible.where(id: no_me_values).to_a
 
     principals.unshift(::Queries::Filters::MeValue.new) if has_me_value?
 

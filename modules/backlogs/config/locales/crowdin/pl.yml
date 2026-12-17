@@ -252,20 +252,20 @@ pl:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: Wykres spalania pojawi się tutaj, gdy sprint będzie zawierał otwarte pakiety robocze z szacowanym czasem.
               heading: Brak pracy do wyświetlenia
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: Wykres spalania pojawi się tutaj, gdy sprint będzie zawierał otwarte pakiety robocze z oszacowanymi punktami historyjek.
               heading: Brak pracy do wyświetlenia
             not_started:
               description: Wykres spalania pojawi się tutaj po rozpoczęciu sprintu.
               heading: Brak pracy do wyświetlenia
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: Wykres spalania pojawi się tutaj po rozpoczęciu sprintu, gdy będzie on zawierał otwarte pakiety robocze z szacowanym czasem.
+              heading: Brak pracy do wyświetlenia
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: Wykres spalania pojawi się tutaj po rozpoczęciu sprintu, gdy sprint będzie zawierał otwarte pakiety robocze z oszacowanymi punktami historyjek.
+              heading: Brak pracy do wyświetlenia
             too_long:
               description: Czas trwania sprintu przekroczył maksymalny okres 1 roku obsługiwany przez wykres spalania.
               heading: Brak wykresu do wyświetlenia
@@ -281,20 +281,20 @@ pl:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: Wykres postępu (burnup) pojawi się tutaj, gdy sprint będzie zawierał pakiety robocze z szacowanym czasem.
               heading: Brak pracy do wyświetlenia
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: Wykres postępu pojawi się tutaj, gdy sprint będzie zawierał pakiety robocze z oszacowanymi punktami historyjek.
               heading: Brak pracy do wyświetlenia
             not_started:
               description: Wykres postępu pojawi się tutaj po rozpoczęciu sprintu.
               heading: Brak pracy do wyświetlenia
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: Wykres postępu (burnup) pojawi się tutaj po rozpoczęciu sprintu, gdy będzie on zawierał pakiety robocze z szacowanym czasem.
+              heading: Brak pracy do wyświetlenia
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: Wykres postępu pojawi się tutaj po rozpoczęciu sprintu, gdy sprint będzie zawierał pakiety robocze z oszacowanymi punktami historyjek.
+              heading: Brak pracy do wyświetlenia
             too_long:
               description: Czas trwania sprintu przekroczył maksymalny okres 1 roku obsługiwany przez wykres postępu.
               heading: Brak wykresu do wyświetlenia
@@ -422,7 +422,7 @@ pl:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: Tutaj pojawią się pakiety robocze dodane po rozpoczęciu sprintu.
               not_started:
                 description: Dodane pakiety robocze pojawią się tutaj po rozpoczęciu sprintu.
             title: Zwiększenie zakresu po rozpoczęciu sprintu
@@ -438,7 +438,7 @@ pl:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: Tutaj pojawią się pakiety robocze usunięte po rozpoczęciu sprintu.
               not_started:
                 description: Usunięte pakiety robocze pojawią się tutaj po rozpoczęciu sprintu.
             title: Zmniejszenie zakresu po rozpoczęciu sprintu
@@ -587,8 +587,8 @@ pl:
             caption: Na kartach i wykresach będą wyświetlane punkty historii.
             label: Punkty historii
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: Na kartach i wykresach będzie wyświetlany szacowany czas.
+            label: Szacowany czas
       backlog_sharing:
         options:
           no_sharing:

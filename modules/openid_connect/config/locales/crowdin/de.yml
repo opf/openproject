@@ -6,7 +6,7 @@ de:
         oidc_group_name: OpenID Gruppenbezeichner
       openid_connect/provider:
         acr_values: ACR-Werte
-        allow_remapping_of_existing_users: Allow remapping of existing users
+        allow_remapping_of_existing_users: Neuzuordnung von Authentifizierungsprovidern der Benutzer erlauben
         authorization_endpoint: Autorisierungsendpunkt
         claims: Claims
         client_id: Client-ID
@@ -72,7 +72,7 @@ de:
       acr_values: 'Fordern Sie optionale Ansprüche (Claims) in einem einfacheren Format an. Weitere Informationen finden Sie in [unserer Dokumentation zu acr_values](docs_url).
 
         '
-      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+      allow_remapping_of_existing_users: 'Falls aktiviert, erlaubt dieser Anbieter die Anmeldung bereits bestehender Benutzer, deren Login oder E-Mail übereinstimmt, einschließlich Administratoren. Nur aktivieren, wenn Sie bestehende Benutzer zu diesem Anbieter migrieren wollen, da es die Übernahme bestehender Konten ermöglicht, was ein Sicherheitsrisiko sein kann.
 
         '
       claims: 'Sie können zusätzliche Ansprüche (Claims) für die Endpunkte userinfo und id token anfordern. Weitere Informationen finden Sie in [unserer OpenID Connect Dokumentation](docs_url).

@@ -1085,6 +1085,7 @@ fa:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: دسته انتخاب شده وجود ندارد.
@@ -3342,6 +3343,7 @@ fa:
       department_created: واحد سازمانی با موفقیت ایجاد شد.
       user_added: کاربر با موفقیت به واحد سازمانی اضافه شد.
       user_removed: کاربر با موفقیت از واحد سازمانی حذف شد.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: انتقال کاربر
       description: "%{user} اکنون عضو %{from_department} است. انتقال او باعث حذف عضویت از آن واحد خواهد شد."
@@ -4046,37 +4048,33 @@ fa:
     blocks:
       community: جامعه OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Customize types with shared or project-specific workflows and forms.
-              title: گونه‌های نوع
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
-              title: Agile reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
-              title: AI Text Assistant
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organize and find related work packages more easily.
-              title: Work package labels
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
-              title: Extended resource management
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
-              title: Enhanced accessibility
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connect external AI assistants to OpenProject.
-              title: MCP Server released to Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'این نسخه شامل قابلیت‌ها و بهبودهای جدید متنوعی است، از جمله:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: درباره قابلیت‌های جدید و به‌روزرسانی‌های محصول بخوانید.
@@ -6925,9 +6923,9 @@ fa:
   setting_work_package_multiple_versions: چند نسخه هدف
   setting_work_package_properties: ویژگی‌های بسته کاری
   setting_work_package_startdate_is_adddate: استفاده از تاریخ فعلی به‌عنوان تاریخ شروع بسته‌های کاری جدید
-  setting_work_packages_identifier_classic: توالی عددی سراسری نمونه (پیش‌فرض)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'هر بسته کاری یک شماره ترتیبی از ۱ دریافت می‌کند (برای مثال #1234). شماره‌ها در کل نمونه یکتا هستند و حتی با انتقال بسته کاری بین پروژه‌ها ثابت می‌مانند.'
-  setting_work_packages_identifier_semantic: شناسه‌های معنایی مبتنی بر پروژه
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: هر پروژه یک شناسه یکتای پروژه دارد که به ابتدای شماره افزوده می‌شود (برای مثال PROJ-11). شماره‌گذاری هر پروژه از ۱ شروع می‌شود. اگر بسته کاری به پروژه دیگری منتقل شود، شناسه جدید تولید می‌شود اما شناسه قبلی همچنان کار خواهد کرد.
   setting_work_packages_projects_export_limit: محدودیت صادرات بسته‌های کاری / پروژه‌ها
   setting_work_packages_projects_export_limit_text: 'حداکثر تعداد بسته‌های کاری یا پروژه‌هایی که می‌توان در یک خروجی قرار داد. خروجی‌های بزرگ‌تر تا این حد بریده می‌شوند.
@@ -7481,6 +7479,8 @@ fa:
     help_and_support: راهنما و پشتیبانی
   total_progress: پیشرفت کل
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: موردی وجود ندارد
   types:
     aspect_descriptions:
@@ -8560,6 +8560,9 @@ fa:
         link_message: گردش‌کارها را در بخش مدیریت پیکربندی کنید.
         message: برای نقش «ویرایشگر بسته کاری» گردش‌کاری پیکربندی نشده است. بدون گردش‌کار، کاربری که بسته با او به اشتراک گذاشته شده نمی‌تواند وضعیت بسته کاری را تغییر دهد. گردش‌کارها قابل کپی هستند. یک نوع منبع (مثلاً «وظیفه») و یک نقش منبع (مثلاً «عضو») انتخاب کنید، سپس نوع‌های مقصد را برگزینید. برای شروع می‌توانید همه نوع‌ها را به‌عنوان مقصد انتخاب کنید. در پایان نقش «ویرایشگر بسته کاری» را به‌عنوان مقصد انتخاب کرده و «کپی» را بزنید. پس از ایجاد مقادیر پیش‌فرض، گردش‌کارها را مانند سایر نقش‌ها تنظیم دقیق کنید.
         title: گردش‌کار اشتراک‌گذاری بسته کاری وجود ندارد
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:
