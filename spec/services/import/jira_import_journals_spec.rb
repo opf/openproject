@@ -30,11 +30,11 @@
 require "spec_helper"
 
 RSpec.describe Import::JiraImportJournals, "integration" do
-  subject(:service) { described_class.new(work_package:, attachment_paths_by_name:) }
+  subject(:service) { described_class.new(work_package:, markup_converter:) }
 
   let(:work_package) { create(:work_package) }
   let(:commenter) { create(:user) }
-  let(:attachment_paths_by_name) { {} }
+  let(:markup_converter) { Import::JiraWikiMarkupConverter.new }
 
   def history_entry(created:, author: "Alice", author_key: "alice", items: [])
     {
@@ -186,7 +186,9 @@ RSpec.describe Import::JiraImportJournals, "integration" do
     end
 
     context "with an image embedded in a description change" do
-      let(:attachment_paths_by_name) { { "Screen Shot.png" => "/api/v3/attachments/1/content" } }
+      let(:markup_converter) do
+        Import::JiraWikiMarkupConverter.new(attachment_paths_by_name: { "Screen Shot.png" => "/api/v3/attachments/1/content" })
+      end
       let(:description_change) do
         { "field" => "description", "fromString" => "Before", "toString" => "After !Screen Shot.png!" }
       end
