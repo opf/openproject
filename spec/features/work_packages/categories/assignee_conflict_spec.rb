@@ -125,6 +125,39 @@ RSpec.describe "Category default assignee resolution", :js do
     end
   end
 
+  context "when creating from a table filtered by a category",
+          with_flag: { work_package_multiple_categories: true },
+          with_settings: { work_package_multiple_categories: true } do
+    let(:wp_table) { Pages::WorkPackagesTable.new(project) }
+    let(:split_create) { Pages::SplitWorkPackageCreate.new(project:) }
+    let!(:query) do
+      build(:query, project:, user: editor).tap do |query|
+        query.filters.clear
+        query.add_filter("type_id", "=", [type.id])
+        query.add_filter("category_id", "=", [ann_category.id])
+        query.column_names = %w[id subject type category assigned_to status]
+        query.save!
+      end
+    end
+
+    it "shows the default assignee of the prefilled category before saving" do
+      wp_table.visit_query query
+      wp_table.expect_no_work_package_listed
+
+      split_create.click_create_wp_button(type)
+      split_create.edit_field(:assignee).expect_state_text(ann.name)
+      expect(page).to have_no_dialog
+
+      split_create.edit_field(:subject).set_value("From filter")
+      within ".work-packages--edit-actions" do
+        click_button "Save"
+      end
+      toaster.expect_success("Successful creation.")
+
+      expect(WorkPackage.find_by!(subject: "From filter")).to have_attributes(assigned_to: ann, categories: [ann_category])
+    end
+  end
+
   context "with a single category",
           with_flag: { work_package_multiple_categories: false },
           with_settings: { work_package_multiple_categories: false } do
