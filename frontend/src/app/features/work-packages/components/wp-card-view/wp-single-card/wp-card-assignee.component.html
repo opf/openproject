@@ -1,0 +1,46 @@
+@if (editing && url) {
+  <op-user-autocompleter
+    #userAutocompleter
+    class="op-wp-card-assignee--autocompleter"
+    data-test-selector="op-wp-single-card--assignee-autocompleter"
+    [url]="url"
+    [model]="selection.model()"
+    [compareWith]="selection.bridge.compareWith"
+    [trackByFn]="selection.bridge.trackBy"
+    [inviteUserToProject]="projectId"
+    [openDirectly]="true"
+    [focusDirectly]="true"
+    [clearable]="!required"
+    [hoverCards]="false"
+    appendTo="body"
+    (change)="onChange($event, userAutocompleter)"
+    (userInvited)="onChange($event, userAutocompleter)"
+    (close)="stop()"
+    (cancel)="stop()"
+  />
+} @else {
+  <button
+    type="button"
+    class="op-wp-card-assignee--button"
+    data-test-selector="op-wp-single-card--assignee-button"
+    aria-haspopup="listbox"
+    [attr.aria-label]="label + ': ' + assigneeName"
+    [attr.title]="label + ': ' + assigneeName"
+    (click)="edit()"
+  >
+    @if (workPackage.assignee) {
+      <op-principal
+        [principal]="workPackage.assignee"
+        [hideName]="true"
+        [link]="false"
+        [hoverCard]="false"
+        [avatarImageAltText]="altText"
+        size="mini"
+        data-test-selector="op-wp-single-card--content-assignee"
+      />
+    } @else {
+      <svg person-add-icon size="small" aria-hidden="true"
+        class="op-wp-card-assignee--placeholder"></svg>
+    }
+  </button>
+}

@@ -55,6 +55,12 @@ import {
   WorkPackageStatusDropdownDirective,
 } from 'core-app/shared/components/op-context-menu/handlers/wp-status-dropdown-menu.directive';
 import {
+  WorkPackageAttributeDropdownDirective,
+} from 'core-app/shared/components/op-context-menu/handlers/wp-attribute-dropdown-menu.directive';
+import {
+  WorkPackageCardAssigneeComponent,
+} from 'core-app/features/work-packages/components/wp-card-view/wp-single-card/wp-card-assignee.component';
+import {
   WorkPackageCreateSettingsMenuDirective,
 } from 'core-app/shared/components/op-context-menu/handlers/wp-create-settings-menu.directive';
 import {
@@ -415,6 +421,7 @@ import {
   LinkIconComponent,
   LockIconComponent,
   OpSortByIconComponent,
+  PersonAddIconComponent,
   PlusIconComponent,
   TriangleDownIconComponent,
 } from '@openproject/octicons-angular';
@@ -431,6 +438,7 @@ import { OcticonOutletDirective } from 'core-app/shared/components/primer/octico
     WorkPackageGroupToggleDropdownMenuDirective,
     WorkPackageCreateSettingsMenuDirective,
     WorkPackageStatusDropdownDirective,
+    WorkPackageAttributeDropdownDirective,
     NgSelectModule,
     // Display + Edit field functionality
     OpenprojectFieldsModule,
@@ -467,6 +475,7 @@ import { OcticonOutletDirective } from 'core-app/shared/components/primer/octico
     LinkIconComponent,
     LockIconComponent,
     OpSortByIconComponent,
+    PersonAddIconComponent,
     PlusIconComponent,
     TriangleDownIconComponent,
   ],
@@ -657,6 +666,7 @@ import { OcticonOutletDirective } from 'core-app/shared/components/primer/octico
     // Card view
     WorkPackageCardViewComponent,
     WorkPackageSingleCardComponent,
+    WorkPackageCardAssigneeComponent,
 
     // Notifications
     WorkPackageMarkNotificationButtonComponent,
