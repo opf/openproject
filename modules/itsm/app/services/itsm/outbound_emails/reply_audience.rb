@@ -63,6 +63,8 @@ module ITSM
         ReplyAvailability.new(work_package:, user:).available?
       end
 
+      def editable? = false
+
       def deliver(journal)
         QueueReplyService.new.call(journal:).on_success { SendReplyJob.perform_later(journal) }
       end

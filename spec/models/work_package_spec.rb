@@ -1081,19 +1081,19 @@ RSpec.describe WorkPackage do
     let(:work_package) { build_stubbed(:work_package) }
     let(:user) { build_stubbed(:user) }
     let(:journal) { build_stubbed(:work_package_journal, journable: work_package, user:) }
-    let(:delivery) { nil }
+    let(:comment_audience) { WorkPackages::CommentAudiences.default }
 
     before do
       allow(user).to receive_messages(allowed_in_project?: true, allowed_in_work_package?: true)
-      allow(WorkPackages::CommentAudiences).to receive(:delivery).with(journal).and_return(delivery)
+      allow(WorkPackages::CommentAudiences).to receive(:of).with(journal).and_return(comment_audience)
     end
 
     it "lets the author edit their comment" do
       expect(work_package.journal_editable_by?(journal, user)).to be(true)
     end
 
-    context "when the comment was sent to someone outside of OpenProject" do
-      let(:delivery) { WorkPackages::CommentDelivery.new(state: :pending, label: "Sending", icon: :clock) }
+    context "when the comment went to an audience whose comments can't be edited" do
+      let(:comment_audience) { instance_double(WorkPackages::CommentAudience, editable?: false) }
 
       it "lets nobody edit it" do
         expect(work_package.journal_editable_by?(journal, user)).to be(false)

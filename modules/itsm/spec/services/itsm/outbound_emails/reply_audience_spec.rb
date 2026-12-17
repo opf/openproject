@@ -48,6 +48,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       description: a_string_ending_with("recipients of this work package. It can't be edited once posted."),
       icon: :"op-mail-sent",
       internal?: false,
+      editable?: false,
       highlight: :external,
       confirmation: have_attributes(
         title: "Email this comment to the recipients?",
