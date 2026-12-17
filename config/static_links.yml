@@ -112,6 +112,8 @@ manual_installation:
   label: Manual installation
 mobile_app_play_store:
   href: https://play.google.com/store/apps/details?id=org.openproject.app
+multiple_categories_documentation:
+  href: https://www.openproject.org/docs/system-admin-guide/manage-work-packages/versions-and-categories/#multiple-categories
 multiple_versions_documentation:
   href: https://www.openproject.org/docs/system-admin-guide/manage-work-packages/versions-and-categories/#multiple-target-versions
 newsletter:

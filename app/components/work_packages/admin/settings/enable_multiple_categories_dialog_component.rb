@@ -27,28 +27,21 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module LlmConnections
-  module InferenceProviders
-    class DialogComponent < ApplicationComponent
-      include OpTurbo::Streamable
-      include OpPrimer::ComponentHelpers
+module WorkPackages
+  module Admin
+    module Settings
+      class EnableMultipleCategoriesDialogComponent < ApplicationComponent
+        include OpTurbo::Streamable
 
-      DIALOG_ID = "llm-inference-provider-dialog"
+        private
 
-      alias_method :inference_provider, :model
-
-      private
-
-      def title
-        if inference_provider.persisted?
-          t("admin.inference_providers.dialog.edit_title", title: inference_provider.title)
-        else
-          t("admin.inference_providers.dialog.new_title")
+        def scoped_t(key, **)
+          t(key, scope: "admin.settings.versions_and_categories.categories.dialog", **)
         end
-      end
 
-      def button_caption
-        inference_provider.persisted? ? t(:button_save) : t(:button_create)
+        def documentation_url
+          OpenProject::Static::Links.url_for(:multiple_categories_documentation)
+        end
       end
     end
   end

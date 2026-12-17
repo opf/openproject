@@ -27,20 +27,22 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module LlmConnections
-  module InferenceProviders
-    class DeleteApiKeyDialogComponent < ApplicationComponent
-      include OpTurbo::Streamable
-
-      TEST_SELECTOR = "llm-inference-provider--delete-api-key-dialog"
-
-      alias_method :inference_provider, :model
-
-      private
-
-      def form_arguments
-        { action: api_key_inference_provider_path(inference_provider), method: :delete }
+module Patterns
+  # @hidden
+  class ProjectEnablementPreview < ViewComponent::Preview
+    # @display min_height 400px
+    def table
+      projects = ["Apollo", "Gemini", "Mercury"].map.with_index(1) do |name, id|
+        FactoryBot.build_stubbed(:project, id:, name:, identifier: name.downcase)
       end
+      projects << FactoryBot.build_stubbed(:project, id: 4, name: "Skylab", identifier: "skylab", active: false)
+
+      render_with_template(locals: { projects: })
+    end
+
+    # @display min_height 600px
+    def add_dialog
+      render_with_template
     end
   end
 end

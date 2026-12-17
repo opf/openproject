@@ -35,14 +35,17 @@ module Admin::Settings
       :versions_and_categories
     end
 
+    guard_feature_flag :work_package_multiple_categories, only: %i[enable_multiple_categories confirm_categories_dialog]
+
     def show
       @target_versions_state = target_versions_state
+      @categories_state = categories_state
     end
 
     def enable_multiple_versions
       unless Setting.work_package_multiple_versions?
         result = Settings::UpdateService.new(user: current_user).call(work_package_multiple_versions: "1")
-        Rails.logger.error(result.message) unless result.success?
+        report_failure(result)
       end
 
       replace_target_versions_section_via_turbo_stream(target_versions_state)
@@ -53,7 +56,36 @@ module Admin::Settings
       respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleVersionsDialogComponent.new
     end
 
+    def enable_multiple_categories
+      unless Setting.work_package_multiple_categories?
+        result = Settings::UpdateService.new(user: current_user).call(work_package_multiple_categories: "1")
+        report_failure(result)
+      end
+
+      replace_via_turbo_stream(
+        component: WorkPackages::Admin::Settings::CategoriesSectionComponent.new(state: categories_state)
+      )
+      respond_with_turbo_streams
+    end
+
+    def confirm_categories_dialog
+      respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleCategoriesDialogComponent.new
+    end
+
     private
+
+    def categories_state
+      return :planned unless OpenProject::FeatureDecisions.work_package_multiple_categories_active?
+
+      Setting::WorkPackageMultipleCategories.active? ? :completed : :action_required
+    end
+
+    def report_failure(result)
+      return if result.success?
+
+      Rails.logger.error(result.message)
+      render_error_flash_message_via_turbo_stream(message: result.message)
+    end
 
     def replace_target_versions_section_via_turbo_stream(state)
       replace_via_turbo_stream(

@@ -205,7 +205,7 @@ gem "plaintext", "~> 0.4.0"
 
 gem "ruby-progressbar", "~> 1.13.0", require: false
 
-gem "mini_magick", "~> 5.4.0", require: false
+gem "mini_magick", "~> 5.4.1", require: false
 
 gem "validate_url"
 
@@ -287,7 +287,7 @@ group :test do
   gem "rspec-rails", "~> 8.1.0", group: :development
 
   # Retry failures within the same environment
-  gem "retriable", "~> 4.2.0"
+  gem "retriable", "~> 5.0.1"
   gem "rspec-retry", "~> 0.6.1"
 
   # Accessibility tests

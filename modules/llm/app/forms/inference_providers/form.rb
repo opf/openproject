@@ -33,6 +33,8 @@ module InferenceProviders
 
     form do |f|
       provider_fields(f, autofocus: true)
+
+      f.html_content { render(LlmConnections::InferenceProviders::FormFooterComponent.new(model)) }
     end
   end
 end
