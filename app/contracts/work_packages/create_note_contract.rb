@@ -55,15 +55,15 @@ module WorkPackages
     def validate_internal_comment
       unless EnterpriseToken.allows_to?(:internal_comments)
         plan_name = I18n.t("ee.upsell.plan_name", plan: OpenProject::Token.lowest_plan_for(:internal_comments)&.capitalize)
-        errors.add(:journal_internal, :enterprise_plan_required, plan_name:)
+        errors.add(:journal_audience, :enterprise_plan_required, plan_name:)
       end
 
       unless model.project.enabled_internal_comments
-        errors.add(:journal_internal, :feature_disabled_for_project)
+        errors.add(:journal_audience, :feature_disabled_for_project)
       end
 
       unless allowed_in_project?(:add_internal_comments)
-        errors.add(:journal_internal, :error_unauthorized)
+        errors.add(:journal_audience, :error_unauthorized)
       end
     end
 
