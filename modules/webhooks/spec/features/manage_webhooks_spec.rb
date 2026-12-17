@@ -49,10 +49,9 @@ RSpec.describe "Manage webhooks through UI", :js do
 
     it "allows the management flow" do
       visit admin_outgoing_webhooks_path
-      expect(page).to have_css(".generic-table--empty-row")
+      expect(page).to have_text I18n.t("webhooks.outgoing.no_results_table")
 
-      # Visit inline create
-      find(".wp-inline-create--add-link").click
+      click_link href: new_admin_outgoing_webhook_path
       SeleniumHubWaiter.wait
 
       # Fill in elements
@@ -70,19 +69,22 @@ RSpec.describe "Manage webhooks through UI", :js do
       #
 
       expect_flash(message: I18n.t(:notice_successful_create))
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .name", text: "My webhook")
       webhook = Webhooks::Webhook.last
       expect(webhook.event_names).to eq %w(work_package:created)
       expect(webhook.all_projects).to be_truthy
 
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .enabled .icon-yes")
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .selected_projects", text: "All projects")
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .events", text: "Work packages")
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .description", text: webhook.description)
+      within_test_selector("webhook-row-#{webhook.id}") do
+        expect(page).to have_css(".name", text: "My webhook")
+        expect(page).to have_css(".enabled svg.octicon-check")
+        expect(page).to have_css(".selected_projects", text: "All projects")
+        expect(page).to have_css(".events", text: "Work packages")
+      end
 
-      SeleniumHubWaiter.wait
       # Edit this webhook
-      find(".webhooks--outgoing-webhook-row-#{webhook.id} .icon-edit").click
+      within_test_selector("webhook-row-#{webhook.id}") do
+        click_on accessible_name: I18n.t(:label_more)
+      end
+      click_on I18n.t(:button_edit)
 
       SeleniumHubWaiter.wait
       # Check the other event
@@ -95,21 +97,22 @@ RSpec.describe "Manage webhooks through UI", :js do
 
       click_on "Save"
       expect_flash(message: I18n.t(:notice_successful_update))
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .name", text: "My webhook")
       webhook = Webhooks::Webhook.last
+      expect(page).to have_test_selector("webhook-row-#{webhook.id}", text: "My webhook")
       expect(webhook.event_names).to eq %w(work_package:updated)
       expect(webhook.projects.all).to eq [project]
       expect(webhook.all_projects).to be_falsey
 
-      SeleniumHubWaiter.wait
       # Delete webhook
-
+      within_test_selector("webhook-row-#{webhook.id}") do
+        click_on accessible_name: I18n.t(:label_more)
+      end
       accept_confirm do
-        find(".webhooks--outgoing-webhook-row-#{webhook.id} .icon-delete").click
+        click_on I18n.t(:button_delete)
       end
 
       expect_flash(message: I18n.t(:notice_successful_delete))
-      expect(page).to have_css(".generic-table--empty-row")
+      expect(page).to have_text I18n.t("webhooks.outgoing.no_results_table")
     end
 
     context "with existing webhook" do
@@ -118,8 +121,7 @@ RSpec.describe "Manage webhooks through UI", :js do
 
       it "shows the delivery" do
         visit admin_outgoing_webhooks_path
-        SeleniumHubWaiter.wait
-        find(".webhooks--outgoing-webhook-row .name a", text: "testing").click
+        click_on "testing"
 
         expect(page).to have_css(".on-off-status.-enabled")
         expect(page).to have_css("td.event_name", text: "foo")

@@ -30,26 +30,21 @@
 module ::Webhooks
   module Outgoing
     module Webhooks
-      class RowComponent < ::RowComponent
-        include OpPrimer::ComponentHelpers
-
-        property :description
+      class RowComponent < OpPrimer::BorderBoxRowComponent
+        alias_method :webhook, :model
 
         delegate :event_names, to: :webhook
 
-        def webhook
-          model
+        def row_data
+          { test_selector: "webhook-row-#{webhook.id}" }
         end
 
         def name
-          link_to webhook.name,
-                  { controller: table.target_controller, action: :show, webhook_id: webhook.id }
+          render(Primer::Beta::Link.new(href: admin_outgoing_webhook_path(webhook), font_weight: :bold)) { webhook.name }
         end
 
         def enabled
-          if webhook.enabled?
-            helpers.op_icon "icon-yes"
-          end
+          checkmark(webhook.enabled?)
         end
 
         def events
@@ -69,37 +64,36 @@ module ::Webhooks
           t(:label_x_projects, count: webhook.projects.size)
         end
 
-        def row_css_class
-          [
-            "webhooks--outgoing-webhook-row",
-            "webhooks--outgoing-webhook-row-#{model.id}"
-          ].join(" ")
-        end
-
-        ###
-
         def button_links
-          [edit_link, delete_link]
-        end
-
-        def edit_link
-          link_to(
-            helpers.op_icon("icon icon-edit button--link"),
-            { controller: table.target_controller, action: :edit, webhook_id: webhook.id },
-            title: t(:button_edit)
-          )
-        end
-
-        def delete_link
-          link_to(
-            helpers.op_icon("icon icon-delete button--link"),
-            { controller: table.target_controller, action: :destroy, webhook_id: webhook.id },
-            data: { turbo_method: :delete, turbo_confirm: I18n.t(:text_are_you_sure) },
-            title: t(:button_delete)
-          )
+          [action_menu]
         end
 
         private
+
+        def action_menu
+          render(Primer::Alpha::ActionMenu.new(anchor_align: :end, test_selector: "webhook-row-menu")) do |menu|
+            menu.with_show_button(icon: "kebab-horizontal", "aria-label": t(:label_more), scheme: :invisible, size: :small)
+
+            menu.with_item(label: t(:button_edit), tag: :a, href: edit_admin_outgoing_webhook_path(webhook)) do |item|
+              item.with_leading_visual_icon(icon: :pencil)
+            end
+
+            menu.with_item(
+              label: t(:button_delete),
+              scheme: :danger,
+              tag: :a,
+              href: admin_outgoing_webhook_path(webhook),
+              content_arguments: {
+                data: {
+                  turbo_method: :delete,
+                  turbo_confirm: t(:text_are_you_sure)
+                }
+              }
+            ) do |item|
+              item.with_leading_visual_icon(icon: :trash)
+            end
+          end
+        end
 
         def render_warning(text)
           render Primer::OpenProject::InlineMessage.new(scheme: :warning).with_content(text)
