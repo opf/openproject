@@ -35,6 +35,9 @@
 
 .main-menu
   --main-menu-list-indent: calc(var(--control-medium-paddingInline-normal) + var(--borderWidth-thin) - var(--control-medium-paddingInline-condensed))
+  // The height of a NavList item. Submenu panel rows use it so their lines
+  // meet the main menu's.
+  --main-menu-row-height: calc(2 * var(--control-medium-paddingBlock) + var(--text-body-size-medium) * var(--text-body-lineHeight-medium))
   width: var(--main-menu-width)
   min-width: var(--main-menu-width)
   overflow-x: hidden
@@ -101,6 +104,10 @@
   // sticky header, so it scrolls away with the list instead.
   .op-submenu--search
     position: static
+    box-sizing: content-box
+    min-block-size: var(--main-menu-row-height)
+    justify-content: center
+    padding-block: var(--base-size-8)
     margin-inline-start: var(--main-menu-list-indent)
 
   .op-submenu--footer
@@ -120,13 +127,14 @@
   top: 0
   // Above Primer's list items, which sit at z-index 1.
   z-index: 2
+  block-size: var(--main-menu-row-height)
   display: flex
   align-items: center
-  gap: var(--base-size-8)
+  gap: var(--base-size-4)
   background: var(--main-menu-bg-color)
 
   > .Button
-    margin-inline-start: calc(var(--main-menu-list-indent) + var(--control-medium-paddingInline-condensed) + (var(--base-size-16) - var(--control-small-size)) / 2)
+    margin-inline-start: var(--main-menu-list-indent)
 
   .main-menu--parent-node
     color: var(--main-menu-font-color)
