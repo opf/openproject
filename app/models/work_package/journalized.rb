@@ -34,16 +34,16 @@ module WorkPackage::Journalized
     def internal_journals_visible_condition(user = User.current)
       projects = Project.allowed_to(user, :view_internal_comments).with_internal_comments_enabled.select(:id)
 
-      not_internal = Journal.arel_table[:audience].not_eq(Journal.audiences[:internal]).to_sql
+      unrestricted = Journal.arel_table[:audience].in(Journal.unrestricted_audiences).to_sql
 
-      "(#{not_internal} OR #{table_name}.project_id IN (#{projects.to_sql}))"
+      "(#{unrestricted} OR #{table_name}.project_id IN (#{projects.to_sql}))"
     end
   end
 
   def last_loaded_visible_journal(user = User.current)
     return unless journals.loaded?
 
-    visible = internal_journals_visible?(user) ? journals : journals.reject(&:internal?)
+    visible = internal_journals_visible?(user) ? journals : journals.reject(&:restricted?)
     visible.max_by(&:version)
   end
 
@@ -97,7 +97,7 @@ module WorkPackage::Journalized
         if proxy_association.owner.internal_journals_visible?
           all
         else
-          not_internal
+          unrestricted
         end
       end
     }

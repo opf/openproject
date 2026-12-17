@@ -60,6 +60,20 @@ RSpec.describe Journal do
     end
   end
 
+  describe "#restricted?" do
+    it "is true only for audiences that need an extra permission to be seen" do
+      expect(described_class.audiences.keys.select { build_stubbed(:work_package_journal, audience: it).restricted? })
+        .to eq(%w[internal])
+    end
+  end
+
+  describe ".unrestricted" do
+    it "finds the comments everyone who can see the work package can see" do
+      expect(described_class.unrestricted.to_sql).to include("'regular'", "'email_reply'")
+      expect(described_class.unrestricted.to_sql).not_to include("'internal'")
+    end
+  end
+
   it_behaves_like "acts_as_attachable included" do
     let(:project) { create(:project) }
     let(:work_package) { create(:work_package, project:) }
