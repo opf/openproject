@@ -687,7 +687,7 @@ RSpec.describe WorkPackages::ActivitiesTabController do
     let(:internal_comment) do
       create(:work_package_journal, user: commenter, notes: "Secret internal note",
                                     journable: work_package, version: work_package.journals.last.version + 1,
-                                    internal: true)
+                                    audience: :internal)
     end
 
     let(:user_with_internal_comments_role) do

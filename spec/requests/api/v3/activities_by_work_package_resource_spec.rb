@@ -75,7 +75,7 @@ RSpec.describe API::V3::Activities::ActivitiesByWorkPackageAPI, with_ee: [:inter
                  journable: work_package,
                  user: admin,
                  notes: "Internal comment",
-                 internal: true,
+                 audience: :internal,
                  version: 2)
         end
 
@@ -198,7 +198,7 @@ RSpec.describe API::V3::Activities::ActivitiesByWorkPackageAPI, with_ee: [:inter
 
           it "notes the error" do
             expect(last_response.body)
-              .to be_json_eql("Internal Journal may not be accessed.".to_json)
+              .to be_json_eql("Comment audience may not be accessed.".to_json)
               .at_path("message")
           end
         end
@@ -214,7 +214,7 @@ RSpec.describe API::V3::Activities::ActivitiesByWorkPackageAPI, with_ee: [:inter
 
           it "notes the error" do
             expect(last_response.body)
-              .to be_json_eql("Internal Journal is disabled for this project.".to_json)
+              .to be_json_eql("Comment audience is disabled for this project.".to_json)
               .at_path("message")
           end
         end

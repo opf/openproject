@@ -52,11 +52,13 @@ module Journals
       @associations = Association.for(journable)
     end
 
-    def call(notes: "", internal: false, cause: CauseOfChange::NoCause.new, skip_aggregation: false)
+    def call(notes: "", audience: :regular, cause: CauseOfChange::NoCause.new, skip_aggregation: false)
       raise CauseOfChange::InvalidCauseError.new(cause) unless cause.is_a?(CauseOfChange::Base)
 
+      audience = (audience || :regular).to_s
+
       Journal.transaction do
-        journal = create_journal(notes, internal, cause, skip_aggregation)
+        journal = create_journal(notes, audience, cause, skip_aggregation)
 
         if journal
           reload_journals
@@ -79,21 +81,21 @@ module Journals
     #
     # Instead of removing the predecessor, return it here so that it can be stripped in the journal creating
     # SQL to than be refilled. That way, references to the journal, including ones users have, are kept intact.
-    def aggregatable_predecessor(notes, internal, cause, skip_aggregation)
+    def aggregatable_predecessor(notes, audience, cause, skip_aggregation)
       return if skip_aggregation
 
       predecessor = journable.last_journal
 
-      predecessor if aggregatable?(predecessor, notes, internal, cause)
+      predecessor if aggregatable?(predecessor, notes, audience, cause)
     end
 
-    def create_journal(notes, internal, cause, skip_aggregation)
-      predecessor = aggregatable_predecessor(notes, internal, cause, skip_aggregation)
+    def create_journal(notes, audience, cause, skip_aggregation)
+      predecessor = aggregatable_predecessor(notes, audience, cause, skip_aggregation)
       cause = aggregate_cause(predecessor, cause)
 
       log_journal_creation(predecessor)
 
-      create_sql = create_journal_sql(predecessor, notes, internal, cause)
+      create_sql = create_journal_sql(predecessor, notes, audience, cause)
 
       # We need to ensure that the result is genuine. Otherwise,
       # calling the service repeatedly for the same journable
@@ -209,8 +211,8 @@ module Journals
     # (`insert_attachable`, `insert_customizable` and `insert_storable`) should actually insert data. It is additionally
     # used as the values returned by the overall SQL statement so that an AR instance can be instantiated with it.
     #
-    def create_journal_sql(predecessor, notes, internal, cause)
-      journal_modifications = journal_modification_sql(predecessor, notes, internal, cause)
+    def create_journal_sql(predecessor, notes, audience, cause)
+      journal_modifications = journal_modification_sql(predecessor, notes, audience, cause)
       relation_modifications = relation_modifications_sql(predecessor, notes, cause)
 
       journal_cte_clauses = [journal_modifications]
@@ -222,7 +224,7 @@ module Journals
       SQL
     end
 
-    def journal_modification_sql(predecessor, notes, internal, cause)
+    def journal_modification_sql(predecessor, notes, audience, cause)
       <<~SQL
         max_journals AS (
           #{select_max_journal_sql}
@@ -239,7 +241,7 @@ module Journals
         ), update_predecessor AS (
           #{update_predecessor_sql(predecessor, notes, cause)}
         ), inserted_journal AS (
-          #{update_or_insert_journal_sql(predecessor, notes, internal, cause)}
+          #{update_or_insert_journal_sql(predecessor, notes, audience, cause)}
         )
       SQL
     end
@@ -422,11 +424,11 @@ module Journals
       SQL
     end
 
-    def update_or_insert_journal_sql(predecessor, notes, internal, cause)
+    def update_or_insert_journal_sql(predecessor, notes, audience, cause)
       if predecessor
         update_journal_sql(predecessor, notes, cause)
       else
-        insert_journal_sql(notes, internal, cause)
+        insert_journal_sql(notes, audience, cause)
       end
     end
 
@@ -462,7 +464,7 @@ module Journals
                cause: cause_sql(cause))
     end
 
-    def insert_journal_sql(notes, internal, cause)
+    def insert_journal_sql(notes, audience, cause)
       sql = <<~SQL
         INSERT INTO
           journals (
@@ -471,7 +473,7 @@ module Journals
             version,
             user_id,
             notes,
-            restricted,
+            audience,
             created_at,
             updated_at,
             data_id,
@@ -485,7 +487,7 @@ module Journals
           COALESCE(max_journals.version, 0) + 1,
           :user_id,
           :notes,
-          :restricted,
+          :audience,
           (SELECT updated_at FROM fetch_time),
           (SELECT updated_at FROM fetch_time),
           insert_data.id,
@@ -498,7 +500,7 @@ module Journals
 
       sanitize(sql,
                notes:,
-               restricted: internal,
+               audience:,
                cause: cause_sql(cause),
                journable_id:,
                journable_type:,
@@ -592,14 +594,14 @@ module Journals
       journable.journals.reload if journable.journals.loaded?
     end
 
-    def aggregatable?(predecessor, notes, internal, cause)
+    def aggregatable?(predecessor, notes, audience, cause)
       predecessor.present? &&
         aggregation_active? &&
         within_aggregation_time?(predecessor) &&
         same_user?(predecessor) &&
         same_cause?(predecessor, cause) &&
         only_one_note?(predecessor, notes) &&
-        same_restriction?(predecessor, internal)
+        same_audience?(predecessor, audience)
     end
 
     def aggregation_active?
@@ -635,8 +637,8 @@ module Journals
       predecessor.notes.empty? || notes.empty?
     end
 
-    def same_restriction?(predecessor, internal)
-      predecessor.internal == internal
+    def same_audience?(predecessor, audience)
+      predecessor.audience == audience
     end
 
     def log_journal_creation(predecessor)

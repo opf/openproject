@@ -30,6 +30,50 @@
 require "spec_helper"
 
 RSpec.describe Journal do
+  describe "#internal?" do
+    it "is true for an internal comment" do
+      expect(build_stubbed(:work_package_journal, audience: "internal")).to be_internal
+    end
+
+    it "is false for a comment to any other audience" do
+      expect(build_stubbed(:work_package_journal, audience: "email_reply")).not_to be_internal
+    end
+  end
+
+  describe ".audience_for" do
+    it "maps the internal flag of the API onto an audience" do
+      expect(described_class.audience_for(internal: true)).to eq("internal")
+      expect(described_class.audience_for(internal: false)).to eq("regular")
+    end
+  end
+
+  describe "#audience" do
+    it "rejects an audience that doesn't exist" do
+      journal = build_stubbed(:work_package_journal, audience: "letter")
+
+      expect(journal).not_to be_valid
+      expect(journal.errors.symbols_for(:audience)).to include(:inclusion)
+    end
+
+    it "has a registered comment audience for every value" do
+      expect(described_class.audiences.values.map { WorkPackages::CommentAudiences.find(it) }).to all(be_present)
+    end
+  end
+
+  describe "#restricted?" do
+    it "is true only for audiences that need an extra permission to be seen" do
+      expect(described_class.audiences.keys.select { build_stubbed(:work_package_journal, audience: it).restricted? })
+        .to eq(%w[internal])
+    end
+  end
+
+  describe ".unrestricted" do
+    it "finds the comments everyone who can see the work package can see" do
+      expect(described_class.unrestricted.to_sql).to include("'regular'", "'email_reply'")
+      expect(described_class.unrestricted.to_sql).not_to include("'internal'")
+    end
+  end
+
   it_behaves_like "acts_as_attachable included" do
     let(:project) { create(:project) }
     let(:work_package) { create(:work_package, project:) }
@@ -44,7 +88,7 @@ RSpec.describe Journal do
 
     describe "#attachments_visible?" do
       context "with a internal journal" do
-        let(:internal_journal) { build_stubbed(:work_package_journal, journable: work_package, internal: true) }
+        let(:internal_journal) { build_stubbed(:work_package_journal, journable: work_package, audience: :internal) }
 
         context "with the user having the internal permission" do
           let(:user_with_internal_permission) do
@@ -84,7 +128,7 @@ RSpec.describe Journal do
         end
 
         context "when the journal is internal" do
-          let(:journal) { create(:work_package_journal, journable: work_package, version: 2, internal: true) }
+          let(:journal) { create(:work_package_journal, journable: work_package, version: 2, audience: :internal) }
 
           it "is not visible without the internal comments permission" do
             expect(journal).not_to be_attachments_visible(shared_user)
@@ -111,7 +155,7 @@ RSpec.describe Journal do
 
     context "with a internal journal" do
       before do
-        journal.update!(internal: true)
+        journal.update!(audience: :internal)
       end
 
       context "with the user having view permission for internal journals" do
@@ -137,7 +181,7 @@ RSpec.describe Journal do
 
     context "with a journal that is not internal" do
       before do
-        journal.update!(internal: false)
+        journal.update!(audience: :regular)
         login_as(user_with_view_work_packages_permission)
       end
 
