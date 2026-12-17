@@ -68,7 +68,8 @@ module Storages::ProjectStorages
       link_to "",
               edit_project_settings_project_storage_path(project_id: project_storage.project, id: project_storage),
               class: "icon icon-edit",
-              title: I18n.t(:button_edit)
+              title: I18n.t(:button_edit),
+              aria: { label: t(:button_edit_item, item: name) }
     end
 
     def delete_link

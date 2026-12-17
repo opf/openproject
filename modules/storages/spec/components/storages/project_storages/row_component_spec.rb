@@ -45,7 +45,7 @@ RSpec.describe Storages::ProjectStorages::RowComponent,
         render_inline(component)
 
         expect(page).to have_no_css("a.icon.icon-group")
-        expect(page).to have_css("a.icon.icon-edit")
+        expect(page).to have_link(accessible_name: "Edit #{project_storage.storage.name}", exact: true)
         expect(page).to have_link(accessible_name: "Delete #{project_storage.storage.name}", exact: true)
       end
     end
@@ -61,7 +61,7 @@ RSpec.describe Storages::ProjectStorages::RowComponent,
         render_inline(component)
 
         expect(page).to have_css("a.icon.icon-group")
-        expect(page).to have_css("a.icon.icon-edit")
+        expect(page).to have_link(accessible_name: "Edit #{project_storage.storage.name}", exact: true)
         expect(page).to have_link(accessible_name: "Delete #{project_storage.storage.name}", exact: true)
       end
     end

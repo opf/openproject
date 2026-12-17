@@ -99,7 +99,8 @@ module Versions
       helpers.link_to_if_authorized "",
                                     { controller: "/versions", action: "edit", id: version },
                                     class: "icon icon-edit",
-                                    title: t(:button_edit)
+                                    title: t(:button_edit),
+                                    aria: { label: t(:button_edit_item, item: model.name) }
     end
 
     def delete_link
