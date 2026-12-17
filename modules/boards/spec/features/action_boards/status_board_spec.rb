@@ -110,8 +110,8 @@ RSpec.describe "Status action board",
 
     it "moves the card to the matching column when a custom action changes the status in the split view " \
        "(Bug #AGILE-178)", with_ee: %i[custom_actions] do
-      create(:custom_action,
-             actions: [CustomActions::Actions::Status.new(closed_status.id)],
+      create(:automation, :with_button_trigger,
+             actions: [Automations::Actions::Status.new(values: [closed_status.id])],
              name: "Close")
 
       board_index.visit!
@@ -132,7 +132,7 @@ RSpec.describe "Status action board",
       split_view = card.open_details_view
       split_view.expect_subject
 
-      split_view.click_custom_action("Close", expect_success: true)
+      split_view.click_automation("Close", expect_success: true)
 
       wp.reload
       expect(wp.status).to eq(closed_status)
