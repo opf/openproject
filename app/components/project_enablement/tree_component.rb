@@ -27,32 +27,47 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Admin
-  module CostTypes
-    module CostTypeProjects
-      class NewCostTypeProjectsFormModalComponent < ApplicationComponent
-        include OpTurbo::Streamable
+module ProjectEnablement
+  class TreeComponent < ApplicationComponent
+    include OpPrimer::ComponentHelpers
 
-        DIALOG_ID = "new-cost-type-projects-modal"
-        DIALOG_BODY_ID = "new-cost-type-projects-modal-body"
-        FORM_ID = "new-cost-type-projects-form"
+    def initialize(definition:, nodes:, builder:, form_name:)
+      super()
 
-        def initialize(cost_type_project_mapping:, cost_type:, **)
-          @cost_type_project_mapping = cost_type_project_mapping
-          @cost_type = cost_type
-          super(@cost_type_project_mapping, **)
+      @definition = definition
+      @nodes = nodes
+      @builder = builder
+      @form_name = form_name
+    end
+
+    def build_tree(tree)
+      add_sub_tree(tree, nodes)
+    end
+
+    private
+
+    attr_reader :definition, :nodes, :builder, :form_name
+
+    def add_sub_tree(parent, level)
+      level.each do |node|
+        if node[:children].any?
+          parent.with_sub_tree(select_strategy: :self, **item_options(node[:project])) do |sub_tree|
+            add_sub_tree(sub_tree, node[:children])
+          end
+        else
+          parent.with_leaf(**item_options(node[:project]))
         end
-
-        private
-
-        def url
-          url_helpers.admin_cost_type_projects_path(@cost_type)
-        end
-
-        def form_id = FORM_ID
-
-        attr_reader :cost_type_project_mapping, :cost_type
       end
+    end
+
+    def item_options(project)
+      {
+        label: project.name,
+        select_variant: :multiple,
+        disabled: definition.enabled_project_ids.include?(project.id),
+        expanded: true,
+        data: { node_id: project.id }
+      }
     end
   end
 end

@@ -150,15 +150,107 @@ def row_aria = project.archived? ? {} : { keyshortcuts: "Shift+F10" }
 - Provide the translations under the announcement scope (`selection.selected`, `selection.cleared`, …) and a
   pluralized `menu_label` (`one`/`other`); see `js.types.projects` in `js-en.yml`.
 
-## Reference implementation
+## Migrating a page to the project enablement pattern
 
-| Part                 | Class                                                                          |
-|----------------------|--------------------------------------------------------------------------------|
-| SubHeader            | `WorkPackageTypes::ProjectsTab::SubHeaderComponent`                            |
-| Table and rows       | `WorkPackageTypes::ProjectsTab::TableComponent`, `RowComponent`                |
-| Row actions          | `WorkPackageTypes::ProjectsTab::RowMenuComponent`                              |
-| Selection scope      | `WorkPackageTypes::ProjectsTab::MenusController`, `SelectedProjects`           |
-| Add dialog           | `WorkPackageTypes::ProjectsTab::AddDialogComponent`, `AddFormComponent`        |
-| Tree form input      | `WorkPackageTypes::ProjectsTab::AddProjectsForm`                               |
-| Tree nodes (via src) | `WorkPackageTypes::ProjectsTab::TreeComponent`, `Links::CandidatesController`  |
-| Bulk removal         | `WorkPackageTypes::ProjectsTab::BulkRemoveDialogComponent`                     |
+New pages do not need their own components. Everything above is implemented once in the `ProjectEnablement`
+namespace; a page only describes what is specific to it. The cost types page
+(`/admin/cost_types/:id/projects`) is built this way.
+
+### 1. A definition
+
+Subclass `ProjectEnablement::Definition` and answer the questions that differ between pages:
+
+```ruby
+module CostTypes
+  class ProjectEnablement < ::ProjectEnablement::Definition
+    delegate :name, to: :subject
+
+    def enabled_projects
+      ::Project.where(id: CostTypesProject.where(cost_type: subject).select(:project_id))
+    end
+
+    def enable(projects, include_sub_items:) = BulkCreateService.new(...).call # a ServiceResult
+    def disable(projects) = ...                                               # a ServiceResult
+
+    def route_params = { controller: "/admin/cost_types/cost_type_projects", cost_type_id: subject.id }
+    def i18n_scope = "cost_types.admin.cost_type_projects"
+  end
+end
+```
+
+| Method                           | Purpose                                                                            | Default                  |
+|----------------------------------|------------------------------------------------------------------------------------|--------------------------|
+| `name`                           | Name of the object, interpolated as `%{name}` into the texts                        | required                 |
+| `enabled_projects`               | Relation of the projects listed in the table                                       | required                 |
+| `enable(projects, include_sub_items:)` | Enables the object in the projects chosen in the add dialog                  | required                 |
+| `disable(projects)`              | Disables it in the selected projects                                               | required                 |
+| `route_params`                   | Controller and path parameters; all paths are derived from them                    | required                 |
+| `i18n_scope`                     | Scope searched before the shared translations                                      | required                 |
+| `toggle_all?`                    | Whether the secondary "Enable for all projects" action is shown                    | `false`                  |
+| `enabled_for_all?`               | Switches the action to "Disable for all projects"                                  | `false`                  |
+| `toggle_all(enable)`             | Performs it, returning a ServiceResult; the page reloads afterwards                | required if `toggle_all?` |
+| `enabled_everywhere_implicitly?` | Shows a blankslate instead of the table, for objects active everywhere by a flag   | `false`                  |
+| `candidate_projects`             | Projects offered in the add dialog                                                 | visible projects         |
+| `removable_projects`             | Projects the row actions may act on                                                | enabled, visible projects |
+
+### 2. Controller, routes and view
+
+The controller authorizes and returns the definition. `ProjectEnablement::ControllerActions` provides `index`,
+`new`, `candidates`, `create`, `menu`, `removal`, `destroy` and `enable_all`:
+
+```ruby
+class Admin::CostTypes::CostTypeProjectsController < ApplicationController
+  include ProjectEnablement::ControllerActions
+
+  before_action :require_admin
+  before_action :find_cost_type
+
+  private
+
+  def project_enablement
+    @project_enablement ||= CostTypes::ProjectEnablement.new(subject: @cost_type, user: current_user)
+  end
+end
+```
+
+Draw the matching routes inside the page's scope, and render the page below its header:
+
+```ruby
+scope module: :cost_types do
+  ProjectEnablement::Routes.draw(self, controller: :cost_type_projects)
+end
+```
+
+```erb
+<%%= render(project_enablement_page) %>
+```
+
+### 3. Translations
+
+All texts have shared defaults under `project_enablement` (and `js.project_enablement` for the selection
+announcements). The definition looks every key up in its `i18n_scope` first, so a page only translates what reads
+differently for its object, e.g. what removing it means:
+
+```yaml
+cost_types:
+  admin:
+    cost_type_projects:
+      bulk_remove:
+        description:
+          one: "Costs of this type can no longer be logged in the following project."
+          other: "Costs of this type can no longer be logged in the following projects."
+```
+
+### 4. Specs
+
+Shared examples cover the behavior every page has in common. Provide a `definition` and an `enable_in` lambda:
+
+```ruby
+let(:definition) { CostTypes::ProjectEnablement.new(subject: cost_type, user: admin) }
+let(:enable_in) { ->(project) { CostTypesProject.create!(cost_type:, project:) } }
+
+it_behaves_like "a project enablement endpoint" # request spec
+it_behaves_like "a project enablement page"     # feature spec, :js
+```
+
+Additional columns or menu items are not supported yet.

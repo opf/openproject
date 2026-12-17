@@ -6331,6 +6331,33 @@ en:
       remove_from_templates: "Remove from templates"
       use_template: "Use template"
 
+  project_enablement:
+    actions:
+      remove_from_project: "Remove from this project"
+      remove_from_projects: "Remove from these projects"
+    add_dialog:
+      no_projects_selected: "Please select at least one project."
+      search_placeholder: "Search projects"
+    bulk_remove:
+      confirmation:
+        one: "I understand that '%{name}' will no longer be available in this project"
+        other: "I understand that '%{name}' will no longer be available in the selected projects"
+      description:
+        one: "'%{name}' will no longer be available in the following project."
+        other: "'%{name}' will no longer be available in the following projects."
+      submit: "Remove"
+      title:
+        one: "Remove '%{name}' from this project?"
+        other: "Remove '%{name}' from these projects?"
+    disable_all: "Disable for all projects"
+    empty_state:
+      description: "Add a project to enable '%{name}' there."
+      no_results: "No matching projects."
+      title: "Not enabled in any project yet"
+    enable_all: "Enable for all projects"
+    enabled_everywhere:
+      description: 'Use "Disable for all projects" to limit it to specific projects.'
+      heading: "'%{name}' is enabled in all projects"
   project_module_activity: "Activity"
   project_module_forums: "Forums"
   project_module_news: "News"

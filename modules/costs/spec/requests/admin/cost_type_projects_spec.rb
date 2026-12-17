@@ -29,40 +29,33 @@
 
 require "spec_helper"
 
-RSpec.describe "Cost type projects", :skip_csrf,
-               type: :rails_request,
-               with_settings: { per_page_options: "1,20" } do
+RSpec.describe "Cost type projects", :skip_csrf, type: :rails_request do
   shared_let(:cost_type) { create(:cost_type, for_all_projects: false) }
-  shared_let(:projects) { create_list(:project, 3) }
 
   current_user { create(:admin) }
 
-  before do
-    projects.each { CostTypesProject.create!(cost_type:, project: it) }
-  end
+  let(:definition) { CostTypes::ProjectEnablement.new(subject: cost_type.reload, user: current_user) }
+  let(:enable_in) { ->(project) { CostTypesProject.create!(cost_type:, project:) } }
+  let(:unauthorized_user) { create(:user, global_permissions: %i[add_project manage_user]) }
 
-  def remove_href(page:)
-    %r{/admin/cost_types/#{cost_type.id}/project\?.*page=#{page}}
-  end
+  it_behaves_like "a project enablement endpoint"
 
-  def turbo_fragment
-    Capybara.string(Nokogiri::HTML(response.parsed_body).css("turbo-stream template").map(&:inner_html).join)
-  end
+  describe "enable_all" do
+    let(:turbo_stream_headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
 
-  it "shows the last page when the requested page is past it", :aggregate_failures do
-    get admin_cost_type_projects_path(cost_type, page: 9, per_page: 1)
+    it "enables the cost type for all projects", :aggregate_failures do
+      post definition.path(:enable_all, value: "1"), headers: turbo_stream_headers
 
-    expect(response).to have_http_status(:ok)
-    expect(page).to have_text("(3 - 3/3)")
-    expect(page).to have_link(href: remove_href(page: 3), visible: :all)
-  end
+      expect(response).to have_http_status(:ok)
+      expect(cost_type.reload).to be_for_all_projects
+    end
 
-  it "keeps the pagination on the projects page after removing a project", :aggregate_failures do
-    delete admin_cost_type_project_path(cost_type, page: 1, per_page: 1, cost_types_project: { project_id: projects.first.id }),
-           headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    it "limits the cost type to its projects again" do
+      cost_type.update!(for_all_projects: true)
 
-    expect(response).to have_http_status(:ok)
-    expect(turbo_fragment).to have_link(href: admin_cost_type_projects_path(cost_type, page: 2), visible: :all)
-    expect(turbo_fragment).to have_link(href: remove_href(page: 1), visible: :all)
+      post definition.path(:enable_all, value: "0"), headers: turbo_stream_headers
+
+      expect(cost_type.reload).not_to be_for_all_projects
+    end
   end
 end

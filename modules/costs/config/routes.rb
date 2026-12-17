@@ -119,8 +119,7 @@ Rails.application.routes.draw do
       end
 
       scope module: :cost_types do
-        resources :projects, controller: :cost_type_projects, only: %i[index new create]
-        resource :project, controller: :cost_type_projects, only: :destroy
+        ProjectEnablement::Routes.draw(self, controller: :cost_type_projects)
       end
     end
 

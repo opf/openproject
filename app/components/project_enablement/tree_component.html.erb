@@ -26,16 +26,13 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<%= component_wrapper(tag: "tr", class: row_css_class) do %>
-  <% columns.each do |column| %>
-    <td class="<%= column_css_class(column) %>">
-      <%= column_value(column) %>
-    </td>
-  <% end %>
-
-  <td class="buttons">
-    <% button_links.each do |link| %>
-      <%= link %>
-    <% end %>
-  </td>
-<% end %>
+<%=
+  render(
+    Primer::Alpha::TreeView.new(
+      form_arguments: { builder:, name: form_name },
+      data: { target: "filterable-tree-view.treeViewList" }
+    )
+  ) do |tree_view|
+    build_tree(tree_view)
+  end
+%>

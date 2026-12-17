@@ -27,40 +27,34 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Admin
-  module CostTypes
-    module CostTypeProjects
-      class RowComponent < ::Projects::RowComponent
-        include OpTurbo::Streamable
+module ProjectEnablement
+  class BulkRemoveDialogComponent < ApplicationComponent
+    include OpPrimer::ComponentHelpers
+    include OpTurbo::Streamable
 
-        def wrapper_uniq_by
-          "project-#{project.id}"
-        end
+    DIALOG_ID = "project-enablement-remove-dialog"
 
-        def menu_items
-          @menu_items ||= [more_menu_detach_project].compact
-        end
+    def initialize(definition:, projects:)
+      super()
 
-        private
+      @definition = definition
+      @projects = projects
+    end
 
-        def more_menu_detach_project
-          {
-            scheme: :default,
-            icon: nil,
-            label: I18n.t("projects.settings.project_custom_fields.actions.remove_from_project"),
-            href: detach_from_project_url,
-            data: { turbo_method: :delete }
-          }
-        end
+    private
 
-        def detach_from_project_url
-          url_helpers.admin_cost_type_project_path(
-            cost_type_id: @table.cost_type.id,
-            cost_types_project: { project_id: project.id },
-            page: current_page
-          )
-        end
-      end
+    attr_reader :definition, :projects
+
+    def title = definition.t("bulk_remove.title", count:)
+
+    def description = definition.t("bulk_remove.description", count:)
+
+    def confirmation = definition.t("bulk_remove.confirmation", count:)
+
+    def count = projects.size
+
+    def form_arguments
+      { action: definition.path(:destroy), method: :delete, data: { turbo: true, turbo_stream: true } }
     end
   end
 end

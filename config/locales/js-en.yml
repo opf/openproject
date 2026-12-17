@@ -804,6 +804,22 @@ en:
         Please choose a project to create the work package in to see all attributes.
         You can only select projects which have the type above activated.
 
+    project_enablement:
+      action_menu:
+        menu_label:
+          one: "Project actions"
+          other: "Actions for %{count} selected projects"
+      selection:
+        cleared: "Selection cleared."
+        not_selectable: "Selection unchanged. This project cannot be selected."
+        range_blocked: "Selection unchanged. That range contains a project that cannot be selected."
+        range_restarted:
+          one: "Could not extend the range. %{count} project selected."
+          other: "Could not extend the range. %{count} projects selected."
+        range_unavailable: "Selection unchanged. Expand this list to select that range."
+        selected:
+          one: "%{count} project selected."
+          other: "%{count} projects selected."
     project_menu_details: "Details"
     projects:
       identifier_suggestion:

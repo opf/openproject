@@ -179,12 +179,19 @@ en:
       columns:
         active_projects: "Active projects"
       cost_type_projects:
-        for_all_projects_blank_slate:
-          description: 'Uncheck "For all projects" on the details tab to limit this cost type to specific projects.'
-          heading: "This cost type is enabled in all projects"
-        no_projects:
+        actions:
+          remove_from_project: "Remove cost type from this project"
+          remove_from_projects: "Remove cost type from these projects"
+        bulk_remove:
+          description:
+            one: "Costs of this type can no longer be logged in the following project."
+            other: "Costs of this type can no longer be logged in the following projects."
+        empty_state:
           description: "Add projects so this cost type can be used in them."
-          heading: "No projects assigned"
+          title: "No projects assigned"
+        enabled_everywhere:
+          description: 'Use "Disable for all projects" to limit this cost type to specific projects.'
+          heading: "This cost type is enabled in all projects"
       rates:
         title: "Rate history"
     errors:

@@ -27,26 +27,40 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Admin
-  module CostTypes
-    module CostTypeProjects
-      class TableComponent < ::Projects::TableComponent
-        include ::Projects::Concerns::TableComponent::StreamablePaginationLinksConstraints
+module ProjectEnablement
+  class RowMenuComponent < ApplicationComponent
+    def self.menu_id(project) = "project-enablement-row-menu-#{project.id}"
 
-        options :cost_type
+    def initialize(definition:, invoker:, projects:)
+      super()
 
-        def columns
-          @columns ||= query.selects.grep_v(Queries::Selects::NotExistingSelect)
-        end
+      @definition = definition
+      @invoker = invoker
+      @projects = projects
+    end
 
-        def sortable?
-          false
-        end
-
-        def use_quick_action_table_headers?
-          false
+    def call
+      render(Primer::Alpha::ActionMenu::List.new(menu_id: self.class.menu_id(@invoker), data: list_data)) do |list|
+        list.with_item(
+          label: remove_label,
+          scheme: :danger,
+          tag: :a,
+          href: @definition.path(:removal, project_ids: @projects.map(&:id)),
+          content_arguments: { data: { controller: "async-dialog" } }
+        ) do |item|
+          item.with_leading_visual_icon(icon: :trash)
         end
       end
+    end
+
+    private
+
+    def remove_label
+      @definition.t(@projects.many? ? "actions.remove_from_projects" : "actions.remove_from_project")
+    end
+
+    def list_data
+      { sortable_lists__menu_source_target: "menu", sortable_lists_scope_count: @projects.size }
     end
   end
 end
