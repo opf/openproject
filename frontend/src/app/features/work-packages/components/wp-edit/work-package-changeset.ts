@@ -80,7 +80,7 @@ export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource>
 
     const result = this.applyLabelLinks(super.applyChanges(payload));
 
-    if (this.skipDefaultAssignee) {
+    if (this.skipDefaultAssignee || (isNewResource(this.pristineResource) && this.contains('assignee'))) {
       result._meta = { ...result._meta, skipDefaultAssignee: true };
     }
 
