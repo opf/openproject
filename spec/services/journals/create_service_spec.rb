@@ -52,6 +52,10 @@ RSpec.describe Journals::CreateService do
         expect(service.call(notes: "Hello").result.audience).to eq("regular")
       end
 
+      it "writes a regular comment when the audience is explicitly nil" do
+        expect(service.call(notes: "Hello", audience: nil).result.audience).to eq("regular")
+      end
+
       it "writes the comment for the audience" do
         expect(service.call(notes: "Hello", audience: "email_reply").result.audience).to eq("email_reply")
       end
