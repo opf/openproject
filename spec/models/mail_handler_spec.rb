@@ -1433,6 +1433,13 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(work_package.reload.categories)
             .to contain_exactly(alpha)
         end
+
+        it "keeps the categories when the reply has no categories keyword" do
+          submit_email("wp_reply_without_categories.eml", submit_options)
+
+          expect(work_package.reload.categories)
+            .to contain_exactly(alpha, beta)
+        end
       end
     end
 
