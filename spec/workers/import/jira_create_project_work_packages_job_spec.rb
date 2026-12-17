@@ -477,6 +477,16 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
         end
       end
 
+      it "looks up a recurring jira user and adds them to the project only once" do
+        allow(Import::JiraUser).to receive(:find_by).and_call_original
+        allow(Members::CreateService).to receive(:new).and_call_original
+
+        create_work_packages
+
+        expect(Import::JiraUser).to have_received(:find_by).with(origin_id: "JIRAUSER10000", jira_import:).once
+        expect(Members::CreateService).to have_received(:new).once
+      end
+
       context "when a referenced jira user is not found in the import data" do
         before do
           jira_user.destroy!
@@ -494,12 +504,12 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
           expect(work_package.assigned_to).to eq(deleted_user)
         end
 
-        it "logs a warning about the missing user" do
+        it "logs a single warning about the missing user" do
           create_work_packages
 
           expect(Rails.logger).to have_received(:warn).with(
             /Import::JiraUser with jira_user_key JIRAUSER10000 not found! Using DeletedUser instead\./
-          ).at_least(:once)
+          ).once
         end
 
         it "adds no project member for the deleted user" do
