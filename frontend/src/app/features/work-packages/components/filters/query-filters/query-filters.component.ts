@@ -20,13 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { sortBy } from 'lodash-es';
+import { sortBy, uniqBy } from 'lodash-es';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnInit, Output, ViewChild, inject } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { DebouncedEventEmitter } from 'core-app/shared/helpers/rxjs/debounced-event-emitter';
@@ -38,9 +37,12 @@ import { componentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { QueryFilterInstanceResource } from 'core-app/features/hal/resources/query-filter-instance-resource';
 import { QueryFilterResource } from 'core-app/features/hal/resources/query-filter-resource';
 import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
+import { QUERY_SORT_BY_DESC } from 'core-app/features/hal/resources/query-sort-by-resource';
+import { WorkPackageViewSortByService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-sort-by.service';
 import { combineLatestWith } from 'rxjs';
 import { repositionDropdownBugfix } from 'core-app/shared/components/autocompleter/op-autocompleter/autocompleter.helper';
 import { AlternativeSearchService } from 'core-app/shared/components/work-packages/alternative-search.service';
+import { XIconComponent } from '@openproject/octicons-angular';
 
 const ADD_FILTER_SELECT_INDEX = -1;
 
@@ -51,8 +53,11 @@ const ADD_FILTER_SELECT_INDEX = -1;
   standalone: false,
 })
 export class QueryFiltersComponent extends UntilDestroyedMixin implements OnInit, OnChanges {
+  protected readonly closeIcon = XIconComponent;
+
   readonly wpTableFilters = inject(WorkPackageViewFiltersService);
   readonly wpTableBaseline = inject(WorkPackageViewBaselineService);
+  readonly wpTableSortBy = inject(WorkPackageViewSortByService);
   readonly wpFiltersService = inject(WorkPackageFiltersService);
   readonly I18n = inject(I18nService);
   readonly alternativeSearchService = inject(AlternativeSearchService);
@@ -84,8 +89,31 @@ export class QueryFiltersComponent extends UntilDestroyedMixin implements OnInit
     button_delete: this.I18n.t('js.button_delete'),
     please_select: this.I18n.t('js.placeholders.selection'),
     filter_by_text: this.I18n.t('js.work_packages.label_filter_by_text'),
+    all_keywords_must_be_included: this.I18n.t('js.global_search.all_keywords_must_be_included'),
     baseline_warning: this.I18n.t('js.work_packages.filters.baseline_warning'),
   };
+
+  public async toggleKeywordSearch(enabled:boolean):Promise<void> {
+    await this.wpTableFilters.onReady();
+    if (enabled) {
+      this.replaceSortColumn('hybridScore', 'updatedAt');
+      this.wpTableFilters.switchTextFilter('search');
+    } else {
+      this.replaceSortColumn('updatedAt', 'hybridScore');
+      this.wpTableFilters.switchTextFilter('hybridSearch');
+    }
+  }
+
+  private replaceSortColumn(from:string, to:string):void {
+    const replacement = this.wpTableSortBy.available.find((sortBy) => sortBy.column.href?.endsWith(`/${to}`)
+      && sortBy.direction.href === QUERY_SORT_BY_DESC);
+    if (!replacement) {
+      return;
+    }
+
+    const sortBy = this.wpTableSortBy.current.map((current) => (current.column.href?.endsWith(`/${from}`) ? replacement : current));
+    this.wpTableSortBy.update(uniqBy(sortBy, (current) => current.column.href));
+  }
 
   ngOnInit():void {
     this.wpTableFilters.live$()
@@ -166,9 +194,8 @@ export class QueryFiltersComponent extends UntilDestroyedMixin implements OnInit
     return this.filters[index];
   }
 
-  public isFilterAvailable(filter:QueryFilterResource):boolean {
+  public isFilterAvailable(filter:QueryFilterInstanceResource):boolean {
     return (this.wpTableFilters.availableFilters.some((availableFilter) => availableFilter.id === filter.id)
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
       && !(this.wpTableFilters.hidden.includes(filter.id) || filter.isTemplated()));
   }
 

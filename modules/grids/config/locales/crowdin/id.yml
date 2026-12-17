@@ -12,6 +12,8 @@ id:
       models:
         grids/grid:
           end_before_start: nilai akhir harus lebih besar dari nilai awal.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: berada di luar jaringan.
           overlaps: tumpang tindih.
     models:
@@ -29,7 +31,7 @@ id:
         title: Anggota
         view_all_members: View all members
         x_more:
-          other: dan %{count} anggota lainnya.
+          other: and %{count} more members.
       news:
         no_results: Nothing new to report.
       not_available: Widget ini tidak tersedia.

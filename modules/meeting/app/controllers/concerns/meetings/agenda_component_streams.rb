@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -33,6 +32,23 @@ module Meetings
     extend ActiveSupport::Concern
 
     included do
+      helper_method :sorted_agenda_item_ids
+
+      def sorted_agenda_item_ids(meeting = @meeting)
+        meeting.ordered_agenda_items.map(&:id)
+      end
+
+      def replace_presentation_show_via_turbo_stream(current_id:)
+        replace_via_turbo_stream(
+          component: Meetings::PresentationMode::ShowComponent.new(
+            meeting: @meeting,
+            sorted_agenda_item_ids:,
+            current_id:,
+            started_at: @started_at
+          )
+        )
+      end
+
       def update_header_component_via_turbo_stream(meeting: @meeting, state: :show)
         update_via_turbo_stream(
           component: Meetings::HeaderComponent.new(
@@ -124,7 +140,7 @@ module Meetings
       end
 
       def update_show_items_of_section_via_turbo_stream(current_occurrence:, meeting_section: @meeting_section)
-        agenda_items = meeting_section.agenda_items.with_includes_to_render
+        agenda_items = meeting_section.ordered_agenda_items.with_includes_to_render
         first_and_last = [agenda_items.first, agenda_items.last]
 
         agenda_items.each do |meeting_agenda_item|
@@ -182,6 +198,81 @@ module Meetings
         update_new_button_via_turbo_stream(disabled: true) unless meeting_section == meeting.backlog
       end
 
+      def render_relative_agenda_item_form_via_turbo_stream(relative_to:, insert_position:, current_occurrence:,
+                                                            type: :simple)
+        remove_relative_agenda_item_form_via_turbo_stream(relative_to:, insert_position:)
+
+        new_component = MeetingAgendaItems::NewComponent.new(
+          meeting: relative_to.meeting,
+          meeting_section: relative_to.meeting_section,
+          hidden: false,
+          type:,
+          current_occurrence:,
+          relative_to:,
+          insert_position:
+        )
+        target_component = MeetingAgendaItems::ItemComponent.new(
+          meeting_agenda_item: relative_to,
+          current_occurrence:
+        )
+
+        if insert_position == "above"
+          add_before_via_turbo_stream(component: new_component, target_component:)
+        else
+          add_after_via_turbo_stream(component: new_component, target_component:)
+        end
+      end
+
+      def add_relative_item_via_turbo_stream(relative_to:, insert_position:, current_occurrence:,
+                                             meeting_agenda_item: @meeting_agenda_item)
+        remove_relative_agenda_item_form_via_turbo_stream(relative_to:, insert_position:)
+
+        item_component = MeetingAgendaItems::ItemComponent.new(
+          state: :show,
+          meeting_agenda_item:,
+          current_occurrence:
+        )
+        target_component = MeetingAgendaItems::ItemComponent.new(
+          meeting_agenda_item: relative_to,
+          current_occurrence:
+        )
+
+        if insert_position == "above"
+          add_before_via_turbo_stream(component: item_component, target_component:)
+        else
+          add_after_via_turbo_stream(component: item_component, target_component:)
+        end
+
+        update_show_items_via_turbo_stream(current_occurrence:)
+      end
+
+      def update_relative_agenda_item_form_via_turbo_stream(relative_to:, insert_position:, meeting_agenda_item:,
+                                                            type: :simple, current_occurrence: nil)
+        update_via_turbo_stream(
+          component: MeetingAgendaItems::NewComponent.new(
+            meeting: relative_to.meeting,
+            meeting_section: relative_to.meeting_section,
+            meeting_agenda_item:,
+            hidden: false,
+            type:,
+            current_occurrence:,
+            relative_to:,
+            insert_position:
+          )
+        )
+      end
+
+      def remove_relative_agenda_item_form_via_turbo_stream(relative_to:, insert_position:)
+        remove_via_turbo_stream(
+          component: MeetingAgendaItems::NewComponent.new(
+            meeting: relative_to.meeting,
+            meeting_section: relative_to.meeting_section,
+            relative_to:,
+            insert_position:
+          )
+        )
+      end
+
       def render_agenda_item_form_for_empty_meeting_via_turbo_stream(type: :simple)
         update_new_component_via_turbo_stream(
           hidden: false,
@@ -220,12 +311,12 @@ module Meetings
         update_new_button_via_turbo_stream(disabled: false, meeting:) if form_hidden == true
       end
 
-      def update_item_via_turbo_stream(current_occurrence:,
-                                       state: :show,
-                                       meeting_agenda_item: @meeting_agenda_item,
-                                       presentation_mode: false,
-                                       **)
-        update_via_turbo_stream(
+      def replace_item_via_turbo_stream(current_occurrence:,
+                                        state: :show,
+                                        meeting_agenda_item: @meeting_agenda_item,
+                                        presentation_mode: false,
+                                        **)
+        replace_via_turbo_stream(
           component: MeetingAgendaItems::ItemComponent.new(
             state:,
             meeting_agenda_item:,
@@ -234,10 +325,15 @@ module Meetings
             **
           )
         )
-        update_show_items_via_turbo_stream(current_occurrence:)
+        update_show_items_via_turbo_stream(current_occurrence:) unless presentation_mode
       end
 
       def add_item_via_turbo_stream(current_occurrence:, meeting_agenda_item: @meeting_agenda_item, clear_slate: false) # rubocop:disable Metrics/AbcSize
+        if meeting_agenda_item.vote_based_ordering?
+          update_list_via_turbo_stream
+          return
+        end
+
         if clear_slate
           update_list_via_turbo_stream(form_hidden: false, form_type: @agenda_item_type)
         elsif meeting_agenda_item.meeting.agenda_items.one? && meeting_agenda_item.meeting.sections.present?
@@ -385,36 +481,6 @@ module Meetings
         end
       end
 
-      def move_section_via_turbo_stream(meeting_section: @meeting_section)
-        # Note: The `remove_component` and the `component` are pointing to the same
-        # component, but we still need to instantiate them separately, otherwise re-adding
-        # of the item will render and empty component.
-        remove_component = MeetingSections::ShowComponent.new(meeting_section:)
-        remove_via_turbo_stream(component: remove_component)
-
-        component = MeetingSections::ShowComponent.new(meeting_section:)
-
-        if meeting_section.lower_item
-          add_before_via_turbo_stream(
-            component:,
-            target_component: MeetingSections::ShowComponent.new(
-              meeting_section: meeting_section.lower_item,
-              insert_target_modified: false
-              # insert target is modified for agenda items in this section, but not for sections
-            )
-          )
-        else
-          append_via_turbo_stream(
-            component: MeetingSections::ShowComponent.new(
-              meeting_section:
-            ),
-            target_component: MeetingAgendaItems::ListComponent.new(
-              meeting: meeting_section.meeting
-            )
-          )
-        end
-      end
-
       def update_meeting_metadata_via_turbo_stream
         update_header_component_via_turbo_stream
         update_sidebar_component_via_turbo_stream
@@ -427,9 +493,31 @@ module Meetings
         update_list_via_turbo_stream
       end
 
-      def update_agenda_via_turbo_stream
-        update_list_via_turbo_stream
-        update_new_button_via_turbo_stream
+      def update_agenda_after_move_via_turbo_stream(meeting: @meeting)
+        morph_list_via_turbo_stream(meeting:)
+        morph_backlog_via_turbo_stream(meeting:)
+        update_new_button_via_turbo_stream(meeting:)
+        update_header_component_via_turbo_stream(meeting:)
+        update_sidebar_details_component_via_turbo_stream(meeting:)
+        dispatch_event_via_turbo_stream(Meetings::ShowComponent::AGENDA_RECONCILED_EVENT)
+      end
+
+      def respond_with_refused_move(message, meeting: @meeting)
+        render_error_flash_message_via_turbo_stream(message:)
+        update_agenda_after_move_via_turbo_stream(meeting:)
+        update_sidebar_state_component_via_turbo_stream(meeting:)
+        respond_with_turbo_streams(status: :unprocessable_content)
+      end
+
+      def morph_list_via_turbo_stream(meeting: @meeting)
+        update_via_turbo_stream(component: MeetingAgendaItems::ListComponent.new(meeting:), method: :morph)
+      end
+
+      def morph_backlog_via_turbo_stream(meeting: @meeting)
+        update_via_turbo_stream(
+          component: MeetingSections::Backlogs::ContainerComponent.new(meeting:, collapsed: nil),
+          method: :morph
+        )
       end
     end
   end

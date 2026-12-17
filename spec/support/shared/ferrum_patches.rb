@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,25 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
-#
-
-# A Cuprite edge-case with our use of select
-# fields causes a Ferrum::JavaScriptError to be raised
-# when an option HTMLElement is removed from its select field
-#
-# Use this as a temporary patch
-
-require "ferrum/errors"
-
-def ignore_ferrum_javascript_error
-  yield
-rescue Ferrum::JavaScriptError
-end
+#++
 
 # Override Ferrum::Network#pending_connections to only consider connections for current
 # page. Any pending connection from previous loaded pages will be ignored as

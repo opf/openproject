@@ -22,19 +22,31 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 module OpenProject::TextFormatting
   module Filters
-    class SyntaxHighlightFilter < HTML::Pipeline::SyntaxHighlightFilter
-      def initialize(*)
-        super
+    class SyntaxHighlightFilter < DomFilter
+      def call
+        doc.css("pre").each do |node|
+          lang = node["lang"] || context[:highlight]&.to_s
+          highlight(node, lang) if lang
+        end
+        doc
+      end
 
-        @formatter = highlighter_class
+      private
+
+      def highlight(node, lang)
+        lexer = Rouge::Lexer.find(lang)
+        return unless lexer
+
+        node.inner_html = Rouge.highlight(node.inner_text, lexer, @formatter ||= highlighter_class)
+        scope = context.fetch(:scope, "highlight")
+        node["class"] = "#{scope} #{scope}-#{lang}"
       end
 
       ##

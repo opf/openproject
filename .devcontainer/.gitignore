@@ -1,0 +1,7 @@
+.env
+acme.json
+docker-compose.override.yml
+*-docker-compose.override.*.yml
+update.user.sh
+start.user.sh
+logs

@@ -1,0 +1,184 @@
+---
+pl:
+  activerecord:
+    attributes:
+      squashtm_integration/project_link:
+        project: Projekt
+        squashtm_project: Projekt SquashTM
+      squashtm_integration/server:
+        api_token: Token API
+        base_url: Adres URL SquashTM
+      squashtm_integration/work_package_link:
+        squashtm_requirement: Wymaganie SquashTM
+        work_package: Zadanie
+    errors:
+      models:
+        squashtm_integration/project_link:
+          attributes:
+            base:
+              project_already_linked: Projekt jest już powiązany z projektem SquashTM.
+              squashtm_project_not_found: Projekt SquashTM %{squashtm_project_id} nie istnieje lub nie jest widoczny dla konta SquashTM używanego przez OpenProject.
+              squashtm_project_unavailable: Nie udało się zweryfikować projektu SquashTM %{squashtm_project_id}, ponieważ nie można osiągnąć serwera SquashTM. Spróbuj ponownie później.
+              squashtm_server_not_configured: Nie skonfigurowano serwera SquashTM. Skontaktuj się z administratorem wystąpienia.
+              work_packages_linked:
+                one: 1 pakiet roboczy jest nadal powiązany z wymaganiem SquashTM. Usuń to powiązanie, aby cofnąć powiązanie projektu.
+                few: "%{count} pakiety robocze są nadal powiązane z wymaganiami SquashTM. Usuń te powiązania, aby cofnąć powiązanie projektu"
+                many: "%{count} pakietów roboczych jest nadal powiązanych z wymaganiami SquashTM. Usuń te powiązania, aby cofnąć powiązanie projektu."
+                other: "%{count} pakietu roboczego nadal ma powiązania z wymaganiami SquashTM. Usuń te powiązania, aby cofnąć powiązanie projektu."
+        squashtm_integration/server:
+          attributes:
+            base:
+              api_token_rejected: Serwer SquashTM odrzucił token API.
+              base_url_cannot_be_connected_to: Serwer SquashTM pod adresem %{url} jest nieosiągalny. Upewnij się, że serwer działa i jest osiągalny z OpenProject.
+              base_url_invalid: Adres URL SquashTM %{url} jest nieprawidłowy.
+              base_url_not_squashtm: Odpowiedź serwera pod adresem %{url} nie jest typowa dla serwera SquashTM. Sprawdź, czy adres URL zawiera ścieżkę kontekstu SquashTM (na przykład https://squashtm.example.com/squash).
+              base_url_request_timed_out: Serwer SquashTM pod adresem %{url} nie odpowiedział na czas. Upewnij się, że serwer jest osiągalny i nie jest przeciążony.
+              base_url_server_error: Serwer SquashTM pod adresem %{url} zwrócił błąd (HTTP %{status}). Upewnij się, że serwer jest uruchomiony i działa prawidłowo.
+              base_url_ssl_error: Nie udało się nawiązać bezpiecznego połączenia z serwerem SquashTM pod adresem %{url}. Sprawdź certyfikat TLS serwera.
+              base_url_ssrf_filtered: Adres URL SquashTM %{url} jest rozpoznawany jako zablokowany adres. Jeśli serwer działa w sieci wewnętrznej, dodaj jego adres IP do dozwolonych adresów za pomocą zmiennej środowiskowej %{env_name}.
+              singleton: Można skonfigurować tylko jeden serwer SquashTM.
+              squashtm_version_unsupported: Serwer SquashTM działa w wersji %{version}, ale wymagana jest wersja %{minimum} lub nowsza.
+        squashtm_integration/work_package_link:
+          attributes:
+            base:
+              squashtm_project_not_linked: Ten projekt nie jest powiązany z projektem SquashTM.
+              squashtm_requirement_not_found: Wymaganie SquashTM %{squashtm_requirement_id} nie istnieje lub nie jest widoczne dla konta SquashTM używanego przez OpenProject.
+              squashtm_requirement_not_in_linked_project: Wymaganie SquashTM %{squashtm_requirement_id} nie należy do projektu SquashTM powiązanego z tym projektem.
+              squashtm_requirement_unavailable: Nie udało się zweryfikować wymagania SquashTM %{squashtm_requirement_id}, ponieważ serwer SquashTM jest nieosiągalny. Spróbuj ponownie później.
+              squashtm_server_not_configured: Nie skonfigurowano serwera SquashTM. Skontaktuj się z administratorem wystąpienia.
+              work_package_already_linked: Pakiet roboczy jest już powiązany z wymaganiem SquashTM.
+  journals:
+    cause_descriptions:
+      squashtm_requirement: "%{name}"
+      squashtm_requirement_id_only: ID %{id}
+      squashtm_requirement_with_reference: "%{reference} — %{name}"
+    caused_changes:
+      squashtm_requirement_linked: 'Powiązano wymaganie SquashTM:'
+      squashtm_requirement_unlinked: 'Cofnięto powiązanie wymagania SquashTM:'
+  permission_manage_squashtm_integration: Zarządzanie integracją SquashTM
+  permission_manage_squashtm_requirements: Zarządzanie wymaganiami SquashTM
+  permission_view_squashtm: Wyświetlanie SquashTM
+  project_module_squashtm: SquashTM
+  squashtm_integration:
+    admin:
+      delete_server_dialog_component:
+        description: Wyniki kontroli SquashTM nie będą wyświetlane w pakietach roboczych do czasu ponownego skonfigurowania serwera.
+        heading: Usunąć konfigurację serwera SquashTM?
+        title: Usuń serwer SquashTM
+      server_form:
+        api_token_caption: Osobisty token interfejsu API konta SquashTM używanego przez OpenProject. Wszystkie dane, które to konto może odczytać w SquashTM, mogą być wyświetlane w OpenProject.
+        api_token_caption_stored: Token jest zapisany. Pozostaw to pole puste, aby go zachować lub wprowadź nowy token, aby go zastąpić.
+        base_url_caption: Adres serwera SquashTM wraz ze ścieżką kontekstu.
+      servers:
+        show:
+          description: Połącz OpenProject z serwerem SquashTM, aby wyświetlać w pakietach roboczych przypadki testowe, ich wykonania i wyniki.
+          linked_html: OpenProject jest powiązany z serwerem SquashTM pod adresem %{url}.
+          test_connection: Sprawdź połączenie
+          testing_connection: Sprawdzanie połączenia...
+          title: SquashTM
+          unlink: Cofnij powiązanie
+        test_connection:
+          failure: 'Nie udało się połączyć z SquashTM: %{reason}'
+          success: Nawiązano połączenie z SquashTM.
+        update:
+          connection_warning: 'Zapisano ustawienia, ale nie udało się połączyć z SquashTM: %{reason}'
+    execution_statuses:
+      blocked: Zablokowany
+      cancelled: Anulowane
+      error: Błąd
+      failure: Niepowodzenie
+      not_executed: Nie wykonano
+      not_found: Nie znaleziono
+      not_run: Nie uruchomiono
+      ready: Gotowe
+      running: Aktywny
+      settled: Osadzono
+      skipped: Pominięto
+      success: Zaliczono
+      untestable: Nie można przetestować
+      warning: Ostrzeżenie
+    project_settings:
+      delete_project_link_dialog_component:
+        confirm: Cofnij powiązanie
+        description: Wyniki testów SquashTM nie będą już wyświetlane w pakietach roboczych tego projektu.
+        heading: Czy cofnąć powiązanie z projektem SquashTM %{name}?
+        no_work_packages_linked: Żaden pakiet roboczy nie jest obecnie powiązany z wymaganiem SquashTM.
+        title: Cofnij powiązanie z projektem SquashTM
+        unlink_work_packages:
+          one: Usuń powiązanie z wymaganiem SquashTM i cofnij powiązanie projektu
+          few: Usuń wszystkie %{count} powiązania z wymaganiami SquashTM i cofnij powiązanie projektu
+          many: Usuń wszystkie %{count} powiązań z wymaganiami SquashTM i cofnij powiązanie projektu
+          other: Usuń wszystkie powiązania z wymaganiami SquashTM (%{count}) i odłącz projekt
+      linked_project_component:
+        linked_to_html: Ten projekt jest powiązany z projektem SquashTM %{name}.
+        unlink: Cofnij powiązanie
+      linked_work_packages_component:
+        linked:
+          one: '1 pakiet roboczy jest nadal powiązany z wymaganiem SquashTM:'
+          few: "%{count} pakiety robocze są nadal powiązane z wymaganiami SquashTM:"
+          many: "%{count} pakietów roboczych jest nadal powiązanych z wymaganiami SquashTM:"
+          other: "%{count} pakietu roboczego nadal ma powiązania z wymaganiami SquashTM:"
+        more:
+          one: i jeszcze 1 pakiet roboczy
+          few: i jeszcze %{count} pakiety robocze
+          many: i jeszcze %{count} pakietów roboczych
+          other: i jeszcze %{count} pakietu roboczego
+      project_link_form:
+        squashtm_project_caption: Lista zawiera tylko projekty widoczne dla konta SquashTM używanego przez OpenProject.
+        squashtm_project_prompt: Wybierz projekt SquashTM
+      project_links:
+        destroy:
+          success: Cofnięto powiązanie projektu SquashTM.
+        show:
+          description: Powiąż ten projekt z projektem SquashTM, aby wyświetlać w pakietach roboczych przypadki testowe z tego projektu SquashTM, ich wykonania i wyniki.
+          not_linked: Ten projekt nie jest powiązany z projektem SquashTM.
+      status_banner_component:
+        linked_project_missing: Powiązany projekt SquashTM %{name} nie jest już widoczny w SquashTM. Być może projekt został usunięty lub konto SquashTM używane przez OpenProject utraciło do niego dostęp.
+        projects_unavailable: Nie udało się załadować projektów SquashTM, ponieważ serwer SquashTM jest nieosiągalny. Spróbuj ponownie później lub skontaktuj się z administratorem wystąpienia.
+        server_not_configured: Nie skonfigurowano serwera SquashTM dla tego wystąpienia OpenProject. Aby skonfigurować integrację SquashTM, skontaktuj się z administratorem wystąpienia.
+    requirement_statuses:
+      approved: Zatwierdzone
+      obsolete: Przestarzałe
+      under_review: W trakcie przeglądu
+      work_in_progress: W toku
+    work_package_tab:
+      delete_requirement_link_dialog_component:
+        confirm: Cofnij powiązanie
+        description: Przypadki testowe tego wymagania nie będą już wyświetlane w tym pakiecie roboczym.
+        heading: Czy cofnąć powiązanie z wymaganiem SquashTM %{name}?
+        title: Cofnij powiązanie wymagania SquashTM
+      lazy_frame_component:
+        loading: Ładowanie danych z SquashTM…
+      linked_requirement_component:
+        no_test_cases:
+          description: Żaden przypadek testowy w SquashTM nie weryfikuje jeszcze tego wymagania.
+          title: Brak przypadków testowych
+        requirement: Wymaganie
+        requirement_missing: Powiązane wymaganie SquashTM nie jest już widoczne w SquashTM. Być może wymaganie zostało usunięte lub konto SquashTM używane przez OpenProject utraciło do niego dostęp.
+        test_cases: Przypadki testowe
+        unavailable: Nie udało się załadować przypadków testowych, ponieważ serwer SquashTM jest nieosiągalny. Spróbuj ponownie później.
+      no_server_component:
+        admin_description: Nie skonfigurowano serwera SquashTM dla tego wystąpienia OpenProject. Skonfiguruj serwer w panelu administracyjnym, aby wyświetlać tutaj wyniki testów SquashTM.
+        configure: Skonfiguruj SquashTM
+        description: Nie skonfigurowano serwera SquashTM dla tego wystąpienia OpenProject. Aby skonfigurować integrację SquashTM, skontaktuj się z administratorem wystąpienia.
+        heading: SquashTM jest niedostępny
+      not_linked_component:
+        blankslate:
+          description: Powiąż wymaganie SquashTM, aby wyświetlić tutaj jego przypadki testowe i ich najnowsze wyniki.
+          heading: Brak powiązanego wymagania SquashTM
+        requirement: Wymaganie
+      project_not_linked_component:
+        configure: Powiąż projekt SquashTM
+        description: Ten projekt nie jest jeszcze powiązany z projektem SquashTM. Skontaktuj się z administratorem projektu, aby utworzyć powiązanie.
+        heading: Brak powiązanego projektu SquashTM
+        manager_description: Powiąż ten projekt z projektem SquashTM, aby móc przypisywać wymagania SquashTM do pakietów roboczych.
+      requirement_component:
+        unlink: Cofnij powiązanie
+      requirement_link_form:
+        prompt: Wybierz wymaganie SquashTM
+        submit: Powiąż wymaganie
+      requirement_link_form_component:
+        requirements_unavailable: Nie udało się załadować wymagań SquashTM, ponieważ serwer SquashTM jest nieosiągalny. Spróbuj ponownie później.
+      test_case_component:
+        last_execution: 'Ostatnie wykonanie: %{user}, %{date_time}'
+        not_executed: Jeszcze nie wykonano

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 class WorkPackages::RemindersController < ApplicationController
   include OpTurbo::ComponentStream
@@ -82,7 +81,7 @@ class WorkPackages::RemindersController < ApplicationController
       respond_with_success_flash_message(message: I18n.t("work_package.reminders.success_deletion_message"))
     else
       render_error_flash_message_via_turbo_stream(message: service_result.errors.full_messages)
-      respond_with_turbo_streams(status: :unprocessable_entity)
+      respond_with_turbo_streams(status: :unprocessable_content)
     end
   end
 
@@ -104,7 +103,7 @@ class WorkPackages::RemindersController < ApplicationController
       )
     )
 
-    respond_with_turbo_streams(status: :unprocessable_entity)
+    respond_with_turbo_streams(status: :unprocessable_content)
   end
 
   def reminder_chosen_time(reminder)

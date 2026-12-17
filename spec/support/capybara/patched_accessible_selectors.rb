@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -54,7 +53,7 @@ module CupriteNodeExtensions
   private
 
   def accessibility_tree_node
-    @accessibility_tree_node ||= browser.page
+    @accessibility_tree_node ||= node.page
       .command("Accessibility.getPartialAXTree", nodeId: node.node_id, fetchRelatives: true)["nodes"]
       .first { it["ignored"] == false } || {}
   end
@@ -62,19 +61,3 @@ end
 
 Ferrum::Page.include FerrumPageExtensions
 Capybara::Cuprite::Node.include CupriteNodeExtensions
-
-#  Modifies combo_box_list_box provided by Capybara Accessible Selectors
-#  to work with our autocompleter (ng-select) implementation: we allow
-# `aria-owns`/`aria-controls` to be specified on ancestor of the
-# `listbox`.
-Capybara.modify_selector(:combo_box_list_box) do
-  xpath do |input|
-    ids = (input[:"aria-owns"] || input[:"aria-controls"])&.split(/\s+/)&.compact
-    raise Capybara::ElementNotFound, "listbox cannot be found without attributes aria-owns or aria-controls" if ids.blank?
-
-    XPath.anywhere[[
-      XPath.descendant[XPath.attr(:role) == "listbox"],
-      ids.map { |id| XPath.attr(:id) == id }.reduce(:|)
-    ].reduce(:&)]
-  end
-end

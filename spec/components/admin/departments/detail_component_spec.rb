@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -59,9 +58,11 @@ RSpec.describe Admin::Departments::DetailComponent, type: :component do
                     heading: I18n.t("departments.detail_blankslate.heading"), icon: :people
 
     it "renders the hierarchy breadcrumbs inside the list header" do
-      expect(rendered_component).to have_css(
-        ".Box-header nav[aria-label='Breadcrumb'] li.breadcrumb-item", text: group.name
-      )
+      expect(rendered_component).to have_css(".Box-header") do |header|
+        expect(header).to have_navigation(I18n.t("departments.hierarchy")) do |nav|
+          expect(nav).to have_css("li.breadcrumb-item", text: group.name)
+        end
+      end
     end
 
     it "renders the department title as a visually hidden heading in the header" do

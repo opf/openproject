@@ -20,13 +20,11 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { UIRouterGlobals } from '@uirouter/core';
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
@@ -47,7 +45,6 @@ import { WorkPackageResource } from 'core-app/features/hal/resources/work-packag
 })
 export class WpTabWrapperComponent implements OnInit {
   readonly I18n = inject(I18nService);
-  readonly uiRouterGlobals = inject(UIRouterGlobals);
   readonly apiV3Service = inject(ApiV3Service);
   readonly wpTabsService = inject(WorkPackageTabsService);
 
@@ -56,17 +53,13 @@ export class WpTabWrapperComponent implements OnInit {
 
   workPackage:WorkPackageResource;
 
-  ndcDynamicInputs$:Observable<{
+  tabInputs$:Observable<{
     workPackage:WorkPackageResource;
     tab:WpTabDefinition | undefined;
   }>;
 
   ngOnInit() {
-    if (this.workPackageId === undefined) {
-      this.workPackageId = this.uiRouterGlobals.params.workPackageId;
-    }
-
-    this.ndcDynamicInputs$ = this
+    this.tabInputs$ = this
       .apiV3Service
       .work_packages
       .id(this.workPackageId)
@@ -80,10 +73,6 @@ export class WpTabWrapperComponent implements OnInit {
   }
 
   findTab(workPackage:WorkPackageResource):WpTabDefinition | undefined {
-    if (this.tabIdentifier === undefined) {
-      this.tabIdentifier = this.uiRouterGlobals.params.tabIdentifier;
-    }
-
     return this.wpTabsService.getTab(this.tabIdentifier, workPackage);
   }
 }

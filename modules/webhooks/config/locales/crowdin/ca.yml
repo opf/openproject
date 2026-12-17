@@ -8,21 +8,21 @@ ca:
         response_code: Codi de resposta
         url: URL de càrrega
       webhooks/webhook:
-        enabled: Enabled
+        enabled: Activat
         events: Esdeveniments
         projects: Projectes habilitats
         secret: Signatura secreta
         url: URL de càrrega
     models:
       webhooks/log:
-        one: Webhook log
-        other: Webhook logs
+        one: Registre de webhooks
+        other: Registres de webhooks
       webhooks/webhook:
         one: Webhook
         other: Webhooks
   plugin_openproject_webhooks:
-    description: Provides a plug-in API to support OpenProject webhooks for better 3rd party integration.
-    name: OpenProject Webhooks
+    description: Proporciona una API de connectors que admet els webhooks d'OpenProject per millorar la integració amb tercers.
+    name: Webhooks d'OpenProject
   webhooks:
     outgoing:
       deliveries:
@@ -32,9 +32,9 @@ ca:
       events:
         comment: Comentari
         created: Creat
-        internal_comment: Internal comment
+        internal_comment: Comentari intern
         updated: Actualitzat
-      explanation_html: 'Upon the occurrence of an event like the creation of a work package or an update on a project, OpenProject will send a POST request to the configured web endpoints. Oftentimes, the event is sent after the [configured aggregation period](aggregation_path) has passed.
+      explanation_html: 'Quan es produeix un esdeveniment, com ara la creació d''un paquet de treball o l''actualització d''un projecte, OpenProject envia una sol·licitud POST als punts finals web configurats. Sovint, l''esdeveniment s''envia un cop ha transcorregut el [període d''agregació configurat](aggregation_path).
 
         '
       form:
@@ -64,9 +64,9 @@ ca:
       label_add_new: Afegeix un nou webhook
       label_edit: Edita el webhook
       label_x_events:
-        one: 1 event
-        other: "%{count} events"
-        zero: No events
+        one: "%{count} esdeveniment"
+        other: "%{count} esdeveniments"
+        zero: Cap esdeveniment
       no_results_table: Encara no s'han definit cap webhooks.
       status:
         disabled: Webhooks deshabilitats

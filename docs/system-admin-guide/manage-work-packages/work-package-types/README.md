@@ -1,179 +1,166 @@
 ---
 sidebar_navigation:
   title: Types
-  priority: 800
-description: Configure work package types in OpenProject.
-keywords: work package types, work package form, related work package, work package table, relations, pdf export, automatic subject
+  priority: 900
+description: Create and manage work package types and variants in OpenProject, including their configuration, workflows, forms, and project availability.
+keywords: work package types, type variants, work package configuration, reusable forms, workflows, migrated variants, project-specific configuration
 ---
 
 # Manage work package types
 
-In OpenProject, you can create and manage as many work package types as needed, such as Tasks, Bugs, Ideas, Risks, and Features.
-
-To add or modify work package types, navigate to _Administration → Work packages → Types_.
-
-Here, you will see a list of all existing work package types.
-
-1. Click on a work package type name to **edit an existing type**.
-2. Use the up and down arrows to **reorder work package types**. The type at the top of the list becomes the default and is automatically selected when creating a new work package.
-3. Click the delete icon to **remove a work package type**.
-
-![System-admin-work-packages-types](openproject_system_guide_work_package_types.png)
-
-## Create new work package type
-
-Click the green **+ Type** button to add a new work package type in the system, e.g. Risk.
-
-1. Give the new work package type a **name** that easily identifies what kind of work should be tracked.
-2. Choose a **color** from the drop-down list which should be used for this work package type in the Gantt chart. You can configure new colors [here](../../design/#set-a-new-color).
-3. You can **copy a [workflow](../work-package-workflows)** from an existing type.
-4. You can enter **default text for the work package description field**, which always be shown when creating new work package from this type. This way, you can easily create work package templates, e.g. for risk management or bug tracking, that already contain certain required information in the description.
-5. Choose whether the type should be a **milestone**, e.g. displayed as a milestone in the Gantt chart with the same start and finish date.
-6. Choose whether the type should be displayed in the [roadmap](../../../user-guide/roadmap/) by default.
-7. Select if the work package type should be **active in new projects by default**. This way work package types will not need to be [activated in the project settings](../../../user-guide/projects/project-settings/work-packages/#work-package-types) but will be available for every project.
-8. Click the **Save** button to add the new type.
-
-![Create a new work package type in OpenProject administration](openproject_system_guide_new_work_package_typ.png)
-
-## Work package form configuration (Enterprise add-on)
-
-You can customize the work package form for each work package type to display the attributes most relevant to your team's workflow. Attributes can be added, removed, and arranged within the form as needed.
-
-In the Enterprise edition, you can also create and rename sections and add a related work packages table.
-
-[feature: edit_attribute_groups ]
-
-To configure the work package form for a type, navigate to **Administration → Work packages → Types**, select a type, and open the **Form configuration** tab.
-
-The form preview on the right shows the attributes that are currently displayed when creating or editing work packages of this type. Attributes are organized into sections.
-
-On the left side are all available attributes and [custom fields](../../custom-fields) that are not currently used in the form. You can filter them using the search field.
-
-To customize the form:
-
-- Add attributes and custom fields by dragging them from the left side into the desired section.
-- Remove attributes from the form using the **(...)** menu next to the attribute.
-- Reorder attributes and sections using drag and drop or the available move options from the **(...)** menu.
-- Rename sections using the **(...)** menu.
-
 > [!NOTE]
-> If you use custom fields, remember that they must also be activated for the relevant projects before they can be used.
+> [OpenProject 18.0](https://www.openproject.org/docs/release-notes/18-0-0/) introduced type variants and reusable forms and workflows, changing how work package types are configured. Existing configurations are preserved during the upgrade, and variants may be created automatically to retain project-specific settings.
 
-![Sys-admin-type-form-configuration](openproject_system_guide_wp_form_configuration.png)
+Work package types help you organize different kinds of work in OpenProject, such as tasks, bugs, features, and milestones. Each type has its own configuration, including default values, forms, workflows, and other settings.
 
-To add a new section, click **+ Add** and select **Section**. Enter a name for the section and then drag attributes into it.
+You can also create **variants** of a type to adapt its configuration to the needs of individual projects without creating an entirely new work package type.
 
-To add a related work packages table, click **+ Add** and select **Related work packages table**.
+To manage types and variants, navigate to *Administration → Work packages → Types*.
 
-If you want to restore the default form layout for this type, click **Reset form**. This resets the entire form configuration, including all sections and attribute assignments.
+Watch this tutorial on types and variants in OpenProject. 
 
-![Add button for attribute group](openproject_system_guide_wp_add_section.png)
+![Video tutorial on types and variants in OpenProject](https://openproject-docs.s3.eu-central-1.amazonaws.com/videos/Tutorial_Project-specific_workflows_and_forms_through_type_variants.mp4)
 
-Changes are saved automatically. Users creating or editing a work package of this type will see the form exactly as configured.
+## When to create a type or a variant
 
-Watch the following video to see how you can customize your work packages with custom fields and configure the work package forms:
+Create a **new type** when you need to represent a different kind of work, such as a Bug, Feature, or Risk. If you want to keep the same type but use a different configuration in certain projects, create a **variant** instead.
 
-<video src="https://openproject-docs.s3.eu-central-1.amazonaws.com/videos/OpenProject-Forms-and-Custom-Fields-1.mp4"></video>
+For example, two projects might both use the *Bug* type but require different forms, workflows, or default values. Rather than creating two separate bug types, you can create variants of the existing Bug type. These variants retain their parent type's identity, allowing work packages to be grouped and filtered by type across projects.
 
-## Add table of related work packages to a work package form (Enterprise add-on)
+Variants are optional. If the same configuration works for all projects, you can continue using the original type without creating any variants.
 
-You can add a related work packages table to your work package form. Click the **+ Add** button and select **Related work packages table**.
+## Overview of types and variants
 
-[feature: work_package_query_relation_columns ]
+The Types overview displays all work package types and their variants. Each type appears as an expandable group, allowing you to see its variants and add new ones. The number beside a type indicates how many variants it has.
 
-![Sys-admin-table-of-related-work-packages](openproject_system_guide_table_of_related_wp.png)
+![Types overview showing work package types, their variants, and migrated variants](openproject_system_guide_work_package_types_overview.png)
 
-You can configure which related work packages should be displayed in the table, for example child work packages or work packages with a specific relation type. You can also define how the table is filtered, grouped, sorted, and displayed. Configure the table in the same way as a regular [work package table](../../../user-guide/work-packages/work-package-table-configuration/).
+You can search for types and variants or use the **Migrated** filter to display variants created during migration. To open the configuration of a type or variant, click its name in the list.
 
-When you have finished configuring the table, click **Apply** to add it to the form.
+### Create a type or variant
 
-![Work package table configuration for work package form in OpenProject administration](openproject_system_admin_guide_filter_wp.png)
+To create a new work package type, click **+ Type** in the upper-right corner. To create a variant, expand the relevant type and click **+ Add a variant to [type]**, or select **Add variant** from the type's **More (three dots)** menu.
 
-The related work packages table is then displayed directly in the work package form. It automatically shows work packages that match the configured relation and filters. Users can also create new related work packages directly from the table.
+Both actions open an eight-step configuration wizard, where you can define the details, defaults, form, workflow, project attributes, project availability, and PDF export settings.
 
-![A work package in OpenProject displaying related work packages table](open_project_admin_related_wp_table.png)
+For step-by-step instructions, see [Create a work package type or variant](create-type-or-variant/).
 
-## Display project attributes in work package forms
+### Manage existing types and variants
 
-You can display **[project attributes](../../projects/project-attributes/)** in a dedicated tab within work packages. This allows editing project-level information directly from a work package. 
+You can manage types and variants using the **More (three dots)** menu beside each entry.
 
-Please note that only users with necessary  permissions can see or edit the project attributes within a work package.
+For a **type**, the menu provides options to configure it, activate it in new projects, add or compare variants, duplicate it, change its position in the list, or delete it. You can also reorder types directly using the drag-and-drop handles beside their names.
 
-To configure this, go to **Administration → Work packages → Types**, open the **Project attributes** tab, and select which project attributes should be displayed for each work package type.
+![Actions menu for managing a work package type](openproject_system_guide_work_package_types_actions.png)
 
-![Work package settings in OpenProject administration, showing "project attributes" tab](openproject_system_guide_work_package_types_project_attributes.png)
+For a **variant**, the menu allows you to configure it, activate it in new projects, or delete it.
 
-The tab lists all available project attribute sections and their attributes.
+![Actions menu for managing a work package variant](openproject_system_guide_work_package_variants_actions.png)
 
-Use the On/Off toggle next to each project attribute to show or hide it in the **Project attributes** tab for the selected work package type.
+### Compare variants
 
-You can also use the **Enable all** and **Disable all** buttons displayed next to each section title to show or hide all project attributes within that section at once.
+When a type has multiple variants, you can compare their configurations to understand how they differ.
 
-If your instance contains many project attributes, use the search field to quickly find a specific attribute.
+In the Types overview, open the parent type's **More (three dots)** menu and select **Compare variants**. This opens a comparison view that helps you review the configurations of the variants belonging to that type.
 
-> [!NOTE]
-> This setting only controls which project attributes are displayed in the **Project attributes** tab of a work package for the selected work package type. It does **not** affect which project attributes are displayed on the project's overview page. The project overview uses its own display configuration.
->
-> Read more about configuring project attributes for the [project overview page](../../../user-guide/projects/project-settings/project-attributes/).
+Comparing variants can be useful when deciding whether separate configurations are still needed or when reviewing differences introduced during migration.
 
-> [!IMPORTANT]
->
-> The same project attributes are used in both the project overview and work packages. Any changes made to a project attribute from within a work package are reflected **everywhere the attribute is displayed**.
+![Example of a comparison for variants of a work package type User story](openproject_system_guide_work_package_variants_comparison.png)
 
-Displaying project attributes in work packages is particularly useful for **PDF exports**, as the project attributes shown in the work package are also included in the exported document.
+### Delete a variant
 
-## Work package automatic subject configuration (Enterprise add-on)
+If a variant is no longer needed, open its **More (three dots)** menu and select **Delete**.
+
+Before deleting a variant, check which projects use it and make sure those projects have been assigned another suitable type or variant. This helps avoid removing a configuration that is still needed.
+
+### Migrated variants
+
+When upgrading to OpenProject 18.0, OpenProject automatically creates variants to preserve configurations where custom fields were disabled in individual projects. The variants are created based on the combinations of disabled custom fields:
+
+- **Project-specific variant:** Created when a particular combination of disabled fields occurs in only one project.
+- **Global variant:** Created when the same combination occurs in multiple projects.
+
+Migrated variants are named using the pattern **[Type name] without [field name]** and are labeled **Migrated** in the Types overview.
+
+Use the **Migrated** filter to find these variants. Before changing or deleting a migrated variant, check which projects use it and whether the configuration is still needed.
+
+## Configure a type or variant
+
+To configure an existing type or variant, click its name in the overview or select **Configure** from its **More (three dots)** menu.
+
+The configuration is organized into the following tabs:
+
+| Tab | Description |
+| --- | --- |
+| **Details** | Configure the basic properties of the type or variant. |
+| **Defaults** | Configure default values and, where available, automatically generated subjects. |
+| **Variants** | View and manage variants of a type. |
+| **Form** | Select or configure the reusable form associated with the type or variant. |
+| **Workflow** | Select or configure the reusable workflow associated with the type or variant. |
+| **Project attributes** | Configure which project attributes are displayed in work packages. |
+| **Projects** | Manage the projects in which the type or variant is available. |
+| **Generate PDF** | Configure PDF export settings. |
+
+![Work package type configuration showing the available tabs](openproject_system_guide_work_package_type_tabs.png)
+
+### Details
+
+The **Details** tab contains the basic properties of a work package type or variant. You can use it to review and update the information that identifies the type or variant.
+
+### Defaults
+
+The **Defaults** tab lets you define content that should be available when users create new work packages. For example, you can add default text to the description field to provide a consistent template for bug reports or risk assessments.
+
+In the Enterprise edition, you can also configure automatically generated work package subjects.
 
 [feature: work_package_subject_generation ]
 
-Please refer to [this guide](automatic-subjects) for a detailed description of automatically generated work package subjects in OpenProject. 
+For detailed instructions, see [Configure automatic work package subjects](automatic-subjects/).
 
-## Activate work package types for projects
+### Variants
 
-Under **Administration → Work packages → Types**, open the **Projects** tab to select for which projects a work package type should be activated.
+The **Variants** tab allows you to view and manage alternative configurations of a work package type.
 
-The **Enabled for new projects by default** setting (which can be selected when creating or editing a work package type) only activates the type for newly created projects. It does not activate the type for existing projects.
+When creating a variant, you can choose whether it should inherit its configuration from the parent type or use independent settings.
 
-For existing projects, work package types can also be activated manually in the [project settings](../../../user-guide/projects/project-settings). There, work package types can be enabled or disabled on a per-project basis.
+With **Use same settings as type**, the variant follows the parent type's configuration. Changes to inherited settings on the parent type are automatically reflected in the variant. This is useful when several projects should use the same configuration without maintaining separate copies.
 
-To activate a work package type for all projects, enable the **Enable for all projects** switch.
+With **Manual configuration**, the variant uses its own settings, which can be initialized from an existing configuration or created from scratch. Later changes to the parent type are not automatically applied to independently configured settings.
 
-If **Enable for all projects** is disabled, a list of projects is displayed. Select the projects for which the work package type should be available and click **Save**.
+For example, a software development project and a support project might both use the *Bug* type but need different forms or workflows. Each project can use a suitable variant while retaining the shared work package type.
 
-![activate projects for work package types in OpenProject administration](openproject_system_guide_wp_type_activate_projects.png)
+To manage where a variant is available, open its **Projects** tab. You can also use **Activate in new projects** from the variant's **More (three dots)** menu to control its availability in newly created projects.
 
-## Generate PDF
+For more information, see [Activate work package types for projects](projects/).
 
-Under the **Generate PDF** tab of **Administration -> Work packages -> Types** you can configure how a single work package of this type is exported as a PDF. The tab contains two sections: the available export templates and the automatic artefact export.
+### Form and workflow
 
-### Activate templates for PDF exports
+Forms determine which attributes and sections are displayed when viewing or editing work packages, while workflows define which status transitions are available to users with different project roles.
 
-Here you can select which PDF export templates are available for this work package type.
+In OpenProject 18.0, forms and workflows are standalone objects that can be reused across multiple types and variants. The **Form** and **Workflow** tabs let you select or configure the objects associated with a particular type or variant.
 
-The template determines the design and attributes visible in the exported PDF of a work package using this type. The first  template on the list is selected by default.
+For detailed instructions, see [Manage work package forms](../work-package-forms/) and [Configure workflows](../work-package-workflows/).
 
-![Generate PDF tab under work package types settings in OpenProject administration](openproject_system_guide_work_package_types_pdf_tab.png)
+### Project attributes and projects
 
-Use the toggle next to a template to enable or disable it, or use **Enable all** and **Disable all** to switch every template at once. Changes are saved immediately.
+The **Project attributes** tab lets you configure which [project attributes](../../projects/project-attributes/) are displayed in work packages. This makes it possible to access project-level information directly from a work package, provided the user has the necessary permissions.
 
-Drag a template by its handle to change the order of the list. The order determines the sequence in the **Template** dropdown menu of the export dialog, and the first enabled template is preselected there.
+The **Projects** tab controls where a type or variant is available. For detailed instructions, see [Display project attributes in work packages](project-attributes/) and [Activate work package types for projects](projects/).
 
-If no template is enabled, users cannot generate a PDF for a work package of this type: the export dialog states that no template has been enabled and the download button stays disabled.
+### Generate PDF
 
-> [!TIP]
-> See [work package PDF export guide](../../../user-guide/work-packages/exporting/work-package-pdf/) for more details on what each of the templates contains.
+The **Generate PDF** tab lets you configure how work packages of a particular type or variant are exported as PDF documents. For detailed instructions, see [Configure PDF exports for work package types](pdf-export/).
 
-### Automatic artefact export
+## Workflow summary
 
-In addition to exporting on demand, OpenProject can generate a PMflex Artefact PDF automatically whenever the status of a work package of this type changes. Select one of the following options:
+You can access the workflow summary directly from the Types overview by opening the **More (three dots)** menu in the upper-right corner and selecting **Workflow summary**. This provides an overview of the configured status transitions for work package types and project roles.
 
-- **Off** - no PDF is generated automatically. This is the default.
+For more information, see [Workflow summary](../work-package-workflows/#workflow-summary).
 
-- **Save as work package file attachment** - the generated PDF is saved as a file attachment to the work package. The new attachment is also recorded in the work package Activity.
+## Further reading
 
-- **Upload file to external file storage and add file link to work package** - the generated PDF is uploaded to the project's automatically-managed Nextcloud storage and linked from the work package. Work packages in projects without such an external storage configured, are skipped. This option can only be selected if an [automatically-managed Nextcloud storage](../../files/external-file-storages/) is configured for the instance.
+For additional explanations, examples, and tutorials about configuring work package types and variants, see:
 
-The selection is saved immediately.
-
-> [!NOTE]
-> The automatic export always uses the PMflex Artefact template, regardless of which templates are enabled for manual exports above.
+1. **Video (Introduction):** [Project-specific workflows and forms through type variants](https://www.youtube.com/watch?v=FvT0_uS_LJY)
+2. **Video (Tutorial):** [Project-specific workflows and forms through type variants](https://www.youtube.com/watch?v=gvvXmlisLo8)
+3. **Blog article:** [Project-specific workflows and forms for work package types and their variants](https://www.openproject.org/blog/type-variants-workflows-forms/)

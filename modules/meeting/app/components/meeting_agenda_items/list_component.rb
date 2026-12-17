@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -48,10 +47,13 @@ module MeetingAgendaItems
 
     private
 
-    def drop_target_config
+    def sections_list_data
+      return {} unless @meeting.agenda_editable?
+
       {
-        meetings__drag_and_drop_target: "container",
-        "target-allowed-drag-type": "section" # the type of dragged items which are allowed to be dropped in this target
+        controller: "sortable-lists--list",
+        sortable_lists__list_type_value: MeetingSection::SORTABLE_LIST_TYPE,
+        sortable_lists__list_accepted_type_value: MeetingSection::SORTABLE_LIST_TYPE
       }
     end
 
@@ -64,7 +66,7 @@ module MeetingAgendaItems
     end
 
     def sections_except_backlog
-      @meeting.sections.reject { |s| s.backlog? || !s.persisted? }
+      @sections_except_backlog ||= @meeting.sections.reject { |s| s.backlog? || !s.persisted? }
     end
 
     def banner

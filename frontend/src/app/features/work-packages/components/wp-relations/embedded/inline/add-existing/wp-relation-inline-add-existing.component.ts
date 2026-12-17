@@ -20,12 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { queryFilterValueId } from 'core-app/features/hal/resources/query-filter-instance-resource';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import {
@@ -40,7 +40,6 @@ import {
 import {
   WpRelationInlineCreateServiceInterface,
 } from 'core-app/features/work-packages/components/wp-relations/embedded/wp-relation-inline-create.service.interface';
-import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { UrlParamsHelperService } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
 import { RelationResource } from 'core-app/features/hal/resources/relation-resource';
 import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
@@ -51,6 +50,8 @@ import {
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
 import { IAPIFilter } from 'core-app/shared/components/autocompleter/op-autocompleter/typings';
 import { FilterOperator } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
+import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { XIconComponent } from '@openproject/octicons-angular';
 
 @Component({
   templateUrl: './wp-relation-inline-add-existing.component.html',
@@ -61,6 +62,8 @@ import { FilterOperator } from 'core-app/shared/helpers/api-v3/api-v3-filter-bui
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WpRelationInlineAddExistingComponent {
+  protected readonly cancelIcon = XIconComponent;
+
   protected readonly parent = inject(WorkPackageInlineCreateComponent);
   protected readonly wpInlineCreate = inject(WorkPackageInlineCreateService) as WpRelationInlineCreateServiceInterface;
   protected apiV3Service = inject(ApiV3Service);
@@ -107,18 +110,20 @@ export class WpRelationInlineAddExistingComponent {
         this.wpInlineCreate.newInlineWorkPackageReferenced.next(newRelationId);
         this.cancel();
       })
-      .catch((err:any) => {
+      .catch((err:unknown) => {
         this.notificationService.handleRawError(err, this.workPackage);
         this.isDisabled = false;
         this.cancel();
       });
   }
 
-  public onSelected(workPackage?:WorkPackageResource) {
-    if (workPackage) {
-      this.selectedWpId = workPackage.id!;
-      this.addExisting();
+  public onSelected(workPackage:unknown) {
+    if (!(workPackage instanceof WorkPackageResource) || workPackage.id === null) {
+      return;
     }
+
+    this.selectedWpId = workPackage.id;
+    this.addExisting();
   }
 
   public get relationType() {
@@ -152,7 +157,7 @@ export class WpRelationInlineAddExistingComponent {
       iApiFilters.push({
         name: filter.id,
         operator: filter.operator.id as FilterOperator,
-        values: filter.values.map((f) => (typeof f === 'string' ? f : f.id!)),
+        values: filter.values.flatMap(value => queryFilterValueId(value) ?? []),
       });
     });
 

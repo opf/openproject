@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -187,6 +186,55 @@ RSpec.describe Meeting do
     end
   end
 
+  describe "#agenda_editable?" do
+    shared_let(:agenda_project) { create(:project, enabled_module_names: %w[meetings]) }
+    shared_let(:agenda_manager) { create(:user, member_with_permissions: { agenda_project => %i[view_meetings manage_agendas] }) }
+    shared_let(:viewer) { create(:user, member_with_permissions: { agenda_project => %i[view_meetings] }) }
+
+    let(:state) { :open }
+    let(:agenda_meeting) { create(:meeting, project: agenda_project, state:) }
+
+    it "is true for an open meeting and a user who manages agendas" do
+      expect(agenda_meeting.agenda_editable?(agenda_manager)).to be(true)
+    end
+
+    it "is false for a user who cannot manage agendas" do
+      expect(agenda_meeting.agenda_editable?(viewer)).to be(false)
+    end
+
+    context "for a closed meeting" do
+      let(:state) { :closed }
+
+      it "is false even for a user who manages agendas" do
+        expect(agenda_meeting).not_to be_agenda_editable(agenda_manager)
+      end
+
+      it "is false for a user who cannot manage agendas" do
+        expect(agenda_meeting.agenda_editable?(viewer)).to be(false)
+      end
+    end
+
+    it "checks the current user by default" do
+      login_as agenda_manager
+
+      expect(agenda_meeting.agenda_editable?).to be(true)
+    end
+
+    context "for the backlog of a series" do
+      let(:series) { create(:recurring_meeting, project: agenda_project) }
+      let(:occurrence) { create(:recurring_meeting_occurrence, project: agenda_project, recurring_meeting: series) }
+      let(:backlog_item) { create(:meeting_agenda_item, meeting: series.template, meeting_section: series.template.backlog) }
+
+      it "asks the template the backlog belongs to, through its section and items", :aggregate_failures do
+        occurrence.update_column(:state, described_class.states[:closed])
+
+        expect(occurrence.backlog.agenda_editable?(agenda_manager)).to be(true)
+        expect(backlog_item.agenda_editable?(agenda_manager)).to be(true)
+        expect(backlog_item.agenda_editable?(viewer)).to be(false)
+      end
+    end
+  end
+
   describe "uid" do
     it "assigns a uid on create" do
       meeting = described_class.new(project:, author: user1)
@@ -203,6 +251,54 @@ RSpec.describe Meeting do
       it "does not raise an exception (Regression #61632)" do
         expect { meeting.destroy! }.not_to raise_error
         expect { meeting.reload }.to raise_error(ActiveRecord::RecordNotFound)
+      end
+    end
+  end
+
+  describe "#changed_hash" do
+    let!(:first_agenda_item) { create(:meeting_agenda_item, meeting:) }
+    let!(:second_agenda_item) { create(:meeting_agenda_item, meeting:) }
+
+    it "changes when an agenda item is updated within the same second" do
+      timestamp = Time.current.change(usec: 0)
+      section = create(:meeting_section, meeting:)
+      first_agenda_item.update!(meeting_section: section, updated_at: timestamp)
+      second_agenda_item.update!(meeting_section: section, updated_at: timestamp)
+      hash_before_update = meeting.changed_hash
+
+      travel_to(timestamp + 0.5.seconds, with_usec: true) do
+        first_agenda_item.update!(title: "Updated item")
+      end
+
+      expect(meeting.changed_hash).not_to eq(hash_before_update)
+    end
+
+    it "changes when an agenda item is deleted" do
+      hash_before_deletion = meeting.changed_hash
+
+      first_agenda_item.destroy!
+
+      expect(meeting.changed_hash).not_to eq(hash_before_deletion)
+    end
+
+    context "with a backlog" do
+      let!(:backlog) { create(:meeting_section, meeting:, backlog: true) }
+
+      it "does not change when a backlog item is added" do
+        hash_before_addition = meeting.changed_hash
+
+        create(:meeting_agenda_item, meeting:, meeting_section: backlog)
+
+        expect(meeting.changed_hash).to eq(hash_before_addition)
+      end
+
+      it "does not change when a backlog item is updated" do
+        backlog_item = create(:meeting_agenda_item, meeting:, meeting_section: backlog)
+        hash_before_update = meeting.changed_hash
+
+        travel_to(1.minute.from_now) { backlog_item.update!(title: "Updated backlog item") }
+
+        expect(meeting.changed_hash).to eq(hash_before_update)
       end
     end
   end

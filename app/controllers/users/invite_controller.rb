@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 class Users::InviteController < ApplicationController
   include OpTurbo::ComponentStream
   include MemberHelper
@@ -105,7 +105,7 @@ class Users::InviteController < ApplicationController
     invite_user!
 
     Members::CreateService
-      .new(user: current_user)
+      .new(user: current_user, contract_class: create_member_contract_class(form_model.id_or_email))
       .call(
         project_id: form_model.project_id,
         user_id: form_model.id_or_email,

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -483,7 +482,7 @@ module OpenProject
         end
 
         def fetch_blame_content(commit, path)
-          args = %w|blame --encoding=UTF-8 --porcelain|
+          args = %w|blame --encoding=UTF-8 --porcelain --no-textconv|
           args << commit << "--" << scm_encode(@path_encoding, "UTF-8", path)
           capture_git(args, binmode: true)
         end
@@ -540,9 +539,9 @@ module OpenProject
 
           if identifier_to
             to_sha = resolve_commit(identifier_to)
-            ["diff", "--no-abbrev-commit", "--no-color", "--end-of-options", to_sha, from_sha]
+            ["diff", "--no-abbrev-commit", "--no-color", "--no-ext-diff", "--no-textconv", "--end-of-options", to_sha, from_sha]
           else
-            ["show", "--no-abbrev-commit", "--no-color", "--end-of-options", from_sha]
+            ["show", "--no-abbrev-commit", "--no-color", "--no-ext-diff", "--no-textconv", "--end-of-options", from_sha]
           end
         end
 

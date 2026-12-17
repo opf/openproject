@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -47,10 +46,10 @@ RSpec.describe "Wysiwyg work package linking", :js, :selenium do
 
     it "can reference work packages" do
       # single hash autocomplete
-      editor.click_and_type_slowly "##{work_package.id}"
+      editor.click_and_type_slowly "##{work_package.display_id}"
       editor.click_autocomplete work_package.subject
 
-      expect(editor.editor_element).to have_css("a.mention", text: "##{work_package.id}")
+      expect(editor.editor_element).to have_css("a.mention", text: "##{work_package.display_id}")
 
       # Save wiki page
       click_on "Create"
@@ -78,7 +77,7 @@ RSpec.describe "Wysiwyg work package linking", :js, :selenium do
       editor.in_editor do |_container, editable|
         expect(editable).to have_css(".op-macro-wp-quickinfo-widget")
         expect(editable).to have_css("opce-macro-wp-quickinfo[data-id='#{work_package.id}'][data-detailed='false']")
-        expect(editable).to have_css("opce-macro-wp-quickinfo > a", text: "##{work_package.id}")
+        expect(editable).to have_css("opce-macro-wp-quickinfo > a", text: work_package.formatted_id)
       end
     end
   end

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -52,6 +51,10 @@ RSpec.describe Backlogs::SprintFormComponent, type: :component do
 
   it "renders the form" do
     expect(rendered_component).to have_css("form##{described_class::FORM_ID}")
+  end
+
+  it "disables autocomplete for the sprint name" do
+    expect(rendered_component).to have_css('input[name="sprint[name]"][autocomplete="off"][data-1p-ignore="true"]')
   end
 
   it "renders base errors" do

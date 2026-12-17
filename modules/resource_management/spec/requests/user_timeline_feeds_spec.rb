@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -156,8 +155,53 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
       expect(event["resourceId"]).to eq(assignee.id)
       expect(event).to include("start" => "2026-06-01", "end" => "2026-06-06")
       expect(event.dig("extendedProps", "html")).to include("Develop route optimization")
-      # Carries its work package's status colour on the bar's top edge.
+      # Carries its work package's status color on the bar's top edge.
       expect(event.dig("extendedProps", "html")).to include("op-rm-timeline-bar_status")
+    end
+
+    it "does not name the current project on its own allocations" do
+      get_events
+
+      html = block_events.find { |e| e["id"] == allocation.id }.dig("extendedProps", "html")
+      expect(html).not_to include("op-rm-timeline-bar--project")
+      expect(Nokogiri::HTML5.fragment(html).at_css("tool-tip").text).to eq("Develop route optimization")
+    end
+
+    context "with an allocation on a visible work package in another project" do
+      let(:other_project) do
+        create(:project, name: "Moonshot", enabled_module_names: %w[resource_management work_package_tracking])
+      end
+      let(:other_wp) { create(:work_package, project: other_project, subject: "Build the lander") }
+      let!(:other_allocation) do
+        create(:resource_allocation, entity: other_wp, principal: assignee, requested_by: assignee,
+                                     start_date: Date.new(2026, 6, 15), end_date: Date.new(2026, 6, 19),
+                                     allocated_time: 5 * 8 * 60)
+      end
+      let(:bar_event) do
+        get_events
+        block_events.find { |e| e["id"] == other_allocation.id }
+      end
+      let(:bar_html) { bar_event.dig("extendedProps", "html") }
+
+      before do
+        create(:member, principal: user, project: other_project,
+                        roles: [create(:project_role, permissions: %i[view_resource_planners view_work_packages
+                                                                      allocate_user_resources])])
+      end
+
+      it "offers no click action, even though the viewer may allocate in that project" do
+        expect(bar_event.dig("extendedProps", "editUrl")).to be_nil
+      end
+
+      it "names the project on the bar" do
+        project_label = Nokogiri::HTML5.fragment(bar_html).at_css(".op-rm-timeline-bar--project")
+
+        expect(project_label.text).to eq("Moonshot")
+      end
+
+      it "carries the project and subject in the tooltip" do
+        expect(Nokogiri::HTML5.fragment(bar_html).at_css("tool-tip").text).to eq("Moonshot - Build the lander")
+      end
     end
 
     it "carries an edit url on each allocation event for a user who may allocate" do
@@ -177,21 +221,33 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
       expect(block_events).to all(satisfy { |e| e.dig("extendedProps", "editUrl").nil? })
     end
 
-    it "paints a red background over the days a user is over-allocated" do
-      # A second full week on the same Mon-Fri days exceeds the assignee's schedule.
+    it "paints a red background over the days a user works beyond their working hours" do
       create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
                                    start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 5),
                                    allocated_time: 5 * 8 * 60)
       get_events
 
-      overbooked_bg = block_events.select do |e|
-        e["display"] == "background" && (e["classNames"] || []).include?("op-rm-timeline-overbooked")
-      end
-      expect(overbooked_bg).not_to be_empty
-      expect(overbooked_bg.pluck("resourceId")).to all(eq(assignee.id))
+      overbooked = block_events.select { |e| e["classNames"]&.include?("op-rm-timeline-overbooked") }
+      expect(overbooked).to contain_exactly(
+        include("resourceId" => assignee.id, "display" => "background", "start" => "2026-06-01", "end" => "2026-06-06")
+      )
     end
 
-    it "flags the overbooked allocation bar and explains it in a tooltip" do
+    it "leaves a weekend between overbooked days unpainted" do
+      create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
+                                   start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 12),
+                                   allocated_time: 50 * 60)
+      get_events
+
+      overbooked = block_events.select { |e| e["classNames"]&.include?("op-rm-timeline-overbooked") }
+      expect(overbooked).to contain_exactly(
+        include("start" => "2026-06-01", "end" => "2026-06-06"),
+        include("start" => "2026-06-08", "end" => "2026-06-13")
+      )
+    end
+
+    it "flags every allocation with time on an overbooked day and names those days",
+       with_settings: { date_format: "%Y-%m-%d" } do
       create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
                                    start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 5),
                                    allocated_time: 5 * 8 * 60)
@@ -199,10 +255,101 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
 
       bar = block_events.find { |e| e["id"] == allocation.id }
       expect(bar.dig("extendedProps", "overbooked")).to be(true)
-      html = bar.dig("extendedProps", "html")
-      # The tooltip names the period and contrasts scheduled vs available capacity.
-      expect(html).to include("scheduled", "available")
-      expect(html).to include("tool-tip")
+      expect(bar.dig("extendedProps", "html"))
+        .to include(I18n.t("resource_management.user_timeline.overbooked_tooltip.dates", dates: "2026-06-01 - 2026-06-05"))
+    end
+
+    it "does not flag an allocation without time on an overbooked day" do
+      later = create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
+                                           start_date: Date.new(2026, 6, 15), end_date: Date.new(2026, 6, 19),
+                                           allocated_time: 5 * 8 * 60)
+      create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
+                                   start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 5),
+                                   allocated_time: 5 * 8 * 60)
+      get_events
+
+      expect(block_events.find { |e| e["id"] == later.id }.dig("extendedProps", "overbooked")).to be(false)
+    end
+
+    it "flags an allocation whose period contains no working day" do
+      weekend = create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
+                                             start_date: Date.new(2026, 6, 6), end_date: Date.new(2026, 6, 7),
+                                             allocated_time: 60)
+      get_events
+
+      bar = block_events.find { |e| e["id"] == weekend.id }
+      expect(bar.dig("extendedProps", "overbooked")).to be(true)
+      expect(bar.dig("extendedProps", "html"))
+        .to include(I18n.t("resource_management.user_timeline.overbooked_tooltip.unplannable"))
+    end
+
+    shared_examples "an undisclosed allocation bar" do
+      it "renders the bar with its hours on the assignee's row" do
+        expect(bar_html).to include(I18n.t("resource_management.allocation.hours", value: 40))
+      end
+
+      it "replaces the subject with the undisclosed label" do
+        expect(bar_html).not_to include("Confidential rocket plans")
+        expect(bar_html).to include(I18n.t("resource_management.timeline.undisclosed.work_package"))
+      end
+
+      it "replaces the tooltip with the undisclosed hint" do
+        tooltip = Nokogiri::HTML5.fragment(bar_html).at_css("tool-tip")
+
+        expect(tooltip.text).to eq(I18n.t("resource_management.timeline.undisclosed.tooltip"))
+      end
+
+      it "does not paint the work package's status color" do
+        expect(bar_html).not_to include("--rm-status-color")
+        expect(bar_html).not_to include("#AA0000")
+      end
+
+      it "offers no click action" do
+        expect(bar_event.dig("extendedProps", "editUrl")).to be_nil
+      end
+    end
+
+    context "with an allocation on a work package in another project" do
+      let(:other_project) do
+        create(:project, name: "Moonshot", enabled_module_names: %w[resource_management work_package_tracking])
+      end
+      let(:hidden_wp) do
+        create(:work_package, project: other_project, subject: "Confidential rocket plans",
+                              status: create(:status, color: create(:color, hexcode: "#AA0000")))
+      end
+      let!(:hidden_allocation) do
+        create(:resource_allocation, entity: hidden_wp, principal: assignee, requested_by: assignee,
+                                     start_date: Date.new(2026, 6, 15), end_date: Date.new(2026, 6, 19),
+                                     allocated_time: 5 * 8 * 60)
+      end
+      let(:bar_event) do
+        get_events
+        block_events.find { |e| e["id"] == hidden_allocation.id }
+      end
+      let(:bar_html) { bar_event.dig("extendedProps", "html") }
+
+      context "when the viewer cannot see that project" do
+        it_behaves_like "an undisclosed allocation bar"
+
+        it "does not name the project" do
+          expect(bar_html).not_to include("Moonshot")
+        end
+      end
+
+      context "when the viewer can see that project but not its work packages" do
+        before do
+          create(:member, principal: user, project: other_project,
+                          roles: [create(:project_role, permissions: %i[view_resource_planners allocate_user_resources])])
+        end
+
+        it_behaves_like "an undisclosed allocation bar"
+
+        it "names the project on the bar" do
+          project_label = Nokogiri::HTML5.fragment(bar_html).at_css(".op-rm-timeline-bar--project")
+
+          expect(project_label.text).to eq("Moonshot")
+        end
+      end
     end
   end
 
@@ -243,7 +390,7 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
         .select { |e| e["resourceId"] == user.id }
     end
 
-    it "emits a blue normal event for a user's time off, labelled with the working days lost" do
+    it "emits a blue normal event for a user's time off, labeled with the working days lost" do
       create(:user_non_working_time, user: assignee,
                                      start_date: Date.new(2026, 6, 29), end_date: Date.new(2026, 7, 3))
 

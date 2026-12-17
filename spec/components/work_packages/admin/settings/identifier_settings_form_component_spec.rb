@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -103,8 +102,8 @@ RSpec.describe WorkPackages::Admin::Settings::IdentifierSettingsFormComponent, t
 
     it "renders the radio buttons as disabled" do
       render_component(component)
-      expect(page).to have_field("Instance-wide numerical sequence (default)", disabled: true)
-      expect(page).to have_field("Project-based semantic identifiers", disabled: true)
+      expect(page).to have_field("Instance-wide numerical sequence", disabled: true)
+      expect(page).to have_field("Project-based semantic identifiers (default)", disabled: true)
     end
 
     it "does not render the save or autofix buttons" do
@@ -135,8 +134,8 @@ RSpec.describe WorkPackages::Admin::Settings::IdentifierSettingsFormComponent, t
 
     it "renders the radio buttons as enabled" do
       render_component(component)
-      expect(page).to have_field("Instance-wide numerical sequence (default)", disabled: false)
-      expect(page).to have_field("Project-based semantic identifiers", disabled: false)
+      expect(page).to have_field("Instance-wide numerical sequence", disabled: false)
+      expect(page).to have_field("Project-based semantic identifiers (default)", disabled: false)
     end
 
     it "does not call PreviewQuery" do
@@ -147,16 +146,16 @@ RSpec.describe WorkPackages::Admin::Settings::IdentifierSettingsFormComponent, t
     context "with semantic setting", with_settings: { work_packages_identifier: "semantic" } do
       it "shows semantic as selected" do
         render_component(component)
-        expect(page).to have_field("Project-based semantic identifiers", checked: true)
-        expect(page).to have_field("Instance-wide numerical sequence (default)", checked: false)
+        expect(page).to have_field("Project-based semantic identifiers (default)", checked: true)
+        expect(page).to have_field("Instance-wide numerical sequence", checked: false)
       end
     end
 
     context "with classic setting", with_settings: { work_packages_identifier: "classic" } do
       it "shows classic as selected" do
         render_component(component)
-        expect(page).to have_field("Instance-wide numerical sequence (default)", checked: true)
-        expect(page).to have_field("Project-based semantic identifiers", checked: false)
+        expect(page).to have_field("Instance-wide numerical sequence", checked: true)
+        expect(page).to have_field("Project-based semantic identifiers (default)", checked: false)
       end
     end
   end

@@ -106,11 +106,12 @@ de:
     not_recommended: nicht empfohlen
     recommended: empfohlen
     x_bcf_issues:
-      one: Ein BCF-Fall
+      one: "%{count} BCF-Fall"
       other: "%{count} BCF-Fälle"
       zero: Keine BCF-Fälle
   bim:
     error_direct_upload_failed: Direkter Upload fehlgeschlagen.
+    error_direct_upload_file_too_large: Das IFC-Modell ist zu groß (die maximale Größe beträgt %{size} Bytes).
     label_bim: BIM
   export:
     format:
@@ -145,6 +146,8 @@ de:
     scopes:
       bcf_v2_1: Voller Zugriff auf die BCF v2.1 API
       bcf_v2_1_text: Die Anwendung erhält vollen Lese- und Schreibzugriff auf die OpenProject-API, um Aktionen in Ihrem Namen durchzuführen.
+      explanations_admin:
+        bcf_v2_1: Die Anwendung erhält vollen Lese- und Schreibzugriff auf die OpenProject-API, um Aktionen in Ihrem Namen durchzuführen.
   permission_delete_bcf: BCF-Fälle löschen
   permission_manage_bcf: BCF-Fälle importieren und verwalten
   permission_manage_bcf_explanation: |

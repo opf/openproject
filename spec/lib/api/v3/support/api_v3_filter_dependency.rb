@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -144,11 +143,9 @@ RSpec.shared_examples_for "filter dependency caching" do
       .to have_received(:to_hash)
   end
 
-  it "busts the cache on different OpenProject::VERSION.product_version" do
-    allow(OpenProject::VERSION)
-      .to receive(:instance_variable_get)
-            .with(:@product_sha)
-      .and_return(4)
+  it "busts the cache on different OpenProject::VERSION.product_sha" do
+    OpenProject::Cache::CacheKey.reset_version_prefix!
+    allow(OpenProject::VERSION).to receive(:product_sha).and_return(SecureRandom.hex(32))
 
     allow(instance)
       .to receive(:to_hash)
@@ -160,9 +157,8 @@ RSpec.shared_examples_for "filter dependency caching" do
   end
 
   it "busts the cache on different OpenProject::VERSION::ARRAY" do
-    new_version = OpenProject::VERSION::ARRAY.dup
-    new_version[2] = -1
-    stub_const("OpenProject::VERSION::ARRAY", new_version)
+    OpenProject::Cache::CacheKey.reset_version_prefix!
+    allow(OpenProject::VERSION).to receive(:to_a).and_return(Array.new(3) { rand(1...100) })
 
     allow(instance)
       .to receive(:to_hash)

@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
-# Copyright (C) 2010-2024 the OpenProject GmbH
+# Copyright (C) the OpenProject GmbH
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License version 3.
@@ -22,15 +22,16 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 
 RSpec.describe "Projects phase definition settings", :js do
+  include_context "with axe on Cuprite"
+
   shared_let(:initiating_stage) { create(:project_phase_definition, name: "Initiating") }
   shared_let(:executing_stage) do
     create(:project_phase_definition, name: "Executing", start_gate: true, start_gate_name: "Ready to Execute")
@@ -60,6 +61,14 @@ RSpec.describe "Projects phase definition settings", :js do
 
       definitions_page.expect_no_controls
     end
+
+    it "is accessible" do
+      definitions_page.visit!
+
+      definitions_page.expect_listed(["Initiating", "Executing"])
+      expect(page).to have_heading "Phases", level: 3, count: 1
+      expect(page).to be_axe_clean
+    end
   end
 
   context "as admin with activated enterprise token", with_ee: %i[customize_life_cycle] do
@@ -70,7 +79,9 @@ RSpec.describe "Projects phase definition settings", :js do
       create(:color, name: "Gold", hexcode: "#ffd800")
     end
 
-    it "allows managing definitions" do
+    # Real drag coverage needs the Selenium driver: Cuprite cannot reliably
+    # deliver the native drag lifecycle the sortable-lists controller relies on.
+    it "allows managing definitions", :selenium do
       definitions_page.visit!
       definitions_page.expect_listed(["Initiating", "Executing"])
 
@@ -127,27 +138,20 @@ RSpec.describe "Projects phase definition settings", :js do
       definitions_page.expect_gates_mentioned_for("Initiating", "Start and finish gate")
 
       # moving
-      definitions_page.click_definition_action("Processing", action: "Move to bottom")
-      wait_for_network_idle
-      definitions_page.expect_listed(["Starting", "Imagining", "Initiating", "Processing"])
+      definitions_page.move_definition("Processing", direction: "Move to bottom")
+      definitions_page.expect_move_settled(["Starting", "Imagining", "Initiating", "Processing"])
 
-      definitions_page.click_definition_action("Initiating", action: "Move to top")
-      wait_for_network_idle
-      definitions_page.expect_listed(["Initiating", "Starting", "Imagining", "Processing"])
+      definitions_page.move_definition("Initiating", direction: "Move to top")
+      definitions_page.expect_move_settled(["Initiating", "Starting", "Imagining", "Processing"])
 
-      definitions_page.click_definition_action("Starting", action: "Move down")
-      wait_for_network_idle
-      definitions_page.expect_listed(["Initiating", "Imagining", "Starting", "Processing"])
+      definitions_page.move_definition("Starting", direction: "Move down")
+      definitions_page.expect_move_settled(["Initiating", "Imagining", "Starting", "Processing"])
 
-      definitions_page.click_definition_action("Starting", action: "Move up")
-      wait_for_network_idle
-      definitions_page.expect_listed(["Initiating", "Starting", "Imagining", "Processing"])
+      definitions_page.move_definition("Starting", direction: "Move up")
+      definitions_page.expect_move_settled(["Initiating", "Starting", "Imagining", "Processing"])
 
-      definitions_page.drag_and_drop_list(from: 0, to: 3,
-                                          elements: "[data-test-selector=project-phase-definition]",
-                                          handler: ".DragHandle")
-      wait_for_network_idle
-      definitions_page.expect_listed(["Starting", "Imagining", "Processing", "Initiating"])
+      definitions_page.drag_definition("Initiating", after: "Processing")
+      definitions_page.expect_move_settled(["Starting", "Imagining", "Processing", "Initiating"])
 
       definitions_page.reload!
       definitions_page.expect_listed(["Starting", "Imagining", "Processing", "Initiating"])

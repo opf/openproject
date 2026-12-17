@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -63,8 +62,8 @@ module Projects
       set_default_wiki
       set_default_module_names(attribute_keys.include?("enabled_module_names"))
       set_default_types(attribute_keys.include?("project_types"))
-      set_default_active_work_package_custom_fields(attribute_keys.include?("work_package_custom_fields"))
       set_default_show_work_package_attachments(attribute_keys.include?("deactivate_work_package_attachments"))
+      set_default_internal_comments(attribute_keys.include?("settings"))
     end
 
     def set_default_public(provided)
@@ -83,6 +82,12 @@ module Projects
       model.deactivate_work_package_attachments = !Setting.show_work_package_attachments? unless provided
     end
 
+    def set_default_internal_comments(provided)
+      return if provided || !model.enabled_internal_comments.nil?
+
+      model.enabled_internal_comments = Setting.default_projects_internal_comments?
+    end
+
     def set_default_types(provided)
       return if provided || model.project_types.any?
 
@@ -92,25 +97,6 @@ module Projects
     def default_project_types
       TypeVariant.enabled_in_new_projects.map do |variant|
         ProjectType.new(type_id: variant.type_id, variant: variant)
-      end
-    end
-
-    def set_default_active_work_package_custom_fields(provided)
-      return if provided
-
-      # The fields come from the configuration each type is applied through, which is the
-      # variant on the join row rather than the type itself.
-      model.work_package_custom_fields = WorkPackageCustomField
-        .joins(:type_variants)
-        .where(type_variants: { id: applied_variant_ids })
-        .distinct
-    end
-
-    # Rows built a moment ago have not been validated yet, so the base variant they will default
-    # to has to be read off the type rather than off the row.
-    def applied_variant_ids
-      model.project_types.filter_map do |project_type|
-        project_type.variant_id || project_type.type&.default_variant&.id
       end
     end
 

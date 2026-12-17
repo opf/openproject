@@ -22,15 +22,14 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe RepositoriesController do
+RSpec.describe RepositoriesController, with_config: { scm: { subversion: { allowed_local_paths: ["/"] } } } do
   let(:project) { create(:project) }
   let(:user) { create(:user, member_with_permissions: { project => permissions }) }
   let(:permissions) { [] }
@@ -189,6 +188,21 @@ RSpec.describe RepositoriesController do
 
       describe "committers" do
         let(:permissions) { [:manage_repository] }
+
+        context "without committers" do
+          render_views
+
+          before do
+            allow(repository).to receive(:committers).and_return([])
+            get :committers, params: { project_id: project.id }
+          end
+
+          it "renders the no-results blankslate" do
+            expect(response).to be_successful
+            expect(response.body).to have_css ".blankslate"
+            expect(response.body).to have_css "h3.blankslate-heading", text: I18n.t(:no_results_title_text)
+          end
+        end
 
         describe "#get" do
           before do

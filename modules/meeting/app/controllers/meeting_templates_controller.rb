@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -78,7 +77,7 @@ class MeetingTemplatesController < ApplicationController
       redirect_to project_meeting_path(@template.project, @template, state: :edit), status: :see_other
     elsif @project
       flash[:error] = call.errors.full_messages.join(", ")
-      redirect_to action: :index, status: :unprocessable_entity
+      redirect_to action: :index, status: :unprocessable_content
     else
       update_via_turbo_stream(
         component: Meetings::Index::FormComponent.new(

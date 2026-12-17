@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -37,7 +36,7 @@ RSpec.describe RecurringMeetings::ICalService, type: :model do # rubocop:disable
                   mail: "bob@example.com", preferences: { time_zone: "America/New_York" })
   end
   shared_let(:user2) { create(:user, firstname: "Foo", lastname: "Fooer", mail: "foo@example.com") }
-  shared_let(:project) { create(:project, name: "My Project", identifier: "my-project") }
+  shared_let(:project) { create(:project, name: "My Project") }
 
   shared_let(:series) do
     create(:recurring_meeting,
@@ -60,9 +59,6 @@ RSpec.describe RecurringMeetings::ICalService, type: :model do # rubocop:disable
   let(:series_event) { parsed_events.detect { |evt| evt.recurrence_id.nil? } }
   let(:series_ical) { series_event.to_ical }
 
-  let(:standard_zone) { Icalendar::Calendar.parse(result).first.timezones.first.standards.first }
-  let(:daylight_zone) { Icalendar::Calendar.parse(result).first.timezones.first.daylights.first }
-
   before do
     template.update!(
       location: "https://example.com/meet/important-meeting",
@@ -73,6 +69,10 @@ RSpec.describe RecurringMeetings::ICalService, type: :model do # rubocop:disable
   end
 
   describe "exported series" do
+    it "conforms to RFC 5545 and RFC 5546" do
+      expect(result).to be_a_conforming_calendar
+    end
+
     it "contains serise and template information" do
       expect(parsed_events.count).to eq(1)
       expect(series_ical).to include("LOCATION:https://example.com/meet/important-meeting")
@@ -81,6 +81,63 @@ RSpec.describe RecurringMeetings::ICalService, type: :model do # rubocop:disable
       expect(series_ical).to include("ATTENDEE;CN=Bob Barker;EMAIL=bob@example.com")
       expect(series_ical).to include("ATTENDEE;CN=Foo Fooer;EMAIL=foo@example.com")
       expect(series_ical).to include("RRULE:FREQ=WEEKLY;UNTIL=20251202T000000Z")
+    end
+  end
+
+  describe "#generate_historic_schedule" do
+    let(:new_york) { ActiveSupport::TimeZone["America/New_York"] }
+    let(:result) { service.generate_historic_schedule.result }
+
+    # A parameter is not searchable in the raw text: iCalendar folds a long line, thus RSVP=TRUE
+    # can arrive as "RSVP=TRU", CRLF, space, "E".
+    def rsvp_flags(ics)
+      Icalendar::Calendar
+        .parse(ics)
+        .first
+        .events
+        .flat_map(&:attendee)
+        .flat_map { Array(it.ical_params["rsvp"]) }
+    end
+
+    context "when the series ended a previous schedule" do
+      before do
+        create(:recurring_meeting_historic_schedule,
+               recurring_meeting: series,
+               uid: "historic@example.com",
+               tzid: "America/New_York",
+               dtstart: new_york.parse("2024-06-03 09:00"),
+               ends_at: new_york.parse("2024-11-25 09:00"),
+               duration: 1.0,
+               summary: "The old weekly schedule",
+               location: "Room 1",
+               rrule: "FREQ=WEEKLY;UNTIL=20241125T140000Z",
+               ical_sequence: 5)
+      end
+
+      it "conforms to RFC 5545 and RFC 5546" do
+        expect(result).to be_a_conforming_calendar
+      end
+
+      it "carries the frozen event alone, as a REQUEST" do
+        expect(parsed_events.map(&:uid)).to contain_exactly("historic@example.com")
+        expect(result).to include("METHOD:REQUEST")
+        expect(series_ical).to include("SUMMARY:The old weekly schedule")
+        expect(series_ical).to include("LOCATION:Room 1")
+        expect(series_ical).to include("RRULE:FREQ=WEEKLY;UNTIL=20241125T140000Z")
+      end
+
+      it "asks nobody to answer again, where the live series does ask" do
+        template.participants.update_all(participation_status: "needs-action")
+
+        expect(rsvp_flags(service.generate_series.result)).to include("TRUE")
+        expect(rsvp_flags(result)).to be_empty
+      end
+    end
+
+    context "when the series never ended a schedule" do
+      it "fails rather than sending an empty calendar" do
+        expect(service.generate_historic_schedule).to be_failure
+      end
     end
   end
 

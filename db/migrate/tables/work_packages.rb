@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -63,7 +62,7 @@ class Tables::WorkPackages < Tables::Base
 
       t.check_constraint "due_date >= start_date", name: "work_packages_due_larger_start_date"
 
-      t.references :project_phase, foreign_key: false, null: true
+      t.references :project_phase_definition, foreign_key: false, null: true
     end
   end
 end

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -48,7 +47,8 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
     conditions = [subject_condition(part),
                   project_name_condition(part),
                   type_name_condition(part),
-                  status_condition(part)]
+                  status_name_condition(part),
+                  status_category_condition(part)]
 
     if (match = part.match(/\A(#)?(#{Projects::Identifier::SEMANTIC_FORMAT.source}-?\d*)\z/i))
       conditions << work_package_identifier_condition(hash_prefixed: match[1].present?, search_term: match[2])
@@ -62,7 +62,8 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
   end
 
   def subject_condition(string)
-    Queries::Operators::Contains.sql_for_field([string], WorkPackage.table_name, "subject")
+    "#{WorkPackage.table_name}.id IN (SELECT id FROM #{WorkPackage.table_name} " \
+      "WHERE #{Queries::Operators::Contains.sql_for_field([string], WorkPackage.table_name, 'subject')})"
   end
 
   def project_name_condition(string)
@@ -73,21 +74,19 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
     Queries::Operators::Contains.sql_for_field([string], Type.table_name, "name")
   end
 
-  def status_condition(string)
-    # Check if the search string matches translated "open" or "closed" meta statuses
-    open_term = I18n.t("label_open").downcase
-    closed_term = I18n.t("label_closed").downcase
+  def status_name_condition(string)
+    Queries::Operators::Contains.sql_for_field([string], Status.table_name, "name")
+  end
+
+  def status_category_condition(string)
     search_term = string.downcase
 
-    if search_term == open_term
-      # Match meta statuses that are not closed (open statuses)
-      "#{Status.table_name}.is_closed = false"
-    elsif search_term == closed_term
-      # Match meta statuses that are closed
-      "#{Status.table_name}.is_closed = true"
-    else
-      # Match statuses by name
-      Queries::Operators::Contains.sql_for_field([string], Status.table_name, "name")
+    if Status.human_attribute_name("category.to_do").downcase.include?(search_term)
+      "#{Status.table_name}.category = 'to_do'"
+    elsif Status.human_attribute_name("category.in_progress").downcase.include?(search_term)
+      "#{Status.table_name}.category = 'in_progress'"
+    elsif Status.human_attribute_name("category.closed").downcase.include?(search_term)
+      "#{Status.table_name}.category = 'closed'"
     end
   end
 

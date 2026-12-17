@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -145,7 +144,7 @@ RSpec.describe Projects::DeleteService, type: :model do
   end
 
   context "with the seeded demo project" do
-    let(:demo_project) { create(:project, name: "Demo project", identifier: "demo-project", public: true) }
+    let(:demo_project) { create(:project, :demo_project, public: true) }
     let(:instance) { described_class.new(user:, model: demo_project) }
 
     it "saves in a Setting that the demo project was deleted (regression #52826)" do

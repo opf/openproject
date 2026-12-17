@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -47,9 +46,13 @@ module Members
     def principal_assignable
       return if principal.nil?
 
-      if principal.builtin? || principal.locked? || principal.deleted?
+      if principal.builtin? || principal.locked? || principal.deleted? || !principal_visible?
         errors.add(:principal, :unassignable)
       end
+    end
+
+    def principal_visible?
+      principal.visible?(user)
     end
   end
 end

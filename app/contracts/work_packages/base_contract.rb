@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,6 +30,7 @@
 module WorkPackages
   class BaseContract < ::ModelContract
     include ::Attachments::ValidateReplacements
+    include ::Labels::ValidateReplacements
     include AssignableValuesContract
     include WorkPackages::SetAttributesService::ProgressValuesCalculations
 
@@ -46,6 +46,9 @@ module WorkPackages
     attribute :type_id
     attribute :priority_id
     attribute :category_id
+    attribute :categories do
+      validate_categories_are_assignable
+    end
     attribute :target_versions,
               permission: :assign_versions do
       validate_target_versions_are_assignable
@@ -137,6 +140,8 @@ module WorkPackages
 
     attribute :budget
 
+    attribute :labels
+
     validates :subject,
               presence: true,
               unless: -> { model.type_variant&.replacement_pattern_defined_for?(:subject) }
@@ -167,6 +172,8 @@ module WorkPackages
     validate :validate_priority_exists
 
     validate :validate_category
+    validate :validate_categories_length
+    validate :validate_category_and_categories_consistent
 
     validate :validate_assigned_to_exists
 
@@ -194,9 +201,7 @@ module WorkPackages
                end
 
       statuses = new_statuses_allowed_from(status)
-
       statuses = statuses.or(Status.where_default) if include_default
-
       statuses.order_by_position
     end
 
@@ -360,12 +365,23 @@ module WorkPackages
       errors.add :status, :does_not_exist if model.status && !status_exists?
     end
 
+    # Use :status (not :status_id) so human_attribute_name matches en.attributes.status
+    # and nested API error rendering (e.g. BCF topics) does not look up a missing status_id key.
     def validate_status_transition
-      if status_changed? && status_exists? && !(model.type_id_changed? || status_transition_exists?)
-        # Use :status (not :status_id) so human_attribute_name matches en.attributes.status
-        # and nested API error rendering (e.g. BCF topics) does not look up a missing status_id key.
+      return unless status_changed? && status_exists?
+
+      if model.type_id_changed?
+        validate_status_follows_type_change
+      elsif !status_transition_exists?
         errors.add :status, :status_transition_invalid
       end
+    end
+
+    def validate_status_follows_type_change
+      return if model.new_record? || type_inexistent?
+      return if model.status == model.type_variant&.status_after_change_from(Status.find_by(id: model.status_id_was))
+
+      errors.add :status, :changed_together_with_type
     end
 
     def validate_active_priority
@@ -386,6 +402,28 @@ module WorkPackages
       end
     end
 
+    def validate_categories_are_assignable
+      validate_version_ids_assignable(model.category_ids_replacements, :categories, assignable_categories)
+    end
+
+    def validate_categories_length
+      return unless model.override_categories?
+      return if Setting::WorkPackageMultipleCategories.active?
+
+      if model.category_ids_replacements.uniq.length > 1
+        errors.add :base, :categories_only_allow_single_value
+      end
+    end
+
+    def validate_category_and_categories_consistent
+      return unless model.override_categories?
+      return unless changed_by_user.include?("category_id")
+
+      if model.category_id != model.first_category_id_of(model.category_ids_replacements)
+        errors.add :base, :category_and_categories_mutually_exclusive
+      end
+    end
+
     # Only user-requested overrides need the permission; system-initiated
     # overrides (e.g. clearing versions not shared with the project the work
     # package is moved to) are exempt, like change_by_system attributes.
@@ -401,11 +439,11 @@ module WorkPackages
     end
 
     def user_target_versions_override?
-      model.override_target_versions? && !model.system_version_override?("target")
+      model.target_versions_changed? && !model.system_version_override?("target")
     end
 
     def user_observed_in_versions_override?
-      model.override_observed_in_versions? && !model.system_version_override?("observed_in")
+      model.observed_in_versions_changed? && !model.system_version_override?("observed_in")
     end
 
     # target_versions behaves as a single value while the multiple-versions feature is disabled
@@ -579,11 +617,21 @@ module WorkPackages
       # would silently survive the move.
       return if id.nil? || id == 0 || (model.changed.exclude?(id_attribute) && !model.project_id_changed?)
 
-      unless principal_visible?(id, list)
-        errors.add attribute,
-                   I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
-                          property: I18n.t("attributes.#{attribute}"))
+      if changed_to_unknown_principal?(id_attribute, id)
+        errors.add attribute, :does_not_exist
+      elsif !principal_visible?(id, list)
+        add_not_assignable_error(attribute)
       end
+    end
+
+    def changed_to_unknown_principal?(id_attribute, id)
+      model.changed.include?(id_attribute) && !Principal.find_by(id:)&.visible?(user)
+    end
+
+    def add_not_assignable_error(attribute)
+      errors.add attribute,
+                 I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
+                        property: I18n.t("attributes.#{attribute}"))
     end
 
     def validate_duration_integer
@@ -727,16 +775,14 @@ module WorkPackages
 
       return current_status if closed_version_and_status?(status)
 
-      statuses = new_statuses_by_workflow(status)
-                   .or(current_status)
-
-      statuses = statuses.where(is_closed: false) if model.blocked?
+      statuses = new_statuses_by_workflow(status).or(current_status)
+      statuses = statuses.not_closed if model.blocked?
 
       statuses
     end
 
     def closed_version_and_status?(status = model.status)
-      status&.is_closed? && model.effective_target_versions.any?(&:closed?)
+      status&.closed? && model.effective_target_versions.any?(&:closed?)
     end
 
     def new_statuses_by_workflow(status)

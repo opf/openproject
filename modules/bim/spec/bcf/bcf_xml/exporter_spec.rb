@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -56,6 +55,43 @@ RSpec.describe OpenProject::Bim::BcfXml::Exporter do
 
     it "#work_packages" do
       expect(subject.work_packages.count).to be(1)
+    end
+  end
+
+  context "with a historic query containing a work package that is currently invisible",
+          with_ee: %i[baseline_comparison] do
+    let(:project) { create(:project) }
+    let(:private_project) { create(:project) }
+    let(:current_user) do
+      create(:user, member_with_permissions: { project => %i[view_work_packages export_work_packages] })
+    end
+    let(:historic_time) { 2.days.ago }
+    let(:move_time) { 1.day.ago }
+    let(:work_package) do
+      create(
+        :work_package,
+        project: private_project,
+        subject: "Private subject",
+        journals: {
+          historic_time => { project_id: project.id, subject: "Historic subject" },
+          move_time => { project_id: private_project.id, subject: "Private subject" }
+        }
+      )
+    end
+    let(:query) do
+      build(:query, user: current_user, project: nil).tap do |query|
+        query.filters.clear
+        query.timestamps = [Timestamp.new(historic_time + 1.hour)]
+      end
+    end
+    let(:bcf_issue) { create(:bcf_issue_with_comment, work_package:) }
+
+    before do
+      bcf_issue
+    end
+
+    it "does not export the currently invisible work package" do
+      expect(subject.work_packages).to be_empty
     end
   end
 

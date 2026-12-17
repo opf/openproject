@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -63,6 +62,17 @@ RSpec.describe "Jira import select projects modal", :js do
   def open_select_projects_modal
     click_on I18n.t(:"admin.jira.run.wizard.sections.import_scope.button_select")
     expect(page).to have_css("##{modal_id}[open]")
+
+    page.document.synchronize do
+      connected = page.evaluate_script(<<~JS, find("##{modal_id}"))
+        window.Stimulus?.getControllerForElementAndIdentifier(
+          arguments[0],
+          'admin--jira-projects'
+        ) !== null
+      JS
+
+      raise Capybara::ExpectationNotMet, "Jira projects controller is not connected" unless connected
+    end
   end
 
   # Primer IconButton moves `aria-label` to a hidden `<tool-tip>` web component
@@ -78,6 +88,18 @@ RSpec.describe "Jira import select projects modal", :js do
   def clear_filter
     find("[name='filter']").set("")
     page.execute_script("document.querySelector('[name=\"filter\"]').dispatchEvent(new Event('input', {bubbles:true}))")
+  end
+
+  def expect_selection_requests_drained(count)
+    expect(page).to have_css(
+      "[data-admin--jira-projects-target='submitButton']:not([hidden])",
+      text: /\b#{count}\b/
+    )
+    expect(page).to have_css("[data-admin--jira-projects-target='spinnerButton'][hidden]", visible: :all)
+  end
+
+  def toggle_project(name)
+    find("label", exact_text: name).click
   end
 
   it "opens dialog showing all projects unchecked, with title and key captions" do
@@ -106,6 +128,36 @@ RSpec.describe "Jira import select projects modal", :js do
   describe "filtering" do
     before { open_select_projects_modal }
 
+    it "keeps the empty-results status across filter updates without moving focus" do
+      status = find_test_selector("jira-projects-empty-state")
+      notice = I18n.t(:"js.notice_no_results_to_display")
+      expect(status["role"]).to eq("status")
+      expect(status["aria-live"]).to eq("polite")
+      expect(status).to have_no_text(notice)
+
+      2.times do |index|
+        fill_in filter_label, with: "ZZNOTFOUND#{index}"
+
+        expect(status).to have_test_selector("no-results-box")
+        expect(status).to have_css("h3", text: notice)
+        expect(find_test_selector("jira-projects-empty-state")).to eq(status)
+        expect(page).to have_css("[name='filter']:focus")
+        expect(page).to have_no_field("Project Alpha")
+
+        fill_in filter_label, with: "Alpha"
+
+        expect(page).to have_field("Project Alpha")
+        expect(status).to have_no_text(notice)
+        expect(status).to have_no_test_selector("no-results-box")
+        expect(find_test_selector("jira-projects-empty-state")).to eq(status)
+        expect(page).to have_css("[name='filter']:focus")
+      end
+
+      clear_filter
+      expect(page).to have_field("Project Beta")
+      expect(status).to have_no_text(notice)
+    end
+
     it "filters by name, key, and case; shows a no-results notice; and clears back to the full list" do
       fill_in filter_label, with: "Alpha"
       expect(page).to have_field("Project Alpha")
@@ -121,7 +173,7 @@ RSpec.describe "Jira import select projects modal", :js do
       expect(page).to have_no_field("Project Alpha")
 
       fill_in filter_label, with: "ZZNOTFOUND"
-      expect(page).to have_css(".op-toast.-info")
+      expect(page).to have_test_selector("no-results-box")
       expect(page).to have_no_field("Project Alpha")
 
       clear_filter
@@ -170,20 +222,15 @@ RSpec.describe "Jira import select projects modal", :js do
     before { open_select_projects_modal }
 
     it "tracks the selection counter and shows the submit button once all requests drain" do
-      check "Project Alpha"
-      within("[data-admin--jira-projects-target='submitButton']") do
-        expect(page).to have_text("1")
-      end
+      toggle_project "Project Alpha"
+      expect_selection_requests_drained(1)
 
-      check "Project Beta"
-      check "Gamma Project"
-      expect(page).to have_css("[data-admin--jira-projects-target='submitButton']:not([hidden])")
-      expect(page).to have_css("[data-admin--jira-projects-target='spinnerButton'][hidden]", visible: :all)
+      toggle_project "Project Beta"
+      toggle_project "Gamma Project"
+      expect_selection_requests_drained(3)
 
-      uncheck "Project Beta"
-      within("[data-admin--jira-projects-target='submitButton']") do
-        expect(page).to have_text("2")
-      end
+      toggle_project "Project Beta"
+      expect_selection_requests_drained(2)
     end
   end
 
@@ -191,8 +238,10 @@ RSpec.describe "Jira import select projects modal", :js do
     before { open_select_projects_modal }
 
     it "saves the selected projects, closes the dialog, and updates the wizard button count" do
-      check "Project Alpha"
-      check "Project Beta"
+      toggle_project "Project Alpha"
+      expect_selection_requests_drained(1)
+      toggle_project "Project Beta"
+      expect_selection_requests_drained(2)
 
       within("[data-admin--jira-projects-target='submitButton']") do
         click_on I18n.t(:button_continue)
@@ -229,7 +278,8 @@ RSpec.describe "Jira import select projects modal", :js do
       expect(page).to have_field("Project 01")
       expect(page).to have_no_field("Project 21")
 
-      check "Project 01"
+      toggle_project "Project 01"
+      expect_selection_requests_drained(1)
       pagination_button_for(I18n.t(:label_next)).click
 
       expect(page).to have_text("2 / 2")
@@ -237,7 +287,8 @@ RSpec.describe "Jira import select projects modal", :js do
       expect(page).to have_field("Project 21")
       expect(page).to have_no_field("Project 01")
 
-      check "Project 21"
+      toggle_project "Project 21"
+      expect_selection_requests_drained(2)
       pagination_button_for(I18n.t(:label_previous)).click
 
       expect(page).to have_text("1 / 2")

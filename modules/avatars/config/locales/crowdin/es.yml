@@ -3,16 +3,37 @@ es:
   are_you_sure_delete_avatar: "¿Está seguro de que quiere eliminar su avatar?"
   avatar_deleted: El avatar se ha eliminado correctamente.
   avatars:
-    label_avatar: Avatar
+    background_color_hint: Deje en blanco para un color automático.
+    delete_image: Eliminar imagen
+    edit_avatar: Editar avatar
+    image_hint: Elija un archivo JPG, PNG o GIF. La imagen se guardará al seleccionar Guardar.
+    image_required: Elija una imagen o seleccione otra opción de avatar.
+    label_avatar_text: Texto del avatar
+    label_background_color: Color de fondo
     label_gravatar: Gravatar
     label_local_avatar: Avatar personalizado
+    label_option: Opción de avatar
+    manage_gravatar: Gestionar su imagen en Gravatar
+    message_avatar_updated: El avatar se ha cambiado correctamente.
+    preview: Vista preliminar
+    randomize_color: Aleatorizar color
     settings:
       enable_gravatars: Habilitar Gravatar de usuario
       enable_local_avatars: Habilitar avatares personalizados de usuario
       gravatar_default: Imagen de gravatar por defecto
-    text_avatar_gravatar_html: OpenProject utiliza tu Gravatar si lo has registrado en %{gravatar_url} o una imagen o icono predeterminado si hay alguno.
-    text_avatar_local: También puedes subir un avatar personalizado que sustituya al de Gravatar haciendo clic en la imagen. Te recomendamos que utilices una imagen de 128 por 128 píxeles.
-    text_avatar_local_only: Puedes subir un avatar personalizado haciendo clic en la imagen. Te recomendamos que utilices una imagen de 128 por 128 píxeles.
+    text_avatar_text: Introduzca hasta dos caracteres. Deje en blanco para usar las iniciales de su nombre.
+    text_invalid_error: Utilice solo caracteres visibles.
+    text_length_error: Introduzca hasta dos caracteres.
+    types:
+      gravatar:
+        description: La imagen registrada para su dirección de correo electrónico en Gravatar
+        label: Gravatar
+      image:
+        description: Una imagen personalizada que puede subir a esta instancia
+        label: Imagen
+      initials:
+        description: Use las iniciales de su nombre o sustitúyalas por un máximo de dos caracteres.
+        label: Iniciales
   empty_file_error: Cargue un archivo de imagen válido (JPG, PNG o GIF)
   error_image_size: El tamaño de la imagen es demasiado grande.
   error_image_upload: Error al guardar la imagen.

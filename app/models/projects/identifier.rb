@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -72,7 +71,7 @@ module Projects::Identifier
     # slug column to its previous value when validation fails. With slug_column: :identifier,
     # this would reset a manually-set identifier back to nil on new records. Since the
     # identifier is managed by our own callbacks and user input (not FriendlyId's slug generator),
-    # we disable this behaviour entirely.
+    # we disable this behavior entirely.
     # Must be inside `included` to override FriendlyId::Slugged in the MRO.
     def unset_slug_if_invalid; end
   end
@@ -92,6 +91,10 @@ module Projects::Identifier
       where("LOWER(slug) = ?", value.downcase)
     end
 
+    def for_identifiers(values)
+      where("LOWER(slug) IN (?)", values.map(&:downcase))
+    end
+
     # Excludes the given project's own slug history. No-op when project is nil.
     def excluding_project(project)
       project ? where.not(sluggable_id: project) : self
@@ -107,6 +110,20 @@ module Projects::Identifier
   class_methods do
     def classic_identifier_format?(str)
       str.match?(CLASSIC_FORMAT)
+    end
+
+    def by_identifiers(identifiers)
+      where("LOWER(identifier) IN (?)", identifiers.map(&:downcase))
+    end
+
+    # Maps each supplied identifier to the id of the project that holds it now or
+    # held it before, ignoring case. Identifiers that match no project are left out.
+    def ids_by_identifier(identifiers)
+      ids = ids_by_current_identifier(identifiers)
+      former = identifiers.reject { ids.key?(it.downcase) }
+      ids.merge!(ids_by_former_identifier(former)) if former.any?
+
+      identifiers.index_with { ids[it.downcase] }.compact
     end
 
     def with_non_classic_identifier
@@ -134,6 +151,22 @@ module Projects::Identifier
       else
         ProjectIdentifiers::ClassicIdentifierSuggestionGenerator.new.suggest_identifier(name)
       end
+    end
+
+    private
+
+    def ids_by_current_identifier(identifiers)
+      by_identifiers(identifiers)
+        .pluck(:identifier, :id)
+        .to_h { |identifier, id| [identifier.downcase, id] }
+    end
+
+    def ids_by_former_identifier(identifiers)
+      identifier_slugs
+        .for_identifiers(identifiers)
+        .where(sluggable_id: select(:id))
+        .pluck(:slug, :sluggable_id)
+        .to_h { |slug, id| [slug.downcase, id] }
     end
   end
 

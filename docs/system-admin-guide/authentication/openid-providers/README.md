@@ -88,6 +88,7 @@ After pressing **CREATE** you will see a following pop-up window.
    - Set a **Display Name**, this is the name of the login button shown to users.
    - On the next section, set **Client ID** and **Client Secret** (from step 2)
    - Enable **Limit self registration** option if you want users that create accounts with this provider to bypass the configured limit for self-registration.
+   - Leave **Allow remapping of existing users** off, unless you move existing users to this provider. Read [Remapping existing users](../login-registration-settings/#remapping-existing-users) first, as this option has security implications.
 
 ![Add a new OpenID Google provider in OpenProject administration](openproject_system-admin-guide_authentication_openid_provider_new_google.png)
 
@@ -169,6 +170,7 @@ Next, you need to create the OpenID Connect provider in OpenProject:
      To find the correct value for your instance, [please see this guide](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-protocols-oidc#find-your-apps-openid-configuration-document-uri).
    - In the next section, set **Client ID** and **Client Secret** (from step 1)
    - Enable **Limit self registration** option if you want users that create accounts with this provider to bypass the configured limit for self-registration.
+   - Leave **Allow remapping of existing users** off, unless you move existing users to this provider. Read [Remapping existing users](../login-registration-settings/#remapping-existing-users) first, as this option has security implications.
 
 ![Add a new OpenID Google provider in OpenProject administration](azure-display-name-tenant.png)
 
@@ -221,7 +223,11 @@ In the next section, fill out the client credentials provided from your OpenID C
 - Fill out **Client ID** and **Client secret**
 - If you want users to be redirected to a separate endpoint _after logging out_ at the identity provider, set **Post Logout Redirect URI**.
 - If you want this login mechanism to respect the global setting for self registration limits, check **Limit self registration**.
+- Leave **Allow remapping of existing users** unchecked, unless you move existing users to this provider. Read [Remapping existing users](../login-registration-settings/#remapping-existing-users) first, as this option has security implications.
+- If your provider redirects the browser to other servers during the login, set **Additional allowed login redirect URLs**. See below.
 - Click **Continue**.
+
+The optional **Additional allowed login redirect URLs** field is for identity providers that redirect the browser to other servers during the login, for example an ADFS that forwards to a federation broker. Browsers block such redirects unless OpenProject allows them. If the login fails and the browser console shows a blocked `form-action` redirect, enter the blocked URL here, one URL per line. OpenProject then allows redirects to the hosts of these URLs, only during the login with this provider.
 
 #### Step 6: Optional attribute mapping
 
@@ -236,7 +242,7 @@ For example: Keycloak allows you to map custom properties of the user. This allo
 OpenProject can optionally synchronize groups of users when they log in. If you want to enable this, you have to enable the checkbox "Synchronize groups". OpenProject will expect a claim with an array of group names that the user is a member of. By default this claim
 is expected to be named `groups`, but you can change this if desired.
 
-The default behaviour of OpenProject is to create a new group for each unknown group listed in this claim. It will match existing groups by their name before creating a new group. You can later rename groups created this way in the group management UI, they will still be linked
+The default behavior of OpenProject is to create a new group for each unknown group listed in this claim. It will match existing groups by their name before creating a new group. You can later rename groups created this way in the group management UI, they will still be linked
 to the ID with which they are referenced in OpenID Connect claims and recognized that way.
 
 Once this option is enabled, the identity provider becomes fully responsible for managing group assignments. Each time a user logs in through this provider, only the group memberships declared by the identity provider will be assigned to that user. Any group memberships not declared by the identity provider will be removed.
@@ -445,6 +451,9 @@ OPENPROJECT_OPENID__CONNECT_KEYCLOAK_SCHEME="https"
 # Optional: Where to redirect the user after a completed logout flow
 OPENPROJECT_OPENID__CONNECT_LOCALKEYCLOAK_POST__LOGOUT__REDIRECT__URI="http://example.com"
 
+# Optional: URLs of other servers that your provider redirects the browser to during the login
+OPENPROJECT_OPENID__CONNECT_KEYCLOAK_ADDITIONAL__FORM__ACTION__URLS="['https://broker.example.com/login']"
+
 # Optional: if you have created the client scope mapper as shown above
 OPENPROJECT_OPENID__CONNECT_KEYCLOAK_ATTRIBUTE__MAP_LOGIN="preferred_username"
 
@@ -453,6 +462,10 @@ OPENPROJECT_OPENID__CONNECT_KEYCLOAK_ACR__VALUES="phr phrh Multi_Factor"
 
 # Optional: Claim mapping using JSON, see Step 7 above for more information on syntax
 OPENPROJECT_OPENID__CONNECT_KEYCLOAK_CLAIMS="{\"id_token\":{\"acr\":{\"essential\":true,\"values\":[\"phr\",\"phrh\",\"Multi_Factor\"]}}}"
+
+# Optional: Let this provider log in existing OpenProject users with a matching login (default: false).
+# This has security implications, read "Remapping existing users" in the login and registration settings guide first.
+OPENPROJECT_OPENID__CONNECT_KEYCLOAK_ALLOW__REMAPPING__OF__EXISTING__USERS="true"
 
 # Optional: Whether group synchronization should be enabled (default: false)
 OPENPROJECT_OPENID__CONNECT_KEYCLOAK_SYNC__GROUPS="true"
@@ -472,26 +485,7 @@ To apply the configuration after changes, you need to run the `db:seed` rake tas
 
 **Q: After clicking on a provider badge, I am redirected to a signup form that says a user already exists with that login.**
 
-A: This can happen if you previously created user accounts in OpenProject with the same email than what is stored in the OpenID provider. In this case, if you want to allow existing users to be automatically remapped to the OpenID provider, you should do the following:
-
-Spawn an interactive console in OpenProject. The following example shows the command for the packaged installation. See [our process control guide](https://github.com/opf/openproject/blob/dev/docs/installation-and-operations/operation/control) for information on other installation types.
-
-```shell
-sudo openproject run console
-# or if using docker:
-# docker-compose run --rm web bundle exec rails console
-```
-
-Once in the console you can then enter the following to enable the setting and leave the console.
-
-```shell
-Setting.oauth_allow_remapping_of_existing_users = true
-exit
-```
-
-Then, existing users should be able to log in using their Azure identity. Note that this works only if the user is using password-based authentication, and is not linked to any other authentication source (e.g. LDAP) or OpenID provider.
-
-Note that this setting is set to true by default for new installations already.
+A: This can happen if you previously created user accounts in OpenProject with the same login or email as stored in the OpenID provider. To let these users log in to their existing accounts, turn on **Allow remapping of existing users** in the settings of the OpenID provider. Read [Remapping existing users](../login-registration-settings/#remapping-existing-users) first, as this option has security implications.
 
 **Q: How can I automatically log users out of OpenProject after I delete them from the SSO provider?**
 

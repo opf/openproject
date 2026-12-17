@@ -20,13 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, Injector, OnInit, inject } from '@angular/core';
+import { Component, Injector, OnInit, inject } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TabComponent } from 'core-app/features/work-packages/components/wp-table/configuration-modal/tab-portal-outlet';
 import { WorkPackageViewTimelineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-timeline.service';
@@ -34,22 +33,22 @@ import { WorkPackageViewColumnsService } from 'core-app/features/work-packages/r
 import { QueryColumn } from 'core-app/features/work-packages/components/wp-query/query-column';
 import { zoomLevelOrder } from 'core-app/features/work-packages/components/wp-table/timeline/wp-timeline';
 import { TimelineLabels, TimelineZoomLevel } from 'core-app/features/hal/resources/query-resource';
-import { StateService } from '@uirouter/angular';
+
+const TIMELINE_LABEL_KEYS:Record<keyof TimelineLabels, true> = {
+  left: true,
+  right: true,
+  farRight: true,
+};
 
 @Component({
   templateUrl: './timelines-tab.component.html',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WpTableConfigurationTimelinesTabComponent implements TabComponent, OnInit {
   readonly injector = inject(Injector);
   readonly I18n = inject(I18nService);
   readonly wpTableTimeline = inject(WorkPackageViewTimelineService);
   readonly wpTableColumns = inject(WorkPackageViewColumnsService);
-  readonly $state = inject(StateService);
 
   public timelineVisible = false;
 
@@ -57,7 +56,7 @@ export class WpTableConfigurationTimelinesTabComponent implements TabComponent, 
 
   public labels:TimelineLabels;
 
-  public availableLabels:string[];
+  public availableLabels:(keyof TimelineLabels)[];
 
   public zoomLevel:TimelineZoomLevel;
 
@@ -99,6 +98,13 @@ export class WpTableConfigurationTimelinesTabComponent implements TabComponent, 
     });
   }
 
+  public updateZoomLevel(value:string):void {
+    const level = this.availableZoomLevels.find((option) => option === value);
+    if (level !== undefined) {
+      this.zoomLevel = level;
+    }
+  }
+
   public updateLabels(key:keyof TimelineLabels, value:string|null) {
     if (value === '') {
       value = null;
@@ -116,7 +122,9 @@ export class WpTableConfigurationTimelinesTabComponent implements TabComponent, 
     // Current label models
     const { labels } = this.wpTableTimeline;
     this.labels = { ...labels };
-    this.availableLabels = Object.keys(this.labels);
+    this.availableLabels = Object.keys(this.labels).filter(
+      (key):key is keyof TimelineLabels => Object.hasOwn(TIMELINE_LABEL_KEYS, key),
+    );
 
     // Available labels
     const availableColumns = this.wpTableColumns
@@ -127,6 +135,6 @@ export class WpTableConfigurationTimelinesTabComponent implements TabComponent, 
   }
 
   timelineToggleDisabled():boolean {
-    return !!this.$state.current.name?.includes('gantt');
+    return window.location.pathname.includes('/gantt');
   }
 }

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -63,7 +62,7 @@ RSpec.describe Projects::Settings::Backlogs::MultipleActiveSprintsComponent, typ
       let(:project) { create(:project, sprint_sharing: "no_sharing", allow_multiple_active_sprints: true) }
 
       context "with only one active sprint" do
-        before { create(:sprint, project:, status: "active", start_date: Time.zone.today - 1, finish_date: Time.zone.today + 1) }
+        before { create(:sprint, :active, project:, start_date: Time.zone.today - 1, finish_date: Time.zone.today + 1) }
 
         it "renders the toggle checked" do
           expect(rendered_component).to have_css(".ToggleSwitch--checked")
@@ -82,8 +81,8 @@ RSpec.describe Projects::Settings::Backlogs::MultipleActiveSprintsComponent, typ
 
       context "with multiple active sprints" do
         before do
-          create(:sprint, project:, status: "active", start_date: Time.zone.today - 1, finish_date: Time.zone.today + 1)
-          create(:sprint, project:, status: "active", start_date: Time.zone.today - 1, finish_date: Time.zone.today + 1)
+          create(:sprint, :active, project:, start_date: Time.zone.today - 1, finish_date: Time.zone.today + 1)
+          create(:sprint, :active, project:, start_date: Time.zone.today - 1, finish_date: Time.zone.today + 1)
         end
 
         it "renders the toggle checked" do

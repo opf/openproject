@@ -22,16 +22,15 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe Projects::Types::Switch::Impact, with_flag: { type_variants: true } do
-  subject(:impact) { described_class.new(project:, source:, target:) }
+RSpec.describe Projects::Types::Switch::Impact do
+  subject(:impact) { described_class.new(projects: [project], source:, target:) }
 
   shared_let(:story_points) { create(:integer_wp_custom_field, name: "Story points") }
   shared_let(:design_stage) { create(:string_wp_custom_field, name: "Design stage") }
@@ -49,7 +48,7 @@ RSpec.describe Projects::Types::Switch::Impact, with_flag: { type_variants: true
   let(:design) { create(:type_variant, type: epic, variant_name: "Design", custom_fields: [design_stage]) }
 
   let(:project) do
-    create(:project, types: [epic], work_package_custom_fields: [story_points, design_stage])
+    create(:project, types: [epic])
   end
   let(:source) { epic_base }
   let(:target) { design }
@@ -76,7 +75,7 @@ RSpec.describe Projects::Types::Switch::Impact, with_flag: { type_variants: true
     # counting the source itself finds none of them as soon as the source is a variant.
     context "when the project already resolves the family to a variant" do
       let(:project) do
-        create(:project, types: [design], work_package_custom_fields: [story_points, design_stage])
+        create(:project, types: [design])
       end
       let(:source) { design }
       let(:target) { epic_base }
@@ -201,7 +200,7 @@ RSpec.describe Projects::Types::Switch::Impact, with_flag: { type_variants: true
     let(:bug) { create(:type, name: "Bug") }
     let(:bug_base) { bug.default_variant }
 
-    let(:project) { create(:project, types: [bug], work_package_custom_fields: [story_points]) }
+    let(:project) { create(:project, types: [bug]) }
     let(:source) { bug_base }
     # Reloaded because the outer before assigned groups to this instance, and
     # the memoized objects would win over the link's effective source.
@@ -213,7 +212,7 @@ RSpec.describe Projects::Types::Switch::Impact, with_flag: { type_variants: true
 
       # Restores the link the outer before severed, which is the state a variant
       # is created in.
-      design.link!(TypeVariant::FORM_CONFIGURATION, source: epic_base)
+      link_configuration(design, aspect: TypeVariant::FORM_CONFIGURATION)
     end
 
     # The variant stores no groups of its own, so the diff has to read the
@@ -224,20 +223,44 @@ RSpec.describe Projects::Types::Switch::Impact, with_flag: { type_variants: true
   end
 
   describe "how the work packages are scoped" do
-    it "requires exactly one of project or work_packages" do
+    it "requires exactly one of projects or work_packages" do
       expect { described_class.new(source:, target:) }.to raise_error(ArgumentError)
-      expect { described_class.new(source:, target:, project:, work_packages: WorkPackage.all) }
+      expect { described_class.new(source:, target:, projects: [project], work_packages: WorkPackage.all) }
         .to raise_error(ArgumentError)
     end
 
-    it "is single-project only when scoped to a project" do
-      expect(described_class.new(source:, target:, project:)).to be_single_project
+    it "is single-project when given exactly one project" do
+      other = create(:project, types: [epic])
+
+      expect(described_class.new(source:, target:, projects: [project])).to be_single_project
+      expect(described_class.new(source:, target:, projects: [project]).project).to eq(project)
+      expect(described_class.new(source:, target:, projects: [project, other])).not_to be_single_project
+    end
+
+    it "counts the work packages of the given projects only" do
+      other = create(:project, types: [epic])
+      create_list(:work_package, 2, project:, type: epic)
+      create(:work_package, project: other, type: epic)
+      create(:work_package, project: create(:project, types: [epic]), type: epic)
+
+      expect(described_class.new(source:, target:, projects: [project, other]).work_package_count).to eq(3)
+    end
+
+    it "is never single-project when scoped to work packages" do
       expect(described_class.new(source:, target:, work_packages: WorkPackage.all)).not_to be_single_project
     end
 
     describe "#project_ids" do
       it "is the one project when scoped to it" do
-        expect(described_class.new(source:, target:, project:).project_ids).to contain_exactly(project.id)
+        expect(described_class.new(source:, target:, projects: [project]).project_ids).to contain_exactly(project.id)
+      end
+
+      it "is the given projects when scoped to several" do
+        other = create(:project, types: [epic])
+        create(:project, types: [epic])
+
+        expect(described_class.new(source:, target:, projects: [project, other]).project_ids)
+          .to contain_exactly(project.id, other.id)
       end
 
       it "is every project applying the source variant otherwise" do

@@ -20,13 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   OpContextMenuItem,
   OpContextMenuLocalsMap,
@@ -37,10 +36,6 @@ import { OPContextMenuService } from 'core-app/shared/components/op-context-menu
 @Component({
   templateUrl: './op-context-menu.html',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class OPContextMenuComponent {
   locals = inject<OpContextMenuLocalsMap>(OpContextMenuLocalsToken);
@@ -51,7 +46,7 @@ export class OPContextMenuComponent {
 
   constructor() {
     this.items = this.locals.items.filter((item) => !item?.hidden);
-    this.service = this.locals.service;
+    this.service = this.locals.service!;
   }
 
   public handleClick(item:OpContextMenuItem, event:MouseEvent) {
@@ -60,7 +55,7 @@ export class OPContextMenuComponent {
     }
 
     if (item.onClick!(event)) {
-      this.locals.service.close();
+      this.locals.service!.close(false, 'action');
       event.preventDefault();
       event.stopPropagation();
       return false;

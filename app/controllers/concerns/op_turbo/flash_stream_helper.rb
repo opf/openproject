@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -40,7 +39,7 @@ module OpTurbo
       end
     end
 
-    def respond_with_flash_error(message:, status: :unprocessable_entity, &format_block)
+    def respond_with_flash_error(message:, status: :unprocessable_content, &format_block)
       respond_to do |format|
         format.turbo_stream do
           render_error_flash_message_via_turbo_stream(message:)

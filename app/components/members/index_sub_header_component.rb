@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 module Members
   # rubocop:disable OpenProject/AddPreviewForViewComponent
@@ -34,10 +33,15 @@ module Members
     # rubocop:enable OpenProject/AddPreviewForViewComponent
     include ApplicationHelper
 
-    def initialize(project: nil, filter_options: nil)
+    def initialize(roles_available:, project: nil, filter_options: nil)
       super
       @project = project
       @members_filter_options = filter_options
+      @roles_available = roles_available
+    end
+
+    def show_add_button?
+      @roles_available && authorize_for(:members, :new)
     end
 
     def add_button_data_attributes

@@ -3,16 +3,37 @@ pl:
   are_you_sure_delete_avatar: Czy na pewno chcesz usunąć ten awatar?
   avatar_deleted: Awatar został usunięty.
   avatars:
-    label_avatar: Awatar
+    background_color_hint: Pozostaw puste, aby kolor został wybrany automatycznie.
+    delete_image: Usuń obraz
+    edit_avatar: Edytuj awatar
+    image_hint: Wybierz plik JPG, PNG lub GIF. Obraz zostanie zapisany po wybraniu przycisku Zapisz.
+    image_required: Wybierz obraz lub inną opcję awatara.
+    label_avatar_text: Tekst awatara
+    label_background_color: Kolor tła
     label_gravatar: Gravatar
     label_local_avatar: Awatar niestandardowy
+    label_option: Opcja awatara
+    manage_gravatar: Zarządzaj swoim obrazem w serwisie Gravatar
+    message_avatar_updated: Awatar został zmieniony.
+    preview: Podgląd
+    randomize_color: Losuj kolor
     settings:
       enable_gravatars: Włącz Gravatary użytkownika
       enable_local_avatars: Włącz niestandardowe awatary użytkownika
       gravatar_default: Domyślny obraz Gravatar
-    text_avatar_gravatar_html: OpenProject używa Twojego Gravatara, jeśli został zarejestrowany na stronie %{gravatar_url}, lub domyślny obraz lub ikonę, jeśli istnieją.
-    text_avatar_local: Klikając obraz, można również przesłać własny awatar, który zastąpi Gravatar. Zalecamy użycie obrazu o wymiarach 128 na 128 pikseli.
-    text_avatar_local_only: Klikając obraz, można przesłać własny awatar. Zalecamy użycie obrazu o wymiarach 128 na 128 pikseli.
+    text_avatar_text: Wprowadź maksymalnie dwa znaki. Pozostaw puste, aby używać inicjałów imienia i nazwiska.
+    text_invalid_error: Używaj tylko widocznych znaków.
+    text_length_error: Wprowadź maksymalnie dwa znaki.
+    types:
+      gravatar:
+        description: Obraz przypisany do Twojego adresu e-mail w serwisie Gravatar
+        label: Gravatar
+      image:
+        description: Własny obraz, który możesz przesłać do tego wystąpienia
+        label: Obraz
+      initials:
+        description: Użyj inicjałów imienia i nazwiska lub zastąp je maksymalnie dwoma znakami.
+        label: Inicjały
   empty_file_error: Prześlij prawidłowy obraz (jpg, png, gif)
   error_image_size: Obraz jest za duży.
   error_image_upload: Błąd podczas zapisywania obrazu.

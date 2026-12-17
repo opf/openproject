@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -72,6 +71,26 @@ RSpec.describe MeetingSections::CreateContract do
       # only used internally and not alongside a user facing form
       it_behaves_like "contract is valid"
     end
+
+    context "when :backlog is set" do
+      before do
+        section.backlog = true
+      end
+
+      it_behaves_like "contract is invalid", backlog: :error_readonly
+    end
+  end
+
+  context "with view permission only and :backlog set" do
+    let(:user) do
+      create(:user, member_with_permissions: { project => %i[view_meetings] })
+    end
+
+    before do
+      section.backlog = true
+    end
+
+    it_behaves_like "contract is invalid", base: :error_unauthorized, backlog: :error_readonly
   end
 
   context "without permission" do

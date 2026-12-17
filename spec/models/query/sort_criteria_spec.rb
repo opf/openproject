@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -47,7 +46,7 @@ RSpec.describe Query::SortCriteria do
     instance.available_criteria = available_criteria
   end
 
-  describe "ordered handling" do
+  describe "ordered handling", :classic_identifiers do
     context "with an empty sort_criteria" do
       let(:sort_criteria) { [] }
 
@@ -142,7 +141,7 @@ RSpec.describe Query::SortCriteria do
 
       it "adds the order handling (and the default order by id)" do
         expect(subject)
-          .to eq [["name DESC"],
+          .to eq [["#{available_criteria['category']} DESC"],
                   ["work_packages.start_date"],
                   ["work_packages.id DESC"]]
       end

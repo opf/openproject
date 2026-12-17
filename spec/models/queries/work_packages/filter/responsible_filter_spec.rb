@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -96,7 +95,7 @@ RSpec.describe Queries::WorkPackages::Filter::ResponsibleFilter do
     end
 
     context "for me and user values" do
-      let(:user) { create(:user) }
+      let(:user) { create(:user, global_permissions: [:view_all_principals]) }
       let(:responsible2) { create(:user) }
       let(:values) { [responsible.id, user.id, "me", responsible2.id] }
 
@@ -291,6 +290,9 @@ RSpec.describe Queries::WorkPackages::Filter::ResponsibleFilter do
       let(:user2) { build_stubbed(:user) }
 
       before do
+        allow(Principal)
+          .to receive(:visible)
+          .and_return(Principal)
         allow(Principal)
           .to receive(:where)
           .with(id: [user.id.to_s, user2.id.to_s])

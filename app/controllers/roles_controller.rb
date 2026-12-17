@@ -22,28 +22,31 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 class RolesController < ApplicationController
   include PaginationHelper
+  include OpTurbo::ComponentStream
+  include SortableLists::DropRequestValidation
+
+  configure_drop_request list_type: Role::SORTABLE_LIST_TYPE, list_id_scoped: false
 
   layout "admin"
 
   before_action :require_admin
+  before_action :find_role, only: %i[edit update deletion_dialog destroy drop]
 
   menu_item :roles, except: :report
   menu_item :permissions_report, only: :report
 
   def index
-    @roles = roles_scope
-             .page(page_param)
-             .per_page(per_page_param)
+    @query = build_query
+    @roles = paginate_within_bounds(filtered_roles_scope)
 
-    render action: "index", layout: false if request.xhr?
+    render layout: !turbo_frame_request?
   end
 
   def new
@@ -53,7 +56,6 @@ class RolesController < ApplicationController
   end
 
   def edit
-    @role = Role.find(params[:id])
     @call = set_role_attributes(@role, "update")
   end
 
@@ -67,27 +69,27 @@ class RolesController < ApplicationController
     else
       @roles = roles_scope
 
-      render action: :new, status: :unprocessable_entity
+      render action: :new, status: :unprocessable_content
     end
   end
 
   def update
-    @role = Role.find(params[:id])
     @call = update_role(@role, permitted_params.role)
 
     if @call.success?
       flash[:notice] = I18n.t(:notice_successful_update)
       redirect_to action: "index", status: :see_other
     else
-      render action: :edit, status: :unprocessable_entity
+      render action: :edit, status: :unprocessable_content
     end
   end
 
+  def deletion_dialog
+    respond_with_dialog Roles::DeleteDialogComponent.new(@role)
+  end
+
   def destroy
-    service_result = Roles::DeleteService.new(
-      model: Role.find(params[:id]),
-      user: current_user
-    ).call
+    service_result = Roles::DeleteService.new(model: @role, user: current_user).call
 
     if service_result.success?
       flash[:notice] = I18n.t(:notice_successful_delete)
@@ -95,6 +97,15 @@ class RolesController < ApplicationController
       flash[:error] = I18n.t(:error_can_not_remove_role)
     end
     redirect_to action: "index", status: :see_other
+  end
+
+  def drop
+    if !@role.builtin? && valid_drop_request? && @role.move_after_anchor(drop_params[:prev_id], scope: reorderable_roles)
+      head :no_content
+    else
+      render_error_flash_message_via_turbo_stream(message: I18n.t(:error_invalid_list_move_anchor))
+      respond_with_turbo_streams(status: :unprocessable_content)
+    end
   end
 
   def report
@@ -113,11 +124,15 @@ class RolesController < ApplicationController
     else
       @calls = calls
       @permissions = visible_permissions
-      render action: "report", status: :unprocessable_entity
+      render action: "report", status: :unprocessable_content
     end
   end
 
   private
+
+  def find_role
+    @role = Role.visible.find(params.expect(:id))
+  end
 
   def set_role_attributes(role, create_or_update)
     contract = "Roles::#{create_or_update.camelize}Contract".constantize
@@ -149,6 +164,20 @@ class RolesController < ApplicationController
 
   def roles_scope
     Role.visible.ordered_by_builtin_and_position
+  end
+
+  def filtered_roles_scope
+    @query.results.visible.reorder(nil).ordered_by_builtin_and_position
+  end
+
+  def build_query
+    ParamsToQueryService
+      .new(Role, current_user, query_class: Queries::Roles::RoleQuery)
+      .call(params)
+  end
+
+  def reorderable_roles
+    Role.visible.builtin(false)
   end
 
   def new_params

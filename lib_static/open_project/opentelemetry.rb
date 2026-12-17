@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,15 +22,17 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 module OpenProject
   module OpenTelemetry
     module_function
+
+    # NOTE: TRACER will be a no-op tracer, unless opentelemetry_enabled?
+    TRACER = ::OpenTelemetry.tracer_provider.tracer(name: "openproject", version: OpenProject::VERSION.to_s)
 
     def enabled?
       OpenProject::Configuration.opentelemetry_enabled?
@@ -53,8 +55,7 @@ module OpenProject
         set_span_attributes(current_span, tags(context))
       else
         # Create a new span for the exception if no current span
-        tracer = ::OpenTelemetry.tracer_provider.tracer("openproject")
-        tracer.in_span("exception") do |span|
+        TRACER.in_span("exception") do |span|
           span.record_exception(exception)
           set_span_attributes(span, tags(context))
         end
@@ -146,3 +147,5 @@ module OpenProject
     end
   end
 end
+
+TRACER = OpenProject::OpenTelemetry::TRACER

@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -110,6 +109,15 @@ module API
       # representer is non-nil.
       def model_required?
         true
+      end
+
+      def to_json(*)
+        # In case of dynamically created classes like custom field injected subclasses.
+        class_name = self.class.name.presence || self.class.superclass.name
+
+        TRACER.in_span("#{class_name} to_json") do
+          super
+        end
       end
     end
   end

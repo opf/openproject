@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -38,7 +37,7 @@ import {
 import { FullCalendarComponent } from '@fullcalendar/angular';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import moment from 'moment';
-import { Subject } from 'rxjs';
+import { Subject, lastValueFrom } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 
 import { States } from 'core-app/core/states/states.service';
@@ -81,6 +80,7 @@ import { ApiV3FilterBuilder } from 'core-app/shared/helpers/api-v3/api-v3-filter
 import allLocales from '@fullcalendar/core/locales-all';
 import { MeetingResource } from 'core-app/features/hal/resources/meeting-resource';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
+import { Highlighting } from 'core-app/features/work-packages/components/wp-fast-table/builders/highlighting/highlighting.functions';
 
 @Component({
   templateUrl: './wp-calendar.template.html',
@@ -146,8 +146,8 @@ export class WorkPackagesCalendarComponent extends UntilDestroyedMixin implement
     );
     this.calendar.resize$
       .pipe(
-        this.untilDestroyed(),
         debounceTime(50),
+        this.untilDestroyed(),
       )
       .subscribe(() => {
         this.ucCalendar.getApi().updateSize();
@@ -343,8 +343,7 @@ export class WorkPackagesCalendarComponent extends UntilDestroyedMixin implement
       additionalOptions.initialView = 'dayGridWeek';
     }
 
-    void this.weekdayService.loadWeekdays()
-      .toPromise()
+    void lastValueFrom(this.weekdayService.loadWeekdays(), { defaultValue: undefined })
       .then(() => {
         this.calendarOptions$.next(
           this.workPackagesCalendar.calendarOptions(additionalOptions),
@@ -396,7 +395,7 @@ export class WorkPackagesCalendarComponent extends UntilDestroyedMixin implement
         durationEditable: this.workPackagesCalendar.eventDurationEditable(workPackage),
         end: exclusiveEnd,
         allDay: true,
-        className: `fc-event-clickable __hl_background_type_${workPackage.type.id ?? ''}`,
+        className: `fc-event-clickable ${Highlighting.backgroundClass('type', workPackage.type.id ?? '')}`,
         workPackage,
       };
     });

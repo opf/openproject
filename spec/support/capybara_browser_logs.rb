@@ -1,20 +1,46 @@
 # frozen_string_literal: true
 
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
+require_relative "capybara/block_requests_made_outside_of_test"
+
 module Capybara::BrowserLogs
   # Capture browser logs on failed examples and output them in Progress and
   # Documentation formatters.
   class Capture
-    # Regex matching Ferrum's incoming CDP message format: "  ◀ 0.123 {json}"
-    CDP_INCOMING_MESSAGE_PATTERN = /^\s+◀\s+[\d.]+\s+(.+)$/
-
     class << self
-      def after_failed_example(example)
+      def after_failed_example(example, entries: [], failing: false)
         return if ENV["SKIP_CAPYBARA_BROWSER_LOGS"] == "true"
-        return unless failed?(example)
+        return unless failing || failed?(example)
         return unless example.example_group.include?(Capybara::DSL)
         return if Capybara.page.current_url.blank?
 
-        logs = extract_logs
+        logs = extract_logs(entries)
         example.metadata[:browser_logs] = logs if logs
       rescue StandardError => e
         warn "Unable to get browser logs: #{e}"
@@ -22,9 +48,9 @@ module Capybara::BrowserLogs
 
       private
 
-      def extract_logs
+      def extract_logs(entries)
         if cuprite_driver?
-          extract_cuprite_logs
+          extract_cuprite_logs(entries)
         elsif selenium_driver?
           extract_selenium_logs
         end
@@ -42,15 +68,9 @@ module Capybara::BrowserLogs
         Capybara.page.driver.browser.manage.instance_variable_get(:@bridge).log("browser")
       end
 
-      def extract_cuprite_logs
-        logger = CupriteCdpLogger.logger
-        return unless logger
-
-        logger.string.each_line.filter_map do |line|
-          match = line.match(CDP_INCOMING_MESSAGE_PATTERN)
-          next unless match
-
-          parse_console_api_called(match[1])
+      def extract_cuprite_logs(entries)
+        entries.filter_map do |entry|
+          parse_console_api_called(entry.text) if entry.text.include?('"Runtime.consoleAPICalled"')
         end
       end
 
@@ -127,12 +147,23 @@ end
 
 # Output browser logs after failed feature test
 RSpec.configure do |config|
+  # Drops what the browser logged while the previous example was reset, so its
+  # teardown errors do not fail this one.
+  config.before(type: :feature) do
+    CupriteCdpMessages.clear
+    Capybara::UncaughtBrowserErrors.expected_sequences.clear
+  end
+
+  # Runs before the request blocker and Capybara's reset: after hooks run in
+  # reverse order of definition, and the blocker is required above. Their own
+  # browser noise is not attributed to this example.
   config.after(type: :feature) do |example|
-    Capybara::BrowserLogs::Capture.after_failed_example(example)
-    if (logger = CupriteCdpLogger.logger)
-      logger.truncate(0)
-      logger.rewind
-    end
+    CupriteCdpMessages.flush
+    entries = CupriteCdpMessages.sink.drain
+    browser_errors = Capybara::UncaughtBrowserErrors.unexpected(Capybara::UncaughtBrowserErrors.extract(entries))
+
+    Capybara::BrowserLogs::Capture.after_failed_example(example, entries:, failing: browser_errors.any?)
+    Capybara::UncaughtBrowserErrors.raise_if_any!(browser_errors)
   end
 
   config.before(:suite) do

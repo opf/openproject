@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -64,9 +63,7 @@ RSpec.describe "BCF 2.1 comments resource", content_type: :json do
 
   let(:bcf_comment) { create(:bcf_comment, issue: bcf_issue, author: view_only_user) }
   let(:bcf_answer) { create(:bcf_comment, issue: bcf_issue, reply_to: bcf_comment, author: assignee) }
-  let(:bcf_comment_to_viewpoint) do
-    create(:bcf_comment, issue: bcf_issue, viewpoint:, author: edit_user)
-  end
+  let(:bcf_comment_to_viewpoint) { create(:bcf_comment, issue: bcf_issue, viewpoint:, author: edit_user) }
 
   subject(:response) { last_response }
 

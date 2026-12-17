@@ -22,6 +22,12 @@
 ---
 ca:
   js:
+    budgets:
+      widgets:
+        budget_by_cost_type:
+          chart_label: Gràfic del pressupost per tipus de cost
+          chart_summary: 'Imports del pressupost per tipus de cost: %{values}.'
+          chart_value: "%{label}: %{value}"
     work_packages:
       properties:
         costObject: Pressupost

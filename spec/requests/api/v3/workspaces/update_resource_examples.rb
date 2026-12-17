@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 require "rack/test"
@@ -53,7 +52,7 @@ RSpec.shared_examples_for "APIv3 workspace update" do
   let(:permissions) { %i[edit_project view_project_attributes edit_project_attributes] }
   let(:body) do
     {
-      identifier: "new_workspace_identifier",
+      identifier: attributes_for(:project)[:identifier],
       name: "Project name"
     }
   end
@@ -130,7 +129,7 @@ RSpec.shared_examples_for "APIv3 workspace update" do
         end
 
         it "responds with 422 and explains the custom field error" do
-          expect(last_response).to have_http_status(:unprocessable_entity)
+          expect(last_response).to have_http_status(:unprocessable_content)
 
           expect(last_response.body)
             .to be_json_eql("Department can't be blank.".to_json)
@@ -388,7 +387,7 @@ RSpec.shared_examples_for "APIv3 workspace update" do
         end
 
         it "responds with 422" do
-          expect(last_response).to have_http_status(:unprocessable_entity)
+          expect(last_response).to have_http_status(:unprocessable_content)
         end
 
         it "does not change the workspace" do
@@ -488,7 +487,7 @@ RSpec.shared_examples_for "APIv3 workspace update" do
     end
 
     it "responds with 422" do
-      expect(last_response).to have_http_status(:unprocessable_entity)
+      expect(last_response).to have_http_status(:unprocessable_content)
     end
 
     it "does not change the workspace" do
@@ -521,7 +520,7 @@ RSpec.shared_examples_for "APIv3 workspace update" do
     end
 
     it "responds with 422" do
-      expect(last_response).to have_http_status(:unprocessable_entity)
+      expect(last_response).to have_http_status(:unprocessable_content)
     end
 
     it "does not change the project status" do

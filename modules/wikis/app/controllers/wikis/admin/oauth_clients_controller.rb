@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -48,9 +47,7 @@ module Wikis
         )
 
         update_via_turbo_stream(
-          component: Wikis::Admin::Forms::OAuthClientFormComponent.new(@wiki_provider,
-                                                                       oauth_client:,
-                                                                       in_wizard: in_wizard?)
+          component: @wiki_provider.resolve("components.forms.oauth_client", oauth_client:, in_wizard: in_wizard?)
         )
         respond_with_turbo_streams
       end
@@ -60,9 +57,7 @@ module Wikis
 
         @service_result.on_failure do
           update_via_turbo_stream(
-            component: Wikis::Admin::Forms::OAuthClientFormComponent.new(@wiki_provider,
-                                                                         oauth_client: @oauth_client,
-                                                                         in_wizard: in_wizard?)
+            component: @wiki_provider.resolve("components.forms.oauth_client", oauth_client: @oauth_client, in_wizard: in_wizard?)
           )
           respond_with_turbo_streams
         end
@@ -75,13 +70,25 @@ module Wikis
 
         @service_result.on_failure do
           update_via_turbo_stream(
-            component: Wikis::Admin::Forms::OAuthClientFormComponent.new(@wiki_provider,
-                                                                         oauth_client: @oauth_client)
+            component: @wiki_provider.resolve("components.forms.oauth_client", oauth_client: @oauth_client)
           )
           respond_with_turbo_streams
         end
 
         @service_result.on_success { respond_for_success }
+      end
+
+      def show_redirect_uri
+        update_via_turbo_stream(
+          component: @wiki_provider.resolve("components.forms.redirect_uri", read_only: true)
+        )
+        respond_with_turbo_streams
+      end
+
+      def finish_setup
+        flash[:op_primer_flash] = { message: I18n.t("wikis.admin.wiki_providers.successful_setup"), scheme: :success }
+
+        redirect_to edit_admin_settings_wiki_provider_path(@wiki_provider), status: :see_other
       end
 
       private
@@ -106,7 +113,8 @@ module Wikis
         if in_wizard?
           redirect_to new_admin_settings_wiki_provider_path(continue_wizard: @wiki_provider.id), status: :see_other
         else
-          update_via_turbo_stream(component: Wikis::Admin::OAuthClientInfoComponent.new(@wiki_provider))
+          update_via_turbo_stream(component: @wiki_provider.resolve("components.oauth_client"))
+          update_via_turbo_stream(component: @wiki_provider.resolve("components.forms.redirect_uri"))
           respond_with_turbo_streams
         end
       end

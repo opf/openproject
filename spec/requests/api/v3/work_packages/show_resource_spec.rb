@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -37,7 +36,7 @@ RSpec.describe "API v3 Work package resource",
   include Capybara::RSpecMatchers
   include API::V3::Utilities::PathHelper
 
-  shared_let(:project) { create(:project, identifier: "test_project", public: false) }
+  shared_let(:project) { create(:project, public: false) }
   shared_let(:closed_status) { create(:closed_status) }
   shared_let(:priority) { create(:priority) }
   shared_let(:status) { create(:status) }
@@ -246,7 +245,7 @@ RSpec.describe "API v3 Work package resource",
   end
 
   describe "GET /api/v3/work_packages/:id?timestamps=" do
-    let(:timestamps_param) { CGI.escape(timestamps.map(&:to_s).join(",")) }
+    let(:timestamps_param) { CGI.escape(timestamps.join(",")) }
     let(:get_path) { "#{api_v3_paths.work_package(work_package.id)}?timestamps=#{timestamps_param}" }
 
     describe "response body" do
@@ -329,6 +328,33 @@ RSpec.describe "API v3 Work package resource",
             end
           end
 
+          describe "update links" do
+            context "when last timestamp is current" do
+              it "has the update links" do
+                expect(subject).to have_json_path("_links/update/href")
+                expect(subject).to have_json_path("_links/updateImmediately/href")
+              end
+            end
+
+            context "when requesting with one timestamp in the past" do
+              let(:timestamps) { [Timestamp.parse("P-2D")] }
+
+              it "has no update links because the historic state cannot be edited" do
+                expect(subject).not_to have_json_path("_links/update/href")
+                expect(subject).not_to have_json_path("_links/updateImmediately/href")
+              end
+            end
+
+            context "when requesting with two timestamps in the past" do
+              let(:timestamps) { [Timestamp.parse("P-5D"), Timestamp.parse("P-2D")] }
+
+              it "has no update links because the historic state cannot be edited" do
+                expect(subject).not_to have_json_path("_links/update/href")
+                expect(subject).not_to have_json_path("_links/updateImmediately/href")
+              end
+            end
+          end
+
           describe "when requesting only a historic timestamp with since-changed target versions" do
             let(:timestamps) { [Timestamp.parse("2015-01-01T00:00:00Z")] }
 
@@ -354,6 +380,42 @@ RSpec.describe "API v3 Work package resource",
                 .to be_json_eql(
                   [{ href: api_v3_paths.version(version_a.id), title: version_a.name }].to_json
                 ).at_path("_links/targetVersions")
+            end
+          end
+
+          describe "when requesting only a historic timestamp with since-changed categories" do
+            let(:timestamps) { [Timestamp.parse("2015-01-01T00:00:00Z")] }
+
+            let(:category_a) { create(:category, project:, name: "Alpha") }
+            let(:category_b) { create(:category, project:, name: "Bravo") }
+
+            let(:work_package) do
+              create(:work_package,
+                     subject: "The current work package",
+                     project:,
+                     category: category_a,
+                     journals: {
+                       created_at => { subject: "The original work package" },
+                       1.day.ago + 1 => {}
+                     }).tap do |wp|
+                wp.update!(category: category_b)
+              end
+            end
+
+            it "renders the category of the requested time, not the current one" do
+              expect(subject)
+                .to be_json_eql({ href: api_v3_paths.category(category_a.id), title: category_a.name }.to_json)
+                .at_path("_links/category")
+            end
+
+            context "when the multiple categories gate is active",
+                    with_flag: { work_package_multiple_categories: true },
+                    with_settings: { work_package_multiple_categories: true } do
+              it "renders the categories of the requested time, not the current ones" do
+                expect(subject)
+                  .to be_json_eql([{ href: api_v3_paths.category(category_a.id), title: category_a.name }].to_json)
+                  .at_path("_links/categories")
+              end
             end
           end
 
@@ -471,10 +533,6 @@ RSpec.describe "API v3 Work package resource",
 
             before do
               travel_to(business_day_at_noon)
-            end
-
-            after do
-              travel_back
             end
 
             it "has an embedded link to the baseline work package" do

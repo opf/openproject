@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -99,10 +98,9 @@ RSpec.describe "Creating subproject with predefined template from quick add menu
           .detect { |mail| mail.subject == "Created project New Subproject" }
 
         expect(mail).not_to be_nil
-        expect(page).to have_current_path /\/projects\/new-subproject\/?/, wait: 20
+        subproject = Project.find_by!(name: "New Subproject")
+        expect(page).to have_current_path %r{/projects/#{subproject.identifier}/?}, wait: 20
 
-        subproject = Project.find_by identifier: "new-subproject"
-        expect(subproject.name).to eq "New Subproject"
         expect(subproject).not_to be_templated
         expect(subproject.parent).to eq(parent_project)
       end

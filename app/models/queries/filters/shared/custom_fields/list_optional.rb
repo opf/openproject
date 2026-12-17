@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -40,15 +39,33 @@ module Queries::Filters::Shared
         when "version"
           ::Version.where(id: values)
         when "list"
-          custom_field.custom_options.where(id: values)
+          visible_custom_options.where(id: values)
         else
           super
         end
       end
 
       def allowed_values
-        options = field_format == "version" ? { scope: :visible } : {}
-        custom_field.possible_values_options(project, options:)
+        if custom_field.list? && custom_field.project_specific_values_supported?
+          visible_option_values
+        else
+          options = field_format == "version" ? { scope: :visible } : {}
+          custom_field.possible_values_options(project, options:)
+        end
+      end
+
+      def visible_custom_options
+        custom_field.visible_values_for(::User.current, within: projects_of_query).preload(:project)
+      end
+
+      def visible_option_values
+        options = visible_custom_options.to_a
+        name_projects = values_of_several_projects?(options)
+
+        options.map do |option|
+          label = name_projects ? label_with_project(option.value, option) : option.value
+          [label, option.id.to_s]
+        end
       end
 
       def ar_object_filter?

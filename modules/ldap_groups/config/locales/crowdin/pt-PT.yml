@@ -56,7 +56,7 @@ pt-PT:
 
           '
       label_n_groups_found:
-        one: 1 grupo encontrado pelo filtro
+        one: "%{count} grupo encontrado pelo filtro"
         other: "%{count} grupos encontrados pelo filtro"
         zero: Não foram encontrados grupos pelo filtro
       plural: Filtros de sincronização de grupo LDAP
@@ -91,7 +91,7 @@ pt-PT:
       plural: Grupos LDAP sincronizados
       singular: Grupo LDAP sincronizado
       upsell:
-        description: Aproveite os grupos LDAP sincronizados para gerir utilizadores, alterar as suas permissões e facilitar a gestão de utilizadores entre grupos.
+        description: Tire partido dos grupos LDAP sincronizados para gerir utilizadores, alterar as respetivas permissões e facilitar a gestão de utilizadores entre grupos.
   plugin_openproject_ldap_groups:
     description: Sincronização de associações de grupos LDAP.
     name: Grupos LDAP do OpenProject

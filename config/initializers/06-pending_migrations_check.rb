@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -33,5 +32,5 @@ no_rake_task = !(Rake.respond_to?(:application) && Rake.application.top_level_ta
 no_override = ENV["OPENPROJECT_DISABLE__MIGRATIONS__CHECK"] != "true"
 
 if Rails.env.production? && !is_console && no_rake_task && no_override
-  ActiveRecord::Migration.check_all_pending! # will raise an exception and abort boot
+  OpenProject::Database.check_all_pending_migrations! # will raise an exception and abort boot
 end

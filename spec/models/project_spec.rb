@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -743,8 +742,8 @@ RSpec.describe Project do
   end
 
   describe "projects.identifier unique database constraint" do
-    let!(:other_project) { create(:project, identifier: "my-app") }
-    let(:project) { build(:project, identifier: "my-app") }
+    let!(:other_project) { create(:project) }
+    let(:project) { build(:project, identifier: other_project.identifier) }
 
     it "ensures uniqueness with disabled validation" do
       expect { project.save!(validate: false) }.to raise_error(

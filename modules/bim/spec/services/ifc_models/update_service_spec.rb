@@ -1,3 +1,32 @@
+# frozen_string_literal: true
+
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 require "spec_helper"
 
 RSpec.describe Bim::IfcModels::UpdateService do
@@ -51,14 +80,6 @@ RSpec.describe Bim::IfcModels::UpdateService do
       .to receive(:call)
       .and_return(set_attributes_result)
   end
-  let(:conversion_job) do
-    double("ifc_conversion_job").tap do |job|
-      allow(job)
-        .to receive(:perform_later)
-
-      stub_const("Bim::IfcModels::IfcConversionJob", job)
-    end
-  end
   let(:ifc_attachment) { build_stubbed(:attachment) }
   let(:other_attachment) do
     build_stubbed(:attachment).tap do |a|
@@ -98,13 +119,6 @@ RSpec.describe Bim::IfcModels::UpdateService do
         .to eql model
     end
 
-    it "schedules no conversion job" do
-      expect(conversion_job)
-        .not_to receive(:perform_later)
-
-      subject
-    end
-
     it "leaves attachments not marked for destruction" do
       expect(other_attachment)
         .not_to receive(:destroy)
@@ -120,14 +134,6 @@ RSpec.describe Bim::IfcModels::UpdateService do
           ifc_attachment: }
       end
 
-      it "schedules conversion job" do
-        expect(conversion_job)
-          .to receive(:perform_later)
-          .with(model)
-
-        subject
-      end
-
       it "destroys all attachments marked for destruction" do
         expect(other_attachment)
           .to receive(:destroy)
@@ -135,7 +141,7 @@ RSpec.describe Bim::IfcModels::UpdateService do
         subject
       end
 
-      it "sets the model's converstion_status to pending" do
+      it "sets the model's conversion_status to pending" do
         expect(model).to be_pending
         expect(model.conversion_error_message).to be_nil
       end
@@ -173,13 +179,6 @@ RSpec.describe Bim::IfcModels::UpdateService do
           allow(ifc_attachment)
             .to receive(:new_record?)
             .and_return(true)
-        end
-
-        it "schedules no conversion job" do
-          expect(conversion_job)
-            .not_to receive(:perform_later)
-
-          subject
         end
 
         it "does not destroy attachments marked for destruction" do

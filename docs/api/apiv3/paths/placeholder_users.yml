@@ -1,9 +1,10 @@
 # /api/v3/placeholder_users
 ---
 get:
-  summary: List placehoder users
+  summary: List placeholder users
   operationId: list_placeholder_users
   tags:
+    - Placeholder users
     - Principals
   description: |-
     List all placeholder users. This can only be accessed if the requesting user has the global permission
@@ -14,7 +15,7 @@ get:
         JSON specifying filter conditions.
         Accepts the same format as returned by the [queries](https://www.openproject.org/docs/api/endpoints/queries/) endpoint.
         Currently supported filters are:
-        
+
         - name: filters placeholder users by the name.
         - group: filters placeholder by the group it is contained in.
         - status: filters placeholder by the status it has.
@@ -52,6 +53,7 @@ post:
   summary: Create placeholder user
   operationId: create_placeholder_user
   tags:
+    - Placeholder users
     - Principals
   description: |-
     Creates a new placeholder user. Only administrators and users with `manage_placeholder_user` global permission are
@@ -104,5 +106,3 @@ post:
         Returned if:
 
         * a constraint for a property was violated (`PropertyConstraintViolation`)
-
-  

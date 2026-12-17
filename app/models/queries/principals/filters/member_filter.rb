@@ -22,20 +22,13 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 class Queries::Principals::Filters::MemberFilter < Queries::Principals::Filters::PrincipalFilter
-  def allowed_values
-    Project.active.pluck(:name, :id)
-  end
-
-  def type
-    :list_optional
-  end
+  include Queries::Filters::Shared::ProjectFilter::Optional
 
   def self.key
     :member
@@ -44,9 +37,9 @@ class Queries::Principals::Filters::MemberFilter < Queries::Principals::Filters:
   def apply_to(query_scope)
     case operator
     when "="
-      query_scope.visible.in_project(values)
+      query_scope.visible.in_project(value_objects)
     when "!"
-      query_scope.visible.not_in_project(values)
+      query_scope.visible.not_in_project(value_objects)
     when "*"
       member_included_scope(query_scope).where.not(members: { id: nil })
     when "!*"

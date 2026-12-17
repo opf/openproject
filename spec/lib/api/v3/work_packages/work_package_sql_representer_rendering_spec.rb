@@ -1,30 +1,31 @@
 # frozen_string_literal: true
 
-#  OpenProject is an open source project management software.
-#  Copyright (C) the OpenProject GmbH
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
 #
-#  This program is free software; you can redistribute it and/or
-#  modify it under the terms of the GNU General Public License version 3.
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
 #
-#  OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
-#  Copyright (C) 2006-2013 Jean-Philippe Lang
-#  Copyright (C) 2010-2013 the ChiliProject Team
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
 #
-#  This program is free software; you can redistribute it and/or
-#  modify it under the terms of the GNU General Public License
-#  as published by the Free Software Foundation; either version 2
-#  of the License, or (at your option) any later version.
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
 #
-#  This program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#  GNU General Public License for more details.
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
 #
-#  You should have received a copy of the GNU General Public License
-#  along with this program; if not, write to the Free Software
-#  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
-#  See COPYRIGHT and LICENSE files for more details.
+# See COPYRIGHT and LICENSE files for more details.
+#++
 
 require "spec_helper"
 
@@ -51,6 +52,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
            type:,
            assigned_to: assignee,
            author:,
+           reporter:,
            responsible:)
   end
   let(:project) { create(:project, types: [type]) }
@@ -58,6 +60,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
   let(:is_milestone) { false }
   let(:assignee) { nil }
   let(:author) { create(:user) }
+  let(:reporter) { create(:user) }
   let(:responsible) { nil }
 
   let(:select) { { "*" => {} } }
@@ -72,7 +75,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
         {
           _type: "WorkPackage",
           id: rendered_work_package.id,
-          displayId: rendered_work_package.id.to_s,
+          displayId: rendered_work_package.display_id.to_s,
           subject: rendered_work_package.subject,
           dueDate: rendered_work_package.due_date,
           startDate: rendered_work_package.start_date,
@@ -94,6 +97,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
             author: {
               href: api_v3_paths.user(author.id),
               title: author.name
+            },
+            reporter: {
+              href: api_v3_paths.user(reporter.id),
+              title: reporter.name
             },
             status: {
               href: api_v3_paths.status(rendered_work_package.status.id),
@@ -119,7 +126,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
         {
           _type: "WorkPackage",
           id: rendered_work_package.id,
-          displayId: rendered_work_package.id.to_s,
+          displayId: rendered_work_package.display_id.to_s,
           subject: rendered_work_package.subject,
           date: rendered_work_package.start_date,
           _links: {
@@ -140,6 +147,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
             author: {
               href: api_v3_paths.user(author.id),
               title: author.name
+            },
+            reporter: {
+              href: api_v3_paths.user(reporter.id),
+              title: reporter.name
             },
             status: {
               href: api_v3_paths.status(rendered_work_package.status.id),
@@ -168,7 +179,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
         end
       end
 
-      context "when semantic work package ids are not active" do
+      context "when semantic work package ids are not active", :classic_identifiers do
         it "returns the numeric id as a string" do
           expect(json).to be_json_eql(rendered_work_package.id.to_s.to_json).at_path("displayId")
         end
@@ -257,6 +268,12 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
   describe "author link" do
     it_behaves_like "principal link", "author", only_user: true do
       let(:author) { principal_object }
+    end
+  end
+
+  describe "reporter link" do
+    it_behaves_like "principal link", "reporter", only_user: true do
+      let(:reporter) { principal_object }
     end
   end
 end

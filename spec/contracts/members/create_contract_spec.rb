@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -42,12 +41,23 @@ RSpec.describe Members::CreateContract do
     end
 
     let(:contract) { described_class.new(member, current_user) }
+    let(:principal_visible) { true }
+
+    before do
+      allow(member_principal).to receive(:visible?).with(current_user).and_return(principal_visible) if member_principal
+    end
 
     describe "#validation" do
       context "if the principal is nil" do
         let(:member_principal) { nil }
 
         it_behaves_like "contract is invalid", principal: :blank
+      end
+
+      context "if the principal is not visible to the current user" do
+        let(:principal_visible) { false }
+
+        it_behaves_like "contract is invalid", principal: :unassignable
       end
 
       context "if the principal is a builtin user" do

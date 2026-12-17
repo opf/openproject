@@ -12,6 +12,8 @@ sl:
       models:
         grids/grid:
           end_before_start: končna vrednost mora biti večja od začetne vrednosti.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: je zunaj omrežja.
           overlaps: prekrivanje.
     models:
@@ -35,7 +37,7 @@ sl:
         title: Members
         view_all_members: Poglej vse člane
         x_more:
-          one: and one more member.
+          one: and %{count} more member.
           two: and %{count} more members.
           few: and %{count} more members.
           other: and %{count} more members.

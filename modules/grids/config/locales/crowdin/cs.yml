@@ -12,6 +12,8 @@ cs:
       models:
         grids/grid:
           end_before_start: konečná hodnota musí být větší než počáteční hodnota.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: je mimo mřížku.
           overlaps: se překrývá.
     models:
@@ -35,10 +37,10 @@ cs:
         title: Členové
         view_all_members: Zobrazit všechny členy
         x_more:
-          one: a ještě jeden člen.
-          few: a ještě %{count} členů.
-          many: a ještě %{count} členů.
-          other: a ještě %{count} členů.
+          one: and %{count} more member.
+          few: and %{count} more members.
+          many: and %{count} more members.
+          other: and %{count} more members.
       news:
         no_results: Žádné novinky.
       not_available: Tento widget není k dispozici.

@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -80,6 +79,7 @@ export default class ProjectStorageFormController extends Controller {
   declare readonly projectFolderIdInputTarget:HTMLInputElement;
   declare readonly projectFolderIdValidationTarget:HTMLSpanElement;
   declare readonly selectedFolderTextTarget:HTMLSpanElement;
+  declare readonly hasSelectedFolderTextTarget:boolean;
 
   declare readonly hasProjectFolderIdValidationTarget:boolean;
   declare readonly hasProjectFolderSectionTarget:boolean;
@@ -132,11 +132,16 @@ export default class ProjectStorageFormController extends Controller {
       case 'manual':
         this.projectFolderIdInputTarget.value = manual ?? '';
 
-        this.fetchProjectFolder().subscribe((projectFolder) => {
-          this.selectedFolderTextTarget.innerText = projectFolder === null
-            ? this.placeholderFolderNameValue
-            : projectFolder.name;
-        });
+        // Without access to the storage the form offers a login button instead of the folder.
+        if (this.hasSelectedFolderTextTarget) {
+          this.fetchProjectFolder().subscribe((projectFolder) => {
+            if (!this.hasSelectedFolderTextTarget) return;
+
+            this.selectedFolderTextTarget.innerText = projectFolder === null
+              ? this.placeholderFolderNameValue
+              : projectFolder.name;
+          });
+        }
 
         break;
       case 'automatic':

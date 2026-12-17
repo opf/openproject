@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -43,6 +42,9 @@ export abstract class OpModalComponent extends UntilDestroyedMixin implements On
   protected service:OpModalService = this.locals.service;
 
   public element:HTMLElement;
+
+  /** Element focused before the modal was opened, restored on close */
+  public triggerElement:HTMLElement|null = null;
 
   /** Closing event called from the service when closing this modal */
   public closingEvent = new EventEmitter<this>();
@@ -72,7 +74,7 @@ export abstract class OpModalComponent extends UntilDestroyedMixin implements On
    * @returns {boolean}
    */
   public onClose():boolean {
-    this.afterFocusOn && this.afterFocusOn.focus();
+    this.afterFocusOn?.focus();
     return true;
   }
 
@@ -96,7 +98,7 @@ export abstract class OpModalComponent extends UntilDestroyedMixin implements On
   }
 
   protected get afterFocusOn():HTMLElement {
-    return this.element;
+    return this.triggerElement ?? this.element;
   }
 
   private onResize = debounce(() => this.updateAppHeight(), 10);

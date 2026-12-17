@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -57,7 +56,9 @@ RSpec.describe McpTools::ListWorkPackageComments do
   let(:call_args) { { work_package_id: work_package.id } }
   let(:parsed_results) { JSON.parse(last_response.body).fetch("result") }
 
-  let!(:work_package) { create(:work_package, project: allowed_project, created_at: 5.days.ago, updated_at: 5.days.ago) }
+  let!(:work_package) do
+    create(:work_package, identifier: "PROJ-42", project: allowed_project, created_at: 5.days.ago, updated_at: 5.days.ago)
+  end
   let(:comment) { "I am a comment about the work package." }
 
   let(:allowed_project) { create(:project, enabled_internal_comments: true) }
@@ -89,7 +90,7 @@ RSpec.describe McpTools::ListWorkPackageComments do
     activity_creator
   end
 
-  context "when the mcp_server enterprise feature is enabled", with_ee: %i[mcp_server internal_comments] do
+  context "when the internal comments enterprise feature is enabled", with_ee: %i[internal_comments] do
     it_behaves_like "MCP text tool"
 
     it "finds all comments of the work package" do
@@ -118,6 +119,15 @@ RSpec.describe McpTools::ListWorkPackageComments do
       let(:call_args) { {} }
 
       it_behaves_like "MCP tool execution error response"
+    end
+
+    context "when passing a semantic identifier as work_package_id" do
+      let(:call_args) { { work_package_id: work_package.identifier } }
+
+      it "finds all comments of the work package" do
+        mcp_request
+        expect(parsed_results.dig("structuredContent", "items").size).to eq(1)
+      end
     end
 
     context "when the comment has emoji reactions" do
@@ -203,13 +213,6 @@ RSpec.describe McpTools::ListWorkPackageComments do
           expect(parsed_results.dig("structuredContent", "items").count).to eq(overspilling_comments)
         end
       end
-    end
-  end
-
-  context "when the mcp_server enterprise feature is disabled" do
-    it "responds in a 404" do
-      mcp_request
-      expect(last_response).to have_http_status(404)
     end
   end
 end

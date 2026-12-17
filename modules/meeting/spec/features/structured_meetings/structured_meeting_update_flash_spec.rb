@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -34,8 +33,7 @@ require_relative "update_flash_shared_examples"
 require_relative "../../support/pages/meetings/show"
 
 RSpec.describe "Meetings CRUD",
-               :js,
-               :selenium do
+               :js do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
   shared_let(:project) { create(:project, enabled_module_names: %w[meetings work_package_tracking]) }
@@ -78,8 +76,7 @@ RSpec.describe "Meetings CRUD",
           show_page.trigger_change_poll
           expect(page).to have_css(flash_component, wait: 5)
           expect(page).to have_text I18n.t(:notice_meeting_updated)
-          page.within(flash_component) { click_on "Reload" }
-          sleep 1
+          wait_for_turbo { page.within(flash_component) { click_on "Reload" } }
         end
 
         # Expect no notification in window2
@@ -107,8 +104,7 @@ RSpec.describe "Meetings CRUD",
           expect(page).to have_css(flash_component, wait: 5)
           expect(page).to have_text I18n.t(:notice_meeting_updated)
 
-          page.within(flash_component) { click_on "Reload" }
-          sleep 1
+          wait_for_turbo { page.within(flash_component) { click_on "Reload" } }
 
           ## Add section
           show_page.add_section do
@@ -126,8 +122,7 @@ RSpec.describe "Meetings CRUD",
           show_page.trigger_change_poll
           expect(page).to have_css(flash_component, wait: 5)
           expect(page).to have_text I18n.t(:notice_meeting_updated)
-          page.within(flash_component) { click_on "Reload" }
-          sleep 1
+          wait_for_turbo { page.within(flash_component) { click_on "Reload" } }
         end
 
         # Expect no notification in window2
@@ -155,8 +150,7 @@ RSpec.describe "Meetings CRUD",
           show_page.trigger_change_poll
           expect(page).to have_text I18n.t(:notice_meeting_updated)
 
-          page.within(flash_component) { click_on "Reload" }
-          sleep 1
+          wait_for_turbo { page.within(flash_component) { click_on "Reload" } }
 
           ## Close meeting
           find_test_selector("close-meeting-button").click
@@ -173,8 +167,7 @@ RSpec.describe "Meetings CRUD",
           show_page.trigger_change_poll
           expect(page).to have_css(flash_component, wait: 5)
           expect(page).to have_text I18n.t(:notice_meeting_updated)
-          page.within(flash_component) { click_on "Reload" }
-          sleep 1
+          wait_for_turbo { page.within(flash_component) { click_on "Reload" } }
         end
 
         # Expect no notification in window2
@@ -184,6 +177,36 @@ RSpec.describe "Meetings CRUD",
         end
 
         second_window.close
+      end
+    end
+
+    context "when a poll answers before the response of an own move to the backlog" do
+      let!(:item) { create(:meeting_agenda_item, meeting:, author: current_user, title: "Item to move") }
+      let(:drop_response_released) { Concurrent::Event.new }
+
+      before do
+        allow_any_instance_of(MeetingAgendaItemsController) # rubocop:disable RSpec/AnyInstance
+          .to receive(:drop)
+          .and_wrap_original do |original|
+            original.call
+            drop_response_released.wait(10)
+          end
+      end
+
+      it "does not show the flash" do
+        show_page.visit!
+        reference = show_page.meeting_reference_value
+
+        show_page.select_action(item, I18n.t(:label_agenda_item_move_to_backlog))
+        wait_for { item.reload.meeting_section }.to be_backlog
+
+        show_page.trigger_change_poll(times: 1)
+
+        drop_response_released.set
+        show_page.wait_for_reference_changed(reference)
+        show_page.trigger_change_poll
+
+        expect(page).to have_no_text I18n.t(:notice_meeting_updated)
       end
     end
 

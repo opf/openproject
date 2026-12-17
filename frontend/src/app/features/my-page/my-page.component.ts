@@ -20,13 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { GRID_PROVIDERS } from 'core-app/shared/components/grids/grid/grid.component';
 import { GridPageComponent } from 'core-app/shared/components/grids/grid/page/grid-page.component';
 
@@ -36,10 +35,6 @@ import { GridPageComponent } from 'core-app/shared/components/grids/grid/page/gr
   providers: GRID_PROVIDERS,
   encapsulation: ViewEncapsulation.None,
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class MyPageComponent extends GridPageComponent {
   protected gridScopePath():string {

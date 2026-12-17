@@ -20,12 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { demoProjectUrl } from 'core-app/core/setup/globals/onboarding/helpers';
 import { OnboardingStep } from 'core-app/core/setup/globals/onboarding/onboarding_tour';
 
 export function wpFullViewOnboardingTourSteps():OnboardingStep[] {
@@ -43,14 +43,11 @@ export function wpFullViewOnboardingTourSteps():OnboardingStep[] {
       'next #main-menu-gantt': I18n.t('js.onboarding.steps.wp.gantt_menu'),
       showSkip: false,
       nextButton: { text: I18n.t('js.onboarding.buttons.next') },
-      onNext() {
-        document.querySelector<HTMLElement>('#main-menu-gantt')?.click();
-      },
     },
     {
       containerClass: '-dark -hidden-arrow',
       onBeforeStart() {
-        window.location.href = `${window.location.origin}/projects/demo-project/gantt`;
+        window.location.href = `${demoProjectUrl()}/gantt`;
       },
     },
   ];

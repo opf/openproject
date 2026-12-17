@@ -4,7 +4,7 @@ get:
   summary: List working hours for a user
   operationId: list_user_working_hours
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Returns all working hours records for the given user, ordered by `validFrom` descending.
 
@@ -60,7 +60,7 @@ post:
   summary: Create a working hours record for a user
   operationId: create_user_working_hours
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Creates a new working hours record for the given user, effective from the given date.
 

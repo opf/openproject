@@ -20,13 +20,13 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
 import { renderHook } from '@testing-library/react';
+import { locales as mathLocales } from '@blocknote/math-block';
 import {
   useBlockNoteLocale,
 } from './useBlockNoteLocale';
@@ -44,5 +44,18 @@ describe('useBlockNoteLocale', () => {
 
     expect(result.current.localeString).toBe('en');
     expect(result.current.localeDictionary).toBeDefined();
+  });
+
+  it('includes the math strings of the same locale', () => {
+    const { result } = renderHook(() => useBlockNoteLocale('de'));
+
+    expect(result.current.localeDictionary.math).toBe(mathLocales.de);
+  });
+
+  it('falls back to the English math strings for a locale the math block does not translate', () => {
+    const { result } = renderHook(() => useBlockNoteLocale('tr'));
+
+    expect(result.current.localeString).toBe('tr');
+    expect(result.current.localeDictionary.math).toBe(mathLocales.en);
   });
 });

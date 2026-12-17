@@ -1,0 +1,11 @@
+---
+zh-CN:
+  js:
+    button_allocate_resource: 分配资源
+    resource_management:
+      create_placeholder_user: 使用筛选条件创建占位符用户
+      hidden_user: 隐藏用户
+      my_time_management:
+        finish_by: 在 %{date}前完成
+        finish_today: 今天完成
+      show_allocations: 显示资源分配

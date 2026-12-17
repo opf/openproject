@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -30,12 +29,13 @@ import { ApiV3GettableResource } from 'core-app/core/apiv3/paths/apiv3-resource'
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { States } from 'core-app/core/states/states.service';
 import { HasId, StateCacheService } from 'core-app/core/apiv3/cache/state-cache.service';
-import { concat, Observable, of } from 'rxjs';
+import { concat, Observable, of, lastValueFrom } from 'rxjs';
 import {
-  mapTo, shareReplay, switchMap, take, tap,
+  map, shareReplay, switchMap, take, tap,
 } from 'rxjs/operators';
 import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
+import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
 
 export abstract class ApiV3Resource<T extends HasId = HalResource>
   extends ApiV3GettableResource<T> {
@@ -115,15 +115,12 @@ export abstract class ApiV3Resource<T extends HasId = HalResource>
    *
    * Accesses or modifies the global store for this resource.
    */
-  refresh():Promise<T> {
-    return this
+  refresh():Promise<T|undefined> {
+    return lastValueFrom(this
       .requireAndStream(true)
       .pipe(
         take(1),
-      )
-      // Use a promise to ensure this fires
-      // even if caller isn't subscribing.
-      .toPromise() as Promise<T>;
+      ), { defaultValue: undefined });
   }
 
   /**
@@ -137,15 +134,15 @@ export abstract class ApiV3Resource<T extends HasId = HalResource>
         switchMap((resource) => {
           if (resource.$links.schema) {
             return this.schemaCache
-              .requireAndStream(resource.$links.schema.href)
+              .requireAndStream((resource.$links.schema as CallableHalLink).href!)
               .pipe(
                 take(1),
-                mapTo(resource),
+                map(() => resource),
               );
           }
           return of(resource);
         }),
-      ) as any; // T does not extend HalResource for virtual endpoints such as board, thus we need to cast here
+      ) as unknown as Observable<T>; // T does not extend HalResource for virtual endpoints such as board, thus we need to cast here
   }
 
   /**

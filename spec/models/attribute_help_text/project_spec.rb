@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -48,6 +47,8 @@ RSpec.describe AttributeHelpText::Project do
   it_behaves_like "acts_as_attachable included" do
     let(:model_instance) { create(:project_help_text) }
     let(:project) { create(:project) }
+    let(:project_permissions) { [] }
+    let(:global_permissions) { attachable_permissions }
   end
 
   describe ".available_attributes" do
@@ -88,9 +89,27 @@ RSpec.describe AttributeHelpText::Project do
 
     subject { described_class.visible(user) }
 
-    it "returns the help text for all attributes" do
-      expect(subject)
-        .to contain_exactly(cf_instance, static_instance, cf_instance_active, cf_instance_for_all)
+    it "returns only the help texts of non custom field attributes" do
+      expect(subject).to contain_exactly(static_instance)
+    end
+
+    context "for a user allowed to view project attributes in the project" do
+      let(:user) do
+        create(:user, member_with_permissions: { project => %i[view_project view_project_attributes] })
+      end
+
+      it "returns the help texts of the custom fields active in the project" do
+        expect(subject).to contain_exactly(static_instance, cf_instance_active, cf_instance_for_all)
+      end
+    end
+
+    context "for an admin" do
+      let(:user) { create(:admin) }
+
+      it "returns the help text for all attributes" do
+        expect(subject)
+          .to contain_exactly(cf_instance, static_instance, cf_instance_active, cf_instance_for_all)
+      end
     end
   end
 

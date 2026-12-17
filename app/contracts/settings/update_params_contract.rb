@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -34,8 +33,42 @@ module Settings
 
     validate :journal_aggregation_time_minutes_is_within_bounds
     validate :restricted_password_login_requires_sso_provider
+    validate :ai_text_assistant_thinking_is_accepted
+    validate :ai_text_assistant_temperature_is_valid
 
     protected
+
+    def ai_text_assistant_temperature_is_valid
+      value = params[:ai_text_assistant_temperature]&.strip
+      return if value.nil? || value == Setting.ai_text_assistant_temperature.to_s
+
+      error, options = ai_text_assistant_temperature_error(value)
+      errors.add(:base, error, **options) if error
+    end
+
+    def ai_text_assistant_temperature_error(value)
+      return [:ai_text_assistant_unavailable, {}] unless text_assistant_available?
+
+      AI::TextTransforms::SettingsCheck.new.temperature_error(value, thinking: params[:ai_text_assistant_thinking]&.strip)
+    end
+
+    def text_assistant_available?
+      OpenProject::FeatureDecisions.ai_text_actions_active? && EnterpriseToken.allows_to?(:text_assistant)
+    end
+
+    def ai_text_assistant_thinking_is_accepted
+      value = params[:ai_text_assistant_thinking]&.strip
+      return if value.nil? || value == Setting.ai_text_assistant_thinking.to_s
+
+      error, options = ai_text_assistant_thinking_error(value)
+      errors.add(:base, error, **options) if error
+    end
+
+    def ai_text_assistant_thinking_error(value)
+      return [:ai_text_assistant_unavailable, {}] unless text_assistant_available?
+
+      AI::TextTransforms::SettingsCheck.new.thinking_error(value)
+    end
 
     def journal_aggregation_time_minutes_is_within_bounds
       value = params[:journal_aggregation_time_minutes]

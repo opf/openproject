@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -71,6 +70,7 @@ module API
 
       def authenticate
         User.current = warden.authenticate! scope: authentication_scope
+        invalidate_stale_session if env[OpenProject::Authentication::Strategies::Warden::Session::STALE_SESSION_KEY]
 
         if Setting.login_required? && !logged_in? && !allowed_unauthenticated_route?
           raise ::API::Errors::Unauthenticated
@@ -79,6 +79,14 @@ module API
 
       def allowed_unauthenticated_route?
         false
+      end
+
+      def invalidate_stale_session
+        ActionDispatch::Request.new(env).reset_session
+        # The API usually suppresses session writes but in this case it's needed so
+        # the browser doesn't keep the cookie that belongs to a deleted session
+        request.session_options[:skip] = false
+        header.merge!(OpenProject::Authentication::ClearSiteData.response_headers)
       end
 
       def set_localization
@@ -308,6 +316,7 @@ module API
     error_response NotImplementedError, ::API::Errors::NotImplemented, log: false
 
     error_response MultiJSON::ParseError, ::API::Errors::ParseError
+    error_response ::Queries::ParamsParser::MalformedParameterError, ::API::Errors::InvalidQuery, log: false
 
     error_response ::API::Errors::Unauthenticated, headers: auth_headers, log: false
     error_response ::API::Errors::ErrorBase, rescue_subclasses: true, log: false

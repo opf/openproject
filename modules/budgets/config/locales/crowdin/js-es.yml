@@ -22,6 +22,12 @@
 ---
 es:
   js:
+    budgets:
+      widgets:
+        budget_by_cost_type:
+          chart_label: Gráfico de presupuesto por tipo de coste
+          chart_summary: 'Importes del presupuesto por tipo de coste: %{values}.'
+          chart_value: "%{label}: %{value}"
     work_packages:
       properties:
         costObject: Presupuesto

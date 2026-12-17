@@ -22,15 +22,14 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe WorkPackageTypes::CreationWizardController, with_flag: { type_variants: true } do
+RSpec.describe WorkPackageTypes::CreationWizardController do
   render_views
 
   before { login_as user }
@@ -56,7 +55,27 @@ RSpec.describe WorkPackageTypes::CreationWizardController, with_flag: { type_var
         end.to change(Type, :count).by(1)
 
         type = Type.find_by!(name: "Critical")
-        expect(response).to redirect_to(type_creation_wizard_path(type, step: :defaults))
+        expect(response).to redirect_to(%r{/types/#{type.id}/creation_wizard\?.*\bstep=defaults\b})
+      end
+
+      it "carries the workflow created with the type as started when there is none to reuse" do
+        post :create, params: { type: { name: "Critical" } }
+
+        workflow_id = Type.find_by!(name: "Critical").default_variant.workflow_id
+        expect(response).to redirect_to(/started_workflow_id=#{workflow_id}/)
+      end
+
+      it "carries the form created with the type as started when there is none to reuse" do
+        post :create, params: { type: { name: "Critical" } }
+
+        form_id = Type.find_by!(name: "Critical").default_variant.form_configuration_id
+        expect(response).to redirect_to(/started_form_configuration_id=#{form_id}/)
+      end
+
+      it "persists the description entered in the wizard" do
+        post :create, params: { type: { name: "Critical", description: "For urgent work" } }
+
+        expect(Type.find_by!(name: "Critical").description).to eq("For urgent work")
       end
 
       context "with invalid params" do
@@ -65,7 +84,7 @@ RSpec.describe WorkPackageTypes::CreationWizardController, with_flag: { type_var
             post :create, params: { type: { name: "" } }
           end.not_to change(Type, :count)
 
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
       end
     end
@@ -94,7 +113,7 @@ RSpec.describe WorkPackageTypes::CreationWizardController, with_flag: { type_var
         end
       end
 
-      describe "GET show with an unrecognised step" do
+      describe "GET show with an unrecognized step" do
         it "falls back to the first step" do
           get :show, params: { type_id: type.id, step: "does-not-exist" }
 
@@ -109,14 +128,57 @@ RSpec.describe WorkPackageTypes::CreationWizardController, with_flag: { type_var
           expect(type.reload.name).to eq("Blocker")
           expect(response).to redirect_to(type_creation_wizard_path(type, step: :defaults))
         end
+
+        it "persists the description" do
+          patch :update, params: { type_id: type.id, step: :details, type: { name: "Blocker", description: "Blocks work" } }
+
+          expect(type.reload.description).to eq("Blocks work")
+        end
       end
 
       describe "PATCH update on the workflows step" do
         # The wizard step only advances as the matrix saves via its own turbo endpoint
-        it "advances to the next step" do
+        it "asks for the name of the workflow it started before advancing" do
+          patch :update,
+                params: { type_id: type.id, step: :workflows, started_workflow_id: type.default_variant.workflow_id },
+                format: :turbo_stream
+
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include(I18n.t("workflows.form.name.label"))
+          expect(response).not_to be_redirect
+        end
+
+        it "saves the matrix of an existing workflow only this type uses and advances without asking" do
+          status_a, status_b = create_list(:status, 2)
+          create(:status_transition, type:, role:, old_status: status_a, new_status: status_b)
+
+          patch :update, params: { type_id: type.id, step: :workflows, tab: "always", role_ids: [role.id],
+                                   status: { status_b.id.to_s => { status_a.id.to_s => ["always"] } } },
+                         format: :turbo_stream
+
+          expect(response).to redirect_to(type_creation_wizard_path(type, step: :project_attributes))
+          expect(type.default_variant.workflow.status_transitions.pluck(:old_status_id, :new_status_id))
+            .to contain_exactly([status_b.id, status_a.id])
+        end
+
+        it "advances without asking when another type shares the workflow" do
+          type.default_variant.update!(workflow: create(:type).default_variant.workflow)
+
+          patch :update, params: { type_id: type.id, step: :workflows }, format: :turbo_stream
+
+          expect(response).to redirect_to(type_creation_wizard_path(type, step: :project_attributes))
+        end
+
+        it "advances rather than failing when the request cannot carry a dialog" do
           patch :update, params: { type_id: type.id, step: :workflows }
 
-          expect(response).to redirect_to(type_creation_wizard_path(type, step: :projects))
+          expect(response).to redirect_to(type_creation_wizard_path(type, step: :project_attributes))
+        end
+
+        it "refuses a matrix submitted without roles" do
+          patch :update, params: { type_id: type.id, step: :workflows, tab: "always" }
+
+          expect(response).to have_http_status(:unprocessable_content)
         end
       end
 
@@ -170,16 +232,6 @@ RSpec.describe WorkPackageTypes::CreationWizardController, with_flag: { type_var
     end
   end
 
-  context "when the variants feature is disabled", with_flag: { type_variants: false } do
-    let(:user) { create(:admin) }
-
-    describe "GET new" do
-      before { get :new }
-
-      it { expect(response).to have_http_status(:not_found) }
-    end
-  end
-
   context "when adding a variant from inside a project" do
     shared_let(:type) { create(:type, name: "Critical") }
     shared_let(:project) { create(:project, types: [type]) }
@@ -187,17 +239,28 @@ RSpec.describe WorkPackageTypes::CreationWizardController, with_flag: { type_var
     let(:user) { create(:user, member_with_permissions: { project => %i[view_project manage_project_variants] }) }
 
     describe "GET new" do
-      before { get :new, params: { in_project_id: project.id, type_id: type.id } }
+      before { get :new, params: { project_id: project.id, type_id: type.id } }
 
       it { expect(response).to have_http_status(:ok) }
 
       context "when the type does not allow project-specific variants" do
         before do
           type.update!(allow_project_variants: false)
-          get :new, params: { in_project_id: project.id, type_id: type.id }
+          get :new, params: { project_id: project.id, type_id: type.id }
         end
 
         it { expect(response).to have_http_status(:not_found) }
+      end
+    end
+
+    describe "POST create" do
+      it "persists the description entered in the wizard" do
+        expect do
+          post :create, params: { project_id: project.id, type_id: type.id,
+                                  type_variant: { variant_name: "Rush", description: "Needs it yesterday" } }
+        end.to change(TypeVariant, :count).by(1)
+
+        expect(TypeVariant.find_by!(variant_name: "Rush").description).to eq("Needs it yesterday")
       end
     end
   end

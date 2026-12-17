@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -36,8 +35,8 @@ RSpec.describe Backlogs::Sprints::FinishContract do
 
   let(:project) { build_stubbed(:project) }
   let(:user) { build_stubbed(:user) }
-  let(:sprint) { build_stubbed(:sprint, project:, status: sprint_status) }
-  let(:sprint_status) { "active" }
+  let(:sprint) { build_stubbed(:sprint, sprint_status, project:) }
+  let(:sprint_status) { :active }
   let(:unfinished_count) { 0 }
   let(:permissions) { [:start_complete_sprint] }
 
@@ -59,13 +58,13 @@ RSpec.describe Backlogs::Sprints::FinishContract do
     end
 
     context "when the sprint is not active" do
-      let(:sprint_status) { "in_planning" }
+      let(:sprint_status) { :in_planning }
 
       it_behaves_like "contract is invalid", status: :not_active
     end
 
     context "when the sprint is completed" do
-      let(:sprint_status) { "completed" }
+      let(:sprint_status) { :completed }
 
       it_behaves_like "contract is invalid", status: :not_active
     end

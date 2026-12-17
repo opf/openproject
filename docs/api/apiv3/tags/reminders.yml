@@ -1,0 +1,7 @@
+---
+description: |-
+  Reminders notify the current user about a work package at a given date and time, optionally with a note.
+  Reminders are personal and only visible to the user who created them.
+
+  The properties and links of the resource are documented in the `ReminderModel` schema.
+name: Reminders

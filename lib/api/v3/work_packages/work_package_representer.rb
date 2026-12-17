@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -32,7 +31,6 @@ module API
   module V3
     module WorkPackages
       class WorkPackageRepresenter < ::API::Decorators::Single
-        include API::Decorators::LinkedResource
         include API::V3::Workspaces::LinkedResource
         include API::Decorators::DateProperty
         include API::Decorators::FormattableProperty
@@ -40,9 +38,11 @@ module API
         include ::API::V3::Attachments::AttachableRepresenterMixin
         extend ::API::V3::Utilities::CustomFieldInjector::RepresenterClass
         include TimestampedRepresenter
+        include ::WorkPackageTypes::VariantRoutes
 
         cached_representer key_parts: %i(project),
-                           disabled: false
+                           disabled: false,
+                           dependencies: -> { historic_state? }
 
         attr_accessor :timestamps, :query
 
@@ -64,6 +64,8 @@ module API
 
         link :update,
              cache_if: -> { current_user_update_allowed? } do
+          next if historic_state?
+
           {
             href: api_v3_paths.work_package_form(represented.id),
             method: :post
@@ -78,6 +80,8 @@ module API
 
         link :updateImmediately,
              cache_if: -> { current_user_update_allowed? } do
+          next if historic_state?
+
           {
             href: api_v3_paths.work_package(represented.id),
             method: :patch
@@ -89,16 +93,6 @@ module API
           {
             href: api_v3_paths.work_package(represented.id),
             method: :delete
-          }
-        end
-
-        link :logTime,
-             cache_if: -> { log_time_allowed? } do
-          next if represented.new_record?
-
-          {
-            href: api_v3_paths.time_entries,
-            title: "Log time on work package '#{represented.subject}'"
           }
         end
 
@@ -135,6 +129,17 @@ module API
           }
         end
 
+        link :exportPdf,
+             cache_if: -> { export_work_packages_allowed? } do
+          next if represented.new_record?
+
+          {
+            href: api_v3_paths.work_package_pdf(represented.id),
+            type: "application/pdf",
+            title: "Export as PDF"
+          }
+        end
+
         link :generate_pdf,
              cache_if: -> { export_work_packages_allowed? } do
           next if represented.new_record?
@@ -157,6 +162,16 @@ module API
           }
         end
 
+        link :markdown do
+          next if represented.new_record?
+
+          {
+            href: work_package_path(id: represented.id, format: :md),
+            type: "text/markdown",
+            title: I18n.t(:label_markdown_version)
+          }
+        end
+
         link :availableRelationCandidates do
           next if represented.new_record?
 
@@ -166,23 +181,13 @@ module API
           }
         end
 
-        link :customFields,
-             cache_if: -> { current_user.allowed_in_project?(:select_custom_fields, represented.project) } do
-          next if represented.project.nil?
-
-          {
-            href: project_settings_custom_fields_path(represented.project.identifier),
-            type: "text/html",
-            title: "Custom fields"
-          }
-        end
-
         link :configureForm,
-             cache_if: -> { current_user.admin? } do
-          next unless represented.type_id
+             cache_if: -> { configure_form_allowed? } do
+          variant = represented.type_variant
+          next unless variant
 
           {
-            href: edit_type_form_configuration_path(represented.type_id),
+            href: edit_variant_form_configuration_path(variant.project, variant),
             type: "text/html",
             title: "Configure form"
           }
@@ -303,21 +308,6 @@ module API
           {
             href: api_v3_paths.render_markup(link: api_v3_paths.work_package(represented.id)),
             method: :post
-          }
-        end
-
-        link :timeEntries,
-             cache_if: -> { view_time_entries_allowed? } do
-          next if represented.new_record?
-
-          filters = [
-            { entity_type: { operator: "=", values: ["WorkPackage"] } },
-            { entity_id: { operator: "=", values: [represented.id.to_s] } }
-          ]
-
-          {
-            href: api_v3_paths.path_for(:time_entries, filters:),
-            title: "Time entries"
           }
         end
 
@@ -455,16 +445,6 @@ module API
 
         property :ignore_non_working_days
 
-        property :spent_time,
-                 exec_context: :decorator,
-                 getter: ->(*) do
-                   datetime_formatter.format_duration_from_hours(represented.spent_hours)
-                 end,
-                 if: ->(*) {
-                   view_time_entries_allowed?
-                 },
-                 uncacheable: true
-
         property :done_ratio,
                  as: :percentageDone,
                  render_nil: true
@@ -476,6 +456,26 @@ module API
         date_time_property :created_at
 
         date_time_property :updated_at
+
+        property :origin_source,
+                 as: :originSource,
+                 render_nil: false,
+                 writable: false
+
+        property :origin_id,
+                 as: :originId,
+                 render_nil: false,
+                 writable: false
+
+        property :origin_host,
+                 as: :originHost,
+                 render_nil: false,
+                 writable: false
+
+        property :origin_url,
+                 as: :originUrl,
+                 render_nil: false,
+                 writable: false
 
         property :relations,
                  embedded: true,
@@ -501,7 +501,43 @@ module API
                    (variant.present? && project&.available_custom_fields_for_variant(variant.id)&.any?) || false
                  end
 
-        associated_resource :category
+        # Deprecated in favor of `categories`
+        # Removed from the API if multiple categories is enabled on the instance
+        associated_resource :category,
+                            show_if: ->(*) { !Setting::WorkPackageMultipleCategories.active? },
+                            getter: ->(*) {
+                              next unless embed_link?(:category)
+
+                              category = represented.effective_category
+                              next unless category
+
+                              ::API::V3::Categories::CategoryRepresenter.create(category, current_user:)
+                            },
+                            link: ->(*) {
+                              next if Setting::WorkPackageMultipleCategories.active?
+
+                              category = represented.effective_category
+                              next({ href: nil }) if category.nil?
+
+                              ::API::Decorators::LinkObject
+                                .new(category,
+                                     property_name: :itself,
+                                     path: :category,
+                                     getter: :id,
+                                     title_attribute: :name)
+                                .to_hash
+                            },
+                            setter: ->(fragment:, **) do
+                              represented.category_ids = parse_link_ids_from_fragment([fragment], :category).compact
+                            end
+
+        associated_resources :effective_categories,
+                             as: :categories,
+                             v3_path: :category,
+                             representer: ::API::V3::Categories::CategoryRepresenter,
+                             setter: ->(fragment:, **) do
+                               represented.category_ids = parse_link_ids_from_fragment(fragment, :category).compact
+                             end
 
         associated_resource :type
 
@@ -544,8 +580,9 @@ module API
                                                                .to_s
                  end
 
-        link :projectPhaseDefinition do
-          if phase_set_and_active? && view_project_phase_allowed?
+        link(:projectPhaseDefinition,
+             cache_if: -> { view_project_phase_allowed? }) do
+          if phase_set_and_active?
             {
               href: api_v3_paths.project_phase_definition(represented.project_phase_definition_id),
               title: project_phase.name
@@ -560,6 +597,10 @@ module API
         associated_resource :status
 
         associated_resource :author,
+                            v3_path: :user,
+                            representer: ::API::V3::Users::UserRepresenter
+
+        associated_resource :reporter,
                             v3_path: :user,
                             representer: ::API::V3::Users::UserRepresenter
 
@@ -579,7 +620,7 @@ module API
                             link: ::API::V3::Principals::PrincipalRepresenterFactory
                               .create_link_lambda(:assigned_to)
 
-        # Deprecated in favour of `targetVersions`
+        # Deprecated in favor of `targetVersions`
         # Removed from the API if multiple_versions is enabled on the instance
         associated_resource :version,
                             v3_path: :version,
@@ -611,54 +652,37 @@ module API
                               represented.target_version_ids = parse_link_ids_from_fragment([fragment], :version).compact
                             end
 
-        associated_resources :target_versions,
+        associated_resources :effective_target_versions,
+                             as: :target_versions,
                              v3_path: :version,
                              representer: ::API::V3::Versions::VersionRepresenter,
-                             getter: ->(*) {
-                               next unless embed_link?(:target_versions)
-
-                               represented.effective_target_versions.map do |version|
-                                 ::API::V3::Versions::VersionRepresenter.create(version, current_user:)
-                               end
-                             },
-                             link: ->(*) {
-                               represented.effective_target_versions.map do |version|
-                                 ::API::Decorators::LinkObject
-                                   .new(version,
-                                        property_name: :itself,
-                                        path: :version,
-                                        getter: :id,
-                                        title_attribute: :name)
-                                   .to_hash
-                               end
-                             },
                              setter: ->(fragment:, **) do
                                represented.target_version_ids = parse_link_ids_from_fragment(fragment, :version).compact
                              end
 
-        associated_resources :observed_in_versions,
+        associated_resources :effective_observed_in_versions,
+                             as: :observed_in_versions,
                              v3_path: :version,
                              representer: ::API::V3::Versions::VersionRepresenter,
-                             getter: ->(*) {
-                               next unless embed_link?(:observed_in_versions)
+                             setter: ->(fragment:, **) do
+                               represented.observed_in_version_ids = parse_link_ids_from_fragment(fragment, :version).compact
+                             end
 
-                               represented.effective_observed_in_versions.map do |version|
-                                 ::API::V3::Versions::VersionRepresenter.create(version, current_user:)
-                               end
-                             },
-                             link: ->(*) {
-                               represented.effective_observed_in_versions.map do |version|
-                                 ::API::Decorators::LinkObject
-                                   .new(version,
-                                        property_name: :itself,
-                                        path: :version,
-                                        getter: :id,
-                                        title_attribute: :name)
-                                   .to_hash
+        associated_resources :effective_labels,
+                             as: :labels,
+                             v3_path: :label,
+                             getter: ->(*) {
+                               next unless embed_link?(:labels)
+
+                               represented.effective_labels.select(&:persisted?).map do |label|
+                                 ::API::V3::Labels::LabelRepresenter.create(label, current_user:)
                                end
                              },
                              setter: ->(fragment:, **) do
-                               represented.observed_in_version_ids = parse_link_ids_from_fragment(fragment, :version).compact
+                               with_href, without_href = fragment.partition { it["href"].present? }
+                               represented.label_ids = parse_link_ids_from_fragment(with_href, :label)
+                               names = parse_new_record_titles_from_fragment(without_href)
+                               represented.label_names = names if names.any?
                              end
 
         associated_resource :parent,
@@ -699,18 +723,6 @@ module API
 
                               represented.parent = new_parent
                             end
-
-        associated_resource :budget,
-                            as: :budget,
-                            v3_path: :budget,
-                            link_title_attribute: :subject,
-                            representer: ::API::V3::Budgets::BudgetRepresenter,
-                            link_cache_if: -> { view_budgets_allowed? },
-                            getter: ->(*) {
-                              if embed_link?(:budget) && represented.budget && view_budgets_allowed?
-                                ::API::V3::Budgets::BudgetRepresenter.create(represented.budget, current_user:)
-                              end
-                            }
 
         resources :customActions,
                   uncacheable_link: true,
@@ -753,44 +765,15 @@ module API
           @current_user_watcher = represented.watchers.any? { |w| w.user_id == current_user.id }
         end
 
+        def historic_state?
+          timestamps.last&.historic? || false
+        end
+
         def current_user_update_allowed?
           return @current_user_update_allowed if defined?(@current_user_update_allowed)
 
           @current_user_update_allowed = ::WorkPackages::UpdateContract.update_allowed?(user: current_user,
                                                                                         work_package: represented)
-        end
-
-        def view_time_entries_allowed?
-          return @view_time_entries_allowed if defined?(@view_time_entries_allowed)
-
-          @view_time_entries_allowed =
-            current_user.allowed_in_project?(:view_time_entries, represented.project) ||
-            view_own_time_entries_allowed?
-        end
-
-        def view_own_time_entries_allowed?
-          return @view_own_time_entries_allowed if defined?(@view_own_time_entries_allowed)
-
-          @view_own_time_entries_allowed = if represented.new_record?
-                                             current_user.allowed_in_any_work_package?(:view_own_time_entries,
-                                                                                       in_project: represented.project)
-                                           else
-                                             current_user.allowed_in_work_package?(:view_own_time_entries, represented)
-                                           end
-        end
-
-        def log_time_allowed?
-          return @log_time_allowed if defined?(@log_time_allowed)
-
-          @log_time_allowed =
-            current_user.allowed_in_project?(:log_time, represented.project) ||
-              current_user.allowed_in_work_package?(:log_own_time, represented)
-        end
-
-        def view_budgets_allowed?
-          return @view_budgets_allowed if defined?(@view_budgets_allowed)
-
-          @view_budgets_allowed = current_user.allowed_in_project?(:view_budgets, represented.project)
         end
 
         def view_project_phase_allowed?
@@ -809,6 +792,12 @@ module API
           return @add_work_packages_allowed if defined?(@add_work_packages_allowed)
 
           @add_work_packages_allowed = current_user.allowed_in_project?(:add_work_packages, represented.project)
+        end
+
+        def configure_form_allowed?
+          return @configure_form_allowed if defined?(@configure_form_allowed)
+
+          @configure_form_allowed = !!represented.type_variant&.configurable_by?(current_user)
         end
 
         def project_phase
@@ -863,10 +852,6 @@ module API
             datetime_formatter.parse_duration_to_hours(value, "derivedRemainingTime", allow_nil: true)
         end
 
-        def spent_time=(value)
-          # noop
-        end
-
         def duration=(value)
           represented.duration = datetime_formatter.parse_duration_to_days(value,
                                                                            "duration",
@@ -884,9 +869,10 @@ module API
                                 type
                                 watchers
                                 attachments
-                                budget
                                 target_versions
-                                observed_in_versions]
+                                observed_in_versions
+                                categories
+                                labels]
 
         # The dynamic class generation introduced because of the custom fields interferes with
         # the class naming as well as prevents calls to super
@@ -903,7 +889,8 @@ module API
            Setting.show_work_package_attachments,
            Setting.feeds_enabled?,
            Setting::WorkPackageIdentifier.semantic?,
-           Setting::WorkPackageMultipleVersions.active?]
+           Setting::WorkPackageMultipleVersions.active?,
+           Setting::WorkPackageMultipleCategories.active?]
         end
 
         def load_complete_model(model)

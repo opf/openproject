@@ -22,10 +22,17 @@
 ---
 ca:
   activerecord:
+    errors:
+      models:
+        cost_report:
+          pivot_axes_do_not_match_group_bys: Les files i les columnes, conjuntament, han de cobrir exactament els criteris d'agrupació de la consulta.
     models:
       cost_query:
-        one: Cost report
-        other: Cost reports
+        one: Informe de costs
+        other: Informes de costs
+      cost_report:
+        one: Informe de costs
+        other: Informes de costs
   button_save_report_as: Desa l'informe com...
   comments: Comentari
   cost_reports_title: Temps i costs
@@ -35,17 +42,23 @@ ca:
   description_remove_filter: Elimina el filtre
   export:
     cost_reports:
-      end_time: End time
+      end_time: Hora de finalització
       start_time: Hora d'inici
       title: La teva exportació de l'informe de costos XLS
+    invalid_filters: 'No s''ha pogut generar l''exportació: %{errors}'
     timesheet:
-      button: Export PDF timesheet
-      overview_per_user_day: 'Overview: Hours per user per day'
-      overview_per_user_total: 'Overview: Total hours per user'
-      sums_hours: Sums
-      time: Hora
-      timesheet: Timesheet
-      title: Your PDF timesheet export
+      button: Exporta el full d'hores en PDF
+      overview_per_user_day: 'Visió general: hores per usuari i dia'
+      overview_per_user_total: 'Visió general: total d''hores per usuari'
+      sums_hours: Sumes
+      time: Temps
+      timesheet: Full d'hores
+      title: La vostra exportació del full d'hores en PDF
+  filter_error_invalid_date: "%{filter}: %{value} no és una data vàlida."
+  filter_error_invalid_integer: "%{filter}: %{value} no és un nombre enter vàlid."
+  filter_error_missing_values:
+    one: "%{filter} requereix un valor."
+    other: "%{filter} requereix %{count} valors."
   information_restricted_depending_on_permission: Depenent dels teus permisos aquesta pàgina podria contenir informació restringida.
   label_click_to_edit: Feu clic per editar.
   label_closed: tancat
@@ -66,9 +79,9 @@ ca:
   label_group_by_add: Afegir grup per atribut
   label_inactive: "«inactiu»"
   label_is_not_project_with_subprojects: no és (inclou subprojectes)
-  label_is_not_work_package_with_descendants: is not (includes descendants)
+  label_is_not_work_package_with_descendants: no és (inclou els descendents)
   label_is_project_with_subprojects: és (inclou subprojectes)
-  label_is_work_package_with_descendants: is (includes descendants)
+  label_is_work_package_with_descendants: és (inclou els descendents)
   label_less: "<"
   label_logged_by_reporting: Registrat per
   label_money: Registra valor
@@ -97,9 +110,8 @@ ca:
   permission_save_cost_reports: Guarda l'informe de costs públic
   permission_save_private_cost_reports: Guarda l'informe de costs privat
   plugin_openproject_reporting:
-    description: This plugin allows creating custom cost reports with filtering and grouping created by the OpenProject Time and costs plugin.
-    name: OpenProject Reporting
-  project_module_reporting_module: Informes de costs
+    description: Aquest connector permet crear informes de costs personalitzats, amb filtres i agrupacions, a partir de les dades del connector Temps i costs d'OpenProject.
+    name: Informes d'OpenProject
   reporting:
     group_by:
       selected_columns: Columnes seleccionades
@@ -107,5 +119,3 @@ ca:
   text_costs_are_rounded_note: Els valors mostrats estan arrodonits. Tots els càlculs estan basats en els valors no arrodonits.
   toggle_multiselect: activar/desactivar selecció múltiple
   units: Unitats
-  validation_failure_date: no és una data vàlida
-  validation_failure_integer: no és un enter vàlid

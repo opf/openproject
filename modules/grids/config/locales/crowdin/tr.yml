@@ -12,6 +12,8 @@ tr:
       models:
         grids/grid:
           end_before_start: son değerin başlangıç değerinden daha büyük olması gerekir.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: Grup dışında görünmektedir.
           overlaps: üst üste gelmek.
     models:
@@ -31,8 +33,8 @@ tr:
         title: Üyeler
         view_all_members: Tüm üyeleri göster
         x_more:
-          one: ve bir üye daha
-          other: ve %{count} üye daha.
+          one: and %{count} more member.
+          other: and %{count} more members.
       news:
         no_results: Rapor için yeni birşey bulunamadı.
       not_available: Bu widget mevcut değil.

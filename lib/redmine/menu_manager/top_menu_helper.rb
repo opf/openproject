@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -42,17 +41,11 @@ module Redmine::MenuManager::TopMenuHelper
   end
 
   def top_menu_left_menu_items
-    items = [
+    [
       render_module_top_menu_node,
-      render_logo
+      render_logo,
+      render_logo_icon
     ]
-
-    cs = CustomStyle.current
-    if cs&.logo_mobile.present? || !custom_logo?
-      items << render_logo_icon
-    end
-
-    items
   end
 
   def render_top_menu_center
@@ -78,18 +71,12 @@ module Redmine::MenuManager::TopMenuHelper
   end
 
   def render_waffle_menu_logo_icon
-    style = CustomStyle.current
-    classes = ["op-logo"]
-    if style&.logo_mobile.present?
-      classes << "op-logo--icon"
-    else
-      mode_class = User.current.pref.theme == "dark" ? "op-logo--icon_white" : "op-logo--icon"
-      classes << mode_class
-    end
-    render Primer::BaseComponent.new(tag: :div, classes:)
+    render Primer::BaseComponent.new(tag: :div, classes: ["op-logo", "op-logo--icon"])
   end
 
   def render_top_menu_search
+    return if Setting.login_required? && !User.current.logged?
+
     content_tag :div, class: "op-app-search" do
       render_global_search_input
     end
@@ -114,6 +101,7 @@ module Redmine::MenuManager::TopMenuHelper
     capture do
       concat render_top_menu_teaser
       concat render_quick_add_menu
+      concat render(Header::WhatsNewMenuComponent.new)
       concat render_notification_top_menu_node
       concat render_help_top_menu_node
       concat render_user_top_menu_node
@@ -126,21 +114,19 @@ module Redmine::MenuManager::TopMenuHelper
     return "".html_safe unless User.current.logged?
     return "".html_safe if Setting.notifications_hidden?
 
-    render(Primer::BaseComponent.new(tag: :div,
-                                     classes: "op-app-menu--item",
-                                     position: :relative,
-                                     px: 1)) do
-      concat(render(Primer::Beta::IconButton.new(icon: :inbox,
-                                                 tag: :a,
-                                                 href: notifications_path,
-                                                 classes: "op-app-header--primer-button op-ian-bell",
-                                                 scheme: :invisible,
-                                                 test_selector: "op-ian-bell",
-                                                 aria: { label: I18n.t(:label_notification_center_plural) })))
-      concat(angular_component_tag("opce-in-app-notification-bell",
-                                   inputs: {
-                                     interval: Setting.notifications_polling_interval
-                                   }))
+    content_tag(:div, class: "op-app-menu--item") do
+      render(Primer::Beta::Button.new(tag: :a,
+                                      href: notifications_path,
+                                      classes: "op-app-header--primer-button op-ian-bell Button--iconOnly",
+                                      scheme: :invisible,
+                                      test_selector: "op-ian-bell",
+                                      aria: { label: I18n.t(:label_notification_center_plural) })) do |button|
+        button.with_leading_visual_icon(icon: :inbox)
+        angular_component_tag("opce-in-app-notification-bell",
+                              inputs: {
+                                interval: Setting.notifications_polling_interval
+                              })
+      end
     end
   end
 

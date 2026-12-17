@@ -22,25 +22,26 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 class WorkPackages::MovesController < ApplicationController
   include WorkPackages::BulkErrorMessage
-  include WorkPackages::VersionIdsNormalization
+  include WorkPackages::IdListNormalization
   include OpTurbo::ComponentStream
+  include WorkPackages::Shared::MovePlanning
 
   default_search_scope :work_packages
   before_action :find_work_packages, :check_project_uniqueness
   before_action :authorize_move_or_copy
-  authorization_checked! :new, :create, :refresh_form
+  authorization_checked! :new, :create, :refresh_form, :move_dialog, :confirm_move
 
   def new
     prepare_for_work_package_move
 
+    @descendant_counts = descendant_counts
     @move_form_component = move_form_component
   end
 
@@ -58,7 +59,53 @@ class WorkPackages::MovesController < ApplicationController
     respond_with_turbo_streams
   end
 
+  def move_dialog
+    if has_visible_descendants?
+      respond_with_dialog move_dialog_component
+    else
+      # A plain browser navigation, not a Turbo visit: the move form's Angular
+      # project autocompleter does not expect to be reached via a soft nav and
+      # ends up rendering twice (two elements sharing id="new_project_id").
+      render turbo_stream: turbo_stream.redirect_to(move_form_redirect_path, turbo: false)
+    end
+  end
+
+  def confirm_move
+    redirect_to move_form_redirect_path(move_descendants: params[:move_descendants])
+  end
+
   private
+
+  def move_roots = @work_packages.to_a
+
+  def move_user = current_user
+
+  def move_form_redirect_path(**)
+    new_move_work_packages_path(ids: @work_packages.map(&:id), back_url: params[:back_url], **)
+  end
+
+  # Only descendants the move would actually cascade onto -- same rule, same bulk
+  # query WorkPackages::Shared::MovePlanning already uses for the dialog -- count
+  # here, or the preview would overstate how many work packages are affected.
+  # Copying is unaffected: it already has its own per-descendant permission check,
+  # so it always counts the full subtree.
+  def descendant_counts
+    if @copy
+      @work_packages.to_h { |wp| [wp.id, wp.descendants.size] }
+    elsif @move_descendants
+      movable_descendant_counts_by_root
+    else
+      Hash.new(0)
+    end
+  end
+
+  def move_dialog_component
+    if @work_packages.one?
+      WorkPackages::MoveDialogComponent.new(work_package: @work_packages.first, back_url: params[:back_url])
+    else
+      WorkPackages::BulkMoveDialogComponent.new(work_packages: @work_packages, back_url: params[:back_url])
+    end
+  end
 
   def authorize_move_or_copy
     permission = params.has_key?(:copy) ? :copy_work_packages : :move_work_packages
@@ -66,14 +113,14 @@ class WorkPackages::MovesController < ApplicationController
   end
 
   def perform_operation
-    if within_frontend_treshold?
+    if within_frontend_threshold?
       perform_in_frontend
     else
       perform_in_background
     end
   end
 
-  def within_frontend_treshold?
+  def within_frontend_threshold?
     WorkPackageHierarchy.where(ancestor_id: @work_packages).count <= Setting.work_packages_bulk_request_limit
   end
 
@@ -141,26 +188,31 @@ class WorkPackages::MovesController < ApplicationController
   def prepare_for_work_package_move
     @copy = params.has_key? :copy
     if params[:new_project_id]
-      @target_project = WorkPackage.allowed_target_projects_on_move(current_user).find_by(id: params[:new_project_id])
+      @target_project = allowed_target_projects.find_by(id: params[:new_project_id])
     end
     @target_project ||= @project
     @notes = params[:notes] || ""
+    # Absent means cascade, consistent with WorkPackages::UpdateService's default.
+    @move_descendants = ActiveModel::Type::Boolean.new.cast(params.fetch(:move_descendants, true))
+  end
+
+  def allowed_target_projects
+    if @copy
+      WorkPackage.allowed_target_projects_on_copy(current_user)
+    else
+      WorkPackage.allowed_target_projects_on_move(current_user)
+    end
   end
 
   def attributes_for_create
     attributes = permitted_params.move_work_package
-    # target_version_ids and observed_in_version_ids are array params and must not be run through
-    # the scalar "none"/blank magic value transforms below.
-    target_version_ids = normalized_target_version_ids(attributes.delete(:target_version_ids))
-    observed_in_version_ids = normalized_observed_in_version_ids(attributes.delete(:observed_in_version_ids))
+    id_lists = extract_normalized_id_lists(attributes)
 
-    attributes = attributes
+    attributes
       .compact_blank
       # 'none' is used in the frontend as a value to unset the property, e.g. the assignee.
       .transform_values { |v| v == "none" ? nil : v }
       .to_h
-    attributes[:target_version_ids] = target_version_ids unless target_version_ids.nil?
-    attributes[:observed_in_version_ids] = observed_in_version_ids unless observed_in_version_ids.nil?
-    attributes
+      .merge(id_lists)
   end
 end

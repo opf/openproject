@@ -22,15 +22,14 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe "Type creation wizard workflows step", :js, with_flag: { type_variants: true } do
+RSpec.describe "Type creation wizard workflows step", :js do
   include Toasts::Expectations
   include Workflows::EditHelpers
 
@@ -48,19 +47,29 @@ RSpec.describe "Type creation wizard workflows step", :js, with_flag: { type_var
   current_user { admin }
 
   # Parallels Workflows::EditHelpers#visit_workflow_edit, but for the wizard
-  def visit_workflow_wizard(roles: [], tab: nil)
+  def visit_workflow_wizard(roles: [], tab: nil, started: false)
     params = { step: :workflows }
+    params[:started_workflow_id] = type.default_variant.workflow_id if started
     params[:role_ids] = roles.map(&:id) if roles.any?
     params[:tab] = tab if tab
     visit type_creation_wizard_path(type, **params)
   end
 
   def workflows_for(type, role)
-    Workflow.where(type_variant_id: type.default_variant.id, role_id: role.id)
+    Workflows::StatusTransition.where(workflow_id: type.default_variant.workflow_id, role_id: role.id)
   end
 
-  it "persists the matrix and advances when clicking 'Continue'" do
-    visit_workflow_wizard(roles: [role])
+  def name_workflow_and_continue(name)
+    click_on I18n.t(:button_continue)
+
+    within_dialog I18n.t("workflows.form.save_title") do
+      fill_in "Workflow name", with: name
+      click_on I18n.t(:button_save)
+    end
+  end
+
+  it "persists the matrix, names the workflow and advances when clicking 'Continue'" do
+    visit_workflow_wizard(roles: [role], started: true)
 
     expect(page).to have_field workflow_checkbox(1, 0), checked: false
     expect(workflows_for(type, role).count).to be 1
@@ -68,10 +77,57 @@ RSpec.describe "Type creation wizard workflows step", :js, with_flag: { type_var
     check workflow_checkbox(1, 0)
 
     expect(page).to have_no_button "Save"
-    click_on I18n.t(:button_continue)
+    name_workflow_and_continue("Bug flow")
 
-    expect(page).to have_current_path(type_creation_wizard_path(type, step: :projects))
+    expect(page).to have_current_path(type_creation_wizard_path(type, step: :project_attributes,
+                                                                      started_workflow_id: type.default_variant.workflow_id))
     expect(workflows_for(type, role).count).to be 2
+    expect(type.default_variant.reload.workflow.name).to eq("Bug flow")
+  end
+
+  describe "naming the workflow on the way out" do
+    it "opens on the name the workflow carries until someone changes it" do
+      visit_workflow_wizard(roles: [role], started: true)
+      click_on I18n.t(:button_continue)
+
+      within_dialog I18n.t("workflows.form.save_title") do
+        expect(page).to have_field("Workflow name", with: "#{type.name} workflow")
+      end
+    end
+
+    it "stays on the step and says why when the name is taken" do
+      create(:named_workflow, name: "Taken flow")
+
+      visit_workflow_wizard(roles: [role], started: true)
+      name_workflow_and_continue("Taken flow")
+
+      expect(page).to have_text("Name has already been taken")
+      expect(page).to have_current_query_params("step" => "workflows", "role_ids" => [role.id.to_s],
+                                                "started_workflow_id" => type.default_variant.workflow_id.to_s)
+    end
+
+    it "asks for no name when the workflow belongs to another type as well" do
+      other = create(:type, name: "Feature")
+      type.default_variant.update!(workflow: other.default_variant.workflow)
+
+      visit_workflow_wizard(roles: [role])
+      click_on I18n.t(:button_continue)
+
+      expect(page).to have_current_path(type_creation_wizard_path(type, step: :project_attributes))
+      expect(other.default_variant.reload.workflow.name).to be_present
+    end
+  end
+
+  it "keeps the first role's transitions when continuing from another role's empty tab" do
+    visit_workflow_wizard(roles: [role2], started: true)
+
+    expect(page).to have_heading "No status transitions configured"
+
+    name_workflow_and_continue("Empty tab flow")
+
+    expect(page).to have_current_path(type_creation_wizard_path(type, step: :project_attributes,
+                                                                      started_workflow_id: type.default_variant.workflow_id))
+    expect(workflows_for(type, role).count).to be 1
   end
 
   context "when switching tabs" do
@@ -107,7 +163,7 @@ RSpec.describe "Type creation wizard workflows step", :js, with_flag: { type_var
       end
 
       expect(page).to have_css "#workflow_form_author"
-      expect(page).to have_current_path(/step=workflows/)
+      expect(page).to have_current_query_params("step" => "workflows", "role_ids" => [role.id.to_s], "tab" => "author")
 
       expect_transition(role, 1, 0, exist: true)
     end
@@ -135,14 +191,14 @@ RSpec.describe "Type creation wizard workflows step", :js, with_flag: { type_var
 
       click_button "2 roles selected"
       find("[data-item-id='#{role2.id}']").click
-      within("select-panel") { click_button "Apply" }
+      within_test_selector("role-panel") { click_button "Apply" }
 
       expect(page).to have_no_text("2 roles selected")
       expect(page).to have_button(role.name)
     end
   end
 
-  describe "when the workflow is linked from a source" do
+  describe "when another type shares the workflow" do
     let(:source_type) { create(:type) }
     let!(:source_workflow) do
       create(:workflow, role_id: role.id,
@@ -154,45 +210,16 @@ RSpec.describe "Type creation wizard workflows step", :js, with_flag: { type_var
     end
 
     before do
-      link_configuration(type, source: source_type, aspect: TypeVariant::WORKFLOWS)
+      type.default_variant.update!(workflow: source_type.default_variant.workflow)
       visit_workflow_wizard(roles: [role])
     end
 
-    it "shows the source's transitions read-only without editing actions" do
+    it "shows the shared transitions but does not let the step change them" do
       expect(page).to have_field(workflow_checkbox(0, 1), checked: true, disabled: true)
-      expect(page).to have_field(workflow_checkbox(1, 0), disabled: true)
       expect(page).to have_no_button "Save"
 
       within "#workflow-table" do
         expect(page).to have_no_link "Status"
-        expect(page).to have_no_link "Copy"
-      end
-    end
-  end
-
-  describe "reuse mode boxes" do
-    context "when the workflow configuration is independent" do
-      before { visit_workflow_wizard(roles: [role]) }
-
-      it "shows the manual box offering to inherit from another type, or to copy from one" do
-        expect(page).to have_text("Manual configuration")
-        expect(page).to have_link("Inherit from another type")
-        expect(page).to have_link("Copy from another type")
-      end
-    end
-
-    context "when the workflow configuration is linked to a source" do
-      let(:source_type) { create(:type, name: "Feature") }
-
-      before do
-        link_configuration(type, source: source_type, aspect: TypeVariant::WORKFLOWS)
-        visit_workflow_wizard(roles: [role])
-      end
-
-      it "shows the inherited box naming the source with change and switch actions" do
-        expect(page).to have_text("Inherited configuration")
-        expect(page).to have_link("Change source type")
-        expect(page).to have_link("Configure manually")
       end
     end
   end

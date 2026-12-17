@@ -8,7 +8,6 @@
       render(
         Primer::Beta::IconButton.new(
           icon: :"chevron-left",
-          tag: :a,
           classes: "hidden-for-tablet",
           scheme: :invisible,
           data: {
@@ -24,6 +23,7 @@
         Primer::Alpha::UnderlineNav.new(
           align: :left,
           label: "Tabs",
+          classes: "op-work-package-details-tab-component--tabs-nav",
           data: {
             "work-packages--details--tabs-target": "underlineNav"
           }
@@ -54,7 +54,6 @@
       render(
         Primer::Beta::IconButton.new(
           icon: :"chevron-right",
-          tag: :a,
           classes: "hidden-for-tablet",
           scheme: :invisible,
           data: {

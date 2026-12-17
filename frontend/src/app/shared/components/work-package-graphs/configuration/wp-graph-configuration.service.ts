@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -43,6 +42,7 @@ import { WorkPackageNotificationService } from 'core-app/features/work-packages/
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { WorkPackageEmbeddedGraphDataset } from 'core-app/shared/components/work-package-graphs/embedded/wp-embedded-graph.component';
 import {
+  lastValueFrom,
   firstValueFrom,
   Observable,
   switchMap,
@@ -128,7 +128,6 @@ export class WpGraphConfigurationService {
       .apiv3Service
       .queries
       .find(
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
         { pageSize: 0, ...params.props },
         params.id,
         this.projectIdentifier(),
@@ -144,12 +143,11 @@ export class WpGraphConfigurationService {
 
   private async saveQuery(query:QueryResource) {
     return this.formFor(query)
-      .then((form) => this
+      .then((form) => lastValueFrom(this
         .apiv3Service
         .queries
         .id(query)
-        .patch(query, form)
-        .toPromise());
+        .patch(query, form), { defaultValue: undefined }));
   }
 
   private projectIdentifier() {

@@ -20,13 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { Observable } from 'rxjs';
+import { Observable, lastValueFrom } from 'rxjs';
 import { ApiV3WorkPackagePaths } from 'core-app/core/apiv3/endpoints/work_packages/api-v3-work-package-paths';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
@@ -62,31 +61,44 @@ export class ApiV3WorkPackagesPaths extends ApiV3Collection<WorkPackageResource,
    * Load a collection of work packages and put them all into cache
    *
    * @param ids
+   * @param timestamps Baseline timestamps to load the work packages at, if any
    */
-  public requireAll(ids:string[]):Promise<unknown> {
+  public async requireAll(ids:string[], timestamps?:string[]):Promise<void> {
     if (ids.length === 0) {
-      return Promise.resolve();
+      return;
     }
 
-    return new Promise<undefined>((resolve, reject) => {
-      this
-        .loadCollectionsFor(Array.from(new Set(ids)))
-        .then((pagedResults:WorkPackageCollectionResource[]) => {
-          pagedResults.forEach((results) => {
-            if (results.schemas) {
-              results.schemas.elements.forEach((schema:SchemaResource) => {
-                this.states.schemas.get(schema.href!).putValue(schema);
-              });
-            }
+    const uniqueIds = Array.from(new Set(ids));
+    const pagedResults = await this.loadCollectionsFor(uniqueIds, timestamps);
+    const loadedIds = this.cacheCollection(pagedResults);
 
-            if (results.elements) {
-              this.cache.updateWorkPackageList(results.elements);
-            }
-          });
+    // Load current state of WPs that didn't exist at any timestamp
+    if (timestamps?.length && uniqueIds.length !== loadedIds.size) {
+      const missingIds = uniqueIds.filter(id => !loadedIds.has(String(id)));
 
-          resolve(undefined);
-        }, reject);
+      if (missingIds.length > 0) {
+        this.cacheCollection(await this.loadCollectionsFor(missingIds));
+      }
+    }
+  }
+
+  private cacheCollection(pagedResults:WorkPackageCollectionResource[]):Set<string> {
+    const loadedIds = new Set<string>;
+
+    pagedResults.forEach(results => {
+      if (results.schemas) {
+        results.schemas.elements.forEach((schema:SchemaResource) => {
+          this.states.schemas.get(schema.href!).putValue(schema);
+        });
+      }
+
+      if (results.elements) {
+        this.cache.updateWorkPackageList(results.elements);
+        results.elements.forEach(el => loadedIds.add(String(el.id)));
+      }
     });
+
+    return loadedIds;
   }
 
   /**
@@ -133,6 +145,20 @@ export class ApiV3WorkPackagesPaths extends ApiV3Collection<WorkPackageResource,
     return this.filtered(filters, params);
   }
 
+  public filterBySemanticTypeahead(term:string, additionalParams:Record<string, string> = {}):ApiV3WorkPackageCachedSubresource {
+    const filters:ApiV3FilterBuilder = new ApiV3FilterBuilder();
+    filters.add('semanticTypeahead', '**', [term]);
+
+    const params = {
+      sortBy: '[["semanticSimilarity","asc"]]',
+      offset: '1',
+      pageSize: '10',
+      ...additionalParams,
+    };
+
+    return this.filtered(filters, params);
+  }
+
   /**
    * Returns work packages within the ids array to be updated since <timestamp>
    * @param ids work package IDs to filter for
@@ -158,17 +184,17 @@ export class ApiV3WorkPackagesPaths extends ApiV3Collection<WorkPackageResource,
    * @param ids
    * @return {WorkPackageCollectionResource[]}
    */
-  protected loadCollectionsFor(ids:string[]):Promise<WorkPackageCollectionResource[]> {
-    return this
+  protected loadCollectionsFor(ids:string[], timestamps?:string[]):Promise<WorkPackageCollectionResource[]> {
+    return lastValueFrom(this
       .halResourceService
-      .getAllPaginated(
+      .getAllPaginated<WorkPackageCollectionResource>(
         this.path,
         {
           filters: ApiV3Filter('id', '=', ids).toJson(),
           valid_subset: true,
+          ...(timestamps?.length ? { timestamps: timestamps.join(',') } : {}),
         },
-      )
-      .toPromise() as Promise<WorkPackageCollectionResource[]>;
+      ));
   }
 
   protected createCache():WorkPackageCache {

@@ -20,13 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ComponentRef, HostListener, Input, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, HostListener, Input, OnChanges, Type, inject } from '@angular/core';
 import { GridResource } from 'core-app/features/hal/resources/grid-resource';
 import { DomSanitizer } from '@angular/platform-browser';
 import { GridWidgetsService } from 'core-app/shared/components/grids/widgets/widgets.service';
@@ -46,7 +45,7 @@ import { WidgetChangeset } from 'core-app/shared/components/grids/widgets/widget
 export interface WidgetRegistration {
   identifier:string;
   title:string;
-  component:new (...args:any[]) => AbstractWidgetComponent;
+  component:Type<AbstractWidgetComponent>;
   properties?:Record<string, unknown>;
 }
 
@@ -61,14 +60,11 @@ export const GRID_PROVIDERS = [
 
 @Component({
   templateUrl: './grid.component.html',
+  // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'grid',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class GridComponent implements OnDestroy, OnInit {
+export class GridComponent implements OnChanges {
   private sanitization = inject(DomSanitizer);
   private widgetsService = inject(GridWidgetsService);
   drag = inject(GridDragAndDropService);
@@ -77,9 +73,6 @@ export class GridComponent implements OnDestroy, OnInit {
   add = inject(GridAddWidgetService);
   remove = inject(GridRemoveWidgetService);
   readonly browserDetector = inject(BrowserDetector);
-  readonly cdRef = inject(ChangeDetectorRef);
-
-  public uiWidgets:ComponentRef<any>[] = [];
 
   public GRID_AREA_HEIGHT = 'auto';
 
@@ -89,19 +82,32 @@ export class GridComponent implements OnDestroy, OnInit {
 
   @Input() grid:GridResource;
 
-  ngOnInit() {
-    this.layout.gridResource = this.grid;
+  ngOnChanges() {
+    if (this.drag.currentlyDragging) {
+      this.drag.abort();
+    }
+    if (this.resize.currentlyResizing) {
+      this.resize.abort();
+    }
+    this.layout.initialize(this.grid);
   }
 
-  ngOnDestroy() {
-    this.uiWidgets.forEach((widget) => widget.destroy());
+  // Cancellation happens on keyup; the keydown half would otherwise clear
+  // an embedded table's selection first.
+  @HostListener('body:keydown', ['$event'])
+  consumeEscapeWhileInteracting(event:KeyboardEvent) {
+    if (event.key === 'Escape' && (this.drag.currentlyDragging || this.resize.currentlyResizing)) {
+      event.preventDefault();
+    }
   }
 
   @HostListener('window:keyup', ['$event'])
   handleKeyboardEvent(event:KeyboardEvent) {
     if (event.key !== 'Escape') {
+      return;
+    }
 
-    } else if (this.drag.currentlyDragging) {
+    if (this.drag.currentlyDragging) {
       this.drag.abort();
     } else if (this.resize.currentlyResizing) {
       this.resize.abort();
@@ -109,11 +115,11 @@ export class GridComponent implements OnDestroy, OnInit {
   }
 
   public addWidget(area:GridWidgetArea|GridArea) {
-    this.detectChangesAfter(this.add.widget(area));
+    void this.add.widget(area);
   }
 
   public resizeEnd(area:GridWidgetArea) {
-    this.detectChangesAfter(this.resize.end(area));
+    void this.resize.end(area)?.catch(() => undefined);
   }
 
   public widgetComponent(area:GridWidgetArea) {
@@ -140,37 +146,19 @@ export class GridComponent implements OnDestroy, OnInit {
   public widgetComponentOutput(_area:GridWidgetArea) {
     return {
       resourceChanged: (changeset:WidgetChangeset) => {
-        this.detectChangesAfter(this.layout.saveWidgetChangeset(changeset));
+        void this.layout.saveWidgetChangeset(changeset).catch(() => undefined);
       },
     };
   }
 
   public get gridColumnStyle() {
-    return this.gridStyle(this.layout.numColumns,
-      `calc((100% - ${this.GRID_GAP_DIMENSION} * ${this.layout.numColumns + 1}) / ${this.layout.numColumns})`);
+    return this.gridStyle(this.layout.numColumns(),
+      `calc((100% - ${this.GRID_GAP_DIMENSION} * ${this.layout.numColumns() + 1}) / ${this.layout.numColumns()})`);
   }
 
   public get gridRowStyle() {
-    return this.gridStyle(this.layout.numRows,
+    return this.gridStyle(this.layout.numRows(),
       this.GRID_AREA_HEIGHT);
-  }
-
-  public get widgetAreasForDisplay():GridWidgetArea[] {
-    // Convert a 2D grid position to a flat linear index so widgets can be
-    // sorted by visual order (left-to-right, top-to-bottom) instead of their
-    // insertion order. Multiplying by numColumns ensures each row starts at a
-    // higher index than all cells of the previous row (e.g. for 3 columns:
-    // row 1 → 1–3, row 2 → 4–6, …). startRow is 1-based, hence the "- 1".
-    const index = (a:GridWidgetArea) =>
-      (a.startRow - 1) * this.layout.numColumns + a.startColumn;
-
-    const key = (a:GridWidgetArea) =>
-      (a.widget?.id ?? a.guid).toString();
-
-    return [...(this.layout.widgetAreas || [])].sort((a, b) => {
-      const diff = index(a) - index(b);
-      return diff !== 0 ? diff : key(a).localeCompare(key(b));
-    });
   }
 
   public identifyGridArea(index:number, area:GridArea) {
@@ -178,7 +166,7 @@ export class GridComponent implements OnDestroy, OnInit {
   }
 
   public get isHeadersDisplayed() {
-    return this.layout.isEditable;
+    return this.layout.isEditable();
   }
 
   public get isMobileDevice() {
@@ -194,11 +182,5 @@ export class GridComponent implements OnDestroy, OnInit {
     style += `${this.GRID_GAP_DIMENSION}`;
 
     return this.sanitization.bypassSecurityTrustStyle(style);
-  }
-
-  private detectChangesAfter<T>(promise:Promise<T>|undefined) {
-    void promise
-      ?.finally(() => this.cdRef.detectChanges())
-      .catch(() => undefined);
   }
 }

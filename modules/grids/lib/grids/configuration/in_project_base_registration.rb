@@ -1,3 +1,32 @@
+# frozen_string_literal: true
+
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 module Grids::Configuration
   class InProjectBaseRegistration < ::Grids::Configuration::Registration
     widgets "work_packages_table",
@@ -29,6 +58,24 @@ module Grids::Configuration
     view_work_packages_lambda = ->(user, project) {
       user.allowed_in_any_work_package?(:view_work_packages, in_project: project)
     }
+
+    query_widgets_validation = ->(*) {
+      model.widgets.reject(&:marked_for_destruction?).each do |widget|
+        query_id = widget.options&.[]("queryId")
+        previous_query_id = widget.persisted? ? widget.options_was&.[]("queryId") : nil
+
+        next if query_id.to_s == previous_query_id.to_s
+
+        if previous_query_id.present?
+          errors.add(:widgets, :query_unchangeable)
+        elsif !::Query.exists?(id: query_id, project_id: model.project_id, user_id: user.id)
+          errors.add(:widgets, :invalid_query)
+        end
+      end
+    }
+
+    validations :create, query_widgets_validation
+    validations :update, query_widgets_validation
 
     widget_strategy "work_packages_table" do
       after_destroy remove_query_lambda

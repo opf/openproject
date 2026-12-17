@@ -20,13 +20,13 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FileDirectoryFillIconComponent } from '@openproject/octicons-angular';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
@@ -52,6 +52,7 @@ import {
   standalone: false,
 })
 export class FilePickerModalComponent extends FilePickerBaseModalComponent {
+  protected readonly noResultsIcon = FileDirectoryFillIconComponent;
   private readonly i18n = inject(I18nService);
   private readonly toastService = inject(ToastService);
   private readonly timezoneService = inject(TimezoneService);
@@ -70,7 +71,9 @@ export class FilePickerModalComponent extends FilePickerBaseModalComponent {
       noConnectionHint: (storageType:string) => this.i18n.t('js.storages.information.connection_error', { storageType }),
     },
     buttons: {
-      submit: (count:number):string => this.i18n.t('js.storages.file_links.selection', { count }),
+      submit: (count:number):string => (count === 0
+        ? this.i18n.t('js.storages.file_links.selection.none')
+        : this.i18n.t('js.storages.file_links.selection', { count })),
       cancel: this.i18n.t('js.button_cancel'),
       selectAll: this.i18n.t('js.storages.file_links.select_all'),
     },
@@ -130,10 +133,10 @@ export class FilePickerModalComponent extends FilePickerBaseModalComponent {
       this.locals.addFileLinksHref as string,
       this.storage._links.self,
       files,
-    ).subscribe(
-      (fileLinks) => { this.toastService.addSuccess(this.text.toast.successFileLinksCreated(fileLinks.count)); },
-      (error:HttpErrorResponse) => { this.toastService.addError(error); },
-    );
+    ).subscribe({
+      next: (fileLinks) => { this.toastService.addSuccess(this.text.toast.successFileLinksCreated(fileLinks.count)); },
+      error: (error:HttpErrorResponse) => { this.toastService.addError(error); },
+    });
 
     this.service.close();
   }

@@ -22,15 +22,16 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe Attachments::FinishDirectUploadJob, "integration", type: :job do
+RSpec.describe Attachments::FinishDirectUploadJob, "integration", :with_direct_uploads, type: :job do
+  include DirectUploadHelpers
+
   shared_let(:user) { create(:admin) }
 
   let!(:pending_attachment) do
@@ -42,6 +43,14 @@ RSpec.describe Attachments::FinishDirectUploadJob, "integration", type: :job do
   end
 
   let(:job) { described_class.new }
+
+  before do
+    stage_direct_upload(pending_attachment)
+  end
+
+  def stored_content
+    File.read(Attachment.find(pending_attachment.id).diskfile.path)
+  end
 
   shared_examples_for "completing direct upload of attachment" do |expect_extract_fulltext_job: true|
     it "turns the pending attachment into a standard attachment" do
@@ -145,6 +154,121 @@ RSpec.describe Attachments::FinishDirectUploadJob, "integration", type: :job do
         .to be 0
     end
 
+    it "deletes the staged upload" do
+      job.perform(pending_attachment.id)
+
+      expect(staged_direct_upload(pending_attachment)).to be_nil
+    end
+
+    context "when the attachment is stored remotely" do
+      before do
+        allow(Attachment)
+          .to receive(:pending_direct_upload)
+          .and_return(FogAttachment.where(id: pending_attachment.id))
+      end
+
+      it "keeps the stored file and deletes the staged upload" do
+        Rails.application.executor.wrap { job.perform(pending_attachment.id) }
+
+        expect(FogAttachment.find(pending_attachment.id).file.file).to exist
+        expect(staged_direct_upload(pending_attachment)).to be_nil
+      end
+    end
+
+    it "deletes the staged upload only after the transaction is committed" do
+      baseline_transactions = ActiveRecord::Base.connection.open_transactions
+      transactions_at_deletion = nil
+      stored_content_at_deletion = nil
+      allow(DirectFogUploader).to receive(:delete_staged_upload).and_wrap_original do |original, attachment|
+        transactions_at_deletion = ActiveRecord::Base.connection.open_transactions
+        stored_content_at_deletion = stored_content
+        original.call(attachment)
+      end
+
+      job.perform(pending_attachment.id)
+
+      expect(transactions_at_deletion).to eq baseline_transactions
+      expect(stored_content_at_deletion).to eq "test content"
+    end
+
+    context "when storing the final file fails" do
+      before do
+        pending_scope = instance_double(ActiveRecord::Relation, find_by: pending_attachment)
+        allow(Attachment).to receive(:pending_direct_upload).and_return(pending_scope)
+        allow(pending_attachment).to receive(:store_file!).and_raise("storage failure")
+      end
+
+      it "keeps the staged upload and the prepared attachment" do
+        expect { job.perform(pending_attachment.id) }.to raise_error("storage failure")
+
+        expect(Attachment.find(pending_attachment.id)).to be_prepared
+        expect(staged_direct_upload(pending_attachment)).not_to be_nil
+      end
+    end
+
+    context "with an isolated upload cache" do
+      let(:cache_dir) { Dir.mktmpdir }
+
+      before { allow(FogFileUploader).to receive(:cache_dir).and_return(cache_dir) }
+      after { FileUtils.rm_rf(cache_dir) }
+
+      it "leaves no copy of the upload in the cache" do
+        Rails.application.executor.wrap { job.perform(pending_attachment.id) }
+
+        expect(Dir.children(cache_dir)).to be_empty
+      end
+    end
+
+    context "without a staged upload" do
+      before do
+        staged_direct_upload(pending_attachment).destroy
+      end
+
+      it "removes the pending attachment" do
+        allow(OpenProject.logger).to receive(:error)
+
+        job.perform(pending_attachment.id)
+
+        expect { pending_attachment.reload }.to raise_error(ActiveRecord::RecordNotFound)
+      end
+    end
+
+    context "when the signed upload form is replayed after completion" do
+      it "keeps the completed content" do
+        job.perform(pending_attachment.id)
+        stage_direct_upload(pending_attachment, content: "replayed content")
+        job.perform(pending_attachment.id)
+
+        expect(stored_content).to eq "test content"
+        expect(Attachment.find(pending_attachment.id).digest)
+          .to eql("9473fdd0d880a43c21b7778d34872157")
+      end
+    end
+
+    context "when another completion finished first" do
+      it "does not complete the upload again" do
+        stale_attachment = Attachment.find(pending_attachment.id)
+        job.perform(pending_attachment.id)
+        stage_direct_upload(pending_attachment, content: "replayed content")
+
+        result = Attachments::FinishDirectUploadService.new(user:, model: stale_attachment).call
+
+        expect(result).to be_failure
+        expect(stored_content).to eq "test content"
+      end
+
+      it "keeps the completed attachment when a concurrent job loses the race" do
+        job.perform(pending_attachment.id)
+        allow(Attachment)
+          .to receive(:pending_direct_upload)
+          .and_return(Attachment.where(id: pending_attachment.id))
+
+        job.perform(pending_attachment.id)
+
+        expect(Attachment.find(pending_attachment.id)).to be_status_uploaded
+      end
+    end
+
     describe "attachment created event" do
       let(:attachment_ids) { [] }
 
@@ -208,6 +332,14 @@ RSpec.describe Attachments::FinishDirectUploadJob, "integration", type: :job do
 
       expect(container.attachments).to be_empty
       expect { pending_attachment.reload }.to raise_error(ActiveRecord::RecordNotFound)
+    end
+
+    it "removes the staged upload together with the attachment" do
+      allow(OpenProject.logger).to receive(:error)
+
+      job.perform(pending_attachment.id)
+
+      expect(staged_direct_upload(pending_attachment)).to be_nil
     end
 
     context "when the job is getting a allowlist override" do

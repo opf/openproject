@@ -20,13 +20,13 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectorRef, Directive, inject, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { DestroyRef, signal, Directive, inject, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GridInitializationService } from 'core-app/shared/components/grids/grid/initialization.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { GridResource } from 'core-app/features/hal/resources/grid-resource';
@@ -40,23 +40,21 @@ export abstract class GridPageComponent implements OnInit, OnDestroy {
   readonly gridInitialization = inject(GridInitializationService);
   readonly pathHelper = inject(PathHelperService);
   readonly currentProject = inject(CurrentProjectService);
-  readonly cdRef = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
   readonly addWidget = inject(GridAddWidgetService);
   readonly renderer = inject(Renderer2);
   readonly areas = inject(GridAreaService);
   readonly configurationService = inject(ConfigurationService);
 
-  public grid:GridResource;
+  readonly grid = signal<GridResource|undefined>(undefined);
 
   ngOnInit() {
     this.renderer.addClass(document.body, 'widget-grid-layout');
     this
       .gridInitialization
       .initialize(this.gridScopePath())
-      .subscribe((grid) => {
-        this.grid = grid;
-        this.cdRef.detectChanges();
-      });
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((grid) => this.grid.set(grid));
   }
 
   ngOnDestroy():void {

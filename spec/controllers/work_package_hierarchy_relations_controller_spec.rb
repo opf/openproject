@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -69,14 +68,14 @@ RSpec.describe WorkPackageHierarchyRelationsController do
     context "when the indicated relation type is not valid (must be parent or child)" do
       it "replies with 422" do
         get("new", params: { work_package_id: work_package.id, relation_type: "invalid" }, as: :turbo_stream)
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
 
     context "when the relation type is not provided" do
       it "replies with 422" do
         get("new", params: { work_package_id: work_package.id }, as: :turbo_stream)
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
@@ -101,15 +100,14 @@ RSpec.describe WorkPackageHierarchyRelationsController do
                                  work_package: { id: future_child_work_package.id },
                                  relation_type: },
                        as: :turbo_stream)
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(future_child_work_package.reload.parent).to be_nil
       end
 
       context "when the child is invalid due to a required custom field" do
         shared_let(:custom_field) do
           create(:integer_wp_custom_field, is_required: true, is_for_all: true, default_value: nil) do |cf|
-            project.enabled_variants.first.custom_fields << cf
-            project.work_package_custom_fields << cf
+            project.enabled_variants.first.custom_field_ids |= [cf.id]
           end
         end
 
@@ -153,7 +151,7 @@ RSpec.describe WorkPackageHierarchyRelationsController do
                                  work_package: { id: future_parent_work_package.id },
                                  relation_type: },
                        as: :turbo_stream)
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         # it's still parent_work_package and not future_parent_work_package
         expect(work_package.reload.parent).to eq(parent_work_package)
       end
@@ -161,8 +159,7 @@ RSpec.describe WorkPackageHierarchyRelationsController do
       context "when the work package is invalid due to a required custom field" do
         shared_let(:custom_field) do
           create(:integer_wp_custom_field, is_required: true, is_for_all: true, default_value: nil) do |cf|
-            project.enabled_variants.first.custom_fields << cf
-            project.work_package_custom_fields << cf
+            project.enabled_variants.first.custom_field_ids |= [cf.id]
           end
         end
 
@@ -178,7 +175,7 @@ RSpec.describe WorkPackageHierarchyRelationsController do
     end
   end
 
-  describe "DELETE /work_packages/:work_package_id/children/:id" do
+  describe "DELETE /work_packages/:work_package_id/hierarchy_relations/:id" do
     def send_delete_request(related:)
       delete("destroy",
              params: { work_package_id: work_package.id,
@@ -245,8 +242,7 @@ RSpec.describe WorkPackageHierarchyRelationsController do
     context "when the child is invalid due to a required custom field" do
       shared_let(:custom_field) do
         create(:integer_wp_custom_field, is_required: true, is_for_all: true, default_value: nil) do |cf|
-          project.enabled_variants.first.custom_fields << cf
-          project.work_package_custom_fields << cf
+          project.enabled_variants.first.custom_field_ids |= [cf.id]
         end
       end
 

@@ -20,13 +20,13 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FileDirectoryFillIconComponent } from '@openproject/octicons-angular';
 
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
@@ -51,6 +51,7 @@ import { map } from 'rxjs/operators';
   standalone: false,
 })
 export class LocationPickerModalComponent extends FilePickerBaseModalComponent {
+  protected readonly noResultsIcon = FileDirectoryFillIconComponent;
   private readonly i18n = inject(I18nService);
   private readonly timezoneService = inject(TimezoneService);
 
@@ -70,7 +71,6 @@ export class LocationPickerModalComponent extends FilePickerBaseModalComponent {
     },
     buttons: {
       submit: this.i18n.t('js.storages.choose_location'),
-      submitEmptySelection: this.i18n.t('js.storages.file_links.selection_none'),
       cancel: this.i18n.t('js.button_cancel'),
       selectAll: this.i18n.t('js.storages.file_links.select_all'),
       newFolder: this.i18n.t('js.storages.new_folder'),

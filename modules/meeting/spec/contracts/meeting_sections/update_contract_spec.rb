@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -59,6 +58,26 @@ RSpec.describe MeetingSections::UpdateContract do
       let(:section) { meeting.backlog }
 
       it_behaves_like "contract is invalid", base: :error_readonly
+    end
+
+    context "when the backlog flag is removed from the backlog" do
+      let(:section) { MeetingSection.backlog.find_by!(meeting:) }
+
+      before do
+        section.backlog = false
+      end
+
+      it_behaves_like "contract is invalid", backlog: :error_readonly
+    end
+
+    context "when a regular section is turned into a backlog" do
+      let(:section) { create(:meeting_section, meeting:) }
+
+      before do
+        section.backlog = true
+      end
+
+      it_behaves_like "contract is invalid", backlog: :error_readonly
     end
   end
 

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -36,19 +35,19 @@ class DocumentsController < ApplicationController
 
   default_search_scope :documents
 
+  helper_method :document_html_title_parts
+
   before_action :find_project_by_project_id, only: %i[index search new create]
   before_action :find_document, except: %i[index search new create]
   before_action :authorize
 
   def index
-    @documents = list_documents_query
-      .includes(:type)
-      .paginate(page: page_param, per_page: per_page_param)
+    @documents = paginate_within_bounds(list_documents_query.includes(:type))
   end
 
   def search
     index
-    replace_via_turbo_stream component: Documents::ListComponent.new(@documents, project: @project)
+    replace_via_turbo_stream component: Documents::TableComponent.new(rows: @documents, project: @project)
     current_url = url_for(params.permit(:controller, :filters, :sortBy).merge(action: "index"))
     turbo_streams << turbo_stream.push_state(current_url)
 
@@ -58,7 +57,7 @@ class DocumentsController < ApplicationController
   def show
     @attachments = @document.attachments.order(Arel.sql("created_at DESC"))
 
-    if @document.collaborative? && Setting.real_time_text_collaboration_enabled?
+    if @document.real_time_collaboration_available?
       setup_collaboration_context
       derive_show_edit_state_from_params
     end
@@ -117,7 +116,7 @@ class DocumentsController < ApplicationController
       redirect_to action: "show", id: @document
     else
       @document = call.result
-      render action: :edit, status: :unprocessable_entity
+      render action: :edit, status: :unprocessable_content
     end
   end
 
@@ -128,6 +127,7 @@ class DocumentsController < ApplicationController
 
     state = call.success? ? :show : :edit
     update_header_component_via_turbo_stream(state:)
+    set_page_title_via_turbo_stream(*document_html_title_parts, project: @project) if call.success?
 
     respond_with_turbo_streams
   end
@@ -145,7 +145,7 @@ class DocumentsController < ApplicationController
       render_error_flash_message_via_turbo_stream(
         message: service_call.errors.full_messages
       )
-      @turbo_status = :unprocessable_entity
+      @turbo_status = :unprocessable_content
     end
 
     respond_with_turbo_streams
@@ -170,6 +170,10 @@ class DocumentsController < ApplicationController
   end
 
   private
+
+  def document_html_title_parts
+    [I18n.t(:label_document_plural), @document.title]
+  end
 
   def find_document
     @document = Document.visible.find(params[:id])
@@ -197,7 +201,7 @@ class DocumentsController < ApplicationController
       redirect_to project_documents_path(@project)
     else
       @document = call.result
-      render action: :new, status: :unprocessable_entity
+      render action: :new, status: :unprocessable_content
     end
   end
 
@@ -213,7 +217,7 @@ class DocumentsController < ApplicationController
     return unless current_user.allowed_in_project?(:view_documents, @project)
 
     token_result = Documents::OAuth::TokenWithMetadataService
-      .new(user: current_user, document: @document, project: @project)
+      .new(user: current_user, document: @document)
       .call
 
     if token_result.failure?

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -130,6 +129,22 @@ RSpec.describe "Work package timeline feeds", type: :rails_request, with_ee: %i[
       expect(block_events).to all(satisfy { |e| e.dig("extendedProps", "editUrl").nil? })
     end
 
+    it "names the assignee's job title on the bar when the field is mapped" do
+      job_title = create(:user_custom_field, :string, name: "Position", semantic_key: :job_title)
+      assignee.custom_values.create!(custom_field: job_title, value: "Frontend Developer")
+
+      get_events
+
+      expect(block_events.map { |e| e.dig("extendedProps", "html") })
+        .to all(include(assignee.name, "Frontend Developer"))
+    end
+
+    it "leaves the bar to the name when no job title field is mapped" do
+      get_events
+
+      expect(block_events.map { |e| e.dig("extendedProps", "html") }).to all(include(assignee.name))
+    end
+
     it "never carries an edit url on the background span events" do
       login_as create(:user, member_with_permissions: {
                         project => %i[view_resource_planners view_work_packages allocate_user_resources]
@@ -139,6 +154,36 @@ RSpec.describe "Work package timeline feeds", type: :rails_request, with_ee: %i[
       background = response.parsed_body["events"].select { |e| e["display"] == "background" }
       expect(background).not_to be_empty
       expect(background).to all(satisfy { |e| e.dig("extendedProps", "editUrl").nil? })
+    end
+
+    context "with an allocation on a work package in a subproject" do
+      shared_let(:subproject) do
+        create(:project, parent: project, enabled_module_names: %w[resource_management work_package_tracking])
+      end
+      shared_let(:sub_wp) { create(:work_package, project: subproject, subject: "Subproject work") }
+      shared_let(:sub_allocation) do
+        create(:resource_allocation, entity: sub_wp, principal: assignee, requested_by: user,
+                                     start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 5))
+      end
+
+      before do
+        login_as create(:user, member_with_permissions: {
+                          project => %i[view_resource_planners view_work_packages allocate_user_resources],
+                          subproject => %i[view_resource_planners view_work_packages allocate_user_resources]
+                        })
+      end
+
+      it "does not list the subproject's work package as a row" do
+        get project_resource_planner_view_work_package_timeline_resources_path(project, planner, view, format: :json)
+
+        expect(response.parsed_body["resources"].map { |r| r["id"].to_i }).to include(wp.id).and exclude(sub_wp.id)
+      end
+
+      it "does not show the subproject's allocations" do
+        get_events
+
+        expect(block_events.pluck("id")).to include(allocation_a.id).and exclude(sub_allocation.id)
+      end
     end
   end
 

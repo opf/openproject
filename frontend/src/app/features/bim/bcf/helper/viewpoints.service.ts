@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -33,7 +32,7 @@ import { WorkPackageResource } from 'core-app/features/hal/resources/work-packag
 import { BcfViewpointPaths } from 'core-app/features/bim/bcf/api/viewpoints/bcf-viewpoint.paths';
 import { ViewerBridgeService } from 'core-app/features/bim/bcf/bcf-viewer-bridge/viewer-bridge.service';
 import { map, switchMap, tap } from 'rxjs/operators';
-import { forkJoin, Observable, of } from 'rxjs';
+import { EMPTY, forkJoin, Observable, of } from 'rxjs';
 import { BcfTopicResource } from 'core-app/features/bim/bcf/api/topics/bcf-topic.resource';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import idFromLink from 'core-app/features/hal/helpers/id-from-link';
@@ -53,7 +52,7 @@ export class ViewpointsService {
   @LazyInject() apiV3Service:ApiV3Service;
 
   public getViewPointResource(workPackage:WorkPackageResource, index:number):BcfViewpointPaths {
-    const viewpointHref = (workPackage.bcfViewpoints as HalResource[])[index].href!;
+    const viewpointHref = workPackage.bcfViewpoints![index].href!;
 
     return this.bcfApi.parse<BcfViewpointPaths>(viewpointHref)!;
   }
@@ -91,7 +90,7 @@ export class ViewpointsService {
   }
 
   public saveViewpoint$(workPackage:WorkPackageResource, viewpoint?:CreateBcfViewpointData):Observable<CreateBcfViewpointData> {
-    const projectLink = (workPackage.project as HalResource).href;
+    const projectLink = workPackage.project.href;
     const wpProjectId = idFromLink(projectLink);
     const topicUUID$ = this.setBcfTopic$(workPackage);
     // Default to the current viewer's viewpoint
@@ -123,6 +122,12 @@ export class ViewpointsService {
       return of(this.topicUUID);
     }
     const topicHref = (workPackage.bcfTopic as HalResource)?.href;
+    // Without the permission to manage BCF the work package has neither a
+    // topic nor the link to create one.
+    if (!topicHref && !workPackage.convertBCF) {
+      return EMPTY;
+    }
+
     const topicUUID$ = topicHref
       ? of(this.bcfApi.parse<BcfViewpointPaths>(topicHref)!.id)
       : this.createBcfTopic$(workPackage);
@@ -137,7 +142,7 @@ export class ViewpointsService {
 
   private createBcfTopic$(workPackage:WorkPackageResource):Observable<string> {
     const wpProjectId = idFromLink(workPackage.project.href);
-    const wpPayload = workPackage.convertBCF.payload;
+    const wpPayload = (workPackage.convertBCF as HalResource).payload;
 
     return this.bcfApi
       .projects.id(wpProjectId)

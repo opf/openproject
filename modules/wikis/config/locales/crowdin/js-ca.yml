@@ -25,8 +25,8 @@ ca:
     editor:
       macro:
         wikis:
-          add_existing: Existing wiki page
-          create_new: New wiki page
+          add_existing: Pàgina wiki existent
+          create_new: Pàgina wiki nova
     work_packages:
       tabs:
         wikis: Wikis

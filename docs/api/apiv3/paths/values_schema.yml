@@ -16,7 +16,7 @@ get:
       content:
         application/hal+json:
           schema:
-            "$ref": "../components/schemas/schema_model.yml"
+            $ref: "../components/schemas/schema_model.yml"
           examples:
             'Values::Property Start date schema':
               $ref: '../components/examples/values_property_start_date_schema.yml'
@@ -49,7 +49,7 @@ get:
       description: |-
         Returned if the requested property id is not in a lower camel case format.
   tags:
-    - Values::Property
+    - Values
   description: The schema of a `Values` resource.
-  operationId: View_values_schema
+  operationId: get_values_schema
   summary: View Values schema

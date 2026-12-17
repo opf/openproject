@@ -12,6 +12,8 @@ lv:
       models:
         grids/grid:
           end_before_start: end value needs to be larger than the start value.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: atrodas ārpus režģa.
           overlaps: pārklājas.
     models:
@@ -34,7 +36,7 @@ lv:
         view_all_members: Apskatīt visus
         x_more:
           zero: and %{count} more members.
-          one: and one more member.
+          one: and %{count} more member.
           other: and %{count} more members.
       news:
         no_results: Nav jaunu ziņojumu.

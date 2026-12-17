@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -35,7 +34,7 @@ RSpec.describe "group memberships through groups page", :js do
 
   shared_let(:admin) { create(:admin) }
   let!(:project) do
-    create(:project, name: "Project 1", identifier: "project1", members: project_members)
+    create(:project, name: "Project 1", members: project_members)
   end
 
   let!(:peter)    { create(:user, firstname: "Peter", lastname: "Pan") }
@@ -136,7 +135,6 @@ RSpec.describe "group memberships through groups page", :js do
     let!(:project2) do
       create(:project,
              name: "Project 2",
-             identifier: "project2",
              members: project_members)
     end
     let(:members_page1) { Pages::Members.new project.identifier }
@@ -192,14 +190,11 @@ RSpec.describe "group memberships through groups page", :js do
       let!(:archived_project) do
         create(:project,
                name: "Archived project",
-               identifier: "archived_project",
                active: false)
       end
 
       let!(:other_project) do
-        create(:project,
-               name: "Other project",
-               identifier: "other_project")
+        create(:project, name: "Other project")
       end
 
       it "can only a add the group to active projects in which the group is not yet a member" do
@@ -209,6 +204,25 @@ RSpec.describe "group memberships through groups page", :js do
         target_dropdown = group_page.search_for_project "project"
         expect(target_dropdown).to have_css(".ng-option", text: "Other project")
         expect(target_dropdown).to have_no_css(".ng-option", text: "Archived project")
+      end
+
+      it_behaves_like "a project picker searchable by identifier" do
+        let(:target_project) { other_project }
+        # The group is already a member of `project` and `project2`, and archived
+        # projects are never offered, so the control has to be yet another
+        # project the group may still be added to.
+        let(:control_project) do
+          create(:project, name: "Control project")
+        end
+
+        before do
+          group_page.visit!
+          group_page.open_projects_tab!
+        end
+
+        def search_project(query)
+          group_page.search_for_project(query)
+        end
       end
     end
   end

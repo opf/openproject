@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,10 +30,11 @@
 require "spec_helper"
 
 RSpec.describe Import::JiraImportJournals, "integration" do
-  subject(:service) { described_class.new(work_package:) }
+  subject(:service) { described_class.new(work_package:, attachment_paths_by_name:) }
 
   let(:work_package) { create(:work_package) }
   let(:commenter) { create(:user) }
+  let(:attachment_paths_by_name) { {} }
 
   def history_entry(created:, author: "Alice", items: [])
     {
@@ -44,11 +44,11 @@ RSpec.describe Import::JiraImportJournals, "integration" do
     }
   end
 
-  describe "#update_creation_entry" do
+  describe "#set_creation_time" do
     let(:import_date) { "2022-03-15T10:00:00.000+0000" }
 
     it "updates created_at, updated_at and validity_period of the first journal" do
-      service.update_creation_entry(date_time: import_date)
+      service.set_creation_time(date_time: import_date)
 
       journal = work_package.journals.reload.first
       expected_time = Time.zone.parse(import_date)
@@ -58,9 +58,53 @@ RSpec.describe Import::JiraImportJournals, "integration" do
       expect(journal.validity_period.begin).to be_within(1.second).of(expected_time)
     end
 
+    it "sets created_at of the work package" do
+      service.set_creation_time(date_time: import_date)
+
+      expect(work_package.reload.created_at).to be_within(1.second).of(Time.zone.parse(import_date))
+    end
+
     it "does not create extra journals" do
-      expect { service.update_creation_entry(date_time: import_date) }
+      expect { service.set_creation_time(date_time: import_date) }
         .not_to change { work_package.journals.reload.count }
+    end
+  end
+
+  describe "#add_migration_entry" do
+    let(:jira_updated_at) { "2022-03-15T13:00:00.000+0000" }
+
+    before do
+      service.add_comment(
+        comment: { "created" => "2022-03-15T12:00:00.000+0000", "body" => "A comment." },
+        user: commenter
+      )
+      service.call
+    end
+
+    it "appends a migrated import entry after the imported journals" do
+      service.add_migration_entry(updated_at: jira_updated_at)
+
+      journals = work_package.journals.reload.order(:version)
+      expect(journals.count).to eq(3)
+      expect(journals.last.cause).to eq("type" => "import", "migrated" => true)
+    end
+
+    it "journalizes the entry at import time" do
+      service.add_migration_entry(updated_at: jira_updated_at)
+
+      expect(work_package.journals.reload.last.created_at).to be_within(1.minute).of(Time.current)
+    end
+
+    it "sets updated_at of the work package to the Jira timestamp instead of the import time" do
+      service.add_migration_entry(updated_at: jira_updated_at)
+
+      expect(work_package.reload.updated_at).to be_within(1.second).of(Time.zone.parse(jira_updated_at))
+    end
+
+    it "keeps the import time on the work package when no Jira timestamp is given" do
+      service.add_migration_entry
+
+      expect(work_package.reload.updated_at).to be_within(1.minute).of(Time.current)
     end
   end
 
@@ -141,6 +185,24 @@ RSpec.describe Import::JiraImportJournals, "integration" do
       end
     end
 
+    context "with an image embedded in a description change" do
+      let(:attachment_paths_by_name) { { "Screen Shot.png" => "/api/v3/attachments/1/content" } }
+      let(:description_change) do
+        { "field" => "description", "fromString" => "Before", "toString" => "After !Screen Shot.png!" }
+      end
+
+      before do
+        service.add_history(history: [history_entry(created: "2022-03-15T13:00:00.000+0000", items: [description_change])])
+        service.call
+      end
+
+      it "links the new description to the attachment" do
+        converted_change = work_package.journals.reload.last.cause_import_history.sole["items"].sole
+
+        expect(converted_change["toString"]).to eq("After ![](/api/v3/attachments/1/content)")
+      end
+    end
+
     context "with multiple entries" do
       let(:comment_time)  { "2022-03-15T11:30:00.000+0000" }
       let(:history_time)  { "2022-03-15T11:00:00.000+0000" }
@@ -174,6 +236,65 @@ RSpec.describe Import::JiraImportJournals, "integration" do
         expect(journals[1].cause_type).to eq("import")
         expect(journals[2].notes).to eq("comment")
         expect(journals[3].cause_type).to eq("import")
+      end
+    end
+
+    # Regression: https://community.openproject.org/projects/JIM/work_packages/JIM-152
+    # Journals::CreateService only keeps the timestamp the importer put on the work
+    # package when it is strictly newer than the preceding journal. On a tie it falls back to
+    # statement_timestamp(), stamping the entry with the import date instead.
+    context "when a history entry and a comment share the same timestamp" do
+      let(:shared_time) { "2020-10-06T14:21:57.000+0200" }
+
+      before do
+        service.set_creation_time(date_time: "2020-09-01T10:00:00.000+0000")
+        service.add_history(history: [history_entry(created: shared_time)])
+        service.add_comment(comment: { "created" => shared_time, "body" => "Resolved." }, user: commenter)
+        service.call
+      end
+
+      it "creates a journal per entry" do
+        expect(work_package.journals.reload.count).to eq(3)
+      end
+
+      it "keeps the Jira timestamp on both entries" do
+        imported = work_package.journals.reload.order(:version).drop(1)
+
+        expect(imported.map(&:created_at))
+          .to all(be_within(1.second).of(Time.zone.parse(shared_time)))
+      end
+    end
+
+    context "when two comments share the same timestamp" do
+      let(:shared_time) { "2020-10-06T14:21:57.000+0200" }
+
+      before do
+        service.set_creation_time(date_time: "2020-09-01T10:00:00.000+0000")
+        service.add_comment(comment: { "created" => shared_time, "body" => "First." }, user: commenter)
+        service.add_comment(comment: { "created" => shared_time, "body" => "Second." }, user: commenter)
+        service.call
+      end
+
+      it "keeps the Jira timestamp on both comments" do
+        imported = work_package.journals.reload.order(:version).drop(1)
+
+        expect(imported.map(&:created_at))
+          .to all(be_within(1.second).of(Time.zone.parse(shared_time)))
+      end
+    end
+
+    context "when the first entry shares the work package creation timestamp" do
+      let(:creation_time) { "2020-10-06T14:21:57.000+0200" }
+
+      before do
+        service.set_creation_time(date_time: creation_time)
+        service.add_comment(comment: { "created" => creation_time, "body" => "Filed and closed." }, user: commenter)
+        service.call
+      end
+
+      it "keeps the Jira timestamp on the entry" do
+        expect(work_package.journals.reload.order(:version).last.created_at)
+          .to be_within(1.second).of(Time.zone.parse(creation_time))
       end
     end
 

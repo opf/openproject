@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -85,6 +84,42 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
         expect(rendered_component).to have_text("8 points", normalize_ws: true)
       end
 
+      it "keeps the story points total and its unit on one line" do
+        expect(rendered_component.css(".velocity").text.strip).to eq("8 points")
+      end
+
+      context "when the project's estimation unit is time", with_flag: { project_settings_estimation_unit: true } do
+        before do
+          project.update!(estimation_unit: "time")
+          work_package1.update!(estimated_hours: 5)
+          work_package2.update!(estimated_hours: 3)
+        end
+
+        it "renders the estimated hours total instead of the story points total" do
+          expect(rendered_component).to have_no_text("points")
+          expect(rendered_component).to have_text(DurationConverter.output(8))
+        end
+
+        context "when the estimated hours total is zero" do
+          before do
+            work_package1.update!(estimated_hours: nil)
+            work_package2.update!(estimated_hours: nil)
+          end
+
+          it "renders no velocity total" do
+            expect(rendered_component).to have_no_css(".velocity")
+          end
+        end
+      end
+
+      context "when the project estimation unit is none", with_flag: { project_settings_estimation_unit: true } do
+        before { project.update!(estimation_unit: "none") }
+
+        it "renders no velocity total" do
+          expect(rendered_component).to have_no_css(".velocity")
+        end
+      end
+
       it "renders the inferred work-package count in the header" do
         expect(rendered_component).to have_css(
           ".Counter",
@@ -131,7 +166,7 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
         expect(rendered_component).to have_css(".Box-row#work_package_#{work_package1.id} .op-work-package-card") do |card|
           expect(card["data-controller"].split).to include("backlogs--work-package")
-          expect(card["data-sortable-lists--item-target"]).to eq("preview handle")
+          expect(card["data-sortable-lists--item-target"]).to eq("preview handle focus")
           expect(card["data-backlogs--work-package-display-id-value"]).to eq(work_package1.display_id.to_s)
         end
       end
@@ -159,13 +194,13 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
                               priority: default_priority, story_points: 5, position: 1, sprint:)
       end
 
-      it "does not mark work package rows as draggable" do
-        expect(rendered_component).to have_css(".Box-row#work_package_#{work_package1.id}")
-        expect(rendered_component)
-          .to have_no_css(".Box-row#work_package_#{work_package1.id}[data-sortable-lists--item-id-value]")
+      it "still renders the row as a sortable item, but fixed and not draggable" do
+        expect(rendered_component).to have_css(".Box-row#work_package_#{work_package1.id}") do |row|
+          expect(row["data-controller"]).to eq("sortable-lists--item")
+          expect(row["data-sortable-lists--item-mobility-value"]).to eq("fixed")
+        end
         expect(rendered_component).to have_no_css(".Box-row#work_package_#{work_package1.id}[draggable='true']")
         expect(rendered_component).to have_no_css(".op-work-package-card[data-sortable-lists--item-id-value]")
-        expect(rendered_component).to have_no_css(".op-work-package-card[data-sortable-lists--item-target]")
         expect(rendered_component).to have_no_css(".op-work-package-card[draggable='true']")
         expect(rendered_component).to have_no_css(".op-work-package-card.Box-card--draggable")
       end
@@ -185,39 +220,36 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
       end
     end
 
-    describe "sprint status badge in header description" do
+    describe "sprint status label in header description" do
       context "when the sprint is in planning" do
         let(:sprint) do
-          create(:sprint, project:, name: "Sprint 1",
-                          start_date: Date.tomorrow, finish_date: Date.tomorrow + 7,
-                          status: "in_planning")
+          create(:sprint, :in_planning, project:, name: "Sprint 1",
+                                        start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
         end
 
-        it "renders the status badge" do
+        it "renders the status label" do
           expect(rendered_component).to have_css(".Label", text: "In planning")
         end
       end
 
       context "when the sprint is active" do
         let(:sprint) do
-          create(:sprint, project:, name: "Sprint 1",
-                          start_date: Date.yesterday, finish_date: Date.tomorrow,
-                          status: "active")
+          create(:sprint, :active, project:, name: "Sprint 1",
+                                   start_date: Date.yesterday, finish_date: Date.tomorrow)
         end
 
-        it "renders the status badge" do
+        it "renders the status label" do
           expect(rendered_component).to have_css(".Label", text: "Active")
         end
       end
 
       context "when the sprint is completed" do
         let(:sprint) do
-          create(:sprint, project:, name: "Sprint 1",
-                          start_date: 2.weeks.ago, finish_date: 1.week.ago,
-                          status: "completed")
+          create(:sprint, :completed, project:, name: "Sprint 1",
+                                      start_date: 2.weeks.ago, finish_date: 1.week.ago)
         end
 
-        it "renders the status badge" do
+        it "renders the status label" do
           expect(rendered_component).to have_css(".Label", text: "Completed")
         end
       end
@@ -293,9 +325,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
     describe "sprint actions in header" do
       context "when the sprint is in planning with date range set" do
         let(:sprint) do
-          create(:sprint, project:, name: "Sprint 1",
-                          start_date: Date.tomorrow, finish_date: Date.tomorrow + 7,
-                          status: "in_planning")
+          create(:sprint, :in_planning, project:, name: "Sprint 1",
+                                        start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
         end
 
         it "renders the start-sprint link enabled" do
@@ -318,9 +349,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
       context "when the sprint is in planning without start date" do
         let(:sprint) do
-          create(:sprint, project:, name: "Sprint 1",
-                          start_date: nil,
-                          status: "in_planning")
+          create(:sprint, :in_planning, project:, name: "Sprint 1",
+                                        start_date: nil)
         end
 
         it "renders the start-sprint button as disabled" do
@@ -328,11 +358,39 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
         end
       end
 
+      context "when the sprint is in planning with a finish date in the past" do
+        let(:sprint) do
+          create(:sprint, :in_planning, project:, name: "Sprint 1",
+                                        start_date: 2.weeks.ago.to_date, finish_date: Date.yesterday)
+        end
+
+        it "renders the start-sprint button as disabled" do
+          expect(rendered_component).to have_selector(:link_or_button, "Start sprint", aria: { disabled: true })
+        end
+
+        it "gives the past-finish-date reason" do
+          expect(rendered_component).to have_element(
+            "tool-tip",
+            text: I18n.t("backlogs.sprint_component.start_sprint_disabled_reason_finish_date_in_past")
+          )
+        end
+      end
+
+      context "when the sprint is in planning and finishes today" do
+        let(:sprint) do
+          create(:sprint, :in_planning, project:, name: "Sprint 1",
+                                        start_date: 2.weeks.ago.to_date, finish_date: Time.zone.today)
+        end
+
+        it "renders the start-sprint link enabled" do
+          expect(rendered_component).to have_link("Start sprint")
+        end
+      end
+
       context "when the sprint is active" do
         let(:sprint) do
-          create(:sprint, project:, name: "Sprint 1",
-                          start_date: Date.yesterday, finish_date: Date.tomorrow,
-                          status: "active")
+          create(:sprint, :active, project:, name: "Sprint 1",
+                                   start_date: Date.yesterday, finish_date: Date.tomorrow)
         end
         let!(:task_board) { create(:board_grid_with_query, project:, linked: sprint) }
 
@@ -369,6 +427,16 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           expect(page).to have_css('li[role="presentation"]:nth-child(2)')
           expect(page).to have_css('li[role="presentation"]:nth-child(5)')
         end
+
+        context "when the project estimation unit is none", with_flag: { project_settings_estimation_unit: true } do
+          before { project.update!(estimation_unit: "none") }
+
+          it "hides the burndown chart menu item, since there is nothing to burn down" do
+            rendered_component
+
+            expect(menu_items).not_to include("Burndown chart")
+          end
+        end
       end
 
       context "with sprint_reports feature flag active", with_flag: :sprint_reports do
@@ -400,9 +468,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
       context "when another active sprint blocks starting this one" do
         let(:sprint) do
-          create(:sprint, project: sprint_owner, name: "Sprint 1",
-                          start_date: Date.tomorrow, finish_date: Date.tomorrow + 7,
-                          status: "in_planning")
+          create(:sprint, :in_planning, project: sprint_owner, name: "Sprint 1",
+                                        start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
         end
 
         context "when the sprint is native to the project" do
@@ -410,8 +477,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
           context "with another active sprint in the same project" do
             let!(:active_sprint) do
-              create(:sprint, project:, status: "active",
-                              start_date: Date.yesterday, finish_date: Date.tomorrow)
+              create(:sprint, :active, project:,
+                                       start_date: Date.yesterday, finish_date: Date.tomorrow)
             end
 
             it "disables the start-sprint button" do
@@ -443,8 +510,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
           context "when the owning project has another active sprint not shared with this project" do
             let!(:invisible_active_sprint) do
-              create(:sprint, project: sprint_owner, status: "active",
-                              start_date: Date.yesterday, finish_date: Date.tomorrow)
+              create(:sprint, :active, project: sprint_owner,
+                                       start_date: Date.yesterday, finish_date: Date.tomorrow)
             end
 
             it "disables the start-sprint button" do
@@ -460,8 +527,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
             context "and this project also has its own active sprint" do
               let!(:own_active_sprint) do
-                create(:sprint, project:, status: "active",
-                                start_date: Date.yesterday, finish_date: Date.tomorrow)
+                create(:sprint, :active, project:,
+                                         start_date: Date.yesterday, finish_date: Date.tomorrow)
               end
 
               it "disables the start-sprint button" do
@@ -483,8 +550,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
                                types: [type_feature, type_task])
             end
             let!(:invisible_active_sprint) do
-              create(:sprint, project: sprint_owner, status: "active",
-                              start_date: Date.yesterday, finish_date: Date.tomorrow)
+              create(:sprint, :active, project: sprint_owner,
+                                       start_date: Date.yesterday, finish_date: Date.tomorrow)
             end
 
             it "renders the start-sprint link enabled" do
@@ -503,8 +570,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           let(:project) { create(:project, sprint_sharing: "no_sharing", types: [type_feature, type_task]) }
           let(:sprint_owner) { create(:project, sprint_sharing: "no_sharing", types: [type_feature, type_task]) }
           let!(:active_shared_sprint) do
-            create(:sprint, project: sprint_owner, status: "active",
-                            start_date: Date.yesterday, finish_date: Date.tomorrow)
+            create(:sprint, :active, project: sprint_owner,
+                                     start_date: Date.yesterday, finish_date: Date.tomorrow)
           end
           let!(:work_package_for_active_shared_sprint) do
             create(:work_package, project:, type: type_feature, status: default_status,
@@ -513,9 +580,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
           context "when rendering this project's own sprint" do
             let(:sprint) do
-              create(:sprint, project:, name: "Own Sprint",
-                              start_date: Date.tomorrow, finish_date: Date.tomorrow + 7,
-                              status: "in_planning")
+              create(:sprint, :in_planning, project:, name: "Own Sprint",
+                                            start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
             end
 
             it "disables the start-sprint button" do
@@ -532,9 +598,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
           context "when rendering another leftover sprint from the same owning project" do
             let(:sprint) do
-              create(:sprint, project: sprint_owner, name: "Second Leftover Sprint",
-                              start_date: Date.tomorrow, finish_date: Date.tomorrow + 7,
-                              status: "in_planning")
+              create(:sprint, :in_planning, project: sprint_owner, name: "Second Leftover Sprint",
+                                            start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
             end
             let!(:work_package) do
               create(:work_package, project:, type: type_feature, status: default_status,
@@ -559,9 +624,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
         let(:parent) { create(:project, sprint_sharing: "share_subprojects", types: [type_feature, type_task]) }
         let(:project) { create(:project, parent:, sprint_sharing: "receive_shared", types: [type_feature, type_task]) }
         let(:sprint) do
-          create(:sprint, project:, name: "Sprint 1",
-                          start_date: Date.tomorrow, finish_date: Date.tomorrow + 7,
-                          status: "in_planning")
+          create(:sprint, :in_planning, project:, name: "Sprint 1",
+                                        start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
         end
 
         # This testcase is reproducible on the UI, only if the owned sprint has work packages associated to it.
@@ -587,14 +651,70 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
         context "when the sprint is received from the sharer" do
           let(:sprint) do
-            create(:sprint, project: parent, name: "Shared Sprint",
-                            start_date: Date.tomorrow, finish_date: Date.tomorrow + 7,
-                            status: "in_planning")
+            create(:sprint, :in_planning, project: parent, name: "Shared Sprint",
+                                          start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
           end
 
           it "renders the start-sprint link enabled" do
             expect(rendered_component).to have_link("Start sprint")
           end
+        end
+      end
+    end
+  end
+
+  describe "dates" do
+    let(:start_date) { Date.new(2025, 1, 15) }
+    let(:finish_date) { Date.new(2025, 1, 29) }
+    let(:started_at) { Time.utc(2025, 1, 16, 9, 30) }
+    let(:completed_at) { Time.utc(2025, 1, 30, 17, 45) }
+
+    context "when the sprint is in planning" do
+      let(:sprint) { create(:sprint, :in_planning, project:, start_date:, finish_date:) }
+
+      it "shows the planned dates without marking them" do
+        expect(rendered_component).to have_element(:time, datetime: "2025-01-15")
+        expect(rendered_component).to have_element(:time, datetime: "2025-01-29")
+        expect(rendered_component).to have_no_text("(planned)")
+      end
+
+      context "without dates" do
+        let(:start_date) { nil }
+        let(:finish_date) { nil }
+
+        it "shows no dates" do
+          expect(rendered_component).to have_no_element(:time)
+        end
+      end
+    end
+
+    context "when the sprint is active" do
+      let(:sprint) { create(:sprint, :active, project:, start_date:, finish_date:, started_at:) }
+
+      it "shows the actual start with its timestamp as title and the planned finish" do
+        expect(rendered_component).to have_element(:time, datetime: "2025-01-16T09:30:00Z", title: true)
+        expect(rendered_component).to have_element(:time, datetime: "2025-01-29")
+        expect(rendered_component).to have_no_element(:time, datetime: "2025-01-15")
+      end
+    end
+
+    context "when the sprint is completed" do
+      let(:sprint) do
+        create(:sprint, :completed, project:, start_date:, finish_date:, started_at:, completed_at:)
+      end
+
+      it "shows the actual start and finish with their timestamps as titles" do
+        expect(rendered_component).to have_element(:time, datetime: "2025-01-16T09:30:00Z", title: true)
+        expect(rendered_component).to have_element(:time, datetime: "2025-01-30T17:45:00Z", title: true)
+      end
+
+      context "without planned dates" do
+        let(:start_date) { nil }
+        let(:finish_date) { nil }
+
+        it "still shows the actual start and finish" do
+          expect(rendered_component).to have_element(:time, datetime: "2025-01-16T09:30:00Z")
+          expect(rendered_component).to have_element(:time, datetime: "2025-01-30T17:45:00Z")
         end
       end
     end

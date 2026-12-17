@@ -64,6 +64,8 @@ ro:
   attributes:
     budget: Buget
   budgets:
+    labor_budget_items:
+      no_rate_at_fixed_date: No hourly rate on %{date}
     widgets:
       budget_by_cost_type:
         blankslate:
@@ -78,9 +80,9 @@ ro:
           zero: No budget data.
         count_caption_with_subitems:
           portfolio:
-            one: Data aggregated from %{count} budget included in this portfolio and its subitems.
-            other: Data aggregated from %{count} budgets included in this portfolio and its subitems.
-            zero: No budget data.
+            one: Date agregate din bugetul %{count} incluse în acest portofoliu și subelementele sale.
+            other: Date agregate din bugetele %{count} incluse în acest portofoliu și subelementele sale.
+            zero: Nu există date privind bugetul.
           program:
             one: Data aggregated from %{count} budget included in this program and its subitems.
             other: Data aggregated from %{count} budgets included in this program and its subitems.
@@ -109,7 +111,7 @@ ro:
   events:
     budget: Buget editat
   help_click_to_edit: Câmpul %s este gol. Click aici pentru a-l edita.
-  help_currency_format: Formatul valorilor valutare afișate. %n este înlocuit cu valoarea monedei, %u este înlocuit cu unitatea monetară.
+  help_currency_format: Format of displayed currency values. %n is replaced with the currency value, %u is replaced with the currency unit.
   help_override_rate: Introdu o valoare aici pentru a înlocui rata implicită.
   label_budget_available: Buget disponibil
   label_budget_details: Detalii buget

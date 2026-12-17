@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -44,7 +43,7 @@ RSpec.describe Projects::CopyService, "integration", type: :model do
   end
   let(:only_args) { %w[work_packages boards] }
   let(:target_project_params) do
-    { name: "Some name", identifier: "some-identifier" }
+    { name: "Some name", identifier: attributes_for(:project)[:identifier] }
   end
   let(:params) do
     { target_project_params:, only: only_args }

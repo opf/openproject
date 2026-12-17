@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -85,7 +84,7 @@ RSpec.describe "show default model", :js, with_config: { edition: "bim" } do
 
       # Check the order of work packages: Latest first
       expect(show_default_page.find_all(".op-wp-single-card--content-id").map(&:text)).to(
-        eql(["##{new_work_package.id}", "##{old_work_package.id}"])
+        eql([new_work_package.formatted_id, old_work_package.formatted_id])
       )
     end
   end

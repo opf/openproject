@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -45,6 +44,29 @@ RSpec.describe TabsHelper do
       partial: "avatars/users/avatar_tab",
       path: "/users/2/edit/avatar",
       label: :label_avatar }
+  end
+
+  describe "render_tabs" do
+    it "renders a Blankslate when there are no tabs" do
+      rendered = helper.render_tabs([])
+
+      expect(rendered).to have_heading(I18n.t(:label_no_data), level: 3)
+      expect(rendered).to have_css(".blankslate")
+      expect(rendered).to have_no_css("p.nodata")
+    end
+
+    it "renders the tab partial when tabs are available" do
+      tabs = [{ name: "avatar", label: :label_avatar }]
+      form = Object.new
+      allow(helper).to receive(:selected_tab).with(tabs).and_return(tabs.first)
+      allow(helper).to receive(:render).with(
+        partial: "common/tabs",
+        locals: { f: form, tabs:, selected_tab: tabs.first },
+        formats: [:html]
+      ).and_return("Tabs")
+
+      expect(helper.render_tabs(tabs, form)).to eq("Tabs")
+    end
   end
 
   describe "tabs_for_key" do

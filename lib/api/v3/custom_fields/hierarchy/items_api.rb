@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,32 +30,28 @@ module API
     module CustomFields
       module Hierarchy
         class ItemsAPI < ::API::OpenProjectAPI
-          include Dry::Monads[:result]
+          helpers ::API::V3::CustomFields::ProjectSpecificValuesHelper
 
           helpers do
             def item_list(query)
               hierarchy_root = get_hierarchy_root(query)
+              start_item = params[:parent] ? hierarchy_root.self_and_descendants.find(params[:parent]) : hierarchy_root
+              visible_ids = visible_value_ids(@custom_field)
+              raise ::API::Errors::NotFound if !start_item.root? && hidden_value?(start_item, visible_ids)
 
-              validation = GetItemsParameterContract.new(hierarchy_root:).call(params)
-              handle_validation_errors(validation) if validation.failure?
-
-              start_item = ::CustomField::Hierarchy::Item.find_by(id: validation[:parent]) || hierarchy_root
-              depth = validation[:depth] || -1
-
-              flat_tree(start_item, depth)
+              flat_tree(start_item, params[:depth], visible_ids)
             end
 
-            def flat_tree(item, depth)
-              ::CustomFields::Hierarchy::HierarchicalItemService
-                .new
-                .hashed_subtree(item:, depth:)
-                .either(
-                  ->(value) { ::CustomFields::Hierarchy::HierarchicalItemAggregator.flatten_tree_hash(value) },
-                  ->(error) do
-                    msg = "#{I18n.t('api_v3.errors.code_500')} #{error}"
-                    raise ::API::Errors::SafeInternalError.new(msg)
-                  end
-                )
+            def flat_tree(item, depth, visible_ids)
+              limit_depth = depth + 1 if depth
+              tree = item.hash_tree(limit_depth:)
+              ActiveRecord::Associations::Preloader.new(records: tree_items(tree), associations: :project).call
+
+              HierarchicalItemAggregate.from_tree(tree, visible_ids:)
+            end
+
+            def tree_items(tree)
+              tree.flat_map { |item, children| [item, *tree_items(children)] }
             end
 
             def get_hierarchy_root(query)
@@ -68,18 +63,15 @@ module API
 
               items.first
             end
-
-            def handle_validation_errors(validation)
-              message = ""
-              validation.errors(full: true).to_h.each_value do |value|
-                message += "#{value.join(', ')}\n"
-              end
-
-              raise ::API::Errors::InvalidQuery.new(message.chomp)
-            end
           end
 
           resource :items do
+            params do
+              optional :parent, type: Integer
+              optional :depth, type: Integer, values: ->(depth) { depth >= 0 }
+              optional :include_subprojects, type: Grape::API::Boolean
+            end
+
             after_validation do
               unless @custom_field.hierarchical_list?
                 message = "Hierarchy items not available for custom fields of type #{@custom_field.field_format}."
@@ -98,7 +90,9 @@ module API
                 raise ::API::Errors::InvalidQuery.new(message)
               end
 
-              self_link = api_v3_paths.custom_field_items(@custom_field.id, params[:parent], params[:depth])
+              self_link = api_v3_paths.custom_field_items(@custom_field.id, params[:parent], params[:depth],
+                                                          project: params[:project],
+                                                          include_subprojects: params[:include_subprojects])
               HierarchyItemCollectionRepresenter.new(item_list(query), self_link:, current_user:)
             end
           end

@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -37,7 +36,7 @@ export class GridMoveService {
 
   public down(movedArea:GridWidgetArea|null, ignoreArea:GridWidgetArea) {
     const movedAreas:GridWidgetArea[] = [];
-    let remainingAreas:GridWidgetArea[] = this.layout.widgetAreas.slice(0);
+    let remainingAreas:GridWidgetArea[] = this.layout.widgetAreas().slice(0);
 
     if (ignoreArea) {
       remainingAreas = remainingAreas.filter((area) => area.guid !== ignoreArea.guid);
@@ -52,6 +51,7 @@ export class GridMoveService {
 
       movedArea = this.moveOneDown(movedAreas, remainingAreas);
     }
+    this.layout.publishGeometry();
   }
 
   private moveOneDown(anchorAreas:GridWidgetArea[], movableAreas:GridWidgetArea[]) {
@@ -66,8 +66,8 @@ export class GridMoveService {
       toMoveArea.startRow = anchorArea.endRow;
       toMoveArea.endRow = toMoveArea.startRow + areaHeight;
 
-      if (this.layout.numRows < toMoveArea.endRow - 1) {
-        this.layout.numRows = toMoveArea.endRow - 1;
+      if (this.layout.numRows() < toMoveArea.endRow - 1) {
+        this.layout.extendRows(toMoveArea.endRow - 1);
       }
 
       return toMoveArea;
@@ -97,10 +97,6 @@ export class GridMoveService {
           toMoveArea = movableArea;
         }
       });
-
-      if (toMoveArea) {
-
-      }
     });
 
     if (toMoveArea !== null) {

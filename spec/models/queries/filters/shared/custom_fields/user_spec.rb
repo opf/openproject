@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -39,7 +38,7 @@ RSpec.describe Queries::Filters::Shared::CustomFields::User do
   let(:user) { create(:user, member_with_roles: { project => [role] }) }
 
   let(:custom_field) do
-    create(:user_wp_custom_field, projects: [project], types: [type])
+    create(:user_wp_custom_field, types: [type])
   end
 
   let(:shared_group_member) { create(:user) }
@@ -95,6 +94,19 @@ RSpec.describe Queries::Filters::Shared::CustomFields::User do
   context "when filtering by a user who is a member of the group set as the custom field value" do
     it "returns the work package, since the filtered user is a member of the CF's group" do
       expect(results_for(shared_group_member.id)).to contain_exactly(work_package_with_group_value)
+    end
+  end
+
+  describe "#value_objects" do
+    let(:invisible_user) { create(:user) }
+    let(:filter) do
+      query = build_stubbed(:query, project:)
+      query.add_filter(custom_field.column_name.to_sym, "=", [shared_group_member.id.to_s, invisible_user.id.to_s])
+      query.filter_for(custom_field.column_name.to_sym)
+    end
+
+    it "omits principals the current user cannot see" do
+      expect(filter.value_objects).to contain_exactly(shared_group_member)
     end
   end
 end

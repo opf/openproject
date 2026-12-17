@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -123,7 +122,7 @@ RSpec.describe "API v3 Relation resource", content_type: :json do
       end
 
       it "responds with error" do
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
       end
 
       it "states the reason for the error" do
@@ -269,7 +268,7 @@ RSpec.describe "API v3 Relation resource", content_type: :json do
       end
 
       it "returns 422" do
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
       end
 
       it "indicates an error with the type attribute" do
@@ -293,7 +292,7 @@ RSpec.describe "API v3 Relation resource", content_type: :json do
       end
 
       it "returns 422" do
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
       end
 
       it "indicates an error with the `from` attribute" do
@@ -339,7 +338,7 @@ RSpec.describe "API v3 Relation resource", content_type: :json do
       let(:permissions) { [:view_work_packages] }
 
       it "returns 422" do
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
       end
     end
 
@@ -351,7 +350,7 @@ RSpec.describe "API v3 Relation resource", content_type: :json do
       let!(:to) { create(:work_package) }
 
       it "returns 422" do
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
       end
 
       it "indicates an error with the `to` attribute" do
@@ -402,7 +401,7 @@ RSpec.describe "API v3 Relation resource", content_type: :json do
       let(:permissions) { %i[view_work_packages] }
 
       it "returns 422" do
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
       end
 
       it "leaves the relation" do
@@ -506,7 +505,8 @@ RSpec.describe "API v3 Relation resource", content_type: :json do
             expect(last_response.body)
               .not_to include(secret_wp.subject)
             expect(last_response.body)
-              .not_to include(secret_relation.id.to_s)
+              .to be_json_eql("[]")
+              .at_path("_embedded/elements")
           end
         end
       end

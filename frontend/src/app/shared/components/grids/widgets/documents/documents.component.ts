@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -36,6 +35,7 @@ import { CurrentProjectService } from 'core-app/core/current-project/current-pro
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { DocumentResource } from '../../../../../../../../modules/documents/frontend/module/hal/resources/document-resource';
+import { NoteIconComponent } from '@openproject/octicons-angular';
 
 @Component({
   selector: 'op-documents-widget',
@@ -44,6 +44,8 @@ import { DocumentResource } from '../../../../../../../../modules/documents/fron
   standalone: false,
 })
 export class WidgetDocumentsComponent extends AbstractWidgetComponent implements OnInit {
+  protected readonly noResultsIcon = NoteIconComponent;
+
   readonly halResource = inject(HalResourceService);
   readonly pathHelper = inject(PathHelperService);
   readonly apiV3Service = inject(ApiV3Service);
@@ -63,9 +65,9 @@ export class WidgetDocumentsComponent extends AbstractWidgetComponent implements
 
   ngOnInit() {
     this.halResource
-      .get<CollectionResource>(this.documentsUrl)
+      .get<CollectionResource<DocumentResource>>(this.documentsUrl)
       .subscribe((collection) => {
-        this.entries = collection.elements as DocumentResource[];
+        this.entries = collection.elements;
         this.entriesLoaded = true;
 
         this.cdr.detectChanges();
@@ -81,11 +83,11 @@ export class WidgetDocumentsComponent extends AbstractWidgetComponent implements
   }
 
   public documentCreated(document:DocumentResource) {
-    return this.timezone.formattedDatetime(document.createdAt);
+    return this.timezone.formattedDatetime(document.createdAt as string);
   }
 
   public documentDescription(document:DocumentResource) {
-    return this.domSanitizer.sanitize(SecurityContext.HTML, document.description.html);
+    return this.domSanitizer.sanitize(SecurityContext.HTML, (document.description as { html:string }).html);
   }
 
   public get noEntries() {

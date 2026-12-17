@@ -23,10 +23,15 @@
 es:
   js:
     button_log_costs: Registrar costos unitarios
+    costs:
+      widgets:
+        actual_costs:
+          chart_label: Gráfico de costes reales por mes
+          chart_month: "%{month}: %{values}"
+          chart_summary: 'Costes reales por mes: %{months}.'
+          chart_value: "%{label}: %{value}"
     label_hour: hora
     label_hours: horas
-    myTimeTracking:
-      noSpecificTime: No se ha especificado el tiempo
     text_are_you_sure: "¿Estás seguro?"
     work_packages:
       properties:

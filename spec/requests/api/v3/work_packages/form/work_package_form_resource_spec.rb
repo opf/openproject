@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -197,6 +196,83 @@ RSpec.describe "API v3 Work package form resource" do
               it_behaves_like "valid payload with initial values"
 
               it_behaves_like "having no errors"
+            end
+
+            describe "labels" do
+              let(:label) { create(:label) }
+              let(:params) do
+                valid_params.merge(_links: { labels: [{ href: api_v3_paths.label(label.id) }] })
+              end
+
+              include_context "with post request"
+
+              it_behaves_like "having no errors"
+
+              it "echoes the pending labels back" do
+                expect(last_response.body)
+                  .to be_json_eql(api_v3_paths.label(label.id).to_json)
+                        .at_path("_embedded/payload/_links/labels/0/href")
+              end
+
+              it "does not persist them" do
+                expect(Labeling.where(labelable: work_package)).not_to exist
+              end
+
+              context "with a title for a label that does not exist yet" do
+                let(:params) do
+                  valid_params.merge(_links: { labels: [{ href: nil, title: "Needs triage" }] })
+                end
+
+                it_behaves_like "having no errors"
+
+                it "echoes the pending name back without a href" do
+                  expect(last_response.body)
+                    .to be_json_eql({ href: nil, title: "Needs triage" }.to_json)
+                          .at_path("_embedded/payload/_links/labels/0")
+                end
+
+                it "creates neither the label nor the labeling" do
+                  expect(Label.where(name: "Needs triage")).not_to exist
+                  expect(Labeling.where(labelable: work_package)).not_to exist
+                end
+              end
+
+              context "with a title for a label that does not exist yet by a user the work package is shared with" do
+                let(:current_user) do
+                  create(:user).tap do |user|
+                    create(:work_package_member,
+                           principal: user,
+                           entity: work_package,
+                           roles: [create(:edit_work_package_role)])
+                  end
+                end
+                let(:params) do
+                  valid_params.merge(_links: { labels: [{ href: nil, title: "Needs triage" }] })
+                end
+
+                it_behaves_like "having no errors"
+
+                it "creates no label" do
+                  expect(Label.count).to eq(0)
+                end
+              end
+
+              context "with a title matching an existing label in different casing" do
+                let(:label) { create(:label, name: "Needs triage") }
+                let(:params) do
+                  valid_params.merge(_links: { labels: [{ href: nil, title: label.name.upcase }] })
+                end
+
+                it "echoes the existing label's href" do
+                  expect(last_response.body)
+                    .to be_json_eql(api_v3_paths.label(label.id).to_json)
+                          .at_path("_embedded/payload/_links/labels/0/href")
+                end
+
+                it "does not create another label" do
+                  expect(Label.count).to eq(1)
+                end
+              end
             end
 
             context "for invalid content" do
@@ -462,6 +538,16 @@ RSpec.describe "API v3 Work package form resource" do
                   end
                 end
 
+                shared_examples_for "naming the principal" do
+                  include_context "with post request"
+
+                  it "responds with the #{property}'s name" do
+                    expect(subject.body)
+                      .to be_json_eql(principal.name.to_json)
+                      .at_path("_embedded/payload/_links/#{property}/title")
+                  end
+                end
+
                 context "valid #{property}" do
                   shared_examples_for "valid user assignment" do
                     include_context "with post request"
@@ -481,12 +567,15 @@ RSpec.describe "API v3 Work package form resource" do
 
                   context "for existing user" do
                     let(:user_link) { api_v3_paths.user visible_user.id }
+                    let(:principal) { visible_user }
 
                     it_behaves_like "valid user assignment"
+                    it_behaves_like "naming the principal"
                   end
 
                   context "for existing group" do
                     let(:user_link) { api_v3_paths.group group.id }
+                    let(:principal) { group }
                     let(:group) { create(:group) }
                     let(:role) { create(:project_role, permissions: %i[work_package_assigned]) }
                     let(:group_member) do
@@ -501,6 +590,7 @@ RSpec.describe "API v3 Work package form resource" do
                     end
 
                     it_behaves_like "valid user assignment"
+                    it_behaves_like "naming the principal"
                   end
 
                   context "for existing placeholder_user" do
@@ -509,22 +599,50 @@ RSpec.describe "API v3 Work package form resource" do
                       create(:placeholder_user,
                              member_with_permissions: { project => %i[work_package_assigned] })
                     end
+                    let(:principal) { placeholder_user }
 
                     it_behaves_like "valid user assignment"
+                    it_behaves_like "naming the principal"
                   end
                 end
 
                 context "invalid #{property}" do
+                  shared_examples_for "treating the principal as inexistent" do
+                    it_behaves_like "valid payload"
+
+                    it_behaves_like "having an error", property
+
+                    it "reports the #{property} as not existing" do
+                      expect(parse_json(subject.body, "_embedded/validationErrors/#{property}/message"))
+                        .to include("does not exist")
+                    end
+
+                    it "unsets the #{property}" do
+                      expect(subject.body).to be_json_eql(nil.to_json).at_path(path)
+                    end
+                  end
+
                   context "for non-existing user" do
                     let(:user_link) { api_v3_paths.user(not_existing_id(User)) }
 
                     include_context "with post request"
 
-                    it_behaves_like "valid payload"
+                    it_behaves_like "treating the principal as inexistent"
+                  end
 
-                    it_behaves_like "having an error", property
+                  context "for a user the current user cannot see" do
+                    let(:user_link) { api_v3_paths.user invisible_user.id }
+                    let(:invisible_user) do
+                      create(:user, member_with_permissions: { create(:project) => %i[work_package_assigned] })
+                    end
 
-                    it_behaves_like "having updated work package principal"
+                    include_context "with post request"
+
+                    it_behaves_like "treating the principal as inexistent"
+
+                    it "does not disclose the user's name" do
+                      expect(subject.body).not_to include(invisible_user.name)
+                    end
                   end
 
                   context "for wrong resource" do
@@ -817,9 +935,8 @@ RSpec.describe "API v3 Work package form resource" do
                 let(:params) { valid_params.merge(cf_param) }
 
                 before do
-                  project.work_package_custom_fields << custom_field
                   project.save!
-                  work_package.type.default_variant.custom_fields << custom_field
+                  work_package.type.default_variant.custom_field_ids |= [custom_field.id]
                   work_package.save!
 
                   login_as(current_user)
@@ -837,7 +954,6 @@ RSpec.describe "API v3 Work package form resource" do
                          field_format: "string",
                          name: "Department",
                          is_required: true,
-                         projects: [project],
                          types: [work_package.type])
                 end
 
@@ -903,6 +1019,27 @@ RSpec.describe "API v3 Work package form resource" do
                       .to be_json_eql("Engineering".to_json)
                       .at_path("_embedded/payload/customField#{required_custom_field.id}")
                   end
+                end
+              end
+
+              context "when a user custom field is set to a group the current user cannot see" do
+                let!(:user_custom_field) do
+                  create(:user_wp_custom_field, types: [work_package.type])
+                end
+                let(:invisible_group) { create(:group, member_with_roles: { create(:project) => create(:project_role) }) }
+                let(:params) do
+                  valid_params.merge(
+                    _links: { user_custom_field.attribute_name(:camel_case) => { href: api_v3_paths.group(invisible_group.id) } }
+                  )
+                end
+
+                include_context "with post request"
+
+                it "renders an empty link without the group's name or type" do
+                  expect(subject.body)
+                    .to be_json_eql({ href: nil, title: nil }.to_json)
+                    .at_path("_embedded/payload/_links/#{user_custom_field.attribute_name(:camel_case)}")
+                  expect(subject.body).not_to include(invisible_group.name)
                 end
               end
             end

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -52,7 +51,8 @@ module NoResultsHelper
   def no_results_box(action_url:         nil,
                      display_action:     false,
                      custom_title:       nil,
-                     custom_action_text: nil)
+                     custom_action_text: nil,
+                     title_tag:          :h3)
     title_text = custom_title || t(".no_results_title_text", cascade: true) || ""
     action_text = if display_action
                     custom_action_text || t(".no_results_content_text")
@@ -64,6 +64,7 @@ module NoResultsHelper
     render partial: "/common/no_results",
            locals: {
              title_text:,
+             title_tag:,
              action_text:,
              action_url:
            },

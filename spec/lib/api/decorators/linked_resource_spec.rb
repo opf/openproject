@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -126,13 +125,13 @@ RSpec.describe API::Decorators::LinkedResource do
         Class.new(API::Decorators::Single) do
           include API::Decorators::LinkedResource
 
-          associated_resources :included_things, v3_path: :user, representer: klass
+          associated_resources :effective_included_things, as: :included_things, v3_path: :user, representer: klass
           associated_resources :excluded_things, v3_path: :user, representer: klass
         end
       end
       let(:model) do
         Struct
-          .new(:included_things, :excluded_things)
+          .new(:effective_included_things, :excluded_things)
           .new([included_thing], [excluded_thing])
       end
 
@@ -217,6 +216,63 @@ RSpec.describe API::Decorators::LinkedResource do
         expect(json).not_to have_json_path("_embedded/thing")
       end
     end
+
+    context "when the representer is cached" do
+      let(:representer_class) do
+        klass = thing_representer_class
+        Class.new(API::Decorators::Single) do
+          include API::Decorators::LinkedResource
+          include API::Caching::CachedRepresenter
+
+          associated_visible_resource :thing, v3_path: :thing, representer: klass,
+                                              undisclosed_title: :"api_v3.undisclosed.parent"
+        end
+      end
+
+      let(:other_user) { create(:user) }
+
+      before do
+        allow(thing).to receive(:visible?).with(current_user).and_return(true)
+        allow(thing).to receive(:visible?).with(other_user).and_return(false)
+      end
+
+      def rendered_for(user)
+        representer_class.new(model, current_user: user, embed_links: true).to_json
+      end
+
+      it "renders the link for the user the representer is rendered for" do
+        expect(rendered_for(current_user))
+          .to be_json_eql("/api/v3/things/42".to_json).at_path("_links/thing/href")
+        expect(rendered_for(other_user))
+          .to be_json_eql(API::V3::URN_UNDISCLOSED.to_json).at_path("_links/thing/href")
+      end
+
+      it "renders the link for the user the representer is rendered for, in reverse order" do
+        expect(rendered_for(other_user))
+          .to be_json_eql(API::V3::URN_UNDISCLOSED.to_json).at_path("_links/thing/href")
+        expect(rendered_for(current_user))
+          .to be_json_eql("/api/v3/things/42".to_json).at_path("_links/thing/href")
+      end
+    end
+  end
+
+  describe "#parse_new_record_titles_from_fragment" do
+    subject(:titles) { representer.new(represented, current_user:).send(:parse_new_record_titles_from_fragment, fragment) }
+
+    let(:fragment) do
+      [
+        { "href" => "/api/v3/users/1", "title" => "Existing" },
+        { "href" => nil, "title" => "First" },
+        { "title" => { "a" => 1 } },
+        { "href" => "", "title" => "Second" },
+        { "href" => nil, "title" => " " },
+        { "href" => nil }
+      ]
+    end
+
+    it "returns the titles of href-less entries with a non-blank string title, in order" do
+      expect(titles).to eq(%w[First Second])
+    end
   end
 
   describe "#from_hash" do
@@ -239,6 +295,20 @@ RSpec.describe API::Decorators::LinkedResource do
         {
           "_links" => {
             "foo" => "https://example.com"
+          }
+        }
+      end
+
+      it "raises an error" do
+        expect { subject }.to raise_error(API::Errors::BadRequest)
+      end
+    end
+
+    context "when passing a link array containing strings" do
+      let(:input_hash) do
+        {
+          "_links" => {
+            "foo" => ["https://example.com"]
           }
         }
       end

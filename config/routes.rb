@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,6 +30,13 @@
 Rails.application.routes.draw do
   root to: "homescreen#index", as: "home"
   rails_relative_url_root = OpenProject::Configuration["rails_relative_url_root"] || ""
+
+  constraints(->(_) { OpenProject::FeatureDecisions.progressive_web_app_active? }) do
+    get "manifest" => "pwa/manifest#show", as: :pwa_manifest, format: false
+    get "offline" => "pwa/offline#show", as: :pwa_offline, format: false
+  end
+
+  get "service-worker" => "pwa/service_worker#show", as: :pwa_service_worker, format: false
 
   # Route for error pages
   get "/404", to: "errors#not_found"
@@ -66,13 +72,14 @@ Rails.application.routes.draw do
   # Redirect wp short url for work packages to full URL
   get "/wp(/)" => redirect("#{rails_relative_url_root}/work_packages")
   get "/wp/*rest" => redirect { |params, _req|
-    "#{rails_relative_url_root}/work_packages/#{URI::RFC2396_Parser.new.escape(params[:rest])}"
+    target = "#{rails_relative_url_root}/work_packages/#{URI::RFC2396_Parser.new.escape(params[:rest])}"
+    params[:format].to_s.match?(/\A[A-Za-z0-9]+\z/) ? "#{target}.#{params[:format]}" : target
   }, as: :work_package_short
 
   # Add catch method for Rack OmniAuth to allow route helpers
   # Note: This renders a 404 in rails but is caught by omniauth in Rack before
   get "/auth/failure", to: "omni_auth_login#failure", as: "omni_auth_failure"
-  get "/auth/:provider", to: proc { [404, {}, [""]] }, as: "omni_auth_start"
+  match "/auth/:provider", to: proc { [404, {}, [""]] }, as: "omni_auth_start", via: %i[get post]
   match "/auth/:provider/callback", to: "omni_auth_login#callback", as: "omni_auth_callback", via: %i[get post]
 
   scope ".well-known" do
@@ -80,15 +87,6 @@ Rails.application.routes.draw do
     get "oauth-protected-resource", to: "oauth_metadata#protected_resource", as: :protected_resource_metadata
 
     get "openproject-metadata", to: "openproject_metadata#show"
-  end
-
-  # In case assets are actually delivered by a node server (e.g. in test env)
-  # forward requests to the proxy
-  if FrontendAssetHelper.assets_proxied?
-    match "/assets/frontend/*appendix",
-          to: redirect("#{FrontendAssetHelper.cli_proxy}/assets/frontend/%{appendix}", status: 307),
-          format: false,
-          via: :all
   end
 
   # Shared route concerns
@@ -122,7 +120,11 @@ Rails.application.routes.draw do
     get "/logout", action: "logout", as: "signout"
 
     get "/sso", action: "auth_source_sso_failed", as: "sso_failure"
+  end
 
+  get "/login/omniauth/:provider", to: "omni_auth_start#show", as: "omniauth_login"
+
+  scope controller: "account" do
     get "/login/:stage/failure", action: "stage_failure", as: "stage_failure"
     get "/login/:stage/:secret", action: "stage_success", as: "stage_success"
 
@@ -156,42 +158,53 @@ Rails.application.routes.draw do
 
   # Configuring one variant of a type, from administration or from the settings of a project
   # that owns one.
-  concern :type_variant_configuration do
-    # ProjectsTabController turns a project away: which projects use a type is instance-wide.
-    resource :projects, controller: "projects_tab", only: %i[edit update] do
-      collection do
-        post :enable_all, to: "projects_tab#enable_all_projects"
+  concern :type_variant_configuration do |options|
+    administration = !options[:project_scoped]
 
-        get :new_link
-        get :tree
-        post :link
-        delete :unlink
+    resources :settings, controller: "settings_tab", only: %i[index]
 
-        get :new_switch
-        post :switch
+    if administration
+      resource :projects, controller: "projects_tab", only: %i[edit] do
+        collection do
+          post :enable_all, to: "projects_tab#enable_all_projects"
+        end
+
+        scope module: :projects_tab do
+          resource :link, only: %i[new create destroy] do
+            scope module: :links do
+              resource :deletion, only: %i[new]
+              resources :candidates, only: %i[index]
+            end
+          end
+
+          resource :switch, only: %i[new create] do
+            resource :confirmation, only: %i[new], module: :switches
+            resource :impact, only: %i[create], module: :switches
+          end
+
+          resource :menu, only: %i[show]
+        end
       end
     end
 
     resource :details, controller: "details_tab", only: %i[update edit]
 
-    resource :form_configuration, only: %i[edit update], controller: "form_configuration_tab" do
-      get :reset_dialog
-      resources :groups, only: %i[create edit update destroy], controller: "form_configuration_groups_tab", param: :key do
-        collection do
-          post :add_group
-        end
+    resource :form_configuration, only: %i[edit], controller: "form_configuration_tab" do
+      get :change_dialog
+      patch :change
 
-        member do
-          post :cancel_edit
-          put :drop
-          put :move
-          patch :update_query
-        end
+      if administration
+        get :start_dialog
+        post :start
+
+        get :configure_dialog
+        post :configure
+        post :create
       end
-      resources :rows, only: %i[destroy], controller: "form_configuration_tab", param: :row_key do
+
+      resources :rows, only: [], controller: "form_configuration_tab", param: :row_key do
         member do
-          put :drop
-          put :move
+          put :toggle_required
         end
       end
     end
@@ -206,7 +219,6 @@ Rails.application.routes.draw do
 
     scope "link_config/:aspect", controller: "configuration_links", as: :configuration_link do
       get :dialog
-      post :confirm
       post :switch
     end
 
@@ -222,32 +234,41 @@ Rails.application.routes.draw do
       post :copy
     end
 
-    scope "dependents/:aspect", controller: "configuration_dependents", as: :configuration_dependents do
-      get :dialog
-    end
-
     scope "exclusions/:aspect", controller: "excluded_elements", as: :excluded_element do
       post :toggle
     end
 
     resource :workflow, controller: "workflow_tab", only: %i[edit] do
-      resource :matrix, only: %i[show update], controller: "/workflows/matrix" do
-        get :status_dialog
-        post :confirm_statuses
+      get :change_dialog
+      patch :change
+
+      if administration
+        get :start_dialog
+        post :start
+
+        get :configure_dialog
+        post :configure
+        post :create
       end
 
-      resource :copy, only: %i[new], controller: "/workflows/copies" do
-        resource :from_variant, only: %i[create], controller: "/workflows/copies/from_variants"
-        resource :from_role, only: %i[create], controller: "/workflows/copies/from_roles"
+      resource :matrix, only: administration ? %i[show update] : %i[show], controller: "/workflows/matrix" do
+        if administration
+          get :status_dialog
+          post :confirm_statuses
+        end
+      end
+
+      if administration
+        resource :copy, only: %i[new], controller: "/workflows/copies" do
+          resource :from_role, only: %i[create], controller: "/workflows/copies/from_roles"
+        end
       end
     end
 
-    resources :pdf_export_template, only: %i[],
-                                    controller: "pdf_export_template",
-                                    path: "pdf_export" do
+    resources :pdf_export_template, only: %i[], controller: "pdf_export_template", path: "pdf_export" do
       member do
         post :toggle
-        put :drop
+        put :move
         get :edit_settings
         patch :update_settings
       end
@@ -259,18 +280,20 @@ Rails.application.routes.draw do
       end
     end
 
-    resource :creation_wizard, controller: "creation_wizard", only: %i[show update]
+    resource :creation_wizard, controller: "creation_wizard", only: %i[show update] do
+      get :projects if administration
+    end
   end
 
-  resources :types, module: "work_package_types", except: [:update] do
+  resources :types, module: "work_package_types", only: %i[index destroy] do
     collection do
-      post "move/:id", action: "move", as: :move
       get :workflow_summary, to: "/workflows/summaries#show"
     end
 
     member do
       get :menu
-      put :drop
+      get :deletion_dialog
+      put :move
       post :duplicate
     end
   end
@@ -278,43 +301,142 @@ Rails.application.routes.draw do
   # `only: []` so this resource does not shadow the project's own types page, which has its own
   # controller.
   resources :types, only: [], module: "work_package_types" do
-    # The project has to stay behind the type. Ahead of it, an optional segment takes any
-    # positional argument for itself, silently naming a type's id as a project.
     nested do
-      scope "(in-project/:in_project_id)" do
-        resources :variants, controller: "variants", only: %i[index destroy] do
-          member do
-            get :menu
-            post :make_default
-            post :remove_default
-            get :deletion_dialog
-            post :deletion_preview
-          end
-        end
+      concerns :type_variant_configuration
+    end
 
-        scope "(variants/:variant_id)" do
-          concerns :type_variant_configuration
-        end
+    resources :variants, only: %i[index destroy] do
+      collection do
+        get :comparison
+
+        get "creation_wizard/new", to: "creation_wizard#new", as: :new_creation_wizard
+        post "creation_wizard", to: "creation_wizard#create", as: :creation_wizard
+      end
+
+      member do
+        get :menu
+        post :make_default
+        post :remove_default
+        get :convert_to_global_dialog
+        post :convert_to_global
+        get :deletion_dialog
+        post :deletion_preview
+      end
+
+      nested do
+        concerns :type_variant_configuration
       end
     end
 
     collection do
-      scope "(in-project/:in_project_id)" do
-        get "creation_wizard/new", to: "creation_wizard#new", as: :new_creation_wizard
-        post "creation_wizard", to: "creation_wizard#create", as: :creation_wizard
+      get "creation_wizard/new", to: "creation_wizard#new", as: :new_creation_wizard
+      post "creation_wizard", to: "creation_wizard#create", as: :creation_wizard
+    end
+  end
+
+  scope "projects/:project_id/settings/work_packages", as: :project do
+    resources :types, only: [], module: "work_package_types" do
+      resources :variants, only: %i[destroy] do
+        collection do
+          get "creation_wizard/new", to: "creation_wizard#new", as: :new_creation_wizard
+          post "creation_wizard", to: "creation_wizard#create", as: :creation_wizard
+        end
+
+        nested do
+          concerns :type_variant_configuration, project_scoped: true
+        end
       end
     end
   end
 
-  resources :statuses, except: :show
+  resources :statuses, except: :show do
+    member do
+      put :move
+    end
+  end
 
-  get "custom_style/:digest/logo/:filename" => "custom_styles#logo_download",
+  resources :workflows, only: %i[index], controller: "workflows/index" do
+    collection do
+      get :projects_tree
+    end
+    member do
+      get :types_dialog
+    end
+  end
+
+  resources :workflows, only: %i[new create edit update destroy], controller: "workflows/workflows" do
+    collection do
+      get :configure_dialog
+      post :configure
+    end
+
+    member do
+      get :edit_dialog
+      get :deletion_dialog
+    end
+
+    resource :matrix, only: %i[show update], controller: "workflows/matrix" do
+      get :status_dialog
+      post :confirm_statuses
+    end
+
+    resource :copy, only: %i[new], controller: "workflows/copies" do
+      resource :from_role, only: %i[create], controller: "workflows/copies/from_roles"
+    end
+  end
+
+  resources :form_configurations, path: "forms", only: %i[index], controller: "form_configurations/index" do
+    collection do
+      get :projects_tree
+    end
+    member do
+      get :types_dialog
+    end
+  end
+
+  resources :form_configurations,
+            path: "forms",
+            only: %i[create edit update destroy],
+            controller: "form_configurations/form_configurations" do
+    collection do
+      get :configure_dialog
+      post :configure
+    end
+
+    member do
+      get :edit_dialog
+      get :reset_dialog
+      patch :reset
+      patch :mark_default
+    end
+
+    resource :group, only: %i[create edit update destroy], controller: "form_configurations/groups" do
+      post :add_group
+      post :cancel_edit
+      patch :update_query
+    end
+
+    resources :groups, only: [], controller: "form_configurations/groups" do
+      member do
+        put :move
+      end
+    end
+
+    resources :attributes, only: [], controller: "form_configurations/attributes" do
+      member do
+        put :move
+      end
+    end
+
+    resources :rows, only: %i[destroy], controller: "form_configurations/rows", param: :row_key
+  end
+
+  get "custom_style/:digest/logo/:field/:filename" => "custom_styles#logo_download",
       as: "custom_style_logo",
-      constraints: { filename: /[^\/]*/ }
-
-  get "custom_style/:digest/logo_mobile/:filename" => "custom_styles#logo_mobile_download",
-      as: "custom_style_logo_mobile",
-      constraints: { filename: /[^\/]*/ }
+      constraints: {
+        field: Regexp.union(CustomStyle::LOGO_FIELDS.values.flat_map(&:values).map(&:to_s)),
+        filename: /[^\/]*/
+      }
 
   get "custom_style/:digest/export_logo/:filename" => "custom_styles#export_logo_download",
       as: "custom_style_export_logo",
@@ -339,33 +461,17 @@ Rails.application.routes.draw do
   get "highlighting/styles(/:version_tag)" => "highlighting#styles",
       as: "highlighting_css_styles"
 
-  resources :custom_fields, except: :show do
-    member do
-      delete "options/:option_id", to: "custom_fields#delete_option", as: :delete_option_of
-
-      post :reorder_alphabetical
-
-      get :attribute_help_text
-      put :update_attribute_help_text
-
-      get :list_items
-    end
-
-    scope module: :admin do
-      scope module: :custom_fields do
-        resources :projects, controller: "/admin/custom_fields/custom_field_projects", only: %i[index new create]
-        resource :project, controller: "/admin/custom_fields/custom_field_projects", only: :destroy
-        resources :items, controller: "/admin/custom_fields/hierarchy/items" do
-          member do
-            get :change_parent, action: :change_parent_dialog
-            post :change_parent, action: :change_parent
-            get :delete, action: :deletion_dialog
-            get :item_actions
-            post :move
-            get :new_child, action: :new
-            post :new_child, action: :create
-          end
-        end
+  resources :custom_fields, only: :index
+  scope "admin/settings/work_package_custom_fields/:custom_field_id", as: :custom_field, module: "admin/custom_fields" do
+    resources :items, controller: "hierarchy/items" do
+      member do
+        get :change_parent, action: :change_parent_dialog
+        post :change_parent, action: :change_parent
+        get :delete, action: :deletion_dialog
+        get :item_actions
+        post :move
+        get :new_child, action: :new
+        post :new_child, action: :create
       end
     end
   end
@@ -409,6 +515,15 @@ Rails.application.routes.draw do
     end
   end
 
+  namespace :ai do
+    resources :text_transform_panes, only: %i[create show destroy], param: :uuid do
+      member do
+        post :apply
+        post :cancel
+      end
+    end
+  end
+
   namespace :projects do
     resource :menu, only: %i[show]
     resource :filters, only: %i[show]
@@ -419,7 +534,13 @@ Rails.application.routes.draw do
     resources :projects, only: :index do
       collection do
         get :frame
+        get :children
       end
+    end
+    resource :whats_new, only: :show, controller: "whats_new" do
+      get :dialog
+      post :seen
+      post :read
     end
   end
 
@@ -447,7 +568,7 @@ Rails.application.routes.draw do
           post :toggle
           post :update_name_settings
           post :update_submission_settings
-          post :update_artifact_export_settings
+          post :update_artefact_export_settings
           post :refresh_submission_form
           post :toggle_project_custom_field
           put :enable_all_of_section
@@ -475,20 +596,39 @@ Rails.application.routes.draw do
         resource :versions, only: %i[show]
         resource :storage, only: %i[show], controller: "storage"
         get :types, to: redirect("projects/%{project_id}/settings/work_packages/types")
-        get :custom_fields, to: redirect("projects/%{project_id}/settings/work_packages/custom_fields")
         get :categories, to: redirect("projects/%{project_id}/settings/work_packages/categories")
         resource :work_packages, only: %i[show]
         namespace :work_packages do
           resource :internal_comments, only: %i[show update]
           resources :types, only: %i[index new create destroy] do
-            patch :bulk_update, on: :collection
-
             resource :switch, only: %i[new create], controller: "types/switches" do
               resource :impact, only: :create, controller: "types/switches/impacts"
+              resource :confirmation, only: :new, controller: "types/switches/confirmations"
             end
           end
-          resource :custom_fields, only: %i[show update]
           resource :categories, only: %i[show update]
+          resources :custom_fields, only: %i[index] do
+            resources :values,
+                      controller: "custom_fields/values",
+                      only: %i[index new create edit update destroy] do
+              member do
+                post :toggle
+                post :make_global
+                get :deletion_dialog
+              end
+              collection do
+                post :enable_all
+                post :disable_all
+              end
+            end
+          end
+        end
+        resource :work_packages_import, only: %i[show create], controller: "work_packages_import" do
+          member do
+            get :status
+            get :template
+            get :problems
+          end
         end
       end
 
@@ -508,6 +648,7 @@ Rails.application.routes.draw do
     end
 
     member do
+      get :hover_card, to: "projects/hover_card#show"
       get "settings", to: redirect("projects/%{id}/settings/general/")
 
       get "export_project_initiation", to: "projects#export_project_initiation_pdf"
@@ -589,10 +730,11 @@ Rails.application.routes.draw do
       get "(/:tab)" => "work_packages#show", on: :member, as: "",
           constraints: { id: WorkPackage::SemanticIdentifier::ID_ROUTE_CONSTRAINT, state: /(?!(shares|copy|dialog)).+/ }
 
-      # states managed by client-side routing on work_package#index
-      get "(/*state)" => "work_packages#index", on: :collection, as: "", constraints: { state: /(?!(dialog|new)).+/ }
+      get "details/:work_package_id(/:tab)" => "work_packages#split_view", on: :collection, as: :details,
+          defaults: { tab: "overview" }, work_package_split_view: true,
+          constraints: { work_package_id: WorkPackage::SemanticIdentifier::ID_ROUTE_CONSTRAINT }
 
-      get "/create_new" => "work_packages#index", on: :collection, as: "new_split"
+      get "/create_new" => "work_packages#split_create", on: :collection, as: "new_split", work_package_split_create: true
     end
 
     namespace :work_packages do
@@ -609,16 +751,21 @@ Rails.application.routes.draw do
 
     resources :forums do
       resources :topics, controller: "messages", except: [:index] do
+        resource :accepted_solution, only: %i[create destroy], controller: "messages/accepted_solutions"
+
         member do
           get :quote
+          get :replies
           post :reply, as: "reply_to"
+        end
+
+        resource :work_package, only: %i[new create], controller: "messages/work_packages" do
+          post :refresh_form
         end
       end
 
       member do
-        get :confirm_destroy
-        get :move
-        post :move
+        put :move
       end
     end
 
@@ -685,6 +832,7 @@ Rails.application.routes.draw do
     member do
       get "/hover_card" => "project_phases/hover_card#show", as: "hover_card"
     end
+    resource :status, only: :update, controller: "project_phases/status"
   end
 
   resources :admin, controller: :admin, only: :index do
@@ -694,6 +842,8 @@ Rails.application.routes.draw do
       post :test_email
     end
   end
+
+  get "/roles/:role_id/permissions_dialog" => "roles/permissions_dialogs#show", as: :role_permissions_dialog
 
   scope "admin" do
     resource :announcements, only: %i[edit update]
@@ -718,8 +868,11 @@ Rails.application.routes.draw do
       end
     end
 
-    delete "design/logo" => "custom_styles#logo_delete", as: "custom_style_logo_delete"
-    delete "design/logo_mobile" => "custom_styles#logo_mobile_delete", as: "custom_style_logo_mobile_delete"
+    delete "design/logo/:field" => "custom_styles#logo_delete",
+           as: "custom_style_logo_delete",
+           constraints: {
+             field: Regexp.union(CustomStyle::LOGO_FIELDS.values.flat_map(&:values).map(&:to_s))
+           }
     delete "design/export_logo" => "custom_styles#export_logo_delete", as: "custom_style_export_logo_delete"
     delete "design/export_cover" => "custom_styles#export_cover_delete", as: "custom_style_export_cover_delete"
     delete "design/export_footer" => "custom_styles#export_footer_delete", as: "custom_style_export_footer_delete"
@@ -733,6 +886,7 @@ Rails.application.routes.draw do
     delete "design/touch_icon" => "custom_styles#touch_icon_delete", as: "custom_style_touch_icon_delete"
     post "design/colors" => "custom_styles#update_colors", as: "update_design_colors"
     post "design/themes" => "custom_styles#update_themes", as: "update_design_themes"
+    post "design/themes/confirm" => "custom_styles#confirm_theme", as: "confirm_design_theme"
     post "design/export_cover_text_color" => "custom_styles#update_export_cover_text_color",
          as: "update_custom_style_export_cover_text_color"
 
@@ -756,6 +910,11 @@ Rails.application.routes.draw do
     end
 
     resources :roles, except: %i[show] do
+      member do
+        get :deletion_dialog
+        put :drop
+      end
+
       collection do
         put "/" => "roles#bulk_update"
         get :report
@@ -774,7 +933,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :custom_actions, except: :show
+    resources :automations, except: :show
 
     namespace :oauth do
       resources :applications do
@@ -805,6 +964,11 @@ Rails.application.routes.draw do
       resource :incoming_mails, controller: "/admin/settings/incoming_mails_settings", only: %i[show update]
       resource :aggregation, controller: "/admin/settings/aggregation_settings", only: %i[show update]
       resource :mail_notifications, controller: "/admin/settings/mail_notifications_settings", only: %i[show update]
+      resource :push_notifications, controller: "/admin/settings/push_notifications_settings", only: %i[show update] do
+        post :check
+        get :renew_key_dialog
+        post :renew_key
+      end
       resource :api, controller: "/admin/settings/api_settings", only: %i[show update]
       # It is important to have this named something else than "work_packages".
       # Otherwise the angular ui-router will also recognize that as a WorkPackage page and apply according classes.
@@ -831,8 +995,7 @@ Rails.application.routes.draw do
                 controller: "/admin/settings/project_phase_definitions",
                 except: :show do
         member do
-          patch :move
-          put :drop # should be patch, but requires passing method to generic-drag-and-drop controller
+          put :move
         end
       end
       resources :project_custom_fields, controller: "/admin/settings/project_custom_fields" do
@@ -855,6 +1018,8 @@ Rails.application.routes.draw do
           put :update_attribute_help_text
 
           get :list_items
+
+          get :deletion_dialog
         end
 
         resources :items, controller: "/admin/settings/project_custom_fields/hierarchy/items" do
@@ -889,13 +1054,13 @@ Rails.application.routes.draw do
         member do
           delete "options/:option_id", action: "delete_option", as: :delete_option_of
           post :reorder_alphabetical
-          put :move
-          put :drop
 
           get :attribute_help_text
           put :update_attribute_help_text
 
           get :list_items
+
+          get :deletion_dialog
         end
 
         resources :items, controller: "/admin/settings/user_custom_fields/hierarchy/items" do
@@ -914,20 +1079,82 @@ Rails.application.routes.draw do
       resources :user_custom_field_sections, controller: "/admin/settings/user_custom_field_sections",
                                              only: %i[create update destroy] do
         member do
-          put :move
           put :drop
         end
         collection do
           get :new_link
         end
-        resources :built_in_attributes,
-                  controller: "/admin/settings/user_custom_field_sections/built_in_attributes",
-                  param: :key,
-                  only: [] do
+      end
+
+      resources :user_custom_field_section_fields,
+                controller: "/admin/settings/user_custom_field_sections/fields",
+                param: :key, only: [] do
+        member do
+          put :drop
+          get :move_dialog
+        end
+      end
+
+      resources :work_package_custom_fields, controller: "/admin/settings/work_package_custom_fields" do
+        member do
+          delete "options/:option_id", action: "delete_option", as: :delete_option_of
+          post :reorder_alphabetical
+
+          get :attribute_help_text
+          put :update_attribute_help_text
+
+          get :list_items
+          get :projects
+
+          get :forms
+          get :types_and_variants
+
+          get :deletion_dialog
+        end
+
+        resources :project_specific_values,
+                  path: "projects/:project_id",
+                  controller: "/admin/settings/work_package_custom_fields/project_specific_values",
+                  only: %i[index new create edit update destroy] do
           member do
-            put :move
-            put :drop
+            post :toggle
+            post :make_global
+            get :deletion_dialog
           end
+          collection do
+            post :enable_all
+            post :disable_all
+          end
+        end
+      end
+
+      resources :version_custom_fields, controller: "/admin/settings/version_custom_fields" do
+        member do
+          delete "options/:option_id", action: "delete_option", as: :delete_option_of
+          post :reorder_alphabetical
+          put :drop
+
+          get :attribute_help_text
+          put :update_attribute_help_text
+
+          get :list_items
+
+          get :deletion_dialog
+        end
+      end
+
+      resources :group_custom_fields, controller: "/admin/settings/group_custom_fields" do
+        member do
+          delete "options/:option_id", action: "delete_option", as: :delete_option_of
+          post :reorder_alphabetical
+          put :drop
+
+          get :attribute_help_text
+          put :update_attribute_help_text
+
+          get :list_items
+
+          get :deletion_dialog
         end
       end
 
@@ -957,12 +1184,13 @@ Rails.application.routes.draw do
 
     namespace :import do
       get "/", to: redirect("/admin/import/jira")
-      resources :jira, controller: "/admin/import/jira/instances" do
+      resources :jira, controller: "/admin/import/jira" do
         collection do
-          post :test
+          post :test_connection
         end
         member do
-          delete :delete_token
+          patch :test_connection
+          delete :clear_credential
         end
         resources :run, controller: "/admin/import/jira/import_runs", module: :jiras, except: %i[new index] do
           member do
@@ -1005,7 +1233,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :text_transform_actions, except: :show do
+    resources :text_actions, except: :show do
       member do
         get :deletion_dialog
         post :toggle
@@ -1015,7 +1243,17 @@ Rails.application.routes.draw do
       collection do
         put :enable_all
         put :disable_all
-        post :toggle_setting
+      end
+    end
+
+    resources :labels, only: %i[index create update destroy] do
+      collection do
+        get :search, defaults: { format: :turbo_stream }
+        get :new_dialog, defaults: { format: :turbo_stream }
+      end
+      member do
+        get :edit_dialog, defaults: { format: :turbo_stream }
+        get :deletion_dialog, defaults: { format: :turbo_stream }
       end
     end
 
@@ -1028,6 +1266,8 @@ Rails.application.routes.draw do
         post :delete_token
       end
     end
+
+    resources :members, only: %i[index]
 
     resources :departments,
               only: %i[index show edit update destroy] do
@@ -1063,6 +1303,7 @@ Rails.application.routes.draw do
       collection do
         match :reassign, via: %i[get delete]
         get :delete_dialog
+        post :confirm_delete
       end
     end
   end
@@ -1076,15 +1317,20 @@ Rails.application.routes.draw do
     get "generate_pdf_dialog" => "work_packages#generate_pdf_dialog", on: :member
     post "generate_pdf" => "work_packages#generate_pdf", on: :member
 
+    post "assign_to_me" => "work_packages#assign_to_me", on: :member
+
     # move bulk of wps
     get "move/new" => "work_packages/moves#new", on: :collection, as: "new_move"
+    get "move/dialog" => "work_packages/moves#move_dialog", on: :collection, as: "move_dialog"
+    post "move/confirm" => "work_packages/moves#confirm_move", on: :collection, as: "confirm_move"
     post "move/refresh_form" => "work_packages/moves#refresh_form", on: :collection, as: "refresh_form_move"
     post "move" => "work_packages/moves#create", on: :collection, as: "move"
     # move individual wp
     resource :move, controller: "work_packages/moves", only: %i[new create]
 
-    # states managed by client-side routing on work_package#index
-    get "details/*state" => "work_packages#index", on: :collection, as: :details
+    get "details/:work_package_id(/:tab)" => "work_packages#split_view", on: :collection, as: :details,
+        defaults: { tab: "overview" }, work_package_split_view: true,
+        constraints: { work_package_id: WorkPackage::SemanticIdentifier::ID_ROUTE_CONSTRAINT }
 
     resources :activities, controller: "work_packages/activities_tab", only: %i[index create edit update] do
       member do
@@ -1104,6 +1350,10 @@ Rails.application.routes.draw do
     end
 
     resources :hierarchy_relations, only: %i[new create destroy], controller: "work_package_hierarchy_relations"
+
+    resources :children, only: %i[new create], controller: "work_package_children" do
+      post :refresh_form, on: :collection
+    end
 
     resource :progress, only: %i[edit update], controller: "work_packages/progress" do
       get :preview, on: :member
@@ -1136,6 +1386,9 @@ Rails.application.routes.draw do
     resources :relations_tab, only: %i[index], controller: "work_package_relations_tab"
     resources :relations, only: %i[new create edit update destroy], controller: "work_package_relations"
 
+    resources :watchers_tab, only: %i[index], controller: "work_package_watchers_tab"
+    resources :watchers, only: %i[new create destroy], controller: "work_package_watchers"
+
     resources :reminders,
               controller: "work_packages/reminders",
               only: %i[create update destroy] do
@@ -1157,7 +1410,7 @@ Rails.application.routes.draw do
 
     # states managed by client-side (angular) routing on work_package#show
     get "/" => "work_packages#index", on: :collection, as: "index"
-    get "/create_new" => "work_packages#index", on: :collection, as: "new_split"
+    get "/create_new" => "work_packages#split_create", on: :collection, as: "new_split", work_package_split_create: true
 
     get "/share_upsell" => "work_packages#share_upsell", on: :collection, as: "share_upsell"
     get "/edit" => "work_packages#show", on: :member, as: "edit"
@@ -1219,6 +1472,8 @@ Rails.application.routes.draw do
     member do
       get "/edit(/:tab)" => "placeholder_users#edit", as: "edit"
       get :deletion_info
+      get :update_criteria
+      post :toggle_criteria
     end
   end
 
@@ -1267,6 +1522,8 @@ Rails.application.routes.draw do
 
     resources :sessions, controller: "my/sessions", as: "my_sessions", only: %i[index destroy]
     resources :auto_login_tokens, controller: "my/auto_login_tokens", as: "my_auto_login_tokens", only: %i[destroy]
+    resources :push_subscriptions, controller: "my/push_subscriptions", as: "my_push_subscriptions",
+                                   only: %i[create destroy]
 
     get "/banner" => "my/enterprise_banners#show", as: "show_enterprise_banner"
     post "/dismiss_banner" => "my/enterprise_banners#dismiss", as: "dismiss_enterprise_banner"
@@ -1287,6 +1544,21 @@ Rails.application.routes.draw do
       delete :revoke_ical_token
       delete :revoke_ical_meeting_token
     end
+
+    get "/time/(:mode-:view_mode)(/:date)" => "time_management#index",
+        as: :time,
+        constraints: {
+          mode: /day|week|workweek|month/,
+          view_mode: /list|calendar|stack/,
+          date: /(\d{4}-\d{2}-\d{2}|today)/
+        }
+    get "/time/refresh" => "time_management#refresh",
+        as: :time_refresh
+
+    get "/time-tracking(/)" => redirect("#{rails_relative_url_root}/my/time")
+    get "/time-tracking/*rest" => redirect { |params, _req|
+      "#{rails_relative_url_root}/my/time/#{URI::RFC2396_Parser.new.escape(params[:rest])}"
+    }
   end
 
   scope controller: "my" do
@@ -1364,7 +1636,6 @@ Rails.application.routes.draw do
 
   scope :notifications do
     get "/share_upsell" => "notifications#share_upsell", as: "notifications_share_upsell"
-    get "/date_alerts" => "notifications#date_alerts", as: "notifications_date_alert_upsell"
     get "/", to: "notifications#index", as: :notifications_center
   end
 

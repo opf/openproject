@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -45,6 +44,17 @@ RSpec.describe ResourceWorkPackageList do
   end
 
   describe "#build_default_query" do
+    it "excludes subprojects for a project planner's view", with_settings: { display_subprojects_work_packages: true } do
+      expect(view.build_default_query.include_subprojects).to be(false)
+    end
+
+    it "keeps the subproject setting for a global planner's view",
+       with_settings: { display_subprojects_work_packages: true } do
+      global_view = described_class.new(name: "Global view", project: nil, principal: user)
+
+      expect(global_view.build_default_query.include_subprojects).to be(true)
+    end
+
     it "builds a work-package Query scoped to the project and principal" do
       query = view.build_default_query
 
@@ -74,6 +84,37 @@ RSpec.describe ResourceWorkPackageList do
 
     it "withholds the project filter so it cannot override the planner's project scoping" do
       expect(offered).not_to include(:project_id)
+    end
+
+    context "on a global planner's view" do
+      # `ProjectFilter#available?` only reports itself once the user can see a
+      # project to filter by.
+      shared_let(:member) { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
+
+      subject(:view) do
+        described_class.new(name: "My view", project: nil, principal: member).tap do |v|
+          v.query = v.build_default_query
+        end
+      end
+
+      before { login_as(member) }
+
+      it "offers the project filter, since there is no project scoping to override" do
+        expect(offered).to include(:project_id)
+      end
+
+      it "still withholds everything the project view withholds" do
+        expect(offered).not_to include(:typeahead, :search, :storage_id, :relates)
+      end
+
+      it "accepts a configured project filter" do
+        view.apply_query_configuration(
+          filters_json: filters_json({ project_id: { operator: "=", values: [project.id.to_s] } }),
+          filter_mode: "automatic"
+        )
+
+        expect(view.effective_query.filters.map(&:name)).to include(:project_id)
+      end
     end
 
     it "withholds the filters that back autocompleters and full-text search" do
@@ -109,8 +150,7 @@ RSpec.describe ResourceWorkPackageList do
       end
 
       before do
-        project.work_package_custom_fields << custom_field
-        project.enabled_variants.each { |variant| variant.custom_fields << custom_field }
+        project.enabled_variants.each { |variant| variant.custom_field_ids |= [custom_field.id] }
       end
 
       it "offers it alongside the built-in attributes" do
@@ -120,6 +160,14 @@ RSpec.describe ResourceWorkPackageList do
   end
 
   describe "#apply_query_configuration" do
+    it "stops a saved query from including subprojects" do
+      view.query.include_subprojects = true
+
+      view.apply_query_configuration(filter_mode: "automatic", filters_json: nil)
+
+      expect(view.query.include_subprojects).to be(false)
+    end
+
     context "in automatic mode" do
       it "replaces the query filters with the serialized selection" do
         view.apply_query_configuration(
@@ -216,6 +264,69 @@ RSpec.describe ResourceWorkPackageList do
     end
   end
 
+  describe "#work_packages" do
+    shared_let(:plain_project) { create(:project, enabled_module_names: %w[work_package_tracking]) }
+    shared_let(:managed_work_package) { create(:work_package, project:) }
+    shared_let(:unmanaged_work_package) { create(:work_package, project: plain_project) }
+
+    shared_let(:viewer) do
+      create(:user,
+             member_with_permissions: {
+               project => %i[view_work_packages],
+               plain_project => %i[view_work_packages]
+             })
+    end
+
+    subject(:global_view) do
+      described_class.new(name: "Global view", project: nil, principal: viewer).tap do |v|
+        v.query = v.build_default_query
+      end
+    end
+
+    before { login_as(viewer) }
+
+    it "leaves out work packages from projects without the module" do
+      expect(global_view.work_packages).to contain_exactly(managed_work_package)
+    end
+
+    it "leaves out hand-picked work packages once their project loses the module" do
+      global_view.apply_query_configuration(filter_mode: "manual", filters_json: nil)
+      global_view.query.save!
+      global_view.query.ordered_work_packages.create!(work_package: unmanaged_work_package, position: 1)
+
+      expect(global_view.work_packages).to be_empty
+    end
+
+    context "with a work package in a subproject" do
+      shared_let(:subproject) do
+        create(:project, parent: project, enabled_module_names: %w[resource_management work_package_tracking])
+      end
+      shared_let(:subproject_work_package) { create(:work_package, project: subproject) }
+      shared_let(:viewer) do
+        create(:user,
+               member_with_permissions: {
+                 project => %i[view_work_packages],
+                 subproject => %i[view_work_packages],
+                 plain_project => %i[view_work_packages]
+               })
+      end
+
+      subject(:project_view) do
+        described_class.new(name: "Project view", project:, principal: viewer).tap do |v|
+          v.query = v.build_default_query
+        end
+      end
+
+      it "leaves it out of a project planner's view" do
+        expect(project_view.work_packages).to contain_exactly(managed_work_package)
+      end
+
+      it "lists it in a global planner's view" do
+        expect(global_view.work_packages).to include(subproject_work_package)
+      end
+    end
+  end
+
   describe "#allocation_work_package_filters" do
     context "in automatic mode" do
       before do
@@ -227,7 +338,8 @@ RSpec.describe ResourceWorkPackageList do
 
       it "forwards the view's query filters so the API filters server-side" do
         expect(view.allocation_work_package_filters).to contain_exactly(
-          { name: "assigned_to_id", operator: "=", values: [user.id.to_s] }
+          { name: "assigned_to_id", operator: "=", values: [user.id.to_s] },
+          { name: "resource_management_enabled", operator: "=", values: ["t"] }
         )
       end
     end

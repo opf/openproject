@@ -22,18 +22,17 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 module OpenProject::TextFormatting
   module Filters
-    class MarkdownFilter < HTML::Pipeline::MarkdownFilter
+    class MarkdownFilter < DomFilter
       # Convert Markdown to HTML using CommonMarker
       def call
-        Commonmarker.to_html(text, options: commonmarker_options, plugins: commonmarker_plugins)
+        Commonmarker.to_html(html.delete("\r"), options: commonmarker_options, plugins: commonmarker_plugins)
                     .tap(&:rstrip!)
       end
 

@@ -23,11 +23,16 @@
 fr:
   js:
     button_log_costs: Consigner des coûts unitaires
+    costs:
+      widgets:
+        actual_costs:
+          chart_label: Graphique des coûts réels par mois
+          chart_month: "%{month} : %{values}"
+          chart_summary: 'Coûts réels par mois : %{months}.'
+          chart_value: "%{label} : %{value}"
     label_hour: heure
     label_hours: heures
-    myTimeTracking:
-      noSpecificTime: Aucune heure spécifique
-    text_are_you_sure: Confirmez-vous ?
+    text_are_you_sure: Confirmez-vous ?
     work_packages:
       properties:
         overallCosts: Coûts globaux

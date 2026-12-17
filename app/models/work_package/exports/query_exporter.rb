@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 module WorkPackage::Exports
   class QueryExporter < Exports::Exporter
     self.model = WorkPackage
@@ -57,6 +57,7 @@ module WorkPackage::Exports
       query
         .results
         .work_packages
+        .visible(current_user)
         .includes(column_associations)
         .page(page)
         .per_page(Setting.work_packages_projects_export_limit.to_i)

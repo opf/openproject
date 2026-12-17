@@ -1,0 +1,66 @@
+services:
+  rustfs-setup:
+    image: alpine:3.22
+    restart: on-failure
+    profiles:
+      - s3
+    networks:
+      openproject:
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-admin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-openproject}
+      RUSTFS_BUCKET: ${RUSTFS_BUCKET:-openproject}
+    volumes:
+      - ./setup.sh:/setup.sh:ro,z
+    command:
+      - sh
+      - -c
+      - apk add --no-cache curl && exec sh /setup.sh
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    profiles:
+      - s3
+    environment:
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_CORS_ALLOWED_ORIGINS: "*"
+      RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS: "*"
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-admin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-openproject}
+      RUSTFS_OBS_LOGGER_LEVEL: ${RUSTFS_LOG_LEVEL:-info}
+    healthcheck:
+      test:
+        - CMD
+        - sh
+        - -ec
+        - >-
+          curl -fsS http://127.0.0.1:9000/health &&
+          curl -fsS http://127.0.0.1:9001/rustfs/console/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    volumes:
+      - rustfs-data:/data:Z
+    networks:
+      openproject:
+    labels:
+      traefik.enable: "true"
+
+      traefik.http.routers.rustfs-api.rule: Host(`s3.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`)
+      traefik.http.routers.rustfs-api.entrypoints: websecure
+      traefik.http.routers.rustfs-api.service: rustfs-api
+      traefik.http.services.rustfs-api.loadbalancer.server.port: "9000"
+
+      traefik.http.routers.rustfs-console.rule: Host(`s3console.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`)
+      traefik.http.routers.rustfs-console.entrypoints: websecure
+      traefik.http.routers.rustfs-console.service: rustfs-console
+      traefik.http.services.rustfs-console.loadbalancer.server.port: "9001"
+volumes:
+  rustfs-data:

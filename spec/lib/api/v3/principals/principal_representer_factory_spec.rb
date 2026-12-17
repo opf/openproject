@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -95,6 +94,35 @@ RSpec.describe API::V3::Principals::PrincipalRepresenterFactory do
       it "renders a link to the user" do
         expect(link)
           .to eql({ "href" => "/api/v3/users/5", "title" => principal.name })
+      end
+    end
+
+    context "with a user the current user cannot see" do
+      subject(:link) do
+        TestRepresenter
+          .new(work_package, current_user:)
+          .instance_exec(&described_class.create_link_lambda(:assigned_to))
+      end
+
+      before do
+        allow(user).to receive(:visible?).with(current_user).and_return(false)
+      end
+
+      context "when the user was already set" do
+        let(:work_package) { build_stubbed(:work_package, assigned_to: user) }
+
+        it "renders a link to the user" do
+          expect(link)
+            .to eql({ "href" => "/api/v3/users/#{user.id}", "title" => user.name })
+        end
+      end
+
+      context "when the user was just set" do
+        let(:work_package) { build_stubbed(:work_package).tap { |wp| wp.assigned_to = user } }
+
+        it "renders an empty link" do
+          expect(link).to eql({ href: nil })
+        end
       end
     end
 

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -48,6 +47,21 @@ RSpec.describe API::V3::CustomOptions::CustomOptionRepresenter do
         let(:link) { "self" }
         let(:href) { api_v3_paths.custom_option custom_option.id }
         let(:title) { custom_option.to_s }
+      end
+
+      it_behaves_like "has no link" do
+        let(:link) { "project" }
+      end
+
+      context "for an option added by a project" do
+        let(:project) { build_stubbed(:project) }
+        let(:custom_option) { build_stubbed(:custom_option, custom_field:, project:) }
+
+        it_behaves_like "has a titled link" do
+          let(:link) { "project" }
+          let(:href) { api_v3_paths.project(project.id) }
+          let(:title) { project.name }
+        end
       end
     end
 

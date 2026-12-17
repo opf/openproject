@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -96,7 +95,7 @@ RSpec.describe Queries::WorkPackages::Filter::AssignedToFilter do
     end
 
     context "for me and user values" do
-      let(:user) { create(:user) }
+      let(:user) { create(:user, global_permissions: [:view_all_principals]) }
       let(:assignee2) { create(:user) }
       let(:values) { [assignee.id, user.id, "me", assignee2.id] }
 
@@ -117,6 +116,16 @@ RSpec.describe Queries::WorkPackages::Filter::AssignedToFilter do
         # As no order is defined in the filter, we use the same method of fetching the values
         # from the DB as the object under test expecting it to return the values in the same order
         expect(objects.map(&:id)).to eql ["me"] + Principal.where(id: [assignee.id, assignee2.id]).pluck(:id)
+      end
+    end
+
+    context "for a user value the current user cannot see" do
+      let(:values) { [assignee.id.to_s] }
+
+      current_user { create(:user) }
+
+      it "omits the principal from the value objects" do
+        expect(instance.value_objects).to be_empty
       end
     end
 
@@ -188,7 +197,7 @@ RSpec.describe Queries::WorkPackages::Filter::AssignedToFilter do
     let(:instance) do
       described_class.create!(context: query).tap { |filter| filter.values = values }
     end
-    let(:user) { create(:user) }
+    let(:user) { create(:user, global_permissions: [:view_all_principals]) }
 
     before do
       login_as user

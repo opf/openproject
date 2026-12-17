@@ -20,16 +20,15 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
-import { StateService } from '@uirouter/core';
+import { UrlParamsService } from 'core-app/core/navigation/url-params.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
-import { NgxGalleryComponent, NgxGalleryOptions } from '@kolkov/ngx-gallery';
+import { INgxGalleryAction, NgxGalleryComponent, NgxGalleryImage, NgxGalleryOptions } from '@kolkov/ngx-gallery';
 import { HalLink } from 'core-app/features/hal/hal-link/hal-link';
 import idFromLink from 'core-app/features/hal/helpers/id-from-link';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -43,6 +42,11 @@ import { BcfViewpointItem } from 'core-app/features/bim/bcf/api/viewpoints/bcf-v
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { BcfViewService } from 'core-app/features/bim/ifc_models/pages/viewer/bcf-view.service';
 import { filter, take } from 'rxjs/operators';
+import * as Turbo from '@hotwired/turbo';
+
+export interface GalleryActionOptions {
+  closePreview:boolean;
+}
 
 @Component({
   templateUrl: './bcf-wp-attribute-group.component.html',
@@ -52,7 +56,7 @@ import { filter, take } from 'rxjs/operators';
   standalone: false,
 })
 export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements AfterViewInit, OnDestroy, OnInit {
-  readonly state = inject(StateService);
+  readonly urlParams = inject(UrlParamsService);
   readonly bcfAuthorization = inject(BcfAuthorizationService);
   readonly viewerBridge = inject(ViewerBridgeService);
   readonly apiV3Service = inject(ApiV3Service);
@@ -109,8 +113,8 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
       arrowNextIcon: 'icon-arrow-right2',
       closeIcon: 'icon-close',
       downloadIcon: 'icon-download',
-      thumbnailActions: this.actions(),
-      actions: this.actions(),
+      thumbnailActions: this.actions({ closePreview: false }),
+      actions: this.actions({ closePreview: true }),
     },
     // max-width 800
     {
@@ -134,7 +138,7 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
 
   viewpoints:BcfViewpointItem[] = [];
 
-  galleryImages:any[] = [];
+  galleryImages:NgxGalleryImage[] = [];
 
   // Store whether viewing is allowed
   viewAllowed = false;
@@ -170,17 +174,21 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
       .id(this.workPackage)
       .requireAndStream()
       .pipe(this.untilDestroyed())
-      .subscribe(async (wp) => {
-        this.workPackage = wp;
-
-        if (!this.projectId) {
-          await this.initialize(this.workPackage);
-        }
-
-        if (wp.bcfViewpoints) {
-          this.refreshViewpoints(wp.bcfViewpoints);
-        }
+      .subscribe((wp) => {
+        void this.onWorkPackageChange(wp);
       });
+  }
+
+  private async onWorkPackageChange(wp:WorkPackageResource) {
+    this.workPackage = wp;
+
+    if (!this.projectId) {
+      await this.initialize(this.workPackage);
+    }
+
+    if (wp.bcfViewpoints) {
+      this.refreshViewpoints(wp.bcfViewpoints as unknown as HalLink[]);
+    }
   }
 
   async initialize(workPackage:WorkPackageResource) {
@@ -225,7 +233,7 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
     }
   }
 
-  protected deleteViewpoint(workPackage:WorkPackageResource, index:number):void {
+  protected deleteViewpoint(workPackage:WorkPackageResource, index:number, { closePreview }:GalleryActionOptions):void {
     if (!window.confirm(this.text.text_are_you_sure)) {
       return;
     }
@@ -234,13 +242,15 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
       .deleteViewPoint$(workPackage, index)
       .subscribe(() => {
         this.toastService.addSuccess(this.text.notice_successful_delete);
-        this.gallery.preview.close();
+        if (closePreview) {
+          this.gallery.preview.close();
+        }
       });
   }
 
-  public saveViewpoint(workPackage:WorkPackageResource) {
+  public saveViewpoint() {
     this.viewpointsService
-      .saveViewpoint$(workPackage)
+      .saveViewpoint$(this.workPackage)
       .subscribe(() => {
         this.toastService.addSuccess(this.text.notice_successful_create);
         this.showIndex = this.viewpoints.length;
@@ -248,13 +258,19 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
   }
 
   protected loadViewpointFromRoute(workPackage:WorkPackageResource) {
-    if (typeof (this.state.params.viewpoint) === 'number') {
-      const index = this.state.params.viewpoint;
-      this.showViewpoint(workPackage, index);
-      this.showIndex = index;
-      this.selectViewpointInGallery();
-      void this.state.go('.', { ...this.state.params, viewpoint: undefined }, { reload: false });
+    const viewpointParam = this.urlParams.get('viewpoint');
+    const index = viewpointParam === null ? NaN : parseInt(viewpointParam, 10);
+    if (Number.isNaN(index)) {
+      return;
     }
+
+    this.showViewpoint(workPackage, index);
+    this.showIndex = index;
+    this.selectViewpointInGallery();
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete('viewpoint');
+    Turbo.session.history.replace(url, Turbo.session.history.restorationIdentifier);
   }
 
   public shouldShowGroup() {
@@ -264,19 +280,21 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
   }
 
   // Gallery functionality
-  protected actions() {
+  protected actions({ closePreview }:GalleryActionOptions):INgxGalleryAction[] {
     return [
       {
         icon: 'icon-view-model',
-        onClick: (evt:any, index:number) => {
+        onClick: (evt:Event, index:number) => {
           this.showViewpoint(this.workPackage, index);
-          this.gallery.preview.close();
+          if (closePreview) {
+            this.gallery.preview.close();
+          }
         },
         titleText: this.text.show_viewpoint,
       },
       {
         icon: 'icon-delete',
-        onClick: (evt:any, index:number) => this.deleteViewpoint(this.workPackage, index),
+        onClick: (evt:Event, index:number) => this.deleteViewpoint(this.workPackage, index, { closePreview }),
         titleText: this.text.delete_viewpoint,
       },
     ];

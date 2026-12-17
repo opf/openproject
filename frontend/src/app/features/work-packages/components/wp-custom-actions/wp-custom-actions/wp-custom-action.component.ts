@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -51,6 +50,7 @@ interface HalSourceLink { href?:string|null }
 type HalLinkValue = HalSourceLink|HalSourceLink[];
 
 @Component({
+  // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'wp-custom-action',
   templateUrl: './wp-custom-action.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -93,8 +93,8 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
       });
   }
 
-  public get title():string {
-    return this.action.description || this.action.name;
+  public get description():string|undefined {
+    return this.action.description || undefined;
   }
 
   public get change():ResourceChangeset<WorkPackageResource> {
@@ -118,8 +118,8 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
 
     this.halResourceService
       .post<WorkPackageResource>(`${this.action.href}/execute`, payload)
-      .subscribe(
-        (savedWp:WorkPackageResource) => {
+      .subscribe({
+        next: (savedWp:WorkPackageResource) => {
           const previousWp = this.workPackage;
           this.notificationService.showSave(savedWp, false);
           this.workPackage = savedWp;
@@ -140,12 +140,12 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
             this.cdRef.detectChanges();
           });
         },
-        (errorResource) => {
+        error: (errorResource) => {
           this.notificationService.handleRawError(errorResource, this.workPackage);
           this.change.inFlight = false;
           this.cdRef.detectChanges();
         },
-      );
+      });
   }
 
   // Build a commit describing the link attributes that the custom action

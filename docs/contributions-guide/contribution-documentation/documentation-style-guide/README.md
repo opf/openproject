@@ -374,6 +374,16 @@ The image description is the alt text for the rendered image on the documentatio
 
 At the moment it is not possible for external contributors to upload videos to the documentation. Please open a ticket in case you want to add a video.
 
+## Keyboard shortcuts
+
+When referring to keyboard shortcuts, you can use the following format:
+
+HTML tag `<kbd>KEY</kbd>` for each key in the shortcut. For example:
+
+<kbd>ENTER</kbd>: `<kbd>ENTER</kbd>`
+
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>: `<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>`
+
 ## Alert boxes
 
 Use alert boxes to call attention to information. The alert boxes in the OpenProject documentation have a specific format. Please use the following to be consistent:

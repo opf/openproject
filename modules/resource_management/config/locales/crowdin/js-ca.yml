@@ -1,0 +1,11 @@
+---
+ca:
+  js:
+    button_allocate_resource: Assigna un recurs
+    resource_management:
+      create_placeholder_user: Crea un usuari de marcador de posició amb criteris de filtre
+      hidden_user: Usuari ocult
+      my_time_management:
+        finish_by: 'Data límit: %{date}'
+        finish_today: 'Data límit: avui'
+      show_allocations: Mostra les assignacions de recursos

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -46,7 +45,6 @@ RSpec.describe WorkPackage do
 
   let(:stub_work_package) { build_stubbed(:work_package) }
   let(:stub_version) { build_stubbed(:version) }
-  let(:stub_project) { build_stubbed(:project) }
   let(:user) { user1 }
 
   let(:work_package) do
@@ -69,6 +67,7 @@ RSpec.describe WorkPackage do
     it { is_expected.to belong_to(:type) }
     it { is_expected.to belong_to(:status) }
     it { is_expected.to belong_to(:author) }
+    it { is_expected.to belong_to(:reporter).optional }
     it { is_expected.to belong_to(:assigned_to).class_name("Principal").optional }
     it { is_expected.to belong_to(:responsible).class_name("Principal").optional }
     it { is_expected.to belong_to(:project_phase_definition).class_name("Project::PhaseDefinition").optional }
@@ -217,7 +216,7 @@ RSpec.describe WorkPackage do
     it { is_expected.to eq(category.assigned_to) }
   end
 
-  describe "#type_variant", with_flag: { type_variants: true } do
+  describe "#type_variant" do
     shared_let(:type) { create(:type, name: "Bug") }
     shared_let(:variant) { create(:type_variant, type:, variant_name: "Mobile") }
 
@@ -381,7 +380,7 @@ RSpec.describe WorkPackage do
     end
 
     describe "time entries" do
-      subject { TimeEntry.find_by(work_package_id: work_package.id) }
+      subject { TimeEntry.find_by(entity: work_package) }
 
       it { is_expected.to be_nil }
     end
@@ -396,14 +395,14 @@ RSpec.describe WorkPackage do
       create(:status,
              name: "New",
              is_default: true,
-             is_closed: false,
+             category: "to_do",
              default_done_ratio: 50)
     end
     shared_let(:status_assigned) do
       create(:status,
              name: "Assigned",
              is_default: true,
-             is_closed: false,
+             category: "to_do",
              default_done_ratio: 0)
     end
     shared_let(:work_package_new) do
@@ -616,6 +615,23 @@ RSpec.describe WorkPackage do
       let(:groups) { described_class.by_category(project) }
 
       it_behaves_like "group by"
+
+      context "with a work package assigned to multiple categories" do
+        let!(:multi_category_work_package) do
+          create(:work_package, project:, type:, category: category1)
+            .tap { |wp| wp.work_package_categories.create!(category: category2) }
+        end
+
+        def total_for(category)
+          groups.select { |row| row["category_id"].to_i == category.id }
+                .sum { |row| row["total"].to_i }
+        end
+
+        it "counts the work package under each of its categories" do
+          expect(total_for(category1)).to eq(2)
+          expect(total_for(category2)).to eq(2)
+        end
+      end
     end
 
     describe "by assigned to" do
@@ -733,26 +749,6 @@ RSpec.describe WorkPackage do
     end
   end
 
-  describe "#add_time_entry" do
-    it "returns a new time entry" do
-      expect(stub_work_package.add_time_entry).to be_a TimeEntry
-    end
-
-    it "has already the project assigned" do
-      stub_work_package.project = stub_project
-
-      expect(stub_work_package.add_time_entry.project).to eq(stub_project)
-    end
-
-    it "has already the work_package assigned" do
-      expect(stub_work_package.add_time_entry.entity).to eq(stub_work_package)
-    end
-
-    it "returns an unsaved entry" do
-      expect(stub_work_package.add_time_entry).to be_new_record
-    end
-  end
-
   describe ".allowed_target_project_on_move" do
     let(:permissions) { [:move_work_packages] }
     let(:user) do
@@ -771,6 +767,29 @@ RSpec.describe WorkPackage do
 
       it "does not return the project" do
         expect(described_class.allowed_target_projects_on_move(user))
+          .to be_empty
+      end
+    end
+  end
+
+  describe ".allowed_target_projects_on_copy" do
+    let(:permissions) { [:copy_work_packages] }
+    let(:user) do
+      create(:user, member_with_permissions: { project => permissions })
+    end
+
+    context "when having the copy_work_packages permission" do
+      it "returns the project" do
+        expect(described_class.allowed_target_projects_on_copy(user))
+          .to contain_exactly(project)
+      end
+    end
+
+    context "when lacking the copy_work_packages permission" do
+      let(:permissions) { [:move_work_packages] }
+
+      it "does not return the project" do
+        expect(described_class.allowed_target_projects_on_copy(user))
           .to be_empty
       end
     end
@@ -869,60 +888,6 @@ RSpec.describe WorkPackage do
         expect(described_class.new.ignore_non_working_days)
           .to be false
       end
-    end
-  end
-
-  context "when destroying with agenda items" do
-    shared_let(:work_package) do
-      create(:work_package, project:, type:, status:, priority:)
-    end
-
-    shared_let(:meeting_agenda_items) { create_list(:meeting_agenda_item, 3, work_package:) }
-    shared_let(:other_agenda_item) { create(:meeting_agenda_item, work_package_id: create(:work_package).id) }
-    shared_let(:other_meeting) { other_agenda_item.meeting }
-    let(:latest_journals) do
-      Journal
-        .select("DISTINCT ON (journable_id) *")
-        .where(journable_type: "Meeting", journable_id: meeting_agenda_items.pluck(:meeting_id))
-        .order("journable_id, updated_at DESC")
-    end
-
-    subject { work_package.destroy }
-
-    before do
-      work_package.save
-      Meeting.find_each(&:save_journals)
-    end
-
-    it "dissociates the agenda items" do
-      expect { subject }
-        .to change { MeetingAgendaItem.find(meeting_agenda_items).pluck(:work_package_id) }
-              .from(Array.new(3, work_package.id))
-              .to(Array.new(3, nil))
-    end
-
-    it "does not affect other agenda items" do
-      expect { subject }.not_to change(other_agenda_item, :reload)
-    end
-
-    it "updates the agenda item journal" do
-      expect { subject }
-        .to change {
-          Journal::MeetingAgendaItemJournal
-            .where(agenda_item: meeting_agenda_items)
-            .pluck(:work_package_id)
-        }
-              .from(Array.new(3, work_package.id))
-              .to(Array.new(3, nil))
-    end
-
-    it "does not affect the agenda item journal" do
-      expect { subject }
-        .not_to change {
-          Journal::MeetingAgendaItemJournal
-            .find_by(agenda_item: other_agenda_item)
-            .work_package_id
-        }
     end
   end
 

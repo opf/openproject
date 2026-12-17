@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -103,7 +102,7 @@ RSpec.describe "ResourcePlanners requests",
             params: { resource_planner: { name: "" } },
             headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(resource_planner.reload.name).to eq("Original")
     end
 
@@ -130,7 +129,7 @@ RSpec.describe "ResourcePlanners requests",
             params: { resource_planner: { name: "Original", date_range: "2026-08-01 - " } },
             headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(resource_planner.reload.start_date).to be_nil
     end
   end

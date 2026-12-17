@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require Rails.root.join("db/migrate/tables/base").to_s
 
@@ -35,7 +34,7 @@ class Tables::CostEntries < Tables::Base
     create_table migration do |t|
       t.bigint :user_id, null: false
       t.bigint :project_id, null: false
-      t.bigint :work_package_id, null: false
+      t.bigint :work_package_id
       t.bigint :cost_type_id, null: false
       t.float :units, null: false
       t.date :spent_on, null: false
@@ -49,6 +48,11 @@ class Tables::CostEntries < Tables::Base
       t.integer :tmonth, null: false
       t.integer :tweek, null: false
       t.references :logged_by, foreign_key: { to_table: :users }, index: true
+      # The polymorphic reference's index duplicates the one on
+      # entity_type and entity_id below.
+      t.references :entity, polymorphic: true
+
+      t.index %i[entity_type entity_id]
     end
   end
 end

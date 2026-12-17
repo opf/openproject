@@ -20,13 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { AfterViewInit, Directive, ElementRef, Input, inject } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, Input, booleanAttribute, inject, input } from '@angular/core';
 import { FocusHelperService } from './focus-helper';
 
 @Directive({
@@ -39,6 +38,8 @@ export class AutofocusDirective implements AfterViewInit {
 
   @Input('opAutofocus') public condition:string|boolean = true;
 
+  readonly opAutofocusOnlyWhenFocusLost = input(false, { transform: booleanAttribute });
+
   ngAfterViewInit():void {
     this.updateFocus();
   }
@@ -50,7 +51,7 @@ export class AutofocusDirective implements AfterViewInit {
     // <my-input opAutofocus />
     //
     if (this.condition || this.condition === '') {
-      this.FocusHelper.focus(this.elementRef.nativeElement);
+      this.FocusHelper.focus(this.elementRef.nativeElement, { onlyWhenFocusLost: this.opAutofocusOnlyWhenFocusLost() });
     }
   }
 }

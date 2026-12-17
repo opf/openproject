@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -42,7 +41,7 @@ RSpec.describe Bim::Bcf::IssuesController do
 
   let(:non_member) { create(:user) }
   let(:project) do
-    create(:project, enabled_module_names: %w[bim], identifier: "bim_project")
+    create(:project, enabled_module_names: %w[bim])
   end
   let(:member) do
     create(:member,
@@ -124,7 +123,7 @@ RSpec.describe Bim::Bcf::IssuesController do
       it "redirects back to where we started from" do
         expect { action }.not_to change { Attachment.count }
         expect(response).to have_http_status 302
-        expect(response.headers["Location"]).to end_with "/projects/bim_project/issues/upload"
+        expect(response.headers["Location"]).to end_with "/projects/#{project.identifier}/issues/upload"
       end
     end
   end

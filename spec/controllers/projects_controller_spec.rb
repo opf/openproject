@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -253,7 +252,7 @@ RSpec.describe ProjectsController do
             it "renders step 2 with errors", :aggregate_failures do
               expect(controller.params[:step].to_i).to eq 2
               expect(response).to render_template "new"
-              expect(response).to have_http_status :unprocessable_entity
+              expect(response).to have_http_status :unprocessable_content
             end
 
             it "shows an error on the name", :aggregate_failures do
@@ -277,7 +276,7 @@ RSpec.describe ProjectsController do
             it "renders step 2 with errors", :aggregate_failures do
               expect(controller.params[:step].to_i).to eq 2
               expect(response).to render_template "new"
-              expect(response).to have_http_status :unprocessable_entity
+              expect(response).to have_http_status :unprocessable_content
             end
 
             it "shows an error on the parent", :aggregate_failures do
@@ -299,7 +298,7 @@ RSpec.describe ProjectsController do
             it "advances to step 3 without errors", :aggregate_failures do
               expect(controller.params[:step].to_i).to eq 3
               expect(response).to render_template "new"
-              expect(response).to have_http_status :unprocessable_entity
+              expect(response).to have_http_status :unprocessable_content
             end
 
             it "does not show custom field errors", :aggregate_failures do
@@ -337,7 +336,7 @@ RSpec.describe ProjectsController do
             it "renders step 2 with errors", :aggregate_failures do
               expect(controller.params[:step].to_i).to eq 2
               expect(response).to render_template "new"
-              expect(response).to have_http_status :unprocessable_entity
+              expect(response).to have_http_status :unprocessable_content
             end
 
             it "shows an error on the name", :aggregate_failures do
@@ -428,7 +427,7 @@ RSpec.describe ProjectsController do
 
             it "renders new template with errors", :aggregate_failures do
               expect(response).not_to be_successful
-              expect(response).to have_http_status :unprocessable_entity
+              expect(response).to have_http_status :unprocessable_content
               expect(assigns(:new_project)).to be_a_new(Project)
               expect(assigns(:new_project)).not_to be_valid
               expect(assigns(:template)).not_to be_nil
@@ -511,7 +510,7 @@ RSpec.describe ProjectsController do
   end
 
   describe "with an existing project" do
-    let(:project) { create(:project, identifier: "blog") }
+    let(:project) { create(:project) }
 
     it "gets destroy info" do
       get :destroy_info, params: { id: project.id }, format: :turbo_stream
@@ -523,7 +522,7 @@ RSpec.describe ProjectsController do
   end
 
   describe "#copy_form" do
-    let(:project) { create(:project, identifier: "blog") }
+    let(:project) { create(:project) }
 
     shared_examples_for "successful request" do
       it "renders 'copy_form'", :aggregate_failures do
@@ -559,7 +558,7 @@ RSpec.describe ProjectsController do
   end
 
   describe "#copy" do
-    let(:project) { create(:project, identifier: "blog") }
+    let(:project) { create(:project) }
 
     before do
       copy_service = instance_double(Projects::EnqueueCopyService)
@@ -598,7 +597,7 @@ RSpec.describe ProjectsController do
 
       it "renders copy_form template with errors", :aggregate_failures do
         expect(response).not_to be_successful
-        expect(response).to have_http_status :unprocessable_entity
+        expect(response).to have_http_status :unprocessable_content
         expect(assigns(:target_project)).to be_a_new(Project)
         expect(assigns(:target_project)).not_to be_valid
         expect(assigns(:project)).to eq project

@@ -22,15 +22,16 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_aggregation_time_minutes: 0 } do
+RSpec.describe WorkPackages::ActivitiesTab::Paginator,
+               with_config: { scm: { subversion: { allowed_local_paths: ["/"] } } },
+               with_settings: { journal_aggregation_time_minutes: 0 } do
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project) }
   shared_let(:work_package) { create(:work_package, :created_in_past, project:, author: user, created_at: 4.days.ago) }
@@ -271,8 +272,8 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
 
         # The wrapper runs against the page slice, so query count does not scale
         # with history size. Ceiling leaves headroom for an extra eager-load
-        # without becoming brittle; actual count today is ~21.
-        expect(recorder.count).to be < 25,
+        # without becoming brittle; actual count today is ~25.
+        expect(recorder.count).to be < 29,
                                   "expected query count bounded regardless of history; got #{recorder.count}:\n" \
                                   "#{recorder.log.join("\n")}"
       end
@@ -638,8 +639,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
         let!(:custom_field) { create(:work_package_custom_field, field_format: "string") }
 
         let!(:journal_with_cf_set) do
-          project.work_package_custom_fields << custom_field
-          work_package.type.default_variant.custom_fields << custom_field
+          work_package.type.default_variant.custom_field_ids |= [custom_field.id]
           work_package.custom_field_values = { custom_field.id => "Value" }
           work_package.save!
           work_package.journals.order(:version).last
@@ -684,10 +684,8 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
         let!(:other_cf) { create(:work_package_custom_field, field_format: "string") }
 
         let!(:journal_with_multi_cf_set) do
-          project.work_package_custom_fields << multi_select_cf
-          project.work_package_custom_fields << other_cf
-          work_package.type.default_variant.custom_fields << multi_select_cf
-          work_package.type.default_variant.custom_fields << other_cf
+          work_package.type.default_variant.custom_field_ids |= [multi_select_cf.id]
+          work_package.type.default_variant.custom_field_ids |= [other_cf.id]
           work_package.custom_field_values = { multi_select_cf.id => [option1.id, option2.id] }
           work_package.save!
           work_package.journals.order(:version).last
@@ -825,6 +823,292 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
           expect(records.map(&:id)).not_to include(journal_with_file_link_snapshot.id)
         end
       end
+
+      context "with label changes" do
+        let(:label_a) { create(:label, name: "alpha") }
+        let(:label_b) { create(:label, name: "beta") }
+
+        def save_labels(*labels)
+          work_package.reload.label_id_replacements = labels.map(&:id)
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        it "includes journal where a label was added" do
+          journal = save_labels(label_a)
+
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal.id)
+        end
+
+        it "includes journal where a label was replaced" do
+          save_labels(label_a)
+          journal = save_labels(label_b)
+
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal.id)
+        end
+
+        it "includes journal where a label was removed" do
+          save_labels(label_a)
+          journal = save_labels
+
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal.id)
+        end
+
+        it "excludes journal with only a label snapshot" do
+          save_labels(label_a)
+          work_package.reload.add_journal(notes: "Unrelated change")
+          work_package.save!
+          snapshot = work_package.journals.order(:version).last
+
+          _pagy, records = paginator.call
+          expect(snapshot.reload.label_journals.count).to eq(1)
+          changes = snapshot.reload.get_changes
+          expect(changes).to eq({})
+
+          expect(records.map(&:id)).not_to include(snapshot.id)
+        end
+      end
+
+      context "with category changes" do
+        let(:category_a) { create(:category, project:) }
+        let(:category_b) { create(:category, project:) }
+        let(:data_attributes) { work_package.journals.first.data.attributes.except("id") }
+
+        let!(:journal_with_first_category) { create_journal(version: 2, categories: [category_a]) }
+        let!(:journal_with_second_category_added) { create_journal(version: 3, categories: [category_a, category_b]) }
+        let!(:journal_with_category_snapshot) { create_journal(version: 4, categories: [category_a, category_b]) }
+        let!(:journal_with_second_category_removed) { create_journal(version: 5, categories: [category_a]) }
+        let!(:journal_with_category_swapped) { create_journal(version: 6, categories: [category_b]) }
+        let!(:journal_with_all_categories_removed) { create_journal(version: 7, categories: []) }
+
+        def create_journal(version:, categories:)
+          create(:work_package_journal,
+                 user:,
+                 journable: work_package,
+                 version:,
+                 data: build(:journal_work_package_journal, data_attributes),
+                 work_package_category_journals: categories.map do |category|
+                   build(:journal_work_package_category_journal, category_id: category.id)
+                 end)
+        end
+
+        it "includes journal where a second category was added" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_second_category_added.id)
+        end
+
+        it "includes journal where a category was swapped" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_category_swapped.id)
+        end
+
+        it "includes journal where the last category was removed" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_all_categories_removed.id)
+        end
+
+        it "excludes journal with only a category snapshot" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).not_to include(journal_with_category_snapshot.id)
+        end
+      end
+
+      context "with target version changes" do
+        let!(:journal_with_target_version_added) do
+          version = create(:version, project:)
+          work_package.target_version_ids_replacements = [version.id]
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        let!(:journal_with_target_version_snapshot) do
+          work_package.add_journal(notes: "Unrelated change")
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        let!(:journal_with_target_version_removed) do
+          work_package.target_version_ids_replacements = []
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        it "includes journal where target version was added" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_target_version_added.id)
+
+          changes = journal_with_target_version_added.reload.get_changes
+          expect(changes).to have_key("target_versions")
+        end
+
+        it "excludes journal with only target version snapshot" do
+          _pagy, records = paginator.call
+
+          expect(journal_with_target_version_snapshot.reload.work_package_version_journals.count).to eq(1)
+          changes = journal_with_target_version_snapshot.reload.get_changes
+          expect(changes).to eq({}) # no changes
+
+          expect(records.map(&:id)).not_to include(journal_with_target_version_snapshot.id)
+        end
+
+        it "includes journal where target version was removed" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_target_version_removed.id)
+
+          changes = journal_with_target_version_removed.reload.get_changes
+          expect(changes).to have_key("target_versions")
+        end
+      end
+
+      context "with observed in version changes" do
+        let!(:journal_with_observed_in_version_added) do
+          version = create(:version, project:)
+          work_package.observed_in_version_ids_replacements = [version.id]
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        let!(:journal_with_observed_in_version_snapshot) do
+          work_package.add_journal(notes: "Unrelated change")
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        let!(:journal_with_observed_in_version_removed) do
+          work_package.observed_in_version_ids_replacements = []
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        it "includes journal where observed in version was added" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_observed_in_version_added.id)
+
+          changes = journal_with_observed_in_version_added.reload.get_changes
+          expect(changes).to have_key("observed_in_versions")
+        end
+
+        it "excludes journal with only observed in version snapshot" do
+          _pagy, records = paginator.call
+
+          expect(journal_with_observed_in_version_snapshot.reload.work_package_version_journals.count).to eq(1)
+          changes = journal_with_observed_in_version_snapshot.reload.get_changes
+          expect(changes).to eq({}) # no changes
+
+          expect(records.map(&:id)).not_to include(journal_with_observed_in_version_snapshot.id)
+        end
+
+        it "includes journal where observed in version was removed" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_observed_in_version_removed.id)
+
+          changes = journal_with_observed_in_version_removed.reload.get_changes
+          expect(changes).to have_key("observed_in_versions")
+        end
+      end
+
+      context "when moving a version from target to observed in" do
+        let!(:journal_with_version_moved_across_kinds) do
+          version = create(:version, project:)
+          work_package.target_version_ids_replacements = [version.id]
+          work_package.save!
+
+          work_package.target_version_ids_replacements = []
+          work_package.observed_in_version_ids_replacements = [version.id]
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        it "includes the journal even though the moved version's id alone matches the predecessor" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_version_moved_across_kinds.id)
+
+          changes = journal_with_version_moved_across_kinds.reload.get_changes
+          expect(changes.keys).to include("target_versions", "observed_in_versions")
+        end
+      end
+
+      context "with multi-value version changes" do
+        let!(:version1) { create(:version, project:) }
+        let!(:version2) { create(:version, project:) }
+        let!(:version3) { create(:version, project:) }
+
+        let!(:journal_with_two_target_versions) do
+          work_package.target_version_ids_replacements = [version1.id, version2.id]
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        let!(:journal_with_two_target_versions_snapshot) do
+          work_package.add_journal(notes: "Just a comment")
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        it "excludes journal with only a multi-value target version snapshot" do
+          _pagy, records = paginator.call
+
+          expect(journal_with_two_target_versions_snapshot.reload.work_package_version_journals.count).to eq(2)
+          expect(journal_with_two_target_versions_snapshot.get_changes).to eq({})
+
+          expect(records.map(&:id)).not_to include(journal_with_two_target_versions_snapshot.id)
+        end
+
+        shared_examples "a journal with version changes" do |key|
+          it "is included with #{key} among its changes" do
+            _pagy, records = paginator.call
+
+            expect(records.map(&:id)).to include(journal.id)
+            expect(journal.reload.get_changes).to have_key(key)
+          end
+        end
+
+        context "when adding a target version to an existing selection" do
+          let!(:journal) do
+            work_package.reload.target_version_ids_replacements = [version1.id, version2.id, version3.id]
+            work_package.save!
+            work_package.journals.order(:version).last
+          end
+
+          it_behaves_like "a journal with version changes", "target_versions"
+        end
+
+        context "when removing one of several target versions" do
+          let!(:journal) do
+            work_package.reload.target_version_ids_replacements = [version1.id]
+            work_package.save!
+            work_package.journals.order(:version).last
+          end
+
+          it_behaves_like "a journal with version changes", "target_versions"
+        end
+
+        context "when swapping one of several target versions" do
+          let!(:journal) do
+            work_package.reload.target_version_ids_replacements = [version2.id, version3.id]
+            work_package.save!
+            work_package.journals.order(:version).last
+          end
+
+          it_behaves_like "a journal with version changes", "target_versions"
+        end
+
+        context "when removing one of several observed in versions" do
+          let!(:journal) do
+            work_package.reload.observed_in_version_ids_replacements = [version1.id, version2.id]
+            work_package.save!
+
+            work_package.observed_in_version_ids_replacements = [version2.id]
+            work_package.save!
+            work_package.journals.order(:version).last
+          end
+
+          it_behaves_like "a journal with version changes", "observed_in_versions"
+        end
+      end
     end
 
     context "with :hide_meetings filter" do
@@ -866,7 +1150,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
       end
     end
 
-    context "with an unrecognised filter value" do
+    context "with an unrecognized filter value" do
       let(:initial_journal) { work_package.journals.find_by(version: 1) }
       let!(:journal_with_notes) do
         create(:work_package_journal, user:, notes: "A comment", journable: work_package, version: 2)
@@ -876,7 +1160,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
         params[:filter] = "bogus"
       end
 
-      it "normalises the filter to :all" do
+      it "normalizes the filter to :all" do
         expect(paginator.filter).to eq(:all)
       end
 

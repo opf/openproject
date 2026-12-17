@@ -1,7 +1,7 @@
 ---
 sidebar_navigation:
   title: Wikis
-  priority: 835
+  priority: 800
 description: Wiki providers in OpenProject.
 keywords: wikis, xwiki, wiki integration, wiki provider, project wikis
 ---
@@ -45,7 +45,7 @@ It is configured via a JSON object passed to `OPENPROJECT_INTERNAL__WIKI__PROVID
 
 This example shows how to disable it:
 
-```
+```json
 { "enabled": false }
 ```
 

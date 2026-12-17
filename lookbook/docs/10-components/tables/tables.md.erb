@@ -1,0 +1,99 @@
+## Overview
+
+We currently have two components for implementing a table view:
+
+* a (sortable) `TableComponent`
+* a (unsortable, primer based) `BorderBoxTableComponent`
+
+**Sortable table**
+
+<%= embed OpenProject::Deprecated::TablePreview, :default %>
+
+**Border Box Table**
+
+<%= embed OpPrimer::BorderBoxTableComponentPreview, :default %>
+
+For the specifics of that component please have a look at the [BorderBoxTableComponent docs](./border_box_table).
+
+## Anatomy
+
+**Sortable table**
+
+* The Sortable Table results in a standard HTML table with some classes applied for styling.
+* If `sortable` is set to true, all sortable column headers are clickable to change the sort order. When a sort is applied, that is indicated via an arrow.
+
+**Border Box Table**
+
+* The BorderBoxTable is based on the `Primer::Beta::BorderBox` with a CSS grid applied inside to align the individual rows and make it look like a table.
+
+## Technical notes
+
+The `BorderBoxTableComponent` is a subclass of the `TableComponent`, so the following notes apply to both components. There are however some additional things to consider, for that please visit the [BorderBoxTableComponent docs](./border_box_table).
+
+To use either table implementation, you need to subclass the following classes onto your own namespace:
+
+- **Regular table:** `TableComponent` and `RowComponent`
+- **BorderBox table:** `OpPrimer::BorderBoxTableComponent` and `OpPrimer::BorderBoxRowComponent`
+
+**Columns**
+
+Define the columns of the table as class method:
+
+```ruby
+module ModuleA
+  class TableComponent < ::TableComponent
+    columns :name, :description, :sort
+    # ...
+  end
+end
+```
+
+**Headers**
+
+Define the headers of the component as a method:
+
+```ruby
+module ModuleA
+  class TableComponent < ::TableComponent
+    # ...
+
+    def headers
+      [
+        [:a, { caption: 'Column A' }],
+        [:b, { caption: 'Column B' }],
+        [:c, { caption: 'Column C' }]
+      ]
+    end
+
+  # ...
+  end
+end
+```
+
+**Actions**
+
+Define the actions in the row component as `button_links`. See the example code:
+
+**Pagination**
+
+A table renders its pagination links below the rows whenever its rows respond to `total_entries`, i.e. when they are a will_paginate collection.
+
+Paginate with `paginate_within_bounds` from `PaginationHelper`, never with `.page(page_param).per_page(per_page_param)`. The page size is stored in the session and shared by every list, so a link to page 3 can outlive the list's third page; `paginate_within_bounds` then falls back to the last page, where a plain `.page` would make the pagination raise.
+
+```ruby
+class ModuleAController < ApplicationController
+  include PaginationHelper
+
+  def index
+    @rows = paginate_within_bounds(ModuleA.visible.order(:name))
+  end
+end
+```
+
+A sortable `TableComponent` paginates its rows itself, so pass it an unpaginated relation. A `BorderBoxTableComponent` is not sortable: paginate its rows in the controller, or in the component via `helpers.paginate_within_bounds`.
+
+Build links that must keep the page context, such as row actions, from the rows rather than the request: `{ page: rows.current_page, per_page: rows.per_page }` is the page actually shown.
+
+### Full example
+
+<%= embed OpenProject::Deprecated::TablePreview, :default, panels: %i[source] %>

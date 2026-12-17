@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -68,12 +67,7 @@ module Wikis
     end
 
     def load_wiki_pages
-      @wiki_pages = @query
-        .results
-        .preload(:parent, wiki: :project)
-        .page(page_param)
-        .per_page(per_page_param)
-      @wiki_pages = @wiki_pages.page(@wiki_pages.total_pages) if @wiki_pages.out_of_bounds?
+      @wiki_pages = paginate_within_bounds(@query.results.preload(:parent, wiki: :project))
     end
   end
 end

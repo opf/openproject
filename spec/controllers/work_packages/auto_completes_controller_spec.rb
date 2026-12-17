@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -108,7 +107,7 @@ RSpec.describe WorkPackages::AutoCompletesController do
         get :index,
             params: {
               project_id: project.id,
-              q: work_package1.id
+              q: work_package1.display_id
             },
             format: :json
       end
@@ -118,7 +117,7 @@ RSpec.describe WorkPackages::AutoCompletesController do
       it_behaves_like "contains expected values"
     end
 
-    describe "returns work package for given ids" do
+    describe "returns work package for given ids", :classic_identifiers do
       # this relies on all expected work packages to have ids that contain the given string
       # we do not want to have work_package3 so we take its id + 1 to create a string
       # we are sure to not be part of work_package3's id.
@@ -184,7 +183,7 @@ RSpec.describe WorkPackages::AutoCompletesController do
         get :index,
             params: {
               project_id: project.id,
-              q: work_package3.id
+              q: work_package3.display_id
             },
             format: :json
       end
@@ -217,8 +216,12 @@ RSpec.describe WorkPackages::AutoCompletesController do
 
       context "in classic mode",
               with_settings: { work_packages_identifier: "classic" } do
-        it "exposes displayId as the stringified numeric id" do
-          expect(entry).to include("displayId" => work_package1.id.to_s)
+        it "returns only the keys the mention plugin reads" do
+          expect(entry).to eq(
+            "id" => work_package1.id,
+            "to_s" => work_package1.to_s,
+            "displayId" => work_package1.display_id.to_s
+          )
         end
       end
 
@@ -227,11 +230,16 @@ RSpec.describe WorkPackages::AutoCompletesController do
         let(:project) { create(:project, identifier: "MENTPROJ") }
         let(:query) { "##{work_package1.id}" }
 
-        before { work_package1.allocate_and_register_semantic_id }
-
         it "exposes displayId as the semantic identifier string" do
           expect(entry["displayId"]).to start_with("MENTPROJ-")
-          expect(entry["displayId"]).to be_a(String)
+        end
+
+        it "returns only the keys the mention plugin reads" do
+          expect(entry).to eq(
+            "id" => work_package1.id,
+            "to_s" => work_package1.to_s,
+            "displayId" => work_package1.display_id.to_s
+          )
         end
       end
     end
@@ -320,7 +328,7 @@ RSpec.describe WorkPackages::AutoCompletesController do
         get :index,
             params: {
               project_id: project.id,
-              q: work_package3.id
+              q: work_package3.display_id
             },
             format: :json
       end

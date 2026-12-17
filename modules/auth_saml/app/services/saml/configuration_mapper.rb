@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -42,6 +41,8 @@ module Saml
         "options" => options,
         "slug" => options.delete("name"),
         "limit_self_registration" => ActiveModel::Type::Boolean.new.cast(options.delete("limit_self_registration")),
+        "allow_remapping_of_existing_users" =>
+          ActiveModel::Type::Boolean.new.cast(options.delete("allow_remapping_of_existing_users")),
         "display_name" => options.delete("display_name") || "SAML"
       }.compact
     end

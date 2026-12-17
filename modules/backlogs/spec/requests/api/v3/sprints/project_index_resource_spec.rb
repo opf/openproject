@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 require "rack/test"
@@ -39,7 +38,7 @@ RSpec.describe "API v3 Sprint resource on project", content_type: :json do
   shared_let(:other_project) { create(:project, public: false) }
   shared_let(:project_without_permission) { create(:project, public: false) }
   shared_let(:sprint) { create(:sprint, project:) }
-  shared_let(:finished_sprint) { create(:sprint, project:, status: :completed) }
+  shared_let(:finished_sprint) { create(:sprint, :completed, project:) }
   shared_let(:other_sprint) { create(:sprint, project: other_project) }
   shared_let(:sprint_without_permission) { create(:sprint, project: project_without_permission) }
 

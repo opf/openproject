@@ -1,14 +1,14 @@
 @if (url) {
   <op-user-autocompleter class="inline-edit--field {{ handler.fieldName }}"
     [url]="url"
-    [inviteUserToProject]="$safeNavigationMigration(resource.project?.id)"
+    [inviteUserToProject]="projectId"
     [focusDirectly]="!(handler.inEditMode || isNew)"
     [openDirectly]="!(handler.inEditMode || isNew)"
     appendTo="body"
     [model]="value"
     [id]="handler.htmlId"
     (change)="onModelChange($event)"
-    (cancel)="handler.handleUserCancel()"
+    (keydown)="handler.handleUserKeydown($event, true)"
     (userInvited)="onModelChange($event)"
    />
 }

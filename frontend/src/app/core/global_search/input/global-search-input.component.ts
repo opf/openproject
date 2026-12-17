@@ -20,20 +20,16 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostListener, Input, OnDestroy, ViewChild, ViewEncapsulation, inject } from '@angular/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
-import { first, map, switchMap, tap } from 'rxjs/operators';
+import { BehaviorSubject, combineLatest, Observable, of } from 'rxjs';
+import { catchError, distinctUntilChanged, first, map, startWith, switchMap, timeout } from 'rxjs/operators';
 import { GlobalSearchService } from 'core-app/core/global_search/services/global-search.service';
 import { isClickedWithModifier } from 'core-app/shared/helpers/link-handling/link-handling';
-import {
-  Highlighting,
-} from 'core-app/features/work-packages/components/wp-fast-table/builders/highlighting/highlighting.functions';
 import { DeviceService } from 'core-app/core/browser/device.service';
 import { insideOrSelf } from 'core-app/shared/directives/focus/contain-helpers';
 import { HalResourceNotificationService } from 'core-app/features/hal/services/hal-resource-notification.service';
@@ -47,6 +43,7 @@ import { WorkPackageResource } from 'core-app/features/hal/resources/work-packag
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { ApiV3Service } from '../../apiv3/api-v3.service';
+import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import {
   ApiV3WorkPackageCachedSubresource,
 } from 'core-app/core/apiv3/endpoints/work_packages/api-v3-work-package-cached-subresource';
@@ -55,25 +52,24 @@ import { populateInputsFromDataset } from 'core-app/shared/components/dataset-in
 import { ApiV3FilterBuilder } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
 import { announce } from '@primer/live-region-element';
 import { NgOption } from '@ng-select/ng-select';
-
-interface SearchResultItem {
-  id:string;
-  subject:string;
-  status:string;
-  statusId:string;
-  href:string;
-  project:string;
-  author:HalResource;
-}
+import { accessKeys } from 'core-app/shared/directives/a11y/access-keys';
+import { matchesRoutingId } from 'core-app/features/work-packages/helpers/work-package-id-resolvers';
 
 interface SearchOptionItem {
   projectScope:string;
   text:string;
 }
 
-interface SearchResultItems {
-  items:SearchResultItem[]|SearchOptionItem[];
-  term:string;
+type GlobalSearchOption = WorkPackageResource|SearchOptionItem;
+
+function isSearchOption(item:unknown):item is SearchOptionItem {
+  return typeof item === 'object' && item !== null
+    && 'projectScope' in item && typeof item.projectScope === 'string'
+    && 'text' in item && typeof item.text === 'string';
+}
+
+function isWorkPackage(item:unknown):item is WorkPackageResource {
+  return item instanceof WorkPackageResource;
 }
 
 @Component({
@@ -93,6 +89,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly I18n = inject(I18nService);
   readonly apiV3Service = inject(ApiV3Service);
+  readonly configuration = inject(ConfigurationService);
   readonly pathHelperService = inject(PathHelperService);
   readonly halResourceService = inject(HalResourceService);
   readonly globalSearchService = inject(GlobalSearchService);
@@ -102,15 +99,25 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
   readonly halNotification = inject(HalResourceNotificationService);
   readonly recentItemsService = inject(RecentItemsService);
 
+  protected readonly accessKeys = accessKeys;
+
   @Input() public placeholder:string;
 
   @ViewChild('btn', { static: true }) btn:ElementRef<HTMLButtonElement>;
 
-  @ViewChild(OpAutocompleterComponent, { static: true }) public ngSelectComponent:OpAutocompleterComponent;
+  @ViewChild(OpAutocompleterComponent, { static: true }) public ngSelectComponent:OpAutocompleterComponent<GlobalSearchOption>;
 
   public expanded = false;
 
   private _searchTermInitialized = false;
+
+  private static readonly FIRST_TYPEAHEAD_RESULTS = 5;
+
+  private static readonly SEMANTIC_RESULTS = 5;
+
+  private static readonly SEMANTIC_TIMEOUT_MS = 2000;
+
+  private static readonly SEMANTIC_MIN_LENGTH = 3;
 
   // Computed placeholder that changes based on expanded state
   public get effectivePlaceholder():string {
@@ -127,11 +134,11 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     map((items) => (items.length > 0)),
   );
 
-  getAutocompleterData = ():Observable<unknown[]> => this.autocompleteWorkPackages();
+  getAutocompleterData = ():Observable<GlobalSearchOption[]> => this.autocompleteWorkPackages();
 
   public autocompleterOptions = {
     filters: [],
-    resource: 'work_packages',
+    resource: 'work_packages' as const,
     searchKey: 'subjectOrId',
     getOptionsFn: this.getAutocompleterData,
   };
@@ -139,7 +146,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
   /** Remember the item that best matches the query.
    * That way, it will be highlighted (as we manually mark the selected item) and we can handle enter.
    * */
-  public selectedItem:WorkPackageResource|SearchOptionItem|undefined = undefined;
+  public selectedItem:GlobalSearchOption|undefined = undefined;
 
   /** Remember the current value */
   public currentValue = '';
@@ -231,11 +238,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     return this.pathHelperService.workPackagePath(id);
   }
 
-  public highlighting(property:string, id:string):string {
-    return Highlighting.inlineClass(property, id);
-  }
-
-  public search(_$event:SearchResultItems):void {
+  public search():void {
     this.currentValue = this.searchTerm;
   }
 
@@ -283,16 +286,16 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  public statusHighlighting(statusId:string):string {
-    return Highlighting.inlineClass('status', statusId);
-  }
-
-  public followItem(item:WorkPackageResource|SearchOptionItem|undefined):void {
-    this.selectedItem = item;
-    if (item instanceof WorkPackageResource) {
+  public followItem(item:unknown):void {
+    if (Array.isArray(item)) { return; }
+    if (isWorkPackage(item)) {
+      this.selectedItem = item;
       window.location.href = this.wpPath(item.displayId);
-    } else if (item) {
+    } else if (isSearchOption(item)) {
+      this.selectedItem = item;
       this.searchInScope(item.projectScope);
+    } else {
+      this.selectedItem = undefined;
     }
   }
 
@@ -303,9 +306,14 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
   }
 
   // return all project scope items and all items which contain the search term
-  public customSearchFn(term:string, item:SearchResultItem):boolean {
-    return item.id === undefined || item.subject.toLowerCase().includes(term.toLowerCase());
+  public customSearchFn(term:string, item:unknown):boolean {
+    return isSearchOption(item)
+      || (isWorkPackage(item) && item.subject.toLowerCase().includes(term.toLowerCase()));
   }
+
+  protected readonly isSearchOption = isSearchOption;
+
+  protected readonly isWorkPackage = isWorkPackage;
 
   private autocompleteWorkPackages():Observable<(WorkPackageResource|SearchOptionItem)[]> {
     // ng-select v21 initializes _searchTerm as null (signal). Treat null as '' so that
@@ -329,9 +337,10 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
 
     return this
       .fetchSearchResults(hashFreeQuery, hashFreeQuery !== query)
-      .get()
       .pipe(
-        map((collection) => this.searchResultsToOptions(collection.elements, hashFreeQuery))
+        map(({ workPackages, appended }) => (appended
+          ? this.appendedSearchResultsToOptions(workPackages)
+          : this.searchResultsToOptions(workPackages, hashFreeQuery)))
       );
   }
 
@@ -378,17 +387,61 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     return query;
   }
 
-  private fetchSearchResults(query:string, idOnly:boolean):ApiV3WorkPackageCachedSubresource {
-    return this
-      .apiV3Service
-      .work_packages
-      .filterByTypeaheadOrId(query, idOnly, { pageSize: '20' });
+  private get semanticSearchAvailable():boolean {
+    return this.configuration.activeFeatureFlags.includes('semanticSearch');
+  }
+
+  // Appends to the first typeahead results only, so that shown results never move.
+  private fetchSearchResults(query:string, idOnly:boolean):Observable<{ workPackages:WorkPackageResource[], appended:boolean }> {
+    const typeahead$ = this.fetchTypeaheadResults(query, idOnly);
+
+    if (!this.semanticSearchAvailable || idOnly || query.trim().length < GlobalSearchInputComponent.SEMANTIC_MIN_LENGTH) {
+      return typeahead$.pipe(map((workPackages) => ({ workPackages, appended: false })));
+    }
+
+    const semantic$ = this
+      .elementsOf(this.apiV3Service.work_packages.filterBySemanticTypeahead(query, { pageSize: '10' }))
+      .pipe(
+        timeout(GlobalSearchInputComponent.SEMANTIC_TIMEOUT_MS),
+        catchError(() => of([])),
+        startWith(null),
+      );
+
+    return combineLatest([typeahead$, semantic$]).pipe(
+      map(([typeaheadResults, semanticResults]) => this.mergeSearchResults(typeaheadResults, semanticResults)),
+      distinctUntilChanged((previous, current) => previous.length === current.length),
+      map((workPackages, index) => ({ workPackages, appended: index > 0 })),
+    );
+  }
+
+  private mergeSearchResults(typeaheadResults:WorkPackageResource[], semanticResults:WorkPackageResource[]|null):WorkPackageResource[] {
+    const first = typeaheadResults.slice(0, GlobalSearchInputComponent.FIRST_TYPEAHEAD_RESULTS);
+    if (semanticResults === null) {
+      return first;
+    }
+
+    const semanticBlock = semanticResults
+      .filter((wp) => !first.some((shown) => shown.id === wp.id))
+      .slice(0, GlobalSearchInputComponent.SEMANTIC_RESULTS);
+    const rest = typeaheadResults
+      .slice(GlobalSearchInputComponent.FIRST_TYPEAHEAD_RESULTS)
+      .filter((wp) => !semanticBlock.some((semantic) => semantic.id === wp.id));
+
+    return [...first, ...semanticBlock, ...rest];
+  }
+
+  private fetchTypeaheadResults(query:string, idOnly:boolean):Observable<WorkPackageResource[]> {
+    return this.elementsOf(this.apiV3Service.work_packages.filterByTypeaheadOrId(query, idOnly, { pageSize: '20' }));
+  }
+
+  private elementsOf(resource:ApiV3WorkPackageCachedSubresource):Observable<WorkPackageResource[]> {
+    return resource.get().pipe(map((collection) => collection.elements));
   }
 
   private searchResultsToOptions(results:WorkPackageResource[], query:string) {
     const searchOptions = this.detailedSearchOptions();
     // If we have a direct hit, we choose it to be the selected element.
-    this.selectedItem = results.find((wp) => wp.id?.toString() === query) || searchOptions[0];
+    this.selectedItem = results.find((wp) => matchesRoutingId(wp, query.toUpperCase())) ?? searchOptions[0];
 
     if (this.selectedItem instanceof WorkPackageResource) {
       void announce(this.I18n.t('js.global_search.direct_hit_available'), { politeness: 'polite' });
@@ -405,8 +458,16 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     ];
   }
 
+  // Keeps the marked option, the user may have moved on already.
+  private appendedSearchResultsToOptions(results:WorkPackageResource[]) {
+    return [
+      ...this.detailedSearchOptions(),
+      ...results,
+    ];
+  }
+
   // set the possible 'search in scope' options for the current project path
-  private detailedSearchOptions():{ projectScope:string; text:string }[] {
+  private detailedSearchOptions():SearchOptionItem[] {
     const searchOptions = [];
     // add all options when searching within a project
     // otherwise search in 'all projects'
@@ -445,7 +506,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
    * to mark a direct hit, nor does it reset after a search. We handle this then by selecting the desired element once the
    * search results are back. We then set the marked option to be the selected option.
    *
-   * In order to avoid flickering, a -markable modifyer class is unset/set before/after searching. This will unset the background until we
+   * In order to avoid flickering, a -markable modifier class is unset/set before/after searching. This will unset the background until we
    * have marked the element we wish to.
    */
   private setMarkedOption():void {
@@ -484,7 +545,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
 
   private get currentScope():string {
     const params = new URLSearchParams(window.location.search);
-    const serviceScope = params.get('scope') || '';
+    const serviceScope = params.get('scope') ?? '';
     return (serviceScope === '') ? 'current_project_and_all_descendants' : serviceScope;
   }
 

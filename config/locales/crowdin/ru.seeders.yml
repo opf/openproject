@@ -71,15 +71,29 @@ ru:
           name: Персонал и менеджер проектов
         item_1:
           name: Стандартная глобальная роль
-      ai_text_transform_actions:
+      ai_text_actions:
         item_0:
-          label: Fix grammar
+          label: Structure
         item_1:
-          label: Make concise
+          label: Proofread
         item_2:
-          label: Translate to English
+          label: Rewrite
         item_3:
-          label: Sort into template
+          label: Friendly
+        item_4:
+          label: Professional
+        item_5:
+          label: Concise
+        item_6:
+          label: Summarize
+        item_7:
+          label: Key points
+        item_8:
+          label: List
+        item_9:
+          label: Table
+        item_10:
+          label: Suggest subject
     standard:
       project_phases:
         item_0:
@@ -117,6 +131,17 @@ ru:
           name: Финансы и администрация
         item_6:
           name: Контроль качества
+      labels:
+        item_0:
+          name: Website
+        item_1:
+          name: Marketing
+        item_2:
+          name: Speakers
+        item_3:
+          name: Security
+        item_4:
+          name: UX
       projects:
         demo-project:
           name: Демо-проект
@@ -165,21 +190,21 @@ ru:
                 options:
                   name: Приступая к работе
                   text: |
-                    Мы рады, что вы присоединились! Мы предлагаем попробовать несколько вещей, чтобы начать работу в OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Узнайте о наиболее важных особенностях нашего [Экскурсия с гидом]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true).
+                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
-                    _Попробуйте следующие шаги:_
+                    _Try the following steps:_
 
-                    1. *Пригласите новых участников к вашему проекту*: &rightarrow; Перейти к [Members]({{opSetting:base_url}}/projects/demo-project/members) в навигации по проекту.
-                    2. *Просмотр работы в вашем проекте*: &rightarrow; Перейдите к [Пакеты работ]({{opSetting:base_url}}/projects/demo-project/work_packages) в навигации по проекту.
-                    *Создать новый пакет работ*: &rightarrow; Перейдите к [Пакеты работ &rightarrow; Создать]({{opSetting:base_url}}/projects/demo-project/work_packages/new).
-                    4. *Создайте и обновите план проекта*: &rightarrow; Перейдите к [Проектному плану]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) в навигации по проекту.
-                    5. *Активировать дополнительные модули*: &rightarrow; Перейдите к [настройкам проекта &rightarrow; Модулей]({{opSetting:base_url}}/projects/demo-project/settings/modules).
-                    6. *Завершите ваши задачи в проекте*: &rightarrow; Перейдите в [Пакеты работ &rightarrow; Задачи]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
+                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
+                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
+                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
-                    Здесь вы найдете наши [руководства пользователя](https://www.openproject.org/docs/user-guide/).
-                    Пожалуйста, сообщите нам, если у вас есть какие-либо вопросы или нужна поддержка. Свяжитесь с нами: [support[at]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Пакеты работ
@@ -250,70 +275,26 @@ ru:
                 В этом модуле вы можете сообщать новости проекта членам вашей команды.
           versions:
             item_0:
-              name: Невыполненные задачи по исправлению ошибок
-            item_1:
-              name: Невыполненные работы по продукту
-            item_2:
-              name: Спринт 1
               wiki:
-                title: Спринт 1
+                title: Релиз 1.0
                 content: |
-                  ### Совещание по планированию спринта
+                  ### Release 1.0
 
-                  _Пожалуйста, документируйте здесь темы на встречу по планированию спринта_
+                  _Please document here what this release contains._
 
-                  * Время (8 h)
-                  * Вход: невыполненные работы продукта
-                  * Выход: невыполненные работы спринта
-
-                  * Разделен на два дополнительных ящика по 4 ч:
-
-                      * Владелец продукта представляет [Невыполненные работы продукта]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) и приоритеты для команды и объясняет цель спринта, с которой команда должна согласиться. Вместе они приоритизируют темы из бэклога товаров, о которых команда позаботится в следующем спринте. Команда обязуется выполнять обсуждаемую поставку.
-                      * Команда планирует автономно (без владельца продукта) и подробно отбирает задачи из обсуждаемых требований для консолидации [Sprint Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
-
-
-                  ### Ежедневная Scrum встреча
-
-                  _Пожалуйста, напишите темы на Ежедневную встречу Scrum_
-
-                  * Короткая ежедневная встреча команды.
-                  * Временная рамка (Макс. 15 мин).
-                  * Стандартное заседание для обсуждения следующих тем на [Панели заданий](##sprint:scrum_project__version__sprint_1).
-                      * Что я планирую сделать до следующей Ежедневной скрамы?
-                      * Что заблокировало мою работу (препятствия)?
-                  * Scrum Master модерирует и отмечает [Препятствия](##sprint:scrum_project__version__sprint_1).
-                  * Владелец продукта может принять участие для того, чтобы быть информированным об этом.
-
-                  ### Встреча по обзору
-
-                  _Пожалуйста, напишите здесь темы на встречу по обзору спринта_
-
-                  * Время (4 ч).
-                  * Максимальный один час времени подготовки на человека.
-                  * Команда показывает владельца продукта и других заинтересованных лиц, что было достигнуто в этом спринте.
-                  * Важно: нет смартфонов и PowerPoint! Только законченный продукт (Препятствия) должен быть продемонстрирован.
-                  * Отзыв от Владельца продукта, заинтересованных сторон и других желаемых и будет включен в дальнейшую работу.
-                  * Основываясь на проверенных функциях, Владелец Продукта решит вступить в силу с этим увеличением или развить его дальше. Эта возможность позволяет ранний ROI.
-
-
-                  ### Ретроспектива спринта
-
-                  _Пожалуйста, документируйте здесь темы для Ретроспективы Спринта_
-
-                  * Время (3 ч).
-                  * После просмотра спринта, будет модерироваться Scrum Master.
-                  * Команда обсуждает спринт: что пошло хорошо, что должно быть улучшено, чтобы быть более продуктивным для следующего спринта или даже весело.
-            item_3:
-              name: Спринт 2
+                  * The work packages of this release are the ones with the target version 1.0.
+                  * The release date is the date of the *Release v1.0* milestone.
+                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
+                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
           categories:
             item_0: Категория 1 (будет изменена в настройках проекта)
           queries:
             item_0:
               name: План проекта
             item_1:
-              name: бэклог продукта
+              name: Версия 1.1
             item_2:
-              name: Спринт 1
+              name: Версия 1.0
             item_3:
               name: Задачи
           boards:
@@ -339,20 +320,21 @@ ru:
                 options:
                   name: Приступая к работе
                   text: |
-                    Мы рады, что Вы присоединились! Мы предлагаем попробовать несколько вещей, чтобы начать работу с OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    _Попробуйте выполнить следующие шаги:_
+                    _Try the following steps:_
 
-                    1. *Пригласите новых участников в свой проект*: &rightarrow; Перейдите к [Участники]({{opSetting:base_url}}/projects/your-scrum-project/members) в меню проекта.
-                    2. *Просмотрите бэклог Вашего продукта и бэклог спринта*: &rightarrow; Перейдите к [Бэклог]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) в меню проекта.
-                    3. *Просмотрите Вашу доску задач*: &rightarrow; Перейдите к [Бэклоги]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Нажмите стрелку вправо на Этапы &rightarrow; Выберите [Панель задач](##sprint:scrum_project__version__sprint_1).
-                    4. *Создайте новый пакет работ*: &rightarrow; Перейдите в раздел [Пакеты работ &rightarrow; Создать]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
-                    5. *Создайте и обновите план проекта*: &rightarrow; Перейдите к разделу [План проекта](##query:scrum_project__query__project_plan) в меню проекта.
-                    6. *Создайте вики спринта*: &rightarrow; Перейдите в раздел [Бэклоги]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) и откройте вики спринта из правого выпадающего меню в спринте. Вы можете отредактировать шаблон [wiki]({{opSetting:base_url}}/projects/your-scrum-project/wiki/) в соответствии со своими потребностями.
-                    7. *Активируйте дополнительные модули*: &rightarrow; Перейдите в раздел [Настройки проекта &rightarrow; Модули]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
+                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
+                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
+                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
+                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
+                    6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
+                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
-                    Здесь Вы найдете наши [руководства пользователя](https://www.openproject.org/docs/user-guide/).
-                    Пожалуйста, сообщите нам, если у Вас возникнут вопросы или Вам понадобится поддержка. Свяжитесь с нами: [support[at]openproject.com](mailto:support@openproject.com).
+
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Пакеты работ
@@ -411,51 +393,51 @@ ru:
             item_16:
               subject: Релиз v2.0
           wiki: |
-            ### Встреча по планированию спринта
+            ### Sprint planning meeting
 
-            _Пожалуйста, документируйте здесь темы на встречу по планированию спринта_
+            _Please document here topics to the Sprint planning meeting_
 
-            * Время (8 h)
-            * Вход: бэклог продукта
-            * Выход: Отпечаток бэклог
+            * Time boxed (8 h)
+            * Input: Product Backlog
+            * Output: Sprint Backlog
 
-            * Разделен на два дополнительных ящика по 4 ч:
+            * Divided into two additional time boxes of 4 h:
 
-                * Владелец продукта представляет [Бэклог продукта]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) и приоритеты для команды и объясняет цель спринта, с которой команда должна согласиться. Вместе они приоритизируют темы из бэклога товаров, о которых команда позаботится в следующем спринте. Команда обязуется выполнять обсуждаемую поставку.
-                * Команда планирует автономно (без владельца продукта) и подробно отбирает задачи из обсуждаемых требований для консолидации [Sprint Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
-
-
-            ### Ежедневная Scrum встреча
-
-            _Пожалуйста, напишите темы на Ежедневную встречу Scrum_
-
-            * Короткая ежедневная встреча команды.
-            * Временная рамка (макс. 15 мин).
-            * Стендовое заседание для обсуждения следующих тем из панели задач.
-                * Что я планирую сделать до следующей Ежедневной скрамы?
-                * Что заблокировало мою работу (препятствия)?
-            * Scrum Master модерирует и замечает пометки спринта.
-            * Владелец продукта может принять участие для того, чтобы быть информированным об этом.
-
-            ### Встреча по обзору
-
-            _Пожалуйста, напишите здесь темы на встречу по обзору спринта_
-
-            * Время (4 ч).
-            * Максимальный один час времени подготовки на человека.
-            * Команда показывает владельца продукта и других заинтересованных лиц, что было достигнуто в этом спринте.
-            * Важно: нет смартфонов и PowerPoint! Только законченный продукт (Increments) должен быть продемонстрирован.
-            * Отзыв от Владельца продукта, заинтересованных сторон и других желаемых и будет включен в дальнейшую работу.
-            * Основываясь на проверенных функциях, Владелец Продукта решит вступить в силу с этим увеличением или развить его дальше. Эта возможность позволяет ранний ROI.
+                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
+                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
-            ### Ретроспектива спринта
+            ### Daily Scrum meeting
 
-            _Пожалуйста, документируйте здесь темы для Ретроспективы Спринта_
+            _Please document here topics to the Daily Scrum meeting_
 
-            * Время (3 ч).
-            * После просмотра спринта, будет модерироваться Scrum Master.
-            * Команда обсуждает весну: что пошло хорошо, что должно быть улучшено, чтобы быть более продуктивным для следующего спринта или даже весело.
+            * Short, daily status meeting of the team.
+            * Time boxed (max. 15 min).
+            * Stand-up meeting to discuss the following topics from the Task board.
+                * What do I plan to do until the next Daily Scrum?
+                * What has blocked my work (Impediments)?
+            * Scrum Master moderates and notes down Sprint Impediments.
+            * Product Owner may participate may participate in order to stay informed.
+
+            ### Sprint Review meeting
+
+            _Please document here topics to the Sprint Review meeting_
+
+            * Time boxed (4 h).
+            * A maximum of one hour of preparation time per person.
+            * The team shows the product owner and other interested persons what has been achieved in this sprint.
+            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
+            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
+            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
+
+
+            ### Sprint Retrospective
+
+            _Please document here topics to the Sprint Retrospective meeting_
+
+            * Time boxed (3 h).
+            * After Sprint Review, will be moderated by Scrum Master.
+            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
       statuses:
         item_0:
           name: Новое

@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,8 +30,8 @@ require "open3"
 
 module OpenProject
   module VERSION # :nodoc:
-    MAJOR = 17
-    MINOR = 9
+    MAJOR = 18
+    MINOR = 1
     PATCH = 0
 
     class << self
@@ -82,8 +81,20 @@ module OpenProject
 
       def to_s; STRING end
 
-      def to_semver(separator: ".")
-        [MAJOR, MINOR, PATCH].join(separator)
+      def to_semver(include_patch: true, separator: ".")
+        parts =
+          if include_patch
+            [MAJOR, MINOR, PATCH]
+          else
+            [MAJOR, MINOR]
+          end
+        parts.join(separator)
+      end
+
+      # This is used to explicitly control how OpenProject::Cache::CacheKey calculates
+      # the hashed prefix for our cache key.
+      def cache_key
+        (to_a + [product_sha]).join(".")
       end
 
       private

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -70,6 +69,10 @@ class AttributeHelpText < ApplicationRecord
 
   validates :help_text, presence: true
   validates :attribute_name, uniqueness: { scope: :type }
+
+  def attachments_visible?(user = User.current)
+    user.logged? && AttributeHelpText.visible(user).exists?(id)
+  end
 
   def attribute_field_name
     @attribute_field_name ||= self.class.available_attributes[attribute_name]

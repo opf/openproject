@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -31,7 +30,7 @@ import { Idiomorph } from 'idiomorph';
 import { Subject } from 'rxjs';
 import { vi, type Mock } from 'vitest';
 
-import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
+import { setupStimulusTest, type StimulusTestContext, stubPendingPluginContext, stubPluginContext } from 'core-stimulus/test-helpers';
 import type ListRefreshControllerType from './list-refresh.controller';
 
 interface HalEvent {
@@ -43,7 +42,6 @@ describe('Backlogs list-refresh controller', () => {
   let ListRefreshController:typeof ListRefreshControllerType;
   let events$:Subject<HalEvent[]>;
   let aggregated$:Mock;
-  let originalOpenProject:typeof window.OpenProject;
 
   beforeAll(async () => {
     ({ default: ListRefreshController } = await import('./list-refresh.controller'));
@@ -53,10 +51,7 @@ describe('Backlogs list-refresh controller', () => {
     events$ = new Subject<HalEvent[]>();
     aggregated$ = vi.fn().mockReturnValue(events$.asObservable());
 
-    originalOpenProject = window.OpenProject;
-    window.OpenProject = {
-      getPluginContext: () => Promise.resolve({ services: { halEvents: { aggregated$ } } }),
-    } as unknown as typeof window.OpenProject;
+    stubPluginContext({ services: { halEvents: { aggregated$ } } });
 
     ctx = await setupStimulusTest({
       controllers: {
@@ -67,7 +62,6 @@ describe('Backlogs list-refresh controller', () => {
 
   afterEach(() => {
     ctx.dispose();
-    window.OpenProject = originalOpenProject;
     vi.restoreAllMocks();
   });
 
@@ -121,7 +115,7 @@ describe('Backlogs list-refresh controller', () => {
     // Emulate a Turbo morph refresh: the response frame carries the same
     // attributes (they are declared identically on both frame tags) and new
     // children, so idiomorph keeps the live element and morphs the content.
-    Idiomorph.morph(
+    void Idiomorph.morph(
       frame,
       `<turbo-frame id="backlogs-list" refresh="morph" data-controller="backlogs--list-refresh">
         <ul><li>two</li></ul>
@@ -150,12 +144,7 @@ describe('Backlogs list-refresh controller', () => {
   });
 
   it('does not subscribe when disconnected before plugin context resolves', async () => {
-    let resolveContext!:(context:unknown) => void;
-    const contextPromise = new Promise((resolve) => { resolveContext = resolve; });
-
-    window.OpenProject = {
-      getPluginContext: () => contextPromise,
-    } as unknown as typeof window.OpenProject;
+    const resolveContext = stubPendingPluginContext();
 
     await ctx.mount('<turbo-frame id="backlogs-list" data-controller="backlogs--list-refresh"></turbo-frame>');
     const frame = ctx.container.querySelector<HTMLElement>('[data-controller="backlogs--list-refresh"]')!;

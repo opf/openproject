@@ -128,14 +128,14 @@ pt-BR:
         time_based: Base de tempo
         title: Autenticador para aplicativos
       webauthn:
-        description: Registre um dispositivo FIDO2 (como o YubiKey) ou o enclave seguro do seu dispositivo móvel.
+        description: Cadastre um dispositivo FIDO2 (como uma YubiKey) ou o enclave seguro do seu dispositivo móvel.
         further_steps: Após escolher um nome, basta clicar no botão "Continuar". O navegador vai pedir para você apresentar o dispositivo WebAuthn. Depois disso, o registro do dispositivo estará concluído.
         title: WebAuthn
     error_2fa_disabled: A entrega 2FA foi desativada.
     error_invalid_backup_code: Código de backup do 2FA inválido
     error_is_enforced_not_active: 'Erro de configuração: a autenticação de dois fatores foi implementada, mas não existe nenhuma estratégia ativa.'
     error_no_device: Nenhum dispositivo 2FA registrado foi encontrado para este usuário, apesar de ser necessário para esta instância.
-    error_no_matching_strategy: Nenhuma estratégia de 2FA disponível para este usuário. Entre em contato com o administrador.
+    error_no_matching_strategy: Nenhuma estratégia de 2FA correspondente disponível para este usuário. Entre em contato com a administração.
     forced_registration:
       required_to_add_device: O administrador impôs a autenticação de dois fatores para esta instância. Para entrar, adicione um método de autenticação de dois fatores.
     label_2fa_disabled: Autenticação de dois fatores não ativa

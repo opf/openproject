@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,33 +30,39 @@
 module Import
   class JiraFetchProjectIssuesJob < ProgressableJob
     include JiraJobUtils
+    include JiraJobLogging
+
+    self.jira_object_type = "issue"
 
     def text
       jira_project_name = Import::JiraProject.find(arguments[1]).payload["name"]
-      "Fetch issues for project '#{jira_project_name}'"
+      I18n.t(:"admin.jira.run.jobs.#{self.class.to_s.demodulize}.title", jira_project_name:)
     end
 
-    def percentage
+    def progress
       jira_import = Import::JiraImport.find(arguments[0])
       cursor = jira_import.get_job_cursor(self)
       if cursor.present?
-        cursor["start_at"] * 100 / cursor["total"]
+        current = cursor["start_at"]
+        total = cursor["total"]
+        percentage = (current.to_f / total * 100).round(2)
+        { current:, total:, percentage: }
       else
-        0
+        { current: 0, total: 0, percentage: 0 }
       end
     end
 
     # rubocop:disable Metrics/AbcSize
     def build_enumerator(jira_import_id, jira_project_id, cursor:)
+      project_key = jira_project_key(jira_project_id)
       prepare_jira_import_ivars(jira_import_id)
-      jira_project = Import::JiraProject.find(jira_project_id)
 
       cursor ||= @jira_import.get_job_cursor(self)
       start_at = cursor&.dig("start_at") || 0
 
       Enumerator.new do |yielder|
         loop do
-          jql = "project = '#{jira_project.payload['key']}' ORDER BY id ASC"
+          jql = "project = '#{project_key}' ORDER BY id ASC"
           response = @jira_client.issues(jql:, start_at:, max_results: 50)
 
           issues = response["issues"]
@@ -69,6 +74,8 @@ module Import
           issues_and_total = { "issues" => issues, "total" => total }
 
           @jira_import.set_job_cursor(self, new_cursor)
+
+          Rails.logger.debug { "Fetched #{start_at + issues.size} of #{total} issues" }
 
           yielder.yield(
             issues_and_total,
@@ -82,7 +89,14 @@ module Import
 
     def each_iteration(issues_and_total, jira_import_id, jira_project_id)
       issues = issues_and_total["issues"]
-      issues_and_total["total"]
+      issues.each do |payload|
+        with_log_context(jira_issue_key: payload["key"]) do
+          Rails.logger.debug "Fetched issue"
+          fetch_missing_worklogs(payload)
+          fetch_watchers(payload)
+          fetch_remote_links(payload)
+        end
+      end
       issues_upsert_data = issues.map do |payload|
         {
           payload:,
@@ -96,5 +110,42 @@ module Import
       Import::JiraIssue.upsert_all(issues_upsert_data, unique_by: %i[jira_import_id origin_id])
     end
     # rubocop:enable Metrics/AbcSize
+
+    private
+
+    # Jira only returns 20 worklogs with an issue, so fetch the full list when there are more.
+    def fetch_missing_worklogs(payload)
+      worklog = payload.dig("fields", "worklog")
+
+      return if worklog.blank? || worklog["total"] <= worklog["worklogs"].size
+
+      worklog.merge!(@jira_client.issue_worklogs(payload.fetch("id")))
+    end
+
+    def has_watchers?(issue_payload)
+      issue_payload.dig("fields", "watches", "watchCount").to_i > 0
+    end
+
+    def fetch_watchers(payload)
+      return unless has_watchers?(payload)
+
+      fetch_or_skip_if_not_found(payload, "watchers") { @jira_client.issue_watchers(it).fetch("watchers") }
+    end
+
+    def fetch_remote_links(payload)
+      fetch_or_skip_if_not_found(payload, "remote_links") { @jira_client.issue_remote_links(it) }
+    end
+
+    def fetch_or_skip_if_not_found(payload, key)
+      issue_id = payload.fetch("id")
+      fetched = yield(issue_id)
+      Rails.logger.debug { "Fetched #{fetched.size} #{key.humanize(capitalize: false)}" }
+      payload[key] = fetched
+    rescue JiraClient::ApiError => e
+      raise unless e.status == 404
+
+      Rails.logger.warn "#{key.humanize} for issue ID #{issue_id} not found (#{e.message}), skipping"
+      payload[key] = []
+    end
   end
 end

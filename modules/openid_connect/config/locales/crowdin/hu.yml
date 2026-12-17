@@ -6,6 +6,7 @@ hu:
         oidc_group_name: OpenID group identifier
       openid_connect/provider:
         acr_values: ACR values
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Authorization endpoint
         claims: Claims
         client_id: Ügyfél azonosító
@@ -50,7 +51,7 @@ hu:
       openid_connect/user_token:
         one: OpenID Connect token
         other: OpenID Connect tokens
-  logout_warning: 'Kijelentkeztél. A benyújtott űrlap tartalma elveszhet. Kérjük jelentkezz be.
+  logout_warning_link: 'You have been logged out. The contents of any form you submit may be lost. Please [log in](login).
 
     '
   openid_connect:
@@ -71,6 +72,9 @@ hu:
       acr_values: 'Request non-essential claims in an easier format. See [our documentation on acr_values](docs_url) for more information.
 
         '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+
+        '
       claims: 'You can request additional claims for the userinfo and id token endpoints. Please see [our OpenID connect documentation](docs_url) for more information.
 
         '
@@ -79,9 +83,9 @@ hu:
       display_name: A szolgáltató neve. Ez jelenik meg a bejelentkezés gombon és a szolgáltatók listájában.
       endpoint_url: The endpoint URL given to you by the OpenID Connect provider
       group_regexes: One regular expression pattern per line. Please read [the documentation](docs_url) for more information on how to do this.
-      group_regexes_detail: Optionally define patterns using regular expressions to match group names from the groups claim. For example, entering a pattern like <code>^Level1/Level2/([\w/]+)$</code> will extract the group “Groupname/SubGroup” from a response including “Level1/Level2/GroupName/SubGroup”. If no pattern matches, the group is ignored. Leave empty to synchronize all groups using their full group name.
+      group_regexes_detail_html: Optionally define patterns using regular expressions to match group names from the groups claim. For example, entering a pattern like <code>^Level1/Level2/([\w/]+)$</code> will extract the group “Groupname/SubGroup” from a response including “Level1/Level2/GroupName/SubGroup”. If no pattern matches, the group is ignored. Leave empty to synchronize all groups using their full group name.
       group_regexes_testing: Click on 'Test pattern' to test your regular expression pattern against sample OIDC userinfo.
-      group_sync: Automatically extract and synchronise group membership information from the identity provider.
+      group_sync: Automatically extract and synchronize group membership information from the identity provider.
       groups_claim: Specify the name of the claim that's expected to indicate the group names that the user is a member of.
       limit_self_registration: Ha ez be van kapcsolva, a felhasználók csak akkor regisztrálhatnak ezen szolgáltatón keresztül, ha a szolgáltató oldalán végzett beállítások ezt lehetővé teszik.
       mapping_admin: 'Provide a custom mapping in the userinfo response to be used for the admin status. It expects a boolean attribute to be returned.
@@ -104,7 +108,7 @@ hu:
       oidc_information: These values are needed to configure the OpenID Connect provider.
       post_logout_redirect_uri: The URL the OpenID Connect provider should redirect to after a logout request.
       scope: Ha egyedi hatóköröket szeretnél kérni, itt szóközökkel elválasztva adhatsz meg egy vagy több hatókörértéket. További információkért lásd az [OpenID Connect dokumentációt](docs_url).
-      tenant: Please replace the default tenant with your own if applicable. See <a href=" https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc#find-your-apps-openid-configuration-document-uri">this</a>.
+      tenant_html: Please replace the default tenant with your own if applicable. See <a href=" https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc#find-your-apps-openid-configuration-document-uri">this</a>.
     menu_title: OpenID szolgáltató
     providers:
       client_details_description: Configuration details of OpenProject as an OIDC client
@@ -164,7 +168,7 @@ hu:
       delete_result_1: Remove the provider from the list of available providers.
       delete_result_direct: This provider is marked as a direct login provider. The setting will be removed and users will no longer be redirected to the provider for login.
       delete_result_user_count:
-        one: One user is currently still using this provider. They will need to be re-invited or logging in with another provider.
+        one: "%{count} user is currently still using this provider. They will need to be re-invited or logging in with another provider."
         other: "%{count} users are currently still using this provider. They will need to be re-invited or logging in with another provider."
         zero: No users are currently using this provider. No further action is required.
       input_delete_confirmation_html: Enter the provider name %{name} to confirm deletion.

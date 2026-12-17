@@ -22,19 +22,24 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 class MeetingSection < ApplicationRecord
+  include Lists::MoveAfterAnchor
+
+  SORTABLE_LIST_TYPE = "meeting_section"
+
   self.table_name = "meeting_sections"
 
   belongs_to :meeting
 
   has_many :agenda_items, dependent: :destroy, class_name: "MeetingAgendaItem"
   has_one :project, through: :meeting
+
+  delegate :agenda_editable?, to: :meeting, allow_nil: true
 
   acts_as_list scope: [:meeting_id, { backlog: false }]
 
@@ -52,6 +57,10 @@ class MeetingSection < ApplicationRecord
     title.blank?
   end
 
+  def display_title
+    title.presence || I18n.t("meeting_section.untitled_title")
+  end
+
   def editable?
     !meeting&.closed?
   end
@@ -66,5 +75,11 @@ class MeetingSection < ApplicationRecord
     else
       agenda_items.maximum(:position) + 1
     end
+  end
+
+  def ordered_agenda_items
+    return agenda_items unless meeting.agenda_sorting_vote_based? && !backlog?
+
+    agenda_items.with_vote_score.reorder(Arel.sql("vote_score DESC"), :position, :id)
   end
 end

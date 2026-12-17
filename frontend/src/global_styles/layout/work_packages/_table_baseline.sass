@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -55,11 +54,11 @@
     @include spot-caption
     text-decoration: line-through
     filter: grayscale(1)
-    padding: 2px 2px 0 2px
+    padding: 1px 2px 0 2px
 
   &--cell
     background-color: var(--bgColor-neutral-muted)
-    padding: 0 2px 2px 2px
+    padding: 0 2px
 
   &--container
     display: flex
@@ -67,6 +66,7 @@
     padding-right: 6px
     // Ensure items are not taking full width
     align-items: flex-start
+    line-height: 20px
 
     &.startDate
       padding-left: $work-package--start-date-display-field-padding-left

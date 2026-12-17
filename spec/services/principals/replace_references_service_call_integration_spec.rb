@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -118,6 +117,12 @@ RSpec.describe Principals::ReplaceReferencesService, "#call", type: :model do
           }
         end
       end
+    end
+
+    context "with Label" do
+      it_behaves_like "rewritten record",
+                      :label,
+                      :author_id
     end
 
     context "with CustomValue" do
@@ -248,59 +253,27 @@ RSpec.describe Principals::ReplaceReferencesService, "#call", type: :model do
           status_id: status.id,
           priority_id: priority.id,
           author_id: author.id,
+          reporter_id: author.id,
           subject: "'abc'",
           done_ratio: 0
         }
       end
 
-      it_behaves_like "rewritten record",
-                      WorkPackage,
-                      :author_id
+      it_behaves_like "rewritten record", WorkPackage, :author_id
+      it_behaves_like "rewritten record", WorkPackage, :assigned_to_id
+      it_behaves_like "rewritten record", WorkPackage, :responsible_id
+      it_behaves_like "rewritten record", WorkPackage, :reporter_id
 
-      it_behaves_like "rewritten record",
-                      WorkPackage,
-                      :assigned_to_id
-
-      it_behaves_like "rewritten record",
-                      WorkPackage,
-                      :responsible_id
-
-      it_behaves_like "rewritten record",
-                      Journal::WorkPackageJournal,
-                      :assigned_to_id do
-        let(:attributes) do
-          {
-            # This part is not related to the test but the columns are non nullable.
-            ignore_non_working_days: false,
-            subject: "'abc'",
-            done_ratio: 5,
-            # End non relevant.
-            project_id: project.id,
-            type_id: type.id,
-            status_id: status.id,
-            priority_id: priority.id,
-            author_id: author.id
-          }
-        end
+      it_behaves_like "rewritten record", Journal::WorkPackageJournal, :assigned_to_id do
+        let(:attributes) { super().merge(ignore_non_working_days: false) }
       end
 
-      it_behaves_like "rewritten record",
-                      Journal::WorkPackageJournal,
-                      :responsible_id do
-        let(:attributes) do
-          {
-            # This part is not related to the test but the columns are non nullable.
-            ignore_non_working_days: false,
-            subject: "'abc'",
-            done_ratio: 5,
-            # End non relevant.
-            project_id: project.id,
-            type_id: type.id,
-            status_id: status.id,
-            priority_id: priority.id,
-            author_id: author.id
-          }
-        end
+      it_behaves_like "rewritten record", Journal::WorkPackageJournal, :responsible_id do
+        let(:attributes) { super().merge(ignore_non_working_days: false) }
+      end
+
+      it_behaves_like "rewritten record", Journal::WorkPackageJournal, :reporter_id do
+        let(:attributes) { super().merge(ignore_non_working_days: false) }
       end
     end
 
@@ -402,17 +375,16 @@ RSpec.describe Principals::ReplaceReferencesService, "#call", type: :model do
       end
     end
 
-    context "with CostQuery" do
-      let(:query) { create(:cost_query, user: principal) }
-
+    context "with PersistedQuery" do
       it_behaves_like "rewritten record",
-                      CostQuery,
-                      :user_id do
-        let(:attributes) do
-          { name: "'abc'",
-            serialized: "'cde'" }
-        end
-      end
+                      :cost_report_query,
+                      :principal_id
+    end
+
+    context "with PersistedView" do
+      it_behaves_like "rewritten record",
+                      :cost_report,
+                      :principal_id
     end
 
     context "with Notification actor" do

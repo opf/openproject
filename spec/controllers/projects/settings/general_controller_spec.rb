@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -76,7 +75,7 @@ RSpec.describe Projects::Settings::GeneralController do
         patch :update, params: { project_id: project.identifier, project: { name: "" } }
 
         expect(response).not_to be_successful
-        expect(response).to have_http_status :unprocessable_entity
+        expect(response).to have_http_status :unprocessable_content
         expect(assigns(:project)).not_to be_valid
         expect(flash[:error]).to start_with I18n.t(:notice_unsuccessful_update_with_reason, reason: "")
         expect(response).to render_template "projects/settings/general/show"

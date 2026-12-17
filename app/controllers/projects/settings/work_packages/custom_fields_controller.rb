@@ -29,30 +29,34 @@
 #++
 
 class Projects::Settings::WorkPackages::CustomFieldsController < Projects::SettingsController
+  include OpTurbo::ComponentStream
+
   menu_item :settings_work_packages
 
-  def show
-    @wp_custom_fields = WorkPackageCustomField.order("lower(name)")
-  end
+  def index
+    @query = custom_fields_query
 
-  def update
-    Project.transaction do
-      if update_custom_fields
-        flash[:notice] = t(:notice_successful_update)
-      else
-        flash[:error] = t(:notice_project_cannot_update_custom_fields,
-                          errors: @project.errors.full_messages.join(", "))
-        raise ActiveRecord::Rollback
+    respond_to do |format|
+      format.html
+      format.turbo_stream do
+        update_via_turbo_stream(component: overview_component)
+        update_via_turbo_stream(component: Filter::FilterButtonComponent.new(query: @query))
+        respond_with_turbo_streams
       end
     end
-
-    redirect_to project_settings_custom_fields_path(@project)
   end
 
   private
 
-  def update_custom_fields
-    @project.work_package_custom_field_ids = permitted_params.project[:work_package_custom_field_ids]
-    @project.save
+  def custom_fields_query
+    ParamsToQueryService
+      .new(WorkPackageCustomField, current_user, query_class: Queries::WorkPackageCustomFields::WorkPackageCustomFieldQuery)
+      .call(params)
+      .tap { |query| query.project = @project }
   end
+
+  def overview_component
+    Projects::Settings::WorkPackages::CustomFields::OverviewComponent.new(project: @project, query: @query)
+  end
+  helper_method :overview_component
 end

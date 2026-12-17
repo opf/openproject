@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -41,10 +40,7 @@ class LdapAuthSourcesController < ApplicationController
   before_action :prevent_editing_when_seeded, only: %i(update)
 
   def index
-    @ldap_auth_sources = LdapAuthSource
-      .order(id: :asc)
-      .page(page_param)
-      .per_page(per_page_param)
+    @ldap_auth_sources = paginate_within_bounds(LdapAuthSource.order(id: :asc))
   end
 
   def new

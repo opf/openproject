@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,20 +30,24 @@
 module Import
   class JiraCreateUsersJob < ProgressableJob
     include JiraOpenProjectReferenceCreation
+    include JiraJobLogging
+
+    self.jira_object_type = "user"
 
     def text
-      "Create users"
+      I18n.t(:"admin.jira.run.jobs.#{self.class.to_s.demodulize}.title")
     end
 
-    def percentage
+    def progress
       jira_import = Import::JiraImport.find(arguments[0])
       cursor = jira_import.get_job_cursor(self)
       if cursor.present?
         total = Import::JiraUser.where(jira_import:).count
-        position = Import::JiraUser.where(id: ..cursor, jira_import:).count
-        (position.to_f / total * 100).round(2)
+        current = Import::JiraUser.where(id: ..cursor, jira_import:).count
+        percentage = (current.to_f / total * 100).round(2)
+        { current:, total:, percentage: }
       else
-        0
+        { current: 0, total: 0, percentage: 0 }
       end
     end
 
@@ -59,17 +62,21 @@ module Import
     end
 
     def each_iteration(jira_user, _jira_import_id)
-      Journal::NotificationConfiguration.with(false) do
-        Journal::EventConfiguration.with(false) do
-          import_user(jira_user)
-          @jira_import.set_job_cursor(self, jira_user.id)
+      with_log_context(jira_object_id_or_name: jira_user.origin_id) do
+        Journal::NotificationConfiguration.with(false) do
+          Journal::EventConfiguration.with(false) do
+            import_user(jira_user)
+            @jira_import.set_job_cursor(self, jira_user.id)
+          end
         end
       end
     end
 
     private
 
+    # rubocop:disable-next Metrics/AbcSize
     def import_user(jira_user)
+      Rails.logger.debug "Creating user"
       # A retried run re-processes every Jira user. Without this the OP user created by the
       # previous attempt is seen as a login/email collision and a duplicate is created.
       already_imported = Import::JiraOpenProjectReference.exists?(
@@ -99,7 +106,7 @@ module Import
       import_user_groups(jira_user)
     end
 
-    # rubocop:disable Metrics/AbcSize, Metrics/PerceivedComplexity
+    # rubocop:disable-next Metrics/AbcSize, Metrics/PerceivedComplexity
     def handle_create_user_failure(call, user_attrs, jira_user)
       taken_errors = call.errors.select { |error| error.type == :taken }
 
@@ -125,12 +132,12 @@ module Import
 
       raise "Error creating a user (#{user_attrs.except(:password)}): #{call.message}"
     end
-    # rubocop:enable Metrics/AbcSize, Metrics/PerceivedComplexity
 
-    # rubocop:disable Metrics/AbcSize
+    # rubocop:disable-next Metrics/AbcSize
     def handle_referenced_user_mail_conflict(user_attrs, jira_user)
       unique_mail, reusable_user = resolve_jira_email(user_attrs[:mail], jira_user.origin_id)
       if reusable_user
+        Rails.logger.warn "Email '#{user_attrs[:mail]}' already in use by an unreferenced OpenProject user, reusing it"
         create_reference!(
           op_leg: reusable_user,
           jira_leg: jira_user,
@@ -142,6 +149,7 @@ module Import
           mail: unique_mail,
           login: resolve_jira_login(user_attrs[:login], jira_user.origin_id)
         }
+        Rails.logger.warn "Email '#{user_attrs[:mail]}' already taken, using '#{unique_mail}' instead"
 
         new_call = Users::CreateService
          .new(user: User.system, contract_class: EmptyContract)
@@ -159,10 +167,10 @@ module Import
         )
       end
     end
-    # rubocop:enable Metrics/AbcSize
 
     def handle_referenced_user_login_conflict(user_attrs, jira_user)
       unique_login = resolve_jira_login(user_attrs[:login], jira_user.origin_id)
+      Rails.logger.warn "Login '#{user_attrs[:login]}' already taken, using '#{unique_login}' instead"
       new_call = Users::CreateService
                    .new(user: User.system, contract_class: EmptyContract)
                    .call(user_attrs.merge(login: unique_login))
@@ -185,51 +193,41 @@ module Import
       end
     end
 
-    # rubocop:disable Metrics/AbcSize
+    # rubocop:disable-next Metrics/AbcSize
     def import_user_group(group_name, jira_user)
-      call = Groups::CreateService
-               .new(user: User.system, contract_class: EmptyContract)
-               .call(name: group_name)
-      call.on_success do |result|
-        create_reference!(
-          op_leg: result.result,
-          jira_leg: nil,
-          jira_import: @jira_import,
-          uses_existing: false
-        )
+      with_log_context(jira_object_type: "group", jira_object_id_or_name: group_name) do
+        Rails.logger.debug "Creating group"
+        call = Groups::CreateService
+                 .new(user: User.system, contract_class: EmptyContract)
+                 .call(name: group_name)
+        call.on_success do |result|
+          create_reference!(
+            op_leg: result.result,
+            jira_leg: nil,
+            jira_import: @jira_import,
+            uses_existing: false
+          )
+        end
+        call.on_failure do |_result|
+          handle_create_group_failure(call, group_name)
+        end
+        member_id = Import::JiraOpenProjectReference.where(
+          jira_import_id: @jira_import.id,
+          jira_entity_id: jira_user.id,
+          jira_entity_class: jira_user.class.to_s
+        ).pick(:op_entity_id)
+        group = Group.find_by!(name: group_name)
+        Groups::AddUsersService
+          .new(group, current_user: User.system)
+          .call(ids: [member_id], send_notifications: false)
       end
-      call.on_failure do |_result|
-        handle_create_group_failure(call, group_name)
-      end
-      member_id = Import::JiraOpenProjectReference.where(
-        jira_import_id: @jira_import.id,
-        jira_entity_id: jira_user.id,
-        jira_entity_class: jira_user.class.to_s
-      ).pick(:op_entity_id)
-      group = Group.find_by!(name: group_name)
-      Groups::AddUsersService
-        .new(group, current_user: User.system)
-        .call(ids: [member_id], send_notifications: false)
     end
-    # rubocop:enable Metrics/AbcSize
 
-    # rubocop:disable Metrics/AbcSize
     def handle_create_group_failure(call, group_name)
-      if call.errors.find { |error| error.type == :taken }.blank?
-        raise "Error creating a group #{group_name}: #{call.message}"
-      end
+      raise "Error creating a group #{group_name}: #{call.message}" if call.errors.find { |error| error.type == :taken }.blank?
 
       group = Group.where(name: group_name).first
       if group.present?
-        # The group is imported once per member. Overwriting the reference would clear
-        # uses_existing and make the revert skip a group this run created.
-        already_referenced = Import::JiraOpenProjectReference.exists?(
-          jira_import_id: @jira_import.id,
-          op_entity_class: group.class.to_s,
-          op_entity_id: group.id
-        )
-        return if already_referenced
-
         create_reference!(
           op_leg: group,
           jira_leg: nil,
@@ -240,7 +238,6 @@ module Import
         raise "Existing Group is expected to be found. Group name: #{group_name}"
       end
     end
-    # rubocop:enable Metrics/AbcSize
 
     def jira_user_already_referenced?(op_user)
       Import::JiraOpenProjectReference.exists?(

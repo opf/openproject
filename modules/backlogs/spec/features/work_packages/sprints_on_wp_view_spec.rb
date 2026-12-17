@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 
@@ -36,7 +35,7 @@ RSpec.describe "Sprint displayed and selectable on work package view", :js do
   shared_let(:project) { create(:project) }
   shared_let(:sprint) { create(:sprint, project:, name: "Current sprint") }
   shared_let(:next_sprint) { create(:sprint, project:, name: "Next sprint") }
-  shared_let(:completed_sprint) { create(:sprint, project:, status: "completed", name: "Completed sprint") }
+  shared_let(:completed_sprint) { create(:sprint, :completed, project:, name: "Completed sprint") }
   shared_let(:work_package) { create(:work_package, project:, sprint:) }
 
   let(:permissions) { %i(view_work_packages view_sprints manage_sprint_items) }

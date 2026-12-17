@@ -20,13 +20,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectorRef, Injectable, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { GridWidgetArea } from 'core-app/shared/components/grids/areas/grid-widget-area';
 import { GridAreaService } from 'core-app/shared/components/grids/grid/area.service';
 import { GridWidgetResource } from 'core-app/features/hal/resources/grid-widget-resource';
@@ -34,7 +33,6 @@ import { GridResource } from 'core-app/features/hal/resources/grid-resource';
 
 @Injectable()
 export class GridRemoveWidgetService {
-  readonly cdRef = inject(ChangeDetectorRef);
   readonly layout = inject(GridAreaService);
 
   public area(area:GridWidgetArea) {
@@ -42,8 +40,6 @@ export class GridRemoveWidgetService {
   }
 
   public widget(widget:GridWidgetResource):Promise<GridResource> {
-    return this.layout
-      .removeWidget(widget)
-      .finally(() => this.cdRef.detectChanges());
+    return this.layout.removeWidget(widget);
   }
 }

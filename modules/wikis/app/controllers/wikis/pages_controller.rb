@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -95,7 +94,7 @@ module Wikis
         ->(pages) {
           render(Wikis::BrowsePagesFragmentComponent.new(pages, path, fetch_provider.id, wikis_selectable:), layout: false)
         },
-        ->(failure) { render "search_error", layout: false, locals: { message: humanize_error_message(failure) } }
+        ->(_) { head :internal_server_error }
       )
     end
 

@@ -1,5 +1,32 @@
 # frozen_string_literal: true
 
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 module OpenProject
   module RateLimiting
     class Base
@@ -45,9 +72,9 @@ module OpenProject
         retry_after = match_data[:period] - (now % match_data[:period])
 
         headers = {
-          "RateLimit-Limit" => match_data[:limit].to_s,
-          "RateLimit-Remaining" => "0",
-          "RateLimit-Reset" => (now + (match_data[:period] - (now % match_data[:period]))).to_s
+          "ratelimit-limit" => match_data[:limit].to_s,
+          "ratelimit-remaining" => "0",
+          "ratelimit-reset" => (now + (match_data[:period] - (now % match_data[:period]))).to_s
         }
 
         body = response_body(request:, now:, retry_after:)
@@ -59,7 +86,7 @@ module OpenProject
       end
 
       def blocked_response
-        [429, { "Content-Type" => "text/plain" }, [blocked_response_body]]
+        [429, { "content-type" => "text/plain" }, [blocked_response_body]]
       end
 
       def blocked_response_body

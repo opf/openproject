@@ -2,14 +2,15 @@
   <fieldset id="filters" class="advanced-filters--container">
     <legend [textContent]="text.selected_filter_list"></legend>
     @if (showCloseFilter) {
-      <primer-icon-button
-        icon="x"
+      <button
+        primerIconButton
+        [icon]="closeIcon"
         scheme="invisible"
         class="advanced-filters--close"
         tooltip-direction="se"
         [label]="text.close_form"
-        (clicked)="closeFilter()"
-      />
+        (click)="closeFilter()"
+      ></button>
     }
     <ul class="advanced-filters--filters">
       <li id="filter_search" class="advanced-filters--filter --without-operator">
@@ -24,6 +25,20 @@
           <wp-filter-by-text-input (deactivateFilter)="deactivateFilter($event)" />
         </div>
       </li>
+      @if (wpTableFilters.showKeywordSearchCheckbox) {
+        <li id="filter_keyword_search" class="advanced-filters--filter --without-operator --without-name">
+          <label class="advanced-filters--filter-value d-flex flex-items-center gap-1 text-normal">
+            <input
+              type="checkbox"
+              name="keyword_search"
+              data-test-selector="keyword-search-checkbox"
+              [checked]="wpTableFilters.keywordSearchEnabled"
+              (change)="toggleKeywordSearch($any($event.target).checked)"
+            />
+            {{ text.all_keywords_must_be_included }}
+          </label>
+        </li>
+      }
       <li class="advanced-filters--spacer"></li>
       @for (filter of filters; track filter.name; let index = $index) {
         @if (isFilterAvailable(filter)) {

@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 #
 require "rails_helper"
 
@@ -61,6 +61,19 @@ RSpec.describe MeetingAgendaItems::FormComponent, type: :component do
   context "with an existing agenda item" do
     it "renders component wrapper" do
       expect(rendered_component).to have_element id: "meeting-agenda-items-form-component-#{meeting_agenda_item.id}"
+    end
+  end
+
+  it "does not mark a fresh form as an unsaved draft" do
+    expect(rendered_component).to have_no_css "[data-meetings-unsaved-draft]"
+  end
+
+  context "when re-rendered with the errors of a rejected save" do
+    before { meeting_agenda_item.errors.add(:base, :error_conflict) }
+
+    it "marks the form as an unsaved draft" do
+      expect(rendered_component).to have_element id: "meeting-agenda-items-form-component-#{meeting_agenda_item.id}",
+                                                 "data-meetings-unsaved-draft": "true"
     end
   end
 

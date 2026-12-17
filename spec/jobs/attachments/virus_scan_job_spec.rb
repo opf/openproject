@@ -1,5 +1,32 @@
 # frozen_string_literal: true
 
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 require "rails_helper"
 
 RSpec.describe Attachments::VirusScanJob,
@@ -51,6 +78,16 @@ RSpec.describe Attachments::VirusScanJob,
 
         expect(attachment).to have_received(:update!).with(status: :scanned)
       end
+
+      it "notifies that the file is available" do
+        allow(attachment).to receive(:update!)
+        allow(OpenProject::Notifications).to receive(:send)
+
+        subject
+
+        expect(OpenProject::Notifications)
+          .to have_received(:send).with(OpenProject::Events::ATTACHMENT_FILE_AVAILABLE, attachment:)
+      end
     end
 
     context "when error occurs in clamav" do
@@ -79,6 +116,18 @@ RSpec.describe Attachments::VirusScanJob,
           expect(attachment).to have_received(:update!).with(status: :quarantined)
           expect(journal_service_double)
             .to have_received(:call).with(notes: /It has been quarantined/)
+        end
+
+        it "does not notify that the file is available" do
+          allow(attachment).to receive(:update!)
+          allow(Journals::CreateService).to receive(:new).and_return(journal_service_double)
+          allow(journal_service_double).to receive(:call)
+          allow(OpenProject::Notifications).to receive(:send)
+
+          subject
+
+          expect(OpenProject::Notifications)
+            .not_to have_received(:send).with(OpenProject::Events::ATTACHMENT_FILE_AVAILABLE, anything)
         end
       end
 

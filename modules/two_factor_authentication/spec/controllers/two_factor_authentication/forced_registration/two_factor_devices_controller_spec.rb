@@ -1,5 +1,32 @@
 # frozen_string_literal: true
 
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 require_relative "../../../spec_helper"
 require_relative "../authentication_controller_shared_examples"
 
@@ -7,15 +34,16 @@ RSpec.describe TwoFactorAuthentication::ForcedRegistration::TwoFactorDevicesCont
   let(:user) { create(:user, login: "foobar") }
   let(:logged_in_user) { User.anonymous }
   let(:active_strategies) { [] }
+  let(:enforced) { true }
 
   let(:authenticated_user_id) { user.id }
-  let(:user_force_2fa) { true }
 
   include_context "with settings" do
     let(:settings) do
       {
         plugin_openproject_two_factor_authentication: {
-          "active_strategies" => active_strategies
+          "active_strategies" => active_strategies,
+          "enforced" => enforced
         }
       }
     end
@@ -24,7 +52,7 @@ RSpec.describe TwoFactorAuthentication::ForcedRegistration::TwoFactorDevicesCont
   before do
     allow(User).to receive(:current).and_return(User.anonymous)
     session[:authenticated_user_id] = authenticated_user_id
-    session[:authenticated_user_force_2fa] = user_force_2fa
+    session[:authentication_stages] = [:two_factor_authentication]
     session[:stage_secrets] = { two_factor_authentication: "asdf" }
 
     allow(OpenProject::TwoFactorAuthentication::TokenStrategyManager)
@@ -33,33 +61,64 @@ RSpec.describe TwoFactorAuthentication::ForcedRegistration::TwoFactorDevicesCont
   end
 
   describe "accessing" do
-    before do
-      get :new
-    end
-
     context "when no authenticated_user present" do
       let(:active_strategies) { [:developer] }
       let(:authenticated_user_id) { nil }
-      let(:user_force_2fa) { nil }
 
       it "does not give access" do
-        expect(response).to be_redirect
+        get :new
+
         expect(response).to redirect_to stage_failure_path(stage: :two_factor_authentication)
       end
     end
 
     context "when logged in, but not enabled" do
       it "does not give access" do
+        get :new
+
         expect(response).to have_http_status :not_found
       end
     end
 
-    context "when authenticated in and active strategies" do
+    context "when an authentication stage is pending and 2FA is enabled" do
       let(:active_strategies) { [:developer] }
 
       it "renders the new page" do
+        get :new
+
         expect(response).to be_successful
         expect(response).to render_template "two_factor_authentication/two_factor_devices/new_type"
+      end
+
+      it "rejects enrollment outside the current 2FA stage" do
+        session[:authentication_stages] = %i[consent two_factor_authentication]
+
+        get :new
+
+        expect(response).to redirect_to stage_failure_path(stage: :two_factor_authentication)
+      end
+
+      context "when 2FA is optional" do
+        let(:enforced) { false }
+
+        it "rejects forced enrollment" do
+          get :new
+
+          expect(response).to redirect_to stage_failure_path(stage: :two_factor_authentication)
+        end
+      end
+
+      context "when the pending user already has a confirmed device" do
+        before do
+          create(:two_factor_authentication_device_sms, user:)
+          session[:authenticated_user_force_2fa] = true
+        end
+
+        it "rejects enrollment even with a legacy forced-registration flag" do
+          get :new
+
+          expect(response).to redirect_to stage_failure_path(stage: :two_factor_authentication)
+        end
       end
     end
   end
@@ -100,7 +159,7 @@ RSpec.describe TwoFactorAuthentication::ForcedRegistration::TwoFactorDevicesCont
         let(:params) { { identifier: "foo" } }
 
         it "renders action new" do
-          expect(response).to have_http_status :unprocessable_entity
+          expect(response).to have_http_status :unprocessable_content
           expect(response).to render_template "new"
           expect(assigns[:device]).to be_invalid
         end

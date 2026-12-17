@@ -29,11 +29,11 @@ We offer the Enterprise add-ons of OpenProject for two different OpenProject var
 - For the self-hosted (on-premises) OpenProject Enterprise on-premises edition
 
 If you want to run OpenProject on your own server, the OpenProject Enterprise on-premises edition is the right option.
-Have you already installed the [OpenProject Community edition](https://www.openproject.org/download-and-installation/)? If yes, you can request a trial license for the OpenProject Enterprise on-premises edition by clicking on the button "Free trial license" [here](https://www.openproject.org/de/enterprise-edition/) and test the Enterprise on-premises edition for 14 days for free.
+Have you already installed the [OpenProject Community edition](https://www.openproject.org/download-and-installation/)? If yes, you can request a trial license for the OpenProject Enterprise on-premises edition by clicking on the button "Free trial license" [here](https://www.openproject.org/enterprise-edition/) and test the Enterprise on-premises edition for 14 days for free.
 
 ### Can I have some users with Enterprise add-ons and some without?
 
-As the Enterprise Enterprise add-ons affect the whole instance (e.g. with project custom fields) it's not possible to upgrade only some users.
+As the Enterprise add-ons affect the whole instance (e.g. with project custom fields) it's not possible to upgrade only some users.
 
 ### What are the system requirements?
 
@@ -82,9 +82,18 @@ The (on-premise) OpenProject Community edition is completely free. The Enterpris
 
 This is only possible if you book two different plans for OpenProject. The users won't be able to work together directly. We strongly recommend using either Enterprise cloud _or_ Enterprise on-premises, if you want to collaborate with all colleagues.
 
-### How are users in OpenProject counted? How many licenses do I need for Enterprise on-premises or Enterprise cloud?
+### How many licenses do I need for Enterprise on-premises or Enterprise cloud?
 
-All users working in OpenProject Enterprise cloud/on-premises need a license in order to access OpenProject. Regarding payments, we only count the active (not blocked) users. Users who were only invited but didn't accept the invite do not count, either.
+You need one license per active user. The minimum plan is 5 users for Enterprise cloud and 25 users for Enterprise on-premises.
+If your active user count changes, you can adjust your plan:
+- for Enterprise on-premises, contact support or use "Manage subscription" in your confirmation email;
+- for Enterprise cloud, see [Manage subscription](../enterprise-guide/enterprise-cloud-guide/manage-cloud-subscription/) documentation.
+
+### How are users in OpenProject Enterprise counted?
+
+You must have a license to use OpenProject Enterprise (on-premises or cloud).
+We count only active users to calculate the payment.
+Locked users or users with pending invites do not count as active users. See [Lock and unlock users](../system-admin-guide/users-permissions/users/#lock-and-unlock-users) for reference.
 
 ### How many projects can I manage in OpenProject at once?
 
@@ -137,7 +146,7 @@ You can do this as a system administrator in the [System settings](../system-adm
 
 ### How can I add a RACI matrix in OpenProject?
 
-You can add [project custom fields](../system-admin-guide/custom-fields/#add-a-custom-field-to-one-or-multiple-projects) of the type "user" to your projects and track the respective persons there.
+You can add [project custom fields](../system-admin-guide/projects/project-attributes/) of the type "user" to your projects and track the respective persons there.
 
 On a work package level you could use "Assignee" for "Responsible", "Accountable" for "Accountable" and [add custom fields](../system-admin-guide/custom-fields/) for "Consulted" and "Informed". For the latter one you could also just set the person as watcher instead.
 

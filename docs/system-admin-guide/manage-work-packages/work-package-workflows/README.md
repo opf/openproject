@@ -1,96 +1,128 @@
 ---
-
 sidebar_navigation:
   title: Workflows
-  priority: 300
-description: Manage Work package workflows.
-keywords: work package workflows
+  priority: 600
+description: Configure and manage reusable work package workflows in OpenProject.
+keywords: work package workflows, status transitions, workflow configuration, type variants
 ---
 
-# Manage work package workflows
+# Configure workflows
 
-A **workflow** in OpenProject is defined as the allowed transitions between work package status for a role and a type, i.e. which status changes can a certain role implement depending on the work package type.
+A **workflow** in OpenProject defines which transitions between work package statuses are allowed for different project roles.
 
-This means, a certain type of work package, e.g. a Task, can have the following workflows: News → In Progress → Closed → On Hold → Rejected → Closed. This workflow can be different depending on the [role in a project](../../users-permissions/roles-permissions).
+In OpenProject 18.0, workflows can be reused across multiple work package types and variants. This allows administrators to define status transitions once and apply them to different types of work. The available status transitions depend on the workflow assigned to the work package type or variant and the user's role in the project.
 
-## Edit workflows
+Changes to a shared workflow affect all work package types and variants that use it. Before modifying a workflow, check where it is used. If you need different transitions for a particular type or variant, create a separate workflow instead.
 
-To edit a workflow, navigate to _Administration → Work packages → Workflows_. You will see an overview of all available work package types.
+## Manage workflows
 
-![List of work packages types under Workflows editing in OpenProject administration](openproject_system_guide_wp_workflows_menu.png)
+To manage workflows, navigate to *Administration → Work packages → Workflows*.
 
-Select the type of work package for which you want to edit the workflow, e.g. _Task_. 
+The overview lists all workflows in the instance and shows which work package types, variants, roles, and projects use them. You can search for workflows or narrow down the list using the **Type** and **Projects** filters. Click **All filters** to access additional filtering options.
 
-Once opened, you can configure workflows for this type:
+![Workflows overview showing workflow names, assigned types and variants, roles, and projects](openproject_system_guide_workflows_overview.png)
 
-1. Choose whether you want to edit default transitions, or transitions when a user is the **author** or **assignee** using the tabs at the top of the page.
+## Create a new workflow
 
-   ![Menu list of work packages types under Workflows editing in OpenProject administration](openproject_system_guide_wp_workflows_menu_edit.png)
+To create a workflow, click **+ Workflow** in the workflows overview.
 
-![Tabs to select between default transitions, when the user is the author or when the user is the assignee](openproject_system_guide_wp_workflows_role_list.png)
+In the **New workflow** dialog, choose how you want to start:
 
-2. Select the **role** or **roles** for which you want to configure the workflow from the select panel. The workflow table will update automatically when switching roles. The role panel will also update to reflect the selected number of roles. When multiple roles are selected, the checkboxes of the workflow table assign transitions for all. When only some of the selected roles have the transition, the checkboxes are marked as partial.
+- **Start with a copy of an existing workflow:** Select an existing workflow to use its configuration as a starting point. This is useful when you need a workflow similar to one already in use, but with different transitions.
+- **Start from scratch:** Create a blank workflow and configure its status transitions manually.
 
-   ![Panel to select roles for a work package type in default transitions](openproject_system_guide_wp_workflows_select_role.png)
+![New workflow dialog with options to copy an existing workflow or start from scratch](openproject_system_guide_workflows_new.png)
 
-3. Define which **statuses** are available for this type:
-   - Click **+ Status** to add or remove statuses.
-   - Select the statuses you want to associate with this type and apply your changes.
-   - Removing a status will make it unavailable for this type and delete existing workflow transitions for it.
-   - Newly added statuses will appear in the workflow table immediately and can be configured before saving.
+Click **Continue**, enter a **Workflow name** and, optionally, a **Description** explaining where and how the workflow will be used. Click **Create** to create the new workflow.
+
+![Workflow creation form with workflow name and description fields](openproject_system_guide_workflows_create.png)
+
+The newly created workflow opens in the transition editor, where you can review and configure its status transitions.
+
+Creating a workflow does not automatically assign it to a work package type or variant. You must [assign the workflow](#assign-workflows-to-types-and-variants) before it can be used by work packages.
+
+## Configure status transitions
+
+To configure an existing workflow, find it in the workflows overview and select **Edit transitions** from its **More (three dots)** menu. The transition editor also opens automatically after creating a workflow.
+
+![Workflow transition editor showing status transition settings and matrix](openproject_system_guide_workflows_transitions.png)
+
+### Select transition rules and roles
+
+Use the **Workflow transitions** dropdown to choose which transitions to configure:
+
+- **Default transitions:** Define the status changes that users with the selected project roles can make.
+- **User is author:** Define additional transitions available when the user is the author of the work package.
+- **User is assignee:** Define additional transitions available when the user is the assignee of the work package.
+
+Select the role or roles for which you want to configure transitions using the **Roles selected** dropdown.
+
+When multiple roles are selected, changes to the transition matrix apply to all selected roles. A partially selected checkbox indicates that the transition is currently allowed for only some of the selected roles.
+
+![Role selection panel for configuring workflow status transitions](openproject_system_guide_workflows_roles.png)
+
+### Add statuses to the workflow
+
+Click **+ Status** to select which work package statuses should be available in the workflow. Newly added statuses appear in the transition matrix, where you can configure the allowed transitions.
+
+Removing a status from the workflow also removes its configured transitions within that workflow.
 
 > [!NOTE]
-> If a status has no transitions configured, it will be removed automatically when saving.
+> If a status has no transitions configured, it is automatically removed from the workflow when saving.
 
-4. Configure the allowed status transitions in the workflow table:
-   - The matrix shows the **current status in the rows** and the **new status in the columns**.
-   - Read transitions from rows to columns, e.g. if the cell at the intersection of **NEW (row)** and **IN PROGRESS (column)** is checked, a transition from **NEW → IN PROGRESS** is allowed.
-   - To allow transitions in both directions, ensure both corresponding cells are checked.
+For more information on creating and managing statuses, see [Work package statuses](../work-package-statuses/).
 
-   ![Edit work package workflows in OpenProject administration](System-admin-guide-work-package-workflows_edit.png)
-   
-5. Optionally, define additional transitions:
-   - When the user is the **author** of the work package.
-   - When the user is the **assignee** of the work package.
+### Define allowed transitions
 
-6. Click **Save** to apply your changes. The Save button is always visible at the bottom of the page. If you try to switch roles or leave the page with unsaved changes, you will be asked to save or discard them.
+The transition matrix shows the **Current status** in the rows and the **New statuses allowed** in the columns.
 
-![Overlay message with choices to ignore or save changes and continue in OpenProject workflows administration](openproject_system_guide_wp_workflows_save_message.png)
+Select the checkbox at the intersection of a row and column to allow a transition between the corresponding statuses. For example, selecting the checkbox in the **New** row and **In progress** column allows a work package to change from *New* to *In progress*. To allow transitions in both directions, select both corresponding checkboxes.
 
-If no statuses are configured for a role yet, an empty state is shown asking that you add statuses.
+Review the transitions for each relevant project role and transition rule, then click **Save** to apply your changes.
 
-![A work package type with unconfigured status transitions workflow in OpenProject administration](openproject_system_guide_wp_workflows_not_configured.png)
+## Copy transitions to other roles
 
-## Copy an existing workflow
+If several project roles should have the same status transitions, you can copy the configuration instead of setting up each role separately.
 
-You can copy an existing workflow by clicking **Copy** in the workflow overview.
+Open the relevant workflow in the transition editor, click **Copy to other roles**, and select the target roles to which you want to copy the transitions.
 
-![Copy work package workflow in OpenProject administration](System-admin-guide-work-package-workflows_copy.png)
+![Copy workflow transitions to other project roles dialog](openproject_system_guide_workflows_copy_roles.png)
 
-You will then be able to select which existing workflow should be copied to selected types. Here, you can select as many target types as you wish.
+> [!IMPORTANT]
+> If a target role already has configured transitions, these are overwritten by the copied configuration.
 
-![Example for copying a work package workflow from one type to another in OpenProject administration](System-admin-guide-work-package-workflows_copy_type.png)
+You can modify the transitions for individual roles afterwards.
 
-You can also copy to other roles by selecting a role or multiple target roles from the drop-down list.
+## Assign workflows to types and variants
 
-![Example for copying a work package workflow to other roles in OpenProject administration](System-admin-guide-work-package-workflows_copy_to_roles.png)
+A workflow must be assigned to a work package type or variant before it can be used. Types and variants can share the same workflow or use different workflows depending on their requirements.
 
-![Example for copying a work package workflow in OpenProject administration,copy button highlighted](
-System-admin-guide-work-package-workflows_copy_to_roles_save.png)
+To assign a workflow, navigate to *Administration → Work packages → Types*, select the relevant type or variant, and open the **Workflow** tab. You can also select a workflow when creating a type or variant using the configuration wizard.
 
-You can also choose to use the workflows for the source type and role as the blueprint for multiple target types at the same time.
+For more information, see [Manage work package types](../work-package-types/) and [Create a type or variant](../work-package-types/create-type-or-variant/).
 
-The copy of a workflow can later on be altered to better reflect the desired transitions between statuses for the edit role. You can also create the desired workflows from scratch.
+## Edit or delete a workflow
 
-## View the workflow summary
+To manage an existing workflow, open its **More (three dots)** menu in the workflows overview.
 
-You can get a summary of the allowed status transitions of a work package type for a role by clicking on **Summary** in the workflow overview.
+![Workflow actions menu with options to edit transitions, edit name and description, or delete](openproject_system_guide_workflows_actions.png)
 
-![Summary of work package workflows in OpenProject administration](System-admin-guide-work-package-workflows_overview.png)
+The menu provides the following actions:
 
-You will then view a summary of all the workflows. The number of possible status transitions for each type and role are shown in a matrix.
+- **Edit transitions:** Change the allowed status transitions.
+- **Edit name and description:** Update the workflow's name or description.
+- **Delete:** Remove the workflow.
 
-![Overview of work package workflow summary in OpenProject administration](System-admin-guide-work-package-workflows_summary.png)
+When editing transitions, the workflow detail view indicates whether the workflow is used by any work package types or variants. If it has not been assigned, the message *No type or variant uses this workflow yet* is displayed.
 
-> [!TIP]
-> For more examples on using workflows in OpenProject take a look at [this blog article](https://www.openproject.org/blog/status-and-workflows/).
+Before deleting a workflow, check the **Types and variants** and **Projects** columns in the overview to understand where it is used.
+
+## Workflow summary
+
+The workflow summary provides an overview of the configured status transitions across work package types and project roles.
+
+To open it, navigate to *Administration → Work packages → Workflows*, open the **More (three dots)** menu in the upper-right corner and select **Workflow summary**.
+
+Select a work package type and role to view the corresponding status transitions. The summary displays the current status in the rows and the possible new statuses in the columns. Checkmarks indicate which transitions are allowed for the selected configuration.
+
+![Workflow summary showing allowed status transitions](openproject_system_guide_workflows_summary.png)

@@ -3,6 +3,7 @@ es:
   activerecord:
     attributes:
       saml/provider:
+        allow_remapping_of_existing_users: Allow remapping of existing users
         allowed_clock_drift: Desviación permitida del reloj
         assertion_consumer_service_url: URL de ACS (Assertion consumer service)
         authn_requests_signed: Firmar solicitudes de autenticación SAML
@@ -13,6 +14,7 @@ es:
         icon: Icono personalizado
         identifier: Identificador
         idp_cert: Certificado público del proveedor de identidad
+        idp_cert_fingerprint: Huella digital del certificado del proveedor de identidad
         idp_entity_id: ID de la entidad proveedora de identidad
         idp_slo_service_url: Terminal de cierre de sesión del proveedor de identidad
         idp_sso_service_url: Terminal de inicio de sesión del proveedor de identidad
@@ -46,6 +48,9 @@ es:
         '
       title: Parámetros de configuración del protocolo SAML
     instructions:
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+
+        '
       allowed_clock_drift: 'Tolerancia en segundos que se aplica al validar las marcas de tiempo de la respuesta del proveedor de identidad. Se aceptan fracciones de segundo. Utilice esta opción únicamente si sabe que el reloj de OpenProject y el del proveedor de identidad no están sincronizados, y mantenga el valor lo más bajo posible (por defecto: 0).
 
         '
@@ -152,6 +157,9 @@ es:
       metadata_too_large: El archivo de metadatos excede el tamaño máximo permitido.
       success: Se ha actualizado con éxito la configuración utilizando los metadatos del proveedor de identidad.
     providers:
+      apply_metadata:
+        expired: Esta vista previa de metadatos ha caducado o no es válida. Actualice nuevamente los metadatos para revisar la configuración más reciente.
+        provider_changed: La configuración del proveedor ha cambiado desde esta vista previa. Actualice nuevamente los metadatos para revisar la configuración más reciente.
       attribute_mapping: Asignación de atributos
       attribute_mapping_text: 'Los siguientes campos controlan qué atributos proporcionados por el proveedor de identidad SAML se utilizan para proporcionar atributos de usuario en OpenProject
 
@@ -171,9 +179,19 @@ es:
       label_uid: ID de usuario interno
       metadata:
         dialog: 'Esta es la URL donde están disponibles los metadatos SAML de OpenProject. Puede usarla para configurar su proveedor de identidad:'
+      metadata_changes:
+        table_component:
+          current_value: Valor actual
+          mobile_title: Cambios en los metadatos
+          new_value: Nuevo valor
       no_results_table: Aún no se han definido proveedores de identidad SAML.
       notice_created: Se ha creado correctamente un nuevo proveedor de identidad SAML.
       plural: Proveedores de identidad SAML
+      refresh_metadata:
+        apply: Aplicar cambios
+        description: Revise la configuración obtenida de su proveedor de identidad. Los cambios solo se guardan cuando los aplica.
+        no_changes: Los metadatos coinciden con la configuración actual.
+        title: Revise los cambios en los metadatos
       request_attributes:
         format: Formato de atributo
         legend: 'Estos atributos se añaden a los metadatos SAML XML para indicar al proveedor de identidad qué atributos requiere OpenProject. Es posible que aún tenga que configurar explícitamente su proveedor de identidad para enviar estos atributos. Consulte la documentación de su proveedor de identidad.
@@ -197,6 +215,10 @@ es:
         metadata_form_banner: La edición de los metadatos puede reemplazar los valores existentes en otras secciones.
         requested_attributes: Defina el conjunto de atributos que se solicitarán en la petición SAML enviada a su proveedor de identidades.
       seeded_from_env: Este proveedor fue sembrado desde la configuración del entorno. No puede editarse.
+      side_panel:
+        refresh_metadata_component:
+          button: Actualizar metadatos
+          description: Puede comprobar si la configuración obtenida de su proveedor de identidad ha cambiado.
       singular: Proveedor de identidad SAML
       upsell:
         description: Conectar OpenProject a un proveedor de identidad SAML

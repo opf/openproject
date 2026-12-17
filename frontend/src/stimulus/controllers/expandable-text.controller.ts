@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -81,9 +80,13 @@ export default class ExpandableTextController extends Controller<HTMLElement> {
     this.abortController?.abort();
   }
 
-  expandedValueChanged(value:boolean) {
+  expandedValueChanged(value:boolean, previousValue?:boolean) {
     if (this.inlineValue && this.hasExpanderTarget) {
-      this.expanderButton.setAttribute('aria-label', value ? I18n.t('js.label_collapse_text') : I18n.t('js.label_expand_text'));
+      // The collapsed label is server-rendered. Translations may not be loaded
+      // yet when the controller connects, so it is only written on a change.
+      if (value !== Boolean(previousValue)) {
+        this.expanderButton.setAttribute('aria-label', value ? I18n.t('js.label_collapse_text') : I18n.t('js.label_expand_text'));
+      }
       this.expanderButton.setAttribute('aria-expanded', String(value));
 
       if (this.modeValue === 'multi_line') {
@@ -106,7 +109,7 @@ export default class ExpandableTextController extends Controller<HTMLElement> {
 
     let truncated:boolean;
     if (this.modeValue === 'multi_line') {
-      truncated = this.truncateTarget.scrollHeight > this.truncateTarget.clientHeight;
+      truncated = this.truncateTarget.scrollHeight - this.truncateTarget.clientHeight > this.overhangTolerance;
     } else {
       const truncateText = this.truncateTarget.querySelector<HTMLElement>('.Truncate-text')!;
       truncated = truncateText.scrollWidth > truncateText.clientWidth;
@@ -119,6 +122,12 @@ export default class ExpandableTextController extends Controller<HTMLElement> {
     } else {
       this.expanderTarget.hidden = !truncated;
     }
+  }
+
+  // Calculate a tolerance since some fonts have glyphs that exceed the line box (e.g. Noto Sans on Linux),
+  // causing overflow of the clamped lines by a pixel or so even when nothing is clamped away.
+  private get overhangTolerance():number {
+    return Number.parseFloat(getComputedStyle(this.truncateTarget).fontSize) / 2 || 0;
   }
 
   private expanderClicked() {

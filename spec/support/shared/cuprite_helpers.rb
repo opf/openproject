@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,14 +22,12 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
-#
+#++
 
-# Wrapper for Cuprite's `page.driver.wait_for_network_idle`
+# Wrapper for Ferrum's `page.driver.current_page.network.wait_idle`
 # Used to wait for Network traffic to become idle, helping
 # in specs where AJAX requests are performed by angular components.
 # This is especially helpful as it doesn't depend on DOM elements
@@ -37,7 +35,7 @@
 # requested data is done being fetched.
 def wait_for_network_idle(...)
   if using_cuprite?
-    page.driver.wait_for_network_idle(...)
+    page.driver.current_page.network.wait_idle(...)
   else
     warn_about_cuprite_helper_misuse(:wait_for_network_idle)
   end
@@ -45,9 +43,9 @@ end
 
 # Takes the above `wait_for_network_idle` a step further by waiting
 # for the page to be reloaded after some triggering action.
-def wait_for_reload
+def wait_for_reload(timeout = 1)
   if using_cuprite?
-    page.driver.wait_for_reload
+    page.driver.current_page.await_navigation(watch: timeout, timeout:) { nil }
   else
     warn_about_cuprite_helper_misuse(:wait_for_reload)
   end
@@ -62,19 +60,61 @@ def warn_about_cuprite_helper_misuse(method_name)
   warn "#{method_name} used in spec not using cuprite (#{cause})"
 end
 
-# Ferrum is yet support `fill_options` as a Hash
+# Holds the first browser request to `path` until the block continues it.
+# Yields a queue; `held.pop(timeout: ...)` returns the Ferrum request, and
+# `request.continue` releases it. Requests still queued when the block
+# ends are continued.
+def hold_requests(path)
+  held = Queue.new
+  holding = Concurrent::AtomicBoolean.new(true)
+  begin
+    ferrum_page = page.driver.current_page
+    ferrum_page.network.intercept
+    ferrum_page.on(:request) { |request| hold_or_continue(request, path, holding, held) }
+    yield held
+  ensure
+    holding.make_false
+    held.pop(true).continue until held.empty?
+  end
+end
+
+def hold_or_continue(request, path, holding, held)
+  if holding.true? && URI(request.url).path == path
+    holding.make_false
+    # Ferrum continues a request that no handler marked as handled, which would
+    # release it before the block gets to look at it.
+    request.status = :held
+    held << request
+  else
+    request.continue
+  end
+end
+
+# Clears a field with Backspace, as a user would, without the blur that
+# `set` and `fill_in` end with, which would close the editor or menu that
+# the field belongs to.
 def clear_input_field_contents(input_element)
-  if input_element.is_a? String
-    input_element = find_field(input_element)
+  input_element = find_field(input_element) if input_element.is_a?(String)
+  length = input_element.value.to_s.length
+  return if length.zero?
+
+  input_element.send_keys(:end, *Array.new(length, :backspace))
+end
+
+def wait_for_request(url_pattern, method: "GET", wait: Capybara.default_max_wait_time)
+  return yield unless using_cuprite?
+
+  page.driver.current_page.network.clear_traffic
+  result = yield
+
+  page.document.synchronize(wait) do
+    requested = page.driver.current_page.network.traffic.any? do |exchange|
+      exchange.finished? && exchange.request&.method == method && exchange.request.url.match?(url_pattern)
+    end
+    raise Capybara::ExpectationNotMet, "Expected a finished #{method} request to #{url_pattern.inspect}" unless requested
   end
 
-  return unless input_element.value.length.positive?
-
-  # Move to the end of the input field and then backspace to clear the field.
-  rights = Array.new(input_element.value.length, :right)
-  backspaces = Array.new(input_element.value.length, :backspace)
-  input_element.native.node.type(*rights)
-  input_element.native.node.type(*backspaces)
+  result
 end
 
 # Waits for CKEditor to be fully initialized.

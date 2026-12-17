@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -43,7 +42,7 @@ RSpec.describe "Markdown static-HTML rendering" do # rubocop:disable RSpec/Descr
 
   let(:context) { { only_path: false } }
 
-  shared_let(:project) { create(:project, identifier: "demo") }
+  shared_let(:project) { create(:project) }
   shared_let(:type) { create(:type, name: "Task") }
   shared_let(:status) { create(:status, name: "New") }
   shared_let(:work_package) do
@@ -61,7 +60,7 @@ RSpec.describe "Markdown static-HTML rendering" do # rubocop:disable RSpec/Descr
     end
   end
 
-  describe "basic mention (#N) — no behaviour change" do
+  describe "basic mention (#N) — no behavior change" do
     let(:input) { "see ##{work_package.id} please" }
 
     context "in semantic mode",
@@ -121,7 +120,7 @@ RSpec.describe "Markdown static-HTML rendering" do # rubocop:disable RSpec/Descr
   end
 
   describe "inaccessible work package" do
-    shared_let(:other_project) { create(:project, identifier: "secret") }
+    shared_let(:other_project) { create(:project) }
     shared_let(:reader_role) { create(:project_role, permissions: %i[view_work_packages]) }
     shared_let(:reader) { create(:user, member_with_roles: { project => reader_role }) }
     shared_let(:hidden_wp) do
@@ -188,7 +187,7 @@ RSpec.describe "Markdown static-HTML rendering" do # rubocop:disable RSpec/Descr
   # collapse to its current `formatted_id` as plain text — no anchor, no
   # subject leak.
   describe "anonymous current_user" do
-    shared_let(:private_project) { create(:project, identifier: "private", public: false) }
+    shared_let(:private_project) { create(:project, public: false) }
     shared_let(:private_wp) do
       create(:work_package, project: private_project, type:, status:, subject: "Top Secret")
     end

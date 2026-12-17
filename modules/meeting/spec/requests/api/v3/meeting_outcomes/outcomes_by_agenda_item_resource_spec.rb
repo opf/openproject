@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -174,7 +173,7 @@ RSpec.describe "API v3 Meeting Outcomes sub-resource", content_type: :json do
 
       it "returns 422 rather than raising" do
         expect { response }.not_to raise_error
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
 
       it "does not create the outcome" do
@@ -233,7 +232,7 @@ RSpec.describe "API v3 Meeting Outcomes sub-resource", content_type: :json do
 
       it "does not create the outcome", :aggregate_failures do
         expect { response }.not_to change(agenda_item.outcomes, :count)
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end

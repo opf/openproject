@@ -20,37 +20,50 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { BlockNoteEditorOptions, BlockNoteSchema } from '@blocknote/core';
+import { BlockNoteEditorOptions, BlockNoteSchema, combineByGroup, User } from '@blocknote/core';
+import { createCodeBlockSpec } from '../extensions/code-block';
 import { ExternalLinkA11yExtension } from '../extensions/external-link-a11y';
 import { ExternalLinkCaptureExtension } from '../extensions/external-link-capture';
-import { User } from '@blocknote/core/comments';
+import { CollaborationCursorLabelFitExtension } from '../extensions/collaboration-cursor-label-fit';
+import { HeadingLinkExtension } from '../extensions/heading-link';
+import { KeyboardAwareScrollExtension } from '../extensions/keyboard-aware-scroll';
 import { filterSuggestionItems } from '@blocknote/core/extensions';
+import { withCollaboration } from '@blocknote/core/yjs';
 import { BlockNoteView } from '@blocknote/mantine';
+import { syntaxHighlighter } from '@blocknote/code-block';
+import { createReactInlineMathSpec, createReactMathBlockSpec, getMathSlashMenuItems } from '@blocknote/math-block';
 import { getDefaultReactSlashMenuItems, SuggestionMenuController, useCreateBlockNote } from '@blocknote/react';
 import { HocuspocusProvider } from '@hocuspocus/provider';
+import { createTheme, MantineProvider } from '@mantine/core';
 import {
   initializeOpBlockNoteExtensions,
   openProjectWorkPackageBlockSpec,
   openProjectWorkPackageInlineSpec,
-  workPackageSlashMenu,
-  useHashWpMenu,
-} from 'op-blocknote-extensions';
+  openProjectWorkPackageAttributeInlineSpec,
+  openProjectWorkPackageAttributeBlockSpec,
+  getOpenProjectSlashMenuItems,
+  OpenProjectHashMenu,
+} from '@openproject/blocknote-extensions';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as Y from 'yjs';
 import { useBlockNoteAttachments } from '../hooks/useBlockNoteAttachments';
 import { useBlockNoteLocale } from '../hooks/useBlockNoteLocale';
 import { useOpTheme } from '../hooks/useOpTheme';
+import { tableBlockSpec } from '../blocks/table';
+import { OpFormattingToolbar } from './OpFormattingToolbar';
 
-interface CollaborativeUser {
-  name:string;
-  color:string;
-}
+// Mantine >= 9.3 locks a popover's first placement and falls back to it when neither side fits,
+// so on mobile the block type menu opens behind the virtual keyboard (COMMS-1102).
+const mantineTheme = createTheme({
+  components: {
+    Popover: { defaultProps: { preventPositionChangeWhenVisible: false } },
+  },
+});
 
 export interface OpBlockNoteEditorProps {
   activeUser:User;
@@ -58,6 +71,7 @@ export interface OpBlockNoteEditorProps {
   openProjectUrl:string;
   attachmentsUploadUrl:string;
   attachmentsCollectionKey:string;
+  projectId:string;
   captureExternalLinks:boolean;
   hocuspocusProvider?:HocuspocusProvider;
   doc:Y.Doc;
@@ -65,10 +79,16 @@ export interface OpBlockNoteEditorProps {
 
 const schema = BlockNoteSchema.create().extend({
   blockSpecs: {
+    table: tableBlockSpec,
+    codeBlock: createCodeBlockSpec(),
     openProjectWorkPackageBlock: openProjectWorkPackageBlockSpec(),
+    openProjectWorkPackageAttributeBlock: openProjectWorkPackageAttributeBlockSpec(),
+    mathBlock: createReactMathBlockSpec(),
   },
   inlineContentSpecs: {
     openProjectWorkPackageInline: openProjectWorkPackageInlineSpec,
+    openProjectWorkPackageAttributeInline: openProjectWorkPackageAttributeInlineSpec,
+    math: createReactInlineMathSpec(),
   },
 });
 
@@ -82,6 +102,7 @@ export function OpBlockNoteEditor({
   openProjectUrl,
   attachmentsUploadUrl,
   attachmentsCollectionKey,
+  projectId,
   captureExternalLinks,
   hocuspocusProvider,
   doc,
@@ -90,35 +111,45 @@ export function OpBlockNoteEditor({
   const { enabled: attachmentsEnabled, uploadFile } = useBlockNoteAttachments(attachmentsCollectionKey, attachmentsUploadUrl);
 
   useEffect(() => {
-    initializeOpBlockNoteExtensions({ baseUrl: openProjectUrl, locale: localeString });
-  }, [openProjectUrl, localeString]);
+    initializeOpBlockNoteExtensions({ baseUrl: openProjectUrl, locale: localeString, projectId });
+  }, [openProjectUrl, localeString, projectId]);
 
   const editorParams = useMemo<Partial<BlockNoteEditorOptions<typeof schema.blockSchema, typeof schema.inlineContentSchema, typeof schema.styleSchema>>>(() => {
-    return {
+    const baseParams = {
       schema,
-      // BlockNote 0.51 tightened `collaboration.provider` to a non-null shape
-      // and `awareness: Awareness | undefined` (vs Hocuspocus's
-      // `Awareness | null`). Omit the whole `collaboration` block when no
-      // provider is wired up; cast the provider at the boundary otherwise.
-      ...(hocuspocusProvider && {
-        collaboration: {
-          fragment: doc.getXmlFragment('document-store'),
-          user: {
-            name: activeUser.username,
-            color: generateRandomColor(),
-            id: activeUser.id,
-          } as unknown as CollaborativeUser,
-          provider: hocuspocusProvider as unknown as { awareness?:NonNullable<HocuspocusProvider['awareness']> },
-          showCursorLabels: 'activity' as const,
-        },
-      }),
+      tables: { splitCells: true, cellBackgroundColor: true, cellTextColor: true, headers: true },
       dictionary: localeDictionary,
       ...(attachmentsEnabled && { uploadFile }),
       extensions: [
         ExternalLinkA11yExtension,
+        HeadingLinkExtension,
+        KeyboardAwareScrollExtension,
         ...(captureExternalLinks ? [ExternalLinkCaptureExtension] : []),
+        ...(hocuspocusProvider ? [CollaborationCursorLabelFitExtension] : []),
+        syntaxHighlighter,
       ],
     };
+
+    if (!hocuspocusProvider) {
+      return baseParams;
+    }
+
+    // Since BlockNote 0.52 a `collaboration` option passed straight to the editor is
+    // ignored, and the spread keeps TypeScript from flagging it.
+    return withCollaboration({
+      ...baseParams,
+      collaboration: {
+        fragment: doc.getXmlFragment('document-store'),
+        user: {
+          name: activeUser.username,
+          color: generateRandomColor(),
+          id: activeUser.id,
+        },
+        // Hocuspocus types `awareness` as `Awareness | null`, BlockNote as `Awareness | undefined`.
+        provider: hocuspocusProvider as { awareness?:NonNullable<HocuspocusProvider['awareness']> },
+        showCursorLabels: 'activity' as const,
+      },
+    });
   }, [hocuspocusProvider, doc, activeUser, localeDictionary, attachmentsEnabled, uploadFile, captureExternalLinks]);
 
   // Create the editor exactly once per mount. `useCreateBlockNote(options, deps)` uses `deps`
@@ -129,10 +160,9 @@ export function OpBlockNoteEditor({
   type EditorType = typeof editor;
   const theme = useOpTheme();
 
-  // Works around a BlockNote/Yjs bootstrap race where the first block can render with
-  // stale transition-tracking CSS state (e.g. a heading rendering at body-text size)
-  // until the next transaction. Re-applying its own props once, before first paint,
-  // forces that state to recompute cleanly.
+  // Works around a BlockNote/Yjs bootstrap race (COMMS-909): the initial sync leaves BlockNote's
+  // `data-prev-type` transition decoration stuck on the first block, so a heading renders at
+  // body-text size until the next transaction clears it. Dispatch one before first paint.
   const forcedInitialBlockRefreshRef = useRef(false);
   useLayoutEffect(() => {
     if (!hocuspocusProvider || forcedInitialBlockRefreshRef.current) {
@@ -140,37 +170,35 @@ export function OpBlockNoteEditor({
     }
 
     forcedInitialBlockRefreshRef.current = true;
-    const firstBlock = editor.document[0];
-    if (firstBlock?.id === 'initialBlockId') {
-      editor.updateBlock(firstBlock, { props: { ...firstBlock.props } });
-    }
+    editor.transact((tr) => tr.setMeta('addToHistory', false));
   }, [editor, hocuspocusProvider]);
 
   const getCustomSlashMenuItems = useCallback((editorInstance:EditorType) => [
-    ...getDefaultReactSlashMenuItems(editorInstance),
-    workPackageSlashMenu(editorInstance),
+    ...combineByGroup(getDefaultReactSlashMenuItems(editorInstance), getMathSlashMenuItems(editorInstance)),
+    ...getOpenProjectSlashMenuItems(editorInstance),
   ], []);
-  const { getHashItems, HashWpMenu } = useHashWpMenu(editor);
 
   return (
-    <>
+    <MantineProvider
+      theme={mantineTheme}
+      withCssVariables={false}
+      getRootElement={() => undefined}
+    >
       <BlockNoteView
         editor={editor}
         slashMenu={false}
+        formattingToolbar={false}
         theme={theme}
         editable={!readOnly}
         className={'block-note-editor-container'}
       >
+        <OpFormattingToolbar />
         <SuggestionMenuController
           triggerCharacter="/"
           getItems={async (query:string) => Promise.resolve(filterSuggestionItems(getCustomSlashMenuItems(editor), query))}
         />
-        <SuggestionMenuController
-          triggerCharacter="#"
-          getItems={getHashItems}
-          suggestionMenuComponent={HashWpMenu}
-        />
+        <OpenProjectHashMenu />
       </BlockNoteView>
-    </>
+    </MantineProvider>
   );
 }

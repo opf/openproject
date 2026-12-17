@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -40,13 +39,14 @@ class Storages::ProjectSettings::ProjectStorageMembersController < Projects::Set
   before_action :find_project_storage, only: %i[index]
 
   def index
-    @project_users = Member
-                   .visible
-                   .of_project(@project)
-                   .joins(:principal)
-                   .preload(roles: :role_permissions, principal: :remote_identities)
-                   .where(principal: { type: "User" })
-                   .paginate(page: page_param, per_page: per_page_param)
+    @project_users = paginate_within_bounds(
+      Member
+        .visible
+        .of_project(@project)
+        .joins(:principal)
+        .preload(roles: :role_permissions, principal: :remote_identities)
+        .where(principal: { type: "User" })
+    )
 
     render "/storages/project_settings/project_storage_members/index"
   end

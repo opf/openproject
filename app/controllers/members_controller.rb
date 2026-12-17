@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -42,9 +41,9 @@ class MembersController < ApplicationController
   def create # rubocop:disable Metrics/AbcSize
     overall_result = []
 
-    find_or_create_users(send_notification: true) do |member_params|
+    find_or_create_users(send_notification: true) do |member_params, contract_class|
       service_call = Members::CreateService
-                       .new(user: current_user)
+                       .new(user: current_user, contract_class:)
                        .call(member_params)
 
       overall_result.push(service_call)

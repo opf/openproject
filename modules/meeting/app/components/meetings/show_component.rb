@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -21,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,6 +31,9 @@ module Meetings
   class ShowComponent < ApplicationComponent
     include ApplicationHelper
     include OpPrimer::ComponentHelpers
+
+    AGENDA_ID = "meetings-show-component-agenda"
+    AGENDA_RECONCILED_EVENT = "op-dispatched:meetings:agenda-reconciled"
 
     def initialize(meeting:, state: :show)
       super
@@ -45,7 +48,28 @@ module Meetings
     def show_page_data_attributes
       {
         turbo: true,
-        controller: "meetings--drag-and-drop meetings--submit"
+        controller: "meetings--submit"
+      }
+    end
+
+    def agenda_data_attributes
+      {
+        controller: "sortable-lists meetings--agenda",
+        action: "sortable-lists:before-move->meetings--agenda#confirmMove " \
+                "#{AGENDA_RECONCILED_EVENT}@document->meetings--agenda#resetAfterReconcile",
+        sortable_lists_move_url_templates_value: move_url_templates.to_json,
+        sortable_lists_sortable_lists__list_outlet: "##{AGENDA_ID} [data-controller~='sortable-lists--list']",
+        sortable_lists_sortable_lists__item_outlet: "##{AGENDA_ID} [data-controller~='sortable-lists--item']"
+      }
+    end
+
+    def move_url_templates
+      id_placeholder = "__id__"
+      {
+        MeetingSection::SORTABLE_LIST_TYPE =>
+          drop_project_meeting_section_path(@project, @meeting, id_placeholder).sub(id_placeholder, "{id}"),
+        MeetingAgendaItem::SORTABLE_LIST_TYPE =>
+          drop_project_meeting_agenda_item_path(@project, @meeting, id_placeholder).sub(id_placeholder, "{id}")
       }
     end
   end

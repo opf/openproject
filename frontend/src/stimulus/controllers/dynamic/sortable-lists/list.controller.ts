@@ -20,37 +20,39 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
 import { type DragLocationHistory } from '@atlaskit/pragmatic-drag-and-drop/types';
 import { Controller } from '@hotwired/stimulus';
 import {
-  confinementAllowsDrop,
+  destinationOfList,
+  permittedDestinationsAllowDrop,
   isItemFromRoot,
-  isSortableItemData,
+  isSortableItemIdentity,
   sortableListData,
-  type RootAwareChild,
+  type RegisteredRootAwareChild,
   type SortableListData,
   type SortableListDropPosition,
   type SortableListsRoot,
 } from './drag-and-drop';
+import { resolveCurrentLabel } from './list-dom';
 
 type CleanupFn = () => void;
 
 const dropPositions = new Set<string>(['start', 'end']);
 
-export default class ListController extends Controller<HTMLElement> implements RootAwareChild {
+export default class ListController extends Controller<HTMLElement> implements RegisteredRootAwareChild {
   static values = {
     type: String,
     id: String,
     dropPosition: { type: String, default: 'end' },
     acceptedType: String,
     name: String,
+    labelledby: String,
   };
 
   static elements = { rowsContainer: ':scope > ul' };
@@ -64,6 +66,7 @@ export default class ListController extends Controller<HTMLElement> implements R
   declare readonly hasAcceptedTypeValue:boolean;
   declare readonly nameValue:string;
   declare readonly hasNameValue:boolean;
+  declare readonly labelledbyValue:string;
 
   // Provided by the stimulus-elements blessing, declared manually in the same
   // style as the controller's values/targets.
@@ -96,12 +99,13 @@ export default class ListController extends Controller<HTMLElement> implements R
 
     this.cleanupFn = dropTargetForElements({
       element: this.element,
-      // A confined item from another list stays accepted here on purpose,
-      // even though releasing it resolves to nothing (see acceptsDrop): only
-      // an accepted target lets Pragmatic keep the standard 'move' drop
-      // effect on the dragover, and with it the standard cursor. Refused, the
-      // container falls through to the browser default, which Chrome renders
-      // as a copy cursor — promising an "add" that will never happen.
+      // A container the dragged block may not reach stays accepted here on
+      // purpose, even though releasing it resolves to nothing (see
+      // permittedDestinationsAllowDrop): only an accepted target lets Pragmatic keep
+      // the standard 'move' drop effect on the dragover, and with it the
+      // standard cursor. Refused, the container falls through to the browser
+      // default, which Chrome renders as a copy cursor — promising an "add"
+      // that will never happen.
       // Pragmatic's getDropEffect cannot express 'none', so acceptance is the
       // only supported way to control the cursor over these containers.
       canDrop: ({ source }) => this.canDrop(source.data),
@@ -162,7 +166,7 @@ export default class ListController extends Controller<HTMLElement> implements R
       listId: this.hasIdValue ? this.idValue : null,
       dropPosition: this.dropPosition,
       rowsContainer: this.rowsContainer,
-      name: this.hasNameValue ? this.nameValue : null,
+      name: resolveCurrentLabel(this.element.ownerDocument, this.labelledbyValue, this.hasNameValue ? this.nameValue : null),
     });
   }
 
@@ -178,17 +182,17 @@ export default class ListController extends Controller<HTMLElement> implements R
   // The list is the item targets' parent drop target, so its onDrag keeps firing
   // while the pointer is over a row. Indicate only for a list-only drop (no item
   // target in play), so the row gap indicator owns the over-a-row case. Whether
-  // a release would amount to a move decides the indicator's state: a confined
-  // item's source list counts as a move (containment includes the list element
-  // itself, keeping within-list reorder alive), while a foreign container stays
-  // an accepted drop target (see canDrop above) whose release resolves to
-  // nothing — resolveDropIntent applies the same confinement filter — and is
-  // marked refused so it can signal that a drop will not land here.
+  // a release would amount to a move decides the indicator's state: a permitted
+  // destination counts as a move (this list's own destination, keeping
+  // within-list reorder alive), while an unpermitted container stays an accepted
+  // drop target (see canDrop above) whose release resolves to nothing —
+  // resolveDropIntent gates on the same permitted destinations — and is marked refused
+  // so it can signal that a drop will not land here.
   private syncDropIndicator(location:DragLocationHistory, sourceData:Record<string|symbol, unknown>):void {
     if (!isItemFromRoot(this.root?.element ?? null, sourceData)
-      || location.current.dropTargets.some(({ data }) => isSortableItemData(data))) {
+      || location.current.dropTargets.some(({ data }) => isSortableItemIdentity(data))) {
       this.clearDropIndicator();
-    } else if (confinementAllowsDrop(sourceData, this.element)) {
+    } else if (permittedDestinationsAllowDrop(sourceData, destinationOfList(this.listData))) {
       this.renderDropIndicator('active');
     } else {
       this.renderDropIndicator('refused');

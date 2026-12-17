@@ -12,6 +12,8 @@ ja:
       models:
         grids/grid:
           end_before_start: 終了値は開始値よりも大きくする必要があります。
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: グリッドの外側です。
           overlaps: オーバーラップ。
     models:
@@ -29,7 +31,7 @@ ja:
         title: 会員
         view_all_members: すべてのメンバーを表示
         x_more:
-          other: と %{count}。
+          other: and %{count} more members.
       news:
         no_results: 新しい報告はありません。
       not_available: このウィジェットは使用できません。

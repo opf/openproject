@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -156,15 +155,13 @@ RSpec.describe "Project creation wizard from a template",
     # Run background jobs
     GoodJob.perform_inline
 
+    project = Project.find_by!(name: "My New Project")
+
     # Should redirect to the creation wizard (because project_creation_wizard_enabled is true)
-    expect(page).to have_current_path(/\/projects\/my-new-project\/creation_wizard/, wait: 20)
+    expect(page).to have_current_path(%r{/projects/#{project.identifier}/creation_wizard}, wait: 20)
 
     # Verify we're on the wizard page
     expect(page).to have_css("h3", text: "Project Information")
-
-    # Find the created project
-    project = Project.find_by(identifier: "my-new-project")
-    expect(project).to be_present
 
     # Verify user is a member with the new_project_role (no add_work_packages)
     user_member = project.members.find_by(user_id: current_user.id)
@@ -183,16 +180,16 @@ RSpec.describe "Project creation wizard from a template",
 
     # Complete the wizard - this should create the artefact work package
     # via User.execute_as_admin despite lacking add_work_packages permission
-    click_button "Complete"
+    wait_for_turbo(wait: 20) { click_button "Complete" }
 
-    expect(page).to have_text("Project attributes saved and artefact work package created successfully.")
+    expect(page.document).to have_text("Project attributes saved and artefact work package created successfully.")
 
     # Verify we're redirected to the artefact work package
     project.reload
     expect(project.project_creation_wizard_artifact_work_package_id).to be_present
     artefact_wp = WorkPackage.find(project.project_creation_wizard_artifact_work_package_id)
-    artifact_page = Pages::FullWorkPackage.new(artefact_wp)
-    artifact_page.expect_current_path
+    artefact_page = Pages::FullWorkPackage.new(artefact_wp)
+    artefact_page.expect_current_path
 
     # Verify the work package was created correctly
     expect(artefact_wp).to be_present

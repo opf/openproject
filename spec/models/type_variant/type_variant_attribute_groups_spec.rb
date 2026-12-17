@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -43,7 +42,7 @@ RSpec.describe TypeVariant do
   describe "#attribute_groups" do
     shared_examples_for "returns default attributes" do
       it do
-        expect(variant.read_attribute(:attribute_groups)).to be_empty
+        expect(variant.form_configuration.form_groups).to be_empty
 
         attribute_groups = variant.attribute_groups.grep(Type::AttributeGroup).map do |group|
           [group.key, group.attributes]
@@ -166,7 +165,7 @@ RSpec.describe TypeVariant do
     end
 
     it "leaves a persisted target_versions key untouched" do
-      variant[:attribute_groups] = [["details", %w[category target_versions]]]
+      variant.form_configuration.update!(attribute_groups: [["details", %w[category target_versions]]])
       variant.unset_attribute_groups_objects
 
       details = variant.attribute_groups.detect { |group| group.key == "details" }
@@ -175,7 +174,7 @@ RSpec.describe TypeVariant do
     end
 
     it "leaves a persisted literal version key untranslated but drops it from members" do
-      variant[:attribute_groups] = [["details", %w[category version]]]
+      variant.form_configuration.update!(attribute_groups: [["details", %w[category version]]])
       variant.unset_attribute_groups_objects
 
       details = variant.attribute_groups.detect { |group| group.key == "details" }
@@ -184,29 +183,43 @@ RSpec.describe TypeVariant do
       expect(details.members).not_to include("version")
     end
 
-    it "leaves query group members untouched" do
-      query_member = :"#{Type::QueryGroup::MEMBER_PREFIX}1"
-      variant[:attribute_groups] = [["Related", [query_member]]]
+    it "reads a query group back with its query" do
+      query = create(:query)
+      variant.form_configuration.update!(attribute_groups: [["Related", [query]]])
 
-      expect(variant.send(:custom_attribute_groups)).to eq([["Related", [query_member]]])
+      expect(variant.send(:custom_attribute_groups).map { it.first(2) }).to eq([["Related", [query]]])
     end
   end
 
   describe "observed_in_versions in the form configuration" do
     it "is schema-addable but kept out of the default configuration" do
       expect(variant.work_package_attributes.keys).to include("observed_in_versions")
-
       members = variant.default_attribute_groups.to_h.values.flatten
       expect(members).not_to include("observed_in_versions")
     end
 
     it "can still be added to a group manually" do
-      variant[:attribute_groups] = [["details", %w[category observed_in_versions]]]
+      variant.form_configuration.update!(attribute_groups: [["details", %w[category observed_in_versions]]])
       variant.unset_attribute_groups_objects
 
       details = variant.attribute_groups.detect { |group| group.key == "details" }
 
       expect(details.attributes).to include("observed_in_versions")
+    end
+  end
+
+  describe "reporter in the form configuration" do
+    it "is schema-addable but kept out of the default configuration" do
+      expect(variant.work_package_attributes.keys).to include("reporter")
+      members = variant.default_attribute_groups.to_h.values.flatten
+      expect(members).not_to include("reporter")
+    end
+
+    it "can still be added to a group manually" do
+      variant.form_configuration.update!(attribute_groups: [["people", %w[assignee reporter]]])
+      variant.unset_attribute_groups_objects
+      people = variant.attribute_groups.detect { |group| group.key == "people" }
+      expect(people.attributes).to include("reporter")
     end
   end
 
@@ -228,7 +241,7 @@ RSpec.describe TypeVariant do
       # Can be enabled
       variant.attribute_groups = [["foo", [cf_identifier]]]
       expect(variant.save).to be_truthy
-      expect(variant.read_attribute(:attribute_groups)).not_to be_empty
+      expect(variant.form_configuration.form_groups).not_to be_empty
     end
 
     context "with multiple CFs" do
@@ -249,7 +262,7 @@ RSpec.describe TypeVariant do
         # Can be enabled
         variant.attribute_groups = [["foo", [cf_identifier2, cf_identifier]]]
         expect(variant.save).to be_truthy
-        expect(variant.read_attribute(:attribute_groups)).not_to be_empty
+        expect(variant.form_configuration.form_groups).not_to be_empty
 
         cf_group = variant.attribute_groups[0]
         expect(cf_group.members).to eq([cf_identifier2, cf_identifier])
@@ -279,6 +292,7 @@ RSpec.describe TypeVariant do
 
       # It is removed again when resetting it
       variant.reset_attribute_groups
+      variant.save!
       expect(variant.custom_field_ids).to be_empty
 
       other_group = variant.attribute_groups.detect { |g| g.key == :other }
@@ -298,8 +312,8 @@ RSpec.describe TypeVariant do
       variant.destroy
     end
 
-    it "destroys all queries references by query groups" do
-      expect(Query.find_by(id: query.id)).to be_nil
+    it "keeps the queries of the form, which outlives the variant" do
+      expect(Query.find_by(id: query.id)).to be_present
     end
   end
 end

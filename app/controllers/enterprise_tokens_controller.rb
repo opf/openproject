@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 class EnterpriseTokensController < ApplicationController
   include OpTurbo::ComponentStream
   include OpModalFlashable
@@ -64,12 +64,12 @@ class EnterpriseTokensController < ApplicationController
         @token.encoded_token = saved_encoded_token
       end
       respond_to do |format|
-        format.html { render action: :index, status: :unprocessable_entity }
+        format.html { render action: :index, status: :unprocessable_content }
         format.json { render json: { description: @token.errors.full_messages.join(", ") }, status: :bad_request }
         format.turbo_stream do
           component = Admin::EnterpriseTokens::FormComponent.new(@token)
           update_via_turbo_stream(component: component)
-          render turbo_stream: resolve_turbo_streams, status: :unprocessable_entity
+          render turbo_stream: resolve_turbo_streams, status: :unprocessable_content
         end
       end
     end

@@ -20,20 +20,27 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, contentChild, Directive, inject, input } from '@angular/core';
+import type { OcticonComponentType } from '@openproject/octicons-angular';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import {
+  BlankslateActionComponent,
   BlankslateComponent,
   BlankslateDescriptionComponent,
   BlankslateHeadingComponent,
+  BlankslateHeadingLevel,
   BlankslateIconComponent,
+  BlankslateImageComponent,
 } from './blankslate.component';
+import { OcticonOutletDirective } from '../primer/octicon-outlet.directive';
+
+@Directive({ selector: '[opNoResultsAction]' })
+export class NoResultsActionDirective {}
 
 @Component({
   selector: 'op-no-results',
@@ -41,14 +48,24 @@ import {
   imports: [
     BlankslateComponent,
     BlankslateIconComponent,
+    BlankslateImageComponent,
     BlankslateHeadingComponent,
     BlankslateDescriptionComponent,
+    BlankslateActionComponent,
+    OcticonOutletDirective,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'd-block' },
 })
 export class NoResultsComponent {
   private readonly i18n = inject(I18nService);
 
+  readonly icon = input<OcticonComponentType>();
+  readonly image = input<string>();
+  readonly imageSize = input(56);
   readonly title = input(this.i18n.t('js.label_no_data'));
   readonly message = input<string>();
+  readonly headingLevel = input<BlankslateHeadingLevel>(3);
+  readonly spacious = input(false, { transform: booleanAttribute });
+
+  protected readonly noResultsAction = contentChild(NoResultsActionDirective);
 }

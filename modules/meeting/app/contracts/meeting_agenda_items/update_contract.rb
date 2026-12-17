@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -62,21 +61,24 @@ module MeetingAgendaItems
     def section_belongs_to_meeting
       return unless model.meeting_section_id_changed?
 
-      item_meeting = model.meeting
-      section_meeting = model.meeting_section.meeting
+      section_meeting = model.meeting_section&.meeting
 
-      return if item_meeting == section_meeting
-
-      # For recurring meetings, allow moves across meetings in the same series
-      if item_meeting.recurring? &&
-        item_meeting.recurring_meeting_id == section_meeting.recurring_meeting_id
-        return
-      end
+      # The section may have been deleted by someone else while the form was open
+      return errors.add(:base, :error_conflict) if section_meeting.nil?
+      return if section_reachable_from_item?(section_meeting)
 
       errors.add :meeting_section, :invalid
     end
 
     private
+
+    def section_reachable_from_item?(section_meeting)
+      item_meeting = model.meeting
+      return true if item_meeting == section_meeting
+
+      # For recurring meetings, allow moves across meetings in the same series
+      item_meeting.recurring? && item_meeting.recurring_meeting_id == section_meeting.recurring_meeting_id
+    end
 
     def source_meeting
       return model.meeting unless model.meeting_id_changed?

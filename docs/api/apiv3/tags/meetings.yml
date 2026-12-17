@@ -1,0 +1,9 @@
+---
+description: |-
+  Meetings belong to a project and consist of an agenda organized in sections. Agenda items can reference work packages,
+  be voted on, carry outcomes and be moved to the next meeting of a series. Meetings can also act as templates,
+  including the template of a recurring meeting.
+
+  The properties and links of the resources are documented in the `MeetingModel`, `MeetingSectionModel`, `MeetingAgendaItemModel`
+  and `MeetingOutcomeModel` schemas.
+name: Meetings

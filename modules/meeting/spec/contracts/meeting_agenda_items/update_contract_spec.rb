@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -98,6 +97,17 @@ RSpec.describe MeetingAgendaItems::UpdateContract do
 
         it_behaves_like "contract is invalid", meeting_section: :invalid
       end
+    end
+
+    context "when the section was deleted while the form was open" do
+      let(:deleted_section) { create(:meeting_section, meeting:) }
+
+      before do
+        deleted_section.destroy
+        item.meeting_section_id = deleted_section.id
+      end
+
+      it_behaves_like "contract is invalid", base: :error_conflict
     end
 
     context "when moving to a different meeting" do

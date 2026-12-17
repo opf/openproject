@@ -1,5 +1,32 @@
 # frozen_string_literal: true
 
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 require_relative "../spec_helper"
 
 RSpec.describe TwoFactorAuthentication::TokenService do
@@ -85,6 +112,24 @@ RSpec.describe TwoFactorAuthentication::TokenService do
           expect(subject).to be_requires_token
           expect(result).to be_success
           expect(result.errors).to be_empty
+        end
+      end
+
+      context "when the only active device is non-default" do
+        let!(:device) { create(:two_factor_authentication_device_sms, user:, default: false) }
+
+        it "requires no token when 2FA is optional" do
+          expect(subject).not_to be_requires_token
+        end
+
+        context "when enforced" do
+          let(:enforced) { true }
+
+          it "uses the existing device for authentication" do
+            expect(subject.device).to eq(device)
+            expect(subject).not_to be_needs_registration
+            expect(result).to be_success
+          end
         end
       end
 

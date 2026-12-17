@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -46,22 +45,22 @@ export abstract class WidgetAbstractMenuComponent {
     return this.buildItems.bind(this);
   }
 
-  protected async buildItems():Promise<OpContextMenuItem[]> {
-    return [this.removeItem];
+  protected buildItems():Promise<OpContextMenuItem[]> {
+    return Promise.resolve([this.removeItem]);
   }
 
   protected get removeItem():OpContextMenuItem {
     return {
       linkText: this.i18n.t('js.grid.remove'),
       onClick: () => {
-        this.remove.widget(this.resource);
+        void this.remove.widget(this.resource).catch(() => undefined);
         return true;
       },
     };
   }
 
   public get hasMenu() {
-    return this.layout.isEditable;
+    return this.layout.isEditable();
   }
 
   public widgetMenuLabel():string {

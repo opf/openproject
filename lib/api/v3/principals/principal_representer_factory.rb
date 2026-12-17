@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -57,7 +56,12 @@ module API
 
         def create_link_lambda(name, getter: "#{name}_id")
           ->(*) {
-            v3_path = API::V3::Principals::PrincipalType.for(represented.send(name))
+            principal = represented.send(name)
+            if represented.send(getter) && represented.send(:"#{getter}_changed?") && !principal&.visible?(current_user)
+              next({ href: nil })
+            end
+
+            v3_path = API::V3::Principals::PrincipalType.for(principal)
 
             instance_exec(&self.class.associated_resource_default_link_lambda(name,
                                                                               v3_path:,

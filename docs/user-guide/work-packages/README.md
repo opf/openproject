@@ -29,6 +29,9 @@ Work package identifiers cannot be edited manually and remain associated with th
 
 </div>
 
+> [!TIP]
+> The same type can look different from project to project. For example, a *Bug* may show other fields or statuses in one project than in another, because administrators can adapt a type to the needs of individual projects. If a field or status you expect is missing, please contact your project administrator.
+
 Work packages can be displayed in a projects timeline, e.g. as a milestone or a phase. In order to use the work packages, the work package module has to be activated in the project settings.
 
 ## Overview
@@ -45,6 +48,7 @@ Work packages can be displayed in a projects timeline, e.g. as a milestone or a 
 | [Duplicate, move, delete](duplicate-move-delete)             | How to copy, move, delete a work package.                    |
 | [Work package table configuration](work-package-table-configuration) | How to configure the work package table (columns, filters, group by, etc.). |
 | [Export work packages](exporting)                            | How to export work packages for other tools such as Microsoft Excel. |
+| [Import work packages](importing)                            | How to create many work packages at once from a CSV file.    |
 | [Work package relations and hierarchies](work-package-relations-hierarchies) | How to create work package relations and hierarchies.        |
 
 <video src="https://openproject-docs.s3.eu-central-1.amazonaws.com/videos/OpenProject-Work-Packages.mp4"></video>

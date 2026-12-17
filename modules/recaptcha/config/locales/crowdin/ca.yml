@@ -1,14 +1,14 @@
 ---
 ca:
   plugin_openproject_recaptcha:
-    description: This module provides recaptcha checks during login.
-    name: OpenProject ReCaptcha
+    description: Aquest mòdul proporciona comprovacions recaptcha durant l'inici de sessió.
+    name: ReCaptcha d'OpenProject
   recaptcha:
     button_please_wait: Si us plau espera...
     error_captcha: No s'ha pogut verificar el teu compte. Si us plau, contacta l'administrador.
     label_recaptcha: reCAPTCHA
     settings:
-      captcha_description_html: 'reCAPTCHA is a free service by Google that can be enabled for your OpenProject instance. If enabled, a captcha form will be rendered upon login for all users that have not verified a captcha yet. <br/> Please see the following link for more details on reCAPTCHA and their versions, and how to create the website and secret keys: %{recaptcha_link} <br/> HCaptcha is a Google-free alternative that you can use if you do not want to use reCAPTCHA. See this link for more information: %{hcaptcha_link} <br/> Cloudflare Turnstile™ is another alternative that is more convenient for users while still providing the same level of security. See this link for more information: %{turnstile_link}
+      captcha_description_html: 'reCAPTCHA és un servei gratuït de Google que es pot activar a la vostra instància d''OpenProject. Si està activat, es mostrarà un formulari captcha en iniciar la sessió a tots els usuaris que encara no hagin verificat cap captcha. <br/> Consulteu l''enllaç següent per obtenir més informació sobre reCAPTCHA i les seves versions, i sobre com crear les claus del lloc web i secretes: %{recaptcha_link} <br/> HCaptcha és una alternativa sense Google que podeu fer servir si no voleu utilitzar reCAPTCHA. Consulteu aquest enllaç per obtenir més informació: %{hcaptcha_link} <br/> Cloudflare Turnstile™ és una altra alternativa més còmoda per als usuaris que ofereix el mateix nivell de seguretat. Consulteu aquest enllaç per obtenir més informació: %{turnstile_link}
 
         '
       response_limit: Resposta límit per HCaptcha
@@ -21,6 +21,6 @@ ca:
       type_turnstile: Cloudflare Turnstile™
       type_v2: reCAPTCHA v2
       type_v3: reCAPTCHA v3
-      website_key: Website key (May also be called "Site key")
+      website_key: Clau del lloc web (també pot anomenar-se «Clau del lloc»)
       website_key_text: Introdueix la clau de web que has creat en la consola d'administrador reCAPTCHA per aquest domini.
     verify_account: Verifica el teu compte

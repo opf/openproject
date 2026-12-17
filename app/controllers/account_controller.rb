@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -59,6 +58,7 @@ class AccountController < ApplicationController
   before_action :disable_api
   before_action :check_auth_source_sso_failure, only: :auth_source_sso_failed
   before_action :check_internal_login_enabled, only: :internal_login
+  before_action :clear_site_data, only: :logout
 
   layout "no_menu"
 
@@ -107,7 +107,7 @@ class AccountController < ApplicationController
 
     if mail.blank?
       @form_user.errors.add(:mail, :blank)
-      render status: :unprocessable_entity
+      render status: :unprocessable_content
       return
     end
 
@@ -119,7 +119,7 @@ class AccountController < ApplicationController
 
     unless actual_user
       # user not found in db
-      Rails.logger.error "Lost password unknown email input: #{mail}"
+      Rails.logger.error "Lost password unknown email input: #{mail.inspect}"
       redirect_to action: :lost_password, status: :see_other
       return
     end
@@ -210,15 +210,17 @@ class AccountController < ApplicationController
   # to change the password.
   # When making changes here, also check MyController.change_password
   def change_password
-    # Retrieve user login name from session
-    @user = User.find_by!(login: params[:password_change_user])
+    return render_404 if Users::PasswordLogin.none?
 
-    change_password_flow(user: @user, params:, show_user_name: true) do
-      password_authentication(@user.login, params[:new_password])
+    @user = User.find_by(login: params[:password_change_user])
+
+    if password_change_required?(@user)
+      change_password_flow(user: @user, params:, show_user_name: true) do
+        password_authentication(@user.login, params[:new_password])
+      end
+    else
+      reject_password_change(@user)
     end
-  rescue ActiveRecord::RecordNotFound
-    Rails.logger.error "Failed to find user for change_password request: #{flash[:_password_change_user]}"
-    render_404
   end
 
   def auth_source_sso_failed
@@ -235,6 +237,15 @@ class AccountController < ApplicationController
   end
 
   private
+
+  def password_change_required?(user)
+    user.present? && (user.force_password_change || user.password_expired?)
+  end
+
+  def reject_password_change(user)
+    user&.log_failed_login
+    invalid_password_change_response(user || User.new(login: params[:password_change_user]), show_user_name: true)
+  end
 
   def handle_expired_token(token)
     send_activation_email! token.user
@@ -401,10 +412,7 @@ class AccountController < ApplicationController
 
   def direct_login(user)
     if !flash_message_pending?
-      ps = {}
-      ps[:origin] = params[:back_url] if params[:back_url]
-
-      redirect_to direct_login_provider_url(ps)
+      redirect_to omniauth_login_path(direct_login_provider, omniauth_login_path_options)
     elsif Setting.login_required?
       # I'm not sure why it is considered an error if we don't have the anonymous user here.
       # Before the line read `user.active? || flash[:error]` but since a recent
@@ -433,7 +441,7 @@ class AccountController < ApplicationController
         # correct password
         if not user.active?
           account_inactive(user, flash_now: true)
-          render status: :unprocessable_entity
+          render status: :unprocessable_content
         elsif user.force_password_change
           return if redirect_if_password_change_not_allowed(user)
 
@@ -445,15 +453,15 @@ class AccountController < ApplicationController
                                  show_user_name: true)
         else
           flash_and_log_invalid_credentials
-          render status: :unprocessable_entity
+          render status: :unprocessable_content
         end
       elsif user and user.invited?
         invited_account_not_activated(user)
-        render status: :unprocessable_entity
+        render status: :unprocessable_content
       else
         # incorrect password
-        flash_and_log_invalid_credentials
-        render status: :unprocessable_entity
+        flash_and_log_invalid_credentials(sso_hint: true)
+        render status: :unprocessable_content
       end
     elsif user.new_record?
       onthefly_creation_failed(user, login: user.login, ldap_auth_source_id: user.ldap_auth_source_id)
@@ -465,7 +473,7 @@ class AccountController < ApplicationController
 
   def invited_account_not_activated(_user)
     flash_error_message(log_reason: "invited, NOT ACTIVATED", flash_now: false) do
-      "account.error_inactive_activation_by_mail"
+      I18n.t("account.error_inactive_activation_by_mail")
     end
   end
 

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -49,7 +48,7 @@ class Projects::IdentifierController < ApplicationController
       redirect_to project_settings_general_path(@project)
     else
       respond_with_dialog Projects::Settings::ChangeIdentifierDialogComponent.new(project: service_call.result),
-                          status: :unprocessable_entity
+                          status: :unprocessable_content
     end
   end
 end

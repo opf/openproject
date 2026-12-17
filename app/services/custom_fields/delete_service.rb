@@ -22,13 +22,47 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 module CustomFields
   class DeleteService < ::BaseServices::Delete
+    PROJECTS_PER_JOB = 1_000
+
+    protected
+
+    def persist(service_result)
+      return service_result unless lock_custom_field
+
+      project_ids = affected_project_ids
+
+      super.tap { |result| enqueue_journalization(project_ids) if result.success? }
+    end
+
+    private
+
+    def lock_custom_field
+      model.lock!
+      true
+    rescue ActiveRecord::RecordNotFound
+      false
+    end
+
+    def affected_project_ids
+      return [] unless model.is_a?(ProjectCustomField)
+
+      project_ids_with_values = model.custom_values.where.not(value: [nil, ""]).pluck(:customized_id)
+      project_ids_with_comments = model.comments.where.not(text: "").pluck(:customized_id)
+
+      project_ids_with_values | project_ids_with_comments
+    end
+
+    def enqueue_journalization(project_ids)
+      project_ids.each_slice(PROJECTS_PER_JOB) do |slice|
+        CustomFields::JournalizeProjectDeletionJob.perform_later(project_ids: slice, user_id: user.id)
+      end
+    end
   end
 end

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -36,21 +35,23 @@ class WorkPackage < ApplicationRecord
   include WorkPackage::AskBeforeDestruction
   include WorkPackage::TimeEntriesCleaner
   include WorkPackage::Ancestors
-  include WorkPackage::CustomActioned
+  include WorkPackage::Automatable
   include WorkPackage::Hooks
+  include WorkPackage::Origin
   # Must stay above WorkPackage::Journalized: its after_save persists the
   # version rows that the journal snapshot then reads.
   include WorkPackage::Versions
+  include WorkPackage::Categories
   include WorkPackages::DerivedDates
-  include WorkPackages::SpentTime
-  include WorkPackages::Costs
   include WorkPackages::Relations
   include ::Scopes::Scoped
   include HasMembers
   include Remindable
+  include Labelable
 
   include OpenProject::Journal::AttachmentHelper
 
+  AVAILABLE_CUSTOM_FIELDS_CACHE_PREFIX = "work_package_custom_fields_"
   DONE_RATIO_OPTIONS = %w[field status].freeze
   TOTAL_PERCENT_COMPLETE_MODE_OPTIONS = %w[work_weighted_average simple_average].freeze
 
@@ -58,6 +59,7 @@ class WorkPackage < ApplicationRecord
   belongs_to :type
   belongs_to :status, class_name: "Status"
   belongs_to :author, class_name: "User"
+  belongs_to :reporter, class_name: "User", optional: true
   belongs_to :assigned_to, class_name: "Principal", optional: true
   belongs_to :responsible, class_name: "Principal", optional: true
   belongs_to :project_phase_definition, class_name: "Project::PhaseDefinition", optional: true
@@ -66,6 +68,7 @@ class WorkPackage < ApplicationRecord
 
   has_many :time_entries, dependent: :delete_all, inverse_of: :entity, as: :entity
   has_many :file_links, dependent: :delete_all, class_name: "Storages::FileLink", as: :container
+  has_many :external_links, dependent: :delete_all, inverse_of: :work_package
   has_many :storages, through: :project
 
   has_and_belongs_to_many :changesets, -> { # rubocop:disable Rails/HasAndBelongsToMany
@@ -100,15 +103,10 @@ class WorkPackage < ApplicationRecord
     end
   }
 
-  scope :with_status_open, -> {
-    includes(:status)
-      .where(statuses: { is_closed: false })
-  }
-
-  scope :with_status_closed, -> {
-    includes(:status)
-      .where(statuses: { is_closed: true })
-  }
+  scope :with_status_open, -> { where(status: Status.not_closed) }
+  scope :with_status_to_do, -> { where(status: Status.to_do) }
+  scope :with_status_in_progress, -> { where(status: Status.in_progress) }
+  scope :with_status_closed, -> { where(status: Status.closed) }
 
   scope :with_limit, ->(limit) {
     limit(limit)
@@ -129,9 +127,9 @@ class WorkPackage < ApplicationRecord
 
   scopes :covering_dates_or_days_of_week,
          :allowed_to,
+         :allowed_to_via_share_only,
          :for_scheduling,
          :include_derived_dates,
-         :include_spent_time,
          :involving_user,
          :left_join_self_and_descendants,
          :relatable,
@@ -143,9 +141,6 @@ class WorkPackage < ApplicationRecord
                    if: lambda { |work_package| work_package.errors.messages.has_key? :attachments }
   before_save :close_duplicates, :update_done_ratio_from_status
   before_create :default_assign
-  # By using prepend: true, the callback will be performed before the meeting_agenda_items are nullified,
-  # thus the associated agenda items will be available at the time the callback method is performed.
-  around_destroy :save_agenda_item_journals, prepend: true, if: -> { meeting_agenda_items.any? }
 
   acts_as_customizable validate_on: :saving_custom_fields
 
@@ -153,7 +148,11 @@ class WorkPackage < ApplicationRecord
                                "#{table_name}.description",
                                {
                                  name: "#{Journal.table_name}.notes",
-                                 scope: -> { Journal.for_work_package.where("journable_id = #{table_name}.id") }
+                                 scope: -> {
+                                   Journal.for_work_package
+                                          .where("journable_id = #{table_name}.id")
+                                          .where(internal_journals_visible_condition)
+                                 }
                                }],
                      tsv_columns: [
                        {
@@ -175,7 +174,7 @@ class WorkPackage < ApplicationRecord
                      # sort by id so that limited eager loading doesn't break with postgresql
                      order_column: "#{table_name}.id"
 
-  # makes virtual modal WorkPackageHierarchy available
+  # makes virtual model WorkPackageHierarchy available
   has_closure_tree
 
   # Add on_destroy paper trail
@@ -206,6 +205,8 @@ class WorkPackage < ApplicationRecord
 
   include WorkPackage::Journalized
   prepend Journable::Timestamps
+
+  historic_columns_from_current_record :identifier, :sequence_number
 
   def self.status_based_mode?
     Setting.work_package_done_ratio == "status"
@@ -246,13 +247,7 @@ class WorkPackage < ApplicationRecord
 
   # Returns true if this work package is blocked by another work package that is still open
   def blocked?
-    blockers
-      .exists?
-  end
-
-  def add_time_entry(attributes = {})
-    attributes.reverse_merge!(project:, entity: self)
-    time_entries.build(attributes)
+    blockers.exists?
   end
 
   def to_s = to_fs
@@ -273,7 +268,7 @@ class WorkPackage < ApplicationRecord
 
   # Return true if the work_package is closed, otherwise false
   def closed?
-    status.nil? || status.is_closed?
+    status.nil? || status.closed?
   end
 
   # Return true if the work_package's status is_readonly
@@ -409,6 +404,10 @@ class WorkPackage < ApplicationRecord
     Project.allowed_to(user, :move_work_packages)
   end
 
+  def self.allowed_target_projects_on_copy(user)
+    Project.allowed_to(user, :copy_work_packages)
+  end
+
   # Returns a scope for the projects
   # the user is create a work package in
   def self.allowed_target_projects_on_create(user)
@@ -428,7 +427,7 @@ class WorkPackage < ApplicationRecord
     # counted under each of them.
     sql = sanitize_sql_array(
       ["SELECT s.id AS status_id,
-               s.is_closed AS closed,
+               COALESCE(s.category = 'closed', false) AS closed,
                wpv.version_id AS version_id,
                COUNT(i.id) AS total
           FROM #{WorkPackage.table_name} i
@@ -436,7 +435,7 @@ class WorkPackage < ApplicationRecord
           INNER JOIN #{WorkPackageVersion.table_name} wpv
              ON wpv.work_package_id = i.id AND wpv.kind = :kind
          WHERE i.project_id = :project_id
-         GROUP BY s.id, s.is_closed, wpv.version_id",
+         GROUP BY s.id, s.category, wpv.version_id",
        { kind: WorkPackageVersion.kinds[:target], project_id: project.id }]
     )
     ActiveRecord::Base.connection.select_all(sql).to_a
@@ -449,9 +448,19 @@ class WorkPackage < ApplicationRecord
   end
 
   def self.by_category(project)
-    count_and_group_by project:,
-                       field: "category_id",
-                       joins: Category.table_name
+    sql = sanitize_sql_array(
+      ["SELECT s.id AS status_id,
+               COALESCE(s.category = 'closed', false) AS closed,
+               wpc.category_id AS category_id,
+               COUNT(i.id) AS total
+          FROM #{WorkPackage.table_name} i
+          INNER JOIN #{Status.table_name} s ON i.status_id = s.id
+          INNER JOIN #{WorkPackageCategory.table_name} wpc ON wpc.work_package_id = i.id
+         WHERE i.project_id = :project_id
+         GROUP BY s.id, s.category, wpc.category_id",
+       { project_id: project.id }]
+    )
+    ActiveRecord::Base.connection.select_all(sql).to_a
   end
 
   def self.by_assigned_to(project)
@@ -477,7 +486,7 @@ class WorkPackage < ApplicationRecord
 
     ActiveRecord::Base.connection.select_all(
       "select    s.id as status_id,
-        s.is_closed as closed,
+        COALESCE(s.category = 'closed', false) as closed,
         i.project_id as project_id,
         count(i.id) as total
       from
@@ -485,7 +494,7 @@ class WorkPackage < ApplicationRecord
       where
         i.status_id=s.id
         and i.project_id IN (#{project.descendants.active.map(&:id).join(',')})
-      group by s.id, s.is_closed, i.project_id"
+      group by s.id, s.category, i.project_id"
     ).to_a
   end
 
@@ -500,6 +509,15 @@ class WorkPackage < ApplicationRecord
       .select("#{table_name}.*, COALESCE(max_depth.depth, 0)")
   end
 
+  # closure_tree 9.8 keeps its advisory lock until the outermost transaction commits.
+  # In a savepoint, it releases the lock after each hierarchy change. Use this block for each
+  # work package in a long transaction. If you do not, all work package creates, parent changes
+  # and deletes wait until that transaction commits.
+  # https://github.com/ClosureTree/closure_tree/commit/b4eb3df
+  def self.with_hierarchy_savepoint(&)
+    transaction(requires_new: true, &)
+  end
+
   # Overrides Redmine::Acts::Customizable::ClassMethods#available_custom_fields
   def self.available_custom_fields(work_package)
     if work_package.project_id && work_package.type_id
@@ -511,12 +529,15 @@ class WorkPackage < ApplicationRecord
     end
   end
 
+  def self.clear_available_custom_fields_cache
+    RequestStore.store.delete_if { |key, _| key.to_s.start_with?(AVAILABLE_CUSTOM_FIELDS_CACHE_PREFIX) }
+  end
+
   def self.preload_available_custom_fields(work_packages)
     type_variant_ids = type_variant_ids_by_pair(work_packages)
 
     custom_fields = available_custom_fields_from_db(work_packages)
-                    .select("array_agg(projects.id) available_project_ids",
-                            "array_agg(wp_variants.own_id) available_type_ids",
+                    .select("array_agg(wp_variants.own_id) available_type_ids",
                             "custom_fields.*")
                     .group("custom_fields.id")
 
@@ -524,15 +545,9 @@ class WorkPackage < ApplicationRecord
       type_variant_id = type_variant_ids[custom_field_pair(work_package)]
 
       RequestStore.store[available_custom_field_key(work_package)] =
-        custom_fields.select { |cf| available_for?(cf, work_package, type_variant_id) }
+        custom_fields.select { |cf| cf.available_type_ids.include?(type_variant_id) }
     end
   end
-
-  def self.available_for?(custom_field, work_package, type_variant_id)
-    (custom_field.available_project_ids.include?(work_package.project_id) || custom_field.is_for_all?) &&
-      custom_field.available_type_ids.include?(type_variant_id)
-  end
-  private_class_method :available_for?
 
   # A work package stores its type, while its project may apply a variant resulting in a different
   # form configuration. The fields available therefore depend on the (project, type) pair
@@ -565,11 +580,8 @@ class WorkPackage < ApplicationRecord
     type_ids = type_variant_ids_by_pair(work_packages).values.compact.uniq
     return WorkPackageCustomField.none if type_ids.empty?
 
-    project_ids = work_packages.map(&:project_id).uniq
-    type_join = form_configuration_custom_fields_join(type_ids)
-
-    custom_fields_activated_in(type_join, project_ids)
-      .or(custom_fields_for_all(type_join))
+    WorkPackageCustomField
+      .joins(form_configuration_custom_fields_join(type_ids))
       .distinct
   end
   private_class_method :available_custom_fields_from_db
@@ -594,24 +606,41 @@ class WorkPackage < ApplicationRecord
   # Match custom fields on the variant that owns the form configuration,
   # excluding fields that are hidden somewhere in the source
   def self.form_configuration_custom_fields_join(variant_ids)
-    source_table, source_variant_id, excluded = TypeVariant::FormConfigurationSql.source_table(variant_ids)
+    values = variant_ids.map { |id| "(#{id})" }.join(", ")
+    driving_table = "JOIN (VALUES #{values}) AS wp_variants(own_id) ON TRUE"
+    join, form_configuration_id, excluded = TypeVariant.form_configuration_join("wp_variants.own_id")
     exclusion = TypeVariant.excluded_custom_field_condition("custom_fields.id", excluded)
 
-    "#{source_table} " \
-      "JOIN custom_fields_types cft " \
-      "ON cft.custom_field_id = custom_fields.id AND cft.type_variant_id = #{source_variant_id} " \
-      "AND #{exclusion}"
+    "#{driving_table} #{join} " \
+      "JOIN form_configuration_attributes fca " \
+      "ON fca.custom_field_id = custom_fields.id AND fca.form_configuration_id = #{form_configuration_id} " \
+      "AND fca.form_configuration_group_id IS NOT NULL AND #{exclusion}"
   end
   private_class_method :form_configuration_custom_fields_join
 
   def self.available_custom_field_key(work_package)
-    :"work_package_custom_fields_#{work_package.project_id}_#{work_package.type_id}"
+    :"#{AVAILABLE_CUSTOM_FIELDS_CACHE_PREFIX}#{work_package.project_id}_#{work_package.type_id}"
   end
 
   private_class_method :available_custom_field_key
 
   def custom_field_cache_key
     [project_id, type_id]
+  end
+
+  ##
+  # Check whether the custom field is either required globally
+  # or in the active type/variant form configuration
+  def custom_field_required?(custom_field)
+    super || required_custom_field_ids.include?(custom_field.id)
+  end
+
+  def required_custom_field_ids
+    return [] unless project_id && type_id
+
+    RequestStore.fetch(:"work_package_required_custom_fields_#{project_id}_#{type_id}") do
+      type_variant&.required_custom_field_ids || []
+    end
   end
 
   protected
@@ -622,17 +651,12 @@ class WorkPackage < ApplicationRecord
 
   private
 
-  def derived_progress_hints
-    @derived_progress_hints ||= {}
+  def default_custom_field_value(custom_field)
+    custom_field.keep_usable_values(super, project)
   end
 
-  def add_time_entry_for(user, attributes)
-    return if time_entry_blank?(attributes)
-
-    attributes.reverse_merge!(user:,
-                              spent_on: Time.zone.today)
-
-    time_entries.build(attributes)
+  def derived_progress_hints
+    @derived_progress_hints ||= {}
   end
 
   def convert_duration_to_hours(value)
@@ -651,24 +675,6 @@ class WorkPackage < ApplicationRecord
       value = PercentageConverter.parse(value)
     end
     value
-  end
-
-  ##
-  # Checks if the time entry defined by the given attributes is blank.
-  # A time entry counts as blank despite a selected activity if that activity
-  # is simply the default activity and all other attributes are blank.
-  def time_entry_blank?(attributes)
-    return true if attributes.nil?
-
-    key = "activity_id"
-    id = attributes[key]
-    default_id = if id.present?
-                   Enumeration.exists? id:, is_default: true, type: "TimeEntryActivity"
-                 else
-                   true
-                 end
-
-    default_id && attributes.except(key).values.all?(&:blank?)
   end
 
   # Default assignment based on category
@@ -717,17 +723,17 @@ class WorkPackage < ApplicationRecord
     where = "i.#{select_field}=j.id"
 
     ActiveRecord::Base.connection.select_all(
-      "select    s.id as status_id,
-        s.is_closed as closed,
-        j.id as #{select_field},
-        count(i.id) as total
-      from
+      "SELECT s.id AS status_id,
+        COALESCE(s.category = 'closed', false) AS closed,
+        j.id AS #{select_field},
+        count(i.id) AS total
+      FROM
           #{WorkPackage.table_name} i, #{Status.table_name} s, #{joins} j
-      where
+      WHERE
         i.status_id=s.id
-        and #{where}
-        and i.project_id=#{project.id}
-      group by s.id, s.is_closed, j.id"
+        AND #{where}
+        AND i.project_id=#{project.id}
+      GROUP BY s.id, s.category, j.id"
     ).to_a
   end
 
@@ -737,15 +743,5 @@ class WorkPackage < ApplicationRecord
     if invalid_attachment = attachments.detect(&:invalid?)
       errors.messages[:attachments].first << " - #{invalid_attachment.errors.full_messages.first}"
     end
-  end
-
-  def save_agenda_item_journals
-    ##
-    # Meetings are stored before they become dissociated from the work package,
-    # but the meeting journals are saved only after the agenda items are dissociated (nullified).
-    # By saving the meeting journals, the agenda item journals are also saved.
-    stored_meetings = meetings.to_a
-    yield
-    stored_meetings.each(&:touch_and_save_journals)
   end
 end

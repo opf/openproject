@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -35,6 +34,15 @@ module OpenProject::WorkPackages
     def default
       render(WorkPackages::SplitViewComponent.new(id: WorkPackage.visible.pick(:id), tab: "overview",
                                                   base_route: work_packages_path))
+    end
+
+    # @display min_height 400px
+    # @param tab [Symbol] select [overview, activity, relations, watchers, files]
+    # @param aria_label text
+    def playground(tab: :overview, aria_label: I18n.t("work_packages.split_view.work_package_details"))
+      render(WorkPackages::SplitViewComponent.new(id: WorkPackage.visible.pick(:id), tab: tab.to_s,
+                                                  base_route: work_packages_path,
+                                                  aria_label:))
     end
   end
 end

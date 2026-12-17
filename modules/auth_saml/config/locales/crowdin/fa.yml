@@ -3,7 +3,8 @@ fa:
   activerecord:
     attributes:
       saml/provider:
-        allowed_clock_drift: Allowed clock drift
+        allow_remapping_of_existing_users: Allow remapping of existing users
+        allowed_clock_drift: اختلاف مجاز ساعت
         assertion_consumer_service_url: آدرس ACS (سرویس احراز هویت سخت افزاری)
         authn_requests_signed: امضای SAML AuthnRequestها
         certificate: گواهی استفاده‌شده توسط اوپن‌پروجکت برای درخواست‌های SAML
@@ -13,6 +14,7 @@ fa:
         icon: آیکون سفارشی
         identifier: شناسه
         idp_cert: گواهی عمومی ارائه‌دهندهٔ هویت
+        idp_cert_fingerprint: اثر انگشت گواهی ارائه‌دهنده هویت
         idp_entity_id: شناسهٔ موجودیت Entity ID ارائه‌دهندهٔ هویت
         idp_slo_service_url: نقطهٔ پایانی خروج ارائه‌دهندهٔ هویت
         idp_sso_service_url: نقطهٔ پایانی ورود ارائه‌دهندهٔ هویت
@@ -46,7 +48,10 @@ fa:
         '
       title: پارامترهای پیکربندی پروتکل احراز هویت سخت افزاری
     instructions:
-      allowed_clock_drift: 'Tolerance in seconds applied when validating the timestamps of the identity provider response. Fractions of a second are accepted. Use this only if the clocks of OpenProject and the identity provider are known to be out of sync, and keep the value as low as possible (Default: 0).
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+
+        '
+      allowed_clock_drift: 'میزان خطای مجاز، بر حسب ثانیه، هنگام اعتبارسنجی مُهرهای زمانی پاسخ ارائه‌دهنده هویت. کسرهای ثانیه نیز پذیرفته می‌شوند. فقط زمانی از این گزینه استفاده کنید که مشخص باشد ساعت OpenProject و ارائه‌دهنده هویت با هم همگام نیستند، و مقدار را تا حد ممکن پایین نگه دارید (پیش‌فرض: 0).
 
         '
       authn_requests_signed: 'اگر علامت زده شود، OpenProject SAML AuthnRequest را امضا خواهد کرد. باید گواهی امضا و کلید خصوصی را با استفاده از فیلدهای زیر ارائه دهید.
@@ -152,6 +157,9 @@ fa:
       metadata_too_large: فایل فراداده از حداکثر اندازهٔ مجاز بزرگ‌تر است.
       success: ارتقای تنظیمات بوسیله فراداده سرویس احراز هویت با موفقیت انجام شد.
     providers:
+      apply_metadata:
+        expired: پیش‌نمایش این فراداده منقضی شده یا نامعتبر است. فراداده را دوباره دریافت کنید تا جدیدترین پیکربندی را بررسی کنید.
+        provider_changed: پیکربندی ارائه‌دهنده از زمان این پیش‌نمایش تغییر کرده است. فراداده را دوباره دریافت کنید تا جدیدترین پیکربندی را بررسی کنید.
       attribute_mapping: نگاشت ویژگی‌ها
       attribute_mapping_text: 'فیلدهای زیر کنترل می کنند که کدام ویژگی های ارائه شده توسط ارائه دهنده هویت SAML برای ارائه ویژگی های کاربر در OpenProject استفاده می شود
 
@@ -171,9 +179,19 @@ fa:
       label_uid: شناسه کاربری داخلی
       metadata:
         dialog: 'این نشانی اینترنتی است که فراداده SAML OpenProject در آن موجود است. به صورت اختیاری از آن برای پیکربندی ارائه دهنده هویت خود استفاده کنید:'
+      metadata_changes:
+        table_component:
+          current_value: مقدار فعلی
+          mobile_title: تغییرات فراداده
+          new_value: مقدار جدید
       no_results_table: هیچ ارائه دهنده سخت‌افزار احراز هویتی تعریف نشده است.
       notice_created: ارائه‌دهندهٔ هویت SAML جدید با موفقیت ایجاد شد.
       plural: ارائه دهنده های سخت‌افزار احراز هویت
+      refresh_metadata:
+        apply: اعمال تغییرات
+        description: پیکربندی دریافت‌شده از ارائه‌دهنده هویت را بررسی کنید. تغییرات فقط پس از اعمال، ذخیره می‌شوند.
+        no_changes: فراداده با پیکربندی فعلی مطابقت دارد.
+        title: بازبینی تغییرات فراداده
       request_attributes:
         format: قالب ویژگی
         legend: 'این ویژگی‌ها به فراداده SAML XML اضافه می‌شوند تا به ارائه‌دهنده شناسایی مشخص کنند که OpenProject به کدام ویژگی‌ها نیاز دارد. ممکن است همچنان نیاز باشد که ارائه دهنده هویت خود را برای ارسال این ویژگی ها به صراحت پیکربندی کنید. لطفاً به اسناد IdP خود مراجعه کنید.
@@ -197,6 +215,10 @@ fa:
         metadata_form_banner: ویرایش ابرداده ممکن است مقادیر موجود در بخش‌های دیگر را لغو کند.
         requested_attributes: مجموعه ای از ویژگی هایی که در درخواست SAML ارسال شده به ارائه دهنده هویت شما درخواست می شود را تعریف کنید.
       seeded_from_env: این ارائه دهنده از پیکربندی محیط استخراج شده است. قابل ویرایش نیست.
+      side_panel:
+        refresh_metadata_component:
+          button: به‌روزرسانی فراداده
+          description: می‌توانید بررسی کنید که آیا پیکربندی دریافت‌شده از ارائه‌دهنده هویت تغییر کرده است یا نه.
       singular: ارائه دهنده سخت‌افزار احراز هویت
       upsell:
         description: اتصال اوپن‌پروجکت به ارائه‌دهندهٔ هویت SAML

@@ -1,17 +1,17 @@
-# /api/v3/work_packages/{work_package_id}/reminders
+# /api/v3/work_packages/{id}/reminders
 ---
 get:
   summary: List work package reminders
   operationId: list_work_package_reminders
   tags:
-    - Work Packages
+    - Work packages
     - Reminders
   description: |-
     Gets a list of your upcoming reminders for this work package.
 
     Only active reminders that belong to the current user are returned.
   parameters:
-    - name: work_package_id
+    - name: id
       in: path
       description: Work package id
       example: 1
@@ -75,14 +75,14 @@ post:
   summary: Create a work package reminder
   operationId: create_work_package_reminder
   tags:
-    - Work Packages
+    - Work packages
     - Reminders
   description: |-
     Creates a new reminder for the specified work package.
 
     **Note:** A user can only have one **active** reminder at a time for a given work package.
   parameters:
-    - name: work_package_id
+    - name: id
       in: path
       description: Work package id
       example: 1

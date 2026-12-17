@@ -4,49 +4,49 @@ ca:
     attributes:
       oauth_client:
         client_id: ID de client
-        client_secret: Clau secreta del Client
+        client_secret: Secret del client
       project:
-        project_folder_type: Project folder type
+        project_folder_type: Tipus de carpeta del projecte
       storages/file_link:
-        origin: Origin
+        origin: Origen
         storage: Emmagatzematge
       storages/nextcloud_storage:
         authentication_methods:
-          oauth2_sso: Single-Sign-On through OpenID Connect Identity Provider
-          oauth2_sso_with_two_way_oauth2_fallback: Single-Sign-On with Two-Way OAuth 2.0 as fallback
-          two_way_oauth2: Two-way OAuth 2.0 authorization code flow
-        storage_audience: Storage Audience
-        token_exchange_scope: Storage Scope
+          oauth2_sso: Inici de sessió únic a través d'un proveïdor d'identitat OpenID Connect
+          oauth2_sso_with_two_way_oauth2_fallback: Inici de sessió únic amb OAuth 2.0 bidireccional com a alternativa
+          two_way_oauth2: Flux de codi d'autorització OAuth 2.0 bidireccional
+        storage_audience: Audiència de l'emmagatzematge
+        token_exchange_scope: Àmbit de l'emmagatzematge
       storages/project_storage:
         project_folder: Carpeta del projecte
-        project_folder_mode: Project folder mode
+        project_folder_mode: Mode de carpeta del projecte
         storage: Emmagatzematge
-        storage_url: Storage URL
+        storage_url: URL de l'emmagatzematge
       storages/sharepoint_storage:
-        host: Sharepoint Site URL
-        library: Library ID
+        host: URL del lloc de SharePoint
+        library: ID de la biblioteca
         name: Nom
-        site: Site ID
+        site: ID del lloc
       storages/storage:
-        authentication_method: Authentication Method
+        authentication_method: Mètode d'autenticació
         creator: Autor
-        drive: Drive ID
-        file_link_origin: File link origin ID
+        drive: ID de la unitat
+        file_link_origin: ID d'origen de l'enllaç de fitxer
         host: Servidor
-        linkable_to_storage: Linkable to storage
-        linkable_to_storage_url: Linkable to storage URL
+        linkable_to_storage: Enllaçable a l'emmagatzematge
+        linkable_to_storage_url: Enllaçable a l'URL de l'emmagatzematge
         name: Nom
-        password: Application password
+        password: Contrasenya d'aplicació
         provider_type: Tipus de proveïdor
-        storage: Storage
-        storage_url: Storage URL
-        tenant: Directory (tenant) ID
+        storage: Emmagatzematge
+        storage_url: URL de l'emmagatzematge
+        tenant: ID de directori (inquilí)
       work_package:
-        file_links: File links
+        file_links: Enllaços de fitxers
     errors:
       messages:
-        invalid_host_url: no és una URL vàlida.
-        invalid_sharepoint_url: is not a valid SharePoint site, library, or document URL.
+        invalid_host_url: no és un URL vàlid.
+        invalid_sharepoint_url: no és un URL vàlid de lloc, biblioteca o document de SharePoint.
         not_linked_to_project: encara no està enllaçat a un projecte.
       models:
         storages/file_link:
@@ -56,530 +56,526 @@ ca:
         storages/project_storage:
           attributes:
             project_folder_id:
-              blank: Please select a folder.
+              blank: Seleccioneu una carpeta.
             project_folder_mode:
-              mode_unavailable: is not available for this storage.
+              mode_unavailable: no està disponible per a aquest emmagatzematge.
             project_ids:
-              blank: Please select a project.
+              blank: Seleccioneu un projecte.
         storages/storage:
           attributes:
             host:
               authorization_header_missing: no està configurat completament. La instància de Nextcloud no pot rebre la capçalera "Autorització", que és necessària per a autoritzacions d'API basades en tokens Bearer. Si us plau, valida la configuració de servidor HTTP.
-              cannot_be_connected_to: could not be reached. Please ensure the host is reachable and the OpenProject integration app is installed.
-              minimal_nextcloud_version_not_met: does not meet minimal version requirements (must be Nextcloud %{minimal_version} or higher, but %{detected_version} was detected)
+              cannot_be_connected_to: no és accessible. Assegureu-vos que l'amfitrió sigui accessible i que l'aplicació d'integració d'OpenProject estigui instal·lada.
+              minimal_nextcloud_version_not_met: no compleix els requisits de versió mínima (ha de ser Nextcloud %{minimal_version} o superior, però s'ha detectat %{detected_version})
               not_nextcloud_server: no és un servidor de Nextcloud
               op_application_not_installed: sembla que l'aplicació "OpenProject integration" no està instal·lada. Si us plau, instal·la-la i torna-ho a provar.
             password:
-              invalid_password: is not valid.
-              unknown_error: could not be validated with the file storage provider. Please verify that the connection is functioning properly.
+              invalid_password: no és vàlida.
+              unknown_error: no s'ha pogut validar amb el proveïdor d'emmagatzematge de fitxers. Comproveu que la connexió funcioni correctament.
     models:
       storages/file_link:
-        one: File link
-        other: File links
+        one: Enllaç de fitxer
+        other: Enllaços de fitxers
       storages/nextcloud_storage:
-        one: Nextcloud storage
-        other: Nextcloud storages
+        one: Emmagatzematge de Nextcloud
+        other: Emmagatzematges de Nextcloud
       storages/one_drive_storage:
-        one: OneDrive storage
-        other: OneDrive storages
+        one: Emmagatzematge de OneDrive
+        other: Emmagatzematges de OneDrive
       storages/project_storage:
-        one: Project storage
-        other: Project storages
+        one: Emmagatzematge del projecte
+        other: Emmagatzematges del projecte
       storages/sharepoint_storage:
-        one: SharePoint storage
-        other: SharePoint storages
+        one: Emmagatzematge de SharePoint
+        other: Emmagatzematges de SharePoint
       storages/storage:
-        one: Storage
-        other: Storages
+        one: Emmagatzematge
+        other: Emmagatzematges
   api_v3:
     errors:
       too_many_elements_created_at_once: Masses elements creats alhora. S'esperen %{max} com a màxim, i s'han obtingut %{actual}.
-  external_file_storages: External file storages
-  permission_create_files: 'Automatically managed project folders: Create files'
-  permission_create_files_explanation: This permission is only available for Nextcloud storages
-  permission_delete_files: 'Automatically managed project folders: Delete files'
-  permission_delete_files_explanation: This permission is only available for Nextcloud storages
-  permission_header_for_project_module_storages: Automatically managed project folders
+  external_file_storages: Emmagatzematges de fitxers externs
+  permission_create_files: 'Carpetes del projecte gestionades automàticament: crear fitxers'
+  permission_create_files_explanation: Aquest permís només està disponible per als emmagatzematges de Nextcloud
+  permission_delete_files: 'Carpetes del projecte gestionades automàticament: suprimir fitxers'
+  permission_delete_files_explanation: Aquest permís només està disponible per als emmagatzematges de Nextcloud
+  permission_header_for_project_module_storages: Carpetes de projecte gestionades automàticament
   permission_manage_file_links: Administra els enllaços del fitxer
-  permission_manage_files_in_project: Manage files in project
-  permission_read_files: 'Automatically managed project folders: Read files'
-  permission_share_files: 'Automatically managed project folders: Share files'
-  permission_share_files_explanation: This permission is only available for Nextcloud storages
+  permission_manage_files_in_project: Gestionar fitxers al projecte
+  permission_read_files: 'Carpetes del projecte gestionades automàticament: llegir fitxers'
+  permission_share_files: 'Carpetes del projecte gestionades automàticament: compartir fitxers'
+  permission_share_files_explanation: Aquest permís només està disponible per als emmagatzematges de Nextcloud
   permission_view_file_links: Veure els enllaços del fitxer
-  permission_write_files: 'Automatically managed project folders: Write files'
-  project_module_storages: Arxius
+  permission_write_files: 'Carpetes del projecte gestionades automàticament: escriure fitxers'
+  project_module_storages: Fitxers
   project_storages:
     edit_project_folder:
-      label: Edit project folder
+      label: Edita la carpeta del projecte
     open:
-      contact_admin: Please contact your administrator to resolve this error.
-      remote_identity_error: An unexpected error occurred while connecting to the storage.
+      contact_admin: Poseu-vos en contacte amb l'administrador per resoldre aquest error.
+      remote_identity_error: S'ha produït un error inesperat en connectar amb l'emmagatzematge.
     project_folder_mode:
-      automatic: Automatically managed
+      automatic: Gestionada automàticament
       inactive: Cap carpeta específica
-      manual: Existing folder manually managed
+      manual: Carpeta existent gestionada manualment
     remove_project:
-      deletion_failure_flash: Failed to remove the project from the storage. %{error}
-      label: Remove project
+      deletion_failure_flash: No s'ha pogut treure el projecte de l'emmagatzematge. %{error}
+      label: Treu el projecte
   services:
     attributes:
       nextcloud_sync_service:
-        add_user_to_group: 'Add User to Group:'
-        create_folder: 'Managed Project Folder Creation:'
-        ensure_root_folder_permissions: 'Set Base Folder Permissions:'
-        hide_inactive_folders: 'Hide Inactive Folders Step:'
-        remote_folders: 'Read contents of the team folder:'
-        remove_user_from_group: 'Remove User from Group:'
-        rename_project_folder: 'Rename managed project Folder:'
-        set_folder_permission: 'Set managed project Folder permissions:'
+        add_user_to_group: 'Afegir l''usuari al grup:'
+        create_folder: 'Creació de carpetes de projecte gestionades:'
+        ensure_root_folder_permissions: 'Definir els permisos de la carpeta base:'
+        hide_inactive_folders: 'Pas d''amagar les carpetes inactives:'
+        remote_folders: 'Llegir el contingut de la carpeta d''equip:'
+        remove_user_from_group: 'Treure l''usuari del grup:'
+        rename_project_folder: 'Canviar el nom de la carpeta de projecte gestionada:'
+        set_folder_permission: 'Definir els permisos de la carpeta de projecte gestionada:'
       one_drive_sync_service:
-        create_folder: 'Managed Project Folder Creation:'
-        ensure_root_folder_permissions: 'Set Base Folder Permissions:'
-        hide_inactive_folders: 'Hide Inactive Folders Step:'
-        remote_folders: 'Read contents of the drive root folder:'
-        rename_project_folder: 'Rename managed project Folder:'
-        set_folder_permission: 'Set managed project Folder permissions:'
+        create_folder: 'Creació de carpetes de projecte gestionades:'
+        ensure_root_folder_permissions: 'Definir els permisos de la carpeta base:'
+        hide_inactive_folders: 'Pas d''amagar les carpetes inactives:'
+        remote_folders: 'Llegir el contingut de la carpeta arrel de la unitat:'
+        rename_project_folder: 'Canviar el nom de la carpeta de projecte gestionada:'
+        set_folder_permission: 'Definir els permisos de la carpeta de projecte gestionada:'
       sharepoint_sync_service:
-        create_folder: 'Managed Project Folder Creation:'
-        ensure_root_folder_permissions: 'Set Base Folder Permissions:'
-        hide_inactive_folders: 'Hide Inactive Folders Step:'
-        remote_folders: 'Read contents of the drive root folder:'
-        rename_project_folder: 'Rename managed project Folder:'
-        set_folder_permission: 'Set managed project Folder permissions:'
+        create_folder: 'Creació de carpetes de projecte gestionades:'
+        ensure_root_folder_permissions: 'Definir els permisos de la carpeta base:'
+        hide_inactive_folders: 'Pas d''amagar les carpetes inactives:'
+        remote_folders: 'Llegir el contingut de la carpeta arrel de la unitat:'
+        rename_project_folder: 'Canviar el nom de la carpeta de projecte gestionada:'
+        set_folder_permission: 'Definir els permisos de la carpeta de projecte gestionada:'
     errors:
       messages:
-        error: An unexpected error occurred. Please check OpenProject logs for more information or contact an administrator
-        folder_id_collision: Multiple project storages try to manage the project folder %{folder}. Its synchronization was skipped.
-        forbidden: OpenProject could not access the requested resource. Please check your permissions configuration on the Storage Provider.
-        invalid_response: OpenProject could not process the response received from the Storage Provider. Please check OpenProject logs for more information or contact an administrator.
-        unauthorized: OpenProject could not authenticate with the Storage Provider. Please ensure that you have access to it.
+        error: S'ha produït un error inesperat. Consulteu els registres d'OpenProject per a més informació o poseu-vos en contacte amb un administrador
+        folder_id_collision: Diversos emmagatzematges de projecte intenten gestionar la carpeta del projecte %{folder}. S'ha omès la seva sincronització.
+        forbidden: OpenProject no ha pogut accedir al recurs sol·licitat. Comproveu la configuració de permisos al proveïdor d'emmagatzematge.
+        invalid_response: OpenProject no ha pogut processar la resposta rebuda del proveïdor d'emmagatzematge. Consulteu els registres d'OpenProject per a més informació o poseu-vos en contacte amb un administrador.
+        unauthorized: OpenProject no s'ha pogut autenticar amb el proveïdor d'emmagatzematge. Assegureu-vos que hi teniu accés.
       models:
         copy_project_folders_service:
-          conflict: The folder %{destination_path} already exists. Interrupting process to avoid overwrites.
-          error: An unexpected error occurred. Please check OpenProject logs for more information or contact an administrator
-          forbidden: OpenProject could not access the source folder. Please check your permissions configuration on the Storage Provider
-          not_found: The source template location %{source_path} wasn't found.
-          unauthorized: OpenProject could not authenticate with the Storage Provider. Please check your storage configuration
+          conflict: La carpeta %{destination_path} ja existeix. S'interromp el procés per evitar sobreescriure dades.
+          error: S'ha produït un error inesperat. Consulteu els registres d'OpenProject per a més informació o poseu-vos en contacte amb un administrador
+          forbidden: OpenProject no ha pogut accedir a la carpeta d'origen. Comproveu la configuració de permisos al proveïdor d'emmagatzematge
+          not_found: No s'ha trobat la ubicació de la plantilla d'origen %{source_path}.
+          unauthorized: OpenProject no s'ha pogut autenticar amb el proveïdor d'emmagatzematge. Comproveu la configuració de l'emmagatzematge
         nextcloud_sync_service:
           attributes:
             add_user_to_group:
-              conflict: 'The user %{user} could not be added to the %{group} group for the following reason: %{reason}'
-              failed_to_add: 'The user %{user} could not be added to the %{group} group for the following reason: %{reason}'
+              conflict: 'No s''ha pogut afegir l''usuari %{user} al grup %{group} pel motiu següent: %{reason}'
+              failed_to_add: 'No s''ha pogut afegir l''usuari %{user} al grup %{group} pel motiu següent: %{reason}'
             create_folder:
-              conflict: The folder %{folder_name} already exists on %{parent_location}.
-              not_found: "%{parent_location} wasn't found."
+              conflict: La carpeta %{folder_name} ja existeix a %{parent_location}.
+              not_found: No s'ha trobat %{parent_location}.
             ensure_root_folder_permissions:
-              not_found: "%{group_folder} wasn't found. Please check your Nextcloud Team Folder setup."
-              permission_not_set: could not set permissions on %{group_folder}.
+              not_found: No s'ha trobat %{group_folder}. Comproveu la configuració de Team Folders de Nextcloud.
+              permission_not_set: no s'han pogut definir els permisos a %{group_folder}.
             hide_inactive_folders:
-              permission_not_set: could not set permissions on %{path}.
+              permission_not_set: no s'han pogut definir els permisos a %{path}.
             remote_folders:
-              not_allowed: The %{username} doesn't have access to the %{group_folder} folder. Please check the folder permissions on Nextcloud.
-              not_found: "%{group_folder} folder wasn't found. Please check your Nextcloud setup."
+              not_allowed: "%{username} no té accés a la carpeta %{group_folder}. Comproveu els permisos de la carpeta a Nextcloud."
+              not_found: No s'ha trobat la carpeta %{group_folder}. Comproveu la configuració de Nextcloud.
             remove_user_from_group:
-              conflict: 'The user %{user} could not be removed from the %{group} group for the following reason: %{reason}'
-              failed_to_remove: 'The user %{user} could not be removed from the %{group} group for the following reason: %{reason}'
+              conflict: 'No s''ha pogut treure l''usuari %{user} del grup %{group} pel motiu següent: %{reason}'
+              failed_to_remove: 'No s''ha pogut treure l''usuari %{user} del grup %{group} pel motiu següent: %{reason}'
             rename_project_folder:
-              conflict: OpenProject could not rename the project folder to %{current_path} as a folder with the same name already exists
-              forbidden: OpenProject user does not have access to %{current_path} folder.
-              not_found: "%{current_path} wasn't found."
+              conflict: OpenProject no ha pogut canviar el nom de la carpeta del projecte a %{current_path} perquè ja existeix una carpeta amb el mateix nom
+              forbidden: L'usuari d'OpenProject no té accés a la carpeta %{current_path}.
+              not_found: No s'ha trobat %{current_path}.
             set_folders_permissions:
-              permission_not_set: could not set permissions on %{path}.
-          error: An unexpected error occurred. Please ensure that your Nextcloud instance is reachable and check OpenProject worker logs for more information
-          group_does_not_exist: "%{group} does not exist. Check your Nextcloud instance configuration."
-          insufficient_privileges: OpenProject does not have enough privileges to add %{user} to %{group}. Check you group settings in Nextcloud.
-          not_allowed: Nextcloud block the request.
-          not_found: OpenProject could not find the file on the Nextcloud Storage Provider. Please check if it wasn't deleted.
-          unauthorized: OpenProject could not sync with Nextcloud. Please check your storage and Nextcloud configuration.
-          user_does_not_exist: "%{user} does not exist in Nextcloud."
+              permission_not_set: no s'han pogut definir els permisos a %{path}.
+          error: S'ha produït un error inesperat. Assegureu-vos que la instància de Nextcloud sigui accessible i consulteu els registres dels processos de treball d'OpenProject per a més informació
+          group_does_not_exist: "%{group} no existeix. Comproveu la configuració de la vostra instància de Nextcloud."
+          insufficient_privileges: OpenProject no té prou privilegis per afegir %{user} a %{group}. Comproveu la configuració del grup a Nextcloud.
+          not_allowed: Nextcloud ha bloquejat la petició.
+          not_found: OpenProject no ha trobat el fitxer al proveïdor d'emmagatzematge de Nextcloud. Comproveu que no s'hagi suprimit.
+          unauthorized: OpenProject no s'ha pogut sincronitzar amb Nextcloud. Comproveu la configuració de l'emmagatzematge i de Nextcloud.
+          user_does_not_exist: "%{user} no existeix a Nextcloud."
         one_drive_sync_service:
           attributes:
             create_folder:
-              conflict: The %{folder_name} already exists on %{parent_location}.
-              not_found: "%{parent_location} wasn't found."
+              conflict: "%{folder_name} ja existeix a %{parent_location}."
+              not_found: No s'ha trobat %{parent_location}.
             hide_inactive_folders:
-              permission_not_set: could not set permissions on %{path}.
+              permission_not_set: no s'han pogut definir els permisos a %{path}.
             remote_folders:
-              request_error: OpenProject could not access your drive %{drive_id}. Please check if your storage configuration is correct.
+              request_error: OpenProject no ha pogut accedir a la unitat %{drive_id}. Comproveu que la configuració de l'emmagatzematge sigui correcta.
             rename_project_folder:
-              conflict: OpenProject could not rename the folder %{current_path} to %{project_folder_name} as a folder with the same name already exists.
-              forbidden: OpenProject does not have access to %{current_path} in order to rename it.
-              not_found: "%{current_path} wasn't found."
+              conflict: OpenProject no ha pogut canviar el nom de la carpeta %{current_path} a %{project_folder_name} perquè ja existeix una carpeta amb el mateix nom.
+              forbidden: OpenProject no té accés a %{current_path} per canviar-ne el nom.
+              not_found: No s'ha trobat %{current_path}.
             set_folders_permissions:
-              permission_not_set: could not set permissions on %{path}.
-          error: An unexpected error occurred. Please ensure that OneDrive is reachable and check OpenProject worker logs for more information.
-          not_allowed: OpenProject wasn't allowed to access your OneDrive drive. Please check the permissions set on the Azure Application.
-          unauthorized: OpenProject could not sync with OneDrive. Please check your storage and Azure Application configuration.
-          user_does_not_exist: "%{user} does not exist in Nextcloud."
+              permission_not_set: no s'han pogut definir els permisos a %{path}.
+          error: S'ha produït un error inesperat. Assegureu-vos que OneDrive sigui accessible i consulteu els registres dels processos de treball d'OpenProject per a més informació.
+          not_allowed: OpenProject no ha tingut permís per accedir a la vostra unitat de OneDrive. Comproveu els permisos definits a l'aplicació d'Azure.
+          unauthorized: OpenProject no s'ha pogut sincronitzar amb OneDrive. Comproveu la configuració de l'emmagatzematge i de l'aplicació d'Azure.
+          user_does_not_exist: "%{user} no existeix a Nextcloud."
         sharepoint_sync_service:
           attributes:
             create_folder:
-              conflict: The %{folder_name} already exists on %{parent_location}.
-              not_found: "%{parent_location} wasn't found."
+              conflict: "%{folder_name} ja existeix a %{parent_location}."
+              not_found: No s'ha trobat %{parent_location}.
             hide_inactive_folders:
-              permission_not_set: could not set permissions on %{path}.
+              permission_not_set: no s'han pogut definir els permisos a %{path}.
             rename_project_folder:
-              conflict: OpenProject could not rename the folder %{current_path} to %{project_folder_name} as a folder with the same name already exists
-              forbidden: OpenProject does not have access to %{current_path} in order to rename it.
-              not_found: "%{current_path} wasn't found."
+              conflict: OpenProject no ha pogut canviar el nom de la carpeta %{current_path} a %{project_folder_name} perquè ja existeix una carpeta amb el mateix nom
+              forbidden: OpenProject no té accés a %{current_path} per canviar-ne el nom.
+              not_found: No s'ha trobat %{current_path}.
             set_folders_permissions:
-              permission_not_set: could not set permissions on %{path}.
-          error: An unexpected error occurred. Please ensure that OneDrive is reachable and check OpenProject worker logs for more information
-          not_allowed: OpenProject wasn't allowed to access your OneDrive drive. Please check the permissions set on the Azure Application.
-          not_found: OpenProject could not access your library %{drive_name}. Please check you Sharepoint site document libraries.
-          unauthorized: OpenProject could not sync with OneDrive. Please check your storage and Azure Application configuration.
-          user_does_not_exist: "%{user} does not exist in Nextcloud."
+              permission_not_set: no s'han pogut definir els permisos a %{path}.
+          error: S'ha produït un error inesperat. Assegureu-vos que OneDrive sigui accessible i consulteu els registres dels processos de treball d'OpenProject per a més informació
+          not_allowed: OpenProject no ha tingut permís per accedir a la vostra unitat de OneDrive. Comproveu els permisos definits a l'aplicació d'Azure.
+          not_found: OpenProject no ha pogut accedir a la biblioteca %{drive_name}. Comproveu les biblioteques de documents del lloc de SharePoint.
+          unauthorized: OpenProject no s'ha pogut sincronitzar amb OneDrive. Comproveu la configuració de l'emmagatzematge i de l'aplicació d'Azure.
+          user_does_not_exist: "%{user} no existeix a Nextcloud."
         upload_link_service:
-          not_found: The destination folder %{folder} could not be found on %{storage_name}.
+          not_found: No s'ha pogut trobar la carpeta de destinació %{folder} a %{storage_name}.
   storages:
     admin:
       side_panel:
         health_notifications_component:
-          sync_now: Sync now
-          sync_queued: Synchronization queued.
+          sync_now: Sincronitza ara
+          sync_queued: La sincronització s'ha posat a la cua.
     buttons:
-      done_continue: Done, continue
-      open_storage: Open file storage
+      done_continue: Fet, continua
+      open_storage: Obre l'emmagatzematge de fitxers
       replace_oauth_application: Substitueix l'OAuth d'OpenProject
       replace_oauth_client: Substitueix l'OAuth de %{provider_type}
-      save_and_continue: Save and continue
+      save_and_continue: Desa i continua
       select_folder: Seleccionar carpeta
     configuration_checks:
       oauth_client_incomplete:
-        nextcloud: Allow OpenProject to access Nextcloud data using OAuth.
-        one_drive: Allow OpenProject to access Azure data using OAuth to connect OneDrive.
-        sharepoint: Allow OpenProject to access SharePoint data using OAuth.
+        nextcloud: Permeteu que OpenProject accedeixi a les dades de Nextcloud mitjançant OAuth.
+        one_drive: Permeteu que OpenProject accedeixi a les dades d'Azure mitjançant OAuth per connectar OneDrive.
+        sharepoint: Permeteu que OpenProject accedeixi a les dades de SharePoint mitjançant OAuth.
       redirect_uri_incomplete:
-        one_drive: Complete the setup with the correct URI redirection.
-        sharepoint: Complete the setup with the correct URI redirection.
-    confirm_replace_oauth_application: This action will reset the current OAuth credentials. After confirming you will have to reenter the credentials at the storage provider and all remote users will have to authorize against OpenProject again. Are you sure you want to proceed?
-    confirm_replace_oauth_client: This action will reset the current OAuth credentials. After confirming you will have to enter new credentials from the storage provider and all users will have to authorize against %{provider_type} again. Are you sure you want to proceed?
+        one_drive: Completeu la configuració amb la redirecció d'URI correcta.
+        sharepoint: Completeu la configuració amb la redirecció d'URI correcta.
+    confirm_replace_oauth_application: Aquesta acció restablirà les credencials OAuth actuals. Després de confirmar-ho, haureu de tornar a introduir les credencials al proveïdor d'emmagatzematge i tots els usuaris remots s'hauran de tornar a autoritzar amb OpenProject. Segur que voleu continuar?
+    confirm_replace_oauth_client: Aquesta acció restablirà les credencials OAuth actuals. Després de confirmar-ho, haureu d'introduir credencials noves del proveïdor d'emmagatzematge i tots els usuaris s'hauran de tornar a autoritzar amb %{provider_type}. Segur que voleu continuar?
     delete_warning:
-      project_storage_delete_result_1: All links to corresponding files and folders will be removed
-      project_storage_delete_result_2: The automatically-managed project folder and all files in it will be deleted
-      project_storage_html: Are you sure you want to remove %{file_storage} from this project?
-      storage_delete_result_1: The storage will be removed from all projects currently using it
-      storage_delete_result_2: All links to corresponding files and folders will be removed
-      storage_delete_result_3: The automatically-managed project folder and all files in it will be deleted
-      storage_html: Are you sure you want to delete %{file_storage} as an external file storage?
+      project_storage_delete_result_1: S'eliminaran tots els enllaços als fitxers i carpetes corresponents
+      project_storage_delete_result_2: Se suprimiran la carpeta del projecte gestionada automàticament i tots els fitxers que contingui
+      project_storage_html: Segur que voleu treure %{file_storage} d'aquest projecte?
+      storage_delete_result_1: L'emmagatzematge es traurà de tots els projectes que l'utilitzen ara
+      storage_delete_result_2: S'eliminaran tots els enllaços als fitxers i carpetes corresponents
+      storage_delete_result_3: Se suprimiran la carpeta del projecte gestionada automàticament i tots els fitxers que contingui
+      storage_html: Segur que voleu suprimir %{file_storage} com a emmagatzematge de fitxers extern?
     dependencies:
       nextcloud:
         group_folders_app: Team Folders
         integration_app: Integration OpenProject
     enabled_in_projects:
-      setup_incomplete_description: This storage has an incomplete setup. Please, complete the setup before enabling it in multiple projects.
-      setup_incomplete_header: Storage setup incomplete
-    error_invalid_provider_type: Please select a valid storage provider.
+      setup_incomplete_description: Aquest emmagatzematge té la configuració incompleta. Completeu-la abans d'activar-lo en diversos projectes.
+      setup_incomplete_header: Configuració de l'emmagatzematge incompleta
+    error_invalid_provider_type: Seleccioneu un proveïdor d'emmagatzematge vàlid.
     file_storage_view:
       access_management:
-        automatic_management: Enable automatically-managed access and folders
-        automatic_management_description: Each project will be able to decide, when a storage is added to it, whether they want the automatically-managed or the manual approach to folder and access management.
-        description: OpenProject can automatically create and manage project folders when a file storage is added to a project. This can result in a more organized folder structure and straightforward access management that guarantees access to all relevant users.
-        manual_management: Only allow manually-managed access and folders
-        manual_management_description: Projects using this storage will not be offered the option of the automatically-managed approach. Folders and access must be managed manually.
-        setup_incomplete: Select the type of management of user access and folder creation.
-        subtitle: Folder and access management
-      access_management_section: Access and project folders
-      automatically_managed_folders: Automatically managed folders
-      general_information: General information
-      oauth_configuration: OAuth configuration
+        automatic_management: Activa l'accés i les carpetes gestionats automàticament
+        automatic_management_description: Quan s'hi afegeixi un emmagatzematge, cada projecte podrà decidir si vol la gestió automàtica o la manual de les carpetes i l'accés.
+        description: OpenProject pot crear i gestionar automàticament les carpetes del projecte quan s'afegeix un emmagatzematge de fitxers a un projecte. Això pot donar lloc a una estructura de carpetes més organitzada i a una gestió de l'accés senzilla que garanteixi l'accés a tots els usuaris pertinents.
+        manual_management: Permet només l'accés i les carpetes gestionats manualment
+        manual_management_description: Als projectes que facin servir aquest emmagatzematge no se'ls oferirà l'opció de la gestió automàtica. Les carpetes i l'accés s'han de gestionar manualment.
+        setup_incomplete: Seleccioneu el tipus de gestió de l'accés dels usuaris i de la creació de carpetes.
+        subtitle: Gestió de les carpetes i l'accés
+      access_management_section: Accés i carpetes del projecte
+      automatically_managed_folders: Carpetes gestionades automàticament
+      general_information: Informació general
+      oauth_configuration: Configuració d'OAuth
       one_drive:
         access_management:
-          automatic_management: Enable automatically-managed access and folders
-          automatic_management_description: Each project using this file storage will necessarily have to use the automatically-managed approach to folder and access management. They cannot do it manually.
-          manual_management: Only allow manually-managed access and folders
-          manual_management_description: Projects using this storage will not be offered the option of the automatically-managed approach. Folders and access must be managed manually.
-      one_drive_oauth: Azure OAuth
+          automatic_management: Activa l'accés i les carpetes gestionats automàticament
+          automatic_management_description: Cada projecte que faci servir aquest emmagatzematge de fitxers haurà d'utilitzar necessàriament la gestió automàtica de les carpetes i l'accés. No es pot fer manualment.
+          manual_management: Permet només l'accés i les carpetes gestionats manualment
+          manual_management_description: Als projectes que facin servir aquest emmagatzematge no se'ls oferirà l'opció de la gestió automàtica. Les carpetes i l'accés s'han de gestionar manualment.
+      one_drive_oauth: OAuth d'Azure
       openproject_oauth: OpenProject OAuth
-      project_folders: Project folders
-      redirect_uri: Redirigeix URI
-      sharepoint_oauth: Azure OAuth
-      storage_audience_blank: No audience has been configured.
-      storage_audience_description: Exchanging tokens for audience "%{audience}".
-      storage_audience_idp: Using access token obtained by identity provider during login, regardless of audience.
-      storage_oauth: Storage OAuth
-      storage_provider: Storage provider
-      token_exchange: Token Exchange
+      project_folders: Carpetes del projecte
+      redirect_uri: URI de redirecció
+      sharepoint_oauth: OAuth d'Azure
+      storage_audience_blank: No s'ha configurat cap audiència.
+      storage_audience_description: S'intercanvien tokens per a l'audiència «%{audience}».
+      storage_audience_idp: S'utilitza el token d'accés obtingut del proveïdor d'identitat durant l'inici de sessió, independentment de l'audiència.
+      storage_oauth: OAuth de l'emmagatzematge
+      storage_provider: Proveïdor d'emmagatzematge
+      token_exchange: Intercanvi de tokens
     health:
       actions:
-        download_report: Descàrrega
-        rerun_checks: Re-run all checks
-        run_checks: Run checks now
-      checked: 'Last check: %{datetime}'
+        download_report: Baixa
+        rerun_checks: Torna a executar totes les comprovacions
+        run_checks: Executa les comprovacions ara
+      checked: 'Última comprovació: %{datetime}'
       checks:
         ampf_configuration:
-          client_folder_creation: Automatic folder creation
-          client_folder_removal: Automatic folder deletion
-          drive_contents: Drive content
-          files_request: Fetching team folder files
-          header: Automatically managed project folders
-          project_folders_exist: Project folders exist
-          project_folders_linked: Project folders linked
-          team_folder_app: 'Dependency: Team Folders'
-          team_folder_contents: Team folder content
-          team_folder_presence: Team folder exists
-          userless_access: Server-side request authentication
+          client_folder_creation: Creació automàtica de carpetes
+          client_folder_removal: Supressió automàtica de carpetes
+          drive_contents: Contingut de la unitat
+          files_request: Obtenció dels fitxers de la carpeta d'equip
+          header: Carpetes de projecte gestionades automàticament
+          project_folders_exist: Les carpetes de projecte existeixen
+          project_folders_linked: Carpetes de projecte enllaçades
+          team_folder_app: 'Dependència: Team Folders'
+          team_folder_contents: Contingut de la carpeta d'equip
+          team_folder_presence: La carpeta d'equip existeix
+          userless_access: Autenticació de peticions del costat del servidor
         authentication:
-          existing_token: User token
+          existing_token: Token d'usuari
           header: Autenticació
-          non_provisioned_user: User provisioned by IDP
-          offline_access: Configured OIDC offline_access scope
-          provider_capabilities: Provider capabilities
-          provisioned_user_provider: User provisioned by OIDC
-          token_negotiable: User token capabilities
-          user_bound_request: User-based request authentication
+          non_provisioned_user: Usuari aprovisionat per l'IDP
+          offline_access: Àmbit offline_access d'OIDC configurat
+          provider_capabilities: Capacitats del proveïdor
+          provisioned_user_provider: Usuari aprovisionat per OIDC
+          token_negotiable: Capacitats del token d'usuari
+          user_bound_request: Autenticació de peticions basada en l'usuari
         base_configuration:
-          capabilities_request: Remote file storage capabilities
+          capabilities_request: Capacitats de l'emmagatzematge de fitxers remot
           client_id: ID de client
-          client_secret: Clau secreta del Client
+          client_secret: Secret del client
           dependencies_check: Dependències
-          dependencies_versions: Dependencies (version)
-          diagnostic_request: Diagnostic request
-          drive_id_exists: Drive exists
-          drive_id_format: Drive ID format
-          header: Configuration
-          host: URL d'allotjament
-          host_url_accessible: Host URL accessible
-          storage_configured: Configuration complete
-          tenant_id: Tenant ID
+          dependencies_versions: Dependències (versió)
+          diagnostic_request: Petició de diagnòstic
+          drive_id_exists: La unitat existeix
+          drive_id_format: Format de l'ID de la unitat
+          header: Configuració
+          host: URL de l'amfitrió
+          host_url_accessible: URL de l'amfitrió accessible
+          storage_configured: Configuració completa
+          tenant_id: ID d'inquilí
         errors:
-          client_id_invalid: The configured OAuth 2 client id is invalid. Please check the configuration.
-          client_secret_invalid: The configured OAuth 2 client secret is invalid. Please check the configuration.
-          nc_dependency_missing: 'A required dependency is missing on the file storage. Please add the following dependency: %{dependency}.'
-          nc_dependency_version_mismatch: The %{dependency} app version is not supported. Please update your Nextcloud server.
-          nc_host_not_found: No Nextcloud server found at the configured host url. Please check the configuration.
-          nc_oauth_request_not_found: The endpoint to fetch the currently connected user was not found. Please check the server logs for further information.
-          nc_oauth_request_unauthorized: The current user isn't authorized to access the remote file storage. Please check the server logs for further information.
-          nc_oauth_token_missing: OpenProject cannot test the user level communication with Nextcloud as the user did not yet link their Nextcloud account.
-          nc_project_folder_missing: The previously created project folder for project "%{project}" could not be found.
-          nc_team_folder_not_found: The team folder could not be found.
-          nc_unexpected_files: 'Unexpected files found in the managed team folder. For example: %{sample}'
-          nc_unlinked_project_folders: Not all project folders have been created yet (%{actual} / %{expected}). This can indicate errors during the AMPF background synchronization.
-          nc_userless_access_denied: The configured app password is invalid.
-          not_configured: The connection could not be validated. Please finish configuration first.
-          od_client_cant_delete_folder: The client is having trouble deleting folders. Please check the setup documentation for your storage.
-          od_client_write_permission_missing: The client seems to have write permissions missing. Please check the setup documentation for your storage.
-          od_drive_id_invalid: The configured drive id seems invalid. Please check the configuration.
-          od_drive_id_not_found: The configured drive id could not be found. Please check the configuration.
-          od_oauth_request_not_found: The endpoint to fetch the currently connected user was not found. Please check the server logs for further information.
-          od_oauth_request_unauthorized: The current user isn't authorized to access the remote file storage. Please check the server logs for further information.
-          od_oauth_token_missing: OpenProject cannot test the user level communication with OneDrive as the user did not yet link their Microsoft account.
-          od_tenant_id_wrong: The configured directory (tenant) id is invalid. Please check the configuration.
-          od_test_folder_exists: The folder %{folder_name} needed for testing already exists. Please delete it and try again.
-          od_unexpected_content: Unexpected content found in the drive.
-          offline_access_scope_missing: It is recommended to configure the OpenID Connect provider to request the offline_access scope. The integration may still work anyways, but make sure that refresh tokens do not expire.
-          oidc_cant_refresh_token: There was an error while trying to check your access to the storage. Please check the server logs for further information.
-          oidc_non_oidc_user: The current user, while provisioned, wasn't provisioned by an OpenID Connect (OIDC) Identity Provider. Please re-run the check with an OIDC provisioned user.
-          oidc_non_provisioned_user: The current user isn't provided by an OpenID Connect Identity Provider. Please re-run the check with a provided user.
-          oidc_provider_cant_exchange: The OpenID Connect provider does not seem to support token exchange, but token exchange was configured for the storage.
-          oidc_token_acquisition_failed: Your OpenID Connect setup doesn't provide the necessary audience, nor does it provide token exchange capabilities. Please check out our documentation for more information.
-          oidc_token_exchange_failed: There seems to be a problem with the Token Exchange setup on your OpenID Connect Provider. Please check its configuration and try again.
-          oidc_token_refresh_failed: There was an error while trying to check your access to the storage. Please check the server logs for further information.
-          sp_client_cant_delete_folder: The client is having trouble deleting folders in SharePoint. Please check the setup documentation for your storage.
-          sp_client_id_missing: The configured OAuth 2 client id is missing for SharePoint. Please check the configuration.
-          sp_client_secret_missing: The configured OAuth 2 client secret is missing for SharePoint. Please check the configuration.
-          sp_client_write_permission_missing: The client seems to have write permissions missing in SharePoint. Please check the setup documentation for your storage.
-          sp_existing_test_folder: The folder %{folder_name} needed for testing already exists in SharePoint. Please delete it and try again.
-          sp_oauth_request_error: The user-bound request to SharePoint failed. Please check the server logs for further information.
-          sp_oauth_request_unauthorized: The current user isn't authorized to access the remote file storage. Please check the server logs for further information.
-          sp_oauth_token_missing: OpenProject cannot test the user level communication with SharePoint as the user did not yet link their SharePoint account.
-          sp_tenant_id_missing: The configured directory (tenant) id is missing for SharePoint. Please check the configuration.
-          sp_unexpected_content: Unexpected content found in the SharePoint Document Library.
-          unknown_error: The connection could not be validated. An unknown error occurred. Please check the server logs for further information.
+          client_id_invalid: L'ID de client OAuth 2 configurat no és vàlid. Comproveu la configuració.
+          client_secret_invalid: El secret de client OAuth 2 configurat no és vàlid. Comproveu la configuració.
+          nc_dependency_missing: 'Falta una dependència necessària a l''emmagatzematge de fitxers. Afegiu la dependència següent: %{dependency}.'
+          nc_dependency_version_mismatch: La versió de l'aplicació %{dependency} no és compatible. Actualitzeu el servidor de Nextcloud.
+          nc_host_not_found: No s'ha trobat cap servidor de Nextcloud a l'URL de l'amfitrió configurat. Comproveu la configuració.
+          nc_oauth_request_not_found: No s'ha trobat el punt final per obtenir l'usuari connectat actualment. Consulteu els registres del servidor per a més informació.
+          nc_oauth_request_unauthorized: L'usuari actual no té autorització per accedir a l'emmagatzematge de fitxers remot. Consulteu els registres del servidor per a més informació.
+          nc_oauth_token_missing: OpenProject no pot provar la comunicació en nom de l'usuari amb Nextcloud perquè l'usuari encara no ha vinculat el seu compte de Nextcloud.
+          nc_project_folder_missing: No s'ha trobat la carpeta creada anteriorment per al projecte «%{project}».
+          nc_team_folder_not_found: No s'ha trobat la carpeta d'equip.
+          nc_unexpected_files: 'S''han trobat fitxers inesperats a la carpeta d''equip gestionada. Per exemple: %{sample}'
+          nc_unlinked_project_folders: Encara no s'han creat totes les carpetes de projecte (%{actual} / %{expected}). Això pot indicar errors durant la sincronització en segon pla d'AMPF.
+          nc_userless_access_denied: La contrasenya d'aplicació configurada no és vàlida.
+          not_configured: No s'ha pogut validar la connexió. Primer acabeu la configuració.
+          od_client_cant_delete_folder: El client té problemes per suprimir carpetes. Consulteu la documentació de configuració del vostre emmagatzematge.
+          od_client_write_permission_missing: Sembla que al client li falten permisos d'escriptura. Consulteu la documentació de configuració del vostre emmagatzematge.
+          od_drive_id_invalid: L'ID de la unitat configurat no sembla vàlid. Comproveu la configuració.
+          od_drive_id_not_found: No s'ha trobat l'ID de la unitat configurat. Comproveu la configuració.
+          od_oauth_request_not_found: No s'ha trobat el punt final per obtenir l'usuari connectat actualment. Consulteu els registres del servidor per a més informació.
+          od_oauth_request_unauthorized: L'usuari actual no té autorització per accedir a l'emmagatzematge de fitxers remot. Consulteu els registres del servidor per a més informació.
+          od_oauth_token_missing: OpenProject no pot provar la comunicació en nom de l'usuari amb OneDrive perquè l'usuari encara no ha vinculat el seu compte de Microsoft.
+          od_tenant_id_wrong: L'ID de directori (inquilí) configurat no és vàlid. Comproveu la configuració.
+          od_test_folder_exists: La carpeta %{folder_name} necessària per a la prova ja existeix. Suprimiu-la i torneu-ho a provar.
+          od_unexpected_content: S'ha trobat contingut inesperat a la unitat.
+          offline_access_scope_missing: Es recomana configurar el proveïdor d'OpenID Connect perquè sol·liciti l'àmbit offline_access. La integració pot funcionar igualment, però assegureu-vos que els tokens d'actualització no caduquin.
+          oidc_cant_refresh_token: S'ha produït un error en comprovar el vostre accés a l'emmagatzematge. Consulteu els registres del servidor per a més informació.
+          oidc_non_oidc_user: L'usuari actual està aprovisionat, però no per un proveïdor d'identitat OpenID Connect (OIDC). Torneu a executar la comprovació amb un usuari aprovisionat per OIDC.
+          oidc_non_provisioned_user: L'usuari actual no prové d'un proveïdor d'identitat OpenID Connect. Torneu a executar la comprovació amb un usuari que en provingui.
+          oidc_provider_cant_exchange: Sembla que el proveïdor d'OpenID Connect no admet l'intercanvi de tokens, però s'ha configurat l'intercanvi de tokens per a l'emmagatzematge.
+          oidc_token_acquisition_failed: La vostra configuració d'OpenID Connect no proporciona l'audiència necessària ni ofereix capacitats d'intercanvi de tokens. Consulteu la nostra documentació per a més informació.
+          oidc_token_exchange_failed: Sembla que hi ha un problema amb la configuració de l'intercanvi de tokens al vostre proveïdor d'OpenID Connect. Comproveu-ne la configuració i torneu-ho a provar.
+          oidc_token_refresh_failed: S'ha produït un error en comprovar el vostre accés a l'emmagatzematge. Consulteu els registres del servidor per a més informació.
+          sp_client_cant_delete_folder: El client té problemes per suprimir carpetes a SharePoint. Consulteu la documentació de configuració del vostre emmagatzematge.
+          sp_client_id_missing: Falta l'ID de client OAuth 2 configurat per a SharePoint. Comproveu la configuració.
+          sp_client_secret_missing: Falta el secret de client OAuth 2 configurat per a SharePoint. Comproveu la configuració.
+          sp_client_write_permission_missing: Sembla que al client li falten permisos d'escriptura a SharePoint. Consulteu la documentació de configuració del vostre emmagatzematge.
+          sp_existing_test_folder: La carpeta %{folder_name} necessària per a la prova ja existeix a SharePoint. Suprimiu-la i torneu-ho a provar.
+          sp_oauth_request_error: Ha fallat la petició vinculada a l'usuari a SharePoint. Consulteu els registres del servidor per a més informació.
+          sp_oauth_request_unauthorized: L'usuari actual no té autorització per accedir a l'emmagatzematge de fitxers remot. Consulteu els registres del servidor per a més informació.
+          sp_oauth_token_missing: OpenProject no pot provar la comunicació en nom de l'usuari amb SharePoint perquè l'usuari encara no ha vinculat el seu compte de SharePoint.
+          sp_tenant_id_missing: Falta l'ID de directori (inquilí) configurat per a SharePoint. Comproveu la configuració.
+          sp_unexpected_content: S'ha trobat contingut inesperat a la biblioteca de documents de SharePoint.
+          unknown_error: No s'ha pogut validar la connexió. S'ha produït un error desconegut. Consulteu els registres del servidor per a més informació.
       label_error: Error
-      label_healthy: Healthy
+      label_healthy: Correcte
       label_pending: Pendent
-      no_report: No report available
-      no_report_description: Run the checks now for a full health status report for this file storage.
-      open_report: Open full health report
+      no_report: No hi ha cap informe disponible
+      no_report_description: Executeu ara les comprovacions per obtenir un informe complet de l'estat de salut d'aquest emmagatzematge de fitxers.
+      open_report: Obre l'informe de salut complet
       project_folders:
-        subtitle: Automatically managed project folders
-      since: since %{datetime}
-      synced: 'Last sync: %{datetime}'
-      title: Health status report
+        subtitle: Carpetes de projecte gestionades automàticament
+      since: des del %{datetime}
+      synced: 'Última sincronització: %{datetime}'
+      title: Informe de l'estat de salut
     health_email_notifications:
-      description_disabled: Admins will not receive updates by email when there are important updates.
-      description_enabled: Admins will receive updates by email when there are important updates.
-      error_could_not_be_saved: Email notification settings could not be saved. Please try again.
-      title: Email updates to admins
+      description_disabled: Els administradors no rebran actualitzacions per correu electrònic quan hi hagi novetats importants.
+      description_enabled: Els administradors rebran actualitzacions per correu electrònic quan hi hagi novetats importants.
+      error_could_not_be_saved: No s'ha pogut desar la configuració de les notificacions per correu electrònic. Torneu-ho a provar.
+      title: Actualitzacions per correu electrònic als administradors
     help_texts:
       project_folder: La carpeta de projecte és la carpeta per defecte on es carregaran els fitxers d'aquest projecte. Tot i això, els usuaris podran carregar fitxers en altres carpetes.
-      project_folder_bulk: The project folder is the default folder for file uploads for all the projects selected. You can modify this individually in each project settings. Users can nevertheless still upload files to other locations.
+      project_folder_bulk: La carpeta del projecte és la carpeta per defecte per pujar fitxers a tots els projectes seleccionats. Podeu modificar-ho individualment a la configuració de cada projecte. Tot i així, els usuaris poden continuar pujant fitxers a altres ubicacions.
     instructions:
       all_available_storages_already_added: Tots els emmagatzematges disponibles ja s'han afegit al projecte.
-      authentication_method: The way that requests between OpenProject and the Storage are authenticated.
+      authentication_method: La manera com s'autentiquen les peticions entre OpenProject i l'emmagatzematge.
       automatic_folder: Això crearà automàticament una carpeta per defecte per aquest projecte i administrarà l'accés per a cada membre del projecte.
       empty_project_folder_validation: Per procedir és obligatori seleccionar una carpeta.
       existing_manual_folder: Pots designar una carpeta existent com la carpeta d'inici per aquest projecte. Tingues en compte que els permisos no es configuren automàticament, els administradors han d'assegurar manualment que els usuaris pertinents tenen accés. La carpeta seleccionada pot ser utilitzada en múltiples projectes.
       host: Si us plau, afegeix l'adreça d'allotjament del teu emmagatzematge incloent el https://. No pot més llarg de 255 caràcters.
-      managed_project_folders_application_password_caption: 'Enable automatic managed folders by copying this value from: %{provider_type_link}.'
+      managed_project_folders_application_password_caption_html: 'Activeu les carpetes gestionades automàticament copiant aquest valor de: [%{integration}](provider_settings).'
       name: Dona un nom al teu emmagatzematge per tal que els usuaris el puguin diferenciar d'altres.
-      new_storage_html: Read our documentation on [setting up a %{provider_name} file storage](docs_url) integration for more information.
+      new_storage_html: Per a més informació, llegiu la nostra documentació sobre com [configurar la integració d'un emmagatzematge de fitxers de %{provider_name}](docs_url).
       nextcloud:
-        application_link_text: application “Integration OpenProject”
         integration: Administració Nextcloud / OpenProject
-        oauth_configuration: Copy these values from %{application_link_text}.
-        provider_configuration: Please make sure you have administration privileges in your Nextcloud instance and the %{application_link_text} is installed before doing the setup.
-        storage_audience: The client ID that the Nextcloud instance uses to communicate with the identity provider.
-        storage_audience_placeholder: e.g. nextcloud
-        token_exchange_scope: The scopes that should be requested during token exchange, each one separated by a space.
+        oauth_configuration_html: Copieu aquests valors d'[Administració de Nextcloud / OpenProject](application_link).
+        provider_configuration_html: Abans de fer la configuració, assegureu-vos que teniu privilegis d'administració a la vostra instància de Nextcloud i que l'[aplicació «Integration OpenProject»](application_link) està instal·lada.
+        storage_audience: L'ID de client que utilitza la instància de Nextcloud per comunicar-se amb el proveïdor d'identitat.
+        storage_audience_placeholder: p. ex. nextcloud
+        token_exchange_scope: Els àmbits que s'han de sol·licitar durant l'intercanvi de tokens, separats per espais.
       no_specific_folder: Per defecte, cada usuari començarà a la seva carpeta d'inici en carregar un fitxer.
       no_storage_set_up: No hi ha emmagatzematges de fitxers configurats encara.
       not_logged_into_storage: Per seleccionar una carpeta de projecte, si us plau inicia sessió primer.
-      oauth_application_details_html: The client secret value will not be accessible again after you close this window. Please copy these values into the [Nextcloud OpenProject Integration settings](oauth_application_details_link).
+      oauth_application_details_html: El valor del secret de client no tornarà a estar accessible quan tanqueu aquesta finestra. Copieu aquests valors a la [configuració de la integració d'OpenProject de Nextcloud](oauth_application_details_link).
       one_drive:
-        application_link_text: Azure portal
-        copy_redirect_uri: Copy redirect URI
-        documentation_link_text: OneDrive file storages documentation
-        drive_id: Please copy the ID from the desired drive by following the steps in the %{drive_id_link_text}.
+        copy_redirect_uri: Copia l'URI de redirecció
+        drive_id_html: Copieu l'ID de la unitat que vulgueu seguint els passos de la [documentació dels emmagatzematges de fitxers de OneDrive](drive_id_guide).
         integration: OneDrive
-        missing_client_id_for_redirect_uri: Please fill the OAuth values to generate a URI
-        oauth_client_redirect_uri: Please copy this value to a new Web redirect URI under Redirect URIs.
-        oauth_client_secret: In case there is no application client secret under Client credentials, please create a new one.
-        oauth_configuration: Copy these values from the desired application in the %{application_link_text}.
-        provider_configuration: Please make sure you have administration privileges in the %{application_link_text} or contact your Microsoft administrator before doing the setup. In the portal, you also need to register an Azure application or use an existing one for authentication.
-        tenant_id: Please copy the Directory (tenant) ID from the desired application and App registrations in the %{application_link_text}.
-        tenant_id_placeholder: Name or UUID
+        missing_client_id_for_redirect_uri: Ompliu els valors d'OAuth per generar un URI
+        oauth_client_redirect_uri: Copieu aquest valor en un URI de redirecció web nou, a l'apartat «URI de redirecció».
+        oauth_client_secret: Si no hi ha cap secret de client de l'aplicació a «Credencials de client», creeu-ne un de nou.
+        oauth_configuration_html: Copieu aquests valors de l'aplicació que vulgueu al [portal d'Azure](application_link).
+        provider_configuration_html: Abans de fer la configuració, assegureu-vos que teniu privilegis d'administració al [portal d'Azure](application_link) o poseu-vos en contacte amb l'administrador de Microsoft. Al portal, també cal que registreu una aplicació d'Azure o que en feu servir una d'existent per a l'autenticació.
+        tenant_id_html: Copieu l'ID del directori (inquilí) de l'aplicació que vulgueu a «Registres d'aplicacions» del [portal d'Azure](application_link).
+        tenant_id_placeholder: Nom o UUID
       setting_up_additional_storages: Per configurar emmagatzematges de fitxers addicionals, si us plau, visita
-      setting_up_additional_storages_non_admin: Administrators can set up additional file storages in Administration / File storages.
+      setting_up_additional_storages_non_admin: Els administradors poden configurar emmagatzematges de fitxers addicionals a Administració / Emmagatzematges de fitxers.
       setting_up_storages: Per configurar emmagatzematges de fitxers, si us plau, visita
-      setting_up_storages_non_admin: Administrators can set up file storages in Administration / File storages.
+      setting_up_storages_non_admin: Els administradors poden configurar emmagatzematges de fitxers a Administració / Emmagatzematges de fitxers.
       sharepoint:
-        application_link_text: SharePoint site
-        integration: SharePoint Administration / OpenProject
-        oauth_configuration: Copy these values from the desired application in the %{application_link_text}.
-        provider_configuration: Please make sure you have administration privileges in the %{application_link_text} or contact your Microsoft administrator before doing the setup. In the portal, you also need to register an Azure application or use an existing one for authentication.
+        integration: Administració de SharePoint / OpenProject
+        oauth_configuration_html: Copieu aquests valors de l'aplicació que vulgueu al [lloc de SharePoint](application_link).
+        provider_configuration_html: Abans de fer la configuració, assegureu-vos que teniu privilegis d'administració al [lloc de SharePoint](application_link) o poseu-vos en contacte amb l'administrador de Microsoft. Al portal, també cal que registreu una aplicació d'Azure o que en feu servir una d'existent per a l'autenticació.
       type: 'Si us plau, assegura''t que tens privilegis d''administrador a la instància Nextcloud i tens la següent aplicació instal·lada abans de fer la configuració:'
       type_link_text: '"Integració d''OpenProject"'
     label_active: Actiu
-    label_add_new_storage: Add new storage
+    label_add_new_storage: Afegeix un emmagatzematge nou
     label_automatic_folder: Nova carpeta amb administració de permisos automàtica
-    label_creation_time: Creation time
+    label_creation_time: Hora de creació
     label_creator: Autor
-    label_delete_storage: Delete storage
-    label_edit_storage_access_management: Edit storage access management
-    label_edit_storage_automatically_managed_folders: Edit storage automatically managed folders
-    label_edit_storage_host: Edit storage host
-    label_edit_token_exchange: Edit token exchange configuration
+    label_delete_storage: Suprimeix l'emmagatzematge
+    label_edit_storage_access_management: Edita la gestió d'accés a l'emmagatzematge
+    label_edit_storage_automatically_managed_folders: Edita les carpetes gestionades automàticament de l'emmagatzematge
+    label_edit_storage_host: Edita l'amfitrió de l'emmagatzematge
+    label_edit_token_exchange: Edita la configuració de l'intercanvi de tokens
     label_existing_manual_folder: Carpeta existent amb permisos gestionats automàticament
-    label_file_storage: File storage
+    label_file_storage: Emmagatzematge de fitxers
     label_host: URL d'allotjament
     label_inactive: Inactiu
     label_managed_project_folders:
-      application_password: Application password
-      automatically_managed_folders: Automatically managed folders
+      application_password: Contrasenya d'aplicació
+      automatically_managed_folders: Carpetes gestionades automàticament
     label_name: Nom
-    label_new_file_storage: New %{provider} storage
+    label_new_file_storage: Nou emmagatzematge de %{provider}
     label_new_storage: Nou emmagatzematge
     label_no_selected_folder: Cap carpeta seleccionada
     label_no_specific_folder: Cap carpeta específica
-    label_oauth_client_id: OAuth ID del client
-    label_openproject_oauth_application_id: OpenProject OAuth Client ID
-    label_openproject_oauth_application_secret: OpenProject OAuth Client Secret
+    label_oauth_client_id: ID de client OAuth
+    label_openproject_oauth_application_id: ID de client OAuth d'OpenProject
+    label_openproject_oauth_application_secret: Secret de client OAuth d'OpenProject
     label_project_folder: Carpeta del projecte
-    label_provider: Provider
-    label_redirect_uri: Redirigeix URI
-    label_show_storage_redirect_uri: Show redirect URI
+    label_provider: Proveïdor
+    label_redirect_uri: URI de redirecció
+    label_show_storage_redirect_uri: Mostra l'URI de redirecció
     label_status: Estat
     label_storage: Emmagatzematge
     label_uri: URI
     member_connection_status:
       connected: Connectat
-      connected_no_permissions: User role has no storages permissions
-      not_connectable: Not connectable. The storage requires login through an SSO provider, but the user is not logging in through SSO.
-      not_connected: Not connected. The user should login to the storage via the following %{link}.
-      not_connected_sso: Not yet connected, SSO should automatically connect them, once looking at files.
-    members_no_results: No members to display.
+      connected_no_permissions: El rol de l'usuari no té permisos d'emmagatzematge
+      not_connectable: No es pot connectar. L'emmagatzematge requereix iniciar la sessió amb un proveïdor de SSO, però l'usuari no inicia la sessió amb SSO.
+      not_connected_html: No connectat. L'usuari hauria d'iniciar la sessió a l'emmagatzematge amb l'[enllaç](storage_login) següent.
+      not_connected_sso: Encara no connectats; l'SSO els hauria de connectar automàticament quan consultin fitxers.
+    members_no_results: No hi ha cap membre per mostrar.
     no_results: No s'han configurat emmagatzematges encara.
     oauth_access_granted_modal:
-      access_granted: Access granted
+      access_granted: Accés concedit
       project_settings:
-        access_granted_screen_reader: Access granted. You are now ready to use %{storage}
-        storage_ready: You are now ready to use %{storage}
+        access_granted_screen_reader: Accés concedit. Ja podeu utilitzar %{storage}
+        storage_ready: Ja podeu utilitzar %{storage}
       storage_admin:
-        access_granted_screen_reader: Access granted. You are now ready to add projects to %{storage}
-        storage_ready: You are now ready to add projects to %{storage}
+        access_granted_screen_reader: Accés concedit. Ja podeu afegir projectes a %{storage}
+        storage_ready: Ja podeu afegir projectes a %{storage}
     oauth_grant_nudge_modal:
-      cancel_button_label: I will do it later
-      heading: Login to %{provider_type} required
-      login_button_aria_label: Login to %{storage}
-      login_button_label: "%{provider_type} log in"
+      cancel_button_label: Ho faré més tard
+      heading: Cal iniciar la sessió a %{provider_type}
+      login_button_accessible_name: "%{provider_type}: inicia la sessió a %{storage}"
+      login_button_label: Inicia la sessió a %{provider_type}
       project_settings:
-        description: To get access to the project folder you need to login to %{storage}.
-      requesting_access_to: Requesting access to %{storage}
+        description: Per accedir a la carpeta del projecte, heu d'iniciar la sessió a %{storage}.
+      requesting_access_to: S'està sol·licitant accés a %{storage}
       storage_admin:
-        description: In order to add projects to this storage you need to be logged into %{provider_type}. Please, log in and try again.
+        description: Per afegir projectes a aquest emmagatzematge, heu d'haver iniciat la sessió a %{provider_type}. Inicieu la sessió i torneu-ho a provar.
     open_project_storage_modal:
       success:
-        subtitle: You are being redirected
-        title: Integration setup completed
+        subtitle: Se us està redirigint
+        title: S'ha completat la configuració de la integració
       timeout:
-        link_text: health status of the file storage setup
-        subtitle: OpenProject could not provide you access to the project folder within the expected period of time. Please, try once again.<br><br> If that problem persists please contact your OpenProject administrator to check %{storages_health_link}.
+        link_text: l'estat de salut de la configuració de l'emmagatzematge de fitxers
+        subtitle: OpenProject no us ha pogut donar accés a la carpeta del projecte dins del termini previst. Torneu-ho a provar.<br><br> Si el problema continua, poseu-vos en contacte amb l'administrador d'OpenProject perquè comprovi %{storages_health_link}.
       waiting:
-        subtitle: One moment please, this might take some time...
-        title: We are setting up your permissions on the project folder.
+        subtitle: Un moment, això pot trigar una mica...
+        title: Estem configurant els vostres permisos a la carpeta del projecte.
     page_titles:
       file_storages:
-        delete: Delete file storage?
-        subtitle: Add an external file storage in order to upload, link and manage files in work packages.
+        delete: Voleu suprimir l'emmagatzematge de fitxers?
+        subtitle: Afegiu un emmagatzematge de fitxers extern per pujar, enllaçar i gestionar fitxers als paquets de treball.
       managed_project_folders:
         subtitle: |-
-          Let OpenProject create folders per project automatically. This is recommended as it ensures that every team
-          member always has the correct access permissions.
-        subtitle_short: Let OpenProject create folders per project automatically.
-        title: Automatically managed project folders
+          Deixeu que OpenProject creï automàticament una carpeta per a cada projecte. És el que es recomana, perquè garanteix que tots els membres
+          de l'equip tinguin sempre els permisos d'accés correctes.
+        subtitle_short: Deixeu que OpenProject creï automàticament una carpeta per a cada projecte.
+        title: Carpetes de projecte gestionades automàticament
       project_settings:
         edit: Editar l'emmagatzematge de fitxers a aquest projecte
-        members_connection_status: Members connection status
+        members_connection_status: Estat de connexió dels membres
         new: Afegeix un emmagatzematge de fitxers a aquest projecte
       project_storage_members:
-        subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.
-        title: Members connection status
+        subtitle_html: Comproveu l'estat de connexió de tots els membres del projecte amb l'emmagatzematge %{storage_name_link}.
+        title: Estat de connexió dels membres
       project_storages:
-        delete: Remove file storage from project?
-    permission_header_explanation: File permissions on external storages are applied only to folders and files within automatically managed project folders. Note that not all file permissions are supported by all storage providers. Please check the documentation on <a target='_blank' href='https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/#file-storages-permissions'>file storage permissions</a> for more information.
+        delete: Voleu treure l'emmagatzematge de fitxers del projecte?
+    permission_header_explanation: Els permisos de fitxers als emmagatzematges externs només s'apliquen a les carpetes i els fitxers de dins de les carpetes del projecte gestionades automàticament. Tingueu en compte que no tots els proveïdors d'emmagatzematge admeten tots els permisos de fitxers. Per a més informació, consulteu la documentació sobre <a target='_blank' href='https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/#file-storages-permissions'>permisos de l'emmagatzematge de fitxers</a>.
     provider_types:
       label: Tipus de proveïdor
       nextcloud:
-        label_oauth_client_id: Nextcloud OAuth Client ID
-        label_oauth_client_secret: Nextcloud OAuth Client Secret
+        label_oauth_client_id: ID de client OAuth de Nextcloud
+        label_oauth_client_secret: Secret de client OAuth de Nextcloud
         name: Nextcloud
         name_placeholder: ex. Nextcloud
       one_drive:
-        label_oauth_client_id: Azure OAuth Application (client) ID
-        label_oauth_client_secret: Azure OAuth Client Secret Value
+        label_oauth_client_id: ID d'aplicació (client) d'OAuth d'Azure
+        label_oauth_client_secret: Valor del secret de client d'OAuth d'Azure
         name: OneDrive
-        name_placeholder: e.g. OneDrive
+        name_placeholder: p. ex. OneDrive
       sharepoint:
-        drive_description: OpenProject access-managed document library
-        label_oauth_client_id: Azure OAuth Application (client) ID
-        label_oauth_client_secret: Azure OAuth Client Secret Value
+        drive_description: Biblioteca de documents amb accés gestionat per OpenProject
+        label_oauth_client_id: ID d'aplicació (client) d'OAuth d'Azure
+        label_oauth_client_secret: Valor del secret de client d'OAuth d'Azure
         name: SharePoint
-        name_placeholder: e.g. SharePoint
+        name_placeholder: p. ex. SharePoint
     show_attachments_toggle:
-      description: Deactivating this option will hide the attachments list on the work packages files tab. The files attached in the description of a work package will still be uploaded in the internal attachments storage.
-      label: Show attachments in the work packages files tab
+      description: Si desactiveu aquesta opció, s'amagarà la llista de fitxers adjunts a la pestanya de fitxers dels paquets de treball. Els fitxers adjunts a la descripció d'un paquet de treball es continuaran pujant a l'emmagatzematge intern de fitxers adjunts.
+      label: Mostra els fitxers adjunts a la pestanya de fitxers dels paquets de treball
     storage_audience:
-      documentation_intro: Please read our documentation for details on the following options and configuration of the identity provider.
+      documentation_intro: Llegiu la nostra documentació per obtenir més detalls sobre les opcions següents i la configuració del proveïdor d'identitat.
       idp:
-        helptext: OpenProject will use the access token received by the identity provider during log in to authenticate requests to the storage. It will not try to obtain another token.
-        label: Use access token obtained during user log in
+        helptext: OpenProject utilitzarà el token d'accés rebut del proveïdor d'identitat durant l'inici de sessió per autenticar les peticions a l'emmagatzematge. No intentarà obtenir cap altre token.
+        label: Utilitza el token d'accés obtingut durant l'inici de sessió de l'usuari
       manual:
-        helptext: OpenProject will exchange a token with the identity provider for the given audience.
-        label: Manually specify audience for which to exchange access token (Recommended)
+        helptext: OpenProject intercanviarà un token amb el proveïdor d'identitat per a l'audiència indicada.
+        label: Especifica manualment l'audiència per a la qual s'intercanvia el token d'accés (recomanat)
     storage_list_blank_slate:
-      description: Add a storage to see them here.
-      heading: You don't have any storages yet.
-    successful_storage_connection: Storage connected successfully! Remember to activate the storage in the Projects tab for each desired project to use it.
+      description: Afegiu un emmagatzematge per veure'l aquí.
+      heading: Encara no teniu cap emmagatzematge.
+    successful_storage_connection: S'ha connectat l'emmagatzematge correctament. Recordeu activar-lo a la pestanya Projectes per a cada projecte en què el vulgueu fer servir.
     upsell:
       one_drive:
         description: |-
-          Integrate your OneDrive drive as a file storage with OpenProject. Upload files and link them directly to
-          work packages in a project.
-        title: OneDrive integration
+          Integreu la vostra unitat de OneDrive com a emmagatzematge de fitxers a OpenProject. Pugeu fitxers i enllaceu-los directament amb
+          paquets de treball d'un projecte.
+        title: Integració amb OneDrive
       sharepoint:
         description: |-
-          Integrate your SharePoint site as a file storage with OpenProject. Upload files and link them directly to
-          work packages in a project.
-        title: SharePoint integration
+          Integreu el vostre lloc de SharePoint com a emmagatzematge de fitxers a OpenProject. Pugeu fitxers i enllaceu-los directament amb
+          paquets de treball d'un projecte.
+        title: Integració amb SharePoint

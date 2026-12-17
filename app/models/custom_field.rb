@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,6 +30,12 @@
 class CustomField < ApplicationRecord
   include CustomField::OrderStatements
   include CustomField::CalculatedValue
+  include CustomField::ProjectSpecificValues
+  include Lists::MoveAfterAnchor
+
+  SORTABLE_LIST_TYPE = "custom_field"
+  ATTRIBUTE_NAME_PATTERN = /\Acustom_field_(?<id>\d+)\z/
+  COLUMN_NAME_PATTERN = /\Acf_(?<id>\d+)\z/
 
   normalizes :name, with: OpenProject::RemoveInvisibleCharacters
 
@@ -53,6 +58,19 @@ class CustomField < ApplicationRecord
 
   attr_readonly :field_format
 
+  # Overrides the global default from config/initializers/store_attribute.rb: settings keys that were never
+  # written (e.g. a default value assigned on creation is not dirty and thus not persisted) must read as their
+  # declared default, otherwise e.g. `user_self_editable` would read as nil instead of true.
+  self.store_attribute_unset_values_fallback_to_default = true
+  store_attribute :settings, :regexp, :string, default: ""
+  store_attribute :settings, :min_length, :integer, default: 0
+  store_attribute :settings, :max_length, :integer, default: 0
+  store_attribute :settings, :min_value, :float
+  store_attribute :settings, :max_value, :float
+  store_attribute :settings, :default_value, :string
+  store_attribute :settings, :content_right_to_left, :boolean, default: false
+  store_attribute :settings, :allow_non_open_versions, :boolean, default: false
+
   has_many :calculated_value_errors, dependent: :delete_all, inverse_of: "custom_field"
   has_many :comments, class_name: "CustomComment", dependent: :delete_all, inverse_of: "custom_field"
 
@@ -74,6 +92,7 @@ class CustomField < ApplicationRecord
             uniqueness: { case_sensitive: false, scope: :type }
 
   validate :validate_field_format_inclusion
+  validate :validate_value_bounds
   validate :validate_default_value
   validate :validate_regex
 
@@ -81,7 +100,13 @@ class CustomField < ApplicationRecord
   validates :max_length, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :min_length,
             numericality: { less_than_or_equal_to: :max_length, message: :smaller_than_or_equal_to_max_length },
-            unless: Proc.new { |cf| cf.max_length.blank? }
+            if: -> { max_length.to_i.positive? }
+
+  validates :min_value, :max_value, absence: true, unless: :numeric_bounds_possible?
+  validates :min_value, :max_value,
+            numericality: true,
+            allow_nil: true,
+            if: :numeric_bounds_possible?
 
   validates :multi_value, absence: true, unless: :multi_value_possible?
   validates :allow_non_open_versions, absence: true, unless: :allow_non_open_versions_possible?
@@ -97,7 +122,7 @@ class CustomField < ApplicationRecord
 
   # make sure int, float, date, and bool are not searchable
   def check_searchability
-    self.searchable = false if %w(int float date bool user version).include?(field_format)
+    self.searchable = false if %w(int float date datetime bool user version).include?(field_format)
     true
   end
 
@@ -117,8 +142,7 @@ class CustomField < ApplicationRecord
         ids.first
       end
     else
-      val = read_attribute :default_value
-      cast_value val
+      cast_value super
     end
   end
 
@@ -134,6 +158,25 @@ class CustomField < ApplicationRecord
     unless allowed.include?(field_format)
       errors.add(:field_format, :inclusion)
     end
+  end
+
+  def validate_value_bounds
+    return unless numeric_bounds_possible?
+
+    validate_integer_value_bounds if field_format == "int"
+    validate_value_bound_order
+  end
+
+  def validate_integer_value_bounds
+    { min_value:, max_value: }.each do |attribute, bound|
+      errors.add(attribute, :not_an_integer) if bound.present? && (bound % 1) != 0
+    end
+  end
+
+  def validate_value_bound_order
+    return unless min_value.present? && max_value.present?
+
+    errors.add(:min_value, :smaller_than_or_equal_to_max_value) if min_value > max_value
   end
 
   def validate_default_value
@@ -230,15 +273,12 @@ class CustomField < ApplicationRecord
   def custom_field_hierarchy_items
     return [] if hierarchy_root.nil?
 
-    items = CustomFields::Hierarchy::HierarchicalItemService
-              .new
-              .get_descendants(item: hierarchy_root, include_self: false)
-              .fmap { |items| items.map { |item| [item.ancestry_path(include_shorts_and_weights: true), item.id] } }
-
-    items.value_or([])
+    hierarchy_root.descendants_preordered.map do |item|
+      [item.ancestry_path(include_shorts_and_weights: true), item.id]
+    end
   end
 
-  def cast_value(value)
+  def cast_value(value) # rubocop:disable Metrics/AbcSize
     return if value.blank?
 
     case field_format
@@ -247,6 +287,12 @@ class CustomField < ApplicationRecord
     when "date"
       begin
         value.to_date
+      rescue StandardError
+        nil
+      end
+    when "datetime"
+      begin
+        ActiveSupport::TimeZone["UTC"].iso8601(value)
       rescue StandardError
         nil
       end
@@ -283,7 +329,25 @@ class CustomField < ApplicationRecord
   end
 
   def self.custom_field_attribute?(attribute_name)
-    attribute_name.to_s =~ /custom_field_\d+/
+    ATTRIBUTE_NAME_PATTERN.match?(attribute_name.to_s)
+  end
+
+  def self.id_from_attribute_name(attribute_name)
+    match = ATTRIBUTE_NAME_PATTERN.match(attribute_name.to_s)
+    match[:id].to_i if match
+  end
+
+  def self.column_name?(name)
+    COLUMN_NAME_PATTERN.match?(name.to_s)
+  end
+
+  def self.id_from_column_name(name)
+    match = COLUMN_NAME_PATTERN.match(name.to_s)
+    match[:id].to_i if match
+  end
+
+  def self.column_name_pattern_for(ids)
+    /\Acf_(?<id>#{ids.map(&:to_i).join('|')})\z/
   end
 
   # to move in project_custom_field
@@ -376,8 +440,20 @@ class CustomField < ApplicationRecord
   end
 
   def multi_value_possible?
-    OpenProject::CustomFieldFormat.find_by(name: field_format)&.multi_value_possible?
+    format_definition&.multi_value_possible?(self.class.customized_class&.name)
   end
+
+  def numeric_bounds_possible?
+    format_definition&.numeric_bounds_possible? || false
+  end
+
+  def length_limits_possible?
+    format_definition&.length_limits_possible? || false
+  end
+
+  def min_bound = typed_bound(min_value)
+
+  def max_bound = typed_bound(max_value)
 
   def allow_non_open_versions_possible?
     version?
@@ -385,7 +461,9 @@ class CustomField < ApplicationRecord
 
   def self.can_have_comment? = customized_class&.can_have_custom_comments?
 
-  delegate :can_have_comment?, to: :class
+  def self.admin_only_allowed? = customized_class&.admin_only_custom_fields_allowed?
+
+  delegate :can_have_comment?, :admin_only_allowed?, to: :class
 
   ##
   # Overrides cache key so that a custom field's representation
@@ -423,7 +501,7 @@ class CustomField < ApplicationRecord
 
   def possible_version_values_options(obj, options: {})
     possible_versions(obj, options:)
-      .references(:project)
+      .preload(:project)
       .sort
       .map { |u| [u.name, u.id.to_s, u.project.name] }
   end
@@ -494,5 +572,15 @@ class CustomField < ApplicationRecord
     AttributeHelpText
       .where(attribute_name:)
       .destroy_all
+  end
+
+  def format_definition
+    OpenProject::CustomFieldFormat.find_by(name: field_format)
+  end
+
+  def typed_bound(bound)
+    return if bound.nil?
+
+    field_format == "int" ? bound.to_i : bound
   end
 end

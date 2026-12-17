@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -30,24 +29,21 @@ import { Injector } from '@angular/core';
 import { WorkPackageViewRelationColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-relation-columns.service';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { debugLog } from 'core-app/shared/helpers/debug_output';
+import { EventType } from 'core-app/features/work-packages/routing/wp-view-base/event-handling/event-handler-registry';
+import { announceRowExpansion } from '../../helpers/row-expansion';
 import { relationCellIndicatorClassName, relationCellTdClassName } from '../../builders/relation-cell-builder';
 import { tableRowClassName } from '../../builders/rows/single-row-builder';
 import { WorkPackageTable } from '../../wp-fast-table';
 import { ClickOrEnterHandler } from '../click-or-enter-handler';
 import { TableEventComponent, TableEventHandler } from '../table-handler-registry';
-import { EventType } from 'core-app/features/work-packages/routing/wp-view-base/event-handling/event-handler-registry';
 
 export class RelationsCellHandler extends ClickOrEnterHandler implements TableEventHandler {
   // Injections
   @LazyInject() wpTableRelationColumns:WorkPackageViewRelationColumnsService;
 
-  public get EVENT():EventType[] {
-    return ['click', 'keydown'];
-  }
+  public readonly EVENT:EventType[] = ['click'];
 
-  public get SELECTOR() {
-    return `.${relationCellIndicatorClassName}`;
-  }
+  public readonly SELECTOR = `.${relationCellIndicatorClassName}`;
 
   public eventScope(view:TableEventComponent) {
     return view.workPackageTable.tableAndTimelineContainer;
@@ -62,7 +58,7 @@ export class RelationsCellHandler extends ClickOrEnterHandler implements TableEv
     evt.preventDefault();
 
     // Locate the relation td
-    const td = (evt.target as HTMLElement).closest<HTMLTableColElement>(`.${relationCellTdClassName}`);
+    const td = (evt.target as HTMLElement).closest<HTMLTableCellElement>(`.${relationCellTdClassName}`);
     const columnId = td?.dataset.columnId ?? '';
 
     // Locate the row
@@ -75,5 +71,7 @@ export class RelationsCellHandler extends ClickOrEnterHandler implements TableEv
     } else {
       this.wpTableRelationColumns.setExpandFor(workPackageId, columnId);
     }
+
+    announceRowExpansion(table, rowElement);
   }
 }

@@ -20,18 +20,20 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
 import * as blockNoteLocales from '@blocknote/core/locales';
+import { locales as mathLocales, MathDictionary } from '@blocknote/math-block';
 import { useMemo } from 'react';
+
+type BlockNoteLocale = keyof typeof blockNoteLocales;
 
 export interface BlockNoteLocaleResult {
   localeString:string; // e.g. 'en', 'de'
-  localeDictionary:typeof blockNoteLocales[keyof typeof blockNoteLocales];
+  localeDictionary:typeof blockNoteLocales[BlockNoteLocale] & { math:MathDictionary };
 }
 
 /*
@@ -39,8 +41,9 @@ export interface BlockNoteLocaleResult {
  */
 export function useBlockNoteLocale(userLocale:string):BlockNoteLocaleResult {
   return useMemo(() => {
-    const localeString = Object.keys(blockNoteLocales).includes(userLocale) ? userLocale : 'en';
-    const localeDictionary = blockNoteLocales[localeString as keyof typeof blockNoteLocales];
+    const localeString = (Object.keys(blockNoteLocales).includes(userLocale) ? userLocale : 'en') as BlockNoteLocale;
+    const math = localeString in mathLocales ? mathLocales[localeString as keyof typeof mathLocales] : mathLocales.en;
+    const localeDictionary = { ...blockNoteLocales[localeString], math };
     return { localeString, localeDictionary };
   }, [userLocale]);
 }

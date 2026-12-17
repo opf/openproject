@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -103,8 +102,8 @@ export class UploadProgressComponent extends UntilDestroyedMixin implements OnIn
       this.upload,
       this.viewInitialized,
     ]).pipe(this.untilDestroyed())
-      .subscribe(
-        ([evt, initialized]) => {
+      .subscribe({
+        next: ([evt, initialized]) => {
           if (!initialized) {
             return;
           }
@@ -131,8 +130,8 @@ export class UploadProgressComponent extends UntilDestroyedMixin implements OnIn
               console.warn(`unknown event type: ${evt.type}`);
           }
         },
-        (error:HttpErrorResponse) => this.handleError(error),
-      );
+        error: (error:HttpErrorResponse) => this.handleError(error),
+      });
   }
 
   ngAfterViewInit():void {
@@ -140,7 +139,7 @@ export class UploadProgressComponent extends UntilDestroyedMixin implements OnIn
   }
 
   public get fileName():string {
-    return this.file && this.file.name;
+    return this.file?.name;
   }
 
   private updateProgress(evt:HttpProgressEvent) {

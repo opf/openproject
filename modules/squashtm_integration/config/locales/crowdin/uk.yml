@@ -1,0 +1,184 @@
+---
+uk:
+  activerecord:
+    attributes:
+      squashtm_integration/project_link:
+        project: Проєкт
+        squashtm_project: Проєкт SquashTM
+      squashtm_integration/server:
+        api_token: Маркер API
+        base_url: URL-адреса SquashTM
+      squashtm_integration/work_package_link:
+        squashtm_requirement: Вимога SquashTM
+        work_package: Робочий пакет
+    errors:
+      models:
+        squashtm_integration/project_link:
+          attributes:
+            base:
+              project_already_linked: Проєкт уже пов’язано з проєктом SquashTM.
+              squashtm_project_not_found: Проєкт SquashTM %{squashtm_project_id} не існує або недоступний для облікового запису SquashTM, який використовує OpenProject.
+              squashtm_project_unavailable: Не вдалося перевірити проєкт SquashTM %{squashtm_project_id}, оскільки сервер SquashTM недоступний. Спробуйте ще раз пізніше.
+              squashtm_server_not_configured: Сервер SquashTM не налаштовано. Зверніться до адміністратора вашого екземпляра OpenProject.
+              work_packages_linked:
+                one: 1 пакет робіт досі пов’язано з вимогою SquashTM. Видаліть цей зв’язок, щоб відв’язати проєкт.
+                few: "%{count} пакети робіт досі пов’язано з вимогами SquashTM. Видаліть ці зв’язки, щоб відв’язати проєкт."
+                many: "%{count} пакетів робіт досі пов’язано з вимогами SquashTM. Видаліть ці зв’язки, щоб відв’язати проєкт."
+                other: "%{count} пакета робіт досі пов’язано з вимогами SquashTM. Видаліть ці зв’язки, щоб відв’язати проєкт."
+        squashtm_integration/server:
+          attributes:
+            base:
+              api_token_rejected: Сервер SquashTM відхилив маркер API.
+              base_url_cannot_be_connected_to: Не вдалося з’єднатися із сервером SquashTM за адресою %{url}. Переконайтеся, що сервер працює і доступний з OpenProject.
+              base_url_invalid: 'Недійсна URL-адреса SquashTM: %{url}.'
+              base_url_not_squashtm: Відповідь сервера за адресою %{url} не вдалося розпізнати як відповідь SquashTM. Перевірте, чи містить URL-адреса контекстний шлях SquashTM (наприклад, https://squashtm.example.com/squash).
+              base_url_request_timed_out: Сервер SquashTM за адресою %{url} не відповів вчасно. Переконайтеся, що він доступний і не перевантажений.
+              base_url_server_error: Сервер SquashTM за адресою %{url} повернув помилку (HTTP %{status}). Переконайтеся, що він працює належним чином.
+              base_url_ssl_error: Не вдалося встановити захищене з’єднання із сервером SquashTM за адресою %{url}. Перевірте його сертифікат TLS.
+              base_url_ssrf_filtered: URL-адреса SquashTM %{url} вказує на заблоковану IP-адресу. Якщо сервер працює у внутрішній мережі, дозвольте його IP-адресу за допомогою змінної середовища %{env_name}.
+              singleton: Можна налаштувати лише один сервер SquashTM.
+              squashtm_version_unsupported: На сервері SquashTM встановлено версію %{version}, але потрібна версія %{minimum} або новіша.
+        squashtm_integration/work_package_link:
+          attributes:
+            base:
+              squashtm_project_not_linked: Цей проєкт не пов’язано з проєктом SquashTM.
+              squashtm_requirement_not_found: Вимога SquashTM %{squashtm_requirement_id} не існує або недоступна для облікового запису SquashTM, який використовує OpenProject.
+              squashtm_requirement_not_in_linked_project: Вимога SquashTM %{squashtm_requirement_id} не належить до проєкту SquashTM, пов’язаного з цим проєктом.
+              squashtm_requirement_unavailable: Не вдалося перевірити вимогу SquashTM %{squashtm_requirement_id}, оскільки сервер SquashTM недоступний. Спробуйте ще раз пізніше.
+              squashtm_server_not_configured: Сервер SquashTM не налаштовано. Зверніться до адміністратора вашого екземпляра OpenProject.
+              work_package_already_linked: Пакет робіт уже пов’язано з вимогою SquashTM.
+  journals:
+    cause_descriptions:
+      squashtm_requirement: "%{name}"
+      squashtm_requirement_id_only: ID %{id}
+      squashtm_requirement_with_reference: "%{reference} – %{name}"
+    caused_changes:
+      squashtm_requirement_linked: 'Пов’язано вимогу SquashTM:'
+      squashtm_requirement_unlinked: 'Відв’язано вимогу SquashTM:'
+  permission_manage_squashtm_integration: Керувати інтеграцією SquashTM
+  permission_manage_squashtm_requirements: Керувати вимогами SquashTM
+  permission_view_squashtm: Переглядати SquashTM
+  project_module_squashtm: SquashTM
+  squashtm_integration:
+    admin:
+      delete_server_dialog_component:
+        description: Результати тестів SquashTM не відображатимуться в пакетах робіт, доки сервер не буде налаштовано знову.
+        heading: Видалити налаштування сервера SquashTM?
+        title: Видалити налаштування сервера SquashTM
+      server_form:
+        api_token_caption: Особистий маркер API облікового запису SquashTM, який використовує OpenProject. Усі дані, які цей обліковий запис може читати в SquashTM, можуть відображатися в OpenProject.
+        api_token_caption_stored: Маркер збережено. Залиште це поле порожнім, щоб зберегти поточний маркер, або введіть новий, щоб його замінити.
+        base_url_caption: Адреса сервера SquashTM разом із контекстним шляхом.
+      servers:
+        show:
+          description: Під’єднайте OpenProject до сервера SquashTM, щоб у пакетах робіт відображалися тестові сценарії, їхні запуски та результати.
+          linked_html: OpenProject під’єднано до сервера SquashTM за адресою %{url}.
+          test_connection: Перевірити з’єднання
+          testing_connection: Перевірка з’єднання...
+          title: SquashTM
+          unlink: Відв’язати
+        test_connection:
+          failure: 'Не вдалося з’єднатися із SquashTM: %{reason}'
+          success: З’єднання із SquashTM встановлено.
+        update:
+          connection_warning: 'Налаштування збережено, але не вдалося з’єднатися із SquashTM: %{reason}'
+    execution_statuses:
+      blocked: Заблоковано
+      cancelled: Скасовано
+      error: Помилка
+      failure: Не пройдено
+      not_executed: Не виконано
+      not_found: Не знайдено
+      not_run: Не запущено
+      ready: Готово до виконання
+      running: Працює
+      settled: Врегульовано
+      skipped: Пропущено
+      success: Пройдено
+      untestable: Неможливо протестувати
+      warning: Попередження
+    project_settings:
+      delete_project_link_dialog_component:
+        confirm: Відв’язати
+        description: У пакетах робіт цього проєкту більше не відображатимуться результати тестів SquashTM.
+        heading: Відв’язати проєкт SquashTM %{name}?
+        no_work_packages_linked: Наразі жоден пакет робіт не пов’язано з вимогою SquashTM.
+        title: Відв’язати проєкт SquashTM
+        unlink_work_packages:
+          one: Видалити зв’язок із вимогою SquashTM і відв’язати проєкт
+          few: Видалити всі %{count} зв’язки з вимогами SquashTM і відв’язати проєкт
+          many: Видалити всі %{count} зв’язків із вимогами SquashTM і відв’язати проєкт
+          other: Видалити всі зв’язки з вимогами SquashTM (%{count}) і відв’язати проєкт
+      linked_project_component:
+        linked_to_html: Цей проєкт пов’язано з проєктом SquashTM %{name}.
+        unlink: Відв’язати
+      linked_work_packages_component:
+        linked:
+          one: '1 пакет робіт досі пов’язано з вимогою SquashTM:'
+          few: "%{count} пакети робіт досі пов’язано з вимогами SquashTM:"
+          many: "%{count} пакетів робіт досі пов’язано з вимогами SquashTM:"
+          other: "%{count} пакета робіт досі пов’язано з вимогами SquashTM:"
+        more:
+          one: і ще 1 пакет робіт
+          few: і ще %{count} пакети робіт
+          many: і ще %{count} пакетів робіт
+          other: і ще %{count} пакета робіт
+      project_link_form:
+        squashtm_project_caption: У списку відображаються лише проєкти, доступні для облікового запису SquashTM, який використовує OpenProject.
+        squashtm_project_prompt: Вибрати проєкт SquashTM
+      project_links:
+        destroy:
+          success: Проєкт SquashTM відв’язано.
+        show:
+          description: Пов’яжіть цей проєкт із проєктом SquashTM, щоб у пакетах робіт відображалися його тестові сценарії, їхні запуски та результати.
+          not_linked: Цей проєкт не пов’язано з проєктом SquashTM.
+      status_banner_component:
+        linked_project_missing: Пов’язаний проєкт SquashTM %{name} більше не відображається в SquashTM. Можливо, його видалено або обліковий запис SquashTM, який використовує OpenProject, втратив до нього доступ.
+        projects_unavailable: Не вдалося завантажити проєкти SquashTM, оскільки сервер SquashTM недоступний. Спробуйте ще раз пізніше або зверніться до адміністратора вашого екземпляра OpenProject.
+        server_not_configured: Не вдалося завантажити проєкти SquashTM, оскільки сервер SquashTM недоступний. Спробуйте ще раз пізніше або зверніться до адміністратора вашого екземпляра OpenProject.
+    requirement_statuses:
+      approved: Затверджено
+      obsolete: Застаріла
+      under_review: На розгляді
+      work_in_progress: У роботі
+    work_package_tab:
+      delete_requirement_link_dialog_component:
+        confirm: Відв’язати
+        description: Тестові сценарії цієї вимоги більше не відображатимуться в цьому пакеті робіт.
+        heading: Відв’язати вимогу SquashTM %{name}?
+        title: Відв’язати вимогу SquashTM
+      lazy_frame_component:
+        loading: Завантаження зі SquashTM…
+      linked_requirement_component:
+        no_test_cases:
+          description: У SquashTM поки немає тестових сценаріїв, які перевіряють цю вимогу.
+          title: Немає тестових сценаріїв
+        requirement: Вимога
+        requirement_missing: Пов’язана вимога SquashTM більше не відображається в SquashTM. Можливо, її видалено або обліковий запис SquashTM, який використовує OpenProject, втратив до неї доступ.
+        test_cases: Тестові сценарії
+        unavailable: Не вдалося завантажити тестові сценарії, оскільки сервер SquashTM недоступний. Спробуйте ще раз пізніше.
+      no_server_component:
+        admin_description: Для цього екземпляра OpenProject не налаштовано сервер SquashTM. Налаштуйте його в розділі адміністрування, щоб тут відображалися результати тестів SquashTM.
+        configure: Налаштувати SquashTM
+        description: Для цього екземпляра OpenProject не налаштовано сервер SquashTM. Зверніться до адміністратора екземпляра, щоб налаштувати інтеграцію SquashTM.
+        heading: SquashTM недоступний
+      not_linked_component:
+        blankslate:
+          description: Пов’яжіть вимогу SquashTM, щоб переглядати тут її тестові сценарії та їхні останні результати.
+          heading: Немає пов’язаної вимоги SquashTM
+        requirement: Вимога
+      project_not_linked_component:
+        configure: Пов’язати проєкт SquashTM
+        description: Цей проєкт ще не пов’язано з проєктом SquashTM. Зверніться до адміністрації проєкту, щоб налаштувати зв’язок.
+        heading: Немає пов’язаного проєкту SquashTM
+        manager_description: Пов’яжіть цей проєкт із проєктом SquashTM, щоб пов’язувати вимоги з пакетами робіт.
+      requirement_component:
+        unlink: Відв’язати
+      requirement_link_form:
+        prompt: Вибрати вимогу SquashTM
+        submit: Пов’язати вимогу
+      requirement_link_form_component:
+        requirements_unavailable: Не вдалося завантажити вимоги SquashTM, оскільки сервер SquashTM недоступний. Спробуйте ще раз пізніше.
+      test_case_component:
+        last_execution: 'Останнє виконання: %{user}, %{date_time}'
+        not_executed: Ще не виконано

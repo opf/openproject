@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 module Saml
   module Providers
     class BaseContract < ModelContract
@@ -56,6 +56,9 @@ module Saml
                 url: { schemes: %w[http https] },
                 if: -> { model.idp_sso_service_url_changed? }
 
+      attribute :additional_form_action_urls
+      validates :additional_form_action_urls, url_list: true
+
       attribute :idp_slo_service_url
       validates :idp_slo_service_url,
                 url: { allow_blank: true, allow_nil: true, schemes: %w[http https] },
@@ -80,6 +83,7 @@ module Saml
                 if: -> { model.allowed_clock_drift_changed? }
 
       attribute :limit_self_registration
+      attribute :allow_remapping_of_existing_users
 
       %i[mapping_mail mapping_login mapping_firstname mapping_lastname].each do |attr|
         attribute attr

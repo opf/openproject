@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 #-- copyright
-
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -23,15 +22,19 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
+#++
 
 module DemoData
   class ProjectSeeder < Seeder
     attr_reader :project
     alias_method :project_data, :seed_data
+
+    def self.identifier(project_data)
+      mode_identifier(classic: project_data.lookup("identifier"), semantic: project_data.lookup("semantic_identifier"))
+    end
 
     self.needs = WorkPackageSeeder.needs + [
       BasicData::ProjectRoleSeeder,
@@ -82,12 +85,14 @@ module DemoData
     end
 
     def delete_project
-      project_to_delete = Project.find_by(identifier: project_data.lookup("identifier"))
+      project_to_delete = Project.find_by(identifier: self.class.identifier(project_data))
       project_to_delete&.destroy
     end
 
     def create_project
-      Project.create! project_attributes
+      project = Project.create!(project_attributes)
+      project_data.store_reference(project_data.lookup("reference"), project)
+      project
     end
 
     def set_members
@@ -189,13 +194,13 @@ module DemoData
     def project_attributes # rubocop:disable Metrics/AbcSize
       {
         name: project_data.lookup("name"),
-        identifier: project_data.lookup("identifier"),
+        identifier: self.class.identifier(project_data),
         status_code: project_data.lookup("status_code"),
         status_explanation: project_data.lookup("status_explanation"),
         description: project_data.lookup("description"),
         enabled_module_names: project_data.lookup("modules"),
         project_types: base_variant_rows_for(Type.all),
-        parent: Project.find_by(identifier: project_data.lookup("parent")),
+        parent: seed_data.find_reference(project_data.lookup("parent"), default: nil),
         workspace_type: "project"
       }
     end

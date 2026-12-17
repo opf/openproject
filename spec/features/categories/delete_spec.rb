@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -54,7 +53,7 @@ RSpec.describe "Deletion", :js do
   end
 
   shared_examples_for "deleted category" do
-    it { expect(page).to have_css("div.generic-table--no-results-container") }
+    it { expect(page).to have_heading(I18n.t("projects.settings.categories.no_results_title_text"), level: 3) }
 
     it { expect(page).to have_no_selector(delete_button) }
   end

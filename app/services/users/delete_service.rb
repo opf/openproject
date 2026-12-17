@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -43,7 +42,7 @@ module Users
       user_object.update_column(:status, User.statuses[:deleted])
       ::Principals::DeleteJob.perform_later(user_object)
 
-      logout! if self_delete?
+      continue_as_anonymous! if self_delete?
 
       true
     end
@@ -54,7 +53,7 @@ module Users
       user == model
     end
 
-    def logout!
+    def continue_as_anonymous!
       User.current = nil
     end
   end
