@@ -59,9 +59,9 @@ See COPYRIGHT and LICENSE files for more details.
         <%= render(Primer::Alpha::Stack.new(direction: :horizontal, align: :center)) do %>
           <%= render(Backlogs::SprintStatusLabelComponent.new(sprint:)) %>
 
-          <% if show_velocity? %>
+          <% if (velocity = estimate_total_text(work_packages)) %>
             <%= render(Primer::Beta::Text.new(classes: "velocity", aria: { live: "polite" })) do %>
-              <%= velocity_text %>
+              <%= velocity %>
             <% end %>
           <% end %>
 
@@ -115,7 +115,7 @@ See COPYRIGHT and LICENSE files for more details.
               menu.with_item(
                 label: t("backlogs.label_sprint_board"),
                 tag: :a,
-                href: project_backlogs_sprint_taskboard_path(project, sprint)
+                href: task_board_href
               ) do |item|
                 item.with_leading_visual_icon(icon: :"op-view-cards")
               end

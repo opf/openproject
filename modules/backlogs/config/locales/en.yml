@@ -225,6 +225,13 @@ en:
 
     sharing: "Sprint sharing"
 
+    sprint_board_component:
+      blankslate_description: "Start a sprint in the backlog to see its work packages here, grouped by status."
+      blankslate_title: "There is no active sprint"
+
+    sprint_board_header_component:
+      label_view_sprint_report: "View sprint report"
+
     sprint_component:
       action_menu:
         add_existing_work_package: "Add existing work package"

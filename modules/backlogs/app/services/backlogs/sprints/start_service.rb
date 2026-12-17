@@ -64,12 +64,8 @@ class Backlogs::Sprints::StartService < BaseServices::BaseContracted
       service_call.add_dependent!(
         Boards::SprintTaskBoardCreateService
           .new(user: User.system)
-          .call(project:, sprint: model, name: board_name)
+          .call(project:, sprint: model, name: model.task_board_name)
       )
     end
-  end
-
-  def board_name
-    "#{model.project.name}: #{model.name}"
   end
 end

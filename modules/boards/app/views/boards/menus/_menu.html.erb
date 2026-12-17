@@ -1,5 +1,9 @@
   <%= turbo_frame_tag "boards_sidemenu",
-                      src: menu_project_work_package_boards_path(@project, **params.permit(:id)),
+                      src: menu_project_work_package_boards_path(
+                        @project,
+                        **params.permit(:id, :sprint_id),
+                        active_sprint: (true if controller_path == "boards/boards" && action_name == "active_sprint")
+                      ),
                       target: "_top",
                       data: { turbo: false },
                       loading: :lazy %>

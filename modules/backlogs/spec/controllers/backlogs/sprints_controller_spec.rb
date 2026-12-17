@@ -452,6 +452,39 @@ RSpec.describe Backlogs::SprintsController do
           expect(flash[:notice]).to eq(I18n.t(:notice_successful_start))
           expect(service).to have_received(:call)
         end
+
+        it "redirects to the Angular board" do
+          post :start, format: :turbo_stream, params: request_params
+
+          expect(response.body).to have_turbo_stream(
+            action: "redirect_to",
+            url: project_work_package_board_path(project, board)
+          )
+        end
+
+        context "with the server_sprint_board feature flag", with_flag: :server_sprint_board do
+          it "redirects to the active sprint board" do
+            post :start, format: :turbo_stream, params: request_params
+
+            expect(response.body).to have_turbo_stream(
+              action: "redirect_to",
+              url: active_sprint_project_work_package_boards_path(project)
+            )
+          end
+
+          context "when the project allows multiple active sprints" do
+            before { project.update!(allow_multiple_active_sprints: true) }
+
+            it "redirects to the sprint's active sprint board" do
+              post :start, format: :turbo_stream, params: request_params
+
+              expect(response.body).to have_turbo_stream(
+                action: "redirect_to",
+                url: active_sprints_project_work_package_boards_path(project, sprint)
+              )
+            end
+          end
+        end
       end
 
       context "when board creation fails" do

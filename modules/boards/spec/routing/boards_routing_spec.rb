@@ -63,4 +63,26 @@ RSpec.describe "Boards routing" do
       .to route(:post, "/boards")
             .to(controller: "boards/boards", action: "create")
   end
+
+  context "with the server_sprint_board feature flag", with_flag: :server_sprint_board do
+    it do
+      expect(subject)
+        .to route(:get, "/projects/foobar/boards/active_sprint")
+              .to(controller: "boards/boards", action: "active_sprint", project_id: "foobar")
+    end
+
+    it do
+      expect(subject)
+        .to route(:get, "/projects/foobar/boards/active_sprints/5")
+              .to(controller: "boards/boards", action: "active_sprint", project_id: "foobar", sprint_id: "5")
+    end
+  end
+
+  context "without the server_sprint_board feature flag" do
+    it do
+      expect(subject)
+        .to route(:get, "/projects/foobar/boards/active_sprint")
+              .to(controller: "boards/boards", action: "show", project_id: "foobar", id: "active_sprint")
+    end
+  end
 end
