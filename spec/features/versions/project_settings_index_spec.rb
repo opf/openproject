@@ -55,6 +55,12 @@ RSpec.describe "project settings index" do
       .to eql [version6.name, version4.name, version5.name, version3.name, version2.name, version1.name]
   end
 
+  it "names the version in its delete link" do
+    visit project_settings_versions_path(project)
+
+    expect(page).to have_link(accessible_name: "Delete #{version1.name}", exact: true)
+  end
+
   it "keeps the status filter when filtering by name", :js do
     version2.update!(status: "locked")
 
