@@ -41,7 +41,7 @@ module WorkPackages
       end
 
       def add
-        return audience_unavailable unless audience.available?(work_package:, user:)
+        return audience_unavailable if unavailable_audience?
 
         AddWorkPackageNoteService
           .new(user:, work_package:)
@@ -76,6 +76,9 @@ module WorkPackages
       rescue StandardError => e
         OpenProject.logger.error("Delivering comment #{journal.id} to #{audience.key} failed", exception: e)
       end
+
+      # An unknown audience is left to the contract, which rejects it.
+      def unavailable_audience? = audience.present? && !audience.available?(work_package:, user:)
 
       def audience_unavailable
         message = I18n.t("activities.work_packages.activity_tab.comment_audience_unavailable", audience: audience.label)
