@@ -62,17 +62,13 @@ module OpenProject::Repositories
            caption: :"repositories.admin.menu",
            icon: :repo
 
-      menu :admin_menu,
-           :admin_gitlab_integration,
-           { controller: "/repositories/admin/gitlab_integration", action: :show },
-           parent: :admin_integrations,
-           if: ->(_) { User.current.admin? },
-           caption: :"repositories.provider_types.gitlab.name",
-           icon: :"op-logo-gitlab"
-
       project_module(:repositories, dependencies: :work_package_tracking) do
         permission :show_repository_content, {}, permissible_on: %i[work_package project]
       end
+    end
+
+    initializer "repositories.feature_decisions" do
+      OpenProject::FeatureDecisions.add :deploy_targets
     end
 
     initializer "repositories.resource_colors" do
@@ -97,6 +93,41 @@ module OpenProject::Repositories
         ::OpenProject::Notifications.subscribe("gitlab.#{event}_hook") do |payload|
           ::Repositories::Gitlab::NotificationHandlers.public_send(:"#{event}_hook", payload)
         end
+      end
+    end
+
+    initializer "repositories.register_legacy_github_macro" do
+      Rails.application.reloader.to_prepare do
+        ::OpenProject::TextFormatting::Filters::MacroFilter.register(::Repositories::Github::LegacyPullRequestMacro)
+      end
+    end
+
+    initializer "repositories.register_github_hook" do
+      ::OpenProject::Webhooks.register_hook "github" do |hook, environment, params, user|
+        ::Repositories::Github::HookHandler.new.process(hook, environment, params, user)
+      end
+    end
+
+    initializer "repositories.subscribe_to_github_notifications" do
+      %w[check_run issue_comment pull_request].each do |event|
+        ::OpenProject::Notifications.subscribe("github.#{event}") do |payload|
+          ::Repositories::Github::NotificationHandlers.public_send(event, payload)
+        end
+      end
+    end
+
+    add_cron_jobs do
+      # Enabling the feature flag at runtime won't enable the cron job.
+      # So if you want this feature, enable it at start-time.
+      if OpenProject::FeatureDecisions.deploy_targets_active?
+        {
+          "Repositories::CheckDeployStatusJob": {
+            cron: "15,45 * * * *", # runs every half hour
+            class: ::Repositories::CheckDeployStatusJob.name
+          }
+        }
+      else
+        {}
       end
     end
 

@@ -75,8 +75,6 @@ class WorkPackage < ApplicationRecord
     order("#{Changeset.table_name}.committed_on ASC, #{Changeset.table_name}.id ASC")
   }
 
-  has_and_belongs_to_many :github_pull_requests # rubocop:disable Rails/HasAndBelongsToMany
-
   has_many :meeting_agenda_items, dependent: :nullify
   has_many :meeting_outcomes, dependent: :nullify
   # The MeetingAgendaItem has a default order, but the ordered field is not part of the select

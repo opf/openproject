@@ -44,8 +44,9 @@ module Repositories::Admin
         required: true,
         type: :url,
         pattern: ".{1,255}",
-        placeholder: "https://gitlab.example.com",
-        caption: I18n.t("repositories.admin.steps.general_information.url_caption"),
+        value: model.url || model.registry_entry("urls.default"),
+        placeholder: model.registry_entry("urls.example"),
+        caption: I18n.t("repositories.provider_types.#{model.registry_prefix}.url_caption"),
         input_width: :large
       )
     end

@@ -1,0 +1,49 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<% html_title t(:label_administration), t("repositories.admin.menu"), @provider.name, t("repositories.admin.deploy_targets.tab") %>
+
+<%= turbo_frame_tag "repository-provider", data: { turbo_action: "advance" } do %>
+  <%= render(Repositories::Admin::ProviderHeaderComponent.new(@provider, selected: :deploy_targets)) %>
+
+  <%= render(Primer::OpenProject::SubHeader.new) do |subheader|
+        subheader.with_action_button(
+          tag: :a,
+          scheme: :primary,
+          leading_icon: :plus,
+          label: t("repositories.admin.deploy_targets.add"),
+          href: new_admin_settings_repository_provider_deploy_target_path(@provider),
+          test_selector: "repository-deploy-target-add-button",
+          data: { turbo_frame: "_top", controller: "async-dialog" }
+        ) do
+          t("repositories.admin.deploy_targets.add")
+        end
+      end %>
+
+  <%= render(Repositories::Admin::DeployTargets::TableComponent.new(rows: @deploy_targets)) %>
+<% end %>

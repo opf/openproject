@@ -26,7 +26,6 @@
 #++
 
 require "open_project/plugins"
-require_relative "patches/api/work_package_representer"
 
 module OpenProject::GithubIntegration
   class Engine < ::Rails::Engine
@@ -34,8 +33,8 @@ module OpenProject::GithubIntegration
 
     include OpenProject::Plugins::ActsAsOpEngine
 
-    # TODO: webhook_secret should be marked as `secret: true`, but that is only supported
-    # for string settings, not for keys inside this plugin settings hash.
+    # The repositories module's FillFromGithub migration reads these settings (including ENV overrides).
+    # Keep at least this settings registration around until that migration is squashed.
     def self.settings
       {
         default: {
@@ -45,101 +44,9 @@ module OpenProject::GithubIntegration
       }
     end
 
-    initializer "github.feature_decisions" do
-      OpenProject::FeatureDecisions.add :deploy_targets
-    end
-
-    register(
-      "openproject-github_integration",
-      author_url: "https://www.openproject.org/",
-      bundled: true,
-      settings:
-    ) do
-      ::Redmine::MenuManager.map(:admin_menu) do |menu|
-        menu.push :admin_github_integration,
-                  { controller: "/github_integration/admin/settings", action: "show" },
-                  parent: :admin_integrations,
-                  if: ->(_) { User.current.admin? },
-                  caption: "GitHub",
-                  icon: "mark-github"
-      end
-
-      project_module(:github, dependencies: :work_package_tracking) do
-        permission(:show_github_content,
-                   {},
-                   permissible_on: %i[work_package project])
-      end
-
-      menu :work_package_split_view,
-           :github,
-           { tab: :github },
-           if: ->(project) {
-             User.current.allowed_in_project?(:show_github_content, project)
-           },
-           skip_permissions_check: true,
-           badge: ->(work_package:, **) {
-             work_package.github_pull_requests.count
-           },
-           before: :watchers,
-           caption: :project_module_github
-    end
-
-    initializer "github.register_hook" do
-      ::OpenProject::Webhooks.register_hook "github" do |hook, environment, params, user|
-        HookHandler.new.process(hook, environment, params, user)
-      end
-    end
-
-    initializer "github.subscribe_to_notifications" do |app|
-      app.config.after_initialize do
-        ::OpenProject::Notifications.subscribe("github.check_run") { |payload| NotificationHandler.check_run(payload) }
-        ::OpenProject::Notifications.subscribe("github.issue_comment") { |payload| NotificationHandler.issue_comment(payload) }
-        ::OpenProject::Notifications.subscribe("github.pull_request") { |payload| NotificationHandler.pull_request(payload) }
-      end
-    end
-
-    extend_api_response(:v3, :work_packages, :work_package,
-                        &::OpenProject::GithubIntegration::Patches::API::WorkPackageRepresenter.extension)
-
-    add_api_path :github_pull_requests_by_work_package do |id|
-      "#{work_package(id)}/github_pull_requests"
-    end
-
-    add_api_path :github_user do |id|
-      "github_users/#{id}"
-    end
-
-    add_api_path :github_check_run do |id|
-      "github_check_run/#{id}"
-    end
-
-    add_api_endpoint "API::V3::WorkPackages::WorkPackagesAPI", :id do
-      mount ::API::V3::GithubPullRequests::GithubPullRequestsByWorkPackageAPI
-    end
-
-    add_api_endpoint "API::V3::Root" do
-      mount ::API::V3::GithubPullRequests::GithubPullRequestsAPI
-    end
-
-    add_cron_jobs do
-      jobs = {
-        "Cron::ClearOldPullRequestsJob": {
-          cron: "25 1 * * *", # runs at 1:25 nightly
-          class: ::Cron::ClearOldPullRequestsJob.name
-        }
-      }
-
-      # Enabling the feature flag at runtime won't enable
-      # the cron job. So if you want this feature, enable it
-      # at start-time.
-      if OpenProject::FeatureDecisions.deploy_targets_active?
-        jobs[:"Cron::CheckDeployStatusJob"] = {
-          cron: "15,45 * * * *", # runs every half hour
-          class: ::Cron::CheckDeployStatusJob.name
-        }
-      end
-
-      jobs
-    end
+    register("openproject-github_integration",
+             author_url: "https://www.openproject.org/",
+             bundled: true,
+             settings:)
   end
 end

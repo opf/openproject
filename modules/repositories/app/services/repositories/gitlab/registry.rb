@@ -32,7 +32,7 @@ module Repositories::Gitlab
     register(:provider, Repositories::GitlabProvider)
 
     namespace("components") do
-      register(:setup_wizard, SetupWizard)
+      register(:setup_wizard, Repositories::Providers::SetupWizard)
 
       register(:general_information, Repositories::Admin::GeneralInfoComponent)
       register(:webhook_user, Repositories::Admin::WebhookUserInfoComponent)
@@ -45,6 +45,10 @@ module Repositories::Gitlab
       end
     end
 
+    namespace("queries") do
+      register(:commit_contained, Repositories::Gitlab::Queries::CommitContained)
+    end
+
     namespace("contracts") do
       register(:create, Repositories::GitlabProviders::CreateContract)
       register(:update, Repositories::GitlabProviders::UpdateContract)
@@ -52,6 +56,11 @@ module Repositories::Gitlab
 
     namespace("services") do
       register(:url_builder, Repositories::Gitlab::UrlBuilder)
+    end
+
+    namespace("urls") do
+      register(:default, nil)
+      register(:example, "https://gitlab.example.com")
     end
   end
 end

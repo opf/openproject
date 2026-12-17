@@ -62,6 +62,44 @@ RSpec.describe "Admin repository providers", :js do
     expect(page).to have_text(I18n.t("repositories.admin.steps.webhook_user.description_user", name: webhook_user.name))
   end
 
+  it "sets up a GitHub provider with the wizard" do
+    visit admin_settings_repository_providers_path
+
+    page.find_test_selector("repository-providers-create-new-button", match: :first).click
+    click_on "GitHub"
+
+    fill_in "Name", with: "Our GitHub"
+    expect(page).to have_field("GitHub URL", with: "https://github.com")
+    click_on I18n.t("repositories.admin.buttons.save_and_continue")
+
+    select_autocomplete find("opce-user-autocompleter"), query: webhook_user.name, results_selector: "body"
+    click_on I18n.t("repositories.admin.buttons.save_and_continue")
+
+    expect(page).to have_field("webhook_secret", readonly: true)
+    provider = Repositories::GithubProvider.find_by!(name: "Our GitHub")
+    expect(page).to have_field("webhook_secret", with: provider.webhook_secret)
+    expect(page).to have_field("webhook_url", with: %r{/webhooks/github\?key=API_KEY\z}, readonly: true)
+    expect(provider).to have_attributes(url: "https://github.com", webhook_user_id: webhook_user.id)
+
+    click_on I18n.t(:button_finish_setup)
+
+    expect(page).to have_current_path(edit_admin_settings_repository_provider_path(provider))
+  end
+
+  it "asks for the API token after the webhook when deploy targets are enabled", with_flag: { deploy_targets: true } do
+    provider = create(:repository_github_provider, name: "Our GitHub", webhook_user_id: webhook_user.id)
+    visit new_admin_settings_repository_provider_path(continue_wizard: provider.id)
+
+    expect(page).to have_field("webhook_secret", readonly: true)
+    click_on I18n.t(:button_continue)
+
+    fill_in "API token", with: "ghp_token"
+    click_on I18n.t(:button_finish_setup)
+
+    expect(page).to have_current_path(edit_admin_settings_repository_provider_path(provider))
+    expect(provider.reload.api_token).to eq("ghp_token")
+  end
+
   context "with an existing provider" do
     let!(:provider) do
       create(:repository_provider, name: "Our GitLab", webhook_user_id: webhook_user.id, webhook_secret: "old-secret")

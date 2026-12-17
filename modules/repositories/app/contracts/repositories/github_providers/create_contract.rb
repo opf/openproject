@@ -30,6 +30,7 @@
 module Repositories
   module GithubProviders
     class CreateContract < Providers::BaseContract
+      attribute :api_token
     end
   end
 end
