@@ -6,7 +6,9 @@ description: Download or send a machine-readable project status report from a wo
 
 # Status report JSON
 
-Enable **Status Reporting** in **Project settings → Modules**. The project menu lists reports by the end date of their reporting period, newest first. Create a work package of type **Status Report** and set its start date, finish date and reporter. Open the work package and select **More → Download status JSON**. The action requires work package export permission and the **Status Report** export template on the type variant. The file is downloaded as `status-report-<work package ID>.json` with media type **application/json**.
+Enable **Status Reporting** in **Project settings → Modules**. Open **Status Reporting** in the project menu to view report subjects, statuses and reporting periods. The list sorts by the end of each period, newest first. Use the **Status** and **Reporter** quick filters to narrow the list.
+
+Select **+ Status Report** and set the start date, finish date and reporter. Open the work package and select **More → Download status JSON**. The action requires work package export permission and the **Status Report** export template on the type variant. The file is downloaded as `status-report-<work package ID>.json` with media type **application/json**.
 
 Set **Project progress (%)** under **Project settings → General → Status**. Enter a whole number from 0 to 100 or leave the field empty. The same project value appears in the PDF and JSON exports.
 
@@ -16,9 +18,9 @@ Set **Project progress (%)** under **Project settings → General → Status**. 
 2. On the source instance, add the target connection with the receiving instance URL and the OAuth application credentials. Use the connection's **Health check** to check reachability and API compatibility. Connecting the account allows the check to verify OAuth as well. If the target is on a private network, configure the [outgoing connection allowlist](../../../../installation-and-operations/configuration/ssrf-protection/) for its address.
 3. In the source project's **Project settings → General → Status reporting**, connect the target account and select **Set up target project**. OpenProject transfers the source project's configuration using the same project identifier. Set up the parent project first if needed. The target must already have the required global modules, types, workflows, form configurations and custom fields. If a global definition is missing or incompatible, setup reports it before saving the project.
 4. Configure the **Status Report** type variant with the project attributes and embedded tables to include. Add the work packages for the report as relations.
-5. Under [work package automations](../../../../system-admin-guide/manage-work-packages/work-package-automations/), create a button with the **Send status report** action and select the target connection. The report starts in **New**. Move it through **Draft** to **Ready to send**. The selected reporter can then run the automation.
+5. Under [work package automations](../../../../system-admin-guide/manage-work-packages/work-package-automations/), create a button with the **Send status report** action and select the target connection. Use the **Status** condition to choose when the button is available. To change the status after a confirmed delivery, add the **Status** action and select a transition permitted by the workflow.
 
-After the target confirms receipt, the report moves to **Sent** and its content is locked. The source work package's **Activity** links to the report in the target instance and to the exact JSON sent there. An unsuccessful delivery leaves the report ready for retry. A project administrator can move a sent report back to **Draft** by default. Configure additional roles in the work package workflow.
+The source work package's **Activity** links to the report in the target instance and to the exact JSON sent there. With the **Status** action set to **Sent**, the report is locked after a confirmed delivery. A project administrator can move a sent report back to **Draft** by default. Configure additional roles in the work package workflow.
 
 The receiving instance creates one report work package per project and period. Later deliveries for the same period update it and appear in its journal under the connected reporter's account. Each delivery has an automatically assigned ID. Retrying a delivery reuses that ID and the original JSON.
 

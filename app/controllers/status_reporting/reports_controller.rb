@@ -12,19 +12,21 @@
 
 module StatusReporting
   class ReportsController < ApplicationController
+    include PaginationHelper
+
+    menu_item :status_reporting
     load_and_authorize_with_permission_in_project :view_work_packages
 
     def index
-      type = Type.status_report
-      return render_404 unless @project.module_enabled?(:status_reporting) && type
+      @report_type = Type.status_report
+      return render_404 unless @project.module_enabled?(:status_reporting) && @report_type
 
-      query_props = {
-        f: [{ n: "type", o: "=", v: [type.id.to_s] }],
-        t: "dueDate:desc,id:desc",
-        is: false
-      }
-
-      redirect_to project_work_packages_path(@project, query_props: query_props.to_json)
+      @query = ParamsToQueryService.new(WorkPackage, current_user, query_class: ReportQuery).call(params.permit(:filters))
+      @query.project = @project
+      @query.report_type = @report_type
+      @reports = paginate_within_bounds(@query.results.includes(:status))
+    rescue Queries::ParamsParser::MalformedParameterError => e
+      render_400(message: e.message)
     end
   end
 end
