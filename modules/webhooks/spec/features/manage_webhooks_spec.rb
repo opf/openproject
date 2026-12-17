@@ -30,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "Manage webhooks through UI", :js do
+  include Components::Autocompleter::NgSelectAutocompleteHelpers
+
   before do
     login_as user
   end
@@ -52,14 +54,13 @@ RSpec.describe "Manage webhooks through UI", :js do
       expect(page).to have_text I18n.t("webhooks.outgoing.no_results_table")
 
       click_link href: new_admin_outgoing_webhook_path
-      SeleniumHubWaiter.wait
 
       # Fill in elements
       fill_in "webhook_name", with: "My webhook"
       fill_in "webhook_url", with: "http://example.org"
 
       # Check one event
-      find('.form--check-box[value="work_package:created"]').set true
+      find('input[type="checkbox"][value="work_package:created"]').check
 
       # Create
       click_on "Create"
@@ -86,14 +87,16 @@ RSpec.describe "Manage webhooks through UI", :js do
       end
       click_on I18n.t(:button_edit)
 
-      SeleniumHubWaiter.wait
       # Check the other event
-      find('.form--check-box[value="work_package:created"]').set false
-      find('.form--check-box[value="work_package:updated"]').set true
+      find('input[type="checkbox"][value="work_package:created"]').uncheck
+      find('input[type="checkbox"][value="work_package:updated"]').check
 
-      # Check a subset of projects
-      choose "webhook_project_ids_selection"
-      find(".webhooks--selected-project-ids[value='#{project.id}']").set true
+      # Select a subset of projects
+      expect(page).to have_no_test_selector("webhook-selected-projects")
+      choose I18n.t("webhooks.outgoing.form.project_ids.selected")
+      select_autocomplete find_test_selector("webhook-selected-projects"),
+                          query: project.name,
+                          results_selector: "body"
 
       click_on "Save"
       expect_flash(message: I18n.t(:notice_successful_update))

@@ -57,7 +57,7 @@ module Webhooks
 
       def set_selected_events!(params)
         events = params.delete(:events) || []
-        webhook.event_names = events.select(&:present?)
+        webhook.event_names = events.compact_blank
       end
 
       def set_selected_projects!(params)
@@ -68,7 +68,7 @@ module Webhooks
           webhook.all_projects = true
         else
           webhook.all_projects = false
-          webhook.project_ids = selected
+          webhook.project_ids = Array(selected)
         end
       rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotFound => e
         Rails.logger.error "Failed to set project association on webhook: #{e}"
