@@ -103,6 +103,8 @@ class Journal < ApplicationRecord
                  ],
                  prefix: true
 
+  RESTRICTED_AUDIENCES = %w[internal].freeze
+
   MEETING_CAUSE_TYPES = %w[
     meeting_agenda_item_added
     meeting_agenda_item_removed
@@ -187,7 +189,13 @@ class Journal < ApplicationRecord
 
   enum :audience, { regular: "regular", internal: "internal", email_reply: "email_reply" }, validate: true
 
+  scope :unrestricted, -> { where(audience: unrestricted_audiences) }
+
+  def self.unrestricted_audiences = audiences.values - RESTRICTED_AUDIENCES
+
   def self.audience_for(internal:) = audiences.fetch(internal ? :internal : :regular)
+
+  def restricted? = RESTRICTED_AUDIENCES.include?(audience)
 
   # In conjunction with the included Comparable module, allows comparison of journal records
   # based on their corresponding version numbers, creation timestamps and IDs.
