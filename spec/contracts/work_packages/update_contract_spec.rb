@@ -290,6 +290,46 @@ RSpec.describe WorkPackages::UpdateContract do
       end
     end
 
+    describe "attachments" do
+      shared_let(:existing_attachment) { create(:attachment, container: persisted_work_package) }
+      let(:work_package) { WorkPackage.find(persisted_work_package.id) }
+      let(:own_uncontainered_attachment) { create(:attachment, container: nil, author: user) }
+
+      shared_examples_for "attachment replacement" do |permission:, valid:|
+        let(:permissions) { [:view_work_packages, permission] }
+
+        context "when removing all attachments" do
+          before do
+            work_package.attachments_replacements = []
+          end
+
+          if valid
+            it_behaves_like "contract is valid"
+          else
+            it_behaves_like "contract is invalid", attachments: :error_readonly
+          end
+        end
+
+        context "when replacing the attachments with an own uncontainered attachment" do
+          before do
+            work_package.attachments_replacements = [own_uncontainered_attachment]
+          end
+
+          if valid
+            it_behaves_like "contract is valid"
+          else
+            it_behaves_like "contract is invalid", attachments: :error_readonly
+          end
+        end
+      end
+
+      it_behaves_like "attachment replacement", permission: :edit_work_packages, valid: true
+      it_behaves_like "attachment replacement", permission: :change_work_package_status, valid: false
+      it_behaves_like "attachment replacement", permission: :assign_versions, valid: false
+      it_behaves_like "attachment replacement", permission: :manage_subtasks, valid: false
+      it_behaves_like "attachment replacement", permission: :move_work_packages, valid: false
+    end
+
     describe "readonly status" do
       context "with the status being readonly", with_ee: %i[readonly_work_packages] do
         shared_let(:readonly_status) { create(:status, is_readonly: true) }

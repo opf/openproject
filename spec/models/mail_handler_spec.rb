@@ -1359,6 +1359,37 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
         end
       end
 
+      context "with attachments to be added by a user without the permission to edit work packages" do
+        let!(:mail_user) do
+          create(:user,
+                 mail: "user@example.org",
+                 member_with_permissions: {
+                   project => %i[view_work_packages add_work_package_comments add_work_package_attachments]
+                 })
+        end
+
+        before do
+          allow(WorkPackage).to receive(:find_by).with(id: 123).and_return(work_package)
+
+          submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: "onlinestore" }
+
+          work_package.reload
+        end
+
+        it "adds the comment in the name of the sender" do
+          expect(work_package.journals.last.notes).to eq "Reply to work package #123"
+          expect(work_package.journals.last.user).to eq mail_user
+        end
+
+        it "adds the attachment to the work package and its journal" do
+          attachment = work_package.attachments.sole
+
+          expect(attachment.filename).to eq("Photo25.jpg")
+          expect(work_package.journals.last.attachable_journals.map(&:attachment_id))
+            .to contain_exactly(attachment.id)
+        end
+      end
+
       context "with existing attachment" do
         let!(:attachment) { create(:attachment, container: work_package) }
 
@@ -1369,7 +1400,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           # Mail with two attachments, one of which is skipped by signature.asc filename match
           submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: "onlinestore" }
 
-          expect(work_package.attachments.length).to eq 2
+          expect(work_package.reload.attachments.length).to eq 2
         end
       end
 
