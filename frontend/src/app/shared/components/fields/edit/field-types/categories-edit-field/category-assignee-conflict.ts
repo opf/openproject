@@ -39,3 +39,11 @@ export function needsAssigneeResolution(addedCategories:CategoryLike[], currentA
     return !!href && href !== currentAssigneeHref;
   });
 }
+
+/**
+ * Whether categories present when a new work package form opens should resolve the assignee:
+ * only while nobody is assigned and the user has not settled the assignee yet.
+ */
+export function needsInitialResolution(currentAssigneeHref:string|null|undefined, assigneeSettled:boolean):boolean {
+  return !currentAssigneeHref && !assigneeSettled;
+}

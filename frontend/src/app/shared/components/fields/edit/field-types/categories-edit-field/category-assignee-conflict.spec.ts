@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { needsAssigneeResolution } from './category-assignee-conflict';
+import { needsAssigneeResolution, needsInitialResolution } from './category-assignee-conflict';
 
 describe('needsAssigneeResolution', () => {
   const anna = { href: '/api/v3/users/1' };
@@ -45,5 +45,19 @@ describe('needsAssigneeResolution', () => {
 
   it('is true when a default assignee differs from the current assignee', () => {
     expect(needsAssigneeResolution([{ defaultAssignee: anna }, { defaultAssignee: ben }], anna.href)).toBe(true);
+  });
+});
+
+describe('needsInitialResolution', () => {
+  it('is true for an unassigned work package whose assignee is not settled', () => {
+    expect(needsInitialResolution(null, false)).toBe(true);
+  });
+
+  it('is false when someone is assigned', () => {
+    expect(needsInitialResolution('/api/v3/users/1', false)).toBe(false);
+  });
+
+  it('is false once the assignee is settled', () => {
+    expect(needsInitialResolution(null, true)).toBe(false);
   });
 });

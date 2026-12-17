@@ -39,6 +39,7 @@ import {
 import {
   CategoryLike,
   needsAssigneeResolution,
+  needsInitialResolution,
 } from 'core-app/shared/components/fields/edit/field-types/categories-edit-field/category-assignee-conflict';
 
 const idFromHref = (href:string):string => href.split('/').pop() ?? '';
@@ -65,6 +66,18 @@ export class CategoriesEditFieldComponent extends MultiSelectEditFieldComponent 
   override ngOnInit():void {
     super.ngOnInit();
     this.handler.registerOnSubmit(() => this.resolution ?? Promise.resolve());
+
+    if (this.change instanceof WorkPackageChangeset && isNewResource(this.change.pristineResource)) {
+      const change = this.change;
+      void this.valuesLoaded.then(() => {
+        if (this.componentDestroyed) return;
+
+        const assignee = this.resource.assignee as { href?:string|null }|null|undefined;
+        if (needsInitialResolution(assignee?.href, change.assigneeSettled)) {
+          this.startResolution(this.selectedCategories());
+        }
+      });
+    }
   }
 
   public get allowMultiple():boolean {
@@ -133,8 +146,7 @@ export class CategoriesEditFieldComponent extends MultiSelectEditFieldComponent 
     void this.handler.handleUserSubmit();
   }
 
-  private startResolution():void {
-    const addedCategories = this.selectedCategories().filter((category) => !this.openingHrefs.includes(category.href!));
+  private startResolution(addedCategories = this.addedCategories()):void {
     this.openingHrefs = this.selectedHrefs();
 
     if (addedCategories.length === 0 || !this.change.isWritable('assignee')) return;
@@ -143,6 +155,10 @@ export class CategoriesEditFieldComponent extends MultiSelectEditFieldComponent 
       if (this.resolution === run) this.resolution = null;
     });
     this.resolution = run;
+  }
+
+  private addedCategories():HalResource[] {
+    return this.selectedCategories().filter((category) => !this.openingHrefs.includes(category.href!));
   }
 
   private selectedHrefs():string[] {

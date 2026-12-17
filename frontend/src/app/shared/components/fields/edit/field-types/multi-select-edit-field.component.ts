@@ -191,9 +191,12 @@ export class MultiSelectEditFieldComponent extends EditFieldComponent implements
     }
   }
 
+  /** Settles once the allowed values of the latest initialization are loaded. */
+  protected valuesLoaded:Promise<unknown> = Promise.resolve();
+
   protected initialize() {
     super.initialize();
-    this.loadValues();
+    this.valuesLoaded = this.loadValues();
   }
 
   private loadValues() {
