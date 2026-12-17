@@ -74,6 +74,17 @@ RSpec.describe LlmConnections::SemanticIndexes::TableComponent, type: :component
     expect(menu).to have_css("svg.octicon-circle-slash")
   end
 
+  it "renders the action menu with ids that stay stable across renders, so a morph keeps an open menu" do
+    menu_id = "llm-semantic-index-menu-#{semantic_index.id}"
+
+    rendered_component
+
+    expect(page).to have_css("##{menu_id}-button")
+    expect(page).to have_css("##{menu_id}-edit")
+    expect(page).to have_css("##{menu_id}-toggle-automatic-indexing")
+    expect(page).to have_css("##{menu_id}-delete")
+  end
+
   context "when automatic updates are disabled" do
     let(:semantic_index) { create(:semantic_index, :ready, automatic_updates: false) }
 
