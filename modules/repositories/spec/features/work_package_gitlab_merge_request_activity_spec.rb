@@ -57,7 +57,11 @@ RSpec.describe "Work Package Activity Tab",
         "id" => merge_request.external_id,
         "iid" => merge_request.display_id,
         "url" => gitlab_html_url,
-        "updated_at" => Time.current.iso8601
+        "updated_at" => Time.current.iso8601,
+        "merge_commit_sha" => nil,
+        "squash_commit_sha" => nil,
+        "merged_at" => nil,
+        "last_commit" => { "id" => "da1560886d4f094c3e6c9ef40349f7d38b5d27d7" }
       },
       "labels" => [],
       "project" => { "id" => 1 },

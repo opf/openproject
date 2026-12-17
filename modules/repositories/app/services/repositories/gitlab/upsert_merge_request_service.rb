@@ -65,8 +65,20 @@ module Repositories::Gitlab
         description: payload.object_attributes.description.to_s,
         external_project_id: payload.project.id.to_s,
         project_name: payload.repository.name,
-        labels: labels(payload.labels)
+        labels: labels(payload.labels),
+        merge_commit_sha: merge_commit_sha(payload.object_attributes),
+        merged_at: payload.object_attributes.merged_at
       }
+    end
+
+    def merge_commit_sha(attributes)
+      return if attributes.merged_at.blank?
+
+      # Fast-forward merges have no merge commit, the target branch then points to the last commit of the MR.
+      # GitLab only fills squash_commit_sha for squashed merge requests.
+      attributes.merge_commit_sha ||
+        attributes.squash_commit_sha ||
+        attributes.last_commit&.id
     end
 
     def state(attributes)
