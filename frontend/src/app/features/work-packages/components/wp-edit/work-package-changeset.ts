@@ -36,6 +36,11 @@ export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource>
   /** Set once the user settled the assignee, so the server must not apply a category default on create. */
   public skipDefaultAssignee = false;
 
+  /** Whether the create form already settled the assignee, either by a dialog answer or by an assignee change. */
+  public get assigneeSettled():boolean {
+    return this.skipDefaultAssignee || (isNewResource(this.pristineResource) && this.contains('assignee'));
+  }
+
   public setValue(key:string, val:unknown) {
     super.setValue(key, val);
 
@@ -80,7 +85,7 @@ export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource>
 
     const result = this.applyLabelLinks(super.applyChanges(payload));
 
-    if (this.skipDefaultAssignee || (isNewResource(this.pristineResource) && this.contains('assignee'))) {
+    if (this.assigneeSettled) {
       result._meta = { ...result._meta, skipDefaultAssignee: true };
     }
 

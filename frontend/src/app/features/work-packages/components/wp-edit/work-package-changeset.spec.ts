@@ -217,6 +217,18 @@ describe('WorkPackageChangeset default assignee marker', () => {
     expect(buildPayload(changeset)._meta?.skipDefaultAssignee).toBe(true);
   });
 
+  it('treats the assignee of a new work package as settled after a change or the flag only', () => {
+    const untouched = changesetFor('new');
+    expect(untouched.assigneeSettled).toBe(false);
+
+    untouched.setValue('assignee', { href: null });
+    expect(untouched.assigneeSettled).toBe(true);
+
+    const flagged = changesetFor('new');
+    flagged.skipDefaultAssignee = true;
+    expect(flagged.assigneeSettled).toBe(true);
+  });
+
   it('does not mark an existing work package, even with an assignee change', () => {
     const changeset = changesetFor('5');
     changeset.setValue('assignee', { href: null });
