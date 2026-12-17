@@ -423,4 +423,87 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
       end
     end
   end
+
+  describe "moves from the move to section dialog" do
+    let(:form_target) { "meeting-agenda-items-move-to-section-form-component" }
+
+    def move_to_section(item, section_id, page_meeting: meeting)
+      post move_to_section_project_meeting_agenda_item_path(project, page_meeting, item),
+           params: { meeting_agenda_item: { meeting_section_id: section_id } },
+           headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    end
+
+    it "appends the item to the end of the chosen section and morphs the agenda", :aggregate_failures do
+      move_to_section(first_item, section_two.id)
+
+      expect(response).to have_http_status(:ok)
+      expect(item_ids(section_one)).to eq([second_item.id])
+      expect(item_ids(section_two)).to eq([third_item.id, first_item.id])
+      expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-list-component", method: "morph")
+    end
+
+    it "refuses a section deleted in the meantime with an error in the dialog form", :aggregate_failures do
+      third_item.destroy!
+      section_two.destroy!
+
+      move_to_section(first_item, section_two.id)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response).to have_turbo_stream(action: "update", target: form_target) do |streams|
+        expect(streams.first.to_html).to include(I18n.t(:error_meeting_section_not_found))
+      end
+      expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-list-component", method: "morph")
+      expect(response.body).not_to include("meeting-sections-show-component-#{section_two.id}")
+      expect(item_ids(section_one)).to eq([first_item.id, second_item.id])
+    end
+
+    it "refuses a move the service rejects with an error in the dialog form", :aggregate_failures do
+      meeting.update_column(:state, Meeting.states[:closed])
+
+      move_to_section(first_item, section_two.id)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response).to have_turbo_stream(action: "update", target: form_target) do |streams|
+        expect(streams.first.to_html).to include(I18n.t(:text_agenda_item_not_editable_anymore))
+      end
+      expect(first_item.reload.meeting_section).to eq(section_one)
+    end
+
+    it "closes the dialog when the item was deleted in the meantime", :aggregate_failures do
+      first_item.destroy!
+
+      move_to_section(first_item, section_two.id)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response).to have_turbo_stream(action: "closeDialog", target: "move-to-section-dialog")
+      expect(response.body).to include(I18n.t(:error_agenda_item_not_found))
+    end
+
+    context "with a meeting series" do
+      shared_let(:series) { create(:recurring_meeting, project:) }
+
+      let(:template) { series.template }
+      let(:meeting) { create(:recurring_meeting_occurrence, project:, recurring_meeting: series) }
+      let(:backlog_item) { create(:meeting_agenda_item, meeting: template, meeting_section: template.backlog) }
+
+      it "moves a series backlog item into a section of the occurrence", :aggregate_failures do
+        move_to_section(backlog_item, section_two.id)
+
+        expect(response).to have_http_status(:ok)
+        expect(backlog_item.reload).to have_attributes(meeting_section: section_two, meeting:)
+        expect(item_ids(section_two)).to eq([third_item.id, backlog_item.id])
+      end
+
+      it "refuses a section of another occurrence", :aggregate_failures do
+        other_occurrence = create(:recurring_meeting_occurrence, project:, recurring_meeting: series,
+                                                                 start_time: meeting.start_time + 1.week)
+        other_section = create(:meeting_section, meeting: other_occurrence)
+
+        move_to_section(backlog_item, other_section.id)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(backlog_item.reload.meeting_section).to eq(template.backlog)
+      end
+    end
+  end
 end

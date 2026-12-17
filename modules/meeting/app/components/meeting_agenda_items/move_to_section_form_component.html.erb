@@ -33,8 +33,8 @@ See COPYRIGHT and LICENSE files for more details.
       model: @agenda_item,
       method: :post,
       url: move_to_section_project_meeting_agenda_item_path(
-        @agenda_item.meeting.project,
-        @agenda_item.meeting,
+        @meeting.project,
+        @meeting,
         @agenda_item,
         collapsed: @collapsed
       )
@@ -46,7 +46,7 @@ See COPYRIGHT and LICENSE files for more details.
           end
         end
         flex.with_row(mb: 3) do
-          render(Meeting::AddToSection.new(f, wrapper_id: "move-to-section-dialog", occurrence: @meeting, item: @agenda_item))
+          render(Meeting::AddToSection.new(f, wrapper_id: MeetingAgendaItems::MoveToSectionDialogComponent::DIALOG_ID, occurrence: @meeting, item: @agenda_item))
         end
       end
     end
