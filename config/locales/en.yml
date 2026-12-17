@@ -2894,6 +2894,7 @@ en:
   button_create_and_continue: "Create and continue"
   button_decline: "Decline"
   button_delete: "Delete"
+  button_delete_item: "Delete %{item}"
   button_delete_menu_entry: "Delete menu item"
   button_delete_permanently: "Delete permanently"
   button_delete_watcher: "Delete watcher %{name}"
