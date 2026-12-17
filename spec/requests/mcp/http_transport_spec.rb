@@ -32,12 +32,18 @@ require "spec_helper"
 RSpec.describe "MCP HTTP transport" do
   shared_let(:access_token) { create(:oauth_access_token, scopes: "mcp") }
   shared_let(:server_config) { create(:mcp_configuration, identifier: McpConfiguration::SERVER_CONFIGURATION_IDENTIFIER) }
+  shared_let(:tool_config) { create(:mcp_configuration, identifier: McpTools::SearchProjects.qualified_name) }
+  let(:modern_headers) { { "MCP-Protocol-Version" => MCP::Configuration::LATEST_MODERN_PROTOCOL_VERSION } }
 
-  before { server_config.save! }
+  before do
+    server_config.save!
+    tool_config.save!
+  end
 
-  def post_mcp(body)
+  def post_mcp(body, headers: {})
     header "Authorization", "Bearer #{access_token.plaintext_token}"
     header "Content-Type", "application/json"
+    headers.each { |name, value| header name, value }
     post "/mcp", body.to_json
   end
 
@@ -47,6 +53,31 @@ RSpec.describe "MCP HTTP transport" do
     it "is acknowledged with 202 and no body" do
       expect(last_response).to have_http_status(202)
       expect(last_response.body).to be_empty
+    end
+  end
+
+  describe "an unknown method" do
+    it "responds 404 with the JSON-RPC method not found error to a 2026-07-28 client" do
+      post_mcp({ jsonrpc: "2.0", id: 2, method: "not_exist", params: {} }, headers: modern_headers)
+
+      expect(last_response).to have_http_status(404)
+      expect(JSON.parse(last_response.body).dig("error", "code")).to eq(-32601)
+    end
+
+    it "keeps responding 200 to a client that does not claim the 2026-07-28 version" do
+      post_mcp({ jsonrpc: "2.0", id: 2, method: "not_exist", params: {} })
+
+      expect(last_response).to have_http_status(200)
+      expect(JSON.parse(last_response.body).dig("error", "code")).to eq(-32601)
+    end
+  end
+
+  describe "a successful request" do
+    it "still responds 200 with the result" do
+      post_mcp({ jsonrpc: "2.0", id: 3, method: "tools/list", params: {} }, headers: modern_headers)
+
+      expect(last_response).to have_http_status(200)
+      expect(JSON.parse(last_response.body).dig("result", "tools")).not_to be_empty
     end
   end
 end

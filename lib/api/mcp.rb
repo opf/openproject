@@ -40,6 +40,23 @@ module API
       def server_config
         @server_config ||= McpConfiguration.server_config
       end
+
+      # The MCP lifecycle declared in protocol version from 2026-07-28 should answer an unimplemented method with 404
+      # and the `-32601` body as JSON-RPC. Clients can tell from the latter whether they are looking at a legacy server
+      # that has no MCP endpoint at all or if they tried to call an unimplemented MCP method. Clients expecting an older
+      # MCP protocol version keep getting their JSON-RPC errors with HTTP 200.
+      #
+      # n.b.: (timfel) This reads the protocol version the client expects from the header only, we won't see clients
+      # that claim different versions in the header and the `_meta` field in the body, because then I don't know what to
+      # tell them.
+      def http_status_for(response)
+        if MCP::Configuration.modern_protocol_version?(request.headers["MCP-Protocol-Version"])
+           && response.dig("error", "code") == JsonRpcHandler::ErrorCode::METHOD_NOT_FOUND
+          404
+        else
+          200
+        end
+      end
     end
 
     post "/" do
@@ -61,8 +78,6 @@ module API
 
       server.resources_read_handler { |params| McpResources.read_resource(params[:uri]) }
 
-      status 200
-
       response = server.handle_json(request.body.read)
 
       # Per spec a notification (which has no response) must be answered with 202. We've seen clients (Copilot Studio
@@ -74,8 +89,12 @@ module API
         return ""
       end
 
-      # HACK: Grape is JSON-serializing whatever we return here, but handle_json already returns serialized JSON
-      JSON.parse(response)
+      # `handle_json` returns serialized JSON and Grape serializes whatever the endpoint returns, so parse the string
+      # (also to derive the HTTP status from the body) and hand Grape a hash to serialize again. What a waste of CPU
+      # cycles.
+      parsed = JSON.parse(response)
+      status http_status_for(parsed)
+      parsed
     end
   end
 end
