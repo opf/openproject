@@ -35,7 +35,7 @@ To configure work package identifiers navigate to **Administration** → **Work 
 
  ![Administration settings for work package identifiers in OpenProject](openproject_system_guide_wp_identifiers_settings.png)
 
-When enabling project-based identifiers, OpenProject validates existing project identifiers and identifies projects that require updates before the change can be applied.
+When switching from instance-wide numerical sequence to project-based identifiers, OpenProject validates existing project identifiers and identifies projects that require updates before the change can be applied.
 
 Review the proposed changes and click **Convert identifiers** to continue.
 
