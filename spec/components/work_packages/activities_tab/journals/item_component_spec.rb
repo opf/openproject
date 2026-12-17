@@ -143,8 +143,10 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
     context "with a comment posted to an audience outside of OpenProject" do
       let(:notification) { nil }
       let(:audience) do
-        instance_double(WorkPackages::CommentAudience, key: "letter", label: "Letter", icon: :mail, highlight: :external)
+        instance_double(WorkPackages::CommentAudience,
+                        key: "letter", label: "Letter", icon: :mail, highlight: :external, delivery:)
       end
+      let(:delivery) { nil }
 
       before do
         allow(WorkPackages::CommentAudiences).to receive(:of).with(journal).and_return(audience)
@@ -159,6 +161,32 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
         expect(page).to have_css(".work-packages-activities-tab-journals-item-component--header__external-comment")
         expect(page).to have_css(".work-packages-activities-tab-journals-item-component--journal-notes-body__external-comment")
         expect(page).to have_no_css("[class*='__internal-comment']")
+      end
+
+      context "when the comment was delivered" do
+        let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
+
+        it "shows the delivery instead of the audience icon" do
+          rendered_component
+
+          expect(page).to have_test_selector("op-journal-delivered-icon")
+          expect(page).to have_no_test_selector("op-journal-letter-icon")
+          expect(page).to have_css("[aria-label='Sent by letter']")
+          expect(page).to have_css("tool-tip[for='op-journal-#{journal.id}-delivery']", text: "Sent by letter", visible: :all)
+        end
+      end
+
+      context "when the comment could not be delivered" do
+        let(:delivery) do
+          WorkPackages::CommentDelivery.new(state: :failed, label: "Letter lost", icon: :alert, reason: "No such street.")
+        end
+
+        it "shows the failure and its reason on the icon" do
+          rendered_component
+
+          expect(page).to have_css("[aria-label='Letter lost. No such street.'].color-fg-danger")
+          expect(page).to have_css("tool-tip", text: "Letter lost. No such street.", visible: :all)
+        end
       end
     end
 
@@ -205,6 +233,29 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
         expect(page).to have_no_test_selector("op-journal-notes-body")
         expect(page).to have_no_text(I18n.t(:"journals.changes_retracted"))
         expect(page).to have_text(I18n.t("journals.caused_changes.comment_retracted"))
+      end
+    end
+
+    context "with a comment delivery cause" do
+      let(:journal) do
+        create(:work_package_journal, journable: work_package, user: User.system, notes: "", version: 2,
+                                      cause: Journal::CausedByCommentDelivery.new(audience: "letter", journal_id: 1,
+                                                                                  status: "failed").to_hash)
+      end
+      let(:letter) { instance_double(WorkPackages::CommentAudience, recorded_delivery: delivery) }
+      let(:delivery) { WorkPackages::CommentDelivery.new(state: :failed, label: "Letter not sent", icon: :alert) }
+      let(:notification) { nil }
+
+      before do
+        allow(WorkPackages::CommentAudiences).to receive(:find).and_call_original
+        allow(WorkPackages::CommentAudiences).to receive(:find).with("letter").and_return(letter)
+      end
+
+      it "renders the delivery as a detail instead of a comment" do
+        rendered_component
+
+        expect(page).to have_no_test_selector("op-journal-notes-body")
+        expect(page).to have_text("Letter not sent")
       end
     end
   end

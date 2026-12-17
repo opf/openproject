@@ -37,8 +37,13 @@ RSpec.describe WorkPackages::CommentAudiences do
   let(:letter) do
     instance_double(WorkPackages::CommentAudience,
                     key: "letter",
-                    available?: true)
+                    available?: true,
+                    delivery:,
+                    delivery_changed_journal_ids: [1, 2],
+                    redeliverable?: redeliverable)
   end
+  let(:redeliverable) { true }
+  let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
 
   before do
     allow(described_class).to receive(:registry).and_return(
@@ -149,6 +154,45 @@ RSpec.describe WorkPackages::CommentAudiences do
       it "refuses it" do
         expect { described_class.of(journal) }.to raise_error(ArgumentError, /Project journals/)
       end
+    end
+  end
+
+  describe ".delivery" do
+    let(:journal) { build_stubbed(:work_package_journal, audience: "letter") }
+
+    it "returns how the comment was delivered to its audience" do
+      expect(described_class.delivery(journal)).to eq(delivery)
+    end
+
+    context "with a regular comment" do
+      let(:journal) { build_stubbed(:work_package_journal) }
+
+      it "returns nothing" do
+        expect(described_class.delivery(journal)).to be_nil
+      end
+    end
+  end
+
+  describe ".redeliverable" do
+    let(:journal) { build_stubbed(:work_package_journal, audience: "letter") }
+
+    it "returns the audience that can send the comment again for the user" do
+      expect(described_class.redeliverable(journal, user:)).to eq(letter)
+      expect(letter).to have_received(:redeliverable?).with(journal, user:)
+    end
+
+    context "when no audience can send it again" do
+      let(:redeliverable) { false }
+
+      it "returns nothing" do
+        expect(described_class.redeliverable(journal, user:)).to be_nil
+      end
+    end
+  end
+
+  describe ".delivery_changed_journal_ids" do
+    it "collects the comments of all audiences whose delivery changed" do
+      expect(described_class.delivery_changed_journal_ids(work_package:, since: 1.minute.ago)).to eq([1, 2])
     end
   end
 end

@@ -29,29 +29,60 @@
 
 module ITSM
   module OutboundEmails
-    # Mock: records the reply for the requester and all recipients without sending an email.
-    # The delivery replaces it in ITSM-55: https://community.openproject.org/wp/ITSM-55
-    class SendReplyService < BaseService
-      protected
-
-      def perform
-        mailbox = OutgoingMailbox.first_of(thread.work_package.project)
-        return service_failure(:no_outgoing_mailbox, result: thread) if mailbox.nil?
-
-        record_reply(mailbox)
-      end
-
+    class SendReplyService < SendEmailService
       private
 
       def journal = params[:journal]
 
-      def record_reply(mailbox)
-        message = thread.messages.create(journal:, **MessageAttributes.from_thread(thread, mailbox).to_h)
-        ServiceResult.new(success: message.persisted?, result: message, errors: message.errors)
+      def thread
+        return @thread if defined?(@thread)
+
+        @thread = EmailThread.find_by(work_package_id: journal.journable_id)
       end
 
-      def thread
-        @thread ||= EmailThread.find_by!(work_package: journal.journable)
+      def sent_message = thread&.sent_reply(journal)
+
+      def unsent_message = thread.unsent_reply(journal)
+
+      def build_email(message, mailbox, addresses) = HelpdeskMailer.reply(message, mailbox, addresses)
+
+      def message_updated
+        return unless journaled_delivery?
+
+        OpenProject::Mutex.with_advisory_lock_transaction(journal.journable) do
+          Journal::NotificationConfiguration.with(false) do
+            Journals::CreateService.new(journal.journable, User.system).call(cause: delivery_cause, skip_aggregation: true)
+          end
+        end
+      end
+
+      def journaled_delivery?
+        case message.status
+        in "queued" then previous_error_code.nil?
+        in "failed" then true
+        in "sent" then problem_recorded?
+        end
+      end
+
+      def problem_recorded?
+        recorded = { type: Journal::CausedByCommentDelivery::TYPE, journal_id: journal.id }
+
+        journal.journable.journals.exists?(["cause @> ?", recorded.to_json])
+      end
+
+      def delivery_cause
+        Journal::CausedByCommentDelivery.new(
+          audience: ReplyAudience.new.key,
+          journal_id: journal.id,
+          status: message.status,
+          error_code: (message.error_code unless message.sent?)
+        )
+      end
+
+      def allowed
+        available = ReplyAvailability.new(work_package: journal.journable, user: journal.user).available?
+
+        available ? Success() : failure(:not_available)
       end
     end
   end
