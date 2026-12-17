@@ -69,13 +69,15 @@ RSpec.describe Admin::Import::Jira::ConnectionCheckComponent, type: :component d
   context "with a report blocked by SSRF protection" do
     let(:blocked_check) do
       [HealthReport::ResultGroup.new(key: :server,
-                                     results: [HealthReport::Result.failure(:reachable, :ssrf_blocked, nil)])]
+                                     results: [HealthReport::Result.failure(:reachable, :ssrf_blocked,
+                                                                            { env_name: "ALLOWLIST_VARIABLE" })])]
     end
 
     before { render_inline(described_class.new(jira, report: jira.health_reports.build(results: blocked_check))) }
 
     it "links to the SSRF protection docs" do
       expect(page).to have_text("ERR_SSRF_BLOCKED")
+      expect(page).to have_text("add its IP address to the ALLOWLIST_VARIABLE environment variable")
       expect(page).to have_link("More information", href: %r{/configuration/ssrf-protection/})
     end
   end

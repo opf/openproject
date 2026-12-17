@@ -55,6 +55,8 @@ module Import
 
     class SsrfError < ConnectionError
       def reason = :ssrf_blocked
+
+      def context = { env_name: SSRF_ALLOWLIST_ENV_NAME }
     end
 
     class ParseError < Error
@@ -123,6 +125,8 @@ module Import
     # Raised when this Jira version does not provide the requested REST path at all, so we
     # can fall back to another route instead of failing the import.
     class UnsupportedEndpointError < Error; end
+
+    SSRF_ALLOWLIST_ENV_NAME = Settings::Definition[:ssrf_protection_ip_allowlist].possible_env_names.first
 
     UNREACHABLE_ERRORS = [SsrfFilter::UnresolvedHostname, SocketError, Errno::ECONNREFUSED, Errno::ECONNRESET,
                           Errno::ECONNABORTED, Errno::EPIPE, Errno::EHOSTUNREACH, Errno::EHOSTDOWN, Errno::ENETUNREACH,
@@ -551,7 +555,7 @@ module Import
     def connection_error(error)
       case error
       when SsrfFilter::PrivateIPAddress
-        SsrfError.new(I18n.t("admin.jira.client.ssrf_blocked"))
+        SsrfError.new(I18n.t("admin.jira.client.ssrf_blocked", env_name: SSRF_ALLOWLIST_ENV_NAME))
       when OpenSSL::SSL::SSLError
         SslError.new(I18n.t("admin.jira.client.ssl_error", message: error.message))
       when *TIMEOUT_ERRORS
