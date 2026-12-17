@@ -106,7 +106,7 @@ sv:
   admin:
     inference_providers:
       api_key:
-        none: None
+        none: Ingen
         stored: Stored
       box:
         empty_description: Add an inference provider to connect OpenProject to an LLM server.
@@ -150,7 +150,7 @@ sv:
           one: 1 warning
           other: "%{count} warnings"
       menu:
-        delete: Delete
+        delete: Ta bort
         results: Results
         run_health_check: Run health check
     semantic_indexes:
@@ -203,7 +203,7 @@ sv:
         progress: "%{percentage}% done"
         run_failed: 'Indexing failed: %{error}'
       menu:
-        delete: Delete
+        delete: Ta bort
         disable_automatic_indexing: Disable automatic indexing
         enable_automatic_indexing: Enable automatic indexing
         locked_while_indexing: Cannot be deleted while indexing.
@@ -253,8 +253,8 @@ sv:
           medium: Medium
           minimal: Minimal
           model_default: Model default
-          'off': 'Off'
-          'on': 'On'
+          'off': Av
+          'on': På
           xhigh: Extra high
       inherit_with_default: Default model (%{model})
       inherit_without_default: Default model (none set)

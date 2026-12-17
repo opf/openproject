@@ -84,14 +84,14 @@ sv:
   activerecord:
     attributes:
       ai/text_action:
-        active: Active
-        injects_type_template: Insert work package type template
-        label: Label
-        prompt: Prompt
+        active: Aktiv
+        injects_type_template: Infoga mall för arbetspaketstyp
+        label: Etikett
+        prompt: Instruktion
         result_mode: Result
         temperature: Temperature
-        types: Work package types
-        usage_scope: Scope
+        types: Arbetspaketstyper
+        usage_scope: Omfattning
       ai/text_transform_run:
         action: Åtgärd
         cancel_requested: Avbrott har begärts
@@ -123,7 +123,7 @@ sv:
         caption: Bildtext
         help_text: Hjälptext
       auth_provider:
-        additional_form_action_urls: Additional allowed login redirect URLs
+        additional_form_action_urls: Ytterligare tillåtna URL:er för omdirigering efter inloggning
         scim_clients: SCIM-klienter
       automation:
         actions: Actions
@@ -491,7 +491,7 @@ sv:
         force_light_theme_contrast_caption: Använder versionen med hög kontrast av ljust läge när automatiskt färgläge har valts.
         header_alerts: Varningar
         header_look_and_feel: Utseende
-        header_search: Search
+        header_search: Sök
         impaired: Tillgänglighetsläge
         increase_contrast: Öka kontrasten
         increase_contrast_caption: Enables high-contrast mode for the chosen color mode.
@@ -694,7 +694,7 @@ sv:
         unknown_property: är inte en känd egenskap.
         unknown_property_nested: har den okända sökvägen ”%{path}”.
         unremovable: kan inte tas bort.
-        url_list_invalid: Lines %{invalid_lines} are not valid HTTP or HTTPS URLs.
+        url_list_invalid: Raderna %{invalid_lines} är inte giltiga HTTP- eller HTTPS-URL:er.
         url_not_secure_context: 'tillhandahåller inte en "Secure Context". Använd antingen HTTPS eller en loopback-adress, som localhost.
 
           '
@@ -879,7 +879,7 @@ sv:
           attributes:
             base:
               archive_permission_missing_on_subprojects: Du har inte de behörigheter som krävs för att arkivera alla delprojekt. Kontakta en administratör.
-              project_initiation_request_disabled: Project initiation request is disabled. It must be enabled to create the artefact work package.
+              project_initiation_request_disabled: Begäran om projektinitiering är inaktiverad. Den måste aktiveras för att skapa arbetspaketet för artefakten.
             enabled_modules:
               dependency_missing: Modulen ”%{dependency}” måste också aktiveras eftersom modulen ”%{module}” är beroende av den.
               format: "%{message}"
@@ -893,7 +893,7 @@ sv:
               switch_target_blank: Choose a type or variant the project can use.
               switch_target_identical: The project already uses this type or variant.
               switch_target_not_in_family: Det går endast att byta till en annan typ i samma familj
-          cannot_be_assigned_to_artefact_work_package: The chosen user is not allowed to be assigned to work packages.
+          cannot_be_assigned_to_artefact_work_package: Den valda användaren får inte tilldelas arbetspaket.
           foreign_wps_reference_version: Arbetspaket i icke efterkommande projekt referensversioner av projektet eller dess efterkommande.
         project/phase:
           attributes:
@@ -1170,8 +1170,8 @@ sv:
         one: Åtgärd
         other: Åtgärder
       ai/text_action:
-        one: Text action
-        other: Text actions
+        one: Textåtgärd
+        other: Textåtgärder
       ai/text_transform_run:
         one: Textbearbetningskörning
         other: Textbearbetningskörningar
@@ -1589,7 +1589,7 @@ sv:
         touch_icon:
           field: Touch icon
           field_description: The image should be 180x180px in PNG format and color background to avoid contrast problems.
-          title: Custom touch icon
+          title: Anpassad touch-ikon
           title_description: This is the icon that appears when bookmark in the tablets or mobiles home. By default the OpenProject touch icon is used, but if you upload a new touch icon the theme will automatically be changed to Custom theme.
       color_groups:
         base_colors: Basfärger
@@ -1745,7 +1745,7 @@ sv:
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
           unsupported_version: Jira %{version} is not a supported version. The import might not work as expected. Proceed at your own risk.
         form_values_checked: Checked the values in the form. They are not saved yet.
-        last_check: 'Last check: %{datetime}'
+        last_check: 'Senaste kontroll: %{datetime}'
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
@@ -1776,9 +1776,9 @@ sv:
         button_save: Spara konfiguration
         button_test_connection: Test Connection
         credential_requirements:
-          administrator: The user must be a Jira administrator.
-          project_member: The user must be a member of every Jira project you want to migrate.
-          title: Requirements for the Jira user behind the credentials
+          administrator: Användaren måste vara Jira-administratör.
+          project_member: Användaren måste vara medlem i alla Jira-projekt som du vill migrera.
+          title: Krav på Jira-kontot som autentiseringsuppgifterna tillhör
         delete_basic_auth_password_confirm: Are you sure you want to delete the basic auth password? This will disable the Jira connection.
         delete_personal_access_token_confirm: Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection.
         exclude_resolution_fields_caption: You can exclude the resolution and resolution date fields from the import for this configuration.
@@ -1790,7 +1790,7 @@ sv:
           personal_access_token: Personal access token (PAT)
           url: URL till Jira Server/Data Center
         label_testing: Testar konfigurationen...
-        personal_access_token_caption: The token must belong to a Jira administrator.
+        personal_access_token_caption: Åtkomsttokenen måste tillhöra en Jira-administratör.
       personal_access_token_deleted: Personal access token (PAT) was successfully deleted.
       run:
         actions:
@@ -1811,7 +1811,7 @@ sv:
           JiraCreateLabelsJob:
             title: Create labels
           JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Create parent-child relations for '%{jira_project_name}'
+            title: Skapa relationer mellan överordnade och underordnade arbetspaket för '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
           JiraCreateProjectCategoriesJob:
@@ -1829,7 +1829,7 @@ sv:
           JiraCreateProjectWorkPackagesJob:
             title: Create work packages for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: Skapa relationer för '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
           JiraCreateStatusesJob:
@@ -1869,7 +1869,7 @@ sv:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'Du försöker importera ett projekt med en identifierare som redan används: %{taken_identifier}. Uppdatera projektidentifieraren i Jira och klicka sedan på Försök igen.'
-        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
+        project_variants_not_allowed: Typen ”%{type}” tillåter inte projektspecifika varianter. Tillåt dem i typens inställningar och försök sedan importera igen.
         remove_error: En Jira-importkörning kan inte tas bort medan den körs
         side_panel:
           open_history: Öppna körningshistoriken
@@ -1896,7 +1896,7 @@ sv:
           reverting: Återställer
         step_not_available: Den här åtgärden är inte tillgänglig i importkörningens aktuella tillstånd.
         title: Importkörning
-        type_variant_description: Imported from Jira project %{project_name}
+        type_variant_description: Importerad från Jira-projektet %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Avbryt
@@ -1932,8 +1932,8 @@ sv:
               one: "%{count} project"
               other: "%{count} projects"
             resolutions:
-              one: "%{count} resolution"
-              other: "%{count} resolutions"
+              one: "%{count} lösning"
+              other: "%{count} lösningar"
             statuses:
               one: "%{count} status"
               other: "%{count} statuses"
@@ -1945,7 +1945,7 @@ sv:
               other: "%{count} users"
             work_packages:
               one: "%{count} work package"
-              other: "%{count} work packages"
+              other: "%{count} arbetspaket"
           revert_dialog:
             confirm: Jag förstår att den här återställningen raderar data permanent
             description: Detta tar bort alla importerade objekt (inklusive hela projekt).
@@ -1963,8 +1963,8 @@ sv:
               label_available_data: Data som ska importeras
               label_import_data: Importerar för närvarande
               label_progress: Import pågår...
-              label_resolution_statuses_explanation: Additional statuses combining status and resolution (e.g. "Done - Fixed")
-              label_sprint_explanation: Sprints that contain at least one issue
+              label_resolution_statuses_explanation: Ytterligare statusar som kombinerar status och lösning (till exempel ”Klar – löst”)
+              label_sprint_explanation: Sprintar som innehåller minst ett ärende
               label_users_import_explanation: Användare som är involverade i de valda projekten (inklusive gruppmedlemskap)
               title: Importera data
             fetch_data:
@@ -2022,22 +2022,22 @@ sv:
                 other: "%{count} projects selected as scope"
               description: Välj vilka data du vill importera från de tillgängliga data som hämtats från Jira-värdinstansen.
               elements:
-                configuration_mapping: Configuration & Mapping options
+                configuration_mapping: Konfigurations- och mappningsalternativ
                 custom_fields: En delmängd av anpassade fält
                 issue_details: Issue identifiers, description, history, comments and attachments
                 issues: Problem
                 logged_time: Logged time
                 permissions: Behörigheter
-                plugin_migration: Plug-in migration
+                plugin_migration: Migrering av insticksmoduler
                 project_details: Project identifiers, description and versions
-                project_specific_custom_fields: Project-specific custom fields
+                project_specific_custom_fields: Projektspecifika anpassade fält
                 projects: Projekt
                 relations: Relationer mellan ärenden
                 schemes: Scheman
-                security_level: Security Level
+                security_level: Säkerhetsnivå
                 sprints: Sprints and sprint assignments
                 users: Berörda användare och grupper
-                workflow_migration: Workflow migration
+                workflow_migration: Migrering av arbetsflöden
                 workflows: Arbetsflöden på projektnivå
               label_coming_later: Kommer senare
               label_coming_soon: Coming soon
@@ -2063,8 +2063,8 @@ sv:
               rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: Skapar relationer i ytterligare %{projects_number} projekt
+              title: Skapa relationer
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -2093,8 +2093,8 @@ sv:
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: Skapar relationer mellan överordnade och underordnade arbetspaket utifrån deluppgifter i ytterligare %{projects_number} projekt
+              title: Skapa relationer mellan överordnade och underordnade arbetspaket utifrån deluppgifter
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
@@ -2116,7 +2116,7 @@ sv:
           other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: Skapa etikett
-        rename_label_title: Rename label
+        rename_label_title: Byt namn på etikett
       index:
         description: Alla användare som kan redigera arbetspaket kan fritt märka dem med befintliga etiketter eller skapa nya direkt. Detta omfattar alla etiketter som användare har skapat i samtliga projekt.
       row_component:
@@ -2379,38 +2379,38 @@ sv:
         success_banner: Formatet för arbetspaketsidentifierare uppdaterades.
     text_actions:
       delete_dialog_component:
-        description: Users will no longer be able to run this action in the rich text editor.
-        heading: Are you sure you want to delete the action "%{label}"?
-        title: Delete action
+        description: Användarna kan inte längre köra den här åtgärden i den formaterade textredigeraren.
+        heading: Vill du verkligen ta bort åtgärden ”%{label}”?
+        title: Ta bort åtgärd
       form:
-        injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
-        label_caption: This is the name that will be visible to users in the editor.
+        injects_type_template_caption: Om det här alternativet är valt läggs arbetspaketstypens beskrivningsmall automatiskt till i instruktionen. Instruktionen bör innehålla anvisningar om hur mallen ska användas.
+        label_caption: Det här är namnet som visas för användarna i redigeraren.
         result_mode_caption: Choose what users can do with the generated text.
-        select_types: Select types
+        select_types: Välj typer
         temperature_caption: Overrides the default temperature for this action.
         temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
         temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
         temperature_unsupported: The selected model does not allow a custom temperature.
-        types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
-        usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
+        types_caption: Lägg till arbetspaketstyper där åtgärden ska vara tillgänglig. Alla tillgängliga varianter läggs till automatiskt.
+        usage_scope_caption: 'Du kan begränsa var åtgärden visas: överallt (även i kommentarer, wikier och anpassade fält), för alla arbetspaketstyper eller för vissa arbetspaketstyper.'
       index:
         assistant_details_title: Assistant details
-        description: The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions.
-        label_add_action: Action
-        label_aria_add_action: Add action
+        description: Textassistenten ger användarna språkmodellbaserade åtgärder som hjälper dem att skriva, strukturera och granska beskrivningar av arbetspaket. Här kan du skapa nya åtgärder med egna prompter och instruktioner.
+        label_add_action: Åtgärd
+        label_aria_add_action: Lägg till åtgärd
         llm_disabled_button: Go to LLM settings
         llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
-        section_title: Actions
+        section_title: Åtgärder
       index_component:
         blank_slate:
-          description: Add an action to see it here
-          title: No actions configured yet
-        disabled_warning: All text actions are disabled. The text editor will not show the text action options at all.
-        label_disable_all: Disable all
-        label_enable_all: Enable all
-        title: Action
+          description: Lägg till en åtgärd så visas den här
+          title: Inga åtgärder har konfigurerats ännu
+        disabled_warning: Alla textåtgärder är inaktiverade. Textredigeraren visar då inga alternativ för textåtgärder.
+        label_disable_all: Inaktivera alla
+        label_enable_all: Aktivera alla
+        title: Åtgärd
       new:
-        title: New text action
+        title: Ny textåtgärd
       result_modes:
         copy:
           caption: Users can copy the generated text, but it does not replace their text.
@@ -2419,11 +2419,11 @@ sv:
           caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
           label: Replace text
       row_component:
-        label_actions: Action menu
-        label_toggle: Toggle %{label}
+        label_actions: Åtgärdsmeny
+        label_toggle: Växla %{label}
         scope_specific_work_package_types:
-          one: "%{count} work package type"
-          other: "%{count} work package types"
+          one: "%{count} arbetspaketstyp"
+          other: "%{count} arbetspaketstyper"
       unchecked_reasons:
         connection_error: the LLM server could not be reached
         default: the LLM server did not give a clear answer
@@ -2434,9 +2434,9 @@ sv:
         timeout_error: the LLM server did not answer in time
         unauthorized: the LLM server rejected the API key
       usage_scopes:
-        all_work_package_types: All work package types
-        everywhere: Everywhere
-        specific_work_package_types: Specific work package types
+        all_work_package_types: Alla arbetspaketstyper
+        everywhere: Överallt
+        specific_work_package_types: Specifika arbetspaketstyper
     workflows:
       blankslate:
         description: Lägg till statusar för att börja konfigurera arbetsflöden för den här rollen
@@ -2492,16 +2492,16 @@ sv:
       errors:
         connection_failed: Det gick inte att nå AI-tjänsten.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
-        interrupted: Generating the text was interrupted before it finished.
-        not_available: The text assistant is not available.
+        interrupted: Textgenereringen avbröts innan den blev klar.
+        not_available: Textassistenten är inte tillgänglig.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: AI-tjänsten svarade inte i tid.
         upstream_error: AI-tjänsten returnerade ett fel.
       pane:
-        cancel: Cancel
-        close: Close
+        cancel: Avbryt
+        close: Stäng
         copied: Copied
-        copy: Copy
+        copy: Kopiera
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
@@ -2544,8 +2544,8 @@ sv:
         emoji_reactions_activity_type_not_supported: Den här aktivitetstypen stöder inte emoji-reaktioner.
         invalid_link: Länken under nyckeln ”%{key}” är ogiltig.
         links_not_an_object: _links måste vara ett JSON-objekt.
-        pdf_export_no_template_enabled: No PDF export template is enabled for the type of this work package.
-        pdf_export_template_not_enabled: The PDF export template '%{template}' is not enabled for the type of this work package.
+        pdf_export_no_template_enabled: Ingen PDF-exportmall är aktiverad för arbetspaketets typ.
+        pdf_export_template_not_enabled: PDF-exportmallen ”%{template}” är inte aktiverad för arbetspaketets typ.
       code_400: 'Felaktig begäran: %{message}'
       code_401: Du måste autentiseras för att få tillgång till denna resurs.
       code_401_wrong_credentials: Du har inte lämnat korrekta autentiseringsuppgifter.
@@ -2717,7 +2717,7 @@ sv:
     work_package_id: Arbetspaket
   authentication:
     instructions:
-      additional_form_action_urls: 'Use this only if the login fails because the identity provider redirects the browser to other servers. Enter one URL per line, for example the address that the browser console shows as blocked. During the login, OpenProject allows redirects to the hosts of these URLs.
+      additional_form_action_urls: 'Använd detta endast om inloggningen misslyckas för att identitetsleverantören omdirigerar webbläsaren till andra servrar. Ange en URL per rad, till exempel adressen som webbläsarens konsol visar som blockerad. Under inloggningen tillåter OpenProject omdirigeringar till värdarna för dessa URL:er.
 
         '
     login_and_registration: Inloggning och registrering
@@ -2725,7 +2725,7 @@ sv:
     actions:
       add: Add action
       assigned_to:
-        executing_user_value: "(Assign to executing user)"
+        executing_user_value: "(Tilldela den inloggade användaren)"
       name: Actions
     conditions: Conditions
     edit: Edit automation %{name}
@@ -2733,7 +2733,7 @@ sv:
     plural: Automations
     summary:
       if: If
-      none: None
+      none: Ingen
       then: Then
       title: Summary
       when: When
@@ -2897,20 +2897,20 @@ sv:
       unknown: Ett okänt fel inträffade. Granska formeln för det här beräknade värdet.
   colors:
     contrast:
-      background: Background
-      caption: Based on the WCAG AA minimum contrast ratio of 4.5:1 for normal text.
-      dark: Dark mode
-      description: These colors highlight information such as work package types and statuses in tables and backlogs. The previews show how your color looks when used as text or as a background in the standard light and dark themes.
-      fail: Fail
-      foreground: Foreground
-      light: Light mode
-      pass: Pass
-      ratio: Contrast ratio
-      sample: Sample text
+      background: Bakgrund
+      caption: Baserat på WCAG AA:s minsta kontrastförhållande på 4.5:1 för normal text.
+      dark: Mörkt läge
+      description: De här färgerna framhäver information som arbetspaketstyper och statusar i tabeller och backloggar. Förhandsvisningarna visar hur färgen ser ut som text respektive bakgrund i standardtemana för ljust och mörkt läge.
+      fail: Underkänt
+      foreground: Förgrund
+      light: Ljust läge
+      pass: Godkänt
+      ratio: Kontrastförhållande
+      sample: Exempeltext
       text: Text
-      title: Contrast preview
-      used_as_background: Used as background
-      used_as_foreground: Used as foreground
+      title: Förhandsvisning av kontrast
+      used_as_background: Används som bakgrund
+      used_as_foreground: Används som förgrund
       wcag_rule: WCAG 1.4.3
     edit:
       label_edit_color: Redigera färg
@@ -3040,9 +3040,9 @@ sv:
         enable_all: Enable all
         enabled_values:
           all: All
-          none: None
+          none: Ingen
           some: "%{count} of %{total}"
-        filter: Filter by text
+        filter: Filtrera efter text
         filter_no_results:
           description: Change the filters to see more projects.
           title: No projects match this filter
@@ -3185,7 +3185,7 @@ sv:
         filter_placeholder: Filter by form name or description…
       tabs:
         forms: Forms
-        types_and_variants: Types and variants
+        types_and_variants: Typer och varianter
       types_and_variants:
         blank_slate:
           description: No type or variant shows this custom field yet.
@@ -3345,6 +3345,7 @@ sv:
       department_created: Avdelningen skapades.
       user_added: Användaren lades till i avdelningen.
       user_removed: Användaren togs bort från avdelningen.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Flytta användare
       description: "%{user} är för närvarande medlem i %{from_department}. Om användaren flyttas tas hen bort från den avdelningen."
@@ -3428,7 +3429,7 @@ sv:
       board_view: Avancerade tavlor
       calculated_values: Beräknade värden
       capture_external_links: Fånga upp externa länkar
-      custom_actions: Automations
+      custom_actions: Automatiseringar
       custom_field_hierarchies: Hierarkier
       customize_life_cycle: Anpassa livscykeln
       define_custom_style: Anpassat tema och logotyp
@@ -3448,13 +3449,13 @@ sv:
       scim_api: SCIM server API
       sso_auth_providers: Enkel inloggning
       team_planner_view: Teamplanerarvy
-      text_assistant: Text assistant
+      text_assistant: Textassistent
       virus_scanning: Antivirusskanning
       weighted_item_lists: Weighted lists
       work_package_query_relation_columns: Relationskolumner för arbetspaketsfrågor
       work_package_sharing: Dela arbetspaket med externa användare
       work_package_subject_generation: Generering av arbetspaketsrubriker
-      xwiki_integration: XWiki Integration
+      xwiki_integration: XWiki-integrering
     teaser:
       description_html: Du har tillgång till alla funktioner i %{trial_plan}.
       title:
@@ -3503,8 +3504,8 @@ sv:
       capture_external_links:
         description: Förhindra social manipulation genom att fånga upp och varna för externa länkar innan användare besöker dem.
       custom_actions:
-        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
-        title: Automations
+        description: Automatiseringar är genvägar med ett klick till en uppsättning fördefinierade åtgärder. Du kan göra dem tillgängliga för vissa arbetspaket utifrån status, roll, typ eller projekt.
+        title: Automatiseringar
       custom_field_hierarchies:
         description: Hierarkiska anpassade fält gör det möjligt att organisera hierarkiska strukturer i arbetspaket och projekt med hjälp av flernivålistor.
       customize_life_cycle:
@@ -3561,8 +3562,8 @@ sv:
         description: Låt användare logga in via externa SSO-leverantörer med SAML eller OpenID Connect för smidig åtkomst och integrering med befintliga identitetssystem.
         title: Enkel inloggning (SSO)
       text_actions:
-        description: Proofread, rewrite and structure text with AI, right where you write. Use the built-in actions or add your own.
-        title: Text assistant
+        description: Korrekturläs, skriv om och strukturera text med AI direkt där du skriver. Använd de inbyggda åtgärderna eller lägg till egna.
+        title: Textassistent
       title: Enterprise-tillägg
       trial_text: Den här funktionen ingår i din aktiva Enterprise-provperiod.
       unlimited: Obegränsat
@@ -3820,7 +3821,7 @@ sv:
       title: Change form
     default:
       label: Default
-      mark: Mark as default
+      mark: Ange som standard
       marked: "%{name} is now the default form. New types use it."
       name: Default form
     form:
@@ -3841,8 +3842,8 @@ sv:
       actions:
         create: Form
         edit: Edit form
-        menu: Actions for %{name}
-        rename: Edit name and description
+        menu: Åtgärder för %{name}
+        rename: Redigera namn och beskrivning
       blank_slate:
         description: Create a form to define the attribute groups a type or variant shows on its work packages.
         filtered_description: No form matches the current filters.
@@ -3851,7 +3852,7 @@ sv:
       columns:
         name: Form name
         projects: Projects
-        types_and_variants: Types and variants
+        types_and_variants: Typer och varianter
       description: Every named work package form in this instance, with the types and variants using it.
       filters:
         name: Form
@@ -3860,7 +3861,7 @@ sv:
       projects_count:
         one: "%{count} project"
         other: "%{count} projects"
-      types_and_variants_count: "%{types} (including %{variants})"
+      types_and_variants_count: "%{types} (inklusive %{variants})"
       types_count:
         one: "%{count} type"
         other: "%{count} types"
@@ -3883,7 +3884,7 @@ sv:
       label: Starting point
       scratch:
         caption: Start with the default attribute groups and arrange them yourself.
-        label: Start from scratch
+        label: Börja från grunden
       title: Configure a new form
     tab:
       read_only:
@@ -3894,11 +3895,11 @@ sv:
         title: Important changes
     usage:
       dialog:
-        button: View dependent types
+        button: Visa beroende typer
         caption_html: The form %{name} is used in the following types and variants.
         title: Form used in types
-        variant_of: Variant of %{type}
-        variant_of_html: Variant of %{type}
+        variant_of: Variant av %{type}
+        variant_of_html: Variant av %{type}
         variants: Variants
       unused: No type or variant uses this form yet.
       used_by_types:
@@ -3913,7 +3914,7 @@ sv:
           caption: Use an existing form for this type with a pre-defined set of attribute groups.
           label: Use an existing form
         new:
-          caption: Manually define a new set of sections and fields to display for this variant.
+          caption: Definiera manuellt en ny uppsättning avsnitt och fält som ska visas för den här varianten.
           label: Configure a new form
   forums:
     index:
@@ -3938,7 +3939,7 @@ sv:
       accepted_solutions_banner:
         one: 'Accepted solution:'
         other: 'Accepted solutions:'
-      add_work_package: Add new work package
+      add_work_package: Lägg till nytt arbetspaket
       edit_message: Edit message
       gap:
         load_previous:
@@ -4035,7 +4036,7 @@ sv:
         warning: Varning
   help_texts:
     views:
-      favoured: Mark this view as favorite and add to the saved views sidebar on the left.
+      favoured: Markera den här vyn som favorit och lägg till den i sidofältet med sparade vyer till vänster.
       project: "%{plural} är alltid kopplade till ett projekt. Här kan du bara välja projekt där modulen %{plural} är aktiv. När du har skapat en %{singular} kan du lägga till arbetspaket från andra projekt i den.\n"
       public: Publicera den här vyn så att andra användare kan komma åt den. Användare med behörigheten 'Hantera offentliga vyer' kan ändra eller ta bort offentliga frågor. Detta påverkar inte synligheten för arbetspaketsresultaten i vyn; beroende på sina behörigheter kan användare se olika resultat.
   homescreen:
@@ -4072,7 +4073,7 @@ sv:
               title: Text assistant
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Migrate additional data, including story points, reporters and votes.
+              description: Migrera ytterligare data, bland annat berättelsepoäng, rapportörer och röster.
               title: Jira Migrator
               url: https://www.openproject.org/docs/release-notes/18-1-0/
           new_features_title: 'The release contains various new features and improvements, such as:
@@ -4172,7 +4173,7 @@ sv:
       comment_retracted: Comment retracted
       dates_changed: Datum ändrade
       default_attribute_written: Skrivskyddade attribut skrevs
-      email_html: "<strong>Via email</strong> from %{sender}"
+      email_html: "<strong>Via e-post</strong> från %{sender}"
       forum_message_html: "<strong>Created from forum message</strong> %{message_information}"
       import: Importerad
       label_deleted: 'Label removed:'
@@ -5335,7 +5336,7 @@ sv:
       mails_and_notifications: E-post och aviseringar
       mcp_configurations: Model Context Protocol (MCP)
       push_notifications: Browser notifications
-      text_actions: Text assistant
+      text_actions: Textassistent
     quick_add:
       label: Lägg till…
   more_actions: Fler funktioner
@@ -5383,7 +5384,7 @@ sv:
         edit_time_entry: Edit time entry
         log_time_from_allocation: Log time from allocation
         open_project: Open project
-        open_work_package: Open work package
+        open_work_package: Öppna arbetspaket
       entries_filter:
         all: All entries
         allocated: Allocations only
@@ -5392,7 +5393,7 @@ sv:
     access_tokens:
       access_tokens: Åtkomstnycklar
       description: Leverantörstoken utfärdas av OpenProject och låter andra program komma åt OpenProject. Klienttoken utfärdas av andra program och låter OpenProject komma åt dem.
-      expired_on: Expired on %{date}
+      expired_on: Förföll den %{date}
       headers:
         action: Åtgärd
         expiration: Upphör
@@ -5748,7 +5749,7 @@ sv:
       api_v3_text: Applikationen kommer att få fullständig läs- och skrivåtkomst till OpenProject API v3 för att utföra åtgärder åt dig.
       explanations_admin:
         api_v3: Application will receive full read & write access to the OpenProject API v3 to perform actions on the user's behalf.
-        mcp: Application will receive access to the OpenProject MCP endpoints. They are a limited subset of APIv3, that's tailored for usage with AI agents.
+        mcp: Programmet får åtkomst till OpenProjects MCP-slutpunkter. De är en begränsad delmängd av APIv3 som är anpassad för användning med AI-agenter.
       mcp: Access to Model Context Protocol
       mcp_text: Programmet får åtkomst till OpenProjects MCP-slutpunkter. De är en begränsad delmängd av APIv3 som är anpassad för användning med AI-agenter.
   oauth_client:
@@ -5849,7 +5850,7 @@ sv:
   op_primer:
     work_package_card_component:
       drag_handle:
-        label: Drag to reorder
+        label: Dra för att ändra ordning
       menu:
         label_actions: Work package actions
       parent: Parent
@@ -5911,15 +5912,15 @@ sv:
         add: Add wiki pages
         caption: You can add one or more wiki pages that will be included at the end of the exported PDF.
         dialog_subtitle: Select the wiki page you would like to add
-        dialog_title: Add existing wiki page
+        dialog_title: Lägg till en befintlig wikisida
         manage_label: Manage and reorder wiki pages
         placeholder: Select a wiki page
         unavailable: Unavailable wiki page (%{reference})
         visibility_warning: Adding a wiki page makes its content visible to everyone who can export this artefact, even if they cannot access the wiki page itself.
     page_nr_footer: Sida %{page} av %{total}
     template_artefact:
-      caption: Work package details rendered as a PMflex Artefact.
-      label: PMflex Artefact
+      caption: Information om arbetspaketet återgiven som en PMflex-artefakt.
+      label: PMflex-artefakt
     template_attributes:
       caption: Alla attribut som finns i det aktuella formuläret med standardmallen.
       label: Attribut och beskrivning
@@ -5945,7 +5946,7 @@ sv:
   permission_comment_news: Kommentera nyhet
   permission_commit_access: Läs- och skrivbehörighet till databasen (incheckning)
   permission_copy_projects: Duplicate projects
-  permission_copy_projects_explanation: Allows copying all project data, including content and attachments the user cannot view in the source project. The role can effectively grant access to all copied data depending on the role in the new project. It also allows creating projects from templates.
+  permission_copy_projects_explanation: Tillåter kopiering av alla projektdata, även innehåll och bilagor som användaren inte kan se i källprojektet. Beroende på användarens roll i det nya projektet kan detta i praktiken ge åtkomst till alla kopierade data. Rollen tillåter också att projekt skapas från mallar.
   permission_copy_work_packages: Duplicera arbetspaket
   permission_create_backup: Skapa säkerhetskopior
   permission_create_user: Skapa användare
@@ -6213,13 +6214,13 @@ sv:
       shared: Delade projektlistor
     phase_status:
       description:
-        completed: This will also mark all previous phases as complete.
-        in_progress: This will complete all previous phases and mark future phases as not started.
-        open: This will mark all future phases as not started.
+        completed: Detta markerar även alla tidigare faser som slutförda.
+        in_progress: Detta slutför alla tidigare faser och markerar framtida faser som inte påbörjade.
+        open: Detta markerar alla framtida faser som inte påbörjade.
       title:
         completed: Completed
         in_progress: In progress
-        open: Not started
+        open: Inte påbörjad
     settings:
       actions:
         label_disable_all: Inaktivera alla
@@ -6245,11 +6246,11 @@ sv:
           no_status_when_submitted: Det gick inte att aktivera begäran om projektinitiering eftersom arbetspaketstypen %{type} kräver minst en associerad status. Aktivera minst ett statusarbetsflöde för denna arbetspaketstyp.
           no_work_package_type: Det gick inte att aktivera begäran om projektinitiering eftersom den kräver minst en aktiv arbetspaketstyp och projektet saknar sådana. Lägg till minst en arbetspaketstyp i projektet.
         export:
-          description_attachment_export: The generated artefact will be saved as a PDF attachment to the artefact work package.
-          description_file_link_export: The artefact work package will have a file link to a PDF stored in an external file storage. Requires a working file storage with automatically-managed project folders for this project. At the moment only Nextcloud file storages are supported.
+          description_attachment_export: Den genererade artefakten sparas som en PDF-bilaga i arbetspaketet för artefakten.
+          description_file_link_export: Arbetspaketet för artefakten får en fillänk till en PDF som lagras i en extern fillagring. Det krävs en fungerande fillagring med automatiskt hanterade projektmappar för det här projektet. För närvarande stöds bara Nextcloud-fillagringar.
           description_file_storage_selection: Välj vilken av de konfigurerade externa fillagringarna som ska användas.
           external_file_storage: Extern fillagring
-          label_artefact_export: Artefact export
+          label_artefact_export: Exportera artefakt
           label_attachment_export: Spara som filbilaga till arbetspaket
           label_file_link_export: Ladda upp fil till extern fillagring och lägg till fillänk i arbetspaket
           pdf_file_storage: PDF-fillagring
@@ -6379,7 +6380,7 @@ sv:
             nothing_affected: Inga fält eller statusar påverkas.
             status_count:
               one: "%{count} work package"
-              other: "%{count} work packages"
+              other: "%{count} arbetspaket"
             table_suffix: "(tabell)"
             value_count:
               one: "%{count} work package has a value"
@@ -6414,14 +6415,14 @@ sv:
     status:
       button_edit: Redigera status
     wizard:
-      create_artefact_storage_error: Failed to store artefact in file storage
-      create_artefact_work_package_error: Failed to create artefact work package
+      create_artefact_storage_error: Det gick inte att lagra artefakten i fillagringen
+      create_artefact_work_package_error: Det gick inte att skapa arbetspaketet för artefakten
       no_custom_fields_html: Det här projektet har inga projektattribut aktiverade för guiden. Aktivera minst ett i <a href="%{link}">projektinställningarna</a>.
       no_help_text: Det finns ingen hjälptext definierad för det här attributet.
       progress_label: "%{current} av %{total}"
       sections: Avsnitt
       sidebar_content_title: Innehåll
-      success: Project attributes saved and artefact work package created successfully.
+      success: Projektattributen har sparats och arbetspaketet för artefakten har skapats.
       title: Begäran om projektinitiering
   pwa:
     offline:
@@ -6429,14 +6430,14 @@ sv:
       headline: You’re offline
       headline_online: You’re back online
       reloading: Reloading…
-      retry: Retry
+      retry: Försök igen
       retrying: Retrying…
       status_checking: Checking your connection…
       status_restored: Connection restored. Reloading…
       status_still: Still offline. We’ll try again in a moment.
       title: Offline
     push:
-      all_read_title: No unread notifications
+      all_read_title: Inga olästa aviseringar
       fallback_title: New activity in OpenProject
       group_title:
         one: "%{count} update"
@@ -6467,19 +6468,19 @@ sv:
           description: Sortera %{plural} efter ett eller flera sorteringskriterier. Den tidigare sorteringen går förlorad.
           heading: Automatisk
     filter_summary:
-      between: "%{field} %{operator} %{lower} and %{upper}"
-      current_work_package: current work package
-      from: "%{field} is on or after %{date}"
+      between: "%{field} %{operator} %{lower} och %{upper}"
+      current_work_package: aktuellt arbetspaket
+      from: "%{field} gäller från och med %{date}"
       relative:
-        ago: "%{field} is %{duration} ago"
-        in: "%{field} is in %{duration}"
-        in_less_than: "%{field} is in less than %{duration}"
-        in_more_than: "%{field} is in more than %{duration}"
-        less_than_ago: "%{field} is less than %{duration} ago"
-        more_than_ago: "%{field} is more than %{duration} ago"
-      unavailable_filter: Unavailable filter
-      unavailable_value: Unavailable value
-      until: "%{field} is on or before %{date}"
+        ago: "%{field} för %{duration} sedan"
+        in: "%{field} om %{duration}"
+        in_less_than: "%{field} om mindre än %{duration}"
+        in_more_than: "%{field} om mer än %{duration}"
+        less_than_ago: "%{field} för mindre än %{duration} sedan"
+        more_than_ago: "%{field} för mer än %{duration} sedan"
+      unavailable_filter: Otillgängligt filter
+      unavailable_value: Otillgängligt värde
+      until: "%{field} gäller till och med %{date}"
       with_values: "%{field} %{operator} %{values}"
       without_values: "%{field} %{operator}"
   query:
@@ -6623,7 +6624,7 @@ sv:
         other: 'This role is still attributed to %{count} members:'
       heading_unused: Vill du verkligen ta bort rollen ”%{name}”?
       losing_project_access:
-        one: Out of these users, %{count} will lose access to projects in which this was their only role. Are you sure you want to delete this role?
+        one: Av dessa användare förlorar %{count} åtkomsten till projekt där detta var deras enda roll. Vill du verkligen ta bort rollen?
         other: Av dessa användare förlorar %{count} åtkomsten till projekt där detta var deras enda roll. Vill du verkligen ta bort rollen?
         zero: Ingen av dessa användare förlorar åtkomsten till något av sina projekt. Vill du verkligen ta bort rollen?
       show_memberships: Visa alla medlemskap med den här rollen
@@ -6912,9 +6913,9 @@ sv:
   setting_work_package_multiple_versions: Flera målversioner
   setting_work_package_properties: Egenskaper för arbetspaket
   setting_work_package_startdate_is_adddate: Använda aktuellt datum som startdatum för nya arbetspaket
-  setting_work_packages_identifier_classic: Instansövergripande nummersekvens (standard)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Varje arbetspaket får ett löpnummer som börjar med 1 (till exempel #1234). Numren är unika inom instansen och förblir oförändrade även om arbetspaket flyttas mellan projekt.'
-  setting_work_packages_identifier_semantic: Projektbaserade semantiska identifierare
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Varje projekt har en unik projektidentifierare som läggs före ett nummer (till exempel PROJ-11). Numreringen i varje projekt börjar med 1. Om ett arbetspaket flyttas till ett annat projekt genereras en ny identifierare, men den gamla fortsätter att fungera.
   setting_work_packages_projects_export_limit: Exportgräns för arbetspaket/projekt
   setting_work_packages_projects_export_limit_text: 'Största antal arbetspaket eller projekt som kan ingå i en enskild export. Större exporter kapas vid denna gräns.
@@ -7036,12 +7037,12 @@ sv:
         confirmation_message: Guiden för projektinitieringsbegäran kommer inte längre att vara tillgänglig för nya projekt som baseras på denna mall. Projektledare och projektägare måste konfigurera och fylla i relevant information manuellt i projektöversikten.
         heading: Inaktivera denna begäran om projektinitiering?
         title: Inaktivera begäran om projektinitiering
-      header_description: 'OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and create a PDF artefact as a result.
+      header_description: 'OpenProject kan skapa en stegvis guide som hjälper projektledare att fylla i en begäran om projektinitiering. Du kan välja vilka projektattribut som ska ingå och skapa en PDF-artefakt som resultat.
 
         '
       name:
-        artefact_name: Artefact name
-        artefact_name_caption: Choose the name for this artefact that your project management framework recommends.
+        artefact_name: Artefaktnamn
+        artefact_name_caption: Välj namnet på artefakten som rekommenderas av projektledningsramverket.
         options:
           project_creation_wizard: Guide för projektskapande
           project_initiation_request: Begäran om projektinitiering
@@ -7061,8 +7062,8 @@ sv:
           Du skickade in en begäran om projektinitiering för **%{project_name}**. Den väntar nu på granskning.
           Klicka på länken nedan för att komma åt arbetspaketet med din begäran.
         confirmation_email_text: Text i bekräftelsemeddelande
-        description: When a user submits a project initiation request, a new work package will be created with the request artefact attached as a PDF file. The settings below define the type, status and assignee for this new work package.
-        description_template: "**This work package was automatically created upon completion of the %{wizard_name} workflow.** A PDF artefact containing all submitted information has been generated and attached to this work package for reference and audit purposes. If you need to update or re-run the initiation steps, you can reopen the wizard at any time by using the link below:\n"
+        description: När en användare skickar in en begäran om projektinitiering skapas ett nytt arbetspaket med den inskickade artefakten bifogad som PDF. Inställningarna nedan anger typen, statusen och användaren som tilldelas det nya arbetspaketet.
+        description_template: "**Det här arbetspaketet skapades automatiskt när arbetsflödet %{wizard_name} slutfördes.** En PDF-artefakt med all information som skickades in har skapats och bifogats arbetspaketet för dokumentation och spårbarhet. Om du behöver uppdatera eller köra initieringsstegen igen kan du när som helst öppna guiden på nytt med länken nedan:\n"
         send_confirmation_email: Skicka ett bekräftelsemeddelande till användaren som skickade in begäran om projektinitiering
         status_when_submitted: Status vid inskickning
         status_when_submitted_caption: Den status som det genererade arbetspaketet övergår till när begäran skickas in.
@@ -7070,7 +7071,7 @@ sv:
         work_package_comment_caption: Den tilldelade som väljs ovan @omnämns automatiskt i kommentaren.
         work_package_comment_default: En begäran om projektinitiering för **%{project_name}** har skickats in och väntar på granskning.
         work_package_type: Arbetspaketstyp
-        work_package_type_caption: The work package type that should be used to store the completed artefact.
+        work_package_type_caption: Arbetspaketstypen som ska användas för att lagra den färdiga artefakten.
       wizard_status_button:
         project_creation_wizard: Öppna guiden för projektskapande
         project_initiation_request: Öppna begäran om projektinitiering
@@ -7090,7 +7091,7 @@ sv:
         heading: Ny fas
       no_gate: Ingen grind
       non_defined: Inga faser är definierade för närvarande.
-      order_changed: Order successfully changed.
+      order_changed: Ordningen har ändrats.
       phase_gates: Fasgrindar
       section_header: Faser
       start_gate: Startgrind
@@ -7114,7 +7115,7 @@ sv:
       label_open_move_to_section_dialog: Move to section…
       move_to_section_dialog_component:
         description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
-        title: Move to section
+        title: Flytta till avsnitt
       show_component:
         label_add_attribute: Lägg till ett användarattribut
         label_edit_section: Redigera titel
@@ -7249,9 +7250,9 @@ sv:
         <br>
         <strong>Obs!</strong> Ärvda värden (t.ex. från underordnade objekt eller relationer) tillämpas fortfarande.
       used_by_workflows:
-        one: This status is used by %{count} workflow.
-        other: This status is used by %{count} workflows.
-      view_workflows_button: View workflows
+        one: Den här statusen används i %{count} arbetsflöde.
+        other: Den här statusen används i %{count} arbetsflöden.
+      view_workflows_button: Visa arbetsflöden
     index:
       could_not_be_moved: Det gick inte att flytta statusen.
       headers:
@@ -7262,8 +7263,8 @@ sv:
       no_results_title_text: Det finns för närvarande inga statusar för arbetspaket.
       status_actions: Statusåtgärder
       workflows_count:
-        one: "%{count} workflow"
-        other: "%{count} workflows"
+        one: "%{count} arbetsflöde"
+        other: "%{count} arbetsflöden"
   support:
     array:
       sentence_connector: och
@@ -7431,8 +7432,8 @@ sv:
       short: "%d %b %H:%M:%S"
       time: "%H:%M:%S"
     pm: em
-    relative_ago: "%{time} ago"
-    relative_at: "%{relative} at %{time}"
+    relative_ago: för %{time} sedan
+    relative_at: "%{relative} kl. %{time}"
     with_utc_offset: "%{time} (UTC%{offset})"
   timeframe:
     end: till
@@ -7462,6 +7463,8 @@ sv:
     help_and_support: Hjälp och support
   total_progress: Totalt klart
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Inga objekt
   types:
     aspect_descriptions:
@@ -7476,8 +7479,8 @@ sv:
           type: These are the fields project members see when creating or editing a work package of this type. You can choose to deactivate fields you would like to hide.
           variant: These are the fields project members see when creating or editing a work package of this variant. You can choose to deactivate fields you would like to hide.
         new:
-          type: These are the fields that a project member sees when creating or editing a work package of this type. You can choose to deactivate fields you would like to hide.
-          variant: These are the fields that a project member sees when creating or editing a work package of this variant. You can choose to deactivate fields you would like to hide.
+          type: Det här är de fält som en projektmedlem ser när hen skapar eller redigerar ett arbetspaket av den här typen. Du kan inaktivera fält som ska döljas.
+          variant: Det här är de fält som en projektmedlem ser när hen skapar eller redigerar ett arbetspaket av den här varianten. Du kan inaktivera fält som ska döljas.
       pdf: Choose which PDF templates are available when generating the PDF of work packages that use these settings. Each template defines the layout and which attributes appear in the PDF. The first template in the list is the default.
       project_attributes: Choose which project attributes appear in work packages. Project members with permission can view and edit them in the work package's Project attributes tab.
       projects:
@@ -7536,7 +7539,7 @@ sv:
       placeholder_description: Det här steget blir tillgängligt snart.
       progress_label: Steg %{number} av %{total}
       start:
-        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
+        more_information: Läs [handledningen](video) eller [dokumentationen](docs) för mer information.
         next_heading: What happens next?
         submit: Starta
         type:
@@ -7548,11 +7551,11 @@ sv:
           options_heading: Settings and objects
           options_intro: A type is made up of two kinds of building blocks.
           settings_description: Details, defaults, project attributes, projects and PDF export belong to the type itself. You configure them directly for this type.
-          settings_title: Settings
+          settings_title: Inställningar
         variant:
           heading: Skapa en ny variant
           inherit_description: The variant uses the parent type's settings. Any changes to the parent type are automatically reflected in the variant.
-          inherit_title: Use the same settings as the type
+          inherit_title: Använd samma inställningar som typen
           lead_html: You are about to create a new variant of <b>%{type_name}</b> in your instance. A variant is an alternative version of a work package type. It starts with the configuration of the original type and lets you adapt individual settings without creating an entirely new type.
           manual_description: Start with a copy of the parent type's current settings and customize them independently, or start from scratch. Changes to the parent type will not affect this configuration.
           manual_title: Manual configuration
@@ -7611,13 +7614,13 @@ sv:
           file_link:
             caption: Den genererade PDF-filen laddas upp till projektets automatiskt hanterade Nextcloud-lagring och länkas från arbetspaketet. Arbetspaket i projekt utan sådan lagring hoppas över.
             label: Ladda upp fil till extern fillagring och lägg till fillänk i arbetspaket
-          intro: Automatically generate a PDF artefact of a work package of this type whenever its status changes.
-          invalid_mode: Invalid artefact export mode.
-          label: Automatic artefact export
+          intro: Skapa automatiskt en PDF-artefakt av ett arbetspaket av den här typen när dess status ändras.
+          invalid_mode: Ogiltigt läge för artefaktexport.
+          label: Automatisk artefaktexport
           off_mode:
             caption: Ingen PDF genereras automatiskt.
             label: Av
-          section_title: Automatic artefact export
+          section_title: Automatisk artefaktexport
           unavailable: inte tillgänglig, ingen automatiskt hanterad Nextcloud-lagring är konfigurerad
         pdf_export_templates:
           actions:
@@ -7625,7 +7628,7 @@ sv:
             label_enable_all: Aktivera alla
             label_toggle_template: Växla %{template}
           label: Mallar för PDF-export
-          order_changed: Order successfully changed.
+          order_changed: Ordningen har ändrats.
         tab: Generera PDF
         templates:
           readonly_error: Kan inte ändras när den är länkad till en källtyp.
@@ -7646,7 +7649,7 @@ sv:
         delete_group: Ta bort avsnitt
         drag_to_activate: Dra fält härifrån för att aktivera dem
         drag_to_reorder: Dra för att ändra ordning
-        edit_custom_field: Edit custom field
+        edit_custom_field: Redigera anpassat fält
         edit_query: Redigera fråga
         empty_group_hint: Dra attribut hit
         exclusions:
@@ -7659,20 +7662,20 @@ sv:
         invalid_attribute_groups: Formulärets nyttolast är ogiltig.
         invalid_query: Konfigurationen för den inbäddade frågan är ogiltig.
         label_group: Sektion
-        move_failed: The move could not be saved. Please reload the page and try again.
+        move_failed: Det gick inte att spara flytten. Läs in sidan igen och försök på nytt.
         no_inactive_attributes: Inga inaktiva attribut
         not_found: Den begärda formulärposten hittades inte.
         query_group_label: Tabell med relaterade arbetspaket
         query_summary:
           baseline:
-            between: Changes between %{from} and %{to}
-            since: Changes since %{time}
-          unavailable: Configuration unavailable
+            between: Ändringar mellan %{from} och %{to}
+            since: Ändringar sedan %{time}
+          unavailable: Konfigurationen är inte tillgänglig
         remove_attribute: Ta bort från avsnitt
         rename_group: Döp om sektion
         required:
           already_required_globally: Det här anpassade fältet är obligatoriskt för alla typer.
-          excluded: Switch this custom field on before requiring it for this type.
+          excluded: Aktivera det anpassade fältet innan du gör det obligatoriskt för den här typen.
           for_variant: Required for this type
           globally: Krävs
           globally_hint: Ändra detta i det anpassade fältet
@@ -7685,7 +7688,7 @@ sv:
         reset_title: Återställ formulär
         reset_to_defaults: Återställ formulär
         row_actions: Radåtgärder
-        save_failed: The change could not be saved. Please reload the page and try again.
+        save_failed: Det gick inte att spara ändringen. Läs in sidan igen och försök på nytt.
         tab: Formulär
         untitled_group: Namnlös grupp
       overview:
@@ -7761,7 +7764,7 @@ sv:
           success: Konfigurationen har kopierats.
         exclusions:
           not_inherited: Den här konfigurationen ärvs inte, så det finns inget att undanta. Redigera konfigurationen direkt i stället.
-          required: A required custom field cannot be switched off.
+          required: Ett obligatoriskt anpassat fält kan inte inaktiveras.
           unknown_aspect: Okänt konfigurationsavsnitt "%{aspect}".
         inherited:
           configure_manually: Konfigurera manuellt
@@ -7806,7 +7809,7 @@ sv:
               label: Standardinställningar
             empty:
               caption: Konfigurera allt från grunden med en tom konfiguration.
-              label: Start from scratch
+              label: Börja från grunden
           success: Konfigurationsläget har bytts.
           title: Manuell konfiguration
         parent_suffix: "(överordnad)"
@@ -7825,9 +7828,9 @@ sv:
           description: De projekt som använder den här varianten byts till den variant du väljer nedan innan den här varianten tas bort.
           title: Ta bort %{name}
           unused:
-            description: The variant will be deleted permanently. This action cannot be undone.
-            heading: Delete variant '%{name}'?
-            title: Delete variant
+            description: Varianten tas bort permanent. Åtgärden kan inte ångras.
+            heading: Ta bort varianten ”%{name}”?
+            title: Ta bort variant
         filter: Filtrera efter text
         filter_no_results: Inga varianter matchar filtret
         global_section:
@@ -8416,7 +8419,7 @@ sv:
           invalid_timestamp: must be a date and time written as YYYY-MM-DDTHH:MM:SSZ.
           not_created: could not be created, and no reason was reported.
           too_many_cells: has %{count} cells but the header has %{expected}. A value containing the separator has to be quoted.
-          unknown: does not exist.
+          unknown: finns inte.
           unknown_in_project: does not exist in this project.
           unknown_user: does not match a user. Use the email address the user signs in with.
         template:
@@ -8542,8 +8545,8 @@ sv:
         message: Inget arbetsflöde är konfigurerat för rollen 'Arbetspaketsredigerare'. Utan ett arbetsflöde kan användaren som arbetspaketet delas med inte ändra dess status. Arbetsflöden kan kopieras. Välj en källtyp (t.ex. 'Uppgift') och en källroll (t.ex. 'Medlem'). Välj sedan måltyperna. Till att börja med kan du välja alla typer som mål. Välj slutligen rollen 'Arbetspaketsredigerare' som mål och klicka på 'Kopiera'. När standardinställningarna har skapats kan du finjustera arbetsflödena på samma sätt som för andra roller.
         title: Arbetsflöde saknas för delning av arbetspaket
     split_view:
-      new_work_package: New work package
-      work_package_details: Work package details
+      new_work_package: Nytt arbetspaket
+      work_package_details: Information om arbetspaketet
     summary:
       reports:
         assigned_to:
@@ -8574,7 +8577,7 @@ sv:
       select:
         caption: The type uses the status transitions of the workflow you pick here.
         label: Workflow
-        placeholder: Select a workflow…
+        placeholder: Välj ett arbetsflöde…
       title: Byt arbetsflöde
     copies:
       form:
@@ -8591,7 +8594,7 @@ sv:
         other: This workflow is currently used by %{count} types and variants. Please select a new workflow to replace it with.
       body_not_in_use: This workflow will be permanently deleted. This action is not reversible.
       button: Delete workflow
-      confirmation_checkbox_label: I understand that this action is not reversible.
+      confirmation_checkbox_label: Jag förstår att åtgärden inte kan ångras.
       no_replacement: This workflow is in use and cannot be deleted because there is no other workflow to replace it with.
       replace_caption: The selected workflow will be applied to all types and variants listed above.
       replace_label: Replace with workflow
@@ -8681,7 +8684,7 @@ sv:
         caption_html: Arbetsflödet %{name} används av följande typer och varianter.
         title: Arbetsflöde som används av typer
         variant_of: Variant av %{type}
-        variant_of_html: Variant of %{type}
+        variant_of_html: Variant av %{type}
         variants: Varianter
       unused: Ingen typ eller variant använder det här arbetsflödet ännu.
       used_by_types:

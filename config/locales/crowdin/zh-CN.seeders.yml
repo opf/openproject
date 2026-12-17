@@ -190,21 +190,21 @@ zh-CN:
                 options:
                   name: 入门指南
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    欢迎您的加入！建议您尝试以下几项操作，开始使用 OpenProject。
 
-                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
+                    通过[导览]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true)探索最重要的功能。
 
-                    _Try the following steps:_
+                    _请尝试以下步骤：_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
-                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
-                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
-                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
-                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
-                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *邀请新成员加入项目*：&rightarrow; 在项目导航中前往[成员]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members)。
+                    2. *查看项目中的工作*：&rightarrow; 在项目导航中前往[工作包]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages)。
+                    3. *创建新工作包*：&rightarrow; 前往[工作包 &rightarrow; 创建]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new)。
+                    4. *创建和更新项目计划*：&rightarrow; 在项目导航中前往[项目计划]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan)。
+                    5. *激活更多模块*：&rightarrow; 前往[项目设置 &rightarrow; 模块]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules)。
+                    6. *完成项目中的任务*：&rightarrow; 前往[工作包 &rightarrow; 任务]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks)。
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    您可以在此处找到我们的[用户指南](https://www.openproject.org/docs/user-guide/)。
+                    如有任何问题或需要支持，请告诉我们。联系我们：[support[at]openproject.com](mailto:support@openproject.com)。
               item_5:
                 options:
                   name: 工作包
@@ -264,14 +264,14 @@ zh-CN:
               wiki:
                 title: 版本 1.0
                 content: |
-                  ### Release 1.0
+                  ### 版本 1.0
 
-                  _Please document here what this release contains._
+                  _请在此处记录此版本包含的内容。_
 
-                  * The work packages of this release are the ones with the target version 1.0.
-                  * The release date is the date of the *Release v1.0* milestone.
-                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
-                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
+                  * 此版本的工作包是目标版本为 1.0 的工作包。
+                  * 发布日期为 *版本 v1.0* 里程碑的日期。
+                  * 打开[路线图]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap)可跟踪所有版本的进度。
+                  * 打开[项目设置 &rightarrow; 版本]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions)可将其他 Wiki 页面关联到某个版本。
           categories:
             item_0: 第1类(在项目设置中更改)
           queries:
@@ -306,21 +306,21 @@ zh-CN:
                 options:
                   name: 入门指南
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    欢迎您的加入！建议您尝试以下几项操作，开始使用 OpenProject。
 
-                    _Try the following steps:_
+                    _请尝试以下步骤：_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
-                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
-                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
-                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
-                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
-                    6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
-                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
+                    1. *邀请新成员加入项目*：&rightarrow; 在项目导航中前往[成员]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members)。
+                    2. *查看产品积压工作和冲刺积压工作*：&rightarrow; 在项目导航中前往[积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。
+                    3. *创建冲刺*：&rightarrow; 前往[积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)，点击“+ 冲刺”创建新冲刺。将工作包从积压工作移至冲刺，以规划待完成的工作。准备就绪后，点击“开始冲刺”。
+                    4. *查看冲刺面板*：&rightarrow; 前往[面板]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; 点击冲刺名称，打开该冲刺的面板。
+                    5. *创建新工作包*：&rightarrow; 前往[工作包 &rightarrow; 创建]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new)。
+                    6. *创建和更新项目计划*：&rightarrow; 在项目导航中前往[项目计划](##query:scrum_project__query__project_plan)。
+                    7. *激活更多模块*：&rightarrow; 前往[项目设置 &rightarrow; 模块]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules)。
 
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    您可以在此处找到我们的[用户指南](https://www.openproject.org/docs/user-guide/)。
+                    如有任何问题或需要支持，请告诉我们。联系我们：[support[at]openproject.com](mailto:support@openproject.com)。
               item_5:
                 options:
                   name: 工作包
@@ -379,51 +379,51 @@ zh-CN:
             item_16:
               subject: 版本 v2.0
           wiki: |
-            ### Sprint planning meeting
+            ### 冲刺计划会议
 
-            _Please document here topics to the Sprint planning meeting_
+            _请在此处记录冲刺计划会议的议题_
 
-            * Time boxed (8 h)
-            * Input: Product Backlog
-            * Output: Sprint Backlog
+            * 时间盒（8 h）
+            * 输入：产品积压工作
+            * 输出：冲刺积压工作
 
-            * Divided into two additional time boxes of 4 h:
+            * 分为两个各 4 h 的时间盒：
 
-                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
-                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
-
-
-            ### Daily Scrum meeting
-
-            _Please document here topics to the Daily Scrum meeting_
-
-            * Short, daily status meeting of the team.
-            * Time boxed (max. 15 min).
-            * Stand-up meeting to discuss the following topics from the Task board.
-                * What do I plan to do until the next Daily Scrum?
-                * What has blocked my work (Impediments)?
-            * Scrum Master moderates and notes down Sprint Impediments.
-            * Product Owner may participate may participate in order to stay informed.
-
-            ### Sprint Review meeting
-
-            _Please document here topics to the Sprint Review meeting_
-
-            * Time boxed (4 h).
-            * A maximum of one hour of preparation time per person.
-            * The team shows the product owner and other interested persons what has been achieved in this sprint.
-            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
-            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
-            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
+                * 产品负责人向团队介绍[产品积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)及其优先级，并说明冲刺目标，团队必须对此达成一致。双方共同确定产品积压工作中团队将在下一个冲刺中处理的议题的优先级。团队承诺完成所讨论的交付内容。
+                * 团队在没有产品负责人参与的情况下自主进行详细规划，并将所讨论的需求拆分为任务，形成[冲刺积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。
 
 
-            ### Sprint Retrospective
+            ### 每日 Scrum 会议
 
-            _Please document here topics to the Sprint Retrospective meeting_
+            _请在此处记录每日 Scrum 会议的议题_
 
-            * Time boxed (3 h).
-            * After Sprint Review, will be moderated by Scrum Master.
-            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
+            * 团队每日简短的状态会议。
+            * 时间盒（最长 15 分钟）。
+            * 站立会议，讨论任务板中的以下议题。
+                * 在下一次每日 Scrum 之前，我计划做什么？
+                * 什么阻碍了我的工作（障碍）？
+            * Scrum Master 主持会议并记录冲刺障碍。
+            * 产品负责人可以参加，以便及时了解情况。
+
+            ### 冲刺评审会议
+
+            _请在此处记录冲刺评审会议的议题_
+
+            * 时间盒（4 h）。
+            * 每人最多一小时的准备时间。
+            * 团队向产品负责人和其他相关人员展示本次冲刺取得的成果。
+            * 重要：不使用模拟原型，也不使用 PowerPoint！只演示已完成的产品功能（增量）。
+            * 欢迎产品负责人、利益相关者及其他人员提供反馈，这些反馈将纳入后续工作。
+            * 产品负责人根据所演示的功能，决定是上线此增量还是继续开发。这样可以尽早获得 ROI。
+
+
+            ### 冲刺回顾
+
+            _请在此处记录冲刺回顾会议的议题_
+
+            * 时间盒（3 h）。
+            * 在冲刺评审之后进行，由 Scrum Master 主持。
+            * 团队讨论本次冲刺：哪些方面进展顺利，哪些方面需要改进，以便在下一个冲刺中更高效，甚至更有乐趣。
       statuses:
         item_0:
           name: 新增

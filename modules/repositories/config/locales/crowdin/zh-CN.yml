@@ -116,7 +116,7 @@ zh-CN:
       updated_at: "%{date_time} 更新。"
       updated_by: 最后由 %{name} 更新。
     merge_request_component:
-      job_list_title: Jobs of the pipeline
+      job_list_title: 流水线作业
       pipeline_statuses:
         canceled: 已取消
         canceling: 正在取消
@@ -131,7 +131,7 @@ zh-CN:
         success: 成功
         waiting_for_callback: 正在等待回调
         waiting_for_resource: 正在等待资源
-      show_pipeline_details: Show pipeline details
+      show_pipeline_details: 显示流水线详细信息
       states:
         closed: 已关闭
         locked: 已锁定

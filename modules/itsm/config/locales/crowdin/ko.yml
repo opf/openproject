@@ -57,7 +57,7 @@ ko:
               fetch_in_progress: 사서함을 이미 확인하고 있습니다.
               inactive: 사서함이 일시 중지되었습니다.
               processing_failed: 이메일을 처리할 수 없습니다. 이메일은 메일함에 그대로 남아 있으며 다시 시도됩니다. 자세한 내용은 OpenProject 작업자 로그를 확인하세요.
-              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              reply_not_added: 헬프 데스크 사용자가 작업 패키지에 댓글을 달 수 없는 등의 이유로 답장을 작업 패키지에 추가할 수 없습니다. 이메일은 메일함에 그대로 남아 있으며 다시 시도됩니다. 자세한 내용은 OpenProject 작업자 로그를 확인하세요.
               server_error: '메일 서버에서 오류를 반환했습니다: %{server_message}'
               timeout: 메일 서버의 응답이 중단되었습니다.
               tls_failed: 메일 서버와의 보안 연결을 설정할 수 없습니다. 인증서를 확인하십시오.
@@ -110,46 +110,46 @@ ko:
         received: 귀하의 요청 "%{subject}" 내용을 접수하였으며 등록 번호는 %{id} 입니다.
         reply: 요청에 정보를 추가하려면 이 이메일에 답장하십시오.
     inbound_emails:
-      not_attached: 'Not attached: %{files}'
+      not_attached: '첨부되지 않음: %{files}'
       not_attached_reasons:
-        failed: could not be saved
-        file_too_large: larger than %{size}
-        not_allowed: attachments not allowed on this work package
-        not_allowlisted: file type not allowed
+        failed: 저장할 수 없음
+        file_too_large: "%{size} 초과"
+        not_allowed: 이 작업 패키지에는 첨부 파일이 허용되지 않음
+        not_allowlisted: 허용되지 않는 파일 형식
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+          email_caption: '이 메일함의 이메일 주소는 발신 이메일의 `reply_to` 헤더를 설정하는 데 사용됩니다.
 
             '
-          incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+          incoming_email: 들어오는 이메일
+          incoming_email_description: '들어오는 이메일에 사용할 IMAP 메일함을 구성합니다. OpenProject는 처리할 수 없는 이메일을 받은 편지함에 남겨 두며, 남은 이메일은 프로젝트 관리자가 처리해야 합니다.
 
             '
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+          outgoing_email: 발신 이메일
+          outgoing_email_description: 발신 이메일에 사용할 SMTP 서버 세부 정보를 구성합니다.
+          sender_email_caption: '이 메일함의 이메일 주소는 발신 이메일의 보낸 사람 주소로 표시됩니다.
 
             '
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        helpdesk_disabled: '헬프 데스크 기능이 전체 인스턴스에서 비활성화되어 있습니다. 시스템 관리자에게 문의하세요.
 
           '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+        mail_server_configuration_missing: 'IMAP 및 SMTP 메일 서버 구성이 불완전하거나 없습니다. 시스템 관리자에게 문의하세요.
 
           '
-        mailbox_configuration: Mailbox configuration
+        mailbox_configuration: 메일함 구성
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
+        description: 들어오는 이메일을 받을 IMAP 메일함을 구성합니다.
+        edit: 들어오는 메일 구성 편집
+        title: 들어오는 이메일
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: 발신 이메일을 보낼 SMTP 메일함을 구성합니다.
+        edit: 발신 메일 구성 편집
+        title: 발신 이메일
   label_email_without_subject: "(제목 없음)"
-  label_email_without_text: "(no text)"
+  label_email_without_text: "(텍스트 없음)"
   label_helpdesk: 헬프 데스크
   label_helpdesk_role: 헬프 데스크
   label_helpdesk_user: 헬프 데스크

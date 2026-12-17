@@ -1087,7 +1087,7 @@ fr:
         work_package:
           attributes:
             assigned_to:
-              does_not_exist: The specified assignee does not exist.
+              does_not_exist: La personne responsable indiquée n'existe pas.
               format: "%{message}"
             category:
               does_not_exist: La catégorie spécifiée n'existe pas.
@@ -3345,6 +3345,7 @@ fr:
       department_created: Le service a été créé.
       user_added: L'utilisateur a été ajouté au service.
       user_removed: L'utilisateur a été supprimé du service.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Déplacer l'utilisateur
       description: L'utilisateur %{user} est actuellement membre du service %{from_department}. Si vous le déplacez, il sera retiré de ce service.
@@ -4052,30 +4053,30 @@ fr:
         '18_1':
           new_features_list:
             line_0:
-              description: Use project-specific values while maintaining central administrative control (Premium plan).
-              title: Custom fields
+              description: Utilisez des valeurs spécifiques au projet tout en conservant un contrôle administratif centralisé (offre Premium).
+              title: Champs personnalisés
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Find work packages by meaning, not just keywords (Professional plan).
-              title: Semantic search
+              description: Trouvez des lots de travaux par leur sens, et pas seulement par mots-clés (offre Professional).
+              title: Recherche sémantique
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Visualize schedule changes with Baseline (Basic plan).
-              title: Gantt charts
+              description: Visualisez les modifications du planning avec Baseline (offre Basic).
+              title: Diagrammes de Gantt
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              description: Modifiez des documents même hors ligne ; ajoutez des formules mathématiques et des blocs de code avec coloration syntaxique.
               title: Documents
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
-              title: Text assistant
+              description: Affinez les réponses générées par l'IA en configurant le modèle, le niveau de réflexion et la température (offre Professional).
+              title: Assistant de texte
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Migrate additional data, including story points, reporters and votes.
+              description: Migrez des données supplémentaires, notamment les story points, les rapporteurs et les votes.
               title: Jira Migrator
               url: https://www.openproject.org/docs/release-notes/18-1-0/
-          new_features_title: 'The release contains various new features and improvements, such as:
+          new_features_title: 'Cette version contient diverses nouvelles fonctionnalités et améliorations, notamment :
 
             '
         header: Découvrez les nouvelles fonctionnalités et les mises à jour des produits.
@@ -6924,9 +6925,9 @@ fr:
   setting_work_package_multiple_versions: Plusieurs versions cibles
   setting_work_package_properties: Propriétés du lot de travaux
   setting_work_package_startdate_is_adddate: Utiliser la date actuelle comme date de début des nouveaux lots de travaux
-  setting_work_packages_identifier_classic: Séquence numérique à l'échelle de l'instance (par défaut)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Chaque lot de travaux reçoit un numéro séquentiel commençant à 1 (par exemple, #1234). Les numéros sont uniques au sein de l''instance et restent identiques même si les lots de travaux sont déplacés entre des projets.'
-  setting_work_packages_identifier_semantic: Identifiants sémantiques propres aux projets
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Chaque projet possède un identifiant de projet unique préfixé à un numéro (par exemple, PROJ-11). La numérotation de chaque projet commence à 1. Si un lot de travaux est déplacé vers un autre projet, un nouvel identifiant est généré, mais l'ancien continuera de fonctionner.
   setting_work_packages_projects_export_limit: Limite d'exportation des lots de travaux/projets
   setting_work_packages_projects_export_limit_text: 'Nombre maximal de lots de travaux ou de projets pouvant être inclus dans une même exportation. Les exportations plus volumineuses sont tronquées à cette limite.
@@ -7475,6 +7476,8 @@ fr:
     help_and_support: Aide et support
   total_progress: Progression totale
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Aucun élément
   types:
     aspect_descriptions:
