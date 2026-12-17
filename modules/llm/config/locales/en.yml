@@ -130,7 +130,7 @@ en:
         api_format_caption_stored: "Which API the server speaks. After changing it, refresh the model list on the Models tab."
         api_key_caption: "The key OpenProject authenticates with. Leave blank if the server requires no authentication."
         api_key_caption_discarded: "The key you entered was not saved and is not shown again. Enter it once more to save it."
-        api_key_caption_stored: "The stored key, masked. Clear the field to remove it, or enter a new one to replace it."
+        api_key_caption_stored: "To update the stored API key, clear this field to remove it, or enter a new one to replace it."
         base_url_caption: "The base URL of the server, for example https://example.com/v1."
         base_url_caption_locked: "To use another server, create a new provider."
         save_anyway: "Save anyway"
