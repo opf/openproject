@@ -86,7 +86,8 @@ module ::Webhooks
           link_to(
             helpers.op_icon("icon icon-edit button--link"),
             { controller: table.target_controller, action: :edit, webhook_id: webhook.id },
-            title: t(:button_edit)
+            title: t(:button_edit),
+            aria: { label: t(:button_edit_item, item: webhook.name) }
           )
         end
 
@@ -95,7 +96,8 @@ module ::Webhooks
             helpers.op_icon("icon icon-delete button--link"),
             { controller: table.target_controller, action: :destroy, webhook_id: webhook.id },
             data: { turbo_method: :delete, turbo_confirm: I18n.t(:text_are_you_sure) },
-            title: t(:button_delete)
+            title: t(:button_delete),
+            aria: { label: t(:button_delete_item, item: webhook.name) }
           )
         end
 

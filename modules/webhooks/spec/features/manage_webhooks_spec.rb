@@ -82,7 +82,7 @@ RSpec.describe "Manage webhooks through UI", :js do
 
       SeleniumHubWaiter.wait
       # Edit this webhook
-      find(".webhooks--outgoing-webhook-row-#{webhook.id} .icon-edit").click
+      click_link accessible_name: "Edit My webhook", exact: true
 
       SeleniumHubWaiter.wait
       # Check the other event
@@ -105,7 +105,7 @@ RSpec.describe "Manage webhooks through UI", :js do
       # Delete webhook
 
       accept_confirm do
-        find(".webhooks--outgoing-webhook-row-#{webhook.id} .icon-delete").click
+        click_link accessible_name: "Delete My webhook", exact: true
       end
 
       expect_flash(message: I18n.t(:notice_successful_delete))
