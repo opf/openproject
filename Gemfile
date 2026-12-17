@@ -205,7 +205,7 @@ gem "plaintext", "~> 0.4.0"
 
 gem "ruby-progressbar", "~> 1.13.0", require: false
 
-gem "mini_magick", "~> 5.4.0", require: false
+gem "mini_magick", "~> 5.4.1", require: false
 
 gem "validate_url"
 
