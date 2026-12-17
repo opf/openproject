@@ -28,9 +28,24 @@
 #++
 
 module CostQuery::WorkPackageCategoryJoin
-  SQL = <<~SQL.squish
+  JOIN_ALL = <<~SQL.squish
     LEFT OUTER JOIN work_package_categories
       ON work_package_categories.work_package_id = entries.entity_id
      AND entries.entity_type = 'WorkPackage'
   SQL
+
+  # With the feature off a work package is single-category, so the join is
+  # narrowed to the lowest-id category (what categories.first reads).
+  JOIN_SINGLE_CATEGORY = <<~SQL.squish
+    #{JOIN_ALL}
+     AND work_package_categories.category_id = (
+           SELECT MIN(lowest_category.category_id)
+           FROM work_package_categories lowest_category
+           WHERE lowest_category.work_package_id = entries.entity_id
+         )
+  SQL
+
+  def self.sql
+    Setting::WorkPackageMultipleCategories.active? ? JOIN_ALL : JOIN_SINGLE_CATEGORY
+  end
 end

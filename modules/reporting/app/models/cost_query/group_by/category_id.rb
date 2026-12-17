@@ -32,7 +32,7 @@ class CostQuery::GroupBy::CategoryId < Report::GroupBy::Base
   applies_for :label_work_package_attributes
 
   def self.table_joins
-    [[CostQuery::WorkPackageCategoryJoin::SQL]]
+    [[CostQuery::WorkPackageCategoryJoin.sql]]
   end
 
   def self.label

@@ -374,16 +374,25 @@ RSpec.describe CostQuery, :reporting_query_helper do
       end
       let!(:time_entry) { create(:time_entry, entity: work_package, project: project1) }
 
-      it "lists a work package under each of its categories" do
+      it "lists a work package under its lowest category while multiple categories is off" do
         query.group_by :category_id
         # work_package1 / work_package2 entries have no category (one group).
-        expect(query.result.size).to eq(3)
+        expect(query.result.size).to eq(2)
       end
 
-      it "combines the category filter and group-by on a single join" do
-        query.filter :category_id, operator: "=", value: [category1.id, category2.id]
-        query.group_by :category_id
-        expect(query.result.size).to eq(2)
+      context "with multiple categories enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        it "lists a work package under each of its categories" do
+          query.group_by :category_id
+          expect(query.result.size).to eq(3)
+        end
+
+        it "filters and groups by category together" do
+          query.filter :category_id, operator: "=", value: [category1.id, category2.id]
+          query.group_by :category_id
+          expect(query.result.size).to eq(2)
+        end
       end
     end
 

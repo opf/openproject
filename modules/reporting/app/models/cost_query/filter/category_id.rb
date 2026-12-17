@@ -31,7 +31,7 @@ class CostQuery::Filter::CategoryId < Report::Filter::Base
   applies_for :label_work_package_attributes
 
   def self.table_joins
-    [[CostQuery::WorkPackageCategoryJoin::SQL]]
+    [[CostQuery::WorkPackageCategoryJoin.sql]]
   end
 
   def self.label
@@ -46,7 +46,7 @@ class CostQuery::Filter::CategoryId < Report::Filter::Base
   end
 
   def apply_operator_to(query)
-    return super unless operator.to_s == "!"
+    return super unless excluding_categories?
 
     category_ids = sql_query_values(operator.arity).compact
     return super if category_ids.empty?
@@ -55,6 +55,10 @@ class CostQuery::Filter::CategoryId < Report::Filter::Base
   end
 
   private
+
+  def excluding_categories?
+    Setting::WorkPackageMultipleCategories.active? && operator.to_s == "!"
+  end
 
   # Excluding a category has to hide the work package entirely, even when it has other categories.
   def sql_excluding_categories(category_ids)

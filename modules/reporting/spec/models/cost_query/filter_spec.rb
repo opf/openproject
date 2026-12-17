@@ -448,7 +448,15 @@ RSpec.describe CostQuery, :reporting_query_helper do
           expect(CostQuery::Filter::CategoryId.label).to eq("Categories")
         end
 
-        context "with a work package in several categories" do
+        it "ignores a non-lowest category while multiple categories is off" do
+          create_work_package_with_time_entry(category_ids_replacements: [category1.id, category2.id])
+          query.filter :category_id, operator: "=", value: category2.id
+          expect(query.result.count).to eq(0)
+        end
+
+        context "with a work package in several categories",
+                with_flag: { work_package_multiple_categories: true },
+                with_settings: { work_package_multiple_categories: true } do
           let!(:work_package) do
             create_work_package_with_time_entry(category_ids_replacements: [category1.id, category2.id])
           end
@@ -459,7 +467,9 @@ RSpec.describe CostQuery, :reporting_query_helper do
             expect(query.result.count).to eq(1)
           end
 
-          it "counts the work package once per matching category" do
+          # OPEN POINT FND-178: same accepted over-count as for target versions;
+          # revisit FND-178 before changing this total.
+          it "counts the work package once per matching category (FND-178 over-count)" do
             query.filter :category_id, operator: "=", value: [category1.id, category2.id]
             expect(query.result.count).to eq(2)
           end
