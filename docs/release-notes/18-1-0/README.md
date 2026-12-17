@@ -24,6 +24,8 @@ Take a look at our release video showing the most important features introduced 
 
 ### Find work packages by meaning with semantic search
 
+[feature: semantic_search ]
+
 OpenProject 18.1 introduces semantic search. You no longer need to know the exact words in a work package to find it. Describe what you are looking for in your own words, and OpenProject finds work packages with a similar meaning.
 
 ![Search results in OpenProject showing keyword and semantic search results together](openproject-18-1-semantic-search.png)
@@ -43,6 +45,8 @@ Semantic search is available in the Professional plan. It requires an embedding 
 
 ### Use project-specific values for custom fields
 
+[feature: project_specific_list_values ]
+
 OpenProject 18.1 lets administrators keep one global list of values for a custom field and decide which values each project can use. This works for custom fields of the formats list, hierarchy and weighted list. For example, each project can see only the cost centers that belong to it.
 
 ![Project-specific values settings in the Details tab of a custom field in OpenProject](openproject-18-1-project-specific-values-custom-fields.png)
@@ -61,6 +65,8 @@ Project-specific values for custom fields are available in the Premium plan.
 
 ### See baselines in the Gantt chart
 
+[feature: baseline_comparison ]
+
 OpenProject 18.1 shows baselines directly in the Gantt chart. When you turn on a baseline, a small grey bar below each work package shows its previous dates. This makes it easy to see how your schedule has changed.
 
 ![Baseline bars showing previous dates below work packages in the OpenProject Gantt chart](openproject-18-1-gantt-baseline.png)
@@ -70,6 +76,8 @@ A dotted line connects the previous and the current dates. Hover over the grey b
 Baselines are available in the Basic plan. The comparison with "yesterday" remains available in the Community edition.
 
 ### Choose columns for the Gantt chart PDF export
+
+[feature: gantt_pdf_export ]
 
 When you export a Gantt chart to PDF, you can now choose up to six columns, for example ID, subject, start date or a custom field. This lets you share schedules that carry more information with your clients.
 
@@ -92,6 +100,8 @@ Documents also get more options for technical content:
 - **More search results**: When you link a work package in a document, up to 10 results are now shown.
 
 ### More control over the AI Text Assistant
+
+[feature: text_assistant ]
 
 OpenProject 18.1 gives administrators more control over how the Text Assistant answers. All settings are now on one page under _Administration → Artificial intelligence (AI) → Text assistant_.
 
