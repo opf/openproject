@@ -153,9 +153,11 @@ module Pages
     end
 
     def expect_delete_buttons_for(*queries)
-      queries.each do |query|
-        expect(page).to have_css "[data-test-selector='team-planner-remove-#{query.id}']"
-        expect(page).to have_link(accessible_name: "Delete #{query.name}", exact: true)
+      within "#content-wrapper" do
+        queries.each do |query|
+          expect(page).to have_css "[data-test-selector='team-planner-remove-#{query.id}']"
+          expect(page).to have_link(accessible_name: "Delete #{query.name}", exact: true)
+        end
       end
     end
 

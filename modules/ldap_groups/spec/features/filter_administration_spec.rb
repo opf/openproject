@@ -37,7 +37,7 @@ RSpec.describe "LDAP group filter administration spec", :js do
   end
 
   context "with EE", with_ee: %i[ldap_groups] do
-    it "names the filter in its delete link" do
+    it "names the filter in its delete link", js: false do
       create(:ldap_synchronized_filter, name: "All teams")
 
       visit ldap_groups_synchronized_groups_path

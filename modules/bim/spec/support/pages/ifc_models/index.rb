@@ -70,8 +70,7 @@ module Pages
       def edit_model_allowed(model_name, allowed)
         row = find_model_table_row model_name
         within row do
-          link = { accessible_name: "Edit #{model_name}", exact: true }
-          expect(page).to (allowed ? have_link(**link) : have_no_link(**link))
+          expect(page).to have_conditional_selector(allowed, :link, accessible_name: "Edit #{model_name}", exact: true)
         end
       end
 
@@ -84,8 +83,7 @@ module Pages
       def delete_model_allowed(model_name, allowed)
         row = find_model_table_row model_name
         within row do
-          link = { accessible_name: "Delete #{model_name}", exact: true }
-          expect(page).to (allowed ? have_link(**link) : have_no_link(**link))
+          expect(page).to have_conditional_selector(allowed, :link, accessible_name: "Delete #{model_name}", exact: true)
         end
       end
 

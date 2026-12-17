@@ -61,7 +61,7 @@ module Calendar
             "test-selector": "calendar-remove-#{query.id}"
           },
           title: t(:button_delete),
-          aria: { label: t(:button_delete_item, item: model.name) }
+          aria: { label: t(:button_delete_item, item: query.name) }
         )
       end
     end
