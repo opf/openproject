@@ -53,21 +53,30 @@ module Import
     def create_members(project, users)
       raise "#{self.class} must set @system_user and @project_role to create members" unless @system_user && @project_role
 
-      Array(users).uniq.each do |user|
+      Array(users).each do |user|
         # Jira omits the author on entities left by anonymous, application or purged accounts,
         # and DeletedUser stands in for a Jira account that was not imported.
         next if user.nil? || user.is_a?(DeletedUser)
 
-        service_call = Members::CreateService
-                         .new(user: @system_user, contract_class: EmptyContract)
-                         .call(
-                           project:,
-                           roles: [@project_role],
-                           user_id: user.id,
-                           principal: user
-                         )
-        handle_member_creation_failure(service_call) if service_call.failure?
+        # A repeated attempt leaves an unsaved Member on the user, who is cached for the whole job.
+        create_member(project, user) if member_user_ids.add?(user.id)
       end
+    end
+
+    def create_member(project, user)
+      service_call = Members::CreateService
+                       .new(user: @system_user, contract_class: EmptyContract)
+                       .call(
+                         project:,
+                         roles: [@project_role],
+                         user_id: user.id,
+                         principal: user
+                       )
+      handle_member_creation_failure(service_call) if service_call.failure?
+    end
+
+    def member_user_ids
+      @member_user_ids ||= Set.new
     end
 
     def handle_member_creation_failure(service_call)
@@ -85,14 +94,21 @@ module Import
     def find_imported_user(jira_user_key)
       return if jira_user_key.blank?
 
-      with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user_key) do
-        jira_user = Import::JiraUser.find_by(origin_id: jira_user_key, jira_import: @jira_import)
-        @jira_import.find_op_leg!(jira_user) if jira_user
+      imported_users_by_key[jira_user_key]
+    end
+
+    def imported_users_by_key
+      @imported_users_by_key ||= Hash.new do |cache, jira_user_key|
+        cache[jira_user_key] = with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user_key) do
+          jira_user = Import::JiraUser.find_by(origin_id: jira_user_key, jira_import: @jira_import)
+          @jira_import.find_op_leg!(jira_user) if jira_user
+        end
       end
     end
 
     def deleted_user(jira_user_key)
-      with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user_key) do
+      @deleted_users ||= {}
+      @deleted_users[jira_user_key] ||= with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user_key) do
         Rails.logger.warn "Import::JiraUser with jira_user_key #{jira_user_key} not found! Using DeletedUser instead."
         DeletedUser.first
       end
