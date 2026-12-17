@@ -394,7 +394,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       expect(response.body).not_to include("sk-stored-key")
       field = response.parsed_body.at_css("input[name='inference_provider[api_key]'][type='password']")
       expect(field["value"]).to eq(Settings::Definition::SECRET_PLACEHOLDER)
-      expect(response.body).to include("Clear the field to remove it")
+      expect(response.body).to include(I18n.t("admin.inference_providers.form.api_key_caption_stored"))
     end
 
     it "asks for a key while none is stored" do
