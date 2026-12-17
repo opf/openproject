@@ -34,7 +34,7 @@ RSpec.describe OpenProject::Webhooks::EventResources::WorkPackageComment do
     OpenProject::Notifications.send(OpenProject::Events::AGGREGATED_WORK_PACKAGE_JOURNAL_READY, journal:, send_mail: false)
   end
 
-  let(:journal) { create(:work_package_journal, notes:, internal:) }
+  let(:journal) { create(:work_package_journal, notes:, audience: Journal.audience_for(internal:)) }
   let(:notes) { "I am a nice comment" }
   let(:internal) { false }
 
