@@ -61,7 +61,8 @@ module Storages::ProjectStorages
               project_settings_project_storage_members_path(project_id: project_storage.project,
                                                             project_storage_id: project_storage),
               class: "icon icon-group",
-              title: I18n.t(:"storages.page_titles.project_settings.members_connection_status")
+              title: I18n.t(:"storages.page_titles.project_settings.members_connection_status"),
+              aria: { label: t(:"storages.page_titles.project_settings.members_connection_status_for_storage", storage: name) }
     end
 
     def edit_link
