@@ -577,6 +577,105 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
     end
   end
 
+  describe "remote checkout" do
+    include_context "with tmpdir"
+
+    let(:upstream) { File.join(tmpdir, "upstream.git") }
+    let(:checkouts) { File.join(tmpdir, "checkouts") }
+    let(:checkout_path) { File.join(checkouts, "remote-project") }
+    let(:adapter) { described_class.new("file://#{upstream}", nil, nil, nil, nil, "remote-project") }
+    let(:initial_commit) do
+      blob, = Open3.capture2("git", "--git-dir", upstream, "hash-object", "-w", "--stdin", stdin_data: "one\n")
+      tree, = Open3.capture2("git", "--git-dir", upstream, "mktree",
+                             stdin_data: "100644 blob #{blob.strip}\tfile.txt\n")
+      commit, = Open3.capture2("git", "--git-dir", upstream, "hash-object", "-w", "-t", "commit", "--stdin",
+                               stdin_data: <<~COMMIT)
+                                 tree #{tree.strip}
+                                 author x <x@example.com> 0 +0000
+                                 committer x <x@example.com> 0 +0000
+
+                                 initial
+                               COMMIT
+      commit.strip
+    end
+
+    before do
+      allow(OpenProject::Configuration).to receive(:scm_local_checkout_path).and_return(checkouts)
+
+      system("git", "init", "--quiet", "--bare", "--initial-branch=master", upstream, exception: true)
+      system("git", "--git-dir", upstream, "update-ref", "refs/heads/master", initial_commit, exception: true)
+    end
+
+    shared_examples "a usable bare checkout" do
+      it "is bare" do
+        expect(adapter).to be_bare
+      end
+
+      it "reads the repository" do
+        expect(adapter.lastrev("", nil).identifier).to eq(initial_commit)
+        expect(adapter.entries("", nil).map(&:name)).to contain_exactly("file.txt")
+        expect(adapter.cat("file.txt")).to eq("one\n")
+        expect(adapter.annotate("file.txt").lines).to eq(["one"])
+      end
+
+      it "picks up new commits and branches on refresh" do
+        tree, = Open3.capture2("git", "--git-dir", upstream, "rev-parse", "master^{tree}")
+        second_commit, = Open3.capture2("git", "--git-dir", upstream, "hash-object", "-w", "-t", "commit", "--stdin",
+                                        stdin_data: <<~COMMIT)
+                                          tree #{tree.strip}
+                                          parent #{initial_commit}
+                                          author x <x@example.com> 0 +0000
+                                          committer x <x@example.com> 0 +0000
+
+                                          second
+                                        COMMIT
+        system("git", "--git-dir", upstream, "update-ref", "refs/heads/master", second_commit.strip, exception: true)
+        system("git", "--git-dir", upstream, "update-ref", "refs/heads/feature", initial_commit, exception: true)
+
+        adapter.refresh_repository!
+
+        expect(adapter.branches).to contain_exactly("master", "feature")
+        expect(adapter.lastrev("", nil).identifier).to eq(second_commit.strip)
+      end
+    end
+
+    context "when cloned freshly" do
+      before do
+        adapter.refresh_repository!
+      end
+
+      it_behaves_like "a usable bare checkout"
+
+      it "keeps the repository directly in the checkout path" do
+        expect(Dir.children(checkout_path)).to include("HEAD", "objects", "refs")
+        expect(Dir.children(checkout_path)).not_to include(".git", "file.txt")
+      end
+    end
+
+    context "when converted from a working tree checkout" do
+      before do
+        system("git", "clone", "--quiet", "file://#{upstream}", checkout_path, exception: true)
+        File.write(File.join(checkout_path, ".git", "description"), "kept from the working tree checkout")
+        File.write(File.join(checkout_path, "planted"), "")
+
+        adapter.refresh_repository!
+      end
+
+      it_behaves_like "a usable bare checkout"
+
+      it "keeps only the former git directory in the checkout path" do
+        expect(Dir.children(checkout_path)).to contain_exactly(".git")
+        expect(File.read(File.join(checkout_path, ".git", "description"))).to eq("kept from the working tree checkout")
+      end
+
+      it "drops the remote tracking refs of the working tree checkout" do
+        remote_refs, = Open3.capture2("git", "-C", checkout_path, "for-each-ref", "refs/remotes")
+
+        expect(remote_refs).to be_empty
+      end
+    end
+  end
+
   describe "repository config that runs a program" do
     include_context "with tmpdir"
 

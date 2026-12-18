@@ -113,79 +113,48 @@ module OpenProject
 
         ##
         # Checks if the repository is up-to-date. If it is not, it's updated.
-        # Checks out the repository if necessary.
+        # Clones the repository if necessary, converting checkouts that still have a working tree.
         def refresh_repository!
           if checkout?
+            convert_working_tree_checkout!
             checkout_repository! if !File.directory?(checkout_path)
             update_repository!
           end
         end
 
         def checkout_repository!
-          Rails.logger.info "Checking out #{checkout_uri} to #{checkout_path}"
+          Rails.logger.info "Cloning #{checkout_uri} to #{checkout_path}"
 
           FileUtils.mkdir_p checkout_path.parent
           capture_out(
-            ["clone", checkout_uri, checkout_path.to_s],
+            ["clone", "--bare", checkout_uri, checkout_path.to_s],
             error_message: "Failed to clone #{checkout_uri} to #{checkout_path}"
           )
+          configure_fetching_branches!
         end
 
         def update_repository!
           Rails.logger.debug { "Fetching latest commits for #{checkout_path}" }
 
-          Dir.chdir checkout_path do
-            fetch_all
-
-            remote_branches = self.remote_branches
-            local_branches = self.local_branches
-
-            remote_branches.each do |remote_branch|
-              local_branch = remote_branch.sub /^origin\//, ""
-
-              if local_branches.include?(local_branch)
-                update_branch! local_branch, remote_branch
-              else
-                track_branch! local_branch, remote_branch
-              end
-            end
-          end
+          capture_git(%w[fetch --all], error_message: "Failed to fetch latest commits")
         end
 
-        def fetch_all
-          capture_out %w[fetch --all], error_message: "Failed to fetch latest commits"
+        def convert_working_tree_checkout!
+          return if !File.directory?(checkout_path) || bare?
+
+          Rails.logger.info "Converting working tree checkout #{checkout_path} into a bare repository"
+
+          capture_git(%w[rm -r --quiet --force --ignore-unmatch .])
+          capture_git(%w[clean -ffdx --quiet])
+          capture_git(%w[remote remove origin])
+          capture_git(["remote", "add", "origin", checkout_uri])
+          configure_fetching_branches!
+          capture_git(%w[config core.bare true])
         end
 
-        def remote_branches
-          capture_out(%w[branch -r], error_message: "Failed to list remote branches")
-            .split("\n")
-            .map(&:strip)
-            .reject { |b| b.include?("->") } # origin/HEAD -> origin/master
-        end
-
-        def local_branches
-          capture_out(%w[branch], error_message: "Failed to list local branches")
-            .split("\n")
-            .map(&:strip)
-            .map { |b| b.sub(/^\* /, "") } # remove marker for current branch
-        end
-
-        def track_branch!(local_branch, remote_branch)
-          Rails.logger.info("Setting up new branch: #{local_branch} -> #{remote_branch}")
-
-          capture_out(
-            ["branch", "--track", "--end-of-options", local_branch, remote_branch],
-            error_message: "Failed to track new branch #{remote_branch}"
-          )
-        end
-
-        def update_branch!(local_branch, remote_branch)
-          Rails.logger.debug { "Updating branch: #{local_branch}" }
-
-          capture_out(
-            ["update-ref", "--end-of-options", local_branch, remote_branch],
-            error_message: "Failed update ref to #{remote_branch}"
-          )
+        def configure_fetching_branches!
+          capture_git(%w[config remote.origin.fetch +refs/heads/*:refs/heads/*],
+                      error_message: "Failed to configure fetching branches for #{checkout_path}")
         end
 
         def info
