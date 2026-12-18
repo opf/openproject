@@ -29,40 +29,75 @@
 
 # Reads historic work package attributes at many points in time at once.
 #
-# Returns a relation of Entry, carrying one row per (tick, work package) with a +tick+ column
-# and the journalized attribute values in effect at that tick:
-#
-#     WorkPackages::JournalTimeline.new(
-#       Journal::WorkPackageJournal.where(project_id: project.id,
-#                                         sprint_id: sprint.id,
-#                                         status_id: open_statuses),
-#       ticks:
-#     ).relation
-#       .group(:tick)
-#       .sum(:story_points)                    # => { Time(UTC) => Float }
-#
-# Entries are read-only and carry no work package behavior; see Entry.
-#
-# A single tick is the frozen-snapshot case and needs no separate code path.
-#
 # Every condition on a journalized column belongs in the constructor rather than chained onto
-# the result: filters there run before the visibility check and before the row-multiplying tick
-# spread, whereas anything chained afterwards runs after both. They belong on the journalized
+# the result: filters there run alongside the visibility check, as soon as possible,
+# whereas anything chained afterwards runs after both. They belong on the journalized
 # columns rather than on the current work_packages row, because membership is historic -- a work
-# package moved out of a sprint drops out of the series from that point onwards.
+# package moved out of a project drops out of the series from that point onwards.
 class WorkPackages::JournalTimeline
-  def initialize(filters = Journal::WorkPackageJournal.all, ticks:, user: User.current)
-    @filters = filters
+  def initialize(journals = Journal::WorkPackageJournal.all, ticks:, user: User.current)
+    @journals = journals
     @ticks = Array(ticks)
     @user = user
   end
 
-  attr_reader :filters, :ticks, :user
+  attr_reader :journals, :ticks, :user
 
+  # Returns a relation of Entry, representing one row per (tick, work package) with a +tick+ column
+  # and the journalized attribute values in effect at that tick:
+  #
+  #     WorkPackages::JournalTimeline.new(
+  #       Journal::WorkPackageJournal.where(project_id: project.id,
+  #                                         sprint_id: sprint.id,
+  #                                         status_id: open_statuses),
+  #       ticks:
+  #     ).relation
+  #       .group(:tick)
+  #       .sum(:story_points)
+  #
+  # Entries are read-only and carry no work package behavior; see Entry.
   def relation
     return Entry.unscoped.none if ticks.empty?
 
     from(ticked_journals)
+  end
+
+  # Returns one value per tick and named measurement, aggregated over the journals matching
+  # the filters and visibility constraint in effect at that tick.
+  #
+  # Visibility and filter constraints affect which journals are considered. On this set,
+  # measurements can be taken.
+  #
+  # Depending on the measurements provided, either counts or sums on the journals matching it.
+  # * hash: count - an empty one counts all. One specifying a filter counts only those matching it.
+  # * column symbol: sums the values. This cannot be narrowed down as a hash can.
+  #
+  # E.g.:
+  #     WorkPackages::JournalTimeline.new(
+  #       Journal::WorkPackageJournal.where(project_id: project.id,
+  #                                         sprint_id: sprint.id,
+  #                                         status_id: open_statuses),
+  #       ticks:
+  #     ).series(
+  #       count: {},                             # count all work packages that existed per tick.
+  #       blocked: { type_id: blocker_types },   # count all work packages of a blocked type per tick.
+  #       points: :story_points                  # sum the story points per tick.
+  #     )
+  #     # => { count:   { Time(UTC) => 12.0, ... },
+  #     #      blocked: { Time(UTC) => 2.0, ... },
+  #     #      points:  { Time(UTC) => 34.0, ... } }
+  #
+  # For per-tick aggregates, use this rather than grouping #relation.
+  #
+  # A journal is reduced to the information on what ticks it is in effect at, adding its value (sum or count) where it
+  # starts and taking it away after it ends.
+  # A journal added and removed between two ticks is in effect neutral and therefore ignored.
+  def series(**measures)
+    return measures.transform_values { {} } if ticks.empty?
+
+    at, *values = connection.select_rows(series_sql(measures)).transpose
+
+    measures.keys.zip(values.map { at.zip(it).to_h }).to_h
   end
 
   private
@@ -78,23 +113,93 @@ class WorkPackages::JournalTimeline
       .select("ticks.tick", "#{Entry.table_name}.*")
   end
 
-  # Project permission is decided per row, against the journal's own project_id, so that
-  # moving a work package between projects neither reveals nor hides earlier values. A share
-  # carries no validity period and so grants the whole timeline.
-  # Using the WorkPackage.visible scope, which checks for both project based permission as well as shares
-  # would include all journals of a work package that was ever in a project the user has a membership in.
-  def visible_journals
-    journals = from(filtered_journals)
+  # The sql runs through multiple queries:
+  # * tick_list: a list of all ticks, used to generate the series.
+  # * changes_at_tick_index: per journal in effect at one tick or more, the index of the tick
+  #   its values are added at and the one they are removed at.
+  #   Contains every measurement's value as well.
+  # * deltas: the amount the values change at each tick.
+  # * final select: the running sum of the deltas per tick, i.e. the values in effect at each tick.
+  #
+  # tick_list is read twice, which would materialize it, and reading a materialized CTE keeps
+  # the planner from reading the journals in parallel.
+  def series_sql(measures)
+    names = Array.new(measures.size) { "measure_#{it}" }
+    running_sums = names.zip(measures.keys).map do |name, key|
+      "CAST(coalesce(sum(deltas.#{name}) OVER (ORDER BY ticks.index), 0) AS float8) AS #{connection.quote_column_name(key)}"
+    end
 
-    # The .or might be a potential performance bottleneck.
-    # Oftentimes, using a UNION is more performant. Requires measuring to know.
-    journals
-      .where(project_id: Project.allowed_to(user, :view_work_packages))
-      .or(journals.where(work_package_id: WorkPackage.allowed_to_via_share_only(user, :view_work_packages)))
+    <<~SQL.squish
+      WITH tick_list AS NOT MATERIALIZED (SELECT #{tick_array} AS ticks),
+           changes_at_tick_index AS (#{changes_at_tick_index_sql(measures.values, names)}),
+           deltas AS (#{deltas_sql(names)})
+
+      SELECT ticks.tick, #{running_sums.join(', ')}
+        FROM tick_list, unnest(tick_list.ticks) WITH ORDINALITY AS ticks(tick, index)
+        LEFT JOIN deltas ON deltas.tick_index = ticks.index
+       ORDER BY ticks.index
+    SQL
   end
 
-  def filtered_journals
-    filters
+  def deltas_sql(names)
+    <<~SQL.squish
+      SELECT tick_index, #{names.map { "sum(#{it}) AS #{it}" }.join(', ')}
+        FROM (SELECT added_at_tick_index AS tick_index, #{names.join(', ')} FROM changes_at_tick_index
+              UNION ALL
+              SELECT removed_at_tick_index AS tick_index, #{names.map { "-#{it}" }.join(', ')} FROM changes_at_tick_index) changes
+       GROUP BY tick_index
+    SQL
+  end
+
+  # A journal's value is added at +added_at_tick_index+ and removed again at
+  # +removed_at_tick_index+. A journal still in effect at the last tick, either because it is never
+  # replaced (no upper bound) or because its upper bound lies past the last tick, receives a
+  # removal index larger than the number of ticks, so no tick joins it later.
+  # Journals whose added_at index is not smaller than their removed_at index are dropped here: they
+  # were replaced before the next tick and so are in effect at none.
+  def changes_at_tick_index_sql(measures, names)
+    <<~SQL.squish
+      SELECT * FROM (
+        SELECT #{tick_index_from('lower(validity_period)')} AS added_at_tick_index,
+               #{tick_index_from("coalesce(upper(validity_period), 'infinity')")} AS removed_at_tick_index,
+               #{measures.zip(names).map { |measure, name| "#{measure_sql(measure)} AS #{name}" }.join(', ')}
+          FROM (#{visible_journals.to_sql}) #{Entry.table_name}, tick_list
+      ) changes_at_tick_index
+      WHERE added_at_tick_index < removed_at_tick_index
+    SQL
+  end
+
+  # The index of the first tick at or after an instant, snapping a journal's bounds onto the ticks.
+  # width_bucket counts the ticks at or before the instant; stepping back a microsecond, the
+  # smallest unit a timestamp has, counts only those before it, so that an instant falling exactly
+  # on a tick maps to that tick.
+  def tick_index_from(instant)
+    "width_bucket(#{instant} - interval '1 microsecond', tick_list.ticks) + 1"
+  end
+
+  def measure_sql(measure)
+    case measure
+    when Symbol then "CAST(coalesce(#{Entry.table_name}.#{connection.quote_column_name(measure)}, 0) AS numeric)"
+    when {} then "1"
+    when Hash then "CASE WHEN #{condition_sql(measure)} THEN 1 ELSE 0 END"
+    else raise ArgumentError, "A measure is a column name (Symbol) or a condition (Hash), got #{measure.inspect}"
+    end
+  end
+
+  def condition_sql(condition)
+    connection.unprepared_statement do
+      connection.to_sql(Entry.unscoped.where(condition).where_clause.ast)
+    end
+  end
+
+  def connection = journal_class.connection
+
+  # Visibility is decided per journal rather than per work package; see
+  # Journal::WorkPackageJournal.allowed_to. WorkPackage.visible would include all journals of a
+  # work package that was ever in a project the user has a membership in.
+  def visible_journals
+    journals
+      .allowed_to(user, :view_work_packages)
       .joins(:journal)
       .where(interval_condition)
       .select(journal_selects)

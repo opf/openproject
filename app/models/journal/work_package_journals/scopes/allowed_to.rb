@@ -27,27 +27,23 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module WorkPackages::Scopes
-  module AllowedToViaShareOnly
+# WorkPackage.allowed_to, decided per journal: against the journal's own project_id, so that
+# moving a work package between projects neither reveals nor hides earlier values. A share
+# carries no validity period and so grants every journal of the work package.
+module Journal::WorkPackageJournals::Scopes
+  module AllowedTo
     extend ActiveSupport::Concern
+    include WorkPackages::Scopes::AllowedTo
 
     class_methods do
-      # Work packages +user+ holds +permission+ on through a share, i.e. a membership on the
-      # work package itself. Membership of the surrounding project grants nothing here, so
-      # the result is the shares alone, whether or not that project is visible.
-      #
-      # The membership relation joins no users table, so the user's state has to be checked
-      # here for a locked or deleted user's shares not to keep granting access.
-      #
-      # @param user User the work packages are shared with.
-      # @param permission [Symbol] the permission the share has to grant.
-      def allowed_to_via_share_only(user, permission)
-        permissions = Authorization.contextual_permissions(permission, :work_package, raise_on_unknown: true)
+      private
 
-        return none if user.locked? || user.deleted? || permissions.empty?
+      def allowed_to_with_work_package_id = joins(:journal)
 
-        where(id: Project.allowed_to_member_relation(user, permissions, [name]).select(:entity_id))
-      end
+      def allowed_to_work_package_id = Journal.arel_table[:journable_id]
+
+      # Unlike for work packages, which are checked against their current project.
+      def admin_allowed_to(user, permissions) = anonymous_allowed_to(user, permissions)
     end
   end
 end
