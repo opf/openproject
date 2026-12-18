@@ -685,8 +685,7 @@ class WorkPackage < ApplicationRecord
     category_ids = category_ids_to_persist
     return if category_ids.empty?
 
-    default_assignees = Category.eligible_default_assignees(category_ids, project).take(2)
-    self.assigned_to = default_assignees.first if default_assignees.one?
+    self.assigned_to = Category.sole_eligible_default_assignee(category_ids, project)
   end
 
   # Closes duplicates if the work_package is being closed
