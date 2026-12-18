@@ -674,6 +674,27 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
         expect(remote_refs).to be_empty
       end
     end
+
+    context "when resuming a conversion that was interrupted after removing the remote" do
+      before do
+        system("git", "clone", "--quiet", "file://#{upstream}", checkout_path, exception: true)
+        system("git", "-C", checkout_path, "rm", "-r", "--quiet", ".", exception: true)
+        system("git", "-C", checkout_path, "remote", "remove", "origin", exception: true)
+
+        adapter.refresh_repository!
+      end
+
+      it_behaves_like "a usable bare checkout"
+    end
+
+    it "refreshes while holding a lock on the checkout path" do
+      allow(OpenProject::Mutex).to receive(:with_advisory_lock).and_call_original
+
+      adapter.refresh_repository!
+
+      expect(OpenProject::Mutex).to have_received(:with_advisory_lock)
+        .with(Repository, "scm_refresh_#{checkout_path}")
+    end
   end
 
   describe "registered repository with a working tree" do

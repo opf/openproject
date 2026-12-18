@@ -37,7 +37,7 @@ module OpenProject
         SCM_GIT_REPORT_LAST_COMMIT = true
 
         # Git always reads the repository's own config, which is untrusted for a user-registered local path.
-        # Command-line values take precedence, so these neutralise the keys that make read commands run programs.
+        # Command-line values take precedence, so these neutralize the keys that make read commands run programs.
         UNTRUSTED_CONFIG_OVERRIDES = %w[-c log.showSignature=false -c core.fsmonitor=false].freeze
         UNTRUSTED_REPOSITORY_ENV = {
           "GIT_ALLOW_PROTOCOL" => "",
@@ -122,7 +122,9 @@ module OpenProject
         # Checks if the repository is up-to-date. If it is not, it's updated.
         # Clones the repository if necessary, converting checkouts that still have a working tree.
         def refresh_repository!
-          if checkout?
+          return unless checkout?
+
+          OpenProject::Mutex.with_advisory_lock(::Repository, "scm_refresh_#{checkout_path}") do
             convert_working_tree_checkout!
             checkout_repository! if !File.directory?(checkout_path)
             update_repository!
@@ -154,7 +156,8 @@ module OpenProject
 
           capture_git(%w[rm -r --quiet --force --ignore-unmatch .])
           capture_git(%w[clean -ffdx --quiet])
-          capture_git(%w[remote remove origin])
+          remotes = capture_git(%w[remote]).split
+          capture_git(%w[remote remove origin]) if remotes.include?("origin")
           capture_git(["remote", "add", "origin", checkout_uri])
           configure_fetching_branches!
           capture_git(%w[config core.bare true])
