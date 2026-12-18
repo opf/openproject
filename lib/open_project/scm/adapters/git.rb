@@ -39,6 +39,13 @@ module OpenProject
         # Git always reads the repository's own config, which is untrusted for a user-registered local path.
         # Command-line values take precedence, so these neutralise the keys that make read commands run programs.
         UNTRUSTED_CONFIG_OVERRIDES = %w[-c log.showSignature=false -c core.fsmonitor=false].freeze
+        UNTRUSTED_REPOSITORY_ENV = {
+          "GIT_ALLOW_PROTOCOL" => "",
+          "GIT_NO_LAZY_FETCH" => "1"
+        }.freeze
+        TRANSPORT_ENV = UNTRUSTED_REPOSITORY_ENV.merge(
+          "GIT_ALLOW_PROTOCOL" => "file:http:https:git"
+        ).freeze
 
         def initialize(url, root_url = nil, _login = nil, _password = nil, path_encoding = nil, identifier = nil)
           super(url, root_url)
@@ -128,6 +135,7 @@ module OpenProject
           FileUtils.mkdir_p checkout_path.parent
           capture_out(
             ["clone", "--bare", checkout_uri, checkout_path.to_s],
+            env: TRANSPORT_ENV,
             error_message: "Failed to clone #{checkout_uri} to #{checkout_path}"
           )
           configure_fetching_branches!
@@ -136,7 +144,7 @@ module OpenProject
         def update_repository!
           Rails.logger.debug { "Fetching latest commits for #{checkout_path}" }
 
-          capture_git(%w[fetch --all], error_message: "Failed to fetch latest commits")
+          capture_git(%w[fetch --all], env: TRANSPORT_ENV, error_message: "Failed to fetch latest commits")
         end
 
         def convert_working_tree_checkout!
@@ -524,6 +532,7 @@ module OpenProject
         # and return the executed stdout as a string
         def capture_git(args, opt = {})
           opt = opt.merge(chdir: checkout_path) if checkout? && !opt[:no_chdir]
+          opt = opt.merge(env: UNTRUSTED_REPOSITORY_ENV) unless opt[:env]
           cmd = build_git_cmd(args, opt.slice(:no_chdir))
           capture_out(cmd, opt)
         end
@@ -534,6 +543,7 @@ module OpenProject
         # from +Open3#popen3+.
         def popen3(args, opt = {})
           opt = opt.merge(chdir: checkout_path) if checkout?
+          opt = opt.merge(env: UNTRUSTED_REPOSITORY_ENV) unless opt[:env]
           cmd = build_git_cmd(args)
           super(cmd, opt) do |_stdin, stdout, stderr, wait_thr|
             yield(stdout)

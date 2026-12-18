@@ -773,13 +773,28 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
                                         signed
                                       COMMIT
       system("git", "--git-dir", repo_dir, "update-ref", "refs/heads/master", signed_commit.strip, exception: true)
+      promisor_commit, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "commit", "--stdin",
+                                        stdin_data: <<~COMMIT)
+                                          tree 1111111111111111111111111111111111111111
+                                          author x <x@example.com> 0 +0000
+                                          committer x <x@example.com> 0 +0000
+
+                                          missing tree
+                                        COMMIT
+      system("git", "--git-dir", repo_dir, "update-ref", "refs/heads/promisor", promisor_commit.strip, exception: true)
 
       File.write(File.join(repo_dir, "info", "attributes"), "* diff=probe\n")
+      system("git", "--git-dir", repo_dir, "config", "core.repositoryformatversion", "1", exception: true)
       system("git", "--git-dir", repo_dir, "config", "log.showSignature", "true", exception: true)
       system("git", "--git-dir", repo_dir, "config", "gpg.program", program, exception: true)
       system("git", "--git-dir", repo_dir, "config", "diff.external", program, exception: true)
       system("git", "--git-dir", repo_dir, "config", "diff.probe.command", program, exception: true)
       system("git", "--git-dir", repo_dir, "config", "diff.probe.textconv", program, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "extensions.partialClone", "origin", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "remote.origin.promisor", "true", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "remote.origin.partialCloneFilter", "blob:none", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "remote.origin.url", "ext::#{program}", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "protocol.ext.allow", "always", exception: true)
     end
 
     it "is run by a plain git log through the signature check" do
@@ -800,10 +815,23 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
       expect(File).to exist(marker)
     end
 
+    it "is run by a plain git log through a lazy promisor fetch" do
+      Open3.capture2e("git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "log", "--raw", "promisor")
+
+      expect(File).to exist(marker)
+    end
+
     it "is not run when the adapter reads history" do
       adapter.info
       adapter.lastrev("", nil)
       adapter.revisions("", nil, nil)
+
+      expect(File).not_to exist(marker)
+    end
+
+    it "does not fetch missing objects when the adapter reads history" do
+      expect { adapter.revisions("", nil, "promisor") }
+        .to raise_error(OpenProject::SCM::Exceptions::CommandFailed)
 
       expect(File).not_to exist(marker)
     end
@@ -829,7 +857,10 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
       adapter.lastrev("", nil)
 
       expect(Open3).to have_received(:capture3)
-        .with("git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "-c", "core.fsmonitor=false", any_args)
+        .with(
+          hash_including("GIT_ALLOW_PROTOCOL" => "", "GIT_NO_LAZY_FETCH" => "1"),
+          "git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "-c", "core.fsmonitor=false", any_args
+        )
     end
   end
 
