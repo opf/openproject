@@ -40,6 +40,12 @@ import { HalEventsService } from 'core-app/features/hal/services/hal-events.serv
 import { StateCacheService } from 'core-app/core/apiv3/cache/state-cache.service';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
+import { HalError } from 'core-app/features/hal/services/hal-error';
+import { ConfigurationService } from 'core-app/core/config/configuration.service';
+import {
+  attributesChangedSince,
+  attributesToCompare,
+} from 'core-app/shared/components/fields/changeset/concurrent-edit-merge';
 
 class ChangesetStates extends StatesGroup {
   name = 'Changesets';
@@ -95,6 +101,7 @@ export class HalResourceEditingService extends StateCacheService<ResourceChanges
   protected readonly injector = inject(Injector);
   protected readonly halEvents = inject(HalEventsService);
   protected readonly hook = inject(HookService);
+  protected readonly configuration = inject(ConfigurationService);
 
   /** Committed / saved changes to work packages observable */
   public committedChanges = new Subject<ResourceChangesetCommit>();
@@ -104,9 +111,17 @@ export class HalResourceEditingService extends StateCacheService<ResourceChanges
   }
 
   public async save<V extends HalResource, T extends ResourceChangeset<V>>(change:T):Promise<ResourceChangesetCommit<V>> {
-    // Form the payload we're going to save
-    const payload = await change.buildRequestPayload();
-    const savedResource = await (change.pristineResource.$links.updateImmediately as CallableHalLink)(payload) as V;
+    let savedResource:V;
+    try {
+      savedResource = await this.sendChanges(change);
+    } catch (error:unknown) {
+      // Someone else saved in between: send the changes again on top of the current
+      // version, unless that save touched the same (or linked) attributes.
+      if (!await this.rebaseAfterConflict(change, error)) {
+        throw error;
+      }
+      savedResource = await this.sendChanges(change);
+    }
 
     // Initialize any potentially new HAL values
     savedResource.retainFrom(change.pristineResource);
@@ -115,6 +130,61 @@ export class HalResourceEditingService extends StateCacheService<ResourceChanges
 
     // Complete the change
     return this.complete(change, savedResource);
+  }
+
+  /**
+   * Moves a change that was refused with an update conflict onto the current version of its
+   * resource, when nobody else changed what this change changes.
+   *
+   * @returns true when the change can be sent again, false for a real conflict, another error
+   *   or a disabled work_package_concurrent_edit_merge feature flag.
+   */
+  public async rebaseAfterConflict<V extends HalResource, T extends ResourceChangeset<V>>(change:T, error:unknown):Promise<boolean> {
+    if (!this.concurrentEditMergeEnabled() || !this.isUpdateConflict(error)) {
+      return false;
+    }
+
+    const original = change.pristineResource;
+    const self = original.$links.self as CallableHalLink|undefined;
+    if (isNewResource(original) || !self) {
+      return false;
+    }
+
+    let current:V;
+    try {
+      current = await self() as V;
+    } catch {
+      return false;
+    }
+
+    const compared = attributesToCompare(change.changedAttributes);
+    if (attributesChangedSince(original, current, compared).length > 0) {
+      return false;
+    }
+
+    current.retainFrom(original);
+    // The edit state re-applies the cached resource as the change's base on every push,
+    // so the cache has to hold the current version too (this also shows the other user's changes).
+    if (current.state) {
+      await current.push(current);
+    }
+    change.updatePristineResource(current);
+    await change.getForm(true);
+    return true;
+  }
+
+  private async sendChanges<V extends HalResource, T extends ResourceChangeset<V>>(change:T):Promise<V> {
+    // The form request behind the payload is refused with the same conflict as the update.
+    const payload = await change.buildRequestPayload();
+    return await (change.pristineResource.$links.updateImmediately as CallableHalLink)(payload) as V;
+  }
+
+  private isUpdateConflict(error:unknown):boolean {
+    return error instanceof HalError && error.errorIdentifier.endsWith(':UpdateConflict');
+  }
+
+  private concurrentEditMergeEnabled():boolean {
+    return this.configuration.activeFeatureFlags.includes('workPackageConcurrentEditMerge');
   }
 
   /**
