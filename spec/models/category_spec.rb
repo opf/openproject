@@ -41,6 +41,21 @@ RSpec.describe Category do
     it { is_expected.to have_many(:categorized_work_packages).through(:work_package_categories).source(:work_package) }
   end
 
+  describe ".eligible_default_assignees" do
+    let(:assignee) { create(:user, member_with_permissions: { project => %i[view_work_packages work_package_assigned] }) }
+    let(:other_project) { create(:project) }
+    let(:foreign_assignee) do
+      create(:user, member_with_permissions: { project => %i[view_work_packages work_package_assigned],
+                                               other_project => %i[view_work_packages work_package_assigned] })
+    end
+    let(:foreign_category) { create(:category, project: other_project, assigned_to: foreign_assignee) }
+
+    it "ignores categories of other projects" do
+      expect(described_class.eligible_default_assignees([created_category.id, foreign_category.id], project))
+        .to contain_exactly(assignee)
+    end
+  end
+
   describe "#create" do
     it "is creatable and takes the attributes" do
       category = described_class.create project:, name: "New category"
