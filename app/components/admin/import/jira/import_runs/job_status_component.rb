@@ -66,18 +66,31 @@ module Admin::Import::Jira::ImportRuns
                   render(Primer::Beta::Octicon.new(**job_status_icon(@job.status)))
                 end
               )
-              concat(
-                render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |c|
-                  c.with_item(
-                    percentage: @job.status == :succeeded ? 100 : @percentage,
-                    bg: @job.status == :discarded ? :danger_emphasis : :success_emphasis
-                  )
-                end
-              )
+              concat(progress_bar)
             end)
           end
         end
       end
+    end
+
+    private
+
+    def progress_bar
+      render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |c|
+        c.with_item(percentage: progress_percentage, bg: progress_color)
+      end
+    end
+
+    def progress_percentage
+      return 100 if @job.status == :succeeded
+
+      @percentage || 0
+    end
+
+    def progress_color
+      return :danger_emphasis if @job.status == :discarded
+
+      :success_emphasis
     end
   end
 end
