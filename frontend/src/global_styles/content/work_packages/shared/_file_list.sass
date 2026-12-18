@@ -28,6 +28,7 @@
 .op-file-list
   &--item
     &-action
+      align-items: center
       text-decoration: none
 
       &_disabled
@@ -59,16 +60,20 @@
       &:not(:last-child)
         margin-right: $spot-spacing-0_5
 
+    &-thumbnail
+      width: $spot-spacing-2 + $spot-spacing-0_5
+      height: $spot-spacing-2 + $spot-spacing-0_5
+      flex-shrink: 0
+      margin-right: $spot-spacing-0_5
+      object-fit: cover
+      border: 1px solid var(--borderColor-muted)
+      border-radius: var(--borderRadius-small)
+      background-color: var(--bgColor-muted)
+
     &-avatar
       width: $spot-spacing-1_5
       height: $spot-spacing-1_5
       flex-shrink: 0
-
-    &-floating-wrapper:not(&-floating-wrapper__disabled):hover &-text,
-    &-floating-wrapper:not(&-floating-wrapper__disabled):hover &-avatar,
-    &-floating-wrapper:not(&-floating-wrapper__disabled):focus-within &-text,
-    &-floating-wrapper:not(&-floating-wrapper__disabled):focus-within &-avatar
-      visibility: hidden
 
     &-floating-text
       @include spot-body-small()
@@ -91,7 +96,11 @@
 
   & &--item &--item-floating-actions
     display: flex
+    position: static
+    flex-shrink: 0
+    align-items: center
     padding-right: 0
+    background: none
 
   //& &--item &--item-floating-actions
   //  opacity: 0
