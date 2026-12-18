@@ -33,6 +33,7 @@ require "concurrent/timer_task"
 # processes each have their own volume, so both sweep it.
 Rails.application.config.after_initialize do
   next unless GoodJob::CLI.within_exe? || defined?(Rails::Server)
+  next unless Setting.table_exists?
 
   interval = Setting.attachments_cleanup_period_hours.to_i.hours.to_i
   Concurrent::TimerTask.execute(execution_interval: interval, run_now: false) do
