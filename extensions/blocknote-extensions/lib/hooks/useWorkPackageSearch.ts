@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import type { WorkPackage } from '../openProjectTypes';
 import { searchWorkPackages } from '../services/openProjectApi/workPackages';
 
-export const MAX_SEARCH_RESULTS = 5;
+export const MAX_SEARCH_RESULTS = 10;
 
 interface UseWorkPackageSearchOptions {
   debounce?:number;
@@ -37,7 +37,7 @@ export function useWorkPackageSearch(
     setLoading(true);
     setError(null);
     const timer = setTimeout(() => {
-      searchWorkPackages(searchQuery)
+      searchWorkPackages(searchQuery, { limit: MAX_SEARCH_RESULTS })
         .then((results) => {
           if (active) {
             setSearchResults(results);
@@ -85,7 +85,7 @@ export function useWorkPackageSearch(
           debounceTimerRef.current = null;
           pendingResolveRef.current = null;
           try {
-            const results = await searchWorkPackages(query);
+            const results = await searchWorkPackages(query, { limit: MAX_SEARCH_RESULTS });
             setSearchResults(results);
             resolve(results);
           } catch (error) {

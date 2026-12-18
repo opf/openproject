@@ -28,13 +28,17 @@
 #++
 
 module JournalChanges
+  # Deprecated columns, kept only as a short-lived bridge; their changes are
+  # journaled and rendered through target_versions and categories instead.
+  DEPRECATED_SINGLE_VALUE_COLUMNS = %w[version_id category_id].freeze
+
   def get_changes
     return @changes if @changes
     return {} if data.nil?
 
     merged = all_changes.compact.reduce({}.with_indifferent_access, :merge!)
 
-    @changes = suppress_version_change(merged)
+    @changes = merged.except(*DEPRECATED_SINGLE_VALUE_COLUMNS)
   end
 
   def all_changes
@@ -48,6 +52,7 @@ module JournalChanges
       get_target_versions_changes,
       get_observed_in_versions_changes,
       get_labels_changes,
+      get_categories_changes,
       get_file_links_changes,
       get_participants_changes,
       get_agenda_items_changes
@@ -100,7 +105,9 @@ module JournalChanges
       relation = journal.customizable_journals
       if journable.is_a?(::Project)
         relation = relation.with(cf_mappings: journable.project_custom_field_project_mappings)
-                           .joins("INNER JOIN cf_mappings USING (custom_field_id)")
+                           .joins("LEFT OUTER JOIN cf_mappings USING (custom_field_id)")
+                           .where("cf_mappings.custom_field_id IS NOT NULL OR NOT EXISTS " \
+                                  "(SELECT 1 FROM custom_fields WHERE custom_fields.id = customizable_journals.custom_field_id)")
       end
       relation
     }
@@ -164,6 +171,16 @@ module JournalChanges
     { labels: [old_value, new_value] }
   end
 
+  def get_categories_changes
+    return unless journable.respond_to?(:work_package_categories)
+
+    old_value = predecessor && joined_category_ids(predecessor)
+    new_value = joined_category_ids(self)
+    return if old_value == new_value
+
+    { categories: [old_value, new_value] }
+  end
+
   def get_file_links_changes
     return unless has_file_links?
 
@@ -208,15 +225,6 @@ module JournalChanges
 
   private
 
-  # The version_id column is no longer written, so a diff on it never reflects a real
-  # change. target_versions is the journaled representation, and historical journals
-  # render from it too, since every versioned journal has a backfilled target snapshot.
-  def suppress_version_change(changes)
-    changes.delete("version_id")
-
-    changes
-  end
-
   def joined_target_version_ids(journal)
     journal.target_version_journals.map(&:version_id).sort.join(",").presence
   end
@@ -227,6 +235,10 @@ module JournalChanges
 
   def joined_label_ids(journal)
     journal.label_journals.map(&:label_id).sort.join(",").presence
+  end
+
+  def joined_category_ids(journal)
+    journal.work_package_category_journals.map(&:category_id).sort.join(",").presence
   end
 
   def participant_baseline_journal

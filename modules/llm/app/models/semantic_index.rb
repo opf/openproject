@@ -28,32 +28,35 @@
 #++
 
 class SemanticIndex < ApplicationRecord
-  class InvalidTransitionError < StandardError; end
+  MAX_BATCH_SIZE = 1000
+  SLOTS = (1..5)
 
-  INDEXABLE_STATES = %w[not_indexed failed ready].freeze
+  belongs_to :llm_model
+  has_many :llm_feature_bindings, dependent: :nullify
 
-  has_many :llm_feature_bindings, dependent: :restrict_with_error
-
-  enum :state, {
-    not_indexed: "not_indexed",
-    indexing: "indexing",
-    ready: "ready",
-    failed: "failed"
-  }
+  scope :with_automatic_updates, -> { where(automatic_updates: true) }
 
   validates :title, presence: true
-  validates :model_id, presence: true, length: { maximum: LlmModel::MAX_EXTERNAL_ID_LENGTH }
+  validates :llm_model_id, presence: true
   validates :embedding_vector_dimensions,
             numericality: { only_integer: true, greater_than: 0,
                             less_than_or_equal_to: WorkPackageEmbedding::DIMENSIONS }
   validates :context_token_length, numericality: { only_integer: true, greater_than: 0 }
+  validates :batch_size,
+            numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: MAX_BATCH_SIZE }
+  validates :slot, inclusion: { in: SLOTS }, uniqueness: true, allow_nil: true
+  validate :slot_assigned
+
+  def self.free_slot = (SLOTS.to_a - pluck(:slot)).first
+
+  def self.limit_reached? = free_slot.nil?
 
   def self.semantic_search_binding
     semantic_search_bindings.first_or_initialize
   end
 
   def self.semantic_search_bindings
-    LlmConnection.active_connection.feature_bindings.where(feature_key: "semantic_search")
+    LlmConnection.current.feature_bindings.where(feature_key: "semantic_search")
   end
 
   def self.active
@@ -66,43 +69,71 @@ class SemanticIndex < ApplicationRecord
 
   def active? = persisted? && self.class.active_id == id
 
+  def status
+    return "indexing" if indexing?
+    return "ready" if searchable?
+    return "failed" if error_message.present?
+
+    "not_indexed"
+  end
+
   def indexing_batch
     return if indexing_batch_id.nil?
 
     GoodJob::BatchRecord.find_by(id: indexing_batch_id)
   end
 
-  def indexable? = INDEXABLE_STATES.include?(state)
-
-  def searchable? = !not_indexed?
-
-  def start_indexing!
-    with_lock do
-      raise InvalidTransitionError, "cannot start indexing from #{state}" unless indexable?
-
-      update!(state: :indexing, error_message: nil)
-    end
+  def prefill_from_model(previous:)
+    self.context_token_length = prefilled(context_token_length, llm_model&.context_window,
+                                          previous&.context_window)
+    self.embedding_vector_dimensions = prefilled(embedding_vector_dimensions, llm_model&.dimensions,
+                                                 previous&.dimensions)
+    adopt_custom_dimensions_support if llm_model
   end
 
-  def stop_indexing!
-    transition_from_indexing!(state: :not_indexed, error_message: nil)
+  def adopt_custom_dimensions_support
+    self.send_dimensions = llm_model.custom_dimensions_state != "unsupported"
+    self.embedding_vector_dimensions = llm_model.dimensions unless send_dimensions?
   end
 
-  def finish_indexing!
-    transition_from_indexing!(state: :ready)
+  def requested_dimensions
+    embedding_vector_dimensions if send_dimensions? && embedding_vector_dimensions != llm_model.dimensions
   end
 
-  def fail_indexing!(error_message)
-    transition_from_indexing!(state: :failed, error_message:)
+  def indexing? = index_job_pending? || indexing_batch_running?
+
+  def indexing_batch_running?
+    indexing_batch_id.present? && GoodJob::Job.exists?(batch_id: indexing_batch_id, finished_at: nil)
   end
+
+  def prerequisite_error
+    reason =
+      if !LlmConnection.available?
+        :no_connection
+      elsif !llm_model&.offers_embeddings?
+        :model_missing
+      end
+    return if reason.nil?
+
+    I18n.t(reason, scope: "admin.semantic_indexes.indexing.not_ready", model: llm_model&.external_id)
+  end
+
+  def searchable?
+    OpenProject::Llm::Pgvector.available? &&
+      WorkPackageEmbedding.for_semantic_index(self).where.not(embedding: nil).exists?
+  end
+
+  def index_jobs = GoodJob::Job.where(concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(id))
 
   private
 
-  def transition_from_indexing!(**attributes)
-    with_lock do
-      raise InvalidTransitionError, "cannot finish indexing from #{state}" unless indexing?
+  def prefilled(current, from_model, from_previous_model)
+    current.blank? || current == from_previous_model.to_i ? from_model : current
+  end
 
-      update!(**attributes)
-    end
+  def index_job_pending? = index_jobs.exists?(finished_at: nil)
+
+  def slot_assigned
+    errors.add(:base, :limit_reached, count: SLOTS.size) if slot.nil?
   end
 end

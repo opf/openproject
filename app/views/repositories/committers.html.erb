@@ -39,7 +39,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 <%= simple_format(t(:text_repository_usernames_mapping)) %>
 <% if @committers.empty? %>
-  <% no_results_box %>
+  <%= no_results_box %>
 <% else %>
   <%= form_tag({}) do %>
     <div class="generic-table--container">

@@ -80,4 +80,26 @@ RSpec.describe Import::JiraIssue do
       end
     end
   end
+
+  describe ".with_votes" do
+    subject(:issues) { described_class.with_votes }
+
+    it "returns issues with at least one vote" do
+      issue = create_issue("votes" => { "votes" => 2 })
+
+      expect(issues).to contain_exactly(issue)
+    end
+
+    it "excludes issues nobody voted on" do
+      create_issue("votes" => { "votes" => 0 })
+
+      expect(issues).to be_empty
+    end
+
+    it "excludes issues without the field" do
+      create_issue("summary" => "Voting turned off")
+
+      expect(issues).to be_empty
+    end
+  end
 end

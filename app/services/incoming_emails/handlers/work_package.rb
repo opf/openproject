@@ -134,7 +134,7 @@ module IncomingEmails::Handlers
 
     def update_work_package(work_package)
       attributes = collect_wp_attributes_from_email_on_update(work_package)
-      attributes[:attachment_ids] = work_package.attachment_ids + add_attachments(work_package).map(&:id)
+      add_attachments(work_package)
 
       WorkPackages::UpdateService
         .new(user: user,
@@ -154,7 +154,7 @@ module IncomingEmails::Handlers
     def wp_attributes_from_keywords(work_package)
       {
         "assigned_to_id" => wp_assignee_from_keywords(work_package),
-        "category_id" => wp_category_from_keywords(work_package),
+        "category_ids" => wp_category_ids_from_keywords(work_package),
         "due_date" => wp_due_date_from_keywords,
         "estimated_hours" => wp_estimated_hours_from_keywords,
         "parent_id" => wp_parent_from_keywords,
@@ -187,8 +187,19 @@ module IncomingEmails::Handlers
       lookup_case_insensitive_key(IssuePriority, :priority)
     end
 
-    def wp_category_from_keywords(work_package)
-      lookup_case_insensitive_key(work_package.project.categories, :category)
+    def wp_category_ids_from_keywords(work_package)
+      plural = get_keyword(:categories)
+      legacy = get_keyword(:category)
+      keyword = plural.presence || legacy
+      return if keyword.blank?
+
+      matching_category_ids(work_package, keyword)
+    end
+
+    def matching_category_ids(work_package, keyword)
+      names = keyword.split(",").map(&:strip).compact_blank
+      categories_by_name = work_package.project.categories.index_by { |category| category.name.downcase }
+      names.filter_map { |name| categories_by_name[name.downcase]&.id }
     end
 
     def wp_accountable_from_keywords(work_package)

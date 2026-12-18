@@ -86,7 +86,6 @@ de:
     collaboration_token:
       errors:
         collaboration_disabled: Echtzeit-Kollaboration ist nicht aktiv.
-        collaboration_token_not_allowed: Anfragen, die mit einem Kollaborationstoken authentifiziert wurden, können keine Kollaborationstoken anfordern.
         invalid_previous_token: Das vorherige Kooperations-Token ist ungültig, wurde bereits widerrufen oder gehört nicht zu diesem Dokument und diesem Benutzer.
         not_collaborative: Das Dokument unterstützt keine Echtzeit-Zusammenarbeit.
     delete_dialog:
@@ -142,6 +141,9 @@ de:
         description_server_unavailable: |-
           Das Dokument kann nicht geöffnet werden, da der Server für Echtzeit-Kollaboration nicht erreichbar ist.
           Bitte wenden Sie sich an den Administrator, wenn das Problem weiterhin besteht.
+      session_ended_notice:
+        action: Anmelden
+        description: Ihre Sitzung ist beendet. Melden Sie sich erneut an, um fortzufahren. Noch nicht gespeicherte Änderungen bleiben in diesem Browser verfügbar.
       tabs: Dokument-Tabs
     subheader:
       filter:
@@ -160,6 +162,10 @@ de:
   label_document_title: Titel
   label_document_type: Typ
   label_documents: Dokumente
+  oauth:
+    scopes:
+      op:resource:documents:read: Dokumente lesen
+      op:resource:documents:write: Dokumente schreiben
   permission_manage_documents: Dokumente verwalten
   permission_view_documents: Dokumente ansehen
   plugin_openproject_documents:

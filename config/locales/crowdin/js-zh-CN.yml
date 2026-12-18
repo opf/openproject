@@ -117,7 +117,6 @@ zh-CN:
       toggle_title: 基线
     breadcrumb: 面包屑导航
     button_add: 添加
-    button_add_watcher: 添加关注者
     button_advanced_filter: 高级筛选
     button_back: 返回
     button_back_to_list_view: 返回列表视图
@@ -349,6 +348,7 @@ zh-CN:
     general_text_no: 否
     general_text_yes: 是
     global_search:
+      all_keywords_must_be_included: 必须包含所有关键字
       all_projects: 在所有项目中
       close_search: 关闭搜索
       current_project: 在当前项目中
@@ -356,8 +356,6 @@ zh-CN:
       direct_hit_available: 找到与 ID 完全匹配的工作包。按 Enter 可打开。
       items_available: "%{count} 个可用条目"
       recently_viewed: 最近浏览
-      search_by_meaning: 按含义搜索
-      search_mode: 搜索模式
       search_placeholder_expanded: 按主题、项目、类型、状态或 ID 搜索工作包
       title:
         all_projects: 所有项目
@@ -942,11 +940,6 @@ zh-CN:
       list: 表
       timeline: 甘特图
     watchers:
-      label_add: 添加关注者
-      label_discard: 放弃选择
-      label_error_loading: 加载关注者时出错
-      label_loading: 正在加载关注者...
-      label_search_watchers: 搜索关注者
       typeahead_placeholder: 查找可能的关注者
     wiki_formatting:
       code: 内联代码
@@ -969,6 +962,8 @@ zh-CN:
         addition_label: 在比较时间段内添加到视图
         column_incompatible: 此列在基线模式下不显示更改。
         modification_label: 在比较时间段内修改
+        previous_date_tooltip: 先前日期：%{date}
+        previous_dates_tooltip: 先前日期：%{start_date} - %{finish_date}
         removal_label: 在比较时间段内从视图删除
       bulk_actions:
         delete: 批量删除
@@ -1036,6 +1031,7 @@ zh-CN:
       label_filter_add: 添加筛选器
       label_filter_by_text: 按文本筛选
       label_options: 选项
+      label_related_information: 相关信息
       limited_results: 手动排序模式下只能显示 %{count} 个工作包。请通过筛选减少结果，或者切换到自动排序模式。
       message_error_during_bulk_delete: 试图删除工作包时出错。
       message_successful_bulk_delete: 已成功删除工作包。
@@ -1139,6 +1135,11 @@ zh-CN:
         title: 共享工作包
       table:
         configure_button: 配置工作包表
+        expansion:
+          hierarchy_collapsed: 层次结构已折叠。
+          hierarchy_expanded: 层次结构已展开。
+          relation_collapsed: "%{column} 关系已折叠。"
+          relation_expanded: "%{column} 关系已展开。"
         grid_actions_header: 操作
         grid_baseline_header: 比较状态
         relations_button: "%{work_package} 在 %{column} 中的关联"

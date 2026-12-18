@@ -31,11 +31,6 @@ module Import
   module Jiras
     module Validators
       class ConfigurationValidator < HealthReports::ValidatorGroup
-        CREDENTIALS = {
-          "bearer" => %i[personal_access_token],
-          "basic" => %i[basic_auth_username basic_auth_password]
-        }.freeze
-
         def self.key = :configuration
 
         private
@@ -53,13 +48,9 @@ module Import
         end
 
         def check_credentials_present
-          return pass_check(:credentials_present) if missing_credential.nil?
+          return pass_check(:credentials_present) if subject.missing_credential.nil?
 
-          fail_check(:credentials_present, :"#{missing_credential}_missing")
-        end
-
-        def missing_credential
-          CREDENTIALS.fetch(subject.auth_method).find { |credential| subject.public_send(credential).blank? }
+          fail_check(:credentials_present, :"#{subject.missing_credential}_missing")
         end
       end
     end

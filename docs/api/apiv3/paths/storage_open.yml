@@ -4,7 +4,7 @@ get:
   summary: Open the storage
   operationId: open_storage
   tags:
-    - File Links
+    - Storages
   description: |-
     Gets a redirect to the location of the storage's remote origin. The storage's files root should be the target
     location.

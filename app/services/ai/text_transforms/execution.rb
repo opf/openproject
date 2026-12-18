@@ -72,7 +72,11 @@ module AI
       def stream
         @started = @last_flush = clock.call
 
-        gateway.stream(system: run.system_prompt, user: run.input, timeout: BUDGET) { |delta| receive(delta) }
+        gateway.stream(system: run.system_prompt, user: run.input, timeout: BUDGET, temperature:) { |delta| receive(delta) }
+      end
+
+      def temperature
+        run.action.temperature || Float(Setting.ai_text_assistant_temperature.presence, exception: false)
       end
 
       def receive(delta)

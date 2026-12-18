@@ -382,44 +382,120 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
 
     describe "categories" do
-      let(:category) do
-        create(:category,
-               project:)
-      end
+      let(:category) { create(:category, project:, name: "Backend") }
+      let(:other_category) { create(:category, project:, name: "Frontend") }
 
-      before do
-        work_package.category = category
-        work_package.save!
-      end
-
-      context "with equally named category" do
-        let!(:target_category) do
-          create(:category,
-                 name: category.name,
-                 project: target_project)
+      context "with a single category" do
+        before do
+          work_package.category_ids_replacements = [category.id]
+          work_package.save!
         end
 
-        it "replaces the current category by the equally named one" do
-          expect(subject)
-            .to be_success
+        context "with an equally named category in the target project" do
+          let!(:target_category) { create(:category, project: target_project, name: category.name) }
 
-          expect(subject.result.category)
-            .to eql target_category
+          it "replaces the current category by the equally named one" do
+            expect(subject).to be_success
+
+            expect(subject.result.category).to eq target_category
+            expect(subject.result.reload.categories).to contain_exactly(target_category)
+          end
+        end
+
+        context "without an equally named category in the target project" do
+          before do
+            create(:category, project: target_project, name: "Unrelated")
+          end
+
+          it "removes the category" do
+            expect(subject).to be_success
+
+            expect(subject.result.category).to be_nil
+            expect(subject.result.reload.categories).to be_empty
+          end
+        end
+
+        context "when the categories are cleared in the same update" do
+          let!(:target_category) { create(:category, project: target_project, name: category.name) }
+          let(:target_permissions) { %i[move_work_packages edit_work_packages] }
+          let(:attributes) { { project_id: target_project.id, category_ids: [] } }
+
+          it "removes the category" do
+            expect(subject).to be_success
+
+            expect(subject.result.category).to be_nil
+            expect(subject.result.reload.categories).to be_empty
+          end
         end
       end
 
-      context "without a target category" do
-        let!(:other_category) do
-          create(:category,
-                 project: target_project)
+      context "with multiple categories",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        before do
+          work_package.category_ids_replacements = [category.id, other_category.id]
+          work_package.save!
         end
 
-        it "removes the category" do
-          expect(subject)
-            .to be_success
+        context "with equally named categories for all of them in the target project" do
+          let!(:target_category) { create(:category, project: target_project, name: category.name) }
+          let!(:target_other_category) { create(:category, project: target_project, name: other_category.name) }
 
-          expect(subject.result.category)
-            .to be_nil
+          it "replaces all categories by the equally named ones" do
+            expect(subject).to be_success
+
+            expect(subject.result.reload.categories).to contain_exactly(target_category, target_other_category)
+            expect(subject.result.category).to eq target_category
+          end
+        end
+
+        context "with an equally named category for only some of them in the target project" do
+          let!(:target_other_category) { create(:category, project: target_project, name: other_category.name) }
+
+          it "keeps only the equally named ones" do
+            expect(subject).to be_success
+
+            expect(subject.result.reload.categories).to contain_exactly(target_other_category)
+            expect(subject.result.category).to eq target_other_category
+          end
+        end
+
+        context "without equally named categories in the target project" do
+          it "removes all categories" do
+            expect(subject).to be_success
+
+            expect(subject.result.reload.categories).to be_empty
+            expect(subject.result.category).to be_nil
+          end
+        end
+
+        context "when the categories are set in the same update" do
+          let!(:target_category) { create(:category, project: target_project, name: "Target") }
+          let(:target_permissions) { %i[move_work_packages edit_work_packages] }
+          let(:attributes) { { project_id: target_project.id, category_ids: [target_category.id] } }
+
+          it "applies the given categories" do
+            expect(subject).to be_success
+
+            expect(subject.result.reload.categories).to contain_exactly(target_category)
+          end
+        end
+      end
+
+      context "with multiple categories assigned while the feature was active" do
+        let!(:target_category) { create(:category, project: target_project, name: category.name) }
+        let!(:target_other_category) { create(:category, project: target_project, name: other_category.name) }
+
+        before do
+          work_package.category_ids_replacements = [category.id, other_category.id]
+          work_package.save!
+        end
+
+        it "only carries over the visible category" do
+          expect(subject).to be_success
+
+          expect(subject.result.reload.categories).to contain_exactly(target_category)
+          expect(subject.result.category).to eq target_category
         end
       end
     end
@@ -641,6 +717,90 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
       expect(subject).to be_success
       expect(work_package.reload.type).to eq(family_root)
       expect(work_package.status).to eq(default_status)
+    end
+  end
+
+  describe "changing the type and the status together" do
+    shared_let(:other_type) { create(:type, name: "Other type") }
+    shared_let(:closed_status) { create(:closed_status) }
+    shared_let(:other_role) { create(:project_role) }
+
+    before do
+      project.project_types.create!(type: other_type)
+
+      create(:workflow, type:, role:, old_status: default_status, new_status: non_default_status)
+      create(:workflow, type: other_type, role: other_role, old_status: default_status, new_status: closed_status)
+    end
+
+    context "when requesting a status the user's workflow does not allow" do
+      let(:attributes) { { type: other_type, status: closed_status } }
+
+      it "is rejected and leaves the work package unchanged" do
+        expect(subject).to be_failure
+        expect(subject.errors.symbols_for(:status)).to include(:changed_together_with_type)
+        expect(work_package.reload).to have_attributes(type:, status: default_status)
+      end
+    end
+
+    context "when changing only the type" do
+      let(:attributes) { { type: other_type } }
+
+      it "keeps the status without a cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause).to be_empty
+      end
+    end
+
+    context "when changing only the type to one the status is not valid for" do
+      let(:work_package) { create(:work_package, subject: "work_package", status: non_default_status) }
+      let(:attributes) { { type: other_type } }
+
+      it "updates the status and records the type change as the cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause)
+          .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+      end
+
+      context "with a cause given by the caller" do
+        let(:attributes) { { type: other_type, journal_cause: Journal::CausedByWorkPackageParentDeletion.new } }
+
+        it "keeps that cause" do
+          expect(subject).to be_success
+          expect(work_package.reload.journals.last.cause).to eq("type" => "work_package_parent_deleted")
+        end
+      end
+
+      context "with the status changed afterwards in a separate update within the aggregation time" do
+        let(:status_update) do
+          described_class
+            .new(user:, model: work_package.reload)
+            .call(status: closed_status, send_notifications: false)
+        end
+
+        before do
+          create(:workflow, type: other_type, role:, old_status: default_status, new_status: closed_status)
+        end
+
+        it "keeps the type change and its cause in a journal of its own" do
+          expect(subject).to be_success
+          expect(status_update).to be_success
+
+          type_change_journal, status_change_journal = work_package.reload.journals.last(2)
+
+          expect(type_change_journal.cause)
+            .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+          expect(type_change_journal.details)
+            .to include("type_id" => [type.id, other_type.id],
+                        "status_id" => [non_default_status.id, default_status.id])
+
+          expect(status_change_journal.cause).to be_empty
+          expect(status_change_journal.details)
+            .to include("status_id" => [default_status.id, closed_status.id])
+          expect(status_change_journal.details).not_to include("type_id")
+        end
+      end
     end
   end
 

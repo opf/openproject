@@ -17,4 +17,4 @@ description: |-
   | value            | The value defined for this custom option       | String   |             | READ                 |
 
   custom options are options of list custom fields.
-name: Custom Options
+name: Custom options

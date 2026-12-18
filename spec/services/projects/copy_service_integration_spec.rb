@@ -73,7 +73,7 @@ RSpec.describe(
   let(:instance) { described_class.new(source:, user: current_user) }
   let(:only_args) { nil }
   let(:target_project_params) do
-    { name: "Target Project Name", identifier: "some-identifier" }
+    { name: "Target Project Name", identifier: attributes_for(:project)[:identifier] }
   end
   let(:params) do
     { target_project_params:, only: only_args, send_notifications: }
@@ -208,7 +208,11 @@ RSpec.describe(
         shared_let(:other_type) { create(:type, name: "Chosen type") }
 
         let(:target_project_params) do
-          { "name" => "Copy", "identifier" => "copy", "project_types" => [ProjectType.new(type: other_type)] }
+          {
+            "name" => "Copy",
+            "identifier" => attributes_for(:project)[:identifier],
+            "project_types" => [ProjectType.new(type: other_type)]
+          }
         end
 
         it "uses the caller's types instead of the source's" do
@@ -442,6 +446,18 @@ RSpec.describe(
       end
     end
 
+    context "when the source project has internal comments disabled",
+            with_settings: { default_projects_internal_comments: true } do
+      before do
+        source.update!(enabled_internal_comments: false)
+      end
+
+      it "keeps internal comments disabled on the copy" do
+        expect(subject).to be_success
+        expect(project_copy.enabled_internal_comments).to be false
+      end
+    end
+
     context "with all modules selected" do
       let(:only_args) { all_modules }
       let(:storage1) { source_automatic_project_storage.storage }
@@ -481,7 +497,7 @@ RSpec.describe(
         # Cleared attributes
         expect(project_copy).to be_persisted
         expect(project_copy.name).to eq "Target Project Name"
-        expect(project_copy.identifier).to eq "some-identifier"
+        expect(project_copy.identifier).to eq target_project_params[:identifier]
 
         # Duplicated attributes
         expect(project_copy.description).to eq source.description
@@ -1341,7 +1357,7 @@ RSpec.describe(
         expect(project_copy).to be_persisted
         expect(project_copy.name).to eq "Target Project Name"
         expect(project_copy.name).to eq "Target Project Name"
-        expect(project_copy.identifier).to eq "some-identifier"
+        expect(project_copy.identifier).to eq target_project_params[:identifier]
 
         # Duplicated attributes
         expect(project_copy.description).to eq source.description

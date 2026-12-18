@@ -32,6 +32,7 @@ The Jira Migrator is currently in beta and supports the following data:
 - Projects
 - Project identifiers
 - Project versions
+- Project components (as categories)
 - Sprints and sprint assignments (requires Jira Software, see [Sprints and agile data migration](./sprints-and-agile-data/))
 - Issues
 - Issue identifiers
@@ -41,7 +42,7 @@ The Jira Migrator is currently in beta and supports the following data:
 - Issue links (blocks, relates to, duplicates, etc.)
 - Logged work (worklogs) as time entries
 - A subset of custom fields (see [Custom fields migration](./custom-fields/))
-- Involved users and groups
+- Involved users and groups (see [Users, groups, roles and permissions](./users-groups-permissions/))
 - Statuses
 - Types
 
@@ -121,15 +122,15 @@ The panel shows the result as a report with three groups of checks:
 | Configuration | Jira URL              | The URL starts with `http://` or `https://`.                              |
 | Configuration | Credentials           | The credentials of the chosen authentication method are filled in.        |
 | Jira server   | Server reachable      | OpenProject can reach a server at the URL.                                |
+| Jira server   | Credentials accepted  | Jira accepts the credentials.                                             |
 | Jira server   | Responds as Jira      | The server answers with Jira's server information.                        |
 | Jira server   | Supported version     | The Jira version is one of the supported versions.                        |
 | Jira server   | Authentication method | The authentication method works with this Jira version.                   |
-| Authorization | Credentials accepted  | Jira accepts the credentials.                                             |
 | Authorization | Jira administrator    | The Jira user behind the credentials is a Jira administrator.             |
 
-The checks after a failed check are skipped, and the groups after a failed group do not run. When Jira only answers to accepted credentials, the remaining checks of the _Jira server_ group are skipped and the _Authorization_ group reports the credentials.
+The checks after a failed check are skipped, and the groups after a failed group do not run.
 
-A check can also end with a warning. A warning does not stop the other checks, and you can continue at your own risk. _Supported version_ warns when the Jira version is not supported or cannot be determined.
+A check can also end with a warning. A warning does not stop the other checks, and you can continue at your own risk. _Supported version_ warns when the Jira version is not supported or cannot be determined, or when the server is Jira Cloud.
 
 When you save a new configuration, or change the URL, the authentication method or the credentials of an existing one, OpenProject saves it and then runs the same checks. The result is stored and shown in the panel. If a check fails or warns, the configuration stays saved and a dialog names the check. Click **Fix configuration** to stay on the form, or **Continue anyway** to go to the configuration. Fetching data fails until no check fails.
 
@@ -152,16 +153,20 @@ A failed check shows one of these error codes:
 | `ERR_NOT_JIRA`                      | The server at the URL did not answer like Jira. Check the URL.                                 |
 | `ERR_API_ERROR`                     | Jira answered with an unexpected HTTP status. Check the URL and that Jira is running.          |
 | `ERR_BASIC_AUTH_REQUIRED`           | Jira 8 does not work with a personal access token. Use basic auth instead.                     |
-| `ERR_CREDENTIALS_REJECTED`          | Check that the credentials are correct and have not expired.                                   |
+| `ERR_UNAUTHORIZED`                  | Check that the credentials are correct and have not expired.                                   |
+| `ERR_FORBIDDEN`                     | If basic auth is disabled in Jira, use a personal access token instead.                        |
+| `ERR_NO_APPLICATION_ACCESS`         | Use the credentials of a Jira administrator who has application access.                        |
+| `ERR_CAPTCHA_CHALLENGE`             | Log in to Jira in a browser as this user to solve the CAPTCHA, then run the check again.       |
 | `ERR_NOT_ADMINISTRATOR`             | Use the credentials of a Jira administrator.                                                   |
 | `ERR_UNEXPECTED_ERROR`              | Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.          |
 
 A check with a warning shows one of these warning codes:
 
-| Warning code              | What it means                                                                            |
-|---------------------------|------------------------------------------------------------------------------------------|
-| `WRN_UNSUPPORTED_VERSION` | The Jira version is not supported. The import might not work as expected.                |
-| `WRN_UNKNOWN_VERSION`     | OpenProject could not determine the Jira version. The import might not work as expected. |
+| Warning code              | What it means                                                                                |
+|---------------------------|----------------------------------------------------------------------------------------------|
+| `WRN_UNSUPPORTED_VERSION` | The Jira version is not supported. The import might not work as expected.                    |
+| `WRN_UNKNOWN_VERSION`     | OpenProject could not determine the Jira version. The import might not work as expected.     |
+| `WRN_JIRA_CLOUD`          | The server is Jira Cloud, which is not supported yet. The import might not work as expected. |
 
 > [!IMPORTANT]
 > If your Jira instance is hosted on a private or internal network (e.g., a corporate intranet), the connection check fails with `ERR_SSRF_BLOCKED`, because OpenProject blocks outbound requests to non-public IP addresses by default. This is a security measure to prevent SSRF attacks. To allow connections to internal IP addresses, configure the `OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST` environment variable and restart OpenProject. See [SSRF protection](../configuration/ssrf-protection/) for details.

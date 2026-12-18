@@ -35,6 +35,7 @@ module Import
     belongs_to :jira_project, class_name: "Import::JiraProject"
 
     scope :with_field_set, ->(field) { where("jira_issues.payload -> 'fields' ->> ? !~ '^[[:space:]]*$'", field) }
+    scope :with_votes, -> { where("(jira_issues.payload #>> '{fields,votes,votes}')::integer > 0") }
     scope :with_worklogs, -> { where("jsonb_array_length(jira_issues.payload #> '{fields,worklog,worklogs}') > 0") }
   end
 end

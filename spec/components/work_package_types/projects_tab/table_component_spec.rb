@@ -118,6 +118,14 @@ RSpec.describe WorkPackageTypes::ProjectsTab::TableComponent, type: :component d
     expect(menu[:src]).to eq(type_projects_menu_path(type_id: type.id, ids: [on_base.id], invoker_id: on_base.id))
   end
 
+  it "announces the shortcut that opens a row's menu" do
+    expect(base_row["aria-keyshortcuts"]).to eq("Shift+F10")
+  end
+
+  it "announces no shortcut on archived projects, which have no menu" do
+    expect(archived_row["aria-keyshortcuts"]).to be_nil
+  end
+
   it "names a row's menu after the project it acts on" do
     expect(base_row).to have_css("tool-tip", exact_text: "Project actions", visible: :all)
   end

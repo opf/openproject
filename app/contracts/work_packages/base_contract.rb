@@ -365,12 +365,23 @@ module WorkPackages
       errors.add :status, :does_not_exist if model.status && !status_exists?
     end
 
+    # Use :status (not :status_id) so human_attribute_name matches en.attributes.status
+    # and nested API error rendering (e.g. BCF topics) does not look up a missing status_id key.
     def validate_status_transition
-      if status_changed? && status_exists? && !(model.type_id_changed? || status_transition_exists?)
-        # Use :status (not :status_id) so human_attribute_name matches en.attributes.status
-        # and nested API error rendering (e.g. BCF topics) does not look up a missing status_id key.
+      return unless status_changed? && status_exists?
+
+      if model.type_id_changed?
+        validate_status_follows_type_change
+      elsif !status_transition_exists?
         errors.add :status, :status_transition_invalid
       end
+    end
+
+    def validate_status_follows_type_change
+      return if model.new_record? || type_inexistent?
+      return if model.status == model.type_variant&.status_after_change_from(Status.find_by(id: model.status_id_was))
+
+      errors.add :status, :changed_together_with_type
     end
 
     def validate_active_priority
@@ -606,11 +617,21 @@ module WorkPackages
       # would silently survive the move.
       return if id.nil? || id == 0 || (model.changed.exclude?(id_attribute) && !model.project_id_changed?)
 
-      unless principal_visible?(id, list)
-        errors.add attribute,
-                   I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
-                          property: I18n.t("attributes.#{attribute}"))
+      if changed_to_unknown_principal?(id_attribute, id)
+        errors.add attribute, :does_not_exist
+      elsif !principal_visible?(id, list)
+        add_not_assignable_error(attribute)
       end
+    end
+
+    def changed_to_unknown_principal?(id_attribute, id)
+      model.changed.include?(id_attribute) && !Principal.find_by(id:)&.visible?(user)
+    end
+
+    def add_not_assignable_error(attribute)
+      errors.add attribute,
+                 I18n.t("api_v3.errors.validation.invalid_user_assigned_to_work_package",
+                        property: I18n.t("attributes.#{attribute}"))
     end
 
     def validate_duration_integer

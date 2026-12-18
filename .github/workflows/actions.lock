@@ -8,25 +8,25 @@ workflows:
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
     '.github/workflows/blocknote-extensions-publish.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/blocknote-extensions-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/brakeman-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.4'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'github/codeql-action@v4.39.5'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/bundle-audit-pr.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/bundle-audit.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/cla.yml':
         - 'contributor-assistant/github-action@v2.6.1'
     '.github/workflows/codeql-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.4'
+        - 'github/codeql-action@v4.39.5'
     '.github/workflows/continuous-delivery.yml': []
     '.github/workflows/core-docker-release.yml': []
     '.github/workflows/create-merge-from-previous-release-branch-pr.yml':
@@ -35,11 +35,11 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/crowdin.yml':
         - 'actions/checkout@v7.0.1'
-        - 'crowdin/github-action@v3.6.0'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'crowdin/github-action@v3.6.1'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/danger.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/dependabot-security-review.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/dependency-review.yml':
@@ -47,44 +47,44 @@ workflows:
         - 'actions/dependency-review-action@v5.0.1'
     '.github/workflows/docs.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/downstream-ci.yml': []
     '.github/workflows/email-notification.yml':
         - 'dawidd6/action-send-mail@v24'
     '.github/workflows/erb-lint-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'opf/action-erblint@main'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/eslint-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'reviewdog/action-eslint@v1.37.0'
     '.github/workflows/hocuspocus-docker.yml': []
     '.github/workflows/hocuspocus-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/hocuspocus-version-skew.yml':
         - 'actions/checkout@v7.0.1'
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
     '.github/workflows/i18n-tasks.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/label-contribution.yml': []
     '.github/workflows/migrate-without-optional-extensions.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/npm-audit.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/openapi.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'actions/setup-node@v7.2.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/packager.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'pkgr/action@v1'
+        - 'actions/setup-node@v7.2.0'
+        - 'pkgr/action@v2.0.1'
     '.github/workflows/pullpreview.yml':
         - 'actions/checkout@v7.0.1'
         - 'pullpreview/action@v6.2.1'
@@ -92,16 +92,16 @@ workflows:
     '.github/workflows/rubocop-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'reviewdog/action-rubocop@v2.23.0'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/seed-all-locales.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/semgrep-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.4'
+        - 'github/codeql-action@v4.39.5'
     '.github/workflows/service-worker-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/sync-internal-fork.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/test-core.yml':
@@ -110,14 +110,14 @@ workflows:
         - 'runs-on/action@v2.7.1'
     '.github/workflows/test-frontend-unit.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/typos-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'reviewdog/action-setup@v1.5.0'
     '.github/workflows/work-package-check.yml':
         - 'actions/checkout@v7.0.1'
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.348.0'
     '.github/workflows/yamllint-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'reviewdog/action-yamllint@v1.26.0'
@@ -145,9 +145,9 @@ dependencies:
         commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
         owner_id: 44036562
         repo_id: 476372928
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'contributor-assistant/github-action@v2.6.1':
@@ -155,9 +155,9 @@ dependencies:
         commit: 'sha1-ca4a40a7d1004f18d9960b404b97e5f30a505a08'
         owner_id: 83762583
         repo_id: 233005322
-    'crowdin/github-action@v3.6.0':
-        ref: 'v3.6.0'
-        commit: 'sha1-d651c77756acbe11a31d77a6fb79d8a239e1e05a'
+    'crowdin/github-action@v3.6.1':
+        ref: 'v3.6.1'
+        commit: 'sha1-c056ce8775da27bb0648edc1b2164349b2a25cc0'
         owner_id: 861398
         repo_id: 258521306
     'dawidd6/action-send-mail@v24':
@@ -175,9 +175,9 @@ dependencies:
         commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
-    'github/codeql-action@v4.39.4':
-        ref: 'v4.39.4'
-        commit: 'sha1-1bd86f2fdb4b86187fa4059f16f31a3202acc9ea'
+    'github/codeql-action@v4.39.5':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
     'marocchino/sticky-pull-request-comment@v3.0.5':
@@ -190,9 +190,9 @@ dependencies:
         commit: 'sha1-49c54b56c60d0c50885065468cf149b61d5c2a60'
         owner_id: 1756674
         repo_id: 1259430237
-    'pkgr/action@v1':
-        ref: 'v1'
-        commit: 'sha1-72711239e8f309a29f078b90bd269af6c7db3f70'
+    'pkgr/action@v2.0.1':
+        ref: 'v2.0.1'
+        commit: 'sha1-6920e31910ddb146cbb7196826b080bdc491c15f'
         owner_id: 3832785
         repo_id: 808169102
     'pullpreview/action@v6.2.1':
@@ -222,9 +222,9 @@ dependencies:
         commit: 'sha1-020fba38ce9fed550c704d933aeeb7d6360f7d47'
         owner_id: 48765237
         repo_id: 233270440
-    'ruby/setup-ruby@v1.343.0':
-        ref: 'v1.343.0'
-        commit: 'sha1-be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18'
+    'ruby/setup-ruby@v1.348.0':
+        ref: 'v1.348.0'
+        commit: 'sha1-7eaac3fe3108dfb746bef3a3c1a21344d57923c7'
         owner_id: 210414
         repo_id: 231208785
     'runs-on/action@v2.7.1':

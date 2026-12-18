@@ -46,7 +46,7 @@ get:
       description: Returned if the action does not exist.
       headers: {}
   tags:
-    - Actions & Capabilities
+    - Actions & capabilities
   description: Returns an individual action.
   operationId: get_action
   summary: View action

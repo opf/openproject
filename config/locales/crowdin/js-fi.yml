@@ -117,7 +117,6 @@ fi:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Lisää
-    button_add_watcher: Lisää seuraaja
     button_advanced_filter: Edistynyt suodatin
     button_back: Takaisin
     button_back_to_list_view: Takaisin listaan
@@ -349,6 +348,7 @@ fi:
     general_text_no: ei
     general_text_yes: kyllä
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Kaikista projekteista
       close_search: Close search
       current_project: Tästä projektista
@@ -356,8 +356,6 @@ fi:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: kaikki projektit
@@ -951,11 +949,6 @@ fi:
       list: Taulukko
       timeline: Gantt
     watchers:
-      label_add: Lisää seuraajia
-      label_discard: Poista valinta
-      label_error_loading: Virhe ladattaessa seuraajia
-      label_loading: ladataan seuraajia...
-      label_search_watchers: Etsi seuraajia
       typeahead_placeholder: Etsi mahdollisia seuraajia
     wiki_formatting:
       code: Koodi
@@ -978,6 +971,8 @@ fi:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Bulk delete
@@ -1045,6 +1040,7 @@ fi:
       label_filter_add: Lisää suodatin
       label_filter_by_text: Suodata tekstin perusteella
       label_options: Valinnat
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Tehtävän poistossa tapahtui virhe.
       message_successful_bulk_delete: Poistetut tehtävät.
@@ -1150,6 +1146,11 @@ fi:
         title: Share work package
       table:
         configure_button: Configure work package table
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

@@ -164,7 +164,7 @@ forums:
 
         Shout if I missed anything!
       work_package:
-        type: Task
+        type: :default_type_task
     - author: project_admin
       content: Sketch is ready, it's on the design board. Feedback welcome.
     - author: reader

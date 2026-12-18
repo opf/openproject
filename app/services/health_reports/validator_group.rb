@@ -72,6 +72,10 @@ module HealthReports
       add_result(key, HealthReport::Result.success(key))
     end
 
+    def skip_check(key)
+      add_result(key, HealthReport::Result.skipped(key))
+    end
+
     def fail_check(key, code, context: nil)
       add_result(key, HealthReport::Result.failure(key, code, context))
       throw :interrupted

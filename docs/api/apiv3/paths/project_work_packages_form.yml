@@ -5,7 +5,8 @@ post:
   deprecated: true
   operationId: validate_project_work_package_create_form
   tags:
-    - Work Packages
+    - Work packages
+    - Projects
   description: |-
     This endpoint allows you to validation a new work package creation body in a specific project. It works similarly
     to the `/api/v3/work_packages/form` endpoint, but already specifies the work package's project in the path, so that

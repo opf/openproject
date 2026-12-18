@@ -87,7 +87,26 @@ module Import
 
       return if current_wp.nil?
 
+      lock_linked_issue_pairs(jira_issue, issue_links)
       issue_links.each { |link| process_link(link, current_wp) }
+    end
+
+    # The jobs of both projects may import a cross-project link at the same time. Sorted to avoid deadlocks.
+    def lock_linked_issue_pairs(jira_issue, issue_links)
+      issue_links
+        .filter_map { |link| linked_issue_id(link) }
+        .map { |linked_issue_id| [jira_issue.origin_id, linked_issue_id].sort }
+        .uniq
+        .sort
+        .each { |issue_pair| lock_issue_pair(issue_pair) }
+    end
+
+    def linked_issue_id(link)
+      link.dig("outwardIssue", "id") || link.dig("inwardIssue", "id")
+    end
+
+    def lock_issue_pair(issue_pair)
+      Relation.with_advisory_lock!("jira_issue_link_#{issue_pair.join('_')}", transaction: true, blocking: true)
     end
 
     def process_link(link, current_wp)
@@ -112,7 +131,7 @@ module Import
     end
 
     def log_self_referential(work_package)
-      Rails.logger.warn "Skipping self-referential relation for work package #{work_package.id}"
+      Rails.logger.warn "Skipping self-referential relation for work package #{work_package.formatted_id}"
     end
 
     def resolve_link_direction(link, current_wp)
@@ -164,7 +183,7 @@ module Import
 
     def create_relation(from_wp, to_wp, relation_type:, description:)
       if relation_exists?(from_wp, to_wp)
-        Rails.logger.warn { "Relation already exists between #{from_wp.id} and #{to_wp.id}" }
+        Rails.logger.warn { "Relation already exists between #{from_wp.formatted_id} and #{to_wp.formatted_id}" }
         return
       end
 

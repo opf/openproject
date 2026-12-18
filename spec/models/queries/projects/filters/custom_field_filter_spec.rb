@@ -336,8 +336,13 @@ RSpec.describe Queries::Projects::Filters::CustomFieldFilter do
 
   describe ".all_for" do
     before do
+      visible_scope = instance_double(ActiveRecord::Relation)
       allow(ProjectCustomField)
         .to receive(:visible)
+        .and_return(visible_scope)
+      allow(visible_scope)
+        .to receive(:preload)
+        .with(:custom_options)
         .and_return([list_project_custom_field,
                      bool_project_custom_field,
                      int_project_custom_field,
@@ -441,8 +446,7 @@ RSpec.describe Queries::Projects::Filters::CustomFieldFilter do
 
         before do
           allow(Principal)
-            .to receive(:where)
-            .and_return([user1, user2, group, placeholder_user])
+            .to receive_messages(visible: Principal, where: [user1, user2, group, placeholder_user])
 
           instance.values = [user1.id.to_s, user2.id.to_s, group.id.to_s, placeholder_user.id.to_s]
         end

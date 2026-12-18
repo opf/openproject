@@ -2,76 +2,82 @@
 it:
   activerecord:
     attributes:
+      inference_provider:
+        api_format: Formato API
+        api_key: Chiave API
+        base_url: URL dell'host
+        custom_headers: Intestazioni personalizzate
+        title: Nome visualizzato
       llm_capability_verdict:
         capability: Capacità
         model_id: Modello
         state: Stato
       llm_connection:
-        api_format: Formato API
-        api_key: Chiave API
-        base_url: URL dell'host
         default_chat_model: Modello di chat predefinito
         default_embedding_model: Modello di embedding predefinito
         env_fingerprint: Configurazione dell'ambiente applicata
         env_provisioned_at: Applicata dalle variabili d'ambiente
+        identifier: Identificatore
         llm_features_enabled: Abilita gli LLM per questa istanza
       llm_feature_binding:
         feature_key: Funzionalità
-        model: Modello
+        llm_model: Modello
         semantic_index: Indice semantico
       llm_model:
         admin_context_window: Finestra di contesto
+        capability_custom_dimensions: Dimensioni personalizzate
         capability_function_calling: Chiamata a strumenti
         capability_reasoning: Ragionamento
         capability_structured_output: Output strutturato
         capability_vision: Visione
         display_name: Visualizza nome
+        embedding_vector_dimensions: Dimensioni
         manual: Inserito manualmente
         raw_metadata: Metadati
         external: Nome del modello
       semantic_index:
+        automatic_updates: Aggiornamenti automatici
+        batch_size: Dimensione del batch
         context_token_length: Lunghezza del contesto
         description: Descrizione
         embedding_vector_dimensions: Dimensioni
         llm_feature_bindings: Configurazione delle funzionalità
-        model: Modello
-        state: Stato
+        llm_model: Modello
+        status: Stato
         title: Visualizza nome
     errors:
-      messages:
-        semantic_search_unavailable: non è attualmente disponibile.
       models:
-        llm_connection:
+        inference_provider:
           attributes:
             api_format:
               not_supported: richiede credenziali che OpenProject non può memorizzare, come una chiave segreta separata o una regione.
             api_key:
               invalid_api_key: è stata rifiutata dal server LLM.
             base:
-              singleton: Può essere attiva una sola connessione LLM.
+              in_use: 'Impossibile eliminare questo provider mentre i suoi modelli sono in uso. Elimina o sposta questi indici e scegli altri modelli per i restanti utilizzi: %{uses}'
             base_url:
               cannot_be_connected_to: non è raggiungibile. Verifica che il server LLM sia in esecuzione e raggiungibile da OpenProject.
-              models_endpoint_missing: non fornisce un elenco di modelli a questo indirizzo, quindi non è stato possibile verificare nemmeno la chiave API. Verifica che l'URL includa il segmento della versione dell'API (ad esempio https://example.com/v1).
+              models_endpoint_missing: non fornisce un elenco di modelli a questo indirizzo, quindi non è stato possibile verificare nemmeno la chiave API. Controlla l'URL e in particolare che includa il segmento della versione dell'API (ad esempio https://example.com/v1).
               not_openai_compatible: non ha restituito un elenco di modelli valido. Verifica che l'URL punti a un endpoint compatibile con l'API di OpenAI e includa il segmento della versione dell'API (ad esempio https://example.com/v1).
               request_timed_out: non ha risposto in tempo. Verifica che il server LLM sia raggiungibile e non sia sovraccarico.
               ssl_error: non è raggiungibile tramite una connessione sicura. Verifica il certificato TLS del server LLM oppure usa un URL con http:// se il server non supporta TLS.
               ssrf_filtered: si risolve in un indirizzo bloccato. Se il server LLM è in esecuzione su una rete interna, autorizza il suo indirizzo IP tramite la variabile d'ambiente %{env_name}.
             custom_headers:
               invalid: deve associare i nomi delle intestazioni a valori in testo semplice.
+        llm_connection:
+          attributes:
             default_chat_model_id:
               cannot_chat: risulta essere un modello di embedding secondo il server LLM e non può essere utilizzato per la chat.
-              not_available: non è disponibile sul server LLM configurato.
+              not_available: non è offerto da nessun provider di inferenza.
             default_embedding_model_id:
               cannot_embed: non è in grado di generare embedding secondo il server LLM.
-              not_available: non è disponibile sul server LLM configurato.
-            llm_features_enabled:
-              requires_connection: non può essere abilitato prima di aver configurato una connessione.
+              not_available: non è offerto da nessun provider di inferenza.
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: non corrisponde ad alcuna funzionalità di IA nota.
-            model_id:
-              not_available: non è disponibile sul server LLM configurato.
+            llm_model_id:
+              not_available: non è offerto da nessun provider di inferenza.
             semantic_index:
               not_for_chat_feature: si applica solo alle funzionalità che generano embedding.
         llm_model:
@@ -79,16 +85,73 @@ it:
             base:
               configured_from_env: Questo modello è configurato come predefinito nell'ambiente, quindi non può essere rimosso o rinominato qui.
               discovered: È possibile rimuovere solo i modelli inseriti manualmente. Il server LLM gestisce i modelli che segnala.
+              in_use: 'Impossibile rimuovere %{model} mentre è in uso: %{uses}.'
             external_id:
               conflicting_capabilities: è associato a dichiarazioni di capacità memorizzate che sono in conflitto con quelle di questo modello.
         semantic_index:
           attributes:
             base:
-              active: L'indice semantico è attivo. Attiva prima un altro indice semantico.
+              limit_reached: Possono esistere al massimo %{count} indici semantici. Eliminane uno per crearne un altro.
               locked_while_indexing: non può essere modificato mentre è in corso l'indicizzazione.
-            model_id:
-              not_offered: non è un modello di embedding disponibile sul server LLM configurato.
+            llm_model_id:
+              custom_dimensions_unknown: non può essere verificato per il supporto di dimensioni personalizzate. Configuralo nelle impostazioni del modello.
+              dimensions_too_large: ha vettori fissi di %{size} dimensioni, più delle %{maximum} memorizzabili.
+              dimensions_unknown: ha dimensioni fisse sconosciute. Configurale nelle impostazioni del modello.
+              locked_while_indexing: non può essere modificato mentre è in corso l'indicizzazione dell'indice semantico.
+              not_offered: non è un modello di embedding offerto da alcun provider di inferenza.
+    models:
+      inference_provider:
+        one: Provider di inferenza
+        other: Provider di inferenza
   admin:
+    inference_providers:
+      api_key:
+        none: Nessuna
+        stored: Memorizzata
+      box:
+        empty_description: Aggiungi un provider di inferenza per connettere OpenProject a un server LLM.
+        empty_title: Ancora nessun provider di inferenza
+        new: Nuovo provider
+        title: Provider di inferenza
+      destroy:
+        description: Le impostazioni memorizzate, inclusa la chiave API, e l'elenco dei modelli verranno rimossi. Questa operazione non può essere annullata.
+        heading: Vuoi eliminare %{title}?
+        title: Elimina provider di inferenza
+        use: "%{use} (%{model})"
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
+      form:
+        api_format_caption: L'API supportata dal server. Scegli OpenAI per la maggior parte dei gateway e dei server gestiti in autonomia.
+        api_format_caption_stored: L'API supportata dal server. Dopo averla modificata, aggiorna l'elenco dei modelli nella scheda Modelli.
+        api_key_caption: La chiave con cui OpenProject si autentica. Lascia il campo vuoto se il server non richiede l'autenticazione.
+        api_key_caption_discarded: La chiave inserita non è stata salvata e non verrà mostrata di nuovo. Inseriscila nuovamente per salvarla.
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
+        base_url_caption: L'URL di base del server, ad esempio https://example.com/v1.
+        base_url_caption_locked: Per usare un altro server, crea un nuovo provider.
+        save_anyway: Save anyway
+        server_description: Connetti OpenProject a un server che supporta l'API %{api_format} per consentire alle funzionalità di IA di usarlo. L'URL dell'host qui sotto determina a quale server connettersi.
+        title_caption: Lascia il campo vuoto per usare un valore predefinito per il server.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
+      health:
+        caption: Stato
+        checking_models: Verifica dei modelli in corso…
+        failures:
+          one: 1 errore
+          other: "%{count} errori"
+        healthy: Tutto ok
+        never: Verifica non ancora eseguita
+        running_checks: Verifiche in corso…
+        warnings:
+          one: 1 avviso
+          other: "%{count} avvisi"
+      menu:
+        delete: Elimina
+        results: Risultati
+        run_health_check: Esegui verifica dello stato
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: La ricerca semantica userà immediatamente <b>%{title}</b>.
@@ -98,6 +161,10 @@ it:
         success: '"%{title}" è ora l''indice semantico attivo.'
         title: Attivare "%{title}"?
       active: Attivo
+      automatic_indexing:
+        caption: Indicizzazione automatica
+        disabled: Disattivata
+        enabled: Attivata
       box:
         empty_description: Crea un nuovo indice semantico per consentire la ricerca delle macro-attività in base al significato.
         empty_title: Nessun indice semantico
@@ -109,94 +176,90 @@ it:
         title: Elimina indice semantico
       dialog:
         edit_title: Modifica "%{title}"
+        limit_reached: Possono esistere al massimo %{count} indici semantici. Eliminane uno per crearne un altro.
         new_title: Nuovo indice semantico
       form:
+        automatic_updates_caption: Se attivata, l'indice si aggiorna automaticamente in background senza alcun intervento manuale.
+        batch_size_caption: Numero di macro-attività inviate all'API di embedding per ogni richiesta.
         context_token_length_caption: Numero massimo di token usati per generare l'embedding di ogni macro-attività.
+        dimensions_custom_caption: Questo modello supporta dimensioni personalizzate.
+        dimensions_fixed_caption: Definite dal modello, che non supporta dimensioni personalizzate.
+        dimensions_unknown_caption: Impossibile verificare il supporto per le dimensioni personalizzate. Configuralo nelle impostazioni del modello.
         embedding_vector_dimensions_caption: Deve corrispondere a quanto previsto dal modello selezionato.
-        immutable: Il modello, la lunghezza del contesto e le dimensioni non possono essere modificati dopo la creazione. Crea un nuovo indice semantico per usare parametri diversi.
+        fixed_parameters: La lunghezza del contesto e le dimensioni non possono essere modificate dopo la creazione. Usa solo un modello compatibile con questi parametri.
+        locked_while_indexing: Il modello, la lunghezza del contesto e le dimensioni non possono essere modificati durante l'indicizzazione dell'indice semantico.
         model_caption: Sono disponibili solo i modelli per cui è noto il supporto alla generazione di embedding.
+        option_too_large: "%{model} (vettori troppo grandi)"
         option_unqualified: "%{model} (non più idoneo)"
       indexing:
-        failed_requests:
-          one: 1 richiesta non riuscita.
-          other: "%{count} richieste non riuscite."
+        failed_work_packages:
+          one: Indicizzazione non riuscita per 1 macro-attività.
+          other: Indicizzazione non riuscita per %{count} macro-attività.
         not_ready:
-          model_missing: Il modello %{model} non è più disponibile tramite questa connessione.
-          no_connection: Non è configurata alcuna connessione LLM attiva.
+          model_missing: Il modello %{model} non è più offerto dal relativo provider di inferenza.
+          no_connection: Le funzionalità LLM sono disattivate oppure non è configurato alcun provider di inferenza.
           pgvector_missing: L'estensione pgvector non è installata. Installala ed esegui di nuovo le migrazioni per avviare l'indicizzazione.
         progress: "%{percentage}% completato"
+        run_failed: 'Indicizzazione non riuscita: %{error}'
       menu:
         delete: Elimina
-        locked_while_active: Non può essere eliminato finché è attivo.
+        disable_automatic_indexing: Disattiva l'indicizzazione automatica
+        enable_automatic_indexing: Attiva l'indicizzazione automatica
         locked_while_indexing: Non può essere eliminato mentre è in corso l'indicizzazione.
-      start_indexing:
-        button:
-          failed: Riprova l'indicizzazione
-          not_indexed: Avvia l'indicizzazione
-          ready: Indicizza di nuovo
-        not_indexable: L'indicizzazione di questo indice semantico è già in corso.
-        started: L'indicizzazione di "%{title}" è iniziata.
       states:
         failed: Non riuscito
         indexing: Indicizzazione in corso
         not_indexed: Non indicizzato
         ready: Pronto
-      stop_indexing:
-        button: Interrompi
-        not_indexing: Non è in corso alcuna indicizzazione per questo indice semantico.
-        stopped: L'indicizzazione di "%{title}" è stata interrotta.
+      toggle_automatic_indexing:
+        disabled: L'indicizzazione automatica di "%{title}" è stata disattivata.
+        enabled: L'indicizzazione automatica di "%{title}" è stata attivata.
     llm_connections:
-      header_description: Collega OpenProject a un server LLM e consulta i modelli che offre.
-      delete_api_key:
-        configured_from_env: Questa connessione è configurata tramite le variabili d'ambiente e non può essere modificata qui.
-        description: OpenProject non invierà più una chiave API con le richieste. Le funzionalità continueranno a funzionare solo se il server non richiede l'autenticazione. Puoi inserire una nuova chiave in qualsiasi momento.
-        heading: Rimuovere la chiave API memorizzata?
-        menu_label: Rimuovi chiave API
-        success: La chiave API è stata rimossa.
-        title: Rimuovi chiave API
-      disabled_notice: Le funzionalità LLM sono disattivate per questa istanza. Attivale prima qui.
-      disconnect:
-        configured_from_env: Questa connessione è configurata tramite le variabili d'ambiente e non può essere modificata qui.
-        description: OpenProject smetterà di usare il server LLM. Le funzionalità di IA non saranno disponibili finché non verrà ristabilita la connessione.
-        heading: Disconnettersi dal server LLM?
-        keeps_bindings: 'Il modello selezionato per ciascuna funzionalità verrà mantenuto: %{features}.'
-        keeps_models: L'elenco dei modelli verrà mantenuto, inclusi quelli aggiunti manualmente.
-        keeps_settings: L'endpoint e il formato API verranno mantenuti. Verrà rimossa solo la chiave API memorizzata.
-        menu_label: Disconnetti
-        success: OpenProject si è disconnesso dal server LLM.
-        title: Disconnetti
+      disabled_notice: Le funzionalità LLM devono essere attivate e collegate a un provider di inferenza. Configurale prima qui.
       form:
-        api_format_caption: L'API supportata dal server. Scegli OpenAI per la maggior parte dei gateway e dei server gestiti in autonomia.
-        api_key_caption: La chiave con cui OpenProject si autentica. Lascia il campo vuoto se il server non richiede l'autenticazione.
-        api_key_caption_discarded: La chiave inserita non è stata salvata e non verrà mostrata di nuovo. Inseriscila di nuovo per salvarla oppure lascia il campo vuoto per mantenere la chiave memorizzata.
-        api_key_caption_env: La chiave proviene dalle variabili d'ambiente.
-        api_key_remove: Rimuovi chiave
-        base_url_caption: L'URL di base del server, ad esempio https://example.com/v1.
-        env_applied: Configurazione applicata dalle variabili d'ambiente in data %{time}. Le modifiche alle variabili avranno effetto al prossimo caricamento dei dati iniziali del database.
-        env_changed: Le variabili d'ambiente sono cambiate dopo l'applicazione in data %{time}. I valori riportati di seguito rimarranno in uso fino al prossimo caricamento dei dati iniziali del database.
-        env_pending: Questa connessione è configurata tramite variabili d'ambiente che non sono ancora state applicate. Il prossimo caricamento dei dati iniziali del database sostituirà i valori riportati di seguito e bloccherà le modifiche a questa pagina.
+        env_applied: Le variabili d'ambiente sono state applicate in data %{time}. Il prossimo caricamento dei dati iniziali del database le applicherà di nuovo.
+        env_changed: Le variabili d'ambiente sono cambiate dopo l'applicazione in data %{time}. I nuovi valori avranno effetto al prossimo caricamento dei dati iniziali del database.
+        env_pending: Un provider di inferenza è configurato tramite variabili d'ambiente che non sono ancora state applicate. Il prossimo caricamento dei dati iniziali del database le applicherà.
         label_connecting: Connessione al server LLM in corso…
-        llm_features_enabled_caption: Se disattivi questa opzione, tutte le funzionalità di IA basate su LLM smettono di funzionare. Le impostazioni di connessione vengono mantenute.
-        server_description: Connetti OpenProject a un server che supporta l'API %{api_format} per consentire alle funzionalità di IA di usarlo. L'URL dell'host qui sotto determina a quale server connettersi.
+        llm_features_enabled_caption: Se disattivi questa opzione, tutte le funzionalità di IA basate su LLM smettono di funzionare. I provider di inferenza vengono mantenuti.
+        llm_features_enabled_caption_env: Questa opzione rimane bloccata finché è impostata tramite l'ambiente.
         server_group: Server
+      header_description: Collega OpenProject a un server LLM e consulta i modelli che offre.
       tabs:
-        connection: Connessione
-        features: Configurazione delle funzionalità
+        connection: Provider di inferenza
         models: Modelli
       update:
         disabled: Salvataggio riuscito. Le funzionalità LLM sono disattivate per questa istanza.
-        no_models: Salvataggio riuscito, ma non è ancora stato memorizzato alcun modello. Il server non fornisce un elenco dei modelli oppure nell'endpoint manca il segmento della versione dell'API (ad esempio /v1). Aggiorna l'elenco nella scheda Modelli.
-        success: Connessione al server LLM riuscita.
+        success: Salvataggio riuscito. Le funzionalità LLM sono attivate per questa istanza.
     llm_feature_bindings:
       dangling: "%{model} non è più disponibile sul server LLM. Questa funzionalità non funzionerà finché non verrà selezionato un altro modello."
       form:
-        model_caption_ruled_out: Non sono disponibili i modelli per cui è accertata la mancanza di una capacità necessaria a questa funzionalità.
-      inherit_with_default: Usa il modello predefinito (%{model})
-      inherit_without_default: Usa il modello predefinito (nessuno impostato)
+        temperature:
+          caption: Valori più alti producono risposte più varie. Ogni azione può sovrascrivere questo valore.
+          caption_free_text: Valori più alti producono risposte più varie. Ogni azione può sovrascrivere questo valore. Al salvataggio il valore viene testato con una breve richiesta.
+          muted_by_thinking: Non inviata mentre il ragionamento è attivo, poiché il provider del modello non accetta una temperatura insieme a un livello di ragionamento.
+          unavailable: Salva un modello offerto dal server LLM per impostare la temperatura predefinita.
+          unsupported: Il modello selezionato non consente una temperatura personalizzata.
+        thinking:
+          caption: Trova un equilibrio tra qualità delle risposte, velocità e costi.
+          caption_free_text: Il valore atteso dal modello, ad es. "low", oppure "none" per disattivarlo. Lascia vuoto per non inviare nulla. Al salvataggio il valore viene testato con una breve richiesta.
+          unavailable: Salva un modello offerto dal server LLM per impostare lo sforzo di ragionamento.
+          unsupported: Il modello selezionato non consente uno sforzo di ragionamento personalizzato.
+        thinking_levels:
+          high: Alto
+          low: Basso
+          max: Massimo
+          medium: Medio
+          minimal: Minimo
+          model_default: Predefinito del modello
+          'off': Disattivato
+          'on': Attivato
+          xhigh: Molto alto
+      inherit_with_default: Modello predefinito (%{model})
+      inherit_without_default: Modello predefinito (nessuno impostato)
       option_unqualified: "%{model} (non più idoneo per questa funzionalità)"
       update:
-        model_incapable: Il modello per %{feature} è stato salvato, ma il server ha appena segnalato che il modello non supporta %{capability}. Scegli un altro modello oppure, se sai che questa capacità è supportata, dichiarala nelle impostazioni del modello.
-        success: Il modello per %{feature} è stato salvato.
+        success_text_assistant: Le impostazioni dell'assistente di testo sono state salvate.
     llm_health_status:
       create:
         success: 'Verifiche completate: %{passed} superate, %{warnings} avvisi, %{failures} non superate.'
@@ -204,9 +267,10 @@ it:
         success: Le verifiche sono state eseguite.
       show:
         blankslate_description: Esegui le verifiche per sapere se OpenProject può raggiungere il server LLM, se il server accetta la chiave API e se ogni funzionalità di IA dispone di un modello utilizzabile.
-        blankslate_heading: Questa connessione non è ancora stata verificata
+        blankslate_heading: Questo provider non è ancora stato verificato
         download: Scarica il rapporto
         last_check: 'Ultima verifica: %{datetime}.'
+        provider: 'Provider di inferenza: %{title}.'
         run_checks: Esegui le verifiche
         running: Verifiche in corso...
         summary: "%{passed} superate, %{warnings} avvisi, %{failures} non superate."
@@ -217,16 +281,20 @@ it:
         success: "%{model} è stato aggiunto."
       defaults:
         chat_caption: I modelli di embedding non sono disponibili.
+        chat_caption_with_text_assistant: I modelli di embedding non sono disponibili. Il modello dell'[assistente di testo](text_assistant_url) si imposta nella relativa pagina.
+        chat_provider: Provider del modello di chat
         description: Usati dalle funzionalità di IA che non selezionano un modello autonomamente.
         embedding_caption: Sono disponibili solo i modelli per cui è noto il supporto alla generazione di embedding. [Scopri di più](docs_url) sui tipi di modello.
         embedding_none: Per nessun modello è noto il supporto alla generazione di embedding. Se sai che un modello li può generare, aprilo nell'elenco qui sotto e impostane il tipo su "Modello di embedding".
         embedding_option_unqualified: "%{model} (supporto alla generazione di embedding non accertato)"
+        embedding_provider: Provider del modello di embedding
         heading: Modelli predefiniti
         success: I modelli predefiniti sono stati salvati.
       destroy:
         description: Il modello non sarà più disponibile per le funzionalità di IA.
-        description_bound: Questo modello è attualmente usato da %{features}. Queste funzionalità smetteranno di funzionare finché non verrà selezionato un altro modello.
         heading: Rimuovere %{model}?
+        in_use: 'Impossibile rimuovere %{model} mentre è in uso: %{uses}.'
+        in_use_heading: Modello in uso
         success: "%{model} è stato rimosso."
         title: Rimuovi modello
       edit:
@@ -235,6 +303,9 @@ it:
         context_window: Finestra di contesto
         context_window_caption: Il numero di token accettato dal modello. Lascia il campo vuoto se non conosci il valore.
         context_window_known: Lascia il campo vuoto per usare %{value}, %{source}.
+        custom_dimensions_caption: Indica se le funzionalità possono richiedere vettori con dimensioni personalizzate.
+        dimensions_caption: Il numero di valori di ciascun vettore. Lascia il campo vuoto se non conosci il valore.
+        dimensions_known: Lascia il campo vuoto per usare %{value}, rilevato durante la verifica delle funzionalità del modello.
         display_name_caption: Un nome facoltativo, più leggibile, da mostrare al posto dell'ID del modello.
         external_id_caption: Il nome del modello, esattamente come richiesto dal server.
         model_type: Tipo di modello
@@ -248,11 +319,14 @@ it:
       index:
         add_model: Modello
         blank_description: Il server non ha segnalato alcun modello. Aggiorna l'elenco non appena il server è raggiungibile oppure aggiungi un modello manualmente.
+        blank_description_unfetched: Questo provider non ha ancora un elenco di modelli. L'elenco viene recuperato in background dopo l'aggiunta di un provider. Se non compare, usa "Aggiorna modelli".
         blank_title: Nessun modello disponibile
         context_window: Finestra di contesto
+        dimensions: Dimensioni
         filter_label: Filtra modelli
         identifier: Modello
         kind: Tipo
+        provider_label: Provider di inferenza
         refresh: Aggiorna i modelli
         source: Sorgente
         source_discovered: Server
@@ -261,7 +335,6 @@ it:
         source_manual_description: Aggiunto manualmente da chi amministra l'istanza
         source_withdrawn: Ritirato
         source_withdrawn_description: Non più segnalato dal server
-        stale_warning: Le impostazioni di connessione sono cambiate dopo l'ultimo aggiornamento dell'elenco dei modelli, che potrebbe quindi non essere più attuale. Aggiorna l'elenco per avere la versione più recente.
       new:
         description: Inserisci il nome di un modello che il server può usare ma non include nell'elenco e indicane le capacità.
         title: Aggiungi un modello
@@ -270,9 +343,20 @@ it:
         success: L'elenco dei modelli è stato aggiornato.
       update:
         success: "%{model} è stato aggiornato."
+      uses:
+        semantic_index: Indice semantico "%{title}"
   attributes:
+    hybrid_score: Rilevanza
     semantic_similarity: Similarità
+  ee:
+    features:
+      semantic_search: Ricerca semantica
+    upsell:
+      semantic_search:
+        description: Trova le macro-attività in base al significato, non solo alle parole chiave. Descrivi con parole tue ciò che stai cercando.
+        title: Ricerca semantica
   label_search_by_meaning: Cerca per significato
+  label_search_hybrid: Cerca per testo e significato
   llm:
     api_formats:
       anthropic: Anthropic
@@ -289,6 +373,8 @@ it:
       vertexai: Google Vertex AI
       xai: xAI
     capabilities:
+      custom_dimensions:
+        label: Dimensioni personalizzate
       embeddings:
         label: Embedding
       function_calling:
@@ -304,8 +390,7 @@ it:
       server: segnalato dal server
     features:
       description_assistant:
-        caption: Esegue le azioni sul testo richieste da chi usa OpenProject per le descrizioni dei pacchetti di lavoro, come la correzione, la riscrittura e la strutturazione del testo.
-        caption_with_link: Esegue le [azioni sul testo](text_actions_url) richieste da chi usa OpenProject per le descrizioni dei pacchetti di lavoro, come la correzione, la riscrittura e la strutturazione del testo.
+        caption: Esegue le azioni di testo sulle descrizioni delle macro-attività.
         label: Assistente per il testo
       semantic_search:
         caption: Indicizza le macro-attività per consentirne la ricerca in base al significato anziché alle parole chiave.
@@ -315,24 +400,22 @@ it:
         api_format_supported: Il formato dell'endpoint è utilizzabile
         base_url_present: L'endpoint è configurato
         credentials_present: La chiave API è memorizzata
-        enabled: La connessione è attiva
+        enabled: Le funzionalità LLM sono attive
         feature_flag: Le funzionalità di IA sono attive
         header: Configurazione
       errors:
         api_key_missing: Non è memorizzata alcuna chiave API. Questa configurazione è corretta solo se il server LLM non richiede l'autenticazione.
         catalogue_never_fetched: L'elenco dei modelli non è mai stato recuperato dal server.
         catalogue_stale: L'elenco dei modelli è stato recuperato l'ultima volta in data %{fetched_at} e potrebbe non corrispondere più ai modelli disponibili sul server.
-        catalogue_stale_settings: Le impostazioni di connessione sono cambiate dopo l'ultimo aggiornamento dell'elenco dei modelli. Aggiorna i modelli nella scheda Modelli.
         chat_failed: Il server ha rifiutato una richiesta per %{model} con il codice di stato %{status}.
-        connection_disabled: La connessione è configurata ma disattivata, quindi nessuna funzionalità la userà.
+        connection_disabled: Il provider è configurato, ma le funzionalità LLM sono disattivate, quindi nessuna funzionalità lo userà.
         connection_error: Impossibile raggiungere il server. Verifica che sia in esecuzione e raggiungibile da OpenProject.
         default_model_missing: "%{model} non è più disponibile sul server."
-        default_model_unset: Nella scheda Modelli non è stato selezionato alcun modello predefinito, quindi le funzionalità usano il modello che selezionano autonomamente.
+        embedding_failed: Il server ha rifiutato una richiesta di embedding per %{model} con il codice di stato %{status}.
         empty_completion: "%{model} ha risposto con un messaggio vuoto."
-        feature_flag_off: La funzionalità di connessione LLM è disattivata, quindi la connessione non è ancora in uso.
+        feature_flag_off: Il feature flag LLM è disattivato, quindi questo provider non è ancora in uso.
         features_incapable: "%{features} non possono funzionare perché il modello selezionato non supporta: %{capabilities}."
         features_model_missing: "%{features} fanno riferimento a un modello che non è più disponibile sul server."
-        features_unbound: Per %{features} non è ancora stato selezionato alcun modello.
         invalid_api_key: Il server ha rifiutato la chiave API memorizzata.
         model_not_served: Il server non ha un percorso per %{model} (404). Verifica che il modello sia ancora disponibile per il tuo account e che l'URL dell'host includa il segmento della versione dell'API.
         models_endpoint_missing: Il server non fornisce un elenco di modelli a questo indirizzo, quindi non è stato possibile verificare nemmeno la chiave API. Verifica che l'URL includa il segmento della versione dell'API (ad esempio https://example.com/v1).
@@ -345,13 +428,17 @@ it:
         semantic_index_model_missing: L'indice semantico attivo "%{title}" è stato creato con %{model}, che non è più disponibile sul server. Attiva un altro indice semantico per continuare a cercare per significato.
         server_error: Il server ha risposto con il codice di stato %{status}.
         ssrf_filtered: L'endpoint si risolve in un indirizzo bloccato.
+        text_assistant_settings_unfit: 'Queste impostazioni dell''assistente di testo non sono adatte a %{model}, quindi le richieste le adattano o le omettono: %{settings}. Modificale nella pagina Assistente di testo.'
+        text_assistant_temperature_unused: 'Il provider di %{model} non accetta una temperatura insieme a un livello di ragionamento, quindi le richieste omettono queste impostazioni: %{settings}. Disattiva il ragionamento nella pagina Assistente di testo oppure cancellale.'
         unsupported_api_format: "%{api_format} richiede credenziali che OpenProject non può memorizzare."
       features:
         active_semantic_index_intact: Il modello dell'indice semantico attivo è ancora disponibile
         bindings_resolvable: Ogni funzionalità dispone di un modello utilizzabile
         header: Funzionalità di IA
+        text_assistant_settings: Le impostazioni dell'assistente di testo sono adatte al suo modello
       inference:
         chat_round_trip: Il server risponde a una richiesta
+        embedding_round_trip: Il server risponde a una richiesta di embedding
         header: Inferenza
       models:
         catalogue_fresh: L'elenco dei modelli è aggiornato
@@ -372,19 +459,14 @@ it:
     pgvector:
       admin_check: Estensione pgvector del database abilitata (facoltativa)
       unavailable: La ricerca semantica non è disponibile perché l'estensione pgvector non è configurata nel database. Installa pgvector per PostgreSQL ed esegui di nuovo le migrazioni del database. [Scopri di più](docs_url)
+    text_assistant_settings:
+      action_temperature: temperatura dell'azione %{action}
     verdict_states:
       supported: supportato
       unknown: non verificato
       unsupported: non supportato
-  llm_connections:
-    side_panel:
-      health_status_component:
-        last_check: 'Ultima verifica: %{datetime}.'
-        never_checked: Questa connessione non è ancora stata verificata.
-        open_report: Apri il report completo sullo stato
-        run_checks: Esegui i controlli ora
-        running: Verifiche in corso...
-        title: Stato di salute
   menus:
     admin:
       llm_connection: Impostazioni LLM
+      semantic_search: Ricerca semantica
+  setting_llm_features_enabled: Abilita gli LLM per questa istanza

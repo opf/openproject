@@ -117,6 +117,13 @@ Rails.application.reloader.to_prepare do
                      permissible_on: :global,
                      require: :loggedin
 
+      map.permission :introspection,
+                     {
+                       admin: %i[info]
+                     },
+                     permissible_on: :global,
+                     require: :loggedin
+
       map.permission :view_project,
                      {
                        projects: %i[show list_row_menu],
@@ -144,7 +151,7 @@ Rails.application.reloader.to_prepare do
                        "projects/settings/subitems": %i[show update],
                        "projects/settings/template": %i[show update toggle_template],
                        "projects/templated": %i[create destroy],
-                       "projects/identifier": %i[show update identifier_update_dialog],
+                       "projects/identifier": %i[update identifier_update_dialog],
                        "projects/status": %i[update destroy]
                      },
                      permissible_on: :project,
@@ -305,6 +312,7 @@ Rails.application.reloader.to_prepare do
                        "work_packages/menus": %i[show],
                        "work_packages/hover_card": %i[show],
                        work_package_relations_tab: %i[index],
+                       work_package_watchers_tab: %i[index],
                        "work_packages/reminders": %i[modal_body create update destroy],
                        "work_packages/project_attributes_tab": %i[index]
                      },
@@ -524,12 +532,16 @@ Rails.application.reloader.to_prepare do
                      dependencies: :view_work_packages
 
       wpt.permission :add_work_package_watchers,
-                     {},
+                     {
+                       work_package_watchers: %i[new create]
+                     },
                      permissible_on: :project,
                      dependencies: :view_work_packages
 
       wpt.permission :delete_work_package_watchers,
-                     {},
+                     {
+                       work_package_watchers: %i[destroy]
+                     },
                      permissible_on: :project,
                      dependencies: :view_work_packages
 

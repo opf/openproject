@@ -313,16 +313,58 @@ RSpec.describe WorkPackages::BaseContract do
         end
       end
 
-      context "when invalid transition but the type changed as well" do
+      context "when the type changed as well" do
         let(:valid_transition_result) { false }
+        let(:status_after_type_change) { new_status }
+        let(:new_type) { build_stubbed(:type) }
+        let(:new_record) { false }
         let(:status_change) do
+          old_status = work_package.status
+          new_type_variant = build_stubbed(:type_variant)
+          allow(new_type_variant)
+            .to receive(:status_after_change_from)
+            .with(old_status)
+            .and_return(status_after_type_change)
+
           work_package.status = new_status
-          work_package.type = build_stubbed(:type)
+          work_package.type = new_type
+          allow(work_package).to receive_messages(type_variant: new_type_variant, new_record?: new_record)
         end
 
-        it "is valid" do
-          expect(subject.errors.symbols_for(:status))
-            .to be_empty
+        context "and the status is the one the type change leads to" do
+          it "is valid" do
+            expect(subject.errors.symbols_for(:status))
+              .to be_empty
+          end
+        end
+
+        context "and the status differs from the one the type change leads to" do
+          let(:status_after_type_change) { build_stubbed(:status) }
+
+          it "is invalid" do
+            expect(subject.errors.symbols_for(:status))
+              .to contain_exactly(:changed_together_with_type)
+          end
+        end
+
+        context "and the work package is new" do
+          let(:status_after_type_change) { build_stubbed(:status) }
+          let(:new_record) { true }
+
+          it "is valid" do
+            expect(subject.errors.symbols_for(:status))
+              .to be_empty
+          end
+        end
+
+        context "and the type does not exist" do
+          let(:status_after_type_change) { build_stubbed(:status) }
+          let(:new_type) { Type::InexistentType.new }
+
+          it "leaves the error to the type" do
+            expect(subject.errors.symbols_for(:status))
+              .to be_empty
+          end
         end
       end
     end

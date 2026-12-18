@@ -360,6 +360,12 @@ describe('IFCViewerComponent keyboard targeting', () => {
     expect(setKeyboardEnabled).not.toHaveBeenCalled();
   });
 
+  it('ignores focus leaving the empty viewer, which renders no canvas', () => {
+    component.modelCount = 0;
+    component.modelCanvas = undefined as unknown as ElementRef<HTMLCanvasElement>;
+    expect(() => component.releaseKeysOnCanvasExit(document.createElement('a'))).not.toThrow();
+  });
+
   it('destroys its viewer service on teardown', () => {
     component.ngOnDestroy();
     expect(destroy).toHaveBeenCalledOnce();

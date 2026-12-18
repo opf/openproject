@@ -69,10 +69,12 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     let(:finish_date) { 4.days.from_now.to_date }
     let(:started_at) { nil }
     let(:completed_at) { nil }
-    let(:sprint) { create(:sprint, project:, start_date:, finish_date:, started_at:, completed_at:) }
+    let(:sprint) { create(:sprint, sprint_status, project:, start_date:, finish_date:, started_at:, completed_at:) }
     let(:timeframe) { Sprints::Timeframe.new(sprint) }
 
     context "when the sprint was not started" do
+      let(:sprint_status) { :in_planning }
+
       it "wraps the sprint's timeframe as timestamps", :aggregate_failures do
         expect(breakdown.reference_start).to eq Timestamp.new(timeframe.effective_start)
         expect(breakdown.reference_finish).to eq Timestamp.new(timeframe.effective_finish)
@@ -80,6 +82,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     end
 
     context "when the sprint was started" do
+      let(:sprint_status) { :active }
       let(:started_at) { 7.days.ago }
 
       it "uses the current timestamp for reference_finish", :aggregate_failures do
@@ -89,6 +92,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     end
 
     context "when the sprint was completed" do
+      let(:sprint_status) { :completed }
       let(:started_at) { 7.days.ago }
       let(:completed_at) { 1.day.ago }
 
@@ -101,7 +105,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "a sprint that has not started" do
     let(:sprint) do
-      create(:sprint, project:, start_date: Time.zone.today + 3.days, finish_date: Time.zone.today + 10.days)
+      create(:sprint, :in_planning, project:, start_date: Time.zone.today + 3.days, finish_date: Time.zone.today + 10.days)
     end
 
     let!(:planned_work_package) do
@@ -123,7 +127,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
   end
 
   describe "a sprint that has not started although its start date has been reached" do
-    let(:sprint) { create(:sprint, project:, start_date:, finish_date: Time.zone.today + 10.days) }
+    let(:sprint) { create(:sprint, :in_planning, project:, start_date:, finish_date: Time.zone.today + 10.days) }
 
     let!(:planned_work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 5,
@@ -155,7 +159,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
   end
 
   describe "a sprint that was never started, read by a viewer for whom its planned finish has passed" do
-    let(:sprint) { create(:sprint, project:, start_date: Time.zone.today - 6.days, finish_date: Time.zone.today) }
+    let(:sprint) do
+      create(:sprint, :in_planning, project:, start_date: Time.zone.today - 6.days, finish_date: Time.zone.today)
+    end
 
     current_user do
       create(:user, member_with_roles: { project => role }, preferences: { time_zone: "Asia/Tokyo" })
@@ -179,7 +185,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "work packages without estimates" do
     let(:sprint) do
-      create(:sprint, project:, start_date: Time.zone.today + 3.days, finish_date: Time.zone.today + 10.days)
+      create(:sprint, :in_planning, project:, start_date: Time.zone.today + 3.days, finish_date: Time.zone.today + 10.days)
     end
 
     before do
@@ -196,10 +202,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "#initially_planned, #completed and #unfinished" do
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:open_work_package) do
@@ -242,10 +247,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
   describe "#status_counts" do
     let(:issue_in_progress) { create(:status, name: "In progress") }
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:open_work_package) do
@@ -287,11 +291,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
     context "when the sprint has been completed" do
       let(:sprint) do
-        create(:sprint, project:,
-                        start_date: Time.zone.today - 10.days,
-                        finish_date: Time.zone.today - 2.days,
-                        started_at: 10.days.ago,
-                        completed_at: 2.days.ago)
+        create(:sprint, :completed, project:,
+                                    start_date: Time.zone.today - 10.days,
+                                    finish_date: Time.zone.today - 2.days)
       end
 
       let!(:open_work_package) do
@@ -308,10 +310,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "#changed_after_start" do
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:stable_work_package) do
@@ -500,10 +501,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "#added_after_start_ids and #removed_after_start_ids" do
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:stable_work_package) do
@@ -547,10 +547,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "a running sprint while the clock moves on" do
     let(:sprint) do
-      create(:sprint, project:, status: "active",
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:closed_work_package) do

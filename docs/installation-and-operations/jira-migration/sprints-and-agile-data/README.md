@@ -16,15 +16,29 @@ Sprints are only imported when your Jira instance and the import's token user me
 | Jira sprint     | Becomes in OpenProject | What you should know                                         |
 | --------------- | ---------------------- | ------------------------------------------------------------ |
 | Name            | Name                   | A sprint without a name is called `Sprint <Jira sprint id>`  |
-| State: future   | Status: in planning    | -                                                            |
-| State: active   | Status: active         | An active sprint without a start or end date is imported as in planning, since an active sprint in OpenProject needs both |
-| State: closed   | Status: completed      | -                                                            |
+| State           | Status                 | Derived from the activated and complete dates, see [Sprint status](#sprint-status) |
 | Start date      | Start date             | -                                                            |
 | End date        | Finish date            | An end date before the start date is set to the start date   |
-| Activated date  | Started at             | -                                                            |
+| Activated date  | Started at             | A completed sprint without an activated date is started at its start date, otherwise at its complete date |
 | Complete date   | Completed at           | -                                                            |
 | Goal            | Sprint goal            | Stored as the goal of the owning project. Goals longer than 500 characters are shortened |
 | Board           | **Currently not migrated**       | See [Agile data that is currently not migrated](#agile-data-that-is-currently-not-migrated) |
+
+## Sprint status
+
+OpenProject derives the status of a sprint from when it was started and completed. The importer therefore sets the status from the Jira activated and complete dates, not from the Jira state:
+
+| Jira sprint                                            | Status in OpenProject |
+| ------------------------------------------------------ | --------------------- |
+| Has a complete date                                    | Completed             |
+| Has an activated date, a start date and an end date, but no complete date | Active |
+| Anything else                                          | In planning           |
+
+For regular Jira data this matches the state: future sprints are in planning, active sprints are active and closed sprints are completed. When the dates contradict the state, the dates win and a warning is logged for the sprint, for example:
+
+- An active sprint without an activated date is imported as in planning.
+- An active sprint without a start or end date is imported as in planning, since an active sprint in OpenProject needs both. Its activated date is not kept.
+- A closed sprint without a complete date is imported as active, or as in planning if it also lacks an activated date, a start date or an end date.
 
 ## Which sprints are imported
 
@@ -47,11 +61,17 @@ Jira allows one active sprint per board, so a project covered by several boards 
 
 ## Backlogs module and role permissions
 
-- The **Backlogs** module is enabled in every project that owns or shows an imported sprint.
+- The **Backlogs** module is enabled in every project that owns or shows an imported sprint, or has work packages with imported story points.
 - The `JiraMember` role created by the import can view sprints, backlogs and boards. It cannot move work packages between sprints, because that also requires permission to edit work packages. Grant those permissions to the role, or use another role, where members should plan sprints.
 - If a `JiraMember` role already exists from an earlier import, it is reused unchanged and does not get the sprint permissions. Add **View sprints** and **View boards** to it manually.
 
 See the [Post-Migration checklist](../post-migration-checklist/) for the follow-up steps.
+
+## Story points
+
+- The Jira field named "Story Points" is imported into the native story points field of the work package.
+- Story points in OpenProject are whole numbers from 0 to 9,999. Values outside this range are not imported and fractions are rounded up.
+- Story points are only shown in projects with the **Backlogs** module enabled. The import enables it in every project with imported story points.
 
 ## Reverting an import with sprints
 
@@ -70,5 +90,4 @@ The migrator imports sprints and the current sprint of each issue. Everything el
 - **Time of day of sprint dates**: the planned start and end become dates without a time. When the sprint was actually started and completed is kept with the time.
 - **Reports**: sprint reports, burndown, burnup, velocity and control charts, cumulative flow diagrams.
 - **Epics**: Epic Link, Epic Name, Epic Status and Epic Color. Epic issues themselves are imported as work packages of the type "Epic", but their issues are not linked to them.
-- **Story points**: the Jira "Story Points" field is a number field and is imported as a custom field of the same name, not into OpenProject's own story points attribute. Backlogs and burndown charts therefore show no story points.
 - **Advanced Roadmaps data**: Parent Link, Target start, Target end, Original story points, plans, teams and releases of plans.

@@ -70,30 +70,28 @@ module Import
 
           break if issues.empty?
 
+          start_at += issues.size
           new_cursor = { "start_at" => start_at, "total" => total }
-          issues_and_total = { "issues" => issues, "total" => total }
+          issues_and_cursor = { "issues" => issues, "cursor" => new_cursor }
 
-          @jira_import.set_job_cursor(self, new_cursor)
-
-          Rails.logger.debug { "Fetched #{start_at + issues.size} of #{total} issues" }
+          Rails.logger.debug { "Fetched #{start_at} of #{total} issues" }
 
           yielder.yield(
-            issues_and_total,
+            issues_and_cursor,
             new_cursor
           )
-
-          start_at += issues.size
         end
       end
     end
 
-    def each_iteration(issues_and_total, jira_import_id, jira_project_id)
-      issues = issues_and_total["issues"]
+    def each_iteration(issues_and_cursor, jira_import_id, jira_project_id)
+      issues = issues_and_cursor["issues"]
       issues.each do |payload|
         with_log_context(jira_issue_key: payload["key"]) do
           Rails.logger.debug "Fetched issue"
           fetch_missing_worklogs(payload)
           fetch_watchers(payload)
+          fetch_remote_links(payload)
         end
       end
       issues_upsert_data = issues.map do |payload|
@@ -107,6 +105,8 @@ module Import
         }
       end
       Import::JiraIssue.upsert_all(issues_upsert_data, unique_by: %i[jira_import_id origin_id])
+
+      @jira_import.set_job_cursor(self, issues_and_cursor["cursor"])
     end
     # rubocop:enable Metrics/AbcSize
 
@@ -128,15 +128,23 @@ module Import
     def fetch_watchers(payload)
       return unless has_watchers?(payload)
 
+      fetch_or_skip_if_not_found(payload, "watchers") { @jira_client.issue_watchers(it).fetch("watchers") }
+    end
+
+    def fetch_remote_links(payload)
+      fetch_or_skip_if_not_found(payload, "remote_links") { @jira_client.issue_remote_links(it) }
+    end
+
+    def fetch_or_skip_if_not_found(payload, key)
       issue_id = payload.fetch("id")
-      watchers = @jira_client.issue_watchers(issue_id).fetch("watchers")
-      Rails.logger.debug { "Fetched #{watchers.size} watchers" }
-      payload["watchers"] = watchers
+      fetched = yield(issue_id)
+      Rails.logger.debug { "Fetched #{fetched.size} #{key.humanize(capitalize: false)}" }
+      payload[key] = fetched
     rescue JiraClient::ApiError => e
       raise unless e.status == 404
 
-      Rails.logger.warn "Watchers for issue ID #{issue_id} not found (#{e.message}), skipping"
-      payload["watchers"] = []
+      Rails.logger.warn "#{key.humanize} for issue ID #{issue_id} not found (#{e.message}), skipping"
+      payload[key] = []
     end
   end
 end

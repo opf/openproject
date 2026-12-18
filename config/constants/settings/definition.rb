@@ -47,6 +47,19 @@ module Settings
         format: :string,
         default: nil
       },
+      ai_text_assistant_temperature: {
+        description: "The temperature the text assistant sends for actions without a temperature of their own. " \
+                     "Blank sends no temperature, so the model uses its own.",
+        format: :string,
+        default: ""
+      },
+      ai_text_assistant_thinking: {
+        description: "How much the text assistant lets the model think before it answers. " \
+                     "\"none\" turns thinking off where the model allows it, " \
+                     "any other value is sent to the model as its thinking effort.",
+        format: :string,
+        default: "none"
+      },
       ai_text_transform_run_retention_seconds: {
         description: "How long AI text transform runs and their events are kept before a cron job removes them. " \
                      "Applies to finished runs from their finish time and to unfinished runs from their creation time.",
@@ -151,6 +164,14 @@ module Settings
         # Keeping old name only for backwards-compatibility, can be removed in OpenProject 18.0
         env_alias: "OPENPROJECT_REST__API__ENABLED",
         format: :boolean
+      },
+      auth_provider_login_log_retention_seconds: {
+        description: "How long successful and failed logins through external authentication providers are kept " \
+                     "before a cron job removes them. Set to 0 to turn off the login log.",
+        format: :integer,
+        writable: false,
+        default: 1.day,
+        allowed: (0..)
       },
       auth_source_sso: {
         description: "Configuration for Header-based Single Sign-On",
@@ -395,6 +416,9 @@ module Settings
       default_language: {
         default: "en",
         allowed: -> { Redmine::I18n.all_languages }
+      },
+      default_projects_internal_comments: {
+        default: true
       },
       default_projects_modules: {
         default: -> { OpenProject::AccessControl.default_project_modules.map(&:to_s) },
@@ -886,8 +910,8 @@ module Settings
         default: 60000
       },
       oauth_allow_remapping_of_existing_users: {
-        description: "When set to false, prevent users from other identity providers to take over accounts " \
-                     "that exist in OpenProject.",
+        description: "Deprecated. Only read once during the upgrade, to copy its value to the remapping option " \
+                     "of each existing identity provider.",
         format: :boolean,
         default: true
       },
@@ -1249,10 +1273,10 @@ module Settings
         default: "_open_project_session"
       },
       session_ttl_enabled: {
-        default: false
+        default: true
       },
       session_ttl: {
-        default: 120
+        default: 15
       },
       show_community_links: {
         description: "Enable or disable links to OpenProject community instances",
@@ -1525,7 +1549,7 @@ module Settings
                      "(e.g. 'PROJA-123').",
         format: :string,
         allowed: -> { Setting::WorkPackageIdentifier::ALLOWED_VALUES },
-        default: "classic"
+        default: "semantic"
       },
       work_package_list_default_highlighted_attributes: {
         default: ["status", "priority", "due_date"],
@@ -1682,7 +1706,7 @@ module Settings
       if valid_for?(value)
         self.writable = false
       else
-        raise ArgumentError, "Value for #{name} must be one of #{allowed.join(', ')} but is #{value}"
+        raise ArgumentError, "Value for #{name} must be #{allowed_description} but is #{value}"
       end
     end
 
@@ -2063,6 +2087,18 @@ module Settings
       else
         value
       end
+    end
+
+    def allowed_description
+      return range_description(allowed) if allowed.is_a?(Range)
+
+      "one of #{allowed.respond_to?(:join) ? allowed.join(', ') : allowed}"
+    end
+
+    def range_description(range)
+      lower = "at least #{range.begin}" if range.begin
+      upper = "#{range.exclude_end? ? 'less than' : 'at most'} #{range.end}" if range.end
+      [lower, upper].compact.join(" and ")
     end
   end
 end

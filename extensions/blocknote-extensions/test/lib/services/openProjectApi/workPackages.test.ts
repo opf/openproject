@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { initOpenProjectApi } from '../../../../lib/services/openProjectApi/client';
+import { OpenProjectApiError } from '../../../../lib/services/openProjectApi/errors';
 import {
   fetchWorkPackage,
+  fetchLinkedCollection,
   fetchWorkPackages,
   linkToNewWorkPackage,
   linkToWorkPackage,
@@ -23,6 +25,38 @@ describe('searchWorkPackages', () => {
 
       const url = calledUrl(fetchSpy.mock.calls);
       expect(url).toContain('&sortBy=%5B%5B%22exactMatch%22%2C%22desc%22%5D%2C%5B%22updatedAt%22%2C%22desc%22%5D%5D');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('asks for as many work packages as the limit allows', async () => {
+    initOpenProjectApi({ baseUrl: 'http://localhost:3000' });
+    const fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValue(mockResponse({
+      ok: true,
+      json: async () => ({ _embedded: { elements: [] } }),
+    }));
+
+    try {
+      await searchWorkPackages('test query', { limit: 10 });
+
+      expect(new URL(calledUrl(fetchSpy.mock.calls)).searchParams.get('pageSize')).toBe('10');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('leaves the page size to the server without a limit', async () => {
+    initOpenProjectApi({ baseUrl: 'http://localhost:3000' });
+    const fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValue(mockResponse({
+      ok: true,
+      json: async () => ({ _embedded: { elements: [] } }),
+    }));
+
+    try {
+      await searchWorkPackages('test query');
+
+      expect(new URL(calledUrl(fetchSpy.mock.calls)).searchParams.has('pageSize')).toBe(false);
     } finally {
       fetchSpy.mockRestore();
     }
@@ -256,6 +290,50 @@ describe('fetchWorkPackages', () => {
     }));
 
     await expect(fetchWorkPackages([1])).rejects.toHaveProperty('responseStatus', 500);
+  });
+});
+
+describe('fetchLinkedCollection', () => {
+  const COSTS_PATH = '/api/v3/work_packages/1/summarized_costs_by_type';
+  const elements = [{ _type: 'AggregatedCostEntry', spentUnits: 1 }];
+  let fetchSpy:MockInstance<typeof fetch>;
+
+  beforeEach(() => {
+    fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValue(mockResponse({
+      ok: true,
+      json: async () => ({ _embedded: { elements } }),
+    }));
+  });
+
+  afterEach(() => fetchSpy.mockRestore());
+
+  it('follows the link of the collection', async () => {
+    initOpenProjectApi({ baseUrl: 'http://localhost:3000' });
+
+    expect(await fetchLinkedCollection(COSTS_PATH)).toEqual(elements);
+    expect(calledUrl(fetchSpy.mock.calls)).toBe(`http://localhost:3000${COSTS_PATH}`);
+  });
+
+  it('follows a link of an instance installed under a path only once under that path', async () => {
+    initOpenProjectApi({ baseUrl: 'https://example.com/openproject/' });
+
+    await fetchLinkedCollection(`/openproject${COSTS_PATH}`);
+    expect(calledUrl(fetchSpy.mock.calls)).toBe(`https://example.com/openproject${COSTS_PATH}`);
+  });
+
+  it('sends a link of an instance installed under a path through the proxyUrl', async () => {
+    initOpenProjectApi({ baseUrl: 'https://example.com/openproject', proxyUrl: 'https://proxy.example.com' });
+
+    await fetchLinkedCollection(`/openproject${COSTS_PATH}`);
+    expect(calledUrl(fetchSpy.mock.calls)).toBe(`https://proxy.example.com${COSTS_PATH}`);
+  });
+
+  it('refuses a link out of the instance', async () => {
+    initOpenProjectApi({ baseUrl: 'https://example.com/openproject' });
+
+    await expect(fetchLinkedCollection(`https://other.example.org${COSTS_PATH}`)).rejects.toBeInstanceOf(OpenProjectApiError);
+    await expect(fetchLinkedCollection(COSTS_PATH)).rejects.toBeInstanceOf(OpenProjectApiError);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
 

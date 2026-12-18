@@ -85,9 +85,10 @@ module Import
         x-ratelimit-reset
       ].freeze
 
-      def initialize(message, status:, response_body:, response_headers:)
+      def initialize(message, status:, response_body:, response_headers:, reason: nil)
         super(message)
         @status = status
+        @reason = reason
         # Net::HTTP returns bodies as BINARY, whatever charset the response declares.
         @response_body = response_body.to_s.dup.force_encoding(Encoding::UTF_8).scrub
         @response_headers = response_headers.slice(*SAFE_RESPONSE_HEADERS)
@@ -102,8 +103,11 @@ module Import
       end
 
       def reason
+        return @reason if @reason
+
         case status
-        when 401, 403 then :credentials_rejected
+        when 401 then :unauthorized
+        when 403 then :forbidden
         when 404 then :not_found
         else :api_error
         end
@@ -111,6 +115,10 @@ module Import
 
       def context = { status: status.to_s }
     end
+
+    class UnauthorizedError < ApiError; end
+
+    class ForbiddenError < ApiError; end
 
     # Raised when this Jira version does not provide the requested REST path at all, so we
     # can fall back to another route instead of failing the import.
@@ -167,6 +175,10 @@ module Import
       }
     end
 
+    def myself
+      get("/rest/api/2/myself")
+    end
+
     def mypermissions
       get("/rest/api/2/mypermissions")
     end
@@ -187,6 +199,12 @@ module Import
       get("/rest/api/2/applicationrole")
     end
 
+    # Jira lists every licensed application, but only an installed one is defined:
+    # https://docs.atlassian.com/software/jira/docs/api/10.3.0/com/atlassian/jira/application/ApplicationRole.html#isDefined()
+    def jira_software_available?
+      applicationrole.any? { |role| role["key"] == "jira-software" && role["defined"] }
+    end
+
     def all_cluster_nodes
       get("/rest/api/2/cluster/nodes")
     end
@@ -197,6 +215,10 @@ module Import
 
     def issue_watchers(issue_id_or_key)
       get("/rest/api/2/issue/#{issue_id_or_key}/watchers")
+    end
+
+    def issue_remote_links(issue_id_or_key)
+      get("/rest/api/2/issue/#{issue_id_or_key}/remotelink")
     end
 
     def issues(jql: nil, start_at: 0, max_results: 100, fields: "*all", expand: "changelog")
@@ -230,6 +252,10 @@ module Import
             startAt: start_at,
             maxResults: max_results
           })
+    end
+
+    def project_components(project_id_or_key:)
+      get("/rest/api/2/project/#{project_id_or_key}/components")
     end
 
     def issue_types
@@ -395,6 +421,16 @@ module Import
       get_supported("/rest/agile/1.0/sprint/#{sprint_id}", unsupported_statuses: AGILE_UNSUPPORTED_ENDPOINT_STATUSES)
     end
 
+    def epic_issues(epic_id_or_key, start_at: 0, max_results: AGILE_PAGE_SIZE)
+      get_supported("/rest/agile/1.0/epic/#{epic_id_or_key}/issue",
+                    params: { startAt: start_at, maxResults: max_results },
+                    unsupported_statuses: AGILE_UNSUPPORTED_ENDPOINT_STATUSES)
+    end
+
+    def epic_issue_pages(epic_id_or_key)
+      agile_pages(data_key: "issues") { |start_at| epic_issues(epic_id_or_key, start_at:) }
+    end
+
     ##
     # Downloads a file from the given URL and saves it to a temporary file.
     #
@@ -419,18 +455,26 @@ module Import
 
     private
 
-    def agile_pages(start_at: 0)
+    def agile_pages(start_at: 0, data_key: "values")
       Enumerator.new do |pages|
         limit_reached = AGILE_PAGE_LIMIT.times do
           response = yield(start_at)
-          values = Array(response["values"])
-          break if values.empty?
+          items = Array(response[data_key])
+          break if items.empty?
 
-          start_at += values.size
-          pages << [values, response, start_at]
-          break if response["isLast"]
+          start_at += items.size
+          pages << [items, response, start_at]
+          break if pagination_complete?(response, start_at)
         end
         Rails.logger.warn "Stopped paging the Jira Agile API after #{AGILE_PAGE_LIMIT} pages" if limit_reached
+      end
+    end
+
+    def pagination_complete?(response, start_at)
+      if response.key?("isLast")
+        response["isLast"]
+      else
+        start_at >= response["total"].to_i
       end
     end
 
@@ -542,12 +586,40 @@ module Import
       if response.is_a?(Net::HTTPSuccess)
         parse_json(response)
       else
-        raise ApiError.new(
+        raise api_error_class(response).new(
           I18n.t("admin.jira.client.#{status}_error", status:, default: :"admin.jira.client.api_error"),
           status:,
           response_body: response.body,
-          response_headers: response.to_hash
+          response_headers: response.to_hash,
+          reason: detected_reason(response)
         )
+      end
+    end
+
+    def api_error_class(response)
+      case response
+      when Net::HTTPUnauthorized then UnauthorizedError
+      when Net::HTTPForbidden then ForbiddenError
+      else ApiError
+      end
+    end
+
+    def detected_reason(response)
+      if captcha_challenge?(response)
+        :captcha_challenge
+      elsif no_application_access?(response)
+        :no_application_access
+      end
+    end
+
+    def captcha_challenge?(response)
+      response["X-Authentication-Denied-Reason"].to_s.start_with?("CAPTCHA_CHALLENGE")
+    end
+
+    def no_application_access?(response)
+      case response
+      when Net::HTTPUnauthorized then response["X-Seraph-LoginReason"] == "AUTHORISATION_FAILED"
+      when Net::HTTPForbidden then response["X-AUSERNAME"].present?
       end
     end
 

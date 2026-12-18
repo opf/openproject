@@ -56,7 +56,17 @@ module Import
       JiraIssue.where(jira_import:).find_each do |issue|
         collect_user_keys_from_issue(user_keys, mention_usernames, issue)
       end
+      collect_component_lead_user_keys(user_keys, jira_import)
       [user_keys, mention_usernames]
+    end
+
+    def collect_component_lead_user_keys(user_keys, jira_import)
+      JiraComponent.where(jira_import:).find_each do |component|
+        next unless component.payload["assigneeType"] == "COMPONENT_LEAD"
+
+        lead_key = component.payload.dig("lead", "key")
+        user_keys << lead_key if lead_key.present?
+      end
     end
 
     def collect_user_keys_from_issue(user_keys, mention_usernames, issue)

@@ -38,17 +38,17 @@ RSpec.describe Sprints::ChartWindow do
   let(:second_friday) { Date.new(2026, 10, 23) }
   let(:now) { monday.in_time_zone + 3.days + 12.hours }
 
+  let(:sprint_status) { :active }
   let(:started_at) { monday.in_time_zone + 9.hours }
   let(:start_date) { monday }
   let(:finish_date) { second_friday }
 
   let(:sprint) do
-    build_stubbed(:sprint, project:, start_date:, finish_date:, started_at:)
+    build_stubbed(:sprint, sprint_status, project:, start_date:, finish_date:, started_at:)
   end
 
   def preceding_sprint(start_date, finish_date)
-    build_stubbed(:sprint, project:, start_date:, finish_date:,
-                           started_at: start_date.in_time_zone + 9.hours)
+    build_stubbed(:sprint, :completed, project:, start_date:, finish_date:)
   end
 
   around do |example|
@@ -62,8 +62,7 @@ RSpec.describe Sprints::ChartWindow do
 
     context "when the sprint has been completed" do
       let(:sprint) do
-        build_stubbed(:sprint, project:, start_date:, finish_date:, started_at:,
-                               completed_at: second_friday.in_time_zone + 17.hours)
+        build_stubbed(:sprint, :completed, project:, start_date:, finish_date:, started_at:)
       end
       let(:now) { second_friday.in_time_zone + 3.days }
 
@@ -73,6 +72,7 @@ RSpec.describe Sprints::ChartWindow do
     end
 
     context "when the sprint has not begun" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { monday.in_time_zone - 3.days }
 
@@ -89,6 +89,7 @@ RSpec.describe Sprints::ChartWindow do
     end
 
     context "when the sprint has not been started although its planned start has passed" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
 
       it "has measured nothing, since nobody has started it" do
@@ -97,6 +98,7 @@ RSpec.describe Sprints::ChartWindow do
     end
 
     context "when the sprint was never started and its planned finish has passed" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { second_friday.in_time_zone + 3.days }
 
@@ -161,7 +163,7 @@ RSpec.describe Sprints::ChartWindow do
     end
 
     it "keeps the last sprint even when it does not fit on its own" do
-      let_alone = build_stubbed(:sprint, project:, start_date: monday, finish_date: monday + 400.days, started_at:)
+      let_alone = build_stubbed(:sprint, :active, project:, start_date: monday, finish_date: monday + 400.days, started_at:)
       window = described_class.spanning([nearest, let_alone])
 
       expect(window).to be_too_long_to_chart
@@ -176,6 +178,7 @@ RSpec.describe Sprints::ChartWindow do
     end
 
     context "when the sprint has not begun" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { monday.in_time_zone - 3.days }
 

@@ -37,7 +37,7 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
   let(:work_package_html_link) do
     link_to_work_package(work_package, link_subject: true)
   end
-  let(:work_package_raw_link) { "##{work_package.id}" }
+  let(:work_package_raw_link) { work_package.formatted_id }
 
   shared_examples "XSS-proof rendering of status name" do
     before do
@@ -512,6 +512,50 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
     it_behaves_like "XSS-proof rendering of status name"
   end
 
+  context "when a type change is the cause" do
+    shared_let(:old_type) { create(:type, name: "Task") }
+    shared_let(:new_type) { create(:type, name: "Milestone") }
+    subject(:cause) do
+      {
+        "type" => "type_changed",
+        "old_type_id" => old_type.id,
+        "new_type_id" => new_type.id
+      }
+    end
+
+    it do
+      expect(cause).to render_html_variant("<strong>Status updated</strong> to the default status of type Milestone")
+    end
+
+    it do
+      expect(cause).to render_raw_variant("Status updated to the default status of type Milestone")
+    end
+
+    context "when the type has been deleted" do
+      before do
+        cause["new_type_id"] = 0
+      end
+
+      it do
+        expect(cause).to render_raw_variant("Status updated to the default status of type (deleted type)")
+      end
+    end
+
+    context "when a type name contains HTML" do
+      before do
+        cause["new_type_id"] = create(:type, name: "<script>alert('xss')</script>").id
+      end
+
+      it "escapes the type name when rendering HTML" do
+        expect(cause).to render_html_variant(a_string_including("&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;"))
+      end
+
+      it "does not escape the type name when rendering raw text" do
+        expect(cause).to render_raw_variant(a_string_including("<script>alert('xss')</script>"))
+      end
+    end
+  end
+
   context "when cause is a system update: change of progress calculation mode from disabled to work-based" do
     subject(:cause) do
       {
@@ -703,6 +747,70 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
 
       it "does not escape the label name in raw text output" do
         expect(cause).to render_raw_variant(a_string_including("<script>alert('x')</script>"))
+      end
+    end
+  end
+
+  context "when the change was caused by the deletion of a category" do
+    subject(:cause) do
+      Journal::CausedByCategoryDeletion.new(category_ids: [42], category_names: ["Bug triage"]).to_hash
+    end
+
+    context "with multiple categories disabled",
+            with_flag: { work_package_multiple_categories: false },
+            with_settings: { work_package_multiple_categories: false } do
+      it do
+        expect(cause).to render_html_variant("<strong>Category removed:</strong> 'Bug triage' was deleted")
+      end
+
+      it do
+        expect(cause).to render_raw_variant("Category removed: 'Bug triage' was deleted")
+      end
+
+      context "when several categories were deleted" do
+        subject(:cause) do
+          Journal::CausedByCategoryDeletion.new(category_ids: [1, 2], category_names: %w[Frontend Backend]).to_hash
+        end
+
+        it "lists every name and keeps the singular heading" do
+          expect(cause).to render_html_variant("<strong>Category removed:</strong> 'Frontend', 'Backend' were deleted")
+        end
+      end
+    end
+
+    context "with multiple categories enabled",
+            with_flag: { work_package_multiple_categories: true },
+            with_settings: { work_package_multiple_categories: true } do
+      it "keeps the singular heading for one category" do
+        expect(cause).to render_html_variant("<strong>Category removed:</strong> 'Bug triage' was deleted")
+      end
+
+      context "when several categories were deleted" do
+        subject(:cause) do
+          Journal::CausedByCategoryDeletion.new(category_ids: [1, 2], category_names: %w[Frontend Backend]).to_hash
+        end
+
+        it "pluralizes the heading and the verb" do
+          expect(cause).to render_html_variant("<strong>Categories removed:</strong> 'Frontend', 'Backend' were deleted")
+        end
+      end
+
+      context "when the cause has no names" do
+        subject(:cause) { { "type" => "category_deleted", "category_ids" => [42] } }
+
+        it "renders the heading" do
+          expect(cause).to render_html_variant(a_string_including("<strong>Category removed:</strong>"))
+        end
+      end
+    end
+
+    context "when the category name contains HTML" do
+      subject(:cause) do
+        Journal::CausedByCategoryDeletion.new(category_ids: [42], category_names: ["<script>alert('x')</script>"]).to_hash
+      end
+
+      it "escapes the name in HTML output" do
+        expect(cause).to render_html_variant(a_string_including("&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt;"))
       end
     end
   end

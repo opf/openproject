@@ -4,7 +4,7 @@ get:
   summary: List personal non-working times for a user
   operationId: list_user_non_working_times
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Returns all personal non-working times for the given user, ordered by start date ascending.
 
@@ -66,7 +66,7 @@ post:
   summary: Create a personal non-working day for a user
   operationId: create_user_non_working_time
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Creates a personal non-working time range for the given user.
 

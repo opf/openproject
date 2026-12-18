@@ -57,11 +57,16 @@ uk:
               fetch_in_progress: Перевірка поштової скриньки вже триває.
               inactive: Роботу поштової скриньки призупинено.
               processing_failed: Не вдалося обробити електронні листи. Вони залишаться в поштовій скриньці, і система спробує обробити їх знову. Докладні відомості можна знайти в журналах фонових процесів OpenProject.
+              reply_not_added: Не вдалося додати відповідь до пакета робіт. Це може статися, наприклад, якщо користувач служби підтримки не має права коментувати цей пакет робіт. Лист залишиться в поштовій скриньці, і система спробує обробити його знову. Докладні відомості можна знайти в журналах фонових процесів OpenProject.
               server_error: 'Поштовий сервер повернув помилку: %{server_message}'
               timeout: Поштовий сервер перестав відповідати.
               tls_failed: Не вдалося встановити захищене з’єднання з поштовим сервером. Перевірте його сертифікат.
               unreachable: Не вдалося підключитися до поштового сервера.
               work_package_not_created: Не вдалося створити пакет робіт з електронного листа. Це може статися, наприклад, якщо для обов’язкового користувацького поля не задано значення за замовчуванням. Лист залишиться в поштовій скриньці, і система спробує обробити його знову. Докладні відомості можна знайти в журналах фонових процесів OpenProject.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: Хост має бути дійсним ім’ям хоста або IP-адресою.
     models:
       itsm/email_message:
         one: Електронний лист
@@ -108,9 +113,7 @@ uk:
       server_configuration_form:
         encryption: Шифрування
         imap:
-          instruction: 'Налаштуйте IMAP-сервер, щоб створювати пакети робіт із вхідних електронних листів. OpenProject не має власного механізму захисту від підроблення адреси відправника. Переконайтеся, що налаштований поштовий сервер виконує перевірки SPF, DKIM і DMARC та поміщає в карантин листи, які не проходять ці перевірки.
-
-            '
+          instruction: Налаштуйте IMAP-сервер, щоб створювати пакети робіт із вхідних електронних листів. OpenProject не має власного механізму захисту від підроблення адреси відправника. Переконайтеся, що налаштований поштовий сервер виконує перевірки SPF, DKIM і DMARC та поміщає в карантин листи, які не проходять ці перевірки.
           title: Налаштування IMAP-сервера
         name: Ім’я сервера
         port: Порт сервера
@@ -126,17 +129,37 @@ uk:
         greeting: Вітаємо, %{name}!
         received: Ми отримали ваш запит «%{subject}» і зареєстрували його за номером %{id}.
         reply: Щоб додати інформацію до свого запиту, дайте відповідь на цей електронний лист.
+    inbound_emails:
+      not_attached: 'Не вкладено: %{files}'
+      not_attached_reasons:
+        failed: не вдалося зберегти
+        file_too_large: розмір перевищує %{size}
+        not_allowed: вкладення заборонені для цього пакета робіт
+        not_allowlisted: тип файлу заборонено
     project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: Адресу електронної пошти цієї скриньки буде використано для заголовка `reply_to` вихідних електронних листів.
+          incoming_email: Вхідна пошта
+          incoming_email_description: Налаштуйте поштову скриньку IMAP для вхідної пошти. Зверніть увагу, що OpenProject залишає листи, які не вдалося обробити, у папці «Вхідні», і обробляти такі листи мають адміністратори проєкту.
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Вихідна пошта
+          outgoing_email_description: Укажіть дані сервера SMTP для вихідної пошти.
+          sender_email_caption: Адресу електронної пошти цієї скриньки буде показано як адресу відправника вихідних електронних листів.
+      helpdesk_component:
+        helpdesk_disabled: Функцію служби підтримки вимкнено для всього екземпляра. Зверніться до системного адміністратора.
+        mail_server_configuration_missing: Налаштування поштових серверів IMAP і SMTP неповні або відсутні. Зверніться до системного адміністратора.
+        mailbox_configuration: Налаштування поштової скриньки
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
-      mailbox_configuration: Mailbox configuration
+        description: Налаштуйте поштову скриньку IMAP для вхідних електронних листів.
+        edit: Змінити налаштування вхідної пошти
+        title: Вхідна пошта
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Налаштуйте поштову скриньку SMTP для вихідних електронних листів.
+        edit: Змінити налаштування вихідної пошти
+        title: Вихідна пошта
   label_email_without_subject: "(без теми)"
+  label_email_without_text: "(без тексту)"
   label_helpdesk: Служба підтримки
   label_helpdesk_role: Служба підтримки
   label_helpdesk_user: Служба підтримки

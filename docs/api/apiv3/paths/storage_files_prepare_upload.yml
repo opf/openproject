@@ -4,7 +4,7 @@ post:
   summary: Preparation of a direct upload of a file to the given storage.
   operationId: prepare_storage_file_upload
   tags:
-    - File links
+    - Storages
   description: |-
     Executes a request that prepares a link for a direct upload to the storage.
 

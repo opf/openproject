@@ -78,6 +78,7 @@ get:
       headers: {}
   tags:
     - Attachments
+    - Meetings
   description: ''
   operationId: list_attachments_by_meeting
   summary: List attachments by meeting
@@ -253,6 +254,7 @@ post:
       headers: {}
   tags:
     - Attachments
+    - Meetings
   description: |-
     Adds an attachment with the meeting as its container.
 

@@ -597,7 +597,7 @@ module Journals
         aggregation_active? &&
         within_aggregation_time?(predecessor) &&
         same_user?(predecessor) &&
-        only_one_or_same_cause?(predecessor, cause) &&
+        same_cause?(predecessor, cause) &&
         only_one_note?(predecessor, notes) &&
         same_restriction?(predecessor, internal)
     end
@@ -616,8 +616,13 @@ module Journals
       predecessor.user_id == user.id
     end
 
-    def only_one_or_same_cause?(predecessor, cause)
-      predecessor.cause.empty? || predecessor.cause == cause || cause.mergeable_into?(predecessor.cause)
+    # A cause explains why an atomic set of changes was made. Further changes to the journable are therefore only
+    # aggregated into a journal if they have exactly the same cause (type and all additional attributes), if neither
+    # has one, or if the newer cause can merge itself into the predecessor's (see CauseOfChange::Base#merge_into).
+    # Otherwise the aggregated journal would be written with the cause of the newer change, dropping the
+    # predecessor's cause or attributing changes to a cause that did not trigger them.
+    def same_cause?(predecessor, cause)
+      predecessor.cause == cause || cause.mergeable_into?(predecessor.cause)
     end
 
     def aggregate_cause(predecessor, cause)

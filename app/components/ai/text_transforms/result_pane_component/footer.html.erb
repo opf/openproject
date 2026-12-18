@@ -29,10 +29,10 @@ See COPYRIGHT and LICENSE files for more details.
 <%= component_wrapper do %>
   <%= content_tag(:span, nil, hidden: true, data: state_data) %>
   <%= pane_form(id: CLOSE_FORM_ID, url: ai_text_transform_pane_path(pane.uuid), method: :delete) %>
-  <%= pane_form(id: APPLY_FORM_ID, url: apply_ai_text_transform_pane_path(pane.uuid), method: :post) if done? %>
+  <%= pane_form(id: APPLY_FORM_ID, url: apply_ai_text_transform_pane_path(pane.uuid), method: :post) if pane.replaceable? %>
   <%= pane_form(id: RETRY_FORM_ID, url: ai_text_transform_panes_path, method: :post, fields: { **form_params, retry_of: pane.uuid }) if pane.retryable? %>
   <%=
-    case state
+    case variant
     when "generating"
       flex_layout(align_items: :center, justify_content: :space_between) do |footer|
         footer.with_column do
@@ -40,6 +40,15 @@ See COPYRIGHT and LICENSE files for more details.
         end
         footer.with_column do
           render(Primer::Beta::Button.new(type: :submit, form: CLOSE_FORM_ID)) { label(:cancel) }
+        end
+      end
+    when "copy_only"
+      flex_layout(align_items: :center, justify_content: :flex_end) do |footer|
+        footer.with_column(mr: 2) do
+          render(Primer::Beta::Button.new(type: :submit, form: CLOSE_FORM_ID)) { label(:close) }
+        end
+        footer.with_column do
+          copy_button
         end
       end
     when "done"

@@ -59,7 +59,7 @@ RSpec.describe Backlogs::SprintReports::ReportUnavailableBlankslateComponent, ty
 
   context "when the sprint's report has an interval to cover" do
     let(:sprint) do
-      build_stubbed(:sprint, start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date, started_at: 10.days.ago)
+      build_stubbed(:sprint, :active, start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date)
     end
 
     it "renders nothing" do

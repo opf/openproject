@@ -106,6 +106,26 @@ RSpec.describe "GET work packages export_dialog", type: :rails_request do
     end
   end
 
+  context "when opened in the Gantt module" do
+    let(:checked_pdf_export_type) do
+      Capybara.string(response.body[%r{<template>(.*)</template>}m, 1].to_s)
+              .find("input[name='pdf_export_type'][checked]", visible: :all)[:value]
+    end
+
+    before do
+      get "/projects/#{query_project.identifier}/gantt/export_dialog", params: { query_id: query.id },
+                                                                       headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    end
+
+    it "preselects the Gantt chart PDF export type", with_ee: %i[gantt_pdf_export] do
+      expect(checked_pdf_export_type).to eq("gantt")
+    end
+
+    it "preselects the table without the enterprise feature", with_ee: [] do
+      expect(checked_pdf_export_type).to eq("table")
+    end
+  end
+
   context "when a title is passed" do
     before { get_export_dialog(query_project, params: { query_id: query.id, title: "ZZUniqueExportTitle" }) }
 
@@ -144,6 +164,52 @@ RSpec.describe "GET work packages export_dialog", type: :rails_request do
 
     it "responds with a 404" do
       expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "offering to save the export settings" do
+    let(:save_checkbox_id) { "#{WorkPackages::Exports::ModalDialogComponent::EXPORT_FORM_ID}-save_export_settings" }
+    let(:params) { { query_id: query.id } }
+
+    before { get_export_dialog(query_project, params:) }
+
+    context "for a public query with the permission to manage public queries" do
+      let(:permissions) { %i[view_work_packages export_work_packages manage_public_queries] }
+
+      it "offers the checkbox" do
+        expect(response.body).to include(save_checkbox_id)
+      end
+    end
+
+    context "for a public query without the permission to manage public queries" do
+      it "does not offer the checkbox" do
+        expect(response.body).not_to include(save_checkbox_id)
+      end
+    end
+
+    context "for the user's own private query with the permission to save queries" do
+      let(:permissions) { %i[view_work_packages export_work_packages save_queries] }
+      let(:query) { create(:private_query, project: query_project, user: current_user) }
+
+      it "offers the checkbox" do
+        expect(response.body).to include(save_checkbox_id)
+      end
+    end
+
+    context "for the user's own private query without the permission to save queries" do
+      let(:query) { create(:private_query, project: query_project, user: current_user) }
+
+      it "does not offer the checkbox" do
+        expect(response.body).not_to include(save_checkbox_id)
+      end
+    end
+
+    context "for an unsaved query" do
+      let(:params) { {} }
+
+      it "does not offer the checkbox" do
+        expect(response.body).not_to include(save_checkbox_id)
+      end
     end
   end
 

@@ -67,12 +67,19 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
   def caused_change
     caused_change_text = I18n.t("journals.caused_changes.#{caused_change_key}",
                                 default: mapped_cause_type,
-                                status_name: cause["status_name"])
+                                status_name: cause["status_name"],
+                                count: caused_change_count)
     if html?
       content_tag(:strong, caused_change_text)
     else
       caused_change_text
     end
+  end
+
+  def caused_change_count
+    return 1 unless cause["type"] == Journal::CausedByCategoryDeletion::TYPE && Setting::WorkPackageMultipleCategories.active?
+
+    Array(cause[Journal::CausedByCategoryDeletion.names_key]).size.clamp(1..)
   end
 
   def caused_change_key
@@ -100,18 +107,19 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
       working_days_changed_message(cause["changed_days"])
     when "status_changed"
       status_changed_message
-    when "progress_mode_changed_to_status_based"
-      progress_mode_changed_to_status_based_message
-    when "total_percent_complete_mode_changed_to_work_weighted_average"
-      total_percent_complete_mode_changed_to_work_weighted_average_message
-    when "total_percent_complete_mode_changed_to_simple_average"
-      total_percent_complete_mode_changed_to_simple_average_message
+    when "type_changed"
+      type_changed_message
+    when "progress_mode_changed_to_status_based",
+      "total_percent_complete_mode_changed_to_work_weighted_average",
+      "total_percent_complete_mode_changed_to_simple_average",
+      "work_package_parent_deleted"
+      I18n.t("journals.cause_descriptions.#{cause['type']}")
     when "import"
       import_message
-    when "label_deleted"
-      label_deleted_message
-    when "work_package_parent_deleted"
-      I18n.t("journals.cause_descriptions.work_package_parent_deleted")
+    when Journal::CausedByLabelDeletion::TYPE
+      record_deletion_message(Journal::CausedByLabelDeletion)
+    when Journal::CausedByCategoryDeletion::TYPE
+      record_deletion_message(Journal::CausedByCategoryDeletion)
     else
       related_work_package_changed_message
     end
@@ -137,13 +145,14 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     html? ? message : Sanitize.fragment(message)
   end
 
-  def label_deleted_message
-    names = cause["label_names"]
+  def record_deletion_message(cause_class)
+    names_key = cause_class.names_key
+    names = cause[names_key]
     return if names.blank?
 
-    label_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
+    formatted_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
 
-    I18n.t("journals.cause_descriptions.label_deleted", count: names.size, label_names:)
+    I18n.t("journals.cause_descriptions.#{cause_class::TYPE}", count: names.size, names_key.to_sym => formatted_names)
   end
 
   def working_days_changed_message(changed_dates)
@@ -185,16 +194,13 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     end
   end
 
-  def progress_mode_changed_to_status_based_message
-    I18n.t("journals.cause_descriptions.progress_mode_changed_to_status_based")
+  def type_changed_message
+    I18n.t("journals.cause_descriptions.type_changed", type: type_name(cause["new_type_id"]))
   end
 
-  def total_percent_complete_mode_changed_to_work_weighted_average_message
-    I18n.t("journals.cause_descriptions.total_percent_complete_mode_changed_to_work_weighted_average")
-  end
-
-  def total_percent_complete_mode_changed_to_simple_average_message
-    I18n.t("journals.cause_descriptions.total_percent_complete_mode_changed_to_simple_average")
+  def type_name(id)
+    name = Type.find_by(id:)&.name || I18n.t(:label_deleted_type)
+    html? ? ERB::Util.html_escape(name) : name
   end
 
   def import_message

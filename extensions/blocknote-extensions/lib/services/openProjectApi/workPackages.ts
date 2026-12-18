@@ -1,5 +1,5 @@
-import type { HalCollection, WorkPackage, WorkPackageSchema } from '../../openProjectTypes';
-import { get, instancePathOf, instanceUrl } from './client';
+import type { HalCollection, HalElement, WorkPackage, WorkPackageSchema } from '../../openProjectTypes';
+import { get, instancePathOf, instancePathOfLink, instanceUrl } from './client';
 import { OpenProjectApiError } from './errors';
 import { typeaheadFilter } from './filters';
 
@@ -110,11 +110,29 @@ export async function fetchWorkPackages(ids:readonly number[]):Promise<WorkPacka
   };
 }
 
-export async function searchWorkPackages(query:string):Promise<WorkPackage[]> {
+export async function fetchLinkedCollection(href:string):Promise<HalElement[]> {
+  const endpoint = instancePathOfLink(href);
+  if (endpoint === null) throw new OpenProjectApiError(`Unexpected linked collection href: ${href}`);
+
+  const data = await get<HalCollection<HalElement>>(endpoint);
+  return data._embedded?.elements ?? [];
+}
+
+interface SearchWorkPackagesOptions {
+  limit?:number;
+}
+
+export async function searchWorkPackages(
+  query:string,
+  { limit }:SearchWorkPackagesOptions = {}
+):Promise<WorkPackage[]> {
   const params = new URLSearchParams({
     filters: JSON.stringify([typeaheadFilter(query)]),
     sortBy: JSON.stringify([['exactMatch', 'desc'], ['updatedAt', 'desc']]),
   });
+  if (limit !== undefined) {
+    params.set('pageSize', String(limit));
+  }
 
   const data = await get<HalCollection<WorkPackage>>(`/api/v3/work_packages?${params.toString()}`);
   return data._embedded?.elements ?? [];

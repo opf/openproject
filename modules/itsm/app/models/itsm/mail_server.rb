@@ -42,11 +42,7 @@ module ITSM
     enum :protocol, { imap: "imap", smtp: "smtp" }, validate: true
     enum :encryption, { tls: "tls", starttls: "starttls" }, validate: true
 
-    normalizes :host, with: ->(host) { host.strip.downcase.delete_suffix(".") }
-
-    validates :name, presence: true, uniqueness: { scope: :protocol, case_sensitive: false }, length: { maximum: 255 }
-    validates :host, presence: true
-    validates :port, numericality: { only_integer: true, in: 1..65_535 }
+    validates :name, presence: true, uniqueness: { scope: :protocol, case_sensitive: false }
 
     scope :imap, -> { where(protocol: :imap) }
     scope :smtp, -> { where(protocol: :smtp) }

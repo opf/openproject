@@ -32,6 +32,8 @@ import * as path from 'node:path';
 const customConfigPlugin:Plugin = {
   name: 'custom-config',
   setup({ initialOptions: options }) {
+    // i18n-js imports bare lodash submodules; alias them so lodash is bundled once.
+    options.alias = { ...(options.alias ?? {}), lodash: 'lodash-es' };
     if (options.minifySyntax) {
       // Primer elements use Catalyst which gets their tag names from their class names.
       // Minification changes the class names and will break those imports.

@@ -71,6 +71,7 @@ get:
       headers: {}
   tags:
     - Categories
+    - Workspaces
   description: 'List all categories of a project'
   operationId: list_categories_of_a_workspace
   summary: List categories of a workspace

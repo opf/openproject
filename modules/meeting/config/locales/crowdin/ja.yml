@@ -139,6 +139,9 @@ ja:
   caption_meeting_template_select: Select a template to automatically copy its agenda items
   caption_template_project_select: Please select the project in which to create this meeting template
   description_attended: 出席した
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: 通知の送信に失敗しました。
   error_notification_with_errors: '通知を送信できませんでした。次の受信者には通知できませんでした: %{recipients}'
   events:
@@ -706,6 +709,7 @@ ja:
   text_agenda_backlog_clear_description: '議題のバックログ内のすべての項目を削除してもよろしいですか？この操作は取り消せません。
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} cancelled meetings"
   text_agenda_item_dialog_skipping_cancelled_one: cancelled meeting on %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} closed meetings"
@@ -719,6 +723,7 @@ ja:
   text_agenda_item_no_available_occurrence: No upcoming occurrences are available.
   text_agenda_item_no_notes: メモは提供されていません
   text_agenda_item_not_editable_anymore: この議題項目はもう編集できません。
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: 議題項目 "%{title}"
   text_agenda_work_package_deleted: 削除されたワークパッケージの議題項目
   text_backlog_clear_error: バックログのクリア中にエラーが発生しました。
@@ -756,6 +761,7 @@ ja:
   text_meeting_template_blank_slate: You can create a new template for one-time meetings
   text_meeting_template_blank_slate_heading: There are no templates to display
   text_meeting_template_sharing_description: This template can be shared with subprojects or other projects in this instance. Only the agenda items and attachments will be copied.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'このメールには以下の会議のicsエントリーが含まれています:'
   text_onetime_meeting_template_banner: You are currently editing a meeting template. You can use this template to create one-time meetings with a predefined agenda. Changes will not affect already-created meetings.
   text_onetime_meeting_template_empty_description: Add agenda items, sections and attachments here. They will be included in every meeting created using this template.

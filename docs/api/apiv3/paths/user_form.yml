@@ -54,6 +54,7 @@ post:
       $ref: "../components/responses/unsupported_media_type.yml"
   tags:
     - Users
+    - Principals
   description: |-
     Validates a user update payload.
 

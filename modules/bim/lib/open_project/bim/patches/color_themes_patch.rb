@@ -60,7 +60,9 @@ module OpenProject::Bim
               "main-menu-bg-selected-background" => "#3270DB",
               # TODO 'new-feature-teaser-image' => '#{image-url("bim/new_feature_teaser.jpg")}'
             },
-            logo: "bim/logo_openproject_bim_big.png"
+            logo: "bim/logo_openproject_bim_big.png",
+            logo_dark: "bim/logo_openproject_bim_big.png",
+            logo_light_high_contrast: "bim/logo_openproject_bim_big_coloured.png"
           }
         end
       end

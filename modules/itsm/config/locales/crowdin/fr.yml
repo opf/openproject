@@ -57,11 +57,16 @@ fr:
               fetch_in_progress: La boîte aux lettres est déjà en cours de vérification.
               inactive: La boîte aux lettres est suspendue.
               processing_failed: Les e-mails n'ont pas pu être traités. Ils restent dans la boîte aux lettres et une nouvelle tentative sera effectuée. Consultez les journaux des processus OpenProject pour obtenir plus de détails.
+              reply_not_added: Une réponse n'a pas pu être ajoutée à son lot de travaux, par exemple parce que l'utilisateur du service d'assistance n'est pas autorisé à le commenter. L'e-mail reste dans la boîte aux lettres et une nouvelle tentative sera effectuée. Consultez les journaux des processus OpenProject pour obtenir plus de détails.
               server_error: 'Le serveur de messagerie a renvoyé une erreur : %{server_message}'
               timeout: Le serveur de messagerie a cessé de répondre.
               tls_failed: Impossible d'établir une connexion sécurisée avec le serveur de messagerie. Vérifiez son certificat.
               unreachable: Le serveur de messagerie est injoignable.
               work_package_not_created: Aucun lot de travaux n'a pu être créé à partir d'un e-mail, par exemple en raison d'un champ personnalisé obligatoire sans valeur par défaut. L'e-mail reste dans la boîte aux lettres et une nouvelle tentative sera effectuée. Consultez les journaux des processus OpenProject pour obtenir plus de détails.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: L'hôte doit être un nom d'hôte ou une adresse IP valide.
     models:
       itsm/email_message:
         one: Message e-mail
@@ -96,9 +101,7 @@ fr:
       server_configuration_form:
         encryption: Chiffrement
         imap:
-          instruction: 'Configurez le serveur IMAP pour transformer les e-mails entrants en lots de travaux. Notez qu''OpenProject ne dispose d''aucun mécanisme pour empêcher l''usurpation d''e-mails ; veillez à ce que le serveur de messagerie configuré effectue des contrôles SPF, DKIM et DMARC et place en quarantaine les e-mails qui échouent à ces contrôles.
-
-            '
+          instruction: Configurez le serveur IMAP pour transformer les e-mails entrants en lots de travaux. Notez qu'OpenProject ne dispose d'aucun mécanisme pour empêcher l'usurpation d'e-mails ; veillez à ce que le serveur de messagerie configuré effectue des contrôles SPF, DKIM et DMARC et place en quarantaine les e-mails qui échouent à ces contrôles.
           title: Configuration du serveur IMAP
         name: Nom du serveur
         port: Port du serveur
@@ -114,17 +117,37 @@ fr:
         greeting: Bonjour %{name},
         received: nous avons bien reçu votre demande « %{subject} » et l'avons enregistrée sous %{id}.
         reply: Pour ajouter des informations à votre demande, répondez à cet e-mail.
+    inbound_emails:
+      not_attached: 'Non joints : %{files}'
+      not_attached_reasons:
+        failed: n'a pas pu être enregistré
+        file_too_large: supérieur à %{size}
+        not_allowed: pièces jointes non autorisées sur ce lot de travaux
+        not_allowlisted: type de fichier non autorisé
     project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: L'adresse e-mail de cette boîte aux lettres sera utilisée pour spécifier l'en-tête `reply_to` des e-mails sortants.
+          incoming_email: E-mail entrant
+          incoming_email_description: Configurez une boîte aux lettres IMAP pour les e-mails entrants. Veuillez noter qu'OpenProject laisse les e-mails non traitables dans la boîte de réception et qu'il incombe aux administrateurs du projet de traiter les e-mails restants.
+        outgoing_mail_configuration_form_component:
+          outgoing_email: E-mail sortant
+          outgoing_email_description: Configurez les informations du serveur SMTP pour les e-mails sortants.
+          sender_email_caption: L'adresse e-mail de cette boîte aux lettres sera affichée comme adresse d'expédition des e-mails sortants.
+      helpdesk_component:
+        helpdesk_disabled: La fonctionnalité de service d'assistance est désactivée pour l'ensemble de l'instance. Veuillez contacter votre administrateur système.
+        mail_server_configuration_missing: La configuration des serveurs de messagerie IMAP et SMTP est incomplète ou manquante. Veuillez contacter votre administrateur système.
+        mailbox_configuration: Configuration de la boîte aux lettres
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
-      mailbox_configuration: Mailbox configuration
+        description: Configurez une boîte aux lettres IMAP pour les e-mails entrants.
+        edit: Modifier la configuration des e-mails entrants
+        title: E-mail entrant
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Configurez une boîte aux lettres SMTP pour les e-mails sortants.
+        edit: Modifier la configuration des e-mails sortants
+        title: E-mail sortant
   label_email_without_subject: "(sans objet)"
+  label_email_without_text: "(aucun texte)"
   label_helpdesk: Service d'assistance
   label_helpdesk_role: Service d'assistance
   label_helpdesk_user: Service d'assistance

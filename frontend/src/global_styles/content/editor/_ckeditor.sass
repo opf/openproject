@@ -32,6 +32,10 @@ opce-ckeditor-augmented-textarea .op-ckeditor--attachments
     > :last-child:not(.ck-widget)
       margin-bottom: 0
 
+  // The toolbar sits directly on top of the editable area (OP-20692).
+  &.ck.ck-editor__editable_root:not(.ck-editor__nested-editable)
+    border-radius: 0 0 var(--ck-editor-frame-border-radius) var(--ck-editor-frame-border-radius)
+
   // Code block
   pre
     margin: 10px 0
@@ -171,11 +175,6 @@ $ck-dropdown-list-item-max-width: calc(var(--ck-dropdown-max-width, 75vw) - 1rem
       .-large-height &
         min-height: 250px
 
-.ck-editor__editable[dir="rtl"]
-  ol, ul
-    margin-left: 0
-    margin-right: 40px
-
 .ck tr .ck-editor__nested-editable
   border: 1px solid var(--ck-color-base-border)
 
@@ -187,9 +186,14 @@ $ck-dropdown-list-item-max-width: calc(var(--ck-dropdown-max-width, 75vw) - 1rem
   z-index: var(--ck-z-default) !important
 
 @media (max-width: $breakpoint-sm)
-  .ck-balloon-panel.ck-balloon-panel_visible
+  // A stretched "Powered by" badge covers the inline edit save/cancel controls (COMMS-1159).
+  .ck-balloon-panel.ck-balloon-panel_visible:not(.ck-powered-by-balloon)
     left: 5vw !important
     right: 5vw !important
 
   .ck-list__item .mention-list-item
     max-width: none !important
+
+  // CKEditor fits the list into window.innerHeight, which the iOS keyboard does not shrink (OP-20912).
+  .ck.ck-list.ck-mentions
+    --ck-mention-list-max-height: min(300px, 20svh)

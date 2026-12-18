@@ -350,6 +350,32 @@ RSpec.describe Import::JiraCreateCustomFieldsJob do
     end
   end
 
+  describe "when the import uses Jira's votes field" do
+    let(:custom_field) { WorkPackageCustomField.find_by(name: "Votes migrated from Jira") }
+    let(:votes) { 3 }
+    let(:payload) { { "key" => "#{jira_project_key}-2", "fields" => { "votes" => { "votes" => votes } } } }
+
+    before { create(:jira_issue, jira_import:, jira_project:, payload:) }
+
+    it "creates an integer custom field" do
+      create_custom_fields
+
+      expect(custom_field.field_format).to eq("int")
+      expect(jira_import.reload.system_field_custom_fields).to eq("votes" => custom_field.id)
+    end
+
+    context "when nobody voted" do
+      let(:votes) { 0 }
+
+      it "creates no field" do
+        create_custom_fields
+
+        expect(custom_field).to be_nil
+        expect(jira_import.reload.system_field_custom_fields).to be_empty
+      end
+    end
+  end
+
   describe "with the issue value index stored by a previous stage" do
     it "reads issues only to check the system fields" do
       number_of_fields = Import::JiraCreateProjectJob::JiraImportCustomFields::SYSTEM_FIELD_CUSTOM_FIELDS.size

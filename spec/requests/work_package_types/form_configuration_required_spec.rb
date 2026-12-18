@@ -172,7 +172,7 @@ RSpec.describe "Work package type required attributes",
     let(:given_user) { admin }
     let(:require_action) { "type-form-configuration-toggle-required-#{custom_field.attribute_name}" }
 
-    def streamed = Capybara.string(Nokogiri::HTML5.fragment(response.body).css("template").map(&:inner_html).join)
+    def streamed = turbo_stream_templates
 
     before do
       exclude_configuration_elements(global_variant, aspect: TypeVariant::FORM_CONFIGURATION,

@@ -38,7 +38,7 @@ module ::TwoFactorAuthentication
         origin = "#{Setting.protocol}://#{Setting.host_name}"
 
         WebAuthn::RelyingParty.new(
-          origin:,
+          allowed_origins: [origin],
           id: URI(origin).host,
           name: Setting.app_title
         )

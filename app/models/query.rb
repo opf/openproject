@@ -423,6 +423,14 @@ class Query < ApplicationRecord
       .join(" AND ")
   end
 
+  def statement_filters
+    if project
+      filters + [project_limiting_filter].compact
+    else
+      filters
+    end
+  end
+
   # Returns the result set
   def results
     Results.new(self)
@@ -468,7 +476,25 @@ class Query < ApplicationRecord
     export_settings.where(format:).first_or_initialize
   end
 
+  def editable_by?(user)
+    return false if new_record?
+
+    if public?
+      allowed_to_save?(user, :manage_public_queries)
+    else
+      self.user == user && allowed_to_save?(user, :save_queries)
+    end
+  end
+
   private
+
+  def allowed_to_save?(user, permission)
+    if project
+      user.allowed_in_project?(permission, project)
+    else
+      user.allowed_in_any_project?(permission)
+    end
+  end
 
   def canonicalized_sort_criteria(arg)
     arg
@@ -502,14 +528,6 @@ class Query < ApplicationRecord
 
   def for_all?
     @for_all ||= project.nil?
-  end
-
-  def statement_filters
-    if project
-      filters + [project_limiting_filter].compact
-    else
-      filters
-    end
   end
 
   def allowed_timestamps

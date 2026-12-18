@@ -192,7 +192,7 @@ export class IFCViewerComponent implements OnInit, OnDestroy, AfterViewInit {
 
   // A shortcut that moves focus off the canvas makes its keyup land elsewhere.
   releaseKeysOnCanvasExit(target:EventTarget|null):void {
-    if (target === this.modelCanvas.nativeElement) {
+    if (this.modelCount && target === this.modelCanvas.nativeElement) {
       this.ifcViewerService.releaseHeldKeys(this.modelCanvas.nativeElement);
     }
   }

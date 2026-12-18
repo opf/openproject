@@ -4,7 +4,7 @@ delete:
   summary: Delete Work Package
   operationId: delete_work_package
   tags:
-    - Work Packages
+    - Work packages
   description: |-
     Deletes the work package, as well as:
 
@@ -60,7 +60,7 @@ get:
   summary: View Work Package
   operationId: get_work_package
   tags:
-    - Work Packages
+    - Work packages
   description: |-
     Returns the specified work package.
   parameters:
@@ -117,7 +117,7 @@ patch:
   summary: Update a Work Package
   operationId: update_work_package
   tags:
-    - Work Packages
+    - Work packages
   description: |-
     When calling this endpoint the client provides a single object, containing the properties and links that it wants
     to change, in the body. Note that it is only allowed to provide properties or links supporting the **write**

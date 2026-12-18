@@ -106,9 +106,12 @@ module LlmServerHelpers
     )
   end
 
-  # Stubs POST <base_url>/embeddings, returning a vector of the requested size.
+  # Stubs POST <base_url>/embeddings, returning a vector of +dimensions+ size.
+  # With +answer_with_dimensions_from_request+, a request carrying a dimensions
+  # parameter is answered at that size instead.
   def mock_llm_embeddings_response(base_url,
                                    dimensions: 4,
+                                   answer_with_dimensions_from_request: false,
                                    response_code: 200,
                                    body: nil,
                                    timeout: false)
@@ -116,45 +119,24 @@ module LlmServerHelpers
 
     return stub.to_timeout if timeout
 
-    payload = body || {
-      object: "list",
-      model: "bge-m3",
-      data: [{ object: "embedding", index: 0, embedding: Array.new(dimensions) { 0.1 } }],
-      usage: { prompt_tokens: 1, total_tokens: 1 }
-    }
+    stub.to_return do |request|
+      size = (JSON.parse(request.body)["dimensions"] if answer_with_dimensions_from_request) || dimensions
+      payload = body || {
+        object: "list",
+        model: "bge-m3",
+        data: [{ object: "embedding", index: 0, embedding: Array.new(size) { 0.1 } }],
+        usage: { prompt_tokens: 1, total_tokens: 1 }
+      }
 
-    stub.to_return(
-      status: response_code,
-      headers: { "Content-Type" => "application/json" },
-      body: payload.is_a?(String) ? payload : payload.to_json
-    )
-  end
-
-  # example.com resolves publicly, but a spec that needs a literal or private
-  # host has to say so explicitly rather than opening the allowlist to 0.0.0.0/0.
-  def allow_llm_host(*hosts)
-    allow(OpenProject::SsrfProtection).to receive(:safe_ip?) do |host|
-      hosts.include?(host) ? IPAddr.new("93.184.216.34") : nil
+      {
+        status: response_code,
+        headers: { "Content-Type" => "application/json" },
+        body: payload.is_a?(String) ? payload : payload.to_json
+      }
     end
-  end
-
-  RESOLVED_ADDRESSES = [IPAddr.new("93.184.216.34")].freeze
-
-  # Specs never hit real DNS: every hostname resolves to a public address
-  # unless a spec declares it unresolvable or gives its addresses.
-  def stub_llm_dns(unresolvable: [], addresses: {})
-    allow(OpenProject::SsrfProtection).to receive(:resolver).and_return(
-      lambda do |host|
-        next [] if unresolvable.include?(host)
-        next addresses[host].map { |address| IPAddr.new(address) } if addresses.key?(host)
-
-        RESOLVED_ADDRESSES
-      end
-    )
   end
 end
 
 RSpec.configure do |config|
   config.include LlmServerHelpers, :llm_server_helpers
-  config.before(:each, :llm_server_helpers) { stub_llm_dns }
 end

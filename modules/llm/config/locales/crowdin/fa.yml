@@ -2,201 +2,264 @@
 fa:
   activerecord:
     attributes:
+      inference_provider:
+        api_format: قالب API
+        api_key: کلید API
+        base_url: نشانی URL سرور
+        custom_headers: سرآیندهای سفارشی
+        title: نام نمایشی
       llm_capability_verdict:
         capability: قابلیت
         model_id: مدل
         state: وضعیت
       llm_connection:
-        api_format: قالب API
-        api_key: کلید API
-        base_url: نشانی URL سرور
         default_chat_model: مدل پیش‌فرض گفت‌وگو
         default_embedding_model: مدل پیش‌فرض تعبیه‌سازی
         env_fingerprint: پیکربندی اعمال‌شده از محیط
         env_provisioned_at: اعمال‌شده از محیط
+        identifier: شناسه
         llm_features_enabled: فعال‌کردن مدل‌های زبانی بزرگ (LLM) برای این نمونه
       llm_feature_binding:
         feature_key: قابلیت
-        model: مدل
-        semantic_index: Semantic Index
+        llm_model: مدل
+        semantic_index: نمایه معنایی
       llm_model:
         admin_context_window: پنجره زمینه
+        capability_custom_dimensions: ابعاد سفارشی
         capability_function_calling: فراخوانی ابزار
         capability_reasoning: استدلال
         capability_structured_output: خروجی ساختاریافته
         capability_vision: بینایی
         display_name: نام نمایشی
+        embedding_vector_dimensions: ابعاد
         manual: واردشده به‌صورت دستی
         raw_metadata: فراداده
         external: نام مدل
       semantic_index:
-        context_token_length: Context length
-        description: Description
-        embedding_vector_dimensions: Dimensions
-        llm_feature_bindings: Feature configuration
-        model: Model
-        state: Status
-        title: Display name
+        automatic_updates: به‌روزرسانی خودکار
+        batch_size: اندازه دسته
+        context_token_length: طول زمینه
+        description: توضیحات
+        embedding_vector_dimensions: ابعاد
+        llm_feature_bindings: پیکربندی قابلیت‌ها
+        llm_model: مدل
+        status: وضعیت
+        title: نام نمایشی
     errors:
-      messages:
-        semantic_search_unavailable: is currently unavailable.
       models:
-        llm_connection:
+        inference_provider:
           attributes:
             api_format:
-              not_supported: به اطلاعات احراز هویتی نیاز دارد که OpenProject نمی‌تواند ذخیره کند؛ مانند کلید محرمانه جداگانه یا منطقه سرویس.
+              not_supported: به اطلاعات احراز هویتی نیاز دارد که OpenProject نمی‌تواند ذخیره کند، مانند کلید محرمانه جداگانه یا منطقه سرویس.
             api_key:
               invalid_api_key: از سوی سرور LLM رد شد.
             base:
-              singleton: فقط یک اتصال LLM می‌تواند فعال باشد.
+              in_use: 'تا وقتی مدل‌های این ارائه‌دهنده در حال استفاده‌اند، نمی‌توان آن را حذف کرد. نمایه‌های زیر را حذف یا منتقل کنید و برای سایر موارد مدل‌های دیگری انتخاب کنید: %{uses}'
             base_url:
               cannot_be_connected_to: در دسترس نیست. مطمئن شوید سرور LLM در حال اجراست و OpenProject می‌تواند به آن دسترسی داشته باشد.
-              models_endpoint_missing: در این نشانی فهرست مدل‌ها وجود ندارد؛ بنابراین کلید API نیز قابل تأیید نبود. نشانی URL را بررسی کنید، به‌ویژه اینکه بخش نسخه API (مثلاً https://example.com/v1) در آن باشد.
-              not_openai_compatible: فهرست معتبری از مدل‌ها برنگرداند. مطمئن شوید نشانی URL به یک نقطه پایانی سازگار با OpenAI API اشاره می‌کند و بخش نسخه API (مثلاً https://example.com/v1) را دارد.
+              models_endpoint_missing: در این نشانی فهرست مدل‌ها وجود ندارد، بنابراین تأیید کلید API نیز ممکن نشد. نشانی وب را بررسی کنید و مطمئن شوید بخش نسخه API در آن آمده است (مانند https://example.com/v1).
+              not_openai_compatible: فهرست معتبری از مدل‌ها برنگرداند. مطمئن شوید نشانی وب به یک نقطه پایانی سازگار با API سرویس OpenAI اشاره می‌کند و بخش نسخه API را نیز دارد (مانند https://example.com/v1).
               request_timed_out: به‌موقع پاسخ نداد. مطمئن شوید سرور LLM در دسترس است و بار بیش از حد ندارد.
-              ssl_error: از طریق اتصال امن در دسترس نیست. گواهی TLS سرور LLM را بررسی کنید؛ اگر سرور از TLS پشتیبانی نمی‌کند، از نشانی http:// استفاده کنید.
+              ssl_error: از طریق اتصال امن در دسترس نیست. گواهی TLS سرور LLM را بررسی کنید. اگر سرور از TLS پشتیبانی نمی‌کند، از نشانی با پیشوند http:// استفاده کنید.
               ssrf_filtered: به نشانی مسدودشده‌ای اشاره می‌کند. اگر سرور LLM در شبکه داخلی قرار دارد، IP آن را از طریق متغیر محیطی %{env_name} مجاز کنید.
             custom_headers:
               invalid: باید نام سرآیندها را به مقدارهای متنی ساده نگاشت کند.
+        llm_connection:
+          attributes:
             default_chat_model_id:
               cannot_chat: طبق اطلاعات سرور LLM، این یک مدل embedding است و نمی‌توان از آن برای گفتگو استفاده کرد.
-              not_available: در سرور LLM پیکربندی‌شده ارائه نمی‌شود.
+              not_available: در فهرست مدل‌های هیچ‌یک از ارائه‌دهندگان خدمات استنتاج نیست.
             default_embedding_model_id:
               cannot_embed: طبق اطلاعات سرور LLM، این مدل برای تولید embedding مناسب نیست.
-              not_available: در سرور LLM پیکربندی‌شده ارائه نمی‌شود.
-            llm_features_enabled:
-              requires_connection: پیش از پیکربندی اتصال نمی‌توان آن را فعال کرد.
+              not_available: در فهرست مدل‌های هیچ‌یک از ارائه‌دهندگان خدمات استنتاج نیست.
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: به هیچ قابلیت شناخته‌شده هوش مصنوعی تعلق ندارد.
-            model_id:
-              not_available: در سرور LLM پیکربندی‌شده ارائه نمی‌شود.
+            llm_model_id:
+              not_available: در فهرست مدل‌های هیچ‌یک از ارائه‌دهندگان خدمات استنتاج نیست.
             semantic_index:
-              not_for_chat_feature: only applies to features that create embeddings.
+              not_for_chat_feature: فقط برای قابلیت‌هایی کاربرد دارد که بردارهای تعبیه تولید می‌کنند.
         llm_model:
           attributes:
             base:
               configured_from_env: محیط این مدل را به‌عنوان مدل پیش‌فرض پیکربندی کرده است؛ بنابراین در اینجا قابل حذف یا تغییر نام نیست.
               discovered: فقط مدل‌هایی را می‌توان حذف کرد که دستی وارد شده‌اند. مدیریت مدل‌های اعلام‌شده سرور بر عهده خود سرور LLM است.
+              in_use: 'تا وقتی مدل «%{model}» در موارد زیر استفاده می‌شود، نمی‌توان آن را حذف کرد: %{uses}.'
             external_id:
               conflicting_capabilities: دارای اطلاعات ثبت‌شده‌ای درباره قابلیت‌هاست که با قابلیت‌های این مدل تعارض دارند.
         semantic_index:
           attributes:
             base:
-              active: The semantic index is active. Activate another semantic index first.
-              locked_while_indexing: cannot be changed while it is being indexed.
-            model_id:
-              not_offered: is not an embedding model offered by the configured LLM server.
+              limit_reached: حداکثر %{count} نمایه معنایی می‌توانید داشته باشید. برای ایجاد نمایه جدید، یکی از نمایه‌های موجود را حذف کنید.
+              locked_while_indexing: در حین نمایه‌سازی قابل تغییر نیست.
+            llm_model_id:
+              custom_dimensions_unknown: از نظر پشتیبانی از ابعاد سفارشی قابل بررسی نبود. این قابلیت را در تنظیمات مدل مشخص کنید.
+              dimensions_too_large: بردارهایی با تعداد ابعاد ثابت %{size} دارد که از حداکثر تعداد ابعاد قابل ذخیره (%{maximum}) بیشتر است.
+              dimensions_unknown: ابعاد ثابتی دارد که تعدادشان مشخص نیست. تعداد ابعاد را در تنظیمات مدل تعیین کنید.
+              locked_while_indexing: در حین ساخت نمایه معنایی قابل تغییر نیست.
+              not_offered: جزو مدل‌های تعبیه‌سازی هیچ‌یک از ارائه‌دهندگان خدمات استنتاج نیست.
+    models:
+      inference_provider:
+        one: ارائه‌دهنده خدمات استنتاج
+        other: ارائه‌دهندگان خدمات استنتاج
   admin:
+    inference_providers:
+      api_key:
+        none: هیچ‌کدام
+        stored: ذخیره‌شده
+      box:
+        empty_description: برای اتصال OpenProject به یک سرور LLM، یک ارائه‌دهنده خدمات استنتاج اضافه کنید.
+        empty_title: هنوز ارائه‌دهنده‌ای برای خدمات استنتاج اضافه نشده است
+        new: ارائه‌دهنده جدید
+        title: ارائه‌دهندگان خدمات استنتاج
+      destroy:
+        description: تنظیمات ذخیره‌شده این ارائه‌دهنده، از جمله کلید API و فهرست مدل‌های آن، حذف می‌شوند. این کار بازگشت‌پذیر نیست.
+        heading: "«%{title}» حذف شود؟"
+        title: حذف ارائه‌دهنده خدمات استنتاج
+        use: "%{use} (%{model})"
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
+      form:
+        api_format_caption: نوع API مورد پشتیبانی سرور را انتخاب کنید. برای بیشتر درگاه‌ها و سرورهایی که خودتان میزبانی می‌کنید، OpenAI را انتخاب کنید.
+        api_format_caption_stored: نوع API مورد پشتیبانی سرور را انتخاب کنید. پس از تغییر آن، فهرست مدل‌ها را در زبانه «مدل‌ها» به‌روز کنید.
+        api_key_caption: کلیدی که OpenProject با آن احراز هویت می‌کند. اگر سرور به احراز هویت نیاز ندارد، خالی بگذارید.
+        api_key_caption_discarded: کلیدی که وارد کردید ذخیره نشد و دوباره نمایش داده نمی‌شود. برای ذخیره کلید، آن را دوباره وارد کنید.
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
+        base_url_caption: نشانی پایه سرور، برای مثال https://example.com/v1.
+        base_url_caption_locked: برای استفاده از سروری دیگر، ارائه‌دهنده جدیدی ایجاد کنید.
+        save_anyway: Save anyway
+        server_description: برای استفاده از قابلیت‌های هوش مصنوعی، OpenProject را به سروری متصل کنید که از API با قالب %{api_format} پشتیبانی می‌کند. نشانی میزبان در زیر مشخص می‌کند که اتصال به کدام سرور برقرار شود.
+        title_caption: برای استفاده از مقدار پیش‌فرض سرور، این فیلد را خالی بگذارید.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
+      health:
+        caption: وضعیت سلامت
+        checking_models: در حال بررسی مدل‌ها…
+        failures:
+          one: ۱ مورد ناموفق
+          other: "%{count} مورد ناموفق"
+        healthy: سالم
+        never: هنوز بررسی نشده است
+        running_checks: در حال اجرای بررسی‌ها…
+        warnings:
+          one: ۱ هشدار
+          other: "%{count} هشدار"
+      menu:
+        delete: حذف
+        results: نتایج
+        run_health_check: اجرای بررسی سلامت
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
-        body_html: Semantic search will use <b>%{title}</b> immediately.
-        body_switch_html: Semantic search switches from <b>%{current}</b> to <b>%{title}</b> immediately. %{current} stays ready and can be reactivated.
-        button: Activate
-        confirm: Activate
-        success: '"%{title}" is now the active semantic index.'
-        title: Activate "%{title}"?
-      active: Active
+        body_html: جستجوی معنایی بلافاصله از <b>%{title}</b> استفاده خواهد کرد.
+        body_switch_html: نمایه مورد استفاده برای جستجوی معنایی بلافاصله از <b>%{current}</b> به <b>%{title}</b> تغییر می‌کند. نمایه «%{current}» آماده می‌ماند و می‌توانید آن را دوباره فعال کنید.
+        button: فعال‌سازی
+        confirm: فعال‌سازی
+        success: "«%{title}» اکنون نمایه معنایی فعال است."
+        title: "«%{title}» فعال شود؟"
+      active: فعال
+      automatic_indexing:
+        caption: نمایه‌سازی خودکار
+        disabled: غیرفعال
+        enabled: فعال
       box:
-        empty_description: Create a new semantic index to make work packages findable by meaning.
-        empty_title: No semantic index yet
-        new: Semantic index
-        title: Semantic indexes
+        empty_description: برای یافتن بسته‌های کاری بر اساس معنا، یک نمایه معنایی جدید ایجاد کنید.
+        empty_title: هنوز نمایه معنایی ایجاد نشده است
+        new: نمایه معنایی
+        title: نمایه‌های معنایی
       destroy:
-        description: The semantic index and its settings will be removed. This cannot be undone.
-        heading: Delete %{title}?
-        title: Delete semantic index
+        description: نمایه معنایی و تنظیمات آن حذف می‌شوند. این کار بازگشت‌پذیر نیست.
+        heading: "«%{title}» حذف شود؟"
+        title: حذف نمایه معنایی
       dialog:
-        edit_title: Edit "%{title}"
-        new_title: New semantic index
+        edit_title: ویرایش «%{title}»
+        limit_reached: حداکثر %{count} نمایه معنایی می‌توانید داشته باشید. برای ایجاد نمایه جدید، یکی از نمایه‌های موجود را حذف کنید.
+        new_title: نمایه معنایی جدید
       form:
-        context_token_length_caption: Maximum number of tokens embedded per work package.
-        embedding_vector_dimensions_caption: Must match the selected model.
-        immutable: Model, context length and dimensions can't be changed after creation. Create a new semantic index to use different parameters.
-        model_caption: Only models known to create embeddings are offered.
-        option_unqualified: "%{model} (no longer eligible)"
+        automatic_updates_caption: با فعال کردن این گزینه، نمایه به‌طور خودکار و بدون نیاز به دخالت کاربر در پس‌زمینه به‌روز می‌شود.
+        batch_size_caption: تعداد بسته‌های کاری که در هر درخواست به API تعبیه‌سازی ارسال می‌شوند.
+        context_token_length_caption: حداکثر تعداد توکن‌هایی که برای هر بسته کاری به بردار تبدیل می‌شوند.
+        dimensions_custom_caption: این مدل از ابعاد سفارشی پشتیبانی می‌کند.
+        dimensions_fixed_caption: تعداد ابعاد در این مدل ثابت است و مدل از ابعاد سفارشی پشتیبانی نمی‌کند.
+        dimensions_unknown_caption: بررسی پشتیبانی از ابعاد سفارشی ممکن نشد. این قابلیت را در تنظیمات مدل مشخص کنید.
+        embedding_vector_dimensions_caption: باید با مدل انتخاب‌شده مطابقت داشته باشد.
+        fixed_parameters: پس از ایجاد نمایه نمی‌توان طول زمینه و تعداد ابعاد را تغییر داد. فقط از مدلی سازگار با این پارامترها استفاده کنید.
+        locked_while_indexing: در حین ساخت نمایه معنایی، تغییر مدل، طول زمینه و تعداد ابعاد امکان‌پذیر نیست.
+        model_caption: فقط مدل‌هایی در فهرست می‌آیند که توانایی آن‌ها در تولید بردارهای تعبیه مشخص است.
+        option_too_large: "%{model} (بردارها بیش از حد بزرگ‌اند)"
+        option_unqualified: "%{model} (دیگر واجد شرایط نیست)"
       indexing:
-        failed_requests:
-          one: 1 request failed.
-          other: "%{count} requests failed."
+        failed_work_packages:
+          one: نمایه‌سازی ۱ بسته کاری ناموفق بود.
+          other: نمایه‌سازی %{count} بسته کاری ناموفق بود.
         not_ready:
-          model_missing: The model %{model} is no longer offered by the connection.
-          no_connection: No active LLM connection is configured.
-          pgvector_missing: The pgvector extension is not installed. Install it and run the migrations again to start indexing.
-        progress: "%{percentage}% done"
+          model_missing: ارائه‌دهنده خدمات استنتاج دیگر مدل «%{model}» را عرضه نمی‌کند.
+          no_connection: قابلیت‌های LLM غیرفعال‌اند یا هنوز ارائه‌دهنده‌ای برای خدمات استنتاج پیکربندی نشده است.
+          pgvector_missing: افزونه pgvector نصب نشده است. برای شروع نمایه‌سازی، آن را نصب و مهاجرت‌های پایگاه داده را دوباره اجرا کنید.
+        progress: "%{percentage}% انجام شد"
+        run_failed: 'نمایه‌سازی ناموفق بود: %{error}'
       menu:
-        delete: Delete
-        locked_while_active: Cannot be deleted while it is active.
-        locked_while_indexing: Cannot be deleted while indexing.
-      start_indexing:
-        button:
-          failed: Retry indexing
-          not_indexed: Start indexing
-          ready: Re-index
-        not_indexable: This semantic index is already being indexed.
-        started: Indexing of "%{title}" has started.
+        delete: حذف
+        disable_automatic_indexing: غیرفعال‌سازی نمایه‌سازی خودکار
+        enable_automatic_indexing: فعال‌سازی نمایه‌سازی خودکار
+        locked_while_indexing: در حین نمایه‌سازی قابل حذف نیست.
       states:
-        failed: Failed
-        indexing: Indexing
-        not_indexed: Not indexed
-        ready: Ready
-      stop_indexing:
-        button: Stop
-        not_indexing: This semantic index is not being indexed.
-        stopped: Indexing of "%{title}" was stopped.
+        failed: ناموفق
+        indexing: در حال نمایه‌سازی
+        not_indexed: نمایه‌سازی نشده است
+        ready: آماده
+      toggle_automatic_indexing:
+        disabled: نمایه‌سازی خودکار «%{title}» غیرفعال شد.
+        enabled: نمایه‌سازی خودکار «%{title}» فعال شد.
     llm_connections:
-      header_description: OpenProject را به سرور LLM متصل کنید و مدل‌های ارائه‌شده آن را بررسی کنید.
-      delete_api_key:
-        configured_from_env: این اتصال از طریق محیط پیکربندی شده و در اینجا قابل تغییر نیست.
-        description: OpenProject دیگر کلید API را همراه درخواست‌هایش ارسال نمی‌کند. قابلیت‌ها فقط در صورتی به کار ادامه می‌دهند که سرور به احراز هویت نیاز نداشته باشد. هر زمان می‌توانید کلید جدیدی وارد کنید.
-        heading: کلید API ذخیره‌شده حذف شود؟
-        menu_label: حذف کلید API
-        success: کلید API حذف شد.
-        title: حذف کلید API
-      disabled_notice: قابلیت‌های LLM برای این نمونه غیرفعال‌اند. ابتدا آن‌ها را از اینجا فعال کنید.
-      disconnect:
-        configured_from_env: این اتصال از طریق محیط پیکربندی شده و در اینجا قابل تغییر نیست.
-        description: OpenProject استفاده از سرور LLM را متوقف می‌کند. قابلیت‌های هوش مصنوعی تا برقراری اتصال مجدد در دسترس نخواهند بود.
-        heading: اتصال به سرور LLM قطع شود؟
-        keeps_bindings: 'مدل انتخاب‌شده برای هر قابلیت حفظ می‌شود: %{features}.'
-        keeps_models: فهرست مدل‌ها، از جمله مدل‌هایی که دستی اضافه کرده‌اید، حفظ می‌شود.
-        keeps_settings: نشانی نقطه پایانی و قالب API حفظ می‌شوند. فقط کلید API ذخیره‌شده حذف می‌شود.
-        menu_label: قطع اتصال
-        success: اتصال OpenProject به سرور LLM قطع شد.
-        title: قطع اتصال
+      disabled_notice: ابتدا در همین بخش قابلیت‌های LLM را فعال و به یک ارائه‌دهنده خدمات استنتاج متصل کنید.
       form:
-        api_format_caption: نوع API که سرور از آن پشتیبانی می‌کند. برای بیشتر درگاه‌ها و سرورهای میزبانی‌شده در محل، OpenAI را انتخاب کنید.
-        api_key_caption: کلیدی که OpenProject با آن احراز هویت می‌کند. اگر سرور به احراز هویت نیاز ندارد، خالی بگذارید.
-        api_key_caption_discarded: کلیدی که وارد کردید ذخیره نشد و دوباره نمایش داده نمی‌شود. برای ذخیره، آن را دوباره وارد کنید؛ یا برای نگه‌داشتن کلید ذخیره‌شده، این فیلد را خالی بگذارید.
-        api_key_caption_env: کلید از محیط دریافت می‌شود.
-        api_key_remove: حذف کلید
-        base_url_caption: نشانی URL پایه سرور؛ برای مثال https://example.com/v1.
-        env_applied: در %{time} از طریق محیط اعمال شد. متغیرهای تغییرکرده با مقداردهی اولیه بعدی پایگاه داده اعمال می‌شوند.
-        env_changed: متغیرهای محیطی از زمان اعمال آن‌ها در %{time} تغییر کرده‌اند. مقادیر زیر تا مقداردهی اولیه دوباره پایگاه داده همچنان استفاده خواهند شد.
-        env_pending: متغیرهای محیطی این اتصال را تنظیم می‌کنند، اما هنوز اعمال نشده‌اند. مقداردهی اولیه بعدی پایگاه داده مقادیر زیر را جایگزین کرده و این صفحه را قفل می‌کند.
+        env_applied: متغیرهای محیطی در %{time} اعمال شدند. در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده، دوباره اعمال می‌شوند.
+        env_changed: متغیرهای محیطی از زمان اعمال آن‌ها در %{time} تغییر کرده‌اند. مقادیر جدید در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده اعمال می‌شوند.
+        env_pending: یک ارائه‌دهنده خدمات استنتاج در متغیرهای محیطی تعریف شده است، اما این متغیرها هنوز اعمال نشده‌اند. در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده اعمال می‌شوند.
         label_connecting: در حال برقراری ارتباط با سرور LLM…
-        llm_features_enabled_caption: با غیرفعال‌کردن این گزینه، همه قابلیت‌های هوش مصنوعی مبتنی بر LLM متوقف می‌شوند. تنظیمات اتصال حفظ خواهند شد.
-        server_description: OpenProject را به سروری متصل کنید که از API با قالب %{api_format} پشتیبانی می‌کند تا قابلیت‌های هوش مصنوعی بتوانند از آن استفاده کنند. نشانی URL میزبان در زیر، سرور موردنظر را تعیین می‌کند.
+        llm_features_enabled_caption: با خاموش کردن این گزینه، همه قابلیت‌های هوش مصنوعی مبتنی بر LLM از کار می‌افتند. تنظیمات ارائه‌دهندگان خدمات استنتاج حفظ می‌شوند.
+        llm_features_enabled_caption_env: تا زمانی که این گزینه از طریق متغیرهای محیطی تنظیم می‌شود، تغییر آن در اینجا امکان‌پذیر نیست.
         server_group: سرور
+      header_description: OpenProject را به سرور LLM متصل کنید و مدل‌های ارائه‌شده آن را بررسی کنید.
       tabs:
-        connection: اتصال
-        features: پیکربندی قابلیت‌ها
+        connection: ارائه‌دهندگان خدمات استنتاج
         models: مدل‌ها
       update:
         disabled: ذخیره شد. قابلیت‌های LLM برای این نمونه غیرفعال‌اند.
-        no_models: ذخیره شد، اما هنوز هیچ مدلی ثبت نشده است. یا سرور فهرست مدل‌ها را ارائه نمی‌کند، یا بخش نسخه API (مثلاً /v1) در نشانی نقطه پایانی وجود ندارد. فهرست را در زبانه مدل‌ها تازه‌سازی کنید.
-        success: اتصال به سرور LLM با موفقیت برقرار شد.
+        success: تنظیمات ذخیره شد. قابلیت‌های LLM برای این نمونه فعال‌اند.
     llm_feature_bindings:
       dangling: مدل %{model} دیگر در سرور LLM ارائه نمی‌شود. تا انتخاب مدل دیگری، این قابلیت اجرا نخواهد شد.
       form:
-        model_caption_ruled_out: مدل‌هایی که مشخص شده است قابلیت موردنیاز این بخش را ندارند، نمایش داده نمی‌شوند.
-      inherit_with_default: استفاده از پیش‌فرض (%{model})
-      inherit_without_default: استفاده از پیش‌فرض (تعیین نشده)
+        temperature:
+          caption: هرچه این مقدار بیشتر باشد، پاسخ‌ها متنوع‌تر می‌شوند. برای هر عملیات می‌توانید مقدار جداگانه‌ای تعیین کنید.
+          caption_free_text: هرچه این مقدار بیشتر باشد، پاسخ‌ها متنوع‌تر می‌شوند. برای هر عملیات می‌توانید مقدار جداگانه‌ای تعیین کنید. هنگام ذخیره، این مقدار با یک درخواست کوتاه آزمایش می‌شود.
+          muted_by_thinking: وقتی قابلیت تفکر فعال است، دما ارسال نمی‌شود، چون ارائه‌دهنده مدل دما و سطح تفکر را هم‌زمان نمی‌پذیرد.
+          unavailable: برای تنظیم دمای پیش‌فرض، یکی از مدل‌های موجود در سرور LLM را ذخیره کنید.
+          unsupported: مدل انتخاب‌شده از تنظیم دلخواه دما پشتیبانی نمی‌کند.
+        thinking:
+          caption: بین کیفیت پاسخ، سرعت و هزینه تعادل برقرار کنید.
+          caption_free_text: مقدار مورد انتظار مدل را وارد کنید، مثلاً «low» یا برای خاموش کردن قابلیت تفکر، «none». اگر نمی‌خواهید مقداری ارسال شود، این فیلد را خالی بگذارید. هنگام ذخیره، مقدار با یک درخواست کوتاه آزمایش می‌شود.
+          unavailable: برای تنظیم سطح تفکر، یکی از مدل‌های موجود در سرور LLM را ذخیره کنید.
+          unsupported: مدل انتخاب‌شده از تنظیم دلخواه سطح تفکر پشتیبانی نمی‌کند.
+        thinking_levels:
+          high: زیاد
+          low: کم
+          max: حداکثر
+          medium: متوسط
+          minimal: حداقل
+          model_default: پیش‌فرض مدل
+          'off': خاموش
+          'on': روشن
+          xhigh: بسیار زیاد
+      inherit_with_default: مدل پیش‌فرض (%{model})
+      inherit_without_default: مدل پیش‌فرض (تعیین نشده است)
       option_unqualified: "%{model} (دیگر برای این قابلیت مناسب نیست)"
       update:
-        model_incapable: مدل قابلیت %{feature} ذخیره شد، اما سرور تازه گزارش داده که از %{capability} پشتیبانی نمی‌کند. مدل دیگری انتخاب کنید یا اگر مطمئن هستید، قابلیت مذکور را برای مدل به‌صورت دستی تأیید کنید.
-        success: مدل مربوط به %{feature} ذخیره شد.
+        success_text_assistant: تنظیمات دستیار متن ذخیره شد.
     llm_health_status:
       create:
         success: 'بررسی‌ها اجرا شدند: %{passed} موفق، %{warnings} هشدار، %{failures} ناموفق.'
@@ -204,9 +267,10 @@ fa:
         success: بررسی‌ها اجرا شدند.
       show:
         blankslate_description: بررسی‌ها را اجرا کنید تا مشخص شود OpenProject به سرور LLM دسترسی دارد، سرور کلید API را می‌پذیرد و هر قابلیت هوش مصنوعی مدل قابل استفاده‌ای دارد یا نه.
-        blankslate_heading: این اتصال هنوز بررسی نشده است
+        blankslate_heading: این ارائه‌دهنده هنوز بررسی نشده است
         download: دریافت گزارش
         last_check: آخرین بررسی در %{datetime}.
+        provider: 'ارائه‌دهنده خدمات استنتاج: %{title}.'
         run_checks: اجرای بررسی‌ها
         running: در حال اجرای بررسی‌ها…
         summary: "%{passed} موفق، %{warnings} هشدار، %{failures} ناموفق."
@@ -217,16 +281,20 @@ fa:
         success: مدل %{model} اضافه شد.
       defaults:
         chat_caption: مدل‌های embedding نمایش داده نمی‌شوند.
+        chat_caption_with_text_assistant: مدل‌های تعبیه‌سازی در اینجا ارائه نمی‌شوند. مدل [دستیار متن](text_assistant_url) را در صفحه خودش تنظیم کنید.
+        chat_provider: ارائه‌دهنده مدل گفت‌وگو
         description: توسط قابلیت‌های هوش مصنوعی که مدل مستقلی انتخاب نکرده‌اند استفاده می‌شود.
         embedding_caption: فقط مدل‌هایی نمایش داده می‌شوند که توانایی تولید embedding آن‌ها مشخص است. [درباره انواع مدل‌ها بیشتر بخوانید](docs_url).
         embedding_none: هیچ مدلی با توانایی شناخته‌شده تولید embedding وجود ندارد. اگر می‌دانید مدلی چنین قابلیتی دارد، آن را از فهرست زیر باز کنید و نوع آن را «مدل embedding» قرار دهید.
         embedding_option_unqualified: "%{model} (توانایی تولید embedding آن مشخص نیست)"
+        embedding_provider: ارائه‌دهنده مدل تعبیه‌سازی
         heading: مدل‌های پیش‌فرض
         success: مدل‌های پیش‌فرض ذخیره شدند.
       destroy:
         description: این مدل دیگر برای قابلیت‌های هوش مصنوعی ارائه نخواهد شد.
-        description_bound: این مدل اکنون توسط %{features} استفاده می‌شود. این قابلیت‌ها تا انتخاب مدل دیگری از کار خواهند افتاد.
         heading: مدل %{model} حذف شود؟
+        in_use: 'تا وقتی مدل «%{model}» در موارد زیر استفاده می‌شود، نمی‌توان آن را حذف کرد: %{uses}.'
+        in_use_heading: مدل در حال استفاده
         success: مدل %{model} حذف شد.
         title: حذف مدل
       edit:
@@ -235,6 +303,9 @@ fa:
         context_window: پنجره زمینه
         context_window_caption: تعداد توکن‌هایی که این مدل می‌پذیرد. اگر نمی‌دانید، خالی بگذارید.
         context_window_known: برای استفاده از مقدار %{value}، %{source}، این فیلد را خالی بگذارید.
+        custom_dimensions_caption: مشخص می‌کند که آیا قابلیت‌ها می‌توانند بردارهایی با ابعاد سفارشی درخواست کنند.
+        dimensions_caption: تعداد اعداد موجود در هر بردار. اگر نمی‌دانید، این فیلد را خالی بگذارید.
+        dimensions_known: برای استفاده از مقدار %{value} که هنگام بررسی توانایی‌های مدل اندازه‌گیری شد، این فیلد را خالی بگذارید.
         display_name_caption: نامی خوانا و اختیاری که به‌جای شناسه مدل نمایش داده می‌شود.
         external_id_caption: نام مدل را دقیقاً همان‌طور وارد کنید که سرور انتظار دارد.
         model_type: نوع مدل
@@ -248,11 +319,14 @@ fa:
       index:
         add_model: مدل
         blank_description: سرور هیچ مدلی گزارش نکرده است. وقتی سرور در دسترس قرار گرفت، فهرست را تازه‌سازی کنید یا مدلی را دستی اضافه کنید.
+        blank_description_unfetched: هنوز فهرست مدل‌های این ارائه‌دهنده آماده نیست. پس از افزودن ارائه‌دهنده، فهرست در پس‌زمینه دریافت می‌شود. اگر نمایش داده نشد، از گزینه «به‌روزرسانی مدل‌ها» استفاده کنید.
         blank_title: هیچ مدلی در دسترس نیست
         context_window: پنجره زمینه
+        dimensions: ابعاد
         filter_label: فیلتر مدل‌ها
         identifier: مدل
         kind: نوع
+        provider_label: ارائه‌دهنده خدمات استنتاج
         refresh: تازه‌سازی مدل‌ها
         source: منبع
         source_discovered: سرور
@@ -261,7 +335,6 @@ fa:
         source_manual_description: افزوده‌شده به‌صورت دستی توسط مدیر
         source_withdrawn: حذف‌شده از فهرست سرور
         source_withdrawn_description: دیگر توسط سرور گزارش نمی‌شود
-        stale_warning: تنظیمات اتصال پس از آخرین تازه‌سازی فهرست مدل‌ها تغییر کرده‌اند؛ بنابراین ممکن است فهرست قدیمی باشد. برای اطمینان، مدل‌ها را تازه‌سازی کنید.
       new:
         description: نام مدلی را که این سرور می‌تواند استفاده کند ولی در فهرستش اعلام نمی‌کند وارد کنید و قابلیت‌های آن را مشخص کنید.
         title: افزودن مدل
@@ -270,9 +343,20 @@ fa:
         success: فهرست مدل‌ها تازه‌سازی شد.
       update:
         success: مدل %{model} به‌روزرسانی شد.
+      uses:
+        semantic_index: نمایه معنایی «%{title}»
   attributes:
-    semantic_similarity: Similarity
-  label_search_by_meaning: Search by meaning
+    hybrid_score: میزان ارتباط
+    semantic_similarity: شباهت
+  ee:
+    features:
+      semantic_search: جستجوی معنایی
+    upsell:
+      semantic_search:
+        description: بسته‌های کاری را علاوه بر کلیدواژه، بر اساس معنا هم پیدا کنید. آنچه را می‌خواهید با کلمات خودتان توصیف کنید.
+        title: جستجوی معنایی
+  label_search_by_meaning: جستجو بر اساس معنا
+  label_search_hybrid: جستجو بر اساس متن و معنا
   llm:
     api_formats:
       anthropic: Anthropic
@@ -289,6 +373,8 @@ fa:
       vertexai: Google Vertex AI
       xai: xAI
     capabilities:
+      custom_dimensions:
+        label: ابعاد سفارشی
       embeddings:
         label: تعبیه‌سازی‌ها
       function_calling:
@@ -304,8 +390,7 @@ fa:
       server: گزارش‌شده توسط سرور
     features:
       description_assistant:
-        caption: عملیات متنی‌ای را اجرا می‌کند که کاربران روی توضیحات بسته کاری اعمال می‌کنند، مانند بازخوانی، بازنویسی و ساختاردهی.
-        caption_with_link: "[عملیات متنی](text_actions_url) را اجرا می‌کند که کاربران روی توضیحات بسته کاری اعمال می‌کنند، مانند بازخوانی، بازنویسی و ساختاردهی."
+        caption: عملیات متنی را روی توضیحات بسته کاری اجرا می‌کند.
         label: دستیار متن
       semantic_search:
         caption: بسته‌های کاری را ایندکس می‌کند تا بتوان آن‌ها را بر اساس معنا، نه صرفاً کلیدواژه، پیدا کرد.
@@ -315,24 +400,22 @@ fa:
         api_format_supported: قالب نقطه پایانی قابل استفاده است
         base_url_present: نقطه پایانی پیکربندی شده است
         credentials_present: کلید API ذخیره شده است
-        enabled: اتصال روشن است
+        enabled: قابلیت‌های LLM فعال‌اند
         feature_flag: قابلیت‌های هوش مصنوعی روشن هستند
         header: پیکربندی
       errors:
         api_key_missing: هیچ کلید API ذخیره نشده است. این حالت فقط زمانی درست است که سرور LLM به احراز هویت نیاز نداشته باشد.
         catalogue_never_fetched: فهرست مدل‌ها هرگز از سرور دریافت نشده است.
         catalogue_stale: فهرست مدل‌ها آخرین‌بار در %{fetched_at} دریافت شده و ممکن است دیگر با مدل‌های ارائه‌شده سرور مطابقت نداشته باشد.
-        catalogue_stale_settings: تنظیمات اتصال پس از آخرین به‌روزرسانی فهرست مدل‌ها تغییر کرده‌اند. مدل‌ها را در زبانه «مدل‌ها» به‌روزرسانی کنید.
         chat_failed: سرور درخواست برای %{model} را با وضعیت %{status} رد کرد.
-        connection_disabled: اتصال پیکربندی شده اما خاموش است؛ بنابراین هیچ قابلیتی از آن استفاده نمی‌کند.
+        connection_disabled: ارائه‌دهنده پیکربندی شده است، اما چون قابلیت‌های LLM غیرفعال‌اند، هیچ قابلیتی از این ارائه‌دهنده استفاده نمی‌کند.
         connection_error: ارتباط با سرور برقرار نشد. مطمئن شوید سرور روشن و از OpenProject قابل دسترسی است.
         default_model_missing: مدل %{model} دیگر توسط سرور ارائه نمی‌شود.
-        default_model_unset: هیچ مدل پیش‌فرضی در زبانه «مدل‌ها» انتخاب نشده است؛ بنابراین قابلیت‌ها از انتخاب اختصاصی خود استفاده می‌کنند.
+        embedding_failed: سرور درخواست تعبیه‌سازی برای مدل «%{model}» را با کد وضعیت %{status} رد کرد.
         empty_completion: مدل %{model} با پیام خالی پاسخ داد.
-        feature_flag_off: قابلیت اتصال LLM خاموش است؛ بنابراین اتصال هنوز استفاده نمی‌شود.
+        feature_flag_off: کلید فعال‌سازی قابلیت LLM خاموش است، بنابراین هنوز از این ارائه‌دهنده استفاده نمی‌شود.
         features_incapable: 'قابلیت‌های %{features} قابل اجرا نیستند، زیرا مدل انتخابی این توانمندی‌ها را ندارد: %{capabilities}.'
         features_model_missing: قابلیت‌های %{features} به مدلی اشاره می‌کنند که سرور دیگر ارائه نمی‌دهد.
-        features_unbound: هنوز هیچ مدلی برای قابلیت‌های %{features} انتخاب نشده است.
         invalid_api_key: سرور کلید API ذخیره‌شده را رد کرد.
         model_not_served: سرور برای %{model} مسیر معتبری ندارد (404). بررسی کنید که مدل هنوز برای حساب شما ارائه می‌شود و نشانی میزبان شامل بخش نسخه API است.
         models_endpoint_missing: سرور در این نشانی فهرست مدل ندارد؛ بنابراین کلید API نیز قابل بررسی نبود. مطمئن شوید نشانی شامل بخش نسخه API است (برای مثال https://example.com/v1).
@@ -342,16 +425,20 @@ fa:
         not_configured: هیچ نقطه پایانی پیکربندی نشده است.
         not_openai_compatible: نقطه پایانی فهرست مدل معتبری برنگرداند. مطمئن شوید به نقطه پایانی سازگار با OpenAI API اشاره می‌کند و بخش نسخه API را شامل می‌شود.
         request_timed_out: سرور در زمان مقرر پاسخ نداد.
-        semantic_index_model_missing: The active semantic index "%{title}" was built with %{model}, which the server no longer offers. Activate another semantic index to keep search by meaning working.
+        semantic_index_model_missing: نمایه معنایی فعال «%{title}» با مدل «%{model}» ساخته شده است که سرور دیگر آن را ارائه نمی‌کند. برای ادامه جستجو بر اساس معنا، نمایه معنایی دیگری را فعال کنید.
         server_error: سرور وضعیت %{status} را برگرداند.
         ssrf_filtered: نشانی نقطه پایانی به نشانی مسدودشده تبدیل می‌شود.
+        text_assistant_settings_unfit: 'این تنظیمات دستیار متن با مدل «%{model}» سازگار نیستند و هنگام ارسال درخواست تغییر می‌کنند یا کنار گذاشته می‌شوند: %{settings}. آن‌ها را در صفحه «دستیار متن» تغییر دهید.'
+        text_assistant_temperature_unused: 'ارائه‌دهنده مدل «%{model}» دما و سطح تفکر را هم‌زمان نمی‌پذیرد، بنابراین این تنظیمات در درخواست‌ها ارسال نمی‌شوند: %{settings}. در صفحه «دستیار متن» قابلیت تفکر را خاموش یا این تنظیمات را پاک کنید.'
         unsupported_api_format: قالب %{api_format} به اعتبارنامه‌هایی نیاز دارد که OpenProject نمی‌تواند ذخیره کند.
       features:
-        active_semantic_index_intact: The active semantic index still has its model
+        active_semantic_index_intact: مدل نمایه معنایی فعال هنوز در دسترس است
         bindings_resolvable: هر قابلیت مدل قابل استفاده‌ای دارد
         header: قابلیت‌های هوش مصنوعی
+        text_assistant_settings: تنظیمات دستیار متن با مدل آن سازگار است
       inference:
         chat_round_trip: سرور به درخواست پاسخ می‌دهد
+        embedding_round_trip: سرور به درخواست تعبیه‌سازی پاسخ می‌دهد
         header: استنتاج
       models:
         catalogue_fresh: فهرست مدل‌ها به‌روز است
@@ -370,21 +457,16 @@ fa:
       chat: گفت‌وگو
       embedding: تعبیه‌سازی
     pgvector:
-      admin_check: Database extension pgvector enabled (optional)
-      unavailable: Semantic search is unavailable because the pgvector extension is not set up in the database. Install pgvector for PostgreSQL and run the database migrations again. [Learn more](docs_url)
+      admin_check: افزونه pgvector در پایگاه داده فعال است (اختیاری)
+      unavailable: جستجوی معنایی در دسترس نیست، چون افزونه pgvector در پایگاه داده راه‌اندازی نشده است. افزونه pgvector را برای PostgreSQL نصب و مهاجرت‌های پایگاه داده را دوباره اجرا کنید. [اطلاعات بیشتر](docs_url)
+    text_assistant_settings:
+      action_temperature: دمای عملیات «%{action}»
     verdict_states:
       supported: پشتیبانی‌شده
       unknown: تأییدنشده
       unsupported: پشتیبانی‌نشده
-  llm_connections:
-    side_panel:
-      health_status_component:
-        last_check: آخرین بررسی در %{datetime}.
-        never_checked: این اتصال هنوز بررسی نشده است.
-        open_report: بازکردن گزارش کامل سلامت
-        run_checks: اجرای بررسی‌ها اکنون
-        running: در حال اجرای بررسی‌ها…
-        title: وضعیت سلامت
   menus:
     admin:
       llm_connection: تنظیمات LLM
+      semantic_search: جستجوی معنایی
+  setting_llm_features_enabled: فعال‌کردن مدل‌های زبانی بزرگ (LLM) برای این نمونه

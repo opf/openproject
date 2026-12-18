@@ -92,6 +92,17 @@ RSpec.describe UserPreference do
     end
   end
 
+  describe "#search_mode" do
+    it "is hybrid without a value being stored" do
+      expect(subject.search_mode).to eq "hybrid"
+    end
+
+    it "returns the stored value" do
+      subject.search_mode = "keyword"
+      expect(subject.search_mode).to eq "keyword"
+    end
+  end
+
   describe "auto hide popups" do
     it_behaves_like "accepts real and false booleans",
                     :auto_hide_popups=,

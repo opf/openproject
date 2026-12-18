@@ -58,6 +58,8 @@ RSpec.describe Backlogs::SprintReports::Widgets::RemovedTable,
   context "when the sprint has no dates set" do
     let(:start_date) { nil }
     let(:finish_date) { nil }
+    let(:sprint_status) { :in_planning }
+    let(:started_at) { nil }
 
     it "renders nothing" do
       expect(rendered_component.to_s).to be_empty
@@ -65,6 +67,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::RemovedTable,
   end
 
   context "when the sprint has not started" do
+    let(:sprint_status) { :in_planning }
     let(:started_at) { nil }
 
     include_examples "renders a blankslate",
@@ -85,6 +88,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::RemovedTable,
   end
 
   context "when the sprint is complete" do
+    let(:sprint_status) { :completed }
     let(:completed_at) { 1.hour.ago }
     let(:expected_timestamps) { "#{started_at.iso8601},#{completed_at.iso8601}" }
 

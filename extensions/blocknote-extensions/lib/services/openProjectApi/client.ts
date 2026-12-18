@@ -33,6 +33,10 @@ export function instancePathOf(url:string):string | null {
   return url.startsWith(`${baseUrl}/`) ? url.slice(baseUrl.length) : null;
 }
 
+export function instancePathOfLink(href:string):string | null {
+  return instancePathOf(new URL(href, instanceUrl('/')).href);
+}
+
 export async function get<T>(endpoint:string):Promise<T> {
   const response = await fetch(`${proxyUrl}${endpoint}`, {
     method: 'GET',

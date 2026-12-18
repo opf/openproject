@@ -4,7 +4,7 @@ get:
   summary: View a working hours record
   operationId: get_user_working_hours_record
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Returns a single working hours record for the given user.
 
@@ -61,7 +61,7 @@ patch:
   summary: Update a working hours record
   operationId: update_user_working_hours_record
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Updates the given working hours record.
 
@@ -167,7 +167,7 @@ delete:
   summary: Delete a working hours record
   operationId: delete_user_working_hours_record
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Deletes the given working hours record.
 

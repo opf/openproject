@@ -45,7 +45,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurndownChart, type: :component
   let(:now) { monday.in_time_zone + 3.days + 12.hours }
 
   let(:sprint) do
-    create(:sprint, project:, start_date: monday, finish_date: second_friday, started_at: monday.in_time_zone + 9.hours)
+    create(:sprint, :active, project:, start_date: monday, finish_date: second_friday, started_at: monday.in_time_zone + 9.hours)
   end
 
   current_user { create(:user, member_with_roles: { project => role }) }
@@ -216,7 +216,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurndownChart, type: :component
 
   context "when the current date is before the sprint's start date" do
     let(:now) { monday.in_time_zone - 2.hours }
-    let(:sprint) { create(:sprint, project:, start_date: monday, finish_date: second_friday) }
+    let(:sprint) { create(:sprint, :in_planning, project:, start_date: monday, finish_date: second_friday) }
 
     context "when the sprint holds work packages with story points" do
       before { create(:work_package, project:, sprint:, story_points: 3) }
@@ -232,7 +232,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurndownChart, type: :component
 
       context "when the sprint was started early" do
         let(:sprint) do
-          create(:sprint, project:, start_date: monday, finish_date: second_friday, started_at: now - 1.hour)
+          create(:sprint, :active, project:, start_date: monday, finish_date: second_friday, started_at: now - 1.hour)
         end
 
         it "renders the chart" do
@@ -281,7 +281,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurndownChart, type: :component
 
   context "when the sprint was never started and is planned to finish today" do
     let(:now) { monday.in_time_zone - 2.hours }
-    let(:sprint) { create(:sprint, project:, start_date: monday - 7.days, finish_date: monday - 1.day) }
+    let(:sprint) { create(:sprint, :in_planning, project:, start_date: monday - 7.days, finish_date: monday - 1.day) }
 
     before do
       create(:work_package, :created_in_past, project:, sprint:, status: open_status, story_points: 3,
@@ -309,7 +309,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurndownChart, type: :component
 
   context "when the sprint takes more than a year" do
     let(:sprint) do
-      create(:sprint, project:, start_date: monday, finish_date: monday + 13.months, started_at: monday.in_time_zone + 9.hours)
+      create(:sprint, :active, project:, start_date: monday, finish_date: monday + 13.months)
     end
 
     before { create(:work_package, project:, sprint:) }

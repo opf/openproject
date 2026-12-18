@@ -5,7 +5,6 @@ get:
   operationId: get_notification_detail
   tags:
     - Notifications
-    - Values::Property
   description: Returns an individual detail of a notification identified by the notification id and the id of the detail.
   parameters:
     - name: notification_id

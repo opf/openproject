@@ -6,6 +6,7 @@ get:
   operationId: get_default_query_for_project
   tags:
     - Queries
+    - Projects
   description: |-
     Same as [viewing an existing, persisted Query](https://www.openproject.org/docs/api/endpoints/queries/#list-queries)
     in its response, this resource returns an unpersisted query and by that allows

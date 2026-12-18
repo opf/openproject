@@ -117,7 +117,6 @@ sk:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Pridať
-    button_add_watcher: Pridať pozorovateľa
     button_advanced_filter: Rozšírený filter
     button_back: Späť
     button_back_to_list_view: Späť na zobrazenie zoznamu
@@ -349,6 +348,7 @@ sk:
     general_text_no: nie
     general_text_yes: áno
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Pre všetky projekty
       close_search: Zavrieť vyhľadávanie
       current_project: V tomto projekte
@@ -356,8 +356,6 @@ sk:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: všetky projekty
@@ -969,11 +967,6 @@ sk:
       list: Table
       timeline: Ganttov graf
     watchers:
-      label_add: Pridať pozorovateľov
-      label_discard: Zrušiť výber
-      label_error_loading: Vyskytla sa chyba pri načítavaní pozorovateľov
-      label_loading: načítanie pozorovateľov...
-      label_search_watchers: Hľadať pozorovateľov
       typeahead_placeholder: Vyhľadajte možných pozorovateľov
     wiki_formatting:
       code: Zdrojový kód
@@ -996,6 +989,8 @@ sk:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Hromadne zmazať
@@ -1063,6 +1058,7 @@ sk:
       label_filter_add: Pridať filter
       label_filter_by_text: Filtrovať podľa textu
       label_options: Voľby
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Chyba pri pokuse o odstránenie pracovných balíčkov.
       message_successful_bulk_delete: Pracovné balíčky boli úspešne odstránené.
@@ -1172,6 +1168,11 @@ sk:
         title: Share work package
       table:
         configure_button: Konfigurovať tabuľku pracovného balíčka
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

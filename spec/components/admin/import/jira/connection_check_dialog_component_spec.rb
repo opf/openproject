@@ -46,9 +46,10 @@ RSpec.describe Admin::Import::Jira::ConnectionCheckDialogComponent, type: :compo
     let(:results) do
       [
         configuration_group,
-        HealthReport::ResultGroup.new(key: :authorization,
-                                      results: [HealthReport::Result.failure(:credentials_accepted, :credentials_rejected, nil),
-                                                HealthReport::Result.skipped(:administrator)])
+        HealthReport::ResultGroup.new(key: :server,
+                                      results: [HealthReport::Result.success(:reachable),
+                                                HealthReport::Result.failure(:credentials_accepted, :unauthorized, nil),
+                                                HealthReport::Result.skipped(:responds_as_jira)])
       ]
     end
 

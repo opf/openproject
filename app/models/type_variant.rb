@@ -172,6 +172,13 @@ class TypeVariant < ApplicationRecord
     include_default ? scope.or(Status.where_default) : scope
   end
 
+  def status_after_change_from(status)
+    available_statuses = statuses(include_default: true)
+    return status if available_statuses.include?(status)
+
+    available_statuses.detect(&:is_default) || available_statuses.first
+  end
+
   def replacement_pattern_defined_for?(attribute)
     enabled_patterns.key?(attribute)
   end

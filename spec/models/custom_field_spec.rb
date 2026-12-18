@@ -657,7 +657,7 @@ RSpec.describe CustomField do
       before do
         field.field_format = "version"
         allow(shared_versions_scope)
-          .to receive(:references)
+          .to receive(:preload)
           .with(:project)
           .and_return(versions)
       end
@@ -709,6 +709,20 @@ RSpec.describe CustomField do
               .to eql(versions.sort.map { |u| [u.name, u.id.to_s, project.name] })
           end
         end
+      end
+    end
+
+    context "for a version custom field with versions in several projects" do
+      current_user { create(:admin) }
+
+      before do
+        field.field_format = "version"
+        create_list(:project, 3).each { |versions_project| create_list(:version, 2, project: versions_project) }
+      end
+
+      it "loads the projects of all versions in a single query" do
+        expect { field.possible_values_options(options: { scope: :visible }) }
+          .to have_a_query_limit(2)
       end
     end
   end

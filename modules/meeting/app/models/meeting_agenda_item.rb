@@ -29,6 +29,9 @@
 
 class MeetingAgendaItem < ApplicationRecord
   include Reactable
+  include Lists::MoveAfterAnchor
+
+  SORTABLE_LIST_TYPE = "meeting_agenda_item"
 
   self.allowed_emoji_reactions = %w[thumbs_up thumbs_down].freeze
   self.single_emoji_reaction_per_user = true
@@ -46,6 +49,8 @@ class MeetingAgendaItem < ApplicationRecord
   has_one :project, through: :meeting
   belongs_to :author, class_name: "User", optional: false
   belongs_to :presenter, class_name: "User", optional: true
+
+  delegate :agenda_editable?, to: :meeting, allow_nil: true
 
   has_many :outcomes,
            -> { order(id: :asc) },
@@ -145,11 +150,14 @@ class MeetingAgendaItem < ApplicationRecord
     check_and_destroy(old_section)
   end
 
+  # Only destroy the auto created default section, discernible via the blank title.
+  # Emptiness is checked again under the lock, as a concurrent move may be adding an item.
+  # See https://community.openproject.org/wp/OP-21005
   def check_and_destroy(section)
-    # Only destroy the auto created default section, discernible via the blank title
-    if section.agenda_items.empty? && section.title.blank?
-      section.destroy
-    end
+    return unless section.title.blank? && section.agenda_items.empty?
+
+    locked = MeetingSection.lock_in_id_order.find_by(id: section.id)
+    locked.destroy! if locked&.agenda_items&.empty?
   end
 
   def update_meeting_to_match_section

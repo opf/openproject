@@ -638,7 +638,7 @@ Rails.application.routes.draw do
           get :dialog
         end
       end
-      resource :identifier, only: %i[show update], controller: "identifier" do
+      resource :identifier, only: %i[update], controller: "identifier" do
         get :identifier_update_dialog, on: :member, defaults: { format: :turbo_stream }
       end
       resource :status, only: %i[update destroy], controller: "status"
@@ -979,7 +979,11 @@ Rails.application.routes.draw do
       end
       resource :versions_and_categories, controller: "/admin/settings/versions_and_categories", only: %i[show] do
         post :enable_multiple_versions, on: :member
+        post :enable_multiple_categories, on: :member
+        post :enable_multiple_values, on: :member
         get :confirm_dialog, on: :member, defaults: { format: :turbo_stream }
+        get :confirm_categories_dialog, on: :member, defaults: { format: :turbo_stream }
+        get :confirm_values_dialog, on: :member, defaults: { format: :turbo_stream }
       end
       resources :work_package_priorities, except: [:show] do
         member do
@@ -1091,6 +1095,7 @@ Rails.application.routes.draw do
                 param: :key, only: [] do
         member do
           put :drop
+          get :move_dialog
         end
       end
 
@@ -1384,6 +1389,9 @@ Rails.application.routes.draw do
 
     resources :relations_tab, only: %i[index], controller: "work_package_relations_tab"
     resources :relations, only: %i[new create edit update destroy], controller: "work_package_relations"
+
+    resources :watchers_tab, only: %i[index], controller: "work_package_watchers_tab"
+    resources :watchers, only: %i[new create destroy], controller: "work_package_watchers"
 
     resources :reminders,
               controller: "work_packages/reminders",

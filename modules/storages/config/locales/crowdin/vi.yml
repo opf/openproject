@@ -385,7 +385,6 @@ vi:
       label_pending: đang chờ xử lý
       no_report: Không có báo cáo nào
       no_report_description: Hãy chạy kiểm tra ngay bây giờ để có báo cáo trạng thái đầy đủ cho bộ lưu trữ tệp này.
-      open_report: Mở báo cáo sức khỏe đầy đủ
       project_folders:
         subtitle: Các thư mục dự án được quản lý tự động
       since: kể từ %{datetime}

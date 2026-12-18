@@ -25,61 +25,61 @@ zh-TW:
     backlogs:
       action_menu:
         menu_label:
-          other: Actions for %{count} selected work packages
+          other: 已選取 %{count} 個任務的動作
       announcements:
-        batch_too_large: 無法一次移動 %{count} 的工作包。請選擇不超過 %{max} 個。
-        fallback_item_label: 工作項目
+        batch_too_large: 無法一次移動 %{count} 個任務。請選擇不超過 %{max} 個。
+        fallback_item_label: 任務
         fallback_list_name: 另一份清單
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
-        move_failed_check_position: 移動失敗。請檢查工作項目的當前位置。
+        menu_scope_changed: 選單的選取範圍已變更。請重新開啟選單後再移動任務。
+        move_failed_check_position: 移動失敗。請檢查任務目前的位置。
         move_failed_check_positions_batch:
           other: 移動失敗。請檢查工作項目的當前位置。
-        move_failed_rolled_back: 移動失敗。 %{label} 已恢復至原先的位置。
+        move_failed_rolled_back: 移動失敗。%{label} 已恢復至原先的位置。
         move_failed_rolled_back_batch:
           other: 移動失敗。 %{count} 工作項目已恢復至原先的位置。
-        moved: "%{label} 已移動至位置 %{position} 的 %{total}"
+        moved: "%{label} 已移至第 %{position} 個位置（共 %{total} 個）"
         moved_batch:
           other: "%{count} 已移至位置 %{first} 至 %{last} 的工作項目 %{total}"
         moved_batch_to_list:
           other: "%{count} 已移至 %{list}的工作項目，以及 %{first} 至 %{last} 之間的職位 %{total}"
-        moved_to_list: "%{label} 已移至 %{list}，位置 %{position} 的 %{total}"
+        moved_to_list: "%{label} 已移至 %{list}，第 %{position} 個位置（共 %{total} 個）"
       selection:
         card_state: 已選取
         cleared: 已清除選取項目。
-        not_selectable: 選項維持不變。此工作包不參與此清單的排序。
-        range_blocked: 選取範圍未變更。該範圍內包含一個工作包，該工作包不參與此清單的排序。
+        not_selectable: 選取範圍未變更。此任務不參與此清單的排序。
+        range_blocked: 選取範圍未變更。該範圍內有任務不參與此清單的排序。
         range_restarted:
-          other: Could not extend the range. %{count} work packages selected.
+          other: 無法延伸選取範圍。已選取 %{count} 個任務。
         range_unavailable: 選取範圍未變更。展開此清單以選取該範圍。
         selected:
-          other: "%{count} work packages selected."
+          other: 已選取 %{count} 個任務。
     burndown_chart:
-      chart_label: Burndown chart
+      chart_label: 燃盡圖
     burnup_chart:
-      chart_label: Burnup chart
+      chart_label: 燃起圖
     created_resolved_chart:
-      chart_label: Created vs. resolved chart
-      work_packages: Work packages
+      chart_label: 已建立 vs. 已解決圖表
+      work_packages: 任務
     sprint_charts:
       column_with_unit: "%{label} (%{unit})"
-      description_summary: "%{label} data: %{from} – %{to}. %{values}."
-      description_value: "%{label}: %{value}"
-      non_working_day: Non-working day
+      description_summary: "%{label} 資料：%{from} – %{to}。%{values}。"
+      description_value: "%{label}：%{value}"
+      non_working_day: 非工作日
       unit:
-        story_points: story points
+        story_points: 故事點數
       value_with_unit:
         story_points:
-          other: "%{value} story points"
+          other: "%{value} 故事點數"
       y_axis_title:
-        story_points: Story points
-        time: Estimated time
+        story_points: 故事點數
+        time: 預估時間
     sprint_work_package_graph:
-      chart_label: Work packages by status chart
-      count_column: Work packages
-      status_column: Status
+      chart_label: 依狀態區分的任務圖表
+      count_column: 任務
+      status_column: 狀態
     velocity_chart:
-      chart_label: Velocity chart
-      sprint_column: Sprint
+      chart_label: 速度圖
+      sprint_column: 衝刺
     work_packages:
       properties:
         storyPoints: 故事點數

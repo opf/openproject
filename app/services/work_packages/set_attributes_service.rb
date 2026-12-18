@@ -124,6 +124,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     reassign_invalid_status_if_type_changed
     set_templated_description
     set_cause_for_readonly_attributes
+    set_cause_for_status_change_by_type
   end
 
   def derivable_date_attribute
@@ -317,7 +318,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
 
     model.change_by_system do
       clear_unassignable_versions
-      reassign_category
+      reassign_categories
       set_parent_to_nil
       clear_semantic_identifier
 
@@ -445,14 +446,29 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     end
   end
 
-  def reassign_category
-    # work_package is moved to another project
-    # reassign to the category with same name if any
-    if work_package.category.present?
-      category = work_package.project.categories.find_by(name: work_package.category.name)
-
-      work_package.category = category
+  def reassign_categories # rubocop:disable Metrics/AbcSize
+    current_ids = current_category_ids
+    if current_ids.empty?
+      # TODO: remove on FND-288
+      work_package.category_id = nil
+      return
     end
+
+    names = Category.where(id: current_ids).select(:name)
+    new_ids = work_package.project.categories.where(name: names).order(:id).pluck(:id)
+
+    work_package.category_ids_replacements = new_ids
+    # TODO: remove on FND-288
+    work_package.category_id = work_package.first_category_id_of(new_ids)
+  end
+
+  def current_category_ids
+    return work_package.category_ids_replacements if work_package.override_categories?
+    # TODO: remove on FND-288
+    return Array(work_package.category_id) if work_package.category_id_changed?
+    return Array(work_package.category_id) unless Setting::WorkPackageMultipleCategories.active?
+
+    work_package.category_ids
   end
 
   def assign_default_type
@@ -471,12 +487,12 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
   end
 
   def reassign_invalid_status_if_type_changed
-    # Checks that the issue can not be moved to a type with the status unchanged
-    # and the target type does not have this status
     return unless work_package.type_id_changed?
     return unless work_package.type_variant
+    return if work_package.status.is_a?(Status::InexistentStatus)
 
-    reassign_status work_package.type_variant.statuses(include_default: true)
+    new_status = work_package.type_variant.status_after_change_from(work_package.status)
+    work_package.status = new_status if new_status.present?
   end
 
   def new_start_date
@@ -557,5 +573,13 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     return unless work_package.changes.keys.intersect?(%w(created_at updated_at author))
 
     work_package.journal_cause = Journal::CausedByDefaultAttributeWritten.new
+  end
+
+  def set_cause_for_status_change_by_type
+    return if work_package.new_record? || work_package.journal_cause.present?
+    return unless work_package.type_id_changed? && work_package.status_id_changed?
+
+    work_package.journal_cause = Journal::CausedByTypeChange.new(old_type_id: work_package.type_id_was,
+                                                                 new_type_id: work_package.type_id)
   end
 end

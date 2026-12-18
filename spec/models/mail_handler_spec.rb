@@ -37,7 +37,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
   shared_let(:priority_low) { create(:priority_low, name: "Low", is_default: true) }
   shared_let(:default_status) { create(:default_status) }
 
-  shared_let(:project) { create(:valid_project, identifier: "onlinestore", name: "OnlineStore", public: false) }
+  shared_let(:project) { create(:valid_project, name: "OnlineStore", public: false) }
 
   before do
     allow(UserMailer)
@@ -692,7 +692,9 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
             ProjectRole.non_member.update_attribute :permissions, [:add_work_packages]
             project.update_attribute :public, true
             expect do
-              work_package = submit_email("ticket_by_unknown_user.eml", issue: { project: "onlinestore" }, unknown_user: "create")
+              work_package = submit_email("ticket_by_unknown_user.eml",
+                                          issue: { project: project.identifier },
+                                          unknown_user: "create")
               work_package_created(work_package)
               expect(work_package.author).to be_active
               expect(work_package.author.mail).to eq("john.doe@somenet.foo")
@@ -718,7 +720,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
         context "with unknown_user: 'create' and an utf8 encoded fullname" do
           include_context "with a new work package with the sender fullname in utf-8"
-          let(:submit_options) { { issue: { project: "onlinestore" }, unknown_user: "create" } }
+          let(:submit_options) { { issue: { project: project.identifier }, unknown_user: "create" } }
 
           it_behaves_like "work package created"
 
@@ -929,7 +931,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
         let(:type) { project.enabled_types.first }
         let!(:status) { create(:status, name: "Resolved", workflow_for_type: type) }
 
-        # This email contains: 'Project: onlinestore' and 'Status: Resolved'
+        # This email contains: 'Project: <project identifier>' and 'Status: Resolved'
         include_context "for wp_on_given_project"
 
         it_behaves_like "work package created"
@@ -959,7 +961,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
         let!(:status) { create(:status, name: "Resolved", workflow_for_type: type) }
         let!(:version) { create(:version, name: "alpha", project:) }
 
-        # This email contains: 'Project: onlinestore' and 'Status: resolved'
+        # This email contains: 'Project: <project identifier>' and 'Status: resolved'
         include_context "for wp_on_given_project_case_insensitive"
 
         it_behaves_like "work package created"
@@ -995,8 +997,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1016,8 +1018,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to be_nil
+          expect(subject.categories)
+            .to be_empty
 
           expect(subject.priority)
             .to eql high_priority
@@ -1037,8 +1039,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1047,7 +1049,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "for a wp overriding attributes in japanese" do
         include_context "with a new work package with attributes in japanese"
-        let(:submit_options) { { issue: { project: "onlinestore" }, allow_override: "type" } }
+        let(:submit_options) { { issue: { project: project.identifier }, allow_override: "type" } }
 
         it_behaves_like "work package created"
 
@@ -1059,7 +1061,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "for a wp with attachment" do
         include_context "with a new work package with attachment"
-        let(:submit_options) { { issue: { project: "onlinestore" } } }
+        let(:submit_options) { { issue: { project: project.identifier } } }
 
         it_behaves_like "work package created"
 
@@ -1080,7 +1082,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "for a wp with attachment in apple format" do
         include_context "with a new work package with attachment in apple format"
-        let(:submit_options) { { issue: { project: "onlinestore" } } }
+        let(:submit_options) { { issue: { project: project.identifier } } }
 
         it_behaves_like "work package created"
 
@@ -1101,7 +1103,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "for a wp with a custom field value" do
         include_context "with a new work package with a custom field"
-        let(:submit_options) { { issue: { project: "onlinestore" } } }
+        let(:submit_options) { { issue: { project: project.identifier } } }
 
         it_behaves_like "work package created"
 
@@ -1116,7 +1118,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "for a wp with invalid attributes" do
         include_context "with a new work package with invalid attributes"
-        let(:submit_options) { { issue: { project: "onlinestore" }, allow_override: "type,category,priority" } }
+        let(:submit_options) { { issue: { project: project.identifier }, allow_override: "type,category,priority" } }
 
         it_behaves_like "work package created"
 
@@ -1154,8 +1156,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1164,7 +1166,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "for a wp with iso 8859 1 subject" do
         include_context "with a new work package with iso 8859 1 subject"
-        let(:submit_options) { { issue: { project: "onlinestore" } } }
+        let(:submit_options) { { issue: { project: project.identifier } } }
 
         it_behaves_like "work package created"
 
@@ -1176,7 +1178,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "for a wp with long subject" do
         include_context "with a new work package with long subject"
-        let(:submit_options) { { issue: { project: "onlinestore" } } }
+        let(:submit_options) { { issue: { project: project.identifier } } }
 
         it_behaves_like "work package created"
 
@@ -1195,7 +1197,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "for a wp with html only description" do
         include_context "with a new work package with html only description"
-        let(:submit_options) { { issue: { project: "onlinestore" } } }
+        let(:submit_options) { { issue: { project: project.identifier } } }
 
         it_behaves_like "work package created"
 
@@ -1226,7 +1228,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.due_date).to eq(Date.parse("2025-12-31"))
           expect(subject.estimated_hours).to eq(20)
           expect(subject.remaining_hours).to eq(10.5)
-          expect(subject.category).to eq(stock_category)
+          expect(subject.categories).to eq([stock_category])
         end
 
         context "with the user having a german locale" do
@@ -1251,7 +1253,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
             expect(subject.due_date).to eq(Date.parse("2025-12-31"))
             expect(subject.estimated_hours).to eq(20)
             expect(subject.remaining_hours).to eq(10.5)
-            expect(subject.category).to eq(stock_category)
+            expect(subject.categories).to eq([stock_category])
           end
         end
       end
@@ -1271,7 +1273,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "when the multiple-versions feature is enabled",
               with_settings: { work_package_multiple_versions: true } do
-        subject { submit_email("wp_with_multiple_target_versions.eml", issue: { project: "onlinestore" }) }
+        subject { submit_email("wp_with_multiple_target_versions.eml", issue: { project: project.identifier }) }
 
         it "assigns every named target version" do
           expect(subject.target_versions)
@@ -1287,7 +1289,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
       context "when the multiple-versions feature is disabled",
               with_settings: { work_package_multiple_versions: false } do
         context "with a single named version" do
-          subject { submit_email("wp_with_target_version.eml", issue: { project: "onlinestore" }) }
+          subject { submit_email("wp_with_target_version.eml", issue: { project: project.identifier }) }
 
           it "assigns the target version" do
             expect(subject.target_versions)
@@ -1296,7 +1298,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
         end
 
         context "with several named versions" do
-          subject { submit_email("wp_with_multiple_target_versions.eml", issue: { project: "onlinestore" }) }
+          subject { submit_email("wp_with_multiple_target_versions.eml", issue: { project: project.identifier }) }
 
           it "is refused by the single-value rule rather than silently dropped" do
             expect(subject)
@@ -1309,7 +1311,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
       context "when both version and target versions keywords are present",
               with_settings: { work_package_multiple_versions: true } do
-        subject { submit_email("wp_with_version_and_target_versions.eml", issue: { project: "onlinestore" }) }
+        subject { submit_email("wp_with_version_and_target_versions.eml", issue: { project: project.identifier }) }
 
         it "lets the target versions keyword win" do
           expect(subject.target_versions)
@@ -1337,10 +1339,106 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
         end
 
         it "replaces the whole target version set with the named version" do
-          submit_email("wp_reply_setting_version.eml", issue: { project: "onlinestore" })
+          submit_email("wp_reply_setting_version.eml", issue: { project: project.identifier })
 
           expect(work_package.reload.target_versions)
             .to contain_exactly(alpha)
+        end
+      end
+    end
+
+    context "when setting categories from keywords" do
+      let(:permissions) { %i[add_work_packages edit_work_packages view_work_packages] }
+      let!(:user) do
+        create(:user,
+               mail: "JSmith@somenet.foo",
+               firstname: "John",
+               lastname: "Smith",
+               member_with_permissions: { project => permissions })
+      end
+      let!(:alpha) { create(:category, name: "alpha", project:) }
+      let!(:beta) { create(:category, name: "beta", project:) }
+      let(:submit_options) { { issue: { project: project.identifier }, allow_override: "categories" } }
+
+      context "when the multiple-categories feature is enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        subject { submit_email("wp_with_multiple_categories.eml", submit_options) }
+
+        it "assigns every named category" do
+          expect(subject.categories)
+            .to contain_exactly(alpha, beta)
+        end
+
+        it "removes the keyword from the description" do
+          expect(subject.description)
+            .not_to match(/^Categories:/i)
+        end
+      end
+
+      context "when the multiple-categories feature is disabled",
+              with_settings: { work_package_multiple_categories: false } do
+        subject { submit_email("wp_with_multiple_categories.eml", submit_options) }
+
+        it "is refused by the single-value rule rather than silently dropped" do
+          expect(subject)
+            .not_to be_persisted
+          expect(subject.errors.symbols_for(:base))
+            .to include(:categories_only_allow_single_value)
+        end
+      end
+
+      context "when both category and categories keywords are present" do
+        subject do
+          submit_email("wp_with_category_and_categories.eml", submit_options.merge(allow_override: "category,categories"))
+        end
+
+        it "lets the categories keyword win" do
+          expect(subject.categories)
+            .to contain_exactly(beta)
+        end
+
+        it "removes both keywords from the description" do
+          expect(subject.description)
+            .not_to match(/^Category:/i)
+          expect(subject.description)
+            .not_to match(/^Categories:/i)
+        end
+      end
+
+      context "when categories are not allowed to be overridden" do
+        subject { submit_email("wp_with_multiple_categories.eml", issue: { project: project.identifier }) }
+
+        it "ignores the categories keyword" do
+          expect(subject.categories)
+            .to be_empty
+        end
+      end
+
+      context "when replying to a work package that already has categories" do
+        let!(:work_package) do
+          create(:work_package, project:).tap do |wp|
+            wp.work_package_categories.create!(category: alpha)
+            wp.work_package_categories.create!(category: beta)
+          end
+        end
+
+        before do
+          allow(WorkPackage).to receive(:find_by).with(id: 555).and_return(work_package)
+        end
+
+        it "replaces the whole category set with the named category" do
+          submit_email("wp_reply_setting_categories.eml", submit_options)
+
+          expect(work_package.reload.categories)
+            .to contain_exactly(alpha)
+        end
+
+        it "keeps the categories when the reply has no categories keyword" do
+          submit_email("wp_reply_without_categories.eml", submit_options)
+
+          expect(work_package.reload.categories)
+            .to contain_exactly(alpha, beta)
         end
       end
     end
@@ -1359,7 +1457,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           allow(WorkPackage).to receive(:find_by).with(id: 123).and_return(work_package)
 
           # Mail with two attachments, one of which is skipped by signature.asc filename match
-          submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: "onlinestore" }
+          submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: project.identifier }
 
           work_package.reload
 
@@ -1373,6 +1471,37 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
         end
       end
 
+      context "with attachments to be added by a user without the permission to edit work packages" do
+        let!(:mail_user) do
+          create(:user,
+                 mail: "user@example.org",
+                 member_with_permissions: {
+                   project => %i[view_work_packages add_work_package_comments add_work_package_attachments]
+                 })
+        end
+
+        before do
+          allow(WorkPackage).to receive(:find_by).with(id: 123).and_return(work_package)
+
+          submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: "onlinestore" }
+
+          work_package.reload
+        end
+
+        it "adds the comment in the name of the sender" do
+          expect(work_package.journals.last.notes).to eq "Reply to work package #123"
+          expect(work_package.journals.last.user).to eq mail_user
+        end
+
+        it "adds the attachment to the work package and its journal" do
+          attachment = work_package.attachments.sole
+
+          expect(attachment.filename).to eq("Photo25.jpg")
+          expect(work_package.journals.last.attachable_journals.map(&:attachment_id))
+            .to contain_exactly(attachment.id)
+        end
+      end
+
       context "with existing attachment" do
         let!(:attachment) { create(:attachment, container: work_package) }
 
@@ -1381,9 +1510,9 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           allow(WorkPackage).to receive(:find_by).with(id: 123).and_return(work_package)
 
           # Mail with two attachments, one of which is skipped by signature.asc filename match
-          submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: "onlinestore" }
+          submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: project.identifier }
 
-          expect(work_package.attachments.length).to eq 2
+          expect(work_package.reload.attachments.length).to eq 2
         end
       end
 
@@ -1658,11 +1787,11 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
         project.update_attribute :public, true
 
         work_package = submit_email "ticket_with_category.eml",
-                                    issue: { project: "onlinestore" },
+                                    issue: { project: project.identifier },
                                     allow_override: ["category"],
                                     unknown_user: "create"
         work_package_created(work_package)
-        expect(work_package.category).to eq(category)
+        expect(work_package.categories).to eq([category])
       end
     end
   end
@@ -1671,6 +1800,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
   def read_email(filename)
     File.read(File.join("#{File.dirname(__FILE__)}/../fixtures/mail_handler", filename))
+        .gsub("onlinestore", project.identifier)
   end
 
   def submit_email(filename, options = {})
