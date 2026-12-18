@@ -37,7 +37,7 @@ Semantic search works together with the keyword search you already know:
 - **Keyword search only**: Select **All keywords must be included** in the advanced search to see only exact matches.
 - **Personal default**: Set your preferred search mode under _Account settings → Interface → Search_.
 
-Administrators set up semantic search on its own page under _Administration → Artificial intelligence (AI) → Semantic search_. There, they can create up to five semantic indexes. The first index is activated automatically. Each index can be updated automatically, and a progress bar shows how far the indexing has come. New and edited work packages are indexed within a few minutes. If the embedding API returns errors for large requests, administrators can reduce the batch size.
+To use semantic search, an administrator creates a semantic index under _Administration → Artificial intelligence (AI) → Semantic search_. OpenProject then indexes your existing work packages in the background and keeps the index up to date as work packages change.
 
 To turn off semantic search, delete the active index. All searches are then based on keywords again.
 
