@@ -27,33 +27,54 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "rails_helper"
+module ResourceAllocations
+  # Expects a positive `total_hours`; callers render their own placeholder otherwise.
+  class HoursProgressComponent < ApplicationComponent
+    include OpPrimer::ComponentHelpers
 
-RSpec.describe ResourcePlannerViews::UserCardList::UtilizationBarComponent, type: :component do
-  def bar(value) = described_class.new(value:)
+    def initialize(value_hours:, total_hours:, title: nil)
+      super
 
-  it "renders nothing without a value" do
-    render_inline(bar(nil))
-
-    expect(page).to have_no_test_selector("utilization-bar")
-  end
-
-  describe "the bar color and width by utilization" do
-    it "is accent and proportional below 100%" do
-      expect(bar(34).send(:bar_color)).to eq(:accent_emphasis)
-      expect(bar(34).send(:bar_percentage)).to eq(34)
+      @value_hours = value_hours
+      @total_hours = total_hours
+      @title = title
     end
 
-    it "is success exactly at 100%" do
-      expect(bar(100).send(:bar_color)).to eq(:success_emphasis)
+    private
+
+    attr_reader :value_hours, :total_hours, :title
+
+    def ratio
+      ((value_hours.to_f / total_hours) * 100).round
     end
 
-    it "is danger and capped at 100% above full, while the label keeps the real ratio" do
-      expect(bar(150).send(:bar_color)).to eq(:danger_emphasis)
-      expect(bar(150).send(:bar_percentage)).to eq(100)
+    def bar_percentage
+      ratio.clamp(0, 100)
+    end
 
-      render_inline(bar(150))
-      expect(page).to have_css("[data-test-selector='utilization-bar'][aria-label='150%']")
+    def bar_color
+      if ratio > 100
+        :danger_emphasis
+      elsif ratio == 100
+        :success_emphasis
+      else
+        :accent_emphasis
+      end
+    end
+
+    def summary
+      t("resource_management.allocation.summary",
+        allocated: hours_label(value_hours),
+        scheduled: hours_label(total_hours))
+    end
+
+    def percentage_label
+      helpers.number_to_percentage(ratio, precision: 0)
+    end
+
+    def hours_label(hours)
+      t("resource_management.allocation.hours",
+        value: helpers.number_with_precision(hours, precision: 1, strip_insignificant_zeros: true))
     end
   end
 end
