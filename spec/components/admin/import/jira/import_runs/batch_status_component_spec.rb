@@ -30,13 +30,13 @@
 require "rails_helper"
 
 RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :component do
-  subject(:component) { described_class.new(batch: nil) }
-
-  def job(*arguments)
-    instance_double(GoodJob::Job, serialized_params: { "arguments" => arguments })
-  end
-
   describe "#remaining_projects_count" do
+    subject(:component) { described_class.new(batch: nil) }
+
+    def job(*arguments)
+      instance_double(GoodJob::Job, serialized_params: { "arguments" => arguments })
+    end
+
     it "counts the projects of a stage that have no job on display" do
       jobs = [job(1, 10), job(1, 10), job(1, 11), job(1, 12), job(1, 12)]
 
@@ -55,6 +55,71 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
 
       expect(component.remaining_projects_count(jobs, [])).to eq(1)
       expect(component.remaining_projects_count(jobs, [jobs.second])).to eq(0)
+    end
+  end
+
+  describe "stage progress bar" do
+    subject(:stage_header) do
+      statuses.each { create_stage_job(it) }
+      render_inline(component)
+      find_test_selector("stage-header-5")
+    end
+
+    let(:batch_record) { GoodJob::BatchRecord.create! }
+    let(:batch) { GoodJob::Batch.new(_record: batch_record) }
+    let(:component) { described_class.new(batch:) }
+
+    def create_stage_job(status)
+      GoodJob::Job.create!(
+        batch_id: batch_record.id,
+        labels: ["stage_5"],
+        serialized_params: Import::JiraCreateTypesJob.new(1).serialize,
+        **job_status_attributes(status)
+      )
+    end
+
+    def job_status_attributes(status)
+      case status
+      when :succeeded then { performed_at: 1.minute.ago, finished_at: Time.current }
+      when :discarded then { performed_at: 1.minute.ago, finished_at: Time.current, error: "RuntimeError: Something broke" }
+      when :running then { performed_at: 1.minute.ago }
+      end
+    end
+
+    context "without jobs" do
+      let(:statuses) { [] }
+
+      it "shows an empty bar" do
+        expect(stage_header).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 0%']")
+        expect(stage_header).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 0%']")
+      end
+    end
+
+    context "with all jobs succeeded" do
+      let(:statuses) { %i[succeeded succeeded succeeded succeeded] }
+
+      it "shows a full bar in the success color" do
+        expect(stage_header).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 100.0%']")
+        expect(stage_header).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 0.0%']")
+      end
+    end
+
+    context "with failed jobs while other jobs are still running" do
+      let(:statuses) { %i[succeeded succeeded discarded running] }
+
+      it "shows the succeeded share in the success color and the failed in the danger color" do
+        expect(stage_header).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 50.0%']")
+        expect(stage_header).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 25.0%']")
+      end
+    end
+
+    context "with failed jobs after all jobs have stopped" do
+      let(:statuses) { %i[succeeded succeeded succeeded discarded] }
+
+      it "shows the succeeded share in the success color and the failed in the danger color" do
+        expect(stage_header).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 75.0%']")
+        expect(stage_header).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 25.0%']")
+      end
     end
   end
 

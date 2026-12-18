@@ -71,7 +71,8 @@ module Admin::Import::Jira::ImportRuns
           stage_succeeded = job_count_by_status.keys == [:succeeded] && job_count_by_status[:succeeded] > 0
           flex.with_row do
             render(Primer::Beta::BorderBox.new) do |box|
-              box.with_header(display: :flex, align_items: :center, justify_content: :space_between) do
+              box.with_header(display: :flex, align_items: :center, justify_content: :space_between,
+                              test_selector: "stage-header-#{stage[:number]}") do
                 concat(render(Primer::Box.new(display: :flex, align_items: :center, style: "gap: 8px;")) do
                   concat(render(Primer::Beta::Counter.new(count: stage[:number])))
                   concat(render(Primer::Beta::Octicon.new(icon: stage[:icon], color: :muted)))
@@ -86,35 +87,27 @@ module Admin::Import::Jira::ImportRuns
                 end)
                 concat(render(Primer::Box.new(display: :flex, align_items: :center, style: "gap: 8px;")) do
                   if stage_jobs_count == 0
-                    concat(render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |bar|
-                      bar.with_item(percentage: 0)
-                    end)
+                    concat(stage_progress_bar(job_count_by_status, stage_jobs_count))
                   elsif stage_succeeded
                     concat(render(Primer::Beta::Octicon.new(icon: :"check-circle-fill", color: :success)))
                     concat(render(Primer::Beta::Text.new(color: :success)) do
                       I18n.t(:"admin.jira.run.wizard.stage_succeeded_label")
                     end)
-                    concat(render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |bar|
-                      bar.with_item(percentage: 100)
-                    end)
+                    concat(stage_progress_bar(job_count_by_status, stage_jobs_count))
                   elsif stage_in_progress
                     concat(render(Primer::Beta::Spinner.new(size: :small, style: "margin-bottom: -2px; margin-right: 5px")))
                     concat(render(Primer::Beta::Text.new(color: :muted)) do
                       "#{I18n.t(:"admin.jira.run.wizard.stage_in_progress_label")}: " \
                         "#{job_count_by_status[:succeeded]}/#{stage_jobs_count}"
                     end)
-                    concat(render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |bar|
-                      bar.with_item(percentage: job_count_by_status[:succeeded] * 100 / stage_jobs_count)
-                    end)
+                    concat(stage_progress_bar(job_count_by_status, stage_jobs_count))
                   elsif stage_discarded
                     concat(render(Primer::Beta::Octicon.new(**job_status_icon(:discarded))))
                     concat(render(Primer::Beta::Text.new(color: :muted)) do
                       "#{I18n.t(:"admin.jira.run.wizard.stage_discarded_label")}: " \
                         "#{job_count_by_status[:succeeded]}/#{stage_jobs_count}"
                     end)
-                    concat(render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |bar|
-                      bar.with_item(bg: :danger_emphasis, percentage: job_count_by_status[:succeeded] * 100 / stage_jobs_count)
-                    end)
+                    concat(stage_progress_bar(job_count_by_status, stage_jobs_count))
                   end
                 end)
               end
@@ -244,6 +237,21 @@ module Admin::Import::Jira::ImportRuns
 
     def jira_project_ids(jobs)
       jobs.filter_map { |job| job.serialized_params.dig("arguments", 1) }.to_set
+    end
+
+    def stage_progress_bar(job_count_by_status, stage_jobs_count)
+      succeeded_percentage = stage_percentage(job_count_by_status[:succeeded], stage_jobs_count)
+      discarded_percentage = stage_percentage(job_count_by_status[:discarded], stage_jobs_count)
+      render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |bar|
+        bar.with_item(percentage: succeeded_percentage)
+        bar.with_item(percentage: discarded_percentage, bg: :danger_emphasis)
+      end
+    end
+
+    def stage_percentage(count, total)
+      return 0 if total.zero?
+
+      count * 100.0 / total
     end
   end
 end
