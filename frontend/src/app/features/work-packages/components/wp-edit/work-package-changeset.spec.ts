@@ -151,3 +151,89 @@ describe('WorkPackageChangeset labels', () => {
     expect(payload).not.toHaveProperty('labels');
   });
 });
+
+describe('WorkPackageChangeset default assignee marker', () => {
+  let halResourceService:HalResourceService;
+
+  const buildPayload = (changeset:WorkPackageChangeset) => (
+    changeset as unknown as { buildPayloadFromChanges:() => { _meta?:{ skipDefaultAssignee?:boolean } } }
+  ).buildPayloadFromChanges();
+
+  const changesetFor = (id:string) => {
+    const workPackage = halResourceService.createHalResourceOfClass(WorkPackageResource, {
+      _type: 'WorkPackage',
+      id,
+      lockVersion: 1,
+      _links: { self: { href: `/api/v3/work_packages/${id}` }, assignee: { href: '/api/v3/users/1' } },
+    }) as unknown as WorkPackageResource;
+    const schema = halResourceService.createHalResourceOfClass(SchemaResource, {
+      _type: 'Schema',
+      assignee: { name: 'Assignee', type: 'User', writable: true },
+    });
+    vi.spyOn(SchemaCacheService.prototype, 'of').mockReturnValue(SchemaProxy.create(schema, workPackage));
+
+    return new WorkPackageChangeset(workPackage);
+  };
+
+  beforeEach(() => {
+    void TestBed.configureTestingModule({
+      providers: [
+        I18nService,
+        States,
+        TimezoneService,
+        PathHelperService,
+        ConfigurationService,
+        HalResourceService,
+        SchemaCacheService,
+        WorkPackagesActivityService,
+        { provide: WeekdayService, useValue: { loadWeekdays: () => of(true) } },
+        { provide: HalResourceNotificationService, useValue: { handleRawError: () => false } },
+        { provide: WorkPackageNotificationService, useValue: {} },
+        { provide: WorkPackageCreateService, useValue: {} },
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+      ],
+    }).compileComponents();
+
+    halResourceService = TestBed.inject(Injector).get(HalResourceService);
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('marks a new work package whose assignee was changed, including a cleared one', () => {
+    const changeset = changesetFor('new');
+    changeset.setValue('assignee', { href: null });
+
+    expect(buildPayload(changeset)._meta?.skipDefaultAssignee).toBe(true);
+  });
+
+  it('does not mark a new work package without an assignee change', () => {
+    expect(buildPayload(changesetFor('new'))._meta?.skipDefaultAssignee).toBeUndefined();
+  });
+
+  it('marks a new work package when the flag is set', () => {
+    const changeset = changesetFor('new');
+    changeset.markAssigneeSettled();
+
+    expect(buildPayload(changeset)._meta?.skipDefaultAssignee).toBe(true);
+  });
+
+  it('treats the assignee of a new work package as settled after a change or the flag only', () => {
+    const untouched = changesetFor('new');
+    expect(untouched.assigneeSettled).toBe(false);
+
+    untouched.setValue('assignee', { href: null });
+    expect(untouched.assigneeSettled).toBe(true);
+
+    const flagged = changesetFor('new');
+    flagged.markAssigneeSettled();
+    expect(flagged.assigneeSettled).toBe(true);
+  });
+
+  it('does not mark an existing work package, even with an assignee change', () => {
+    const changeset = changesetFor('5');
+    changeset.setValue('assignee', { href: null });
+    changeset.markAssigneeSettled();
+
+    expect(buildPayload(changeset)._meta?.skipDefaultAssignee).toBeUndefined();
+  });
+});

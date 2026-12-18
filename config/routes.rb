@@ -716,6 +716,10 @@ Rails.application.routes.draw do
     # work as a catchall for everything under /wiki
     get "wiki" => "wiki#show"
 
+    namespace :work_packages do
+      resource :category_assignee_conflict, only: :show, controller: "categories/assignee_conflicts"
+    end
+
     resources :work_packages, only: %i[index show] do
       collection do
         get "/report/:detail" => "work_packages/reports#report_details"

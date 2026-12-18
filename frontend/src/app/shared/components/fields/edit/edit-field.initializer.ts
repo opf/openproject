@@ -80,6 +80,7 @@ import {
 import {
   ProgressPopoverEditFieldComponent,
 } from 'core-app/shared/components/fields/edit/field-types/progress-popover-edit-field.component';
+import { CategoriesEditFieldComponent } from 'core-app/shared/components/fields/edit/field-types/categories-edit-field/categories-edit-field.component';
 import {
   VersionsEditFieldComponent,
 } from 'core-app/shared/components/fields/edit/field-types/versions-edit-field.component';
@@ -149,6 +150,12 @@ export function initializeCoreEditFields(editFieldService:EditFieldService, sele
         VersionsEditFieldComponent,
         'versions',
         ['targetVersions'],
+      )
+      .addSpecificFieldType(
+        'WorkPackage',
+        CategoriesEditFieldComponent,
+        'categories',
+        ['category', 'categories'],
       )
       .addSpecificFieldType('TimeEntry', PlainFormattableEditFieldComponent, 'comment', ['comment'])
       .addSpecificFieldType('TimeEntry', HoursDurationEditFieldComponent, 'hours', ['hours']);
