@@ -756,3 +756,36 @@ RSpec.shared_examples_for "filter for relation" do
     end
   end
 end
+
+RSpec.shared_examples_for "filter by project identifiers" do
+  let(:project) { raise "needs to be defined" }
+  let(:other_project) { raise "needs to be defined" }
+  let(:project_records) { raise "needs to be defined" }
+  let(:other_project_records) { raise "needs to be defined" }
+
+  context "with an identifier in a different case" do
+    let(:values) { [project.identifier.swapcase] }
+
+    it { is_expected.to match_array(project_records) }
+  end
+
+  context "with an identifier and an id" do
+    let(:values) { [project.identifier, other_project.id.to_s] }
+
+    it { is_expected.to match_array(project_records + other_project_records) }
+
+    it "is valid" do
+      expect(instance).to be_valid
+    end
+  end
+
+  context "with a former identifier" do
+    let(:values) { %w[former_id] }
+
+    before do
+      FriendlyId::Slug.create!(sluggable: project, slug: "former_id")
+    end
+
+    it { is_expected.to match_array(project_records) }
+  end
+end
