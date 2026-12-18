@@ -54,7 +54,7 @@ module Import
     end
 
     class SsrfError < ConnectionError
-      def reason = :ssrf_blocked
+      def reason = :ssrf_filtered
 
       def context = { env_name: SSRF_ALLOWLIST_ENV_NAME }
     end
@@ -555,7 +555,7 @@ module Import
     def connection_error(error)
       case error
       when SsrfFilter::PrivateIPAddress
-        SsrfError.new(I18n.t("admin.jira.client.ssrf_blocked", env_name: SSRF_ALLOWLIST_ENV_NAME))
+        SsrfError.new(I18n.t("admin.jira.client.ssrf_filtered", env_name: SSRF_ALLOWLIST_ENV_NAME))
       when OpenSSL::SSL::SSLError
         SslError.new(I18n.t("admin.jira.client.ssl_error", message: error.message))
       when *TIMEOUT_ERRORS
