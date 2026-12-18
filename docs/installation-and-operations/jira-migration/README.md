@@ -144,7 +144,7 @@ A failed check shows one of these error codes:
 | `ERR_PERSONAL_ACCESS_TOKEN_MISSING` | Enter a personal access token.                                                                 |
 | `ERR_BASIC_AUTH_USERNAME_MISSING`   | Enter the username for basic auth.                                                             |
 | `ERR_BASIC_AUTH_PASSWORD_MISSING`   | Enter the password for basic auth.                                                             |
-| `ERR_SSRF_BLOCKED`                  | The Jira host resolves to a private IP address. See the note below.                            |
+| `ERR_SSRF_FILTERED`                 | The Jira host resolves to a private IP address. See the note below.                            |
 | `ERR_SSL_ERROR`                     | Check that the Jira certificate is valid and trusted by OpenProject.                           |
 | `ERR_TIMEOUT`                       | Jira did not answer in time. Check the URL, and that OpenProject can reach the Jira server.    |
 | `ERR_UNREACHABLE`                   | Jira could not be reached. Check the URL, and that OpenProject can reach the Jira server.      |
@@ -169,7 +169,7 @@ A check with a warning shows one of these warning codes:
 | `WRN_JIRA_CLOUD`          | The server is Jira Cloud, which is not supported yet. The import might not work as expected. |
 
 > [!IMPORTANT]
-> If your Jira instance is hosted on a private or internal network (e.g., a corporate intranet), the connection check fails with `ERR_SSRF_BLOCKED`, because OpenProject blocks outbound requests to non-public IP addresses by default. This is a security measure to prevent SSRF attacks. To allow connections to internal IP addresses, configure the `OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST` environment variable and restart OpenProject. See [SSRF protection](../configuration/ssrf-protection/) for details.
+> If your Jira instance is hosted on a private or internal network (e.g., a corporate intranet), the connection check fails with `ERR_SSRF_FILTERED`, because OpenProject blocks outbound requests to non-public IP addresses by default. This is a security measure to prevent SSRF attacks. To allow connections to internal IP addresses, configure the `OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST` environment variable and restart OpenProject. See [SSRF protection](../configuration/ssrf-protection/) for details.
 
 ![Connection check report for a Jira configuration](openproject_admin_import_jira_import_new_config_test.png)
 

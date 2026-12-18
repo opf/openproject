@@ -1713,10 +1713,9 @@ en:
         connection_timeout: "Connection to Jira server timed out: %{message}"
         parse_error: "Failed to parse Jira API response: %{message}"
         ssl_error: "SSL error connecting to Jira server: %{message}"
-        ssrf_blocked: >-
+        ssrf_filtered: >-
           Connection blocked: the Jira host resolves to a private IP address. If your Jira instance
-          runs on an internal network, allow its IP via the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST
-          environment variable.
+          runs on an internal network, allow its IP via the %{env_name} environment variable.
         unsupported_endpoint: "Jira API has no endpoint at %{path} (status %{status})"
       columns:
         added: "Added"
@@ -1762,10 +1761,9 @@ en:
           not_jira: "The server at this URL did not answer like Jira. Check the URL."
           personal_access_token_missing: "No personal access token is entered."
           ssl_error: "The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject."
-          ssrf_blocked: >-
+          ssrf_filtered: >-
             The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal
-            network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable
-            and restart OpenProject.
+            network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: "Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server."
           unauthorized: "Jira rejected the credentials. Check that they are correct and have not expired."
           unexpected_error: "Jira answered in a way OpenProject did not expect. Check that the URL points to Jira."
