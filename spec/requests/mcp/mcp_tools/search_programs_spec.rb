@@ -88,6 +88,16 @@ RSpec.describe McpTools::SearchPrograms do
     end
   end
 
+  context "when passing a list of identifiers" do
+    let(:call_args) { { identifier: [program_a.identifier, program_b.identifier] } }
+
+    it "finds both programs" do
+      mcp_request
+      expect(parsed_results.dig("structuredContent", "items").pluck("identifier"))
+        .to contain_exactly(program_a.identifier, program_b.identifier)
+    end
+  end
+
   context "when passing a non-exact identifier" do
     let(:call_args) { { identifier: program_a.identifier.swapcase } }
 
