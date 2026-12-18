@@ -97,8 +97,8 @@ RSpec.describe ResourcePlannerViews::UserCardList::CardComponent, type: :compone
       let(:card_user) do
         create(:user, firstname: "Carl", lastname: "Cardman",
                       member_with_permissions: { project => %i[view_resource_planners] },
-                      custom_values: skills.possible_values.map do |opt|
-                        build(:custom_value, custom_field: skills, value: opt)
+                      custom_values: skills.top_level_items.map do |item|
+                        build(:custom_value, custom_field: skills, value: item.id)
                       end)
       end
       let(:card_fields) { [skills.column_name] }
@@ -269,8 +269,8 @@ RSpec.describe ResourcePlannerViews::UserCardList::CardComponent, type: :compone
       let(:card_user) do
         create(:user, firstname: "Carl", lastname: "Cardman",
                       member_with_permissions: { project => %i[view_resource_planners] },
-                      custom_values: job_title.possible_values.map do |opt|
-                        build(:custom_value, custom_field: job_title, value: opt)
+                      custom_values: job_title.top_level_items.map do |item|
+                        build(:custom_value, custom_field: job_title, value: item.id)
                       end)
       end
 

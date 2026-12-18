@@ -41,10 +41,7 @@ module Queries
           end
 
           def autocomplete_options
-            items = allowed_values.map do |name, id|
-              path = name.split(" / ")
-              { name: path.last, id:, depth: path.length - 1 }
-            end
+            items = autocomplete_items
 
             # `values` are stored as strings while the item ids are integers, so
             # compare as strings to pre-select the current values (e.g. when
@@ -65,10 +62,7 @@ module Queries
           def allowed_values
             return super unless custom_field.project_specific_values_supported?
 
-            items = custom_field.hierarchy_root.self_and_descendants_preordered
-                                .where(id: visible_items.select(:id))
-                                .preload(:project)
-                                .to_a
+            items = allowed_items
             name_projects = values_of_several_projects?(items)
 
             items.map do |item|
@@ -105,6 +99,31 @@ module Queries
 
           def visible_items
             custom_field.visible_values_for(::User.current, within: projects_of_query)
+          end
+
+          def autocomplete_items
+            items = allowed_items
+            name_projects = values_of_several_projects?(items)
+            depths = item_depths
+
+            items.map do |item|
+              label = item.suffix.empty? ? item.label : "#{item.label} #{item.suffix}"
+              { name: name_projects ? label_with_project(label, item) : label, id: item.id, depth: depths.fetch(item.id) }
+            end
+          end
+
+          def allowed_items
+            root = custom_field.hierarchy_root
+            items = root.self_and_descendants_preordered.where.not(id: root.id)
+            items = items.where(id: visible_items.select(:id)) if custom_field.project_specific_values_supported?
+            items.preload(:project).to_a
+          end
+
+          def item_depths
+            CustomField::Hierarchy::Item.hierarchy_class
+                                        .where(ancestor_id: custom_field.hierarchy_root.id)
+                                        .pluck(:descendant_id, :generations)
+                                        .to_h { |id, generations| [id, generations - 1] }
           end
         end
       end

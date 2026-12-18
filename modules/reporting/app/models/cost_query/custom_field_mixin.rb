@@ -125,6 +125,11 @@ module CostQuery::CustomFieldMixin
       FROM #{CustomValue.table_name} cv
       INNER JOIN #{items_table} item
       ON cv.value = item.id::VARCHAR
+      INNER JOIN #{hierarchies_table} field_tree
+      ON field_tree.descendant_id = item.id
+      INNER JOIN #{items_table} root
+      ON root.id = field_tree.ancestor_id
+      AND root.custom_field_id = cv.custom_field_id
       CROSS JOIN LATERAL (
         SELECT STRING_AGG(ancestor.label, ' / ' ORDER BY path.generations DESC) AS value
         FROM #{hierarchies_table} path

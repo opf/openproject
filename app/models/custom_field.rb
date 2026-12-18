@@ -87,6 +87,7 @@ class CustomField < ApplicationRecord
   validate :validate_value_bounds
   validate :validate_default_value
   validate :validate_regex
+  validate :validate_admin_only_allowed
 
   validates :min_length, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :max_length, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
@@ -160,8 +161,8 @@ class CustomField < ApplicationRecord
   def validate_default_value
     # It is not possible to determine the validity of a value, when there is no valid format.
     # another validation will take care of adding an error, but here we need to abort.
-    # Also multi value custom fields don't use this field at all, so don't validate it.
-    return nil if field_format.blank? || multi_value?
+    # Also multi value and list custom fields don't use this field at all, so don't validate it.
+    return nil if field_format.blank? || multi_value? || list?
 
     begin
       required_field = is_required
@@ -179,6 +180,10 @@ class CustomField < ApplicationRecord
     true
   rescue RegexpError
     errors.add(:regexp, :invalid)
+  end
+
+  def validate_admin_only_allowed
+    errors.add(:admin_only, :cannot_be_true) if admin_only? && !admin_only_allowed?
   end
 
   def has_regexp?
@@ -461,7 +466,7 @@ class CustomField < ApplicationRecord
   def default_item_ids
     return [] if hierarchy_root.nil?
 
-    hierarchy_root.descendants.where(default_value: true).reorder(:position_cache).pluck(:id).map(&:to_s)
+    hierarchy_root.subtree_items.select(&:default_value?).sort_by(&:position_cache).map { it.id.to_s }
   end
 
   private

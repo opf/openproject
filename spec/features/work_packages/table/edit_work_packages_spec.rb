@@ -164,8 +164,7 @@ RSpec.describe "Inline editing work packages", :js do
     let!(:custom_fields) do
       fields = [
         create(
-          :work_package_custom_field,
-          field_format: "list",
+          :list_wp_custom_field,
           possible_values: %w(foo bar xyz),
           is_required: false,
           is_for_all: false,
@@ -239,7 +238,7 @@ RSpec.describe "Inline editing work packages", :js do
       )
 
       work_package.reload
-      expect(work_package.send(custom_fields.first.attribute_getter)).to eq("bar")
+      expect(work_package.send(custom_fields.first.attribute_getter).label).to eq("bar")
       expect(work_package.send(custom_fields.last.attribute_getter)).to eq("my custom text")
 
       # Safeguard to let the background update complete
