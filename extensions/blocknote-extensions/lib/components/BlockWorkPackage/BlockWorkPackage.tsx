@@ -36,6 +36,7 @@ const Block = styled.div.attrs({ className: 'op-bn-extensions', 'data-testid': '
   ${nonSelectableStyles}
   border-radius: ${CHIP_STYLES.radius};
   box-shadow: ${({ $selected, $pending }) => ($selected && !$pending ? CHIP_STYLES.focusShadow : 'none')};
+  background-image: ${({ $selected, $pending }) => ($selected && !$pending ? CHIP_STYLES.focusFill : 'none')};
   ${({ $pending }) => $pending && 'position: relative;'}
   ${hideBlockNoteSelectionOverlay}
 `;

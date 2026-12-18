@@ -20,6 +20,7 @@ export const defaultWpVariables = css`
   /* BlockNote's focus and node-selection look; not exposed by BlockNote as variables, so defined here */
   --blocknote-focus-color: rgb(100, 160, 255);
   --blocknote-selection-color: rgba(100, 160, 255, 0.3);
+  --blocknote-selection-fill: rgba(100, 160, 255, 0.08);
   --blocknote-node-radius: 4px;
 
   --lightness-threshold: 0.453;

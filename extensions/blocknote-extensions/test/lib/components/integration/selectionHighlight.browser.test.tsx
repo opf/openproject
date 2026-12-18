@@ -148,27 +148,38 @@ describe('Work package elements - only their own selection ring (BNE-180)', () =
   });
 });
 
-const LEADING_COLOR = /^rgba?\([^)]*\)/;
+const FIRST_COLOR = /rgba?\([^)]*\)/;
 
-// The overlay we hide still computes BlockNote's look, so our ring can be compared against it.
-function blockNoteSelectionLook(ownElement:string) {
-  const element = document.querySelector(ownElement)!;
-  const overlay = [element, element.closest('.ProseMirror-selectednode')!]
-    .map((candidate) => getComputedStyle(candidate, '::after'))
-    .find((style) => style.borderRadius !== '0px')!;
-  const color = overlay.boxShadow === 'none' ? overlay.backgroundColor : LEADING_COLOR.exec(overlay.boxShadow)![0];
-  return { color, radius: overlay.borderRadius };
+const BLOCKNOTE_SELECTED_NODE = {
+  block: '<div class="bn-block-content ProseMirror-selectednode"><div data-overlay></div></div>',
+  inline: '<div class="bn-inline-content"><span class="ProseMirror-selectednode" data-overlay></span></div>',
+};
+
+// Read from BlockNote's stylesheet on a stand-in node, as on our own nodes that overlay is hidden.
+function blockNoteSelectionLook(kind:'block' | 'inline') {
+  const probe = document.createElement('div');
+  probe.innerHTML = BLOCKNOTE_SELECTED_NODE[kind];
+  document.body.append(probe);
+  const overlay = getComputedStyle(probe.querySelector('[data-overlay]')!, '::after');
+  const look = kind === 'block'
+    ? { ring: overlay.boxShadow, fill: overlay.backgroundColor, radius: overlay.borderRadius }
+    : { color: overlay.backgroundColor, radius: overlay.borderRadius };
+  probe.remove();
+  return look;
 }
 
-function ownSelectionLook(ringElement:string) {
+function ownSelectionLook(kind:'block' | 'inline', ringElement:string) {
   const style = getComputedStyle(document.querySelector(ringElement)!);
-  return { color: LEADING_COLOR.exec(style.boxShadow)?.[0], radius: style.borderRadius };
+  return kind === 'block'
+    ? { ring: style.boxShadow, fill: FIRST_COLOR.exec(style.backgroundImage)?.[0], radius: style.borderRadius }
+    : { color: FIRST_COLOR.exec(style.boxShadow)?.[0], radius: style.borderRadius };
 }
 
 describe('Work package elements - selection ring looks like BlockNote\'s (BNE-214)', () => {
   it.each([
     {
       name: 'a block work package',
+      kind: 'block' as const,
       select: () => selectBlockWithArrowKey(
         { type: 'openProjectWorkPackageBlock', props: { wpid: 123, size: 'm', displayId: '123' } },
         '[data-testid="block-wp-wrapper"]',
@@ -178,6 +189,7 @@ describe('Work package elements - selection ring looks like BlockNote\'s (BNE-21
     },
     {
       name: 'a work package attribute block',
+      kind: 'block' as const,
       select: () => selectBlockWithArrowKey(
         {
           type: 'openProjectWorkPackageAttributeBlock',
@@ -190,21 +202,23 @@ describe('Work package elements - selection ring looks like BlockNote\'s (BNE-21
     },
     {
       name: 'an inline work package',
+      kind: 'inline' as const,
       select: () => selectInlineWithArrowKey([{ type: 'paragraph', content: ['before ', inlineWorkPackage] }], '.op-bn-inline-wp'),
       ownElement: '.op-bn-inline-wp',
       ringElement: '.op-bn-inline-wp-base',
     },
     {
       name: 'an inline work package attribute',
+      kind: 'inline' as const,
       select: () => selectInlineWithArrowKey([{ type: 'paragraph', content: ['before ', inlineAttribute] }], '.op-bn-wp-attribute'),
       ownElement: '.op-bn-wp-attribute',
       ringElement: '.op-bn-wp-attribute',
     },
-  ])('uses BlockNote\'s selection color and radius on $name', async ({ select, ownElement, ringElement }) => {
+  ])('uses BlockNote\'s selection look on $name', async ({ kind, select, ownElement, ringElement }) => {
     await select();
     await expect.poll(() => document.querySelector(ownElement)?.closest('.ProseMirror-selectednode')).toBeTruthy();
 
-    await expect.poll(() => ownSelectionLook(ringElement)).toEqual(blockNoteSelectionLook(ownElement));
+    await expect.poll(() => ownSelectionLook(kind, ringElement)).toEqual(blockNoteSelectionLook(kind));
   });
 });
 

@@ -221,6 +221,7 @@ export const AttributeBlockFrame = styled.div.attrs({
   color: var(--bn-colors-editor-text);
   cursor: pointer;
   box-shadow: ${({ $selected }) => ($selected ? CHIP_STYLES.focusShadow : 'none')};
+  background-image: ${({ $selected }) => ($selected ? CHIP_STYLES.focusFill : 'none')};
   ${hideBlockNoteSelectionOverlay}
 `;
 
