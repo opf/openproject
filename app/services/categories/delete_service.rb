@@ -29,16 +29,9 @@
 
 module Categories
   class DeleteService < ::BaseServices::Delete
-    WORK_PACKAGES_PER_JOB = 1_000
+    include JournalizesRecordDeletion
 
     protected
-
-    def persist(service_result)
-      return service_result unless lock_category
-
-      ids = affected_work_package_ids
-      super.tap { |result| enqueue_journalization(ids) if result.success? && ids.any? }
-    end
 
     def destroy(category)
       category.destroy(params[:reassign_to])
@@ -46,24 +39,14 @@ module Categories
 
     private
 
-    def lock_category
-      model.lock!
-      true
-    rescue ActiveRecord::RecordNotFound
-      false
-    end
-
     def affected_work_package_ids
       model.work_package_categories.pluck(:work_package_id) | model.work_packages.pluck(:id)
     end
 
-    def enqueue_journalization(work_package_ids)
-      work_package_ids.each_slice(WORK_PACKAGES_PER_JOB) do |slice|
-        Categories::JournalizeDeletionJob.perform_later(work_package_ids: slice,
-                                                        category_id: model.id,
-                                                        category_name: model.name,
-                                                        user_id: user.id)
-      end
+    def enqueue_journalization_job(work_package_ids)
+      Categories::JournalizeDeletionJob.perform_later(
+        work_package_ids:, category_id: model.id, category_name: model.name, user_id: user.id
+      )
     end
   end
 end

@@ -72,28 +72,13 @@ RSpec.describe OpenProject::JournalFormatter::Categories do
       end
     end
 
-    context "when the journal was written for a category deletion" do
-      let(:cause) do
+    it_behaves_like "a formatter suppressing records named by the deletion cause" do
+      let(:field) { :categories }
+      let(:field_label) { label }
+      let(:record) { category }
+      let(:other_record) { other_category }
+      let(:deletion_cause) do
         Journal::CausedByCategoryDeletion.new(category_ids: [category.id], category_names: [category.name]).to_hash
-      end
-      let(:journal) { build_stubbed(:work_package_journal, journable: work_package, cause:) }
-
-      it "renders nothing when only that category was removed" do
-        expect(instance.render(:categories, [category.id.to_s, nil])).to be_nil
-      end
-
-      it "renders the change when the work package was reassigned to another category" do
-        expect(instance.render(:categories, [category.id.to_s, other_category.id.to_s]))
-          .to eq(I18n.t(:text_journal_changed_plain,
-                        label:,
-                        linebreak: nil,
-                        old: "<i>Alpha</i>",
-                        new: "<i>Beta</i>"))
-      end
-
-      it "renders the change when another category was removed as well" do
-        expect(instance.render(:categories, ["#{category.id},#{other_category.id}", nil]))
-          .to eq(I18n.t(:text_journal_deleted, label:, old: "<strike><i>Alpha, Beta</i></strike>"))
       end
     end
 
