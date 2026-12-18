@@ -561,6 +561,7 @@ id:
         end_deletion: End of the deletion
         end_insertion: End of the insertion
         external_links: External links
+        has_spent_time: Has spent time
         identifier: Identifier
         ignore_non_working_days: Abaikan hari tidak bekerja
         include_non_working_days:
