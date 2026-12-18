@@ -59,5 +59,15 @@ RSpec.describe Queries::Filters::Shared::CustomFields::Hierarchy,
     it "pre-selects nothing when there are no values" do
       expect(filter_for([]).autocomplete_options[:model]).to eq([])
     end
+
+    it "takes the depth from the tree, not from slashes in the label" do
+      senior = create(:hierarchy_item, parent: developer, label: "Senior")
+      ops = create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Dev / Ops")
+
+      expect(filter_for([]).autocomplete_options[:items])
+        .to eq([{ name: "Developer", id: developer.id, depth: 0 },
+                { name: "Senior", id: senior.id, depth: 1 },
+                { name: "Dev / Ops", id: ops.id, depth: 0 }])
+    end
   end
 end
