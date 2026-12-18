@@ -44,7 +44,8 @@ module WorkPackages
       form do |conflict_form|
         conflict_form.radio_button_group(
           name: :choice,
-          label: question
+          label: question,
+          label_arguments: { class: "text-normal" }
         ) do |group|
           group.radio_button(
             value: KEEP,
