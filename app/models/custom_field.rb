@@ -466,7 +466,7 @@ class CustomField < ApplicationRecord
   def default_item_ids
     return [] if hierarchy_root.nil?
 
-    hierarchy_root.descendants.where(default_value: true).reorder(:position_cache).pluck(:id).map(&:to_s)
+    hierarchy_root.subtree_items.select(&:default_value?).sort_by(&:position_cache).map { it.id.to_s }
   end
 
   private
