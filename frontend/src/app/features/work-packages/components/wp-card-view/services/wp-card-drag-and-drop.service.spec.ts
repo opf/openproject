@@ -433,6 +433,91 @@ describe('WorkPackageCardDragAndDropService', () => {
     });
   });
 
+  describe('moveToEdge — context menu', () => {
+    beforeEach(() => {
+      seed('a', 'b', 'c');
+      service.workPackages = ['a', 'b', 'c'].map(buildWp);
+      Object.assign(cardView, { dragInto: true, itemCanDrag: () => true });
+    });
+
+    it('moves a card to the top optimistically and persists like a drop', async () => {
+      const move = deferred<void>();
+      reorderServiceStub.move.mockReturnValue(move.promise);
+
+      const done = service.moveToEdge('c', 'top');
+
+      expect(idsOf(service.workPackages)).toEqual(['c', 'a', 'b']);
+      expect(reorderServiceStub.move).toHaveBeenCalledWith(['a', 'b', 'c'], 'c', 0);
+      expect(cardView.onMoved.emit).not.toHaveBeenCalled();
+
+      move.resolve(undefined);
+      await done;
+
+      expect(cardView.onMoved.emit).toHaveBeenCalledTimes(1);
+    });
+
+    it('moves a card to the bottom', async () => {
+      await service.moveToEdge('a', 'bottom');
+
+      expect(idsOf(service.workPackages)).toEqual(['b', 'c', 'a']);
+      expect(reorderServiceStub.move).toHaveBeenCalledWith(['a', 'b', 'c'], 'a', 2);
+    });
+
+    it('does nothing for a card already at that edge', async () => {
+      await service.moveToEdge('a', 'top');
+
+      expect(reorderServiceStub.move).not.toHaveBeenCalled();
+    });
+
+    it('rolls back and reports the error when persistence fails', async () => {
+      const error = new Error('move failed');
+      mockRejectAfterMutating(reorderServiceStub.move, mutateMove, error);
+
+      await service.moveToEdge('c', 'top');
+
+      expect(idsOf(service.workPackages)).toEqual(['a', 'b', 'c']);
+      expect(notificationStub.handleRawError).toHaveBeenCalledWith(error);
+      expect(cardView.onMoved.emit).not.toHaveBeenCalled();
+    });
+
+    it('refuses further moves and drops until its persistence settles', async () => {
+      const move = deferred<void>();
+      reorderServiceStub.move.mockReturnValue(move.promise);
+      const complete = vi.fn();
+
+      const done = service.moveToEdge('c', 'top');
+
+      expect(service.canMoveToEdge(buildWp('a'))).toBe(false);
+      await service.moveToEdge('a', 'bottom');
+      service.handleDrop(buildDropEvent({ sourceId: 'b', targetId: null, complete }));
+
+      expect(reorderServiceStub.move).toHaveBeenCalledTimes(1);
+      expect(complete).toHaveBeenCalledWith(false);
+      expect(idsOf(service.workPackages)).toEqual(['c', 'a', 'b']);
+
+      move.resolve(undefined);
+      await done;
+
+      expect(service.canMoveToEdge(buildWp('a'))).toBe(true);
+    });
+
+    it('is refused while a dropped card is persisting', async () => {
+      const move = deferred<void>();
+      reorderServiceStub.move.mockReturnValue(move.promise);
+
+      service.handleDrop(buildDropEvent({ sourceId: 'a', targetId: null }));
+
+      expect(service.canMoveToEdge(buildWp('b'))).toBe(false);
+      await service.moveToEdge('b', 'top');
+      expect(reorderServiceStub.move).toHaveBeenCalledTimes(1);
+
+      move.resolve(undefined);
+      await flush();
+
+      expect(service.canMoveToEdge(buildWp('b'))).toBe(true);
+    });
+  });
+
   describe('handleDrop — cross-list target side', () => {
     it('resolves the item from States, inserts it locally, and persists via addWorkPackageToQuery', async () => {
       seed('x');
