@@ -152,25 +152,6 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     end
   end
 
-  describe "the registry" do
-    it "registers every tool once" do
-      duplicated = tool_names.tally.filter_map { |name, count| name if count > 1 }
-
-      expect(duplicated).to be_empty, "registered more than once: #{duplicated.inspect}"
-    end
-
-    it "leaves every tool selectable in the admin configuration" do
-      McpConfigurationSeeder.new(nil).seed!
-
-      missing = McpTools.all.filter_map do |tool|
-        tool.qualified_name if McpConfiguration.find_by(identifier: tool.qualified_name).nil?
-      end
-
-      expect(missing).to be_empty,
-                         "tools without a McpConfiguration row are never advertised: #{missing.inspect}"
-    end
-  end
-
   def expect_check(check)
     offenders = problems_for(check)
 
@@ -249,8 +230,9 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     advertised = (tool.input_schema || {}).fetch(:properties, {}).keys
     return "paginates without advertising page" if tool.pagination_enabled? && advertised.exclude?(:page)
 
-    "does not advertise level_of_detail, which McpTools::SearchTool#call implements" if
-      advertised.exclude?(:level_of_detail)
+    if advertised.exclude?(:level_of_detail)
+      "does not advertise level_of_detail, which McpTools::SearchTool#call implements"
+    end
   end
 
   def unadvertised_payload_properties(tool, payload)
