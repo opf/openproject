@@ -38,7 +38,23 @@ Angular templates and EditorConfig.
 The [Dev Container CLI](https://github.com/devcontainers/cli) lets you run development containers without an IDE.
 The tooling relies on installing NodeJS on your host machine.
 
-See the [DevContainers CLI readme](https://github.com/devcontainers/cli) for installation instructions.
+```bash
+devcontainer up    # build, provision, then start backend/frontend/worker (first run takes a while)
+devcontainer up --prebuild                      # force reapplying update.sh and update.user.sh
+devcontainer up --remove-existing-container     # force a full rebuild of the container (not the volumes though)
+```
+
+To run command in the container, use `devcontainer exec`, for example:
+
+```bash
+devcontainer exec --remote-env RAILS_ENV=test bundle exec rspec spec/models/work_package_spec.rb
+```
+
+> [!TIP]
+> `devcontainer exec` does not pass host environment variables into the container, so set things like `RAILS_ENV` inside
+> the command. To use an edition other than the minimal one, pass `--config` to both commands, for example
+> `devcontainer up --config .devcontainer/all/devcontainer.json`. Host ports 3000 and 4200 are fixed, so run
+> `docker compose down` in the `.devcontainer` directory of any other checkout before starting this one.
 
 ### DevPod
 

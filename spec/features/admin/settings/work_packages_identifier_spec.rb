@@ -48,7 +48,7 @@ RSpec.describe "Work packages identifier admin settings", :js do
           with_settings: { work_packages_identifier: "classic" } do
     it "saves the setting without showing a dialog" do
       visit_settings
-      choose "Project-based semantic identifiers"
+      choose "Project-based semantic identifiers (default)"
 
       click_button "Convert identifiers"
 
@@ -65,7 +65,7 @@ RSpec.describe "Work packages identifier admin settings", :js do
     context "when switching from semantic to classic", with_settings: { work_packages_identifier: "semantic" } do
       it "saves without showing the confirmation dialog" do
         visit_settings
-        choose "Instance-wide numerical sequence (default)"
+        choose "Instance-wide numerical sequence"
 
         # The autofix section is hidden when classic is selected
         expect(page).to have_css(
@@ -82,7 +82,7 @@ RSpec.describe "Work packages identifier admin settings", :js do
     context "when switching to semantic", with_settings: { work_packages_identifier: "classic" } do
       before do
         visit_settings
-        choose "Project-based semantic identifiers"
+        choose "Project-based semantic identifiers (default)"
       end
 
       it "shows the autofix section after selecting semantic" do

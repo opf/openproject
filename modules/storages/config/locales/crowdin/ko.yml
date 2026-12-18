@@ -385,7 +385,6 @@ ko:
       label_pending: 대기 중
       no_report: 사용 가능한 보고서 없음
       no_report_description: 이 파일 저장소에 대한 전체 상태 보고서를 보려면 지금 검사를 실행하세요.
-      open_report: 전체 상태 보고서 열기
       project_folders:
         subtitle: 자동으로 관리되는 프로젝트 폴더
       since: "%{datetime} 이후"

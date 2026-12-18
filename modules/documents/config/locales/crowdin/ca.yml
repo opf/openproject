@@ -87,7 +87,6 @@ ca:
     collaboration_token:
       errors:
         collaboration_disabled: La col·laboració en temps real no està activada.
-        collaboration_token_not_allowed: Les peticions autenticades amb un token de col·laboració no poden sol·licitar tokens de col·laboració.
         invalid_previous_token: El token de col·laboració anterior no és vàlid, ja s'ha revocat o no pertany a aquest document i usuari.
         not_collaborative: El document no admet la col·laboració en temps real.
     delete_dialog:
@@ -146,8 +145,8 @@ ca:
           No es pot obrir el document perquè el servidor de col·laboració de text en temps real no és accessible.
           Si el problema persisteix, poseu-vos en contacte amb l'administrador.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Inicia la sessió
+        description: La vostra sessió ha finalitzat. Torneu a iniciar la sessió per continuar editant. Els canvis que encara no s'havien desat es conserven en aquest navegador.
       tabs: Pestanyes del document
     subheader:
       filter:
@@ -166,6 +165,10 @@ ca:
   label_document_title: Títol
   label_document_type: Tipus
   label_documents: Documents
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Administrar documents
   permission_view_documents: Visualitzar documents
   plugin_openproject_documents:

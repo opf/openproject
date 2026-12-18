@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { vi } from 'vitest';
 import { fireEvent } from '@testing-library/dom';
 
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
@@ -94,5 +95,56 @@ describe('Meeting agenda item form controller', () => {
     fireEvent.change(presenter, { target: { value: '9' } });
 
     expect(presenter).toHaveAttribute('data-initial-value', '');
+  });
+
+  describe('when the form is moved to another parent', () => {
+    let csrfMeta:HTMLMetaElement;
+
+    beforeEach(() => {
+      csrfMeta = document.createElement('meta');
+      csrfMeta.name = 'csrf-token';
+      csrfMeta.content = 'token-123';
+      document.head.appendChild(csrfMeta);
+    });
+
+    afterEach(() => {
+      csrfMeta.remove();
+    });
+
+    it('reconnects without error and still reads the CSRF token', async () => {
+      await renderForm({ initialPresenterId: '', presenterValue: '' });
+      const form = ctx.container.querySelector('[data-controller="meeting-agenda-item-form"]')!;
+      const controller = ctx.getController<MeetingAgendaItemFormControllerType>('meeting-agenda-item-form', form);
+      const connect = vi.spyOn(controller, 'connect');
+      const handleError = vi.spyOn(ctx.application, 'handleError');
+      const newParent = document.createElement('div');
+      ctx.container.appendChild(newParent);
+
+      newParent.appendChild(form);
+      await ctx.nextFrame();
+
+      expect(connect).toHaveBeenCalledTimes(1);
+      expect(handleError).not.toHaveBeenCalled();
+      expect(controller.csrfToken).toBe('token-123');
+    });
+
+    it('keeps the values from the first connect as initial values', async () => {
+      await ctx.mount(`
+        <div data-controller="meeting-agenda-item-form" data-meeting-agenda-item-form-cancel-url-value="/cancel">
+          <input type="text" name="meeting_agenda_item[title]" value="Budget">
+          <div class="d-none" data-meeting-agenda-item-form-target="notesInput"></div>
+        </div>
+      `);
+      const form = ctx.container.querySelector('[data-controller="meeting-agenda-item-form"]')!;
+      const title = ctx.container.querySelector<HTMLInputElement>('input[name="meeting_agenda_item[title]"]')!;
+      const newParent = document.createElement('div');
+      ctx.container.appendChild(newParent);
+
+      title.value = 'Budget Q3';
+      newParent.appendChild(form);
+      await ctx.nextFrame();
+
+      expect(title).toHaveAttribute('data-initial-value', 'Budget');
+    });
   });
 });

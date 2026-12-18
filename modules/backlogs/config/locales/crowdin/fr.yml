@@ -40,6 +40,7 @@ fr:
         origin_source: Source d'origine
         origin_url: URL d'origine
         sharing: Partage
+        started_at: Heure de début
         statuses:
           active: Actif
           completed: Terminé
@@ -238,20 +239,20 @@ fr:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: Le graphique burndown apparaîtra ici dès que le sprint contiendra des lots de travaux ouverts avec un temps estimé.
               heading: Aucun travail à afficher
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: Le graphique burndown apparaîtra ici dès que le sprint contiendra des lots de travaux ouverts avec des story points estimés.
               heading: Aucun travail à afficher
             not_started:
               description: Le graphique burndown s'affichera ici après le démarrage du sprint.
               heading: Aucun travail à afficher
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: Le graphique burndown apparaîtra ici après le début du sprint, dès que celui-ci contiendra des lots de travaux ouverts avec un temps estimé.
+              heading: Aucun travail à afficher
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: Le graphique burndown apparaîtra ici après le début du sprint, dès que celui-ci contiendra des lots de travaux ouverts avec des story points estimés.
+              heading: Aucun travail à afficher
             too_long:
               description: La durée du sprint dépasse la limite d'un an de la période couverte par le graphique burndown.
               heading: Aucun graphique à afficher
@@ -267,20 +268,20 @@ fr:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: Le graphique burnup apparaîtra ici dès que le sprint contiendra des lots de travaux avec un temps estimé.
               heading: Aucun travail à afficher
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: Le graphique burnup apparaîtra ici dès que le sprint contiendra des lots de travaux avec des story points estimés.
               heading: Aucun travail à afficher
             not_started:
               description: Le graphique burnup s'affichera ici après le démarrage du sprint.
               heading: Aucun travail à afficher
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: Le graphique burnup apparaîtra ici après le début du sprint, dès que celui-ci contiendra des lots de travaux avec un temps estimé.
+              heading: Aucun travail à afficher
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: Le graphique burnup apparaîtra ici après le début du sprint, dès que celui-ci contiendra des lots de travaux avec des story points estimés.
+              heading: Aucun travail à afficher
             too_long:
               description: La durée du sprint dépasse la limite d'un an de la période couverte par le graphique burnup.
               heading: Aucun graphique à afficher
@@ -388,7 +389,7 @@ fr:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: Les lots de travaux ajoutés après le début du sprint apparaîtront ici.
               not_started:
                 description: Les lots de travaux ajoutés apparaîtront ici après le démarrage du sprint.
             title: Augmentation du périmètre après le démarrage du sprint
@@ -404,7 +405,7 @@ fr:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: Les lots de travaux retirés après le début du sprint apparaîtront ici.
               not_started:
                 description: Les lots de travaux retirés apparaîtront ici après le démarrage du sprint.
             title: Réduction du périmètre après le démarrage du sprint
@@ -547,8 +548,8 @@ fr:
             caption: Les cartes et les graphiques afficheront les story points.
             label: Story points
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: Les cartes et les graphiques afficheront le temps estimé.
+            label: Temps estimé
       backlog_sharing:
         options:
           no_sharing:

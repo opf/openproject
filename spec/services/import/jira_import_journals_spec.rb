@@ -36,10 +36,10 @@ RSpec.describe Import::JiraImportJournals, "integration" do
   let(:commenter) { create(:user) }
   let(:attachment_paths_by_name) { {} }
 
-  def history_entry(created:, author: "Alice", items: [])
+  def history_entry(created:, author: "Alice", author_key: "alice", items: [])
     {
       "created" => created,
-      "author" => { "displayName" => author },
+      "author" => { "displayName" => author, "key" => author_key },
       "items" => items
     }
   end
@@ -323,14 +323,16 @@ RSpec.describe Import::JiraImportJournals, "integration" do
       end
     end
 
-    context "when history entries from different authors in the same minute are not grouped" do
+    context "when history entries from different authors with the same name in the same minute are not grouped" do
       let(:time1) { "2022-03-15T11:00:10.000+0000" }
       let(:time2) { "2022-03-15T11:00:50.000+0000" }
+      let(:items1) { [{ "field" => "priority", "fromString" => "Low", "toString" => "High" }] }
+      let(:items2) { [{ "field" => "labels", "fromString" => "", "toString" => "urgent" }] }
 
       before do
         service.add_history(history: [
-                              history_entry(created: time1, author: "Alice"),
-                              history_entry(created: time2, author: "Bob")
+                              history_entry(created: time1, author: "John Smith", author_key: "john.a", items: items1),
+                              history_entry(created: time2, author: "John Smith", author_key: "john.b", items: items2)
                             ])
         service.call
       end

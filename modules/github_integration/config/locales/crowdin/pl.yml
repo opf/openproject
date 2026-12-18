@@ -72,7 +72,6 @@ pl:
   label_github_webhook_secret: Klucz tajny obiektu webhook
   notice_deploy_target_created: Utworzono cel wdrożenia
   notice_deploy_target_destroyed: Usunięto cel wdrożenia
-  permission_introspection: Odczytaj wersję bazową uruchomionego wystąpienia OpenProject i SHA kompilacji
   permission_show_github_content: Pokaż treść GitHub
   plugin_openproject_github_integration:
     description: Integruje OpenProject i GitHub dla lepszego przepływu pracy

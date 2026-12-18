@@ -391,7 +391,6 @@ fr:
       label_pending: En attente
       no_report: Aucun rapport disponible
       no_report_description: Exécutez les vérifications maintenant pour obtenir un rapport complet sur l'état de santé de ce stockage de fichiers.
-      open_report: Ouvrir le rapport complet sur l'état de santé
       project_folders:
         subtitle: Dossiers de projets gérés automatiquement
       since: depuis %{datetime}
