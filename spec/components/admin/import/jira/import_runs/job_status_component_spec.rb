@@ -86,6 +86,24 @@ RSpec.describe Admin::Import::Jira::ImportRuns::JobStatusComponent, type: :compo
       it "shows no counter" do
         expect(page).to have_no_test_selector("job-counter")
       end
+
+      it "shows an empty bar in the danger color" do
+        expect(page).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 0%']")
+      end
+    end
+  end
+
+  context "with a failed job without progress" do
+    let(:status) { :discarded }
+    let(:active_job) { instance_double(Import::JiraCreateTypesJob, text: "Create types") }
+
+    it "shows a full bar in the danger color" do
+      expect(page).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 100%']")
+      expect(page).to have_no_css(".Progress-item.color-bg-success-emphasis")
+    end
+
+    it "does not show a counter" do
+      expect(page).to have_no_test_selector("job-counter")
     end
   end
 end
