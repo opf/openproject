@@ -80,7 +80,9 @@ class Workflow < ApplicationRecord
 
   def statuses_used_by(roles)
     transitions = status_transitions.where(role: roles)
-    Status.where(id: transitions.select(:old_status_id)).or(Status.where(id: transitions.select(:new_status_id)))
+    Status.where(id: transitions.select(:old_status_id))
+          .or(Status.where(id: transitions.select(:new_status_id)))
+          .or(Status.where(id: effective_default_status))
   end
 
   def effective_default_status = default_status || Status.default

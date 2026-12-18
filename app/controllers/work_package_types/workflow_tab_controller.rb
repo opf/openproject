@@ -141,7 +141,7 @@ module WorkPackageTypes
         if source
           statuses_lost_by_switching_to(source)
         elsif params[:start] == NamedReferences::StartForm::SCRATCH
-          @variant.workflow.statuses_used_by(eligible_roles).order(:position)
+          @variant.workflow.statuses_used_by(eligible_roles).where.not(id: Status.default).order(:position)
         else
           Status.none
         end

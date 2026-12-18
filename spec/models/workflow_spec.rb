@@ -173,9 +173,9 @@ RSpec.describe Workflow do
   end
 
   describe "#statuses_missing_in" do
-    shared_let(:workflow) { create(:named_workflow) }
-    shared_let(:other) { create(:named_workflow) }
     shared_let(:status_c) { create(:status) }
+    shared_let(:workflow) { create(:named_workflow, default_status: status_c) }
+    shared_let(:other) { create(:named_workflow, default_status: status_c) }
     shared_let(:hidden_role) { create(:work_package_role) }
 
     let(:roles) { Role.where(id: role) }
@@ -195,6 +195,21 @@ RSpec.describe Workflow do
       create(:status_transition, workflow: other, role: hidden_role, old_status: status_a, new_status: status_b)
 
       expect(workflow.statuses_missing_in(other, roles:)).to contain_exactly(status_a, status_b)
+    end
+
+    it "does not list the status the other workflow starts in, even without a transition on it" do
+      other.update!(default_status: status_b)
+      create(:status_transition, workflow: other, role:, old_status: status_a, new_status: status_c)
+
+      expect(workflow.statuses_missing_in(other, roles:)).to be_empty
+    end
+
+    it "lists the status this workflow starts in when the other lacks it, even without a transition on it" do
+      starting_status = create(:status)
+      workflow.update!(default_status: starting_status)
+      create(:status_transition, workflow: other, role:, old_status: status_a, new_status: status_b)
+
+      expect(workflow.statuses_missing_in(other, roles:)).to contain_exactly(starting_status)
     end
   end
 
