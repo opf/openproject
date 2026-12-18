@@ -1968,6 +1968,7 @@ en:
               While in review, you have an option to revert or approve the import. After approving the import reverting will no longer be possible.
               Therefore, please, make sure that you have [a backup of your OpenProject instance](link) before proceeding.
             title: "Please make sure you have a backup!"
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} issue"
@@ -2102,6 +2103,9 @@ en:
             info: "Only projects where the Jira token owner is member are selectable as import scope."
             title: "Select projects to import"
           stage_discarded_label: "Error"
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: "Progress"
           stage_job_error: "Error"
           stage_succeeded_label: "Completed"
