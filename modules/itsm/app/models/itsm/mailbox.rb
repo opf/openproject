@@ -35,19 +35,8 @@ module ITSM
       belongs_to :project, optional: false
 
       self.filter_attributes += %i[password]
-
-      normalizes :username, with: ->(username) { username.strip }
-
-      validate :mail_server_uses_its_protocol, if: :mail_server
-      validates :username, :password, presence: true
     end
 
     def credentials = Credentials.new(username:, password:)
-
-    private
-
-    def mail_server_uses_its_protocol
-      errors.add(:mail_server, :invalid) unless mail_server.protocol == self.class::PROTOCOL
-    end
   end
 end

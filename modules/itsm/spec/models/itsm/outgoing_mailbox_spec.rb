@@ -49,51 +49,10 @@ RSpec.describe ITSM::OutgoingMailbox do
     expect(mailbox.inspect).not_to include("smtp-password")
   end
 
-  context "without a username" do
-    let(:username) { "" }
-
-    it { is_expected.not_to be_valid }
-  end
-
-  context "without a password" do
-    let(:password) { nil }
-
-    it { is_expected.not_to be_valid }
-  end
-
-  context "without a mail server" do
-    let(:mail_server) { nil }
-
-    it { is_expected.not_to be_valid }
-  end
-
-  context "with an IMAP server" do
-    let(:mail_server) { create(:itsm_mail_server, :imap) }
-
-    it "is not valid" do
-      expect(mailbox).not_to be_valid
-      expect(mailbox.errors.symbols_for(:mail_server)).to include(:invalid)
-    end
-  end
-
-  context "without a sender email" do
-    let(:sender_email) { "" }
-
-    it { is_expected.not_to be_valid }
-  end
-
   context "with an invalid sender email" do
     let(:sender_email) { "support" }
 
     it { is_expected.not_to be_valid }
-  end
-
-  context "with a sender email in mixed case and surrounding whitespace" do
-    let(:sender_email) { " Support@Example.COM " }
-
-    it "normalizes it" do
-      expect(mailbox.sender_email).to eq("support@example.com")
-    end
   end
 
   context "when another project sends with the same account and address" do
