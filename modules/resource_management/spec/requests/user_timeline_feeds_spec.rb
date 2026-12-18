@@ -441,7 +441,8 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
       # Overbooked from the start, so the first request already formats overbooked
       # dates and loads the viewer's date format.
       before do
-        create(:resource_allocation, entity: wp, principal: assignee, requested_by: user,
+        work_package = create(:work_package, project:, status: create(:status, color: create(:color)))
+        create(:resource_allocation, entity: work_package, principal: assignee, requested_by: user,
                                      start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 1),
                                      allocated_time: 2 * 60)
       end
@@ -452,7 +453,8 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
 
         create_list(:user, 3, member_with_permissions: { project => %i[view_work_packages] }).each do |member|
           create(:user_working_hours, user: member, valid_from: Date.new(2026, 1, 1))
-          create(:resource_allocation, entity: wp, principal: member, requested_by: user,
+          work_package = create(:work_package, project:, status: create(:status, color: create(:color)))
+          create(:resource_allocation, entity: work_package, principal: member, requested_by: user,
                                        start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 1),
                                        allocated_time: 10 * 60)
         end

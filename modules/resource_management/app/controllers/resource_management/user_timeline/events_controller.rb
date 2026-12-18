@@ -32,6 +32,7 @@ module ResourceManagement
     class EventsController < FeedsController
       def index
         allocations = allocations_by_principal.values.flatten
+        preload_statuses_and_colors
 
         events = allocations.map { |allocation| event_for(allocation) }
         events.concat(working_day_background_events)
@@ -171,6 +172,12 @@ module ResourceManagement
         @allocation_entities ||= allocations_by_principal.values.flatten
                                                          .select { |a| a.entity_type == "WorkPackage" }
                                                          .filter_map(&:entity)
+      end
+
+      def preload_statuses_and_colors
+        ActiveRecord::Associations::Preloader
+          .new(records: allocation_entities, associations: { status: :color })
+          .call
       end
 
       def non_working_events
