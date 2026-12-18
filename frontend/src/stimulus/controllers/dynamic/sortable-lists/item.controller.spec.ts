@@ -358,6 +358,33 @@ describe('Sortable lists item controller', () => {
     element.remove();
   });
 
+  it('lets text outside the drag handle be selected by turning dragging off on press', () => {
+    const element = document.createElement('li');
+    const handle = document.createElement('span');
+    const text = document.createElement('p');
+    element.append(handle, text);
+    connectedControllerFor(element, { handle });
+
+    fireEvent.pointerDown(text);
+
+    expect(element).toHaveAttribute('draggable', 'false');
+
+    fireEvent.pointerDown(handle);
+
+    expect(element).toHaveAttribute('draggable', 'true');
+  });
+
+  it('keeps an item without a drag handle draggable from anywhere', () => {
+    const element = document.createElement('li');
+    const text = document.createElement('p');
+    element.appendChild(text);
+    connectedControllerFor(element);
+
+    fireEvent.pointerDown(text);
+
+    expect(element).toHaveAttribute('draggable', 'true');
+  });
+
   it('does not restore the draggable attribute after disconnect', () => {
     const element = document.createElement('li');
     const input = document.createElement('input');

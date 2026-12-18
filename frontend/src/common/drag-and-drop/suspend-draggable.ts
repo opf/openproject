@@ -27,11 +27,30 @@
 
 import { isTextEditable } from 'core-common/interactive-element-helper';
 
-// Firefox does not let the mouse select text in a field that has a
-// draggable ancestor, even when the drag itself is refused.
-// https://community.openproject.org/wp/OP-20124
-// https://bugzilla.mozilla.org/show_bug.cgi?id=1853069
-export function suspendDraggableWhileEditing(element:HTMLElement):() => void {
+/*
+  The HTML attribute draggable="true" tells browsers that an element is
+  the originator of drag events. And is the default element for drag-previews.
+  So we want the draggable marker on the main element of something draggable.
+
+  But that attribute also tells the browser to interpret any drag-like behavior
+  as drags. Even if we reject a drag-event later, the default behavior will not
+  happen. Text is not selectable. And in firefox, text selection in text fields
+  is not working either.
+  https://community.openproject.org/wp/OP-20124
+  https://bugzilla.mozilla.org/show_bug.cgi?id=1853069
+
+  This module suspends draggable when
+  - the focus is already in a text-editable child of the element, or
+  - the focus enters a text-editable child of the element, or
+  - the element has a drag handle and the user is not dragging from that handle.
+
+  We don't need to clean up on pointerup, because a subsequent pointerdown on
+  the handle or handle-less element would re-enable draggable just in time.
+ */
+export function suspendDraggable(
+  element:HTMLElement,
+  canDragFrom:(target:EventTarget|null) => boolean = () => true,
+):() => void {
   const listeners = new AbortController();
   const { signal } = listeners;
   const setDraggable = (draggable:boolean) => element.setAttribute('draggable', String(draggable));
@@ -56,7 +75,7 @@ export function suspendDraggableWhileEditing(element:HTMLElement):() => void {
   }, { signal });
 
   element.addEventListener('pointerdown', (event) => {
-    setDraggable(!isTextEditable(event.target));
+    setDraggable(!isTextEditable(event.target) && canDragFrom(event.target));
   }, { signal, capture: true });
 
   return () => listeners.abort();

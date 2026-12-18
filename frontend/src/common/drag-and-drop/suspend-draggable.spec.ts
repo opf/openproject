@@ -26,9 +26,9 @@
 //++
 
 import { fireEvent, within } from '@testing-library/dom';
-import { suspendDraggableWhileEditing } from './suspend-draggable-while-editing';
+import { suspendDraggable } from './suspend-draggable';
 
-describe('suspendDraggableWhileEditing', () => {
+describe('suspendDraggable', () => {
   let item:HTMLElement;
   let input:HTMLElement;
   let textarea:HTMLElement;
@@ -61,7 +61,7 @@ describe('suspendDraggableWhileEditing', () => {
   });
 
   it('suspends dragging while a text field has focus', () => {
-    suspendDraggableWhileEditing(item);
+    suspendDraggable(item);
 
     fireEvent.focusIn(input);
 
@@ -69,7 +69,7 @@ describe('suspendDraggableWhileEditing', () => {
   });
 
   it('restores dragging when focus leaves the item', () => {
-    suspendDraggableWhileEditing(item);
+    suspendDraggable(item);
 
     fireEvent.focusIn(input);
     fireEvent.focusOut(input, { relatedTarget: null });
@@ -78,7 +78,7 @@ describe('suspendDraggableWhileEditing', () => {
   });
 
   it('stays suspended when focus moves to another text field in the item', () => {
-    suspendDraggableWhileEditing(item);
+    suspendDraggable(item);
 
     fireEvent.focusIn(input);
     fireEvent.focusOut(input, { relatedTarget: textarea });
@@ -87,7 +87,7 @@ describe('suspendDraggableWhileEditing', () => {
   });
 
   it('restores dragging when focus moves to a non-text control in the item', () => {
-    suspendDraggableWhileEditing(item);
+    suspendDraggable(item);
 
     fireEvent.focusIn(input);
     fireEvent.focusOut(input, { relatedTarget: checkbox });
@@ -96,7 +96,7 @@ describe('suspendDraggableWhileEditing', () => {
   });
 
   it('leaves dragging on when a non-text control gains focus', () => {
-    suspendDraggableWhileEditing(item);
+    suspendDraggable(item);
 
     fireEvent.focusIn(button);
 
@@ -107,13 +107,13 @@ describe('suspendDraggableWhileEditing', () => {
     input.focus();
     expect(input).toHaveFocus();
 
-    suspendDraggableWhileEditing(item);
+    suspendDraggable(item);
 
     expect(item).toHaveAttribute('draggable', 'false');
   });
 
   it('suspends on pointerdown in a text field before it has focus', () => {
-    suspendDraggableWhileEditing(item);
+    suspendDraggable(item);
 
     fireEvent.pointerDown(input);
 
@@ -121,7 +121,7 @@ describe('suspendDraggableWhileEditing', () => {
   });
 
   it('restores on the next pointerdown after the focused field was removed without focusout', () => {
-    suspendDraggableWhileEditing(item);
+    suspendDraggable(item);
 
     fireEvent.focusIn(input);
     input.remove();
@@ -130,8 +130,18 @@ describe('suspendDraggableWhileEditing', () => {
     expect(item).toHaveAttribute('draggable', 'true');
   });
 
+  it('suspends on pointerdown where canDragFrom refuses a drag', () => {
+    suspendDraggable(item, (target) => target === button);
+
+    fireEvent.pointerDown(label);
+    expect(item).toHaveAttribute('draggable', 'false');
+
+    fireEvent.pointerDown(button);
+    expect(item).toHaveAttribute('draggable', 'true');
+  });
+
   it('cleanup stops reacting and leaves the attribute alone', () => {
-    const cleanup = suspendDraggableWhileEditing(item);
+    const cleanup = suspendDraggable(item);
 
     fireEvent.focusIn(input);
     cleanup();
