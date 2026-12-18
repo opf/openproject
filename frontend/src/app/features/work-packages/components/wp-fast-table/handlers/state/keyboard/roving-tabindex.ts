@@ -35,6 +35,7 @@ import {
 } from 'core-app/features/work-packages/components/wp-fast-table/builders/internal-sort-columns';
 
 export const navigableCellClassName = 'wp-table--navigable-cell';
+export const skippedCellAttribute = 'data-wp-table-skipped-cell';
 export const inlineCreateSelector = 'tbody[wpInlineCreate]';
 export const outsideGridAttribute = 'data-wp-table-outside-grid';
 const outsideGridSelector = `[${outsideGridAttribute}]`;
@@ -105,4 +106,9 @@ function matching(roots:readonly HTMLElement[], selector:string):Set<HTMLElement
 /** The cells of `row` that keyboard navigation can focus, in column order. */
 export function navigableCells(row:HTMLTableRowElement):HTMLTableCellElement[] {
   return Array.from(row.cells).filter((cell) => cell.classList.contains(navigableCellClassName));
+}
+
+/** The indexes into `navigableCells(row)` of the cells that arrow keys pass over. */
+export function skippedCellIndexes(row:HTMLTableRowElement):number[] {
+  return navigableCells(row).flatMap((cell, index) => (cell.hasAttribute(skippedCellAttribute) ? [index] : []));
 }

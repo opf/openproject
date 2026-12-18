@@ -38,6 +38,7 @@ export interface NavigableRow {
   kind:RowKind;
   hidden:boolean;
   cellCount:number;
+  skipped?:readonly number[];
   expanded:boolean|null;
   groupIdentifier?:string;
 }
@@ -71,8 +72,18 @@ function positionOn(row:NavigableRow, cell:number|null, desiredColumn:number|nul
   return row.groupIdentifier === undefined ? position : { ...position, groupIdentifier: row.groupIdentifier };
 }
 
+function stopsOf(row:NavigableRow):number[] {
+  const indexes = Array.from({ length: row.cellCount }, (_, index) => index);
+  const { skipped } = row;
+  return skipped ? indexes.filter((index) => !skipped.includes(index)) : indexes;
+}
+
+function nearestStop(stops:readonly number[], column:number):number {
+  return stops.reduce((best, stop) => (Math.abs(stop - column) < Math.abs(best - column) ? stop : best));
+}
+
 function visibleIndexes(rows:readonly NavigableRow[], requireCells:boolean):number[] {
-  return rows.flatMap((row, index) => (row.hidden || (requireCells && row.cellCount === 0) ? [] : [index]));
+  return rows.flatMap((row, index) => (row.hidden || (requireCells && stopsOf(row).length === 0) ? [] : [index]));
 }
 
 function landOn(row:NavigableRow, cellFocus:boolean, desiredColumn:number|null):FocusPosition {
@@ -81,7 +92,7 @@ function landOn(row:NavigableRow, cellFocus:boolean, desiredColumn:number|null):
   }
 
   const column = desiredColumn ?? 0;
-  return positionOn(row, Math.min(column, row.cellCount - 1), column);
+  return positionOn(row, nearestStop(stopsOf(row), Math.min(column, row.cellCount - 1)), column);
 }
 
 function sameLanding(a:FocusPosition, b:FocusPosition):boolean {
@@ -100,12 +111,15 @@ function moveRows(
 ):NavResult {
   const cellFocus = position.cell !== null;
   const visible = visibleIndexes(rows, cellFocus);
-  const at = visible.indexOf(currentIndex);
-  const target = visible[Math.min(Math.max(at + delta, 0), visible.length - 1)];
+  const ahead = delta > 0
+    ? visible.filter((index) => index > currentIndex)
+    : visible.filter((index) => index < currentIndex).reverse();
 
-  if (at === -1 || target === currentIndex) {
+  if (ahead.length === 0) {
     return NONE;
   }
+
+  const target = ahead[Math.min(Math.abs(delta), ahead.length) - 1];
 
   return toResult(landOn(rows[target], cellFocus, position.desiredColumn), position);
 }
@@ -128,7 +142,8 @@ function moveToEdge(
     return toResult(landOn(target, cellFocus, position.desiredColumn), position);
   }
 
-  const cell = edge === 'first' ? 0 : target.cellCount - 1;
+  const stops = stopsOf(target);
+  const cell = edge === 'first' ? stops[0] : stops[stops.length - 1];
   return toResult(positionOn(target, cell, cell), position);
 }
 
@@ -166,17 +181,16 @@ const CELL_FOCUS = {
 
 function navigateHorizontally(row:NavigableRow, position:FocusPosition, to:Extract<Movement, { type:'cell' }>['to']):NavResult {
   const cell = position.cell ?? 0;
-  const last = row.cellCount - 1;
+  const stops = stopsOf(row);
   const landing = {
-    first: 0, last, previous: cell - 1, next: cell + 1,
+    first: stops[0],
+    last: stops[stops.length - 1],
+    previous: stops.filter((stop) => stop < cell).pop(),
+    next: stops.find((stop) => stop > cell),
   }[to];
 
-  if (landing < 0) {
-    return toResult(positionOn(row, null, position.desiredColumn), position);
-  }
-
-  if (landing > last) {
-    return NONE;
+  if (landing === undefined) {
+    return to === 'previous' ? toResult(positionOn(row, null, position.desiredColumn), position) : NONE;
   }
 
   return toResult(positionOn(row, landing, landing), position);
@@ -190,11 +204,13 @@ function move(rows:readonly NavigableRow[], row:NavigableRow, position:FocusPosi
       return moveToEdge(rows, position, movement.edge, movement.column);
     case 'cell':
       return navigateHorizontally(row, position, movement.to);
-    case 'expand':
+    case 'expand': {
       if (row.expanded === false) {
         return { type: 'expand', row };
       }
-      return row.cellCount > 0 ? { type: 'move', position: positionOn(row, 0, 0) } : NONE;
+      const [first] = stopsOf(row);
+      return first === undefined ? NONE : { type: 'move', position: positionOn(row, first, first) };
+    }
     case 'collapse':
       return row.expanded === true ? { type: 'collapse', row } : NONE;
   }
@@ -262,7 +278,10 @@ export function reconcilePosition(
   const kept = rows[index];
 
   if (kept && !kept.hidden) {
-    const cell = previous.cell === null || kept.cellCount === 0 ? null : Math.min(previous.cell, kept.cellCount - 1);
+    const stops = stopsOf(kept);
+    const cell = previous.cell === null || stops.length === 0
+      ? null
+      : nearestStop(stops, Math.min(previous.cell, kept.cellCount - 1));
     return positionOn(kept, cell, previous.desiredColumn);
   }
 

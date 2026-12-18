@@ -111,8 +111,8 @@ import { HalResourceEditFieldHandler } from 'core-app/shared/components/fields/e
 import { IntegerDisplayField } from 'core-app/shared/components/fields/display/field-types/integer-display-field.module';
 import { IFieldSchema } from 'core-app/shared/components/fields/field.base';
 import { onDestroySafely } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
-import { internalContextMenuColumn, internalSortColumn } from '../builders/internal-sort-columns';
-import { isNavigableColumn, navigableCellClassName, outsideGridAttribute } from '../handlers/state/keyboard/roving-tabindex';
+import { GroupSumsBuilder } from '../builders/modes/grouped/group-sums-builder';
+import { outsideGridAttribute } from '../handlers/state/keyboard/roving-tabindex';
 import { QueryColumn } from 'core-app/features/work-packages/components/wp-query/query-column';
 import { WorkPackageViewSelectionGesturesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-selection-gestures.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
@@ -154,6 +154,8 @@ export interface TableHarnessOptions {
   productionDefaults?:boolean;
   /** Renders the production `thead` and totals row around the results, for navigation that walks them. */
   productionMarkup?:boolean;
+  /** The sums shown in the totals row, by column id; without any, only its label is filled. Requires `productionMarkup`. */
+  totalSums?:Record<string, number>;
   /** Overrides for the drag action service the drop handler resolves. */
   dragAction?:Partial<TableDragActionService>;
   /** Uses the production action registry, including group and hierarchy actions. */
@@ -315,6 +317,7 @@ const unbuildableColumns:WorkPackageTableConfigurationObject = {
   dragAndDropEnabled: false,
 };
 
+const totalsRowSelector = '.work-package-table > tbody:not(.work-package--results-tbody) > tr.wp-table--sums-row';
 const sumsSchemaHref = '/api/v3/work_packages/schemas/sums';
 
 export function buildTable(options:TableHarnessOptions):TableHarness {
@@ -376,6 +379,12 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
 
   let fixtures = options.workPackages;
   let destroyed = false;
+  let totalsFilled = !options.productionMarkup;
+  const fillTotalsRow = () => {
+    if (totalsFilled) return;
+    totalsFilled = true;
+    new GroupSumsBuilder(injector, table).renderColumns(options.totalSums ?? {}, productionMarkupElement<HTMLTableRowElement>(dom.wrapper, totalsRowSelector), 'total');
+  };
   let cancelButton:InlineCreateCancelButton|null = null;
   const inlineCreateRowBuilder = () => {
     cancelButton ??= new InlineCreateCancelButton(injector, injector.get(I18nService).t('js.button_cancel'), () => undefined);
@@ -418,6 +427,7 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
         offset: options.pagination?.offset ?? 1,
         sumsSchema: { href: sumsSchemaHref },
       } as WorkPackageCollectionResource);
+      fillTotalsRow();
       querySpace.initialized.putValue(null);
 
       return rendered;
@@ -486,7 +496,7 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
     },
 
     totalsRow() {
-      return productionMarkupElement<HTMLTableRowElement>(dom.wrapper, '.work-package-table > tbody:not(.work-package--results-tbody) > tr.wp-table--sums-row');
+      return productionMarkupElement<HTMLTableRowElement>(dom.wrapper, totalsRowSelector);
     },
 
     timelineRow(workPackageId) {
@@ -652,7 +662,7 @@ export function harnessProviders(dragService:FakeDragAndDropService, options:Tab
     }
     return editableFields.includes(name) ? { type: 'String', name, writable } : undefined;
   };
-  const sumsSchema = buildSumsSchema(options.groups ?? []);
+  const sumsSchema = buildSumsSchema(options.groups ?? [], options.totalSums ?? {});
 
   return [
     { provide: States, useValue: options.states ?? new States() },
@@ -819,14 +829,6 @@ function fillProductionMarkup(wrapper:HTMLElement, query:QueryResource, configur
       `<tbody wpInlineCreate ${outsideGridAttribute}><tr><td><button type="button" class="Button Button--link Button--medium">Create new work package</button></td></tr></tbody>`,
     );
   }
-  const augmentedColumns = [
-    ...(configuration.dragAndDropEnabled ? [internalSortColumn] : []),
-    ...(columns as QueryColumn[]),
-    ...(hasConfigurationCell ? [internalContextMenuColumn] : []),
-  ];
-  productionMarkupElement(wrapper, 'tr.wp-table--sums-row').innerHTML = augmentedColumns
-    .map((column) => `<td${isNavigableColumn(column, configuration) ? ` class="${navigableCellClassName}"` : ''}></td>`)
-    .join('');
 }
 
 function inlineCreateBodyOf(dom:ReturnType<typeof buildDom>):HTMLTableSectionElement {
@@ -867,8 +869,8 @@ export function buildDom(options:{ productionMarkup?:boolean } = {}) {
   };
 }
 
-function buildSumsSchema(groups:GroupFixture[]):Record<string, IFieldSchema> {
-  const attributes = groups.flatMap((group) => Object.keys(group.sums ?? {}));
+function buildSumsSchema(groups:GroupFixture[], totalSums:Record<string, number>):Record<string, IFieldSchema> {
+  const attributes = [...groups.map((group) => group.sums ?? {}), totalSums].flatMap((sums) => Object.keys(sums));
 
   return Object.fromEntries(attributes.map((name) => [name, { type: 'Integer', name, writable: false, hasDefault: false }]));
 }

@@ -67,7 +67,7 @@ import { TableHandlerRegistry } from '../../table-handler-registry';
 import { KeyboardNavigation } from './keyboard-navigation-transformer';
 import { headerRowKey, totalsRowKey } from '../../../row-keys';
 import { expansionStateOf } from '../../../helpers/row-expansion';
-import { insideGrid, isNavigableColumn, navigableCells } from './roving-tabindex';
+import { insideGrid, isNavigableColumn, navigableCells, skippedCellAttribute } from './roving-tabindex';
 
 class TableDateField extends DatePickerEditFieldComponent {}
 
@@ -818,8 +818,22 @@ describe('KeyboardNavigationTransformer', () => {
     expect(editorControl).toHaveFocus();
   });
 
+  it('Ctrl+End lands on the last sum, not on the empty menu cell after it', async () => {
+    const table = await mount({
+      columns: ['id', 'subject', 'estimatedTime'],
+      totalSums: { estimatedTime: 3 },
+      configuration: { columnMenuEnabled: true },
+    });
+    cell(table.row('1'), 0).focus();
+
+    pressActive('End', { ctrlKey: true });
+
+    expect(navigableCells(table.totalsRow())).toHaveLength(4);
+    expect(cell(table.totalsRow(), 2)).toHaveFocus();
+  });
+
   it('focus movement never changes selection, anchor or the focus service', async () => {
-    const table = await mount();
+    const table = await mount({ totalSums: { subject: 3 } });
     table.click('2');
     table.row('1').focus();
 
@@ -876,6 +890,85 @@ describe('KeyboardNavigationTransformer', () => {
     expect(selectedIds(table)).toEqual([]);
     expect(Object.values(collapsedGroups.config.state)).not.toContain(true);
     expect(sumsRow).toHaveFocus();
+  });
+
+  describe('on group sums rows with empty cells', () => {
+    const mountWithSums = () => mount({
+      ...grouped,
+      columns: ['id', 'subject', 'status', 'estimatedTime'],
+      groups: grouped.groups!.map((group) => ({ ...group, sums: { estimatedTime: 3 } as never })),
+    });
+
+    it('marks only the empty navigable cells as skipped', async () => {
+      const table = await mountWithSums();
+
+      expect(navigableCells(table.groupSums(0)).map((sumsCell) => sumsCell.hasAttribute(skippedCellAttribute)))
+        .toEqual([false, true, true, false]);
+    });
+
+    it('ArrowDown lands on the nearest sum and keeps the column for the rows after it', async () => {
+      const table = await mountWithSums();
+      cell(table.row('2'), 1).focus();
+
+      pressActive('ArrowDown');
+      expect(cell(table.groupSums(0), 0)).toHaveFocus();
+
+      pressActive('ArrowDown');
+      pressActive('ArrowDown');
+      expect(cell(table.row('3'), 1)).toHaveFocus();
+
+      cell(table.row('2'), 2).focus();
+      pressActive('ArrowDown');
+      expect(cell(table.groupSums(0), 3)).toHaveFocus();
+    });
+
+    it('ArrowLeft and ArrowRight pass over the empty cells', async () => {
+      const table = await mountWithSums();
+      cell(table.groupSums(0), 0).focus();
+
+      pressActive('ArrowRight');
+      expect(cell(table.groupSums(0), 3)).toHaveFocus();
+
+      pressActive('ArrowLeft');
+      expect(cell(table.groupSums(0), 0)).toHaveFocus();
+    });
+  });
+
+  describe('on group sums rows without any sum shown', () => {
+    const mountWithoutShownSums = () => mount({
+      ...grouped,
+      columns: ['id', 'subject', 'status'],
+      configuration: { dragAndDropEnabled: true },
+      groups: grouped.groups!.map((group) => ({ ...group, sums: { estimatedTime: 3 } as never })),
+    });
+
+    it('marks every navigable cell as skipped', async () => {
+      const table = await mountWithoutShownSums();
+
+      expect(navigableCells(table.groupSums(0)).map((sumsCell) => sumsCell.hasAttribute(skippedCellAttribute)))
+        .toEqual([true, true, true]);
+    });
+
+    it('ArrowDown in cell focus passes over the row', async () => {
+      const table = await mountWithoutShownSums();
+      cell(table.row('2'), 1).focus();
+
+      pressActive('ArrowDown');
+
+      expect(cell(table.groupHeader(1), 0)).toHaveFocus();
+    });
+
+    it('ArrowUp and ArrowDown leave the row from a cell focused on it', async () => {
+      const table = await mountWithoutShownSums();
+      cell(table.groupSums(0), 1).focus();
+
+      pressActive('ArrowUp');
+      expect(cell(table.row('2'), 1)).toHaveFocus();
+
+      cell(table.groupSums(0), 1).focus();
+      pressActive('ArrowDown');
+      expect(cell(table.groupHeader(1), 0)).toHaveFocus();
+    });
   });
 
   it('adoptOverlay keeps the return path for an overlay that already holds focus', async () => {
@@ -1620,7 +1713,7 @@ describe('KeyboardNavigationTransformer', () => {
     });
 
     it('keeps focus on the totals row across a sums refresh', async () => {
-      const table = await mount();
+      const table = await mount({ totalSums: { subject: 3 } });
       const totals = table.totalsRow();
       navigableCells(totals)[1].focus();
 
