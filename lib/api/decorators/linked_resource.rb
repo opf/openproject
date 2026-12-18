@@ -61,10 +61,16 @@ module API
       private
 
       def parse_link_ids_from_fragment(fragment, path)
+        # A fragment may be sent as a single object, which means that it should set the entire collection to have that
+        # single object only. This is different to when we get sent the link to the collection endpoint, that's just
+        # ignored by the setter.
+        links = fragment.is_a?(Array) ? fragment : [fragment]
+
         struct = Struct.new(:id).new
         link = ::API::Decorators::LinkObject.new(struct, path: path, property_name: :id, setter: "id=")
 
-        fragment.map do |href|
+        links.map do |href|
+          struct.id = nil
           link.from_hash(href)
           struct.id
         end
@@ -80,10 +86,42 @@ module API
       def validate_links!(links)
         raise ::API::Errors::BadRequest.new(I18n.t("api_v3.errors.bad_request.links_not_an_object")) unless links.is_a?(Hash)
 
-        invalid, = links.find { |_, link| !(link.is_a?(Hash) || (link.is_a?(Array) && link.all?(Hash))) }
+        invalid, = links.find { |key, link| !valid_link?(link, link_shapes[key]) }
         return if invalid.nil?
 
         raise ::API::Errors::BadRequest.new(I18n.t("api_v3.errors.bad_request.invalid_link", key: invalid))
+      end
+
+      def link_shapes
+        @link_shapes ||= representable_attrs.filter_map do |dfn|
+          next unless dfn[:linked_resource]
+
+          [dfn[:as] ? dfn[:as].(nil) : dfn.name, dfn[:linked_resource]]
+        end.to_h
+      end
+
+      # A single entity is one hash, a collection a list of hashes, and the setters read them accordingly.
+      def valid_link?(link, shape)
+        case shape
+        when :single_entity
+          link.is_a?(Hash)
+        when :collection
+          case link
+          when Hash
+            # Either the single value of a multi valued link or the link to the collection itself. The setter of the
+            # link has to decide which of the two it is, i.e. #parse_link_ids_from_fragment or ignoring it.
+            true
+          when Array
+            # If we get a list of entries and one has no href to resolve or a title to create the thing, those would be
+            # just be dropped by the setter, so the attribute would silently end up with fewer values than the client
+            # asked for (including none and thus clearing it).
+            link.all? { |e| e.is_a?(Hash) && (e.key?("href") || e["title"].to_s.present?) }
+          end
+        else
+          # TODO (timfel): we should eventually migrate all users to provide symbols, but for now, accept the old shape
+          # with the lenient check
+          link.is_a?(Hash) || (link.is_a?(Array) && link.all?(Hash))
+        end
       end
 
       def associated_resource_default_link(represented,
@@ -127,7 +165,7 @@ module API
                    setter:,
                    if: show_if,
                    skip_render: ->(*) { !embed_link?(name) || (skip_render && instance_exec(&skip_render)) },
-                   linked_resource: true,
+                   linked_resource: :single_entity,
                    embedded:,
                    uncacheable: true
         end
@@ -149,7 +187,7 @@ module API
                    setter:,
                    if: show_if,
                    skip_render: ->(*) { !embed_link?(name) || (skip_render && instance_exec(&skip_render)) },
-                   linked_resource: true,
+                   linked_resource: :collection,
                    embedded:,
                    uncacheable: true
         end

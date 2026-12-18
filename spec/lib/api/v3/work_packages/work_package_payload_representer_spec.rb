@@ -566,10 +566,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackagePayloadRepresenter do
         end
       end
 
-      describe "with an invalid link" do
+      describe "with a link without href" do
         let(:href) { {} }
 
-        !let(:old_id) { work_package.send(association_name) }
+        let(:old_id) { work_package.send(association_name) }
 
         it "leaves attribute unchanged" do
           expect(representer_attribute).to eql(old_id)
@@ -671,7 +671,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackagePayloadRepresenter do
         end
       end
 
-      describe "with an invalid link" do
+      describe "with a link without href" do
         let(:href) { {} }
 
         it "leaves attribute unchanged" do

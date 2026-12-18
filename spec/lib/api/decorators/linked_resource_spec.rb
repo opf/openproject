@@ -275,6 +275,31 @@ RSpec.describe API::Decorators::LinkedResource do
     end
   end
 
+  describe "#parse_link_ids_from_fragment" do
+    subject(:ids) { representer.new(represented, current_user:).send(:parse_link_ids_from_fragment, fragment, :user) }
+
+    let(:fragment) do
+      [
+        { "href" => "/api/v3/users/1" },
+        { "title" => "New" },
+        { "href" => API::V3::URN_UNDISCLOSED },
+        { "href" => "/api/v3/users/2" }
+      ]
+    end
+
+    it "returns one id per entry, nil where the entry has no href to resolve" do
+      expect(ids).to eq(["1", nil, nil, "2"])
+    end
+
+    context "when a single object is sent for the multi valued link" do
+      let(:fragment) { { "href" => "/api/v3/users/2" } }
+
+      it "reads it as that one value" do
+        expect(ids).to eq(["2"])
+      end
+    end
+  end
+
   describe "#from_hash" do
     subject { representer.new(represented, current_user:).from_hash(input_hash) }
 
@@ -329,6 +354,49 @@ RSpec.describe API::Decorators::LinkedResource do
 
       it "raises an error" do
         expect { subject }.to raise_error(API::Errors::BadRequest)
+      end
+    end
+
+    describe "a link holding multiple values" do
+      let(:representer) do
+        Class.new(API::Decorators::Single) do
+          include API::Decorators::LinkedResource
+
+          property :foo,
+                   exec_context: :decorator,
+                   getter: ->(*) {},
+                   skip_render: ->(*) { true },
+                   setter: ->(fragment:, **) { represented["foo"] = fragment },
+                   linked_resource: :collection
+        end
+      end
+
+      context "when sent as a single object" do
+        let(:input_hash) do
+          {
+            "_links" => {
+              "foo" => { "href" => "https://example.com" }
+            }
+          }
+        end
+
+        it "leaves it to the setter to tell one value from the link to the collection" do
+          expect { subject }.to change { represented["foo"] }.from(nil).to("href" => "https://example.com")
+        end
+      end
+
+      context "when an entry has neither an href nor a title" do
+        let(:input_hash) do
+          {
+            "_links" => {
+              "foo" => [{ "href" => "https://example.com" }, {}]
+            }
+          }
+        end
+
+        it "raises an error instead of silently dropping the entry" do
+          expect { subject }.to raise_error(API::Errors::BadRequest)
+        end
       end
     end
   end

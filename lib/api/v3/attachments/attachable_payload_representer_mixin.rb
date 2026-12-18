@@ -52,7 +52,7 @@ module API
                      represented.attachment_ids = ids
                    end,
                    skip_render: ->(*) { true },
-                   linked_resource: true,
+                   linked_resource: :collection,
                    uncacheable: true
 
           links :attachments do
