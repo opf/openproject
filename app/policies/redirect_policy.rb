@@ -53,6 +53,7 @@ class RedirectPolicy
       :no_upper_levels,
       # Require the path to begin with a slash
       :path_has_slash,
+      :allowed_scheme,
       # do not redirect user to another host
       :same_host,
       # do not redirect user to the login or register page
@@ -113,6 +114,11 @@ class RedirectPolicy
   # +URI.parse('@foo.bar')+ or a non-root relative URL  +URI.parse('foo')+
   def path_has_slash
     @requested_url.path =~ %r{\A/([^/]|\z)}
+  end
+
+  def allowed_scheme
+    @requested_url.scheme.nil? ||
+      (%w[http https].include?(@requested_url.scheme) && @requested_url.host.present?)
   end
 
   ##
