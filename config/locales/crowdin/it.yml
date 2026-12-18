@@ -2310,12 +2310,29 @@ it:
           button_more_information: Ulteriori informazioni
           message: Sono previste importanti modifiche alle versioni e alle categorie. Esamina attentamente le seguenti impostazioni.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categorie
           planned_changes:
             heading: Modifiche previste in una versione futura
             renamed: Il campo "Categoria" verrà rinominato "Categorie".
-            single_value: Questo campo attualmente accetta un solo valore. Verrà inoltre convertito per consentire più valori.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Potrai scegliere di abilitare più valori prima che avvenga questa conversione automatica.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
         dialog:
           checkbox_label: Sono consapevole che questa azione non è reversibile
           confirm_button: Abilita
@@ -4123,6 +4140,9 @@ it:
   journals:
     cause_descriptions:
       budget_deleted: Il budget è stato cancellato
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(eliminata)"
       import:
         changed_with_diff: "%{field} modificato (%{link})"
@@ -4179,6 +4199,9 @@ it:
           working: "%{day} ora è lavorativo"
     caused_changes:
       budget_deleted: Il budget è stato cancellato
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Commento ritirato
       dates_changed: Date cambiate
       default_attribute_written: Attributi di sola lettura scritti
@@ -4226,6 +4249,7 @@ it:
   label_add_columns: Aggiungi colonne selezionate
   label_add_edit_translations: Aggiungi e modifica traduzioni
   label_add_note: Aggiungi nota
+  label_add_project: Add project
   label_add_projects: Aggiungi progetti
   label_add_related_work_packages: Aggiungi macro-attività correlate
   label_add_subtask: Aggiungi sotto-attività
@@ -6931,6 +6955,7 @@ it:
   setting_work_package_done_ratio_status_caption_html: Ogni stato ha un valore di <i>% completamento</i> associato a esso. Cambiando lo stato cambierà la <i>% completamento</i>.
   setting_work_package_list_default_highlighted_attributes: Attributi evidenziati in linea predefiniti
   setting_work_package_list_default_highlighting_mode: Modalità evidenziazione predefinita
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Più versioni di destinazione
   setting_work_package_properties: Proprietà della macro-attività
   setting_work_package_startdate_is_adddate: Usa la data corrente come data di inizio per le nuove macro-attività

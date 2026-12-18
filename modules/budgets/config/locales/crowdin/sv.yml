@@ -93,7 +93,7 @@ sv:
       budget_totals:
         remaining_budget: Återstående budget
         spent_budget: Förbrukad budget
-        title: Budgettotaler
+        title: Budgetens totalsummor
         total_actual_costs: Totala faktiska kostnader
         total_planned_budget: Total planerad budget
   budgets_title: Budget
@@ -108,7 +108,7 @@ sv:
   events:
     budget: Budget redigerad
   help_click_to_edit: Klicka här för att redigera.
-  help_currency_format: Format of displayed currency values. %n is replaced with the currency value, %u is replaced with the currency unit.
+  help_currency_format: Format för visning av valutavärden. %n ersätts med valutavärdet och %u med valutaenheten.
   help_override_rate: Ange ett värde här om du vill åsidosätta standardtimpriset.
   label_budget_available: Budget tillgänglig
   label_budget_details: Detaljer om budgeten

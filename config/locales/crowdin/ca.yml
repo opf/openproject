@@ -2310,12 +2310,29 @@ ca:
           button_more_information: Més informació
           message: Properament hi haurà canvis importants a les versions i les categories. Reviseu amb atenció els paràmetres següents.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categories
           planned_changes:
             heading: Canvis previstos en un llançament futur
             renamed: El camp «Categoria» passarà a dir-se «Categories».
-            single_value: Ara mateix, aquest camp només admet un valor. També es convertirà perquè admeti diversos valors.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Podreu triar activar els valors múltiples abans que es faci aquesta conversió automàtica.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
         dialog:
           checkbox_label: Entenc que aquesta acció és irreversible
           confirm_button: Activa
@@ -4121,6 +4138,9 @@ ca:
   journals:
     cause_descriptions:
       budget_deleted: S'ha suprimit el pressupost
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(suprimida)"
       import:
         changed_with_diff: "%{field} ha canviat (%{link})"
@@ -4177,6 +4197,9 @@ ca:
           working: "%{day} és ara laboral"
     caused_changes:
       budget_deleted: S'ha suprimit el pressupost
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Comentari retirat
       dates_changed: Les dates han canviat
       default_attribute_written: Atributs de només lectura escrits
@@ -4224,6 +4247,7 @@ ca:
   label_add_columns: Afegir columnes seleccionades
   label_add_edit_translations: Afegeixi i editi traduccions
   label_add_note: Afegir una nota
+  label_add_project: Add project
   label_add_projects: Afegeix projectes
   label_add_related_work_packages: Afegir paquets de treball relacionats
   label_add_subtask: Afegir subtasca
@@ -6919,6 +6943,7 @@ ca:
   setting_work_package_done_ratio_status_caption_html: Cada estat té associat un valor de <i>% completat</i>. Canviar l'estat canviarà el <i>% completat</i>.
   setting_work_package_list_default_highlighted_attributes: Atributs de destacament en línia per defecte
   setting_work_package_list_default_highlighting_mode: Mètode de destacament per defecte
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Versions de destinació múltiples
   setting_work_package_properties: Propietats de paquet de treball
   setting_work_package_startdate_is_adddate: Utilitzar la data actual com a data d'inici dels paquets de treball nous

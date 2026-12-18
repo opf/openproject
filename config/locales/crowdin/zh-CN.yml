@@ -2193,12 +2193,29 @@ zh-CN:
           button_more_information: 更多信息
           message: 版本和类别方面即将进行重要调整。请仔细检查以下设置。
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: 类别
           planned_changes:
             heading: 未来版本中的计划变更
             renamed: "“Category”（类别）字段将更名为“Categories”（类别）。"
-            single_value: 此字段目前为单值字段。它也将转换为允许多个值。
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: 您可以选择在进行此自动转换之前启用多个值。
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
         dialog:
           checkbox_label: 我明白此操作无法撤消
           confirm_button: 启用
@@ -3969,6 +3986,8 @@ zh-CN:
   journals:
     cause_descriptions:
       budget_deleted: 预算已删除
+      category_deleted:
+        other: "%{category_names} were deleted"
       forum_message_deleted: "（已删除）"
       import:
         changed_with_diff: "“%{field}”已更改 (%{link})"
@@ -4024,6 +4043,8 @@ zh-CN:
           working: "%{day}现在是工作日"
     caused_changes:
       budget_deleted: 预算已删除
+      category_deleted:
+        other: 'Categories removed:'
       comment_retracted: 评论已撤回
       dates_changed: 日期已更改
       default_attribute_written: 已写入只读属性
@@ -4071,6 +4092,7 @@ zh-CN:
   label_add_columns: 添加所选的列
   label_add_edit_translations: 添加和编辑翻译
   label_add_note: 添加注释
+  label_add_project: Add project
   label_add_projects: 添加项目
   label_add_related_work_packages: 添加相关的工作包
   label_add_subtask: 添加子任务
@@ -6734,6 +6756,7 @@ zh-CN:
   setting_work_package_done_ratio_status_caption_html: 每个状态都有一个与之相关的<i>完成%</i>值。更改状态将改变<i>完成%</i>。
   setting_work_package_list_default_highlighted_attributes: 默认内联突出显示属性
   setting_work_package_list_default_highlighting_mode: 默认突出显示模式
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: 多个目标版本
   setting_work_package_properties: 工作包属性
   setting_work_package_startdate_is_adddate: 使用当前日期作为新工作包的开始日期

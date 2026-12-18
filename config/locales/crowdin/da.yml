@@ -2310,12 +2310,29 @@ da:
           button_more_information: Flere oplysninger
           message: Der kommer vigtige ændringer af versioner og kategorier. Gennemgå følgende indstillinger omhyggeligt.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Kategorier
           planned_changes:
             heading: Planlagte ændringer i en kommende version
             renamed: Feltet »Kategori« omdøbes til »Kategorier«.
-            single_value: Feltet kan i dag kun have én værdi. Det bliver også ændret, så det kan have flere værdier.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Du vil kunne vælge at slå flere værdier til, før den automatiske ændring sker.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
         dialog:
           checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
           confirm_button: Aktivér
@@ -4125,6 +4142,9 @@ da:
   journals:
     cause_descriptions:
       budget_deleted: Budgettet er slettet
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(slettet)"
       import:
         changed_with_diff: "%{field} ændret (%{link})"
@@ -4181,6 +4201,9 @@ da:
           working: "%{day} er nu en arbejdsdag"
     caused_changes:
       budget_deleted: Budgettet er slettet
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Kommentaren er trukket tilbage
       dates_changed: Datoer ændret
       default_attribute_written: Skrivebeskyttede attributter skrevet
@@ -4228,6 +4251,7 @@ da:
   label_add_columns: Tilføj valgte kolonner
   label_add_edit_translations: Tilføje og redigere oversættelser
   label_add_note: Tilføj en note
+  label_add_project: Add project
   label_add_projects: Tilføj projekter
   label_add_related_work_packages: Tilføj relaterede arbejdspakker
   label_add_subtask: Tilføj underopgave
@@ -6927,6 +6951,7 @@ da:
   setting_work_package_done_ratio_status_caption_html: Til hver status hører en værdi for <i>% færdigt</i>. Skifter du status, ændres <i>% færdigt</i>.
   setting_work_package_list_default_highlighted_attributes: Attributter, der som standard fremhæves i linjen
   setting_work_package_list_default_highlighting_mode: Standardtilstand for fremhævning
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Flere målversioner
   setting_work_package_properties: Egenskaber for arbejdspakke
   setting_work_package_startdate_is_adddate: Brug dags dato som start for nye arbejdspakker

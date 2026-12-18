@@ -2432,12 +2432,29 @@ ro:
           button_more_information: More information
           message: There are important upcoming changes to versions and categories. Please carefully review the following settings.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categories
           planned_changes:
             heading: Planned changes in a future release
             renamed: The “Category” field will be renamed “Categories”.
-            single_value: This field is currently single-value. It will also be converted to allow multiple values.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: You will be able to choose to enable multiple values before this automatic conversion happens.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
         dialog:
           checkbox_label: I understand that this action is not reversible
           confirm_button: Enable
@@ -4286,6 +4303,10 @@ ro:
   journals:
     cause_descriptions:
       budget_deleted: Budget has been deleted
+      category_deleted:
+        one: "%{category_names} was deleted"
+        few: "%{category_names} were deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(deleted)"
       import:
         changed_with_diff: "%{field} changed (%{link})"
@@ -4343,6 +4364,10 @@ ro:
           working: "%{day} este acum lucrătoare"
     caused_changes:
       budget_deleted: Budget has been deleted
+      category_deleted:
+        one: 'Category removed:'
+        few: 'Categories removed:'
+        other: 'Categories removed:'
       comment_retracted: Comment retracted
       dates_changed: Dates changed
       default_attribute_written: Read-only attributes written
@@ -4390,6 +4415,7 @@ ro:
   label_add_columns: Adaugă coloanele selectate
   label_add_edit_translations: Adaugă și editează traduceri
   label_add_note: Adaugă notă
+  label_add_project: Add project
   label_add_projects: Adaugă proiecte
   label_add_related_work_packages: Adaugă pachet de lucru asociat
   label_add_subtask: Adaugă sub-sarcină
@@ -7127,6 +7153,7 @@ ro:
   setting_work_package_done_ratio_status_caption_html: Each status has a <i>% Complete</i> value associated with it. Changing status will change <i>% Complete</i>.
   setting_work_package_list_default_highlighted_attributes: Atributele evidențiate implicit în linie
   setting_work_package_list_default_highlighting_mode: Mod de evidențiere implicit
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Multiple target versions
   setting_work_package_properties: Proprietăți pachet de lucru
   setting_work_package_startdate_is_adddate: Folosire data curentă ca dată de început pentru pachetele de lucru noi
