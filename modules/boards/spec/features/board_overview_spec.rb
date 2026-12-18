@@ -77,7 +77,7 @@ RSpec.describe "Work Package Boards Overview",
   end
 
   shared_let(:priority) { create(:default_priority) }
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
 
   let(:current_user) { admin }
   let(:board_overview) { Pages::BoardOverview.new }

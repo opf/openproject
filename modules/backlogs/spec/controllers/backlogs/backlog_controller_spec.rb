@@ -34,7 +34,7 @@ RSpec.describe Backlogs::BacklogController do
   shared_let(:type_task) { create(:type_task) }
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project) }
-  shared_let(:status) { create(:status, name: "status 1", is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:sprint) { create(:sprint, project:) }
   shared_let(:backlog_bucket) { create(:backlog_bucket, project:) }
   shared_let(:inbox_work_package) { create(:work_package, project:, status:) }
@@ -97,7 +97,7 @@ RSpec.describe Backlogs::BacklogController do
 
       context "when filtering" do
         context "with a work package attribute via params[:filters]" do
-          shared_let(:other_status) { create(:status, name: "status 2") }
+          shared_let(:other_status) { create(:status) }
           shared_let(:other_sprint_work_package) { create(:work_package, project:, status: other_status, sprint:) }
           shared_let(:other_bucket_work_package) { create(:work_package, project:, status: other_status, backlog_bucket:) }
 

@@ -18,7 +18,7 @@ description: |-
   |        name        | Status name                                                                                                                                | String  |               | READ                 |
   |      isClosed      | Indicates, whether work package of this status are considered closed                                                                       | Boolean |               | READ                 |
   |       color        | A Hex-coded value of the color assigned to the status.                                                                                     | String  |               | READ                 |
-  |     isDefault      | True, if this status is the default status for new work packages                                                                           | Boolean |               | READ                 |
+  |     isDefault      | Always `false`: each workflow names the status its new work packages start in. **Deprecated**                                              | Boolean |               | READ                 |
   |     isReadonly     | Indicates, whether work package of this status are readonly                                                                                | Boolean |               | READ                 |
   | excludedFromTotals | Indicates, whether work package of this status are excluded from totals of<br/>`Work`, `Remaining work`, and  `% Complete` in a hierarchy. | Boolean |               | READ                 |
   |  defaultDoneRatio  | The percentageDone being applied when changing to this status                                                                              | Integer | 0 <= x <= 100 | READ                 |

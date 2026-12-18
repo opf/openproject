@@ -181,7 +181,7 @@ RSpec.describe "Journalizing work package meeting activity", type: :model do
   end
 
   describe "converting a simple agenda item into a work package" do
-    shared_let(:status) { create(:default_status) }
+    shared_let(:status) { create(:status) }
     shared_let(:priority) { create(:default_priority) }
     let!(:agenda_item) { create(:meeting_agenda_item, meeting:, author: user, title: "Discuss the roadmap") }
 

@@ -52,15 +52,4 @@ RSpec.describe Workflows::UpdateContract do
       expect(contract.errors.symbols_for(:default_status_id)).to include(:blank)
     end
   end
-
-  context "when renaming a workflow that never had a default status" do
-    before do
-      workflow.update_column(:default_status_id, nil)
-      workflow.name = "Renamed flow"
-    end
-
-    it "accepts it" do
-      expect(contract.validate).to be(true)
-    end
-  end
 end

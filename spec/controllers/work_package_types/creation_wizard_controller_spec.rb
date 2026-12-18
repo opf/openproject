@@ -49,9 +49,11 @@ RSpec.describe WorkPackageTypes::CreationWizardController do
     end
 
     describe "POST create" do
+      let(:status) { create(:status) }
+
       it "creates the type and advances to the next step" do
         expect do
-          post :create, params: { type: { name: "Critical" } }
+          post :create, params: { type: { name: "Critical", default_status_id: status.id } }
         end.to change(Type, :count).by(1)
 
         type = Type.find_by!(name: "Critical")
@@ -59,9 +61,52 @@ RSpec.describe WorkPackageTypes::CreationWizardController do
       end
 
       it "persists the description entered in the wizard" do
-        post :create, params: { type: { name: "Critical", description: "For urgent work" } }
+        post :create, params: { type: { name: "Critical", description: "For urgent work", default_status_id: status.id } }
 
         expect(Type.find_by!(name: "Critical").description).to eq("For urgent work")
+      end
+
+      context "when no workflow exists to reuse" do
+        let!(:backlog) { create(:status) }
+
+        it "asks for a default status" do
+          expect do
+            post :create, params: { type: { name: "Critical" } }
+          end.not_to change(Type, :count)
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.body).to include("Default status")
+        end
+
+        it "gives the type's workflow the chosen default status" do
+          post :create, params: { type: { name: "Critical", default_status_id: backlog.id } }
+
+          expect(Type.find_by!(name: "Critical").default_variant.workflow.default_status).to eq(backlog)
+        end
+
+        it "explains on the field that a read-only status cannot be the default", with_ee: %i[readonly_work_packages] do
+          post :create, params: { type: { name: "Critical", default_status_id: create(:status, is_readonly: true).id } }
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.body).to include("cannot be a read-only status.")
+        end
+
+        it "explains on the field that a deleted status cannot be the default" do
+          post :create, params: { type: { name: "Critical", default_status_id: 0 } }
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.body).to include("does not exist.")
+        end
+      end
+
+      context "when a workflow exists to reuse" do
+        let!(:workflow) { create(:named_workflow, default_status: create(:status)) }
+
+        it "uses it without asking for a default status" do
+          post :create, params: { type: { name: "Critical" } }
+
+          expect(Type.find_by!(name: "Critical").default_variant.workflow).to eq(workflow)
+        end
       end
 
       context "with invalid params" do

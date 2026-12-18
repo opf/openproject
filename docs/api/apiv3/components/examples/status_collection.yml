@@ -13,7 +13,7 @@ value:
         category: to_do
         isClosed: false
         color: '#3997AD'
-        isDefault: true
+        isDefault: false
         isReadonly: false
         excludedFromTotals: false
         defaultDoneRatio: 0

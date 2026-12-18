@@ -87,6 +87,9 @@ RSpec.describe "Progress modal", :js do
     work_package_table.expect_work_package_listed(work_package)
   end
 
+  # Reloaded, as the shared type keeps the workflow it loaded across the examples' rollbacks.
+  def start_new_work_packages_in(status) = type_task.reload.default_variant.workflow.update!(default_status: status)
+
   describe "clicking on a field on the work package table" do
     it "sets the cursor after the last character on the selected input field" do
       visit_progress_query_displaying_work_package
@@ -244,7 +247,7 @@ RSpec.describe "Progress modal", :js do
     end
 
     describe "Status field" do
-      before { open_status_with_0p_done_ratio.update!(is_default: true) }
+      before { start_new_work_packages_in(open_status_with_0p_done_ratio) }
 
       it "renders only assignable statuses as options" do
         # Create a single valid transition from "open" to "in progress"
@@ -282,16 +285,9 @@ RSpec.describe "Progress modal", :js do
     context "when on a new work package form" do
       let(:progress_popover) { Components::WorkPackages::ProgressPopover.new(create_form: true) }
 
-      specify "modal renders when no default status is set for new work packages" do
-        work_package_create_page.visit!
-
-        progress_popover.open
-        progress_popover.expect_value(:status, :empty_without_any_options, disabled: true)
-      end
-
       context "with a default status set for new work packages" do
         before_all do
-          open_status_with_0p_done_ratio.update!(is_default: true)
+          start_new_work_packages_in(open_status_with_0p_done_ratio)
 
           create(:workflow,
                  type_id: type_task.id,
@@ -607,7 +603,7 @@ RSpec.describe "Progress modal", :js do
     context "in status-based mode",
             with_settings: { work_package_done_ratio: "status" } do
       before_all do
-        open_status_with_0p_done_ratio.update!(is_default: true)
+        start_new_work_packages_in(open_status_with_0p_done_ratio)
 
         create(:workflow,
                type_id: type_task.id,

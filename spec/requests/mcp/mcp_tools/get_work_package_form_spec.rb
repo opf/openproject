@@ -63,12 +63,13 @@ RSpec.describe McpTools::GetWorkPackageForm do
   let(:user_custom_field) { create(:user_wp_custom_field, name: "Reviewer") }
   let(:type) do
     create(:type,
+           default_status:,
            default_work_package_description: "## Steps to reproduce",
            custom_fields: [list_custom_field, user_custom_field])
   end
   let(:project) { create(:project).tap { |p| p.project_types.create!(type:) } }
 
-  let!(:default_status) { create(:default_status) }
+  let!(:default_status) { create(:status) }
   let!(:next_status) { create(:status) }
   let!(:unreachable_status) { create(:status) }
   let!(:priority) { create(:default_priority) }

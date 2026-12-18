@@ -31,16 +31,11 @@ module Statuses
   class DeleteContract < ::DeleteContract
     delete_permission :admin
 
-    validate :not_the_default_status
     validate :not_the_default_of_workflows
     validate :not_used_by_work_packages
     validate :no_work_packages_in_archived_projects
 
     private
-
-    def not_the_default_status
-      errors.add(:base, :is_default) if model.is_default?
-    end
 
     def not_the_default_of_workflows
       count = model.defaulting_workflows.count

@@ -60,7 +60,7 @@ RSpec.describe "Statuses administration" do
     end
 
     context "with some statuses" do
-      let!(:new_status) { create(:default_status, name: "I am new") }
+      let!(:new_status) { create(:status, name: "I am new") }
       let!(:in_progress_status) { create(:status, name: "Working on it") }
       let!(:closed_status) { create(:closed_status, name: "Job finished") }
 

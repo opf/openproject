@@ -42,7 +42,8 @@ module API
         property :color,
                  getter: ->(*) { color.hexcode if color },
                  render_nil: true
-        property :is_default, render_nil: true
+        property :is_default,
+                 getter: ->(*) { false }
         property :is_readonly, render_nil: true
         property :excluded_from_totals, render_nil: true
         property :default_done_ratio, render_nil: true

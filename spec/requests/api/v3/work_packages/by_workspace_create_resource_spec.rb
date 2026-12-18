@@ -39,7 +39,7 @@ RSpec.describe "POST api/v3/workspace/:id/work_packages", content_type: :json do
 
   let(:role) { create(:project_role, permissions:) }
   let(:permissions) { %i[add_work_packages view_project] }
-  let(:status) { build(:status, is_default: true) }
+  let(:status) { build(:status) }
   let(:priority) { build(:priority, is_default: true) }
   let(:other_user) { nil }
   let(:parameters) do

@@ -39,7 +39,7 @@ RSpec.describe "date inplace editor", :js, with_settings: { date_format: "%Y-%m-
   shared_let(:user) { create(:admin) }
   shared_let(:type) { project.enabled_types.first }
   shared_let(:priority) { create(:default_priority) }
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
 
   shared_let(:date_cf) do
     create(

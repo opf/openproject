@@ -33,7 +33,7 @@ RSpec.describe "Assigned to me embedded query on my page", :js do
   let!(:type) { create(:type) }
   let!(:priority) { create(:default_priority) }
   let!(:project) { create(:project, types: [type]) }
-  let!(:open_status) { create(:default_status) }
+  let!(:open_status) { create(:status) }
   let!(:assigned_work_package) do
     create(:work_package,
            project:,

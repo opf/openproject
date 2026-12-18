@@ -102,7 +102,7 @@ RSpec.describe ITSM::InboundEmails::WorkPackageAttributes do
   context "when used to create a work package" do
     let(:project) { create(:project_with_types) }
     let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages add_work_packages] }) }
-    let!(:status) { create(:default_status) }
+    let!(:status) { create(:status) }
     let!(:priority) { create(:default_priority) }
 
     it "is accepted" do

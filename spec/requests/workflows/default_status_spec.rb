@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request do
   shared_let(:admin) { create(:admin) }
-  shared_let(:global_default) { create(:default_status, name: "New") }
+  shared_let(:new_status) { create(:status, name: "New") }
   shared_let(:in_progress) { create(:status, name: "In progress") }
 
   before { login_as admin }
@@ -66,13 +66,13 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
       patch workflow_path(workflow), params: { workflow: { name: workflow.name, default_status_id: } }, as: :turbo_stream
     end
 
-    let(:workflow) { create(:named_workflow, default_status: global_default) }
+    let(:workflow) { create(:named_workflow, default_status: new_status) }
 
     context "with another status" do
       let(:default_status_id) { in_progress.id }
 
       it "changes it" do
-        expect { update_workflow }.to change { workflow.reload.default_status }.from(global_default).to(in_progress)
+        expect { update_workflow }.to change { workflow.reload.default_status }.from(new_status).to(in_progress)
       end
     end
 
@@ -80,7 +80,7 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
       let(:default_status_id) { 0 }
 
       it "refuses it" do
-        expect { update_workflow }.not_to change { workflow.reload.default_status }.from(global_default)
+        expect { update_workflow }.not_to change { workflow.reload.default_status }.from(new_status)
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -89,9 +89,17 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
       let(:default_status_id) { "" }
 
       it "refuses to clear it" do
-        expect { update_workflow }.not_to change { workflow.reload.default_status }.from(global_default)
+        expect { update_workflow }.not_to change { workflow.reload.default_status }.from(new_status)
         expect(response).to have_http_status(:unprocessable_content)
       end
+    end
+  end
+
+  describe "GET /workflows/new" do
+    it "preselects no default status" do
+      get new_workflow_path, as: :turbo_stream
+
+      expect(streamed).to have_select("Default status", selected: [], with_options: ["Please select"])
     end
   end
 

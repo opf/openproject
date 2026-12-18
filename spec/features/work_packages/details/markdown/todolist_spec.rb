@@ -133,7 +133,7 @@ RSpec.describe "Todolists in CKEditor", :js, :selenium do
   end
 
   describe "creating a new work package" do
-    let!(:status) { create(:default_status) }
+    let!(:status) { create(:status) }
     let!(:priority) { create(:default_priority) }
     let!(:type) { create(:type_task) }
     let(:project) { create(:project, types: [type]) }

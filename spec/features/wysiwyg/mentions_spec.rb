@@ -65,7 +65,7 @@ RSpec.describe "Wysiwyg work package mentions",
            roles: [group_role])
   end
   let!(:project) { create(:project, enabled_module_names: %w[work_package_tracking]) }
-  let!(:status) { create(:default_status, name: "Some status") }
+  let!(:status) { create(:status, name: "Some status") }
   let!(:work_package) do
     User.execute_as(user) do
       create(:work_package, subject: "Foobar", status:, author: user, project:)

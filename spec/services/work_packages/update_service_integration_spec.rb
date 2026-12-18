@@ -40,7 +40,7 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
   shared_let(:project) do
     create(:project, types: project_types)
   end
-  shared_let(:default_status) { create(:default_status, name: "default_status") }
+  shared_let(:default_status) { create(:status, name: "default_status") }
   shared_let(:non_default_status) { create(:status, name: "non_default_status") }
 
   shared_let(:role) do
@@ -625,7 +625,7 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     let(:attributes) { { type: family_root } }
 
     before do
-      variant.update!(workflow: create(:named_workflow))
+      variant.update!(workflow: create(:named_workflow, default_status:))
 
       create(:workflow, type: family_root, role:,
                         old_status_id: root_only_status.id, new_status_id: root_only_status.id)
@@ -686,7 +686,7 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
 
     context "when changing only the type to one the status is not valid for" do
-      let(:work_package) { create(:work_package, subject: "work_package", status: non_default_status) }
+      let(:work_package) { create(:work_package, status: non_default_status) }
       let(:attributes) { { type: other_type } }
 
       it "updates the status and records the type change as the cause on the journal" do
@@ -2340,10 +2340,10 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
         work_package.update(status: non_default_status)
       end
 
-      it "assigns the default status" do
+      it "assigns the status the new type's workflow starts in" do
         expect(subject).to be_success
 
-        expect(work_package.status).to eq(Status.default)
+        expect(work_package.status).to eq(new_type.default_variant.default_status)
       end
     end
 

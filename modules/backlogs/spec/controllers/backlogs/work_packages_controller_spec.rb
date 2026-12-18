@@ -45,7 +45,7 @@ RSpec.describe Backlogs::WorkPackagesController do
 
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project, types: [type_feature, type_task]) }
-  shared_let(:status) { create(:status, name: "status 1", is_default: true) }
+  shared_let(:status) { create(:status) }
 
   let(:sprint) { create(:sprint, name: "Agile Sprint 1", project:) }
   let(:work_package) { create(:work_package, status:, sprint:, project:, type: type_feature) }

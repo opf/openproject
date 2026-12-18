@@ -34,7 +34,7 @@ RSpec.describe Backlogs::WorkPackageCardMenuComponent, type: :component do
 
   shared_let(:type_feature) { create(:type_feature) }
   shared_let(:type_task) { create(:type_task) }
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:readonly_status) { create(:status, :readonly) }
   shared_let(:default_priority) { create(:default_priority) }
   shared_let(:user) { create(:admin) }
@@ -67,7 +67,7 @@ RSpec.describe Backlogs::WorkPackageCardMenuComponent, type: :component do
            subject:,
            project:,
            type: type_feature,
-           status: default_status,
+           status:,
            priority: default_priority,
            story_points:,
            position:,
@@ -263,7 +263,7 @@ RSpec.describe Backlogs::WorkPackageCardMenuComponent, type: :component do
                subject: "Solo Story",
                project:,
                type: type_feature,
-               status: default_status,
+               status:,
                priority: default_priority,
                sprint: solo_sprint)
       end
@@ -283,7 +283,7 @@ RSpec.describe Backlogs::WorkPackageCardMenuComponent, type: :component do
                  subject: "Inbox Story",
                  project:,
                  type: type_feature,
-                 status: default_status,
+                 status:,
                  priority: default_priority)
         end
 
@@ -417,7 +417,7 @@ RSpec.describe Backlogs::WorkPackageCardMenuComponent, type: :component do
   end
 
   describe "menu name" do
-    let(:inbox_story) { create(:work_package, project:, type: type_feature, status: default_status) }
+    let(:inbox_story) { create(:work_package, project:, type: type_feature, status:) }
 
     def menu_list_scoped_to(scope_count)
       have_element(:ul,
@@ -470,7 +470,7 @@ RSpec.describe Backlogs::WorkPackageCardMenuComponent, type: :component do
   end
 
   describe "a selection of several work packages" do
-    let(:inbox_story) { create(:work_package, project:, type: type_feature, status: default_status) }
+    let(:inbox_story) { create(:work_package, project:, type: type_feature, status:) }
 
     it "names the batch menu after the invoker and leaves out its singular actions", :aggregate_failures do
       render_component(work_packages: [work_package, inbox_story])

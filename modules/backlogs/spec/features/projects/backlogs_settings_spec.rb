@@ -32,7 +32,7 @@ require_relative "../../support/pages/projects/settings/backlogs"
 
 RSpec.describe "Backlogs Project Settings", :js do
   let!(:closed_status)      { create(:status, name: "Closed", category: "closed") }
-  let!(:closed_like_status) { create(:status, name: "Sorta kinda Finished", is_default: true) }
+  let!(:closed_like_status) { create(:status, name: "Sorta kinda Finished") }
   let!(:type_story) { create(:type_feature, name: "Story") }
   let!(:type_task)  { create(:type_task, name: "Task") }
   let!(:project) do

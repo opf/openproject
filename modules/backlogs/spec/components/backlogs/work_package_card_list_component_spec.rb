@@ -33,7 +33,7 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
   include Rails.application.routes.url_helpers
 
   shared_let(:type_feature) { create(:type_feature) }
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:default_priority) { create(:default_priority) }
   shared_let(:user) { create(:admin) }
   current_user { user }
@@ -76,9 +76,9 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
   describe "automatic work_packages iteration" do
     let(:work_packages) do
       [
-        create(:work_package, subject: "WP A", project:, type: type_feature, status: default_status,
+        create(:work_package, subject: "WP A", project:, type: type_feature, status:,
                               priority: default_priority, sprint:, position: 1),
-        create(:work_package, subject: "WP B", project:, type: type_feature, status: default_status,
+        create(:work_package, subject: "WP B", project:, type: type_feature, status:,
                               priority: default_priority, sprint:, position: 2)
       ]
     end
@@ -95,7 +95,7 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
     let(:work_packages) do
       [
         create(:work_package, subject: "Story card", project:, type: type_feature,
-                              status: default_status, priority: default_priority,
+                              status:, priority: default_priority,
                               sprint:, position: 1, story_points: 3)
       ]
     end
@@ -167,9 +167,9 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
       let(:header_arguments) { { title: "Sprint 1" } }
       let(:work_packages) do
         [
-          create(:work_package, project:, type: type_feature, status: default_status,
+          create(:work_package, project:, type: type_feature, status:,
                                 priority: default_priority, sprint:, position: 1),
-          create(:work_package, project:, type: type_feature, status: default_status,
+          create(:work_package, project:, type: type_feature, status:,
                                 priority: default_priority, sprint:, position: 2)
         ]
       end
@@ -187,7 +187,7 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
       let(:header_arguments) { { title: "Sprint 1", count: false } }
       let(:work_packages) do
         [
-          create(:work_package, project:, type: type_feature, status: default_status,
+          create(:work_package, project:, type: type_feature, status:,
                                 priority: default_priority, sprint:, position: 1)
         ]
       end
@@ -254,7 +254,7 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
     context "when there are work packages" do
       let(:work_packages) do
         [
-          create(:work_package, project:, type: type_feature, status: default_status,
+          create(:work_package, project:, type: type_feature, status:,
                                 priority: default_priority, sprint:, position: 1)
         ]
       end

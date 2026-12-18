@@ -32,7 +32,9 @@ require_relative "../../../../../spec/features/work_packages/table/context_menu/
 require_relative "../../support/pages/ifc_models/show_default"
 
 RSpec.describe "Work Package table hierarchy and sorting", :js, with_config: { edition: "bim" } do
-  shared_let(:project) { create(:project, enabled_module_names: %i[bim work_package_tracking costs]) }
+  shared_let(:default_status) { create(:status) }
+  shared_let(:type) { create(:type, default_status:) }
+  shared_let(:project) { create(:project, types: [type], enabled_module_names: %i[bim work_package_tracking costs]) }
 
   let(:wp_table) { Pages::IfcModels::ShowDefault.new(project) }
   let(:hierarchy) { Components::WorkPackages::Hierarchies.new }
@@ -40,6 +42,8 @@ RSpec.describe "Work Package table hierarchy and sorting", :js, with_config: { e
   shared_let(:work_package) do
     create(:work_package,
            project:,
+           type:,
+           status: default_status,
            subject: "Parent")
   end
 

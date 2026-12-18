@@ -45,7 +45,7 @@ RSpec.describe "Creating a workflow for a project-owned variant", :skip_csrf, ty
   let(:in_administration) { type_variant_workflow_path(type_id: type.id, variant_id: variant.id) }
 
   def create_workflow(path, name: "Release flow")
-    post path, params: { workflow: { name: } }
+    post path, params: { workflow: { name:, default_status_id: create(:status).id } }
   end
 
   describe "inside a project" do

@@ -68,8 +68,6 @@ RSpec.describe "Edit", :js do
     create(:work_package, subject: "First work package", project:, sprint: first_sprint)
   end
 
-  # Necessary so that work packages can be created via dialog
-  shared_let(:default_status) { create(:default_status) }
   shared_let(:default_priority) { create(:default_priority) }
 
   before do

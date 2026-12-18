@@ -38,7 +38,7 @@ RSpec.describe Backlogs::WorkPackages::UpdateService,
                type: :model,
                with_ee: %i[readonly_work_packages] do
   shared_let(:readonly_status) { create(:status, :readonly) }
-  shared_let(:default_status) { create(:status, is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:project) { create(:project) }
   shared_let(:sprint) { create(:sprint, project:) }
   shared_let(:other_sprint) { create(:sprint, project:) }
@@ -94,7 +94,7 @@ RSpec.describe Backlogs::WorkPackages::UpdateService,
   # the reorder, the UI has begun offering an action the server rejects and must
   # be re-gated to match.
   describe "reordering it within its own list" do
-    let!(:other_work_package) { create(:work_package, status: default_status, sprint:, project:) }
+    let!(:other_work_package) { create(:work_package, status:, sprint:, project:) }
 
     it "still succeeds, because position is not a work package attribute", :aggregate_failures do
       expect(work_package.reload.position).to eq(1)

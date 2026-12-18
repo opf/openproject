@@ -48,16 +48,6 @@ RSpec.describe Statuses::DeleteContract do
     end
   end
 
-  context "for the global default status" do
-    let(:status) { create(:default_status) }
-
-    it "asks to make another status the default first" do
-      expect_contract_invalid(base: :is_default)
-      expect(contract.errors.full_messages)
-        .to contain_exactly("It is the default status. Make another status the default first.")
-    end
-  end
-
   context "when work packages use it" do
     before { create_list(:work_package, 2, status:) }
 

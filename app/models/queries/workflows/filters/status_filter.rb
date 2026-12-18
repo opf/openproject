@@ -62,9 +62,8 @@ class Queries::Workflows::Filters::StatusFilter < Queries::Filters::Base
 
   def negated? = operator_strategy == Queries::Operators::NotEquals
 
-  # COALESCE keeps a workflow storing no default from turning the negation NULL.
   def default_status_sql
-    "COALESCE(#{self.class.model.table_name}.default_status_id IN (:ids), FALSE)"
+    "#{self.class.model.table_name}.default_status_id IN (:ids)"
   end
 
   def matching_sql

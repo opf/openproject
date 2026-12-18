@@ -49,28 +49,21 @@ You can configure the following settings:
    - **In progress:** Work that is actively being worked on.
    - **Closed:** Work that has been completed.
 
-4. **Default value:** Make this the default status for newly created work packages. A default status cannot be read-only.
-
-5. **Work package read-only:** Prevent changes to work package attributes while this status is selected. The status itself can still be changed. Inherited values, such as those from child work packages or relations, continue to apply.
+4. **Work package read-only:** Prevent changes to work package attributes while this status is selected. The status itself can still be changed. Inherited values, such as those from child work packages or relations, continue to apply. The default status of a workflow cannot be read-only.
 
    [feature: readonly_work_packages]
 
-6. **Exclude from calculation of totals in hierarchy:** Exclude work packages with this status from totals for Work, Remaining work, and % Complete in a hierarchy. This can be useful for statuses such as *Rejected*.
+5. **Exclude from calculation of totals in hierarchy:** Exclude work packages with this status from totals for Work, Remaining work, and % Complete in a hierarchy. This can be useful for statuses such as *Rejected*.
 
-7. **Color:** Optionally assign a color to the status. The color appears in the status button and can be used to highlight work packages in the table.
+6. **Color:** Optionally assign a color to the status. The color appears in the status button and can be used to highlight work packages in the table.
 
 Click **Create** to save the new status.
 
 ![Create a new work package status in OpenProject administration](openproject_system_guide_create_new_wp_status.png)
 
-## Set a default work package status
+## The status of new work packages
 
-The default status is assigned to newly created work packages.
-
-To change the default status, edit the status you want to use and enable **Default value**.
-
-> [!NOTE]
-> If you change the default status, review the relevant workflows to ensure that the new default status is included and that appropriate transitions to other statuses are configured. Otherwise, users may not be able to change the status of newly created work packages.
+New work packages start in the default status of the workflow their type or variant uses. Each workflow has its own default status, see [Configure workflows](../work-package-workflows/#set-the-default-status).
 
 ## Edit, reorder or remove a work package status
 

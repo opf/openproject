@@ -192,7 +192,7 @@ RSpec.describe "labels inplace editor", :js do
   end
 
   context "in the create form" do
-    let!(:status) { create(:default_status) }
+    let!(:status) { create(:status) }
     let!(:priority) { create(:default_priority) }
     let(:work_package_page) { Pages::FullWorkPackageCreate.new(project:) }
     let(:field) { work_package_page.edit_field(:labels) }
