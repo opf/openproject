@@ -301,4 +301,148 @@ RSpec.describe Admin::Settings::VersionsAndCategoriesController do
       end
     end
   end
+
+  describe "GET #confirm_values_dialog" do
+    context "with the feature flag off", with_flag: { work_package_multiple_categories: false } do
+      it "renders 404" do
+        get :confirm_values_dialog, format: :turbo_stream
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    context "with the feature flag on", with_flag: { work_package_multiple_categories: true } do
+      it "renders the dialog turbo stream" do
+        get :confirm_values_dialog, format: :turbo_stream
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Enable multiple values?")
+      end
+
+      context "and the current user is not an admin" do
+        current_user { create(:user) }
+
+        it "renders 403" do
+          get :confirm_values_dialog, format: :turbo_stream
+
+          expect(response).to have_http_status(:forbidden)
+        end
+      end
+    end
+  end
+
+  describe "POST #enable_multiple_values" do
+    let(:component_target) { "work-packages-admin-settings-versions-and-categories-component" }
+
+    context "with the feature flag off", with_flag: { work_package_multiple_categories: false } do
+      it "renders 404 and leaves both settings off" do
+        expect do
+          post :enable_multiple_values, format: :turbo_stream
+        end.not_to change { [Setting.work_package_multiple_versions?, Setting.work_package_multiple_categories?] }
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    context "with the feature flag on", with_flag: { work_package_multiple_categories: true } do
+      before do
+        Setting.work_package_multiple_versions = false
+        Setting.work_package_multiple_categories = false
+      end
+
+      it "flips both settings and streams the merged recent changes" do
+        post :enable_multiple_values, format: :turbo_stream
+
+        expect(Setting.work_package_multiple_versions?).to be(true)
+        expect(Setting.work_package_multiple_categories?).to be(true)
+        expect(response).to have_http_status(:ok)
+        expect(response).to have_turbo_stream(action: "replace", target: component_target)
+        expect(response.body.scan("Recent changes").size).to eq(1)
+        expect(response.body).not_to include("There are important upcoming changes")
+      end
+
+      context "and one setting is not writable" do
+        before do
+          allow(Setting).to receive(:work_package_multiple_categories_writable?).and_return(false)
+        end
+
+        it "changes neither setting and streams the action required state" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(Setting.work_package_multiple_versions?).to be(false)
+          expect(Setting.work_package_multiple_categories?).to be(false)
+          expect(response).to have_turbo_stream(action: "replace", target: component_target)
+        end
+      end
+
+      context "and the versions setting is not writable" do
+        before do
+          allow(Setting).to receive(:work_package_multiple_versions_writable?).and_return(false)
+        end
+
+        it "changes neither setting and shows no error" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(Setting.work_package_multiple_versions?).to be(false)
+          expect(Setting.work_package_multiple_categories?).to be(false)
+          expect(response).not_to have_turbo_stream(action: "flash")
+        end
+      end
+
+      context "and both settings are already on" do
+        before do
+          Setting.work_package_multiple_versions = true
+          Setting.work_package_multiple_categories = true
+        end
+
+        it "keeps both on and streams the page without an error" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(Setting.work_package_multiple_versions?).to be(true)
+          expect(Setting.work_package_multiple_categories?).to be(true)
+          expect(response).to have_turbo_stream(action: "replace", target: component_target)
+          expect(response).not_to have_turbo_stream(action: "flash")
+        end
+      end
+
+      context "and the update fails" do
+        before do
+          failure = ServiceResult.failure(message: "Update exploded")
+          allow(Settings::UpdateService).to receive(:new).and_return(instance_double(Settings::UpdateService, call: failure))
+        end
+
+        it "streams an error flash carrying the failure message and leaves both settings off" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(response).to have_turbo_stream(action: "flash")
+          expect(response.body).to include("Update exploded")
+          expect(Setting.work_package_multiple_versions?).to be(false)
+          expect(Setting.work_package_multiple_categories?).to be(false)
+        end
+      end
+
+      context "and target versions is already on" do
+        before { Setting.work_package_multiple_versions = true }
+
+        it "leaves categories off" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(Setting.work_package_multiple_versions?).to be(true)
+          expect(Setting.work_package_multiple_categories?).to be(false)
+        end
+      end
+
+      context "and the current user is not an admin" do
+        current_user { create(:user) }
+
+        it "renders 403 and leaves both settings off" do
+          post :enable_multiple_values, format: :turbo_stream
+
+          expect(Setting.work_package_multiple_versions?).to be(false)
+          expect(Setting.work_package_multiple_categories?).to be(false)
+          expect(response).to have_http_status(:forbidden)
+        end
+      end
+    end
+  end
 end

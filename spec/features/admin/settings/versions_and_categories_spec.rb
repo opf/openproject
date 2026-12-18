@@ -202,6 +202,42 @@ RSpec.describe "Versions and categories admin settings" do
       end
     end
 
+    context "when both settings are off" do
+      before do
+        Setting.work_package_multiple_versions = false
+        Setting.work_package_multiple_categories = false
+
+        visit "/admin/settings/versions_and_categories"
+      end
+
+      it "shows one combined action view" do
+        within_test_selector("versions-and-categories") do
+          expect(page).to have_heading("Planned changes in a future release", level: 2)
+          expect(page).to have_heading("Action required", level: 2)
+          expect(page).to have_no_heading("Target versions")
+          expect(page).to have_no_heading("Categories")
+          expect(page).to have_link("Enable multiple values", count: 1)
+        end
+      end
+
+      it "merges into the recent changes after confirming the dialog", :js do
+        click_on "Enable multiple values"
+
+        within_dialog "Enable multiple values" do
+          confirm_irreversible_action
+          click_button "Enable"
+        end
+
+        within_test_selector("versions-and-categories") do
+          expect(page).to have_no_link("Enable multiple values")
+          expect(page).to have_heading("Recent changes")
+        end
+        expect(page).to have_no_dialog("Enable multiple values")
+        expect(Setting.find_by(name: "work_package_multiple_versions")).to have_attributes(value: true)
+        expect(Setting.find_by(name: "work_package_multiple_categories")).to have_attributes(value: true)
+      end
+    end
+
     context "when categories is off" do
       context "when target versions is on", with_settings: { work_package_multiple_versions: true } do
         before do
@@ -237,7 +273,7 @@ RSpec.describe "Versions and categories admin settings" do
         end
       end
 
-      context "when confirming the categories dialog", :js do
+      context "when confirming the categories dialog", :js, with_settings: { work_package_multiple_versions: true } do
         before do
           visit "/admin/settings/versions_and_categories"
 
@@ -254,22 +290,20 @@ RSpec.describe "Versions and categories admin settings" do
           end
         end
 
-        context "when target versions is already on", with_settings: { work_package_multiple_versions: true } do
-          it "collapses the page into the merged recent changes" do
-            within_dialog "Enable multiple categories" do
-              confirm_irreversible_action
-              click_button "Enable"
-            end
-
-            expect(page).to have_no_dialog("Enable multiple categories")
-            within_test_selector("versions-and-categories") do
-              expect(page).to have_heading("Recent changes")
-              expect(page).to have_text("The “Category” field has now been renamed “Categories” and allows multiple values.")
-              expect(page).to have_no_text("There are important upcoming changes")
-              expect(page).to have_no_link("Enable multiple values")
-            end
-            expect(Setting.find_by(name: "work_package_multiple_categories")).to have_attributes(value: true)
+        it "collapses the page into the merged recent changes" do
+          within_dialog "Enable multiple categories" do
+            confirm_irreversible_action
+            click_button "Enable"
           end
+
+          expect(page).to have_no_dialog("Enable multiple categories")
+          within_test_selector("versions-and-categories") do
+            expect(page).to have_heading("Recent changes")
+            expect(page).to have_text("The “Category” field has now been renamed “Categories” and allows multiple values.")
+            expect(page).to have_no_text("There are important upcoming changes")
+            expect(page).to have_no_link("Enable multiple values")
+          end
+          expect(Setting.find_by(name: "work_package_multiple_categories")).to have_attributes(value: true)
         end
       end
     end

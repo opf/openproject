@@ -38,6 +38,13 @@ module WorkPackages
 
         attr_reader :target_versions_state, :categories_state
 
+        def self.combined_action_available?(target_versions_state:, categories_state:)
+          target_versions_state == :action_required &&
+            categories_state == :action_required &&
+            Setting.work_package_multiple_versions_writable? &&
+            Setting.work_package_multiple_categories_writable?
+        end
+
         def initialize(target_versions_state:, categories_state:)
           raise ArgumentError, "Unknown target versions state: #{target_versions_state}" unless
             TARGET_VERSIONS_STATES.include?(target_versions_state)
@@ -53,6 +60,10 @@ module WorkPackages
 
         def merged?
           target_versions_state == :completed && categories_state == :completed
+        end
+
+        def combined_action?
+          self.class.combined_action_available?(target_versions_state:, categories_state:)
         end
 
         def scoped_t(key, **)

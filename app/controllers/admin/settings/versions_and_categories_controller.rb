@@ -35,7 +35,8 @@ module Admin::Settings
       :versions_and_categories
     end
 
-    guard_feature_flag :work_package_multiple_categories, only: %i[enable_multiple_categories confirm_categories_dialog]
+    guard_feature_flag :work_package_multiple_categories,
+                       only: %i[enable_multiple_categories confirm_categories_dialog enable_multiple_values confirm_values_dialog]
 
     def show
       @page_component = page_component
@@ -69,7 +70,31 @@ module Admin::Settings
       respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleCategoriesDialogComponent.new
     end
 
+    def enable_multiple_values
+      if combined_action_available?
+        result = Settings::UpdateService.new(user: current_user).call(
+          work_package_multiple_versions: "1",
+          work_package_multiple_categories: "1"
+        )
+        report_failure(result)
+      end
+
+      replace_page_via_turbo_stream
+      respond_with_turbo_streams
+    end
+
+    def confirm_values_dialog
+      respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleValuesDialogComponent.new
+    end
+
     private
+
+    def combined_action_available?
+      WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.combined_action_available?(
+        target_versions_state:,
+        categories_state:
+      )
+    end
 
     def categories_state
       return :planned unless OpenProject::FeatureDecisions.work_package_multiple_categories_active?

@@ -59,6 +59,53 @@ RSpec.describe WorkPackages::Admin::Settings::VersionsAndCategoriesComponent, ty
     end
   end
 
+  context "when both target versions and categories require action" do
+    let(:target_versions_state) { :action_required }
+    let(:categories_state) { :action_required }
+
+    before { render_inline(component) }
+
+    it "renders one combined action view" do
+      expect(page).to have_text(banner_text)
+      expect(page).to have_heading("Planned changes in a future release", level: 2, count: 1)
+      expect(page).to have_text("The “Version” field will be renamed “Target versions”.")
+      expect(page).to have_text("The “Category” field will be renamed “Categories”.")
+      expect(page).to have_text(
+        "Both of these fields are currently single-value. " \
+        "They will both be converted to allow multiple values in a future release."
+      )
+      expect(page).to have_heading("Action required", level: 2, count: 1)
+      expect(page).to have_text(
+        "You can choose to manually run the conversion to enable multiple values before this automatic migration happens."
+      )
+      expect(page).to have_link("Enable multiple values", count: 1)
+    end
+
+    it "renders neither the subheads nor the separate sections" do
+      expect(page).to have_no_heading("Target versions")
+      expect(page).to have_no_heading("Categories")
+      expect(page).to have_no_test_selector("target-versions-section")
+      expect(page).to have_no_test_selector("categories-section")
+    end
+  end
+
+  context "when both require action but categories is not writable" do
+    let(:target_versions_state) { :action_required }
+    let(:categories_state) { :action_required }
+
+    before do
+      allow(Setting).to receive(:work_package_multiple_categories_writable?).and_return(false)
+      render_inline(component)
+    end
+
+    it "renders the separate sections" do
+      expect(page).to have_heading("Target versions")
+      expect(page).to have_heading("Categories")
+      expect(page).to have_test_selector("target-versions-section")
+      expect(page).to have_test_selector("categories-section")
+    end
+  end
+
   context "when target versions is completed and categories requires action" do
     let(:target_versions_state) { :completed }
     let(:categories_state) { :action_required }
