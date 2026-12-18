@@ -161,8 +161,8 @@ class CustomField < ApplicationRecord
   def validate_default_value
     # It is not possible to determine the validity of a value, when there is no valid format.
     # another validation will take care of adding an error, but here we need to abort.
-    # Also multi value custom fields don't use this field at all, so don't validate it.
-    return nil if field_format.blank? || multi_value?
+    # Also multi value and list custom fields don't use this field at all, so don't validate it.
+    return nil if field_format.blank? || multi_value? || list?
 
     begin
       required_field = is_required
