@@ -676,6 +676,61 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
     end
   end
 
+  describe "registered repository with a working tree" do
+    include_context "with tmpdir"
+
+    let(:source) { File.join(tmpdir, "source") }
+    let(:checkouts) { File.join(tmpdir, "checkouts") }
+    let(:adapter) { described_class.new(url, nil, nil, nil, nil, "local-project") }
+
+    before do
+      allow(OpenProject::Configuration).to receive(:scm_local_checkout_path).and_return(checkouts)
+
+      system("git", "init", "--quiet", "--initial-branch=master", source, exception: true)
+      File.write(File.join(source, "file.txt"), "one\n")
+      system("git", "-C", source, "add", "file.txt", exception: true)
+      system("git", "-C", source, "-c", "user.name=x", "-c", "user.email=x@example.com", "-c", "commit.gpgsign=false",
+             "-c", "core.hooksPath=/dev/null", "commit", "--quiet", "-m", "initial", exception: true)
+    end
+
+    shared_examples "leaves the registered repository untouched" do
+      it "keeps its working tree" do
+        adapter.check_availability!
+        adapter.lastrev("", nil)
+        adapter.check_availability!
+
+        expect(Dir.children(source)).to contain_exactly(".git", "file.txt")
+        bare, = Open3.capture2("git", "-C", source, "rev-parse", "--is-bare-repository")
+        expect(bare.strip).to eq("false")
+      end
+    end
+
+    context "when registered by its path" do
+      let(:url) { File.join(source, ".git") }
+
+      it_behaves_like "leaves the registered repository untouched"
+
+      it "does not clone it" do
+        adapter.check_availability!
+
+        expect(Dir).not_to exist(checkouts)
+      end
+    end
+
+    context "when registered by a file:// URL" do
+      let(:url) { "file://#{source}" }
+
+      it_behaves_like "leaves the registered repository untouched"
+
+      it "only makes the clone bare" do
+        adapter.check_availability!
+
+        expect(adapter).to be_bare
+        expect(Dir.children(File.join(checkouts, "local-project"))).not_to include("file.txt", ".git")
+      end
+    end
+  end
+
   describe "repository config that runs a program" do
     include_context "with tmpdir"
 
