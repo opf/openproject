@@ -532,7 +532,7 @@ module OpenProject
         # and return the executed stdout as a string
         def capture_git(args, opt = {})
           opt = opt.merge(chdir: checkout_path) if checkout? && !opt[:no_chdir]
-          opt = opt.merge(env: UNTRUSTED_REPOSITORY_ENV) unless opt[:env]
+          opt = opt.reverse_merge(env: UNTRUSTED_REPOSITORY_ENV)
           cmd = build_git_cmd(args, opt.slice(:no_chdir))
           capture_out(cmd, opt)
         end
@@ -543,7 +543,7 @@ module OpenProject
         # from +Open3#popen3+.
         def popen3(args, opt = {})
           opt = opt.merge(chdir: checkout_path) if checkout?
-          opt = opt.merge(env: UNTRUSTED_REPOSITORY_ENV) unless opt[:env]
+          opt = opt.reverse_merge(env: UNTRUSTED_REPOSITORY_ENV)
           cmd = build_git_cmd(args)
           super(cmd, opt) do |_stdin, stdout, stderr, wait_thr|
             yield(stdout)

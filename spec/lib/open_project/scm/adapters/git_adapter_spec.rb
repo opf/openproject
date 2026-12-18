@@ -732,12 +732,14 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
   end
 
   describe "repository config that runs a program" do
-    include_context "with tmpdir"
-
+    # CI mounts /tmp as noexec, which would stop git from running the program at all
+    let(:tmpdir) { Dir.mktmpdir("git-config-program", Rails.root.join("tmp")) }
     let(:repo_dir) { File.join(tmpdir, "repo.git") }
     let(:program) { File.join(tmpdir, "program.sh") }
     let(:marker) { File.join(tmpdir, "executed") }
     let(:adapter) { described_class.new(repo_dir, nil, nil, nil, nil, "test-identifier") }
+
+    after { FileUtils.remove_entry(tmpdir) }
 
     before do
       File.write(program, "#!/bin/sh\ntouch #{marker}\nexit 1\n")
