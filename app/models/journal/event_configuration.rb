@@ -27,64 +27,7 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class Journal::EventConfiguration
-  class << self
-    DEFAULT = true
-
-    # Allows controlling whether event callbacks (workflows, aggregation jobs) are triggered
-    # for created/updated journals. After the block is executed, the setting is returned to
-    # its original state which is true by default.
-    # In case the method is called multiple times within itself, the first setting prevails.
-    def with(trigger_callbacks, &)
-      if trigger_callbacks.nil?
-        yield
-      elsif already_set?
-        log_warning(trigger_callbacks)
-        yield
-      else
-        with_first(trigger_callbacks, &)
-      end
-    end
-
-    def active?
-      @active ||= Concurrent::ThreadLocalVar.new(DEFAULT)
-      @active.value
-    end
-
-    protected
-
-    def with_first(trigger_callbacks)
-      old_value = active?
-      self.already_set = true
-
-      self.active = trigger_callbacks
-
-      yield
-    ensure
-      self.active = old_value
-      self.already_set = false
-    end
-
-    def log_warning(trigger_callbacks)
-      return if active? == trigger_callbacks
-
-      message = <<~MSG
-        Ignoring setting journal event callbacks to '#{trigger_callbacks}' as a parent block already set it to #{active?}
-      MSG
-      Rails.logger.debug message.strip
-    end
-
-    def active=(value)
-      @active.value = value
-    end
-
-    def already_set?
-      @already_set ||= Concurrent::ThreadLocalVar.new(false)
-      @already_set.value
-    end
-
-    def already_set=(value)
-      @already_set.value = value
-    end
-  end
+# Controls whether event callbacks (workflows, aggregation jobs) are triggered
+# for created/updated journals.
+class Journal::EventConfiguration < Journal::Configuration
 end
