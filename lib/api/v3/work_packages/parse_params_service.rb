@@ -45,6 +45,7 @@ module API
 
           meta = attributes.delete(:meta) || {}
           attributes[:validate_custom_fields] = meta[:validate_custom_fields] if meta[:validate_custom_fields]
+          attributes[:skip_default_assignee] = meta[:skip_default_assignee] if meta[:skip_default_assignee] == true
 
           attributes
         end

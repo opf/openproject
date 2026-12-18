@@ -704,6 +704,20 @@ RSpec.describe API::V3::WorkPackages::WorkPackagePayloadRepresenter do
           end
         end
 
+        it "does not render skipDefaultAssignee when not set" do
+          expect(subject).not_to have_json_path("_meta/skipDefaultAssignee")
+        end
+
+        context "with skip_default_assignee set to true" do
+          let(:meta) { OpenStruct.new skip_default_assignee: true } # rubocop:disable Style/OpenStructUse
+
+          it "renders skipDefaultAssignee as true" do
+            expect(subject)
+              .to be_json_eql(true.to_json)
+              .at_path("_meta/skipDefaultAssignee")
+          end
+        end
+
         context "with validate_custom_fields set to false" do
           let(:meta) { OpenStruct.new validate_custom_fields: false } # rubocop:disable Style/OpenStructUse
 
@@ -755,6 +769,21 @@ RSpec.describe API::V3::WorkPackages::WorkPackagePayloadRepresenter do
           it "sets validate_custom_fields to false" do
             expect(subject.subject).to eq "Updated subject"
             expect(subject.meta.validate_custom_fields).to be false
+          end
+        end
+
+        context "with skipDefaultAssignee set to true in meta" do
+          let(:parsed_hash) do
+            {
+              "subject" => "Updated subject",
+              "_meta" => {
+                "skipDefaultAssignee" => true
+              }
+            }
+          end
+
+          it "sets skip_default_assignee to true" do
+            expect(subject.meta.skip_default_assignee).to be true
           end
         end
 

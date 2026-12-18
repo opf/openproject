@@ -335,6 +335,50 @@ RSpec.describe "API v3 Work package resource",
       end
     end
 
+    describe "default assignee of the category" do
+      let(:category_assignee) do
+        create(:user, member_with_permissions: { project => %i[view_work_packages work_package_assigned] })
+      end
+      let(:category) { create(:category, project:, assigned_to: category_assignee) }
+      let(:other_user) { category_assignee }
+      let(:meta) { {} }
+      let(:parameters) do
+        super().deep_merge(
+          _links: { category: { href: api_v3_paths.category(category.id) } },
+          _meta: meta
+        )
+      end
+      let(:created_work_package) { WorkPackage.find_by!(subject: "new work packages") }
+
+      it "assigns the default assignee of the category" do
+        expect(created_work_package.assigned_to).to eq(category_assignee)
+      end
+
+      context "when the payload asks to skip the default assignee" do
+        let(:meta) { { skipDefaultAssignee: true } }
+
+        it "leaves the work package unassigned" do
+          expect(created_work_package.assigned_to).to be_nil
+        end
+      end
+
+      context "when the skip marker is the string false" do
+        let(:meta) { { skipDefaultAssignee: "false" } }
+
+        it "still assigns the default assignee of the category" do
+          expect(created_work_package.assigned_to).to eq(category_assignee)
+        end
+      end
+
+      context "when the skip marker is the string true" do
+        let(:meta) { { skipDefaultAssignee: "true" } }
+
+        it "still assigns the default assignee of the category" do
+          expect(created_work_package.assigned_to).to eq(category_assignee)
+        end
+      end
+    end
+
     describe "targetVersions" do
       let(:target_version) { create(:version, project:) }
       let(:extra_permissions) { %i[assign_versions] }
