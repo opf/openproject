@@ -45,7 +45,12 @@ import InitYjsProviderController from './init-yjs-provider.controller';
 
 describe('InitYjsProviderController', () => {
   let ctx:StimulusTestContext;
-  let cache:{ evict:ReturnType<typeof vi.fn>; evictNow:ReturnType<typeof vi.fn>; close:ReturnType<typeof vi.fn> };
+  let cache:{
+    evict:ReturnType<typeof vi.fn>;
+    evictNow:ReturnType<typeof vi.fn>;
+    close:ReturnType<typeof vi.fn>;
+    isSaving:boolean;
+  };
   let provider:HocuspocusProvider;
   let authErrors:CustomEvent<{ kind:string }>[];
 
@@ -99,7 +104,7 @@ describe('InitYjsProviderController', () => {
 
   beforeEach(async () => {
     authErrors = [];
-    cache = { evict: vi.fn().mockResolvedValue(undefined), evictNow: vi.fn(), close: vi.fn() };
+    cache = { evict: vi.fn().mockResolvedValue(undefined), evictNow: vi.fn(), close: vi.fn(), isSaving: true };
     document.addEventListener(PROVIDER_AUTH_ERROR_EVENT, recordAuthError);
 
     stubPluginContext({ services: { pathHelperService: { loginPath: () => '/op/login' } } });
@@ -116,7 +121,9 @@ describe('InitYjsProviderController', () => {
            data-init-yjs-provider-token-payload-value="initial-token"
            data-init-yjs-provider-document-name-value="document-1"
            data-init-yjs-provider-token-expires-in-seconds-value="10"
-           data-init-yjs-provider-refresh-url-value="/documents/1/refresh_token"></div>
+           data-init-yjs-provider-refresh-url-value="/documents/1/refresh_token"
+           data-init-yjs-provider-unsent-changes-kept-message-value="Unsent changes are kept"
+           data-init-yjs-provider-unsent-changes-lost-message-value="Unsent changes are lost"></div>
     `);
     await ctx.nextFrame();
 
@@ -459,6 +466,207 @@ describe('InitYjsProviderController', () => {
 
         expect(cache.evictNow).not.toHaveBeenCalled();
         expect(cache.close).toHaveBeenCalledOnce();
+      });
+    });
+  });
+
+  describe('when the user tries to leave', () => {
+    let confirm:ReturnType<typeof vi.fn>;
+
+    const unload = () => {
+      const event = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+
+    const navigate = () => {
+      const event = new CustomEvent('turbo:before-visit', { detail: { url: '/home' }, cancelable: true });
+      document.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+
+    const edit = () => provider.document.getText('content').insert(0, 'x');
+
+    const withUnsentEdit = () => {
+      markSynced();
+      edit();
+    };
+
+    beforeEach(() => {
+      confirm = vi.fn().mockReturnValue(false);
+      vi.stubGlobal('confirm', confirm);
+    });
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    describe.each([
+      { state: 'with unsent edits', arrange: withUnsentEdit },
+      {
+        state: 'with an edit made after the connection was lost',
+        arrange: () => {
+          markSynced();
+          loseConnection();
+          edit();
+        },
+      },
+      { state: 'with an edit made before the provider has synced', arrange: edit },
+    ])('$state', ({ arrange }) => {
+      beforeEach(() => arrange());
+
+      it('asks before the page is unloaded', () => {
+        expect(unload()).toBe(true);
+      });
+
+      it('asks before navigating, saying the edits are kept', () => {
+        expect(navigate()).toBe(true);
+        expect(confirm).toHaveBeenCalledWith('Unsent changes are kept');
+      });
+    });
+
+    describe.each([
+      ...noPendingChanges,
+      { state: 'before the provider has synced without edits', arrange: () => undefined },
+      { state: 'with only the sync handshake unanswered', arrange: () => provider.forceSync() },
+      {
+        state: 'with an edit that the server acknowledged after a reconnect',
+        arrange: () => {
+          markSynced();
+          loseConnection();
+          edit();
+          provider.forceSync();
+          provider.decrementUnsyncedChanges();
+        },
+      },
+    ])('$state', ({ arrange }) => {
+      beforeEach(() => arrange());
+
+      it('lets the user leave without asking', () => {
+        expect(unload()).toBe(false);
+        expect(navigate()).toBe(false);
+        expect(confirm).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('without an offline copy', () => {
+      beforeEach(async () => {
+        vi.spyOn(DocumentCache, 'open').mockResolvedValue(null);
+        const initialize = vi.spyOn(LiveCollaborationManager, 'initializeYjsProvider').mockClear();
+        LiveCollaborationManager.destroyIfOwner(provider);
+        ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
+        await ctx.nextFrame();
+        provider = initialize.mock.calls[0][0];
+        withUnsentEdit();
+      });
+
+      it('says that the edits are lost', () => {
+        expect(navigate()).toBe(true);
+        expect(confirm).toHaveBeenCalledWith('Unsent changes are lost');
+      });
+    });
+
+    describe('with edits restored from the offline copy', () => {
+      beforeEach(async () => {
+        vi.spyOn(DocumentCache, 'open').mockImplementation((_name, doc) => {
+          doc.getText('content').insert(0, 'kept offline');
+          return Promise.resolve(cache as unknown as DocumentCache);
+        });
+        const initialize = vi.spyOn(LiveCollaborationManager, 'initializeYjsProvider').mockClear();
+        LiveCollaborationManager.destroyIfOwner(provider);
+        ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
+        await ctx.nextFrame();
+        provider = initialize.mock.calls[0][0];
+      });
+
+      it('asks before the server has them', () => {
+        expect(unload()).toBe(true);
+      });
+
+      it('lets the user leave once the server acknowledged them', () => {
+        provider.forceSync();
+        provider.decrementUnsyncedChanges();
+
+        expect(unload()).toBe(false);
+      });
+    });
+
+    describe('when the offline copy stopped saving', () => {
+      beforeEach(() => {
+        cache.isSaving = false;
+        withUnsentEdit();
+      });
+
+      it('says that the edits are lost', () => {
+        expect(navigate()).toBe(true);
+        expect(confirm).toHaveBeenCalledWith('Unsent changes are lost');
+      });
+    });
+
+    describe('after the page came back from the back/forward cache with every edit sent', () => {
+      beforeEach(() => {
+        markSynced();
+        window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+        edit();
+      });
+
+      it('still asks, saying that the edits are lost', () => {
+        expect(unload()).toBe(true);
+        expect(navigate()).toBe(true);
+        expect(confirm).toHaveBeenCalledWith('Unsent changes are lost');
+      });
+    });
+
+    describe.each([
+      { refusal: 'access_denied', status: 403 },
+      { refusal: 'session_ended', status: 401 },
+    ] as const)('after the server refused the session with $refusal', ({ refusal, status }) => {
+      beforeEach(async () => {
+        withUnsentEdit();
+        vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError(refusal, `HTTP ${status}`, status));
+        await vi.advanceTimersByTimeAsync(8000);
+      });
+
+      it('lets the user leave without asking, since staying cannot send the edits', () => {
+        expect(unload()).toBe(false);
+        expect(navigate()).toBe(false);
+      });
+    });
+
+    describe('after the document was left', () => {
+      beforeEach(async () => {
+        withUnsentEdit();
+        ctx.container.querySelector('[data-controller="init-yjs-provider"]')!.remove();
+        await ctx.nextFrame();
+      });
+
+      it('no longer asks', () => {
+        expect(unload()).toBe(false);
+        expect(navigate()).toBe(false);
+      });
+    });
+
+    describe('with read-only access', () => {
+      beforeEach(async () => {
+        ctx.container.querySelector('[data-controller="init-yjs-provider"]')!.remove();
+        const initialize = vi.spyOn(LiveCollaborationManager, 'initializeYjsProvider').mockClear();
+        await ctx.mount(`
+          <div data-controller="init-yjs-provider"
+               data-init-yjs-provider-hocuspocus-url-value="ws://collab.test"
+               data-init-yjs-provider-token-payload-value="initial-token"
+               data-init-yjs-provider-document-name-value="document-3"
+               data-init-yjs-provider-token-expires-in-seconds-value="10"
+               data-init-yjs-provider-refresh-url-value="/documents/3/refresh_token"
+               data-init-yjs-provider-readonly-value="true"
+               data-init-yjs-provider-unsent-changes-kept-message-value="Unsent changes are kept"
+               data-init-yjs-provider-unsent-changes-lost-message-value="Unsent changes are lost"></div>
+        `);
+        await ctx.nextFrame();
+        provider = initialize.mock.calls[0][0];
+        withUnsentEdit();
+      });
+
+      it('never asks', () => {
+        expect(unload()).toBe(false);
+        expect(navigate()).toBe(false);
       });
     });
   });
