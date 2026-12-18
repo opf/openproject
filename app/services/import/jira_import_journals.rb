@@ -59,9 +59,11 @@ module Import
       )
     end
 
-    def add_history(history:)
+    def add_history(history:, user_finder: ->(_key) {})
       group_history_entries(history).each do |group|
-        @pending_entries << { type: :history, data: group, created: group["created"] }
+        author_key = group.dig("author", "key")
+        user = user_finder.call(author_key) || User.system
+        @pending_entries << { type: :history, data: group, user:, created: group["created"] }
       end
     end
 
@@ -72,7 +74,7 @@ module Import
     def call
       monotonic_entries.each do |entry, date_time|
         case entry[:type]
-        when :history then create_history_journal(entry[:data], date_time)
+        when :history then create_history_journal(entry[:data], entry[:user], date_time)
         when :comment then create_comment_journal(entry[:data], entry[:user], date_time)
         end
       end
@@ -163,7 +165,7 @@ module Import
     def new_group_from(entry)
       items = entry["items"] || []
       { "created" => entry["created"],
-        "author" => { "displayName" => entry.dig("author", "displayName") },
+        "author" => { "displayName" => entry.dig("author", "displayName"), "key" => entry.dig("author", "key") },
         "items" => items.dup,
         has_description: entry_has_description?(entry) }
     end
@@ -172,13 +174,13 @@ module Import
       (entry["items"] || []).any? { |item| item["field"]&.downcase == "description" }
     end
 
-    def create_history_journal(entry, date_time)
+    def create_history_journal(entry, user, date_time)
       author_name = entry.dig("author", "displayName")
       items = convert_history_items(entry["items"])
 
       journalize_at(date_time) do
         cause = Journal::CausedByImport.new(author_name:, history: items)
-        work_package.add_journal(user: User.system, notes: "", cause:)
+        work_package.add_journal(user:, notes: "", cause:)
       end
     end
 
