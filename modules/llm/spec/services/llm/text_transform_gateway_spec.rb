@@ -438,6 +438,48 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
       expect(WebMock).to have_requested(:post, completions).twice
     end
 
+    it "gives the retry only the time left until an overall deadline" do
+      times = [100.0, 125.0]
+      timed = described_class.new(clock: -> { times.shift })
+      allow(Llm::Session).to receive(:for).and_call_original
+      stub_request(:post, completions)
+        .to_return(bad_request("Unsupported parameter: 'reasoning_effort'"))
+        .then.to_return(stream_response("Hello"))
+
+      expect(timed.stream(system: "Fix the grammar.", user: "The text", timeout: 30, deadline: 130.0) { nil }).to eq("Hello")
+
+      expect(Llm::Session).to have_received(:for).with(provider, timeout: 30, max_retries: 0).once
+      expect(Llm::Session).to have_received(:for).with(provider, timeout: 5.0, max_retries: 0).once
+    end
+
+    it "gives the temperature retry and the thinking retry only the time left until the deadline" do
+      times = [100.0, 110.0, 125.0]
+      timed = described_class.new(clock: -> { times.shift })
+      allow(Llm::Session).to receive(:for).and_call_original
+      stub_request(:post, completions)
+        .to_return(bad_request("Unsupported value: 'temperature' does not support 0.4 with this model."))
+        .then.to_return(bad_request("Unsupported parameter: 'reasoning_effort'"))
+        .then.to_return(stream_response("Hello"))
+
+      text = timed.stream(system: "Fix the grammar.", user: "The text", timeout: 30, temperature: 0.4, deadline: 130.0) { nil }
+
+      expect(text).to eq("Hello")
+      expect(WebMock).to have_requested(:post, completions).times(3)
+      [30, 20.0, 5.0].each do |timeout|
+        expect(Llm::Session).to have_received(:for).with(provider, timeout:, max_retries: 0).once
+      end
+    end
+
+    it "times out without a second attempt when the deadline passed before the retry" do
+      times = [100.0, 125.0]
+      timed = described_class.new(clock: -> { times.shift })
+      stub_request(:post, completions).to_return(bad_request("Unsupported parameter: 'reasoning_effort'"))
+
+      expect { timed.stream(system: "Fix the grammar.", user: "The text", timeout: 30, deadline: 120.0) { nil } }
+        .to raise_error(AI::TextTransforms::Errors::TimedOut)
+      expect(WebMock).to have_requested(:post, completions).once
+    end
+
     it "does not retry a bad request unrelated to reasoning" do
       stub_request(:post, completions).to_return(bad_request("Invalid value for 'temperature'."))
 

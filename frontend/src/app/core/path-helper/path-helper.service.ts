@@ -44,6 +44,10 @@ export class PathHelperService {
     return `${this.staticBase}/ai/text_transform_panes`;
   }
 
+  public aiSubjectSuggestionPath() {
+    return `${this.staticBase}/ai/subject_suggestion`;
+  }
+
   public attachmentDownloadPath(attachmentIdentifier:string, slug:string|undefined) {
     const path = `${this.staticBase}/attachments/${attachmentIdentifier}`;
 
