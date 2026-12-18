@@ -60,7 +60,9 @@ export default class MembersFormController extends Controller {
     }
 
     if (this.addMemberButton?.getAttribute('data-trigger-initially')) {
-      this.addMemberButton.click();
+      // Stimulus connects this controller before the button's own async-dialog controller,
+      // which would otherwise let the click navigate to the dialog route.
+      queueMicrotask(() => this.addMemberButton?.click());
     }
   }
 

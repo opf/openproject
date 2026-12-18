@@ -53,7 +53,7 @@ RSpec.describe Members::IndexSubHeaderComponent, type: :component do
   it "renders the add member button when there are roles to assign" do
     render_component(roles_available: true)
 
-    expect(page).to have_link("Member", href: "/projects/#{project.identifier}/members/new")
+    expect(page).to have_async_dialog_trigger("Member", href: "/projects/#{project.identifier}/members/new")
   end
 
   it "does not render the add member button without roles to assign" do

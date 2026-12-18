@@ -36,6 +36,10 @@ RSpec.describe "Members delete dialogs", type: :rails_request do
   end
   shared_let(:reader_role) { create(:project_role, name: "Reader", permissions: %i[view_members]) }
   shared_let(:other_user) { create(:user, member_with_roles: { project => [reader_role] }) }
+  shared_let(:shared_work_package) { create(:work_package, project:) }
+  shared_let(:work_package_share) do
+    create(:work_package_member, entity: shared_work_package, principal: other_user, roles: [create(:view_work_package_role)])
+  end
 
   before { login_as current }
 
@@ -52,6 +56,7 @@ RSpec.describe "Members delete dialogs", type: :rails_request do
         expect(response).to have_turbo_stream(action: "dialog")
         expect(response.body).to include("principal-#{other_user.id}-delete-member-dialog")
         expect(response.body).to include("/projects/#{project.identifier}/members/by_principal/#{other_user.id}?project=true")
+        expect(response.body).to include("Remove member and shares")
       end
     end
 
@@ -88,6 +93,10 @@ RSpec.describe "Members delete dialogs", type: :rails_request do
         expect(response).to have_http_status(:ok)
         expect(response).to have_turbo_stream(action: "dialog")
         expect(response.body).to include("principal-#{other_user.id}-delete-work-package-shares-dialog")
+        expect(response.body).to include("has been shared with this user.")
+        expect(response.body).to include("Revoke access")
+        expect(response.body)
+          .to include("/projects/#{project.identifier}/members/by_principal/#{other_user.id}?work_package_shares_role_id=all")
       end
     end
 

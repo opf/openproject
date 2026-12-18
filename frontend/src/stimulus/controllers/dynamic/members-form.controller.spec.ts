@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { Controller } from '@hotwired/stimulus';
 import { fireEvent } from '@testing-library/dom';
 import { OpenProject } from 'core-app/core/setup/globals/openproject';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
@@ -86,6 +87,30 @@ describe('members form controller', () => {
     `);
 
     expect(ctx.screen.getByRole('button', { name: 'Member' })).toHaveAttribute('data-clicked', 'true');
+  });
+
+  it('clicks the add member button only after its own controllers have connected', async () => {
+    ctx.application.register('probe', class extends Controller {
+      connect() {
+        this.element.setAttribute('data-connected', 'true');
+      }
+    });
+
+    await ctx.mount(`
+      <div data-controller="members-form">
+        <button type="button" data-members-form-target="filterMemberButton">Filter</button>
+        <fieldset data-members-form-target="filterContainer"></fieldset>
+        <button type="button"
+                data-controller="probe"
+                data-members-form-target="addMemberButton"
+                data-trigger-initially="true"
+                onclick="this.dataset.clickedWhenConnected = this.dataset.connected || 'false'">
+          Member
+        </button>
+      </div>
+    `);
+
+    expect(ctx.screen.getByRole('button', { name: 'Member' })).toHaveAttribute('data-clicked-when-connected', 'true');
   });
 
   it('does not click the add member button on connect without the trigger-initially flag', async () => {

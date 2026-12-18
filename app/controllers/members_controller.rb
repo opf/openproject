@@ -239,13 +239,9 @@ class MembersController < ApplicationController
   end
 
   def respond_with_member_create_success(members)
-    close_dialog_via_turbo_stream(Members::AddDialogComponent::DIALOG_ID)
-    render_success_flash_message_via_turbo_stream(message: members_added_notice(members))
+    flash[:notice] = members_added_notice(members)
 
-    set_index_data!
-    replace_via_turbo_stream(component: Members::TableComponent.new(rows: @members, **@members_table_options))
-
-    respond_with_turbo_streams
+    redirect_to project_members_path(project_id: @project, status: "all"), status: :see_other
   end
 
   def respond_with_member_form_errors(message)
@@ -298,13 +294,7 @@ class MembersController < ApplicationController
     members.sort_by { |m| group_ids.include?(m.user_id) ? 1 : -1 }
   end
 
-  def display_error(service_call, now: false)
-    message = service_call.errors.full_messages.compact.join(", ")
-
-    if now
-      flash.now[:error] = message
-    else
-      flash[:error] = message
-    end
+  def display_error(service_call)
+    flash.now[:error] = service_call.errors.full_messages.compact.join(", ")
   end
 end

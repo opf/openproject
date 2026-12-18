@@ -278,7 +278,7 @@ RSpec.describe MembersController do
           .to change(Member, :count).by(1)
           .and change(User, :count).by(0)
 
-        expect(response).to have_turbo_stream action: "closeDialog", target: Members::AddDialogComponent::DIALOG_ID
+        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
 
         # The hidden user should now be a member of the project
         hidden_user.reload
@@ -329,7 +329,7 @@ RSpec.describe MembersController do
 
       it "adds a member" do
         expect { action }.to change(Member, :count).by(1)
-        expect(response).to have_turbo_stream action: "closeDialog", target: Members::AddDialogComponent::DIALOG_ID
+        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
         expect(user2).to be_member_of(project)
       end
     end
@@ -346,7 +346,7 @@ RSpec.describe MembersController do
 
       it "adds all members" do
         expect { action }.to change(Member, :count).by(3)
-        expect(response).to have_turbo_stream action: "closeDialog", target: Members::AddDialogComponent::DIALOG_ID
+        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
         expect(user2).to be_member_of(project)
         expect(user3).to be_member_of(project)
         expect(user4).to be_member_of(project)
@@ -377,8 +377,8 @@ RSpec.describe MembersController do
         end
       end
 
-      it "closes the dialog" do
-        expect(response).to have_turbo_stream action: "closeDialog", target: Members::AddDialogComponent::DIALOG_ID
+      it "redirects to the members list" do
+        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
       end
 
       it "adds members" do

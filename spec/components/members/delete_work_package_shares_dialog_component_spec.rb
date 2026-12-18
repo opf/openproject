@@ -30,32 +30,23 @@
 require "rails_helper"
 
 RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component do
-  let(:member) { build_stubbed(:member, principal:) }
+  let(:member) { build_stubbed(:member, principal:, project:) }
   let(:project) { build_stubbed(:project) }
   let(:principal) { build_stubbed(:principal) }
-
   let(:shared_role_name) { "[shared role name]" }
   let(:shared_role_id) { 12345 }
+  let(:may_manage_user) { true }
 
   let(:component) do
-    described_class.new(member, project:, shared_role_id:, shared_role_name:, may_manage_user:).tap do |component|
-      allow(component).to receive_messages(all_shared_work_packages_count:,
-                                           shared_work_packages_count:,
-                                           all_shared_work_packages_link:,
-                                           shared_work_packages_link:,
-                                           administration_settings_link:)
-    end
+    described_class.new(member, project:, shared_role_id:, shared_role_name:, may_manage_user:)
   end
-  let(:all_shared_work_packages_count) { 5 }
-  let(:shared_work_packages_count) { 3 }
-  let(:all_shared_work_packages_link) { "[all shared work packages link]" }
-  let(:shared_work_packages_link) { "[shared work packages link]" }
-  let(:administration_settings_link) { "[administration settings link]" }
-  let(:may_manage_user) { true }
 
   before do
     without_partial_double_verification do
-      allow(member).to receive_messages(stubs)
+      allow(member).to receive_messages(shared_work_package_ids: [1, 2, 3],
+                                        other_shared_work_packages_count: stubs[:other_shared_work_packages_count?] ? 2 : 0,
+                                        all_shared_work_packages_count: 5,
+                                        **stubs)
     end
   end
 
@@ -75,8 +66,8 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
       expect(page).to have_css "h1", text: "Revoke work package shares"
 
       expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
-        [all shared work packages link] have been shared with this user.
-        Only [shared work packages link] have been shared with [shared role name] permissions.
+        5 work packages have been shared with this user.
+        Only 3 work packages have been shared with [shared role name] permissions.
         Would you like to revoke access to all shared work packages, or only those with [shared role name] permissions?
         (This will not affect work packages shared with their group).
       TEXT
@@ -107,8 +98,8 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
         expect(page).to have_css "h1", text: "Revoke work package shares"
 
         expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
-          [all shared work packages link] have been shared with this user.
-          Only [shared work packages link] have been shared with [shared role name] permissions.
+          5 work packages have been shared with this user.
+          Only 3 work packages have been shared with [shared role name] permissions.
           Would you like to revoke access to all shared work packages, or only those with [shared role name] permissions?
         TEXT
 
@@ -129,8 +120,8 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
         expect(page).to have_css "h1", text: "Revoke work package shares"
 
         expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
-          [all shared work packages link] have been shared with this group.
-          Only [shared work packages link] have been shared with [shared role name] permissions.
+          5 work packages have been shared with this group.
+          Only 3 work packages have been shared with [shared role name] permissions.
           Would you like to revoke access to all shared work packages, or only those with [shared role name] permissions?
         TEXT
 
@@ -158,7 +149,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
 
       expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
         The work packages shares with role [shared role name] are shared via groups and cannot be removed.
-        You can either revoke the share to the group or remove this specific member from the group in the [administration settings link].
+        You can either revoke the share to the group or remove this specific member from the group in the administration settings.
       TEXT
 
       expect(page).to have_button "Cancel"
@@ -182,7 +173,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
       expect(page).to have_css "h1", text: "Revoke work package shares"
 
       expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
-        [all shared work packages link] have been shared with this user.
+        5 work packages have been shared with this user.
         This action will revoke their access to all of them, but the work packages shared with a group.
       TEXT
 
@@ -211,7 +202,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
         expect(page).to have_css "h1", text: "Revoke work package shares"
 
         expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
-          [all shared work packages link] have been shared with this user.
+          5 work packages have been shared with this user.
           This action will revoke their access to all of them.
         TEXT
 
@@ -231,7 +222,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
         expect(page).to have_css "h1", text: "Revoke work package shares"
 
         expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
-          [all shared work packages link] have been shared with this group.
+          5 work packages have been shared with this group.
           This action will revoke their access to all of them.
         TEXT
 
@@ -258,7 +249,7 @@ RSpec.describe Members::DeleteWorkPackageSharesDialogComponent, type: :component
 
       expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
         The work packages shares shared via groups cannot be removed.
-        You can either revoke the share to the group or remove this specific member from the group in the [administration settings link].
+        You can either revoke the share to the group or remove this specific member from the group in the administration settings.
       TEXT
 
       expect(page).to have_button "Cancel"
