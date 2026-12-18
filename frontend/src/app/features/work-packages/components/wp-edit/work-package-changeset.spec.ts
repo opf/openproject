@@ -151,3 +151,56 @@ describe('WorkPackageChangeset labels', () => {
     expect(payload).not.toHaveProperty('labels');
   });
 });
+
+describe('WorkPackageChangeset form defaults', () => {
+  let halResourceService:HalResourceService;
+  let changeset:WorkPackageChangeset;
+
+  const setNewDefaultFor = (key:string, val:unknown) => {
+    (changeset as unknown as { setNewDefaultFor:(key:string, val:unknown) => void }).setNewDefaultFor(key, val);
+  };
+
+  beforeEach(() => {
+    void TestBed.configureTestingModule({
+      providers: [
+        I18nService,
+        States,
+        TimezoneService,
+        PathHelperService,
+        ConfigurationService,
+        HalResourceService,
+        SchemaCacheService,
+        WorkPackagesActivityService,
+        { provide: WeekdayService, useValue: { loadWeekdays: () => of(true) } },
+        { provide: HalResourceNotificationService, useValue: { handleRawError: () => false } },
+        { provide: WorkPackageNotificationService, useValue: {} },
+        { provide: WorkPackageCreateService, useValue: {} },
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+      ],
+    }).compileComponents();
+
+    halResourceService = TestBed.inject(HalResourceService);
+
+    const workPackage = halResourceService.createHalResourceOfClass(WorkPackageResource, {
+      _type: 'WorkPackage',
+      id: '1',
+      lockVersion: 3,
+      _links: { self: { href: '/api/v3/work_packages/1' } },
+      _meta: { excluded: ['customField1'] },
+    }) as unknown as WorkPackageResource;
+
+    changeset = new WorkPackageChangeset(workPackage);
+  });
+
+  it('does not take over a property the API excluded from the resource', () => {
+    setNewDefaultFor('customField1', { raw: 'Some notes' });
+
+    expect(changeset.isEmpty()).toBe(true);
+  });
+
+  it('takes over a property the resource lacks without it being excluded', () => {
+    setNewDefaultFor('customField2', 'default');
+
+    expect(changeset.changes).toEqual({ customField2: 'default' });
+  });
+});

@@ -31,6 +31,8 @@ import { ApiV3Resource } from 'core-app/core/apiv3/cache/cachable-apiv3-resource
 import { ApiV3WorkPackagesPaths } from 'core-app/core/apiv3/endpoints/work_packages/api-v3-work-packages-paths';
 import { StateCacheService } from 'core-app/core/apiv3/cache/state-cache.service';
 import { ApiV3WorkPackageForm } from 'core-app/core/apiv3/endpoints/work_packages/apiv3-work-package-form';
+import { isPartialResource } from 'core-app/features/hal/helpers/excluded-properties';
+import { Observable } from 'rxjs';
 
 export class ApiV3WorkPackagePaths extends ApiV3Resource<WorkPackageResource> {
   // /api/v3/(?:projectPath)/work_packages/(:workPackageId)/relations
@@ -56,6 +58,16 @@ export class ApiV3WorkPackagePaths extends ApiV3Resource<WorkPackageResource> {
 
   // /api/v3/(projects/:projectIdentifier)/work_packages/(:workPackageId)/form
   public readonly form:ApiV3WorkPackageForm = this.subResource('form', ApiV3WorkPackageForm);
+
+  /**
+   * Like requireAndStream, but also loads the work package when the cached one
+   * lacks properties a collection response excluded.
+   */
+  public requireCompleteAndStream():Observable<WorkPackageResource> {
+    const current = this.cache.current(this.id.toString());
+
+    return this.requireAndStream(!!current && isPartialResource(current));
+  }
 
   protected createCache():StateCacheService<WorkPackageResource> {
     return (this.parent as ApiV3WorkPackagesPaths).cache;

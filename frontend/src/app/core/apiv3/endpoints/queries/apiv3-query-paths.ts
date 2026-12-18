@@ -35,7 +35,10 @@ import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorato
 import { QueryFiltersService } from 'core-app/features/work-packages/components/wp-query/query-filters.service';
 import { HalPayloadHelper } from 'core-app/features/hal/schemas/hal-payload.helper';
 import { PaginationObject } from 'core-app/shared/components/table-pagination/pagination-service';
-import { HTTPClientParamMap } from 'core-app/features/hal/http/http.interfaces';
+
+// Properties to exclude by default from Queries. This is a list of paths into the response pointing at properties.
+// @formattable is a special property that will be expanded to all properties which are formattable.
+export const default_excludes = ['results/elements/@formattable', 'results/elements/has_project_attributes'];
 
 export class ApiV3QueryPaths extends ApiV3GettableResource<QueryResource> {
   @LazyInject() private queryFilters:QueryFiltersService;
@@ -51,8 +54,13 @@ export class ApiV3QueryPaths extends ApiV3GettableResource<QueryResource> {
    * @param queryData
    */
   public parameterised(params:object):Observable<QueryResource> {
-    return this.halResourceService
-      .get<QueryResource>(this.path, params as HTTPClientParamMap);
+    return this
+      .halResourceService
+      .get<QueryResource>(this.path, {
+        ...params,
+        exclude: default_excludes.join(',')
+      }
+    );
   }
 
   /**

@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { isEqual } from 'lodash-es';
+import { isEqual, pick } from 'lodash-es';
 import { MultiInputState } from '@openproject/reactivestates';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { Injector } from '@angular/core';
@@ -34,6 +34,7 @@ import { StateCacheService } from 'core-app/core/apiv3/cache/state-cache.service
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
+import { missingExcludedProperties } from 'core-app/features/hal/helpers/excluded-properties';
 import { CustomActionResource } from 'core-app/features/hal/resources/custom-action-resource';
 
 export class WorkPackageCache extends StateCacheService<WorkPackageResource> {
@@ -42,6 +43,7 @@ export class WorkPackageCache extends StateCacheService<WorkPackageResource> {
   constructor(
     readonly injector:Injector,
     state:MultiInputState<WorkPackageResource>,
+    private readonly reload:(id:string) => void = () => undefined,
   ) {
     super(state);
   }
@@ -54,17 +56,29 @@ export class WorkPackageCache extends StateCacheService<WorkPackageResource> {
   }
 
   updateWorkPackage(wp:WorkPackageResource, immediate = false):Promise<WorkPackageResource> {
-    if (immediate || isNewResource(wp)) {
+    if (isNewResource(wp)) {
       return super.updateValue(wp.id!, wp);
     }
 
-    // Preserve the full custom actions data if it exists in the current state
     const currentState = this.multiState.get(wp.id!);
-    if (currentState.hasValue()) {
-      this.preserveCustomActionsData(wp, currentState.value!);
+    const { value, outdated } = this.completeFrom(wp, currentState.value);
+
+    let update:Promise<WorkPackageResource>;
+    if (immediate) {
+      update = super.updateValue(value.id!, value);
+    } else {
+      // Preserve the full custom actions data if it exists in the current state
+      if (currentState.hasValue()) {
+        this.preserveCustomActionsData(value, currentState.value!);
+      }
+
+      update = this.updateValue(value.id!, value);
     }
 
-    return this.updateValue(wp.id!, wp);
+    return update.then((updated) => {
+      if (outdated) this.reload(updated.id!);
+      return updated;
+    });
   }
 
   updateWorkPackageList(list:WorkPackageResource[], skipOnIdentical = true) {
@@ -86,15 +100,41 @@ export class WorkPackageCache extends StateCacheService<WorkPackageResource> {
       // Ensure the schema is loaded
       // so that no consumer needs to call schema#$load manually
       void this.schemaCacheService.ensureLoaded(wp).then(() => {
+        const { value, outdated } = this.completeFrom(wp, state.value);
+
         // Check if the work package has changed
-        if (skipOnIdentical && state.hasValue() && isEqual(state.value!.$source, wp.$source)) {
+        if (skipOnIdentical && state.hasValue() && isEqual(state.value!.$source, value.$source)) {
           debugLog('Skipping identical work package from updating');
           return;
         }
 
-        state.putValue(wp);
+        state.putValue(value);
+
+        if (outdated) this.reload(workPackageId);
       });
     });
+  }
+
+  // Views showing excluded properties (e.g. the split view's description) must not lose them
+  // when a collection reload replaces the cached work package.
+  private completeFrom(
+    wp:WorkPackageResource,
+    current:WorkPackageResource|undefined,
+  ):{ value:WorkPackageResource, outdated:boolean } {
+    const missing = missingExcludedProperties(wp);
+    if (!current || missing.length === 0) {
+      return { value: wp, outdated: false };
+    }
+
+    const retained = pick(current.$source, missing.filter((key) => Object.hasOwn(current.$source, key)));
+    if (Object.keys(retained).length === 0) {
+      return { value: wp, outdated: false };
+    }
+
+    const value = wp.$copy<WorkPackageResource>(retained);
+    value.retainFrom(wp);
+
+    return { value, outdated: current.lockVersion !== wp.lockVersion };
   }
 
   private preserveCustomActionsData(
