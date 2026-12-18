@@ -35,6 +35,17 @@ export function tapElement(element:Element) {
   }));
 }
 
+// Pastes text/plain only, as a browser does when copying from the address bar or a plain text field.
+export function pastePlainText(plain:string) {
+  const editable = document.querySelector('[contenteditable]');
+  if (!(editable instanceof HTMLElement)) {
+    throw new Error('Could not find a [contenteditable] element to dispatch paste on');
+  }
+  const data = new DataTransfer();
+  data.setData('text/plain', plain);
+  editable.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+}
+
 // Insert
 export async function openEditorAndType(text:string) {
   const editorEl = page.getByRole('textbox');

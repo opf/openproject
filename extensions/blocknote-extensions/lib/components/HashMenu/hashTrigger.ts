@@ -4,8 +4,9 @@ import type { AnyEditor } from '../../editorTypes';
 import type { BlockWpSize, InlineWpSize } from '../WorkPackage/types';
 
 /**
- * What the hash menu inserts for the work package the user picks. How many `#`
- * characters precede the search query decides it:
+ * What the hash menu inserts for the work package the user picks, and a pasted
+ * `#id` reference turns into. How many `#` characters precede the search query
+ * or id decides it:
  *
  *   #query -> inline chip, "xxs" (ID only)
  *   ##query -> inline chip, "xs" (ID + type + subject)
@@ -32,8 +33,10 @@ export const MAX_TRIGGER_HASHES = TARGET_BY_HASH_COUNT.length;
 export function hashTargetFor(editor:AnyEditor, query:string):HashTarget {
   const { doc, selection } = editor.prosemirrorState;
   const queryStart = Math.max(0, selection.from - query.length);
-  const hashCount = trailingHashes(doc, queryStart) + leadingHashes(query);
+  return hashTargetForCount(trailingHashes(doc, queryStart) + leadingHashes(query));
+}
 
+export function hashTargetForCount(hashCount:number):HashTarget {
   return TARGET_BY_HASH_COUNT[hashCount - 1] ?? NO_TARGET;
 }
 
