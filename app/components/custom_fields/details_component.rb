@@ -37,7 +37,6 @@ module CustomFields
 
     ENTERPRISE_GUARDED = {
       "calculated_value" => { key: :calculated_values, image: "enterprise/calculated-values.png" },
-      "hierarchy" => { key: :custom_field_hierarchies, image: "enterprise/hierarchies.png" },
       "weighted_item_list" => { key: :weighted_item_lists, image: "enterprise/weighted_item_lists.png" }
     }.freeze
 
@@ -67,19 +66,11 @@ module CustomFields
     end
 
     def show_top_banner?
-      case custom_field.field_format
-      when "hierarchy", "weighted_item_list", "list"
-        persisted_cf_has_no_items_or_projects?
-      else
-        false
-      end
+      custom_field.hierarchical_list? && persisted_cf_has_no_items_or_projects?
     end
 
     def top_banner_text
-      case custom_field.field_format
-      when "hierarchy", "weighted_item_list", "list"
-        I18n.t("custom_fields.admin.notice.remember_items_and_projects")
-      end
+      I18n.t("custom_fields.admin.notice.remember_items_and_projects") if custom_field.hierarchical_list?
     end
 
     def persisted_cf_has_no_items_or_projects?
@@ -105,7 +96,7 @@ module CustomFields
     end
 
     def custom_field_has_no_items?
-      custom_field.hierarchical_list? && custom_field.top_level_items.empty?
+      custom_field.top_level_items.empty?
     end
   end
 end

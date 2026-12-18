@@ -32,6 +32,7 @@ module Admin
     module Hierarchy
       class ItemFormComponent < ApplicationComponent
         include OpTurbo::Streamable
+        include ::CustomFields::AdminRoutes
 
         def item_options
           {
@@ -47,7 +48,7 @@ module Admin
         def secondary_input_format
           field_format = root.custom_field.field_format
           case field_format
-          when "hierarchy"
+          when "list"
             :short
           when "weighted_item_list"
             :weight
@@ -62,27 +63,13 @@ module Admin
           @root ||= new_record? ? model.parent.root : model.root
         end
 
-        def project_custom_field_context?
-          root.custom_field.is_a?(ProjectCustomField)
-        end
-
         def new_record? = model.new_record?
 
-        def custom_field_id = root.custom_field_id
-
-        def url # rubocop:disable Metrics/AbcSize
-          parent = model.parent
-          position = model.sort_order
-          if project_custom_field_context?
-            if new_record?
-              new_child_admin_settings_project_custom_field_item_path(custom_field_id, parent, position:)
-            else
-              admin_settings_project_custom_field_item_path(custom_field_id, model)
-            end
-          elsif new_record?
-            new_child_custom_field_item_path(custom_field_id, parent, position:)
+        def url
+          if new_record?
+            new_child_custom_field_item_path(root.custom_field, model.parent, position: model.sort_order)
           else
-            custom_field_item_path(custom_field_id, model)
+            custom_field_item_path(root.custom_field, model)
           end
         end
       end

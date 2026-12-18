@@ -42,6 +42,18 @@ RSpec.describe Admin::CustomFields::Hierarchy::ItemComponent, type: :component,
     it "does not mark the item as project-specific" do
       expect(page).not_to have_test_selector("op-hierarchy-item--project")
     end
+
+    it "does not mark the item as default" do
+      expect(page).not_to have_test_selector("op-hierarchy-item--default")
+    end
+  end
+
+  context "for the default item" do
+    let(:item) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Germany", default_value: true) }
+
+    it "marks the item as default" do
+      expect(page).to have_test_selector("op-hierarchy-item--default", text: "Default")
+    end
   end
 
   context "for a project item" do

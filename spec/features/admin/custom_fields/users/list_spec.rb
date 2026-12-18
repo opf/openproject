@@ -34,12 +34,13 @@ RSpec.describe "users list custom fields", :js do
   let(:user) { create(:admin) }
   let(:section) { create(:user_custom_field_section, name: "Test section") }
   let(:cf_page) { Pages::Admin::Settings::UserCustomFields::Index.new }
+  let(:hierarchy_page) { Pages::CustomFields::Hierarchy.new }
 
   current_user { user }
 
   before { section }
 
-  it "has the options in the right order" do
+  it "has the values in the right order" do
     cf_page.visit!
     cf_page.click_to_create_new_custom_field "List"
 
@@ -52,44 +53,15 @@ RSpec.describe "users list custom fields", :js do
     expect(page).to have_text("Successful creation")
     expect(page).to have_field("multi_value", checked: true)
 
-    click_link "Values"
-    wait_for_network_idle
+    within_test_selector("user_attribute_detail_header") { click_on "Values" }
+    hierarchy_page.add_items("Windows", "Linux", "Solaris")
 
-    expect(page).to have_css(".custom-option-row", count: 1)
-    within all(".custom-option-row").last do
-      find(".custom-option-value input").set "Windows"
-      find(".custom-option-default-value input").set true
-    end
+    hierarchy_page.open_action_menu_for("Solaris")
+    click_on "Move to top"
 
-    retry_block do
-      page.find_test_selector("add-custom-option").click
-      expect(page).to have_css(".custom-option-row", count: 2)
-    end
-
-    within all(".custom-option-row").last do
-      find(".custom-option-value input").set "Linux"
-    end
-
-    retry_block do
-      page.find_test_selector("add-custom-option").click
-      expect(page).to have_css(".custom-option-row", count: 3)
-    end
-
-    within all(".custom-option-row").last do
-      find(".custom-option-value input").set "Solaris"
-      click_on accessible_name: "Move to top"
-    end
-
-    click_on "Save"
-
-    expect(page).to have_css(".custom-option-row", count: 3)
-    expect(page).to have_field("custom_field_custom_options_attributes_0_value", with: "Solaris")
-    expect(page).to have_field("custom_field_custom_options_attributes_1_value", with: "Windows")
-    expect(page).to have_field("custom_field_custom_options_attributes_2_value", with: "Linux")
-
-    expect(page).to have_field("custom_field_custom_options_attributes_0_default_value", checked: false)
-    expect(page).to have_field("custom_field_custom_options_attributes_1_default_value", checked: true)
-    expect(page).to have_field("custom_field_custom_options_attributes_2_default_value", checked: false)
+    hierarchy_page.expect_items("Solaris", "Windows", "Linux")
+    expect(CustomField.find_by!(name: "Operating System").top_level_items.pluck(:label))
+      .to eq(%w[Solaris Windows Linux])
   end
 
   it_behaves_like "expected fields for the User custom field's format", "List"

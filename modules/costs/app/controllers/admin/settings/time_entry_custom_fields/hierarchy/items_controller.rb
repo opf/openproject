@@ -27,12 +27,28 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module CustomOptions
-  class BaseContract < ::ModelContract
-    include AuthorizesProjectValueManagement
+module Admin
+  module Settings
+    module TimeEntryCustomFields
+      module Hierarchy
+        class ItemsController < Admin::CustomFields::Hierarchy::ItemsBaseController
+          menu_item :time_entry_custom_fields
 
-    private
+          private
 
-    def custom_field = model.custom_field
+          def custom_field_class
+            TimeEntryCustomField
+          end
+
+          def custom_field_page_title
+            t(:label_time_entry_custom_field_plural)
+          end
+
+          def section_label
+            t(:project_module_costs)
+          end
+        end
+      end
+    end
   end
 end

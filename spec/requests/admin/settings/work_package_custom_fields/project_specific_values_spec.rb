@@ -80,7 +80,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
 
         expect(response).to have_http_status(:ok)
         expect(page).to have_text("#{Project.model_name.human}: #{using_project.name}")
-        expect(page).to have_css("[data-test-selector='custom-field-project-value-#{custom_field.custom_options.first.id}']")
+        expect(page).to have_css("[data-test-selector='custom-field-project-value-#{custom_field.top_level_items.first.id}']")
       end
 
       it "names the custom field and the project being edited" do
@@ -120,7 +120,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
       end
 
       context "when project admins can no longer add values but the project already added some" do
-        before { create(:custom_option, custom_field:, value: "Own", project: using_project) }
+        before { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project) }
 
         it "warns that the existing values stay available instead" do
           get values_path
@@ -152,7 +152,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
     end
 
     describe "changing the values of a project", with_ee: %i[project_specific_list_values] do
-      let(:option) { custom_field.custom_options.first }
+      let(:option) { custom_field.top_level_items.first }
       let(:enabled_values) { custom_field.usable_values_in(using_project) }
 
       context "when the enterprise plan does not include project-specific values", with_ee: false do
@@ -172,7 +172,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
       end
 
       it "does not find a value of another custom field" do
-        post toggle_path.call(create(:list_wp_custom_field).custom_options.first), params: { value: "1" }
+        post toggle_path.call(create(:list_wp_custom_field).top_level_items.first), params: { value: "1" }
 
         expect(response).to have_http_status(:not_found)
       end
@@ -181,11 +181,11 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
         post enable_all_path
 
         expect(response).to redirect_to(values_path)
-        expect(enabled_values).to match_array(custom_field.custom_options)
+        expect(enabled_values).to match_array(custom_field.top_level_items)
       end
 
       it "disables all values" do
-        create(:project_specific_value_restriction, project: using_project, custom_option: option)
+        create(:project_specific_value_restriction, project: using_project, hierarchy_item: option)
         post disable_all_path
 
         expect(response).to redirect_to(values_path)
@@ -209,17 +209,17 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
         end
 
         it "adds the value to the project" do
-          post values_path, params: { label: "Own" }
+          post values_path, params: { label: "Own", parent_id: custom_field.hierarchy_root.id }
 
           expect(response).to redirect_to(values_path)
-          expect(custom_field.custom_options.find_by!(value: "Own").project).to eq(using_project)
+          expect(custom_field.top_level_items.find_by!(label: "Own").project).to eq(using_project)
         end
 
         it "shows the errors in the dialog" do
-          post values_path, params: { label: "" }, as: :turbo_stream
+          post values_path, params: { label: "", parent_id: custom_field.hierarchy_root.id }, as: :turbo_stream
 
           expect(response).to have_http_status(:unprocessable_content)
-          expect(custom_field.custom_options.where(project: using_project)).to be_empty
+          expect(custom_field.top_level_items.where(project: using_project)).to be_empty
         end
       end
 
@@ -275,7 +275,9 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
         let(:custom_field) do
           create(:list_wp_custom_field, types: [feature], possible_values: %w[A], allow_additional_project_values: true)
         end
-        let!(:own_option) { custom_field.custom_options.create!(value: "Own", project: using_project) }
+        let!(:own_option) do
+          create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project)
+        end
 
         it "edits the value in a dialog" do
           get edit_path.call(own_option), as: :turbo_stream
@@ -288,18 +290,18 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
           patch update_path.call(own_option), params: { label: "Renamed" }
 
           expect(response).to redirect_to(values_path)
-          expect(own_option.reload.value).to eq("Renamed")
+          expect(own_option.reload.label).to eq("Renamed")
         end
 
         it "shows the errors in the dialog" do
           patch update_path.call(own_option), params: { label: "A" }, as: :turbo_stream
 
           expect(response).to have_http_status(:unprocessable_content)
-          expect(own_option.reload.value).to eq("Own")
+          expect(own_option.reload.label).to eq("Own")
         end
 
         it "does not find a global value" do
-          get edit_path.call(custom_field.custom_options.find_by!(value: "A")), as: :turbo_stream
+          get edit_path.call(custom_field.top_level_items.find_by!(label: "A")), as: :turbo_stream
 
           expect(response).to have_http_status(:not_found)
         end
@@ -340,7 +342,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
       end
 
       it "makes the value global" do
-        own_option = custom_field.custom_options.create!(value: "Own", project: using_project)
+        own_option = create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project)
 
         post make_global_path.call(own_option)
 
@@ -349,8 +351,8 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
       end
 
       it "shows the error when the value cannot be made global" do
-        own_option = custom_field.custom_options.create!(value: "Own", project: using_project)
-        custom_field.custom_options.create!(value: "Own", project: other_project)
+        own_option = create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project)
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: other_project)
 
         post make_global_path.call(own_option)
 
@@ -360,7 +362,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
       end
 
       it "does not find a global value" do
-        post make_global_path.call(custom_field.custom_options.find_by!(value: "A"))
+        post make_global_path.call(custom_field.top_level_items.find_by!(label: "A"))
 
         expect(response).to have_http_status(:not_found)
       end
@@ -371,7 +373,9 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
         let(:custom_field) do
           create(:list_wp_custom_field, types: [feature], possible_values: %w[A], allow_additional_project_values: true)
         end
-        let!(:own_option) { custom_field.custom_options.create!(value: "Own", project: using_project) }
+        let!(:own_option) do
+          create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project)
+        end
         let!(:custom_value) do
           create(:work_package_custom_value, custom_field:, value: own_option.id,
                                              customized: create(:work_package, project: using_project, type: feature))
@@ -385,7 +389,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
         end
 
         it "does not offer to delete a global value" do
-          get deletion_dialog_path.call(custom_field.custom_options.find_by!(value: "A")), as: :turbo_stream
+          get deletion_dialog_path.call(custom_field.top_level_items.find_by!(label: "A")), as: :turbo_stream
 
           expect(response).to have_http_status(:not_found)
         end
@@ -394,33 +398,24 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
           delete destroy_path.call(own_option)
 
           expect(response).to redirect_to(values_path)
-          expect(CustomOption.exists?(own_option.id)).to be(false)
+          expect(CustomField::Hierarchy::Item.exists?(own_option.id)).to be(false)
           expect(CustomValue.exists?(custom_value.id)).to be(false)
         end
 
-        it "shows the error when deleting the last value of the custom field" do
-          custom_field.custom_options.where(project_id: nil).delete_all
-
-          delete destroy_path.call(own_option)
-
-          expect(response).to redirect_to(values_path)
-          expect(flash[:error]).to eq(I18n.t("activerecord.errors.models.custom_field.at_least_one_custom_option"))
-          expect(CustomOption.exists?(own_option.id)).to be(true)
-        end
-
         it "does not find a global value" do
-          delete destroy_path.call(custom_field.custom_options.find_by!(value: "A"))
+          delete destroy_path.call(custom_field.top_level_items.find_by!(label: "A"))
 
           expect(response).to have_http_status(:not_found)
         end
 
         it "does not find a value of another project" do
-          foreign_option = create(:custom_option, custom_field:, value: "Foreign", project: other_project)
+          foreign_option = create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign",
+                                                   project: other_project)
 
           delete destroy_path.call(foreign_option)
 
           expect(response).to have_http_status(:not_found)
-          expect(CustomOption.exists?(foreign_option.id)).to be(true)
+          expect(CustomField::Hierarchy::Item.exists?(foreign_option.id)).to be(true)
         end
       end
 
@@ -452,7 +447,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
       end
 
       it "does not delete a value of the project" do
-        option = create(:custom_option, custom_field:, value: "Own", project: using_project)
+        option = create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project)
 
         delete destroy_path.call(option)
 
@@ -478,7 +473,9 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
 
     context "when project admins can no longer add values but the project already added some",
             with_ee: %i[project_specific_list_values] do
-      let!(:own_option) { create(:custom_option, custom_field:, value: "Own", project: using_project) }
+      let!(:own_option) do
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project)
+      end
       let(:edit_path) do
         edit_admin_settings_work_package_custom_field_project_specific_value_path(custom_field, using_project, own_option.id)
       end
@@ -497,7 +494,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
         patch destroy_path.call(own_option), params: { label: "Renamed" }
 
         expect(response).to have_http_status(:not_found)
-        expect(own_option.reload.value).to eq("Own")
+        expect(own_option.reload.label).to eq("Own")
       end
 
       it "does not make the value available to all projects" do
@@ -511,7 +508,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
         delete destroy_path.call(own_option)
 
         expect(response).to redirect_to(values_path)
-        expect(CustomOption.exists?(own_option.id)).to be(false)
+        expect(CustomField::Hierarchy::Item.exists?(own_option.id)).to be(false)
       end
     end
   end

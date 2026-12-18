@@ -27,7 +27,28 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module CustomOptions
-  class CreateService < ::BaseServices::Create
+module Admin
+  module Settings
+    module GroupCustomFields
+      module Hierarchy
+        class ItemsController < Admin::CustomFields::Hierarchy::ItemsBaseController
+          menu_item :group_custom_fields
+
+          private
+
+          def custom_field_class
+            GroupCustomField
+          end
+
+          def custom_field_page_title
+            t(:label_group_attributes_plural)
+          end
+
+          def section_label
+            t(:label_user_and_permission)
+          end
+        end
+      end
+    end
   end
 end

@@ -50,19 +50,6 @@ module CustomFields
       op_routes.public_send(:"admin_settings_#{cf_singular(custom_field)}_path", custom_field)
     end
 
-    def list_item_path(custom_field, *, **)
-      op_routes.public_send(:"list_items_admin_settings_#{cf_singular(custom_field)}_path", custom_field)
-    end
-
-    def delete_option_path(custom_field, custom_option)
-      op_routes.public_send(:"delete_option_of_admin_settings_#{cf_singular(custom_field)}_path",
-                            custom_field.id || 0, custom_option.id || 0)
-    end
-
-    def reorder_alphabetical_path(custom_field)
-      op_routes.public_send(:"reorder_alphabetical_admin_settings_#{cf_singular(custom_field)}_path", custom_field)
-    end
-
     def projects_path(custom_field)
       op_routes.public_send(:"projects_admin_settings_#{cf_singular(custom_field)}_path", custom_field)
     end
@@ -89,6 +76,38 @@ module CustomFields
 
     def deletion_dialog_path(custom_field, *, **)
       op_routes.public_send(:"deletion_dialog_admin_settings_#{cf_singular(custom_field)}_path", custom_field)
+    end
+
+    def custom_field_items_path(custom_field)
+      op_routes.public_send(:"admin_settings_#{cf_singular(custom_field)}_items_path", custom_field)
+    end
+
+    def custom_field_item_path(custom_field, item)
+      op_routes.public_send(:"admin_settings_#{cf_singular(custom_field)}_item_path", custom_field, item)
+    end
+
+    def new_child_custom_field_item_path(custom_field, item, position:)
+      op_routes.public_send(:"new_child_admin_settings_#{cf_singular(custom_field)}_item_path", custom_field, item, position:)
+    end
+
+    def edit_custom_field_item_path(custom_field, item)
+      op_routes.public_send(:"edit_admin_settings_#{cf_singular(custom_field)}_item_path", custom_field, item)
+    end
+
+    def move_custom_field_item_path(custom_field, item)
+      op_routes.public_send(:"move_admin_settings_#{cf_singular(custom_field)}_item_path", custom_field, item)
+    end
+
+    def change_parent_custom_field_item_path(custom_field, item)
+      op_routes.public_send(:"change_parent_admin_settings_#{cf_singular(custom_field)}_item_path", custom_field, item)
+    end
+
+    def delete_custom_field_item_path(custom_field, item)
+      op_routes.public_send(:"delete_admin_settings_#{cf_singular(custom_field)}_item_path", custom_field, item)
+    end
+
+    def item_actions_custom_field_item_path(custom_field, item)
+      op_routes.public_send(:"item_actions_admin_settings_#{cf_singular(custom_field)}_item_path", custom_field, item)
     end
 
     private
