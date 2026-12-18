@@ -186,5 +186,5 @@ properties:
         type: boolean
         description: |-
           When set to true, creating the work package does not assign the default assignee of its categories.
-          Ignored if the request already sets an assignee.
+          Ignored if the request already sets an assignee. Applies on creation only and is ignored on update.
         default: false

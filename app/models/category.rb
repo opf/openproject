@@ -37,7 +37,7 @@ class Category < ApplicationRecord
   scope :alphabetical, -> { order(arel_table[:name].lower, arel_table[:id]) }
 
   def self.eligible_default_assignees(category_ids, project)
-    Principal.possible_assignee(project).where(id: where(id: category_ids).select(:assigned_to_id))
+    Principal.possible_assignee(project).where(id: where(project_id: project.id, id: category_ids).select(:assigned_to_id))
   end
 
   validates :name,

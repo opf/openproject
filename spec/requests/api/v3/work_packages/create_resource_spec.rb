@@ -361,6 +361,22 @@ RSpec.describe "API v3 Work package resource",
           expect(created_work_package.assigned_to).to be_nil
         end
       end
+
+      context "when the skip marker is the string false" do
+        let(:meta) { { skipDefaultAssignee: "false" } }
+
+        it "still assigns the default assignee of the category" do
+          expect(created_work_package.assigned_to).to eq(category_assignee)
+        end
+      end
+
+      context "when the skip marker is the string true" do
+        let(:meta) { { skipDefaultAssignee: "true" } }
+
+        it "still assigns the default assignee of the category" do
+          expect(created_work_package.assigned_to).to eq(category_assignee)
+        end
+      end
     end
 
     describe "targetVersions" do
