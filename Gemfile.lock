@@ -1457,7 +1457,7 @@ GEM
       logger
     text-hyphen (1.6.0)
     thor (1.5.0)
-    timecop (0.9.11)
+    timecop (0.9.12)
     timeout (0.6.1)
     tpm-key_attestation (0.14.2)
       bindata (~> 2.4)
@@ -1792,7 +1792,7 @@ DEPENDENCIES
   sys-filesystem (~> 1.6.0)
   table_print (~> 1.6.0)
   test-prof (~> 1.6.4)
-  timecop (~> 0.9.0)
+  timecop (~> 0.9.12)
   ttfunk (~> 1.7.0)
   turbo-rails (~> 2.0.20)
   turbo_power (~> 0.8.0)
@@ -2313,7 +2313,7 @@ CHECKSUMS
   test-prof (1.6.4) sha256=95dd0cab62fde10ce61c41778b925a0def41bd6f58252fab2576b4cfcc25fb1d
   text-hyphen (1.6.0) sha256=77561dfd4870b77906758d33f06ef8608e168657247ee76c3a4ce43b0aa81293
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
-  timecop (0.9.11) sha256=41284dc6e5041f2184f781ace766f942108c842f8d8c1386a26e6343decc7542
+  timecop (0.9.12) sha256=f6848df2b1c54a3a4172db519f00c5cccd8e7ca91670f7940217b67f998b6ce7
   timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
   tpm-key_attestation (0.14.2) sha256=3c994239f643822efe67a9cfbbfc357d0cd037a8662d5abb45d4dd79dce0e93c
   track_open_instances (0.1.15) sha256=7f0e48821e6b4c881daaa40fb1583e308937c22a9c84883c150b399c3b5c3029

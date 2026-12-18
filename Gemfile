@@ -314,7 +314,7 @@ group :test do
   gem "selenium-webdriver", "~> 4.53"
 
   gem "fuubar", "~> 2.5.0", require: false
-  gem "timecop", "~> 0.9.0"
+  gem "timecop", "~> 0.9.12"
 
   # Record your test suite's HTTP interactions and replay them during future test runs for fast, deterministic, accurate tests.
   gem "vcr"
