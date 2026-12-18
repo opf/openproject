@@ -112,8 +112,8 @@ describe('CategoriesEditFieldComponent assignee resolution', () => {
       resolve.mockResolvedValue({ action: 'keep' } satisfies CategoryAssigneeOutcome);
     });
 
-    it('resolves once for the same selection and assignee', async () => {
-      await internals().resolveOnSubmit();
+    it('resolves once for the same selection and assignee, also while the first run is pending', async () => {
+      await Promise.all([internals().resolveOnSubmit(), internals().resolveOnSubmit()]);
       await internals().resolveOnSubmit();
 
       expect(resolve).toHaveBeenCalledTimes(1);

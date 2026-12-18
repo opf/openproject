@@ -132,6 +132,51 @@ describe('CategoryAssigneeConflictService', () => {
     vi.useRealTimers();
   });
 
+  it('removes a leftover dialog before asking and waits for its own answer', async () => {
+    mountDialog();
+    const orphanDisconnect = new MutationObserver(() => {
+      orphanDisconnect.disconnect();
+      document.dispatchEvent(new CustomEvent('op:category-assignee-conflict:resolved', { detail: { action: 'keep' } }));
+    });
+    orphanDisconnect.observe(document.body, { childList: true });
+
+    const outcome = service.resolve('p', ['1', '2'], null);
+    const settled = vi.fn();
+    void outcome.then(settled);
+    await flush();
+    await flush();
+
+    expect(requestStream).toHaveBeenCalledTimes(1);
+    expect(settled).not.toHaveBeenCalled();
+
+    document.dispatchEvent(new CustomEvent('op:category-assignee-conflict:resolved', {
+      detail: { action: 'assign', assigneeId: '4', assigneeName: 'Di' },
+    }));
+    await expect(outcome).resolves.toMatchObject({ action: 'assign', assignee: { id: '4' } });
+  });
+
+  it('starts no observer or timer when the answer arrived before the stream request resolved', async () => {
+    vi.useFakeTimers();
+    let finishRequest:() => void = () => undefined;
+    requestStream.mockReturnValue(new Promise((resolve) => {
+      finishRequest = () => resolve({ html: '', headers: new Headers() });
+    }));
+    const observe = vi.spyOn(MutationObserver.prototype, 'observe');
+
+    const outcome = service.resolve('p', ['1', '2'], null);
+    await vi.advanceTimersByTimeAsync(0);
+    document.dispatchEvent(new CustomEvent('op:category-assignee-conflict:resolved', { detail: { action: 'keep' } }));
+    await expect(outcome).resolves.toEqual({ action: 'keep' });
+
+    finishRequest();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(observe).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+    vi.useRealTimers();
+    observe.mockRestore();
+  });
+
   it('runs overlapping resolutions one after another', async () => {
     const first = service.resolve('p', ['1', '2'], null);
     const second = service.resolve('p', ['3', '4'], null);

@@ -98,7 +98,14 @@ export class CategoryAssigneeConflictService {
     return { action: 'none' };
   }
 
-  private askUser(url:string):Promise<CategoryAssigneeOutcome> {
+  private async askUser(url:string):Promise<CategoryAssigneeOutcome> {
+    const orphan = dialogElement();
+    if (orphan) {
+      orphan.remove();
+      // Lets the orphan's controller disconnect before this ask starts listening.
+      await new Promise((resolve) => { setTimeout(resolve, 0); });
+    }
+
     return new Promise<CategoryAssigneeOutcome>((resolve, reject) => {
       const listeners = new AbortController();
       const watch:{ observer?:MutationObserver; mountTimer?:ReturnType<typeof setTimeout>; seen:boolean } = { seen: false };
@@ -107,7 +114,9 @@ export class CategoryAssigneeConflictService {
         watch.observer?.disconnect();
         clearTimeout(watch.mountTimer);
       };
+      let settled = false;
       const settle = (outcome:CategoryAssigneeOutcome) => {
+        settled = true;
         cleanup();
         resolve(outcome);
       };
@@ -150,6 +159,8 @@ export class CategoryAssigneeConflictService {
       this.turboRequests
         .requestStream(url)
         .then(() => {
+          if (settled) return;
+
           watch.observer?.observe(document.body, { childList: true, subtree: true });
           checkDialog();
           if (!watch.seen) watch.mountTimer = setTimeout(() => settle({ action: 'keep' }), DIALOG_MOUNT_WINDOW_MS);

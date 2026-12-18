@@ -55,6 +55,12 @@ RSpec.describe WorkPackages::Categories::AssigneeConflictDialogComponent, type: 
       expect(rendered).to have_checked_field("Assign to")
       expect(rendered).to have_unchecked_field("Keep assignee empty")
       expect(rendered).to have_select("Default assignee", options: ["#{alice.name} (Alpha)", "#{bob.name} (Beta)"])
+      expect(rendered).to have_text("The default assignees of the selected categories are ignored")
+      expect(rendered).to have_text("Select which of the default assignees to use")
+    end
+
+    it "renders Apply disabled until the dialog controller connects" do
+      expect(rendered).to have_button("Apply", disabled: true)
     end
   end
 
@@ -113,6 +119,8 @@ RSpec.describe WorkPackages::Categories::AssigneeConflictDialogComponent, type: 
 
     it "names the category in the question" do
       expect(rendered).to have_text("The category Alpha has a different default assignee. Who should be assigned?")
+      expect(rendered).to have_text("The default assignee of the selected category is ignored")
+      expect(rendered).to have_text("Assigns the default assignee of the category")
     end
   end
 end
