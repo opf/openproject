@@ -1,0 +1,65 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= component_wrapper(data: { test_selector: "versions-and-categories" }) do %>
+  <% if merged? %>
+    <%= render(WorkPackages::Admin::Settings::NoticeBoxComponent.new(heading: scoped_t(:"recent_changes.heading"), heading_tag: :h2)) do |box| %>
+      <% box.with_row(icon: :check, color: :success) { scoped_t(:"recent_changes.target_versions") } %>
+      <% box.with_row(icon: :check, color: :success) { scoped_t(:"recent_changes.categories") } %>
+      <% box.with_row(icon: :info) { scoped_t(:"recent_changes.documentation_html", link: documentation_url) } %>
+    <% end %>
+  <% else %>
+    <%=
+      render(Primer::Alpha::Banner.new(scheme: :warning, mb: 3)) do |banner|
+        banner.with_action_button(
+          tag: :a,
+          scheme: :invisible,
+          href: documentation_url,
+          target: "_blank",
+          rel: "noopener"
+        ) { scoped_t(:"banner.button_more_information") }
+
+        scoped_t(:"banner.message")
+      end
+    %>
+
+    <%=
+      render(Primer::Beta::Subhead.new) do |component|
+        component.with_heading(tag: :h3, size: :medium) { scoped_t(:"target_versions.heading") }
+      end
+    %>
+    <%= render(WorkPackages::Admin::Settings::TargetVersionsSectionComponent.new(state: target_versions_state)) %>
+
+    <%=
+      render(Primer::Beta::Subhead.new(mt: 3)) do |component|
+        component.with_heading(tag: :h3, size: :medium) { scoped_t(:"categories.heading") }
+      end
+    %>
+    <%= render(WorkPackages::Admin::Settings::CategoriesSectionComponent.new(state: categories_state)) %>
+  <% end %>
+<% end %>
