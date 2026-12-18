@@ -46,7 +46,7 @@ RSpec.describe Import::JiraClient do
     it "gives every error a reason" do
       expect(Import::JiraClient::Error.new.reason).to eq(:unexpected_error)
       expect(Import::JiraClient::ConnectionError.new.reason).to eq(:unreachable)
-      expect(Import::JiraClient::SsrfError.new.reason).to eq(:ssrf_blocked)
+      expect(Import::JiraClient::SsrfError.new.reason).to eq(:ssrf_filtered)
       expect(Import::JiraClient::SslError.new.reason).to eq(:ssl_error)
       expect(Import::JiraClient::ConnectionTimeoutError.new.reason).to eq(:timeout)
       expect(Import::JiraClient::ParseError.new.reason).to eq(:invalid_response)
