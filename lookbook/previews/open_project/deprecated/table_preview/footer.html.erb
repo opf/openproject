@@ -10,51 +10,11 @@
       </colgroup>
       <thead>
       <tr>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort asc">
-                  First
-                </span>
-            </div>
-          </div>
-        </th>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort asc">
-                  Second
-                </span>
-            </div>
-          </div>
-        </th>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort desc">
-                  Third
-                </span>
-            </div>
-          </div>
-        </th>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort desc">
-                  Fourth
-                </span>
-            </div>
-          </div>
-        </th>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort desc">
-                  Fifth
-                </span>
-            </div>
-          </div>
-        </th>
+        <%= render OpPrimer::TableHeaderCellComponent.new(caption: "First", order: :asc) %>
+        <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Second", order: :asc) %>
+        <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Third", order: :desc) %>
+        <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Fourth", order: :desc) %>
+        <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Fifth", order: :desc) %>
       </tr>
       </thead>
       <tbody>

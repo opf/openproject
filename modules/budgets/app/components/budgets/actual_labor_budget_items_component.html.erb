@@ -12,42 +12,10 @@
           </colgroup>
           <thead>
           <tr>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= TimeEntry.human_attribute_name(:work_package) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= TimeEntry.human_attribute_name(:hours) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= TimeEntry.human_attribute_name(:user) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th class="currency">
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= TimeEntry.human_attribute_name(:costs) %>
-                  </span>
-                </div>
-              </div>
-            </th>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: TimeEntry.human_attribute_name(:work_package)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: TimeEntry.human_attribute_name(:hours)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: TimeEntry.human_attribute_name(:user)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: TimeEntry.human_attribute_name(:costs), class: "currency") %>
           </tr>
           </thead>
           <tbody>

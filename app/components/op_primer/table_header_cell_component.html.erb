@@ -1,0 +1,14 @@
+<% cell_content = capture do %>
+  <div class="<%= content_class %>">
+    <% if content? %>
+      <%= content %>
+    <% elsif icon %>
+      <%= render Primer::Beta::Octicon.new(icon:) %><span class="sr-only"><%= caption %></span>
+    <% else %>
+      <%= caption %><%= render SortIndicatorComponent.new(order:) %>
+    <% end %>
+  </div>
+<% end %>
+<%= content_tag(:th, **th_arguments) do %>
+  <%= href ? content_tag(:a, cell_content, **link_arguments) : cell_content %>
+<% end %>
