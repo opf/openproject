@@ -25,6 +25,7 @@ The following guides will help you through the different stages of your Jira mig
 | [Jira migration framework](./jira-migration-framework/) | Learn how to plan and prepare your organization's transition from Jira to OpenProject. |
 | [Jira Migrator](./jira-migrator/)                       | Learn how to configure and use the Jira Migrator to import your Jira data into OpenProject. |
 | [Jira migration FAQ](./faq/)                            | Find answers to frequently asked questions about migrating from Jira to OpenProject. |
+| [Combined Confluence & Jira migration](./combined-confluence-and-jira-migration/) | Learn how to preserve links between Jira issues and Confluence pages when migrating to OpenProject and XWiki. |
 
 ## Import Jira data into OpenProject
 
@@ -36,7 +37,7 @@ For detailed information about supported Jira versions, available data, technica
 
 ## Further resources
 
-- [Getting started with OpenProject]()
-- [OpenProject user guide]()
-- [System admin guide]()
-- [Installation and operations guide]()
+- [Getting started with OpenProject](../getting-started/)
+- [OpenProject user guide](../user-guide/)
+- [System admin guide](../system-admin-guide/)
+- [Installation and operations guide](../installation-and-operations/)

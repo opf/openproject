@@ -1,6 +1,6 @@
 ---
 sidebar_navigation:
-  title: Jira migrator
+  title: Jira Migrator
   priority: 90
 description: Step-by-step guide for migrating from Jira Server and Data Center to OpenProject using the Jira Migrator. Supported data types, limitations, and best practices for a successful migration.
 keywords: Jira, Jira Migrator, Jira migration, Jira Server, Jira Data Center, Import tool, Migration, Migration guide 
@@ -31,8 +31,6 @@ With the [end of life for Jira Data Center](https://www.openproject.org/blog/jir
 
 > [!WARNING]
 > This feature is under active development. Please only use it in test setups. We inform you about our progress and our recommendations when you can use it in production setups.
-
-For concise answers to common questions, see the [Jira migration FAQ](./faq/).
 
 ## Data covered by the Jira Migrator
 
@@ -178,7 +176,7 @@ A check with a warning shows one of these warning codes:
 | `WRN_JIRA_CLOUD`          | The server is Jira Cloud, which is not supported yet. The import might not work as expected. |
 
 > [!IMPORTANT]
-> If your Jira instance is hosted on a private or internal network (e.g., a corporate intranet), the connection check fails with `ERR_SSRF_BLOCKED`, because OpenProject blocks outbound requests to non-public IP addresses by default. This is a security measure to prevent SSRF attacks. To allow connections to internal IP addresses, configure the `OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST` environment variable and restart OpenProject. See [SSRF protection](../configuration/ssrf-protection/) for details.
+> If your Jira instance is hosted on a private or internal network (e.g., a corporate intranet), the connection check fails with `ERR_SSRF_BLOCKED`, because OpenProject blocks outbound requests to non-public IP addresses by default. This is a security measure to prevent SSRF attacks. To allow connections to internal IP addresses, configure the `OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST` environment variable and restart OpenProject. See [SSRF protection](../../installation-and-operations/configuration/ssrf-protection/) for details.
 
 ![Connection check report for a Jira configuration](openproject_admin_import_jira_import_new_config_test.png)
 
@@ -342,7 +340,7 @@ The run history provides a chronological overview of changes to the import run. 
 
 ### View import logs
 
-Import runs are processed by background workers. See [Displaying and filtering log files](../operation/monitoring/#displaying-and-filtering-log-files) to find their logs.
+Import runs are processed by background workers. See [Displaying and filtering log files](../../installation-and-operations/operation/monitoring/#displaying-and-filtering-log-files) to find their logs.
 
 Each log line of an import run is tagged with `jira_import_id`, the last number in the URL of the run's page. Filter by it to follow one run, for example `jira_import_id:42`. The run ends with `Import finished in <duration>` or `Import failed in stage <number> after <duration>`.
 
@@ -351,7 +349,7 @@ Log levels:
 - `error`: what made the import fail, including the issue or object that caused it
 - `warn`: data that was skipped or changed while the import continued
 - `info` (default): import progress, such as each stage and job starting and finishing
-- `debug`: every imported object. This produces a lot of output, so [raise the log level](../operation/monitoring/#raising-the-log-level) to `debug` only while investigating.
+- `debug`: every imported object. This produces a lot of output, so [raise the log level](../../installation-and-operations/operation/monitoring/#raising-the-log-level) to `debug` only while investigating.
 
 
 ## Best practices for Jira migrations
