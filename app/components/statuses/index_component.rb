@@ -29,7 +29,6 @@
 
 module Statuses
   class IndexComponent < ApplicationComponent
-    include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
 
     options :statuses
