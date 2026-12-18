@@ -27,38 +27,27 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module ResourcePlannerViews::UserCardList
-  class UtilizationBarComponent < ApplicationComponent
-    include OpPrimer::ComponentHelpers
-
-    def initialize(value:)
-      super
-
-      @value = value
+module ResourceAllocations
+  class Utilization
+    def initialize(users:, range:)
+      @users = users
+      @range = range
+      @calendars = WorkingTimeCalendars.new(users:, range:)
     end
 
-    def render?
-      !@value.nil?
+    def scheduled_minutes(user)
+      scheduled_minutes_by_user.fetch(user.id, 0)
     end
 
-    def label
-      helpers.number_to_percentage(@value, precision: 0)
+    # Nil for a user without a working schedule, whose capacity is unknown.
+    def capacity_minutes(user)
+      @calendars.for(user)&.total
     end
 
     private
 
-    def bar_percentage
-      @value.clamp(0, 100)
-    end
-
-    def bar_color
-      if @value > 100
-        :danger_emphasis
-      elsif @value == 100
-        :success_emphasis
-      else
-        :accent_emphasis
-      end
+    def scheduled_minutes_by_user
+      @scheduled_minutes_by_user ||= ScheduledEntry.where(user: @users, allocated_on: @range).group(:user_id).sum(:minutes)
     end
   end
 end

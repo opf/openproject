@@ -27,33 +27,39 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "rails_helper"
-
-RSpec.describe ResourcePlannerViews::UserCardList::UtilizationBarComponent, type: :component do
-  def bar(value) = described_class.new(value:)
-
-  it "renders nothing without a value" do
-    render_inline(bar(nil))
-
-    expect(page).to have_no_test_selector("utilization-bar")
-  end
-
-  describe "the bar color and width by utilization" do
-    it "is accent and proportional below 100%" do
-      expect(bar(34).send(:bar_color)).to eq(:accent_emphasis)
-      expect(bar(34).send(:bar_percentage)).to eq(34)
+module ResourceAllocations
+  class WorkingTimeCalendars
+    def initialize(users:, range:)
+      @users = users
+      @range = range
+      @calendars = {}
     end
 
-    it "is success exactly at 100%" do
-      expect(bar(100).send(:bar_color)).to eq(:success_emphasis)
+    # Nil for a user without a working schedule, whose capacity is unknown.
+    def for(user)
+      working_hours = working_hours_by_user[user.id]
+      return if working_hours.nil?
+
+      @calendars[user.id] ||=
+        WorkingTimeCalendar.new(user:, range: @range, working_hours:, global_non_working_days:,
+                                non_working_ranges: non_working_ranges_by_user.fetch(user.id, []))
     end
 
-    it "is danger and capped at 100% above full, while the label keeps the real ratio" do
-      expect(bar(150).send(:bar_color)).to eq(:danger_emphasis)
-      expect(bar(150).send(:bar_percentage)).to eq(100)
+    private
 
-      render_inline(bar(150))
-      expect(page).to have_css("[data-test-selector='utilization-bar'][aria-label='150%']")
+    def working_hours_by_user
+      @working_hours_by_user ||= UserWorkingHours.where(user: @users).order(:valid_from).group_by(&:user_id)
+    end
+
+    def non_working_ranges_by_user
+      @non_working_ranges_by_user ||=
+        UserNonWorkingTime.where(user: @users).overlapping(@range)
+                          .group_by(&:user_id)
+                          .transform_values { |times| times.map { |time| time.start_date..time.end_date } }
+    end
+
+    def global_non_working_days
+      @global_non_working_days ||= NonWorkingDay.for_dates(@range).pluck(:date).to_set
     end
   end
 end
