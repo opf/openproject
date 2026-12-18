@@ -64,7 +64,8 @@ class WorkPackage < ApplicationRecord
   belongs_to :responsible, class_name: "Principal", optional: true
   belongs_to :project_phase_definition, class_name: "Project::PhaseDefinition", optional: true
   belongs_to :priority, class_name: "IssuePriority"
-  belongs_to :category, class_name: "Category", optional: true
+  # replaced by has_many :categories @app/models/work_package/categories.rb
+  # belongs_to :category, class_name: "Category", optional: true
 
   has_many :time_entries, dependent: :delete_all, inverse_of: :entity, as: :entity
   has_many :file_links, dependent: :delete_all, class_name: "Storages::FileLink", as: :container
@@ -679,9 +680,10 @@ class WorkPackage < ApplicationRecord
 
   # Default assignment based on category
   def default_assign
-    if assigned_to.nil? && category&.assigned_to
-      self.assigned_to = category.assigned_to
-    end
+    # TODO: this should be revisited on FND-291
+    # The behaviour right now is not correct
+    category_assignee = effective_category&.assigned_to
+    self.assigned_to = category_assignee if assigned_to.nil? && category_assignee
   end
 
   # Closes duplicates if the work_package is being closed
