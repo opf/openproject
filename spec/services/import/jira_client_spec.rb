@@ -449,6 +449,34 @@ RSpec.describe Import::JiraClient do
     end
   end
 
+  describe "#jira_software_available?", :webmock do
+    include_context "with ssrf stubs"
+
+    let(:service_management) { { "key" => "jira-servicedesk", "defined" => true } }
+
+    before do
+      stub_request(:get, "#{url}/rest/api/2/applicationrole").to_return(status: 200, body: roles.to_json)
+    end
+
+    context "when Jira Software is installed and licensed" do
+      let(:roles) { [service_management, { "key" => "jira-software", "defined" => true }] }
+
+      it { is_expected.to be_jira_software_available }
+    end
+
+    context "when only Jira Service Management is installed" do
+      let(:roles) { [service_management] }
+
+      it { is_expected.not_to be_jira_software_available }
+    end
+
+    context "when Jira Software is licensed but not installed" do
+      let(:roles) { [service_management, { "key" => "jira-software", "defined" => false }] }
+
+      it { is_expected.not_to be_jira_software_available }
+    end
+  end
+
   describe "#boards", :webmock do
     include_context "with ssrf stubs"
 
