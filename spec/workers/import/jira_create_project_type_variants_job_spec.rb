@@ -39,8 +39,8 @@ RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
 
   before do
     create_project_role
-    create_types
     create_statuses
+    create_types
     create_project
   end
 
