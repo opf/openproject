@@ -178,8 +178,9 @@ $ck-dropdown-list-item-max-width: calc(var(--ck-dropdown-max-width, 75vw) - 1rem
 .ck tr .ck-editor__nested-editable
   border: 1px solid var(--ck-color-base-border)
 
+// CKEditor colors .ck-icon__fill parts per option, e.g. the highlight markers and pens
 .ck-icon_inherit-color
-  path
+  path:not(.ck-icon__fill)
     fill: var(--body-font-color) !important
 
 .ck.ck-balloon-panel.ck-powered-by-balloon
