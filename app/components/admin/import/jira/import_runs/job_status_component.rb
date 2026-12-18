@@ -52,20 +52,10 @@ module Admin::Import::Jira::ImportRuns
           render(Primer::Box.new(display: :flex, align_items: :center, justify_content: :space_between)) do
             concat(render(Primer::Box.new(display: :flex, align_items: :center, style: "gap: 8px;")) do
               concat(render(Primer::Beta::Text.new(font_weight: :bold)) { @active_job.text })
-              if @progressable && @total.to_i > 0
-                concat(render(Primer::Beta::Text.new(color: :muted)) do
-                  "(#{@current}/#{@total})"
-                end)
-              end
+              concat(counter)
             end)
             concat(render(Primer::Box.new(display: :flex, align_items: :center, style: "gap: 8px;")) do
-              concat(
-                if @job.status == :running
-                  render(OpPrimer::SpinnerIconComponent.new)
-                else
-                  render(Primer::Beta::Octicon.new(**job_status_icon(@job.status)))
-                end
-              )
+              concat(status_icon)
               concat(progress_bar)
             end)
           end
@@ -75,22 +65,39 @@ module Admin::Import::Jira::ImportRuns
 
     private
 
-    def progress_bar
-      render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |c|
-        c.with_item(percentage: progress_percentage, bg: progress_color)
+    def failed? = @job.status == :discarded
+    def succeeded? = @job.status == :succeeded
+
+    def show_counter?
+      @progressable && @total.to_i > 0
+    end
+
+    def counter
+      return unless show_counter?
+
+      render(Primer::Beta::Text.new(color: :muted, test_selector: "job-counter")) do
+        if failed?
+          I18n.t(:"admin.jira.run.wizard.job_stopped", current: @current, total: @total)
+        else
+          "(#{@current}/#{@total})"
+        end
       end
     end
 
-    def progress_percentage
-      return 100 if @job.status == :succeeded
-
-      @percentage || 0
+    def status_icon
+      if @job.status == :running
+        render(OpPrimer::SpinnerIconComponent.new)
+      else
+        render(Primer::Beta::Octicon.new(**job_status_icon(@job.status)))
+      end
     end
 
-    def progress_color
-      return :danger_emphasis if @job.status == :discarded
-
-      :success_emphasis
+    def progress_bar
+      progress_percentage = succeeded? ? 100 : @percentage
+      progress_color = failed? ? :danger_emphasis : :success_emphasis
+      render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |c|
+        c.with_item(percentage: progress_percentage || 0, bg: progress_color)
+      end
     end
   end
 end

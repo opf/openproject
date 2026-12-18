@@ -44,14 +44,24 @@ RSpec.describe Admin::Import::Jira::ImportRuns::JobStatusComponent, type: :compo
       expect(page).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 43.8%']")
       expect(page).to have_no_css(".Progress-item.color-bg-danger-emphasis")
     end
+
+    it "shows a progress counter" do
+      counter = find_test_selector("job-counter")
+      expect(counter).to have_text("(113/258)")
+      expect(counter).to have_no_text("Stopped")
+    end
   end
 
-  context "with a succeeded job" do
+  context "with a succeeded job without progress" do
     let(:status) { :succeeded }
     let(:job_attributes) { { text: "Successful job" } }
 
     it "shows a full bar in the success color" do
       expect(page).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 100%']")
+    end
+
+    it "does not show a counter" do
+      expect(page).to have_no_test_selector("job-counter")
     end
   end
 
@@ -63,6 +73,19 @@ RSpec.describe Admin::Import::Jira::ImportRuns::JobStatusComponent, type: :compo
     it "shows the progress reached before failing in the danger color" do
       expect(page).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 97.7%']")
       expect(page).to have_no_css(".Progress-item.color-bg-success-emphasis")
+    end
+
+    it "shows where the job stopped" do
+      counter = find_test_selector("job-counter")
+      expect(counter).to have_text("(Stopped at 170/174)")
+    end
+
+    context "when it failed before processing its first item" do
+      let(:progress) { { current: 0, total: 0, percentage: 0 } }
+
+      it "shows no counter" do
+        expect(page).to have_no_test_selector("job-counter")
+      end
     end
   end
 end

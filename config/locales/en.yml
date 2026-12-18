@@ -1950,6 +1950,7 @@ en:
               While in review, you have an option to revert or approve the import. After approving the import reverting will no longer be possible.
               Therefore, please, make sure that you have [a backup of your OpenProject instance](link) before proceeding.
             title: "Please make sure you have a backup!"
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} issue"
