@@ -58,7 +58,7 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
     end
   end
 
-  describe "stage progress bar" do
+  describe "stage header" do
     subject(:stage_header) do
       statuses.each { create_stage_job(it) }
       render_inline(component)
@@ -102,6 +102,18 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
         expect(stage_header).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 100.0%']")
         expect(stage_header).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 0.0%']")
       end
+
+      it "shows no failed count" do
+        expect(stage_header).to have_no_test_selector("stage-failed-count")
+      end
+    end
+
+    context "with jobs still running and none failed" do
+      let(:statuses) { %i[succeeded running] }
+
+      it "shows no failed count" do
+        expect(stage_header).to have_no_test_selector("stage-failed-count")
+      end
     end
 
     context "with failed jobs while other jobs are still running" do
@@ -111,6 +123,10 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
         expect(stage_header).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 50.0%']")
         expect(stage_header).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 25.0%']")
       end
+
+      it "shows the number of failed jobs" do
+        expect(stage_header).to have_test_selector("stage-failed-count", text: "1 failed")
+      end
     end
 
     context "with failed jobs after all jobs have stopped" do
@@ -119,6 +135,10 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
       it "shows the succeeded share in the success color and the failed in the danger color" do
         expect(stage_header).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 75.0%']")
         expect(stage_header).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 25.0%']")
+      end
+
+      it "shows the number of failed jobs" do
+        expect(stage_header).to have_test_selector("stage-failed-count", text: "1 failed")
       end
     end
   end

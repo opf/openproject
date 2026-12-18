@@ -100,6 +100,7 @@ module Admin::Import::Jira::ImportRuns
                       "#{I18n.t(:"admin.jira.run.wizard.stage_in_progress_label")}: " \
                         "#{job_count_by_status[:succeeded]}/#{stage_jobs_count}"
                     end)
+                    concat(stage_failed_count(job_count_by_status))
                     concat(stage_progress_bar(job_count_by_status, stage_jobs_count))
                   elsif stage_discarded
                     concat(render(Primer::Beta::Octicon.new(**job_status_icon(:discarded))))
@@ -107,6 +108,7 @@ module Admin::Import::Jira::ImportRuns
                       "#{I18n.t(:"admin.jira.run.wizard.stage_discarded_label")}: " \
                         "#{job_count_by_status[:succeeded]}/#{stage_jobs_count}"
                     end)
+                    concat(stage_failed_count(job_count_by_status))
                     concat(stage_progress_bar(job_count_by_status, stage_jobs_count))
                   end
                 end)
@@ -252,6 +254,15 @@ module Admin::Import::Jira::ImportRuns
       return 0 if total.zero?
 
       count * 100.0 / total
+    end
+
+    def stage_failed_count(job_count_by_status)
+      failed_count = job_count_by_status[:discarded]
+      return if failed_count.zero?
+
+      render(Primer::Beta::Text.new(color: :muted, test_selector: "stage-failed-count")) do
+        "· #{I18n.t(:"admin.jira.run.wizard.stage_failed_count", count: failed_count)}"
+      end
     end
   end
 end
