@@ -27,7 +27,7 @@
 
 import type AnchoredPositionElement from '@openproject/primer-view-components/app/components/primer/anchored_position';
 import { render } from 'lit-html';
-import type { Timeline } from 'vis-timeline/standalone';
+import type { Timeline } from 'vis-timeline';
 import { placePopover } from 'core-app/shared/components/anchored-popover/popover-placement';
 import { liveRect } from 'core-app/shared/components/anchored-popover/live-rect';
 import { visibleRect } from 'core-app/shared/components/anchored-popover/visible-rect';
