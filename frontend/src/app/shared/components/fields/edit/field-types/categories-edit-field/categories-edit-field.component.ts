@@ -42,6 +42,10 @@ import {
   needsInitialResolution,
 } from 'core-app/shared/components/fields/edit/field-types/categories-edit-field/category-assignee-conflict';
 
+const hrefsOf = (value:unknown):string[] => [value ?? []].flat()
+  .map((category) => (category as { href?:string|null }).href)
+  .filter((href):href is string => !!href);
+
 const idFromHref = (href:string):string => href.split('/').pop() ?? '';
 
 /**
@@ -63,21 +67,35 @@ export class CategoriesEditFieldComponent extends MultiSelectEditFieldComponent 
 
   private resolution:Promise<void>|null = null;
 
+  private generation = 0;
+
+  private submitKey = '';
+
+  private submitRun:Promise<void> = Promise.resolve();
+
   override ngOnInit():void {
     super.ngOnInit();
-    this.handler.registerOnSubmit(() => this.resolution ?? Promise.resolve());
+    this.handler.registerOnSubmit(() => (this.isNewWorkPackage ? (this.resolution ?? Promise.resolve()) : this.resolveOnSubmit()));
 
-    if (this.change instanceof WorkPackageChangeset && isNewResource(this.change.pristineResource)) {
-      const change = this.change;
+    if (this.isNewWorkPackage) {
       void this.valuesLoaded.then(() => {
         if (this.componentDestroyed) return;
 
         const assignee = this.resource.assignee as { href?:string|null }|null|undefined;
-        if (needsInitialResolution(assignee?.href, change.assigneeSettled)) {
+        if (needsInitialResolution(assignee?.href, (this.change as WorkPackageChangeset).assigneeSettled)) {
           this.startResolution(this.selectedCategories());
         }
       });
     }
+  }
+
+  override ngOnDestroy():void {
+    super.ngOnDestroy();
+    this.generation += 1;
+  }
+
+  private get isNewWorkPackage():boolean {
+    return this.change instanceof WorkPackageChangeset && isNewResource(this.change.pristineResource);
   }
 
   public get allowMultiple():boolean {
@@ -136,55 +154,89 @@ export class CategoriesEditFieldComponent extends MultiSelectEditFieldComponent 
   }
 
   public override onClose():void {
-    if (this.allowMultiple) this.startResolution();
+    if (this.allowMultiple && this.isNewWorkPackage) {
+      this.startResolution(this.selectedCategories().filter((category) => !this.openingHrefs.includes(category.href!)));
+    }
   }
 
   public onSelectionChange():void {
     if (this.allowMultiple) return;
 
-    this.startResolution();
+    if (this.isNewWorkPackage) this.startResolution(this.selectedCategories());
     void this.handler.handleUserSubmit();
   }
 
-  private startResolution(addedCategories = this.addedCategories()):void {
+  private startResolution(addedCategories:HalResource[]):void {
     this.openingHrefs = this.selectedHrefs();
 
     if (addedCategories.length === 0 || !this.change.isWritable('assignee')) return;
 
-    const run:Promise<void> = (this.resolution ?? Promise.resolve()).then(() => this.resolveAssignee(addedCategories)).finally(() => {
-      if (this.resolution === run) this.resolution = null;
-    });
+    const run:Promise<void> = (this.resolution ?? Promise.resolve())
+      .then(() => this.resolveSafely(addedCategories))
+      .finally(() => {
+        if (this.resolution === run) this.resolution = null;
+      });
     this.resolution = run;
   }
 
-  private addedCategories():HalResource[] {
-    return this.selectedCategories().filter((category) => !this.openingHrefs.includes(category.href!));
+  private resolveOnSubmit():Promise<void> {
+    const key = () => `${this.selectedHrefs().join(',')}|${this.currentAssigneeHref() ?? ''}`;
+
+    if (key() !== this.submitKey) {
+      this.submitKey = key();
+
+      const pristine = hrefsOf(this.change.pristineResource[this.name]);
+      const added = this.selectedCategories().filter((category) => !pristine.includes(category.href!));
+
+      this.submitRun = added.length > 0 && this.change.isWritable('assignee')
+        ? this.resolveSafely(added).finally(() => { this.submitKey = key(); })
+        : Promise.resolve();
+    }
+
+    return this.submitRun;
+  }
+
+  private currentAssigneeHref():string|null|undefined {
+    return (this.resource.assignee as { href?:string|null }|null|undefined)?.href;
+  }
+
+  private async resolveSafely(addedCategories:HalResource[]):Promise<void> {
+    try {
+      await this.resolveAssignee(addedCategories);
+    } catch {
+      if (this.change instanceof WorkPackageChangeset) this.change.markAssigneeSettled();
+    }
   }
 
   private selectedHrefs():string[] {
     const val = this.resource[this.name] as HalResource[]|HalResource|null|undefined;
-    return [val ?? []].flat().map((category) => category.href).filter((href):href is string => !!href);
+    return hrefsOf(val);
   }
 
   private async resolveAssignee(addedCategories:HalResource[]):Promise<void> {
-    const assignee = this.resource.assignee as { href?:string|null }|null|undefined;
+    const assigneeHref = this.currentAssigneeHref();
     const project = this.resource.project as { href?:string|null }|null|undefined;
 
-    if (!project?.href || !needsAssigneeResolution(addedCategories as CategoryLike[], assignee?.href)) return;
+    if (!project?.href || !needsAssigneeResolution(addedCategories as CategoryLike[], assigneeHref)) return;
+
+    this.generation += 1;
+    const generation = this.generation;
 
     const outcome = await this.conflicts.resolve(
       idFromHref(project.href),
       this.selectedCategories().map((category) => idFromHref(category.href!)),
-      assignee?.href ? idFromHref(assignee.href) : null,
+      assigneeHref ? idFromHref(assigneeHref) : null,
     );
+
+    if (outcome.action !== 'none' && this.change instanceof WorkPackageChangeset) {
+      this.change.markAssigneeSettled();
+    }
+
+    if (generation !== this.generation || this.componentDestroyed || this.currentAssigneeHref() !== assigneeHref) return;
 
     if (outcome.action === 'assign') {
       this.change.setValue('assignee', outcome.assignee);
       this.change.push();
-    }
-
-    if (outcome.action !== 'none' && this.change instanceof WorkPackageChangeset && isNewResource(this.change.pristineResource)) {
-      this.change.skipDefaultAssignee = true;
     }
   }
 

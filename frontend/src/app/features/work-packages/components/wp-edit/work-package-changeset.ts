@@ -34,7 +34,12 @@ import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 
 export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource> {
   /** Set once the user settled the assignee, so the server must not apply a category default on create. */
-  public skipDefaultAssignee = false;
+  private skipDefaultAssignee = false;
+
+  /** Records that the user settled the assignee, so the server must not apply a category default on create. */
+  public markAssigneeSettled():void {
+    if (isNewResource(this.pristineResource)) this.skipDefaultAssignee = true;
+  }
 
   /** Whether the create form already settled the assignee, either by a dialog answer or by an assignee change. */
   public get assigneeSettled():boolean {
