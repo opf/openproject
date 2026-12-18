@@ -83,9 +83,7 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - postgresql-data:/var/lib/postgresql:Z
-        # Note: do not change this to /var/lib/postgresql/data!
-        # pgvector refuses to start if that specific directory is mounted!
+      - postgresql-data:/var/lib/postgresql/data:Z
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
