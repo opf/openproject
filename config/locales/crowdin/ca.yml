@@ -947,6 +947,7 @@ ca:
               forbidden: 'La marca horària conté valors prohibits: %{values}'
               format: "%{message}"
               invalid: 'La marca horària conté valors invàlids: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Només el propietari pot modificar la consulta.
           filters:
             custom_fields:
@@ -1088,6 +1089,7 @@ ca:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: La categoria especificada no existeix.
@@ -1810,8 +1812,8 @@ ca:
             title: Crea camps personalitzats
           JiraCreateLabelsJob:
             title: Crea les etiquetes
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Crea les relacions pare-fill de «%{jira_project_name}»
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Crea les prioritats
           JiraCreateProjectCategoriesJob:
@@ -1829,7 +1831,7 @@ ca:
           JiraCreateProjectWorkPackagesJob:
             title: Crea paquets de treball per a «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: Crea les relacions de «%{jira_project_name}»
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Crear sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1844,8 @@ ca:
             title: Baixa els fitxers adjunts dels paquets de treball de «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: Obtén els camps personalitzats
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Obtén els tipus d'incidència
           JiraFetchPrioritiesJob:
@@ -2063,8 +2067,8 @@ ca:
               rest_line_text: ''
               title: Obtén la configuració de Jira
             '10':
-              rest_line_text: S'estan creant relacions per a %{projects_number} projectes més
-              title: Crea les relacions
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: S'estan creant registres de temps per a %{projects_number} projectes més
               title: Crea els registres de temps
@@ -2093,8 +2097,8 @@ ca:
               rest_line_text: S'estan creant paquets de treball per a %{projects_number} projectes més
               title: Crea paquets de treball
             '9':
-              rest_line_text: S'estan creant relacions pare-fill a partir de subtasques per a %{projects_number} projectes més
-              title: Crea relacions pare-fill a partir de subtasques
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: La contrasenya d'autenticació bàsica no és vàlida. Comproveu les credencials a la configuració.
         basic_auth_username_invalid: El nom d'usuari d'autenticació bàsica no és vàlid. Comproveu les credencials a la configuració.
@@ -2307,12 +2311,29 @@ ca:
           button_more_information: Més informació
           message: Properament hi haurà canvis importants a les versions i les categories. Reviseu amb atenció els paràmetres següents.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categories
           planned_changes:
             heading: Canvis previstos en un llançament futur
             renamed: El camp «Categoria» passarà a dir-se «Categories».
-            single_value: Ara mateix, aquest camp només admet un valor. També es convertirà perquè admeti diversos valors.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Podreu triar activar els valors múltiples abans que es faci aquesta conversió automàtica.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
         dialog:
           checkbox_label: Entenc que aquesta acció és irreversible
           confirm_button: Activa
@@ -3347,6 +3368,7 @@ ca:
       department_created: El departament s'ha creat correctament.
       user_added: L'usuari s'ha afegit correctament al departament.
       user_removed: L'usuari s'ha eliminat correctament del departament.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Mou l'usuari
       description: "%{user} és membre de %{from_department}. Si el moveu, deixarà de formar part d'aquest departament."
@@ -4033,6 +4055,10 @@ ca:
         passed: Correcte
         skipped: Omesa
         warning: Avís
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Marqueu aquesta vista com a preferida i afegiu-la a la barra lateral de vistes desades de l'esquerra.
@@ -4049,37 +4075,33 @@ ca:
     blocks:
       community: Comunitat OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personalitzeu els tipus amb fluxos de treball i formularis compartits o específics de cada projecte.
-              title: Variants de tipus
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Seguiu el progrés de l'sprint (edició Community) i obteniu informació més detallada amb els gràfics de creats i resolts i de progrés de les èpiques (pla Professional).
-              title: Informes àgils
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Reviseu, reescriviu i estructureu text directament a OpenProject (pla Professional).
-              title: Assistent de text amb IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organitzeu i trobeu més fàcilment els paquets de treball relacionats.
-              title: Etiquetes dels paquets de treball
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planifiqueu recursos entre projectes i amb usuaris de marcador de posició, i gestioneu les assignacions dels paquets de treball i la planificació personal diària (pla Premium).
-              title: Gestió de recursos ampliada
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Aprofiteu la navegació amb el teclat millorada, la compatibilitat amb lectors de pantalla i la comprovació del contrast de colors.
-              title: Accessibilitat millorada
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connecteu assistents d'IA externs a OpenProject.
-              title: Servidor MCP disponible a l'edició Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'El llançament inclou diverses funcionalitats noves i millores, com ara:
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: Llegiu sobre les funcionalitats noves i les actualitzacions del producte.
@@ -4117,6 +4139,9 @@ ca:
   journals:
     cause_descriptions:
       budget_deleted: S'ha suprimit el pressupost
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(suprimida)"
       import:
         changed_with_diff: "%{field} ha canviat (%{link})"
@@ -4173,6 +4198,9 @@ ca:
           working: "%{day} és ara laboral"
     caused_changes:
       budget_deleted: S'ha suprimit el pressupost
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Comentari retirat
       dates_changed: Les dates han canviat
       default_attribute_written: Atributs de només lectura escrits
@@ -4220,6 +4248,7 @@ ca:
   label_add_columns: Afegir columnes seleccionades
   label_add_edit_translations: Afegeixi i editi traduccions
   label_add_note: Afegir una nota
+  label_add_project: Add project
   label_add_projects: Afegeix projectes
   label_add_related_work_packages: Afegir paquets de treball relacionats
   label_add_subtask: Afegir subtasca
@@ -5985,6 +6014,7 @@ ca:
   permission_export_work_packages: Exportar paquets de treball
   permission_header_for_project_module_work_package_tracking: Paquets de treball i diagrames de Gantt
   permission_import_work_packages: Importar paquets de treball
+  permission_introspection: Llegir la versió del nucli d'OpenProject en execució i l'SHA de la compilació
   permission_invite_members_by_email: Convidar membres per correu electrònic
   permission_invite_members_by_email_explanation: 'Permet als usuaris convidar membres nous per correu electrònic. Els usuaris convidats rebran un correu electrònic amb un enllaç per definir la contrasenya i activar el compte. Depèn del permís per gestionar membres
 
@@ -6914,12 +6944,13 @@ ca:
   setting_work_package_done_ratio_status_caption_html: Cada estat té associat un valor de <i>% completat</i>. Canviar l'estat canviarà el <i>% completat</i>.
   setting_work_package_list_default_highlighted_attributes: Atributs de destacament en línia per defecte
   setting_work_package_list_default_highlighting_mode: Mètode de destacament per defecte
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Versions de destinació múltiples
   setting_work_package_properties: Propietats de paquet de treball
   setting_work_package_startdate_is_adddate: Utilitzar la data actual com a data d'inici dels paquets de treball nous
-  setting_work_packages_identifier_classic: Seqüència numèrica per a tota la instància (per defecte)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Cada paquet de treball rep un número seqüencial que comença per 1 (per exemple, #1234). Els números són únics dins de la instància i no canvien encara que els paquets de treball es moguin d''un projecte a un altre.'
-  setting_work_packages_identifier_semantic: Identificadors semàntics basats en el projecte
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Cada projecte té un identificador únic que precedeix un número (per exemple, PROJ-11). La numeració de cada projecte comença per 1. Si un paquet de treball es mou a un altre projecte, se'n genera un identificador nou, però l'antic continuarà funcionant.
   setting_work_packages_projects_export_limit: Límit d'exportació de paquets de treball/projectes
   setting_work_packages_projects_export_limit_text: 'Nombre màxim de paquets de treball o projectes que es poden incloure en una sola exportació. Les exportacions més grans es trunquen a aquest límit.
@@ -7473,6 +7504,8 @@ ca:
     help_and_support: Ajuda i suport
   total_progress: Progrés total
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: No hi ha cap element
   types:
     aspect_descriptions:
@@ -8552,6 +8585,9 @@ ca:
         link_message: Configura els fluxos de treball a l'administració.
         message: No hi ha cap flux de treball configurat per al rol «Editor de paquets de treball». Sense un flux de treball, l'usuari amb qui s'ha compartit no pot canviar l'estat del paquet de treball. Els fluxos de treball es poden copiar. Seleccioneu un tipus d'origen (p. ex., «Tasca») i un rol d'origen (p. ex., «Membre»). A continuació, seleccioneu els tipus de destinació. Per començar, podeu seleccionar tots els tipus com a destinació. Finalment, seleccioneu el rol «Editor de paquets de treball» com a destinació i premeu «Copia». Un cop creats així els valors per defecte, ajusteu els fluxos de treball com feu per a qualsevol altre rol.
         title: Falta un flux de treball per compartir paquets de treball
+    split_view:
+      new_work_package: New work package
+      work_package_details: Work package details
     summary:
       reports:
         assigned_to:

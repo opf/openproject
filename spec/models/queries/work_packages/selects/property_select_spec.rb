@@ -164,6 +164,20 @@ RSpec.describe Queries::WorkPackages::Selects::PropertySelect do
         expect(column.groupable).to include("labelable_type = 'WorkPackage'")
       end
     end
+
+    describe "reporter column" do
+      let(:column) { described_class.instances.find { it.name == :reporter } }
+
+      it "is displayable, sortable and groupable" do
+        expect(column).to be_displayable
+        expect(column.association).to eq "reporter"
+        expect(column).to be_sortable
+        expect(column.sortable).to eq %w[lastname firstname id]
+        expect(column).to be_groupable
+        expect(column.groupable).to eq "#{WorkPackage.table_name}.reporter_id"
+        expect(column.caption).to eq WorkPackage.human_attribute_name(:reporter)
+      end
+    end
   end
 
   describe ".stored_name" do

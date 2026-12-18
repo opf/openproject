@@ -947,6 +947,7 @@ de:
               forbidden: 'Zeitstempel enthalten ungültige Werte: %{values}'
               format: "%{message}"
               invalid: 'Zeitstempel enthalten ungültige Werte: %{values}'
+              not_combinable_with_select: Zeitstempel aus der Vergangenheit können nicht mit „select“ kombiniert werden.
           can_only_be_modified_by_owner: Die Abfrage kann nur vom Besitzer geändert werden
           filters:
             custom_fields:
@@ -1088,6 +1089,7 @@ de:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: Die zugewiesene Person existiert nicht.
               format: "%{message}"
             category:
               does_not_exist: Die angegebene Kategorie existiert nicht.
@@ -1810,7 +1812,7 @@ de:
             title: Benutzerdefinierte Felder erstellen
           JiraCreateLabelsJob:
             title: Labels erstellen
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Eltern-Kindbeziehungen für '%{jira_project_name}' erstellen
           JiraCreatePrioritiesJob:
             title: Prioritäten erstellen
@@ -1829,7 +1831,7 @@ de:
           JiraCreateProjectWorkPackagesJob:
             title: Arbeitspakete für ‚%{jira_project_name}‘ erstellen
           JiraCreateRelationsJob:
-            title: Beziehungen für '%{jira_project_name} ' erstellen
+            title: Andere Beziehungen für '%{jira_project_name} ' erstellen
           JiraCreateSprintsJob:
             title: Sprints erstellen
           JiraCreateStatusesJob:
@@ -1842,6 +1844,8 @@ de:
             title: Lade Anhänge des Arbeitspakets für '%{jira_project_name} ' herunter
           JiraFetchCustomFieldJob:
             title: Benutzerdefinierte Felder abrufen
+          JiraFetchEpicChildrenJob:
+            title: Epics untergeordnete Arbeitspakete abrufen
           JiraFetchIssueTypesJob:
             title: Ticket-Typen abrufen
           JiraFetchPrioritiesJob:
@@ -2063,8 +2067,8 @@ de:
               rest_line_text: ''
               title: Jira-Konfiguration abrufen
             '10':
-              rest_line_text: Beziehungen für %{projects_number} weitere Projekte erstellen
-              title: Beziehungen erstellen
+              rest_line_text: Andere Beziehungen für %{projects_number} weitere Projekte erstellen
+              title: Andere Beziehungen erstellen
             '11':
               rest_line_text: Zeiteinträge für %{projects_number} weitere Projekte erstellen
               title: Zeiteinträge erstellen
@@ -2093,8 +2097,8 @@ de:
               rest_line_text: Arbeitspaketen für %{projects_number} weitere Projekte erstellen
               title: Arbeitspakete erstellen
             '9':
-              rest_line_text: Eltern-Kind-Beziehungen für %{projects_number} weitere Projekte erstellen
-              title: Eltern-Kind-Beziehungen aus Unteraufgaben erstellen
+              rest_line_text: Eltern-Kind Beziehungen für %{projects_number} weitere Projekte erstellen
+              title: Eltern-Kind-Beziehungen erstellen
       test:
         basic_auth_password_invalid: Ungültiges Passwort für die Basic-Authentifizierung. Bitte überprüfen Sie Ihre Anmeldedaten in der Konfiguration.
         basic_auth_username_invalid: Ungültiger Nutzername für die Basic-Authentifizierung. Bitte überprüfen Sie Ihre Anmeldedaten in der Konfiguration.
@@ -2307,12 +2311,29 @@ de:
           button_more_information: Weitere Informationen
           message: Es stehen wichtige Änderungen der Versionen und Kategorien bevor. Bitte überprüfen Sie die folgenden Einstellungen sorgfältig.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Kategorien
           planned_changes:
             heading: Änderungen in zukünftigen Releases
             renamed: Das Feld „Kategorie“ wird in „Kategorien“ umbenannt.
-            single_value: Dieses Feld ist derzeit auf einen einzelnen Wert beschränkt. Es wird ebenfalls so angepasst, dass mehrere Werte möglich sind.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Schon bevor die automatische Umwandlung erfolgt, werden Sie die Möglichkeit erhalten, die Mehrfachauswahl manuell zu aktivieren.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
         dialog:
           checkbox_label: Ich verstehe, dass diese Aktion nicht rückgängig gemacht werden kann
           confirm_button: Aktivieren
@@ -3349,6 +3370,7 @@ de:
       department_created: Die Abteilung wurde erfolgreich erstellt.
       user_added: Der Benutzer wurde erfolgreich zur Abteilung hinzugefügt.
       user_removed: Der Benutzer wurde erfolgreich aus der Abteilung entfernt.
+    hierarchy: Organisationshierarchie
     move_user_dialog:
       confirm: Benutzer verschieben
       description: "%{user} ist derzeit Mitglied von %{from_department}. Wenn Sie ihn verschieben wird er aus dieser Abteilung entfernt."
@@ -3456,7 +3478,7 @@ de:
       virus_scanning: Antivirus-Überprüfung
       weighted_item_lists: Gewichtete Listen
       work_package_query_relation_columns: Arbeitspaket-Relationsspalten
-      work_package_sharing: Teilen von Arbeitspaketen mit externen Nutzer:innen
+      work_package_sharing: Teilen von Arbeitspaketen mit externen Benutzern
       work_package_subject_generation: Arbeitspaket-Betreff Generierung
       xwiki_integration: XWiki Integration
     teaser:
@@ -4035,6 +4057,10 @@ de:
         passed: Bestanden
         skipped: Übersprungen
         warning: Warnung
+    summary_component:
+      last_check: 'Zuletzt geprüft: %{datetime}'
+      open_report: Vollständigen Gesundheitsbericht öffnen
+      run_checks: Überprüfungen jetzt ausführen
   help_texts:
     views:
       favoured: Markiert diese Ansicht als Favoriten und fügt sie der Sidebar links hinzu.
@@ -4051,36 +4077,32 @@ de:
     blocks:
       community: OpenProject Community
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Typen mit gemeinsamen und projektspezifischen Workflows und Formularen konfigurieren.
-              title: Typvarianten
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Verwenden Sie projektspezifische Werte und behalten Sie dabei die zentrale administrative Kontrolle (Premium-Tarif).
+              title: Benutzerdefinierte Felder
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Sprint Fortschritt (Community Edition) verstehen und tiefe Einblicke mittels Erstellte vs. Resolved and Epic progress Charts (Professional Plan) gewinnen.
-              title: Berichte für Agile
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Suchen Sie nach Arbeitspaketen anhand ihrer Bedeutung und nicht nur anhand von Stichwörtern (Professional-Tarif).
+              title: Semantische Suche
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Korrekturlesen, Überarbeiten und Strukturieren von Texten direkt in OpenProject (Professional-Plan).
-              title: AI Text Assistenz
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualisieren Sie Terminänderungen mit „Baseline“ (Basis-Tarif).
+              title: Gantt-Diagramme
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organisieren und finden Sie verwandte Arbeitspakete einfacher und einfacher.
-              title: Arbeitspaket-Label
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Bearbeiten Sie Dokumente auch im Offline-Modus; fügen Sie mathematische Formeln und Code-Blöcke mit Syntaxhervorhebung hinzu.
+              title: Dokumente
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planen Sie Ressourcen projektübergreifend und mit Platzhalterbenutzern und verwalten Sie die Zuweisung von Arbeitspaketen sowie die persönliche Tagesplanung (Premium-Plan).
-              title: Erweitertes Ressourcenmanagement
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Optimieren Sie KI-generierte Antworten, indem Sie das Modell, den Denkaufwand und die Temperatur konfigurieren (Professional-Tarif).
+              title: Textassistent
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Profitieren Sie von einer verbesserten Tastaturnavigation, der Unterstützung von Bildschirmleseprogrammen und der Überprüfung des Farbkontrasts.
-              title: Verbesserte Barrierefreiheit
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Verbinden Sie externe KI-Assistenten mit OpenProject.
-              title: MCP-Server für die Community freigegeben
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Migrieren Sie weitere Daten, darunter Story-Punkte, Reporter und Abstimmungen.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
           new_features_title: 'Dieses Release enthält verschiedene neue Funktionen und Verbesserungen, wie z. B:
 
             '
@@ -4119,6 +4141,9 @@ de:
   journals:
     cause_descriptions:
       budget_deleted: Budget wurde gelöscht
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(gelöscht)"
       import:
         changed_with_diff: "%{field} geändert (%{link})"
@@ -4175,6 +4200,9 @@ de:
           working: "%{day} ist jetzt ein Arbeitstag"
     caused_changes:
       budget_deleted: Budget wurde gelöscht
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Kommentar zurückgezogen
       dates_changed: Datum geändert
       default_attribute_written: Nur-Lese-Attribute wurde geschrieben
@@ -4222,6 +4250,7 @@ de:
   label_add_columns: Ausgewählte Spalten hinzufügen
   label_add_edit_translations: Hinzufügen und Bearbeiten von Übersetzungen
   label_add_note: Kommentar hinzufügen
+  label_add_project: Add project
   label_add_projects: Projekte hinzufügen
   label_add_related_work_packages: Zugehöriges Arbeitspaket hinzufügen
   label_add_subtask: Unteraufgabe hinzufügen
@@ -5991,6 +6020,7 @@ de:
   permission_export_work_packages: Arbeitspakete exportieren
   permission_header_for_project_module_work_package_tracking: Arbeitspakete und Gantt-Diagramme
   permission_import_work_packages: Arbeitspakete importieren
+  permission_introspection: Auslesen der OpenProject Core Version und Build-SHA
   permission_invite_members_by_email: Mitglieder per E-Mail einladen
   permission_invite_members_by_email_explanation: 'Ermöglicht es Benutzern, neue Mitglieder per E-Mail einzuladen. Eingeladene Benutzer erhalten eine E-Mail mit einem Link, über den sie ihr Passwort festlegen und ihr Konto aktivieren können. Abhängig von der Berechtigung zur Mitgliederverwaltung
 
@@ -6690,7 +6720,7 @@ de:
   setting_accessibility_mode_for_anonymous: Barrierefreien Modus für nicht angemeldete Nutzer aktivieren
   setting_activity_days_default: Anzahl Tage pro Seite der Projekt-Aktivität
   setting_after_first_login_redirect_url: Weiterleitung nach erster Anmeldung
-  setting_after_first_login_redirect_url_text_html: 'Legen Sie einen Pfad fest, an den Nutzer:innen nach der ersten Anmeldung weitergeleitet werden. Wenn leer, führt er auf die Startseite des Onboarding-Tours. <br/> Beispiel: <code>/my/page</code>
+  setting_after_first_login_redirect_url_text_html: 'Legen Sie einen Pfad fest, an den Nutzer nach der ersten Anmeldung weitergeleitet werden. Wenn leer, führt er auf die Startseite des Onboarding-Tours. <br/> Beispiel: <code>/my/page</code>
 
     '
   setting_after_login_default_redirect_url: Weiterleitung nach Anmeldung
@@ -6930,12 +6960,13 @@ de:
   setting_work_package_done_ratio_status_caption_html: Jeder Status ist mit einem Wert für <i>% abgeschlossen</i> verbunden. Wenn Sie den Status ändern, ändert sich auch <i>% abgeschlossen</i>.
   setting_work_package_list_default_highlighted_attributes: Voreinstellung Inline Hervorherbung
   setting_work_package_list_default_highlighting_mode: Standard Hervorhebung
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Mehrere Zielversionen
   setting_work_package_properties: Arbeitspaket-Eigenschaften
   setting_work_package_startdate_is_adddate: Neue Arbeitspakete haben "Heute" als Anfangsdatum
-  setting_work_packages_identifier_classic: Instanzweite numerische Sequenz (Standard)
+  setting_work_packages_identifier_classic: Instanzweite numerische Sequenz
   setting_work_packages_identifier_classic_caption: 'Jedes Arbeitspaket erhält eine sequentielle Nummer beginnend mit 1 (z.B. #1234). Die Nummern sind innerhalb dieser Instanz eindeutig. Sie bleiben also gleich, auch wenn Arbeitspakete zwischen Projekten verschoben werden.'
-  setting_work_packages_identifier_semantic: Projektspezifische semantische Kennungen
+  setting_work_packages_identifier_semantic: Projektspezifische semantische Kennungen (Standard)
   setting_work_packages_identifier_semantic_caption: Jedes Projekt hat eine eindeutige Projektkennung, die einer Zahl vorangestellt wird (z. B. PROJ-11). Die Nummerierung beginnt in jedem Projekt bei 1. Wenn ein Arbeitspaket in ein anderes Projekt verschoben wird, wird eine neue Kennung generiert, die alte bleibt jedoch weiterhin gültig.
   setting_work_packages_projects_export_limit: Arbeitspakete / Exportlimit für Projekte
   setting_work_packages_projects_export_limit_text: 'Maximale Anzahl von Arbeitspaketen oder Projekten, die in einem einzelnen Export enthalten sein können. Größere Exporte werden auf diesen Grenzwert gekürzt.
@@ -7189,28 +7220,28 @@ de:
     label_search_placeholder: Suche nach Benutzer oder E-Mail-Adresse
     label_toggle_all: Alle Freigaben umschalten
     project_queries:
-      access_warning: Die Nutzer:innen sehen nur die Projekte, auf welche sie Zugriff haben. Die gemeinsame Nutzung von Projektlisten hat keine Auswirkungen auf die Berechtigungen für einzelne Projekte.
+      access_warning: Den Benutzern werden nur die Projekte angezeigt, auf die sie Zugriff haben. Das Freigeben von Projektlisten hat keine Auswirkungen auf die Berechtigungen für einzelne Projekte.
       blank_state:
         private:
           description: Diese Projektliste wird derzeit mit niemandem geteilt. Nur Sie haben Zugriff.
           header: 'Nicht geteilt: Privat'
         public:
-          description: Alle Nutzer:innen können die Projektliste sehen. Sie können einzelne Nutzer:innen mit zusätzlichen Rechten hinzufügen.
-          header: Mit allen Nutzer:innen teilen
+          description: Alle Benutzer können die Projektliste sehen. Einzelne Benutzer können Sie mit zusätzlichen Rechten hinzufügen.
+          header: Für alle freigegeben
       permissions:
         edit: Bearbeiten
         edit_description: Kann diese Projektliste anzeigen, teilen und bearbeiten.
         view: Anzeigen
         view_description: Kann diese Projektliste ansehen.
       public_flag:
-        caption: Alle Nutzer:innen können diese Projektliste sehen. Diejenigen mit dem globalen Recht “Projektlisten bearbeiten” können diese Projektlisten bearbeiten.
-        label: Mit allen Nutzer:innen von %{instance_name} teilen
+        caption: Alle Benutzer können diese Projektliste sehen. Benutzer mit dem globalen Recht „Projektlisten bearbeiten“ können diese Projektliste bearbeiten.
+        label: Teilen Sie dies mit allen unter %{instance_name}
       publishing_denied: Ihnen fehlt die Berechtigung Projektlisten zu veröffentlichen.
       upsell:
         message: Das Teilen von Projektlisten mit einzelnen Nutzern ist ein Enterprise Add-on
       user_details:
         can_manage_public_lists: Kann die Liste aufgrund globaler Rechte modifizieren
-        can_view_because_public: Kann die Liste bereits sehen da die Liste mit allen Nutzer:innen geteilt wird.
+        can_view_because_public: Kann die Liste bereits sehen, da sie mit allen Benutzern geteilt wird
         owner: Besitzer der Liste
     remove: Entfernen
     share: Teilen
@@ -7484,6 +7515,8 @@ de:
     help_and_support: Hilfe und Support
   total_progress: Gesamtfortschritt
   tree_view:
+    default_error_text: Es ist ein Fehler aufgetreten
+    default_retry_button_label: Erneut versuchen
     label_empty_sub_tree: Keine Einträge
   types:
     aspect_descriptions:
@@ -8563,6 +8596,9 @@ de:
         link_message: Konfigurieren Sie die Workflows in der Administration.
         message: Es ist kein Workflow für die Rolle ‚Work package editor‘ konfiguriert. Nur mit einem solchen Workflow können Benutzer, mit denen ein Arbeitspaket geteilt wurde, den Status des Arbeitspakets ändern. Workflows lassen sich einfach kopieren. Wählen Sie dazu einen Quell-Typ (z. B. ‚Task‘) und eine Quell-Rolle (z. B. 'Member') aus. Wählen Sie dann die Ziel-Typen aus. Als ersten Schritt können Sie alle Typen als Ziel-Typen auswählen. Danach wählen Sie die Ziel-Rolle ‚Work package editor‘ aus und drücken Sie auf den Knopf ‚Kopieren‘. Nachdem Sie hiermit eine Grundlage geschaffen haben, können Sie danach diese Workflows weiter anpassen, ganz genau wie Sie es für jede andere Rolle bereits getan haben.
         title: Der Workflow für das Teilen von Arbeitspaketen fehlt
+    split_view:
+      new_work_package: Neues Arbeitspaket
+      work_package_details: Arbeitspaket-Details
     summary:
       reports:
         assigned_to:

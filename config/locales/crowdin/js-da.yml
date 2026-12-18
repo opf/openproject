@@ -1040,6 +1040,7 @@ da:
       label_filter_add: Tilføj filter
       label_filter_by_text: Filtrer efter tekst
       label_options: Muligheder
+      label_related_information: Relaterede oplysninger
       limited_results: Der kan kun vises %{count} arbejdspakker i manuel sortering. Begræns resultaterne med filtre, eller skift til automatisk sortering.
       message_error_during_bulk_delete: Der opstod en fejl under sletning af arbejdspakkerne.
       message_successful_bulk_delete: Arbejdspakkerne er slettet.
@@ -1145,6 +1146,11 @@ da:
         title: Del arbejdspakke
       table:
         configure_button: Konfigurer tabellen med arbejdspakker
+        expansion:
+          hierarchy_collapsed: Hierarkiet er foldet sammen.
+          hierarchy_expanded: Hierarkiet er foldet ud.
+          relation_collapsed: "%{column}: Relationerne er foldet sammen."
+          relation_expanded: "%{column}: Relationerne er foldet ud."
         grid_actions_header: Handlinger
         grid_baseline_header: Sammenligningsstatus
         relations_button: Relationer i %{column} for %{work_package}

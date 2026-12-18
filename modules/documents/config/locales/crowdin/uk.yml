@@ -150,8 +150,8 @@ uk:
           Неможливо відкрити документ, оскільки сервер спільного редагування в реальному часі недоступний.
           Будь ласка, зверніться до адміністратора якщо проблема не зникне.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Увійти
+        description: Ваш сеанс завершено. Увійдіть знову, щоб продовжити редагування. Ще не збережені зміни залишаються в цьому браузері.
       tabs: Вкладки документів
     subheader:
       filter:
@@ -172,8 +172,8 @@ uk:
   label_documents: Документи
   oauth:
     scopes:
-      op:resource:documents:read: Read documents
-      op:resource:documents:write: Write documents
+      op:resource:documents:read: Читання документів
+      op:resource:documents:write: Запис документів
   permission_manage_documents: Керування документами
   permission_view_documents: Перегляд документів
   plugin_openproject_documents:

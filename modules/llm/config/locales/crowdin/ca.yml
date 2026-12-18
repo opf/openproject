@@ -113,30 +113,26 @@ ca:
         empty_title: Encara no hi ha cap proveïdor d'inferència
         new: Proveïdor nou
         title: Proveïdors d'inferència
-      delete_api_key:
-        description: OpenProject deixarà d'enviar una clau d'API a aquest servidor. Les funcionalitats només continuaran funcionant si el servidor no requereix autenticació. Podeu introduir una clau nova en qualsevol moment.
-        heading: Voleu eliminar la clau d'API desada?
-        menu_label: Elimina la clau d'API
-        success: S'ha eliminat la clau d'API.
-        title: Elimina la clau d'API
       destroy:
         description: Se n'eliminaran la configuració desada, inclosa la clau d'API, i la llista de models. Aquesta acció no es pot desfer.
         heading: Voleu suprimir %{title}?
         title: Suprimeix el proveïdor d'inferència
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Edita «%{title}»
-        new_title: Proveïdor d'inferència nou
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: L'API que parla el servidor. Trieu OpenAI per a la majoria de passarel·les i servidors autoallotjats.
         api_format_caption_stored: L'API que parla el servidor. Després de canviar-la, actualitzeu la llista de models a la pestanya Models.
         api_key_caption: La clau amb què s'autentica OpenProject. Deixeu-ho en blanc si el servidor no requereix autenticació.
         api_key_caption_discarded: La clau que heu introduït no s'ha desat i no es tornarà a mostrar. Introduïu-la una altra vegada per desar-la.
-        api_key_remove: Elimina la clau
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: L'URL base del servidor, per exemple, https://example.com/v1.
         base_url_caption_locked: Per fer servir un altre servidor, creeu un proveïdor nou.
+        save_anyway: Save anyway
         server_description: Connecteu OpenProject a un servidor que parli l'API de %{api_format} perquè les funcionalitats d'IA el puguin fer servir. L'URL de l'amfitrió que hi ha a continuació determina quin servidor és.
         title_caption: Deixeu-ho en blanc per fer servir un nom per defecte per al servidor.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: Estat de salut
         checking_models: S'estan comprovant els models…
@@ -153,6 +149,9 @@ ca:
         delete: Suprimeix
         results: Resultats
         run_health_check: Comprova l'estat de salut
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: La cerca semàntica farà servir <b>%{title}</b> immediatament.

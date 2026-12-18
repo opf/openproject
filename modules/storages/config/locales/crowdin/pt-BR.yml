@@ -391,7 +391,6 @@ pt-BR:
       label_pending: Pendente
       no_report: Nenhum relatório disponível
       no_report_description: Execute os testes agora para obter um relatório completo sobre o status de integridade deste armazenamento de arquivos.
-      open_report: Abrir relatório completo de integridade
       project_folders:
         subtitle: Pastas do projeto gerenciadas automaticamente
       since: desde %{datetime}

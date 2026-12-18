@@ -30,7 +30,7 @@
 module QueriesHelper
   def retrieve_query(project)
     query = if params[:query_id].present?
-              Query.where(project:).find(params[:query_id])
+              Query.visible(current_user).where(project:).find(params[:query_id])
             else
               Query.new_default(project:)
             end

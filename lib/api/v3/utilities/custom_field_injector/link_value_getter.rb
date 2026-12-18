@@ -37,7 +37,7 @@ module API
               # we can't use the generated accessor (e.g. represented.send :custom_field_1) here,
               # because we need to generate a link even if the id does not belong to an existing
               # object (that behavior is only required for form payloads)
-              values = Methods.link_value_getter_values represented, custom_field
+              values = Methods.link_value_getter_values represented, custom_field, current_user
 
               if custom_field.multi_value?
                 values
@@ -55,14 +55,23 @@ module API
 
             module_function
 
-            def link_value_getter_values(represented, custom_field)
+            def link_value_getter_values(represented, custom_field, current_user)
               Array(represented.custom_value_for(custom_field)).flat_map do |custom_value|
-                if custom_value && custom_value.value.present?
+                if custom_value && unknown_principal_set?(custom_field, custom_value, current_user)
+                  [single_empty_value]
+                elsif custom_value && custom_value.value.present?
                   [link_value(custom_value, custom_field)]
                 else
                   []
                 end
               end
+            end
+
+            def unknown_principal_set?(custom_field, custom_value, current_user)
+              custom_field.field_format == "user" &&
+                custom_value.value.present? &&
+                custom_value.value_changed? &&
+                !custom_value.typed_value&.visible?(current_user)
             end
 
             def link_value(custom_value, custom_field)

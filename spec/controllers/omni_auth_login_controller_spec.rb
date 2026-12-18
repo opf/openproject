@@ -232,6 +232,29 @@ RSpec.describe OmniAuthLoginController, :skip_2fa_stage do
           expect(user.last_login_on.utc.to_i).to be >= post_at.utc.to_i
         end
 
+        it "records a successful login for the provider" do
+          post :callback, params: { provider: :google }
+
+          expect(auth_provider.login_logs.pluck(:success)).to eq [true]
+        end
+
+        context "when the login raises an error" do
+          before do
+            allow(Users::LoginService).to receive(:new).and_raise(ArgumentError, "hook failed")
+          end
+
+          it "shows the generic error and records the failure", :aggregate_failures do
+            post :callback, params: { provider: :google }
+
+            expect(response).to redirect_to signin_path
+            expect(flash[:error]).to eq I18n.t(:error_external_authentication_failed)
+
+            failure = auth_provider.login_logs.failed.sole
+            expect(failure.error_type).to eq "internal"
+            expect(failure.message).to eq "ArgumentError: hook failed"
+          end
+        end
+
         context "with a back_url present" do
           before do
             request.env["omniauth.origin"] = "http://test.host/projects"
@@ -479,12 +502,25 @@ RSpec.describe OmniAuthLoginController, :skip_2fa_stage do
     end
 
     describe "Error occurs during authentication" do
-      it "display the error" do
+      it "displays a generic error" do
         request.env["omniauth.error"] = "invalid_credentials"
         post :failure
 
         expect(response).to redirect_to signin_path
-        expect(flash[:error]).to include "invalid_credentials"
+        expect(flash[:error]).to eq I18n.t(:error_external_authentication_failed)
+      end
+
+      it "records the error for the provider", :aggregate_failures do
+        request.env["omniauth.error"] = Rack::OAuth2::Client::Error.new(401, error: "invalid_client",
+                                                                             error_description: "AADSTS7000222")
+        request.env["omniauth.error.type"] = :invalid_credentials
+        request.env["omniauth.error.strategy"] = omniauth_strategy
+        post :failure
+
+        failure = auth_provider.login_logs.sole
+        expect(failure).not_to be_success
+        expect(failure.error_type).to eq "invalid_credentials"
+        expect(failure.message).to eq "Rack::OAuth2::Client::Error: invalid_client :: AADSTS7000222"
       end
 
       it "logs a warn message" do

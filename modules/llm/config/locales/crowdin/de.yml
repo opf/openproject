@@ -113,30 +113,26 @@ de:
         empty_title: Noch kein Inferenzanbieter
         new: Neuer Anbieter
         title: Inferenzanbieter
-      delete_api_key:
-        description: OpenProject sendet keinen API-Schlüssel mehr an diesen Server. Die Funktionen arbeiten nur weiter, wenn der Server keine Authentifizierung erfordert. Sie können jederzeit einen neuen Schlüssel eingeben.
-        heading: Gespeicherten API-Schlüssel löschen?
-        menu_label: API-Schlüssel entfernen
-        success: Der API-Schlüssel wurde entfernt.
-        title: API-Schlüssel entfernen
       destroy:
         description: Die gespeicherten Einstellungen des Anbieters, einschließlich des API-Schlüssels, und seine Modellliste werden entfernt. Dies kann nicht rückgängig gemacht werden.
         heading: "%{title} löschen?"
         title: Inferenzanbieter löschen
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: "„%{title}“ bearbeiten"
-        new_title: Neuer Inferenzanbieter
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: Die API, die der Server unterstützt. Wählen Sie „OpenAI“ für die meisten Gateways und selbst gehosteten Server.
         api_format_caption_stored: Die API, die der Server unterstützt. Aktualisieren Sie nach einer Änderung die Modellliste im Tab „Modelle“.
         api_key_caption: Der Schlüssel, mit dem sich OpenProject beim Server authentifiziert. Lassen Sie das Feld leer, wenn der Server keine Authentifizierung erfordert.
         api_key_caption_discarded: Der eingegebene Schlüssel wurde nicht gespeichert und wird nicht erneut angezeigt. Geben Sie ihn noch einmal ein, um ihn zu speichern.
-        api_key_remove: Schlüssel entfernen
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: Die Basis-URL des Servers, zum Beispiel https://example.com/v1.
         base_url_caption_locked: Um einen anderen Server zu verwenden, erstellen Sie einen neuen Anbieter.
+        save_anyway: Save anyway
         server_description: Verbinden Sie OpenProject mit einem Server, der das API-Format „%{api_format}“ unterstützt, damit KI-Funktionen ihn nutzen können. Welcher Server das ist, legt die folgende Host-URL fest.
         title_caption: Lassen Sie das Feld leer, um einen Standardnamen für den Server zu verwenden.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: Status
         checking_models: Modelle werden überprüft…
@@ -153,6 +149,9 @@ de:
         delete: Löschen
         results: Ergebnisse
         run_health_check: Verbindungsstatus überprüfen
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: Die semantische Suche verwendet ab sofort <b>%{title}</b>.

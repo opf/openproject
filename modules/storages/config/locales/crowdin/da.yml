@@ -391,7 +391,6 @@ da:
       label_pending: Afventer
       no_report: Der er ingen rapport
       no_report_description: Kør kontrollerne nu for at få en fuld driftsstatusrapport for fillageret.
-      open_report: Åbn hele driftsstatusrapporten
       project_folders:
         subtitle: Automatisk administrerede projektmapper
       since: siden %{datetime}

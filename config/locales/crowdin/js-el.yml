@@ -1040,6 +1040,7 @@ el:
       label_filter_add: Προσθήκη φίλτρου
       label_filter_by_text: Φιλτράρισμα βάσει κειμένου
       label_options: Επιλογές
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: Παρουσιάστηκε ένα σφάλμα κατά την διαγραφή των πακέτων εργασίας.
       message_successful_bulk_delete: Τα πακέτα εργασίας διαγράφηκαν επιτυχώς.
@@ -1145,6 +1146,11 @@ el:
         title: Share work package
       table:
         configure_button: Διαμόρφωση του πίνακα πακέτων εργασίας
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

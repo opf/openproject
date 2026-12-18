@@ -167,8 +167,8 @@ da:
   label_documents: Dokumenter
   oauth:
     scopes:
-      op:resource:documents:read: Read documents
-      op:resource:documents:write: Write documents
+      op:resource:documents:read: Læseadgang til dokumenter
+      op:resource:documents:write: Skriveadgang til dokumenter
   permission_manage_documents: Administrer dokumenter
   permission_view_documents: Vis dokumenter
   plugin_openproject_documents:

@@ -98,6 +98,7 @@ module MeetingSections
         sortable_lists__item_id_value: @meeting_section.id,
         sortable_lists__item_type_value: MeetingSection::SORTABLE_LIST_TYPE,
         sortable_lists__item_label_value: @meeting_section.display_title,
+        sortable_lists__item_labelledby_value: MeetingSections::HeaderComponent.title_id(@meeting_section),
         sortable_lists__item_mobility_value: ("fixed" unless render_section_wrapper?)
       }.compact
     end
@@ -119,7 +120,8 @@ module MeetingSections
         sortable_lists__list_type_value: MeetingAgendaItem::SORTABLE_LIST_TYPE,
         sortable_lists__list_accepted_type_value: MeetingAgendaItem::SORTABLE_LIST_TYPE,
         sortable_lists__list_id_value: @meeting_section.id,
-        sortable_lists__list_name_value: @meeting_section.display_title
+        sortable_lists__list_name_value: @meeting_section.display_title,
+        sortable_lists__list_labelledby_value: MeetingSections::HeaderComponent.title_id(@meeting_section)
       }
     end
 

@@ -143,6 +143,11 @@ class Queries::WorkPackages::Selects::PropertySelect < Queries::WorkPackages::Se
       sortable: %w(lastname firstname id),
       groupable: "#{WorkPackage.table_name}.author_id"
     },
+    reporter: {
+      association: "reporter",
+      sortable: %w(lastname firstname id),
+      groupable: "#{WorkPackage.table_name}.reporter_id"
+    },
     assigned_to: {
       association: "assigned_to",
       sortable: %w(lastname firstname id),

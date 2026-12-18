@@ -131,10 +131,10 @@ sv:
     button_confirm: Bekräfta
     button_continue: Fortsätt
     button_copy: Kopiera
-    button_copy_link_to_clipboard: Copy link to clipboard
+    button_copy_link_to_clipboard: Kopiera länk till urklipp
     button_copy_to_clipboard: Kopiera till urklipp
     button_copy_to_other_project: Duplicera i ett annat projekt
-    button_copy_work_package_id: Copy work package ID
+    button_copy_work_package_id: Kopiera arbetspakets-ID
     button_create: Skapa
     button_custom-fields: Anpassade fält
     button_delete: Ta bort
@@ -150,7 +150,7 @@ sv:
     button_log_time: Logga tid
     button_more: Mer
     button_more_actions: Fler åtgärder
-    button_move_to_position: Move to position
+    button_move_to_position: Flytta till position
     button_open_details: Öppna detaljvyn
     button_open_fullscreen: Öppna fullskärmsläge
     button_quote: Citat
@@ -579,9 +579,9 @@ sv:
     label_show_in_menu: Visa vyn i menyn
     label_sort_by: Sortera efter
     label_sort_higher: Flytta upp
-    label_sort_highest: Move to top
+    label_sort_highest: Flytta till toppen
     label_sort_lower: Flytta ned
-    label_sort_lowest: Move to bottom
+    label_sort_lowest: Flytta längst ned
     label_sorted_by: sorterad efter
     label_sorting: Sortering
     label_spent_time: Förbrukad tid
@@ -919,7 +919,7 @@ sv:
           range_restarted:
             one: Could not extend the range. %{count} project selected.
             other: Could not extend the range. %{count} projects selected.
-          range_unavailable: Selection unchanged. Expand this list to select that range.
+          range_unavailable: Markeringen är oförändrad. Expandera listan för att markera intervallet.
           selected:
             one: "%{count} project selected."
             other: "%{count} projects selected."
@@ -1040,6 +1040,7 @@ sv:
       label_filter_add: Lägg till filter
       label_filter_by_text: Filtrera efter text
       label_options: Alternativ
+      label_related_information: Related information
       limited_results: Endast %{count} arbetspaket kan visas i manuellt sorteringsläge. Minska antalet resultat genom filtrering eller byt till automatisk sortering.
       message_error_during_bulk_delete: Ett fel uppstod vid försök att ta bort arbetspaket.
       message_successful_bulk_delete: Arbetspaket togs bort.
@@ -1145,6 +1146,11 @@ sv:
         title: Dela arbetspaket
       table:
         configure_button: Konfigurera arbetspaketstabell
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

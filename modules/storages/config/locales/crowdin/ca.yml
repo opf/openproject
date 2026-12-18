@@ -391,7 +391,6 @@ ca:
       label_pending: Pendent
       no_report: No hi ha cap informe disponible
       no_report_description: Executeu ara les comprovacions per obtenir un informe complet de l'estat de salut d'aquest emmagatzematge de fitxers.
-      open_report: Obre l'informe de salut complet
       project_folders:
         subtitle: Carpetes de projecte gestionades automàticament
       since: des del %{datetime}

@@ -391,7 +391,6 @@ nl:
       label_pending: Lopende
       no_report: No report available
       no_report_description: Run the checks now for a full health status report for this file storage.
-      open_report: Open full health report
       project_folders:
         subtitle: Automatisch beheerde projectmappen
       since: sinds %{datetime}

@@ -33,6 +33,8 @@ module OpPrimer
 
     def row_tabindex = nil
 
+    def row_aria = {}
+
     def mobile_label(column)
       return unless table.mobile_labels.include?(column)
 
