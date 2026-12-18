@@ -46,4 +46,31 @@ RSpec.describe "New project admin settings", :js do
     RequestStore.clear!
     expect(Setting.default_projects_internal_comments?).to be(false)
   end
+
+  it "locks the modules required by the selected default modules while editing" do
+    Setting.default_projects_modules = %w[work_package_tracking]
+    visit admin_settings_new_project_path
+
+    uncheck "Enable internal comments for new projects by default"
+    check "Backlogs"
+
+    expect(page).to have_field "Boards", checked: true, disabled: true
+    expect(page).to have_field "Work packages", checked: true, disabled: true
+    expect(page).to have_unchecked_field "Enable internal comments for new projects by default"
+
+    uncheck "Backlogs"
+
+    expect(page).to have_field "Boards", checked: true, disabled: false
+    expect(page).to have_field "Work packages",
+                               checked: true,
+                               disabled: true,
+                               accessible_description: "The module is active. It cannot be disabled because Boards requires it."
+
+    click_on "Save"
+
+    expect_and_dismiss_flash(message: "Successful update")
+    RequestStore.clear!
+    expect(Setting.default_projects_modules).to include("board_view", "work_package_tracking")
+    expect(Setting.default_projects_modules).not_to include("backlogs")
+  end
 end
