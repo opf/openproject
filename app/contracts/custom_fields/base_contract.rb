@@ -53,7 +53,6 @@ module CustomFields
     stored_attribute :min_value, store: :settings
     attribute :multi_value
     attribute :name
-    attribute :possible_values
     stored_attribute :project_level_value_management, store: :settings do
       validate_project_level_value_management
     end
