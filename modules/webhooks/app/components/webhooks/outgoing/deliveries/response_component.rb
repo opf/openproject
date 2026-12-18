@@ -31,9 +31,23 @@ module ::Webhooks
   module Outgoing
     module Deliveries
       class ResponseComponent < ApplicationComponent
+        include OpPrimer::ComponentHelpers
+
         property :id
         property :response_headers
         property :response_body
+
+        def dialog_id
+          "webhook-delivery-response-dialog-#{id}"
+        end
+
+        def response_headers_title
+          I18n.t("webhooks.outgoing.deliveries.headers")
+        end
+
+        def response_body_section_title
+          I18n.t("webhooks.outgoing.deliveries.body")
+        end
 
         def response_body_title
           model.class.human_attribute_name(:response_body)

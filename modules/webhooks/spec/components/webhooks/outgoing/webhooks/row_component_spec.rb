@@ -31,24 +31,44 @@ require "rails_helper"
 
 RSpec.describe Webhooks::Outgoing::Webhooks::RowComponent, type: :component do
   subject(:rendered_component) do
-    table = instance_double(Webhooks::Outgoing::Webhooks::TableComponent,
-                            columns: [column],
-                            target_controller: "webhooks/outgoing/admin")
-    render_inline(described_class.new(row: webhook, table:))
+    render_inline(Webhooks::Outgoing::Webhooks::TableComponent.new(rows: [webhook]))
   end
 
   describe "Name" do
     let(:webhook) { build_stubbed(:webhook, name: "Hook me up") }
-    let(:column) { :name }
 
-    it "renders name" do
-      expect(rendered_component).to have_text "Hook me up"
+    it "renders name as link to the webhook" do
+      expect(rendered_component).to have_link "Hook me up", href: "/admin/settings/webhooks/#{webhook.id}"
+    end
+  end
+
+  describe "Enabled" do
+    context "when enabled" do
+      let(:webhook) { build_stubbed(:webhook, enabled: true) }
+
+      it "renders a checkmark" do
+        expect(rendered_component).to have_octicon :check
+      end
+    end
+
+    context "when disabled" do
+      let(:webhook) { build_stubbed(:webhook, enabled: false) }
+
+      it "renders no checkmark" do
+        expect(rendered_component).not_to have_octicon :check
+      end
+    end
+  end
+
+  describe "Actions" do
+    let(:webhook) { build_stubbed(:webhook) }
+
+    it "renders an action menu" do
+      expect(rendered_component).to have_test_selector "webhook-row-menu"
     end
   end
 
   describe "Enabled Projects" do
-    let(:column) { :selected_projects }
-
     context "when all projects enabled" do
       let(:webhook) { build_stubbed(:webhook, all_projects: true) }
 
@@ -76,7 +96,6 @@ RSpec.describe Webhooks::Outgoing::Webhooks::RowComponent, type: :component do
   end
 
   describe "Events" do
-    let(:column) { :events }
     let(:webhook) { create(:webhook, event_names:) }
 
     context "when no events are enabled" do
