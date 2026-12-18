@@ -7,7 +7,7 @@ import type { WorkPackageBlockProps } from '../components/BlockWorkPackage/exter
 import { fetchWorkPackage, parseWorkPackageUrl } from '../services/openProjectApi/workPackages';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent';
 import { insertBlockInLine } from '../utils/blockInLine';
-import { BLOCK_WP_TYPE } from '../utils/nodeTypes';
+import { BLOCK_WP_TYPE, INLINE_WP_TYPE } from '../utils/nodeTypes';
 import { moveCursorAfterBlock } from '../utils/cursor';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -40,6 +40,22 @@ export function pasteWorkPackageLinkPlugin(editor:AnyEditor):Plugin {
     key: pasteWorkPackageLinkPluginKey,
 
     props: {
+      handleDOMEvents: {
+        // Without blocknote/html (copied in another browser) BlockNote prefers the markdown, losing cards and chips.
+        paste(view, event) {
+          const clipboard = event.clipboardData;
+          if (!view.editable || !clipboard || clipboard.types.includes('blocknote/html')) return false;
+          if (view.state.selection.$from.parent.type.spec.code) return false;
+
+          const html = clipboard.getData('text/html');
+          if (!carriesWorkPackageLinks(html)) return false;
+
+          event.preventDefault();
+          editor.pasteHTML(html);
+          return true;
+        },
+      },
+
       handlePaste(_view, _event, slice) {
         const card = solePastedCard(slice.content);
         if (card) {
@@ -70,6 +86,12 @@ export function pasteWorkPackageLinkPlugin(editor:AnyEditor):Plugin {
       },
     },
   });
+}
+
+const WORK_PACKAGE_LINK_SELECTOR = `[data-block-content-type="${BLOCK_WP_TYPE}"], [data-inline-content-type="${INLINE_WP_TYPE}"]`;
+
+function carriesWorkPackageLinks(html:string):boolean {
+  return new DOMParser().parseFromString(html, 'text/html').querySelector(WORK_PACKAGE_LINK_SELECTOR) !== null;
 }
 
 function solePastedCard(fragment:Fragment):Node | null {
