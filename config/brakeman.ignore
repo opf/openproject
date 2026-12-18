@@ -123,13 +123,13 @@
     {
       "warning_type": "SQL Injection",
       "warning_code": 0,
-      "fingerprint": "1cbb33f37669cc1e8615d3af227eb375f86d68952483773d1e1188c226668b33",
+      "fingerprint": "9614bdf3cb9a553e21aebb57c41c98d314cbf3f20ae822066bec5b0f49c1d2ef",
       "check_name": "SQL",
       "message": "Possible SQL injection",
       "file": "app/models/custom_field/project_specific_values.rb",
       "line": 132,
       "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
-      "code": "restrictable_values.where(\"EXISTS (\\n  SELECT 1 FROM (#{reach_sql}) reach\\n  WHERE #{values_table}.project_id = reach.id\\n    OR (#{values_table}.project_id IS NULL AND #{list? ? (usable_option_condition) : (usable_item_condition)})\\n)\\n\".squish)",
+      "code": "restrictable_values.where(\"EXISTS (\\n  SELECT 1 FROM (#{reach_sql}) reach\\n  WHERE hierarchical_items.project_id = reach.id\\n    OR (hierarchical_items.project_id IS NULL AND #{usable_item_condition})\\n)\\n\".squish)",
       "render_path": null,
       "location": {
         "type": "method",
