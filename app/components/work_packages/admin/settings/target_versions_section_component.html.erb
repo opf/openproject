@@ -26,7 +26,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<%= component_wrapper do %>
+<%= component_wrapper(data: { test_selector: "target-versions-section" }) do %>
   <% if action_required? %>
     <%= render(WorkPackages::Admin::Settings::NoticeBoxComponent.new(heading: scoped_t(:"planned_changes.heading"))) do |box| %>
       <% box.with_row(icon: :info) { scoped_t(:"planned_changes.renamed") } %>

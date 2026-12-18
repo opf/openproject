@@ -34,6 +34,10 @@ module MeetingSections
     include OpTurbo::Streamable
     include SortableLists::MoveMenu
 
+    def self.title_id(meeting_section)
+      "meeting-section-title-#{meeting_section.id}"
+    end
+
     def initialize(meeting_section:, state: :show, multiple_sections: nil)
       super
 

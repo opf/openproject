@@ -44,17 +44,6 @@ class SplitWorkPackageEmbeddingsBySlot < ActiveRecord::Migration[8.1]
         t.timestamps null: false
       end
 
-      execute <<~SQL.squish
-        INSERT INTO #{table} (work_package_id, semantic_index_id, embedding, work_package_updated_at,
-                              embedded_text_digest, failed_at, created_at, updated_at)
-        SELECT embeddings.work_package_id, embeddings.semantic_index_id, embeddings.embedding,
-               embeddings.work_package_updated_at, embeddings.embedded_text_digest, embeddings.failed_at,
-               embeddings.created_at, embeddings.updated_at
-        FROM work_package_embeddings embeddings
-        INNER JOIN semantic_indexes ON semantic_indexes.id = embeddings.semantic_index_id
-        WHERE semantic_indexes.slot = #{slot}
-      SQL
-
       add_index table, :embedding, using: :hnsw, opclass: :halfvec_cosine_ops
     end
 
@@ -72,17 +61,7 @@ class SplitWorkPackageEmbeddingsBySlot < ActiveRecord::Migration[8.1]
       t.timestamps null: false
     end
 
-    SLOTS.each do |slot|
-      execute <<~SQL.squish
-        INSERT INTO work_package_embeddings (work_package_id, semantic_index_id, embedding, work_package_updated_at,
-                                             embedded_text_digest, failed_at, created_at, updated_at)
-        SELECT work_package_id, semantic_index_id, embedding, work_package_updated_at,
-               embedded_text_digest, failed_at, created_at, updated_at
-        FROM work_package_embeddings_#{slot}
-      SQL
-
-      drop_table :"work_package_embeddings_#{slot}"
-    end
+    SLOTS.each { |slot| drop_table :"work_package_embeddings_#{slot}" }
 
     add_index :work_package_embeddings, :embedding, using: :hnsw, opclass: :halfvec_cosine_ops
     add_index :work_package_embeddings, %i[semantic_index_id work_package_id], unique: true

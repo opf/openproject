@@ -49,11 +49,10 @@ export default class extends ApplicationController {
   initialize() {
     super.initialize();
     useAngularServices(this);
+    useMeta(this, { suffix: false });
   }
 
   connect():void {
-    useMeta(this, { suffix: false });
-
     this.abortController = new AbortController();
     const { signal } = this.abortController;
     window.addEventListener('beforeunload', (event) => this.beforeUnloadHandler(event), { signal });

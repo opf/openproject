@@ -348,7 +348,7 @@ de:
     general_text_no: nein
     general_text_yes: ja
     global_search:
-      all_keywords_must_be_included: All keywords must be included
+      all_keywords_must_be_included: Alle Suchbegriffe müssen enthalten sein
       all_projects: In allen Projekten
       close_search: Suche schließen
       current_project: In diesem Projekt
@@ -973,8 +973,8 @@ de:
         addition_label: Innerhalb des Vergleichszeitraums zur Ansicht hinzugefügt
         column_incompatible: Diese Spalte zeigt keine Änderungen im Basislinien-Modus.
         modification_label: Innerhalb des Vergleichszeitraums geändert
-        previous_date_tooltip: 'Previous date: %{date}'
-        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
+        previous_date_tooltip: 'Vorheriges Datum: %{date}'
+        previous_dates_tooltip: 'Vorherige Daten: %{start_date} - %{finish_date}'
         removal_label: Innerhalb des Vergleichszeitraums aus der Ansicht entfernt
       bulk_actions:
         delete: Arbeitspakete löschen
@@ -1042,6 +1042,7 @@ de:
       label_filter_add: Filter hinzufügen
       label_filter_by_text: Nach Text filtern
       label_options: Optionen
+      label_related_information: Verwandte Informationen
       limited_results: Nur %{count} Arbeitspakete können im manuellen Sortiermodus angezeigt werden. Bitte reduzieren Sie die Ergebnisse durch Filtern oder wechseln Sie auf eine automatische Sortierung.
       message_error_during_bulk_delete: Fehler beim Löschen der Arbeitspakete.
       message_successful_bulk_delete: Arbeitspakete erfolgreich gelöscht.
@@ -1147,6 +1148,11 @@ de:
         title: Arbeitspaket teilen
       table:
         configure_button: Arbeitspaket-Tabelle konfigurieren
+        expansion:
+          hierarchy_collapsed: Hierarchie ausgeblendet.
+          hierarchy_expanded: Hierarchie eingeblendet.
+          relation_collapsed: "%{column}-Beziehungen ausgeblendet."
+          relation_expanded: "%{column}-Beziehungen eingeblendet."
         grid_actions_header: Aktionen
         grid_baseline_header: Vergleichsstatus
         relations_button: Beziehungen in %{column} für %{work_package}

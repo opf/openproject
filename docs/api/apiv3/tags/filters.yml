@@ -91,7 +91,7 @@ description: |-
 
   Project identifiers match regardless of case. Former identifiers of a project match as well.
 
-  A project that does not exist or that you cannot see either matches nothing or makes the query invalid. This depends on the filter, not on whether you give an ID or an identifier. When it matches nothing, it adds no results with the `=` operator and excludes nothing with the `!` operator.
+  A project that does not exist or that you don't have access to either matches nothing or makes the query invalid. This depends on the filter, not on whether you give an ID or an identifier. When it matches nothing, it adds no results with the `=` operator and excludes nothing with the `!` operator.
 
   | Filter                                   | Endpoints                                                                                               | Unknown or invisible project |
   | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------- |

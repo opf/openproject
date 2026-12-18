@@ -96,4 +96,17 @@ RSpec.describe Queries::Filters::Shared::CustomFields::User do
       expect(results_for(shared_group_member.id)).to contain_exactly(work_package_with_group_value)
     end
   end
+
+  describe "#value_objects" do
+    let(:invisible_user) { create(:user) }
+    let(:filter) do
+      query = build_stubbed(:query, project:)
+      query.add_filter(custom_field.column_name.to_sym, "=", [shared_group_member.id.to_s, invisible_user.id.to_s])
+      query.filter_for(custom_field.column_name.to_sym)
+    end
+
+    it "omits principals the current user cannot see" do
+      expect(filter.value_objects).to contain_exactly(shared_group_member)
+    end
+  end
 end

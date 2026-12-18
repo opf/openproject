@@ -132,7 +132,7 @@ post:
     content:
       application/json:
         schema:
-          $ref: '../components/schemas/work_package_model.yml'
+          $ref: '../components/schemas/work_package_write_model.yml'
   parameters:
     - description: Project id
       example: 1

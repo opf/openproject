@@ -28,6 +28,8 @@
 #++
 
 require "open_project/authentication/manager"
+require_relative "authentication/oauth_scope_format"
+require_relative "authentication/oauth_scopes"
 
 module OpenProject
   ##
@@ -65,7 +67,9 @@ module OpenProject
       # @yieldparam [Set] strategies The strategies currently used by this scope. May be empty.
       # @yieldreturn [Set] The strategies to be used by this scope.
       def update_strategies(scope, opts = {}, &)
-        raise ArgumentError, "invalid scope: #{scope}" unless Scope.values.include? scope
+        unless Scope.values.include?(scope) # rubocop:disable Performance/InefficientHashSearch
+          raise ArgumentError, "invalid scope: #{scope}"
+        end
 
         config = Manager.scope_config scope
         config.update!(opts, &)
@@ -85,6 +89,19 @@ module OpenProject
       # @yieldreturn [Array] A rack standard response such as `[401, {}, ['unauthenticated']]`.
       def handle_failure(scope: nil, &block)
         Manager.failure_handlers[scope] = block
+      end
+
+      ##
+      # Registers an OAuth scope that authenticates for the given Warden scope, but only grants
+      # access to endpoints opting in via `route_setting :oauth_scopes`. The scope is always
+      # internal, i.e. it can't be assigned to OAuth applications.
+      # Raises an ArgumentError on an invalid format or an unknown Warden scope.
+      # See docs/development/concepts/oauth-scopes.
+      #
+      # @param [String] oauth_scope The OAuth scope, formatted as `op:<kind>:<resource>:<action>`.
+      # @param [Symbol] restricted_to The Warden scope (see `OpenProject::Authentication::Scope`).
+      def register_restricted_oauth_scope(oauth_scope, restricted_to:)
+        OAuthScopes.register_restricted(oauth_scope, restricted_to:)
       end
     end
 

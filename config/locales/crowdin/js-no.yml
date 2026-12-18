@@ -1040,6 +1040,7 @@
       label_filter_add: Legg til filter
       label_filter_by_text: Filtrer etter tekst
       label_options: Alternativer
+      label_related_information: Related information
       limited_results: Bare %{count} arbeidspakker kan vises i manuell sorterings modus. Vennligst reduser resultatene ved filtrering eller bytt til automatisk sortering.
       message_error_during_bulk_delete: Det oppstod en feil undersletting av arbeidspakker.
       message_successful_bulk_delete: Arbeidspakkene ble slettet.
@@ -1145,6 +1146,11 @@
         title: Del arbeidspakke
       table:
         configure_button: Konfigurer tabell for arbeidspakke
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

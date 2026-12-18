@@ -259,8 +259,8 @@ RSpec.describe Query::Results, "sorting and grouping" do
     end
 
     let(:project1) { create(:project, name: "Project A") }
-    let(:project2) { create(:project, name: "Project b")  }
-    let(:project3) { create(:project, name: "Project C")  }
+    let(:project2) { create(:project, name: "Project b") }
+    let(:project3) { create(:project, name: "Project C") }
     let(:work_package1) { create(:work_package, project: project1) }
     let(:work_package2) { create(:work_package, project: project2) }
     let(:work_package3) { create(:work_package, project: project3) }
@@ -320,6 +320,37 @@ RSpec.describe Query::Results, "sorting and grouping" do
       it "sorts case insensitive" do
         expect(query_results.work_packages)
           .to match [work_package3, work_package2, work_package1]
+      end
+    end
+  end
+
+  context "when sorting by reporter" do
+    let!(:work_package_m) { create(:work_package, project: project1, reporter: user_m) }
+    let!(:work_package_z) { create(:work_package, project: project1, reporter: user_z) }
+    let!(:work_package_a) { create(:work_package, project: project1, reporter: user_a) }
+    let!(:work_package_nil) { create(:work_package, project: project1) }
+
+    context "when ascending" do
+      let(:sort_by) { [%w[reporter asc]] }
+
+      it "sorts case insensitive by the reporter's name" do
+        expect(query_results.work_packages).to eq(
+          [
+            work_package_a, work_package_m, work_package_z, work_package_nil
+          ]
+        )
+      end
+    end
+
+    context "when descending" do
+      let(:sort_by) { [%w[reporter desc]] }
+
+      it "sorts case insensitive by the reporter's name" do
+        expect(query_results.work_packages).to eq(
+          [
+            work_package_nil, work_package_z, work_package_m, work_package_a
+          ]
+        )
       end
     end
   end

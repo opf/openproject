@@ -1040,6 +1040,7 @@ eo:
       label_filter_add: Aldoni filtrilon
       label_filter_by_text: Filtri laŭ teksto
       label_options: Opcioj
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: An error occurred while trying to delete work packages.
       message_successful_bulk_delete: Sukcese forigita laborpakaĵo.
@@ -1145,6 +1146,11 @@ eo:
         title: Share work package
       table:
         configure_button: Agordi laborpakaĵan tabelon
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

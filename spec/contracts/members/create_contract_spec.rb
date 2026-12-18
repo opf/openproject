@@ -41,12 +41,23 @@ RSpec.describe Members::CreateContract do
     end
 
     let(:contract) { described_class.new(member, current_user) }
+    let(:principal_visible) { true }
+
+    before do
+      allow(member_principal).to receive(:visible?).with(current_user).and_return(principal_visible) if member_principal
+    end
 
     describe "#validation" do
       context "if the principal is nil" do
         let(:member_principal) { nil }
 
         it_behaves_like "contract is invalid", principal: :blank
+      end
+
+      context "if the principal is not visible to the current user" do
+        let(:principal_visible) { false }
+
+        it_behaves_like "contract is invalid", principal: :unassignable
       end
 
       context "if the principal is a builtin user" do

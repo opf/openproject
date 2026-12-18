@@ -36,10 +36,14 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
   end
 
   def semantic_work_package_ids
-    vector = query_vector
-    return [] if vector.nil?
+    semantic_distances.keys
+  end
 
-    nearest_work_package_ids(vector)
+  def semantic_distances
+    vector = query_vector
+    return {} if vector.nil?
+
+    nearest_distances(vector)
   end
 
   def semantic_where
@@ -54,26 +58,30 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
   # Cached for correct pagination, the total count must come from the same search as the page.
   # As we run this multiple times, Postgres can decide differently on whether to use the HNSW index
   # which could give us different results and counts.
-  def nearest_work_package_ids(vector)
+  # Keyed on the query object and its embedding rather than the candidate SQL, because the API reads
+  # the distance of every element of a page and building the candidates fires queries for filters such
+  # as the ancestor one.
+  # rubocop:disable-next Metrics/AbcSize
+  def nearest_distances(vector)
     slot = Llm::WorkPackages::SemanticSearch.active_semantic_index.slot
-    candidates = candidate_work_packages
 
-    RequestStore.fetch([:semantic_search_work_package_ids, slot, vector, candidates.to_sql]) do
+    RequestStore.fetch([:semantic_search_distances, context, slot, vector]) do
+      candidates = candidate_work_packages.where(Llm::WorkPackages::EmbeddableText::SEARCHABLE_SQL)
       exact = exact_search?(candidates, slot)
-      sql = WorkPackageEmbedding.work_package_ids_within_search_distance_sql(vector,
-                                                                             slot:,
-                                                                             work_packages: candidates,
-                                                                             limit: search_limit,
-                                                                             exact:)
+      sql = WorkPackageEmbedding.work_package_ids_and_distances_within_search_distance_sql(vector,
+                                                                                           slot:,
+                                                                                           work_packages: candidates,
+                                                                                           limit: search_limit,
+                                                                                           exact:)
       WorkPackageEmbedding.with_search_timeout(search_timeout) do
         if exact
-          WorkPackageEmbedding.connection.select_values(sql)
+          WorkPackageEmbedding.connection.select_rows(sql)
         else
-          WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }
+          WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_rows(sql) }
         end
-      end
+      end.to_h
     rescue ActiveRecord::QueryCanceled
-      []
+      {}
     end
   end
 

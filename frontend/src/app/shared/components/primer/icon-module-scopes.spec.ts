@@ -47,6 +47,8 @@ import { ZenModeButtonComponent } from 'core-app/features/work-packages/componen
 import { DraggableAutocompleteComponent } from 'core-app/shared/components/autocompleter/draggable-autocomplete/draggable-autocomplete.component';
 import { PrimerButtonLeadingVisualDirective, PrimerButtonTrailingActionDirective } from 'core-app/shared/components/primer/button.component';
 import { OcticonOutletDirective } from 'core-app/shared/components/primer/octicon-outlet.directive';
+import { PrimerIconButtonComponent } from 'core-app/shared/components/primer/icon-button.component';
+import { WorkPackagesTableConfigMenuComponent } from 'core-app/features/work-packages/components/wp-table/config-menu/config-menu.component';
 
 // Components declared in an NgModule only see the icons that module imports.
 // An icon missing from that scope compiles silently and leaves an empty svg,
@@ -68,6 +70,7 @@ describe('icons in NgModule template scopes', () => {
   it.each<[string, Type<unknown>, Type<unknown>[]]>([
     ['SortHeaderDirective', SortHeaderDirective, [OcticonOutletDirective, TriangleDownIconComponent, OpHierarchyIconComponent]],
     ['WorkPackagesTableComponent', WorkPackagesTableComponent, [OpSortByIconComponent]],
+    ['WorkPackagesTableConfigMenuComponent', WorkPackagesTableConfigMenuComponent, [PrimerIconButtonComponent]],
     ['WorkPackageInlineCreateComponent', WorkPackageInlineCreateComponent, [PlusIconComponent, LinkIconComponent, PrimerButtonLeadingVisualDirective]],
     ['WorkPackageStatusButtonComponent', WorkPackageStatusButtonComponent, [LockIconComponent, TriangleDownIconComponent, PrimerButtonLeadingVisualDirective, PrimerButtonTrailingActionDirective]],
     ['WorkPackageDetailsViewButtonComponent', WorkPackageDetailsViewButtonComponent, [OcticonOutletDirective]],

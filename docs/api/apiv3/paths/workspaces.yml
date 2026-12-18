@@ -31,7 +31,7 @@ get:
         + id: based on workspace' id. Accepts project IDs and project identifiers, see [project filters](https://www.openproject.org/docs/api/filters/#project-filters).
         + latest_activity_at: based on the time the last activity was registered on a workspace.
         + name_and_identifier: based on both the name and the identifier.
-        + parent_id: filters workspace by their parent. Accepts project IDs and project identifiers. A project that does not exist or that you cannot see makes the query invalid, see [project filters](https://www.openproject.org/docs/api/filters/#project-filters).
+        + parent_id: filters workspace by their parent. Accepts project IDs and project identifiers. A project that does not exist or that you don't have access to makes the query invalid, see [project filters](https://www.openproject.org/docs/api/filters/#project-filters).
         + principal: based on members of the workspace.
         + project_phase_any: based on the project phases active in a workspace.
         + project_status_code: based on status code of the workspace

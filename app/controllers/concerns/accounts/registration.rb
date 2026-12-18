@@ -92,6 +92,7 @@ module Accounts::Registration
       .call(user_params)
 
     if call.success?
+      AuthProviderLoginLog.record(slug: auth_hash[:provider], success: true)
       session[:omniauth_provider] = auth_hash[:provider]
       flash[:notice] = call.message if call.message.present?
       login_user_if_active(call.result, just_registered: call.result.just_created?)
@@ -100,6 +101,7 @@ module Accounts::Registration
     else
       error = call.message
       Rails.logger.error "Authorization request failed: #{error}"
+      AuthProviderLoginLog.record(slug: auth_hash[:provider], success: false, error_type: :authorization, message: error)
       show_error error
     end
   end

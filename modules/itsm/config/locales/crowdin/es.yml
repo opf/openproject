@@ -57,12 +57,16 @@ es:
               fetch_in_progress: El buzón ya se está comprobando.
               inactive: El buzón está en pausa.
               processing_failed: No se han podido procesar los correos electrónicos. Permanecen en el buzón y se volverá a intentar. Consulte los registros del worker de OpenProject para obtener más detalles.
-              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              reply_not_added: No se ha podido añadir una respuesta a su paquete de trabajo, por ejemplo, porque el usuario del servicio de asistencia no puede comentar en él. El correo electrónico permanece en el buzón y se volverá a intentar. Consulta los registros del worker de OpenProject para obtener más detalles.
               server_error: 'El servidor de correo ha devuelto un error: %{server_message}'
               timeout: El servidor de correo ha dejado de responder.
               tls_failed: No se ha podido establecer una conexión segura con el servidor de correo. Compruebe su certificado.
               unreachable: No se ha podido conectar con el servidor de correo.
               work_package_not_created: No se ha podido crear ningún paquete de trabajo a partir de un correo electrónico, por ejemplo, debido a un campo personalizado obligatorio sin un valor predeterminado. El correo electrónico permanece en el buzón y se volverá a intentar. Consulte los registros del worker de OpenProject para obtener más detalles.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: El host debe ser un nombre de host o una dirección IP válidos.
     models:
       itsm/email_message:
         one: Mensaje de correo electrónico
@@ -97,9 +101,7 @@ es:
       server_configuration_form:
         encryption: Cifrado
         imap:
-          instruction: 'Configure el servidor IMAP para transformar los correos electrónicos entrantes en paquetes de trabajo. Tenga en cuenta que OpenProject no dispone de ningún mecanismo para evitar la suplantación de correo electrónico; asegúrese de que el servidor de correo configurado realice comprobaciones SPF, DKIM y DMARC, y ponga en cuarentena los correos electrónicos que no las superen.
-
-            '
+          instruction: Configure el servidor IMAP para transformar los correos electrónicos entrantes en paquetes de trabajo. Tenga en cuenta que OpenProject no dispone de ningún mecanismo para evitar la suplantación de correo electrónico; asegúrese de que el servidor de correo configurado realice comprobaciones SPF, DKIM y DMARC, y ponga en cuarentena los correos electrónicos que no las superen.
           title: Configuración del servidor IMAP
         name: Nombre del servidor
         port: Puerto del servidor
@@ -116,35 +118,25 @@ es:
         received: hemos recibido su solicitud «%{subject}» y la hemos registrado como %{id}.
         reply: Para añadir información a su solicitud, responda a este correo electrónico.
     inbound_emails:
-      not_attached: 'Not attached: %{files}'
+      not_attached: 'No adjuntado: %{files}'
       not_attached_reasons:
-        failed: could not be saved
-        file_too_large: larger than %{size}
-        not_allowed: attachments not allowed on this work package
-        not_allowlisted: file type not allowed
+        failed: no se ha podido guardar
+        file_too_large: mayor de %{size}
+        not_allowed: no se permiten archivos adjuntos en este paquete de trabajo
+        not_allowlisted: tipo de archivo no permitido
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'La dirección de correo electrónico de este buzón se utilizará para establecer la cabecera `reply_to` de los correos electrónicos salientes.
-
-            '
+          email_caption: La dirección de correo electrónico de este buzón se utilizará para establecer la cabecera `reply_to` de los correos electrónicos salientes.
           incoming_email: Correo electrónico entrante
-          incoming_email_description: 'Configure un buzón IMAP como correo electrónico entrante. Tenga en cuenta que OpenProject deja los correos electrónicos no procesables en la bandeja de entrada y es responsabilidad de los administradores del proyecto procesar los correos electrónicos restantes.
-
-            '
+          incoming_email_description: Configure un buzón IMAP como correo electrónico entrante. Tenga en cuenta que OpenProject deja los correos electrónicos no procesables en la bandeja de entrada y es responsabilidad de los administradores del proyecto procesar los correos electrónicos restantes.
         outgoing_mail_configuration_form_component:
           outgoing_email: Correo electrónico saliente
           outgoing_email_description: Configure los detalles de un servidor SMTP como correos electrónicos salientes.
-          sender_email_caption: 'Configure los detalles de un servidor SMTP como correos electrónicos salientes.
-
-            '
+          sender_email_caption: Configure los detalles de un servidor SMTP como correos electrónicos salientes.
       helpdesk_component:
-        helpdesk_disabled: 'La dirección de correo electrónico de este buzón será visible como la dirección de envío para los correos electrónicos salientes.
-
-          '
-        mail_server_configuration_missing: 'La funcionalidad de mesa de ayuda está deshabilitada para toda la instancia. Póngase en contacto con su administrador del sistema.
-
-          '
+        helpdesk_disabled: La dirección de correo electrónico de este buzón será visible como la dirección de envío para los correos electrónicos salientes.
+        mail_server_configuration_missing: La funcionalidad de mesa de ayuda está deshabilitada para toda la instancia. Póngase en contacto con su administrador del sistema.
         mailbox_configuration: La configuración de los servidores de correo IMAP y SMTP está incompleta o falta. Póngase en contacto con su administrador del sistema.
       incoming_mail_configuration_component:
         description: Configure un buzón IMAP para los correos electrónicos entrantes.
@@ -155,7 +147,7 @@ es:
         edit: Editar configuración de correo saliente
         title: Correo electrónico saliente
   label_email_without_subject: "(sin asunto)"
-  label_email_without_text: "(no text)"
+  label_email_without_text: "(sin texto)"
   label_helpdesk: Servicio de asistencia
   label_helpdesk_role: Servicio de asistencia
   label_helpdesk_user: Servicio de asistencia

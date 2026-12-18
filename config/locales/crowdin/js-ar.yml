@@ -1076,6 +1076,7 @@ ar:
       label_filter_add: إضافة عامل تصفية
       label_filter_by_text: Filter by text
       label_options: خيارات
+      label_related_information: Related information
       limited_results: Only %{count} work packages can be shown in manual sorting mode. Please reduce the results by filtering, or switch to automatic sorting.
       message_error_during_bulk_delete: حدث خطأ ما أثناء محاولة حذف مجموعات العمل.
       message_successful_bulk_delete: تم حذف مجموعات العمل بنجاح.
@@ -1189,6 +1190,11 @@ ar:
         title: Share work package
       table:
         configure_button: Configure work package table
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}
