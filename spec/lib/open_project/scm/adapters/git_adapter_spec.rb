@@ -584,43 +584,87 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
     let(:program) { File.join(tmpdir, "program.sh") }
     let(:marker) { File.join(tmpdir, "executed") }
     let(:adapter) { described_class.new(repo_dir, nil, nil, nil, nil, "test-identifier") }
-    let(:signed_commit) do
-      <<~COMMIT
-        tree #{empty_tree}
-        author x <x@example.com> 0 +0000
-        committer x <x@example.com> 0 +0000
-        gpgsig -----BEGIN PGP SIGNATURE-----
-         AAAA
-         -----END PGP SIGNATURE-----
-
-        signed
-      COMMIT
-    end
-    let(:empty_tree) do
-      Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "tree", File::NULL).first.strip
-    end
 
     before do
       File.write(program, "#!/bin/sh\ntouch #{marker}\nexit 1\n")
       File.chmod(0o755, program)
 
       system("git", "init", "--quiet", "--bare", "--initial-branch=master", repo_dir, exception: true)
-      commit, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "commit", "--stdin",
-                               stdin_data: signed_commit)
-      system("git", "--git-dir", repo_dir, "update-ref", "refs/heads/master", commit.strip, exception: true)
+      first_blob, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "--stdin",
+                                   stdin_data: "one\n")
+      second_blob, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "--stdin",
+                                    stdin_data: "one\ntwo\n")
+      first_tree, = Open3.capture2("git", "--git-dir", repo_dir, "mktree",
+                                   stdin_data: "100644 blob #{first_blob.strip}\tfile.txt\n")
+      second_tree, = Open3.capture2("git", "--git-dir", repo_dir, "mktree",
+                                    stdin_data: "100644 blob #{second_blob.strip}\tfile.txt\n")
+      first_commit, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "commit", "--stdin",
+                                     stdin_data: <<~COMMIT)
+                                       tree #{first_tree.strip}
+                                       author x <x@example.com> 0 +0000
+                                       committer x <x@example.com> 0 +0000
+
+                                       first
+                                     COMMIT
+      signed_commit, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "commit", "--stdin",
+                                      stdin_data: <<~COMMIT)
+                                        tree #{second_tree.strip}
+                                        parent #{first_commit.strip}
+                                        author x <x@example.com> 0 +0000
+                                        committer x <x@example.com> 0 +0000
+                                        gpgsig -----BEGIN PGP SIGNATURE-----
+                                         AAAA
+                                         -----END PGP SIGNATURE-----
+
+                                        signed
+                                      COMMIT
+      system("git", "--git-dir", repo_dir, "update-ref", "refs/heads/master", signed_commit.strip, exception: true)
+
+      File.write(File.join(repo_dir, "info", "attributes"), "* diff=probe\n")
       system("git", "--git-dir", repo_dir, "config", "log.showSignature", "true", exception: true)
       system("git", "--git-dir", repo_dir, "config", "gpg.program", program, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "diff.external", program, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "diff.probe.command", program, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "diff.probe.textconv", program, exception: true)
     end
 
-    it "is run by a plain git log" do
+    it "is run by a plain git log through the signature check" do
       Open3.capture2e("git", "--git-dir", repo_dir, "log", "-1")
 
       expect(File).to exist(marker)
     end
 
-    it "is not run when the adapter reads revisions" do
+    it "is run by a plain git diff through the diff driver" do
+      Open3.capture2e("git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "diff", "master~1", "master")
+
+      expect(File).to exist(marker)
+    end
+
+    it "is run by a plain git log with patches through the textconv driver" do
+      Open3.capture2e("git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "log", "-p", "--no-ext-diff", "-1")
+
+      expect(File).to exist(marker)
+    end
+
+    it "is not run when the adapter reads history" do
+      adapter.info
       adapter.lastrev("", nil)
       adapter.revisions("", nil, nil)
+
+      expect(File).not_to exist(marker)
+    end
+
+    it "is not run when the adapter reads files" do
+      adapter.entries("", "master")
+      adapter.cat("file.txt", "master")
+      adapter.annotate("file.txt", "master")
+
+      expect(File).not_to exist(marker)
+    end
+
+    it "is not run when the adapter builds diffs" do
+      adapter.diff("file.txt", "master")
+      adapter.diff("file.txt", "master", "master~1")
 
       expect(File).not_to exist(marker)
     end
