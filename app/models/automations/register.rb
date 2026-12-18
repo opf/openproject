@@ -49,8 +49,26 @@ module Automations::Register
 
     def triggers
       [
-        Automations::Triggers::Button
+        Automations::Triggers::Button,
+        Automations::Triggers::StatusChanged
       ]
+    end
+
+    def user_configurable_triggers
+      return [Automations::Triggers::Button] unless OpenProject::FeatureDecisions.automations_active?
+
+      triggers.select(&:configurable_in_form?)
+    end
+
+    # The registered trigger classes that react to a change touching any of the
+    # given attribute keys. Lets the engine short-circuit before hitting the database.
+    def triggers_watching(change_keys)
+      keys = Array(change_keys).map(&:to_sym)
+      triggers.select { |trigger| trigger.watches.intersect?(keys) }
+    end
+
+    def any_trigger_watches?(change_keys)
+      triggers_watching(change_keys).any?
     end
 
     def conditions

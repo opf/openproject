@@ -47,9 +47,25 @@ FactoryBot.define do
         ]
       end
     end
+
+    trait :with_status_changed_trigger do
+      after(:build) do |automation|
+        next if automation.triggers.any?(Automations::Triggers::StatusChanged)
+
+        automation.triggers << build(:status_changed_trigger, automation:)
+      end
+
+      after(:stub) do |automation|
+        next if automation.triggers.any?(Automations::Triggers::StatusChanged)
+
+        automation.triggers = [build_stubbed(:status_changed_trigger, automation:)]
+      end
+    end
   end
 
   factory :button_trigger, class: "Automations::Triggers::Button" do
     button_label { "Run automation" }
   end
+
+  factory :status_changed_trigger, class: "Automations::Triggers::StatusChanged"
 end

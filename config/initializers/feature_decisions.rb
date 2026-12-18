@@ -57,6 +57,9 @@ OpenProject::FeatureDecisions.add :ai_text_actions,
                                   description: "Enables the admin UI to manage AI text actions.",
                                   force_active: true
 
+OpenProject::FeatureDecisions.add :automations,
+                                  description: "Enables automations."
+
 OpenProject::FeatureDecisions.add :work_package_multiple_categories,
                                   description: "Enables assigning multiple categories to a work package. " \
                                                "Experimental; the switch on the Versions and categories settings page " \

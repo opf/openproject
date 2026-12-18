@@ -170,7 +170,7 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
         .to contain_exactly(user)
     end
 
-    it "creates only one WorkflowJob and one JournalsCompletedJob for the created work package" do
+    it "creates only one notification job and one JournalsCompletedJob for the created work package" do
       # avoid setting the parent to avoid creating unrelated jobs
       attributes[:parent] = nil
 
@@ -181,8 +181,7 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
 
       got_enqueued_jobs = enqueued_jobs.pluck(:job)
       expect(got_enqueued_jobs)
-        .to contain_exactly(WorkPackages::WorkflowJob,
-                            Notifications::WorkflowJob,
+        .to contain_exactly(Notifications::WorkflowJob,
                             Journals::CompletedJob)
     end
 

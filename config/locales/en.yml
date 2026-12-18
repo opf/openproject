@@ -2844,6 +2844,8 @@ en:
       assigned_to:
         executing_user_value: "(Assign to executing user)"
       name: "Actions"
+    builtins:
+      work_package_status_artefacts: "Export work package artefacts on status change"
     conditions: "Conditions"
     edit: "Edit automation %{name}"
     new: "New automation"
@@ -2861,6 +2863,8 @@ en:
         label: "Button press"
       more_coming: "OpenProject will add more trigger types soon."
       name: "Triggers"
+      status_changed:
+        label: "Status changed"
 
   background_jobs:
     status:
