@@ -66,7 +66,7 @@ Rails.application.configure do |application|
       formatter Project, Exports::Formatters::XLS::CustomField
       formatter Project, Exports::Formatters::CustomField
       formatter Project, Exports::Formatters::PDF::CustomField
-      formatter Project, Exports::Formatters::CustomComment
+      formatter Project, Projects::Exports::Formatters::CustomComment
       formatter Project, Projects::Exports::Formatters::Status
       formatter Project, Projects::Exports::Formatters::Description
       formatter Project, Projects::Exports::Formatters::PDF::Public
