@@ -32,7 +32,9 @@ import { PathHelperService } from 'core-app/core/path-helper/path-helper.service
 import { TurboRequestsService } from 'core-app/core/turbo/turbo-requests.service';
 import {
   CATEGORY_ASSIGNEE_CONFLICT_RESOLVED_EVENT,
-} from 'core-stimulus/controllers/dynamic/work-packages/categories/assignee-conflict-dialog.controller';
+  type CategoryAssigneeConflictResolution,
+} from 'core-common/category-assignee-conflict';
+import type { DialogCloseDetail } from 'core-turbo/dialog-stream-action';
 
 export const CATEGORY_ASSIGNEE_CONFLICT_DIALOG_ID = 'category-assignee-conflict-dialog';
 
@@ -52,13 +54,9 @@ interface ConflictResponse {
   assignee:ResolvedAssignee|null;
 }
 
-const nextRepaint = ():Promise<void> => new Promise((resolve) => {
-  if (document.visibilityState === 'hidden') {
-    setTimeout(resolve, 0);
-  } else {
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-  }
-});
+const DIALOG_MOUNT_WINDOW_MS = 2000;
+
+const dialogElement = ():HTMLElement|null => document.getElementById(CATEGORY_ASSIGNEE_CONFLICT_DIALOG_ID);
 
 @Injectable({ providedIn: 'root' })
 export class CategoryAssigneeConflictService {
@@ -66,10 +64,17 @@ export class CategoryAssigneeConflictService {
   private readonly pathHelper = inject(PathHelperService);
   private readonly turboRequests = inject(TurboRequestsService);
 
-  /** Resolves which assignee the selected categories imply, asking the user if the server cannot decide. */
+  private queue:Promise<unknown> = Promise.resolve();
+
+  /**
+   * Resolves which assignee the selected categories imply, asking the user if the server cannot decide.
+   * Calls run one after another, as there is a single dialog; a failed call rejects only itself.
+   */
   public resolve(projectId:string, categoryIds:string[], assigneeId:string|null):Promise<CategoryAssigneeOutcome> {
-    return this.run(projectId, categoryIds, assigneeId)
-      .catch(():CategoryAssigneeOutcome => ({ action: 'none' }));
+    const result = this.queue.then(() => this.run(projectId, categoryIds, assigneeId));
+    this.queue = result.catch(() => undefined);
+
+    return result;
   }
 
   private async run(projectId:string, categoryIds:string[], assigneeId:string|null):Promise<CategoryAssigneeOutcome> {
@@ -96,21 +101,24 @@ export class CategoryAssigneeConflictService {
   private askUser(url:string):Promise<CategoryAssigneeOutcome> {
     return new Promise<CategoryAssigneeOutcome>((resolve, reject) => {
       const listeners = new AbortController();
-      const cleanup = () => listeners.abort();
+      const watch:{ observer?:MutationObserver; mountTimer?:ReturnType<typeof setTimeout>; seen:boolean } = { seen: false };
+      const cleanup = () => {
+        listeners.abort();
+        watch.observer?.disconnect();
+        clearTimeout(watch.mountTimer);
+      };
       const settle = (outcome:CategoryAssigneeOutcome) => {
         cleanup();
         resolve(outcome);
       };
 
-      const onResolved = (event:Event) => {
-        const detail = (event as CustomEvent<{ action:string; assigneeId?:string; assigneeName?:string }>).detail;
-
-        if (detail.action === 'assign' && detail.assigneeId) {
+      const onResolved = ({ detail }:CustomEvent<CategoryAssigneeConflictResolution>) => {
+        if (detail.action === 'assign') {
           settle({
             action: 'assign',
             assignee: {
               id: detail.assigneeId,
-              name: detail.assigneeName ?? '',
+              name: detail.assigneeName,
               href: `${this.pathHelper.api.v3.apiV3Base}/users/${detail.assigneeId}`,
             },
           });
@@ -119,20 +127,32 @@ export class CategoryAssigneeConflictService {
         }
       };
 
-      const onClosed = (event:Event) => {
-        if ((event as CustomEvent<{ dialog:HTMLElement }>).detail.dialog.id === CATEGORY_ASSIGNEE_CONFLICT_DIALOG_ID) {
+      const onClosed = (event:CustomEvent<DialogCloseDetail>) => {
+        if (event.detail.dialog.id === CATEGORY_ASSIGNEE_CONFLICT_DIALOG_ID) {
           settle({ action: 'keep' });
         }
       };
+
+      const checkDialog = () => {
+        if (dialogElement()) {
+          watch.seen = true;
+          clearTimeout(watch.mountTimer);
+        } else if (watch.seen) {
+          settle({ action: 'keep' });
+        }
+      };
+
+      watch.observer = new MutationObserver(checkDialog);
 
       document.addEventListener(CATEGORY_ASSIGNEE_CONFLICT_RESOLVED_EVENT, onResolved, { signal: listeners.signal });
       document.addEventListener('dialog:close', onClosed, { signal: listeners.signal });
 
       this.turboRequests
         .requestStream(url)
-        .then(() => nextRepaint())
         .then(() => {
-          if (!document.getElementById(CATEGORY_ASSIGNEE_CONFLICT_DIALOG_ID)) settle({ action: 'keep' });
+          watch.observer?.observe(document.body, { childList: true, subtree: true });
+          checkDialog();
+          if (!watch.seen) watch.mountTimer = setTimeout(() => settle({ action: 'keep' }), DIALOG_MOUNT_WINDOW_MS);
         })
         .catch((error:unknown) => {
           cleanup();

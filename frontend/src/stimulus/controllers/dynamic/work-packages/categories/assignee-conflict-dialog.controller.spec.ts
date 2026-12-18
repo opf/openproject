@@ -27,7 +27,7 @@
 
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
 import type { DialogCloseDetail } from 'core-turbo/dialog-stream-action';
-import type { CategoryAssigneeConflictResolution } from './assignee-conflict-dialog.controller';
+import type { CategoryAssigneeConflictResolution } from 'core-common/category-assignee-conflict';
 
 const IDENTIFIER = 'work-packages--categories--assignee-conflict-dialog';
 
@@ -55,6 +55,7 @@ describe('Category assignee conflict dialog controller', () => {
             <option value="2" data-assignee-name="Bob">Bob (Beta)</option>
           </select>
         </form>
+        <button type="submit" disabled data-${IDENTIFIER}-target="applyButton">Apply</button>
       </dialog>`);
   });
 
@@ -75,6 +76,10 @@ describe('Category assignee conflict dialog controller', () => {
       detail: { dialog: dialog(), submitted: false },
     }));
   }
+
+  it('enables the apply button once connected', () => {
+    expect(ctx.container.querySelector<HTMLButtonElement>('button')!.disabled).toBe(false);
+  });
 
   it('resolves with the chosen assignee on apply', () => {
     select().value = '2';
@@ -114,13 +119,15 @@ describe('Category assignee conflict dialog controller', () => {
   it('resolves with keep when the dialog is removed unresolved', async () => {
     dialog().remove();
 
-    await vi.waitFor(() => expect(resolutions).toEqual([{ action: 'keep' }]));
+    await Promise.resolve();
+
+    expect(resolutions).toEqual([{ action: 'keep' }]);
   });
 
   it('resolves only once when it is removed after applying', async () => {
     form().dispatchEvent(new SubmitEvent('submit', { bubbles: true, cancelable: true }));
     dialog().remove();
-    await new Promise((resolve) => { setTimeout(resolve); });
+    await Promise.resolve();
 
     expect(resolutions).toHaveLength(1);
   });

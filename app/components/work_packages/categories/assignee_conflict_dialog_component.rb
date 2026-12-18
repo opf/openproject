@@ -36,16 +36,17 @@ module WorkPackages
       DIALOG_ID = "category-assignee-conflict-dialog"
       FORM_ID = "category-assignee-conflict-form"
 
-      def initialize(conflict:, assignee: nil)
+      def initialize(conflict:)
         super()
 
         @conflict = conflict
-        @assignee = assignee
       end
 
       private
 
-      attr_reader :conflict, :assignee
+      attr_reader :conflict
+
+      delegate :assignee, to: :conflict
 
       def dialog_arguments
         {
@@ -67,10 +68,23 @@ module WorkPackages
         }
       end
 
+      def apply_button_arguments
+        {
+          scheme: :primary,
+          form: FORM_ID,
+          type: :submit,
+          formmethod: "dialog",
+          disabled: true,
+          data: { "#{AssigneeConflictForm::CONTROLLER}-target": "applyButton" }
+        }
+      end
+
       def question
-        if conflict.suggestions.one?
+        category_names = conflict.candidate_category_names
+
+        if category_names.one?
           I18n.t("work_packages.category_assignee_conflict.different_default_assignee",
-                 category: conflict.suggestions.first.category.name)
+                 category: category_names.first)
         else
           I18n.t("work_packages.category_assignee_conflict.different_default_assignees")
         end

@@ -46,7 +46,7 @@ module WorkPackages
           when 1 then :assign
           else :ask
           end
-        elsif candidates.any? { it.assignee.id != assignee.id }
+        elsif candidates.any?
           :ask
         else
           :none
@@ -71,14 +71,25 @@ module WorkPackages
 
       def candidates
         @candidates ||= suggestions
+          .reject { it.assignee.id == assignee&.id }
           .group_by { it.assignee.id }
           .values
-          .map { |group| Candidate.new(assignee: group.first.assignee, category_names: group.map { it.category.name }) }
+          .map { build_candidate(it) }
+      end
+
+      attr_reader :assignee
+
+      def candidate_category_names
+        candidates.flat_map(&:category_names)
       end
 
       private
 
-      attr_reader :project, :category_ids, :assignee
+      attr_reader :project, :category_ids
+
+      def build_candidate(group)
+        Candidate.new(assignee: group.first.assignee, category_names: group.map { it.category.name })
+      end
     end
   end
 end

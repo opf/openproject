@@ -49,12 +49,12 @@ See COPYRIGHT and LICENSE files for more details.
     <% end %>
 
     <%= primer_form_with(**form_arguments) do |form| %>
-      <%= render(form_class.new(form, conflict:, assignee:, question:)) %>
+      <%= render(form_class.new(form, conflict:, question:)) %>
     <% end %>
   <% end %>
 
   <% dialog.with_footer do %>
     <%= render(Primer::Beta::Button.new(data: { "close-dialog-id": DIALOG_ID })) { I18n.t(:button_cancel) } %>
-    <%= render(Primer::Beta::Button.new(scheme: :primary, form: FORM_ID, type: :submit, formmethod: "dialog")) { I18n.t(:button_apply) } %>
+    <%= render(Primer::Beta::Button.new(**apply_button_arguments)) { I18n.t(:button_apply) } %>
   <% end %>
 <% end %>

@@ -34,11 +34,10 @@ module WorkPackages
       KEEP = "keep"
       ASSIGN = "assign"
 
-      def initialize(conflict:, assignee:, question:)
+      def initialize(conflict:, question:)
         super()
 
         @conflict = conflict
-        @assignee = assignee
         @question = question
       end
 
@@ -51,7 +50,7 @@ module WorkPackages
             value: KEEP,
             checked: assignee.present?,
             label: keep_label,
-            caption: I18n.t("work_packages.category_assignee_conflict.keep_caption", count: conflict.suggestions.size)
+            caption: keep_caption
           )
 
           group.radio_button(
@@ -70,7 +69,13 @@ module WorkPackages
 
       private
 
-      attr_reader :conflict, :assignee, :question
+      attr_reader :conflict, :question
+
+      delegate :assignee, to: :conflict
+
+      def keep_caption
+        I18n.t("work_packages.category_assignee_conflict.keep_caption", count: conflict.candidate_category_names.size)
+      end
 
       def keep_label
         if assignee

@@ -27,28 +27,22 @@
 
 import { Controller } from '@hotwired/stimulus';
 import type { DialogCloseDetail } from 'core-turbo/dialog-stream-action';
-
-export const CATEGORY_ASSIGNEE_CONFLICT_RESOLVED_EVENT = 'op:category-assignee-conflict:resolved';
-
-export type CategoryAssigneeConflictResolution =
-  | { action:'keep' }
-  | { action:'assign'; assigneeId:string; assigneeName:string };
-
-declare global {
-  interface DocumentEventMap {
-    'op:category-assignee-conflict:resolved':CustomEvent<CategoryAssigneeConflictResolution>;
-  }
-}
+import {
+  CATEGORY_ASSIGNEE_CONFLICT_RESOLVED_EVENT,
+  type CategoryAssigneeConflictResolution,
+} from 'core-common/category-assignee-conflict';
 
 export default class AssigneeConflictDialogController extends Controller<HTMLDialogElement> {
-  static targets = ['assignRadio', 'assigneeSelect'];
+  static targets = ['assignRadio', 'assigneeSelect', 'applyButton'];
 
   declare readonly assignRadioTarget:HTMLInputElement;
   declare readonly assigneeSelectTarget:HTMLSelectElement;
+  declare readonly applyButtonTarget:HTMLButtonElement;
 
   private resolved = false;
 
   connect():void {
+    this.applyButtonTarget.disabled = false;
     document.addEventListener('dialog:close', this.dialogClosed);
   }
 

@@ -55,6 +55,7 @@ describe('CategoryAssigneeConflictService', () => {
       http: { get },
       pathHelper: { projectPath: (id:string) => `/projects/${id}`, api: { v3: { apiV3Base: '/api/v3' } } },
       turboRequests: { requestStream },
+      queue: Promise.resolve(),
     });
   });
 
@@ -97,15 +98,66 @@ describe('CategoryAssigneeConflictService', () => {
   });
 
   it('settles as keep when the dialog never appears', async () => {
+    vi.useFakeTimers();
     requestStream.mockReturnValue(Promise.resolve({ html: '', headers: new Headers() }));
     const outcome = service.resolve('p', ['1', '2'], null);
+    await vi.advanceTimersByTimeAsync(5000);
+    vi.useRealTimers();
 
     await expect(outcome).resolves.toEqual({ action: 'keep' });
   });
 
-  it('falls back to none when the requests fail', async () => {
-    requestStream.mockReturnValue(Promise.reject(new Error('boom')));
+  it('settles as keep when the mounted dialog disappears without any event', async () => {
+    const outcome = service.resolve('p', ['1', '2'], null);
+    await flush();
 
-    await expect(service.resolve('p', ['1', '2'], null)).resolves.toEqual({ action: 'none' });
+    document.getElementById(CATEGORY_ASSIGNEE_CONFLICT_DIALOG_ID)!.remove();
+
+    await expect(outcome).resolves.toEqual({ action: 'keep' });
+  });
+
+  it('keeps no timer running once the dialog mounted and the user answered', async () => {
+    vi.useFakeTimers();
+    requestStream.mockReturnValue(Promise.resolve({ html: '', headers: new Headers() }));
+    const outcome = service.resolve('p', ['1', '2'], null);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(1);
+
+    mountDialog();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(0);
+
+    document.dispatchEvent(new CustomEvent('op:category-assignee-conflict:resolved', { detail: { action: 'keep' } }));
+    await expect(outcome).resolves.toEqual({ action: 'keep' });
+    vi.useRealTimers();
+  });
+
+  it('runs overlapping resolutions one after another', async () => {
+    const first = service.resolve('p', ['1', '2'], null);
+    const second = service.resolve('p', ['3', '4'], null);
+    await flush();
+
+    expect(requestStream).toHaveBeenCalledTimes(1);
+
+    document.dispatchEvent(new CustomEvent('op:category-assignee-conflict:resolved', { detail: { action: 'keep' } }));
+    await expect(first).resolves.toEqual({ action: 'keep' });
+    await flush();
+
+    expect(requestStream).toHaveBeenCalledTimes(2);
+
+    document.dispatchEvent(new CustomEvent('op:category-assignee-conflict:resolved', {
+      detail: { action: 'assign', assigneeId: '9', assigneeName: 'Cy' },
+    }));
+    await expect(second).resolves.toMatchObject({ action: 'assign', assignee: { id: '9' } });
+  });
+
+  it('rejects a failing resolution without blocking the next one', async () => {
+    requestStream.mockReturnValueOnce(Promise.reject(new Error('boom')));
+    const failing = service.resolve('p', ['1', '2'], null);
+    const next = service.resolve('p', ['1'], null);
+    get.mockReturnValueOnce(of({ resolution: 'ask', assignee: null })).mockReturnValueOnce(of({ resolution: 'none', assignee: null }));
+
+    await expect(failing).rejects.toThrow('boom');
+    await expect(next).resolves.toEqual({ action: 'none' });
   });
 });

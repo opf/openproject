@@ -39,7 +39,7 @@ module WorkPackages
       def show
         respond_to do |format|
           format.json { render json: resolution_json }
-          format.turbo_stream { respond_with_dialog(dialog_component) }
+          format.turbo_stream { respond_with_dialog_when_asking }
         end
       end
 
@@ -53,13 +53,33 @@ module WorkPackages
         params.permit(category_ids: [])[:category_ids].to_a.compact_blank
       end
 
-      def assignee
-        return if params[:assignee_id].blank?
+      def assignee_param
+        params[:assignee_id]
+      end
 
-        Principal.visible(current_user).find_by(id: params[:assignee_id])
+      def assignee
+        return @assignee if defined?(@assignee)
+
+        @assignee = assignee_param.presence.then do |id|
+          Principal.visible(current_user).find_by(id:) if id.is_a?(String)
+        end
+      end
+
+      def assignee_unresolvable?
+        assignee_param.present? && assignee.nil?
+      end
+
+      def respond_with_dialog_when_asking
+        if !assignee_unresolvable? && conflict.resolution == :ask
+          respond_with_dialog(dialog_component)
+        else
+          head :no_content
+        end
       end
 
       def resolution_json
+        return { resolution: :none, assignee: nil } if assignee_unresolvable?
+
         default_assignee = conflict.default_assignee
 
         {
@@ -73,7 +93,7 @@ module WorkPackages
       end
 
       def dialog_component
-        AssigneeConflictDialogComponent.new(conflict:, assignee:)
+        AssigneeConflictDialogComponent.new(conflict:)
       end
     end
   end

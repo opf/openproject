@@ -98,9 +98,31 @@ RSpec.describe "Category assignee conflicts", type: :rails_request do
     context "when the current assignee is not visible to the user" do
       let(:assignee_id) { stranger.id }
 
-      it "treats the work package as unassigned" do
-        expect(body["resolution"]).to eq("assign")
-      end
+      it { expect(body).to eq("resolution" => "none", "assignee" => nil) }
+    end
+
+    context "when assignee_id is a hash" do
+      let(:assignee_id) { { "a" => alice.id } }
+
+      it { expect(body).to eq("resolution" => "none", "assignee" => nil) }
+    end
+
+    context "when assignee_id is an array" do
+      let(:assignee_id) { [alice.id] }
+
+      it { expect(body).to eq("resolution" => "none", "assignee" => nil) }
+    end
+
+    context "when assignee_id is blank" do
+      let(:assignee_id) { "" }
+
+      it { expect(body).to match("resolution" => "assign", "assignee" => hash_including("id" => alice.id)) }
+    end
+
+    context "when the current assignee does not exist" do
+      let(:assignee_id) { 0 }
+
+      it { expect(body).to eq("resolution" => "none", "assignee" => nil) }
     end
   end
 
@@ -113,6 +135,34 @@ RSpec.describe "Category assignee conflicts", type: :rails_request do
       expect(response.media_type).to eq("text/vnd.turbo-stream.html")
       expect(response.body).to include("action=\"dialog\"")
       expect(response.body).to include("Choose an assignee")
+    end
+
+    context "when the default assignee is unambiguous" do
+      let(:category_ids) { [alice_category.id] }
+
+      it { expect(response).to have_http_status(:no_content) }
+    end
+
+    context "when there is nothing to choose" do
+      let(:category_ids) { [alice_category.id] }
+      let(:assignee_id) { alice.id }
+
+      it { expect(response).to have_http_status(:no_content) }
+    end
+
+    context "when assignee_id is malformed" do
+      let(:assignee_id) { [bob.id] }
+
+      it { expect(response).to have_http_status(:no_content) }
+    end
+
+    context "when the current assignee is not visible to the user" do
+      let(:assignee_id) { stranger.id }
+
+      it "renders no dialog" do
+        expect(response).to have_http_status(:no_content)
+        expect(response.body).to be_empty
+      end
     end
   end
 end

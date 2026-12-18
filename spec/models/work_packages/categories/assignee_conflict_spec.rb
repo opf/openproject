@@ -101,6 +101,12 @@ RSpec.describe WorkPackages::Categories::AssigneeConflict do
         it { expect(conflict.resolution).to eq(:none) }
       end
 
+      context "when the current assignee and another principal are default assignees" do
+        let(:categories) { [category_for(alice), category_for(bob)] }
+
+        it { expect(conflict.resolution).to eq(:ask) }
+      end
+
       context "when a single category has a different default assignee" do
         let(:categories) { [category_for(bob)] }
 
@@ -121,6 +127,18 @@ RSpec.describe WorkPackages::Categories::AssigneeConflict do
     it "groups category names per distinct assignee, led by the alphabetically first category" do
       expect(conflict.candidates.map { [it.assignee, it.category_names] })
         .to eq([[bob, %w[Alpha Zeta]], [alice, %w[Beta]]])
+    end
+
+    context "with an assignee that is also a default assignee" do
+      let(:current_assignee) { alice }
+
+      it "excludes the current assignee" do
+        expect(conflict.candidates.map(&:assignee)).to eq([bob])
+      end
+
+      it "keeps listing the category among the suggestions" do
+        expect(conflict.suggestions.map(&:assignee)).to include(alice)
+      end
     end
   end
 end

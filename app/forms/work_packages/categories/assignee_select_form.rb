@@ -62,7 +62,7 @@ module WorkPackages
       def option_label(candidate)
         I18n.t("work_packages.category_assignee_conflict.candidate_option",
                name: candidate.assignee.name,
-               categories: candidate.category_names.join(", "))
+               categories: candidate.category_names.to_sentence)
       end
     end
   end

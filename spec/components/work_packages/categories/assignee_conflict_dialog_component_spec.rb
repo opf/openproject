@@ -43,7 +43,7 @@ RSpec.describe WorkPackages::Categories::AssigneeConflictDialogComponent, type: 
 
   before do
     login_as(alice)
-    render_inline(described_class.new(conflict:, assignee:))
+    render_inline(described_class.new(conflict:))
   end
 
   subject(:rendered) { page }
@@ -65,6 +65,45 @@ RSpec.describe WorkPackages::Categories::AssigneeConflictDialogComponent, type: 
       expect(rendered).to have_text("This work package is assigned to")
       expect(rendered).to have_checked_field("Keep #{bob.name}")
       expect(rendered).to have_unchecked_field("Assign to")
+    end
+
+    context "when the assignee is also a default assignee" do
+      let(:assignee) { alice }
+
+      it "offers the assignee only as the kept choice" do
+        expect(rendered).to have_checked_field("Keep #{alice.name}")
+        expect(rendered).to have_select("Default assignee", options: ["#{bob.name} (Beta)"])
+      end
+    end
+
+    context "when a candidate stands for several categories" do
+      let(:assignee) { nil }
+      let(:gamma) { create(:category, project:, name: "Gamma", assigned_to: bob) }
+      let(:category_ids) { [alpha.id, beta.id, gamma.id] }
+
+      it "joins the category names as a sentence" do
+        expect(rendered).to have_select("Default assignee", options: ["#{alice.name} (Alpha)", "#{bob.name} (Beta and Gamma)"])
+      end
+    end
+  end
+
+  context "when several categories share the only other default assignee" do
+    let(:carol) { create(:user, firstname: "Carol", member_with_permissions: { project => assignable }) }
+    let(:assignee) { carol }
+    let(:category_ids) { [alpha.id, gamma.id] }
+    let(:gamma) { create(:category, project:, name: "Gamma", assigned_to: alice) }
+
+    it "words the question for what can be chosen" do
+      expect(rendered).to have_text("These categories have different default assignees. Who should be assigned?")
+      expect(rendered).to have_select("Default assignee", options: ["#{alice.name} (Alpha and Gamma)"])
+    end
+  end
+
+  context "when the assignee is the default of all but one category" do
+    let(:assignee) { alice }
+
+    it "names the category that offers a different assignee" do
+      expect(rendered).to have_text("The category Beta has a different default assignee. Who should be assigned?")
     end
   end
 
