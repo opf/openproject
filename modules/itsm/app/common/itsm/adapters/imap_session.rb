@@ -27,8 +27,6 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "net/imap"
-
 module ITSM
   module Adapters
     class ImapSession
@@ -36,7 +34,6 @@ module ITSM
 
       SESSION_TIMEOUT = 5.minutes
       FOLDER = "INBOX"
-      TLS_OPTIONS = { min_version: MailServer::MIN_TLS_VERSION }.freeze
 
       def self.open(mail_server:, auth_strategy:)
         session = new(mail_server:, auth_strategy:)
@@ -52,80 +49,38 @@ module ITSM
 
       def connect
         close
-        start_deadline
+        @client = new_client
 
         checked_addresses
-          .bind { |addresses| open_connection(addresses) }
-          # The strategy returns its own Result, which imap_request wraps once more.
-          .bind { imap_request { auth_strategy.call(imap) }.flatten }
-          .bind { imap_request { imap.select(FOLDER) } }
+          .bind { |addresses| client.connect(addresses) }
+          .bind { log_in }
+          .bind { client.request { |imap| imap.select(FOLDER) } }
           .fmap { self }
       end
 
-      def request(source:)
-        imap_request(source:) { yield imap }
+      def request(source:, &)
+        client.request(source:, &)
       end
 
       def close
-        deadline&.cancel
-        log_out unless imap.nil? || imap.disconnected?
+        client&.close
       end
 
       private
 
-      attr_reader :mail_server, :auth_strategy, :imap, :deadline, :timed_out
+      attr_reader :mail_server, :auth_strategy, :client
 
       def instance_variables_to_inspect = %i[@mail_server]
 
       def checked_addresses = CheckedAddresses.call(mail_server.host)
 
-      def open_connection(addresses)
-        imap_request do
-          @imap = new_connection(addresses)
-          imap.starttls(**TLS_OPTIONS) if mail_server.starttls?
-        end
+      def new_client
+        ImapClient.new(mail_server:, timeout: SESSION_TIMEOUT, source: self.class)
       end
 
-      def new_connection(addresses)
-        ImapConnection.new(mail_server.host,
-                           addresses:,
-                           port: mail_server.port,
-                           ssl: mail_server.tls? && TLS_OPTIONS,
-                           open_timeout: MailServer::TIMEOUT)
-      end
-
-      def imap_request(source: self.class)
-        Success(yield)
-      rescue IO::TimeoutError
-        failure(code: :timeout, source:)
-      rescue OpenSSL::SSL::SSLError => e
-        failure(code: :tls_failed, payload: e.message, source:)
-      rescue SocketError, SystemCallError, IOError, Timeout::Error => e
-        failure(code: :unreachable, payload: e.message, source:)
-      rescue Net::IMAP::Error => e
-        failure(code: :server_error, payload: e.message, source:)
-      end
-
-      def failure(code:, payload: nil, source: self.class)
-        Failure(SimpleError.new(source:, code: timed_out ? :timeout : code, payload:))
-      end
-
-      # Net::IMAP has no command timeout yet: https://github.com/ruby/net-imap/issues/278
-      def start_deadline
-        @timed_out = false
-        @deadline = Concurrent::ScheduledTask.execute(SESSION_TIMEOUT) { time_out }
-      end
-
-      # Disconnecting from another thread makes the waiting command fail with an IOError.
-      def time_out
-        @timed_out = true
-        imap&.disconnect
-      end
-
-      def log_out
-        logout = imap_request { imap.logout }
-        imap_request { imap.disconnect }
-        Rails.logger.warn { "IMAP logout failed (#{logout.failure.code})" } if logout.failure?
+      def log_in
+        # The strategy returns its own Result, which request wraps once more.
+        client.request { |imap| auth_strategy.call(imap) }.flatten
       end
     end
   end

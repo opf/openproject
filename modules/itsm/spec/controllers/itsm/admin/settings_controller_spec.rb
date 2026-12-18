@@ -44,6 +44,12 @@ RSpec.describe ITSM::Admin::SettingsController, with_flag: { helpdesk: true } do
         expect(Setting.helpdesk_enabled?).to be(true)
       end
 
+      it "refreshes the health status side panel" do
+        enable
+
+        expect(response).to have_turbo_stream(action: "update", target: "itsm-admin-side-panel-component")
+      end
+
       context "when the help desk role cannot be created" do
         before { create(:project_role, name: "Help desk") }
 
