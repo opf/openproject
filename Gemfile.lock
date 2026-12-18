@@ -1282,7 +1282,7 @@ GEM
     responders (3.2.1)
       actionpack (>= 7.0)
       railties (>= 7.0)
-    retriable (5.0.1)
+    retriable (5.0.2)
     rexml (3.4.6)
     rinku (2.0.6)
     roar (1.2.0)
@@ -1753,7 +1753,7 @@ DEPENDENCIES
   redis (~> 6.1.1)
   request_store (~> 1.7.0)
   responders (~> 3.2)
-  retriable (~> 5.0.1)
+  retriable (~> 5.0.2)
   rinku (~> 2.0.4)
   roar (~> 1.2.0)
   rouge (~> 5.1.0)
@@ -2239,7 +2239,7 @@ CHECKSUMS
   representable (3.3.1) sha256=8a5fc8eef99f598147eee0390f606386268b429a840419fcfd3f7a8ccc40f566
   request_store (1.7.0) sha256=e1b75d5346a315f452242a68c937ef8e48b215b9453a77a6c0acdca2934c88cb
   responders (3.2.1) sha256=c2772970cbda654c0e772d852e5a851e82cd8e96f5fa958650861ba75b8ffa84
-  retriable (5.0.1) sha256=181cc7ae5fe9b289b6611f0223ee8c5cd361175238fd602a2cd48c8b81c30742
+  retriable (5.0.2) sha256=0296af0a670ad134c6bed6b7c764a1ef8fc145ee3640328c1f7ecbece5dc1449
   rexml (3.4.6) sha256=258473526af7df4e357fab235c778de0eec86c8914ca6e3ea494a72295c48a10
   rinku (2.0.6) sha256=8b60670e3143f3db2b37efa262971ce3619ec23092045498ef9f077d82828d7d
   roar (1.2.0) sha256=8db4d1ca79c57a5fb746c16c0d5661d7c3e0de3d9553dc016a88d2dba2929d08
