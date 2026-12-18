@@ -1,16 +1,25 @@
 ---
 sidebar_navigation:
-  title: Jira migration
+  title: Jira migrator
   priority: 90
 description: Step-by-step guide for migrating from Jira Server and Data Center to OpenProject using the Jira Migrator. Supported data types, limitations, and best practices for a successful migration.
 keywords: Jira, Jira Migrator, Jira migration, Jira Server, Jira Data Center, Import tool, Migration, Migration guide 
 ---
 
-# Migrating from Jira to OpenProject
+# Jira Migrator
 
-Last edited on: November 12, 2026.
+Last edited on: December 18, 2026.
 
-The OpenProject team is actively developing the Jira Migrator, an import tool for Jira Server and Data Center. This feature is under active development. We add new features with each release. Information on this page may change as new migration options become available.
+The Jira Migrator is an import tool integrated into OpenProject that enables administrators to import supported data from Jira Server and Jira Data Center into OpenProject.
+
+This guide explains how to prepare your OpenProject instance, configure the connection to Jira, select projects for migration, run an import and review the imported data.
+
+For information on planning your overall migration from Jira to OpenProject, see the [Jira migration guide](../).
+
+> [!WARNING]
+> The Jira Migrator is currently in beta and under active development. Use it in test environments only. Supported data and migration capabilities may change with each OpenProject release.
+
+For answers to common questions, see the [Jira migration FAQ](../faq/).
 
 Take a look at this video introducing the Jira Migrator.
 
@@ -39,10 +48,12 @@ The Jira Migrator is currently in beta and supports the following data:
 - Issue descriptions, history, watchers, labels, comments, and attachments
 - Inline images in descriptions and comments
 - Parent-child relationships (sub-tasks)
+- Story points, rounded up to whole numbers
 - Issue links (blocks, relates to, duplicates, etc.)
 - Logged work (worklogs) as time entries
-- A subset of custom fields (see [Custom fields migration](./custom-fields/))
+- A subset of custom fields (see [Custom fields migration](./custom-fields/)), including votes and environmental field
 - Involved users and groups (see [Users, groups, roles and permissions](./users-groups-permissions/))
+- The reporter of an issue, in a new optional **Reporter** field on work packages (read-only)
 - Statuses
 - Types
 
@@ -87,12 +98,10 @@ Therefore, please make sure that you have [a backup of your OpenProject instance
 
 Navigate to _Administration → Import_. To create a new import configuration, click the **+ Jira configuration** button.
 
-![Jira importer settings under OpenProject administration](openproject_admin_import_jira_import_initial.png)
-
 > [!IMPORTANT]
 > To start an import, you need to activate project-based semantic identifiers on the OpenProject side first. If not yet active, you will see a warning banner. 
 
-![Jira importer settings under OpenProject administration](openproject_admin_import_jira_import.png)
+![Jira importer settings under OpenProject administration](openproject_admin_import_jira_import_initial.png)
 
 Provide the following details:
 

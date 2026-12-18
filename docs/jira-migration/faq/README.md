@@ -1,7 +1,7 @@
 ---
 sidebar_navigation:
   title: FAQ
-  priority: 1
+  priority: 001
 description: Frequently asked questions about migrating from Jira Data Center to OpenProject with the Jira Migrator.
 keywords: Jira migration FAQ, Jira Migrator, Jira Data Center, OpenProject migration, migration support
 ---
