@@ -37,9 +37,17 @@ MCP.configure do |config|
                  " at #{exception.backtrace.first}"
                end
 
-    Rails.logger.error message
-    OpenProject::Appsignal.trace_exception(exception, server_context) if OpenProject::Appsignal.enabled?
-    OpenProject::OpenTelemetry.trace_exception(exception, server_context) if OpenProject::OpenTelemetry.enabled?
+    # A RequestHandlerError is the SDK rejecting the client's own request, which the client already got
+    # back as a JSON-RPC error. Real server faults reach this reporter as their original exception, since
+    # the SDK unwraps `RequestHandlerError#original_error` before reporting, so those stay traced.
+    if exception.is_a?(MCP::Server::RequestHandlerError)
+      Rails.logger.warn message
+      OpenProject::Appsignal.increment_counter("mcp.client_errors", 1, { type: exception.error_type.to_s })
+    else
+      Rails.logger.error message
+      OpenProject::Appsignal.trace_exception(exception, server_context) if OpenProject::Appsignal.enabled?
+      OpenProject::OpenTelemetry.trace_exception(exception, server_context) if OpenProject::OpenTelemetry.enabled?
+    end
   end
 end
 
