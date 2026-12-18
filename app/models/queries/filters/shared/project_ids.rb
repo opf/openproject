@@ -50,9 +50,11 @@ module Queries::Filters::Shared::ProjectIds
 
   def visible_projects = Project.visible
 
+  def identifier?(value) = value.present? && !value.match?(PROJECT_ID_FORMAT)
+
   def ids_by_value
     @ids_by_value ||= begin
-      identifiers = project_values.reject { it.blank? || it.match?(PROJECT_ID_FORMAT) }
+      identifiers = project_values.select { identifier?(it) }
       identifiers.empty? ? {} : visible_projects.ids_by_identifier(identifiers).transform_values(&:to_s)
     end
   end
