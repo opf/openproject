@@ -88,6 +88,34 @@ RSpec.describe "custom field inplace editor", :js do
 
     it_behaves_like "a workpackage autocomplete field"
     it_behaves_like "not a principal autocomplete field"
+
+    context "with a value longer than the screen" do
+      let(:initial_custom_values) do
+        { custom_field.id => (1..80).map { |i| "Paragraph #{i}" }.join("\n\n") }
+      end
+
+      it "keeps the editor toolbar in view while scrolling" do
+        field.activate!
+        field.expect_active!
+
+        toolbar_top, scroller_top = page.evaluate_script(<<~JS)
+          (() => {
+            const editable = document.querySelector('.#{property_name} .ck-editor__editable');
+            let scroller = editable.parentElement;
+            while (scroller && !(scroller.scrollHeight > scroller.clientHeight &&
+                                 /auto|scroll/.test(getComputedStyle(scroller).overflowY))) {
+              scroller = scroller.parentElement;
+            }
+            const box = editable.getBoundingClientRect();
+            scroller.scrollTop += box.top - scroller.getBoundingClientRect().top + (box.height / 2);
+            const toolbar = editable.closest('.document-editor').querySelector('.document-editor__toolbar');
+            return [toolbar.getBoundingClientRect().top, scroller.getBoundingClientRect().top];
+          })()
+        JS
+
+        expect(toolbar_top).to be >= scroller_top - 1
+      end
+    end
   end
 
   describe "custom field lists" do
