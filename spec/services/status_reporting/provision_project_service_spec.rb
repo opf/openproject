@@ -170,7 +170,7 @@ RSpec.describe StatusReporting::ProvisionProjectService do
     expect(provision).to be_success
   end
 
-  it "compares built-in report workflow statuses by system key", :aggregate_failures do
+  it "exports the stable keys of built-in report workflow statuses", :aggregate_failures do
     type = Type.status_report || create(:type, name: Type::STATUS_REPORT_NAME, system_key: Type::STATUS_REPORT_KEY)
     draft = StatusReporting::Workflow.draft || create(:status, name: "Source Draft", system_key: StatusReporting::Workflow::DRAFT)
     ordinary_status = create(:status, name: "External review")
@@ -182,9 +182,42 @@ RSpec.describe StatusReporting::ProvisionProjectService do
 
     expect(transferred["statuses"]).to include(StatusReporting::Workflow::DRAFT, ordinary_status.name)
     expect(transferred["statuses"]).not_to include(draft.name)
-    draft.update!(name: "Renamed target Draft")
+  end
 
-    expect(provision).to be_success
+  it "provisions and retries with the built-in report's target workflow", :aggregate_failures do
+    type = Type.status_report || create(:type, name: Type::STATUS_REPORT_NAME, system_key: Type::STATUS_REPORT_KEY)
+    source.enabled_module_names = %w[work_package_tracking status_reporting]
+    transferred = document.dig("project", "types").find { |definition| definition["systemKey"] == Type::STATUS_REPORT_KEY }
+    transferred["workflow"] = "Source delivery workflow"
+    transferred["statuses"] = ["Sent"]
+    target_workflow = type.default_variant.workflow
+    received = create(:status, name: "Received")
+    create(:status_transition, workflow: target_workflow, new_status: received)
+
+    first = provision
+
+    expect(first).to be_success
+    expect(first.result.type_variant(type).workflow).to eq(target_workflow)
+    expect(provision.result).to eq(first.result)
+  end
+
+  it "assigns the local default report workflow to a new project-owned report variant", :aggregate_failures do
+    type = Type.status_report || create(:type, name: Type::STATUS_REPORT_NAME, system_key: Type::STATUS_REPORT_KEY)
+    type.update!(allow_project_variants: true)
+    source_workflow = create(:named_workflow)
+    variant = create(:project_owned_type_variant, type:, project: source, workflow: source_workflow)
+    source.project_types.create!(type:, variant:)
+    source.enabled_module_names = %w[work_package_tracking status_reporting]
+    payload = document
+    definition = payload.dig("project", "types").find { |entry| entry["systemKey"] == Type::STATUS_REPORT_KEY }
+    definition["workflow"] = "Source-only workflow"
+
+    result = provision(payload)
+
+    expect(result).to be_success
+    expect(result.result.type_variant(type)).to have_attributes(
+      variant_name: variant.variant_name, workflow: type.default_variant.workflow
+    )
   end
 
   def configure_report_form(variant, reporter:, revision:, shared_field:)

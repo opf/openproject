@@ -137,6 +137,8 @@ en:
         scim_clients: "SCIM clients"
       automation:
         actions: "Actions"
+      automations/triggers/button:
+        button_label: "Button label"
       calculated_value_error:
         customized_id: "Customized ID"
         customized_type: "Customized type"
@@ -731,6 +733,10 @@ en:
               blank: "The content type of the file cannot be blank."
               format: "%{message}"
               not_allowlisted: "The file was rejected by an automatic filter. '%{value}' is not allowed for upload."
+        automation:
+          attributes:
+            actions:
+              manual_only: "Send status report is only available with the Button press trigger."
         capability:
           context:
             global: "Global"
@@ -2834,8 +2840,11 @@ en:
       button:
         button_label: "Button label"
         label: "Button press"
-      more_coming: "OpenProject will add more trigger types soon."
       name: "Triggers"
+      status_report_received:
+        label: "Status report received"
+      status_report_updated:
+        label: "Status report update received"
 
   background_jobs:
     status:

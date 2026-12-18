@@ -186,7 +186,9 @@ module StatusReporting
       key = definition["systemKey"]
       return definition unless key == Type::STATUS_REPORT_KEY
 
-      VariantConfiguration.without_legacy_report_fields(definition).merge("type" => key)
+      VariantConfiguration.without_legacy_report_fields(definition)
+                          .except("workflow", "statuses")
+                          .merge("type" => key)
     end
 
     def find_parent
@@ -217,17 +219,26 @@ module StatusReporting
 
     def resolve_variant(definition)
       type = resolve_type(definition)
+      return resolve_report_variant(type, definition) if type&.status_report?
+
       workflow = named_reference(::Workflow.all, :workflow, definition.fetch("workflow"))
       form = named_reference(FormConfiguration.all, :form, definition.fetch("form"))
-      validate_workflow(workflow, type, definition.fetch("statuses")) if workflow
+      validate_workflow(workflow, type, definition.fetch("statuses"))
       return unless type && workflow && form
 
-      definition = VariantConfiguration.without_legacy_report_fields(definition) if type.status_report?
       if definition.fetch("projectOwned")
         resolve_project_variant(type, workflow, form, definition)
       else
         resolve_global_variant(type, definition)
       end
+    end
+
+    def resolve_report_variant(type, definition)
+      definition = VariantConfiguration.without_legacy_report_fields(definition).merge("systemKey" => type.system_key)
+      return resolve_global_variant(type, definition) unless definition.fetch("projectOwned")
+
+      form = named_reference(FormConfiguration.all, :form, definition.fetch("form"))
+      resolve_project_variant(type, type.default_variant.workflow, form, definition) if form
     end
 
     def resolve_type(definition)
@@ -240,6 +251,8 @@ module StatusReporting
     end
 
     def validate_workflow(workflow, type, names)
+      return unless workflow
+
       available = VariantConfiguration.workflow_statuses(workflow, type:)
       (names - available).each { |name| error(:missing_status, name:, workflow: workflow.name) }
       error(:different_workflow, name: workflow.name) if (available - names).present?

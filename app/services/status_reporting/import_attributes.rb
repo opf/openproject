@@ -53,12 +53,12 @@ module StatusReporting
       mapped.merge(custom_attributes(data, fields, project))
     end
 
-    def work_package_attributes(data, project, type)
-      status = match_reference(Status.all, data["workflowStatus"], "status")
+    def work_package_attributes(data, project, type, import_status: true)
       work_package = WorkPackage.new(project:, type:)
       mapped = standard_attributes(data, WORK_PACKAGE_ATTRIBUTES)
-      mapped.merge(type_id: type.id, status_id: status.id)
-            .merge(custom_attributes(data, work_package.available_custom_fields, project))
+      mapped[:type_id] = type.id
+      mapped[:status_id] = match_reference(Status.all, data["workflowStatus"], "status").id if import_status
+      mapped.merge(custom_attributes(data, work_package.available_custom_fields, project))
     end
 
     def work_package_type(data, project)

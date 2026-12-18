@@ -99,6 +99,17 @@ RSpec.describe Automations::CuContract do
 
       expect_contract_invalid actions: :does_not_exist
     end
+
+    [Automations::Triggers::StatusReportReceived, Automations::Triggers::StatusReportUpdated].each do |trigger_class|
+      it "rejects sending reports from the #{trigger_class.key} trigger" do
+        send_action = Automations::Actions::SendStatusReport.new(values: [1])
+        allow(send_action).to receive(:allowed_values).and_return([{ value: 1, label: "Connection" }])
+        action.triggers = [trigger_class.new]
+        action.actions = [send_action]
+
+        expect_contract_invalid actions: :manual_only
+      end
+    end
   end
 
   describe "conditions" do
