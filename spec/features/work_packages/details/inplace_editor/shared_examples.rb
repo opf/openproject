@@ -133,6 +133,25 @@ RSpec.shared_examples "a cancellable field" do
   end
 end
 
+RSpec.shared_examples "an autocomplete field closing its dropdown before cancelling" do |attribute|
+  it "closes the dropdown on the first Escape and cancels editing on the second" do
+    original_value = Array(work_package.reload.public_send(attribute))
+    field.expect_state_text(displayed_text)
+
+    field.activate!
+    expect(page).to have_css(".ng-dropdown-panel .ng-option", text: option_text)
+
+    field.cancel_by_escape
+    expect(page).to have_no_css(".ng-dropdown-panel")
+    field.expect_active!
+
+    field.cancel_by_escape
+    field.expect_inactive!
+    field.expect_state_text(displayed_text)
+    expect(Array(work_package.reload.public_send(attribute))).to match_array(original_value)
+  end
+end
+
 RSpec.shared_examples "a workpackage autocomplete field" do
   let!(:wp2) { create(:work_package, project:, subject: "AutoFoo") }
 

@@ -21,6 +21,7 @@ while true; do
 			folder="${IMAP_FOLDER}" \
 			project="${IMAP_ATTR_PROJECT}" \
 			category="${IMAP_ATTR_CATEGORY}" \
+			categories="${IMAP_ATTR_CATEGORIES}" \
 			priority="${IMAP_ATTR_PRIORITY}" \
 			status="${IMAP_ATTR_STATUS}" \
 			version="${IMAP_ATTR_VERSION}" \

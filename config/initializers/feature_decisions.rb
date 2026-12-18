@@ -59,7 +59,8 @@ OpenProject::FeatureDecisions.add :ai_text_actions,
 
 OpenProject::FeatureDecisions.add :work_package_multiple_categories,
                                   description: "Enables assigning multiple categories to a work package. " \
-                                               "Experimental; the admin switch follows later. See FND-263."
+                                               "Experimental; the switch on the Versions and categories settings page " \
+                                               "turns it on per instance. See FND-263."
 
 OpenProject::FeatureDecisions.add :project_settings_estimation_unit,
                                   description: "Enables project settings for the unit of velocity, effort and capacity. " \
@@ -69,3 +70,7 @@ OpenProject::FeatureDecisions.add :project_settings_estimation_unit,
 OpenProject::FeatureDecisions.add :progressive_web_app,
                                   description: "Lets OpenProject be installed as a desktop application (PWA). " \
                                                "See the SE-647 epic for details."
+
+OpenProject::FeatureDecisions.add :team_managed_sprints,
+                                  description: "Enables tracking the sprint status individually per project (team)." \
+                                               "See AGILE-446 for details."

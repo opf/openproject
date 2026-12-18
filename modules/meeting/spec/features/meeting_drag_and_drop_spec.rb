@@ -46,6 +46,7 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
   let!(:third_item) { create(:meeting_agenda_item, meeting:, meeting_section: section2, title: "Third item") }
 
   let(:show_page) { Pages::Meetings::Show.new(meeting) }
+  let(:live_region) { Components::LiveRegion.new }
 
   before do
     login_as user
@@ -127,6 +128,20 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
 
     show_page.visit!
     expect_items_in_order(section1, second_item, first_item)
+  end
+
+  it "announces moves with the current name of a renamed section" do
+    show_page.edit_section(section2) do
+      fill_in "Title", with: "Renamed section"
+      click_on "Save"
+    end
+    show_page.expect_section(title: "Renamed section")
+
+    drag_item(first_item, after: third_item)
+    live_region.expect_announcement("First item moved to Renamed section, position 2 of 2")
+
+    drag_section(section2, before: section1)
+    live_region.expect_announcement("Renamed section moved to position 1 of 2")
   end
 
   it "moves an item into another section and into an empty section" do

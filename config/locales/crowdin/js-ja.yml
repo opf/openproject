@@ -1031,6 +1031,7 @@ ja:
       label_filter_add: フィルタを追加
       label_filter_by_text: テキストで絞り込む
       label_options: オプション
+      label_related_information: Related information
       limited_results: 手動ソートモードで表示できるのは、 %{count} ワークパッケージだけです。フィルタリングするか、自動ソートに切り替えてください。
       message_error_during_bulk_delete: ワークパッケージを削除する際にエラーが発生しました。
       message_successful_bulk_delete: ワークパッケージが正常に削除されました。
@@ -1134,6 +1135,11 @@ ja:
         title: ワークパッケージを共有する
       table:
         configure_button: ワークパッケージテーブルを設定する
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

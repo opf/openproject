@@ -53,9 +53,9 @@ RSpec.describe "LLM connection administration",
          "opce-autocompleter[data-input-name*='default_chat_model_id']")
   end
 
-  def new_provider_dialog
+  def open_new_provider_page
     find_test_selector("llm-inference-provider--new-button").click
-    expect(page).to have_test_selector("llm-inference-provider-dialog")
+    expect(page).to have_test_selector("llm-inference-provider--form")
   end
 
   def choose_row_action(provider, label)
@@ -103,6 +103,22 @@ RSpec.describe "LLM connection administration",
 
       expect(page).to have_current_path(llm_models_path)
       within_test_selector("llm-settings--tabs") { expect(page).to have_no_link("Feature configuration") }
+    end
+
+    it "switches the features off again while no provider exists" do
+      Setting.llm_features_enabled = true
+
+      visit llm_connection_path
+
+      expect(page).to have_field("Host URL")
+
+      uncheck "Enable LLMs for this instance"
+      click_on "Save"
+
+      expect(page).to have_text(I18n.t("admin.llm_connections.update.disabled"))
+      expect(page).to have_field("Enable LLMs for this instance", checked: false)
+      expect(page).to have_field("Host URL", visible: :hidden)
+      expect(Setting.llm_features_enabled?).to be(false)
     end
 
     it "creates the provider and switches the features on with one save" do
@@ -215,24 +231,22 @@ RSpec.describe "LLM connection administration",
 
     before { Setting.llm_features_enabled = true }
 
-    it "renders the new provider dialog accessibly" do
+    it "renders the new provider page accessibly" do
       visit llm_connection_path
 
-      new_provider_dialog
+      open_new_provider_page
 
-      within_test_selector("llm-inference-provider-dialog") do
-        expect(page).to be_axe_clean.skipping("color-contrast")
-      end
+      expect(page).to be_axe_clean
     end
 
-    it "adds a provider through the dialog" do
+    it "adds a provider on its own page" do
       mock_llm_models_response(base_url)
 
       visit llm_connection_path
 
-      new_provider_dialog
+      open_new_provider_page
 
-      within_test_selector("llm-inference-provider-dialog") do
+      within_test_selector("llm-inference-provider--form") do
         fill_in "Display name", with: "Second"
         fill_in "Host URL", with: base_url
         find_test_selector("llm-inference-provider--submit").click
@@ -250,9 +264,9 @@ RSpec.describe "LLM connection administration",
 
       visit llm_connection_path
 
-      new_provider_dialog
+      open_new_provider_page
 
-      within_test_selector("llm-inference-provider-dialog") do
+      within_test_selector("llm-inference-provider--form") do
         fill_in "Display name", with: "Second"
         fill_in "Host URL", with: base_url
         find_test_selector("llm-inference-provider--submit").click
@@ -273,18 +287,18 @@ RSpec.describe "LLM connection administration",
       expect(second.health_reports.count).to eq(1)
     end
 
-    it "keeps the dialog open with the reason when the server refuses" do
+    it "stays on the page with the reason when the server refuses" do
       mock_llm_models_response(base_url, response_code: 401)
 
       visit llm_connection_path
 
-      new_provider_dialog
+      open_new_provider_page
 
       fill_in "Host URL", with: base_url
       fill_in "API key", with: "sk-typed"
       find_test_selector("llm-inference-provider--submit").click
 
-      within_test_selector("llm-inference-provider-dialog") do
+      within_test_selector("llm-inference-provider--form") do
         expect(page).to have_text("was rejected by the LLM server.")
         expect(page).to have_field("API key", with: "")
       end
@@ -292,13 +306,15 @@ RSpec.describe "LLM connection administration",
     end
 
     it "edits the title, with the server locked" do
+      mock_llm_models_response(elsewhere)
+
       visit llm_connection_path
 
       choose_row_action(stored, I18n.t(:button_edit))
 
-      within_test_selector("llm-inference-provider-dialog") do
+      within_test_selector("llm-inference-provider--form") do
         expect(page).to have_field("Host URL", disabled: true, with: elsewhere)
-        expect(page).to have_field("saved_api_key", disabled: true, with: "*********")
+        expect(page).to have_field("API key", with: Settings::Definition::SECRET_PLACEHOLDER)
         fill_in "Display name", with: "Renamed"
         find_test_selector("llm-inference-provider--submit").click
       end
@@ -307,37 +323,43 @@ RSpec.describe "LLM connection administration",
       expect(stored.reload.api_key).to eq("sk-elsewhere")
     end
 
-    it "removes the key of a provider, keeping the provider" do
-      visit llm_connection_path
+    it "shows the placeholder for the stored key again after navigating back" do
+      visit edit_inference_provider_path(stored)
 
-      choose_row_action(stored, I18n.t("admin.inference_providers.delete_api_key.menu_label"))
+      expect(page).to have_field("API key", with: Settings::Definition::SECRET_PLACEHOLDER)
 
-      within_test_selector("llm-inference-provider--delete-api-key-dialog") do
-        # The muted description and the danger button label Primer renders around
-        # our content miss the 4.5:1 contrast ratio, app-wide.
-        expect(page).to be_axe_clean.skipping("color-contrast")
-        click_on I18n.t("admin.inference_providers.delete_api_key.title")
-      end
+      # The sidebar is a Turbo Drive visit; the breadcrumbs load the page anew.
+      within("#menu-sidebar") { click_link I18n.t("menus.admin.llm_connection") }
+      expect(page).to have_test_selector("llm-inference-provider--row-#{stored.id}")
 
-      expect(page).to have_text(I18n.t("admin.inference_providers.delete_api_key.success"))
-      expect(stored.reload).to have_attributes(api_key: nil, base_url: elsewhere)
+      page.go_back
+
+      expect(page).to have_field("API key", with: Settings::Definition::SECRET_PLACEHOLDER)
     end
 
-    it "removes the key from inside the edit dialog" do
-      visit llm_connection_path
+    it "saves a provider nothing uses although its server refuses, but only when asked twice" do
+      mock_llm_models_response(elsewhere, response_code: 401)
 
-      choose_row_action(stored, I18n.t(:button_edit))
+      visit edit_inference_provider_path(stored)
 
-      within_test_selector("llm-inference-provider-dialog") do
-        find_test_selector("llm-inference-provider--remove-api-key").click
+      within_test_selector("llm-inference-provider--form") do
+        click_on "Validate and save"
+
+        expect(page).to have_test_selector("llm-inference-provider--unverified", text: "was rejected by the LLM server")
+        expect(page).to have_button("Save anyway")
+
+        # A changed value is a value the server has not seen.
+        fill_in "Display name", with: "Renamed"
+
+        expect(page).to have_no_test_selector("llm-inference-provider--unverified")
+        click_on "Validate and save"
+
+        expect(page).to have_button("Save anyway")
+        click_on "Save anyway"
       end
 
-      within_test_selector("llm-inference-provider--delete-api-key-dialog") do
-        click_on I18n.t("admin.inference_providers.delete_api_key.title")
-      end
-
-      expect(page).to have_text(I18n.t("admin.inference_providers.delete_api_key.success"))
-      expect(stored.reload.api_key).to be_nil
+      expect(page).to have_text(I18n.t(:notice_successful_update))
+      expect(stored.reload.title).to eq("Renamed")
     end
 
     it "deletes the last provider and returns to the form" do

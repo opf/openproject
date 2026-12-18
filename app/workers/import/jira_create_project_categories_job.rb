@@ -136,7 +136,8 @@ module Import
         [existing, true]
       else
         Rails.logger.debug "Creating category"
-        category = Category.create!(project: @project, name:, assigned_to:)
+        category = Category.new(project: @project, name:, assigned_to:)
+        category.save!(context: :import)
         [category, false]
       end
     end

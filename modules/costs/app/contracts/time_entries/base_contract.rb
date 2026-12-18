@@ -100,22 +100,26 @@ module TimeEntries
     end
 
     def validate_user
-      return unless model.user || model.user_id_changed?
+      return unless model.user_id_changed?
       return if model.user == model.logged_by
 
       if user_invisible?
-        errors.add :user_id, :invalid
+        errors.add :user_id, :does_not_exist
       end
     end
 
     def validate_user_can_access_entity
-      return unless model.user && model.entity
+      return unless known_user? && model.entity
       # The acting user's access is already covered by validate_entity
       return if model.user == user
       return unless user_or_entity_changed?
       return if model.entity.visible?(model.user)
 
       errors.add :user_id, :no_access_to_entity
+    end
+
+    def known_user?
+      model.user.present? && !(model.user_id_changed? && user_invisible?)
     end
 
     def user_or_entity_changed?

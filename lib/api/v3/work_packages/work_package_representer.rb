@@ -501,6 +501,20 @@ module API
                    (variant.present? && project&.available_custom_fields_for_variant(variant.id)&.any?) || false
                  end
 
+        property :semantic_distance,
+                 as: :semanticDistance,
+                 exec_context: :decorator,
+                 writable: false,
+                 uncacheable: true, # the representation cache key has no query
+                 getter: ->(*) do
+                   # The filter ran the search while the results were built, so this only reads.
+                   filter = query&.filters&.find { |candidate| candidate.respond_to?(:semantic_distances) }
+                   distance = filter&.semantic_distances&.[](represented.id)
+                   # The full precision would tell the embedding model and the query template behind the
+                   # index. Not a concern on its own, and nobody inspecting a result needs it either.
+                   distance&.round(2)
+                 end
+
         # Deprecated in favor of `categories`
         # Removed from the API if multiple categories is enabled on the instance
         associated_resource :category,

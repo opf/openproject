@@ -61,6 +61,13 @@ module Pages
       page.send_keys(meta_key, "v")
     end
 
+    def expand_section(section_id)
+      within("##{section_id}") do
+        find("[data-collapsible-toggle][aria-expanded='false']").click
+        expect(page).to have_css("[data-collapsible-toggle][aria-expanded='true']")
+      end
+    end
+
     def expect_tab_not_present
       expect(page).to have_no_css(".op-tab-row--link", text: "CODE")
     end

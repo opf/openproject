@@ -436,9 +436,22 @@ export function resolveItemPosition({
 // so bounding this by that container (which does not yet contain the row)
 // would wrongly reject a legitimate self-match.
 export function resolveItemLabel(row:Element):string|null {
-  return row instanceof HTMLElement && row.matches(sortableItemSelector)
-    ? row.getAttribute('data-sortable-lists--item-label-value')
-    : null;
+  if (!(row instanceof HTMLElement && row.matches(sortableItemSelector))) {
+    return null;
+  }
+
+  return resolveCurrentLabel(
+    row.ownerDocument,
+    row.getAttribute('data-sortable-lists--item-labelledby-value'),
+    row.getAttribute('data-sortable-lists--item-label-value'),
+  );
+}
+
+// The labeling element is re-rendered in place, while the stamped value only
+// updates with its whole item (https://community.openproject.org/wp/DREAM-1116).
+export function resolveCurrentLabel(doc:Document, labelledby:string|null, fallback:string|null = null):string|null {
+  const text = labelledby ? doc.getElementById(labelledby)?.textContent?.replace(/\s+/g, ' ').trim() : undefined;
+  return text === undefined || text === '' ? fallback : text;
 }
 
 export function resolveItemExternalUrl(itemElement:Element):string|null {

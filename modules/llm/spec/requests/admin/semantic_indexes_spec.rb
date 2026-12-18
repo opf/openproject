@@ -665,31 +665,48 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
   end
 
   describe "GET status" do
-    it "reports the progress of a semantic index that is indexing and keeps polling" do
+    def poll(reference = nil)
+      get status_semantic_indexes_path(reference:), headers: turbo_headers
+    end
+
+    def current_reference = LlmConnections::SemanticIndexes::BoxComponent.new.reference
+
+    it "morphs the box of a semantic index that started indexing and keeps polling" do
+      create(:semantic_index, :indexing)
+
+      poll
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('action="replace"', "poll-for-changes",
+                                       'data-poll-for-changes-continuous-value="true"',
+                                       "data-poll-for-changes-reference-value=\"#{current_reference}\"")
+      expect(response.body).to include('method="morph"')
+    end
+
+    it "updates only the status cells while the same semantic indexes are indexing" do
       semantic_index = create(:semantic_index, :indexing)
       create(:work_package_embedding, semantic_index:)
       create(:work_package_embedding, semantic_index:, embedding: nil, failed_at: Time.current)
       create_list(:work_package, 2)
 
-      get status_semantic_indexes_path, headers: turbo_headers
+      poll(current_reference)
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("turbo-stream",
-                                       I18n.t("admin.semantic_indexes.indexing.progress", percentage: 50),
-                                       "poll-for-changes")
-      expect(response.body).to include('method="morph"', 'data-poll-for-changes-continuous-value="true"')
+      expect(response.body).to include('action="update"',
+                                       "target=\"llm-connections-semantic-indexes-status-component-#{semantic_index.id}\"",
+                                       I18n.t("admin.semantic_indexes.indexing.progress", percentage: 50))
+      expect(response.body).not_to include('action="replace"')
     end
 
     it "morphs the box with a recorded error and drops the poller once nothing is indexing" do
       create(:semantic_index, error_message: "Some Error")
 
-      get status_semantic_indexes_path, headers: turbo_headers
+      poll("outdated")
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("turbo-stream",
+      expect(response.body).to include('action="replace"', 'method="morph"',
                                        I18n.t("admin.semantic_indexes.states.failed"),
-                                       "Some Error",
-                                       'method="morph"')
+                                       "Some Error")
       expect(response.body).not_to include("poll-for-changes")
     end
   end
