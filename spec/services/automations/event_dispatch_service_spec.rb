@@ -48,7 +48,7 @@ RSpec.describe Automations::EventDispatchService do
 
       expect(Automations::RunActionsJob)
         .to have_received(:perform_later)
-        .with(automation:, work_package:, actor: user, changes:, comment: nil, operation: :update)
+        .with(automation:, work_packages: [work_package], actor: user, changes:, comment: nil, operation: :update)
     end
 
     context "when the status is set for the first time (creation)" do

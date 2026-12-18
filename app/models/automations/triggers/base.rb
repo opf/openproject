@@ -46,6 +46,9 @@ module Automations
 
       # Attribute keys (symbols) whose change wakes this trigger; empty means it
       # does not react to work package changes (e.g. a manual button).
+      # NOTE: a future schedule trigger will also watch nothing, so this must not
+      # become the sole discriminator between reactive and scheduled triggers;
+      # add an explicit trigger kind when the schedule family lands.
       def self.watches
         []
       end
@@ -62,9 +65,9 @@ module Automations
       end
 
       # The work packages this trigger presents for conditions to filter. Event
-      # triggers yield the single changed work package; schedule triggers a query set.
+      # triggers yield the changed work package(s); schedule triggers a query set.
       def candidate_work_packages(context)
-        matched_by?(context) ? Array(context.work_package) : []
+        matched_by?(context) ? context.work_packages : []
       end
     end
   end

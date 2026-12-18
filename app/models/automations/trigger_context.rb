@@ -28,7 +28,10 @@
 #++
 
 module Automations
-  # The event envelope passed to triggers, conditions and actions. `changes` is
-  # shaped like saved_changes: { "status_id" => [old, new] } with string keys.
-  TriggerContext = Data.define(:work_package, :changes, :comment, :actor, :operation)
+  # The event envelope passed to triggers, conditions and actions. `work_packages`
+  # is the set a trigger presents (one for a change event, a query set for a
+  # schedule). `changes` is shaped like saved_changes: { "status_id" => [old, new] }
+  # with string keys; it describes the triggering event and is empty when
+  # work_packages holds more than one (a scheduled/cron action has no per-work-package changes).
+  TriggerContext = Data.define(:work_packages, :changes, :comment, :actor, :operation)
 end

@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe Automations::RunActionsJob do
   subject(:perform) do
-    described_class.new.perform(automation:, work_package:, actor:, changes:, comment: nil, operation: :update)
+    described_class.new.perform(automation:, work_packages: [work_package], actor:, changes:, comment: nil, operation: :update)
   end
 
   let(:actor) { build_stubbed(:user) }
@@ -48,7 +48,7 @@ RSpec.describe Automations::RunActionsJob do
     perform
 
     expect(action2).to have_received(:perform).with(an_instance_of(Automations::TriggerContext))
-    expect(captured).to have_attributes(work_package:, changes:, actor:, operation: :update)
+    expect(captured).to have_attributes(work_packages: [work_package], changes:, actor:, operation: :update)
   end
 
   it "runs the actions as the actor" do
@@ -65,7 +65,7 @@ RSpec.describe Automations::RunActionsJob do
     gone_work_package = create(:work_package)
     clear_enqueued_jobs
 
-    described_class.perform_later(automation:, work_package: gone_work_package, actor: create(:user),
+    described_class.perform_later(automation:, work_packages: [gone_work_package], actor: create(:user),
                                   changes:, comment: nil, operation: :update)
     gone_work_package.destroy
 

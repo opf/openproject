@@ -36,7 +36,7 @@ RSpec.describe Automations::Actions::ExportArtefactOnStatusChange do
   let(:actor) { build_stubbed(:user) }
   let(:changes) { { "status_id" => [1, 2] } }
   let(:context) do
-    Automations::TriggerContext.new(work_package:, changes:, comment: nil, actor:, operation: :update)
+    Automations::TriggerContext.new(work_packages: [work_package], changes:, comment: nil, actor:, operation: :update)
   end
   let(:service_class) { WorkPackages::TypeArtefactExport::ExportOnStatusChangeService }
   let(:service) { instance_double(service_class, call!: nil) }

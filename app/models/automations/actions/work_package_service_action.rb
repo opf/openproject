@@ -30,12 +30,16 @@
 # Base for actions that delegate to an existing work package service. The service
 # keeps its own `applicable?` guard, so #perform re-checks before running.
 class Automations::Actions::WorkPackageServiceAction < Automations::Actions::Base
+  # The backing service handles a single work package, so this action applies it to
+  # each work package in the set. An aggregate action would consume the whole set.
   def perform(context)
-    work_package = context.work_package
     changes = context.changes
-    return unless service_class.applicable?(work_package:, changes:)
 
-    service_class.new(current_user: context.actor, work_package:).call!(changes:)
+    context.work_packages.each do |work_package|
+      next unless service_class.applicable?(work_package:, changes:)
+
+      service_class.new(current_user: context.actor, work_package:).call!(changes:)
+    end
   end
 
   def service_class

@@ -35,7 +35,7 @@ RSpec.describe Automations::Triggers::StatusChanged do
   let(:work_package) { build_stubbed(:work_package) }
   let(:changes) { { "status_id" => [1, 2] } }
   let(:context) do
-    Automations::TriggerContext.new(work_package:, changes:, comment: nil, actor: nil, operation: :update)
+    Automations::TriggerContext.new(work_packages: [work_package], changes:, comment: nil, actor: nil, operation: :update)
   end
 
   describe ".watches" do

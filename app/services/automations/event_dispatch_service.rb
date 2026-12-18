@@ -43,9 +43,10 @@ class Automations::EventDispatchService
     return unless Automations::Register.any_trigger_watches?(changed_keys)
 
     matching_automations.each do |automation|
-      candidate_work_packages(automation)
-        .select { |candidate| automation.conditions_fulfilled?(candidate, user) }
-        .each { |candidate| enqueue(automation, candidate) }
+      matched = candidate_work_packages(automation)
+                  .select { |candidate| automation.conditions_fulfilled?(candidate, user) }
+
+      enqueue(automation, matched) if matched.any?
     end
   end
 
@@ -59,7 +60,7 @@ class Automations::EventDispatchService
 
   def context
     @context ||= Automations::TriggerContext.new(
-      work_package:,
+      work_packages: [work_package],
       changes:,
       comment:,
       actor: user,
@@ -79,10 +80,10 @@ class Automations::EventDispatchService
               .uniq
   end
 
-  def enqueue(automation, candidate)
+  def enqueue(automation, work_packages)
     Automations::RunActionsJob.perform_later(
       automation:,
-      work_package: candidate,
+      work_packages:,
       actor: user,
       changes:,
       comment: context.comment,

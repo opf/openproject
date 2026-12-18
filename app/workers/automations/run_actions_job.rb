@@ -29,11 +29,11 @@
 
 module Automations
   class RunActionsJob < ApplicationJob
-    # The work package or automation may be gone by the time the job runs.
+    # A work package or the automation may be gone by the time the job runs.
     discard_on ActiveJob::DeserializationError
 
-    def perform(automation:, work_package:, actor:, changes:, comment:, operation:)
-      context = TriggerContext.new(work_package:, changes:, comment:, actor:, operation:)
+    def perform(automation:, work_packages:, actor:, changes:, comment:, operation:)
+      context = TriggerContext.new(work_packages:, changes:, comment:, actor:, operation:)
 
       User.execute_as(actor) do
         automation.actions.each { |action| action.perform(context) }
