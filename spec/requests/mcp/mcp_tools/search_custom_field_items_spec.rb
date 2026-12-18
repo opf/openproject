@@ -122,7 +122,7 @@ RSpec.describe McpTools::SearchCustomFieldItems do
         custom_field.update!(project_specific_value_restriction: "allow")
         type.default_variant.custom_field_ids |= [custom_field.id]
 
-        green_item = custom_field.hierarchy_root.children.find_by!(label: "the green item")
+        green_item = custom_field.top_level_items.find_by!(label: "the green item")
         create(:project_specific_value_restriction, project:, hierarchy_item: green_item)
       end
 

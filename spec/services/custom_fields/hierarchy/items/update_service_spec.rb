@@ -198,7 +198,7 @@ RSpec.describe CustomFields::Hierarchy::Items::UpdateService,
     end
   end
 
-  describe "changing the weight", with_ee: %i[calculated_values weighted_item_lists] do
+  describe "changing the weight", with_ee: %i[calculated_values custom_field_hierarchies weighted_item_lists] do
     current_user { user }
 
     let(:projects) { [project_using_one, project_using_two, project_having_fields_enabled] }

@@ -44,7 +44,6 @@ RSpec.describe CustomFields::UpdateContract do
                     min_length: custom_field_min_length,
                     max_value: custom_field_max_value,
                     min_value: custom_field_min_value,
-                    possible_values: custom_field_possible_values,
                     regexp: custom_field_regexp,
                     formula: custom_field_formula,
                     searchable: custom_field_searchable,
@@ -89,7 +88,6 @@ RSpec.describe CustomFields::UpdateContract do
     context "for a field that already has project-specific values when the enterprise plan does not include them" do
       let(:custom_field_type) { "WorkPackageCustomField" }
       let(:custom_field_field_format) { "list" }
-      let(:custom_field_possible_values) { %w[A B] }
       let(:custom_field_project_specific_value_restriction) { "allow" }
 
       before do

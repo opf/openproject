@@ -214,9 +214,8 @@ RSpec.shared_examples_for "project contract" do
     context "for a list custom field" do
       let(:custom_field) { build_stubbed(:list_project_custom_field) }
 
-      it "is the list of custom field values" do
-        expect(subject.assignable_custom_field_values(custom_field))
-          .to eql custom_field.possible_values
+      it "is nil, as the values are linked instead" do
+        expect(subject.assignable_custom_field_values(custom_field)).to be_nil
       end
     end
 

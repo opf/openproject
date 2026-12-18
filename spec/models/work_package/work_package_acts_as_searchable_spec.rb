@@ -87,8 +87,8 @@ RSpec.describe WorkPackage, "acts_as_searchable" do
         create(:list_wp_custom_field, :project_specific_allowlist,
                types: [type], searchable: true, possible_values: %w[Acme Oscorp])
       end
-      let(:acme) { custom_field.custom_options.find_by!(value: "Acme") }
-      let(:oscorp) { custom_field.custom_options.find_by!(value: "Oscorp") }
+      let(:acme) { custom_field.top_level_items.find_by!(label: "Acme") }
+      let(:oscorp) { custom_field.top_level_items.find_by!(label: "Oscorp") }
       let!(:acme_work_package) do
         create(:work_package, project:, type:, custom_values: { custom_field.id => acme.id.to_s })
       end
@@ -97,7 +97,7 @@ RSpec.describe WorkPackage, "acts_as_searchable" do
       end
 
       before do
-        create(:project_specific_value_restriction, project:, custom_option: acme)
+        create(:project_specific_value_restriction, project:, hierarchy_item: acme)
         allow(User).to receive(:current).and_return user
 
         become_member_with_permissions(project, user, :view_work_packages)
@@ -109,6 +109,18 @@ RSpec.describe WorkPackage, "acts_as_searchable" do
 
       it "does not find the work package by an option no longer usable in its project" do
         expect(described_class.search(["Oscorp"]).first).to be_empty
+      end
+
+      context "with an integer custom field holding the id of an item" do
+        let(:int_field) { create(:integer_wp_custom_field, types: [type], searchable: true) }
+
+        before do
+          create(:work_package, project:, type:, custom_values: { int_field.id => acme.id.to_s })
+        end
+
+        it "does not find the work package by the label of that item" do
+          expect(described_class.search(["Acme"]).first).to contain_exactly(acme_work_package)
+        end
       end
     end
   end

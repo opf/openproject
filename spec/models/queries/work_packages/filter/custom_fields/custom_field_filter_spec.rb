@@ -103,7 +103,7 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
         let(:custom_field) { list_wp_custom_field }
 
         before do
-          instance.values = [list_wp_custom_field.possible_values.first.id]
+          instance.values = [list_wp_custom_field.top_level_items.first.id]
         end
 
         it "is valid" do
@@ -172,12 +172,12 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
       end
     end
 
-    describe "list optional" do
+    describe "hierarchy" do
       let(:cf_accessor) { list_wp_custom_field.column_name }
 
-      it "is list_optional for a list" do
+      it "is hierarchy for a list" do
         expect(instance.type)
-          .to be(:list_optional)
+          .to be(:hierarchy)
       end
     end
 
@@ -274,9 +274,9 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
     context "list" do
       let(:cf_accessor) { list_wp_custom_field.column_name }
 
-      it "is list_optional for a list" do
+      it "is the paths and ids of the items for a list" do
         expect(instance.allowed_values)
-          .to match_array(list_wp_custom_field.custom_options.map { |co| [co.value, co.id.to_s] })
+          .to match_array(list_wp_custom_field.top_level_items.map { [it.label, it.id] })
       end
     end
 
@@ -500,22 +500,38 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
       end
 
       describe "#value_objects" do
+        let(:first_item) { custom_field.top_level_items.first }
+        let(:last_item) { custom_field.top_level_items.last }
+
         before do
-          instance.values = [custom_field.custom_options.last.id,
-                             custom_field.custom_options.first.id]
+          instance.values = [last_item.id, first_item.id]
         end
 
-        it "returns an array with custom classes" do
-          expect(instance.value_objects)
-            .to contain_exactly(custom_field.custom_options.last, custom_field.custom_options.first)
+        it "returns the items" do
+          expect(instance.value_objects.map(&:id))
+            .to contain_exactly(last_item.id, first_item.id)
         end
 
         it "ignores invalid values" do
-          instance.values = ["invalid",
-                             custom_field.custom_options.last.id]
+          instance.values = ["invalid", last_item.id]
 
-          expect(instance.value_objects)
-            .to contain_exactly(custom_field.custom_options.last)
+          expect(instance.value_objects.map(&:id))
+            .to contain_exactly(last_item.id)
+        end
+      end
+
+      describe "#values=" do
+        let(:item) { custom_field.top_level_items.first }
+
+        before do
+          item.update_column(:legacy_option_id, 4711)
+        end
+
+        it "replaces legacy option ids with the ids of their items" do
+          instance.values = ["4711"]
+
+          expect(instance.values).to eq([item.id.to_s])
+          expect(instance).to be_valid
         end
       end
     end

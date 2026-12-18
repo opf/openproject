@@ -42,12 +42,12 @@ RSpec.describe CustomFields::ProjectSpecificValues::SetContract, with_ee: %i[pro
 
   context "for a list custom field" do
     let(:custom_field) { create(:list_wp_custom_field, :project_specific_allowlist) }
-    let(:value) { custom_field.custom_options.first }
+    let(:value) { custom_field.top_level_items.first }
 
     it_behaves_like "contract is valid"
 
     context "with an option of another custom field", :check_errors_i18n do
-      let(:value) { create(:list_wp_custom_field).custom_options.first }
+      let(:value) { create(:list_wp_custom_field).top_level_items.first }
 
       it_behaves_like "contract is invalid", value: :inclusion
     end

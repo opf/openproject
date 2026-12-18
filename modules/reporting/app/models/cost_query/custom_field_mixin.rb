@@ -112,26 +112,29 @@ module CostQuery::CustomFieldMixin
   end
 
   def list_join_table(field)
-    custom_values_table = CustomValue.table_name
-    custom_options_table = CustomOption.table_name
+    items_table = CustomField::Hierarchy::Item.table_name
+    hierarchies_table = CustomField::Hierarchy::Item.hierarchy_class.table_name
 
     <<-SQL
     -- BEGIN Custom Field Join: cf_#{field.id}
     LEFT OUTER JOIN (
     SELECT
-      co.id AS #{db_field},
-      co.value,
-      cv.customized_type,
-      cv.custom_field_id,
+      item.id AS #{db_field},
+      item_path.value,
       cv.customized_id
-      FROM #{custom_values_table} cv
-      INNER JOIN #{custom_options_table} co
-      ON cv.custom_field_id = co.custom_field_id AND cv.value = co.id::VARCHAR
+      FROM #{CustomValue.table_name} cv
+      INNER JOIN #{items_table} item
+      ON cv.value = item.id::VARCHAR
+      CROSS JOIN LATERAL (
+        SELECT STRING_AGG(ancestor.label, ' / ' ORDER BY path.generations DESC) AS value
+        FROM #{hierarchies_table} path
+        INNER JOIN #{items_table} ancestor ON ancestor.id = path.ancestor_id
+        WHERE path.descendant_id = item.id
+      ) item_path
+      WHERE cv.customized_type = 'WorkPackage'
+      AND cv.custom_field_id = #{field.id}
     ) AS #{db_field}
-    ON #{db_field}.customized_type = 'WorkPackage'
-
-    AND #{db_field}.custom_field_id = #{field.id}
-    AND #{db_field}.customized_id = entries.entity_id
+    ON #{db_field}.customized_id = entries.entity_id
     -- END Custom Field Join: cf_#{field.id}
     SQL
   end

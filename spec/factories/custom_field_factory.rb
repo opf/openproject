@@ -61,7 +61,6 @@ FactoryBot.define do
     min_length { false }
     default_value { "" }
     max_length { false }
-    possible_values { "" }
     admin_only { false }
     field_format { "bool" }
 
@@ -123,52 +122,24 @@ FactoryBot.define do
 
     trait :list do
       transient do
+        possible_values { %w[A B C D E F G] }
         default_option { nil }
         default_options { nil }
       end
       field_format { "list" }
       multi_value { false }
-      possible_values { %w[A B C D E F G] }
+      hierarchy_root { CustomField::Hierarchy::Item.new(custom_field: instance) }
 
-      # update custom options default value from the default_option transient
-      # field for non-multiselect field
       after(:create) do |custom_field, evaluator|
-        default_option = evaluator.default_option
-        next if default_option.blank?
-
-        # ensure the right options are used
-        if evaluator.multi_value
-          raise "Please use default_options instead of default_option for multi_value list field."
+        defaults = Array(evaluator.default_options || evaluator.default_option)
+        unknown_defaults = defaults - evaluator.possible_values
+        if unknown_defaults.any?
+          raise "Default options #{unknown_defaults.inspect} not found in #{evaluator.possible_values.inspect}"
         end
 
-        if default_option.is_a?(Array)
-          raise "default_option #{default_option.inspect} is an array but the list custom field is not a multi_value." \
-                "Please use a single value instead."
+        evaluator.possible_values.each do |label|
+          create(:hierarchy_item, parent: custom_field.hierarchy_root, label:, default_value: defaults.include?(label))
         end
-
-        default_custom_option = custom_field.possible_values.find_by(value: default_option)
-        if default_custom_option.nil?
-          raise "Default option #{default_option.inspect} not found. " \
-                "Possible options are #{custom_field.possible_values.pluck(:value).inspect}"
-        end
-
-        default_custom_option.update!(default_value: true)
-      end
-
-      # update custom options default value from the default_options transient
-      # field for multiselect field
-      after(:create) do |custom_field, evaluator|
-        default_options = Array(evaluator.default_options)
-        next if default_options.blank?
-
-        default_custom_options = custom_field.possible_values.where(value: default_options)
-        if default_custom_options.size != default_options.size
-          not_found_options = default_options - default_custom_options.pluck(:value)
-          raise "Default options #{not_found_options.inspect} not found. " \
-                "Possible options are #{custom_field.possible_values.pluck(:value).inspect}"
-        end
-
-        default_custom_options.update_all(default_value: true)
       end
     end
 
@@ -200,7 +171,7 @@ FactoryBot.define do
     end
 
     trait :hierarchy do
-      field_format { "hierarchy" }
+      field_format { "list" }
       hierarchy_root { CustomField::Hierarchy::Item.create!(custom_field: instance) }
     end
 

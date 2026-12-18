@@ -41,7 +41,7 @@ RSpec.describe CustomFields::Inputs::MultiSelectList, type: :forms do
       possible_values: ["uno", "due", "tre", "quattro"]
     )
   end
-  let(:value) { custom_field.possible_values.last(2).pluck(:id) }
+  let(:value) { custom_field.top_level_items.last(2).pluck(:id) }
 
   it_behaves_like "rendering label with help text", "Multi-list field"
   it_behaves_like "rendering autocompleter", "Multi-list field", multiple: true do
@@ -67,8 +67,8 @@ RSpec.describe CustomFields::Inputs::MultiSelectList, type: :forms do
       create(:list_wp_custom_field, :project_specific_allowlist,
              types: [type], name: "Multi-list field", multi_value: true, possible_values: %w[uno due tre])
     end
-    let(:option_uno) { custom_field.custom_options.find_by!(value: "uno") }
-    let(:option_due) { custom_field.custom_options.find_by!(value: "due") }
+    let(:option_uno) { custom_field.top_level_items.find_by!(label: "uno") }
+    let(:option_due) { custom_field.top_level_items.find_by!(label: "due") }
     let(:model) do
       create(:work_package, project:, type:, custom_values: { custom_field.id => [option_uno.id.to_s, option_due.id.to_s] })
         .reload
@@ -77,7 +77,7 @@ RSpec.describe CustomFields::Inputs::MultiSelectList, type: :forms do
     let(:value) { nil }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: option_uno)
+      create(:project_specific_value_restriction, project:, hierarchy_item: option_uno)
     end
 
     it_behaves_like "rendering autocompleter", "Multi-list field", multiple: true do

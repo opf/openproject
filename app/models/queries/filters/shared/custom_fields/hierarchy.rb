@@ -36,6 +36,10 @@ module Queries
             true
           end
 
+          def values=(values)
+            super(custom_field.resolve_legacy_option_ids(Array(values)))
+          end
+
           def autocomplete_options
             items = allowed_values.map do |name, id|
               path = name.split(" / ")
@@ -79,7 +83,25 @@ module Queries
               .map { |item| CustomField::Hierarchy::HierarchyItemAdapter.new(item:) }
           end
 
+          protected
+
+          def condition
+            return super unless customized_strategy?
+
+            operator_strategy.sql_for_customized(
+              values_replaced,
+              custom_field.id,
+              Arel.sql(custom_field_context.customized_type),
+              Arel.sql("#{custom_field_context.model.table_name}.id")
+            )
+          end
+
           private
+
+          def customized_strategy?
+            [::Queries::Operators::CustomFields::EqualsAll,
+             ::Queries::Operators::CustomFields::NotEqualsAll].include?(operator_strategy)
+          end
 
           def visible_items
             custom_field.visible_values_for(::User.current, within: projects_of_query)

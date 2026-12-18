@@ -208,32 +208,6 @@ RSpec.describe "API v3 project-specific custom field values", :webmock, content_
     end
   end
 
-  context "for a list custom field" do
-    let(:custom_field) do
-      create(:list_wp_custom_field, :project_specific_allowlist, types: [type], possible_values: %w[A B])
-    end
-    let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-    let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-
-    before do
-      create(:project_specific_value_restriction, project:, custom_option: option_a)
-    end
-
-    describe "GET /api/v3/custom_options/:id" do
-      context "for a visible option" do
-        let(:path) { api_v3_paths.custom_option(option_a.id) }
-
-        it_behaves_like "successful response"
-      end
-
-      context "for an option that is not visible" do
-        let(:path) { api_v3_paths.custom_option(option_b.id) }
-
-        it_behaves_like "not found"
-      end
-    end
-  end
-
   context "for values added by projects without project-specific restrictions" do
     context "for a hierarchy custom field", with_ee: [:custom_field_hierarchies] do
       let(:custom_field) { create(:hierarchy_wp_custom_field, types: [type]) }
@@ -273,31 +247,6 @@ RSpec.describe "API v3 project-specific custom field values", :webmock, content_
               .to contain_exactly(project.name, other_project.name)
             expect(recorder.log.grep(/FROM "projects" WHERE "projects"\."id"/)).to be_one
           end
-        end
-      end
-    end
-
-    context "for a list custom field" do
-      let(:custom_field) { create(:list_wp_custom_field, types: [type], possible_values: %w[A]) }
-      let!(:own_option) { create(:custom_option, custom_field:, value: "Own", project:) }
-      let!(:foreign_option) { create(:custom_option, custom_field:, value: "Foreign", project: other_project) }
-
-      describe "GET /api/v3/custom_options/:id" do
-        context "for an option of a project the user sees work packages in" do
-          let(:path) { api_v3_paths.custom_option(own_option.id) }
-
-          it_behaves_like "successful response"
-
-          it "links the option to its project" do
-            expect(body.dig("_links", "project"))
-              .to eq({ "href" => api_v3_paths.project(project.id), "title" => project.name })
-          end
-        end
-
-        context "for an option of another project" do
-          let(:path) { api_v3_paths.custom_option(foreign_option.id) }
-
-          it_behaves_like "not found"
         end
       end
     end
