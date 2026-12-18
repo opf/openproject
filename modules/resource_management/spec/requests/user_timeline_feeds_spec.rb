@@ -181,6 +181,31 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
           expect(html_by_user_id[assignee.id]).not_to include("Progress-item")
         end
       end
+
+      context "with more booked users" do
+        let(:path) do
+          project_resource_planner_view_user_timeline_resources_path(project, planner, view, format: :json, **period)
+        end
+        # The settings cache checks its freshness only now and then, so that query
+        # comes and goes between otherwise identical requests.
+        let(:query_count) do
+          -> { ActiveRecord::QueryRecorder.new { get path }.log.grep_v(/FROM "settings"/).size }
+        end
+
+        it "takes the same number of queries" do
+          get path
+          baseline = query_count.call
+
+          create_list(:user, 3, member_with_permissions: { project => %i[view_work_packages] }).each do |member|
+            create(:user_working_hours, user: member, valid_from: Date.new(2026, 1, 1))
+            create(:resource_allocation, entity: wp, principal: member, requested_by: user,
+                                         start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 5),
+                                         allocated_time: 60 * 60)
+          end
+
+          expect(query_count.call).to eq(baseline)
+        end
+      end
     end
   end
 
@@ -403,6 +428,38 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
 
           expect(project_label.text).to eq("Moonshot")
         end
+      end
+    end
+
+    context "with more overbooked users" do
+      # The settings cache checks its freshness only now and then, so that query
+      # comes and goes between otherwise identical requests.
+      let(:query_count) do
+        -> { ActiveRecord::QueryRecorder.new { get_events }.log.grep_v(/FROM "settings"/).size }
+      end
+
+      # Overbooked from the start, so the first request already formats overbooked
+      # dates and loads the viewer's date format.
+      before do
+        work_package = create(:work_package, project:, status: create(:status, color: create(:color)))
+        create(:resource_allocation, entity: work_package, principal: assignee, requested_by: user,
+                                     start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 1),
+                                     allocated_time: 2 * 60)
+      end
+
+      it "takes the same number of queries" do
+        get_events
+        baseline = query_count.call
+
+        create_list(:user, 3, member_with_permissions: { project => %i[view_work_packages] }).each do |member|
+          create(:user_working_hours, user: member, valid_from: Date.new(2026, 1, 1))
+          work_package = create(:work_package, project:, status: create(:status, color: create(:color)))
+          create(:resource_allocation, entity: work_package, principal: member, requested_by: user,
+                                       start_date: Date.new(2026, 6, 1), end_date: Date.new(2026, 6, 1),
+                                       allocated_time: 10 * 60)
+        end
+
+        expect(query_count.call).to eq(baseline)
       end
     end
   end
