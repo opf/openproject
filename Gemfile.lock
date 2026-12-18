@@ -489,7 +489,7 @@ GEM
     cuprite (1.0)
       capybara (~> 3.0)
       ferrum (~> 1.0)
-    dalli (5.4.0)
+    dalli (5.5.0)
       logger
     danger (9.6.2)
       base64 (~> 0.2)
@@ -1603,7 +1603,7 @@ DEPENDENCIES
   counter_culture (~> 3.14)
   csv (~> 3.3)
   cuprite (~> 1.0)
-  dalli (~> 5.4.0)
+  dalli (~> 5.5.0)
   danger (~> 9.6.1)
   date_validator (~> 0.12.0)
   dentaku (~> 4.2.0)
@@ -1906,7 +1906,7 @@ CHECKSUMS
   css_parser (3.4.0) sha256=0df3355c4e53fb872dd4cb46b10969c8722a010bc0fa38deb6589cd7e0387d15
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
-  dalli (5.4.0) sha256=8b014bc2557d8868d0362144329bc060d32925e0e7a999430d6f8bb7e57d54f7
+  dalli (5.5.0) sha256=ef8767ef27e9e2883086b95b8794ddc129be182615103ed21b61f4964bffab7e
   danger (9.6.2) sha256=6c5529f23346ca0c5a24d34c6a9d7705c8bd71ab5cf697f931789792031a6685
   date (3.6.0) sha256=18ac945c4e24ebd93534f8eab8c2fd8c5604b3e977105b3798d62a1e8d27b580
   date_validator (0.12.0) sha256=68c9834da240347b9c17441c553a183572508617ebfbe8c020020f3192ce3058
