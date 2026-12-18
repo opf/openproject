@@ -39,6 +39,7 @@ module RecurringMeetings
     include ::Shared::ServiceContext
     include ::Contracted
     include ::MeetingAgendaItems::JournalizeWorkPackageActivity
+    include ::MeetingAgendaItems::Concerns::CopyAttachments
 
     attr_reader :user, :meeting, :extra_params
 
@@ -116,6 +117,8 @@ module RecurringMeetings
         section.agenda_items.each do |item|
           new_item = item.dup
           new_item.meeting_section = new_section
+          new_item.meeting = meeting
+          rewrite_attachment_references(new_item, template.id)
 
           # A work_package agenda item whose WP was deleted has work_package_id nullified but
           # item_type still set. Skip validations for this state
