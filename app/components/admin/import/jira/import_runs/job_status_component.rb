@@ -67,10 +67,8 @@ module Admin::Import::Jira::ImportRuns
 
     def failed? = @job.status == :discarded
     def succeeded? = @job.status == :succeeded
-
-    def show_counter?
-      @progressable && @total.to_i > 0
-    end
+    def show_counter? = @progressable && @total.to_i > 0
+    def show_full_bar? = succeeded? || (failed? && !@progressable)
 
     def counter
       return unless show_counter?
@@ -93,7 +91,7 @@ module Admin::Import::Jira::ImportRuns
     end
 
     def progress_bar
-      progress_percentage = succeeded? ? 100 : @percentage
+      progress_percentage = show_full_bar? ? 100 : @percentage
       progress_color = failed? ? :danger_emphasis : :success_emphasis
       render(Primer::Beta::ProgressBar.new(size: :default, style: "min-width: 300px;")) do |c|
         c.with_item(percentage: progress_percentage || 0, bg: progress_color)
