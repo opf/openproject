@@ -35,6 +35,7 @@ module Statuses
 
     options :query
     options :workflow_counts
+    options :default_workflow_counts
 
     def headers
       [
@@ -47,6 +48,8 @@ module Statuses
     end
 
     def workflow_count_for(status) = workflow_counts.fetch(status.id, 0)
+
+    def default_workflow_count_for(status) = default_workflow_counts.fetch(status.id, 0)
 
     def skip_column?(column)
       column == :done_ratio && !show_done_ratio?

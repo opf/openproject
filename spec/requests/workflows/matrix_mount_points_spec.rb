@@ -91,11 +91,14 @@ RSpec.describe "Workflow matrix on the type tab", type: :rails_request do
   end
 
   it "carries the tab and roles in the frame when the tab has no transitions" do
+    type.default_variant.workflow.update!(default_status: status_a)
+
     get workflow_matrix_path(type.default_variant.workflow, tab: "author", role_ids: [role.id]),
         headers: { "Turbo-Frame" => "workflow-table" }
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include(I18n.t("admin.workflows.blankslate.title"))
+    expect(response.body).to include("No status transitions configured")
+    expect(response.body).to have_link("Status")
     expect(response.body).to have_field("tab", type: :hidden, with: "author")
     expect(response.body).to have_field("role_ids[]", type: :hidden, with: role.id.to_s)
   end

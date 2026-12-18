@@ -41,7 +41,7 @@ module Workflows
       f.autocompleter(
         name: :status_ids,
         label: I18n.t("admin.workflows.statuses_dialog.label"),
-        caption: I18n.t("admin.workflows.statuses_dialog.caption"),
+        caption:,
         autocomplete_options: {
           multiple: true,
           decorated: true,
@@ -65,7 +65,14 @@ module Workflows
     attr_reader :context
 
     def all_statuses
-      @all_statuses ||= Status.order(:position)
+      @all_statuses ||= Status.where.not(id: context.default_status).order(:position)
+    end
+
+    def caption
+      caption = I18n.t("admin.workflows.statuses_dialog.caption")
+      return caption if context.default_status.nil?
+
+      "#{caption} #{I18n.t('admin.workflows.statuses_dialog.default_included', name: context.default_status.name)}"
     end
 
     # The dialog opens on the pending selection when there is one, otherwise on what the
