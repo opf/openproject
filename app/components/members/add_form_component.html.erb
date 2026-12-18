@@ -52,6 +52,7 @@ See COPYRIGHT and LICENSE files for more details.
         data: { turbo_stream: true },
         class: "form -vertical"
       ) do |f| %>
+    <%= hidden_field_tag :add_dialog, true %>
     <%= render_inline_form(f) do |form|
           form.group(
             classes: "row-gap-3",

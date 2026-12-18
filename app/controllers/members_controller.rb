@@ -57,12 +57,15 @@ class MembersController < ApplicationController
       overall_result.push(service_call)
     end
 
+    succeeded, failed = overall_result.partition(&:success?)
+
     if overall_result.empty?
       respond_with_member_form_errors(I18n.t("activerecord.errors.models.member.principal_blank"))
-    elsif overall_result.all?(&:success?)
-      respond_with_member_create_success(overall_result.map(&:result))
+    elsif succeeded.empty?
+      respond_with_member_form_errors(create_error_message(failed))
     else
-      respond_with_member_form_errors(overall_result.first.errors.full_messages.compact.join(", "))
+      flash[:error] = create_error_message(failed) if failed.any?
+      respond_with_member_create_success(succeeded.map(&:result))
     end
   end
 
@@ -244,7 +247,13 @@ class MembersController < ApplicationController
     redirect_to project_members_path(project_id: @project, status: "all"), status: :see_other
   end
 
+  def create_error_message(failed_results)
+    failed_results.flat_map { it.errors.full_messages }.compact.uniq.join(", ")
+  end
+
   def respond_with_member_form_errors(message)
+    return respond_with_member_role_form_errors(message) unless params[:add_dialog]
+
     set_roles_and_principles!
 
     update_via_turbo_stream(
@@ -253,6 +262,13 @@ class MembersController < ApplicationController
     )
 
     respond_with_turbo_streams
+  end
+
+  def respond_with_member_role_form_errors(message)
+    flash[:error] = message
+
+    redirect_to project_members_path(project_id: @project, page: params[:page], per_page: params[:per_page]),
+                status: :see_other
   end
 
   def set_roles_and_principles!

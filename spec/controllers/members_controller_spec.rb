@@ -404,6 +404,7 @@ RSpec.describe MembersController do
     context "with a failed save" do
       let(:invalid_params) do
         { project_id: project.id,
+          add_dialog: true,
           member: { role_ids: [],
                     user_ids: [user2.id, user3.id, user4.id] } }
       end
@@ -419,6 +420,59 @@ RSpec.describe MembersController do
 
       it "shows an error message" do
         expect(response.body).to include "Roles need to be assigned."
+      end
+    end
+
+    context "with a partially failed save" do
+      let(:locked_user) { create(:locked_user) }
+
+      before do
+        post :create,
+             params: { project_id: project.id,
+                       add_dialog: true,
+                       member: { role_ids: [role.id], user_ids: [user2.id, locked_user.id] } },
+             format: :turbo_stream
+      end
+
+      it "adds the valid user and reports the failed one" do
+        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
+        expect(flash[:notice]).to eq "Added #{user2.name} to the project."
+        expect(flash[:error]).to eq "User or group cannot be assigned to a project."
+
+        expect(user2).to be_member_of(project)
+        expect(locked_user).not_to be_member_of(project)
+      end
+    end
+
+    context "with a failed save for a locked user only" do
+      let(:locked_user) { create(:locked_user) }
+
+      before do
+        post :create,
+             params: { project_id: project.id,
+                       add_dialog: true,
+                       member: { role_ids: [role.id], user_ids: [locked_user.id] } },
+             format: :turbo_stream
+      end
+
+      it "shows the error of the failed user in the dialog" do
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response).to have_turbo_stream action: "update", target: Members::AddFormComponent.wrapper_key
+        expect(response.body).to include("User or group cannot be assigned to a project.")
+      end
+    end
+
+    context "with a failed save from the inline role form" do
+      before do
+        post :create,
+             params: { project_id: project.id, page: 2, per_page: 20, member: { role_ids: [], user_ids: [user2.id] } },
+             format: :turbo_stream
+      end
+
+      it "redirects to the members list with an error flash" do
+        expect(response).to redirect_to "/projects/#{project.identifier}/members?page=2&per_page=20"
+        expect(response).to have_http_status(:see_other)
+        expect(flash[:error]).to eq "Roles need to be assigned."
       end
     end
   end
