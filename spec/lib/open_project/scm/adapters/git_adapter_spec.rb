@@ -577,6 +577,64 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
     end
   end
 
+  describe "repository config that runs a program" do
+    include_context "with tmpdir"
+
+    let(:repo_dir) { File.join(tmpdir, "repo.git") }
+    let(:program) { File.join(tmpdir, "program.sh") }
+    let(:marker) { File.join(tmpdir, "executed") }
+    let(:adapter) { described_class.new(repo_dir, nil, nil, nil, nil, "test-identifier") }
+    let(:signed_commit) do
+      <<~COMMIT
+        tree #{empty_tree}
+        author x <x@example.com> 0 +0000
+        committer x <x@example.com> 0 +0000
+        gpgsig -----BEGIN PGP SIGNATURE-----
+         AAAA
+         -----END PGP SIGNATURE-----
+
+        signed
+      COMMIT
+    end
+    let(:empty_tree) do
+      Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "tree", File::NULL).first.strip
+    end
+
+    before do
+      File.write(program, "#!/bin/sh\ntouch #{marker}\nexit 1\n")
+      File.chmod(0o755, program)
+
+      system("git", "init", "--quiet", "--bare", "--initial-branch=master", repo_dir, exception: true)
+      commit, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "commit", "--stdin",
+                               stdin_data: signed_commit)
+      system("git", "--git-dir", repo_dir, "update-ref", "refs/heads/master", commit.strip, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "log.showSignature", "true", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "gpg.program", program, exception: true)
+    end
+
+    it "is run by a plain git log" do
+      Open3.capture2e("git", "--git-dir", repo_dir, "log", "-1")
+
+      expect(File).to exist(marker)
+    end
+
+    it "is not run when the adapter reads revisions" do
+      adapter.lastrev("", nil)
+      adapter.revisions("", nil, nil)
+
+      expect(File).not_to exist(marker)
+    end
+
+    it "passes the config overrides to git" do
+      allow(Open3).to receive(:capture3).and_call_original
+
+      adapter.lastrev("", nil)
+
+      expect(Open3).to have_received(:capture3)
+        .with("git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "-c", "core.fsmonitor=false", any_args)
+    end
+  end
+
   context "with a local repository" do
     it_behaves_like "git adapter specs"
   end

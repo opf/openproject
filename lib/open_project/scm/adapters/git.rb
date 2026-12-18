@@ -36,6 +36,10 @@ module OpenProject
 
         SCM_GIT_REPORT_LAST_COMMIT = true
 
+        # Git always reads the repository's own config, which is untrusted for a user-registered local path.
+        # Command-line values take precedence, so these neutralise the keys that make read commands run programs.
+        UNTRUSTED_CONFIG_OVERRIDES = %w[-c log.showSignature=false -c core.fsmonitor=false].freeze
+
         def initialize(url, root_url = nil, _login = nil, _password = nil, path_encoding = nil, identifier = nil)
           super(url, root_url)
           @flag_report_last_commit = SCM_GIT_REPORT_LAST_COMMIT
@@ -593,6 +597,8 @@ module OpenProject
           if client_version_above?([1, 7, 2])
             args.unshift("-c", "core.quotepath=false")
           end
+
+          args.unshift(*UNTRUSTED_CONFIG_OVERRIDES)
 
           # make sure to use bare repository path to initialize a managed repository
           args.unshift("--git-dir", git_dir) unless checkout? && !opts[:no_chdir]
