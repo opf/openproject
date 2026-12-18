@@ -52,8 +52,11 @@ export default class BudgetSubformController extends Controller {
   private form:HTMLFormElement;
   private submitButtons:NodeListOf<HTMLButtonElement>;
 
-  connect():void {
+  initialize():void {
     useMeta(this, { suffix: false });
+  }
+
+  connect():void {
     this.form = this.element.closest('form')!;
     this.submitButtons = this.form.querySelectorAll("button[type='submit']");
   }

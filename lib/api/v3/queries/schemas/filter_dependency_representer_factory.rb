@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -54,6 +56,7 @@ module API
             CreatedAtFilter: "DateTimeFilter",
             UpdatedAtFilter: "DateTimeFilter",
             AuthorFilter: "UserFilter",
+            ReporterFilter: "UserFilter",
             ResponsibleFilter: "ProjectMembersFilter",
             AssignedToFilter: "ProjectMembersFilter",
             WatcherFilter: "UserFilter"

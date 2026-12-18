@@ -6,6 +6,7 @@ vi:
         oidc_group_name: Mã định danh nhóm OpenID
       openid_connect/provider:
         acr_values: Giá trị ACR
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Điểm cuối ủy quyền
         claims: Khiếu nại
         client_id: ID khách hàng
@@ -67,6 +68,9 @@ vi:
         title: Kiểm tra biểu thức chính quy
     instructions:
       acr_values: 'Yêu cầu các yêu cầu không cần thiết ở dạng dễ dàng hơn. Xem [our documentation on acr_values](docs_url) để biết thêm thông tin.
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'Bạn có thể yêu cầu xác nhận quyền sở hữu bổ sung cho điểm cuối thông tin người dùng và mã thông báo id. Vui lòng xem [our OpenID connect documentation](docs_url) để biết thêm thông tin.

@@ -403,7 +403,6 @@ pl:
       label_pending: Oczekujący
       no_report: Brak dostępnych raportów
       no_report_description: Uruchom kontrole teraz, aby uzyskać pełny raport o stanie tego magazynu plików.
-      open_report: Otwórz pełny raport o stanie
       project_folders:
         subtitle: Automatycznie zarządzane foldery projektu
       since: od %{datetime}

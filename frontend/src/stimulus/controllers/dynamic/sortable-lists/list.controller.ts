@@ -39,6 +39,7 @@ import {
   type SortableListDropPosition,
   type SortableListsRoot,
 } from './drag-and-drop';
+import { resolveCurrentLabel } from './list-dom';
 
 type CleanupFn = () => void;
 
@@ -51,6 +52,7 @@ export default class ListController extends Controller<HTMLElement> implements R
     dropPosition: { type: String, default: 'end' },
     acceptedType: String,
     name: String,
+    labelledby: String,
   };
 
   static elements = { rowsContainer: ':scope > ul' };
@@ -64,6 +66,7 @@ export default class ListController extends Controller<HTMLElement> implements R
   declare readonly hasAcceptedTypeValue:boolean;
   declare readonly nameValue:string;
   declare readonly hasNameValue:boolean;
+  declare readonly labelledbyValue:string;
 
   // Provided by the stimulus-elements blessing, declared manually in the same
   // style as the controller's values/targets.
@@ -163,7 +166,7 @@ export default class ListController extends Controller<HTMLElement> implements R
       listId: this.hasIdValue ? this.idValue : null,
       dropPosition: this.dropPosition,
       rowsContainer: this.rowsContainer,
-      name: this.hasNameValue ? this.nameValue : null,
+      name: resolveCurrentLabel(this.element.ownerDocument, this.labelledbyValue, this.hasNameValue ? this.nameValue : null),
     });
   }
 

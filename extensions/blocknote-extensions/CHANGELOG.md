@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Changes that are not released yet are collected in [changelog/unreleased](changelog/unreleased).
 
+## [0.3.7]
+
+### Added
+
+- Run selected browser tests in WebKit (Safari's engine) too, by tagging them `webkit` ([BNE-203](https://community.openproject.org/wp/BNE-203))
+
+### Changed
+
+- Update BlockNote to 0.57.1 ([COMMS-1162](https://community.openproject.org/wp/COMMS-1162))
+
 ## [0.3.6]
 
 ### Changed

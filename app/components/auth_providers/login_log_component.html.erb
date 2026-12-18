@@ -1,0 +1,105 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%=
+  render(Primer::OpenProject::SidePanel::Section.new(test_selector: "auth-provider-login-log")) do |section|
+    section.with_title { t("admin.auth_providers.login_log.title") }
+
+    flex_layout do |container|
+      container.with_row(mb: 3) do
+        if last_success
+          t("admin.auth_providers.login_log.last_success", time: helpers.format_time(last_success.created_at))
+        else
+          t("admin.auth_providers.login_log.no_success")
+        end
+      end
+
+      container.with_row do
+        if failure_count.zero?
+          render(Primer::Beta::Text.new(color: :muted)) { t("admin.auth_providers.login_log.no_failures") }
+        else
+          render(
+            Primer::Alpha::Dialog.new(
+              id: "auth-provider-failed-logins",
+              title: t("admin.auth_providers.login_log.failures_title"),
+              subtitle: t("admin.auth_providers.login_log.retention", retention:),
+              size: :large
+            )
+          ) do |dialog|
+            dialog.with_show_button(test_selector: "auth-provider-show-failed-logins") do |button|
+              button.with_leading_visual_icon(icon: :alert)
+              t("admin.auth_providers.login_log.button_show_failures", count: failure_count)
+            end
+
+            dialog.with_header(variant: :large)
+
+            dialog.with_body do
+              flex_layout do |body|
+                body.with_row(mb: 3) do
+                  render(Primer::Alpha::Banner.new(scheme: :warning, icon: :alert)) do
+                    t("admin.auth_providers.login_log.forgery_warning")
+                  end
+                end
+
+                if failure_count > failures.size
+                  body.with_row(mb: 2) do
+                    render(Primer::Beta::Text.new(color: :muted)) do
+                      t("admin.auth_providers.login_log.showing_newest", count: failures.size, total: failure_count)
+                    end
+                  end
+                end
+
+                body.with_row do
+                  render(border_box_container(mb: 3)) do |box|
+                    failures.each do |failure|
+                      box.with_row do
+                        flex_layout do |entry|
+                          entry.with_row(mb: 1) do
+                            safe_join(
+                              [
+                                render(Primer::Beta::Text.new(color: :muted, mr: 2)) { helpers.format_time(failure.created_at) },
+                                (render(Primer::Beta::Label.new(scheme: :danger)) { failure.error_type } if failure.error_type.present?)
+                              ].compact
+                            )
+                          end
+                          entry.with_row do
+                            render(Primer::Beta::Text.new(font_family: :mono, word_break: :break_all)) { failure.message }
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+%>

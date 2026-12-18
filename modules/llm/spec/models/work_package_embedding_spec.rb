@@ -94,15 +94,15 @@ RSpec.describe WorkPackageEmbedding do
     expect(embedding.reload.embedding).to be_nil
   end
 
-  describe ".work_package_ids_within_search_distance_sql" do
+  describe ".work_package_ids_and_distances_within_search_distance_sql" do
     let(:semantic_index) { create(:semantic_index) }
     let(:vector) { described_class.vector_literal([0.1, 0.2, 0.3]) }
 
     let(:sql) do
-      described_class.work_package_ids_within_search_distance_sql(vector,
-                                                                  slot: semantic_index.slot,
-                                                                  work_packages: WorkPackage.all,
-                                                                  limit: 10)
+      described_class.work_package_ids_and_distances_within_search_distance_sql(vector,
+                                                                                slot: semantic_index.slot,
+                                                                                work_packages: WorkPackage.all,
+                                                                                limit: 10)
     end
 
     it "applies the distance threshold outside the ORDER BY distance + LIMIT query that uses the HNSW index" do
@@ -119,22 +119,25 @@ RSpec.describe WorkPackageEmbedding do
 
     context "when searching exactly" do
       let(:sql) do
-        described_class.work_package_ids_within_search_distance_sql(vector,
-                                                                    slot: semantic_index.slot,
-                                                                    work_packages: WorkPackage.all,
-                                                                    limit: 10,
-                                                                    exact: true)
+        described_class.work_package_ids_and_distances_within_search_distance_sql(vector,
+                                                                                  slot: semantic_index.slot,
+                                                                                  work_packages: WorkPackage.all,
+                                                                                  limit: 10,
+                                                                                  exact: true)
       end
 
       it "sorts the nearest work packages by an expression the HNSW index cannot serve" do
         expect(sql).to match(/AS MATERIALIZED \(.*ORDER BY \(embedding <=> '\[.*\]'\) \+ 0 LIMIT 10\)/)
       end
 
-      it "finds the work packages within the search distance" do
+      it "finds the work packages within the search distance and reports their distance" do
         near = create(:work_package_embedding, semantic_index:, embedding: [0.1, 0.2, 0.3])
         create(:work_package_embedding, semantic_index:, embedding: [-0.1, -0.2, -0.3])
 
-        expect(described_class.connection.select_values(sql)).to eq([near.work_package_id])
+        id, distance = described_class.connection.select_rows(sql).sole
+
+        expect(id).to eq(near.work_package_id)
+        expect(distance).to be_within(0.001).of(0.0)
       end
     end
   end

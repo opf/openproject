@@ -6,6 +6,7 @@ ru:
         oidc_group_name: Идентификатор группы OpenID
       openid_connect/provider:
         acr_values: Значения ACR
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Конечная точка авторизации
         claims: Претензии
         client_id: Идентификатор клиента
@@ -73,6 +74,9 @@ ru:
         title: Тестовое регулярное выражение
     instructions:
       acr_values: 'Запрос несущественных требований в более удобном формате. Смотрите [нашу документацию по acr_values](docs_url) для получения дополнительной информации.
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'Вы можете запросить дополнительные требования к конечным точкам пользовательской информации и id токена. Пожалуйста, обратитесь к [нашей документации для OpenID подключения](docs_url) для получения дополнительной информации.

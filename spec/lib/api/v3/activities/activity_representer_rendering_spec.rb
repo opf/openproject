@@ -217,6 +217,24 @@ RSpec.describe API::V3::Activities::ActivityRepresenter, "rendering" do
           expect(subject).to have_json_size(0).at_path("details")
         end
       end
+
+      context "when a category deletion cause already explains the removed category" do
+        let(:category) { build_stubbed(:category) }
+        let(:journal) do
+          build_stubbed(:work_package_journal,
+                        version: 2,
+                        notes: "",
+                        user: other_user,
+                        cause: Journal::CausedByCategoryDeletion.new(category_ids: [category.id],
+                                                                     category_names: [category.name]).to_hash).tap do |journal|
+            allow(journal).to receive(:get_changes).and_return("categories" => [category.id.to_s, nil])
+          end
+        end
+
+        it "omits the categories detail" do
+          expect(subject).to have_json_size(0).at_path("details")
+        end
+      end
     end
   end
 

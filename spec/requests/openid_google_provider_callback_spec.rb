@@ -91,5 +91,33 @@ RSpec.describe "OpenID Google provider callback", with_ee: %i[sso_auth_providers
     response = get(uri.to_s)
     expect(response).to have_http_status(:found)
     expect(response.location).to eq("http://#{Setting.host_name}/two_factor_authentication/request")
+    expect(provider.login_logs.pluck(:success)).to eq [true]
+  end
+
+  context "when the token endpoint rejects the client credentials", :webmock do
+    let(:error_description) { "AADSTS7000222: The provided client secret keys for app 'abc' are expired." }
+
+    before do
+      stub_request(:post, "https://oauth2.googleapis.com/token").to_return(
+        status: 401,
+        body: { error: "invalid_client", error_description: }.to_json,
+        headers: { "content-type" => "application/json; charset=utf-8" }
+      )
+    end
+
+    it "shows a generic error and records the details for admins", :aggregate_failures do
+      response = get(uri.to_s)
+      expect(response).to have_http_status(:found)
+      expect(response.location).to eq("http://#{Setting.host_name}/login")
+
+      follow_redirect!
+      expect(last_response.body).to include(I18n.t(:error_external_authentication_failed))
+      expect(last_response.body).not_to include("AADSTS7000222")
+
+      failure = provider.login_logs.sole
+      expect(failure).not_to be_success
+      expect(failure.error_type).to eq "invalid_credentials"
+      expect(failure.message).to eq "Rack::OAuth2::Client::Error: invalid_client :: #{error_description}"
+    end
   end
 end

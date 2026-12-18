@@ -997,8 +997,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1018,8 +1018,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to be_nil
+          expect(subject.categories)
+            .to be_empty
 
           expect(subject.priority)
             .to eql high_priority
@@ -1039,8 +1039,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1156,8 +1156,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1228,7 +1228,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.due_date).to eq(Date.parse("2025-12-31"))
           expect(subject.estimated_hours).to eq(20)
           expect(subject.remaining_hours).to eq(10.5)
-          expect(subject.category).to eq(stock_category)
+          expect(subject.categories).to eq([stock_category])
         end
 
         context "with the user having a german locale" do
@@ -1253,7 +1253,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
             expect(subject.due_date).to eq(Date.parse("2025-12-31"))
             expect(subject.estimated_hours).to eq(20)
             expect(subject.remaining_hours).to eq(10.5)
-            expect(subject.category).to eq(stock_category)
+            expect(subject.categories).to eq([stock_category])
           end
         end
       end
@@ -1347,6 +1347,102 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
       end
     end
 
+    context "when setting categories from keywords" do
+      let(:permissions) { %i[add_work_packages edit_work_packages view_work_packages] }
+      let!(:user) do
+        create(:user,
+               mail: "JSmith@somenet.foo",
+               firstname: "John",
+               lastname: "Smith",
+               member_with_permissions: { project => permissions })
+      end
+      let!(:alpha) { create(:category, name: "alpha", project:) }
+      let!(:beta) { create(:category, name: "beta", project:) }
+      let(:submit_options) { { issue: { project: project.identifier }, allow_override: "categories" } }
+
+      context "when the multiple-categories feature is enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        subject { submit_email("wp_with_multiple_categories.eml", submit_options) }
+
+        it "assigns every named category" do
+          expect(subject.categories)
+            .to contain_exactly(alpha, beta)
+        end
+
+        it "removes the keyword from the description" do
+          expect(subject.description)
+            .not_to match(/^Categories:/i)
+        end
+      end
+
+      context "when the multiple-categories feature is disabled",
+              with_settings: { work_package_multiple_categories: false } do
+        subject { submit_email("wp_with_multiple_categories.eml", submit_options) }
+
+        it "is refused by the single-value rule rather than silently dropped" do
+          expect(subject)
+            .not_to be_persisted
+          expect(subject.errors.symbols_for(:base))
+            .to include(:categories_only_allow_single_value)
+        end
+      end
+
+      context "when both category and categories keywords are present" do
+        subject do
+          submit_email("wp_with_category_and_categories.eml", submit_options.merge(allow_override: "category,categories"))
+        end
+
+        it "lets the categories keyword win" do
+          expect(subject.categories)
+            .to contain_exactly(beta)
+        end
+
+        it "removes both keywords from the description" do
+          expect(subject.description)
+            .not_to match(/^Category:/i)
+          expect(subject.description)
+            .not_to match(/^Categories:/i)
+        end
+      end
+
+      context "when categories are not allowed to be overridden" do
+        subject { submit_email("wp_with_multiple_categories.eml", issue: { project: project.identifier }) }
+
+        it "ignores the categories keyword" do
+          expect(subject.categories)
+            .to be_empty
+        end
+      end
+
+      context "when replying to a work package that already has categories" do
+        let!(:work_package) do
+          create(:work_package, project:).tap do |wp|
+            wp.work_package_categories.create!(category: alpha)
+            wp.work_package_categories.create!(category: beta)
+          end
+        end
+
+        before do
+          allow(WorkPackage).to receive(:find_by).with(id: 555).and_return(work_package)
+        end
+
+        it "replaces the whole category set with the named category" do
+          submit_email("wp_reply_setting_categories.eml", submit_options)
+
+          expect(work_package.reload.categories)
+            .to contain_exactly(alpha)
+        end
+
+        it "keeps the categories when the reply has no categories keyword" do
+          submit_email("wp_reply_without_categories.eml", submit_options)
+
+          expect(work_package.reload.categories)
+            .to contain_exactly(alpha, beta)
+        end
+      end
+    end
+
     context "when sending a reply to work package mail" do
       let!(:mail_user) { create(:admin, mail: "user@example.org") }
       let!(:work_package) { create(:work_package, project:) }
@@ -1375,6 +1471,37 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
         end
       end
 
+      context "with attachments to be added by a user without the permission to edit work packages" do
+        let!(:mail_user) do
+          create(:user,
+                 mail: "user@example.org",
+                 member_with_permissions: {
+                   project => %i[view_work_packages add_work_package_comments add_work_package_attachments]
+                 })
+        end
+
+        before do
+          allow(WorkPackage).to receive(:find_by).with(id: 123).and_return(work_package)
+
+          submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: "onlinestore" }
+
+          work_package.reload
+        end
+
+        it "adds the comment in the name of the sender" do
+          expect(work_package.journals.last.notes).to eq "Reply to work package #123"
+          expect(work_package.journals.last.user).to eq mail_user
+        end
+
+        it "adds the attachment to the work package and its journal" do
+          attachment = work_package.attachments.sole
+
+          expect(attachment.filename).to eq("Photo25.jpg")
+          expect(work_package.journals.last.attachable_journals.map(&:attachment_id))
+            .to contain_exactly(attachment.id)
+        end
+      end
+
       context "with existing attachment" do
         let!(:attachment) { create(:attachment, container: work_package) }
 
@@ -1385,7 +1512,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           # Mail with two attachments, one of which is skipped by signature.asc filename match
           submit_email "update_ticket_with_attachment_and_sig.eml", issue: { project: project.identifier }
 
-          expect(work_package.attachments.length).to eq 2
+          expect(work_package.reload.attachments.length).to eq 2
         end
       end
 
@@ -1664,7 +1791,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
                                     allow_override: ["category"],
                                     unknown_user: "create"
         work_package_created(work_package)
-        expect(work_package.category).to eq(category)
+        expect(work_package.categories).to eq([category])
       end
     end
   end

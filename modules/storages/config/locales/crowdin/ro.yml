@@ -397,7 +397,6 @@ ro:
       label_pending: în așteptare
       no_report: Niciun raport disponibil
       no_report_description: Rulează acum verificările pentru un raport complet privind starea de sănătate pentru acest fișier de stocare.
-      open_report: Deschide raportul complet de sănătate
       project_folders:
         subtitle: Automatically managed project folders
       since: since %{datetime}

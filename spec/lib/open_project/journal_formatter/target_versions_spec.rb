@@ -76,6 +76,16 @@ RSpec.describe OpenProject::JournalFormatter::TargetVersions do
       end
     end
 
+    context "when the journal was written for a label deletion" do
+      let(:cause) { Journal::CausedByLabelDeletion.new(label_ids: [version.id], label_names: ["Alpha"]).to_hash }
+      let(:journal) { build_stubbed(:work_package_journal, journable: work_package, cause:) }
+
+      it "renders the removal of a version whose id matches the cause" do
+        expect(instance.render(:target_versions, [version.id.to_s, nil]))
+          .to eq(I18n.t(:text_journal_deleted, label:, old: "<strike><i>Alpha</i></strike>"))
+      end
+    end
+
     context "with a version that no longer exists" do
       it "keeps a placeholder in the deleted version's position" do
         expect(instance.render(:target_versions, [nil, "#{version.id},99999"]))

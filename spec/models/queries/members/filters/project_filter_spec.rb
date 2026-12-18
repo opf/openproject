@@ -96,7 +96,8 @@ RSpec.describe Queries::Members::Filters::ProjectFilter do
       let(:values) { [described_class::GLOBAL_VALUE] }
 
       before do
-        create(:project, identifier: described_class::GLOBAL_VALUE)
+        create(:project, identifier: WorkPackagesIdentifierMode.identifier(semantic: described_class::GLOBAL_VALUE.upcase,
+                                                                           classic: described_class::GLOBAL_VALUE))
         allow(Project).to receive(:visible).and_return(Project.all)
       end
 
