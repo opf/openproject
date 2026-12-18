@@ -68,8 +68,7 @@ RSpec.describe "CRUD LDAP connections", :js do
     expect(page).to have_text "Admin connection"
 
     page.within("#ldap-auth-source-#{created_connection.id}") do
-      expect(page).to have_link "Delete"
-      accept_prompt { click_on "Delete" }
+      accept_prompt { click_on accessible_name: "Delete My LDAP connection", exact: true }
     end
 
     expect_and_dismiss_flash message: "Successful deletion."
