@@ -94,26 +94,31 @@ RSpec.describe "API v3 Status Reporting" do
 
   context "with the built-in report type" do
     let(:type) { create(:type, name: "Status Report", system_key: Type::STATUS_REPORT_KEY) }
-    let(:status) { create(:status, name: "Ready to send", system_key: StatusReporting::Workflow::READY) }
+    let(:status) { create(:status, name: "Milestone complete") }
+    let(:role) { project.members.find_by!(principal: user).roles.sole }
     let(:delivery_id) { "a3e49c98-9c08-4aa3-8db6-b00dd7a8796c" }
+    let!(:initial_status) { create(:default_status, name: "Draft", system_key: StatusReporting::Workflow::DRAFT) }
 
     before do
       create(:priority, is_default: true)
       variant = project.type_variant(type)
       variant.pdf_export_templates.toggle("status_report")
       variant.save!
+      create(:status_transition, workflow: project.type_variant(milestone_type).workflow,
+                                 role:, old_status: initial_status, new_status: status)
       payload[:deliveryId] = delivery_id
       payload[:report][:type] = { name: "Statusbericht", systemKey: Type::STATUS_REPORT_KEY }
-      payload[:report][:workflowStatus] = { name: "Bereit zum Versand", systemKey: StatusReporting::Workflow::READY }
+      payload[:report][:workflowStatus] = { name: "Only in the source workflow" }
       payload[:report].delete(:attributes)
     end
 
-    it "maps by system key, sets the native reporter and journals the delivery ID", :aggregate_failures do
+    it "maps the report type, uses the target workflow and journals the delivery ID", :aggregate_failures do
       send_report
 
       expect(last_response).to have_http_status(:created), last_response.body
       report = received_report
-      expect(report).to have_attributes(author: user, reporter: user, type:, status:)
+      expect(report).to have_attributes(author: user, reporter: user, type:, status: initial_status)
+      expect(WorkPackage.find_by!(subject: "Commissioning").status).to eq(status)
       expect(report.journals.last).to have_attributes(user:, notes: /#{delivery_id}/)
       expect(StatusReporting::Revision.sole.delivery_id).to eq(delivery_id)
 
@@ -126,11 +131,64 @@ RSpec.describe "API v3 Status Reporting" do
       expect(last_response).to have_http_status(:conflict)
       expect(report.reload.description).to eq("First version")
 
+      local_status = create(:status, name: "Under assessment")
+      report.update!(status: local_status)
+
       payload[:deliveryId] = "8444ed4c-1376-4b89-a4e4-f3a0dac665b2"
       send_report
       expect(last_response).to have_http_status(:ok), last_response.body
       expect(received_report).to eq(report)
-      expect(report.reload.description).to eq("Changed")
+      expect(report.reload).to have_attributes(description: "Changed", status: local_status)
+    end
+
+    context "with configured target automations", with_ee: %i[custom_actions] do
+      let(:review) { create(:status, name: "Under review") }
+      let(:recheck) { create(:status, name: "Needs another review") }
+
+      before do
+        project.update!(enabled_module_names: project.enabled_module_names | %w[status_reporting])
+        automate_status_transition(Automations::Triggers::StatusReportReceived.new, initial_status, review)
+        automate_status_transition(Automations::Triggers::StatusReportUpdated.new, review, recheck)
+      end
+
+      def automate_status_transition(trigger, old_status, new_status)
+        workflow = project.type_variant(type).workflow
+        create(:status_transition, workflow:, role:, old_status:, new_status:)
+        create(:automation,
+               triggers: [trigger],
+               actions: [Automations::Actions::Status.new(values: [new_status.id])])
+      end
+
+      it "runs each trigger only for an accepted creation or new revision", :aggregate_failures do
+        send_report
+        expect(last_response).to have_http_status(:created), last_response.body
+        report = received_report
+        expect(report.status).to eq(review)
+
+        send_report
+        expect(last_response).to have_http_status(:ok), last_response.body
+        expect(report.reload.status).to eq(review)
+
+        payload[:report].merge!(revision: 2, summary: "Changed")
+        send_report
+        expect(last_response).to have_http_status(:conflict)
+        expect(report.reload.status).to eq(review)
+
+        payload[:deliveryId] = SecureRandom.uuid
+        send_report
+        expect(last_response).to have_http_status(:ok), last_response.body
+        expect(report.reload).to have_attributes(description: "Changed", status: recheck)
+      end
+    end
+
+    it "requires permission to add the target report" do
+      recipient = create(:user, member_with_permissions: { project => %i[view_project view_work_packages edit_project] })
+      restricted_token = create(:oauth_access_token, resource_owner: recipient)
+
+      send_report(access_token: restricted_token)
+
+      expect(last_response).to have_http_status(:forbidden)
+      expect(StatusReporting::Revision.count).to be_zero
     end
 
     it "updates the native reporter through the normal work package API" do

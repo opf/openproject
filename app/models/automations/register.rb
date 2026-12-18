@@ -50,7 +50,9 @@ module Automations::Register
 
     def triggers
       [
-        Automations::Triggers::Button
+        Automations::Triggers::Button,
+        Automations::Triggers::StatusReportReceived,
+        Automations::Triggers::StatusReportUpdated
       ]
     end
 

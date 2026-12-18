@@ -73,6 +73,7 @@ module StatusReporting
       report = save_report(reference, project, type)
       items.each { |item| save_related_item(report, item) }
       record_revision(report, reference)
+      RunReceiveAutomationsService.new(user: @user).call(work_package: report, created:)
       ServiceResult.success(result: Result.new(work_package: report, replayed: false, created:))
     end
 
@@ -176,7 +177,7 @@ module StatusReporting
     end
 
     def save_report(reference, project, type)
-      attributes = @attributes.work_package_attributes(@report, project, type)
+      attributes = @attributes.work_package_attributes(@report, project, type, import_status: !type.status_report?)
       attributes[:start_date] = @period_start
       attributes[:due_date] = @period_end
       set_report_fields(attributes, project, type)

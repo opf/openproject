@@ -16,7 +16,7 @@ Set **Project progress (%)** under **Project settings → General → Status**. 
 
 1. On the receiving instance, register a confidential [OAuth application](../../../../system-admin-guide/authentication/oauth-applications/) for the source instance. Use the callback URL shown by the source under **Administration → Integrations → Status reporting** and select the `api_v3` scope. The reporter needs an account on the receiving instance and permissions to edit the target project and create or update its work packages.
 2. On the source instance, add the target connection with the receiving instance URL and the OAuth application credentials. Use the connection's **Health check** to check reachability and API compatibility. Connecting the account allows the check to verify OAuth as well. If the target is on a private network, configure the [outgoing connection allowlist](../../../../installation-and-operations/configuration/ssrf-protection/) for its address.
-3. In the source project's **Project settings → General → Status reporting**, connect the target account and select **Set up target project**. OpenProject transfers the source project's configuration using the same project identifier. Set up the parent project first if needed. The target must already have the required global modules, types, workflows, form configurations and custom fields. If a global definition is missing or incompatible, setup reports it before saving the project.
+3. In the source project's **Project settings → General → Status reporting**, connect the target account and select **Set up target project**. OpenProject transfers the source project's configuration using the same project identifier. Set up the parent project first if needed. The target must already have the required global modules, types, forms and custom fields. The built-in **Status Report** type uses the target workflow. Setup checks the source workflow for other types.
 4. Configure the **Status Report** type variant with the project attributes and embedded tables to include. Add the work packages for the report as relations.
 5. Under [work package automations](../../../../system-admin-guide/manage-work-packages/work-package-automations/), create a button with the **Send status report** action and select the target connection. Use the **Status** condition to choose when the button is available. To change the status after a confirmed delivery, add the **Status** action and select a transition permitted by the workflow.
 
@@ -25,6 +25,15 @@ The source work package's **Activity** links to the report in the target instanc
 The receiving instance creates one report work package per project and period. Later deliveries for the same period update it and appear in its journal under the connected reporter's account. Each delivery has an automatically assigned ID. Retrying a delivery reuses that ID and the original JSON.
 
 The receiving instance updates project status, progress and description. It creates or updates the linked work packages selected by the embedded tables and assigns their relations to the report. Source fields included in the transfer take precedence for those objects. Fields outside the transfer retain their target values.
+
+### Set up target automations
+
+1. In the target instance, add the statuses you want to use, such as **Received** and **Updated**, under **Administration → Work packages → Statuses**.
+2. In the target **Status Report** workflow, allow the connected reporter's role to make the desired transitions. For example, allow **New → Received** on first import and **Received → Updated** on a later delivery.
+3. Under **Administration → Work packages → Automations**, create a rule with the trigger **Status report received**. Set the **Type** condition to **Status Report** and add a **Project** condition to scope the rule. Add the **Status** action with **Received**.
+4. Create a second rule with the trigger **Status report update received**. Use the same **Type** and **Project** conditions and add the **Status** action **Updated**. To preserve the status of reports already in review, add the **Status** condition **Received**.
+
+The target starts a new built-in report in its local default status and preserves the local status when it applies a later delivery. The automation runs as the connected reporter on the target. A replay returns the existing report and skips the automations.
 
 ## Format 0.1
 

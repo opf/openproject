@@ -32,7 +32,8 @@ module WorkPackage::Automatable
 
   included do
     def automations(user)
-      scope = Automation.available_conditions.inject(Automation.includes(:actions)) do |relation, condition|
+      buttons = Automation.with_button_trigger.includes(:actions)
+      scope = Automation.available_conditions.inject(buttons) do |relation, condition|
         relation.merge(condition.automation_scope(self, user))
       end
       scope.select { |automation| automation.actions_available?(self, user) }

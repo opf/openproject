@@ -439,6 +439,11 @@ RSpec.describe AutomationsController, with_ee: %i[custom_actions] do
     render_views
 
     let(:automation) { create(:automation, :with_button_trigger) }
+    let(:button_type) { Automations::Triggers::Button.name }
+    let(:received_type) { Automations::Triggers::StatusReportReceived.name }
+    let(:updated_type) { Automations::Triggers::StatusReportUpdated.name }
+    let(:trigger_type_select) { "select[name='automation[triggers_attributes][0][type]']" }
+    let(:button_fields) { "fieldset[data-value='#{button_type}']" }
 
     before do
       login_as(admin)
@@ -446,16 +451,17 @@ RSpec.describe AutomationsController, with_ee: %i[custom_actions] do
 
     shared_examples_for "a trigger select" do
       it "offers every registered trigger type" do
-        options = response.parsed_body
-                          .css("select[name='automation[triggers_attributes][0][type]'] option")
+        options = response.parsed_body.css("#{trigger_type_select} option")
 
-        expect(options.map { |option| [option.text, option[:value]] })
-          .to eq([["Button press", "Automations::Triggers::Button"]])
+        expect(options.pluck(:value)).to eq([button_type, received_type, updated_type])
       end
 
-      it "explains that more trigger types are coming" do
-        expect(response.body)
-          .to include(I18n.t("automations.triggers.more_coming"))
+      it "requires a label for a button trigger", :aggregate_failures do
+        fields = response.parsed_body.at_css(button_fields)
+
+        expect(fields).not_to have_attribute("hidden")
+        expect(fields).not_to have_attribute("disabled")
+        expect(fields.at_css("input[required]")).to be_present
       end
     end
 
@@ -471,10 +477,94 @@ RSpec.describe AutomationsController, with_ee: %i[custom_actions] do
       it_behaves_like "a trigger select"
 
       it "preselects the stored trigger type" do
-        selected = response.parsed_body
-                           .at_css("select[name='automation[triggers_attributes][0][type]'] option[selected]")
+        selected = response.parsed_body.at_css("#{trigger_type_select} option[selected]")
 
-        expect(selected[:value]).to eq("Automations::Triggers::Button")
+        expect(selected[:value]).to eq(button_type)
+      end
+    end
+
+    context "on an import automation" do
+      let(:priority) { create(:priority) }
+      let(:automation) do
+        build(:automation).tap do |import_automation|
+          import_automation.triggers.build(type: updated_type)
+          import_automation.save!
+        end
+      end
+
+      it "shows the stored trigger selection and disables the button label", :aggregate_failures do
+        get :edit, params: { id: automation.id }
+
+        selected = response.parsed_body.at_css("#{trigger_type_select} option[selected]")
+        fields = response.parsed_body.at_css(button_fields)
+
+        expect(selected[:value]).to eq(updated_type)
+        expect(fields).to have_attribute("hidden")
+        expect(fields).to have_attribute("disabled")
+      end
+
+      it "requires a label when switching to a button trigger", :aggregate_failures do
+        original_trigger = automation.triggers.sole
+        trigger_params = { id: original_trigger.id, type: button_type, options: { button_label: "" } }
+
+        patch :update, params: {
+          id: automation.id,
+          automation: { name: automation.name, actions: { priority: priority.id }, triggers_attributes: [trigger_params] }
+        }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.parsed_body.at_css("#{trigger_type_select} option[selected]")[:value]).to eq(button_type)
+        expect(response.parsed_body.at_css("#{button_fields} input[required]")[:value]).to eq("")
+        expect(automation.reload.triggers.sole).to eq(original_trigger)
+      end
+    end
+
+    context "when saving a trigger" do
+      let(:priority) { create(:priority) }
+      let(:actions) { { priority: priority.id } }
+
+      it "creates an import automation without a button label" do
+        post :create, params: {
+          automation: { name: "Report received", actions:, triggers_attributes: { "0" => { type: received_type } } }
+        }
+
+        expect(response).to redirect_to(automations_path)
+        expect(Automation.find_by!(name: "Report received").triggers.sole).to be_a(Automations::Triggers::StatusReportReceived)
+      end
+
+      it "retains the selected type and stored trigger ID when a change fails validation", :aggregate_failures do
+        original_trigger = automation.triggers.sole
+        trigger_params = { "0" => { id: original_trigger.id, type: updated_type } }
+
+        patch :update, params: {
+          id: automation.id,
+          automation: { name: "x" * 256, actions:, triggers_attributes: trigger_params }
+        }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.parsed_body.at_css("#{trigger_type_select} option[selected]")[:value]).to eq(updated_type)
+        expect(response.parsed_body.at_css("input[name='automation[triggers_attributes][0][id]']")[:value])
+          .to eq(original_trigger.id.to_s)
+        expect(automation.reload.triggers.sole).to eq(original_trigger)
+
+        patch :update, params: {
+          id: automation.id,
+          automation: { name: "Report updated", actions:, triggers_attributes: trigger_params }
+        }
+
+        expect(response).to redirect_to(automations_path)
+        expect(automation.reload.triggers.sole).to be_a(Automations::Triggers::StatusReportUpdated)
+        expect(Automations::Triggers::Base.exists?(original_trigger.id)).to be false
+      end
+
+      it "rejects an unregistered trigger class", :aggregate_failures do
+        expect do
+          post :create, params: {
+            automation: { name: "Invalid trigger", actions:, triggers_attributes: { "0" => { type: "User" } } }
+          }
+        end.not_to change(Automation, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end

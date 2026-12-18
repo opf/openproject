@@ -31,6 +31,7 @@ require "spec_helper"
 
 RSpec.describe "Automations", :js, with_ee: %i[custom_actions] do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
+
   shared_let(:admin) { create(:admin) }
 
   shared_let(:permissions) { %i(view_work_packages edit_work_packages move_work_packages work_package_assigned) }
@@ -148,8 +149,16 @@ RSpec.describe "Automations", :js, with_ee: %i[custom_actions] do
 
     new_ca_page = index_ca_page.new
 
-    new_ca_page.expect_trigger_options("Button press")
-    new_ca_page.expect_trigger_instructions
+    new_ca_page.expect_trigger_options(
+      "Button press",
+      Automations::Triggers::StatusReportReceived.human_name,
+      Automations::Triggers::StatusReportUpdated.human_name
+    )
+
+    new_ca_page.set_trigger(Automations::Triggers::StatusReportReceived.human_name)
+    expect(page).to have_no_field("Button label")
+    new_ca_page.set_trigger("Button press")
+    expect(page).to have_field("Button label", disabled: false)
 
     new_ca_page.set_name("Unassign")
     new_ca_page.set_button_label("Unassign")

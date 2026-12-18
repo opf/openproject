@@ -61,12 +61,24 @@ class Automation < ApplicationRecord
 
   acts_as_list
 
-  scope :with_button_trigger, -> {
-    joins(:triggers).where(automation_triggers: { type: "Automations::Triggers::Button" }).distinct
+  scope :with_trigger, ->(trigger) {
+    joins(:triggers).where(automation_triggers: { type: trigger.sti_name }).distinct
   }
+
+  scope :with_button_trigger, -> { with_trigger(Automations::Triggers::Button) }
 
   def button_trigger
     triggers.find { |trigger| trigger.is_a?(Automations::Triggers::Button) }
+  end
+
+  def status_report_receive_trigger?
+    triggers.reject(&:marked_for_destruction?).any? do |trigger|
+      trigger.is_a?(Automations::Triggers::StatusReportReceived) || trigger.is_a?(Automations::Triggers::StatusReportUpdated)
+    end
+  end
+
+  def sends_status_report?
+    actions.grep(Automations::Actions::SendStatusReport).any? { |action| !action.marked_for_destruction? }
   end
 
   def reload(*args)
