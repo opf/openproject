@@ -74,8 +74,8 @@ class WorkPackageEmbedding < ApplicationRecord
   # Additionally, moving the distance threshold outside the CTE helps the query planner.
   # (see: https://github.com/pgvector/pgvector/issues/1032)
   # The + 0 of an exact search keeps the planner from using the HNSW index.
-  def self.work_package_ids_within_search_distance_sql(vector_literal, slot:, work_packages:,
-                                                       limit: SEARCH_LIMIT, exact: false)
+  def self.work_package_ids_and_distances_within_search_distance_sql(vector_literal, slot:, work_packages:,
+                                                                     limit: SEARCH_LIMIT, exact: false)
     distance = sanitize_sql_array(["embedding <=> ?", vector_literal])
     nearest = for_slot(slot)
                 .where(work_package_id: work_packages.select(:id))
@@ -84,7 +84,7 @@ class WorkPackageEmbedding < ApplicationRecord
                 .limit(limit.to_i)
 
     "WITH nearest AS MATERIALIZED (#{nearest.to_sql}) " \
-      "SELECT work_package_id FROM nearest " \
+      "SELECT work_package_id, distance FROM nearest " \
       "WHERE distance < #{MAX_SEARCH_DISTANCE} " \
       "ORDER BY distance + 0"
   end

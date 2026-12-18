@@ -38,6 +38,15 @@ module Llm
       # "a" with description "bc".
       DIGEST_SQL = "md5(coalesce(work_packages.subject, '') || chr(10) || coalesce(work_packages.description, ''))"
 
+      # We require a minimum length because embeddings of short or empty texts
+      # are close to single word queries and therefore lead to unrelated
+      # work packages in the search results
+      MIN_SEARCHABLE_BYTES = 10
+
+      # Bytes instead of characters: octet_length is cheap as it reads the size from the value's header
+      SEARCHABLE_SQL = "octet_length(coalesce(work_packages.subject, '')) + " \
+                       "octet_length(coalesce(work_packages.description, '')) >= #{MIN_SEARCHABLE_BYTES}".freeze
+
       def self.with_digest(work_packages)
         work_packages.select("work_packages.*", "#{DIGEST_SQL} AS embedded_text_digest")
       end

@@ -385,7 +385,6 @@ ja:
       label_pending: 保留中
       no_report: 利用可能なレポートがありません
       no_report_description: 今すぐこのファイルストレージの完全な健康状態レポートを確認します。
-      open_report: 完全な健康報告を開く
       project_folders:
         subtitle: 自動的に管理されるプロジェクトフォルダ
       since: "%{datetime} 以降"

@@ -979,7 +979,11 @@ Rails.application.routes.draw do
       end
       resource :versions_and_categories, controller: "/admin/settings/versions_and_categories", only: %i[show] do
         post :enable_multiple_versions, on: :member
+        post :enable_multiple_categories, on: :member
+        post :enable_multiple_values, on: :member
         get :confirm_dialog, on: :member, defaults: { format: :turbo_stream }
+        get :confirm_categories_dialog, on: :member, defaults: { format: :turbo_stream }
+        get :confirm_values_dialog, on: :member, defaults: { format: :turbo_stream }
       end
       resources :work_package_priorities, except: [:show] do
         member do

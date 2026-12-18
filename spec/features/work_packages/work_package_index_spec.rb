@@ -80,4 +80,27 @@ RSpec.describe "Work Packages", "index view", :js, :selenium do
       expect(page).to be_axe_clean
     end
   end
+
+  context "with the split view open" do
+    let!(:work_package) { create(:work_package, project:) }
+    let!(:other_work_package) { create(:work_package, project:) }
+    let(:split_view_label) { I18n.t("work_packages.split_view.work_package_details") }
+
+    it "exposes the split view as a single region inside main" do
+      wp_table.visit!
+      wp_table.expect_work_package_listed(work_package, other_work_package)
+
+      wp_table.open_split_view(work_package).expect_open
+      within_main do
+        expect(page).to have_selector(:region, split_view_label, count: 1)
+      end
+
+      wp_table.open_split_view(other_work_package).expect_open
+      within_main do
+        expect(page).to have_selector(:region, split_view_label, count: 1)
+      end
+
+      expect(page).to be_axe_clean
+    end
+  end
 end

@@ -140,7 +140,7 @@ To set up a project attribute of the **Weighted list** type, follow the same pro
 
 Adding and modifying values within a weighted list works in the same way as for a hierarchy project attribute.
 
-In contrast to Hierarchy, values in a weighted list do not include a Short value but instead require a Weight.
+Unlike hierarchy values, values in a weighted list do not include a Short value but instead require a Weight.
 
 This numeric value is required and can be used in calculations — for example, within a project attribute of type Calculated value
 

@@ -391,7 +391,6 @@ es:
       label_pending: Pendiente
       no_report: No hay informes disponibles
       no_report_description: Ejecute ahora las comprobaciones para obtener un informe completo del estado de salud de este almacén de archivos.
-      open_report: Abrir informe completo de salud
       project_folders:
         subtitle: Carpetas de proyecto gestionadas automáticamente
       since: desde %{datetime}

@@ -74,13 +74,21 @@ module Import
     private
 
     def each_board_page(jira_project_id, start_at, &)
+      unless @jira_client.jira_software_available?
+        return warn_agile_api_unavailable("Jira Software is not installed or not licensed")
+      end
+
       @jira_client.board_pages(project_id_or_key: jira_project(jira_project_id).origin_id, start_at:).each(&)
     rescue Import::JiraClient::UnsupportedEndpointError => e
-      Rails.logger.warn "Jira Agile API unavailable, no sprints are imported: #{e.message}"
+      warn_agile_api_unavailable(e.message)
     rescue Import::JiraClient::ApiError => e
       raise unless e.status == 400
 
       Rails.logger.warn "Skipping boards of a project Jira no longer finds: #{e.message}"
+    end
+
+    def warn_agile_api_unavailable(reason)
+      Rails.logger.warn "Jira Agile API unavailable, no sprints are imported: #{reason}"
     end
   end
 end

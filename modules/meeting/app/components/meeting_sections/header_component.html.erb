@@ -7,7 +7,7 @@
         end
 
         grid.with_area(:content, tag: :span) do
-          render(Primer::Beta::Text.new(font_weight: :bold, mr: 2)) do
+          render(Primer::Beta::Text.new(font_weight: :bold, mr: 2, id: self.class.title_id(@meeting_section))) do
             @meeting_section.display_title
           end
         end
