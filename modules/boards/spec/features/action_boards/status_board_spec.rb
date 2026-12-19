@@ -108,6 +108,39 @@ RSpec.describe "Status action board",
       board_page.expect_list "Closed"
     end
 
+    it "moves the card to the matching column when a custom action changes the status in the split view " \
+       "(Bug #AGILE-178)", with_ee: %i[custom_actions] do
+      create(:automation, :with_button_trigger,
+             actions: [Automations::Actions::Status.new(values: [closed_status.id])],
+             name: "Close")
+
+      board_index.visit!
+
+      board_page = board_index.create_board action: "Kanban"
+      board_page.expect_list "Open"
+
+      board_page.add_list option: "Closed"
+      board_page.expect_list "Closed"
+
+      board_page.add_card "Open", "Task 1"
+      wp = WorkPackage.find_by!(subject: "Task 1")
+
+      board_page.expect_card("Open", "Task 1", present: true)
+      board_page.expect_card("Closed", "Task 1", present: false)
+
+      card = board_page.card_for(wp)
+      split_view = card.open_details_view
+      split_view.expect_subject
+
+      split_view.click_automation("Close", expect_success: true)
+
+      wp.reload
+      expect(wp.status).to eq(closed_status)
+
+      board_page.expect_card("Closed", "Task 1", present: true)
+      board_page.expect_card("Open", "Task 1", present: false)
+    end
+
     it "keeps a moved card in place and still shows changes made elsewhere (OP-20534)" do
       create(:work_package, project:, type:, subject: "Task 1", status: open_status)
       board_index.visit!
