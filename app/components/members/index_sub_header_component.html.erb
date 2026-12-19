@@ -14,6 +14,8 @@
           leading_icon: :plus,
           label: t(:button_add_member),
           id: "add-member-button",
+          tag: :a,
+          href: new_project_member_path(@project),
           data: add_button_data_attributes
         ) do
           Member.model_name.human

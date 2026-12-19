@@ -29,13 +29,21 @@
 
 class MembersController < ApplicationController
   include MemberHelper
+  include OpTurbo::ComponentStream
 
   before_action :find_project_by_project_id
-  before_action :find_member, except: %i[index create autocomplete_for_member destroy_by_principal]
+  before_action :find_member,
+                except: %i[index new create autocomplete_for_member destroy_by_principal delete_dialog delete_shares_dialog]
   before_action :authorize
 
   def index
     set_index_data!
+  end
+
+  def new
+    set_roles_and_principles!
+
+    respond_with_dialog(Members::AddDialogComponent.new(project: @project, roles: @roles))
   end
 
   def create # rubocop:disable Metrics/AbcSize
@@ -49,21 +57,15 @@ class MembersController < ApplicationController
       overall_result.push(service_call)
     end
 
+    succeeded, failed = overall_result.partition(&:success?)
+
     if overall_result.empty?
-      flash[:error] = I18n.t("activerecord.errors.models.member.principal_blank")
-      redirect_to project_members_path(project_id: @project, status: "all")
-    elsif overall_result.all?(&:success?)
-      flash[:notice] = members_added_notice(overall_result.map(&:result))
-
-      redirect_to project_members_path(project_id: @project, status: "all")
+      respond_with_member_form_errors(I18n.t("activerecord.errors.models.member.principal_blank"))
+    elsif succeeded.empty?
+      respond_with_member_form_errors(create_error_message(failed))
     else
-      display_error(overall_result.first, now: true)
-
-      set_index_data!
-
-      respond_to do |format|
-        format.html { render "index" }
-      end
+      flash[:error] = create_error_message(failed) if failed.any?
+      respond_with_member_create_success(succeeded.map(&:result))
     end
   end
 
@@ -84,7 +86,7 @@ class MembersController < ApplicationController
   end
 
   def destroy_by_principal # rubocop:disable Metrics/AbcSize
-    principal = Principal.visible.find(params[:principal_id])
+    principal = Principal.visible.find(params.expect(:principal_id))
 
     service_call = Members::DeleteByPrincipalService
                      .new(user: current_user, project: @project, principal:)
@@ -97,6 +99,29 @@ class MembersController < ApplicationController
     end
 
     redirect_to project_members_path(project_id: @project), status: :see_other
+  end
+
+  def delete_dialog
+    respond_with_dialog(
+      Members::DeleteMemberDialogComponent.new(
+        find_principal_member(project_role: true),
+        project: @project,
+        may_delete_shares: current_user.allowed_in_project?(:share_work_packages, @project),
+        may_manage_user: current_user.allowed_globally?(:manage_user)
+      )
+    )
+  end
+
+  def delete_shares_dialog
+    respond_with_dialog(
+      Members::DeleteWorkPackageSharesDialogComponent.new(
+        find_principal_member,
+        project: @project,
+        shared_role_id:,
+        shared_role_name:,
+        may_manage_user: current_user.allowed_globally?(:manage_user)
+      )
+    )
   end
 
   def autocomplete_for_member
@@ -117,7 +142,27 @@ class MembersController < ApplicationController
   private
 
   def find_member
-    @member = @project.memberships.visible.find(params[:id])
+    @member = @project.memberships.visible.find(params.expect(:id))
+  end
+
+  def find_principal_member(project_role: false)
+    principal = Principal.visible.find(params.expect(:principal_id))
+
+    scope = Member
+              .with_shared_work_packages_info(only_role_id: shared_role_id)
+              .where(project: @project, principal:)
+    scope = scope.where(entity: nil) if project_role
+
+    scope.order(Arel.sql("members.entity_type NULLS FIRST")).first!
+  end
+
+  def shared_role_id
+    params[:shared_role_id] if params[:shared_role_id].present? && params[:shared_role_id] != "all"
+  end
+
+  def shared_role_name
+    shared_role = WorkPackageRole.find_by(id: params[:shared_role_id])
+    shared_role && Members::UserFilterComponent.mapped_shared_role_name(shared_role)
   end
 
   def authorize_for?(controller, action)
@@ -148,9 +193,6 @@ class MembersController < ApplicationController
   end
 
   def members_table_options(roles)
-    shared_role = WorkPackageRole.find_by(id: params[:shared_role_id])
-    shared_role_name = shared_role && Members::UserFilterComponent.mapped_shared_role_name(shared_role)
-
     {
       project: @project,
       available_roles: roles,
@@ -199,6 +241,36 @@ class MembersController < ApplicationController
     @members_filter_options = members_filter_options @roles
   end
 
+  def respond_with_member_create_success(members)
+    flash[:notice] = members_added_notice(members)
+
+    redirect_to project_members_path(project_id: @project, status: "all"), status: :see_other
+  end
+
+  def create_error_message(failed_results)
+    failed_results.flat_map { it.errors.full_messages }.compact.uniq.join(", ")
+  end
+
+  def respond_with_member_form_errors(message)
+    return respond_with_member_role_form_errors(message) unless params[:add_dialog]
+
+    set_roles_and_principles!
+
+    update_via_turbo_stream(
+      component: Members::AddFormComponent.new(project: @project, roles: @roles, error: message),
+      status: :unprocessable_content
+    )
+
+    respond_with_turbo_streams
+  end
+
+  def respond_with_member_role_form_errors(message)
+    flash[:error] = message
+
+    redirect_to project_members_path(project_id: @project, page: params[:page], per_page: params[:per_page]),
+                status: :see_other
+  end
+
   def set_roles_and_principles!
     @roles = ProjectRole.givable
     # Check if there is at least one principal that can be added to the project
@@ -238,13 +310,7 @@ class MembersController < ApplicationController
     members.sort_by { |m| group_ids.include?(m.user_id) ? 1 : -1 }
   end
 
-  def display_error(service_call, now: false)
-    message = service_call.errors.full_messages.compact.join(", ")
-
-    if now
-      flash.now[:error] = message
-    else
-      flash[:error] = message
-    end
+  def display_error(service_call)
+    flash.now[:error] = service_call.errors.full_messages.compact.join(", ")
   end
 end

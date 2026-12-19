@@ -71,6 +71,8 @@ module Pages
       page.within("#menu-sidebar") do
         click_on text
       end
+
+      expect_menu_item(text, selected: true)
     end
 
     def in_user_row(user, &)
@@ -118,7 +120,9 @@ module Pages
     end
 
     def find_dialog(title)
-      find("dialog") { |d| d.find("h1", text: title) }
+      find("dialog") { |d| d.find("h1", text: title) }.tap do |dialog|
+        wait_for_size_animation_completion(dialog)
+      end
     end
 
     def has_added_user?(name, group: false)
@@ -185,10 +189,15 @@ module Pages
 
     def has_group_membership?(user_name)
       user = find_user(user_name)
+      return false unless user.has_selector?(:link_or_button, "Manage roles", visible: :all)
 
-      remove_dialog_id = user.find(:link_or_button, "Remove member", visible: :all)["data-show-dialog-id"]
-      user.has_selector?(:link_or_button, "Manage roles", visible: :all) &&
-        page.find("dialog##{remove_dialog_id}", visible: :all).has_no_selector?(:button, "Remove", visible: :all)
+      click_row_action!(user, "Remove member")
+      dialog = find_dialog("Remove member")
+      inherited = dialog.has_no_link?("Remove")
+      dialog.click_on("Cancel")
+      expect(page).to have_no_css("dialog[open]")
+
+      inherited
     end
 
     def has_roles?(user_name, roles, group: false)
