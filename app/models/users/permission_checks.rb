@@ -97,7 +97,7 @@ module Users::PermissionChecks
 
   # Return true when the user is either a member of the project or any resource under the project
   def access_to?(project)
-    admin? || members.exists?(project_id: project.id)
+    admin? || RequestStore.fetch([:user_access_to_project, id, project.id]) { members.exists?(project_id: project.id) }
   end
 
   # Return true if the user is a member of project
