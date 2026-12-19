@@ -1,16 +1,25 @@
 ---
 sidebar_navigation:
-  title: Jira migration
+  title: Jira Migrator
   priority: 90
 description: Step-by-step guide for migrating from Jira Server and Data Center to OpenProject using the Jira Migrator. Supported data types, limitations, and best practices for a successful migration.
 keywords: Jira, Jira Migrator, Jira migration, Jira Server, Jira Data Center, Import tool, Migration, Migration guide 
 ---
 
-# Migrating from Jira to OpenProject
+# Jira Migrator
 
-Last edited on: November 12, 2026.
+Last edited on: December 18, 2026.
 
-The OpenProject team is actively developing the Jira Migrator, an import tool for Jira Server and Data Center. This feature is under active development. We add new features with each release. Information on this page may change as new migration options become available.
+The Jira Migrator is an import tool integrated into OpenProject that enables administrators to import supported data from Jira Server and Jira Data Center into OpenProject.
+
+This guide explains how to prepare your OpenProject instance, configure the connection to Jira, select projects for migration, run an import and review the imported data.
+
+For information on planning your overall migration from Jira to OpenProject, see the [Jira migration guide](../).
+
+> [!WARNING]
+> The Jira Migrator is currently in beta and under active development. Use it in test environments only. Supported data and migration capabilities may change with each OpenProject release.
+
+For answers to common questions, see the [Jira migration FAQ](../faq/).
 
 Take a look at this video introducing the Jira Migrator.
 
@@ -22,8 +31,6 @@ With the [end of life for Jira Data Center](https://www.openproject.org/blog/jir
 
 > [!WARNING]
 > This feature is under active development. Please only use it in test setups. We inform you about our progress and our recommendations when you can use it in production setups.
-
-For concise answers to common questions, see the [Jira migration FAQ](./faq/).
 
 ## Data covered by the Jira Migrator
 
@@ -39,10 +46,12 @@ The Jira Migrator is currently in beta and supports the following data:
 - Issue descriptions, history, watchers, labels, comments, and attachments
 - Inline images in descriptions and comments
 - Parent-child relationships (sub-tasks)
+- Story points, rounded up to whole numbers
 - Issue links (blocks, relates to, duplicates, etc.)
 - Logged work (worklogs) as time entries
-- A subset of custom fields (see [Custom fields migration](./custom-fields/))
+- A subset of custom fields (see [Custom fields migration](./custom-fields/)), including votes and environmental field
 - Involved users and groups (see [Users, groups, roles and permissions](./users-groups-permissions/))
+- The reporter of an issue, in a new optional **Reporter** field on work packages (read-only)
 - Statuses
 - Types
 
@@ -87,12 +96,10 @@ Therefore, please make sure that you have [a backup of your OpenProject instance
 
 Navigate to _Administration → Import_. To create a new import configuration, click the **+ Jira configuration** button.
 
-![Jira importer settings under OpenProject administration](openproject_admin_import_jira_import_initial.png)
-
 > [!IMPORTANT]
 > To start an import, you need to activate project-based semantic identifiers on the OpenProject side first. If not yet active, you will see a warning banner. 
 
-![Jira importer settings under OpenProject administration](openproject_admin_import_jira_import.png)
+![Jira importer settings under OpenProject administration](openproject_admin_import_jira_import_initial.png)
 
 Provide the following details:
 
@@ -169,7 +176,7 @@ A check with a warning shows one of these warning codes:
 | `WRN_JIRA_CLOUD`          | The server is Jira Cloud, which is not supported yet. The import might not work as expected. |
 
 > [!IMPORTANT]
-> If your Jira instance is hosted on a private or internal network (e.g., a corporate intranet), the connection check fails with `ERR_SSRF_BLOCKED`, because OpenProject blocks outbound requests to non-public IP addresses by default. This is a security measure to prevent SSRF attacks. To allow connections to internal IP addresses, configure the `OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST` environment variable and restart OpenProject. See [SSRF protection](../configuration/ssrf-protection/) for details.
+> If your Jira instance is hosted on a private or internal network (e.g., a corporate intranet), the connection check fails with `ERR_SSRF_BLOCKED`, because OpenProject blocks outbound requests to non-public IP addresses by default. This is a security measure to prevent SSRF attacks. To allow connections to internal IP addresses, configure the `OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST` environment variable and restart OpenProject. See [SSRF protection](../../installation-and-operations/configuration/ssrf-protection/) for details.
 
 ![Connection check report for a Jira configuration](openproject_admin_import_jira_import_new_config_test.png)
 
@@ -333,7 +340,7 @@ The run history provides a chronological overview of changes to the import run. 
 
 ### View import logs
 
-Import runs are processed by background workers. See [Displaying and filtering log files](../operation/monitoring/#displaying-and-filtering-log-files) to find their logs.
+Import runs are processed by background workers. See [Displaying and filtering log files](../../installation-and-operations/operation/monitoring/#displaying-and-filtering-log-files) to find their logs.
 
 Each log line of an import run is tagged with `jira_import_id`, the last number in the URL of the run's page. Filter by it to follow one run, for example `jira_import_id:42`. The run ends with `Import finished in <duration>` or `Import failed in stage <number> after <duration>`.
 
@@ -342,7 +349,7 @@ Log levels:
 - `error`: what made the import fail, including the issue or object that caused it
 - `warn`: data that was skipped or changed while the import continued
 - `info` (default): import progress, such as each stage and job starting and finishing
-- `debug`: every imported object. This produces a lot of output, so [raise the log level](../operation/monitoring/#raising-the-log-level) to `debug` only while investigating.
+- `debug`: every imported object. This produces a lot of output, so [raise the log level](../../installation-and-operations/operation/monitoring/#raising-the-log-level) to `debug` only while investigating.
 
 
 ## Best practices for Jira migrations
