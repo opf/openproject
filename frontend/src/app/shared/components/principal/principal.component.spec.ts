@@ -84,8 +84,6 @@ describe('OpPrincipalComponent', () => {
       });
     });
 
-    afterEach(() => element.element.remove());
-
     it('parses plain attribute strings into typed inputs', () => {
       const [, renderedPrincipal, name] = lastCall();
 
