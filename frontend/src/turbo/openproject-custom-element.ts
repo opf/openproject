@@ -25,6 +25,8 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import type { Injector } from '@angular/core';
+
 export function isOpenProjectCustomElement(node:EventTarget | null):node is HTMLElement{
   return node instanceof HTMLElement && node.tagName.startsWith('OPCE-');
 }
@@ -36,8 +38,42 @@ interface AttributeInputsElementClass extends CustomElementConstructor {
   observedAttributes:readonly string[];
 }
 
-export function markAttributeInputs(constructor:CustomElementConstructor):void {
-  Object.defineProperty(constructor, ATTRIBUTE_INPUTS_MARKER, { value: true });
+interface AttributeInputsHost extends HTMLElement {
+  connectedCallback():void;
+  attributeChangedCallback(name:string, oldValue:string|null, newValue:string|null):void;
+}
+
+type AttributeInputsHostClass = (new (injector?:Injector) => AttributeInputsHost) & { readonly observedAttributes:readonly string[] };
+
+interface ElementStrategyInternals {
+  componentRef?:unknown;
+  scheduledDestroyFn?:unknown;
+}
+
+export function withAttributeInputs(base:AttributeInputsHostClass):AttributeInputsHostClass {
+  return class extends base {
+    static readonly [ATTRIBUTE_INPUTS_MARKER] = true;
+
+    #connectedBefore = false;
+
+    override connectedCallback():void {
+      // Angular Elements destroys the component 10 ms after a disconnect but keeps the spent
+      // destroy timer, so a later connect cancels it instead of creating a new component.
+      // The new component would also miss the attribute values its predecessor consumed.
+      // https://github.com/angular/angular/issues/64229
+      const strategy = (this as unknown as { ngElementStrategy?:ElementStrategyInternals }).ngElementStrategy;
+      if (this.#connectedBefore && strategy?.componentRef === null) {
+        strategy.scheduledDestroyFn = null;
+        base.observedAttributes.forEach((name) => {
+          const value = this.getAttribute(name);
+          if (value !== null) this.attributeChangedCallback(name, null, value);
+        });
+      }
+
+      this.#connectedBefore = true;
+      super.connectedCallback();
+    }
+  };
 }
 
 export function hasAttributeInputs(constructor:CustomElementConstructor | undefined):constructor is AttributeInputsElementClass {

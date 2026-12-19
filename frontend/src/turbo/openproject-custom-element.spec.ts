@@ -25,7 +25,8 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { isOpenProjectCustomElement, refreshAttributeInputs } from './openproject-custom-element';
+import { onTestFinished } from 'vitest';
+import { hasAttributeInputs, isOpenProjectCustomElement, refreshAttributeInputs, withAttributeInputs } from './openproject-custom-element';
 
 describe('isOpenProjectCustomElement', () => {
   it('returns true for an element whose tag starts with OPCE-', () => {
@@ -114,5 +115,71 @@ describe('refreshAttributeInputs', () => {
     refreshAttributeInputs(element, next);
 
     expect(element.getAttribute('name')).toBe('old');
+  });
+});
+
+describe('withAttributeInputs', () => {
+  class RecordingElement extends HTMLElement {
+    static readonly observedAttributes = ['name', 'href'];
+
+    changes:[string, string|null][] = [];
+
+    ngElementStrategy:{ componentRef:object|null, scheduledDestroyFn:(() => void)|null } = {
+      componentRef: null,
+      scheduledDestroyFn: null,
+    };
+
+    attributeChangedCallback(name:string, _oldValue:string|null, newValue:string|null) {
+      this.changes.push([name, newValue]);
+    }
+
+    connectedCallback() {
+      this.changes.push(['connected', null]);
+      this.ngElementStrategy.componentRef ??= {};
+    }
+  }
+
+  const Wrapped = withAttributeInputs(RecordingElement);
+  customElements.define('opce-test-with-attribute-inputs', Wrapped);
+
+  function connect():RecordingElement {
+    const element = document.createElement('opce-test-with-attribute-inputs') as RecordingElement;
+    element.setAttribute('name', 'Ann');
+    element.setAttribute('title', 'unobserved');
+    document.body.append(element);
+    onTestFinished(() => element.remove());
+    return element;
+  }
+
+  it('marks the element class as reading its inputs from attributes', () => {
+    expect(hasAttributeInputs(Wrapped)).toBe(true);
+  });
+
+  it('leaves the first connection to the attribute callbacks', () => {
+    const element = connect();
+
+    expect(element.changes).toEqual([['name', 'Ann'], ['connected', null]]);
+  });
+
+  it('leaves a reconnection before the component is destroyed alone', () => {
+    const element = connect();
+    element.remove();
+    element.changes = [];
+
+    document.body.append(element);
+
+    expect(element.changes).toEqual([['connected', null]]);
+  });
+
+  it('drops the spent destroy timer and passes the observed attributes again once the component is destroyed', () => {
+    const element = connect();
+    element.remove();
+    element.ngElementStrategy = { componentRef: null, scheduledDestroyFn: () => {} };
+    element.changes = [];
+
+    document.body.append(element);
+
+    expect(element.ngElementStrategy.scheduledDestroyFn).toBeNull();
+    expect(element.changes).toEqual([['name', 'Ann'], ['connected', null]]);
   });
 });

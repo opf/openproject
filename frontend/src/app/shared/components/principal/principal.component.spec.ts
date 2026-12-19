@@ -133,6 +133,23 @@ describe('OpPrincipalComponent', () => {
       expect(element.element.querySelectorAll('.rendered')).toHaveLength(1);
       expect(element.element.firstElementChild?.className).toBe('rendered');
     });
+
+    it('renders its inputs once again when re-inserted after Angular Elements destroyed it', async () => {
+      render.mockImplementation((container:HTMLElement) => {
+        container.append(Object.assign(document.createElement('span'), { className: 'rendered' }));
+      });
+      await element.set('link', 'true');
+      element.element.remove();
+      await new Promise((resolve) => { setTimeout(resolve, 20); });
+      document.body.append(element.element);
+
+      await element.set('hide-name', '');
+
+      const [, renderedPrincipal, name] = lastCall();
+      expect(renderedPrincipal).toEqual({ name: 'Ann', href: '/api/v3/users/1', id: 1 });
+      expect(name?.hide).toBe(true);
+      expect(element.element.querySelectorAll('.rendered')).toHaveLength(1);
+    });
   });
 
   describe('in an Angular template', () => {

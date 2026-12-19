@@ -29,6 +29,7 @@ import { ApplicationRef, Injector, Type } from '@angular/core';
 import { createCustomElement } from '@angular/elements';
 import { TestBed } from '@angular/core/testing';
 import { onTestFinished } from 'vitest';
+import { withAttributeInputs } from 'core-turbo/openproject-custom-element';
 
 export interface TestCustomElement {
   element:HTMLElement;
@@ -48,7 +49,7 @@ export async function defineTestCustomElement(
 ):Promise<TestCustomElement> {
   counter += 1;
   const tagName = `test-${counter}`;
-  customElements.define(tagName, createCustomElement(component, { injector: TestBed.inject(Injector) }));
+  customElements.define(tagName, withAttributeInputs(createCustomElement(component, { injector: TestBed.inject(Injector) })));
 
   const element = document.createElement(tagName);
   Object.entries(attributes).forEach(([name, value]) => {
