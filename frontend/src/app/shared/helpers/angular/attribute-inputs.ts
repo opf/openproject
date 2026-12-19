@@ -53,8 +53,9 @@ export function jsonAttribute<T extends object|number|boolean|null>(fallback:T):
 
     try {
       return JSON.parse(value) as T;
-    } catch {
-      throw new Error(`Invalid JSON attribute value: ${value}`);
+    } catch (error) {
+      console.error('Invalid JSON attribute value:', value, error);
+      return fallback;
     }
   };
 }

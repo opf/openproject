@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { onTestFinished, vi } from 'vitest';
 import {
   booleanAttributeOr,
   dateAttribute,
@@ -93,9 +94,12 @@ describe('attribute input transforms', () => {
       expect(transform(null)).toBeNull();
     });
 
-    it('throws naming the malformed value', () => {
-      expect(() => transform('{oops')).toThrow(Error);
-      expect(() => transform('{oops')).toThrow('{oops');
+    it('logs a malformed value and falls back', () => {
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+      onTestFinished(() => consoleError.mockRestore());
+
+      expect(transform('{oops')).toBeNull();
+      expect(consoleError).toHaveBeenCalledWith('Invalid JSON attribute value:', '{oops', expect.any(SyntaxError));
     });
   });
 

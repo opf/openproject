@@ -27,7 +27,8 @@
 
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { vi, type Mock } from 'vitest';
+import { onTestFinished, vi, type Mock } from 'vitest';
+import { refreshAttributeInputs } from 'core-turbo/openproject-custom-element';
 import { defineTestCustomElement, TestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
@@ -132,6 +133,42 @@ describe('OpPrincipalComponent', () => {
       expect(element.element.querySelector('.badge')).toBe(badge);
       expect(element.element.querySelectorAll('.rendered')).toHaveLength(1);
       expect(element.element.firstElementChild?.className).toBe('rendered');
+    });
+
+    describe('when a morph brings invalid principal JSON', () => {
+      let consoleError:Mock<typeof console.error>;
+
+      beforeEach(async () => {
+        consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+        onTestFinished(() => consoleError.mockRestore());
+        render.mockImplementation((container:HTMLElement) => {
+          container.append(Object.assign(document.createElement('span'), { className: 'rendered' }));
+        });
+        await element.set('link', 'true');
+        const next = document.createElement(element.element.localName);
+        next.setAttribute('principal', '{invalid');
+        next.setAttribute('hide-name', '');
+
+        refreshAttributeInputs(element.element, next);
+        await element.set('size', 'medium');
+      });
+
+      it('logs the value and renders no principal', () => {
+        expect(consoleError).toHaveBeenCalledWith('Invalid JSON attribute value:', '{invalid', expect.any(SyntaxError));
+        expect(element.element.querySelector('.rendered')).toBeNull();
+      });
+
+      it('renders a valid principal set after a delayed re-insertion', async () => {
+        element.element.remove();
+        await new Promise((resolve) => { setTimeout(resolve, 20); });
+        document.body.append(element.element);
+
+        await element.set('principal', JSON.stringify({ name: 'Bob', href: '/api/v3/users/2', id: 2 }));
+
+        const [, renderedPrincipal, name] = lastCall();
+        expect(renderedPrincipal).toEqual({ name: 'Bob', href: '/api/v3/users/2', id: 2 });
+        expect(name?.hide).toBe(true);
+      });
     });
 
     it('renders its inputs once again when re-inserted after Angular Elements destroyed it', async () => {
