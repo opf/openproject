@@ -205,6 +205,7 @@ RSpec.describe OpenProject::TextFormatting::Matchers::LinkHandlers::WorkPackages
       expect(macro["data-display-id"]).to eq(wp.display_id)
       expect(macro["data-detailed"]).to eq("false")
       expect(macro["aria-label"]).to be_nil
+      expect(macro.inner_html).to eq(wp.formatted_id)
     end
 
     it "renders `###PROJ-N` as a detailed quickinfo macro element" do
@@ -216,6 +217,7 @@ RSpec.describe OpenProject::TextFormatting::Matchers::LinkHandlers::WorkPackages
       expect(macro["data-display-id"]).to eq(wp.display_id)
       expect(macro["data-detailed"]).to eq("true")
       expect(macro["aria-label"]).to be_nil
+      expect(macro.inner_html).to eq(wp.formatted_id)
     end
 
     context "when the referenced work package does not exist" do
