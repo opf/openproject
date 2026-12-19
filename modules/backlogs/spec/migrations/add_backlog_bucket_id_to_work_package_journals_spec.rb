@@ -32,6 +32,8 @@ require Rails.root.join("modules/backlogs/db/migrate/20260615000000_add_backlog_
 
 RSpec.describe AddBacklogBucketIdToWorkPackageJournals, type: :model,
                                                         with_settings: { journal_aggregation_time_minutes: 0 } do
+  include_context "with journal data on journals"
+
   subject(:migrate) { ActiveRecord::Migration.suppress_messages { described_class.new.migrate(:up) } }
 
   let(:project) { create(:project) }
@@ -59,6 +61,8 @@ RSpec.describe AddBacklogBucketIdToWorkPackageJournals, type: :model,
     # it); drop it to simulate the pre-migration state the backfill runs
     # against.
     ActiveRecord::Base.connection.remove_column(:work_package_journals, :backlog_bucket_id)
+
+    move_journal_data_back_to_journals
   end
 
   it "succeeds" do

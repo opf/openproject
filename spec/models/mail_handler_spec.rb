@@ -39,6 +39,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
 
   shared_let(:project) { create(:valid_project, name: "OnlineStore", public: false) }
 
+  let(:email_replacements) { {} }
+
   before do
     allow(UserMailer)
       .to receive(:incoming_email_error)
@@ -114,10 +116,10 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
     let!(:work_package) do
       create(:work_package,
              id: 2,
-             project:) do |wp|
-        wp.journals.last.update_column(:id, 891223)
-      end
+             project:)
     end
+
+    let(:email_replacements) { { "op.journal-891223@" => "op.journal-#{work_package.journals.last.id}@" } }
 
     subject do
       submit_email("wp_reply_with_quoted_reply_above.eml")
@@ -159,10 +161,10 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
       create(:work_package,
              subject: "Some subject of the bug",
              id: 39733,
-             project:) do |wp|
-        wp.journals.last.update_column(:id, 99999999)
-      end
+             project:)
     end
+
+    let(:email_replacements) { { "op.journal-99999999@" => "op.journal-#{work_package.journals.last.id}@" } }
 
     subject do
       submit_email("wp_mention_reply.eml")
@@ -185,10 +187,9 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
              subject: "Some subject of the bug",
              id: 39733,
              project:,
-             status: original_status) do |wp|
-        wp.journals.last.update_column(:id, 99999999)
-      end
+             status: original_status)
     end
+    let(:email_replacements) { { "op.journal-99999999@" => "op.journal-#{work_package.journals.last.id}@" } }
     let!(:original_status) do
       create(:default_status)
     end
@@ -230,9 +231,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
     let!(:message) do
       create(:message,
              id: 70917,
-             forum: create(:forum, project:)) do |wp|
-        wp.journals.last.update_column(:id, 99999999)
-      end
+             forum: create(:forum, project:))
     end
 
     subject do
@@ -945,9 +944,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
       context "for wp on a project given in a different case" do
         include_context "for wp_on_given_project"
 
-        def read_email(filename)
-          super.gsub("Project: #{project.identifier}", "Project: #{project.identifier.swapcase}")
-        end
+        let(:email_replacements) { { "Project: #{project.identifier}" => "Project: #{project.identifier.swapcase}" } }
 
         it_behaves_like "work package created"
 
@@ -1799,8 +1796,10 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
   private
 
   def read_email(filename)
-    File.read(File.join("#{File.dirname(__FILE__)}/../fixtures/mail_handler", filename))
-        .gsub("onlinestore", project.identifier)
+    content = File.read(File.join("#{File.dirname(__FILE__)}/../fixtures/mail_handler", filename))
+                  .gsub("onlinestore", project.identifier)
+
+    email_replacements.reduce(content) { |replaced, (from, to)| replaced.gsub(from, to) }
   end
 
   def submit_email(filename, options = {})

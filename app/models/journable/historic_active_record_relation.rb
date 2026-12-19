@@ -47,6 +47,8 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
 
   include ActiveRecord::Delegation::ClassSpecificRelation
 
+  delegate :journal_class, to: :model
+
   def initialize(relation, timestamp:)
     raise ArgumentError, "Expected ActiveRecord::Relation" unless relation.is_a? ActiveRecord::Relation
 
@@ -81,8 +83,7 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   # The way this is done is by prepending a CTE to the list of possible already defined CTEs
   # under the name of the model the historic data is queried on. The CTE will then be on the
   # join of:
-  # * the model's data journal (for the property values at the time)
-  # * the journals table itself (for the update timestamp)
+  # * the model's data journal (for the property values, the journal and the update timestamp at the time)
   # * the model table (for the creation timestamp)
   # The result is that all later statements, including later CTEs, will pick up data from that
   # first CTE. This makes the fact that data is fetched not from the model but from the journals
@@ -94,7 +95,7 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   # A statement on work packages might then look like this:
   #
   # WITH work_packages AS (
-  #     [SQL join on work_package_journals, journals and work_packages]
+  #     [SQL join on work_package_journals and work_packages]
   #   ),
   #   other_cte AS ([...with a FROM work_packages...])
   #
@@ -124,36 +125,27 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   end
 
   def historic_models_statement
-    relation = Journal
-                 .joins(historic_models_data_journals_join)
+    relation = journal_class
                  .joins(historic_models_original_models_join)
                  .select(historic_models_selects)
 
     add_timestamp_condition(relation)
   end
 
-  def historic_models_data_journals_join
-    <<-SQL.squish
-      INNER JOIN #{model.journal_class.table_name}
-      ON "#{Journal.table_name}"."data_type" = '#{model.journal_class.name}'
-      AND "#{Journal.table_name}"."data_id" = "#{model.journal_class.table_name}"."id"
-    SQL
-  end
-
   def historic_models_original_models_join
-    <<-SQL.squish
+    <<~SQL.squish
       INNER JOIN #{model.table_name}
-      ON #{model.table_name}.id = "#{Journal.table_name}"."journable_id"
+      ON #{model.table_name}.id = #{journal_class.table_name}.journable_id
     SQL
   end
 
   def historic_models_selects
-    journals = Journal.table_name
+    journal_data_table = journal_class.table_name
 
-    ["#{journals}.journable_id AS id",
-     "#{journals}.id AS journal_id",
+    ["#{journal_data_table}.journable_id AS id",
+     "#{journal_data_table}.journal_id",
      *current_record_selects,
-     "#{journals}.updated_at",
+     "#{journal_data_table}.updated_at",
      "CASE #{timestamp_case_when_statements} END as timestamp",
      *journal_data_selects,
      *missing_column_selects]
@@ -164,11 +156,10 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   end
 
   def journal_data_selects
-    journal_data_table = model.journal_class.table_name
+    journal_data_table = journal_class.table_name
 
-    model.journal_class.column_names
-         .reject { it == "id" }
-         .map { "#{journal_data_table}.#{it}" }
+    journal_class.journaled_attributes
+                 .map { "#{journal_data_table}.#{it}" }
   end
 
   def missing_column_selects
@@ -255,12 +246,12 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
                     "\"#{category_journals}\""
   end
 
-  # Add a timestamp condition: Select the work package journals that are the
+  # Add a timestamp condition: Select the work package journal data rows that are the
   # current ones at the given timestamp.
   #
   def add_timestamp_condition(relation)
     timestamp_condition = timestamp.map do |t|
-      Journal.where(journable_type: model.name).at_timestamp(t)
+      journal_class.at_timestamp(t)
     end.reduce(&:or)
 
     relation.merge(timestamp_condition)
@@ -279,7 +270,7 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
                         end
 
       quoted = ApplicationRecord.connection.quote(timestamp.to_s)
-      "WHEN \"#{Journal.table_name}\".\"validity_period\" @> timestamp with time zone '#{comparison_time}' THEN #{quoted}"
+      "WHEN #{journal_class.table_name}.validity_period @> timestamp with time zone '#{comparison_time}' THEN #{quoted}"
     end
       .join(" ")
   end

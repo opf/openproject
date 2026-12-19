@@ -310,7 +310,7 @@ RSpec.describe WorkPackages::Import::CSV::ImportService do
       journal = WorkPackage.sole.journals.first
 
       expect(journal).to have_attributes(created_at:, updated_at: created_at)
-      expect(journal.validity_period).to eq(created_at...updated_at)
+      expect(journal.data.validity_period).to eq(created_at...updated_at)
     end
 
     it "exists for a baseline asked about a moment after it was created" do
@@ -390,7 +390,7 @@ RSpec.describe WorkPackages::Import::CSV::ImportService do
 
       expect(work_package).to have_attributes(author: original, created_at:)
       expect(work_package.journals.first).to have_attributes(user: original, created_at:)
-      expect(work_package.journals.first.validity_period.begin).to eq(created_at)
+      expect(work_package.journals.first.data.validity_period.begin).to eq(created_at)
     end
   end
 

@@ -30,11 +30,13 @@
 class Journal::BaseJournal < ApplicationRecord
   self.abstract_class = true
 
-  has_one :journal, as: :data, inverse_of: :data, dependent: :destroy
+  include Journal::Timestamps
+
+  belongs_to :journal
   belongs_to :author, class_name: "User"
 
   def journaled_attributes
-    attributes.symbolize_keys.select { |k, _| self.class.journaled_attributes.include? k }
+    attributes.symbolize_keys.slice(*self.class.journaled_attributes)
   end
 
   def self.journaled_attributes
@@ -42,7 +44,7 @@ class Journal::BaseJournal < ApplicationRecord
   end
 
   def self.excluded_attributes
-    [primary_key.to_sym, inheritance_column.to_sym]
+    [primary_key.to_sym, inheritance_column.to_sym, :journal_id, :journable_id, :validity_period, :updated_at]
   end
   private_class_method :excluded_attributes
 end

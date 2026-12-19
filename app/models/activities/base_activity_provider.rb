@@ -263,8 +263,7 @@ class Activities::BaseActivityProvider
   def join_activity_journals_table(query)
     query
       .join(activity_journals_table)
-      .on(journals_table[:data_id].eq(activity_journals_table[:id])
-                                  .and(journals_table[:data_type]).eq(activitied_type.journal_class.name))
+      .on(activity_journals_table[:journal_id].eq(journals_table[:id]))
   end
 
   def journals_table

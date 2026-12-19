@@ -37,6 +37,13 @@ RSpec.shared_examples_for "rewritten record" do |factory_or_class, attribute, fo
       all_attributes[:created_at] ||= "NOW()" if klass.column_names.include?("created_at")
       all_attributes[:updated_at] ||= "NOW()" if klass.column_names.include?("updated_at")
 
+      if klass.column_names.include?("validity_period")
+        journal = create(:journal)
+        all_attributes[:journal_id] ||= journal.id
+        all_attributes[:journable_id] ||= journal.id
+        all_attributes[:validity_period] ||= "tstzrange(NOW(), NULL)"
+      end
+
       inserted = ActiveRecord::Base.connection.select_one <<~SQL.squish
         INSERT INTO #{klass.table_name}
         (#{all_attributes.keys.join(', ')})

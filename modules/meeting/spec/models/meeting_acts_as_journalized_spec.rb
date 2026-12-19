@@ -78,7 +78,7 @@ RSpec.describe Meeting do
       end
 
       it "has the updated_at of the meeting as the lower bound for validity_period and no upper bound" do
-        expect(meeting.last_journal.validity_period)
+        expect(meeting.last_journal.data.validity_period)
           .to eql(meeting.reload.updated_at...)
       end
     end
@@ -651,7 +651,7 @@ RSpec.describe Meeting do
 
     it "removes the journal data" do
       expect { subject }
-        .to change { Journal::MeetingJournal.exists?(id: journal.data_id) }
+        .to change { Journal::MeetingJournal.exists?(journal_id: journal.id) }
         .from(true)
         .to(false)
     end
