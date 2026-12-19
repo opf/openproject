@@ -53,29 +53,7 @@ module ITSM
       end
 
       def deliver(journal)
-        return unless available?(work_package: journal.journable, user: journal.user)
-
         SendReplyService.new.call(journal:)
-      end
-
-      def posted?(journal)
-        return false unless ITSM.helpdesk_available?
-
-        replied_journal_ids(journal.journable_id).include?(journal.id)
-      end
-
-      private
-
-      def replied_journal_ids(work_package_id)
-        RequestStore.fetch(:"itsm_replied_journal_ids_#{work_package_id}") do
-          EmailMessage
-            .outbound
-            .joins(:thread)
-            .where(itsm_email_threads: { work_package_id: })
-            .where.not(journal_id: nil)
-            .pluck(:journal_id)
-            .to_set
-        end
       end
     end
   end

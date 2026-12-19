@@ -29,7 +29,7 @@
 
 class Journal < ApplicationRecord
   self.table_name = "journals"
-  self.ignored_columns += ["activity_type"]
+  self.ignored_columns += %w[activity_type restricted]
 
   include ::JournalChanges
   include ::JournalFormatter
@@ -102,6 +102,8 @@ class Journal < ApplicationRecord
                    sender_address
                  ],
                  prefix: true
+
+  RESTRICTED_AUDIENCES = %w[internal].freeze
 
   MEETING_CAUSE_TYPES = %w[
     meeting_agenda_item_added
@@ -185,7 +187,15 @@ class Journal < ApplicationRecord
   scope :for_work_package, -> { where(journable_type: "WorkPackage") }
   scope :for_meeting, -> { where(journable_type: "Meeting") }
 
-  alias_attribute :internal, :restricted
+  enum :audience, { regular: "regular", internal: "internal", email_reply: "email_reply" }, validate: true
+
+  scope :unrestricted, -> { where(audience: unrestricted_audiences) }
+
+  def self.unrestricted_audiences = audiences.values - RESTRICTED_AUDIENCES
+
+  def self.audience_for(internal:) = audiences.fetch(internal ? :internal : :regular)
+
+  def restricted? = RESTRICTED_AUDIENCES.include?(audience)
 
   # In conjunction with the included Comparable module, allows comparison of journal records
   # based on their corresponding version numbers, creation timestamps and IDs.

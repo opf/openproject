@@ -1779,7 +1779,7 @@ RSpec.describe WorkPackage do
              user: admin,
              notes: "First comment by admin",
              journable: work_package,
-             internal: true,
+             audience: :internal,
              version: 2)
     end
 
@@ -1788,8 +1788,17 @@ RSpec.describe WorkPackage do
              user:,
              notes: "First comment by user",
              journable: work_package,
-             internal: false,
+             audience: :regular,
              version: 3)
+    end
+
+    let!(:email_reply) do
+      create(:work_package_journal,
+             user:,
+             notes: "Reply to the requester",
+             journable: work_package,
+             audience: :email_reply,
+             version: 4)
     end
 
     subject(:journals) { work_package.journals.internal_visible }
@@ -1814,7 +1823,7 @@ RSpec.describe WorkPackage do
 
           it "does not return the internal journal" do
             expect(journals.map(&:id)).not_to include(internal_note.id)
-            expect(journals.map(&:id)).to include(public_note.id)
+            expect(journals.map(&:id)).to include(public_note.id, email_reply.id)
           end
         end
 
@@ -1872,9 +1881,9 @@ RSpec.describe WorkPackage do
     subject(:journal) { described_class.includes(:journals).find(work_package.id).last_loaded_visible_journal(user) }
 
     before do
-      work_package.add_journal(user: create(:admin), notes: "A public comment", internal: false)
+      work_package.add_journal(user: create(:admin), notes: "A public comment", audience: :regular)
       work_package.save!(validate: false)
-      work_package.add_journal(user: create(:admin), notes: "An internal comment", internal: true)
+      work_package.add_journal(user: create(:admin), notes: "An internal comment", audience: :internal)
       work_package.save!(validate: false)
     end
 
@@ -1883,6 +1892,17 @@ RSpec.describe WorkPackage do
 
       it "returns the latest public journal" do
         expect(journal.notes).to eq("A public comment")
+      end
+
+      context "and the latest comment is an email reply" do
+        before do
+          work_package.add_journal(user: create(:admin), notes: "A reply to the requester", audience: :email_reply)
+          work_package.save!(validate: false)
+        end
+
+        it "returns the email reply" do
+          expect(journal.notes).to eq("A reply to the requester")
+        end
       end
     end
 

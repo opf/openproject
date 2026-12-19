@@ -87,7 +87,9 @@ module API
 
         property :version, render_nil: true
 
-        property :internal
+        property :internal,
+                 exec_context: :decorator,
+                 getter: ->(*) { represented.internal? }
 
         property :work_package,
                  embedded: true,

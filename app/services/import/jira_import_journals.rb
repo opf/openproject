@@ -182,7 +182,7 @@ module Import
       notes = convert_rich_text(comment["body"])
 
       journalize_at(date_time) do
-        work_package.add_journal(user:, notes:, internal: false)
+        work_package.add_journal(user:, notes:)
       end
     end
 
