@@ -1558,6 +1558,19 @@ it:
       removed_date: data cancellata %{date}
       status_changed: stato della fase passato da %{from} a %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Questi valori sono configurati tramite variabili ambiente e non possono essere modificati qui.
     custom_fields:
@@ -2333,6 +2346,21 @@ it:
             heading: Recent changes
             multiple_values: The “Categories” field now allows multiple values.
             renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Sono consapevole che questa azione non è reversibile
           confirm_button: Abilita
@@ -2340,6 +2368,11 @@ it:
           heading: Abilitare più versioni di destinazione?
           irreversible_notice: Una volta abilitate, non sarà possibile tornare ai valori singoli.
           title: Abilita più versioni di destinazione
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Abilita più valori
@@ -3641,7 +3674,7 @@ it:
   error_enterprise_activation_user_limit: Il tuo account potrebbe non essere attivo (raggiunto il limite utente). Si prega di contattare l'amministratore per ottenere l'accesso.
   error_enterprise_plan_needed: Hai bisogno del piano aziendale %{plan} per eseguire questa azione.
   error_enterprise_token_invalid_domain: L'Enterprise edition non è attiva. Il dominio del token Enterprise (%{actual}) non corrisponde al nome host del sistema (%{expected}).
-  error_external_authentication_failed_message: 'Si è verificato un errore durante l''autenticazione esterna: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Cancellazione voce non riuscita.
   error_in_dependent: 'Errore nel tentativo di modificare l''oggetto dipendente: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Errore nel tentativo di creare un oggetto dipendente: %{dependent_class} - %{related_subject}: %{error}'
