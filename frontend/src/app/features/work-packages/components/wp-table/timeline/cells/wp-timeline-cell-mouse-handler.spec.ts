@@ -286,6 +286,11 @@ describe('registerWorkPackageMouseHandler', () => {
     expect(m.change.clear).not.toHaveBeenCalled();
     expect(m.renderer.onMouseDownEnd).not.toHaveBeenCalled();
   });
+  it('saves without loading the form', () => {
+    startBarDrag();
+    fireEvent.mouseUp(document.body);
+    expect(m.save).toHaveBeenCalledExactlyOnceWith(m.change, { loadForm: false });
+  });
   it('finishes a normal submitted save after rendering', async () => {
     startBarDrag();
     fireEvent.mouseUp(document.body);
