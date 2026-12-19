@@ -38,6 +38,7 @@ module Relations
     validate :validate_from_exists
     validate :validate_to_exists
     validate :validate_user_allowed
+    validate :validate_status_report_is_editable
     validate :validate_nodes_relatable
     validate :validate_accepted_type
 
@@ -85,6 +86,13 @@ module Relations
       unless to_manageable?
         errors.add :to_id, :error_not_manageable
       end
+    end
+
+    def validate_status_report_is_editable
+      return if skip_validation?
+      return unless model.from.sent_status_report? || model.to.sent_status_report?
+
+      errors.add :base, :readonly_status
     end
 
     def to_id_or_from_id_nil?

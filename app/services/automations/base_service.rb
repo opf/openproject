@@ -97,6 +97,31 @@ class Automations::BaseService
   def set_triggers(automation, attributes)
     return if attributes.blank?
 
-    automation.assign_attributes(triggers_attributes: attributes)
+    if attributes.is_a?(Hash) && attributes.keys.none? { |key| key.to_s == "id" }
+      attributes = attributes.values
+    end
+
+    Array.wrap(attributes).each { |entry| assign_trigger(automation, entry.symbolize_keys) }
+  end
+
+  def assign_trigger(automation, attributes)
+    type = attributes[:type].presence
+    unless type.nil? || automation.available_triggers.any? { |trigger| trigger.name == type }
+      automation.triggers.build[:type] = type
+      return
+    end
+
+    replacement = trigger_replacement(automation, attributes)
+    automation.assign_attributes(triggers_attributes: [replacement])
+  end
+
+  def trigger_replacement(automation, attributes)
+    return attributes unless attributes[:id].present? && attributes[:type].present?
+
+    existing = automation.triggers.find { |trigger| trigger.id.to_s == attributes[:id].to_s }
+    return attributes unless existing && existing.type != attributes[:type]
+
+    existing.mark_for_destruction
+    attributes.except(:id)
   end
 end

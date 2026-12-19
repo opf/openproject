@@ -1,0 +1,29 @@
+<%= render(
+      WorkPackages::Exports::Generate::Templates::HyphenationFieldsComponent.new(
+        template_id: TEMPLATE_ID,
+        enabled: hyphenation_enabled,
+        language: hyphenation_language,
+        disabled: disabled
+      )
+    ) %>
+
+<% if variant && !variant.type.status_report? %>
+  <% StatusReporting::ReportFields::FORMATS.each_key do |key| %>
+    <% name = StatusReporting::ReportFields.setting(key) %>
+    <%= render(
+          Primer::Alpha::Select.new(
+            id: "status_report_#{name}",
+            name:,
+            label: t("status_reporting.delivery.fields.#{key}"),
+            input_width: :large,
+            disabled:,
+            mt: 3
+          )
+        ) do |select| %>
+      <% select.option(label: t("placeholders.default"), value: "") %>
+      <% report_field_options(key).each do |field| %>
+        <% select.option(label: field.name, value: field.id, selected: settings[name].to_s == field.id.to_s) %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

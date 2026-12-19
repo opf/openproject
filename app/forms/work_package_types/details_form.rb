@@ -37,6 +37,7 @@ module WorkPackageTypes
         input_width: :large,
         required: true,
         autocomplete: "off",
+        disabled: protected_name?,
         validation_message: validation_message_for(name_attribute),
         caption: name_caption
       )
@@ -82,6 +83,8 @@ module WorkPackageTypes
 
     def name_attribute = inherited? ? :variant_name : :name
 
+    def protected_name? = !inherited? && model.status_report?
+
     def color_caption
       inherited? ? inherited_caption : I18n.t("types.edit.details.type_color_text")
     end
@@ -103,7 +106,11 @@ module WorkPackageTypes
     end
 
     def name_caption
-      helpers.t("types.edit.details.variant_name_caption_html", type: model.type.name) if inherited?
+      if inherited?
+        helpers.t("types.edit.details.variant_name_caption_html", type: model.type.name)
+      elsif protected_name?
+        helpers.t("types.edit.details.built_in_name_caption")
+      end
     end
   end
 end

@@ -47,6 +47,10 @@ module OAuthClients
       @client_secret = client_secret
     end
 
+    def authorization_code(code, redirect_uri:, code_verifier:)
+      request_token(form: { grant_type: "authorization_code", code:, redirect_uri:, code_verifier: })
+    end
+
     def refresh(refresh_token)
       request_token(form: { grant_type: OpenProject::OAuth2::REFRESH_TOKEN_GRANT_TYPE, refresh_token: })
     end

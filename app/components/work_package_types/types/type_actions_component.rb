@@ -56,20 +56,22 @@ module WorkPackageTypes
 
       def type_actions(menu)
         configure_action(menu)
-        default_action(menu)
+        default_action(menu) unless type.status_report?
         menu.with_divider
 
         add_variant_action(menu)
         compare_variants_action(menu) if comparable?
         duplicate_action(menu)
-        menu.with_divider
 
         if reorderable?
-          move_action(menu)
           menu.with_divider
+          move_action(menu)
         end
 
-        delete_action(menu)
+        unless type.status_report?
+          menu.with_divider
+          delete_action(menu)
+        end
       end
 
       def add_variant_action(menu)
