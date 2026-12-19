@@ -105,23 +105,7 @@ export function visibleMenuItems(items:OpContextMenuItem[]):KeyedMenuItem[] {
 @Component({
   selector: 'op-action-menu',
   templateUrl: './op-action-menu.component.html',
-  styles: [`
-    .ActionListItem-visual--leading
-      inline-size: var(--base-size-16)
-      justify-content: center
-
-    // Primer measures the overlay where it last placed it. Without this, the
-    // overlay shrinks to the space between that spot and the viewport edge, and Primer
-    // places it for that width (DREAM-1112).
-    anchored-position
-      width: max-content
-
-    // Primer follows scrolling only while the show button is in view.
-    .op-action-menu--stand-in
-      position: fixed
-      inset-block-start: 0
-      inset-inline-start: 0
-  `],
+  styleUrl: './op-action-menu.component.sass',
   imports: [NgTemplateOutlet, IconModule, OcticonOutletDirective, CheckIconComponent, ChevronRightIconComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.OnPush,
