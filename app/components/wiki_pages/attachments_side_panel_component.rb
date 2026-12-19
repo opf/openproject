@@ -30,7 +30,6 @@
 module WikiPages
   # Lists the attachments of a wiki page next to the create/edit form.
   class AttachmentsSidePanelComponent < ApplicationComponent
-    include AngularHelper
     include AttachmentsHelper
     include OpPrimer::ComponentHelpers
 

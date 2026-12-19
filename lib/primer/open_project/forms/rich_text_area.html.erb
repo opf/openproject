@@ -2,16 +2,7 @@
   <%= content_tag(:div, hidden: true) do %>
     <%= builder.text_area(@input.name, **@input.input_arguments) %>
   <% end %>
-  <%= angular_component_tag "opce-ckeditor-augmented-textarea",
-                            inputs: @rich_text_options.reverse_merge(
-                              {
-                                textAreaId: @text_area_id,
-                                macros: false,
-                                turboMode: true
-                              }
-                            ),
-                            class: @input.classes,
-                            data: @rich_text_data %>
+  <%= editor_tag %>
   <% if @rich_text_options[:footer] %>
     <%= @rich_text_options[:footer] %>
   <% end %>

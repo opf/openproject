@@ -28,6 +28,8 @@
 #++
 
 module AttachmentsHelper
+  include CustomElementHelper
+
   def to_utf8_for_attachments(str)
     forced_str = str.dup
     forced_str.force_encoding("UTF-8")
@@ -43,9 +45,10 @@ module AttachmentsHelper
   # Within ckeditor-augmented-textarea-form, this attachment list is added automatically
   # when a resource is added.
   def list_attachments(resource, options = {})
-    options[:inputs] = (options[:inputs] || {})
-      .reverse_merge(resource:, allowUploading: false, destroyImmediately: true)
+    inputs = options.fetch(:inputs, {})
+      .transform_keys { |key| key.to_s.underscore.to_sym }
+      .reverse_merge(resource: resource.to_json, allow_uploading: false, destroy_immediately: true)
 
-    angular_component_tag("opce-attachments", **options)
+    custom_element_tag.opce_attachments(**inputs, **options.except(:inputs))
   end
 end

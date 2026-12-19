@@ -30,7 +30,6 @@
 module Documents
   module ShowEditView
     class AttachmentsSidePanelComponent < ApplicationComponent
-      include AngularHelper
       include AttachmentsHelper
       include DocumentsHelper
       include OpPrimer::ComponentHelpers
