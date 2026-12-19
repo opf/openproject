@@ -112,7 +112,7 @@ describe('table field tooltips', () => {
     expect(link).toHaveAttribute('title', '');
     expect(field.title).toBeNull();
     expect(container.title).toBe('');
-    expect(container.querySelector('tool-tip')).toHaveTextContent(/^Value derived from children$/);
+    expect(container.querySelector('tool-tip')).toHaveTextContent('Value derived from children');
   });
 
   it('renders historic derived work without a link', () => {
@@ -124,7 +124,7 @@ describe('table field tooltips', () => {
     expect(within(container).queryByRole('link')).toBeNull();
     expect(derived).toHaveTextContent('Σ 4 h');
     expect(derived).not.toHaveClass('__ui-state-link');
-    expect(container.querySelector('tool-tip')).toHaveTextContent(/^Value derived from children$/);
+    expect(container.querySelector('tool-tip')).toHaveTextContent('Value derived from children');
   });
 
   it('does not restore a compound container title through DisplayFieldRenderer', () => {
