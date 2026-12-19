@@ -36,6 +36,11 @@ module WorkPackages
         include OpTurbo::Streamable
         include WorkPackages::ActivitiesTab::StimulusControllers
 
+        HIGHLIGHT_CLASSES = {
+          internal: "work-packages-activities-tab-journals-new-component--journal-notes-body__internal-comment",
+          external: "work-packages-activities-tab-journals-new-component--journal-notes-body__external-comment"
+        }.freeze
+
         def initialize(work_package:, filter:, last_server_timestamp:, journal: nil, form_hidden_initially: true)
           super
 
@@ -62,19 +67,54 @@ module WorkPackages
           form_hidden_initially ? :none : :block
         end
 
-        def adding_internal_comment_allowed?
-          work_package.project.internal_comments_enabled? &&
-            User.current.allowed_in_project?(:add_internal_comments, work_package.project)
+        def comment_audiences
+          @comment_audiences ||= WorkPackages::CommentAudiences.available_for(work_package:, user: User.current)
         end
 
-        def learn_more_static_link_url
-          ::OpenProject::Static::Links.url_for(:enterprise_features, :internal_comments)
+        def selecting_comment_audience?
+          comment_audiences.many?
         end
 
-        def confirm_dialog_data_attributes
+        def confirmed_audiences
+          return [] unless comment_audiences.any?(&:internal?)
+
+          comment_audiences.select(&:confirmation)
+        end
+
+        def helped_audiences
+          comment_audiences.select(&:help_url)
+        end
+
+        def comment_audience_menu_data
           {
-            internal_comment_stimulus_controller("-target") => "confirmationDialog"
+            comment_audience_stimulus_controller("-target") => "audienceMenu",
+            action: "itemActivated->#{comment_audience_stimulus_controller}#updateAudience",
+            test_selector: "op-work-package-journal-comment-audience"
           }
+        end
+
+        def comment_audience_item_data(audience)
+          {
+            audience: audience.key,
+            highlight_class: HIGHLIGHT_CLASSES[audience.highlight],
+            internal: audience.internal?,
+            test_selector: "op-work-package-journal-comment-audience-#{audience.key}"
+          }
+        end
+
+        def comment_audience_icon_data(target)
+          { comment_audience_stimulus_controller("-target") => target }
+        end
+
+        def confirm_dialog_data_attributes(audience)
+          {
+            comment_audience_stimulus_controller("-target") => "confirmationDialog",
+            audience: audience.key
+          }
+        end
+
+        def confirm_dialog_test_selector(audience)
+          "op-work-package-comment-confirmation-dialog-#{audience.key}"
         end
       end
     end
