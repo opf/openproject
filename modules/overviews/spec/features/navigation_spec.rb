@@ -79,7 +79,7 @@ RSpec.describe "Navigate to overview", :js do
       end
 
       # Navigate to the WP module
-      page.find_test_selector("main-menu-toggler--work_packages").click
+      find(:button, accessible_name: "Open Work packages sub-menu").click
 
       # Click on a saved query
       query_menu.click_item "My important Query"
@@ -127,7 +127,7 @@ RSpec.describe "Navigate to overview", :js do
         end
 
         # Navigate to the WP module
-        page.find_test_selector("main-menu-toggler--work_packages").click
+        find(:button, accessible_name: "Open Work packages sub-menu").click
 
         # Click on a saved query
         query_menu.click_item "My important Query"

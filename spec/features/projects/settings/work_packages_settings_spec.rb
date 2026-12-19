@@ -89,7 +89,7 @@ RSpec.describe "Projects", "work packages settings menu", :js do
 
       it "does not display the menu entry" do
         general_settings_page.visit!
-        expect(page).to have_no_css(".op-menu--item-title", text: "Work packages")
+        expect(page).to have_no_css("#menu-sidebar a", text: "Work packages", visible: :all)
       end
     end
   end

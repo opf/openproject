@@ -56,11 +56,7 @@ export function teamPlannerTourSteps():OnboardingStep[] {
       showSkip: false,
       nextButton: { text: I18n.t('js.onboarding.buttons.next') },
       onNext() {
-        const teamPlannerBackArrow = document.querySelector('li[data-name="team_planner_view"] .main-menu--arrow-left-to-project') as HTMLElement|undefined;
-
-        if (teamPlannerBackArrow) {
-          teamPlannerBackArrow.click();
-        }
+        document.querySelector<HTMLElement>('[data-tour-selector="main-menu--arrow-left_team_planner_view"]')?.click();
       },
     },
   ];
@@ -72,11 +68,11 @@ export function navigateToTeamPlannerStep():OnboardingStep {
     showSkip: false,
     nextButton: { text: I18n.t('js.onboarding.buttons.next') },
     onNext() {
-      document.querySelector<HTMLElement>('.team-planner-view-menu-item ~ .toggler')?.click();
+      document.querySelector<HTMLElement>('[data-action~="menus--main#descend"][data-menus--main-name-param="team_planner_view"]')?.click();
 
       waitForElement(
-        '.op-submenu--item-action',
-        '#main-menu',
+        'a[href]',
+        'turbo-frame#team_planner_sidemenu',
         (match) => match.click(),
         (match) => !!match.textContent?.includes('Team planner'),
       );

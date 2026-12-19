@@ -186,7 +186,7 @@ RSpec.describe "Work package CSV import", :skip_csrf, type: :rails_request do
       login_as importer
       get project_overview_path(project)
 
-      expect(page).to have_css("#menu-sidebar .op-menu--item-title", text: entry)
+      expect(page.find_by_id("menu-sidebar")).to have_link(entry, visible: :all)
     end
 
     it "leaves the entry out for a member without it" do
@@ -194,14 +194,14 @@ RSpec.describe "Work package CSV import", :skip_csrf, type: :rails_request do
       get project_overview_path(project)
 
       expect(page).to have_css("#menu-sidebar")
-      expect(page).to have_no_css("#menu-sidebar .op-menu--item-title", text: entry)
+      expect(page.find_by_id("menu-sidebar")).to have_no_link(entry, visible: :all)
     end
 
     it "marks the entry as the page you are on" do
       login_as importer
       get show_path
 
-      expect(page).to have_css("#menu-sidebar .selected", text: entry)
+      expect(page.find_by_id("menu-sidebar")).to have_link(entry, current: "page")
     end
   end
 

@@ -58,7 +58,7 @@ RSpec.describe Projects::Menu do
   subject(:menu_items) { instance.menu_items }
 
   it "returns 4 menu groups" do
-    expect(menu_items).to all(be_a(OpenProject::Menu::MenuGroup))
+    expect(menu_items).to all(be_a(OpenProject::Menu::SubmenuGroup))
     expect(menu_items.length).to eq(4)
   end
 
@@ -103,7 +103,7 @@ RSpec.describe Projects::Menu do
       end
 
       it "contains menu items" do
-        expect(children_menu_items).to all(be_a(OpenProject::Menu::MenuItem))
+        expect(children_menu_items).to all(be_a(OpenProject::Menu::SubmenuItem))
       end
 
       it "contains item for current user query" do

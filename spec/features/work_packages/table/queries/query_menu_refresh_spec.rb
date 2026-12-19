@@ -59,7 +59,7 @@ RSpec.describe "Refreshing query menu item", :js do
     expect(page).to have_current_query_params("query_id" => last_query.id.to_s)
 
     # Locate query and refresh
-    query_item = page.find(".op-submenu--item-action", text: last_query.name, wait: 20)
+    query_item = find(:role, "group", accessible_name: "Submenu", wait: 20).find_link(last_query.name)
     query_item.click
 
     wp_table.expect_work_package_listed work_package, other_work_package
