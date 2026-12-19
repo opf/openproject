@@ -32,6 +32,7 @@ module Backlogs
   module SprintReports
     module Widgets
       class VelocityChart < Grids::WidgetComponent
+        include CustomElementHelper
         include Backlogs::CommonHelper
 
         param :sprint
@@ -61,7 +62,7 @@ module Backlogs
             averageLabel: t(".average_legend"),
             yAxisTitle: t(".y_axis_title.#{unit}"),
             summary:
-          }.to_json
+          }
         end
 
         def velocity_label
