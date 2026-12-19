@@ -164,6 +164,15 @@ RSpec.describe McpTools::SearchWorkPackages do
         expect(result_items.first["id"]).to eq(work_package_a.id)
       end
     end
+
+    context "when searching by a list of ids, mixing numeric and semantic ones" do
+      let(:call_args) { { id: [work_package_a.id, work_package_b.identifier] } }
+
+      it "finds all the work packages" do
+        mcp_request
+        expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, work_package_b.id)
+      end
+    end
   end
 
   describe "filtering by project_id" do
@@ -175,6 +184,16 @@ RSpec.describe McpTools::SearchWorkPackages do
       mcp_request
       expect(result_items.size).to eq(2)
       expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, work_package_b.id)
+    end
+
+    context "with a list of project ids" do
+      let(:call_args) { { project_id: [project.id, other_work_package.project_id] } }
+
+      it "finds work packages in any of the projects" do
+        mcp_request
+        expect(result_items.pluck("id"))
+          .to contain_exactly(work_package_a.id, work_package_b.id, other_work_package.id)
+      end
     end
   end
 
@@ -188,6 +207,16 @@ RSpec.describe McpTools::SearchWorkPackages do
       expect(result_items.size).to eq(2)
       expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, work_package_b.id)
     end
+
+    context "with a list of status ids" do
+      let(:call_args) { { status_id: [status.id, other_status_wp.status_id] } }
+
+      it "finds work packages with any of the statuses" do
+        mcp_request
+        expect(result_items.pluck("id"))
+          .to contain_exactly(work_package_a.id, work_package_b.id, other_status_wp.id)
+      end
+    end
   end
 
   describe "filtering by type_id" do
@@ -199,6 +228,16 @@ RSpec.describe McpTools::SearchWorkPackages do
       mcp_request
       expect(result_items.size).to eq(2)
       expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, work_package_b.id)
+    end
+
+    context "with a list of type ids" do
+      let(:call_args) { { type_id: [type.id, other_type_wp.type_id] } }
+
+      it "finds work packages of any of the types" do
+        mcp_request
+        expect(result_items.pluck("id"))
+          .to contain_exactly(work_package_a.id, work_package_b.id, other_type_wp.id)
+      end
     end
   end
 
@@ -222,15 +261,35 @@ RSpec.describe McpTools::SearchWorkPackages do
         expect(result_items.first["id"]).to eq(work_package_b.id)
       end
     end
+
+    context "when searching a list that includes unassigned work packages" do
+      let(:call_args) { { assigned_to_id: [assignee.id, nil] } }
+
+      it "finds the assigned and the unassigned work packages" do
+        mcp_request
+        expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, work_package_b.id)
+      end
+    end
   end
 
   describe "filtering by author_id" do
+    let!(:other_work_package) { create(:work_package, project:, subject: "Other Author WP") }
+
     let(:call_args) { { author_id: author.id } }
 
     it "finds only work packages created by the specified user" do
       mcp_request
       expect(result_items.size).to eq(1)
       expect(result_items.first["id"]).to eq(work_package_a.id)
+    end
+
+    context "with a list of author ids" do
+      let(:call_args) { { author_id: [author.id, other_work_package.author_id] } }
+
+      it "finds work packages created by any of the users" do
+        mcp_request
+        expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, other_work_package.id)
+      end
     end
   end
 
@@ -258,6 +317,31 @@ RSpec.describe McpTools::SearchWorkPackages do
           expect(result_items.pluck("id")).to contain_exactly(work_package_b.id)
         end
       end
+
+      context "with a list of version ids" do
+        let(:other_version) { create(:version, project:) }
+        let(:call_args) { { filter_name => [version.id, other_version.id] } }
+
+        before do
+          work_package_b.work_package_versions.create!(version: other_version, kind: "target")
+        end
+
+        it "returns work packages targeting any of the versions" do
+          mcp_request
+          expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, work_package_b.id)
+        end
+      end
+
+      context "with a list that includes null" do
+        let!(:unversioned_work_package) { create(:work_package, project:, subject: "No target version") }
+        let(:call_args) { { filter_name => [version.id, nil] } }
+
+        it "also returns work packages without a target version" do
+          mcp_request
+          expect(result_items.pluck("id"))
+            .to contain_exactly(work_package_a.id, work_package_b.id, unversioned_work_package.id)
+        end
+      end
     end
   end
 
@@ -281,6 +365,29 @@ RSpec.describe McpTools::SearchWorkPackages do
       it "returns work packages without any label" do
         mcp_request
         expect(result_items.pluck("id")).to contain_exactly(work_package_b.id)
+      end
+    end
+
+    context "with a list of label ids" do
+      let(:other_label) { create(:label) }
+      let(:call_args) { { label_id: [label.id, other_label.id] } }
+
+      before { work_package_b.labels << other_label }
+
+      it "returns work packages carrying any of the labels" do
+        mcp_request
+        expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, work_package_b.id)
+      end
+    end
+
+    context "with a list that includes null" do
+      let!(:unlabeled_work_package) { create(:work_package, project:, subject: "No label") }
+      let(:call_args) { { label_id: [label.id, nil] } }
+
+      it "also returns work packages without any label" do
+        mcp_request
+        expect(result_items.pluck("id"))
+          .to contain_exactly(work_package_a.id, work_package_b.id, unlabeled_work_package.id)
       end
     end
   end
@@ -322,6 +429,61 @@ RSpec.describe McpTools::SearchWorkPackages do
       it "finds all matching work packages" do
         mcp_request
         expect(result_items.size).to eq(2)
+      end
+    end
+
+    context "with an empty term" do
+      let(:call_args) { { subject: "" } }
+
+      it "ignores the filter instead of matching nothing" do
+        mcp_request
+        expect(result_items.size).to eq(2)
+      end
+    end
+
+    context "with a list of terms" do
+      let(:call_args) { { subject: %w[First Second] } }
+
+      it "finds work packages matching any of them" do
+        mcp_request
+        expect(result_items.pluck("id")).to contain_exactly(work_package_a.id, work_package_b.id)
+      end
+    end
+
+    context "with a list of terms combined with another filter" do
+      let!(:other_project_work_package) do
+        create(:work_package, subject: "First Work Package In Another Project")
+      end
+
+      let(:call_args) { { subject: ["First", "matches nothing"], project_id: project.id } }
+
+      it "applies the other filter to all work packages, not only the last term" do
+        mcp_request
+        expect(result_items.pluck("id")).to contain_exactly(work_package_a.id)
+      end
+    end
+  end
+
+  describe "filter value limit" do
+    context "with a list of allowed length" do
+      let(:filler_ids) { (5000...5100).to_a }
+      let(:call_args) { { id: [work_package_a.id, *filler_ids.first(described_class::MAX_FILTER_VALUES - 1)] } }
+
+      it "runs the search" do
+        mcp_request
+        expect(result_items.pluck("id")).to contain_exactly(work_package_a.id)
+      end
+    end
+
+    context "with a longer list" do
+      let(:call_args) { { subject: Array.new(described_class::MAX_FILTER_VALUES + 1) { "Work Package" } } }
+
+      it "answers with an error instead of running the query" do
+        mcp_request
+        expect(parsed_results.fetch("isError")).to be(true)
+        expect(parsed_results.dig("structuredContent", "error"))
+          .to eq("Filter subject accepts at most #{described_class::MAX_FILTER_VALUES} values, " \
+                 "got #{described_class::MAX_FILTER_VALUES + 1}.")
       end
     end
   end

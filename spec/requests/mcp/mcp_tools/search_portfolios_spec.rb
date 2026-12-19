@@ -88,6 +88,16 @@ RSpec.describe McpTools::SearchPortfolios do
     end
   end
 
+  context "when passing a list of identifiers" do
+    let(:call_args) { { identifier: [portfolio_a.identifier, portfolio_b.identifier] } }
+
+    it "finds both portfolios" do
+      mcp_request
+      expect(parsed_results.dig("structuredContent", "items").pluck("identifier"))
+        .to contain_exactly(portfolio_a.identifier, portfolio_b.identifier)
+    end
+  end
+
   context "when passing a non-exact identifier" do
     let(:call_args) { { identifier: portfolio_a.identifier.swapcase } }
 

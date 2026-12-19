@@ -40,13 +40,37 @@ module McpTools
     annotations read_only: true, idempotent: true, destructive: false
     enable_pagination
 
+    # Filter values arrive either as a single value or as a list, and null is a meaningful "has none" value for some
+    # of them, which Array() would turn into an empty list.
+    AS_LIST = ->(value) { value.is_a?(Array) ? value : [value] }
+
     # Both `version_id` and `target_version_id` filter on the `target_versions`
     # association, which is replacing the legacy `work_packages.version_id`
     # column. `version_id` is kept as a deprecated alias so we no longer query
     # the deprecated column.
-    FILTER_ON_TARGET_VERSIONS = ->(wps, version_id) {
-      version_id.nil? ? wps.without_target_version : wps.with_target_version(version_id)
-    }
+    FILTER_ON_TARGET_VERSIONS = lambda do |wps, value|
+      ids = AS_LIST.call(value)
+      scope = wps.with_target_version(ids.compact)
+      ids.any?(nil) ? scope.or(wps.without_target_version) : scope
+    end
+
+    # Matches through a subquery rather than a join, because #or refuses to combine a joined relation with
+    # `without_labels`.
+    FILTER_ON_LABELS = lambda do |wps, value|
+      ids = AS_LIST.call(value)
+      labeled = wps.where(
+        id: Labeling.where(labelable_type: WorkPackage.polymorphic_name, label_id: ids.compact).select(:labelable_id)
+      )
+      ids.any?(nil) ? labeled.or(wps.without_labels) : labeled
+    end
+
+    FILTER_ON_SUBJECT = lambda do |wps, value|
+      terms = AS_LIST.call(value).compact_blank
+      next wps if terms.empty?
+
+      like = ->(term) { WorkPackage.arel_table[:subject].matches "%#{WorkPackage.sanitize_sql_like(term)}%", nil, false }
+      wps.where terms.map(&like).reduce(:or)
+    end
 
     # We can't use subclasses of WorkPackageFilter as filter_class, because they overwrite apply_to badly and rely on using
     # an instantiated Query to be used.
@@ -58,40 +82,71 @@ module McpTools
     filter :type_id
     filter :version_id, filter_proc: FILTER_ON_TARGET_VERSIONS
     filter :target_version_id, filter_proc: FILTER_ON_TARGET_VERSIONS
-    filter :label_id, filter_proc: ->(wps, label_id) { label_id.nil? ? wps.without_labels : wps.labeled_with(label_id) }
-    filter :subject, filter_proc: ->(wps, v) { wps.where("subject ILIKE ?", "%#{WorkPackage.sanitize_sql_like(v)}%") }
+    filter :label_id, filter_proc: FILTER_ON_LABELS
+    filter :subject, filter_proc: FILTER_ON_SUBJECT
 
     input_schema(
       additionalProperties: false,
       properties: {
         assigned_to_id: {
-          type: %w[number null],
+          type: %w[number array null],
+          items: { type: %w[number null] },
           description: "The ID of the user or group that is assigned to this work package. " \
-                       "Pass null to search for work packages without an assignee."
+                       "Pass a list to match work packages assigned to any of them. " \
+                       "Pass null to search for work packages without an assignee, either alone or in a list."
         },
-        author_id: { type: "number", description: "The ID of the user that created this work package." },
-        id: { type: %w[string number], description: "The identifier of the work package." },
-        project_id: { type: "number", description: "The ID of the project that this work package belongs to." },
-        status_id: { type: "number", description: "The ID of the work package's status." },
+        author_id: {
+          type: %w[number array],
+          items: { type: "number" },
+          description: "The ID of the user that created this work package. Pass a list to match several authors."
+        },
+        id: {
+          type: %w[string number array],
+          items: { type: %w[string number] },
+          description: "The identifier of the work package, either the numeric ID or a display id such as PROJ-1. " \
+                       "Pass a list to match several work packages in a single call."
+        },
+        project_id: {
+          type: %w[number array],
+          items: { type: "number" },
+          description: "The ID of the project that this work package belongs to. Pass a list to match several projects."
+        },
+        status_id: {
+          type: %w[number array],
+          items: { type: "number" },
+          description: "The ID of the work package's status. Pass a list to match several statuses."
+        },
         subject: {
-          type: "string",
-          description: "The subject of the work package. Accepts partial subjects, not case-sensitive."
+          type: %w[string array],
+          items: { type: "string" },
+          description: "The subject of the work package. Accepts partial subjects, not case-sensitive. " \
+                       "Pass a list to match work packages containing any of the terms."
         },
-        type_id: { type: "number", description: "The ID of the work package's type." },
+        type_id: {
+          type: %w[number array],
+          items: { type: "number" },
+          description: "The ID of the work package's type. Pass a list to match several types."
+        },
         version_id: {
-          type: %w[number null],
+          type: %w[number array null],
+          items: { type: %w[number null] },
           description: "Deprecated: use target_version_id instead. Matches work packages whose target versions " \
-                       "include this version. Pass null to search for work packages without a version."
+                       "include this version. Pass a list to match several versions. Pass null to search for work " \
+                       "packages without a version, either alone or in a list."
         },
         target_version_id: {
-          type: %w[number null],
+          type: %w[number array null],
+          items: { type: %w[number null] },
           description: "The ID of a version the work package targets. Matches work packages whose target " \
-                       "versions include this version. Pass null to search for work packages without any target version."
+                       "versions include this version. Pass a list to match several versions. Pass null to search " \
+                       "for work packages without any target version, either alone or in a list."
         },
         label_id: {
-          type: %w[number null],
-          description: "The ID of a label. Matches work packages carrying this label. " \
-                       "Pass null to search for work packages without any label."
+          type: %w[number array null],
+          items: { type: %w[number null] },
+          description: "The ID of a label. Matches work packages carrying this label. Pass a list to match work " \
+                       "packages carrying any of the labels. Pass null to search for work packages without any " \
+                       "label, either alone or in a list."
         }
       }
     )

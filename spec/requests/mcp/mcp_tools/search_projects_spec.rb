@@ -87,6 +87,16 @@ RSpec.describe McpTools::SearchProjects do
     end
   end
 
+  context "when passing a list of identifiers" do
+    let(:call_args) { { identifier: [project_a.identifier, project_b.identifier] } }
+
+    it "finds both projects" do
+      mcp_request
+      expect(parsed_results.dig("structuredContent", "items").pluck("identifier"))
+        .to contain_exactly(project_a.identifier, project_b.identifier)
+    end
+  end
+
   context "when passing a non-exact identifier" do
     let(:call_args) { { identifier: project_a.identifier.swapcase } }
 

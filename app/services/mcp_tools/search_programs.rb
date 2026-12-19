@@ -47,7 +47,11 @@ module McpTools
       additionalProperties: false,
       properties: {
         name: { type: "string", description: "Name of the program. Accepts partial names, not case-sensitive." },
-        identifier: { type: "string", description: "Program identifier. Case-sensitive, matching exactly." },
+        identifier: {
+          type: %w[string array],
+          items: { type: "string" },
+          description: "Program identifier. Case-sensitive, matching exactly. Pass a list to match several identifiers."
+        },
         status_code: { type: "string", enum: Project.status_codes.keys, description: "The program status." }
       }
     )
