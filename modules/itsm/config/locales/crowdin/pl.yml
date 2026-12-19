@@ -63,6 +63,10 @@ pl:
               tls_failed: Nie udało się nawiązać bezpiecznego połączenia z serwerem pocztowym. Sprawdź jego certyfikat.
               unreachable: Nie udało się połączyć z serwerem pocztowym.
               work_package_not_created: Nie udało się utworzyć pakietu roboczego na podstawie wiadomości e-mail. Przyczyną może być na przykład brak wartości domyślnej w wymaganym polu niestandardowym. Wiadomość pozostanie w skrzynce pocztowej, a próba jej przetworzenia zostanie ponowiona. Szczegóły znajdziesz w dziennikach pracowników w OpenProject.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: Host musi być prawidłową nazwą hosta lub adresem IP.
     models:
       itsm/email_message:
         one: Wiadomość e-mail
@@ -109,9 +113,7 @@ pl:
       server_configuration_form:
         encryption: Szyfrowanie
         imap:
-          instruction: 'Skonfiguruj serwer IMAP, aby tworzyć pakiety robocze z przychodzących wiadomości e-mail. OpenProject nie ma mechanizmu zapobiegającego fałszowaniu nadawcy wiadomości e-mail. Upewnij się, że skonfigurowany serwer pocztowy przeprowadza kontrole SPF, DKIM i DMARC oraz umieszcza w kwarantannie wiadomości e-mail, które nie przejdą tych kontroli.
-
-            '
+          instruction: Skonfiguruj serwer IMAP, aby tworzyć pakiety robocze z przychodzących wiadomości e-mail. OpenProject nie ma mechanizmu zapobiegającego fałszowaniu nadawcy wiadomości e-mail. Upewnij się, że skonfigurowany serwer pocztowy przeprowadza kontrole SPF, DKIM i DMARC oraz umieszcza w kwarantannie wiadomości e-mail, które nie przejdą tych kontroli.
           title: Konfiguracja serwera IMAP
         name: Nazwa serwera
         port: Port serwera
@@ -137,26 +139,16 @@ pl:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'Adres e-mail tej skrzynki pocztowej zostanie użyty do ustawienia nagłówka `reply_to` wychodzących e-maili.
-
-            '
+          email_caption: Adres e-mail tej skrzynki pocztowej zostanie użyty do ustawienia nagłówka `reply_to` wychodzących e-maili.
           incoming_email: Poczta przychodząca
-          incoming_email_description: 'Skonfiguruj skrzynkę pocztową IMAP jako pocztę przychodzącą. Pamiętaj, że OpenProject pozostawia w skrzynce odbiorczej e-maile, których nie można przetworzyć, a za przetworzenie pozostałych e-maili odpowiadają administratorzy projektu.
-
-            '
+          incoming_email_description: Skonfiguruj skrzynkę pocztową IMAP jako pocztę przychodzącą. Pamiętaj, że OpenProject pozostawia w skrzynce odbiorczej e-maile, których nie można przetworzyć, a za przetworzenie pozostałych e-maili odpowiadają administratorzy projektu.
         outgoing_mail_configuration_form_component:
           outgoing_email: Poczta wychodząca
           outgoing_email_description: Skonfiguruj dane serwera SMTP dla wychodzących e-maili.
-          sender_email_caption: 'Adres e-mail tej skrzynki pocztowej będzie widoczny jako adres nadawcy wychodzących e-maili.
-
-            '
+          sender_email_caption: Adres e-mail tej skrzynki pocztowej będzie widoczny jako adres nadawcy wychodzących e-maili.
       helpdesk_component:
-        helpdesk_disabled: 'Funkcja help desku jest wyłączona dla całej instancji. Skontaktuj się z administratorem systemu.
-
-          '
-        mail_server_configuration_missing: 'Konfiguracja serwerów pocztowych IMAP i SMTP jest niekompletna lub jej brakuje. Skontaktuj się z administratorem systemu.
-
-          '
+        helpdesk_disabled: Funkcja help desku jest wyłączona dla całej instancji. Skontaktuj się z administratorem systemu.
+        mail_server_configuration_missing: Konfiguracja serwerów pocztowych IMAP i SMTP jest niekompletna lub jej brakuje. Skontaktuj się z administratorem systemu.
         mailbox_configuration: Konfiguracja skrzynki pocztowej
       incoming_mail_configuration_component:
         description: Skonfiguruj skrzynkę pocztową IMAP dla przychodzących e-maili.

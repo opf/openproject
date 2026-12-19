@@ -946,6 +946,7 @@ hy:
               forbidden: Ժամանակադրոշմները պարունակում են արգելված արժեքներ՝ %{values}
               format: "%{message}"
               invalid: Ժամանակադրոշմները պարունակում են անվավեր արժեքներ՝ %{values}
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Հարցումը կարող է փոփոխել միայն դրա սեփականատերը։
           filters:
             custom_fields:
@@ -1557,6 +1558,19 @@ hy:
       removed_date: ջնջվել է %{date} ամսաթիվը
       status_changed: phase changed from %{from} to %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Այս արժեքները կազմաձևված են միջավայրի փոփոխականների միջոցով և հնարավոր չէ խմբագրել այստեղ։
     custom_fields:
@@ -1810,7 +1824,7 @@ hy:
             title: Create custom fields
           JiraCreateLabelsJob:
             title: Create labels
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
@@ -1829,7 +1843,7 @@ hy:
           JiraCreateProjectWorkPackagesJob:
             title: Create work packages for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1856,8 @@ hy:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Fetch custom fields
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Fetch issue types
           JiraFetchPrioritiesJob:
@@ -2063,8 +2079,8 @@ hy:
               rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -2093,8 +2109,8 @@ hy:
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
@@ -2307,12 +2323,44 @@ hy:
           button_more_information: More information
           message: There are important upcoming changes to versions and categories. Please carefully review the following settings.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categories
           planned_changes:
             heading: Planned changes in a future release
             renamed: The “Category” field will be renamed “Categories”.
-            single_value: This field is currently single-value. It will also be converted to allow multiple values.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: You will be able to choose to enable multiple values before this automatic conversion happens.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: I understand that this action is not reversible
           confirm_button: Enable
@@ -2320,6 +2368,11 @@ hy:
           heading: Enable multiple target versions?
           irreversible_notice: Once enabled, it will not be possible to go back to single values.
           title: Enable multiple target versions
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Enable multiple values
@@ -2563,6 +2616,8 @@ hy:
         date: YYYY-MM-DD (միայն ISO 8601 ամսաթիվ)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (ցանկացած համատեղելի ISO 8601 ամսաթիվ և ժամ)
         duration: ISO 8601 տևողություն
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Ակնկալվում էր, որ CONTENT-TYPE-ը կլինի '%{content_type}', սակայն ստացվել է '%{actual}'։
       invalid_format: Անվավեր ձևաչափ '%{property}' հատկության համար՝ ակնկալվում էր '%{expected_format}'-ի նման ձևաչափ, սակայն ստացվել է '%{actual}'։
       invalid_json: Հարցումը հնարավոր չեղավ վերլուծել որպես JSON։
@@ -3615,7 +3670,7 @@ hy:
   error_enterprise_activation_user_limit: Ձեր հաշիվը չհաջողվեց ակտիվացնել (օգտատերերի սահմանաչափը սպառված է)։ Հասանելիություն ստանալու համար խնդրում ենք դիմել Ձեր ադմինիստրատորին։
   error_enterprise_plan_needed: Այս գործողությունը կատարելու համար Ձեզ անհրաժեշտ է %{plan} Enterprise փաթեթը։
   error_enterprise_token_invalid_domain: Enterprise edition-ն ակտիվ չէ։ Ձեր Enterprise թոքենի դոմենը (%{actual}) չի համապատասխանում համակարգի հոսթի անվանը (%{expected})։
-  error_external_authentication_failed_message: Արտաքին նույնականացման ընթացքում սխալ տեղի ունեցավ՝ %{message}
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Այս գրառումը ջնջելը ձախողվեց։
   error_in_dependent: 'Կախյալ օբյեկտը փոփոխելու փորձի ժամանակ սխալ՝ %{dependent_class} #%{related_id} - %{related_subject}՝ %{error}'
   error_in_new_dependent: Կախյալ օբյեկտը ստեղծելու փորձի ժամանակ սխալ՝ %{dependent_class} - %{related_subject}՝ %{error}
@@ -4032,6 +4087,10 @@ hy:
         passed: Հաջողված
         skipped: Բաց թողնված
         warning: Նախազգուշացում
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Mark this view as favorite and add to the saved views sidebar on the left.
@@ -4112,6 +4171,9 @@ hy:
   journals:
     cause_descriptions:
       budget_deleted: Բյուջեն ջնջվել է
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(deleted)"
       import:
         changed_with_diff: "%{field} փոխվել է (%{link})"
@@ -4168,6 +4230,9 @@ hy:
           working: "%{day} այժմ աշխատանքային օր է"
     caused_changes:
       budget_deleted: Բյուջեն ջնջվել է
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Comment retracted
       dates_changed: Ամսաթվերը փոխվել են
       default_attribute_written: Միայն ընթերցելի հատկանիշները գրանցվել են
@@ -4215,6 +4280,7 @@ hy:
   label_add_columns: Ավելացնել ընտրված սյունակները
   label_add_edit_translations: Ավելացնել և խմբագրել թարգմանությունները
   label_add_note: Ավելացնել նշում
+  label_add_project: Add project
   label_add_projects: Ավելացնել նախագծեր
   label_add_related_work_packages: Ավելացնել կապակցված աշխատանքային փաթեթներ
   label_add_subtask: Ավելացնել ենթաառաջադրանք
@@ -5979,6 +6045,7 @@ hy:
   permission_export_work_packages: Արտահանել աշխատանքային փաթեթները
   permission_header_for_project_module_work_package_tracking: Աշխատանքային փաթեթներ և Գանտի գծապատկերներ
   permission_import_work_packages: Import work packages
+  permission_introspection: Ընթերցել OpenProject-ի աշխատող միջուկի տարբերակը և կառուցման SHA-ն
   permission_invite_members_by_email: Հրավիրել անդամներ էլ. փոստով
   permission_invite_members_by_email_explanation: 'Թույլ է տալիս օգտատերերին էլ. փոստով հրավիրել նոր անդամներ։ Հրավիրված օգտատերերը կստանան էլ. նամակ՝ գաղտնաբառը սահմանելու և հաշիվն ակտիվացնելու հղումով։ Կախված է անդամներին կառավարելու թույլտվությունից
 
@@ -6918,6 +6985,7 @@ hy:
   setting_work_package_done_ratio_status_caption_html: Յուրաքանչյուր կարգավիճակ ունի իր հետ կապված <i>Կատարման %</i> արժեք։ Կարգավիճակի փոփոխությունը կփոխի <i>Կատարման %</i>-ը։
   setting_work_package_list_default_highlighted_attributes: Տեղում ընդգծված կանխադրված հատկանիշներ
   setting_work_package_list_default_highlighting_mode: Կանխադրված ընդգծման ռեժիմ
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Multiple target versions
   setting_work_package_properties: Աշխատանքային փաթեթի հատկություններ
   setting_work_package_startdate_is_adddate: Օգտագործել ընթացիկ ամսաթիվը որպես նոր աշխատանքային փաթեթների սկզբի ամսաթիվ

@@ -1,23 +1,3 @@
-#-- copyright
-# OpenProject is an open source project management software.
-# Copyright (C) the OpenProject GmbH
-# This program is free software; you can redistribute it and/or
-# modify it under the terms of the GNU General Public License version 3.
-# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
-# Copyright (C) 2006-2013 Jean-Philippe Lang
-# Copyright (C) 2010-2013 the ChiliProject Team
-# This program is free software; you can redistribute it and/or
-# modify it under the terms of the GNU General Public License
-# as published by the Free Software Foundation; either version 2
-# of the License, or (at your option) any later version.
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-# You should have received a copy of the GNU General Public License
-# along with this program. If not, see <https://www.gnu.org/licenses/>.
-# See COPYRIGHT and LICENSE files for more details.
-#++
 ---
 zh-TW:
   activerecord:
@@ -238,6 +218,7 @@ zh-TW:
       blank_in_timeframe: 此使用者在所選時間範圍內沒有被分配的任務。
       hidden_work_package: 您無法查看此任務
       title: 使用率
+      total_time: 共 %{hours}
     user_card_list:
       add_user_dialog:
         title: 新增使用者
@@ -272,7 +253,6 @@ zh-TW:
         manual_description: 將使用者加入此檢視，即可查看他們隨時間變化的分配情形。
         title: 沒有可顯示的使用者
       no_work_schedule: 此使用者沒有規劃工作排程
-      no_working_time: No working time in this period
       overbooked: 此使用者在所選期間的分配超量。
       overbooked_tooltip:
         dates: "%{dates} 超出工作時數"

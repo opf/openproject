@@ -946,6 +946,7 @@ es:
               forbidden: 'Las marcas de tiempo contienen valores prohibidos: %{values}'
               format: "%{message}"
               invalid: 'Las marcas de tiempo contienen valores no válidos: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: La vista sólo puede ser modificada por su propietario.
           filters:
             custom_fields:
@@ -1557,6 +1558,19 @@ es:
       removed_date: fecha de eliminación %{date}
       status_changed: la fase ha cambiado de %{from} a %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Estos valores se configuran mediante variables de entorno y no se pueden editar aquí.
     custom_fields:
@@ -1810,7 +1824,7 @@ es:
             title: Crear campos personalizados
           JiraCreateLabelsJob:
             title: Crear etiquetas
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Crear relaciones principal-secundaria para «%{jira_project_name}»
           JiraCreatePrioritiesJob:
             title: Crear prioridades
@@ -1829,7 +1843,7 @@ es:
           JiraCreateProjectWorkPackagesJob:
             title: Crear paquetes de trabajo para «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: Crear relaciones para «%{jira_project_name}»
+            title: Crear otras relaciones para «%{jira_project_name}»
           JiraCreateSprintsJob:
             title: Crear sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1856,8 @@ es:
             title: Descargar archivos adjuntos de paquetes de trabajo para «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: Obtener campos personalizados
+          JiraFetchEpicChildrenJob:
+            title: Obtener elementos secundarios de épicas
           JiraFetchIssueTypesJob:
             title: Obtener tipos de incidencias
           JiraFetchPrioritiesJob:
@@ -2063,8 +2079,8 @@ es:
               rest_line_text: ''
               title: Obtener configuración de Jira
             '10':
-              rest_line_text: Creando relaciones para %{projects_number} proyectos más
-              title: Crear relaciones
+              rest_line_text: Creando otras relaciones para %{projects_number} proyectos más
+              title: Crear otras relaciones
             '11':
               rest_line_text: Creando registros de tiempo para %{projects_number} proyectos más
               title: Crear registros de tiempo
@@ -2093,8 +2109,8 @@ es:
               rest_line_text: Creando paquetes de trabajo para %{projects_number} proyectos más
               title: Crear paquetes de trabajo
             '9':
-              rest_line_text: Creando relaciones principal-secundaria a partir de subtareas para %{projects_number} proyectos más
-              title: Crear relaciones principal-secundaria a partir de subtareas
+              rest_line_text: Creando relaciones principal-secundaria para %{projects_number} proyectos más
+              title: Crear relaciones principal-secundaria
       test:
         basic_auth_password_invalid: Contraseña de autenticación básica no válida. Compruebe sus credenciales en la configuración.
         basic_auth_username_invalid: Nombre de usuario de autenticación básica no válido. Compruebe sus credenciales en la configuración.
@@ -2307,12 +2323,44 @@ es:
           button_more_information: Más información
           message: Se aproximan cambios importantes en las versiones y las categorías. Le rogamos que revise atentamente los siguientes ajustes.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categorías
           planned_changes:
             heading: Cambios previstos en un lanzamiento futuro
             renamed: El campo «Categoría» pasará a denominarse «Categorías».
-            single_value: Actualmente, este campo solo admite un valor. También se modificará para que admita varios valores.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Podrá optar por habilitar varios valores antes de que se produzca este cambio automático.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Entiendo que esta acción es irreversible
           confirm_button: Habilitar
@@ -2320,6 +2368,11 @@ es:
           heading: "¿Habilitar múltiples versiones de destino?"
           irreversible_notice: Una vez que active esta opción, no se podrá volver a los valores individuales.
           title: Activación de múltiples versiones de destino
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Habilitar múltiples valores
@@ -2565,6 +2618,8 @@ es:
         date: AAAA-MM-DD (ISO 8601 fecha solamente)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (cualquier valor de fecha/hora compatible con el formato ISO 8601)
         duration: Duración de la ISO 8601
+      insufficient_scope: 'El token de acceso utilizado para esta solicitud no concede acceso a este recurso. Solo concede los siguientes ámbitos: %{granted}, pero esta solicitud requiere el ámbito «%{required}».'
+      insufficient_scope_any: 'El token de acceso utilizado para esta solicitud no concede acceso a este recurso. Solo concede los siguientes ámbitos: %{granted}, pero esta solicitud requiere uno de los ámbitos %{accepted}.'
       invalid_content_type: Se esperaba que el CONTENT-TYPE fuera '%{content_type}' pero se obtuvo '%{actual}'.
       invalid_format: 'Formato inválido para la propiedad ''%{property}'': Formato esperado como ''%{expected_format}'', pero se recibió ''%{actual}''.'
       invalid_json: La solicitud no se pudo analizar como JSON.
@@ -3613,7 +3668,7 @@ es:
   error_enterprise_activation_user_limit: Su cuenta no puede ser activada (se alcanzó el límite del usuario). Por favor, contacte su administrador para obtener acceso.
   error_enterprise_plan_needed: Necesita el plan Enterprise %{plan} para realizar esta acción.
   error_enterprise_token_invalid_domain: Enterprise no está activo. Su dominio del token de Enterprise (%{actual}) no coincide con el nombre de host del sistema (%{expected}).
-  error_external_authentication_failed_message: 'Se ha producido un error durante la autenticación externa: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: No se puede eliminar esta entrada.
   error_in_dependent: 'Error al intentar alterar el objeto dependiente: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error al crear el objeto dependiente: %{dependent_class} - %{related_subject}: %{error}'
@@ -4028,6 +4083,10 @@ es:
         passed: Aprobado
         skipped: Omitido
         warning: Alerta
+    summary_component:
+      last_check: 'Última comprobación: %{datetime}'
+      open_report: Abrir informe completo de salud
+      run_checks: Realizar comprobaciones ahora
   help_texts:
     views:
       favoured: Marque esta vista como favorita y agréguela a la barra lateral de vistas guardadas de la izquierda.
@@ -4108,6 +4167,9 @@ es:
   journals:
     cause_descriptions:
       budget_deleted: Se ha eliminado el presupuesto
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(eliminado)"
       import:
         changed_with_diff: "%{field} modificado (%{link})"
@@ -4164,6 +4226,9 @@ es:
           working: "%{day} es ahora laboral"
     caused_changes:
       budget_deleted: Se ha eliminado el presupuesto
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Comentario retirado
       dates_changed: Cambio de fechas
       default_attribute_written: Atributos de solo lectura escritos
@@ -4211,6 +4276,7 @@ es:
   label_add_columns: Agregar columnas seleccionadas
   label_add_edit_translations: Añadir y editar traducciones
   label_add_note: Añadir una nota
+  label_add_project: Add project
   label_add_projects: Añadir proyectos
   label_add_related_work_packages: Añadir paquetes de trabajo relacionados
   label_add_subtask: Agregar subtarea
@@ -5974,6 +6040,7 @@ es:
   permission_export_work_packages: Exportar Paquetes de Trabajo
   permission_header_for_project_module_work_package_tracking: Paquetes de trabajo y diagramas de Gantt
   permission_import_work_packages: Importar paquetes de trabajo
+  permission_introspection: Leer la versión del núcleo de OpenProject en ejecución y construir SHA
   permission_invite_members_by_email: Invitar a miembros por correo electrónico
   permission_invite_members_by_email_explanation: 'Permite a los usuarios invitar a nuevos miembros por correo electrónico. Los usuarios invitados recibirán un correo electrónico con un enlace para establecer su contraseña y activar su cuenta. Depende del permiso para gestionar miembros
 
@@ -6909,6 +6976,7 @@ es:
   setting_work_package_done_ratio_status_caption_html: Cada estado tiene asociado un valor de <i>% completado</i>. El cambio de estado modificará el <i>% completado</i>.
   setting_work_package_list_default_highlighted_attributes: Atributos resaltados en línea predeterminados
   setting_work_package_list_default_highlighting_mode: Modo de resaltado predeterminado
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Múltiples versiones de destino
   setting_work_package_properties: Propiedades de paquete de trabajo
   setting_work_package_startdate_is_adddate: Usar fecha actual como fecha de inicio para nuevos paquetes de trabajo
@@ -8327,7 +8395,7 @@ es:
           automatic_with_children: Fechas determinadas por paquetes de trabajo secundarios.
           automatic_with_predecessor: La fecha de inicio la fija un predecesor.
           manual_mobile: Programado manualmente.
-          manually_scheduled: Programado manualmente. No afectadas por relaciones.
+          manually_scheduled: Programado manualmente. Fechas no afectadas por relaciones.
       blankslate:
         description: Para activar la programación automática, este paquete de trabajo debe tener al menos un predecesor. Entonces se programará automáticamente para que comience después del predecesor más cercano.
         title: Sin predecesores

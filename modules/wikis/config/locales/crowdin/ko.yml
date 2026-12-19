@@ -89,9 +89,6 @@ ko:
         show_redirect_uri: 리디렉션 URI 표시
       side_panel:
         health_status_component:
-          last_check: '마지막 검사: %{datetime}'
-          open_report: 전체 상태 보고서 열기
-          run_checks: 지금 검사 실행
           title: 상태 보고서
       wiki_provider_list_component:
         label_creation_time: 생성됨

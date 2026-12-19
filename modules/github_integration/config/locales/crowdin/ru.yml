@@ -72,7 +72,6 @@ ru:
   label_github_webhook_secret: Секрет вебхука
   notice_deploy_target_created: Цель установки создана
   notice_deploy_target_destroyed: Цель установки удалена
-  permission_introspection: Ознакомьтесь с версией ядра OpenProject и сборкой SHA
   permission_show_github_content: Показать контент GitHub
   plugin_openproject_github_integration:
     description: Интегрирует OpenProject и GitHub для лучшего рабочего процесса
