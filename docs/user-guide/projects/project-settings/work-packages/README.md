@@ -123,9 +123,13 @@ New work package custom fields are created by administrators in the [system admi
 
 ## Work package internal comments (Enterprise add-on)
 
-Under the **Internal comments** tab you can enable internal comments for the project. Simply check the **Enable internal comments** checkbox and **Save** your changes. Once enabled, users with necessary permissions will be able to [add internal comments](../../../activity/#internal-comments-enterprise-add-on) under work package activity tab.
+[feature: internal_comments ]
+
+Under the **Internal comments** tab you can enable internal comments for the project. Simply check the **Enable internal comments** checkbox and **Save** your changes. Once enabled, users with necessary permissions will be able to add internal comments under [work package activity tab](../../../work-packages/edit-work-package/#internal-comments-enterprise-add-on).
+
+> [!TIP]
+> In new projects, this checkbox is already selected if the instance-wide default is active. You can clear it to turn internal comments off for this project. Administrators can change the default under [Administration → Projects → New project](../../../../system-admin-guide/projects/new-project/).
+
+
 
 ![Internal comments settings in OpenProject project settings](openproject_user_guide_project_settings_work_packages_internal_comments.png)
-
-> [!NOTE]
-> Internal comments are an Enterprise add-on and can only be used with [Enterprise cloud](../../../../enterprise-guide/enterprise-cloud-guide/) or [Enterprise on-premises](../../../../enterprise-guide/enterprise-cloud-guide/). An upgrade from the free Community edition is easily possible.
