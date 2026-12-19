@@ -27,23 +27,21 @@
 
 import { booleanAttribute, numberAttribute } from '@angular/core';
 
-export function stringAttribute(fallback:string):(value:string|null|undefined) => string {
-  return (value) => value ?? fallback;
+export type RawInputValue = string|null|undefined;
+
+export function stringAttribute<F extends string|undefined = undefined>(fallback?:F):(value:RawInputValue) => string|F {
+  return (value) => value ?? (fallback as F);
 }
 
-export function optionalStringAttribute():(value:string|null|undefined) => string|undefined {
-  return (value) => value ?? undefined;
-}
-
-export function booleanAttributeOr(fallback:boolean):(value:boolean|string|null|undefined) => boolean {
+export function booleanAttributeOr(fallback:boolean):(value:boolean|RawInputValue) => boolean {
   return (value) => (value === null || value === undefined ? fallback : booleanAttribute(value));
 }
 
-export function numberAttributeOr(fallback:number):(value:number|string|null|undefined) => number {
+export function numberAttributeOr(fallback:number):(value:number|RawInputValue) => number {
   return (value) => (value === null || value === undefined ? fallback : numberAttribute(value, fallback));
 }
 
-export function jsonAttribute<T extends object|number|boolean|null>(fallback:T):(value:T|string|null|undefined) => T {
+export function jsonAttribute<T extends object|number|boolean|null>(fallback:T):(value:T|RawInputValue) => T {
   return (value) => {
     if (value === null || value === undefined) {
       return fallback;
@@ -61,7 +59,7 @@ export function jsonAttribute<T extends object|number|boolean|null>(fallback:T):
   };
 }
 
-export function dateAttribute():(value:Date|string|null|undefined) => Date|null {
+export function dateAttribute():(value:Date|RawInputValue) => Date|null {
   return (value) => {
     if (value instanceof Date) {
       return value;
@@ -79,6 +77,6 @@ export function dateAttribute():(value:Date|string|null|undefined) => Date|null 
 export function enumAttribute<const T extends readonly string[], F extends T[number]|undefined>(
   allowed:T,
   fallback:F,
-):(value:string|null|undefined) => T[number]|F {
+):(value:RawInputValue) => T[number]|F {
   return (value) => allowed.find((option) => option === value) ?? fallback;
 }

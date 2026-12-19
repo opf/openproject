@@ -32,9 +32,9 @@ import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import {
-  booleanAttributeOr, enumAttribute, jsonAttribute, optionalStringAttribute, stringAttribute,
+  booleanAttributeOr, enumAttribute, jsonAttribute, stringAttribute,
 } from 'core-app/shared/helpers/angular/attribute-inputs';
-import { AVATAR_SIZES, AvatarOptions, AvatarSize, HoverCardOptions, NameOptions, PrincipalRendererService } from './principal-renderer.service';
+import { AVATAR_SIZES, AvatarOptions, HoverCardOptions, NameOptions, PrincipalRendererService } from './principal-renderer.service';
 import { PrincipalLike } from './principal-types';
 import { PrincipalType } from 'core-app/shared/components/principal/principal-helper';
 import { PrincipalsResourceService } from 'core-app/core/state/principals/principals.service';
@@ -63,15 +63,15 @@ export class OpPrincipalComponent {
   readonly timezoneService = inject(TimezoneService);
   readonly cdRef = inject(ChangeDetectorRef);
 
-  readonly principal = input<PrincipalLike|null, PrincipalLike|string|null|undefined>(null, { transform: jsonAttribute<PrincipalLike|null>(null) });
+  readonly principal = input(null, { transform: jsonAttribute<PrincipalLike|null>(null) });
 
   readonly hideAvatar = input(false, { transform: booleanAttributeOr(false) });
 
-  readonly avatarImageAltText = input<string|undefined, string|null|undefined>(undefined, { transform: optionalStringAttribute() });
+  readonly avatarImageAltText = input(undefined, { transform: stringAttribute() });
 
-  readonly avatarImageUrl = input<string|undefined, string|null|undefined>(undefined, { transform: optionalStringAttribute() });
+  readonly avatarImageUrl = input(undefined, { transform: stringAttribute() });
 
-  readonly avatarFallbackImageUrl = input<string|undefined, string|null|undefined>(undefined, { transform: optionalStringAttribute() });
+  readonly avatarFallbackImageUrl = input(undefined, { transform: stringAttribute() });
 
   readonly hideName = input(false, { transform: booleanAttributeOr(false) });
 
@@ -79,9 +79,7 @@ export class OpPrincipalComponent {
 
   readonly link = input(true, { transform: booleanAttributeOr(true) });
 
-  readonly size = input<AvatarSize, string|null|undefined>('default', {
-    transform: enumAttribute(AVATAR_SIZES, 'default'),
-  });
+  readonly size = input('default', { transform: enumAttribute(AVATAR_SIZES, 'default') });
 
   readonly avatarClasses = input('', { transform: stringAttribute('') });
 
