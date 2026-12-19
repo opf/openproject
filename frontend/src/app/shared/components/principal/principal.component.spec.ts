@@ -28,7 +28,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { onTestFinished, vi, type Mock } from 'vitest';
-import { refreshAttributeInputs } from 'core-turbo/openproject-custom-element';
+import { ATTRIBUTE_INPUTS_RECREATED_EVENT, refreshAttributeInputs } from 'core-turbo/openproject-custom-element';
 import { defineTestCustomElement, TestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
@@ -176,11 +176,15 @@ describe('OpPrincipalComponent', () => {
         container.append(Object.assign(document.createElement('span'), { className: 'rendered' }));
       });
       await element.set('link', 'true');
+      const recreated = vi.fn();
+      element.element.addEventListener(ATTRIBUTE_INPUTS_RECREATED_EVENT, recreated);
       element.element.remove();
       await new Promise((resolve) => { setTimeout(resolve, 20); });
       document.body.append(element.element);
 
       await element.set('hide-name', '');
+
+      expect(recreated).toHaveBeenCalledOnce();
 
       const [, renderedPrincipal, name] = lastCall();
       expect(renderedPrincipal).toEqual({ name: 'Ann', href: '/api/v3/users/1', id: 1 });

@@ -26,7 +26,13 @@
 //++
 
 import { onTestFinished } from 'vitest';
-import { hasAttributeInputs, isOpenProjectCustomElement, refreshAttributeInputs, withAttributeInputs } from './openproject-custom-element';
+import {
+  ATTRIBUTE_INPUTS_RECREATED_EVENT,
+  hasAttributeInputs,
+  isOpenProjectCustomElement,
+  refreshAttributeInputs,
+  withAttributeInputs,
+} from './openproject-custom-element';
 
 describe('isOpenProjectCustomElement', () => {
   it('returns true for an element whose tag starts with OPCE-', () => {
@@ -142,7 +148,14 @@ describe('withAttributeInputs', () => {
   const Wrapped = withAttributeInputs(RecordingElement);
   customElements.define('opce-test-with-attribute-inputs', Wrapped);
 
+  let recreated:EventTarget[];
+
   function connect():RecordingElement {
+    recreated = [];
+    const onRecreated = (event:Event) => recreated.push(event.target!);
+    document.addEventListener(ATTRIBUTE_INPUTS_RECREATED_EVENT, onRecreated);
+    onTestFinished(() => document.removeEventListener(ATTRIBUTE_INPUTS_RECREATED_EVENT, onRecreated));
+
     const element = document.createElement('opce-test-with-attribute-inputs') as RecordingElement;
     element.setAttribute('name', 'Ann');
     element.setAttribute('title', 'unobserved');
@@ -159,6 +172,7 @@ describe('withAttributeInputs', () => {
     const element = connect();
 
     expect(element.changes).toEqual([['name', 'Ann'], ['connected', null]]);
+    expect(recreated).toEqual([]);
   });
 
   it('leaves a reconnection before the component is destroyed alone', () => {
@@ -169,6 +183,7 @@ describe('withAttributeInputs', () => {
     document.body.append(element);
 
     expect(element.changes).toEqual([['connected', null]]);
+    expect(recreated).toEqual([]);
   });
 
   it('drops the spent destroy timer and passes the observed attributes again once the component is destroyed', () => {
@@ -181,5 +196,6 @@ describe('withAttributeInputs', () => {
 
     expect(element.ngElementStrategy.scheduledDestroyFn).toBeNull();
     expect(element.changes).toEqual([['name', 'Ann'], ['connected', null]]);
+    expect(recreated).toEqual([element]);
   });
 });

@@ -33,6 +33,8 @@ export function isOpenProjectCustomElement(node:EventTarget | null):node is HTML
 
 export const ATTRIBUTE_INPUTS_MARKER = 'opAttributeInputs';
 
+export const ATTRIBUTE_INPUTS_RECREATED_EVENT = 'op-dispatched:custom-element:recreated';
+
 interface AttributeInputsElementClass extends CustomElementConstructor {
   [ATTRIBUTE_INPUTS_MARKER]:true;
   observedAttributes:readonly string[];
@@ -62,7 +64,8 @@ export function withAttributeInputs(base:AttributeInputsHostClass):AttributeInpu
       // The new component would also miss the attribute values its predecessor consumed.
       // https://github.com/angular/angular/issues/64229
       const strategy = (this as unknown as { ngElementStrategy?:ElementStrategyInternals }).ngElementStrategy;
-      if (this.#connectedBefore && strategy?.componentRef === null) {
+      const recreating = this.#connectedBefore && strategy?.componentRef === null;
+      if (recreating) {
         strategy.scheduledDestroyFn = null;
         base.observedAttributes.forEach((name) => {
           const value = this.getAttribute(name);
@@ -72,6 +75,11 @@ export function withAttributeInputs(base:AttributeInputsHostClass):AttributeInpu
 
       this.#connectedBefore = true;
       super.connectedCallback();
+
+      // The new component clears the host, including children other code added.
+      if (recreating) {
+        this.dispatchEvent(new Event(ATTRIBUTE_INPUTS_RECREATED_EVENT, { bubbles: true }));
+      }
     }
   };
 }
