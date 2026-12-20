@@ -356,7 +356,12 @@ export abstract class EditForm<T extends HalResource = HalResource> {
       // lock-version conflict when the resource was modified elsewhere) through the
       // same notification path the awaited code-path uses — otherwise the user would
       // open the editor without ever being told their copy is stale.
-      change.getForm().catch((error:unknown) => {
+      change.getForm().catch(async (error:unknown) => {
+        // A copy that is only stale (nobody changed what this user changes) moves onto the
+        // current version instead of showing the conflict.
+        if (await this.halEditing.rebaseAfterConflict(change, error)) {
+          return;
+        }
         console.error('Background form load failed for %s: %o', fieldName, error);
         notification.handleRawError(error, this.resource);
       });

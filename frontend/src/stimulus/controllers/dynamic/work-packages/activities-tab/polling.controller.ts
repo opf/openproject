@@ -26,6 +26,7 @@
 //++
 
 import type { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
+import type { ConfigurationService } from 'core-app/core/config/configuration.service';
 import type { TurboRequestsService } from 'core-app/core/turbo/turbo-requests.service';
 import { useAngularServices, type PickedServices, type ServiceKey } from 'core-stimulus/mixins/use-angular-services';
 import { TurboRequestError } from 'core-turbo/turbo-request-error';
@@ -33,7 +34,7 @@ import type AutoScrollingController from './auto-scrolling.controller';
 import BaseController from './base.controller';
 
 export default class PollingController extends BaseController {
-  static services:ServiceKey[] = ['turboRequests', 'apiV3Service'];
+  static services:ServiceKey[] = ['turboRequests', 'apiV3Service', 'configurationService'];
 
   static outlets = ['work-packages--activities-tab--auto-scrolling'];
   declare readonly workPackagesActivitiesTabAutoScrollingOutlet:AutoScrollingController;
@@ -57,7 +58,8 @@ export default class PollingController extends BaseController {
 
   declare turboRequests:TurboRequestsService;
   declare apiV3Service:ApiV3Service;
-  declare services:Promise<PickedServices<'turboRequests'|'apiV3Service'>>;
+  declare configurationService:ConfigurationService;
+  declare services:Promise<PickedServices<'turboRequests'|'apiV3Service'|'configurationService'>>;
 
   // A poll failing with one of these statuses can only repeat the same failure
   // (the session or the work package's visibility is gone), so polling halts
@@ -68,6 +70,7 @@ export default class PollingController extends BaseController {
   private pollingHalted = false;
   private intervalId:number;
   private abortController = new AbortController();
+  private refreshWhenIdleId:number|null = null;
 
   initialize() {
     super.initialize();
@@ -84,6 +87,7 @@ export default class PollingController extends BaseController {
   disconnect() {
     this.removeEventListeners();
     this.stopPolling();
+    this.stopRefreshWhenIdle();
   }
 
   handleWorkPackageUpdate(_event?:Event):void {
@@ -250,6 +254,12 @@ export default class PollingController extends BaseController {
 
   private safeUpdateWorkPackageForms() {
     if (this.anyInlineEditActiveInWpSingleView()) {
+      // With concurrent edits merged, the open edit is saved unless it touches what the other
+      // user changed (the save reports that conflict), so refresh once editing ends instead.
+      if (this.concurrentEditMergeEnabled()) {
+        this.refreshWhenIdle();
+        return;
+      }
       this.showConflictFlashMessage();
     } else {
       this.updateWorkPackageForms();
@@ -281,6 +291,28 @@ export default class PollingController extends BaseController {
       return wpSingleViewElement.querySelector('.inline-edit--active-field') !== null;
     }
     return false;
+  }
+
+  private concurrentEditMergeEnabled():boolean {
+    return this.configurationService.activeFeatureFlags.includes('workPackageConcurrentEditMerge');
+  }
+
+  private refreshWhenIdle() {
+    if (this.refreshWhenIdleId !== null) return;
+
+    this.refreshWhenIdleId = window.setInterval(() => {
+      if (!this.anyInlineEditActiveInWpSingleView()) {
+        this.stopRefreshWhenIdle();
+        this.updateWorkPackageForms();
+      }
+    }, 2000);
+  }
+
+  private stopRefreshWhenIdle() {
+    if (this.refreshWhenIdleId !== null) {
+      window.clearInterval(this.refreshWhenIdleId);
+      this.refreshWhenIdleId = null;
+    }
   }
 
   private showConflictFlashMessage() {
