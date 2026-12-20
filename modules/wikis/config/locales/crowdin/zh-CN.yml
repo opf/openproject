@@ -97,9 +97,6 @@ zh-CN:
         show_redirect_uri: 显示重定向 URI
       side_panel:
         health_status_component:
-          last_check: 上次检查时间：%{datetime}
-          open_report: 打开完整的健康报告
-          run_checks: 立即运行检查
           title: 健康状态报告
       wiki_provider_list_component:
         label_creation_time: 创建时间
