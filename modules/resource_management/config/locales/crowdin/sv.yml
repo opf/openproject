@@ -278,7 +278,7 @@ sv:
         manual_description: Lägg till användare i den här vyn för att se deras tilldelning över tid.
         title: Inga användare att visa
       no_work_schedule: Inget arbetsschema planerat för den här användaren
-      no_working_time: No working time in this period
+      no_working_time: Ingen arbetstid under den här perioden
       overbooked: Den här användaren är övertilldelad under den valda perioden.
       overbooked_tooltip:
         dates: Beyond working hours on %{dates}

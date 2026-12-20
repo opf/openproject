@@ -278,7 +278,7 @@ da:
         manual_description: Føj brugere til visningen for at se deres fordeling over tid.
         title: Ingen brugere at vise
       no_work_schedule: Der er ikke planlagt nogen arbejdsplan for brugeren
-      no_working_time: No working time in this period
+      no_working_time: Ingen arbejdstid i perioden
       overbooked: Brugeren er overbooket i den valgte periode.
       overbooked_tooltip:
         dates: Ud over arbejdstiden %{dates}

@@ -12,8 +12,8 @@ sv:
       models:
         grids/grid:
           end_before_start: slutvärdet måste vara större än startvärdet.
-          invalid_query: reference a query that does not belong to you and the project.
-          query_unchangeable: cannot have their query replaced once it is set.
+          invalid_query: referera till en fråga som varken tillhör dig eller projektet.
+          query_unchangeable: frågan kan inte bytas ut när den väl har angetts.
           outside: är utanför nätet.
           overlaps: överlappar.
     models:
