@@ -26,7 +26,7 @@
 //++
 
 import { ApiV3GettableResource, ApiV3ResourceCollection } from 'core-app/core/apiv3/paths/apiv3-resource';
-import { ApiV3QueryPaths } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-paths';
+import { ApiV3QueryPaths, default_excludes } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-paths';
 import { QueryResource } from 'core-app/features/hal/resources/query-resource';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { ApiV3QueryForm } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-form';
@@ -37,7 +37,6 @@ import { CollectionResource } from 'core-app/features/hal/resources/collection-r
 import { ApiV3ListParameters, listParamsString } from 'core-app/core/apiv3/paths/apiv3-list-resource.interface';
 import { QueryFiltersService } from 'core-app/features/work-packages/components/wp-query/query-filters.service';
 import { HalPayloadHelper } from 'core-app/features/hal/schemas/hal-payload.helper';
-import { HTTPClientParamMap } from 'core-app/features/hal/http/http.interfaces';
 
 export class ApiV3QueriesPaths extends ApiV3ResourceCollection<QueryResource, ApiV3QueryPaths> {
   @LazyInject() private queryFilters:QueryFiltersService;
@@ -89,7 +88,11 @@ export class ApiV3QueriesPaths extends ApiV3ResourceCollection<QueryResource, Ap
 
     return this
       .halResourceService
-      .get<QueryResource>(path, queryData as HTTPClientParamMap);
+      .get<QueryResource>(path, {
+        ...queryData,
+        exclude: default_excludes.join(',')
+      }
+    );
   }
 
   /**
@@ -98,11 +101,13 @@ export class ApiV3QueriesPaths extends ApiV3ResourceCollection<QueryResource, Ap
    * @param params
    */
   public parameterised(params:object):Observable<QueryResource> {
-    return this.halResourceService
-      .get<QueryResource>(
-        this.default.path,
-        params as HTTPClientParamMap,
-      );
+    return this
+      .halResourceService
+      .get<QueryResource>(this.default.path, {
+        ...params,
+        exclude: default_excludes.join(',')
+      }
+    );
   }
 
   /**

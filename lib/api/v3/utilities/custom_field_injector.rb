@@ -292,7 +292,8 @@ module API
                           getter: property_value_getter_for(custom_field),
                           setter: property_value_setter_for(custom_field),
                           cache_if: config[:cache_if],
-                          render_nil: true
+                          render_nil: true,
+                          formattable: custom_field.formattable?
 
           if custom_field.calculated_value?
             @class.property :"#{custom_field.attribute_name}_errors",
