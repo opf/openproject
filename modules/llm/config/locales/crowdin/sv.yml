@@ -26,13 +26,13 @@ sv:
       llm_model:
         admin_context_window: Context window
         capability_custom_dimensions: Custom dimensions
-        capability_function_calling: Tool calling
-        capability_reasoning: Reasoning
-        capability_structured_output: Structured output
-        capability_vision: Vision
+        capability_function_calling: Verktygsanrop
+        capability_reasoning: Resonemang
+        capability_structured_output: Strukturerad utdata
+        capability_vision: Bildförståelse
         display_name: Display name
         embedding_vector_dimensions: Dimensions
-        manual: Entered by hand
+        manual: Manuellt tillagd
         raw_metadata: Metadata
         external: Model name
       semantic_index:
@@ -83,8 +83,8 @@ sv:
         llm_model:
           attributes:
             base:
-              configured_from_env: The environment configures this model as a default, so it cannot be removed or renamed here.
-              discovered: Only models entered by hand can be removed. The LLM server manages the models it reports.
+              configured_from_env: Miljövariablerna anger den här modellen som standard, så den kan inte tas bort eller byta namn här.
+              discovered: Det går bara att ta bort modeller som har lagts till manuellt. LLM-servern hanterar modellerna den rapporterar.
               in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: has capability assertions stored under it that conflict with those of this model.
@@ -224,7 +224,7 @@ sv:
         llm_features_enabled_caption: When turned off, all LLM-backed AI features stop working. The inference providers are kept.
         llm_features_enabled_caption_env: This switch stays locked while the environment sets it.
         server_group: Server
-      header_description: Connect OpenProject to an LLM server and review the models it offers.
+      header_description: Anslut OpenProject till en LLM-server och granska vilka modeller den erbjuder.
       tabs:
         connection: Inference providers
         models: Models
@@ -391,7 +391,7 @@ sv:
     features:
       description_assistant:
         caption: Runs the text actions on work package descriptions.
-        label: Text assistant
+        label: Textassistent
       semantic_search:
         caption: Indexes work packages so they can be found by meaning rather than by keyword.
         label: Semantic search

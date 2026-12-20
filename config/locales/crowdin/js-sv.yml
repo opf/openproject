@@ -109,7 +109,7 @@ sv:
         maintained_with_changes: Upprätthålls med förändringar
         no_longer_meets_filter_criteria: Uppfyller inte längre filterkriterierna
         now_meets_filter_criteria: Uppfyller nu filterkriterierna
-        state_at: State at
+        state_at: Status vid
       show_changes_since: Visa ändringar sedan
       time: Tid
       time_description: 'I din lokala tid: %{datetime}'
@@ -670,11 +670,11 @@ sv:
       date_alerts:
         milestone_date: Milstolpedatum
         overdue: Försenad
-        overdue_since: under %{difference_in_days}.
-        property_is: är i %{difference_in_days}.
+        overdue_since: i %{difference_in_days}.
+        property_is: är om %{difference_in_days}.
         property_is_deleted: är raderad.
         property_today: är idag.
-        property_was: var %{difference_in_days} sedan.
+        property_was: var för %{difference_in_days} sedan.
       no_unread: Inga olästa aviseringar
       reasons:
         assigned: Tilldelad till
@@ -735,12 +735,12 @@ sv:
         timeout: Tidsgräns
     pagination:
       no_other_page: Du befinner dig på den enda sidan.
-      page_navigation: Sidnumrering navigering
+      page_navigation: Navigering mellan sidor
       pages:
         page_number: Sida %{number}
         show_per_page: Visa %{number} per sida
       pages_skipped: Sidor överhoppade.
-      per_page_navigation: Objekt per sida val
+      per_page_navigation: Val av antal objekt per sida
     placeholders:
       default: "-"
       description: 'Beskrivning: Klicka för att redigera...'
@@ -976,7 +976,7 @@ sv:
         removal_label: Borttagen från vyn inom jämförelseperioden
       bulk_actions:
         delete: Massborttagning
-        duplicate: Bulk duplicera
+        duplicate: Duplicera alla markerade
         edit: Massredigering
         move: Massändring av projekt
       button_clear: Rensa
@@ -1040,7 +1040,7 @@ sv:
       label_filter_add: Lägg till filter
       label_filter_by_text: Filtrera efter text
       label_options: Alternativ
-      label_related_information: Related information
+      label_related_information: Relaterad information
       limited_results: Endast %{count} arbetspaket kan visas i manuellt sorteringsläge. Minska antalet resultat genom filtrering eller byt till automatisk sortering.
       message_error_during_bulk_delete: Ett fel uppstod vid försök att ta bort arbetspaket.
       message_successful_bulk_delete: Arbetspaket togs bort.
@@ -1142,15 +1142,15 @@ sv:
           one: "%{count} work package selected."
           other: "%{count} work packages selected."
       sharing:
-        show_all_users: Visa alla användare med vilka arbetspaketet har delats med
+        show_all_users: Visa alla användare som arbetspaketet har delats med
         title: Dela arbetspaket
       table:
         configure_button: Konfigurera arbetspaketstabell
         expansion:
-          hierarchy_collapsed: Hierarchy collapsed.
-          hierarchy_expanded: Hierarchy expanded.
-          relation_collapsed: "%{column} relations collapsed."
-          relation_expanded: "%{column} relations expanded."
+          hierarchy_collapsed: Hierarkin har fällts ihop.
+          hierarchy_expanded: Hierarkin har fällts ut.
+          relation_collapsed: Relationerna i kolumnen %{column} har fällts ihop.
+          relation_expanded: Relationerna i kolumnen %{column} har fällts ut.
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

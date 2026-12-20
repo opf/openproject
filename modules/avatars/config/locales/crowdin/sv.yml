@@ -3,37 +3,37 @@ sv:
   are_you_sure_delete_avatar: Är du säker på att du vill ta bort din avatar?
   avatar_deleted: Avatar har tagits bort.
   avatars:
-    background_color_hint: Leave blank for an automatic color.
-    delete_image: Delete image
-    edit_avatar: Edit avatar
-    image_hint: Choose a JPG, PNG, or GIF. Your image is saved when you select Save.
-    image_required: Choose an image, or select a different avatar option.
-    label_avatar_text: Avatar text
-    label_background_color: Background color
+    background_color_hint: Lämna tomt för automatisk färg.
+    delete_image: Ta bort bild
+    edit_avatar: Redigera profilbild
+    image_hint: Välj en JPG-, PNG- eller GIF-bild. Bilden sparas när du väljer Spara.
+    image_required: Välj en bild eller ett annat alternativ för profilbilden.
+    label_avatar_text: Text på profilbilden
+    label_background_color: Bakgrundsfärg
     label_gravatar: Gravatar
     label_local_avatar: Anpassad avatar
-    label_option: Avatar option
-    manage_gravatar: Manage your image on Gravatar
+    label_option: Alternativ för profilbild
+    manage_gravatar: Hantera din bild på Gravatar
     message_avatar_updated: Profilbilden har ändrats.
-    preview: Preview
-    randomize_color: Randomize color
+    preview: Förhandsgranska
+    randomize_color: Slumpa färg
     settings:
       enable_gravatars: Aktivera användargravatarer
       enable_local_avatars: Aktivera användaranpassade avatarer
       gravatar_default: Standardbild för Gravatar
-    text_avatar_text: Enter up to two characters. Leave blank to use your name's initials.
-    text_invalid_error: Use only visible characters.
-    text_length_error: Enter up to two characters.
+    text_avatar_text: Ange högst två tecken. Lämna tomt för att använda initialerna i ditt namn.
+    text_invalid_error: Använd endast synliga tecken.
+    text_length_error: Ange högst två tecken.
     types:
       gravatar:
-        description: The image registered for your email address on Gravatar
+        description: Bilden som är registrerad för din e-postadress på Gravatar
         label: Gravatar
       image:
-        description: A custom image you can upload to this instance
-        label: Image
+        description: En egen bild som du kan ladda upp till den här instansen
+        label: Bild
       initials:
-        description: Use your name's initials or override them with up to two characters.
-        label: Initials
+        description: Använd initialerna i ditt namn eller ange högst två egna tecken.
+        label: Initialer
   empty_file_error: Vänligen ladda upp en giltig bild (jpg, png, gif)
   error_image_size: Bilden är för stor.
   error_image_upload: Kunde inte spara bilden.

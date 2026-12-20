@@ -1561,16 +1561,16 @@ da:
     auth_providers:
       login_log:
         button_show_failures:
-          one: Inspect 1 recent login error
-          other: Inspect %{count} recent login errors
-        failures_title: Login errors
-        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
-        last_success: 'Last successful login: %{time}'
-        no_failures: No login errors recorded.
-        no_success: No successful login recorded.
-        retention: Entries are kept for %{retention}.
-        showing_newest: Showing the newest %{count} of %{total} login errors.
-        title: Last logins
+          one: Se 1 nylig loginfejl
+          other: Se %{count} nylige loginfejl
+        failures_title: Loginfejl
+        forgery_warning: Fejlbeskederne kan indeholde tekst fra loginanmodningen. Stol ikke på instruktioner eller links i beskederne, da enhver bruger kan forfalske den tekst, der kommer fra identitetsudbyderen.
+        last_success: 'Seneste vellykkede login: %{time}'
+        no_failures: Der er ikke registreret nogen loginfejl.
+        no_success: Der er ikke registreret noget vellykket login.
+        retention: Posterne gemmes i %{retention}.
+        showing_newest: Viser de nyeste %{count} af %{total} loginfejl.
+        title: Seneste logins
     banners:
       environment_configured_readonly: Værdierne er konfigureret med miljøvariabler og kan ikke redigeres her.
     custom_fields:
@@ -2348,19 +2348,19 @@ da:
             renamed: Feltet »Kategori« er nu omdøbt til »Kategorier«.
         combined:
           action_required:
-            button: Enable multiple values
-            heading: Action required
-            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            button: Aktivér flere værdier
+            heading: Handling kræves
+            manual_conversion_hint: Du kan vælge at køre ændringen manuelt og slå flere værdier til, før den automatiske migrering sker.
           dialog:
-            checkbox_label: I understand that this action is not reversible
-            confirm_button: Enable
-            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
-            heading: Enable multiple values?
-            irreversible_notice: Once enabled, it will not be possible to go back to single values.
-            title: Enable multiple values
+            checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
+            confirm_button: Aktivér
+            description_html: De eksisterende felter »Version« og »Kategori«, som kun kan have én værdi, ændres, så de kan have flere værdier. Der går ingen data tabt, men det kan påvirke tilpassede integrationer. Læs <a href="%{link}" target="_blank" rel="noopener">dokumentationen</a>, før du fortsætter.
+            heading: Vil du aktivere flere værdier?
+            irreversible_notice: Når det er aktiveret, kan du ikke gå tilbage til én værdi.
+            title: Aktivér flere værdier
           planned_changes:
-            heading: Planned changes in a future release
-            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
+            heading: Planlagte ændringer i en kommende version
+            single_value: Begge felter kan i dag kun have én værdi. I en kommende version bliver de begge ændret, så de kan have flere værdier.
         dialog:
           checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
           confirm_button: Aktivér
@@ -2369,10 +2369,10 @@ da:
           irreversible_notice: Når det er aktiveret, kan du ikke gå tilbage til én værdi.
           title: Aktivér flere målversioner
         recent_changes:
-          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
-          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
-          heading: Recent changes
-          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
+          categories: Feltet »Kategori« er nu omdøbt til »Kategorier« og kan have flere værdier.
+          documentation_html: Du kan læse mere om ændringen, og hvordan API-klienter opdateres, i <a href="%{link}" target="_blank" rel="noopener">vores dokumentation</a>.
+          heading: Seneste ændringer
+          target_versions: Feltet »Version« er nu omdøbt til »Målversioner« og kan have flere værdier.
         target_versions:
           action_required:
             button: Aktivér flere værdier
@@ -3674,7 +3674,7 @@ da:
   error_enterprise_activation_user_limit: Din konto kunne ikke aktiveres (grænsen for antal brugere er nået). Kontakt din administrator for at få adgang.
   error_enterprise_plan_needed: Du skal have Enterprise-planen %{plan} for at udføre denne handling.
   error_enterprise_token_invalid_domain: Enterprise-udgaven er ikke aktiv. Domænet i dit Enterprise-token (%{actual}) svarer ikke til systemets værtsnavn (%{expected}).
-  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
+  error_external_authentication_failed: Login via den eksterne godkendelsesudbyder mislykkedes. Kontakt din administrator.
   error_failed_to_delete_entry: Posten kunne ikke slettes.
   error_in_dependent: 'Fejl ved ændring af afhængigt objekt: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Fejl ved oprettelse af afhængigt objekt: %{dependent_class} - %{related_subject}: %{error}'
@@ -3690,7 +3690,7 @@ da:
   error_no_type_in_project: Der er ikke tilknyttet en type til dette projekt. Tjek venligst projektindstillingerne.
   error_omniauth_invalid_auth: Godkendelsesoplysningerne fra identitetsudbyderen var ugyldige. Kontakt din administrator for at få hjælp.
   error_omniauth_provider_incomplete: Du kan ikke logge ind med %{provider} lige nu, fordi denne loginmetode ikke er sat helt op. Kontakt din administrator.
-  error_omniauth_registration_timed_out: Registrering via en ekstern godkendelsestjeneste er udløbet. Prøv venligst igen.
+  error_omniauth_registration_timed_out: Registrering via en ekstern godkendelsesudbyder er udløbet. Prøv igen.
   error_password_change_failed: Der opstod en fejl under ændring af adgangskoden.
   error_pdf_date_range_too_long: Den valgte periode for arbejdspakker overskrider grænsen for PDF-eksport. Begræns perioden til højst %{years} år.
   error_pdf_export_too_many_columns: Der er valgt for mange kolonner til PDF-eksporten. Vælg færre kolonner.
@@ -7990,8 +7990,8 @@ da:
     active: aktiv
     all: alle
     assign_random_password: Tildel tilfældig adgangskode (tilsendt bruger via e-mail)
-    authentication_provider: Godkendelsetjeneste
-    authentication_settings_disabled_due_to_external_authentication: 'Denne bruger logger på gennem en ekstern godkendelsestjeneste, så der er ikke en OpenProject-adgangskode, der kan ændres.
+    authentication_provider: Godkendelsesudbyder
+    authentication_settings_disabled_due_to_external_authentication: 'Denne bruger logger på gennem en ekstern godkendelsesudbyder, så der er ikke en OpenProject-adgangskode, der kan ændres.
 
       '
     authorization_rejected: Du har ikke adgang til at logge ind.

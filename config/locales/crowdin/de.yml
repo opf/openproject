@@ -1563,14 +1563,14 @@ de:
         button_show_failures:
           one: Inspect 1 recent login error
           other: Inspect %{count} recent login errors
-        failures_title: Login errors
+        failures_title: Anmeldefehler
         forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
-        last_success: 'Last successful login: %{time}'
-        no_failures: No login errors recorded.
-        no_success: No successful login recorded.
+        last_success: 'Letzte erfolgreiche Anmeldung: %{time}'
+        no_failures: Keine Anmeldefehler aufgezeichnet.
+        no_success: Keine erfolgreiche Anmeldung aufgezeichnet.
         retention: Entries are kept for %{retention}.
         showing_newest: Showing the newest %{count} of %{total} login errors.
-        title: Last logins
+        title: Letzte Anmeldungen
     banners:
       environment_configured_readonly: Diese Werte werden über Umgebungsvariablen konfiguriert und können hier nicht bearbeitet werden.
     custom_fields:
@@ -2330,7 +2330,7 @@ de:
             not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
           dialog:
             checkbox_label: I understand that this action is not reversible
-            confirm_button: Enable
+            confirm_button: Aktivieren
             description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
             heading: Enable multiple categories?
             irreversible_notice: Once enabled, it will not be possible to go back to single values.
@@ -2353,7 +2353,7 @@ de:
             manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
           dialog:
             checkbox_label: I understand that this action is not reversible
-            confirm_button: Enable
+            confirm_button: Aktivieren
             description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
             heading: Enable multiple values?
             irreversible_notice: Once enabled, it will not be possible to go back to single values.
@@ -4174,8 +4174,8 @@ de:
     cause_descriptions:
       budget_deleted: Budget wurde gelöscht
       category_deleted:
-        one: "%{category_names} was deleted"
-        other: "%{category_names} were deleted"
+        one: "%{category_names} wurde gelöscht"
+        other: "%{category_names} wurden gelöscht"
       forum_message_deleted: "(gelöscht)"
       import:
         changed_with_diff: "%{field} geändert (%{link})"
@@ -4233,8 +4233,8 @@ de:
     caused_changes:
       budget_deleted: Budget wurde gelöscht
       category_deleted:
-        one: 'Category removed:'
-        other: 'Categories removed:'
+        one: 'Kategorie entfernt:'
+        other: 'Kategorien entfernt:'
       comment_retracted: Kommentar zurückgezogen
       dates_changed: Datum geändert
       default_attribute_written: Nur-Lese-Attribute wurde geschrieben
@@ -4282,7 +4282,7 @@ de:
   label_add_columns: Ausgewählte Spalten hinzufügen
   label_add_edit_translations: Hinzufügen und Bearbeiten von Übersetzungen
   label_add_note: Kommentar hinzufügen
-  label_add_project: Add project
+  label_add_project: Projekt hinzufügen
   label_add_projects: Projekte hinzufügen
   label_add_related_work_packages: Zugehöriges Arbeitspaket hinzufügen
   label_add_subtask: Unteraufgabe hinzufügen
