@@ -193,6 +193,5 @@ RSpec.describe "Setting up several inference providers",
     within_test_selector("llm-inference-provider--delete-dialog") { click_on I18n.t(:button_delete) }
 
     expect(page).to have_test_selector("llm-inference-provider--blank-new-button")
-    expect(page).to have_no_test_selector("llm-settings--tabs")
   end
 end

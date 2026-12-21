@@ -616,7 +616,6 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       get llm_connection_path
 
       expect(page).to have_test_selector("llm-inference-provider--blank-new-button")
-      expect(response.body).not_to include("llm-settings--tabs")
     end
 
     it "stops the scheduled health check once the last one is gone" do

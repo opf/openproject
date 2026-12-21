@@ -352,6 +352,7 @@ en:
       new:
         description: "Name a model this server can use but does not advertise, and describe what it can do."
         title: "Add a model"
+      no_provider: "Models belong to an inference provider. Add a provider to see the models it offers."
       refresh:
         failure: "The model list could not be refreshed. Please check that the LLM server is still reachable."
         success: "The model list has been refreshed."

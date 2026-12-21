@@ -28,11 +28,8 @@
 #++
 
 module LlmConnectionsHelper
-  # The tabs of the LLM settings page. With the AI features switched off or no
-  # provider stored there is nothing to configure beyond the settings themselves,
-  # and a single tab says nothing, so the nav stays empty until then.
   def llm_settings_tabs
-    return [] unless LlmConnection.available?
+    return [] unless Setting.llm_features_enabled?
 
     [
       { name: "connection", path: llm_connection_path, label: t("admin.llm_connections.tabs.connection") },

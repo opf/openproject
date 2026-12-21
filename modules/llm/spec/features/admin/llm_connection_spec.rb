@@ -123,6 +123,21 @@ RSpec.describe "LLM connection administration",
       within_test_selector("llm-settings--tabs") { expect(page).to have_no_link("Feature configuration") }
     end
 
+    it "leads from the models tab to the first provider" do
+      Setting.llm_features_enabled = true
+
+      visit llm_connection_path
+
+      within_test_selector("llm-settings--tabs") { click_on "Models" }
+
+      expect(page).to have_current_path(llm_models_path)
+      expect(page).to be_axe_clean
+
+      within_test_selector("llm-models--no-provider") { click_on I18n.t("admin.inference_providers.box.new") }
+
+      expect(page).to have_test_selector("llm-inference-provider--form")
+    end
+
     it "disables LLMs again while no provider exists" do
       Setting.llm_features_enabled = true
 

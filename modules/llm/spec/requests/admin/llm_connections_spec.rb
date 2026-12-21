@@ -111,6 +111,12 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
                                    "[href='#{new_inference_provider_path}']")
         end
 
+        it "shows the tabs" do
+          get llm_connection_path
+
+          expect(page).to have_css("[data-test-selector='llm-settings--tabs'] a[href='#{llm_models_path}']")
+        end
+
         it "offers to disable them behind a confirmation dialog" do
           get llm_connection_path
 
