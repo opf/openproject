@@ -145,16 +145,16 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
   context "with an icon" do
     let(:arguments) { { caption: "Hierarchy", icon: :"op-hierarchy", href: "/projects?sort=lft", order: :asc } }
 
-    it "shows the icon in place of the caption, keeping the caption as the accessible name" do
+    it "shows the icon in front of the visible caption and the sort indicator" do
       expect(rendered).to have_css("th[aria-label='Hierarchy'][aria-sort='ascending'] > a.table-header-cell--action")
-      expect(rendered).to have_octicon(:"op-hierarchy")
-      expect(rendered).to have_css(".sr-only", exact_text: "Hierarchy")
-      expect(rendered).to have_no_css(".table-header-cell--sort-indicator")
+      expect(rendered).to have_css(".table-header-cell--content > .table-header-cell--icon.octicon-op-hierarchy")
+      expect(rendered).to have_css(".table-header-cell--content", exact_text: "Hierarchy", normalize_ws: true)
+      expect(rendered).to have_no_css(".sr-only")
+      expect(rendered).to have_octicon(:"sort-asc")
     end
 
-    it "uses the icon only layout" do
-      expect(rendered).to have_css(".table-header-cell--action.table-header-cell--action_no-padding")
-      expect(rendered).to have_css(".table-header-cell--content.table-header-cell--content_icon-only")
+    it "keeps the action's padding" do
+      expect(rendered).to have_no_css(".table-header-cell--action_no-padding")
     end
 
     context "with content" do
@@ -170,18 +170,8 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
   context "with padded: false" do
     let(:arguments) { { caption: "Name", padded: false } }
 
-    it "removes the content's padding without the other icon only classes" do
+    it "removes the content's padding" do
       expect(rendered).to have_css(".table-header-cell--content.table-header-cell--content_no-padding")
-      expect(rendered).to have_no_css(".table-header-cell--content_icon-only")
-    end
-  end
-
-  context "with an icon and padded: true" do
-    let(:arguments) { { caption: "Hierarchy", icon: :"op-hierarchy", padded: true } }
-
-    it "keeps the content's padding with the icon only layout" do
-      expect(rendered).to have_no_css(".table-header-cell--content_no-padding")
-      expect(rendered).to have_css(".table-header-cell--content.table-header-cell--content_icon-only")
     end
   end
 

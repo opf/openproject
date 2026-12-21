@@ -50,6 +50,11 @@ RSpec.describe Projects::TableComponent, type: :component do
     context "when the table is not sorted by hierarchy" do
       let(:order) { { name: :asc } }
 
+      it "shows the caption next to the hierarchy icon" do
+        expect(hierarchy_header).to have_octicon(:"op-hierarchy")
+        expect(hierarchy_header).to have_text("Project hierarchy")
+      end
+
       it "links to sorting by hierarchy" do
         link = hierarchy_header.find("a")
 
