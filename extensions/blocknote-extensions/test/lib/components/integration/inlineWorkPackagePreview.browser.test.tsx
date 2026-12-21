@@ -10,8 +10,8 @@ import {
   tapElement,
   touchStartElement,
 } from '../../../helpers/editorHelpers';
-import { WpPreviewPopover } from '../../../../lib/components/WorkPackage/PreviewPopover';
-import { BlockCard } from '../../../../lib/components/BlockWorkPackage/BlockCard';
+import { WpPreviewPopover } from '../../../../lib/components/WorkPackage/Shared/PreviewPopover';
+import { BlockCard } from '../../../../lib/components/WorkPackage/Block/BlockCard';
 import type { WorkPackage } from '../../../../lib/openProjectTypes';
 
 const wait = (ms:number) => new Promise((resolve) => setTimeout(resolve, ms));

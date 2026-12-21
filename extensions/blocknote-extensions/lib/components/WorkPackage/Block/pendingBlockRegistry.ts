@@ -1,4 +1,4 @@
-import type { PendingMode } from '../WorkPackage/types';
+import type { PendingMode } from '../Shared/types';
 
 const pending = new Map<string, PendingMode>();
 

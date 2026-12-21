@@ -4,11 +4,11 @@ import { renderEditor } from '../../../helpers/renderEditor';
 import {
   computeWorkPackageBlockExternalData,
   buildWorkPackageBlockExternalDOM,
-} from '../../../../lib/components/BlockWorkPackage/externalHtml';
+} from '../../../../lib/components/WorkPackage/Block/externalHtml';
 import {
   computeWorkPackageInlineExternalData,
   buildWorkPackageInlineExternalDOM,
-} from '../../../../lib/components/InlineWorkPackage/externalHtml';
+} from '../../../../lib/components/WorkPackage/Inline/externalHtml';
 
 // Simulate a paste from an external source (e.g. Hocuspocus markdown export or
 // another editor) by dispatching a ClipboardEvent carrying the serialized HTML.

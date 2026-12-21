@@ -8,8 +8,8 @@ import {
   workPackageLinkProps,
 } from './atoms';
 import { CHIP_STYLES } from './tokens';
-import { formatWorkPackageId } from '../../utils/id';
-import type { MenuButtonProps } from '../../utils/a11y';
+import { formatWorkPackageId } from '../../../utils/id';
+import type { MenuButtonProps } from '../../../utils/a11y';
 
 interface UnavailableCardProps {
   headerKey:string;

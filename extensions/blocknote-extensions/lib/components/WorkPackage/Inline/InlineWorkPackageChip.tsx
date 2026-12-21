@@ -1,34 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
-import { useWorkPackage } from '../../hooks/useWorkPackage';
-import { useWorkPackagePreview } from '../../hooks/useWorkPackagePreview';
-import { useColors } from '../../services/colors';
+import { useWorkPackage } from '../../../hooks/useWorkPackage';
+import { useWorkPackagePreview } from '../../../hooks/useWorkPackagePreview';
+import { useColors } from '../../../services/colors';
 import { ChipBase, InlineChip } from './chipLayouts';
-import { WorkPackageId } from '../WorkPackage/atoms';
+import { WorkPackageId } from '../Shared/atoms';
 import { WpChipXXS, WpChipXS, WpChipS } from './InlineChips';
 import { UnavailableChip } from './UnavailableChip';
-import { PendingWorkPackagePopover } from '../WorkPackage/PendingWorkPackagePopover';
-import { WpOptionsPopover } from '../WorkPackage/OptionsPopover';
-import { WpPreviewPopover } from '../WorkPackage/PreviewPopover';
+import { PendingWorkPackagePopover } from '../Shared/PendingWorkPackagePopover';
+import { WpOptionsPopover } from '../Shared/OptionsPopover';
+import { WpPreviewPopover } from '../Shared/PreviewPopover';
 import { pendingWorkPackages } from './pending';
-import type { InlineWpSize } from '../WorkPackage/types';
+import type { InlineWpSize } from '../Shared/types';
 import {
   findInlineChipAtDOM,
   selectInlineChipAtDOM,
   removeInlineChipAt,
   promoteInlineChipToBlockAt,
-} from '../../utils/inlineChipActions';
-import { BlockCard } from '../BlockWorkPackage/BlockCard';
+} from '../../../utils/inlineChipActions';
+import { BlockCard } from '../Block/BlockCard';
 import { useTranslation } from 'react-i18next';
-import { useIsNodeInSelection } from '../../hooks/useIsNodeInSelection';
-import { useSuppressFormattingToolbar } from '../../hooks/useSuppressFormattingToolbar';
-import { useOptionsMenu } from '../../hooks/useOptionsMenu';
-import { useSelectionAnnouncement } from '../../hooks/useSelectionAnnouncement';
-import { useTapActivation } from '../../utils/tapActivation';
-import { useOptionsHost } from '../../utils/optionsHost';
-import { isKeyboardClick, menuButtonProps } from '../../utils/a11y';
-import { describeLinkedWorkPackage, unavailableKindOf, workPackageLabel } from '../WorkPackage/description';
-import { usePressOutside } from '../../hooks/usePressOutside';
-import { useCloseOptionsOnDeselect } from '../../hooks/useCloseOptionsOnDeselect';
+import { useIsNodeInSelection } from '../../../hooks/useIsNodeInSelection';
+import { useSuppressFormattingToolbar } from '../../../hooks/useSuppressFormattingToolbar';
+import { useOptionsMenu } from '../../../hooks/useOptionsMenu';
+import { useSelectionAnnouncement } from '../../../hooks/useSelectionAnnouncement';
+import { useTapActivation } from '../../../utils/tapActivation';
+import { useOptionsHost } from '../../../utils/optionsHost';
+import { isKeyboardClick, menuButtonProps } from '../../../utils/a11y';
+import { describeLinkedWorkPackage, unavailableKindOf, workPackageLabel } from '../Shared/description';
+import { usePressOutside } from '../../../hooks/usePressOutside';
+import { useCloseOptionsOnDeselect } from '../../../hooks/useCloseOptionsOnDeselect';
 import type { BlockNoteEditor } from '@blocknote/core';
 
 export interface InlineWorkPackageChipProps {

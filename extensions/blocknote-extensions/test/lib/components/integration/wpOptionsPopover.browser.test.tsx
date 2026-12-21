@@ -3,7 +3,7 @@ import { render, cleanup } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { InlineWorkPackageChip } from '../../../../lib/components/InlineWorkPackage/InlineWorkPackageChip';
+import { InlineWorkPackageChip } from '../../../../lib/components/WorkPackage/Inline/InlineWorkPackageChip';
 import { ShadowDomWrapper } from '../../../../lib/components/ShadowDomWrapper';
 import { renderEditor } from '../../../helpers/renderEditor';
 import {

@@ -1,7 +1,7 @@
 import { css } from 'styled-components';
 import styled from 'styled-components';
-import { CHIP_STYLES } from '../WorkPackage/tokens';
-import { defaultWpVariables, hideBlockNoteSelectionOverlay, nonSelectableStyles } from '../WorkPackage/atoms';
+import { CHIP_STYLES } from '../Shared/tokens';
+import { defaultWpVariables, hideBlockNoteSelectionOverlay, nonSelectableStyles } from '../Shared/atoms';
 
 const chipBaseStyles = css`
   display: inline;

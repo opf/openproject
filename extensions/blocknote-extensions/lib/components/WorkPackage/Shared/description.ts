@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
-import type { WorkPackage } from '../../openProjectTypes';
-import { formatWorkPackageId, spokenWorkPackageId } from '../../utils/id';
+import type { WorkPackage } from '../../../openProjectTypes';
+import { formatWorkPackageId, spokenWorkPackageId } from '../../../utils/id';
 import type { WpSize } from './types';
 
 export type UnavailableKind = 'unauthorized' | 'error';

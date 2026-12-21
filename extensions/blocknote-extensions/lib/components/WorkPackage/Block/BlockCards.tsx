@@ -1,6 +1,6 @@
 import styled from 'styled-components';
-import type { WorkPackage } from '../../openProjectTypes';
-import { linkToWorkPackage } from '../../services/openProjectApi/workPackages';
+import type { WorkPackage } from '../../../openProjectTypes';
+import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 import {
   defaultWpVariables,
   WorkPackageId,
@@ -9,18 +9,18 @@ import {
   WorkPackageTitle,
   WorkPackageTitleLink,
   WRAP_OPPORTUNITY,
-} from '../WorkPackage/atoms';
-import { CHIP_STYLES } from '../WorkPackage/tokens';
+} from '../Shared/atoms';
+import { CHIP_STYLES } from '../Shared/tokens';
 import {
   typeColor,
   statusColor,
   statusBorderColor,
   statusTextColor,
   statusBackgroundColor,
-} from '../../services/colors';
-import { formatWorkPackageId } from '../../utils/id';
-import type { TapActivationProps } from '../../utils/tapActivation';
-import type { MenuButtonProps } from '../../utils/a11y';
+} from '../../../services/colors';
+import { formatWorkPackageId } from '../../../utils/id';
+import type { TapActivationProps } from '../../../utils/tapActivation';
+import type { MenuButtonProps } from '../../../utils/a11y';
 
 const DESCRIPTION_MAX_CHARS = 300;
 

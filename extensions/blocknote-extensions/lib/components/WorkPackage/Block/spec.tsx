@@ -5,9 +5,9 @@ import {
   computeWorkPackageBlockExternalData,
   parseWorkPackageBlockExternalHTML,
 } from './externalHtml';
-import { PasteWorkPackageLinkExtension } from '../../plugins/pasteWorkPackageLinkExtension';
-import { WorkPackageAccessibilityExtension } from '../../plugins/workPackageAccessibilityExtension';
-import { StepOverBlockWithoutCardExtension } from '../../plugins/stepOverBlockWithoutCardExtension';
+import { PasteWorkPackageLinkExtension } from '../../../plugins/pasteWorkPackageLinkExtension';
+import { WorkPackageAccessibilityExtension } from '../../../plugins/workPackageAccessibilityExtension';
+import { StepOverBlockWithoutCardExtension } from '../../../plugins/stepOverBlockWithoutCardExtension';
 
 export { blockConfig };
 

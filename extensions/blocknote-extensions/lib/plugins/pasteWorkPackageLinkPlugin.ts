@@ -3,7 +3,7 @@ import type { Fragment, Node } from 'prosemirror-model';
 import { contentNodeToInlineContent, isLinkInlineContent, isStyledTextInlineContent } from '@blocknote/core';
 import type { InlineContent, StyleSchema, StyledText } from '@blocknote/core';
 import type { AnyEditor } from '../editorTypes';
-import type { WorkPackageBlockProps } from '../components/BlockWorkPackage/externalHtml';
+import type { WorkPackageBlockProps } from '../components/WorkPackage/Block/externalHtml';
 import { fetchWorkPackage, parseWorkPackageUrl } from '../services/openProjectApi/workPackages';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent';
 import { insertBlockInLine } from '../utils/blockInLine';

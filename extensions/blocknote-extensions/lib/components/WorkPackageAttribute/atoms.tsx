@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { CHIP_STYLES } from '../WorkPackage/tokens';
+import { CHIP_STYLES } from '../WorkPackage/Shared/tokens';
 import {
   colorDotStyles,
   defaultWpVariables,
@@ -7,7 +7,7 @@ import {
   nonSelectableStyles,
   WorkPackageId,
   WorkPackageType,
-} from '../WorkPackage/atoms';
+} from '../WorkPackage/Shared/atoms';
 import { FieldLabel, PickerControl, roomForActions, truncateStyles } from '../Shared/atoms';
 
 // Drawn inward, so that it adds nothing to the height.

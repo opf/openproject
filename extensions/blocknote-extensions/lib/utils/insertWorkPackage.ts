@@ -1,6 +1,6 @@
 import type { AnyEditor } from '../editorTypes';
 import type { WorkPackage } from '../openProjectTypes';
-import type { BlockWpSize, InlineWpSize } from '../components/WorkPackage/types';
+import type { BlockWpSize, InlineWpSize } from '../components/WorkPackage/Shared/types';
 import { fullySelectedParagraphIds } from './blockContent';
 import { placeCursorAfterBlock } from './cursor';
 import { chipContentOf } from './inlineChipActions';

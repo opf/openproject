@@ -1,9 +1,9 @@
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { InfoIcon } from '@primer/octicons-react';
-import { formatWorkPackageId } from '../../utils/id';
-import { useTapActivation } from '../../utils/tapActivation';
-import type { WorkPackagePreview } from '../../hooks/useWorkPackagePreview';
+import { formatWorkPackageId } from '../../../utils/id';
+import { useTapActivation } from '../../../utils/tapActivation';
+import type { WorkPackagePreview } from '../../../hooks/useWorkPackagePreview';
 
 const IndicatorButton = styled.button.attrs<{ 'data-testid'?:string }>({
   type: 'button',

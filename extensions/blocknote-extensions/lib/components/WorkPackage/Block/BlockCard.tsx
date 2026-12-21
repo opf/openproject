@@ -1,8 +1,8 @@
 import { forwardRef, memo } from 'react';
-import type { WorkPackage } from '../../openProjectTypes';
-import type { BlockWpSize } from '../WorkPackage/types';
-import type { TapActivationProps } from '../../utils/tapActivation';
-import type { MenuButtonProps } from '../../utils/a11y';
+import type { WorkPackage } from '../../../openProjectTypes';
+import type { BlockWpSize } from '../Shared/types';
+import type { TapActivationProps } from '../../../utils/tapActivation';
+import type { MenuButtonProps } from '../../../utils/a11y';
 import { BlockCardM, BlockCardL, BlockCardXL } from './BlockCards';
 
 export interface BlockCardProps {

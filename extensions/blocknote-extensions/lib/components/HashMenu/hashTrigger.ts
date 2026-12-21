@@ -1,7 +1,7 @@
 import type { Node as ProsemirrorNode } from 'prosemirror-model';
 import type { Transaction } from 'prosemirror-state';
 import type { AnyEditor } from '../../editorTypes';
-import type { BlockWpSize, InlineWpSize } from '../WorkPackage/types';
+import type { BlockWpSize, InlineWpSize } from '../WorkPackage/Shared/types';
 
 /**
  * What the hash menu inserts for the work package the user picks. How many `#`

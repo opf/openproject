@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { BlockCardL } from '../../../../lib/components/BlockWorkPackage/BlockCards';
+import { BlockCardL } from '../../../../lib/components/WorkPackage/Block/BlockCards';
 
 const cardWp = {
   id: 81,

@@ -6,9 +6,9 @@ import { insertBlockInLine } from '../../utils/blockInLine';
 import { insertPendingInline, removePendingInline } from '../../utils/pendingInline';
 import { BLOCK_WP_TYPE, INLINE_WP_TYPE } from '../../utils/nodeTypes';
 import { subjectOf } from '../../utils/subject';
-import { pendingWorkPackages } from '../InlineWorkPackage/pending';
-import type { PendingWorkPackage } from '../InlineWorkPackage/pending';
-import type { BlockWpSize, InlineWpSize } from '../WorkPackage/types';
+import { pendingWorkPackages } from '../WorkPackage/Inline/pending';
+import type { PendingWorkPackage } from '../WorkPackage/Inline/pending';
+import type { BlockWpSize, InlineWpSize } from '../WorkPackage/Shared/types';
 import type { HashTarget } from './hashTrigger';
 
 export function insertWpForTarget(

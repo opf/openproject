@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import type { WorkPackage } from '../../openProjectTypes';
-import { formatWorkPackageId } from '../../utils/id';
-import { OptionsPopover, type SizeGroup } from '../Shared/OptionsMenu';
+import type { WorkPackage } from '../../../openProjectTypes';
+import { formatWorkPackageId } from '../../../utils/id';
+import { OptionsPopover, type SizeGroup } from '../../Shared/OptionsMenu';
 import type { BlockWpSize, InlineWpSize } from './types';
 
 const INLINE_SIZE_OPTIONS:InlineWpSize[] = ['xxs', 'xs', 's'];

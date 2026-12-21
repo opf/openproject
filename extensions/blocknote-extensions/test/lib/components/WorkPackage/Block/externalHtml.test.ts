@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeAll } from 'vitest';
-import { initOpenProjectApi } from '../../../../lib/services/openProjectApi/client';
+import { initOpenProjectApi } from '../../../../../lib/services/openProjectApi/client';
 import {
   computeWorkPackageBlockExternalData,
   buildWorkPackageBlockExternalDOM,
   parseWorkPackageBlockExternalHTML,
-} from '../../../../lib/components/BlockWorkPackage/externalHtml';
+} from '../../../../../lib/components/WorkPackage/Block/externalHtml';
 
 beforeAll(() => {
   initOpenProjectApi({ baseUrl: 'http://localhost:3000' });

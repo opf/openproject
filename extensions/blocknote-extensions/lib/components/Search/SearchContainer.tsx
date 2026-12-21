@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { defaultWpVariables, menuSurfaceStyles } from '../WorkPackage/atoms';
+import { defaultWpVariables, menuSurfaceStyles } from '../WorkPackage/Shared/atoms';
 import { FLOATING_Z_INDEX } from '../../utils/zIndex';
 
 export const SEARCH_INPUT_ID = 'op-bn-wp-search-input';

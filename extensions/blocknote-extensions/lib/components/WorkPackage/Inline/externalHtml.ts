@@ -1,12 +1,12 @@
 // Single source of truth for the HTML that both browser-side copy-to-clipboard
 // and server-side markdown export emit for an openProjectWorkPackageInline.
 //
-// Mirrors the structure of BlockWorkPackage/externalHtml.ts so that the React
+// Mirrors the structure of ../Block/externalHtml.ts so that the React
 // spec and the static spec produce byte-identical output.
 
-import { buildExternalDOM, hashPrefixForSize } from '../WorkPackage/externalHtml';
-import { linkToWorkPackage } from '../../services/openProjectApi/workPackages';
-import { isPendingWpid } from '../../utils/pending';
+import { buildExternalDOM, hashPrefixForSize } from '../Shared/externalHtml';
+import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
+import { isPendingWpid } from '../../../utils/pending';
 
 export interface WorkPackageInlineProps {
   wpid?:string;

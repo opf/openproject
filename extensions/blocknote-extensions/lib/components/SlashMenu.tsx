@@ -2,14 +2,14 @@ import type { BlockNoteEditor } from '@blocknote/core';
 import { CodeSquareIcon, LinkIcon, PlusIcon } from '@primer/octicons-react';
 import i18n from '../services/i18n.ts';
 import { getAliases } from '../services/slashMenuAliases';
-import { insertPendingInlineWorkPackage } from './InlineWorkPackage/pending';
+import { insertPendingInlineWorkPackage } from './WorkPackage/Inline/pending';
 import { insertPendingAttribute } from './WorkPackageAttribute/pending';
-import { pendingBlockRegistry } from './BlockWorkPackage/pendingBlockRegistry';
+import { pendingBlockRegistry } from './WorkPackage/Block/pendingBlockRegistry';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent.ts';
 import { canCreateWorkPackages } from '../services/openProjectApi/workPackageCreation.ts';
 import { uniqueId } from '../utils/id';
 import type { AnyEditor } from '../editorTypes';
-import type { PendingMode } from './WorkPackage/types';
+import type { PendingMode } from './WorkPackage/Shared/types';
 
 function insertBlockWorkPackage(editor:AnyEditor, mode:PendingMode):void {
   const blockId = editor.getTextCursorPosition()?.block?.id as string | undefined;

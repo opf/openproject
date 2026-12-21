@@ -1,11 +1,11 @@
-import type { WorkPackage } from '../../openProjectTypes';
+import type { WorkPackage } from '../../../openProjectTypes';
 import {
   typeColor,
   statusColor,
   statusBorderColor,
   statusTextColor,
   statusBackgroundColor,
-} from '../../services/colors';
+} from '../../../services/colors';
 import { ChipBaseXXS, ChipBaseXS, ChipBaseS } from './chipLayouts';
 import {
   WorkPackageId,
@@ -14,11 +14,11 @@ import {
   WorkPackageTitleLink,
   workPackageLinkProps,
   WRAP_OPPORTUNITY,
-} from '../WorkPackage/atoms';
-import { formatWorkPackageId } from '../../utils/id';
+} from '../Shared/atoms';
+import { formatWorkPackageId } from '../../../utils/id';
 import { PreviewIndicator } from './PreviewIndicator';
-import type { MenuButtonProps } from '../../utils/a11y';
-import type { WorkPackagePreview } from '../../hooks/useWorkPackagePreview';
+import type { MenuButtonProps } from '../../../utils/a11y';
+import type { WorkPackagePreview } from '../../../hooks/useWorkPackagePreview';
 
 const resolvedDisplayId = (wp:WorkPackage) => wp.displayId ?? String(wp.id);
 

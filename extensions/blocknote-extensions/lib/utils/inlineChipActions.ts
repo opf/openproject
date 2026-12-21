@@ -2,7 +2,7 @@ import type { Node as ProsemirrorNode } from 'prosemirror-model';
 import { NodeSelection } from 'prosemirror-state';
 import type { AnyEditor } from '../editorTypes';
 import type { WorkPackage } from '../openProjectTypes';
-import type { InlineWpSize, BlockWpSize } from '../components/WorkPackage/types';
+import type { InlineWpSize, BlockWpSize } from '../components/WorkPackage/Shared/types';
 import { insertBlockInLine } from './blockInLine';
 import { BLOCK_WP_TYPE, INLINE_WP_TYPE } from './nodeTypes';
 import { hideSafariPhantomSelection } from './selection';

@@ -5,7 +5,7 @@ import {
   computeWorkPackageInlineExternalData,
   parseWorkPackageInlineExternalHTML,
 } from './externalHtml';
-import { WorkPackageAccessibilityExtension } from '../../plugins/workPackageAccessibilityExtension';
+import { WorkPackageAccessibilityExtension } from '../../../plugins/workPackageAccessibilityExtension';
 
 export const openProjectWorkPackageInlineSpec = createReactInlineContentSpec(
   inlineConfig,

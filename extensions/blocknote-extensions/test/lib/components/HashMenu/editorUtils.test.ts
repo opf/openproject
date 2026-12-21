@@ -6,7 +6,7 @@ import {
   insertWpForTarget,
   removeTriggerBeforeChip,
 } from '../../../../lib/components/HashMenu/editorUtils';
-import { pendingWorkPackages } from '../../../../lib/components/InlineWorkPackage/pending';
+import { pendingWorkPackages } from '../../../../lib/components/WorkPackage/Inline/pending';
 import { INLINE_WP_TYPE, BLOCK_WP_TYPE } from '../../../../lib/utils/nodeTypes';
 import type { WorkPackage } from '../../../../lib/openProjectTypes';
 import {

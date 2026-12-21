@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ServerStyleSheet } from 'styled-components';
-import { ChipBase, InlineChip } from '../../../../lib/components/InlineWorkPackage/chipLayouts';
+import { ChipBase, InlineChip } from '../../../../../lib/components/WorkPackage/Inline/chipLayouts';
 
 describe('Inline chip styles', () => {
   beforeAll(() => vi.stubGlobal('matchMedia', () => ({ matches: false })));

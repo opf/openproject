@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { formatWorkPackageId } from '../../utils/id';
 import { priorityColor, statusColor, typeColor } from '../../services/colors';
-import { WorkPackageType } from '../WorkPackage/atoms';
+import { WorkPackageType } from '../WorkPackage/Shared/atoms';
 import { EMPTY_VALUE, formattedHtmlOf, principalsOf, valueKindOf } from './attributes';
 import { normalizeDisplay } from './display';
 import type { ReadyAttribute, ResolvedAttribute, UnresolvedAttribute } from './useWorkPackageAttribute';

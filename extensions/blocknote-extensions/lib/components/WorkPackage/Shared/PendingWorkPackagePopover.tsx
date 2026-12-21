@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import type { WorkPackage } from '../../openProjectTypes';
-import { WorkPackageSearchPopover } from '../Search/WorkPackageSearchPopover';
-import { CreateWorkPackageModal } from '../CreateWorkPackage';
+import type { WorkPackage } from '../../../openProjectTypes';
+import { WorkPackageSearchPopover } from '../../Search/WorkPackageSearchPopover';
+import { CreateWorkPackageModal } from '../../CreateWorkPackage';
 import type { PendingMode } from './types';
 
 interface PendingWorkPackagePopoverProps {

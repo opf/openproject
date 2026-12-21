@@ -1,5 +1,5 @@
 import styled, { css, keyframes } from 'styled-components';
-import { colorDotStyles, defaultWpVariables } from '../WorkPackage/atoms';
+import { colorDotStyles, defaultWpVariables } from '../WorkPackage/Shared/atoms';
 
 export const surfaceColor = 'var(--op-create-wp-surface)';
 export const textColor = 'var(--op-create-wp-text)';

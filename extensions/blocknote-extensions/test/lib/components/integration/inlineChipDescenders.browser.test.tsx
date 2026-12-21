@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
 import '@blocknote/core/fonts/inter.css';
-import { WpChipXS, WpChipS } from '../../../../lib/components/InlineWorkPackage/InlineChips';
+import { WpChipXS, WpChipS } from '../../../../lib/components/WorkPackage/Inline/InlineChips';
 import { mockWorkPackage } from '../../../mocks/handlers';
 
 const descenderSubject = 'Buggy typography jjggyypp';

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { WpChipXS, WpChipS } from '../../../../lib/components/InlineWorkPackage/InlineChips';
+import { WpChipXS, WpChipS } from '../../../../lib/components/WorkPackage/Inline/InlineChips';
 import { mockWorkPackage } from '../../../mocks/handlers';
 
 const longSubject = 'This is a very long work package subject that must always be shown in full without any truncation';

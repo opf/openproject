@@ -5,7 +5,7 @@ import type { WorkPackage } from '../../openProjectTypes';
 import { useWorkPackageSearchDropdown } from '../../hooks/useWorkPackageSearchDropdown';
 import { typeColor } from '../../services/colors';
 import { formatWorkPackageId } from '../../utils/id';
-import { WorkPackageId, WorkPackageType } from '../WorkPackage/atoms';
+import { WorkPackageId, WorkPackageType } from '../WorkPackage/Shared/atoms';
 import { Suggestions, usePickerMotion } from '../Shared/Suggestions';
 import {
   ACTION_ICON_SIZE,

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { InlineWorkPackageChip } from '../../../../lib/components/InlineWorkPackage/InlineWorkPackageChip';
+import { InlineWorkPackageChip } from '../../../../lib/components/WorkPackage/Inline/InlineWorkPackageChip';
 import { renderEditor } from '../../../helpers/renderEditor';
 
 // Regression coverage for real-time collaboration privacy: a pending work

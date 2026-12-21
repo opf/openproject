@@ -1,10 +1,10 @@
-import type { AnyEditor } from '../../editorTypes';
-import type { WorkPackage } from '../../openProjectTypes';
-import { createPendingRegistry } from '../../utils/pending';
-import type { PendingHandlers } from '../../utils/pending';
-import { insertPendingInline, inPlaceHandlers } from '../../utils/pendingInline';
-import { INLINE_WP_TYPE } from '../../utils/nodeTypes';
-import type { InlineWpSize, PendingMode } from '../WorkPackage/types';
+import type { AnyEditor } from '../../../editorTypes';
+import type { WorkPackage } from '../../../openProjectTypes';
+import { createPendingRegistry } from '../../../utils/pending';
+import type { PendingHandlers } from '../../../utils/pending';
+import { insertPendingInline, inPlaceHandlers } from '../../../utils/pendingInline';
+import { INLINE_WP_TYPE } from '../../../utils/nodeTypes';
+import type { InlineWpSize, PendingMode } from '../Shared/types';
 
 const PENDING_SIZE:InlineWpSize = 's';
 

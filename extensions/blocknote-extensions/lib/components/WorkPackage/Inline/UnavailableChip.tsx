@@ -3,16 +3,16 @@ import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { EyeClosedIcon, AlertIcon } from '@primer/octicons-react';
 import { ChipBase, ChipBaseXXS, InlineChip } from './chipLayouts';
-import { WorkPackageId, WorkPackageTitleLink, workPackageLinkProps } from '../WorkPackage/atoms';
-import { WpPreviewPopover } from '../WorkPackage/PreviewPopover';
-import { UnavailableCard } from '../WorkPackage/UnavailableCard';
-import { formatWorkPackageId } from '../../utils/id';
+import { WorkPackageId, WorkPackageTitleLink, workPackageLinkProps } from '../Shared/atoms';
+import { WpPreviewPopover } from '../Shared/PreviewPopover';
+import { UnavailableCard } from '../Shared/UnavailableCard';
+import { formatWorkPackageId } from '../../../utils/id';
 import { PreviewIndicator } from './PreviewIndicator';
-import { menuButtonProps } from '../../utils/a11y';
-import { describeUnavailableWorkPackage, workPackageLabel, type UnavailableKind } from '../WorkPackage/description';
-import type { TapActivationProps } from '../../utils/tapActivation';
-import type { InlineWpSize } from '../WorkPackage/types';
-import type { WorkPackagePreview } from '../../hooks/useWorkPackagePreview';
+import { menuButtonProps } from '../../../utils/a11y';
+import { describeUnavailableWorkPackage, workPackageLabel, type UnavailableKind } from '../Shared/description';
+import type { TapActivationProps } from '../../../utils/tapActivation';
+import type { InlineWpSize } from '../Shared/types';
+import type { WorkPackagePreview } from '../../../hooks/useWorkPackagePreview';
 
 export interface UnavailableChipProps {
   kind:UnavailableKind;

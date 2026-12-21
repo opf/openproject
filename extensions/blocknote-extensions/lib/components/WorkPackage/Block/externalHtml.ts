@@ -10,8 +10,8 @@
 // The React spec applies the same data via JSX so the produced HTML matches
 // byte-for-byte.
 
-import { buildExternalDOM, hashPrefixForSize } from '../WorkPackage/externalHtml';
-import { linkToWorkPackage } from '../../services/openProjectApi/workPackages';
+import { buildExternalDOM, hashPrefixForSize } from '../Shared/externalHtml';
+import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 
 export interface WorkPackageBlockProps {
   wpid?:number | string;
