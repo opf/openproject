@@ -391,7 +391,6 @@ de:
       label_pending: Ausstehend
       no_report: Kein Bericht verfügbar
       no_report_description: Führen Sie jetzt die Prüfungen für einen vollständigen Gesundheitsbericht dieses Dateispeichers durch.
-      open_report: Vollständigen Gesundheitsbericht öffnen
       project_folders:
         subtitle: Automatisch verwaltete Projektordner
       since: seit %{datetime}

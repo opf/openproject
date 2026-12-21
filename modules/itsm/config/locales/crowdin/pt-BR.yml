@@ -63,6 +63,10 @@ pt-BR:
               tls_failed: Não foi possível estabelecer uma conexão segura com o servidor de e-mail. Verifique o certificado dele.
               unreachable: Não foi possível acessar o servidor de e-mail.
               work_package_not_created: Não foi possível criar um pacote de trabalho a partir de um e-mail, por exemplo, devido à existência de um campo personalizado obrigatório sem valor padrão. O e-mail permanece na caixa de entrada e será processado novamente. Consulte os logs do worker do OpenProject para obter mais detalhes.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: O host deve ser um nome de host ou endereço IP válido.
     models:
       itsm/email_message:
         one: Mensagem de e-mail
@@ -97,9 +101,7 @@ pt-BR:
       server_configuration_form:
         encryption: Criptografia
         imap:
-          instruction: 'Configure o servidor IMAP para transformar os e-mails recebidos em pacotes de trabalho. Observe que o OpenProject não tem mecanismo para impedir a falsificação de e-mail. Certifique-se de que o servidor de e-mail configurado execute as verificações SPF, DKIM e DMARC e coloque em quarentena os e-mails que não passarem nelas.
-
-            '
+          instruction: Configure o servidor IMAP para transformar os e-mails recebidos em pacotes de trabalho. Observe que o OpenProject não tem mecanismo para impedir a falsificação de e-mail. Certifique-se de que o servidor de e-mail configurado execute as verificações SPF, DKIM e DMARC e coloque em quarentena os e-mails que não passarem nelas.
           title: Configuração do servidor IMAP
         name: Nome do servidor
         port: Porta do servidor
@@ -125,26 +127,16 @@ pt-BR:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'O endereço de e-mail desta caixa de correio será usado para definir o cabeçalho `reply_to` dos e-mails enviados.
-
-            '
+          email_caption: O endereço de e-mail desta caixa de correio será usado para definir o cabeçalho `reply_to` dos e-mails enviados.
           incoming_email: E-mail de entrada
-          incoming_email_description: 'Configure uma caixa de correio IMAP como e-mail de entrada. Observe que o OpenProject mantém na caixa de entrada os e-mails que não podem ser processados e que é responsabilidade dos administradores do projeto processar os e-mails restantes.
-
-            '
+          incoming_email_description: Configure uma caixa de correio IMAP como e-mail de entrada. Observe que o OpenProject mantém na caixa de entrada os e-mails que não podem ser processados e que é responsabilidade dos administradores do projeto processar os e-mails restantes.
         outgoing_mail_configuration_form_component:
           outgoing_email: E-mail de saída
           outgoing_email_description: Configure os detalhes de um servidor SMTP para e-mails enviados.
-          sender_email_caption: 'O endereço de e-mail desta caixa de correio será exibido como endereço de envio dos e-mails enviados.
-
-            '
+          sender_email_caption: O endereço de e-mail desta caixa de correio será exibido como endereço de envio dos e-mails enviados.
       helpdesk_component:
-        helpdesk_disabled: 'A funcionalidade de central de atendimento está desativada para toda a instância. Entre em contato com a administração do sistema.
-
-          '
-        mail_server_configuration_missing: 'A configuração dos servidores de e-mail IMAP e SMTP está incompleta ou ausente. Entre em contato com a administração do sistema.
-
-          '
+        helpdesk_disabled: A funcionalidade de central de atendimento está desativada para toda a instância. Entre em contato com a administração do sistema.
+        mail_server_configuration_missing: A configuração dos servidores de e-mail IMAP e SMTP está incompleta ou ausente. Entre em contato com a administração do sistema.
         mailbox_configuration: Configuração da caixa de correio
       incoming_mail_configuration_component:
         description: Configure uma caixa de correio IMAP para e-mails recebidos.

@@ -90,7 +90,6 @@ pl:
     collaboration_token:
       errors:
         collaboration_disabled: Współpraca w czasie rzeczywistym nie jest włączona.
-        collaboration_token_not_allowed: Nie można uzyskać tokenów współpracy za pomocą żądania uwierzytelnionego tokenem współpracy.
         invalid_previous_token: Poprzedni token współpracy jest nieprawidłowy, został już unieważniony lub nie jest przypisany do tej pary dokumentu i konta użytkownika.
         not_collaborative: Dokument nie obsługuje współpracy w czasie rzeczywistym.
     delete_dialog:
@@ -171,6 +170,10 @@ pl:
   label_document_title: Tytuł
   label_document_type: Typ
   label_documents: Dokumenty
+  oauth:
+    scopes:
+      op:resource:documents:read: Odczyt dokumentów
+      op:resource:documents:write: Zapis dokumentów
   permission_manage_documents: Zarządzanie dokumentami
   permission_view_documents: Zobacz dokumenty
   plugin_openproject_documents:

@@ -62,7 +62,6 @@ sv:
   label_github_webhook_secret: Webhook-hemlighet
   notice_deploy_target_created: Distributionsmål skapat
   notice_deploy_target_destroyed: Distributionsmål borttaget
-  permission_introspection: Läs körande OpenProject-kärnversion och build-SHA
   permission_show_github_content: Visa GitHub-innehåll
   plugin_openproject_github_integration:
     description: Integrerar OpenProject och GitHub för ett bättre arbetsflöde

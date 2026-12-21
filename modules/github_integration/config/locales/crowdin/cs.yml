@@ -72,7 +72,6 @@ cs:
   label_github_webhook_secret: Webhook secret
   notice_deploy_target_created: Cíl nasazení byl vytvořen
   notice_deploy_target_destroyed: Cíl nasazení odstraněn
-  permission_introspection: Přečíst verzi jádra OpenProject a build SHA
   permission_show_github_content: Zobrazit GitHub obsah
   plugin_openproject_github_integration:
     description: Integruje OpenProject a GitHub pro lepší workflow
