@@ -69,25 +69,10 @@ module Statuses
       end
 
       status_form.check_box(
-        label: attribute_name(:is_default),
-        name: :is_default,
-        disabled: already_default_status?,
-        caption: I18n.t("statuses.edit.status_default_text"),
-        data: {
-          "admin--statuses-target": "isDefaultCheckbox",
-          action: "admin--statuses#updateReadonlyCheckboxDisabledState"
-        }
-      )
-
-      status_form.check_box(
         label: attribute_name(:is_readonly),
         name: :is_readonly,
         disabled: readonly_disabled?,
-        caption: helpers.t("statuses.edit.status_readonly_html"),
-        data: {
-          "admin--statuses-target": "isReadonlyCheckbox",
-          restricted: readonly_work_packages_restricted?
-        }
+        caption: readonly_caption
       )
 
       status_form.html_content do
@@ -123,12 +108,14 @@ module Statuses
                              links: { setting_url: url_helpers.admin_settings_progress_tracking_path })
     end
 
-    def already_default_status?
-      status.is_default_was == true
+    def readonly_disabled?
+      readonly_work_packages_restricted? || status.workflow_default?
     end
 
-    def readonly_disabled?
-      readonly_work_packages_restricted? || already_default_status?
+    def readonly_caption
+      return I18n.t("statuses.edit.status_readonly_workflow_default_text") if status.workflow_default?
+
+      helpers.t("statuses.edit.status_readonly_html")
     end
 
     def readonly_work_packages_restricted?

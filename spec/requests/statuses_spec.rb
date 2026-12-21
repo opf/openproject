@@ -139,6 +139,30 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
     end
   end
 
+  describe "GET /statuses/:id/edit", with_ee: %i[readonly_work_packages] do
+    subject(:form) do
+      get edit_status_path(status)
+      Capybara.string(response.body)
+    end
+
+    let(:status) { create(:status) }
+
+    it "lets the status be made read-only" do
+      expect(form).to have_field("Work package read-only", disabled: false)
+      expect(form).to have_text("Check this option to mark work packages with this status as read-only.")
+    end
+
+    context "when the status is the default of a workflow" do
+      before { create(:type, default_status: status) }
+
+      it "explains why it cannot be made read-only" do
+        expect(form).to have_field("Work package read-only", disabled: true)
+        expect(form).to have_text("New work packages start in this status in at least one workflow, " \
+                                  "so it cannot be read-only.")
+      end
+    end
+  end
+
   describe "GET /statuses" do
     context "with more statuses than fit a page", with_settings: { per_page_options: "2, 100" } do
       shared_let(:statuses) { create_list(:status, 3) }
@@ -289,7 +313,7 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
       end
 
       it "ignores filters when resolving and rendering a move" do
-        task = create(:type)
+        task = create(:type, default_status: a)
 
         put move_status_path(d, page: 2, per_page: 2),
             params: drop_params.merge(filters: [{ type: { operator: "=", values: [task.id.to_s] } }].to_json),

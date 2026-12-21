@@ -34,12 +34,14 @@ FactoryBot.define do
     # so an unrelated spec creating a type could shift this one ahead of :type_task and silently
     # become project.enabled_types.first / the work_package factory's type fallback.
     sequence(:name) { |n| "Type No. #{n}" }
+    default_status_id { default_status.id }
     created_at { Time.zone.now }
     updated_at { Time.zone.now }
 
     # Configuration lives on the variant, not the type. These are kept as aliases so the many
     # call sites that configure a type keep reading naturally: they write its base variant.
     transient do
+      default_status { association(:status, strategy: :create) }
       custom_fields { [] }
       patterns { nil }
       default_work_package_description { nil }

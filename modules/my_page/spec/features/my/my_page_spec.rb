@@ -34,7 +34,7 @@ RSpec.describe "My page",
                :selenium do
   let!(:type) { create(:type) }
   let!(:project) { create(:project, types: [type]) }
-  let!(:open_status) { create(:default_status) }
+  let!(:open_status) { create(:status) }
   let!(:created_work_package) do
     create(:work_package,
            project:,

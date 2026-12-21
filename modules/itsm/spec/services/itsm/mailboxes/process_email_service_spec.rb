@@ -47,7 +47,7 @@ RSpec.describe ITSM::Mailboxes::ProcessEmailService do
   let(:fetched) { [Net::IMAP::FetchData.new(7, { "BODY[]" => raw })] }
   let(:logged) { [] }
   let(:warned) { [] }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let!(:priority) { create(:default_priority) }
   let!(:helpdesk_member) { ITSM::HelpdeskUsers::AddToProjectService.new(project:).call.result }
 

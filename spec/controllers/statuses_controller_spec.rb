@@ -77,46 +77,9 @@ RSpec.describe StatusesController do
   end
 
   describe "#edit" do
-    context "when status is the default one" do
-      let!(:status_default) do
-        create(:status,
-               is_default: true)
-      end
+    before { get :edit, params: { id: status.id } }
 
-      before do
-        get :edit,
-            params: { id: status_default.id }
-      end
-
-      it_behaves_like "responds successfully", template: "edit"
-
-      describe "#view" do
-        render_views
-
-        it do
-          assert_select "p",
-                        { content: Status.human_attribute_name(:is_default) },
-                        false
-        end
-      end
-    end
-
-    context "when status is not the default one" do
-      before do
-        get :edit, params: { id: status.id }
-      end
-
-      it_behaves_like "responds successfully", template: "edit"
-
-      describe "#view" do
-        render_views
-
-        it do
-          assert_select "div",
-                        content: Status.human_attribute_name(:is_default)
-        end
-      end
-    end
+    it_behaves_like "responds successfully", template: "edit"
   end
 
   describe "#update" do

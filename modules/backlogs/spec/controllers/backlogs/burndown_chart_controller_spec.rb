@@ -34,7 +34,7 @@ RSpec.describe Backlogs::BurndownChartController do
   shared_let(:type_task) { create(:type_task) }
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project) }
-  shared_let(:status) { create(:status, name: "status 1", is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:sprint) { create(:sprint, project:) }
 
   current_user { user }

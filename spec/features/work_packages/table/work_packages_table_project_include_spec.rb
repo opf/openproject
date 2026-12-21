@@ -32,7 +32,7 @@ require_relative "../project_include/project_include_shared_examples"
 
 RSpec.describe "Work package project include", :js, :selenium do
   shared_let(:enabled_modules) { %w[work_package_tracking] }
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:default_priority) }
   shared_let(:permissions) { %i[view_work_packages edit_work_packages add_work_packages save_queries manage_public_queries] }
 

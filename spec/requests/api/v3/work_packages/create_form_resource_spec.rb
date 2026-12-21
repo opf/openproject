@@ -34,7 +34,7 @@ RSpec.describe "POST api/v3/workspaces/:id/work_packages/form" do
   include Rack::Test::Methods
   include API::V3::Utilities::PathHelper
 
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:default_priority) }
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project_with_types) }
@@ -65,8 +65,12 @@ RSpec.describe "POST api/v3/workspaces/:id/work_packages/form" do
   end
 
   describe "with empty parameters" do
-    it "has 3 validation errors" do
-      expect(subject.body).to have_json_size(3).at_path("_embedded/validationErrors")
+    it "has 4 validation errors" do
+      expect(subject.body).to have_json_size(4).at_path("_embedded/validationErrors")
+    end
+
+    it "has a validation error on status, which the type's workflow decides" do
+      expect(subject.body).to have_json_path("_embedded/validationErrors/status")
     end
 
     it "has a validation error on subject" do

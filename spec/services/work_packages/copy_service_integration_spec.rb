@@ -292,7 +292,8 @@ RSpec.describe WorkPackages::CopyService, "integration", type: :model do
         end
 
         context "status" do
-          let(:target_status) { create(:status) }
+          # Part of the copy's workflow, which would otherwise move the copy to its default status.
+          let(:target_status) { create(:status).tap { create(:status_transition, type: work_package.type, old_status: it) } }
           let(:attributes) { { project: target_project, status_id: target_status.id } }
 
           it_behaves_like "copied work package"

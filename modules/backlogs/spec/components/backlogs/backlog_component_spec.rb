@@ -30,7 +30,7 @@
 require "rails_helper"
 
 RSpec.describe Backlogs::BacklogComponent, type: :component do
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:closed_status) { create(:status, category: "closed") }
   shared_let(:project) { create(:project) }
   shared_let(:bucket) { create(:backlog_bucket, project:) }
@@ -50,7 +50,7 @@ RSpec.describe Backlogs::BacklogComponent, type: :component do
   describe "total counter" do
     context "when buckets contain only open work packages" do
       let!(:work_packages) do
-        create_list(:work_package, 2, project:, backlog_bucket: bucket, status: default_status)
+        create_list(:work_package, 2, project:, backlog_bucket: bucket, status:)
       end
 
       it "counts all bucket work packages" do
@@ -61,7 +61,7 @@ RSpec.describe Backlogs::BacklogComponent, type: :component do
 
     context "when buckets contain a mix of open and closed work packages" do
       let!(:open_wp) do
-        create(:work_package, project:, backlog_bucket: bucket, status: default_status)
+        create(:work_package, project:, backlog_bucket: bucket, status:)
       end
 
       let!(:closed_wp) do
@@ -79,12 +79,12 @@ RSpec.describe Backlogs::BacklogComponent, type: :component do
       shared_let(:bucket_b) { create(:backlog_bucket, project:) }
 
       let!(:wps_in_bucket_a) do
-        create_list(:work_package, 2, project:, backlog_bucket: bucket_a, status: default_status)
+        create_list(:work_package, 2, project:, backlog_bucket: bucket_a, status:)
       end
       let!(:wps_in_bucket_b) do
-        create_list(:work_package, 3, project:, backlog_bucket: bucket_b, status: default_status)
+        create_list(:work_package, 3, project:, backlog_bucket: bucket_b, status:)
       end
-      let!(:inbox_wps) { create_list(:work_package, 1, project:, backlog_bucket: nil, status: default_status) }
+      let!(:inbox_wps) { create_list(:work_package, 1, project:, backlog_bucket: nil, status:) }
 
       # Simulate the controller: work_packages_by_backlog_id loads all buckets unfiltered,
       # while buckets is the filtered subset.
@@ -100,9 +100,9 @@ RSpec.describe Backlogs::BacklogComponent, type: :component do
       shared_let(:bucket_a) { create(:backlog_bucket, project:) }
       shared_let(:bucket_b) { create(:backlog_bucket, project:) }
 
-      let!(:wps_in_bucket_a) { create_list(:work_package, 2, project:, backlog_bucket: bucket_a, status: default_status) }
-      let!(:wps_in_bucket_b) { create_list(:work_package, 3, project:, backlog_bucket: bucket_b, status: default_status) }
-      let!(:inbox_wps) { create_list(:work_package, 1, project:, backlog_bucket: nil, status: default_status) }
+      let!(:wps_in_bucket_a) { create_list(:work_package, 2, project:, backlog_bucket: bucket_a, status:) }
+      let!(:wps_in_bucket_b) { create_list(:work_package, 3, project:, backlog_bucket: bucket_b, status:) }
+      let!(:inbox_wps) { create_list(:work_package, 1, project:, backlog_bucket: nil, status:) }
 
       let(:buckets) { BacklogBucket.where(id: bucket_a.id) }
 
@@ -113,8 +113,8 @@ RSpec.describe Backlogs::BacklogComponent, type: :component do
     end
 
     context "when the inbox is active" do
-      let!(:inbox_wps) { create_list(:work_package, 4, project:, backlog_bucket: nil, status: default_status) }
-      let!(:wps_in_bucket) { create_list(:work_package, 2, project:, backlog_bucket: bucket, status: default_status) }
+      let!(:inbox_wps) { create_list(:work_package, 4, project:, backlog_bucket: nil, status:) }
+      let!(:wps_in_bucket) { create_list(:work_package, 2, project:, backlog_bucket: bucket, status:) }
 
       let(:buckets) { BacklogBucket.none }
 

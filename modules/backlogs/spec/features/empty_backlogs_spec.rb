@@ -35,7 +35,7 @@ RSpec.describe "Empty backlogs project",
   shared_let(:story) { create(:type_feature) }
   shared_let(:task) { create(:type_task) }
   shared_let(:project) { create(:project, types: [story, task], enabled_module_names: %w(backlogs)) }
-  shared_let(:status) { create(:status, is_default: true) }
+  shared_let(:status) { create(:status) }
   let(:planning_page) { Pages::Backlog.new(project) }
 
   before do

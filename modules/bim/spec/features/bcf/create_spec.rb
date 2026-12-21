@@ -38,7 +38,7 @@ RSpec.describe "Create BCF", :js,
   end
   let(:index_page) { Pages::IfcModels::ShowDefault.new(project) }
   let(:permissions) { %i[view_ifc_models view_linked_issues manage_bcf add_work_packages edit_work_packages view_work_packages] }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let!(:priority) { create(:priority, is_default: true) }
 
   let(:user) do

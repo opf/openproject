@@ -481,12 +481,12 @@ RSpec.describe "BCF 2.1 topics resource", content_type: :json do
   describe "POST /api/bcf/2.1/projects/:project_id/topics" do
     let(:path) { "/api/bcf/2.1/projects/#{project.id}/topics" }
     let(:current_user) { edit_member_user }
-    let(:type) { create(:type) }
+    let(:type) { create(:type, default_status:) }
     let(:status) do
       create(:status)
     end
     let!(:default_status) do
-      create(:default_status)
+      create(:status)
     end
     let(:other_status) do
       create(:status).tap do |s|
@@ -502,7 +502,7 @@ RSpec.describe "BCF 2.1 topics resource", content_type: :json do
       end
     end
     let!(:default_type) do
-      create(:type, default_variant_enabled_in_all_projects: true)
+      create(:type, default_variant_enabled_in_all_projects: true, default_status:)
     end
     let!(:priority) do
       create(:priority)
@@ -769,10 +769,10 @@ RSpec.describe "BCF 2.1 topics resource", content_type: :json do
       end
     end
     let!(:default_status) do
-      create(:default_status)
+      create(:status)
     end
     let!(:default_type) do
-      create(:type, default_variant_enabled_in_all_projects: true)
+      create(:type, default_variant_enabled_in_all_projects: true, default_status:)
     end
     let!(:priority) do
       create(:priority)

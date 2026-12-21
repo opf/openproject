@@ -246,7 +246,7 @@ RSpec.describe "Editor Assistant result pane",
   end
 
   context "with an editor inside the new work package dialog" do
-    shared_let(:status) { create(:default_status) }
+    shared_let(:status) { create(:status) }
     shared_let(:priority) { create(:default_priority) }
     shared_let(:forum) { create(:forum, project:) }
     shared_let(:topic) { create(:message, forum:, subject: "Login", content: "Login page dont work.") }

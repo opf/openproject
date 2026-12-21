@@ -33,7 +33,8 @@ module BasicData
     self.seed_data_model_key = "types"
     self.needs = [
       BasicData::ColorSeeder,
-      BasicData::ColorSchemeSeeder
+      BasicData::ColorSchemeSeeder,
+      BasicData::StatusSeeder
     ]
     self.attribute_names_for_lookups = %i[name]
 
@@ -43,7 +44,8 @@ module BasicData
         color_id: color_id(type_data["color_name"]),
         is_in_roadmap: true?(type_data["is_in_roadmap"]),
         is_milestone: true?(type_data["is_milestone"]),
-        position: type_data["position"]
+        position: type_data["position"],
+        default_status_id: seed_data.find_reference(type_data["default_status"], default: nil)&.id
       }
     end
 

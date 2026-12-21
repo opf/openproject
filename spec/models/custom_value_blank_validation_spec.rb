@@ -67,7 +67,7 @@ RSpec.describe CustomValue, "requiring a field value" do
   end
 
   describe "a work package" do
-    shared_let(:status) { create(:status, is_default: true) }
+    shared_let(:status) { create(:status) }
     shared_let(:priority) { create(:priority, is_default: true) }
 
     let(:custom_field) { create(:integer_wp_custom_field, is_for_all: true) }

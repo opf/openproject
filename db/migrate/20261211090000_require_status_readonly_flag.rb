@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -25,19 +27,12 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# The contract allows for setting the default status ignoring status transitions.
-# It is required so that put requests can set the status to the default status if the status property
-# is omitted.
-module Bim::Bcf::WorkPackages
-  class UpdateContract < ::WorkPackages::UpdateContract
-    def self.model
-      ::WorkPackage
-    end
+class RequireStatusReadonlyFlag < ActiveRecord::Migration[8.1]
+  def up
+    change_column_null :statuses, :is_readonly, false, false
+  end
 
-    private
-
-    def validate_status_transition
-      super if status_changed? && !model.status.is_default?
-    end
+  def down
+    change_column_null :statuses, :is_readonly, true
   end
 end

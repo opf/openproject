@@ -32,10 +32,10 @@ require "spec_helper"
 RSpec.describe "Work package create uses attributes from filters", :js do
   let(:user) { create(:admin) }
   let(:type_bug) { create(:type_bug) }
-  let(:type_task) { create(:type_task) }
+  let(:type_task) { create(:type_task, default_status:) }
   let(:project) { create(:project, types: [type_task, type_bug]) }
 
-  let!(:default_status) { create(:default_status) }
+  let!(:default_status) { create(:status) }
   let!(:priority) { create(:priority, is_default: true) }
 
   let(:wp_table) { Pages::WorkPackagesTable.new(project) }

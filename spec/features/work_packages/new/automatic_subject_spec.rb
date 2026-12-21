@@ -30,8 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "new work package with automatic subject type", :js do
-  let!(:type) { create(:type, :with_subject_pattern) }
-  let!(:status) { create(:status, is_default: true) }
+  let!(:default_status) { create(:status) }
+  let!(:type) { create(:type, :with_subject_pattern, default_status:) }
   let!(:priority) { create(:priority, is_default: true) }
   let!(:project) do
     create(:project, types: [type], no_types: true)
@@ -52,6 +52,6 @@ RSpec.describe "new work package with automatic subject type", :js do
 
     work_package = WorkPackage.last
 
-    subject_field.expect_display_value "#{current_user.name} - #{status.name}/#{type.name} - #{work_package.id}"
+    subject_field.expect_display_value "#{current_user.name} - #{default_status.name}/#{type.name} - #{work_package.id}"
   end
 end

@@ -31,7 +31,7 @@ RSpec.describe "Work Package budget fields",
                :js,
                :selenium do
   let(:type_task) { create(:type_task) }
-  let!(:status) { create(:status, is_default: true) }
+  let!(:status) { create(:status) }
   let!(:priority) { create(:priority, is_default: true) }
   let!(:project) { create(:project, types: [type_task]) }
   let(:user) { create(:admin) }

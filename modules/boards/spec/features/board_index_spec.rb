@@ -61,7 +61,7 @@ RSpec.describe "Work Package Project Boards Index Page" do
   end
 
   shared_let(:priority) { create(:default_priority) }
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
 
   let(:current_user) { user_with_full_permissions }
   let(:board_index) { Pages::BoardIndex.new(project) }

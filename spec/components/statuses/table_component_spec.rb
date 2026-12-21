@@ -43,7 +43,7 @@ RSpec.describe Statuses::TableComponent, type: :component do
   let(:statuses) { relation.page(page_args[:page]).per_page(page_args[:per_page]) }
 
   context "with statuses" do
-    let!(:new_status) { create(:status, name: "New", is_default: true, default_done_ratio: 0) }
+    let!(:new_status) { create(:status, name: "New", default_done_ratio: 0) }
     let!(:closed_status) { create(:status, name: "Closed", category: "closed", default_done_ratio: 100) }
     let(:relation) { Status.where(id: [new_status.id, closed_status.id]) }
 

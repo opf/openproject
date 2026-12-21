@@ -31,7 +31,7 @@ require_relative "shared_context"
 RSpec.describe "Calendar sharing via ical", :js do
   include_context "with calendar full access"
 
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
 
   let(:settings_menu) { Components::WorkPackages::SettingsMenu.new }
   let(:user_with_sharing_permission) do

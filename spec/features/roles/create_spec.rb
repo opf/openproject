@@ -32,7 +32,7 @@ require "spec_helper"
 RSpec.describe "Role creation", :js do
   let!(:admin) { create(:admin) }
   let!(:existing_role) { create(:project_role) }
-  let!(:existing_workflow) { create(:workflow_with_default_status, role: existing_role, type:) }
+  let!(:existing_workflow) { create(:status_transition, role: existing_role, type:) }
   let!(:type) { create(:type) }
   let!(:non_member) do
     create(:non_member, permissions: %i[view_work_packages view_wiki_pages])

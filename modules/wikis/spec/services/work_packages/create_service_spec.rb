@@ -33,14 +33,14 @@ RSpec.describe WorkPackages::CreateService do
   let(:instance) { described_class.new(user:) }
   let(:user) { create(:admin) }
   let(:project) { create(:project) }
-  let(:default_status) { create(:default_status) }
+  let(:status) { create(:status) }
   let(:priority) { create(:priority) }
   let(:provider) { create(:xwiki_provider) }
   let(:attributes) do
     {
       subject: "A test work package",
       project:,
-      status: default_status,
+      status:,
       priority:,
       description:
     }
@@ -60,7 +60,7 @@ RSpec.describe WorkPackages::CreateService do
 
   before do
     project
-    default_status
+    status
     priority
   end
 

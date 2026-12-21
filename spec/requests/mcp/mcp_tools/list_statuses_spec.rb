@@ -60,7 +60,7 @@ RSpec.describe McpTools::ListStatuses do
   let(:tool_config) { create(:mcp_configuration, identifier: described_class.qualified_name) }
 
   before do
-    create(:member, user:, roles: [create(:project_role, permissions: permissions)])
+    create(:member, user:, project: create(:project, no_types: true), roles: [create(:project_role, permissions: permissions)])
     server_config.save!
     tool_config.save!
   end

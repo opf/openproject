@@ -80,7 +80,6 @@ RSpec.describe "Relation query group keyboard navigation", :js do
   end
 
   before do
-    work_package.status.update_attribute :is_default, true
     work_package.priority.update_attribute :is_default, true
 
     login_as user

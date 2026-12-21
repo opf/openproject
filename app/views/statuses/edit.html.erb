@@ -55,12 +55,7 @@ See COPYRIGHT and LICENSE files for more details.
 <% end %>
 
 <%=
-  settings_primer_form_with(
-    model: @status,
-    data: {
-      controller: "admin--statuses"
-    }
-  ) do |f|
+  settings_primer_form_with(model: @status) do |f|
     render Statuses::Form.new(f)
   end
 %>

@@ -54,7 +54,7 @@ RSpec.describe "Create work package", :js do
   let(:type2) { create(:type) }
 
   let!(:priority) { create(:default_priority) }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
 
   let!(:sprint1) { create(:sprint, project:) }
   let!(:sprint2) { create(:sprint, project:) }

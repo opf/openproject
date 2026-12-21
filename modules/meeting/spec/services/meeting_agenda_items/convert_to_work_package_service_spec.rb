@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe MeetingAgendaItems::ConvertToWorkPackageService do
   shared_let(:type) { create(:type_task) }
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:default_priority) }
 
   let(:project) { create(:project, types: [type]) }
