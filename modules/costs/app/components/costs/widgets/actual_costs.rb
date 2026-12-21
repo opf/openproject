@@ -30,6 +30,8 @@
 module Costs
   module Widgets
     class ActualCosts < Costs::WidgetComponent
+      include CustomElementHelper
+
       REQUIRED_PERMISSIONS = %i[view_budgets view_cost_entries view_cost_rates view_time_entries view_hourly_rates].freeze
 
       delegate :has_spending?, :months, :cost_type_names,

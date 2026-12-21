@@ -32,6 +32,7 @@ module Backlogs
   module SprintReports
     module Widgets
       class CreatedResolvedChart < Grids::WidgetComponent
+        include CustomElementHelper
         include Backlogs::CommonHelper
         include ChartBlankslate
 
@@ -47,7 +48,7 @@ module Backlogs
             step: created_resolved.step,
             range: charted_range,
             series: series
-          }.to_json
+          }
         end
 
         def wrapper_arguments
