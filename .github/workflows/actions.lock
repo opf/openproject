@@ -120,7 +120,7 @@ workflows:
         - 'ruby/setup-ruby@v1.349.0'
     '.github/workflows/yamllint-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'reviewdog/action-yamllint@v1.26.0'
+        - 'reviewdog/action-yamllint@v1.26.2'
     '.github/workflows/zizmor-scan.yml':
         - 'actions/checkout@v7.0.1'
         - 'zizmorcore/zizmor-action@v0.9.2'
@@ -217,9 +217,9 @@ dependencies:
         commit: 'sha1-d8a7baabd7f3e8544ee4dbde3ee41d0011c3a93f'
         owner_id: 48765237
         repo_id: 286005511
-    'reviewdog/action-yamllint@v1.26.0':
-        ref: 'v1.26.0'
-        commit: 'sha1-020fba38ce9fed550c704d933aeeb7d6360f7d47'
+    'reviewdog/action-yamllint@v1.26.2':
+        ref: 'v1.26.2'
+        commit: 'sha1-e5db7c3d66cd768d5f96082a8f964f8bdeef9130'
         owner_id: 48765237
         repo_id: 233270440
     'ruby/setup-ruby@v1.349.0':
