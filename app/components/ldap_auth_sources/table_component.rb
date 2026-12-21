@@ -28,35 +28,27 @@
 #++
 
 module LdapAuthSources
-  class TableComponent < ::TableComponent
+  class TableComponent < OpPrimer::BorderBoxTableComponent
     columns :name, :host, :users
+    main_column :name
+    mobile_labels :host, :users
 
-    def initial_sort
-      %i[id asc]
-    end
-
-    def sortable?
-      true
-    end
-
-    def sortable_column?(_column)
-      false
-    end
-
-    def inline_create_link
-      link_to(new_ldap_auth_source_path,
-              class: "budget-add-row wp-inline-create--add-link",
-              title: I18n.t(:label_ldap_auth_source_new)) do
-        helpers.op_icon("icon icon-add")
-      end
-    end
+    def has_actions? = true
 
     def headers
       [
-        ["name", { caption: LdapAuthSource.human_attribute_name("name") }],
-        ["host", { caption: LdapAuthSource.human_attribute_name("host") }],
-        ["users", { caption: I18n.t(:label_user_plural) }]
+        [:name, { caption: LdapAuthSource.human_attribute_name(:name) }],
+        [:host, { caption: LdapAuthSource.human_attribute_name(:host) }],
+        [:users, { caption: I18n.t(:label_user_plural) }]
       ]
+    end
+
+    def mobile_title
+      I18n.t(:label_ldap_auth_source_plural)
+    end
+
+    def blank_icon
+      :server
     end
   end
 end
