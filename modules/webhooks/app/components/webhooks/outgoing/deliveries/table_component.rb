@@ -60,6 +60,10 @@ module ::Webhooks
         def blank_icon
           :history
         end
+
+        def blank_tag
+          :h4
+        end
       end
     end
   end
