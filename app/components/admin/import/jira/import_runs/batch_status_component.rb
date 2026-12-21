@@ -198,7 +198,7 @@ module Admin::Import::Jira::ImportRuns
                 end
               end
               if stage_in_progress
-                failed_jobs, other_jobs = in_display_order(stage_jobs)
+                failed_jobs, other_jobs = in_display_order(stage_jobs).partition { it.status == :discarded }
                 shown_jobs = failed_jobs + (other_jobs.size == 5 ? other_jobs : other_jobs.first(4))
                 shown_jobs.each do |job|
                   box.with_row(test_selector: "job-row") do
@@ -228,9 +228,7 @@ module Admin::Import::Jira::ImportRuns
     end
 
     def in_display_order(stage_jobs)
-      stage_jobs
-        .sort_by { |job| [JOB_PRIORITY_FOR_IN_PROGRESS_STAGE[job.status], job.last_status_at, job.id] }
-        .partition { it.status == :discarded }
+      stage_jobs.sort_by { |job| [JOB_PRIORITY_FOR_IN_PROGRESS_STAGE[job.status], job.last_status_at, job.id] }
     end
 
     def jira_project_ids(jobs)
