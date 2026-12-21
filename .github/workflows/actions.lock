@@ -85,6 +85,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
         - 'pkgr/action@v1'
+        - 'runs-on/action@v2.7.1'
     '.github/workflows/pullpreview.yml':
         - 'actions/checkout@v7.0.1'
         - 'pullpreview/action@v6.2.1'
