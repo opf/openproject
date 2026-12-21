@@ -202,6 +202,66 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     end
   end
 
+  describe "#comment_details", type: :component, with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject(:details) { audience.comment_details(journal) }
+
+    let(:thread) { create(:itsm_email_thread, work_package:, requester_name: "Max Mustermann") }
+
+    it "shows nothing when the email was never queued" do
+      expect(details).to be_nil
+    end
+
+    context "with an email for the comment" do
+      before do
+        create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent",
+                                    to_addresses: ["requester@customer.example"],
+                                    cc_addresses: ["colleague@customer.example"])
+      end
+
+      it "shows who it went to" do
+        render_inline(details)
+
+        expect(page).to have_test_selector("op-itsm-recipients-requester",
+                                           text: "Max Mustermann (requester@customer.example)")
+        expect(page).to have_test_selector("op-itsm-recipients-cc", text: "colleague@customer.example")
+      end
+
+      it "looks up the replies of the work package once per request" do
+        other = create(:work_package_journal, journable: work_package, notes: "Another one", version: 3)
+
+        expect { [journal, other].each { audience.comment_details(it) } }.to have_a_query_limit(1)
+      end
+    end
+
+    context "when the help desk is turned off", with_settings: { helpdesk_enabled: false } do
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent") }
+
+      it { is_expected.to be_nil }
+    end
+  end
+
+  describe "#composer_details", type: :component do
+    subject(:details) { audience.composer_details(work_package:) }
+
+    it "shows nothing without an email thread" do
+      expect(details).to be_nil
+    end
+
+    context "with an email thread" do
+      before do
+        create(:itsm_email_thread, work_package:, requester_name: "Max Mustermann", recipients: ["colleague@customer.example"])
+      end
+
+      it "shows who the reply will go to" do
+        render_inline(details)
+
+        expect(page).to have_test_selector("op-itsm-recipients-requester",
+                                           text: "Max Mustermann (requester@customer.example)")
+        expect(page).to have_test_selector("op-itsm-recipients-cc", text: "colleague@customer.example")
+      end
+    end
+  end
+
   describe "#delivery", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
     subject(:delivery) { audience.delivery(journal) }
 

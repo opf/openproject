@@ -78,6 +78,21 @@ module ITSM
         delivery_of(status, error_code)
       end
 
+      def comment_details(journal)
+        return unless ITSM.helpdesk_available?
+
+        to_addresses, cc_addresses, requester_email, requester_name = reply_recipients(journal.journable_id)[journal.id]
+        RecipientsComponent.new(to_addresses:, cc_addresses:, requester_email:, requester_name:) if to_addresses
+      end
+
+      def composer_details(work_package:)
+        thread = EmailThread.find_by(work_package:)
+        return unless thread
+
+        RecipientsComponent.new(to_addresses: [thread.requester_email], cc_addresses: thread.recipients,
+                                requester_email: thread.requester_email, requester_name: thread.requester_name)
+      end
+
       def recorded_delivery(cause) = delivery_of(cause["status"], cause["error_code"])
 
       def redeliverable?(journal, user:)
@@ -130,6 +145,15 @@ module ITSM
       end
 
       def reply_statuses_key(work_package_id) = :"itsm_reply_statuses_#{work_package_id}"
+
+      def reply_recipients(work_package_id)
+        RequestStore.fetch(:"itsm_reply_recipients_#{work_package_id}") do
+          replies(work_package_id)
+            .pluck(:journal_id, :to_addresses, :cc_addresses, "itsm_email_threads.requester_email",
+                   "itsm_email_threads.requester_name")
+            .to_h { |id, *rest| [id, rest] }
+        end
+      end
 
       def replies(work_package_id) = EmailMessage.replies.of_work_package(work_package_id)
     end

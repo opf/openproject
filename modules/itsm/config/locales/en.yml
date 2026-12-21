@@ -168,6 +168,9 @@ en:
         description: Configure an SMTP mailbox for outgoing emails.
         edit: Edit outgoing mail configuration
         title: Outgoing email
+    recipients:
+      cc: "CC:"
+      requester: "Requester:"
     reply_audience:
       confirmation_button_text: Reply to recipients
       confirmation_description: >-
