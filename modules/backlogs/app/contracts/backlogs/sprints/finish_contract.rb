@@ -32,6 +32,7 @@ module Backlogs::Sprints
     validate :sprint_must_be_active
     validate :user_allowed_to_finish
     validate :no_unfinished_work_packages
+    validate :move_to_sprint_eligible, if: -> { options.key?(:move_to_sprint) }
 
     def self.model
       Sprint
@@ -45,6 +46,13 @@ module Backlogs::Sprints
 
     def user_allowed_to_finish
       errors.add(:base, :error_unauthorized) unless user.allowed_in_project?(:start_complete_sprint, model.project)
+    end
+
+    def move_to_sprint_eligible
+      move_to_sprint = options[:move_to_sprint]
+      return if move_to_sprint && Sprint.native_to_sprint_source(model.project).in_planning.exists?(id: move_to_sprint.id)
+
+      errors.add(:base, :invalid_target)
     end
 
     def no_unfinished_work_packages

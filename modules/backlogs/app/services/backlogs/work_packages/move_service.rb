@@ -58,6 +58,8 @@ class Backlogs::WorkPackages::MoveService
     at_bottom ? by_position : by_position.reverse
   end
 
+  # The sprint reports read which work packages were in a sprint from the journals valid at its
+  # start and completion. Merged into an earlier journal, a move would rewrite that history.
   def move(work_package, sprint, at_bottom)
     attributes = { sprint: }
     attributes[:position] = 1 unless at_bottom

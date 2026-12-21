@@ -94,4 +94,34 @@ RSpec.describe Backlogs::Sprints::FinishContract do
       it_behaves_like "contract is valid"
     end
   end
+
+  describe "the sprint to move unfinished work packages to" do
+    let(:project) { create(:project) }
+    let(:sprint) { create(:sprint, :active, project:) }
+    let(:move_to_sprint) { create(:sprint, :in_planning, project:) }
+
+    subject(:contract) { described_class.new(sprint, user, options: { move_to_sprint: }) }
+
+    context "when it is a sprint in planning of the project" do
+      it_behaves_like "contract is valid"
+    end
+
+    context "when it is a sprint of another project" do
+      let(:move_to_sprint) { create(:sprint, :in_planning, project: create(:project)) }
+
+      it_behaves_like "contract is invalid", base: :invalid_target
+    end
+
+    context "when it is not in planning" do
+      let(:move_to_sprint) { create(:sprint, :completed, project:) }
+
+      it_behaves_like "contract is invalid", base: :invalid_target
+    end
+
+    context "when it does not exist" do
+      let(:move_to_sprint) { nil }
+
+      it_behaves_like "contract is invalid", base: :invalid_target
+    end
+  end
 end
