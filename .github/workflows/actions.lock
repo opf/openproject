@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ai-involvement-check.yml':
         - 'actions/checkout@v7.0.1'
-        - 'marocchino/sticky-pull-request-comment@v3.0.5'
+        - 'marocchino/sticky-pull-request-comment@v4.0.0'
     '.github/workflows/blocknote-extensions-publish.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
@@ -66,7 +66,7 @@ workflows:
         - 'actions/setup-node@v7.2.0'
     '.github/workflows/hocuspocus-version-skew.yml':
         - 'actions/checkout@v7.0.1'
-        - 'marocchino/sticky-pull-request-comment@v3.0.5'
+        - 'marocchino/sticky-pull-request-comment@v4.0.0'
     '.github/workflows/i18n-tasks.yml':
         - 'actions/checkout@v7.0.1'
         - 'ruby/setup-ruby@v1.349.0'
@@ -116,7 +116,7 @@ workflows:
         - 'reviewdog/action-setup@v1.5.0'
     '.github/workflows/work-package-check.yml':
         - 'actions/checkout@v7.0.1'
-        - 'marocchino/sticky-pull-request-comment@v3.0.5'
+        - 'marocchino/sticky-pull-request-comment@v4.0.0'
         - 'ruby/setup-ruby@v1.349.0'
     '.github/workflows/yamllint-core.yml':
         - 'actions/checkout@v7.0.1'
@@ -180,9 +180,9 @@ dependencies:
         commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
-    'marocchino/sticky-pull-request-comment@v3.0.5':
-        ref: 'v3.0.5'
-        commit: 'sha1-5770ad5eb8f42dd2c4f34da00c94c5381e49af88'
+    'marocchino/sticky-pull-request-comment@v4.0.0':
+        ref: 'v4.0.0'
+        commit: 'sha1-ce9fea08e4be7d9049893dc16adce10d344b6b2c'
         owner_id: 128431
         repo_id: 223043916
     'opf/action-erblint@main':

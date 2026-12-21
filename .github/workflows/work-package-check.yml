@@ -43,7 +43,7 @@ jobs:
 
       - name: Add comment if no work package is linked
         if: steps.work-package-check.outputs.no_ticket == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: version-mismatch-comment
           message: |
@@ -55,7 +55,7 @@ jobs:
 
       - name: Add comment if versions differ (single work package)
         if: steps.work-package-check.outputs.version_mismatch == 'true' && steps.work-package-check.outputs.single_wp == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: version-mismatch-comment
           message: |
@@ -74,7 +74,7 @@ jobs:
 
       - name: Add comment if versions differ (multiple work packages)
         if: steps.work-package-check.outputs.version_mismatch == 'true' && steps.work-package-check.outputs.single_wp != 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: version-mismatch-comment
           message: |
@@ -93,7 +93,7 @@ jobs:
 
       - name: Add comment if Enterprise Plan is missing (single work package)
         if: steps.work-package-check.outputs.enterprise_plan_missing == 'true' && steps.work-package-check.outputs.single_wp == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: enterprise-plan-missing-comment
           message: |
@@ -110,7 +110,7 @@ jobs:
 
       - name: Add comment if Enterprise Plan is missing (multiple work packages)
         if: steps.work-package-check.outputs.enterprise_plan_missing == 'true' && steps.work-package-check.outputs.single_wp != 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: enterprise-plan-missing-comment
           message: |
@@ -127,7 +127,7 @@ jobs:
 
       - name: Add comment if a feature targets a frozen release branch
         if: steps.work-package-check.outputs.frozen_release_feature == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: frozen-release-feature-comment
           message: |
@@ -144,7 +144,7 @@ jobs:
         if: |
           steps.work-package-check.outputs.behind_feature_flag == 'true' ||
           (steps.work-package-check.outputs.version_mismatch != 'true' && steps.work-package-check.outputs.no_ticket != 'true')
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: version-mismatch-comment
           delete: true
@@ -153,14 +153,14 @@ jobs:
         if: |
           steps.work-package-check.outputs.enterprise_plan_missing != 'true'
           && steps.work-package-check.outputs.no_ticket != 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: enterprise-plan-missing-comment
           delete: true
 
       - name: Frozen release branch check passed
         if: steps.work-package-check.outputs.frozen_release_feature != 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           header: frozen-release-feature-comment
           delete: true
