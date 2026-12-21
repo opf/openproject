@@ -30,7 +30,7 @@
 module ::Webhooks
   module Outgoing
     module Deliveries
-      class ResponseComponent < ApplicationComponent
+      class ResponseDialogComponent < ApplicationComponent
         include OpPrimer::ComponentHelpers
 
         property :id

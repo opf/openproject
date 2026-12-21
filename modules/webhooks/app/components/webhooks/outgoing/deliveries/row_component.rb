@@ -40,7 +40,7 @@ module ::Webhooks
         end
 
         def time
-          log.updated_at.to_s # Force ISO8601
+          log.updated_at.iso8601
         end
 
         def response_code
@@ -52,7 +52,7 @@ module ::Webhooks
         end
 
         def response_body
-          render ResponseComponent.new(log)
+          render ResponseDialogComponent.new(log)
         end
       end
     end

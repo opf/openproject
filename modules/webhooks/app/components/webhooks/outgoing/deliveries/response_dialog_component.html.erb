@@ -39,15 +39,19 @@ See COPYRIGHT and LICENSE files for more details.
           render(Primer::Beta::Heading.new(tag: :h3, font_size: 5, mb: 2)) { response_headers_title }
         end
         body.with_row(mb: 3) do
-          content_tag(:pre, class: "op-uc-code-block webhooks--response-headers") do
-            safe_join(response_headers.map { |k, v| safe_join([content_tag(:strong, k), ":  ", content_tag(:span, v)]) }, tag.br)
+          render(Primer::Beta::Markdown.new(test_selector: "webhook-delivery-response-headers")) do
+            content_tag(:pre) do
+              safe_join(response_headers.map { |k, v| safe_join([content_tag(:strong, k), ":  ", content_tag(:span, v)]) }, tag.br)
+            end
           end
         end
         body.with_row do
           render(Primer::Beta::Heading.new(tag: :h3, font_size: 5, mb: 2)) { response_body_section_title }
         end
         body.with_row do
-          content_tag(:pre, response_body, class: "op-uc-code-block webhooks--response-body")
+          render(Primer::Beta::Markdown.new(test_selector: "webhook-delivery-response-body")) do
+            content_tag(:pre, response_body)
+          end
         end
       end
     end

@@ -134,8 +134,8 @@ RSpec.describe "Manage webhooks through UI", :js do
         find(".response_body").click_on "Show"
 
         within_dialog "Response" do
-          expect(page).to have_css(".webhooks--response-headers strong", text: "test")
-          expect(page).to have_css(".webhooks--response-body", text: log.response_body)
+          expect(page).to have_css("#{test_selector('webhook-delivery-response-headers')} strong", text: "test")
+          expect(page).to have_test_selector("webhook-delivery-response-body", text: log.response_body)
         end
       end
 
@@ -152,7 +152,7 @@ RSpec.describe "Manage webhooks through UI", :js do
             end
 
             within_dialog "Response" do
-              expect(page).to have_css(".webhooks--response-body", text: matching_log.response_body)
+              expect(page).to have_test_selector("webhook-delivery-response-body", text: matching_log.response_body)
               click_button "Close"
             end
 

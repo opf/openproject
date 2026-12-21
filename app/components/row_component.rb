@@ -88,17 +88,25 @@ class RowComponent < ApplicationComponent
     :default
   end
 
-  def checkmark(condition, primerized: false)
-    return unless condition
-
-    if primerized
-      render(Primer::Beta::Octicon.new(icon: :check))
-    else
-      helpers.op_icon "icon icon-checkmark"
+  def checkmark(condition, primerized: false, checked_alt_text: nil, unchecked_alt_text: nil)
+    if condition
+      checked_icon(primerized:, alt_text: checked_alt_text)
+    elsif unchecked_alt_text
+      content_tag(:span, unchecked_alt_text, class: "sr-only")
     end
   end
 
   private
+
+  def checked_icon(primerized:, alt_text:)
+    if primerized
+      render(Primer::Beta::Octicon.new(icon: :check, **{ "aria-label": alt_text }.compact))
+    elsif alt_text
+      helpers.icon_wrapper("icon icon-checkmark", alt_text)
+    else
+      helpers.op_icon "icon icon-checkmark"
+    end
+  end
 
   def custom_field_column_subject
     model

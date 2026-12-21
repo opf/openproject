@@ -3215,6 +3215,8 @@ en:
       visible_on_user_card:
         all: "When checked, this field's value is shown in the user information card when hovering over a user across the application."
     is_enabled_globally: "Is enabled globally"
+    is_optional: "This field is optional"
+    is_required: "This field is required"
     multi_value_more:
       other: "and %{count} more"
     no_results_title_text: There are currently no custom fields.

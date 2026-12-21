@@ -44,7 +44,11 @@ module ::Webhooks
         end
 
         def enabled
-          checkmark(webhook.enabled?)
+          checkmark(
+            webhook.enabled?,
+            checked_alt_text: t("webhooks.outgoing.status.enabled"),
+            unchecked_alt_text: t("webhooks.outgoing.status.disabled")
+          )
         end
 
         def events
