@@ -12,9 +12,9 @@
       }
     ) %>
 
-<%= render(OpPrimer::AttributesGroupComponent.new) do |component|
+<%= render(OpPrimer::AttributesGroupComponent.new(mt: 2)) do |component|
       component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("events")) { @webhook.event_names.join(", ") }
-      component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("events")) do
+      component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("projects")) do
         if @webhook.all_projects?
           t(:label_all)
         else

@@ -48,6 +48,7 @@ en:
           description: >
             When checked, the webhook will trigger on the selected events. Uncheck to disable the webhook.
         events:
+          description: 'Select the events that trigger this webhook.'
           title: 'Enabled events'
         introduction: >
           Send a POST request to the payload URL below for any event in the project you're subscribed to.

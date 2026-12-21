@@ -69,7 +69,10 @@ module Webhooks
           )
         end
 
-        f.fieldset_group(title: I18n.t("webhooks.outgoing.form.events.title")) do |events|
+        f.fieldset_group(
+          title: I18n.t("webhooks.outgoing.form.events.title"),
+          description: I18n.t("webhooks.outgoing.form.events.description")
+        ) do |events|
           OpenProject::Webhooks::EventResources.available_events_map.each do |resource_label, resource_events|
             events.check_box_group(name: :events, label: resource_label) do |group|
               resource_events.each do |key, label|
