@@ -278,17 +278,6 @@ RSpec.describe SortHelper do
       )
     end
 
-    context "when sorted by the column" do
-      before { sort_criteria.add!("id", true) }
-
-      it "marks the header as sorted and shows the sort indicator in the menu button" do
-        html = Nokogiri::HTML(output)
-
-        expect(html.at_css("th")["aria-sort"]).to eq("ascending")
-        expect(html).to have_css("button#menu-id-button .table-header-cell--sort-indicator")
-      end
-    end
-
     it "does not render an icon by default" do
       expect(action_menu.at_css(".generic-table--action-menu-button .Button-leadingVisual")).to be_blank
     end
@@ -314,21 +303,49 @@ RSpec.describe SortHelper do
     end
 
     context "when the table is sorted by the column" do
+      let(:menu_button) { action_menu.at_css("button#menu-id-button") }
+      let(:sort_asc) { action_menu.at_css("action-list .ActionListItem a[data-test-selector='id-sort-asc']") }
+      let(:sort_desc) { action_menu.at_css("action-list .ActionListItem a[data-test-selector='id-sort-desc']") }
+
       before do
         sort_criteria.available_criteria = { "id" => "id" }
-        sort_criteria.from_param("id:desc")
+        sort_criteria.from_param("id:#{direction}")
       end
 
-      it "shows the sort direction in the column header" do
-        expect(action_menu.at_css("button#menu-id-button")).to have_octicon(:"sort-desc")
+      context "in ascending order" do
+        let(:direction) { "asc" }
+
+        it "marks the header as sorted ascending" do
+          expect(Nokogiri::HTML(output).at_css("th")["aria-sort"]).to eq("ascending")
+        end
+
+        it "shows the ascending sort indicator in the column header" do
+          expect(menu_button).to have_css(".table-header-cell--sort-indicator")
+          expect(menu_button).to have_octicon(:"sort-asc")
+        end
+
+        it "checks the ascending sort action" do
+          expect(sort_asc["aria-checked"]).to eq("true")
+          expect(sort_desc["aria-checked"]).to eq("false")
+        end
       end
 
-      it "checks the action matching the sort direction" do
-        sort_desc = action_menu.at_css("action-list .ActionListItem a[data-test-selector='id-sort-desc']")
-        sort_asc = action_menu.at_css("action-list .ActionListItem a[data-test-selector='id-sort-asc']")
+      context "in descending order" do
+        let(:direction) { "desc" }
 
-        expect(sort_desc["aria-checked"]).to eq("true")
-        expect(sort_asc["aria-checked"]).to eq("false")
+        it "marks the header as sorted descending" do
+          expect(Nokogiri::HTML(output).at_css("th")["aria-sort"]).to eq("descending")
+        end
+
+        it "shows the descending sort indicator in the column header" do
+          expect(menu_button).to have_css(".table-header-cell--sort-indicator")
+          expect(menu_button).to have_octicon(:"sort-desc")
+        end
+
+        it "checks the descending sort action" do
+          expect(sort_desc["aria-checked"]).to eq("true")
+          expect(sort_asc["aria-checked"]).to eq("false")
+        end
       end
     end
 
