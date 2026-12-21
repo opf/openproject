@@ -63,6 +63,10 @@ zh-CN:
               tls_failed: 无法与邮件服务器建立安全连接。请检查其证书。
               unreachable: 无法连接到邮件服务器。
               work_package_not_created: 无法通过电子邮件创建工作包，例如必填自定义字段没有默认值等原因。电子邮件将保留在邮箱中，系统会再次尝试进行处理。请检查 OpenProject 工作日志以了解详细信息。
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: 主机必须是有效的主机名或 IP 地址。
     models:
       itsm/email_message:
         other: 电子邮件消息
@@ -91,9 +95,7 @@ zh-CN:
       server_configuration_form:
         encryption: 加密
         imap:
-          instruction: '配置 IMAP 服务器以将收到的电子邮件转换为工作包。请注意，OpenProject 没有阻止电子邮件伪造的机制，请确保所配置的邮件服务器执行 SPF、DKIM 和 DMARC 检查，并隔离未通过检查的电子邮件。
-
-            '
+          instruction: 配置 IMAP 服务器以将收到的电子邮件转换为工作包。请注意，OpenProject 没有阻止电子邮件伪造的机制，请确保所配置的邮件服务器执行 SPF、DKIM 和 DMARC 检查，并隔离未通过检查的电子邮件。
           title: IMAP 服务器配置
         name: 服务器名称
         port: 服务器端口
@@ -119,26 +121,16 @@ zh-CN:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: '此邮箱的电子邮件地址将用于设置传出电子邮件的 `reply_to` 标头。
-
-            '
+          email_caption: 此邮箱的电子邮件地址将用于设置传出电子邮件的 `reply_to` 标头。
           incoming_email: 传入电子邮件
-          incoming_email_description: '将 IMAP 邮箱配置为传入电子邮件。请注意，OpenProject 会将无法处理的电子邮件保留在收件箱中，项目管理员负责处理这些遗留的电子邮件。
-
-            '
+          incoming_email_description: 将 IMAP 邮箱配置为传入电子邮件。请注意，OpenProject 会将无法处理的电子邮件保留在收件箱中，项目管理员负责处理这些遗留的电子邮件。
         outgoing_mail_configuration_form_component:
           outgoing_email: 传出电子邮件
           outgoing_email_description: 为传出电子邮件配置 SMTP 服务器详细信息。
-          sender_email_caption: '此邮箱的电子邮件地址将显示为传出电子邮件的发件地址。
-
-            '
+          sender_email_caption: 此邮箱的电子邮件地址将显示为传出电子邮件的发件地址。
       helpdesk_component:
-        helpdesk_disabled: '整个实例已禁用服务台功能。请联系系统管理员。
-
-          '
-        mail_server_configuration_missing: 'IMAP 和 SMTP 邮件服务器配置不完整或缺失。请联系系统管理员。
-
-          '
+        helpdesk_disabled: 整个实例已禁用服务台功能。请联系系统管理员。
+        mail_server_configuration_missing: IMAP 和 SMTP 邮件服务器配置不完整或缺失。请联系系统管理员。
         mailbox_configuration: 邮箱配置
       incoming_mail_configuration_component:
         description: 为传入电子邮件配置 IMAP 邮箱。

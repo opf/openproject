@@ -385,7 +385,6 @@ zh-TW:
       label_pending: 待處理
       no_report: 沒有報告
       no_report_description: 現在執行檢查，查看此檔案儲存的完整健康報告。
-      open_report: 開啟完整健康報告
       project_folders:
         subtitle: 自動管理的專案資料夾
       since: 自 %{datetime} 起

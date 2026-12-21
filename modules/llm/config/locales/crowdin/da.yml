@@ -113,30 +113,26 @@ da:
         empty_title: Ingen inferensudbyder endnu
         new: Ny udbyder
         title: Inferensudbydere
-      delete_api_key:
-        description: OpenProject holder op med at sende en API-nøgle til denne server. Funktionerne virker kun fortsat, hvis serveren ikke kræver godkendelse. Du kan til enhver tid angive en ny nøgle.
-        heading: Vil du fjerne den gemte API-nøgle?
-        menu_label: Fjern API-nøgle
-        success: API-nøglen er fjernet.
-        title: Fjern API-nøgle
       destroy:
         description: Udbyderens gemte indstillinger, herunder API-nøglen, og dens modelliste fjernes. Det kan ikke fortrydes.
         heading: Vil du slette %{title}?
         title: Slet inferensudbyder
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Rediger "%{title}"
-        new_title: Ny inferensudbyder
+      edit:
+        description: Skift visningsnavn, API-format eller nøgle. Opret en ny udbyder for at bruge en anden server.
       form:
         api_format_caption: Det API, som serveren bruger. Vælg OpenAI for de fleste gateways og selvhostede servere.
         api_format_caption_stored: Det API, som serveren bruger. Opdater modellisten på fanen Modeller, når du har ændret det.
         api_key_caption: Den nøgle, som OpenProject godkender sig med. Lad feltet stå tomt, hvis serveren ikke kræver godkendelse.
         api_key_caption_discarded: Den nøgle, som du angav, blev ikke gemt og vises ikke igen. Angiv den igen for at gemme den.
-        api_key_remove: Fjern nøgle
+        api_key_caption_stored: Hvis du vil ændre den gemte API-nøgle, så ryd feltet for at fjerne den, eller angiv en ny for at erstatte den.
         base_url_caption: Serverens basis-URL, fx https://example.com/v1.
         base_url_caption_locked: Opret en ny udbyder for at bruge en anden server.
+        save_anyway: Gem alligevel
         server_description: Forbind OpenProject med en server, der bruger API'et %{api_format}, så AI-funktionerne kan bruge den. Værtens URL nedenfor afgør, hvilken server det er.
         title_caption: Lad feltet stå tomt for at bruge et standardnavn for serveren.
+        unverified_warning: "%{reason} Udbyderen bruges ikke af noget endnu, så du kan gemme den alligevel. Kontrollen af driftsstatus viser, hvad serveren svarer."
+        validate_and_save: Kontrollér og gem
       health:
         caption: Driftsstatus
         checking_models: Kontrollerer modeller …
@@ -153,6 +149,9 @@ da:
         delete: Slet
         results: Resultater
         run_health_check: Kør kontrol af driftsstatus
+      new:
+        description: Tilføj endnu en LLM-server, som AI-funktionerne kan bruge.
+        title: Ny inferensudbyder
     semantic_indexes:
       activate:
         body_html: Semantisk søgning bruger <b>%{title}</b> med det samme.

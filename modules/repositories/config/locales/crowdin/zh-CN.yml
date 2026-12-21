@@ -3,12 +3,12 @@ zh-CN:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Webhook 用户
         url: GitLab URL
         webhook_secret: 网络钩子密钥
       repositories/provider:
         created_at: 创建时间
         name: 姓名
+        webhook_user: Webhook user
     errors:
       models: {}
     models:

@@ -40,6 +40,7 @@ fr:
         origin_source: Source d'origine
         origin_url: URL d'origine
         sharing: Partage
+        started_at: Heure de début
         statuses:
           active: Actif
           completed: Terminé
