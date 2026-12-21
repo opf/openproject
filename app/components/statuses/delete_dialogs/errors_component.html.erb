@@ -1,0 +1,56 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= render(Primer::OpenProject::FeedbackDialog.new(id: dialog_id, title: t("statuses.delete_dialog.errors.title"), size: :large)) do |dialog| %>
+  <% dialog.with_feedback_message(icon_arguments: { icon: :"circle-slash", color: :danger }) do |message| %>
+    <% message.with_heading(tag: :h2) { t("statuses.delete_dialog.errors.heading", name: status.name) } %>
+    <% message.with_description do %>
+      <% reasons.each do |reason| %>
+        <%= render(Primer::Beta::Text.new(tag: :span, display: :block)) { reason } %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <% dialog.with_footer do %>
+    <% if show_workflows? %>
+      <%= render(Primer::Beta::Button.new(tag: :a, href: helpers.status_default_workflows_filter_path(status), target: "_blank", rel: "noopener")) do %>
+        <%= t("statuses.delete_dialog.errors.show_workflows") %>
+      <% end %>
+    <% end %>
+    <% if show_work_packages? %>
+      <%= render(Primer::Beta::Button.new(tag: :a, href: helpers.status_work_packages_path(status), target: "_blank", rel: "noopener")) do %>
+        <%= t("statuses.delete_dialog.errors.show_work_packages") %>
+      <% end %>
+    <% end %>
+    <% if show_archived_projects? %>
+      <%= render(Primer::Beta::Button.new(tag: :a, href: helpers.archived_projects_list_path(archived_project_ids), target: "_blank", rel: "noopener")) do %>
+        <%= t("statuses.delete_dialog.errors.show_archived_projects") %>
+      <% end %>
+    <% end %>
+    <%= render(Primer::Beta::Button.new(scheme: :primary, data: { close_dialog_id: dialog_id })) { t(:button_close) } %>
+  <% end %>
+<% end %>

@@ -55,6 +55,49 @@ RSpec.describe Workflow do
     end
   end
 
+  describe "#default_status" do
+    subject(:default_status) { create(:named_workflow, **attributes).reload.default_status }
+
+    shared_let(:global_default) { create(:default_status) }
+
+    let(:attributes) { {} }
+
+    it "starts out as the global default status" do
+      expect(default_status).to eq(global_default)
+    end
+
+    context "when given one" do
+      let(:attributes) { { default_status: status_a } }
+
+      it "keeps it" do
+        expect(default_status).to eq(status_a)
+      end
+    end
+  end
+
+  describe "validation of the default status", with_ee: %i[readonly_work_packages] do
+    subject(:workflow) { build(:named_workflow, default_status: create(:status, is_readonly: true)) }
+
+    it "refuses a read-only status" do
+      expect(workflow).not_to be_valid
+      expect(workflow.errors).to be_of_kind(:default_status, :readonly)
+    end
+  end
+
+  describe "#effective_default_status" do
+    subject(:effective_default_status) { workflow.reload.effective_default_status }
+
+    shared_let(:global_default) { create(:default_status) }
+
+    let(:workflow) { create(:named_workflow, default_status: status_a) }
+
+    before { workflow.update_column(:default_status_id, nil) }
+
+    it "falls back to the global default status while none is stored" do
+      expect(effective_default_status).to eq(global_default)
+    end
+  end
+
   describe ".available_name" do
     it "keeps the name it is given while it is free" do
       expect(described_class.available_name("Bug")).to eq("Bug")
@@ -130,9 +173,9 @@ RSpec.describe Workflow do
   end
 
   describe "#statuses_missing_in" do
-    shared_let(:workflow) { create(:named_workflow) }
-    shared_let(:other) { create(:named_workflow) }
     shared_let(:status_c) { create(:status) }
+    shared_let(:workflow) { create(:named_workflow, default_status: status_c) }
+    shared_let(:other) { create(:named_workflow, default_status: status_c) }
     shared_let(:hidden_role) { create(:work_package_role) }
 
     let(:roles) { Role.where(id: role) }
@@ -152,6 +195,21 @@ RSpec.describe Workflow do
       create(:status_transition, workflow: other, role: hidden_role, old_status: status_a, new_status: status_b)
 
       expect(workflow.statuses_missing_in(other, roles:)).to contain_exactly(status_a, status_b)
+    end
+
+    it "does not list the status the other workflow starts in, even without a transition on it" do
+      other.update!(default_status: status_b)
+      create(:status_transition, workflow: other, role:, old_status: status_a, new_status: status_c)
+
+      expect(workflow.statuses_missing_in(other, roles:)).to be_empty
+    end
+
+    it "lists the status this workflow starts in when the other lacks it, even without a transition on it" do
+      starting_status = create(:status)
+      workflow.update!(default_status: starting_status)
+      create(:status_transition, workflow: other, role:, old_status: status_a, new_status: status_b)
+
+      expect(workflow.statuses_missing_in(other, roles:)).to contain_exactly(starting_status)
     end
   end
 

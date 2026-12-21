@@ -33,7 +33,8 @@ RSpec.describe Statuses::TableComponent, type: :component do
   subject(:rendered_component) do
     with_request_url("/statuses") do
       render_inline(described_class.new(rows: statuses, query:,
-                                        workflow_counts: Status.workflow_counts(statuses)))
+                                        workflow_counts: Status.workflow_counts(statuses),
+                                        default_workflow_counts: Status.default_workflow_counts(statuses)))
     end
   end
 

@@ -141,6 +141,14 @@ RSpec.describe "Choosing where a new workflow starts", :skip_csrf, type: :rails_
       expect(transitions_of(assigned)).to be_empty
     end
 
+    it "starts from scratch without asking when the workflow in use only has the default status the new one starts in too" do
+      type.default_variant.workflow.update!(default_status: create(:default_status))
+
+      expect { start(start: "scratch") }.to change(Workflow, :count).by(1)
+
+      expect(assigned.default_status).to be_is_default
+    end
+
     it "asks again rather than creating anything when the source is missing" do
       original = assigned
 

@@ -606,7 +606,8 @@ RSpec.describe "BCF 2.1 topics resource", content_type: :json do
         modified_date: work_package.updated_at,
         description: description || base&.description,
         authorization: {
-          topic_status: [base_attribute_name(base, :status, default_status)],
+          # The base's status is outside its type's workflow, which leaves the default status as its way in.
+          topic_status: [default_status.name, base_attribute_name(base, :status, default_status)].uniq,
           topic_actions: %w[update updateRelatedTopics updateFiles createViewpoint]
         }
       }

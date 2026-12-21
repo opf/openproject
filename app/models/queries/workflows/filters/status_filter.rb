@@ -28,7 +28,8 @@
 #++
 
 # Matches workflows whose transitions reference the given statuses as either the
-# old or the new status.
+# old or the new status, or whose default status they are: the default is part of
+# its workflow without a stored transition.
 class Queries::Workflows::Filters::StatusFilter < Queries::Filters::Base
   self.model = Workflow
 
@@ -53,14 +54,23 @@ class Queries::Workflows::Filters::StatusFilter < Queries::Filters::Base
   end
 
   def where
-    [transition_exists_sql, { ids: values.map(&:to_i) }]
+    condition = "(#{matching_sql})"
+    [negated? ? "NOT #{condition}" : condition, { ids: values.map(&:to_i) }]
   end
 
   private
 
-  def transition_exists_sql
+  def negated? = operator_strategy == Queries::Operators::NotEquals
+
+  # COALESCE keeps a workflow storing no default from turning the negation NULL.
+  def default_status_sql
+    "COALESCE(#{self.class.model.table_name}.default_status_id IN (:ids), FALSE)"
+  end
+
+  def matching_sql
     <<~SQL.squish
-      EXISTS (
+      #{default_status_sql}
+      OR EXISTS (
         SELECT 1
         FROM workflows_status_transitions transitions
         WHERE transitions.workflow_id = #{self.class.model.table_name}.id

@@ -303,6 +303,31 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
     end
   end
 
+  describe "the status a new work package starts in" do
+    let(:workflow_default) { create(:status) }
+
+    before { type.default_variant.workflow.update!(default_status: workflow_default) }
+
+    subject(:work_package) { instance.call(subject: "New work package", project:, **attributes).result }
+
+    context "with a type" do
+      let(:attributes) { { type: } }
+
+      it "is the default status of its type's workflow" do
+        expect(work_package.status).to eq(workflow_default)
+      end
+    end
+
+    context "without a type" do
+      let(:attributes) { {} }
+
+      it "is the default status of the first type's workflow" do
+        expect(work_package.type).to eq(type)
+        expect(work_package.status).to eq(workflow_default)
+      end
+    end
+  end
+
   describe "creating labels typed into the work package" do
     let(:role) do
       create(:project_role,

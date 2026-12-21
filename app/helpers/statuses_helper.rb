@@ -28,8 +28,17 @@
 #++
 
 module StatusesHelper
+  def status_work_packages_path(status)
+    work_packages_path(query_props: { f: [{ n: "status", o: "=", v: [status.id.to_s] }] }.to_json)
+  end
+
   def status_workflows_filter_path(status)
     filters = [{ status_id: { operator: "=", values: [status.id] } }].to_json
+    workflows_path(filters:)
+  end
+
+  def status_default_workflows_filter_path(status)
+    filters = [{ default_status_id: { operator: "=", values: [status.id] } }].to_json
     workflows_path(filters:)
   end
 end

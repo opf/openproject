@@ -49,7 +49,9 @@ module Workflows
     def configure
       return reject_missing_copy_source if copying_without_a_source?
 
-      respond_with_dialog name_dialog(Workflow.new, copy_from_id: chosen_copy_from_id, ask_copy_source: false)
+      copy_source = Workflow.find_by(id: chosen_copy_from_id)
+      respond_with_dialog name_dialog(Workflow.new(default_status: copy_source&.default_status),
+                                      copy_from_id: chosen_copy_from_id, ask_copy_source: false)
     end
 
     def edit
@@ -149,7 +151,7 @@ module Workflows
     end
 
     def workflow_params
-      params.expect(workflow: %i[name description copy_from_id]).to_h.symbolize_keys
+      params.expect(workflow: %i[name description copy_from_id default_status_id]).to_h.symbolize_keys
     end
 
     def name_dialog(workflow, **)
