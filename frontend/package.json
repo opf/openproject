@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@angular-builders/custom-esbuild": "^22.0.0",
-    "@angular/build": "22.1.9",
+    "@angular/build": "22.3.2",
     "@angular/language-service": "22.3.3",
     "@ckeditor/ckeditor5-autosave": "49.0.1",
     "@ckeditor/ckeditor5-core": "49.0.1",
@@ -201,7 +201,7 @@
     "os": false
   },
   "scripts": {
-    "analyze": "ng build --configuration production --stats-json && npx esbuild-visualizer --metadata ../public/assets/frontend/stats.json",
+    "analyze": "ng build --configuration production --stats-json && npx esbuild-visualizer --metadata ../public/assets/frontend/browser-stats.json",
     "build": "node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --configuration production --named-chunks --source-map",
     "build:watch": "node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --watch --named-chunks",
     "ci:plugins:register_frontend": "node ci-plugins-generator.mjs",
@@ -216,10 +216,6 @@
     "postinstall": "patch-package"
   },
   "overrides": {
-    "@angular/build": {
-      ".": "$@angular/build",
-      "piscina": "5.3.2"
-    },
     "@blocknote/math-block": {
       "katex": "$katex"
     },
@@ -235,7 +231,7 @@
     "esbuild@0.28.2": true,
     "fsevents@2.3.2": true,
     "fsevents@2.3.3": true,
-    "lmdb@3.5.6": true,
-    "msgpackr-extract@3.0.4": true
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true
   }
 }
