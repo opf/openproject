@@ -9,6 +9,14 @@ get:
 
         + definingWorkspace: filters sprints based on the project they are defined in. This is opposed to the projects they are shared with.
 
+        + assignableToWorkspace: filters sprints that work packages of the given project can be assigned to. These are the sprints of the project's sprint source (the project itself or the project sharing its sprints with it) that are not completed. Sprints that are only visible in the project because some of its work packages are still assigned to them are excluded. Only the `=` operator is supported.
+
+        + name: filters sprints by their name, ignoring case. The `=` and `!` operators match the exact names given in the values, the `~` and `!~` operators match names that contain (or do not contain) the given value.
+
+        + status: filters sprints by their status. Allowed values are `in_planning`, `active` and `completed`. Supports the `=` and `!` operators.
+
+        + typeahead: filters sprints whose name contains the given text, ignoring case. Intended for autocompletion. Only the `**` operator is supported.
+
       example: '[{ "definingWorkspace": { "operator": "=", "values": ["1"] } }]'
       in: query
       name: filters
