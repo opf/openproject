@@ -96,6 +96,18 @@ RSpec.describe "CRUD LDAP connections", :js do
     expect(page).to have_css(".name", text: "Updated Admin connection")
   end
 
+  it "shows validation errors and keeps the entered values" do
+    visit new_ldap_auth_source_path
+
+    fill_in "ldap_auth_source_name", with: "My LDAP connection"
+    choose "STARTTLS"
+    click_on "Create"
+
+    expect(page).to have_text "Host can't be blank"
+    expect(page).to have_field("ldap_auth_source_name", with: "My LDAP connection")
+    expect(page).to have_checked_field("STARTTLS")
+  end
+
   context "when providing seed variables",
           :settings_reset,
           with_env: {

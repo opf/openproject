@@ -68,7 +68,7 @@ RSpec.describe LdapAuthSources::RowComponent, type: :component do
   context "when seeded from env" do
     before { allow(ldap_auth_source).to receive(:seeded_from_env?).and_return(true) }
 
-    it "renders a labelled info icon" do
+    it "renders a labeled info icon" do
       expect(rendered_component)
         .to have_css("svg.octicon-info[aria-label='#{I18n.t(:label_seeded_from_env_warning)}']")
     end

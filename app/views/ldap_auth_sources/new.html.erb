@@ -40,7 +40,25 @@ See COPYRIGHT and LICENSE files for more details.
   end
 %>
 
-<%= labelled_tabular_form_for @ldap_auth_source, as: :ldap_auth_source do |f| %>
-  <%= render partial: "form", locals: { f: f } %>
-  <%= styled_button_tag t(:button_create), class: "-primary -with-icon icon-checkmark" %>
-<% end %>
+<%=
+  render(Primer::Alpha::Banner.new(scheme: :warning, mb: 3, dismiss_scheme: :hide)) do
+    link_translate(
+      "ldap_auth_sources.technical_warning",
+      links: {
+        docs_url: %i[sysadmin_docs ldap]
+      }
+    )
+  end
+%>
+
+<%=
+  settings_primer_form_with(
+    model: @ldap_auth_source,
+    scope: :ldap_auth_source,
+    url: ldap_auth_sources_path,
+    method: :post,
+    html: { autocomplete: "off" }
+  ) do |f|
+    render ::LdapAuthSources::Form.new(f)
+  end
+%>
