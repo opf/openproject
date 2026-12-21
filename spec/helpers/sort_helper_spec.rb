@@ -264,6 +264,10 @@ RSpec.describe SortHelper do
       expect(action_menu.at_css("button#menu-id-button .Button-content .Button-label").text).to eq("Id")
     end
 
+    it "wraps the caption in the element that shortens overflowing text" do
+      expect(action_menu.at_css("button#menu-id-button .Button-label > .table-header-cell--caption").text).to eq("Id")
+    end
+
     it "names the header cell by its caption and does not leak the sortable option as an attribute" do
       header = Nokogiri::HTML(output).at_css("th")
 

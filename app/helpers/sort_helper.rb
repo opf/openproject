@@ -421,7 +421,7 @@ module SortHelper
         button.with_leading_visual_icon(**column.visual_icon) if column.respond_to?(:visual_icon)
         button.with_trailing_action_icon(icon: :"triangle-down")
 
-        h(caption) + sort_indicator(column.attribute)
+        content_tag(:span, caption, class: "table-header-cell--caption") + sort_indicator(column.attribute)
       end
     end
   end

@@ -6,6 +6,7 @@
 .table-header-cell--content,
 .table-header-cell--action
   block-size: var(--table-header-cell-block-size)
+  min-inline-size: 0
   padding-block: 0
   padding-inline: var(--table-header-cell-padding-inline-start) 12px
   line-height: var(--table-header-cell-block-size)
@@ -18,7 +19,6 @@
   flex: 1 1 auto
   align-items: center
   inline-size: 100%
-  min-inline-size: 0
   border-radius: 0
 
   &:hover
@@ -32,12 +32,14 @@
   align-items: center
   inline-size: 100%
   min-inline-size: 40px
-  max-inline-size: var(--table-header-cell-content-max-inline-size)
   white-space: nowrap
 
 .table-header-cell--caption
   @include text-shortener
 
+  max-inline-size: var(--table-header-cell-content-max-inline-size)
+
+.table-header-cell--action .Button-label
   min-inline-size: 0
 
 .table-header-cell--icon

@@ -14,7 +14,7 @@
                    classes: "generic-table--action-menu-button table-header-cell--action"
                  ) do |button| %>
                 <% button.with_trailing_action_icon(icon: :"triangle-down") %>
-                Name
+                <span class="table-header-cell--caption">Name</span>
               <% end %>
               <% menu.with_item(label: "Sort descending", href: "#") %>
               <% menu.with_item(label: "Sort ascending", href: "#") %>
