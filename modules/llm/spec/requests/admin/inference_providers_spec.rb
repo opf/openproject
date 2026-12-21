@@ -611,11 +611,11 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       expect(HealthReport.where(subject_type: "InferenceProvider").pluck(:subject_id)).to eq([other.id])
     end
 
-    it "returns to the form once the last one is gone" do
+    it "returns to the empty list once the last one is gone" do
       delete inference_provider_path(provider)
       get llm_connection_path
 
-      expect(page).to have_css("form[action='#{setup_llm_connection_path}']")
+      expect(page).to have_test_selector("llm-inference-provider--blank-new-button")
       expect(response.body).not_to include("llm-settings--tabs")
     end
 

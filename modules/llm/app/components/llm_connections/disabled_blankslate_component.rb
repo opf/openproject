@@ -28,50 +28,21 @@
 #++
 
 module LlmConnections
-  class FormComponent < ApplicationComponent
-    include ApplicationHelper
+  class DisabledBlankslateComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
-    include OpTurbo::Streamable
 
-    def self.wrapper_key = :llm_connection_form
-
-    alias_method :connection, :model
-
-    # A new provider while none exists: that form also creates it.
-    options inference_provider: nil, features_enabled: false
+    TEST_SELECTOR = "llm-connection--disabled"
 
     private
 
-    def setup? = inference_provider.present?
+    def locked? = !Setting.llm_features_enabled_writable?
 
-    def applied_at = format_time(connection.env_provisioned_at_in_database)
+    def description
+      return t("admin.llm_connections.form.llm_features_enabled_caption_env") if locked?
 
-    def wrapper_options
-      data = { test_selector: "llm-connection--form" }
-      data[:controller] = "llm--connection-form show-when-checked show-when-value-selected" if setup?
-
-      { data: }
+      t("admin.llm_connections.disabled.description")
     end
 
-    # The save can turn the features on, which adds the tabs to the page header
-    # outside this frame, so the response replaces the whole page.
-    def form_options
-      {
-        model: connection,
-        url: llm_connection_path,
-        method: :patch,
-        data: { turbo_frame: "_top" }
-      }
-    end
-
-    def setup_form_options
-      {
-        model: inference_provider,
-        scope: :inference_provider,
-        url: setup_llm_connection_path,
-        method: :post,
-        data: { turbo_frame: "_top" }
-      }
-    end
+    def enable_path = llm_connection_path(llm_connection: { llm_features_enabled: "1" })
   end
 end

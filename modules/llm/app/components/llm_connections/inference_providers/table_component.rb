@@ -50,6 +50,20 @@ module LlmConnections
 
       def blank_icon = :server
 
+      def render_blank_slate
+        render(Primer::Beta::Blankslate.new(border: false)) do |component|
+          component.with_visual_icon(icon: blank_icon, size: :medium)
+          component.with_heading(tag: :h2) { blank_title }
+          component.with_description { blank_description }
+          component.with_primary_action(href: new_inference_provider_path,
+                                        aria: { label: I18n.t("admin.inference_providers.box.new_label") },
+                                        test_selector: "llm-inference-provider--blank-new-button") do |button|
+            button.with_leading_visual_icon(icon: :plus)
+            I18n.t("admin.inference_providers.box.new")
+          end
+        end
+      end
+
       def mobile_title = I18n.t("admin.inference_providers.box.title")
 
       def headers

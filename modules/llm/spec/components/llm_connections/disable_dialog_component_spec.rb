@@ -27,29 +27,37 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module LlmConnections
-  class ConnectionForm < ApplicationForm
-    form do |f|
-      f.check_box(
-        name: :llm_features_enabled,
-        label: LlmConnection.human_attribute_name(:llm_features_enabled),
-        caption: features_caption,
-        disabled: locked?
-      )
+require "rails_helper"
+require_module_spec_helper
 
-      f.submit(name: :submit, label: I18n.t(:button_save), scheme: :primary) unless locked?
+RSpec.describe LlmConnections::DisableDialogComponent, type: :component do
+  subject(:rendered_component) do
+    with_request_url "/admin/llm_connection" do
+      render_inline(described_class.new)
     end
+  end
 
-    private
+  it "asks whether to disable LLMs and says what is kept" do
+    rendered_component
 
-    def locked?
-      !Setting.llm_features_enabled_writable?
-    end
+    expect(page).to have_css("dialog##{described_class::DIALOG_ID}")
+    expect(page).to have_css("h2", text: "Disable LLMs for this instance?")
+    expect(page).to have_text("All LLM-backed AI features stop working.")
+    expect(page).to have_text("are kept and return once LLMs are enabled again")
+  end
 
-    def features_caption
-      return I18n.t("admin.llm_connections.form.llm_features_enabled_caption_env") if locked?
+  it "switches the features off when confirmed" do
+    rendered_component
 
-      I18n.t("admin.llm_connections.form.llm_features_enabled_caption")
-    end
+    form = page.find("form[action='/admin/llm_connection?llm_connection%5Bllm_features_enabled%5D=0']")
+    expect(form).to have_field("_method", type: :hidden, with: "patch")
+    expect(form).to have_button("Disable LLMs", type: "submit")
+    expect(form).to have_button("Cancel")
+  end
+
+  it "asks for no extra confirmation, since nothing is deleted" do
+    rendered_component
+
+    expect(page).to have_no_field(type: "checkbox")
   end
 end

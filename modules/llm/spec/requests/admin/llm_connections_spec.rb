@@ -35,8 +35,11 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
   let(:admin) { create(:admin) }
   let(:non_admin) { create(:user) }
   let(:base_url) { "https://example.com/v1" }
-  let(:features_switch) { "Enable LLMs for this instance" }
   let(:turbo_headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
+  let(:enable_path) { llm_connection_path(llm_connection: { llm_features_enabled: "1" }) }
+  let(:switch) { "[data-test-selector='llm-connection--switch']" }
+  let(:disabled_blankslate) { "[data-test-selector='llm-connection--disabled']" }
+  let(:provider_box) { "[data-test-selector='llm-inference-provider--box']" }
 
   describe "with the feature flag off", with_flag: { llm_connection: false } do
     before { login_as admin }
@@ -48,9 +51,8 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
       patch llm_connection_path, params: { llm_connection: { llm_features_enabled: "1" } }
       expect(response).to have_http_status(:not_found)
 
-      post setup_llm_connection_path, params: { llm_features_enabled: "1", inference_provider: { base_url: } }
+      get disable_dialog_llm_connection_path, headers: turbo_headers
       expect(response).to have_http_status(:not_found)
-      expect(InferenceProvider.count).to eq(0)
     end
   end
 
@@ -65,58 +67,55 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
     context "when logged in as admin" do
       before { login_as admin }
 
-      context "without a provider" do
-        it "offers the switch, with the server fields hidden until it is ticked" do
+      context "with the features switched off" do
+        it "says so and offers to enable them, in the header and in the blank slate" do
           get llm_connection_path
 
           expect(response).to have_http_status(:ok)
-          expect(page).to have_field(features_switch, disabled: false, checked: false)
-          expect(page).to have_field("inference_provider[base_url]", visible: :hidden)
-          expect(page).to have_css("form[action='#{setup_llm_connection_path}'] button[name=submit].d-none")
+          expect(page).to have_css(disabled_blankslate, text: I18n.t("admin.llm_connections.disabled.title"))
+          expect(page).to have_css("#{switch}[href='#{enable_path}'][data-turbo-method='patch']", text: "Enable LLM")
+          expect(page).to have_css("#{disabled_blankslate} a[href='#{enable_path}'][data-turbo-method='patch']",
+                                   text: "Enable LLM")
+          expect(page).to have_no_css(provider_box)
           expect(response.body).not_to include("llm-settings--tabs")
-        end
-
-        it "shows the server fields once the features are on, with no tabs to lead nowhere",
-           with_settings: { llm_features_enabled: true } do
-          get llm_connection_path
-
-          expect(page).to have_field(features_switch, checked: true)
-          expect(page).to have_field("inference_provider[base_url]")
-          expect(response.body).not_to include("llm-settings--tabs")
-        end
-
-        it "keeps the Save button once the features are on, so unticking the box can be saved",
-           with_settings: { llm_features_enabled: true } do
-          get llm_connection_path
-
-          expect(page).to have_css("form[action='#{setup_llm_connection_path}'] button[name=submit]:not(.d-none)")
-          expect(page).to have_no_css("button[name=submit][data-show-when-checked-target]")
-        end
-      end
-
-      context "with a provider and the features switched off" do
-        let!(:provider) { create(:inference_provider, base_url:, api_key: "sk-original") }
-
-        it "only offers the switch" do
-          get llm_connection_path
-
-          expect(page).to have_field(features_switch, disabled: false)
-          expect(page).to have_button("Save")
-          expect(page).to have_css("form[action='#{llm_connection_path}']")
-          expect(page).to have_no_field("inference_provider[base_url]", visible: :all)
-          expect(response.body).not_to include("llm-settings--tabs")
-        end
-
-        it "does not render the settings of the provider" do
-          get llm_connection_path
-
-          expect(response.body).not_to include("sk-original")
         end
 
         it "shows the shared header description" do
           get llm_connection_path
 
           expect(response.body).to include(I18n.t("admin.llm_connections.header_description"))
+        end
+
+        context "with a provider" do
+          before { create(:inference_provider, title: "Stored", base_url:, api_key: "sk-original") }
+
+          it "looks the same and shows nothing of the provider" do
+            get llm_connection_path
+
+            expect(page).to have_css(disabled_blankslate)
+            expect(page).to have_no_css(provider_box)
+            expect(response.body).not_to include("Stored")
+            expect(response.body).not_to include("sk-original")
+            expect(response.body).not_to include("llm-settings--tabs")
+          end
+        end
+      end
+
+      context "with the features switched on and no provider", with_settings: { llm_features_enabled: true } do
+        it "shows an empty provider list that leads to the first provider" do
+          get llm_connection_path
+
+          expect(page).to have_no_css(disabled_blankslate)
+          expect(page).to have_css(provider_box, text: I18n.t("admin.inference_providers.box.empty_title"))
+          expect(page).to have_css("#{provider_box} [data-test-selector='llm-inference-provider--blank-new-button']" \
+                                   "[href='#{new_inference_provider_path}']")
+        end
+
+        it "offers to disable them behind a confirmation dialog" do
+          get llm_connection_path
+
+          expect(page).to have_css("#{switch}[href='#{disable_dialog_llm_connection_path}']" \
+                                   "[data-controller='async-dialog']", text: "Disable LLMs")
         end
       end
 
@@ -139,15 +138,29 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
         end
       end
 
-      it "locks the features switch while the environment sets it" do
-        allow(Settings::Definition[:llm_features_enabled]).to receive_messages(writable?: false, value: true)
-        create(:inference_provider, base_url:)
+      context "when the environment sets the switch" do
+        let(:hint) { I18n.t("admin.llm_connections.form.llm_features_enabled_caption_env") }
 
-        get llm_connection_path
+        it "keeps the disable button from doing anything and says why" do
+          allow(Settings::Definition[:llm_features_enabled]).to receive_messages(writable?: false, value: true)
+          create(:inference_provider, base_url:)
 
-        expect(page).to have_field(features_switch, disabled: true)
-        expect(page).to have_no_button("Save")
-        expect(response.body).to include("stays locked while the environment sets it")
+          get llm_connection_path
+
+          expect(page).to have_css("button#{switch}[aria-disabled='true']", text: "Disable LLMs")
+          expect(page).to have_no_css("#{switch}[href]")
+          expect(response.body).to include(hint)
+        end
+
+        it "offers no way to enable and says why" do
+          allow(Settings::Definition[:llm_features_enabled]).to receive_messages(writable?: false, value: false)
+
+          get llm_connection_path
+
+          expect(page).to have_css("button#{switch}[aria-disabled='true']", text: "Enable LLM")
+          expect(page).to have_css(disabled_blankslate, text: hint)
+          expect(page).to have_no_css("a[href='#{enable_path}']")
+        end
       end
 
       context "when the environment wrote the connection" do
@@ -161,8 +174,7 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
         it "leaves the features switch usable" do
           get llm_connection_path
 
-          expect(page).to have_field(features_switch, disabled: false)
-          expect(page).to have_button("Save")
+          expect(page).to have_css("#{switch}[href='#{disable_dialog_llm_connection_path}']")
         end
 
         it "says when the environment applied the values and what the next seed does" do
@@ -216,100 +228,24 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
     end
   end
 
-  describe "POST /admin/llm_connection/setup" do
-    let(:provider_params) { { title: "", api_format: "openai", base_url:, api_key: "sk-typed" } }
-
-    before do
+  describe "GET /admin/llm_connection/disable_dialog" do
+    it "asks for confirmation and says that the configuration is kept" do
       login_as admin
-      Setting.llm_features_enabled = false
-    end
 
-    context "when the server answers" do
-      let!(:models_request) { mock_llm_models_response(base_url) }
+      get disable_dialog_llm_connection_path, headers: turbo_headers
 
-      it "creates the provider and switches the features on" do
-        post setup_llm_connection_path, params: { llm_features_enabled: "1", inference_provider: provider_params }
-
-        expect(response).to redirect_to(llm_connection_path)
-        expect(InferenceProvider.sole).to have_attributes(title: "example.com", base_url:, api_key: "sk-typed")
-        expect(Setting.llm_features_enabled?).to be(true)
-        expect(flash[:notice]).to eq(I18n.t("admin.llm_connections.update.success"))
-      end
-
-      it "checks the server first" do
-        post setup_llm_connection_path, params: { llm_features_enabled: "1", inference_provider: provider_params }
-
-        expect(models_request).to have_been_made
-      end
-
-      it "fetches the model list in the background" do
-        expect do
-          post setup_llm_connection_path, params: { llm_features_enabled: "1", inference_provider: provider_params }
-        end.to have_enqueued_job(Llm::SyncModelsJob).once
-      end
-
-      it "stores no key for a blank one" do
-        post setup_llm_connection_path,
-             params: { llm_features_enabled: "1", inference_provider: provider_params.merge(api_key: "") }
-
-        expect(InferenceProvider.sole.api_key).to be_nil
-      end
-
-      it "schedules the health check" do
-        post setup_llm_connection_path, params: { llm_features_enabled: "1", inference_provider: provider_params }
-
-        expect(GoodJob::Setting.cron_key_enabled?(Llm::HealthCheckJob::CRON_JOB_KEY)).to be(true)
-      end
-
-      it "takes the switch from the environment when it is fixed there" do
-        allow(Settings::Definition[:llm_features_enabled]).to receive_messages(writable?: false, value: true)
-
-        post setup_llm_connection_path, params: { inference_provider: provider_params }
-
-        expect(InferenceProvider.count).to eq(1)
-        expect(flash[:error]).to be_blank
-      end
-    end
-
-    context "when the server refuses" do
-      before { mock_llm_models_response(base_url, response_code: 401) }
-
-      it "saves neither" do
-        post setup_llm_connection_path, params: { llm_features_enabled: "1", inference_provider: provider_params },
-                                        headers: turbo_headers
-
-        expect(InferenceProvider.count).to eq(0)
-        expect(Setting.llm_features_enabled?).to be(false)
-      end
-
-      it "shows the error on the form, keeps the box ticked and does not echo the key" do
-        post setup_llm_connection_path, params: { llm_features_enabled: "1", inference_provider: provider_params },
-                                        headers: turbo_headers
-
-        expect(response.body).to include("was rejected by the LLM server")
-        expect(Nokogiri::HTML(response.parsed_body).at_css("input[type='checkbox'][name='llm_features_enabled']")["checked"])
-          .to be_present
-        expect(response.body).not_to include("sk-typed")
-      end
-    end
-
-    it "only saves the switch when the box is not ticked" do
-      Setting.llm_features_enabled = true
-
-      post setup_llm_connection_path, params: { llm_features_enabled: "0", inference_provider: provider_params }
-
-      expect(response).to redirect_to(llm_connection_path)
-      expect(InferenceProvider.count).to eq(0)
-      expect(Setting.llm_features_enabled?).to be(false)
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(I18n.t("admin.llm_connections.disable_dialog.heading"))
+      expect(response.body).to include("are kept")
+      expect(response.body).to include("llm_features_enabled%5D=0")
     end
 
     it "is refused for a non-admin" do
       login_as non_admin
 
-      post setup_llm_connection_path, params: { llm_features_enabled: "1", inference_provider: provider_params }
+      get disable_dialog_llm_connection_path, headers: turbo_headers
 
       expect(response).to have_http_status(:forbidden)
-      expect(InferenceProvider.count).to eq(0)
     end
   end
 
@@ -330,6 +266,27 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
         expect(Setting.llm_features_enabled?).to be(true)
         expect(flash[:notice]).to eq(I18n.t("admin.llm_connections.update.success"))
         expect(models_request).not_to have_been_made
+      end
+    end
+
+    context "when the administrator switches LLMs on without a provider" do
+      before do
+        provider.destroy!
+        Setting.llm_features_enabled = false
+      end
+
+      it "switches them on and creates no provider" do
+        patch llm_connection_path, params: { llm_connection: { llm_features_enabled: "1" } }
+
+        expect(response).to redirect_to(llm_connection_path)
+        expect(Setting.llm_features_enabled?).to be(true)
+        expect(InferenceProvider.count).to eq(0)
+      end
+
+      it "takes the value from the query string, as the buttons send it" do
+        patch enable_path
+
+        expect(Setting.llm_features_enabled?).to be(true)
       end
     end
 
