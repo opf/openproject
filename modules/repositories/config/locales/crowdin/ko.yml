@@ -3,12 +3,12 @@ ko:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: 웹후크 사용자
         url: GitLab URL
         webhook_secret: Webhook 비밀번호
       repositories/provider:
         created_at: 생성됨
         name: 이름
+        webhook_user: Webhook user
     errors:
       models: {}
     models:

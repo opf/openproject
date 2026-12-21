@@ -952,6 +952,7 @@ uk:
               forbidden: 'Мітки часу містять заборонені значення: %{values}'
               format: "%{message}"
               invalid: 'Мітки часу містять неприпустимі значення: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Запит може змінити лише його власник.
           filters:
             custom_fields:
@@ -1781,6 +1782,21 @@ uk:
       removed_date: видалено %{date}
       status_changed: фазу змінено з %{from} на %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          few: Inspect %{count} recent login errors
+          many: Inspect %{count} recent login errors
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Ці значення налаштовуються за допомогою змінних середовища, і їх не можна змінити тут.
     custom_fields:
@@ -2034,7 +2050,7 @@ uk:
             title: Створити користувацькі поля
           JiraCreateLabelsJob:
             title: Створити мітки
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Створити ієрархічні зв’язки для «%{jira_project_name}»
           JiraCreatePrioritiesJob:
             title: Створити пріоритети
@@ -2053,7 +2069,7 @@ uk:
           JiraCreateProjectWorkPackagesJob:
             title: Створити пакети робіт для «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: Створити зв’язки для «%{jira_project_name}»
+            title: Створити інші зв’язки для «%{jira_project_name}»
           JiraCreateSprintsJob:
             title: Створення спринтів
           JiraCreateStatusesJob:
@@ -2066,6 +2082,8 @@ uk:
             title: Завантажити вкладення пакетів робіт для «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: Отримати користувацькі поля
+          JiraFetchEpicChildrenJob:
+            title: Отримати дочірні елементи епіків
           JiraFetchIssueTypesJob:
             title: Отримати типи завдань
           JiraFetchPrioritiesJob:
@@ -2305,8 +2323,8 @@ uk:
               rest_line_text: ''
               title: Отримати конфігурацію Jira
             '10':
-              rest_line_text: Створення зв’язків для решти проєктів (%{projects_number})
-              title: Створити зв’язки
+              rest_line_text: Створення інших зв’язків для решти проєктів (%{projects_number})
+              title: Створити інші зв’язки
             '11':
               rest_line_text: Створення записів обліку часу для решти проєктів (%{projects_number})
               title: Створити записи обліку часу
@@ -2335,8 +2353,8 @@ uk:
               rest_line_text: Створення пакетів робіт для решти проєктів (%{projects_number})
               title: Створити пакети робіт
             '9':
-              rest_line_text: Створення ієрархічних зв’язків на основі підзавдань для решти проєктів (%{projects_number})
-              title: Створити ієрархічні зв’язки на основі підзавдань
+              rest_line_text: Створення ієрархічних зв’язків для решти проєктів (%{projects_number})
+              title: Створити ієрархічні зв’язки
       test:
         basic_auth_password_invalid: Неправильний пароль для базової автентифікації. Перевірте облікові дані в конфігурації.
         basic_auth_username_invalid: Неправильне ім’я користувача для базової автентифікації. Перевірте облікові дані в конфігурації.
@@ -2555,12 +2573,44 @@ uk:
           button_more_information: Докладніше
           message: Незабаром будуть важливі зміни, повʼязані з версіями й категоріями. Уважно ознайомтеся з налаштуваннями, наведеними нижче.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Категорії
           planned_changes:
             heading: Заплановані зміни в майбутньому випуску
             renamed: Поле «Категорія» буде перейменовано на «Категорії».
-            single_value: Це поле, яке зараз підтримує лише одне значення, також буде конвертовано в багатозначне.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Ви зможете самостійно ввімкнути підтримку кількох значень, перш ніж відбудеться автоматична конвертація.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Я розумію, що цю дію не можна буде скасувати
           confirm_button: Увімкнути
@@ -2568,6 +2618,11 @@ uk:
           heading: Увімкнути підтримку кількох цільових версій?
           irreversible_notice: Якщо ввімкнути, повернутися до використання лише одного значення буде неможливо.
           title: Увімкнути підтримку кількох цільових версій
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Увімкнути підтримку кількох значень
@@ -2821,6 +2876,8 @@ uk:
         date: YYYY-MM-DD (ISO 8601 date only)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (будь-який сумісний формат ISO 8601 дати й часу)
         duration: ISO 8601 тривалість
+      insufficient_scope: Маркер доступу, використаний для цього запиту, не надає доступу до цього ресурсу. Він надає лише область (області) %{granted}, а для цього запиту потрібна область «%{required}».
+      insufficient_scope_any: Маркер доступу, використаний для цього запиту, не надає доступу до цього ресурсу. Він надає лише область (області) %{granted}, а для цього запиту потрібна одна з областей %{accepted}.
       invalid_content_type: Очікуваний тип CONTENT-TYPE %{content_type} але отримав %{actual}.
       invalid_format: 'Недійсний формат властивості %{property}: Очікуваний формат на зразок %{expected_format} but got %{actual}'
       invalid_json: Запит не може бути проаналізований як JSON.
@@ -3919,7 +3976,7 @@ uk:
   error_enterprise_activation_user_limit: Ваш обліковий запис не можна активувати (досягнуто обмеження користувача). Щоб отримати доступ, зверніться до свого адміністратора.
   error_enterprise_plan_needed: Щоб виконати цю дію, потрібен корпоративний план %{plan}.
   error_enterprise_token_invalid_domain: Версія Enterprise не активна. Домен вашого маркера Enterprise (%{actual}) не збігається з іменем хосту системи (%{expected}).
-  error_external_authentication_failed_message: 'Під час зовнішньої автентифікації сталася помилка: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Не вдалося видалити цей запис.
   error_in_dependent: 'Помилка спроби змінити залежний об''єкт: %{dependent_class} %{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Не вдалося створити залежний об’єкт: %{dependent_class} – %{related_subject}: %{error}'
@@ -4360,6 +4417,10 @@ uk:
         passed: Пройдено
         skipped: Пропущено
         warning: Попередження
+    summary_component:
+      last_check: 'Остання перевірка: %{datetime}'
+      open_report: Відкрити комплексний звіт про стан справності
+      run_checks: Запустити перевірки зараз
   help_texts:
     views:
       favoured: Позначте це подання як улюблене та додайте на бічну панель збережених подань ліворуч.
@@ -4440,6 +4501,11 @@ uk:
   journals:
     cause_descriptions:
       budget_deleted: Бюджет видалено
+      category_deleted:
+        one: "%{category_names} was deleted"
+        few: "%{category_names} were deleted"
+        many: "%{category_names} were deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(видалено)"
       import:
         changed_with_diff: Поле «%{field}» змінено (%{link})
@@ -4498,6 +4564,11 @@ uk:
           working: "%{day} зараз робочий"
     caused_changes:
       budget_deleted: Бюджет видалено
+      category_deleted:
+        one: 'Category removed:'
+        few: 'Categories removed:'
+        many: 'Categories removed:'
+        other: 'Categories removed:'
       comment_retracted: Коментар відкликано
       dates_changed: Дати змінено
       default_attribute_written: Атрибути лише для читання записано
@@ -4545,6 +4616,7 @@ uk:
   label_add_columns: Додати вибрані стовпці
   label_add_edit_translations: Додайте та редагуйте переклади
   label_add_note: Додати зауваження
+  label_add_project: Add project
   label_add_projects: Додати проєкти
   label_add_related_work_packages: Додати відповідні робочі пакети
   label_add_subtask: Додати підзавдання
@@ -4838,7 +4910,7 @@ uk:
   label_index_by_title: Індекс за назвою
   label_information: Інформація
   label_information_plural: Інформація
-  label_installation_guides: Інструкції із встановлення
+  label_installation_guides: Інструкції зі встановлення
   label_integer: Ціле число
   label_integrations: Інтеграції
   label_interface: Інтерфейс
@@ -6336,6 +6408,7 @@ uk:
   permission_export_work_packages: Експорт робочих пакетів
   permission_header_for_project_module_work_package_tracking: Пакети робіт і діаграми Ґанта
   permission_import_work_packages: Імпортувати пакети робіт
+  permission_introspection: Зчитування даних про запущену версію ядра OpenProject і SHA складання
   permission_invite_members_by_email: Запрошення учасників електронною поштою
   permission_invite_members_by_email_explanation: 'Дозвольте запрошувати нових користувачів електронною поштою. Запрошені користувачі отримають лист із посиланням для встановлення пароля й активації облікового запису. На це налаштування впливає дозвіл на керування користувачами.
 
@@ -7313,6 +7386,7 @@ uk:
   setting_work_package_done_ratio_status_caption_html: Кожен статус <i>% Завершення</i> має пов'язане з ним значення. Зміна статусу змінить <i>% Завершення</i>.
   setting_work_package_list_default_highlighted_attributes: Стандартні вбудовані виділені атрибути
   setting_work_package_list_default_highlighting_mode: Режим виділення за умовчанням
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Кілька цільових версій
   setting_work_package_properties: Властивості робочого пакета
   setting_work_package_startdate_is_adddate: Використовувати поточну дату в якості дати початку роботи для нових пакетів

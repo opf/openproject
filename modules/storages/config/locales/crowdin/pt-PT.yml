@@ -397,7 +397,6 @@ pt-PT:
       label_pending: Pendente
       no_report: Nenhum relatório disponível
       no_report_description: Execute agora as verificações para obter um relatório de estado de saúde completo para este armazenamento de ficheiros.
-      open_report: Abrir relatório de saúde completo
       project_folders:
         subtitle: Pastas do projeto geridas automaticamente
       since: desde %{datetime}

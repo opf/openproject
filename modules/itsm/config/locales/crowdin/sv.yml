@@ -63,6 +63,10 @@ sv:
               tls_failed: Det gick inte att upprätta en säker anslutning till e-postservern. Kontrollera dess certifikat.
               unreachable: Det gick inte att nå e-postservern.
               work_package_not_created: Det gick inte att skapa något arbetspaket från ett e-postmeddelande, till exempel för att ett obligatoriskt anpassat fält saknar standardvärde. Meddelandet ligger kvar i brevlådan och behandlas på nytt. Kontrollera OpenProjects arbetstagarloggar för mer information.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: Värden måste vara ett giltigt värdnamn eller en giltig IP-adress.
     models:
       itsm/email_message:
         one: E-postmeddelande
@@ -97,9 +101,7 @@ sv:
       server_configuration_form:
         encryption: Kryptering
         imap:
-          instruction: 'Konfigurera IMAP-servern för att omvandla inkommande e-post till arbetspaket. OpenProject har ingen mekanism som stoppar förfalskade avsändaradresser. Se till att e-postservern kontrollerar SPF, DKIM och DMARC och sätter meddelanden som inte klarar kontrollerna i karantän.
-
-            '
+          instruction: Konfigurera IMAP-servern för att omvandla inkommande e-post till arbetspaket. OpenProject har ingen mekanism som stoppar förfalskade avsändaradresser. Se till att e-postservern kontrollerar SPF, DKIM och DMARC och sätter meddelanden som inte klarar kontrollerna i karantän.
           title: Konfiguration av IMAP-server
         name: Servernamn
         port: Serverport
@@ -125,26 +127,16 @@ sv:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'Brevlådans e-postadress används i fältet `reply_to` i utgående meddelanden.
-
-            '
+          email_caption: Brevlådans e-postadress används i fältet `reply_to` i utgående meddelanden.
           incoming_email: Inkommande e-post
-          incoming_email_description: 'Konfigurera en IMAP-brevlåda för inkommande e-post. OpenProject lämnar meddelanden som inte kan bearbetas i inkorgen. Projektadministratörerna ansvarar för att hantera dem.
-
-            '
+          incoming_email_description: Konfigurera en IMAP-brevlåda för inkommande e-post. OpenProject lämnar meddelanden som inte kan bearbetas i inkorgen. Projektadministratörerna ansvarar för att hantera dem.
         outgoing_mail_configuration_form_component:
           outgoing_email: Utgående e-post
           outgoing_email_description: Ange uppgifterna för en SMTP-server för utgående e-post.
-          sender_email_caption: 'Brevlådans e-postadress visas som avsändaradress för utgående meddelanden.
-
-            '
+          sender_email_caption: Brevlådans e-postadress visas som avsändaradress för utgående meddelanden.
       helpdesk_component:
-        helpdesk_disabled: 'Servicedesk är avstängd för hela instansen. Kontakta systemadministratören.
-
-          '
-        mail_server_configuration_missing: 'Konfigurationen av IMAP- och SMTP-servrarna är ofullständig eller saknas. Kontakta systemadministratören.
-
-          '
+        helpdesk_disabled: Servicedesk är avstängd för hela instansen. Kontakta systemadministratören.
+        mail_server_configuration_missing: Konfigurationen av IMAP- och SMTP-servrarna är ofullständig eller saknas. Kontakta systemadministratören.
         mailbox_configuration: Brevlådekonfiguration
       incoming_mail_configuration_component:
         description: Konfigurera en IMAP-brevlåda för inkommande e-post.

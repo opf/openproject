@@ -946,6 +946,7 @@ pt-PT:
               forbidden: 'Os carimbos de data/hora contêm valores proibidos: %{values}'
               format: "%{message}"
               invalid: 'Os carimbos de data/hora contêm valores inválidos: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: A consulta só pode ser modificada pelo seu proprietário.
           filters:
             custom_fields:
@@ -1557,6 +1558,19 @@ pt-PT:
       removed_date: data eliminada %{date}
       status_changed: fase alterada de %{from} para %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Estes valores são configurados através de variáveis de ambiente e não podem ser editados aqui.
     custom_fields:
@@ -1810,7 +1824,7 @@ pt-PT:
             title: Criar campos personalizados
           JiraCreateLabelsJob:
             title: Criar etiquetas
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Criar relações pai-filho para '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Criar prioridades
@@ -1829,7 +1843,7 @@ pt-PT:
           JiraCreateProjectWorkPackagesJob:
             title: Criar pacotes de trabalho para '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Criar relações para '%{jira_project_name}'
+            title: Criar outras relações para '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Criar sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1856,8 @@ pt-PT:
             title: Transferir anexos de pacotes de trabalho para '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Obter campos personalizados
+          JiraFetchEpicChildrenJob:
+            title: Obter filhos de epics
           JiraFetchIssueTypesJob:
             title: Obter tipos de ocorrência
           JiraFetchPrioritiesJob:
@@ -2063,8 +2079,8 @@ pt-PT:
               rest_line_text: ''
               title: Obter configuração do Jira
             '10':
-              rest_line_text: A criar relações para mais %{projects_number} projetos
-              title: Criar relações
+              rest_line_text: A criar outras relações para mais %{projects_number} projetos
+              title: Criar outras relações
             '11':
               rest_line_text: A criar registos de tempo para mais %{projects_number} projetos
               title: Criar registos de tempo
@@ -2093,8 +2109,8 @@ pt-PT:
               rest_line_text: A criar pacotes de trabalho para mais %{projects_number} projetos
               title: Criar pacotes de trabalho
             '9':
-              rest_line_text: A criar relações pai-filho a partir de subtarefas para mais %{projects_number} projetos
-              title: Criar relações pai-filho a partir de subtarefas
+              rest_line_text: A criar relações pai-filho para mais %{projects_number} projetos
+              title: Criar relações pai-filho
       test:
         basic_auth_password_invalid: Palavra-passe de autenticação básica inválida. Verifique as suas credenciais na configuração.
         basic_auth_username_invalid: Nome de utilizador de autenticação básica inválido. Verifique as suas credenciais na configuração.
@@ -2307,12 +2323,44 @@ pt-PT:
           button_more_information: Mais informações
           message: Estão previstas alterações importantes nas versões e categorias. Analise atentamente as seguintes definições.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categorias
           planned_changes:
             heading: Alterações previstas para uma versão futura
             renamed: O campo "Categoria" passará a chamar-se "Categorias".
-            single_value: Este campo permite atualmente apenas um valor. Também será convertido para permitir vários valores.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Poderá optar por permitir vários valores antes de ocorrer esta conversão automática.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Compreendo que esta ação não é reversível
           confirm_button: Ativar
@@ -2320,6 +2368,11 @@ pt-PT:
           heading: Ativar várias versões de destino?
           irreversible_notice: Uma vez ativada, não será possível voltar a utilizar valores únicos.
           title: Ativar várias versões de destino
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Ativar valores múltiplos
@@ -2565,6 +2618,8 @@ pt-PT:
         date: AAAA-MM-DD (Data ISO 8601 apenas)
         datetime: AAAA-MM-DDThh:mm:ss[.lll][+hh:mm] (qualquer data ISO 8601 compatível)
         duration: Duração de ISO 8601
+      insufficient_scope: A ficha de acesso utilizada neste pedido não concede acesso a este recurso. Concede apenas o(s) âmbito(s) %{granted}, mas este pedido requer o âmbito '%{required}'.
+      insufficient_scope_any: A ficha de acesso utilizada neste pedido não concede acesso a este recurso. Concede apenas o(s) âmbito(s) %{granted}, mas este pedido requer um dos âmbitos %{accepted}.
       invalid_content_type: Espera-se que CONTENT-TYPE saja '%{content_type}' mas tem '%{actual}'.
       invalid_format: 'Formato inválido para a propriedade ''%{property}'': esperado formato como ''%{expected_format}'', mas tem ''%{actual}''.'
       invalid_json: O pedido não pôde ser analisado como JSON.
@@ -3619,7 +3674,7 @@ pt-PT:
   error_enterprise_activation_user_limit: Não foi possível ativar a sua conta (alcançado o limite do utilizador). Por favor contate o seu administrador para obter acesso.
   error_enterprise_plan_needed: É necessário o plano Enterprise %{plan} para executar esta ação.
   error_enterprise_token_invalid_domain: A edição Enterprise não está ativa. O domínio do Enterprise token (%{actual}) não corresponde ao nome do sistema de hospedagem (%{expected}).
-  error_external_authentication_failed_message: 'Ocorreu um erro durante a autenticação externa: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Falha ao apagar esta entrada.
   error_in_dependent: 'Erro ao tentar alterar o objeto dependente: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Erro ao tentar criar o objeto dependente: %{dependent_class} - %{related_subject}: %{error}'
@@ -4036,6 +4091,10 @@ pt-PT:
         passed: Aprovado
         skipped: Ignorado
         warning: Aviso
+    summary_component:
+      last_check: 'Última verificação: %{datetime}'
+      open_report: Abrir relatório de saúde completo
+      run_checks: Executar verificações agora
   help_texts:
     views:
       favoured: Marque esta vistacomo favorita e adicione-a à barra lateral das vistas guardadas, à esquerda.
@@ -4116,6 +4175,9 @@ pt-PT:
   journals:
     cause_descriptions:
       budget_deleted: O orçamento foi eliminado
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(eliminado)"
       import:
         changed_with_diff: "%{field} alterou (%{link})"
@@ -4172,6 +4234,9 @@ pt-PT:
           working: "%{day} já está a funcionar"
     caused_changes:
       budget_deleted: O orçamento foi eliminado
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Comentário retirado
       dates_changed: Datas alteradas
       default_attribute_written: Escrita de atributos só de leitura
@@ -4219,6 +4284,7 @@ pt-PT:
   label_add_columns: Adicionar colunas selecionadas
   label_add_edit_translations: Adicionar e editar traduções
   label_add_note: Adicionar uma nota
+  label_add_project: Add project
   label_add_projects: Adicionar projetos
   label_add_related_work_packages: Adicionar pacotes de trabalho relacionados
   label_add_subtask: Adicionar subtarefa
@@ -5981,6 +6047,7 @@ pt-PT:
   permission_export_work_packages: Exportar pacotes de trabalho
   permission_header_for_project_module_work_package_tracking: Pacotes de trabalho e gráficos de Gantt
   permission_import_work_packages: Importar pacotes de trabalho
+  permission_introspection: Leia a versão do núcleo do OpenProject em execução e construa o SHA
   permission_invite_members_by_email: Convidar membros por e-mail
   permission_invite_members_by_email_explanation: 'Permite aos utilizadores convidar novos membros por e-mail. Os utilizadores convidados receberão um e-mail com um link para definir a palavra-passe e ativar a conta. Depende da permissão para gerir membros
 
@@ -6910,6 +6977,7 @@ pt-PT:
   setting_work_package_done_ratio_status_caption_html: Cada estado tem um valor de <i> % de conclusão</i> associado. A alteração do estado altera a <i>% de conclusão</i>.
   setting_work_package_list_default_highlighted_attributes: Atributos padrão destacados em linha
   setting_work_package_list_default_highlighting_mode: Modo de destaque padrão
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Várias versões de destino
   setting_work_package_properties: Propriedades do pacote de trabalho
   setting_work_package_startdate_is_adddate: Utilizar a data atual como data de início para novos pacotes de trabalho
