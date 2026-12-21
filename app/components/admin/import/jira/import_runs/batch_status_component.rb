@@ -32,7 +32,7 @@ module Admin::Import::Jira::ImportRuns
     include OpPrimer::ComponentHelpers
     include Admin::Import::Jira::ImportRunsHelper
 
-    JOB_PRIORITY_FOR_IN_PROGRESS_STAGE = Hash.new(2).merge(running: 0, discarded: 1, succeeded: 3)
+    JOB_PRIORITY_FOR_IN_PROGRESS_STAGE = Hash.new(2).merge(running: 0, succeeded: 3)
 
     STAGES = [
       { number: 1, icon: :gear },
@@ -198,27 +198,16 @@ module Admin::Import::Jira::ImportRuns
                 end
               end
               if stage_in_progress
-                sorted_stage_jobs = in_display_order(stage_jobs)
-                shown_jobs = sorted_stage_jobs.first(4)
+                failed_jobs, other_jobs = in_display_order(stage_jobs).partition { it.status == :discarded }
+                shown_jobs = failed_jobs + (other_jobs.size == 5 ? other_jobs : other_jobs.first(4))
                 shown_jobs.each do |job|
-                  box.with_row do
-                    render(Admin::Import::Jira::ImportRuns::JobStatusComponent.new(job:))
+                  box.with_row(test_selector: "job-row") do
+                    concat(render(Admin::Import::Jira::ImportRuns::JobStatusComponent.new(job:)))
+                    concat(job_error(job)) if job.status == :discarded
                   end
                 end
-                if stage_jobs_count > 4
-                  if stage_jobs_count == 5
-                    box.with_row do
-                      render(Admin::Import::Jira::ImportRuns::JobStatusComponent.new(job: sorted_stage_jobs[4]))
-                    end
-                  else
-                    box.with_row do
-                      render(Primer::Beta::Text.new(color: :muted)) do
-                        I18n.t(:"admin.jira.run.wizard.stages.#{stage[:number]}.rest_line_text",
-                               projects_number: remaining_projects_count(stage_jobs, shown_jobs))
-                      end
-                    end
-                  end
-                end
+                remaining_projects_line = remaining_projects_line(stage, stage_jobs, shown_jobs)
+                box.with_row { remaining_projects_line } if remaining_projects_line
               end
             end
           end
@@ -226,12 +215,17 @@ module Admin::Import::Jira::ImportRuns
       end
     end
 
-    # A stage runs several jobs per project, so the projects left over are those without a row.
-    def remaining_projects_count(stage_jobs, shown_jobs)
-      (jira_project_ids(stage_jobs) - jira_project_ids(shown_jobs)).size
-    end
-
     private
+
+    def remaining_projects_line(stage, stage_jobs, shown_jobs)
+      unfinished_jobs = stage_jobs.reject { it.status == :succeeded }
+      pending_projects = (jira_project_ids(unfinished_jobs) - jira_project_ids(shown_jobs))
+      return if pending_projects.empty?
+
+      render(Primer::Beta::Text.new(color: :muted, test_selector: "stage-remaining-projects-#{stage[:number]}")) do
+        I18n.t(:"admin.jira.run.wizard.stages.#{stage[:number]}.rest_line_text", count: pending_projects.size)
+      end
+    end
 
     def in_display_order(stage_jobs)
       stage_jobs.sort_by { |job| [JOB_PRIORITY_FOR_IN_PROGRESS_STAGE[job.status], job.last_status_at, job.id] }
@@ -262,6 +256,13 @@ module Admin::Import::Jira::ImportRuns
 
       render(Primer::Beta::Text.new(color: :muted, test_selector: "stage-failed-count")) do
         "· #{I18n.t(:"admin.jira.run.wizard.stage_failed_count", count: failed_count)}"
+      end
+    end
+
+    def job_error(job)
+      message = "#{I18n.t(:"admin.jira.run.wizard.stage_job_error")}: #{job.error}"
+      render(Primer::Beta::Truncate.new(font_size: :small, mt: 1, test_selector: "job-error")) do |component|
+        component.with_item(title: message, color: :danger) { message }
       end
     end
   end
