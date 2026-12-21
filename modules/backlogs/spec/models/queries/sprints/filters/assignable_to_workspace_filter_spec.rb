@@ -42,6 +42,10 @@ RSpec.describe Queries::Sprints::Filters::AssignableToWorkspaceFilter do
     shared_let(:own_sprint) { create(:sprint, project:) }
     shared_let(:completed_sprint) { create(:sprint, :completed, project:) }
     shared_let(:leftover_sprint) { create(:sprint, project: create(:project)) }
+    shared_let(:invisible_project) { create(:project) }
+    shared_let(:invisible_sprint) { create(:sprint, project: invisible_project) }
+
+    current_user { create(:user, member_with_permissions: { project => %i[view_sprints] }) }
 
     let(:instance) { described_class.create!(name: :assignable_to_workspace, operator: "=", values: [project.id.to_s]) }
 
@@ -49,6 +53,12 @@ RSpec.describe Queries::Sprints::Filters::AssignableToWorkspaceFilter do
 
     it "keeps only the open sprints of the workspace's sprint source" do
       expect(instance.apply_to(Sprint.all)).to contain_exactly(own_sprint)
+    end
+
+    it "ignores workspaces the user cannot see" do
+      filter = described_class.create!(name: :assignable_to_workspace, operator: "=", values: [invisible_project.id.to_s])
+
+      expect(filter.apply_to(Sprint.all)).to be_empty
     end
   end
 end

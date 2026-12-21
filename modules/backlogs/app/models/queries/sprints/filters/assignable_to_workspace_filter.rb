@@ -32,8 +32,8 @@ class Queries::Sprints::Filters::AssignableToWorkspaceFilter < Queries::Sprints:
     :assignable_to_workspace
   end
 
-  def allowed_values
-    @allowed_values ||= ::Project.visible.pluck(:id).map { |id| [id, id.to_s] }
+  def allowed_values_subset
+    @allowed_values_subset ||= ::Project.visible
   end
 
   def available_operators
@@ -45,11 +45,11 @@ class Queries::Sprints::Filters::AssignableToWorkspaceFilter < Queries::Sprints:
   end
 
   def type_strategy
-    @type_strategy ||= ::Queries::Filters::Strategies::IntegerList.new(self)
+    @type_strategy ||= ::Queries::Filters::Strategies::HugeList.new(self)
   end
 
   def apply_to(query_scope)
-    sprint_sources = ::Project.sprint_source_for(::Project.where(id: values))
+    sprint_sources = ::Project.sprint_source_for(::Project.visible.where(id: values))
 
     query_scope
       .where(project_id: sprint_sources.select(:id))
