@@ -28,7 +28,7 @@ jobs:
 
       - name: Add comment if versions skew
         if: steps.skew.outputs.skew == 'true'
-        uses: marocchino/sticky-pull-request-comment@v4.0.0
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: hocuspocus-version-skew
           message: |
@@ -46,7 +46,7 @@ jobs:
             supported. Please confirm this skew is intentional, or bump the lagging side.
       - name: Skew check passed
         if: steps.skew.outputs.skew != 'true'
-        uses: marocchino/sticky-pull-request-comment@v4.0.0
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: hocuspocus-version-skew
           delete: true
