@@ -33,18 +33,18 @@ module OpPrimer
     # Sortable headers render a link that fills the header cell and highlights on hover.
     # The header the table is currently sorted by shows the sort direction. Headers
     # without a `href` cannot be sorted and render their caption without a link. An
-    # `icon` replaces the visible caption, which stays the header's accessible name.
+    # `icon` is shown in front of the caption.
     # @label Default
     def default
       render_with_template(
         template: "op_primer/table_header_cell_component_preview/table",
         locals: {
           headers: [
-            TableHeaderCellComponent.new(caption: "Hierarchy", icon: :"op-hierarchy", href: "#"),
-            TableHeaderCellComponent.new(caption: "Name", href: "#", order: :asc),
-            TableHeaderCellComponent.new(caption: "Status", href: "#"),
-            TableHeaderCellComponent.new(caption: "Created on", href: "#"),
-            TableHeaderCellComponent.new(caption: "Description")
+            OpPrimer::TableHeaderCellComponent.new(caption: "Hierarchy", icon: :"op-hierarchy", href: "#"),
+            OpPrimer::TableHeaderCellComponent.new(caption: "Name", href: "#", order: :asc),
+            OpPrimer::TableHeaderCellComponent.new(caption: "Status", href: "#"),
+            OpPrimer::TableHeaderCellComponent.new(caption: "Created on", href: "#"),
+            OpPrimer::TableHeaderCellComponent.new(caption: "Description")
           ]
         }
       )
@@ -68,10 +68,10 @@ module OpPrimer
         template: "op_primer/table_header_cell_component_preview/table",
         locals: {
           headers: [
-            TableHeaderCellComponent.new(caption:,
-                                         href: sortable ? "#" : nil,
-                                         order: order.to_sym == :none ? nil : order,
-                                         icon: icon.to_sym == :none ? nil : icon.to_sym)
+            OpPrimer::TableHeaderCellComponent.new(caption:,
+                                                   href: sortable ? "#" : nil,
+                                                   order: order.to_sym == :none ? nil : order,
+                                                   icon: icon.to_sym == :none ? nil : icon.to_sym)
           ]
         }
       )
