@@ -122,7 +122,7 @@ class Backlogs::Sprints::ResolveLeftoverService
 
     ::WorkPackages::UpdateService
       .new(user:, model: work_package, contract_class: Backlogs::WorkPackages::ResolveLeftoverMoveContract)
-      .call(**attributes, journal_skip_aggregation: true)
+      .call(**attributes, journal_skip_aggregation: true, send_notifications: false)
   end
 
   def failure(reason)

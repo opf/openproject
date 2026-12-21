@@ -236,4 +236,19 @@ RSpec.describe Backlogs::Sprints::ResolveLeftoverService do
       expect(project_work_packages.map(&:sprint)).to all(eq(leftover_sprint))
     end
   end
+
+  context "when moving the work packages" do
+    subject(:result) { instance.call(action: "move_to_top_of_backlog") }
+
+    it "does not send notifications for the moves", :aggregate_failures do
+      project_work_packages
+      ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+
+      expect(result).to be_success
+
+      completed_jobs = ActiveJob::Base.queue_adapter.enqueued_jobs.select { it["job_class"] == "Journals::CompletedJob" }
+      expect(completed_jobs).not_to be_empty
+      expect(completed_jobs.map { it["arguments"].last }).to all(be(false))
+    end
+  end
 end
