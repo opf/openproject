@@ -33,16 +33,16 @@ export type {
   WorkPackageInlineProps,
 } from './components/WorkPackage/Inline/externalHtml';
 
-export { attributeInlineConfig } from './components/WorkPackageAttribute/inlineConfig';
-export { openProjectWorkPackageAttributeStaticInlineSpec } from './components/WorkPackageAttribute/staticSpec';
-export { attributeBlockConfig } from './components/WorkPackageAttribute/blockConfig';
-export { openProjectWorkPackageAttributeStaticBlockSpec } from './components/WorkPackageAttribute/staticBlockSpec';
+export { attributeInlineConfig } from './components/Attribute/WorkPackage/inlineConfig';
+export { openProjectWorkPackageAttributeStaticInlineSpec } from './components/Attribute/WorkPackage/staticSpec';
+export { attributeBlockConfig } from './components/Attribute/WorkPackage/blockConfig';
+export { openProjectWorkPackageAttributeStaticBlockSpec } from './components/Attribute/WorkPackage/staticBlockSpec';
 export {
   buildWorkPackageAttributeExternalDOM,
   computeWorkPackageAttributeExternalData,
   parseWorkPackageAttributeExternalHTML,
-} from './components/WorkPackageAttribute/externalHtml';
+} from './components/Attribute/Shared/externalHtml';
 export type {
   WorkPackageAttributeExternalData,
   WorkPackageAttributeProps,
-} from './components/WorkPackageAttribute/externalHtml';
+} from './components/Attribute/Shared/externalHtml';

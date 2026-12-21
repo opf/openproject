@@ -3,7 +3,7 @@ import { CodeSquareIcon, LinkIcon, PlusIcon } from '@primer/octicons-react';
 import i18n from '../services/i18n.ts';
 import { getAliases } from '../services/slashMenuAliases';
 import { insertPendingInlineWorkPackage } from './WorkPackage/Inline/pending';
-import { insertPendingAttribute } from './WorkPackageAttribute/pending';
+import { insertPendingAttribute } from './Attribute/Shared/pending';
 import { pendingBlockRegistry } from './WorkPackage/Block/pendingBlockRegistry';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent.ts';
 import { canCreateWorkPackages } from '../services/openProjectApi/workPackageCreation.ts';

@@ -1,9 +1,9 @@
 import { Plugin, PluginKey, type Transaction } from 'prosemirror-state';
 import type { Node } from 'prosemirror-model';
 import type { AnyEditor } from '../editorTypes';
-import { findAttributeMacros, type AttributeMacro } from '../components/WorkPackageAttribute/macros';
-import { referenceKey, resolveReference, type ResolvedReference } from '../components/WorkPackageAttribute/resolveMacro';
-import type { AttributeChoice } from '../components/WorkPackageAttribute/types';
+import { findAttributeMacros, type AttributeMacro } from '../components/Attribute/Shared/macros';
+import { referenceKey, resolveReference, type ResolvedReference } from '../components/Attribute/WorkPackage/resolveMacro';
+import type { AttributeChoice } from '../components/Attribute/Shared/types';
 import { BLOCK_WP_ATTRIBUTE_TYPE, INLINE_WP_ATTRIBUTE_TYPE } from '../utils/nodeTypes';
 import { placeBlockInLine } from '../utils/blockInLine';
 
