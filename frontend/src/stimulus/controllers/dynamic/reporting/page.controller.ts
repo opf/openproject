@@ -880,6 +880,13 @@ export default class PageController extends Controller {
       return false;
     }
 
+    const datePickers = Array.from(filter.querySelectorAll<HTMLElement>('opce-basic-single-date-picker[name]'))
+      .filter((datePicker) => [arrayName, scalarName].includes(datePicker.getAttribute('name')!))
+      .filter((datePicker) => !datePicker.closest('[hidden]'));
+    if (datePickers.length > 0) {
+      return this.serializeDatePickerValues(formData, datePickers);
+    }
+
     const fields = Array.from(filter.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>('input, select, textarea'))
       .filter((element) => element.name === arrayName || element.name === scalarName)
       .filter((element) => !element.disabled);
@@ -919,18 +926,25 @@ export default class PageController extends Controller {
     return serializedValueCount > 0;
   }
 
+  private serializeDatePickerValues(formData:FormData, datePickers:HTMLElement[]) {
+    let serializedValueCount = 0;
+    datePickers.forEach((datePicker) => {
+      const name = datePicker.getAttribute('name')!;
+      const input = datePicker.querySelector<HTMLInputElement>(`input[name="${CSS.escape(name)}"]`);
+      const value = input ? (!input.disabled && input.value) : datePicker.getAttribute('value');
+
+      if (value) {
+        formData.append(name, value);
+        serializedValueCount += 1;
+      }
+    });
+
+    return serializedValueCount > 0;
+  }
+
   private serializeFilterComponentValue(formData:FormData, filter:HTMLElement, name:string) {
     // Reporting filters embed Angular custom elements that may not materialize
     // matching named inputs until the user interacts with them.
-    const datePicker = filter.querySelector<HTMLElement>('[data-name][data-value]');
-    const normalizedName = this.normalizeQuotedDatasetValue(datePicker?.dataset.name);
-    const dateValue = this.normalizeQuotedDatasetValue(datePicker?.dataset.value);
-
-    if (normalizedName === name && dateValue) {
-      formData.append(name, dateValue);
-      return true;
-    }
-
     const autocompleter = filter.querySelector<HTMLElement>('[data-input-name][data-model]');
     const inputName = this.normalizeQuotedDatasetValue(autocompleter?.dataset.inputName);
 
