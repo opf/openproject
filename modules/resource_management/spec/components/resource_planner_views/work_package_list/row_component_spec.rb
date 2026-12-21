@@ -75,7 +75,7 @@ RSpec.describe ResourcePlannerViews::WorkPackageList::RowComponent, type: :compo
     let(:query) { automatic_query }
 
     it "does not offer the manual-list actions" do
-      expect(rendered).to have_no_text(I18n.t("#{i18n_ns}.move"))
+      expect(rendered).to have_no_text(I18n.t(:button_move))
       expect(rendered).to have_no_text(I18n.t("#{i18n_ns}.remove"))
     end
 
@@ -84,7 +84,7 @@ RSpec.describe ResourcePlannerViews::WorkPackageList::RowComponent, type: :compo
     end
 
     it "renders no drag handle" do
-      expect(rendered).to have_no_css(".DragHandle")
+      expect(rendered).to have_no_button(accessible_name: "Drag to reorder")
     end
   end
 
@@ -139,36 +139,22 @@ RSpec.describe ResourcePlannerViews::WorkPackageList::RowComponent, type: :compo
     end
 
     it "offers move and remove" do
-      expect(rendered).to have_text(I18n.t("#{i18n_ns}.move"))
+      expect(rendered).to have_text(I18n.t(:button_move))
       expect(rendered).to have_text(I18n.t("#{i18n_ns}.remove"))
-    end
-
-    it "attaches the drag handle to the sortable item" do
-      expect(rendered).to have_css(".DragHandle[data-sortable-lists--item-target='handle']")
     end
 
     it "confirms before removing" do
       expect(rendered).to have_css("[data-turbo-confirm='#{I18n.t("#{i18n_ns}.remove_confirmation")}']")
     end
 
-    it "omits the up/top moves for the first row" do
-      expect(rendered).to have_text(I18n.t("#{i18n_ns}.move_down"))
-      expect(rendered).to have_text(I18n.t("#{i18n_ns}.move_to_bottom"))
-      expect(rendered).to have_no_text(I18n.t("#{i18n_ns}.move_up"))
-      expect(rendered).to have_no_text(I18n.t("#{i18n_ns}.move_to_top"))
-    end
-  end
-
-  context "with a single hand-picked row" do
-    let(:query) { manual_query }
-    let(:table) do
-      ResourcePlannerViews::WorkPackageList::TableComponent.new(
-        rows: [work_packages.first], view:, project:, resource_planner:, allocations:
-      )
+    it_behaves_like "offers the shared move items" do
+      let(:rendered_component) { rendered }
     end
 
-    it "disables the move entry, since it cannot be moved" do
-      expect(rendered).to have_css(".ActionListItem--disabled", text: "Move", visible: :all)
+    it "attaches the drag handle to the sortable item" do
+      expect(rendered).to have_button(accessible_name: "Drag to reorder", count: 1) do |handle|
+        handle["data-sortable-lists--item-target"] == "handle"
+      end
     end
   end
 end
