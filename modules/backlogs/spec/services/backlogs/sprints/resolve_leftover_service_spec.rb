@@ -150,18 +150,25 @@ RSpec.describe Backlogs::Sprints::ResolveLeftoverService do
     end
   end
 
-  context "when a move fails" do
+  context "when a move fails after another one succeeded" do
     before do
-      failing_service = instance_double(WorkPackages::UpdateService,
-                                        call: ServiceResult.failure(message: "Work package could not be moved."))
-      allow(WorkPackages::UpdateService).to receive(:new).and_return(failing_service)
+      allow(WorkPackages::UpdateService).to receive(:new).and_wrap_original do |new_service, **arguments|
+        if arguments[:model] == first_work_package
+          instance_double(WorkPackages::UpdateService,
+                          call: ServiceResult.failure(message: "Work package could not be moved."))
+        else
+          new_service.call(**arguments)
+        end
+      end
     end
 
     subject(:result) { instance.call(action: "move_to_top_of_backlog") }
 
-    it "fails with the message of the failed move", :aggregate_failures do
+    it "fails with the message of the failed move and leaves all work packages in place", :aggregate_failures do
       expect(result).to be_failure
       expect(result.message).to eq("Work package could not be moved.")
+      expect(project_work_packages.map(&:sprint)).to all(eq(leftover_sprint))
+      expect(leftover_sprint.work_packages_for(project).to_a).to eq([first_work_package, closed_work_package])
     end
   end
 
