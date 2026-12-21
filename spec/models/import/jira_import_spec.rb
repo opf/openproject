@@ -261,6 +261,22 @@ RSpec.describe Import::JiraImport do
     end
   end
 
+  describe "#op_legs" do
+    let(:status) { create(:status) }
+    let(:other_import) { create(:jira_import, jira:, author:) }
+
+    before do
+      create(:jira_open_project_reference, jira_import:, op_entity_class: "Status", op_entity_id: status.id.to_s)
+      create(:jira_open_project_reference, jira_import: other_import, op_entity_class: "Status",
+                                           op_entity_id: create(:status).id.to_s)
+      create(:jira_open_project_reference, jira_import:, op_entity_class: "Type", op_entity_id: create(:type).id.to_s)
+    end
+
+    it "returns only records of the given class this import references" do
+      expect(jira_import.op_legs(Status)).to contain_exactly(status)
+    end
+  end
+
   describe "#find_jira_leg" do
     let(:jira_project) { create(:jira_project, jira_import:) }
     let(:jira_version) { create(:jira_version, jira_import:, jira_project:) }

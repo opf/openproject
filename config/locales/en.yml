@@ -1919,6 +1919,7 @@ en:
             title: "Reverting this Jira import run"
         project_identifier_taken: "You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry."
         project_variants_not_allowed: "The type \"%{type}\" does not allow project-specific variants. Allow them in the type's settings, then retry the import."
+        readonly_statuses_only: "Cannot create the type \"%{type}\": every status the import uses (%{statuses}) is read-only, but a type's workflow needs a default status that is not read-only."
         remove_error: "A Jira import run cannot be removed while it is running"
         side_panel:
           open_history: "Open the run history"
@@ -2132,10 +2133,10 @@ en:
               title: "Create users, groups and memberships"
             "5":
               rest_line_text: ""
-              title: "Create roles, custom fields, types, statuses and priorities"
+              title: "Create roles, custom fields, statuses and priorities"
             "6":
               rest_line_text: "Creating %{projects_number} more projects"
-              title: "Create projects"
+              title: "Create types and projects"
             "7":
               rest_line_text: "Creating categories, versions, sprints and type variants for %{projects_number} more projects"
               title: "Create categories, project versions, sprints and type variants"

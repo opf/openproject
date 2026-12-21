@@ -67,10 +67,24 @@ module Import
     end
 
     def create_type(name)
-      service_call = WorkPackageTypes::CreateService.new(user: User.system).call(name:)
+      raise no_default_status_error(name) unless default_status_id
+
+      service_call = WorkPackageTypes::CreateService.new(user: User.system).call(name:, default_status_id:)
       raise service_call.message unless service_call.success?
 
       service_call.result
+    end
+
+    def default_status_id
+      @default_status_id ||= begin
+        imported = @jira_import.op_legs(Status).where(is_readonly: false)
+        (imported.to_do.first || imported.first)&.id
+      end
+    end
+
+    def no_default_status_error(type)
+      statuses = @jira_import.op_legs(Status).order(:position).map { "\"#{it.name}\"" }.join(", ")
+      I18n.t("admin.jira.run.readonly_statuses_only", type:, statuses:)
     end
 
     def ensure_project_variants_allowed(type)
