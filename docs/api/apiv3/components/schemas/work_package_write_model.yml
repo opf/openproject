@@ -182,3 +182,9 @@ properties:
           in the request are validated. Use this parameter when you need to ensure all required custom fields have
           valid values before allowing the update to proceed.
         default: false
+      skipDefaultAssignee:
+        type: boolean
+        description: |-
+          When set to true, creating the work package does not assign the default assignee of its categories.
+          Ignored if the request already sets an assignee. Applies on creation only and is ignored on update.
+        default: false

@@ -310,4 +310,34 @@ RSpec.describe "POST api/v3/workspaces/:id/work_packages/form" do
       end
     end
   end
+
+  describe "with the marker to skip the default assignee" do
+    shared_let(:category_assignee) do
+      create(:user, member_with_permissions: { project => %i[view_work_packages work_package_assigned] })
+    end
+    shared_let(:category) { create(:category, project:, assigned_to: category_assignee) }
+
+    let(:parameters) do
+      {
+        _links: {
+          project: { href: api_v3_paths.project(project.id) },
+          category: { href: api_v3_paths.category(category.id) }
+        },
+        subject: "lorem ipsum",
+        _meta: { skipDefaultAssignee: true }
+      }
+    end
+
+    it "echoes the marker in the payload" do
+      expect(subject.body).to be_json_eql(true.to_json).at_path("_embedded/payload/_meta/skipDefaultAssignee")
+    end
+
+    it "keeps the work package unassigned when the payload is submitted for creation" do
+      payload = JSON.parse(subject.body).dig("_embedded", "payload")
+
+      post api_v3_paths.work_packages, payload.to_json, "CONTENT_TYPE" => "application/json"
+
+      expect(WorkPackage.find_by!(subject: "lorem ipsum").assigned_to).to be_nil
+    end
+  end
 end

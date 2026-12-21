@@ -36,6 +36,15 @@ class Category < ApplicationRecord
 
   scope :alphabetical, -> { order(arel_table[:name].lower, arel_table[:id]) }
 
+  def self.eligible_default_assignees(category_ids, project)
+    Principal.possible_assignee(project).where(id: where(project_id: project.id, id: category_ids).select(:assigned_to_id))
+  end
+
+  def self.sole_eligible_default_assignee(category_ids, project)
+    assignees = eligible_default_assignees(category_ids, project).take(2)
+    assignees.first if assignees.one?
+  end
+
   validates :name,
             uniqueness: { scope: [:project_id], case_sensitive: false },
             length: { maximum: 255 }

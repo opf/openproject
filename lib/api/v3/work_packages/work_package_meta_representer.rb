@@ -41,6 +41,11 @@ module API
                    represented.validate_custom_fields = fragment
                  end
 
+        property :skip_default_assignee,
+                 exec_context: :decorator,
+                 getter: ->(*) { represented.skip_default_assignee },
+                 setter: ->(fragment:, **) { represented.skip_default_assignee = fragment }
+
         def model_required?
           false
         end

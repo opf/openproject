@@ -66,6 +66,11 @@ module WorkPackage::Categories
 
   private
 
+  # TODO: drop the category_id fallback on FND-288, together with the single-value column.
+  def category_ids_to_persist
+    override_categories? ? category_ids_replacements : Array(category_id)
+  end
+
   def mirror_category_replacements_to_category_id
     return unless override_categories?
 
