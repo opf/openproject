@@ -73,7 +73,7 @@ module ITSM
         return unless ITSM.helpdesk_available?
 
         status, error_code = reply_statuses(journal.journable_id)[journal.id]
-        return delivery_in(:failed, :alert, reason(:unexpected)) unless status
+        return never_queued(journal.journable_id) unless status
 
         delivery_of(status, error_code)
       end
@@ -130,6 +130,15 @@ module ITSM
         in "failed" then delivery_in(:failed, :alert, (reason(FAILURE_REASONS.fetch(error_code, :mailbox)) if error_code))
         in nil then nil
         end
+      end
+
+      # Without the email thread, its emails were erased and there is nothing left to report.
+      def never_queued(work_package_id)
+        delivery_in(:failed, :alert, reason(:unexpected)) if email_thread?(work_package_id)
+      end
+
+      def email_thread?(work_package_id)
+        RequestStore.fetch(:"itsm_email_thread_#{work_package_id}") { EmailThread.exists?(work_package_id:) }
       end
 
       def delivery_in(state, icon, reason = nil)

@@ -266,7 +266,20 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     subject(:delivery) { audience.delivery(journal) }
 
     it "failed when the email was never queued" do
+      thread
+
       expect(delivery).to have_attributes(state: :failed, reason: "An unexpected error occurred. Ask an administrator.")
+    end
+
+    context "when the email thread was erased" do
+      before do
+        create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent")
+        thread.destroy!
+      end
+
+      it "shows nothing" do
+        expect(delivery).to be_nil
+      end
     end
 
     context "with a sent email for the comment" do
@@ -351,10 +364,10 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
 
       it { is_expected.to have_attributes(state: :failed) }
 
-      it "looks up the replies of the work package once per request" do
-        journals = [journal, other_journal]
+      it "looks up the replies and the thread of the work package once per request" do
+        journals = [journal, other_journal, create(:work_package_journal, journable: work_package, notes: "More", version: 3)]
 
-        expect { journals.each { audience.delivery(it) } }.to have_a_query_limit(1)
+        expect { journals.each { audience.delivery(it) } }.to have_a_query_limit(2)
       end
     end
   end
