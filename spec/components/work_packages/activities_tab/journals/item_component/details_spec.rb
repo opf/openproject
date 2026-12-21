@@ -35,6 +35,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent::Details, ty
 
   let(:journal) { build_stubbed(:work_package_journal, journable: work_package, user:, version: 2) }
   let(:sorting) { "asc" }
+  let(:audiences) { {} }
 
   subject(:component) do
     described_class.new(journal:, filter: WorkPackages::ActivitiesTab::Filters::ALL)
@@ -46,6 +47,9 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent::Details, ty
 
     allow(journal).to receive(:details).and_return(details)
     rendered.each { |detail, text| allow(journal).to receive(:render_detail).with(detail).and_return(text) }
+    allow(WorkPackages::CommentAudiences).to receive(:find).and_wrap_original do |original, key|
+      audiences.fetch(key) { original.call(key) }
+    end
 
     render_inline(component)
   end
@@ -128,6 +132,31 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent::Details, ty
 
       it "shows no change" do
         expect(page).to have_no_text("Subject set to New")
+      end
+    end
+  end
+
+  context "for the delivery of a comment" do
+    let(:cause) { { "type" => "comment_delivery", "audience" => "letter", "journal_id" => 1, "status" => "failed" } }
+    let(:journal) { build_stubbed(:work_package_journal, journable: work_package, user: User.system, version: 3, cause:) }
+    let(:details) { { cause: [nil, cause] } }
+    let(:rendered) { { [:cause, [nil, cause]] => "Letter not sent" } }
+    let(:audiences) { { "letter" => instance_double(WorkPackages::CommentAudience, recorded_delivery: delivery) } }
+    let(:delivery) { WorkPackages::CommentDelivery.new(state: :failed, label: "Letter not sent", icon: :alert) }
+
+    it "shows the icon of the delivery instead of the avatar" do
+      expect(page).to have_test_selector("op-journal-delivery-icon")
+      expect(page).to have_css(".octicon-alert[aria-label='Letter not sent']")
+      expect(page).to have_no_css("opce-principal")
+    end
+
+    context "when its audience is gone" do
+      let(:audiences) { { "letter" => nil } }
+
+      it "shows the usual icon and avatar" do
+        expect(page).to have_no_test_selector("op-journal-delivery-icon")
+        expect(page).to have_css(".octicon-diff-modified")
+        expect(page).to have_css("opce-principal")
       end
     end
   end

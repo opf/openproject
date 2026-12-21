@@ -88,8 +88,12 @@ module WorkPackages
             classes: "work-packages-activities-tab-journals-item-component-details--journal-details-header ellipsis",
             data: { "test-selector": "op-journal-details-header" }
           ) do |header_start_container|
-            render_timeline_icon(header_start_container)
-            render_user_avatar(header_start_container)
+            if delivery
+              render_delivery_icon(header_start_container)
+            else
+              render_timeline_icon(header_start_container)
+              render_user_avatar(header_start_container)
+            end
             render_user_name_for_desktop(header_start_container)
             render_journal_type_for_desktop(header_start_container)
             render_user_name_and_time_for_mobile(header_start_container)
@@ -101,6 +105,26 @@ module WorkPackages
           container.with_column(mr: 2, classes: "work-packages-activities-tab-journals-item-component-details--timeline-icon") do
             render Primer::Beta::Octicon.new(icon: "diff-modified", size: :small, "aria-label": icon_aria_label, color: :subtle)
           end
+        end
+
+        def render_delivery_icon(container)
+          container.with_column(
+            mr: 2,
+            classes: "work-packages-activities-tab-journals-item-component-details--timeline-icon " \
+                     "work-packages-activities-tab-journals-item-component-details--timeline-icon__delivery"
+          ) do
+            render Primer::Beta::Octicon.new(icon: delivery.icon, size: :small, "aria-label": delivery.label, color: :severe,
+                                             test_selector: "op-journal-delivery-icon")
+          end
+        end
+
+        def delivery
+          return @delivery if defined?(@delivery)
+
+          cause = journal.cause
+          @delivery = if cause["type"] == Journal::CausedByCommentDelivery::TYPE
+                        WorkPackages::CommentAudiences.find(cause["audience"])&.recorded_delivery(cause)
+                      end
         end
 
         def render_user_avatar(container)
