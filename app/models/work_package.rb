@@ -389,6 +389,8 @@ class WorkPackage < ApplicationRecord
   # check if user is allowed to edit WorkPackage Journals.
   # see Acts::Journalized::Permissions#journal_editable_by
   def journal_editable_by?(journal, user)
+    return false unless WorkPackages::CommentAudiences.of(journal).editable?
+
     if journal.internal?
       user.allowed_in_project?(:edit_others_internal_comments, project) ||
         (user.allowed_in_project?(:edit_own_internal_comments, project) && journal.user_id == user.id)
