@@ -948,6 +948,7 @@ ru:
               forbidden: 'Временные метки содержат запрещенные значения: %{values}'
               format: "%{message}"
               invalid: 'Временные метки содержат недопустимые значения: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Запрос может быть изменен только его владельцем.
           filters:
             custom_fields:
@@ -1777,6 +1778,21 @@ ru:
       removed_date: дата удаления %{date}
       status_changed: phase changed from %{from} to %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          few: Inspect %{count} recent login errors
+          many: Inspect %{count} recent login errors
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Эти значения настраиваются через переменные окружения и не могут быть отредактированы.
     custom_fields:
@@ -2030,7 +2046,7 @@ ru:
             title: Create custom fields
           JiraCreateLabelsJob:
             title: Create labels
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
@@ -2049,7 +2065,7 @@ ru:
           JiraCreateProjectWorkPackagesJob:
             title: Create work packages for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
           JiraCreateStatusesJob:
@@ -2062,6 +2078,8 @@ ru:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Fetch custom fields
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Fetch issue types
           JiraFetchPrioritiesJob:
@@ -2301,8 +2319,8 @@ ru:
               rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -2331,8 +2349,8 @@ ru:
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
@@ -2551,12 +2569,44 @@ ru:
           button_more_information: Дополнительная информация
           message: В ближайшее время предстоят важные изменения, касающиеся версий и категорий. Просим вас внимательно ознакомиться со следующими настройками.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Категории
           planned_changes:
             heading: Планируемые изменения в будущем выпуске
             renamed: Поле «Категория» будет переименовано в «Категории».
-            single_value: В настоящее время это поле является однозначным. В будущем оно также будет преобразовано, чтобы допускать ввод нескольких значений.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Вы сможете выбрать несколько значений, прежде чем начнётся это автоматическое преобразование.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Я понимаю, что это действие необратимо
           confirm_button: Включить
@@ -2564,6 +2614,11 @@ ru:
           heading: Включить несколько целевых версий?
           irreversible_notice: После включения этой функции вернуться к использованию одиночных значений будет невозможно.
           title: Включить поддержку нескольких целевых версий
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Включить возможность ввода нескольких значений
@@ -2817,6 +2872,8 @@ ru:
         date: ГГГГ-мм-дд (только для даты ISO 8601)
         datetime: ГГГГ-ММ-Дтч:мм:сс[.lll][+чч:мм] (любой совместимый ISO 8601 формат времени)
         duration: ISO 8601 продолжительность
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Ожидаемый CONTENT-TYPE должен быть быть «%{content_type}», но получил «%{actual}».
       invalid_format: 'Недопустимый формат свойства «%{property}»: ожидаемый формат «%{expected_format}», но получил «%{actual}».'
       invalid_json: Запрос не может быть обработан как JSON.
@@ -3919,7 +3976,7 @@ ru:
   error_enterprise_activation_user_limit: Ваша учетная запись не может быть активирована (достигнут предел пользователя). Обратитесь к администратору для получения доступа.
   error_enterprise_plan_needed: Вам нужна корпоративная подписка %{plan} для выполнения этого действия.
   error_enterprise_token_invalid_domain: Версия Enterprise не активна. Домен вашего токена предприятия (%{actual}) не соответствует названию системного имени (%{expected}).
-  error_external_authentication_failed_message: 'Во время внешней аутентификации произошла ошибка: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Не удалось удалить эту запись.
   error_in_dependent: 'Ошибка при попытке изменить зависимый объект: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Ошибка при создании зависимого объекта: %{dependent_class} - %{related_subject}: %{error}'
@@ -4358,6 +4415,10 @@ ru:
         passed: Пройден
         skipped: Пропущен
         warning: Предупреждение
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Mark this view as favorite and add to the saved views sidebar on the left.
@@ -4438,6 +4499,11 @@ ru:
   journals:
     cause_descriptions:
       budget_deleted: Бюджет был удален
+      category_deleted:
+        one: "%{category_names} was deleted"
+        few: "%{category_names} were deleted"
+        many: "%{category_names} were deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(deleted)"
       import:
         changed_with_diff: "%{field} изменено (%{link})"
@@ -4496,6 +4562,11 @@ ru:
           working: "%{day} сейчас рабочий"
     caused_changes:
       budget_deleted: Бюджет был удален
+      category_deleted:
+        one: 'Category removed:'
+        few: 'Categories removed:'
+        many: 'Categories removed:'
+        other: 'Categories removed:'
       comment_retracted: Comment retracted
       dates_changed: Даты изменены
       default_attribute_written: Запись атрибутов со свойством "только для чтения"
@@ -4543,6 +4614,7 @@ ru:
   label_add_columns: Добавить выбранные столбцы
   label_add_edit_translations: Добавить и редактировать перевод
   label_add_note: Добавить заметку
+  label_add_project: Add project
   label_add_projects: Добавить проекты
   label_add_related_work_packages: Добавить связанные пакеты работ
   label_add_subtask: Добавить подзадачу
@@ -6334,6 +6406,7 @@ ru:
   permission_export_work_packages: Экспорт пакетов работ
   permission_header_for_project_module_work_package_tracking: Пакеты работ и диаграммы Гантта
   permission_import_work_packages: Import work packages
+  permission_introspection: Ознакомьтесь с версией ядра OpenProject и сборкой SHA
   permission_invite_members_by_email: Пригласить участников по электронной почте
   permission_invite_members_by_email_explanation: 'Позволяет пользователям приглашать новых пользователей по электронной почте. Приглашенные пользователи получат письмо со ссылкой для установки пароля и активации учетной записи. Зависит от разрешения на управление участниками
 
@@ -7299,6 +7372,7 @@ ru:
   setting_work_package_done_ratio_status_caption_html: С каждым статусом связано значение <i>% завершения</i>. Изменение статуса приведет к изменению <i>% завершения</i>.
   setting_work_package_list_default_highlighted_attributes: Выделенные встроенные атрибуты по умолчанию
   setting_work_package_list_default_highlighting_mode: Способ выделения по умолчанию
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Несколько целевых версий
   setting_work_package_properties: Свойства пакета работ
   setting_work_package_startdate_is_adddate: Использовать текущую дату как дату начала для новых пакетов работ

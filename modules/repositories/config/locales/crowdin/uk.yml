@@ -3,12 +3,12 @@ uk:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Користувач вебхука
         url: URL-адреса GitLab
         webhook_secret: Секрет вебхука
       repositories/provider:
         created_at: Створено
         name: Назва
+        webhook_user: Webhook user
     errors:
       models: {}
     models:

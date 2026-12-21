@@ -950,6 +950,7 @@ tr:
               forbidden: 'Zaman damgaları yasaklanmış değerler içerir: %{values}'
               format: "%{message}"
               invalid: 'Zaman damgaları geçersiz değerler içerir: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Sorgu yalnızca sahibi tarafından değiştirilebilir.
           filters:
             custom_fields:
@@ -1561,6 +1562,19 @@ tr:
       removed_date: "%{date} tarihinde silindi"
       status_changed: phase changed from %{from} to %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: These values are configured via environment variables and cannot be edited here.
     custom_fields:
@@ -1814,7 +1828,7 @@ tr:
             title: Create custom fields
           JiraCreateLabelsJob:
             title: Create labels
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
@@ -1833,7 +1847,7 @@ tr:
           JiraCreateProjectWorkPackagesJob:
             title: Create work packages for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
           JiraCreateStatusesJob:
@@ -1846,6 +1860,8 @@ tr:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Fetch custom fields
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Fetch issue types
           JiraFetchPrioritiesJob:
@@ -2067,8 +2083,8 @@ tr:
               rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
               rest_line_text: Creating time entries for %{projects_number} more projects
               title: Create time entries
@@ -2097,8 +2113,8 @@ tr:
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
@@ -2311,12 +2327,44 @@ tr:
           button_more_information: More information
           message: There are important upcoming changes to versions and categories. Please carefully review the following settings.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categories
           planned_changes:
             heading: Planned changes in a future release
             renamed: The “Category” field will be renamed “Categories”.
-            single_value: This field is currently single-value. It will also be converted to allow multiple values.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: You will be able to choose to enable multiple values before this automatic conversion happens.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: I understand that this action is not reversible
           confirm_button: Enable
@@ -2324,6 +2372,11 @@ tr:
           heading: Enable multiple target versions?
           irreversible_notice: Once enabled, it will not be possible to go back to single values.
           title: Enable multiple target versions
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Enable multiple values
@@ -2569,6 +2622,8 @@ tr:
         date: YYYY-AA-GG (ISO 8601 sadece tarih)
         datetime: YYYY-AA-GGThs:dd:ss[.lll][+ss:dd] (uyumlu herhangi bir ISO 8601 tarih/saat)
         duration: ISO 8601 süre
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: Beklenen içerik tipi '%{content_type}' ancak gerçekte olan '%{actual}.
       invalid_format: 'Özelliği özelliği özelliği'' %{property} '' özelliği için geçersiz biçim: '' %{expected_format} '' gibi beklenen biçim, ancak '' %{actual} '' var.'
       invalid_json: İstek JSON olarak ayrıştırılamadı.
@@ -3625,7 +3680,7 @@ tr:
   error_enterprise_activation_user_limit: Hesabınız etkinleştirilemedi (kullanıcı limitine ulaşıldı). Erişim sağlamak için lütfen yöneticinize başvurun.
   error_enterprise_plan_needed: Bu eylemi gerçekleştirmek için %{plan} kurumsal planına ihtiyacınız vardır.
   error_enterprise_token_invalid_domain: Enterprise sürümü etkin değil. Enterprise belirtecinizin alanı (%{actual}), sistemin ana bilgisayar adıyla (%{expected}) eşleşmiyor.
-  error_external_authentication_failed_message: 'Harici kimlik doğrulama sırasında bir hata oluştu: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Girdi silinemedi.
   error_in_dependent: 'Bağımlı nesneyi değiştirmeye çalışırken hata: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Bağımlı nesne yaratma girişiminde hata oluştu: %{dependent_class} - %{related_subject}: %{error}'
@@ -4042,6 +4097,10 @@ tr:
         passed: Passed
         skipped: Skipped
         warning: Warning
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Mark this view as favorite and add to the saved views sidebar on the left.
@@ -4122,6 +4181,9 @@ tr:
   journals:
     cause_descriptions:
       budget_deleted: Budget has been deleted
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(deleted)"
       import:
         changed_with_diff: "%{field} changed (%{link})"
@@ -4178,6 +4240,9 @@ tr:
           working: "%{day} artık çalışma günü"
     caused_changes:
       budget_deleted: Budget has been deleted
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Comment retracted
       dates_changed: Tarihler değişti
       default_attribute_written: Salt okunur öznitelikler yazıldı
@@ -4225,6 +4290,7 @@ tr:
   label_add_columns: Seçilen sütunları ekle
   label_add_edit_translations: Çeviri ekle ve düzenle
   label_add_note: Not ekle
+  label_add_project: Add project
   label_add_projects: Proje ekle
   label_add_related_work_packages: İlgili çalışma paketleri ekle
   label_add_subtask: Alt görev ekle
@@ -5991,6 +6057,7 @@ tr:
   permission_export_work_packages: İş paketlerini dışarı aktar
   permission_header_for_project_module_work_package_tracking: İş paketleri ve Gantt şemaları
   permission_import_work_packages: Import work packages
+  permission_introspection: Çalışan OpenProject çekirdek sürümünü okuyun ve SHA oluşturun
   permission_invite_members_by_email: Invite members by email
   permission_invite_members_by_email_explanation: 'Allows users to invite new members by email. Invited users will receive an email with a link to set their password and activate their account. Depends on the permission to manage members
 
@@ -6930,6 +6997,7 @@ tr:
   setting_work_package_done_ratio_status_caption_html: Her durumun kendisiyle ilişkili bir <i>tamamlanma yüzdesi</i> değeri vardır. Durumun değiştirilmesi <i>tamamlanma yüzdesi</i>ni değiştirecektir.
   setting_work_package_list_default_highlighted_attributes: Varsayılan satır içi vurgulanan özellikler
   setting_work_package_list_default_highlighting_mode: Varsayılan vurgulama modu
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Multiple target versions
   setting_work_package_properties: İş paketi özellikleri
   setting_work_package_startdate_is_adddate: Yeni iş paketlerinde şu anki tarihi başlangıç tarihi olarak kullan

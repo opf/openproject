@@ -403,7 +403,6 @@ ru:
       label_pending: В ожидании
       no_report: Нет доступных отчетов
       no_report_description: Запуск проверок для полного отчёта о состоянии этого файлового хранилища.
-      open_report: Открыть полный отчёт о состоянии
       project_folders:
         subtitle: Автоматически управляемые папки проекта
       since: с %{datetime}

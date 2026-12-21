@@ -1,23 +1,3 @@
-#-- copyright
-# OpenProject is an open source project management software.
-# Copyright (C) the OpenProject GmbH
-# This program is free software; you can redistribute it and/or
-# modify it under the terms of the GNU General Public License version 3.
-# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
-# Copyright (C) 2006-2013 Jean-Philippe Lang
-# Copyright (C) 2010-2013 the ChiliProject Team
-# This program is free software; you can redistribute it and/or
-# modify it under the terms of the GNU General Public License
-# as published by the Free Software Foundation; either version 2
-# of the License, or (at your option) any later version.
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-# You should have received a copy of the GNU General Public License
-# along with this program. If not, see <https://www.gnu.org/licenses/>.
-# See COPYRIGHT and LICENSE files for more details.
-#++
 ---
 fa:
   activerecord:
@@ -244,6 +224,7 @@ fa:
       blank_in_timeframe: این کاربر در بازه زمانی انتخاب‌شده هیچ بسته کاری تخصیص‌یافته‌ای ندارد.
       hidden_work_package: بسته کاری برای شما قابل مشاهده نیست
       title: میزان استفاده
+      total_time: در مجموع %{hours}
     user_card_list:
       add_user_dialog:
         title: افزودن کاربر
@@ -278,7 +259,6 @@ fa:
         manual_description: کاربران را به این نما اضافه کنید تا تخصیص آن‌ها را در طول زمان مشاهده کنید.
         title: کاربری برای نمایش وجود ندارد
       no_work_schedule: برای این کاربر برنامهٔ کاری‌ای تعیین نشده است
-      no_working_time: No working time in this period
       overbooked: این کاربر در بازهٔ انتخاب‌شده بیش‌ازحد تخصیص یافته است.
       overbooked_tooltip:
         dates: فراتر از ساعات کاری در %{dates}
