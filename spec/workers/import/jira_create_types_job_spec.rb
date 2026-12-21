@@ -69,6 +69,14 @@ RSpec.describe Import::JiraCreateTypesJob do
       expect(created_default_status).to have_attributes(name: "Doing")
     end
 
+    it "raises an error when all statuses are read-only", with_ee: %i[readonly_work_packages] do
+      Status.where(name: "Doing").update_all(is_readonly: true)
+
+      expect { described_class.perform_now(jira_import.id) }.to raise_error(
+        a_string_starting_with('Cannot create the type "Bug": every status the import uses ("Doing") is read-only')
+      )
+    end
+
     it "creates a type per jira issue type the issues use and references it with its jira issue type" do
       expect { described_class.perform_now(jira_import.id) }.to change(Type, :count).by(1)
 
