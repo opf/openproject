@@ -9,20 +9,28 @@ import { useSuppressFormattingToolbar } from '../../../hooks/useSuppressFormatti
 import { usePressOutside } from '../../../hooks/usePressOutside';
 import { useSelectionAnnouncement } from '../../../hooks/useSelectionAnnouncement';
 import { normalizeDisplay, type AttributeDisplay } from './display';
-import type { ResolvedAttribute } from '../WorkPackage/useWorkPackageAttribute';
 import { describeAttribute } from './description';
-import type { AttributeProps } from './types';
+import type { AttributeSource } from './source';
+import type { AttributeReference, AttributeResource, ResolvedAttribute } from './types';
 
-interface AttributeOptionsSettings {
+interface AttributeOptionsSettings<Resource extends AttributeResource> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   editor?:BlockNoteEditor<any, any, any>;
-  content:AttributeProps;
-  resolved:ResolvedAttribute;
+  source:AttributeSource<Resource>;
+  reference:AttributeReference;
+  resolved:ResolvedAttribute<Resource>;
   onDisplayChange?:(display:AttributeDisplay) => void;
   onActivate?:() => void;
 }
 
-export function useAttributeOptions({ editor, content, resolved, onDisplayChange, onActivate }:AttributeOptionsSettings) {
+export function useAttributeOptions<Resource extends AttributeResource>({
+  editor,
+  source,
+  reference,
+  resolved,
+  onDisplayChange,
+  onActivate,
+}:AttributeOptionsSettings<Resource>) {
   const { t } = useTranslation();
   const elementRef = useRef<HTMLElement | null>(null);
   const options = useOptionsMenu();
@@ -39,9 +47,9 @@ export function useAttributeOptions({ editor, content, resolved, onDisplayChange
     optionsHostRef(element);
   }, [optionsHostRef]);
 
-  useSelectionAnnouncement(elementRef, editor, describeAttribute(t, resolved, content));
+  useSelectionAnnouncement(elementRef, editor, describeAttribute(t, source, resolved, reference));
 
-  const active = normalizeDisplay(content.display);
+  const active = normalizeDisplay(reference.display);
 
   const toggleProps = tapProps((event) => {
     // Links in a long text keep doing what links do, and a read-only document stays as it is.

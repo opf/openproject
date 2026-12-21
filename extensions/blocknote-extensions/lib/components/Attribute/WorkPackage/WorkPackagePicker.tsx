@@ -16,7 +16,8 @@ import {
 } from '../../Shared/atoms';
 import type { ListedValue } from '../../Shared/options';
 import { PickerToggle, toggleList } from '../../Shared/PickerToggle';
-import { SelectedSubject, SelectedText, SelectedWorkPackage, WorkPackageReference } from '../Shared/atoms';
+import type { ResourcePickerProps } from '../Shared/source';
+import { SelectedSubject, SelectedText, SelectedWorkPackage, WorkPackageReference } from './atoms';
 
 const BLUR_DELAY = 150;
 
@@ -36,16 +37,14 @@ const referenceTitle = (workPackage:WorkPackage):string =>
     .filter(Boolean)
     .join(' · ');
 
-interface WorkPackagePickerProps {
-  id:string;
-  label:string;
-  selected?:WorkPackage | null;
-  autoFocus?:boolean;
-  onPick:(workPackage:WorkPackage) => void;
-  onDeselect:() => void;
-}
-
-export const WorkPackagePicker = ({ id, label, selected, autoFocus, onPick, onDeselect }:WorkPackagePickerProps) => {
+export const WorkPackagePicker = ({
+  id,
+  label,
+  selected,
+  autoFocus,
+  onPick,
+  onDeselect,
+}:ResourcePickerProps<WorkPackage>) => {
   const { t } = useTranslation();
   const [inputEl, setInputEl] = useState<HTMLInputElement | null>(null);
   const blurTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

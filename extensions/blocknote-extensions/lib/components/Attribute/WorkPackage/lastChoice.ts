@@ -1,4 +1,4 @@
-import type { AttributeChoice } from './types';
+import type { AttributeChoice } from '../Shared/types';
 import { createDocumentMemory } from '../../../utils/documentMemory';
 
 const memory = createDocumentMemory<AttributeChoice>();

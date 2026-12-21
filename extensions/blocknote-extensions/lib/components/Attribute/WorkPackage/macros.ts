@@ -1,4 +1,4 @@
-import type { AttributeDisplay } from './display';
+import type { AttributeDisplay } from '../Shared/display';
 
 export interface AttributeMacro {
   // A work package id, semantic identifier or subject.

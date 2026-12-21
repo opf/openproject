@@ -1,11 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertIcon, HistoryIcon } from '@primer/octicons-react';
-import type { WorkPackage } from '../../../openProjectTypes';
 import { useColors } from '../../../services/colors';
-import { useWorkPackage } from '../../../hooks/useWorkPackage';
-import { cachedWorkPackageSchema } from '../../../services/workPackageLoader';
-import { formatWorkPackageId } from '../../../utils/id';
 import { Modal, ModalBody } from '../../Shared/modal';
 import { Button } from '../../Shared/Button';
 import { AllowedValuesSelect } from '../../Shared/AllowedValuesSelect';
@@ -20,14 +16,13 @@ import {
   findAttribute,
   listAttributes,
   sortByLabel,
-  type WorkPackageAttribute,
+  type Attribute,
 } from './attributes';
-import type { AttributeNodeKind } from './externalHtml';
 import { ATTRIBUTE_DISPLAYS, DEFAULT_ATTRIBUTE_DISPLAY, type AttributeDisplay } from './display';
-import type { AttributeChoice } from './types';
+import type { AttributeSource } from './source';
+import type { AttributeChoice, AttributeNodeKind, AttributeResource, ResolvedAttribute } from './types';
 import { BlockAttributeView, AttributeView } from './AttributeView';
-import { useAttributeValue, type ResolvedAttribute } from '../WorkPackage/useWorkPackageAttribute';
-import { WorkPackagePicker } from '../WorkPackage/WorkPackagePicker';
+import { useAttributeValue } from './useAttribute';
 import {
   AttributeSurface,
   AttributeFieldLabel,
@@ -43,7 +38,7 @@ import {
 } from './atoms';
 
 const ATTRIBUTE_CONTROL_ID = 'op-bn-wp-attribute-select';
-const WORK_PACKAGE_CONTROL_ID = 'op-bn-wp-attribute-work-package';
+const RESOURCE_CONTROL_ID = 'op-bn-wp-attribute-work-package';
 const DISPLAY_LABEL_ID = 'op-bn-wp-attribute-display';
 
 const PREVIEW_EDITOR_VARIABLES = [
@@ -52,20 +47,22 @@ const PREVIEW_EDITOR_VARIABLES = [
   '--bn-colors-highlights-gray-text',
 ];
 
-const isOffered = (attribute:WorkPackageAttribute, offersLongText:boolean) => offersLongText || !attribute.block;
+const isOffered = (attribute:Attribute, offersLongText:boolean) => offersLongText || !attribute.block;
 
-const AttributePreview = ({ resolved, attribute, display }:{
-  resolved:ResolvedAttribute,
-  attribute:WorkPackageAttribute,
+const AttributePreview = <Resource extends AttributeResource>({ source, resolved, attribute, display }:{
+  source:AttributeSource<Resource>,
+  resolved:ResolvedAttribute<Resource>,
+  attribute:Attribute,
   display:AttributeDisplay,
 }) => {
-  const view = { resolved, display, reference: attribute.label };
+  const view = { source, resolved, display, reference: attribute.label };
   return attribute.block
     ? <BlockPreview><BlockAttributeView {...view} /></BlockPreview>
     : <AttributeSurface><AttributeView {...view} /></AttributeSurface>;
 };
 
-export interface InsertAttributeModalProps {
+export interface InsertAttributeModalProps<Resource extends AttributeResource> {
+  source:AttributeSource<Resource>;
   anchorEl?:HTMLElement | null;
   prefill?:AttributeChoice;
   // Long text needs the block spec, which an editor may not have registered.
@@ -74,35 +71,37 @@ export interface InsertAttributeModalProps {
   onCancel:() => void;
 }
 
-export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInsert, onCancel }:InsertAttributeModalProps) => {
+export const InsertAttributeModal = <Resource extends AttributeResource>({
+  source,
+  anchorEl,
+  prefill,
+  offersLongText,
+  onInsert,
+  onCancel,
+}:InsertAttributeModalProps<Resource>) => {
   const { t, i18n } = useTranslation();
   const panelRef = useRef<HTMLDivElement>(null);
   useColors();
 
   const [prefilled, setPrefilled] = useState(prefill);
-  const [picked, setPicked] = useState<WorkPackage | null>(null);
+  const [picked, setPicked] = useState<Resource | null>(null);
   const [attribute, setAttribute] = useState(prefill?.attribute ?? '');
   const [attributeLabel, setAttributeLabel] = useState(prefill?.attribute ?? '');
   const [display, setDisplay] = useState<AttributeDisplay>(prefill?.display ?? DEFAULT_ATTRIBUTE_DISPLAY);
   const [notice, setNotice] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
 
-  const prefilledId = !picked && prefilled ? Number(prefilled.wpid) : undefined;
-  const wantedId = picked?.id ?? prefilledId;
-  // Loaded even when picked: the schema comes embedded with the loaded work package.
-  const {
-    workPackage: loaded,
-    unauthorized,
-    error,
-    retry: retrySchema,
-  } = useWorkPackage(wantedId);
-  // Until the load of another work package settles, the hook still holds the previous one.
-  const loadedWanted = loaded && loaded.id === wantedId ? loaded : null;
-  const workPackage = picked ?? loadedWanted;
-  const schema = loadedWanted ? cachedWorkPackageSchema(loadedWanted) : undefined;
-  const schemaError = unauthorized || !!error || (!!loadedWanted && !schema);
+  const wantedId = picked ? source.idOf(picked).id : prefilled?.id;
+  // Loaded even when picked: the schema comes with the loaded resource.
+  const { resource: loaded, schema: loadedSchema, unauthorized, error, retry } = source.useResource(wantedId);
+  // Until the load of another resource settles, the hook still holds the previous one.
+  const loadedWanted = loaded && source.idOf(loaded).id === wantedId ? loaded : null;
+  const resource = picked ?? loadedWanted;
+  const schema = loadedWanted ? loadedSchema : undefined;
+  const schemaError = unauthorized || error || (!!loadedWanted && !schema);
   // What was prefilled is nothing the user would miss.
   const isDirty = touched && (wantedId !== undefined || attribute !== '' || display !== DEFAULT_ATTRIBUTE_DISPLAY);
+  const displayIdOfResource = resource ? source.formatId(source.idOf(resource).displayId) : '';
 
   const attributes = useMemo(
     () => (schema
@@ -110,30 +109,27 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
       : []),
     [schema, offersLongText, i18n.language],
   );
-  const found = schema && attribute ? findAttribute(schema, attribute) : undefined;
+  const found = schema && attribute ? findAttribute(schema, attribute, source.keyAliases) : undefined;
   const selected = found && isOffered(found, offersLongText) ? found : undefined;
-  const value = useAttributeValue(workPackage, selected, display);
-  const preview:ResolvedAttribute | undefined = workPackage && selected
-    ? (value.state === 'ready' ? { state: 'ready', workPackage, attribute: selected, value: value.value } : value)
+  const value = useAttributeValue(resource, selected, display);
+  const preview:ResolvedAttribute<Resource> | undefined = resource && selected
+    ? (value.state === 'ready' ? { state: 'ready', resource, attribute: selected, value: value.value } : value)
     : undefined;
 
   useEffect(() => {
-    if (!schema || !attribute || findAttribute(schema, attribute) || !workPackage) return;
+    if (!schema || !attribute || findAttribute(schema, attribute, source.keyAliases) || !resource) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setNotice(t('workPackageAttribute.dialog.notAvailable', {
-      attribute: attributeLabel,
-      id: formatWorkPackageId(workPackage.displayId),
-    }));
+    setNotice(t(source.texts.notAvailable, { attribute: attributeLabel, id: displayIdOfResource }));
     setAttribute('');
-  }, [schema, attribute, attributeLabel, workPackage, t]);
+  }, [schema, attribute, attributeLabel, resource, displayIdOfResource, source, t]);
 
-  const pickWorkPackage = (chosen:WorkPackage) => {
+  const pickResource = (chosen:Resource) => {
     setTouched(true);
     setPicked(chosen);
     setNotice(null);
   };
 
-  const deselectWorkPackage = () => {
+  const deselectResource = () => {
     setTouched(true);
     setPrefilled(undefined);
     setPicked(null);
@@ -141,22 +137,17 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
   };
 
   const clearPrefill = () => {
-    deselectWorkPackage();
+    deselectResource();
     setAttribute('');
     setDisplay(DEFAULT_ATTRIBUTE_DISPLAY);
   };
 
   const insert = () => {
-    if (!workPackage || !selected) return;
-    onInsert({
-      wpid: String(workPackage.id),
-      displayId: workPackage.displayId,
-      attribute: selected.reference,
-      display,
-    }, selected.block ? 'block' : 'inline');
+    if (!resource || !selected) return;
+    onInsert({ ...source.idOf(resource), attribute: selected.reference, display }, selected.block ? 'block' : 'inline');
   };
 
-  const attributeControl = workPackage && schema
+  const attributeControl = resource && schema
     ? (
       <AllowedValuesSelect
         id={ATTRIBUTE_CONTROL_ID}
@@ -177,8 +168,8 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
         id={ATTRIBUTE_CONTROL_ID}
         disabled
         readOnly
-        placeholder={!workPackage
-          ? t('workPackageAttribute.dialog.attributeDisabled')
+        placeholder={!resource
+          ? t(source.texts.pickFirst)
           : t(schemaError ? 'workPackageAttribute.dialog.attributeUnavailable' : 'workPackageAttribute.dialog.attributeLoading')}
       />
     );
@@ -188,7 +179,7 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
       anchorEl={anchorEl}
       carriedVariables={PREVIEW_EDITOR_VARIABLES}
       panelRef={panelRef}
-      title={t('workPackageAttribute.dialog.title')}
+      title={t(source.texts.dialogTitle)}
       dismissible={!isDirty}
       onCancel={onCancel}
     >
@@ -204,32 +195,32 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
         )}
 
         <FieldRow>
-          <FieldLabel htmlFor={WORK_PACKAGE_CONTROL_ID}>
-            {t('workPackageAttribute.dialog.workPackage')}
+          <FieldLabel htmlFor={RESOURCE_CONTROL_ID}>
+            {t(source.texts.picker)}
             <RequiredMark> *</RequiredMark>
           </FieldLabel>
-          <WorkPackagePicker
-            id={WORK_PACKAGE_CONTROL_ID}
-            label={t('workPackageAttribute.dialog.workPackage')}
-            selected={workPackage}
+          <source.Picker
+            id={RESOURCE_CONTROL_ID}
+            label={t(source.texts.picker)}
+            selected={resource}
             autoFocus={!prefilled}
-            onPick={pickWorkPackage}
-            onDeselect={deselectWorkPackage}
+            onPick={pickResource}
+            onDeselect={deselectResource}
           />
         </FieldRow>
 
         <FieldRow>
-          <AttributeFieldLabel htmlFor={ATTRIBUTE_CONTROL_ID} $disabled={!workPackage}>
+          <AttributeFieldLabel htmlFor={ATTRIBUTE_CONTROL_ID} $disabled={!resource}>
             {t('workPackageAttribute.dialog.attribute')}
             <RequiredMark> *</RequiredMark>
           </AttributeFieldLabel>
           {attributeControl}
-          {workPackage && schemaError && (
+          {resource && schemaError && (
             <FieldHint $error role="alert">
               <AlertIcon size={14} />
               <span>
-                {t('workPackageAttribute.dialog.loadFailed', { id: formatWorkPackageId(workPackage.displayId) })}{' '}
-                <LinkButton onClick={retrySchema}>{t('workPackageAttribute.dialog.retry')}</LinkButton>
+                {t(source.texts.loadFailed, { id: displayIdOfResource })}{' '}
+                <LinkButton onClick={retry}>{t('workPackageAttribute.dialog.retry')}</LinkButton>
               </span>
             </FieldHint>
           )}
@@ -265,8 +256,8 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
         <PreviewLabel>{t('workPackageAttribute.dialog.preview')}</PreviewLabel>
         <PreviewBox data-testid="insert-attribute-preview">
           {preview && selected
-            ? <AttributePreview resolved={preview} attribute={selected} display={display} />
-            : <PreviewPlaceholder>{t('workPackageAttribute.dialog.previewEmpty')}</PreviewPlaceholder>}
+            ? <AttributePreview source={source} resolved={preview} attribute={selected} display={display} />
+            : <PreviewPlaceholder>{t(source.texts.previewEmpty)}</PreviewPlaceholder>}
         </PreviewBox>
       </ModalBody>
 
@@ -275,7 +266,7 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
         <Button
           type="button"
           $primary
-          disabled={!workPackage || !selected}
+          disabled={!resource || !selected}
           onClick={insert}
         >
           {t('workPackageAttribute.dialog.insert')}

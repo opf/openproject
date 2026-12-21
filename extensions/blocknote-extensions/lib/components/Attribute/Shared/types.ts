@@ -1,17 +1,34 @@
+import type { Attribute } from './attributes';
 import type { AttributeDisplay } from './display';
 
-export interface AttributeProps {
-  wpid:string;
+export interface AttributeReference {
+  id:string;
   displayId:string;
   attribute:string;
   display:string;
 }
 
-export interface AttributeChoice extends AttributeProps {
+export interface AttributeChoice extends AttributeReference {
   display:AttributeDisplay;
 }
 
-// The stored displayId may be '' (the schema default), which `??` would keep.
-export function attributePropsOf(props:AttributeProps):AttributeProps {
-  return { ...props, displayId: props.displayId || props.wpid };
+export type AttributeNodeKind = 'inline' | 'block';
+
+export interface AttributeResource {
+  _links?:object | null;
 }
+
+export interface ReadyAttribute<Resource extends AttributeResource = AttributeResource> {
+  state:'ready';
+  resource:Resource;
+  attribute:Attribute;
+  value:string;
+}
+
+export interface UnresolvedAttribute {
+  state:'loading' | 'unauthorized' | 'error' | 'missing';
+}
+
+export type ResolvedAttribute<Resource extends AttributeResource = AttributeResource> =
+  | UnresolvedAttribute
+  | ReadyAttribute<Resource>;

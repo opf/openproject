@@ -4,7 +4,8 @@
 
 import { isPendingWpid } from '../../../utils/pending';
 import { BLOCK_WP_ATTRIBUTE_TYPE, INLINE_WP_ATTRIBUTE_TYPE } from '../../../utils/nodeTypes';
-import { normalizeDisplay, type AttributeDisplay } from './display';
+import { normalizeDisplay, type AttributeDisplay } from '../Shared/display';
+import type { AttributeNodeKind } from '../Shared/types';
 
 export interface WorkPackageAttributeProps {
   wpid?:string;
@@ -16,8 +17,6 @@ export interface WorkPackageAttributeProps {
 // Long text attributes are blocks, everything else sits inline. A block wraps
 // its macro in a paragraph, so the markdown export keeps it apart from its
 // neighbors while the paragraph parser leaves the block itself alone.
-export type AttributeNodeKind = 'inline' | 'block';
-
 const NODES = {
   inline: { tag: 'span', marker: 'data-inline-content-type', type: INLINE_WP_ATTRIBUTE_TYPE },
   block: { tag: 'div', marker: 'data-block-content-type', type: BLOCK_WP_ATTRIBUTE_TYPE },

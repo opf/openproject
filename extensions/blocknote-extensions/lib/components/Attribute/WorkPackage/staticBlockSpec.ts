@@ -4,7 +4,7 @@ import {
   buildWorkPackageAttributeExternalDOM,
   computeWorkPackageAttributeExternalData,
   parseWorkPackageAttributeExternalHTML,
-} from '../Shared/externalHtml';
+} from './externalHtml';
 
 export const openProjectWorkPackageAttributeStaticBlockSpec = createBlockSpec(
   attributeBlockConfig,

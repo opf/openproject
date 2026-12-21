@@ -4,14 +4,15 @@ import {
   findAttribute,
   formattedHtmlOf,
   formatAttributeValue,
+  isPrincipal,
   linkedCollectionHref,
   listAttributes,
   principalsOf,
   sortByLabel,
   usesDateTimeSettings,
-  valueKindOf,
 } from '../../../../../lib/components/Attribute/Shared/attributes';
 import type { FormatOptions } from '../../../../../lib/components/Attribute/Shared/attributes';
+import { WORK_PACKAGE_KEY_ALIASES } from '../../../../../lib/components/Attribute/WorkPackage/source';
 import type { WorkPackage } from '../../../../../lib/openProjectTypes';
 import {
   mockAttributeSchema,
@@ -124,14 +125,18 @@ describe('findAttribute', () => {
   });
 
   it('maps the deprecated version onto the target versions, as the macros do', () => {
-    expect(findAttribute(mockAttributeSchema, 'version')?.key).toBe('targetVersions');
-    expect(findAttribute(mockAttributeSchema, 'Version')?.key).toBe('targetVersions');
+    expect(findAttribute(mockAttributeSchema, 'version', WORK_PACKAGE_KEY_ALIASES)?.key).toBe('targetVersions');
+    expect(findAttribute(mockAttributeSchema, 'Version', WORK_PACKAGE_KEY_ALIASES)?.key).toBe('targetVersions');
   });
 
   it('finds the date of a milestone by its start or finish date, as the macros do', () => {
-    expect(findAttribute(mockMilestoneSchema, 'startDate')?.key).toBe('date');
-    expect(findAttribute(mockMilestoneSchema, 'dueDate')?.key).toBe('date');
-    expect(findAttribute(mockAttributeSchema, 'startDate')?.key).toBe('startDate');
+    expect(findAttribute(mockMilestoneSchema, 'startDate', WORK_PACKAGE_KEY_ALIASES)?.key).toBe('date');
+    expect(findAttribute(mockMilestoneSchema, 'dueDate', WORK_PACKAGE_KEY_ALIASES)?.key).toBe('date');
+    expect(findAttribute(mockAttributeSchema, 'startDate', WORK_PACKAGE_KEY_ALIASES)?.key).toBe('startDate');
+  });
+
+  it('follows no alias it is not given', () => {
+    expect(findAttribute(mockAttributeSchema, 'version')).toBeUndefined();
   });
 
   it('finds nothing the schema does not offer', () => {
@@ -284,23 +289,17 @@ describe('usesDateTimeSettings', () => {
   });
 });
 
-describe('valueKindOf', () => {
-  const kindOf = (reference:string) => valueKindOf(findAttribute(mockAttributeSchema, reference)!);
-
-  it('tells type, status and priority apart, as each is shown in its own way', () => {
-    expect(kindOf('type')).toBe('type');
-    expect(kindOf('status')).toBe('status');
-    expect(kindOf('priority')).toBe('priority');
-  });
+describe('isPrincipal', () => {
+  const principal = (reference:string) => isPrincipal(findAttribute(mockAttributeSchema, reference)!);
 
   it('takes every attribute holding users for people, custom fields too', () => {
-    expect(kindOf('assignee')).toBe('principal');
-    expect(kindOf('Content owner')).toBe('principal');
+    expect(principal('assignee')).toBe(true);
+    expect(principal('Content owner')).toBe(true);
   });
 
   it('leaves everything else plain', () => {
-    expect(kindOf('targetVersions')).toBe('plain');
-    expect(kindOf('Department')).toBe('plain');
+    expect(principal('targetVersions')).toBe(false);
+    expect(principal('Department')).toBe(false);
   });
 });
 

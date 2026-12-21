@@ -4,7 +4,7 @@ import {
   buildWorkPackageAttributeExternalDOM,
   computeWorkPackageAttributeExternalData,
   parseWorkPackageAttributeExternalHTML,
-} from '../../../../../lib/components/Attribute/Shared/externalHtml';
+} from '../../../../../lib/components/Attribute/WorkPackage/externalHtml';
 
 const text = (props:Parameters<typeof computeWorkPackageAttributeExternalData>[0]) =>
   computeWorkPackageAttributeExternalData(props)?.text;

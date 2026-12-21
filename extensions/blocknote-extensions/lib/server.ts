@@ -41,8 +41,8 @@ export {
   buildWorkPackageAttributeExternalDOM,
   computeWorkPackageAttributeExternalData,
   parseWorkPackageAttributeExternalHTML,
-} from './components/Attribute/Shared/externalHtml';
+} from './components/Attribute/WorkPackage/externalHtml';
 export type {
   WorkPackageAttributeExternalData,
   WorkPackageAttributeProps,
-} from './components/Attribute/Shared/externalHtml';
+} from './components/Attribute/WorkPackage/externalHtml';

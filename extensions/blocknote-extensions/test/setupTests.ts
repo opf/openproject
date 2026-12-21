@@ -4,7 +4,7 @@ import { worker } from './mocks/browser';
 import { initializeOpBlockNoteExtensions } from '../lib';
 import { clearWorkPackageCache } from '../lib/services/workPackageLoader';
 import * as createWorkPackageChoice from '../lib/components/CreateWorkPackage/lastChoice';
-import * as attributeChoice from '../lib/components/Attribute/Shared/lastChoice';
+import * as attributeChoice from '../lib/components/Attribute/WorkPackage/lastChoice';
 import { clearPickerCache } from '../lib/components/CreateWorkPackage/usePickerOptions';
 import { clearNonWorkingDays } from '../lib/components/CreateWorkPackage/nonWorkingDays';
 import { clearDateTimeSettings } from '../lib/services/dateTimeSettings';

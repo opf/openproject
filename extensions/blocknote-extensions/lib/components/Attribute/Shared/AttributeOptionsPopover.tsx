@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next';
-import { formatWorkPackageId } from '../../../utils/id';
 import { OptionsPopover } from '../../Shared/OptionsMenu';
 import { ATTRIBUTE_DISPLAYS, type AttributeDisplay } from './display';
-import type { ResolvedAttribute } from '../WorkPackage/useWorkPackageAttribute';
-import { attributeIdentity } from './AttributeView';
+import { attributeIdentity } from './identity';
+import type { AttributeSource } from './source';
+import type { AttributeReference, AttributeResource, ResolvedAttribute } from './types';
 
-export interface AttributeOptionsPopoverProps {
-  resolved:ResolvedAttribute;
-  displayId:string;
-  reference:string;
+export interface AttributeOptionsPopoverProps<Resource extends AttributeResource> {
+  source:AttributeSource<Resource>;
+  resolved:ResolvedAttribute<Resource>;
+  reference:AttributeReference;
   active:AttributeDisplay;
   anchorEl:HTMLElement | null;
   autoFocus:boolean;
@@ -18,24 +18,24 @@ export interface AttributeOptionsPopoverProps {
   onRemove:() => void;
 }
 
-export const AttributeOptionsPopover = ({
+export const AttributeOptionsPopover = <Resource extends AttributeResource>({
+  source,
   resolved,
-  displayId,
   reference,
   active,
   onPick,
   ...popoverProps
-}:AttributeOptionsPopoverProps) => {
+}:AttributeOptionsPopoverProps<Resource>) => {
   const { t } = useTranslation();
 
-  const { workPackageId, attributeName } = attributeIdentity(resolved, displayId, reference);
+  const { displayId, attributeName } = attributeIdentity(source, resolved, reference);
   const displayLabel = (display:AttributeDisplay) => t(`workPackageAttribute.display.${display}`);
 
   return (
     <OptionsPopover
       {...popoverProps}
-      ariaLabel={t('workPackageAttribute.options.menuAriaLabel', { attribute: attributeName, id: formatWorkPackageId(workPackageId) })}
-      openId={workPackageId}
+      ariaLabel={t(source.texts.menuAriaLabel, { attribute: attributeName, id: source.formatId(displayId) })}
+      openId={displayId}
       activeSize={active}
       sizeLabel={displayLabel(active)}
       sizeGroups={[{
@@ -46,7 +46,7 @@ export const AttributeOptionsPopover = ({
           pick: () => onPick(display),
         })),
       }]}
-      removeAriaLabel={t('workPackageAttribute.options.removeAriaLabel')}
+      removeAriaLabel={t(source.texts.removeAriaLabel)}
     />
   );
 };

@@ -5,27 +5,36 @@ import { selectBlockNode } from '../../../utils/selection';
 import { useCloseOptionsOnDeselect } from '../../../hooks/useCloseOptionsOnDeselect';
 import { blockDragProps } from '../../../utils/blockDrag';
 import type { AttributeDisplay } from '../Shared/display';
-import { useWorkPackageAttribute } from '../WorkPackage/useWorkPackageAttribute';
+import { useAttribute } from '../Shared/useAttribute';
 import { useAttributeOptions } from '../Shared/useAttributeOptions';
 import { AttributeOptionsPopover } from '../Shared/AttributeOptionsPopover';
 import { BlockAttributeFrame, MenuAnchor } from '../Shared/atoms';
-import { attributeTitle, BlockAttributeView } from '../Shared/AttributeView';
-import type { AttributeProps } from '../Shared/types';
+import { BlockAttributeView } from '../Shared/AttributeView';
+import { attributeTitle } from '../Shared/identity';
+import type { AttributeSource } from '../Shared/source';
+import type { AttributeReference, AttributeResource } from '../Shared/types';
 
-interface BlockAttributeProps {
+interface BlockAttributeProps<Resource extends AttributeResource> {
+  source:AttributeSource<Resource>;
   blockId:string;
-  content:AttributeProps;
+  reference:AttributeReference;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   editor:BlockNoteEditor<any, any, any>;
   onDisplayChange:(display:AttributeDisplay) => void;
 }
 
-export function BlockAttribute({ blockId, content, editor, onDisplayChange }:BlockAttributeProps) {
-  const { wpid, displayId, attribute, display } = content;
-  const resolved = useWorkPackageAttribute(wpid, attribute, display);
+export function BlockAttribute<Resource extends AttributeResource>({
+  source,
+  blockId,
+  reference,
+  editor,
+  onDisplayChange,
+}:BlockAttributeProps<Resource>) {
+  const resolved = useAttribute(source, reference);
   const { setElementRef, options, active, pick, toggleProps } = useAttributeOptions({
     editor,
-    content,
+    source,
+    reference,
     resolved,
     onDisplayChange,
     onActivate: () => selectBlockNode(editor, blockId),
@@ -37,18 +46,18 @@ export function BlockAttribute({ blockId, content, editor, onDisplayChange }:Blo
   return (
     <BlockAttributeFrame
       ref={setElementRef}
-      title={attributeTitle(resolved, displayId)}
+      title={attributeTitle(source, resolved, reference)}
       $selected={selected || options.isOpen}
       {...blockDragProps(editor, blockId)}
       {...toggleProps}
     >
       <MenuAnchor ref={setMenuAnchor} />
-      <BlockAttributeView resolved={resolved} display={display} reference={attribute} />
+      <BlockAttributeView source={source} resolved={resolved} display={reference.display} reference={reference.attribute} />
       {options.isOpen && (
         <AttributeOptionsPopover
+          source={source}
           resolved={resolved}
-          displayId={displayId}
-          reference={attribute}
+          reference={reference}
           active={active}
           anchorEl={menuAnchor}
           autoFocus={options.takesFocus}

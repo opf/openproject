@@ -12,7 +12,7 @@ import { mockAttributeWorkPackage, SPENT_UNITS_HREF } from '../../../mocks/workP
 import {
   buildWorkPackageAttributeExternalDOM,
   computeWorkPackageAttributeExternalData,
-} from '../../../../lib/components/Attribute/Shared/externalHtml';
+} from '../../../../lib/components/Attribute/WorkPackage/externalHtml';
 
 const props = { wpid: '123', displayId: 'PROJ-123', attribute: 'Content owner', display: 'both' };
 

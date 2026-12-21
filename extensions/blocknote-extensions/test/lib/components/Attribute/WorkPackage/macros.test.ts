@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findAttributeMacros } from '../../../../../lib/components/Attribute/Shared/macros';
+import { findAttributeMacros } from '../../../../../lib/components/Attribute/WorkPackage/macros';
 
 describe('findAttributeMacros', () => {
   it('finds a value macro with an id', () => {

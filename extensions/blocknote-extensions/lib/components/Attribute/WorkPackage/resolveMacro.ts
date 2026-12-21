@@ -2,13 +2,11 @@ import type { WorkPackage } from '../../../openProjectTypes';
 import { fetchWorkPackage, isWorkPackageIdentifier, searchWorkPackages } from '../../../services/openProjectApi/workPackages';
 import { cachedWorkPackageSchema, loadWorkPackage } from '../../../services/workPackageLoader';
 import { findAttribute } from '../Shared/attributes';
-import type { AttributeNodeKind } from '../Shared/externalHtml';
-import type { AttributeMacro } from '../Shared/macros';
+import type { AttributeNodeKind, AttributeReference } from '../Shared/types';
+import type { AttributeMacro } from './macros';
+import { WORK_PACKAGE_KEY_ALIASES } from './source';
 
-export interface ResolvedReference {
-  wpid:string;
-  displayId:string;
-  attribute:string;
+export interface ResolvedReference extends Omit<AttributeReference, 'display'> {
   kind:AttributeNodeKind;
 }
 
@@ -24,11 +22,11 @@ export async function resolveReference({ reference, attribute }:AttributeMacro):
 
     const workPackage = await loadWorkPackage(id);
     const schema = cachedWorkPackageSchema(workPackage);
-    const found = schema && findAttribute(schema, attribute);
+    const found = schema && findAttribute(schema, attribute, WORK_PACKAGE_KEY_ALIASES);
     if (!found) return null;
 
     return {
-      wpid: String(workPackage.id),
+      id: String(workPackage.id),
       displayId: workPackage.displayId,
       attribute: found.reference,
       kind: found.block ? 'block' : 'inline',

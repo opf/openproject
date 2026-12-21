@@ -1,18 +1,19 @@
 import { createReactInlineContentSpec } from '@blocknote/react';
 import { attributeInlineConfig } from './inlineConfig';
 import { InlineAttribute } from '../Inline/InlineAttribute';
-import { attributePropsOf } from '../Shared/types';
+import { referenceOf, workPackageAttributes } from './source';
 import {
   computeWorkPackageAttributeExternalData,
   parseWorkPackageAttributeExternalHTML,
-} from '../Shared/externalHtml';
+} from './externalHtml';
 
 export const openProjectWorkPackageAttributeInlineSpec = createReactInlineContentSpec(
   attributeInlineConfig,
   {
     render: ({ inlineContent, contentRef, editor, updateInlineContent }) => (
       <InlineAttribute
-        content={attributePropsOf(inlineContent.props)}
+        source={workPackageAttributes}
+        reference={referenceOf(inlineContent.props)}
         editor={editor}
         contentRef={contentRef}
         onDisplayChange={(display) => updateInlineContent({

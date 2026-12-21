@@ -1,11 +1,11 @@
 import { createReactBlockSpec } from '@blocknote/react';
 import { attributeBlockConfig } from './blockConfig';
 import { BlockAttribute } from '../Block/BlockAttribute';
-import { attributePropsOf } from '../Shared/types';
+import { referenceOf, workPackageAttributes } from './source';
 import {
   computeWorkPackageAttributeExternalData,
   parseWorkPackageAttributeExternalHTML,
-} from '../Shared/externalHtml';
+} from './externalHtml';
 import { PasteWorkPackageAttributeExtension } from '../../../plugins/pasteWorkPackageAttributeExtension';
 
 export const openProjectWorkPackageAttributeBlockSpec = createReactBlockSpec(
@@ -13,8 +13,9 @@ export const openProjectWorkPackageAttributeBlockSpec = createReactBlockSpec(
   {
     render: ({ block, editor }) => (
       <BlockAttribute
+        source={workPackageAttributes}
         blockId={block.id}
-        content={attributePropsOf(block.props)}
+        reference={referenceOf(block.props)}
         editor={editor}
         onDisplayChange={(display) => editor.updateBlock(block, { props: { display } })}
       />
