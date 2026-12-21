@@ -52,6 +52,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
            type:,
            assigned_to: assignee,
            author:,
+           reporter:,
            responsible:)
   end
   let(:project) { create(:project, types: [type]) }
@@ -59,6 +60,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
   let(:is_milestone) { false }
   let(:assignee) { nil }
   let(:author) { create(:user) }
+  let(:reporter) { create(:user) }
   let(:responsible) { nil }
 
   let(:select) { { "*" => {} } }
@@ -73,7 +75,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
         {
           _type: "WorkPackage",
           id: rendered_work_package.id,
-          displayId: rendered_work_package.id.to_s,
+          displayId: rendered_work_package.display_id.to_s,
           subject: rendered_work_package.subject,
           dueDate: rendered_work_package.due_date,
           startDate: rendered_work_package.start_date,
@@ -95,6 +97,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
             author: {
               href: api_v3_paths.user(author.id),
               title: author.name
+            },
+            reporter: {
+              href: api_v3_paths.user(reporter.id),
+              title: reporter.name
             },
             status: {
               href: api_v3_paths.status(rendered_work_package.status.id),
@@ -120,7 +126,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
         {
           _type: "WorkPackage",
           id: rendered_work_package.id,
-          displayId: rendered_work_package.id.to_s,
+          displayId: rendered_work_package.display_id.to_s,
           subject: rendered_work_package.subject,
           date: rendered_work_package.start_date,
           _links: {
@@ -141,6 +147,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
             author: {
               href: api_v3_paths.user(author.id),
               title: author.name
+            },
+            reporter: {
+              href: api_v3_paths.user(reporter.id),
+              title: reporter.name
             },
             status: {
               href: api_v3_paths.status(rendered_work_package.status.id),
@@ -169,7 +179,7 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
         end
       end
 
-      context "when semantic work package ids are not active" do
+      context "when semantic work package ids are not active", :classic_identifiers do
         it "returns the numeric id as a string" do
           expect(json).to be_json_eql(rendered_work_package.id.to_s.to_json).at_path("displayId")
         end
@@ -258,6 +268,12 @@ RSpec.describe API::V3::WorkPackages::WorkPackageSqlRepresenter, "rendering" do
   describe "author link" do
     it_behaves_like "principal link", "author", only_user: true do
       let(:author) { principal_object }
+    end
+  end
+
+  describe "reporter link" do
+    it_behaves_like "principal link", "reporter", only_user: true do
+      let(:reporter) { principal_object }
     end
   end
 end

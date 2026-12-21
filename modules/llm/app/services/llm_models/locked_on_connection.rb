@@ -45,7 +45,7 @@ module LlmModels
     end
 
     def connection
-      @connection ||= model.llm_connection
+      @connection ||= LlmConnection.current
     end
   end
 end

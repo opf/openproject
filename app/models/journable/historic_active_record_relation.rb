@@ -93,7 +93,7 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   #
   # A statement on work packages might then look like this:
   #
-  # WITH work_packages AS (
+  # WITH work_packages AS NOT MATERIALIZED (
   #     [SQL join on work_package_journals, journals and work_packages]
   #   ),
   #   other_cte AS ([...with a FROM work_packages...])
@@ -111,8 +111,12 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   private
 
   def add_historic_model_cte(arel)
-    historic_models_cte = Arel::Nodes::As.new(Arel::Table.new(model.table_name),
-                                              historic_models_statement.arel)
+    # Queries reference the CTE more than once (filters, visibility). Materialized, it would hold every
+    # record at the timestamps without any of their conditions applied.
+    # https://community.openproject.org/wp/PERF-20
+    historic_models_cte = Arel::Nodes::Cte.new(model.table_name,
+                                               historic_models_statement.arel,
+                                               materialized: false)
 
     if arel.ast.with
       arel.ast.with.expr.unshift(historic_models_cte)
@@ -178,12 +182,14 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
   # Additional table joins can appear in the where clause, such as the custom_values table join.
   # We need to substitute the table name ("custom_values") with the journalized table name
   # ("customized_journals") in order to retrieve historic data from the journalized table.
-  # The same applies to "work_package_versions" and "work_package_version_journals".
+  # The same applies to "work_package_versions" and "work_package_version_journals",
+  # and to "work_package_categories" and "work_package_category_journals".
 
   def substitute_join_tables_in_where_clause(relation)
     relation.where_clause.instance_variable_get(:@predicates).each do |predicate|
       substitute_custom_values_join_in_predicate(predicate)
       substitute_work_package_versions_join_in_predicate(predicate)
+      substitute_work_package_categories_join_in_predicate(predicate)
     end
   end
 
@@ -234,6 +240,23 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
                     "#{version_journals}.journal_id = #{models}.journal_id"
     predicate.gsub! "\"#{work_package_versions}\"",
                     "\"#{version_journals}\""
+  end
+
+  # As with the "work_package_versions" join, only String predicates are handled. This is the way we are
+  # receiving the predicate from the `Queries::WorkPackages::Filter::CategoryFilter`.
+  def substitute_work_package_categories_join_in_predicate(predicate)
+    return unless predicate.is_a? String
+
+    category_journals = Journal::WorkPackageCategoryJournal.table_name
+    work_package_categories = WorkPackageCategory.table_name
+    models = model.table_name
+
+    # The work_package_category_journals table has no direct relation to the work_packages table,
+    # but it has to the journals table. We join it to the journals table instead.
+    predicate.gsub! "#{work_package_categories}.work_package_id = #{models}.id",
+                    "#{category_journals}.journal_id = #{models}.journal_id"
+    predicate.gsub! "\"#{work_package_categories}\"",
+                    "\"#{category_journals}\""
   end
 
   # Add a timestamp condition: Select the work package journals that are the

@@ -63,25 +63,35 @@ pl:
           many: Wybrano %{count} pakietów roboczych.
           other: Wybrano %{count} pakietu roboczego.
     burndown_chart:
-      chart_day: 'Dzień %{day}: %{values}'
       chart_label: Wykres spalania (burndown)
-      chart_summary: 'Dane wykresu spalania: %{days}.'
-      chart_value: "%{label}: %{value}"
     burnup_chart:
-      chart_day: 'Dzień %{day}: %{values}'
       chart_label: Wykres postępu
-      chart_summary: 'Dane wykresu postępu: %{days}.'
-      chart_value: "%{label}: %{value}"
     created_resolved_chart:
       chart_label: Wykres porównujący utworzone i rozpoznane pakiety robocze
-      chart_summary: 'Dane wykresu porównującego liczbę utworzonych i rozpoznanych pakietów roboczych: %{from}–%{to}. %{values}.'
-      chart_value: "%{label}: %{value}"
       work_packages: Pakiety robocze
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Dane %{label}: %{from}–%{to}. %{values}.'
+      description_value: "%{label}: %{value}"
       non_working_day: Dzień nieroboczy
+      unit:
+        story_points: punkty historii
+      value_with_unit:
+        story_points:
+          one: "%{value} punkt historyjki"
+          few: "%{value} punkty historyjek"
+          many: "%{value} punktów historii"
+          other: "%{value} punktu historii"
       y_axis_title:
         story_points: Punkty historii
         time: Szacowany czas
+    sprint_work_package_graph:
+      chart_label: Wykres pakietów roboczych według statusu
+      count_column: Pakiety robocze
+      status_column: Status
+    velocity_chart:
+      chart_label: Wykres prędkości
+      sprint_column: Sprint
     work_packages:
       properties:
         storyPoints: Historia Punktów

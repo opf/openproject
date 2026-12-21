@@ -32,7 +32,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { PortalModule } from '@angular/cdk/portal';
 import { CommonModule } from '@angular/common';
-import { DynamicModule } from 'ng-dynamic-component';
+import { DynamicOutputsDirective } from 'core-app/shared/components/dynamic-component/dynamic-outputs.directive';
 import { OpSpotModule } from 'core-app/spot/spot.module';
 import { CurrentUserModule } from 'core-app/core/current-user/current-user.module';
 import {
@@ -61,7 +61,7 @@ import { ToastComponent } from './components/toaster/toast.component';
 import { ToastsContainerComponent } from './components/toaster/toasts-container.component';
 import { UploadProgressComponent } from './components/toaster/upload-progress.component';
 import { ResizerComponent } from './components/resizer/resizer.component';
-import { NoResultsComponent } from './components/blankslate/no-results.component';
+import { NoResultsActionDirective, NoResultsComponent } from './components/blankslate/no-results.component';
 import { EditableToolbarTitleComponent } from './components/editable-toolbar-title/editable-toolbar-title.component';
 import { PersistentToggleComponent } from './components/persistent-toggle/persistent-toggle.component';
 import { RemoteFieldUpdaterComponent } from './components/remote-field-updater/remote-field-updater.component';
@@ -86,7 +86,11 @@ import { PrimerIconButtonComponent } from './components/primer/icon-button.compo
 import { OpTooltipDirective } from './components/primer/tooltip.directive';
 import { OpActionMenuComponent } from './components/op-context-menu/action-menu/op-action-menu.component';
 import { OpActionMenuTriggerDirective } from './components/op-context-menu/action-menu/op-action-menu-trigger.directive';
-import { DynamicIconDirective } from './components/primer/dynamic-icon.directive';
+import { OcticonOutletDirective } from './components/primer/octicon-outlet.directive';
+import {
+  OpHierarchyIconComponent,
+  TriangleDownIconComponent,
+} from '@openproject/octicons-angular';
 
 export function bootstrapModule(injector:Injector):void {
   // Ensure error reporter is run
@@ -125,13 +129,17 @@ export function bootstrapModule(injector:Injector):void {
     OpDatePickerModule,
 
     NoResultsComponent,
+    NoResultsActionDirective,
     PrimerButtonComponent,
     PrimerCounterComponent,
     PrimerIconButtonComponent,
     OpTooltipDirective,
     OpActionMenuComponent,
     OpActionMenuTriggerDirective,
-    DynamicIconDirective,
+    OcticonOutletDirective,
+    OpHierarchyIconComponent,
+    TriangleDownIconComponent,
+    DynamicOutputsDirective,
   ],
   exports: [
     // Re-export all commonly used
@@ -171,10 +179,11 @@ export function bootstrapModule(injector:Injector):void {
     IconTriggeredContextMenuComponent,
 
     NoResultsComponent,
+    NoResultsActionDirective,
     OpBreadcrumbsComponent,
     EditableToolbarTitleComponent,
 
-    DynamicModule,
+    DynamicOutputsDirective,
 
     OpOptionListComponent,
     OpProjectIncludeComponent,

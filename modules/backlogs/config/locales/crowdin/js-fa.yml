@@ -25,13 +25,13 @@ fa:
     backlogs:
       action_menu:
         menu_label:
-          one: Work package actions
-          other: Actions for %{count} selected work packages
+          one: عملیات بسته کاری
+          other: عملیات مربوط به %{count} بسته کاری انتخاب‌شده
       announcements:
         batch_too_large: امکان جابه‌جایی %{count} بسته کاری به‌صورت هم‌زمان وجود ندارد. حداکثر %{max} مورد را انتخاب کنید.
         fallback_item_label: بسته کاری
         fallback_list_name: فهرست دیگری
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
+        menu_scope_changed: انتخاب شما در منو تغییر کرده است. پیش از جابه‌جایی بسته‌های کاری، منو را دوباره باز کنید.
         move_failed_check_position: جابه‌جایی ناموفق بود. موقعیت فعلی بسته کاری را بررسی کنید.
         move_failed_check_positions_batch:
           other: جابه‌جایی ناموفق بود. موقعیت فعلی بسته‌های کاری را بررسی کنید.
@@ -57,25 +57,33 @@ fa:
           one: "%{count} بسته کاری انتخاب‌شده"
           other: "%{count} بسته کاری انتخاب شدند."
     burndown_chart:
-      chart_day: 'روز %{day}: %{values}'
       chart_label: نمودار باقی‌مانده کار اسپرینت
-      chart_summary: 'داده‌های نمودار باقی‌مانده کار اسپرینت: %{days}.'
-      chart_value: "%{label}: %{value}"
     burnup_chart:
-      chart_day: 'Day %{day}: %{values}'
-      chart_label: Burnup chart
-      chart_summary: 'Burnup chart data: %{days}.'
-      chart_value: "%{label}: %{value}"
+      chart_label: نمودار پیشرفت تجمعی
     created_resolved_chart:
-      chart_label: Created vs. resolved chart
-      chart_summary: 'Created vs. resolved chart data: %{from} – %{to}. %{values}.'
-      chart_value: "%{label}: %{value}"
+      chart_label: نمودار مقایسه بسته‌های کاری ایجادشده و حل‌شده
       work_packages: بسته‌های کاری
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: داده‌های %{label} در بازه %{from} تا %{to}. %{values}.
+      description_value: "%{label}: %{value}"
       non_working_day: روز غیرکاری
+      unit:
+        story_points: امتیازهای داستان
+      value_with_unit:
+        story_points:
+          one: "%{value} امتیاز داستان"
+          other: "%{value} امتیاز داستان"
       y_axis_title:
-        story_points: Story points
-        time: Estimated time
+        story_points: امتیازهای داستان
+        time: زمان برآوردی
+    sprint_work_package_graph:
+      chart_label: نمودار بسته‌های کاری به تفکیک وضعیت
+      count_column: بسته‌های کاری
+      status_column: وضعیت
+    velocity_chart:
+      chart_label: نمودار سرعت تیم
+      sprint_column: اسپرینت
     work_packages:
       properties:
         storyPoints: امتیاز داستان

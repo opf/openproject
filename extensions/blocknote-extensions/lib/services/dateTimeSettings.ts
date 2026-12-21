@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import i18n from './i18n';
-import { fetchConfiguration } from './openProjectApi';
+import { fetchConfiguration } from './openProjectApi/resources';
 import { firstDayOfWeek, type DateTimeSettings } from '../utils/dateTime';
 
 export interface UserDateTimeSettings extends DateTimeSettings {

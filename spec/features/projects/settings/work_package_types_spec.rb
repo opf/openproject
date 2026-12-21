@@ -31,6 +31,8 @@ require "spec_helper"
 require "support/pages/projects/settings/work_package_types"
 
 RSpec.describe "Project settings work package types", :js do
+  include_context "with axe on Cuprite"
+
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
   shared_let(:epic) { create(:type, name: "Epic") }
@@ -55,6 +57,11 @@ RSpec.describe "Project settings work package types", :js do
   it "lists each active type, naming the variant the project applies" do
     settings_page.expect_type_row(design, variant_name: "Design")
     settings_page.expect_type_row(bug.default_variant)
+  end
+
+  it "is accessible" do
+    expect(page).to have_heading epic.name, level: 3, count: 1
+    expect(page).to be_axe_clean
   end
 
   it "searches enabled types and their available variants by name" do
@@ -218,7 +225,7 @@ because it's still in use by work packages)
 
     within(settings_page.switch_dialog) do
       expect(page).to have_text("Epic: Switch variant")
-      expect(page).to have_select("Variant", selected: "Epic")
+      expect(page).to have_select("New type or variant", selected: "Epic")
     end
     settings_page.expect_switch_impact("No fields or statuses are affected.")
   end
@@ -231,8 +238,8 @@ because it's still in use by work packages)
     settings_page.apply_switch
 
     within(settings_page.switch_dialog) do
-      expect(page).to have_text("The target type must be different from the type the project uses now")
-      expect(page).to have_select("Variant", selected: "Epic: Design")
+      expect(page).to have_text("The project already uses this type or variant.")
+      expect(page).to have_select("New type or variant", selected: "Epic: Design")
     end
     expect(project.reload.project_types.find_by(type: epic).variant).to eq(design)
   end

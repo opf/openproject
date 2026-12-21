@@ -45,7 +45,7 @@ RSpec.describe BrowserPlatform do
   def cuprite_session(user_agent)
     version = instance_double(Ferrum::Browser::VersionInfo, user_agent:)
     driver = Capybara::Cuprite::Driver.new(app)
-    allow(driver).to receive(:browser).and_return(instance_double(Capybara::Cuprite::Browser, version:))
+    allow(driver).to receive(:browser).and_return(instance_double(Ferrum::Browser, version:))
     instance_double(Capybara::Session, driver:)
   end
 

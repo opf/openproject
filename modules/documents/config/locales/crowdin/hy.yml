@@ -145,6 +145,9 @@ hy:
         description_server_unavailable: |-
           Հնարավոր չէ բացել փաստաթուղթը, քանի որ իրական ժամանակի տեքստային համագործակցության սերվերն անհասանելի է։
           Խնդրում ենք դիմել ադմինիստրատորին, եթե խնդիրը շարունակվում է։
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Փաստաթղթի ներդիրներ
     subheader:
       filter:

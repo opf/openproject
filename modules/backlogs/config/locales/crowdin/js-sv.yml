@@ -25,13 +25,13 @@ sv:
     backlogs:
       action_menu:
         menu_label:
-          one: Work package actions
-          other: Actions for %{count} selected work packages
+          one: Åtgärder för arbetspaket
+          other: Åtgärder för %{count} markerade arbetspaket
       announcements:
         batch_too_large: Det går inte att flytta %{count} arbetspaket samtidigt. Välj högst %{max}.
         fallback_item_label: Arbetspaket
         fallback_list_name: en annan lista
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
+        menu_scope_changed: Markeringen har ändrats. Öppna menyn igen innan du flyttar arbetspaket.
         move_failed_check_position: Flytten misslyckades. Kontrollera arbetspaketets aktuella position.
         move_failed_check_positions_batch:
           other: Flytten misslyckades. Kontrollera arbetspaketens aktuella positioner.
@@ -50,32 +50,40 @@ sv:
         not_selectable: Markeringen är oförändrad. Det här arbetspaketet ingår inte i listans sorteringsordning.
         range_blocked: Markeringen är oförändrad. Intervallet innehåller ett arbetspaket som inte ingår i listans sorteringsordning.
         range_restarted:
-          one: Could not extend the range. %{count} work package selected.
-          other: Could not extend the range. %{count} work packages selected.
+          one: Det gick inte att utöka intervallet. %{count} arbetspaket markerat.
+          other: Det gick inte att utöka intervallet. %{count} arbetspaket markerade.
         range_unavailable: Markeringen är oförändrad. Expandera listan för att markera intervallet.
         selected:
-          one: "%{count} work package selected."
-          other: "%{count} work packages selected."
+          one: "%{count} arbetspaket markerat."
+          other: "%{count} arbetspaket markerade."
     burndown_chart:
-      chart_day: 'Day %{day}: %{values}'
-      chart_label: Burndown chart
-      chart_summary: 'Burndown chart data: %{days}.'
-      chart_value: "%{label}: %{value}"
+      chart_label: Diagram över återstående arbete
     burnup_chart:
-      chart_day: 'Day %{day}: %{values}'
-      chart_label: Burnup chart
-      chart_summary: 'Burnup chart data: %{days}.'
-      chart_value: "%{label}: %{value}"
+      chart_label: Diagram över återstående och tillkommande arbete
     created_resolved_chart:
-      chart_label: Created vs. resolved chart
-      chart_summary: 'Created vs. resolved chart data: %{from} – %{to}. %{values}.'
-      chart_value: "%{label}: %{value}"
-      work_packages: Work packages
+      chart_label: Diagram över skapade och lösta arbetspaket
+      work_packages: Arbetspaket
     sprint_charts:
-      non_working_day: Non-working day
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Data för %{label}: %{from}–%{to}. %{values}.'
+      description_value: "%{label}: %{value}"
+      non_working_day: Arbetsfri dag
+      unit:
+        story_points: berättelsepoäng
+      value_with_unit:
+        story_points:
+          one: "%{value} berättelsepoäng"
+          other: "%{value} berättelsepoäng"
       y_axis_title:
-        story_points: Story points
-        time: Estimated time
+        story_points: Berättelsepoäng
+        time: Uppskattad tid
+    sprint_work_package_graph:
+      chart_label: Diagram över arbetspaket per status
+      count_column: Arbetspaket
+      status_column: Status
+    velocity_chart:
+      chart_label: Hastighetsdiagram
+      sprint_column: Sprint
     work_packages:
       properties:
         storyPoints: Berättelsepoäng

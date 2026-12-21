@@ -149,7 +149,7 @@ module Components
           page.find("#{filter_selector(name)} .advanced-filters--remove-filter").click
         end
 
-        wait_for_network_idle(duration: 0.3) if using_cuprite?
+        wait_for_network_idle(interval: 0.3) if using_cuprite?
       end
 
       def set_toggle_filter(values)
@@ -190,7 +190,7 @@ module Components
           end
         end
 
-        wait_for_network_idle(duration: 0.3) if using_cuprite?
+        wait_for_network_idle(interval: 0.3) if using_cuprite?
       end
 
       def set_date_range(filter_name, values, send_keys:)

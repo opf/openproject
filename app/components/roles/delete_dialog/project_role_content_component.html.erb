@@ -40,7 +40,7 @@ See COPYRIGHT and LICENSE files for more details.
       ) { t("roles.delete_dialog.show_memberships") }
     %>
   <% else %>
-    <ul data-test-selector="op-roles--delete-dialog-members">
+    <ul class="pl-4" data-test-selector="op-roles--delete-dialog-members">
       <% entries.each do |entry| %>
         <li>
           <%= entry[:principal].name %>

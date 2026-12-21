@@ -38,62 +38,11 @@ See COPYRIGHT and LICENSE files for more details.
        t("menus.admin.llm_connection")]
     )
     render_tab_header_nav(header, llm_settings_tabs, test_selector: "llm-settings--tabs")
-
-    # Nothing here applies to a connection provisioned from the environment:
-    # those settings belong to the deployment, not to the administrator.
-    if @connection.persisted? && !@connection.configured_from_env?
-      header.with_action_menu(
-        menu_arguments: { anchor_align: :end },
-        button_arguments: {
-          icon: "kebab-horizontal",
-          "aria-label": t(:label_actions),
-          test_selector: "llm-connection--actions"
-        }
-      ) do |menu|
-        if @connection.api_key_stored?
-          menu.with_item(
-            label: t("admin.llm_connections.delete_api_key.menu_label"),
-            scheme: :danger,
-            tag: :a,
-            href: delete_api_key_dialog_llm_connection_path,
-            content_arguments: {
-              data: { controller: "async-dialog" },
-              test_selector: "llm-connection--delete-api-key"
-            }
-          ) do |item|
-            item.with_leading_visual_icon(icon: :key)
-          end
-        end
-
-        menu.with_item(
-          label: t("admin.llm_connections.disconnect.menu_label"),
-          scheme: :danger,
-          tag: :a,
-          href: disconnect_dialog_llm_connection_path,
-          content_arguments: {
-            data: { controller: "async-dialog" },
-            test_selector: "llm-connection--disconnect"
-          }
-        ) do |item|
-          item.with_leading_visual_icon(icon: :"circle-slash")
-        end
-      end
-    end
   end
 %>
 
-<% if @connection.persisted? && Setting.llm_features_enabled? %>
-  <%= render(Primer::Alpha::Layout.new(stacking_breakpoint: :lg)) do |layout| %>
-    <% layout.with_main do %>
-      <%= render(LlmConnections::FormComponent.new(@connection)) %>
-    <% end %>
+<%= render(LlmConnections::FormComponent.new(@connection, inference_provider: @inference_provider, features_enabled: @features_enabled)) %>
 
-    <% layout.with_sidebar(col_placement: :end, row_placement: :end) do %>
-      <%= render(Primer::OpenProject::SidePanel.new) do |panel| %>
-        <% panel.with_section(LlmConnections::SidePanel::HealthStatusComponent.new(@connection)) %>
-      <% end %>
-    <% end %>
-  <% end %>
-<% else %>
-  <%= render(LlmConnections::FormComponent.new(@connection)) %>
+<% if @inference_provider.nil? && Setting.llm_features_enabled? %>
+  <%= render(LlmConnections::InferenceProviders::BoxComponent.new(inference_providers: InferenceProvider.by_title)) %>
 <% end %>

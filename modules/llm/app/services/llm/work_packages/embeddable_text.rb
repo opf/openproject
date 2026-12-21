@@ -34,6 +34,23 @@ module Llm
 
       DEFAULT_CONTEXT_WINDOW = 8000
 
+      # The newline (chr(10)) keeps subject "ab" with description "c" apart from subject
+      # "a" with description "bc".
+      DIGEST_SQL = "md5(coalesce(work_packages.subject, '') || chr(10) || coalesce(work_packages.description, ''))"
+
+      # We require a minimum length because embeddings of short or empty texts
+      # are close to single word queries and therefore lead to unrelated
+      # work packages in the search results
+      MIN_SEARCHABLE_BYTES = 10
+
+      # Bytes instead of characters: octet_length is cheap as it reads the size from the value's header
+      SEARCHABLE_SQL = "octet_length(coalesce(work_packages.subject, '')) + " \
+                       "octet_length(coalesce(work_packages.description, '')) >= #{MIN_SEARCHABLE_BYTES}".freeze
+
+      def self.with_digest(work_packages)
+        work_packages.select("work_packages.*", "#{DIGEST_SQL} AS embedded_text_digest")
+      end
+
       def self.for(work_package, context_window: DEFAULT_CONTEXT_WINDOW)
         context_window = context_window.to_i
         max_chars = context_window.positive? ? context_window : DEFAULT_CONTEXT_WINDOW

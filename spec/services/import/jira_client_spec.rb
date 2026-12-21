@@ -38,6 +38,31 @@ RSpec.describe Import::JiraClient do
   let(:basic_auth_username) { nil }
   let(:basic_auth_password) { nil }
 
+  describe "error reasons" do
+    def api_error(status)
+      Import::JiraClient::ApiError.new("Jira API error", status:, response_body: "", response_headers: {})
+    end
+
+    it "gives every error a reason" do
+      expect(Import::JiraClient::Error.new.reason).to eq(:unexpected_error)
+      expect(Import::JiraClient::ConnectionError.new.reason).to eq(:unreachable)
+      expect(Import::JiraClient::SsrfError.new.reason).to eq(:ssrf_blocked)
+      expect(Import::JiraClient::SslError.new.reason).to eq(:ssl_error)
+      expect(Import::JiraClient::ConnectionTimeoutError.new.reason).to eq(:timeout)
+      expect(Import::JiraClient::ParseError.new.reason).to eq(:invalid_response)
+    end
+
+    it "gives API errors a reason by status" do
+      expect([401, 403, 404, 500].map { api_error(it).reason })
+        .to eq(%i[unauthorized forbidden not_found api_error])
+    end
+
+    it "gives API errors their status as context" do
+      expect(api_error(500).context).to eq(status: "500")
+      expect(Import::JiraClient::ParseError.new.context).to be_nil
+    end
+  end
+
   describe "#initialize" do
     context "with bearer auth" do
       let(:auth_method) { "bearer" }
@@ -143,6 +168,19 @@ RSpec.describe Import::JiraClient do
     end
   end
 
+  describe "#issue_remote_links", :webmock do
+    include_context "with ssrf stubs"
+
+    let(:body) { [{ "id" => 10100, "object" => { "url" => "https://example.com", "title" => "Example" } }] }
+
+    it "returns the remote links of the given issue" do
+      stub_request(:get, "#{url}/rest/api/2/issue/OP-10/remotelink")
+        .to_return(status: 200, body: body.to_json, headers: { "Content-Type" => "application/json" })
+
+      expect(client.issue_remote_links("OP-10")).to eq(body)
+    end
+  end
+
   describe "#resolutions", :webmock do
     include_context "with ssrf stubs"
 
@@ -206,6 +244,66 @@ RSpec.describe Import::JiraClient do
       let(:mypermissions) { { "permissions" => {} } }
 
       it { expect(client).not_to be_administrator }
+    end
+  end
+
+  describe "#myself", :webmock do
+    include_context "with ssrf stubs"
+
+    let(:myself_url) { "#{url}/rest/api/2/myself" }
+
+    context "when Jira rejects the credentials" do
+      before do
+        stub_request(:get, myself_url).to_return(status: 401, headers: { "X-Seraph-LoginReason" => "AUTHENTICATED_FAILED" })
+      end
+
+      it "raises an unauthorized error for rejected credentials" do
+        expect { client.myself }
+          .to raise_error(Import::JiraClient::UnauthorizedError) { |error| expect(error.reason).to eq(:unauthorized) }
+      end
+    end
+
+    context "when Jira refuses the personal access token of a user without application access" do
+      before do
+        stub_request(:get, myself_url).to_return(status: 403, headers: { "X-AUSERNAME" => "jira_user" })
+      end
+
+      it "raises a forbidden error for missing application access" do
+        expect { client.myself }
+          .to raise_error(Import::JiraClient::ForbiddenError) { |error| expect(error.reason).to eq(:no_application_access) }
+      end
+    end
+
+    context "with basic auth" do
+      let(:auth_method) { "basic" }
+      let(:personal_access_token) { nil }
+      let(:basic_auth_username) { "user" }
+      let(:basic_auth_password) { "pass" }
+
+      context "when Jira refuses the login of a user without application access" do
+        before do
+          stub_request(:get, myself_url)
+            .to_return(status: 401, headers: { "X-Seraph-LoginReason" => "AUTHORISATION_FAILED" })
+        end
+
+        it "raises an unauthorized error for missing application access" do
+          expect { client.myself }
+            .to raise_error(Import::JiraClient::UnauthorizedError) { |error| expect(error.reason).to eq(:no_application_access) }
+        end
+      end
+
+      context "when Jira asks the user to solve a CAPTCHA" do
+        before do
+          stub_request(:get, myself_url)
+            .to_return(status: 403,
+                       headers: { "X-Authentication-Denied-Reason" => "CAPTCHA_CHALLENGE; login-url=#{url}/login.jsp" })
+        end
+
+        it "raises a forbidden error for the CAPTCHA" do
+          expect { client.myself }
+            .to raise_error(Import::JiraClient::ForbiddenError) { |error| expect(error.reason).to eq(:captcha_challenge) }
+        end
+      end
     end
   end
 
@@ -348,6 +446,34 @@ RSpec.describe Import::JiraClient do
       stub_request(:get, options_url).with(query: hash_including({})).to_return(status: 500)
 
       expect { client.custom_field_options(10264) }.to raise_error(Import::JiraClient::ApiError)
+    end
+  end
+
+  describe "#jira_software_available?", :webmock do
+    include_context "with ssrf stubs"
+
+    let(:service_management) { { "key" => "jira-servicedesk", "defined" => true } }
+
+    before do
+      stub_request(:get, "#{url}/rest/api/2/applicationrole").to_return(status: 200, body: roles.to_json)
+    end
+
+    context "when Jira Software is installed and licensed" do
+      let(:roles) { [service_management, { "key" => "jira-software", "defined" => true }] }
+
+      it { is_expected.to be_jira_software_available }
+    end
+
+    context "when only Jira Service Management is installed" do
+      let(:roles) { [service_management] }
+
+      it { is_expected.not_to be_jira_software_available }
+    end
+
+    context "when Jira Software is licensed but not installed" do
+      let(:roles) { [service_management, { "key" => "jira-software", "defined" => false }] }
+
+      it { is_expected.not_to be_jira_software_available }
     end
   end
 

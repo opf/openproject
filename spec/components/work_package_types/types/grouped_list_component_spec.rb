@@ -121,7 +121,7 @@ RSpec.describe WorkPackageTypes::Types::GroupedListComponent, type: :component d
     end
 
     it "renders the group header but no generic empty state", :aggregate_failures do
-      expect(rendered_component).to have_css("h4.Box-title", text: root_type.name)
+      expect(rendered_component).to have_css("h3.Box-title", text: root_type.name)
       expect(rendered_component).to have_no_css("[data-empty-list-item]")
       expect(rendered_component).to have_no_css(".blankslate")
     end

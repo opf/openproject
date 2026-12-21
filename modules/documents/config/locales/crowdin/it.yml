@@ -142,6 +142,9 @@ it:
         description_server_unavailable: |-
           Impossibile aprire il documento perché il server della collaborazione in tempo reale sul testo non è raggiungibile.
           Se il problema persiste, contatta l'amministratore.
+      session_ended_notice:
+        action: Accedi
+        description: La sessione è terminata. Accedi di nuovo per continuare a modificare. Le modifiche non ancora salvate vengono conservate in questo browser.
       tabs: Schede dei documenti
     subheader:
       filter:

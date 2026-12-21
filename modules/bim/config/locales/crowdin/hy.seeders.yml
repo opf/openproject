@@ -73,18 +73,18 @@ hy:
       welcome:
         title: Բարի գալուստ OpenProject BIM edition։
         text: |
-          Ծանոթացեք ցուցադրական նախագծերին՝ որոշ օրինակներով աշխատանքը սկսելու համար։
+          Checkout the demo projects to get started with some examples.
 
-          * [(Ցուցադրական) Շինարարական նախագիծ]({{opSetting:base_url}}/projects/demo-construction-project)՝ պլանավորում, BIM գործընթաց, BCF կառավարում և շինարարություն՝ ամբողջը մեկ հայացքով։
-              * [(Ցուցադրական) Պլանավորում և շինարարություն]({{opSetting:base_url}}/projects/demo-planning-constructing-project)՝ դասական պլանավորում և շինարարության կառավարում։
-              * [(Ցուցադրական) BIM նախագիծ]({{opSetting:base_url}}/projects/demo-bim-project)՝ BIM գործընթաց և համակարգում։
-                  * [(Ցուցադրական) BCF կառավարում]({{opSetting:base_url}}/projects/demo-bcf-management-project)՝ BCF կառավարում։
+          * [(Demo) Construction project]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project): Planning, BIM process, BCF management, and constructing, all at a glance.
+              * [(Demo) Planning & constructing]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Classical planning and construction management.
+              * [(Demo) Bim project]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): BIM process and coordination.
+                  * [(Demo) BCF management]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project): BCF management.
 
-          Կարող եք նաև ստեղծել դատարկ [նոր նախագիծ]({{opSetting:base_url}}/projects/new)։
+          Also, you can create a blank [new project]({{opSetting:base_url}}/projects/new).
 
-          Երբեք չդադարեք համագործակցել։ Բաց ելակետային կոդով և բաց մտածելակերպով։
+          Never stop collaborating. With open source and open mind.
 
-          Այս ողջույնի տեքստը կարող եք փոփոխել [այստեղ]({{opSetting:base_url}}/admin/settings/general)։
+          You can change this welcome text [here]({{opSetting:base_url}}/admin/settings/general).
       projects:
         demo-construction-project:
           name: "(Ցուցադրական) Շինարարական նախագիծ"
@@ -120,25 +120,25 @@ hy:
                 options:
                   name: Ինչպես սկսել
                   text: |
-                    Ուրախ ենք, որ միացել եք։ Առաջարկում ենք փորձել մի քանի բան՝ OpenProject-ում աշխատանքը սկսելու համար։
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Սակայն նախքան անմիջապես գործին անցնելը, պետք է իմանաք, որ այս ցուցադրական նախագիծը բաժանված է երկու տարբեր նախագծի՝
+                    But before you jump right into it, you should know that this exemplary project is split up into two different projects:
 
-                    1.  [Շինարարական նախագիծ]({{opSetting:base_url}}/projects/demo-planning-constructing-project)՝ այստեղ կգտնեք դասական դերերը, որոշ աշխատանքային հոսքեր և աշխատանքային փաթեթներ Ձեր շինարարական նախագծի համար։
-                    2.  [BIM մոդելի ստեղծում]({{opSetting:base_url}}/projects/demo-bim-project)՝ այս նախագիծը նույնպես առաջարկում է դերեր, աշխատանքային հոսքեր և աշխատանքային փաթեթներ, սակայն հատկապես BIM համատեքստում։
+                    1.  [Construction project]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Here you will find the classical roles, some workflows and work packages for your construction project.
+                    2.  [Creating BIM Model]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): This project also offers roles, workflows and work packages but especially in the BIM context.
 
-                    _Փորձեք հետևյալ քայլերը՝_
+                    _Try the following steps:_
 
-                    1.  _Հրավիրեք նոր անդամներ Ձեր նախագիծ_՝ → անցեք նախագծի նավիգացիայի [Անդամներ]({{opSetting:base_url}}/projects/demo-construction-project/members) բաժին։
-                    2.  _Դիտեք Ձեր նախագծերի աշխատանքը_՝ → անցեք նախագծի նավիգացիայի [Աշխատանքային փաթեթներ]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) բաժին։
-                    3.  _Ստեղծեք նոր աշխատանքային փաթեթ_՝ → անցեք [Աշխատանքային փաթեթներ → Ստեղծել]({{opSetting:base_url}}/projects/demo-construction-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11)։
-                    4.  _Ստեղծեք և թարմացրեք Գանտի գծապատկեր_՝ → անցեք նախագծի նավիգացիայի [Գանտի գծապատկեր]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) բաժին։
-                    5.  _Ակտիվացրեք լրացուցիչ մոդուլներ_՝ → անցեք [Նախագծի կարգավորումներ → Մոդուլներ]({{opSetting:base_url}}/projects/demo-construction-project/settings/modules)։
-                    6.  _Ձեր BCF խնդիրների ընդհանուր պատկերը ստանալու համար ծանոթացեք սալիկային տեսքին՝_ → անցեք [Աշխատանքային փաթեթներ]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    7.  _Ճկո՞ւն մեթոդաբանությամբ եք աշխատում։ Ծանոթացեք մեր բոլորովին նոր տախտակներին՝_ → անցեք [Տախտակներ]({{opSetting:base_url}}/projects/demo-construction-project/boards)
+                    1.  _Invite new members to your project_: → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members) in the project navigation.
+                    2.  _View the work in your projects_: → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    3.  _Create a new work package_: → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Create and update a Gantt chart_: → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    5.  _Activate further modules_: → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules).
+                    6.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    7.  _Agile working? Check out our brand new boards:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards)
 
-                    Այստեղ կգտնեք մեր [Օգտատերի ուղեցույցները](https://www.openproject.org/docs/user-guide/)։
-                    Խնդրում ենք տեղեկացնել մեզ, եթե հարցեր ունեք կամ աջակցության կարիք։ Կապվեք մեզ հետ՝ [support\[at\]openproject.com](mailto:support@openproject.com)։
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Անդամներ
@@ -179,21 +179,21 @@ hy:
                 options:
                   name: Ինչպես սկսել
                   text: |
-                    Ուրախ ենք, որ միացել եք։ Առաջարկում ենք փորձել մի քանի բան՝ OpenProject-ում աշխատանքը սկսելու համար։
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Այստեղ կգտնեք դասական դերերը, որոշ աշխատանքային հոսքեր և աշխատանքային փաթեթներ Ձեր շինարարական նախագծի համար։
+                    Here you will find the classical roles, some workflows and work packages for your construction project.
 
-                    _Փորձեք հետևյալ քայլերը՝_
+                    _Try the following steps:_
 
-                    1.  _Հրավիրեք նոր անդամներ Ձեր նախագիծ՝_ → անցեք նախագծի նավիգացիայի [Անդամներ]({{opSetting:base_url}}/projects/demo-planning-constructing-project/members) բաժին։
-                    2.  _Դիտեք Ձեր նախագծերի աշխատանքը՝_ → անցեք նախագծի նավիգացիայի [Աշխատանքային փաթեթներ]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) բաժին։
-                    3.  _Ստեղծեք նոր աշխատանքային փաթեթ՝_ → անցեք [Աշխատանքային փաթեթներ → Ստեղծել]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11)։
-                    4.  _Ստեղծեք և թարմացրեք Գանտի գծապատկեր՝_ → անցեք նախագծի նավիգացիայի [Գանտի գծապատկեր]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) բաժին։
-                    5.  _Ակտիվացրեք լրացուցիչ մոդուլներ՝_ → անցեք [Նախագծի կարգավորումներ → Մոդուլներ]({{opSetting:base_url}}/projects/demo-planning-constructing-project/settings/modules)։
-                    6.  _Ճկո՞ւն մեթոդաբանությամբ եք աշխատում։ Ստեղծեք նոր տախտակ՝_ → անցեք [Տախտակներ]({{opSetting:base_url}}/projects/demo-planning-constructing-project/boards)
+                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members) in the project navigation.
+                    2.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    3.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    5.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules).
+                    6.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards)
 
-                    Այստեղ կգտնեք մեր [Օգտատերի ուղեցույցները](https://www.openproject.org/docs/user-guide/)։
-                    Խնդրում ենք տեղեկացնել մեզ, եթե հարցեր ունեք կամ աջակցության կարիք։ Կապվեք մեզ հետ՝ [support\[at\]openproject.com](mailto:support@openproject.com)։
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Անդամներ
@@ -207,9 +207,9 @@ hy:
             item_0:
               subject: Շինարարական նախագծի մեկնարկ
               description: |-
-                Նախագծի մեկնարկը սկիզբ է դնում Ձեր ընկերությունում նախագծի իրականացմանը։ Այս նախագծի բոլոր մասնակիցները պետք է հրավիրվեն մեկնարկային հանդիպմանը՝ առաջին տեղեկատվական քննարկման համար։
+                The project kick off initializes the start of the project in your company. Everybody being part of this project should be invited to the kick off for a first briefing.
 
-                Հաջորդ քայլը կարող է լինել ժամանակացույցի ուսումնասիրումը և հանդիպումների ժամերի ճշգրտումը՝ դիտելով [Գանտի գծապատկերը]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D)։
+                The next step could be checking out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
             item_1:
               subject: Հիմնական գնահատում
               description: Այս տեսակը հիերարխիկորեն "Բախում" և "Հարցում" տեսակների ծնողն է, հետևաբար ներկայացնում է ընդհանուր նշում։
@@ -433,24 +433,24 @@ hy:
                 options:
                   name: Ինչպես սկսել
                   text: |
-                    Ուրա՜խ ենք, որ միացել եք։ Առաջարկում ենք փորձել մի քանի բան, որպեսզի սկսեք աշխատել OpenProject-ում։
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Այս ցուցադրական նախագիծը առաջարկում է դերեր, աշխատանքային հոսքեր և աշխատանքային փաթեթներ, որոնք մասնագիտացված են BIM-ի համար։
+                    This demo project offers roles, workflows and work packages that are specialized for BIM.
 
-                    _Փորձեք հետևյալ քայլերը՝_
+                    _Try the following steps:_
 
-                    1.  _Հրավիրեք նոր անդամներ ձեր նախագիծ՝_ → Նախագծի նավիգացիայում անցեք [Անդամներ]({{opSetting:base_url}}/projects/demo-bim-project/members)։
-                    2.  _Վերբեռնեք և դիտեք 3D-մոդելներ IFC ձևաչափով՝_ → Նախագծի նավիգացիայում անցեք [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf)։
-                    3.  _Ստեղծեք և կառավարեք ուղղակիորեն IFC մոդելին կապված BCF խնդիրներ՝_ → Անցեք [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Ստեղծել։
-                    4.  _Դիտեք աշխատանքը ձեր նախագծերում՝_ → Նախագծի նավիգացիայում անցեք [Աշխատանքային փաթեթներ]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)։
-                    5.  _Ստեղծեք նոր աշխատանքային փաթեթ՝_ → Անցեք [Աշխատանքային փաթեթներ → Ստեղծել]({{opSetting:base_url}}/projects/demo-bim-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11)։
-                    6.  _Ստեղծեք և թարմացրեք Գանտի գծապատկեր՝_ → Նախագծի նավիգացիայում անցեք [Գանտի գծապատկեր]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)։
-                    7.  _Ակտիվացրեք լրացուցիչ մոդուլներ՝_ → Անցեք [Նախագծի կարգավորումներ → Մոդուլներ]({{opSetting:base_url}}/projects/demo-bim-project/settings/modules)։
-                    8.  _Ձեր BCF խնդիրների ընդհանուր պատկերը ստանալու համար դիտեք սալիկային տեսքը՝_ → Նախագծի նավիգացիայում անցեք [Աշխատանքային փաթեթներ]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    9.  _Աշխատու՞մ եք ճկուն մեթոդաբանությամբ։ Ստեղծեք նոր տախտակ՝_ → Անցեք [Տախտակներ]({{opSetting:base_url}}/projects/demo-bim-project/boards)
+                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members) in the project navigation.
+                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in the project navigation.
+                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Create.
+                    4.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    5.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    7.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules).
+                    8.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    9.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards)
 
-                    Այստեղ Դուք կգտնեք մեր [Օգտատիրոջ ուղեցույցները](https://www.openproject.org/docs/user-guide/)։
-                    Խնդրում ենք տեղեկացնել մեզ, եթե ունեք հարցեր կամ աջակցության կարիք։ Կապվեք մեզ հետ՝ [support\[at\]openproject.com](mailto:support@openproject.com)։
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Անդամներ
@@ -464,9 +464,9 @@ hy:
             item_0:
               subject: BIM մոդելի ստեղծման նախագծի մեկնարկ
               description: |-
-                Նախագծի մեկնարկը սկիզբ է դնում Ձեր ընկերությունում նախագծի իրականացմանը։ Ողջ նախագծային թիմը պետք է հրավիրվի մեկնարկային հանդիպմանը՝ առաջին տեղեկատվական քննարկման համար։
+                The project Kickoff initializes the start of the project in your company. The whole project team should be invited to the Kickoff for a first briefing.
 
-                Հաջորդ քայլը կարող է լինել ժամանակացույցի ուսումնասիրումը և հանդիպումների ժամերի ճշգրտումը՝ դիտելով [Գանտի գծապատկերը]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D)։
+                The next step could be to check out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
             item_1:
               subject: Նախագծի նախապատրաստում
               description: Այս տեսակը հիերարխիկորեն "Բախում" և "Հարցում" տեսակների ծնողն է, հետևաբար ներկայացնում է ընդհանուր նշում։
@@ -709,23 +709,23 @@ hy:
                 options:
                   name: Ինչպես սկսել
                   text: |
-                    Ուրա՜խ ենք, որ միացել եք։ Առաջարկում ենք փորձել մի քանի բան, որպեսզի սկսեք աշխատել OpenProject-ում։
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Այս ցուցադրական նախագիծը ցույց է տալիս BCF կառավարման հնարավորությունները։
+                    This demo project shows BCF management functionalities.
 
-                    _Փորձեք հետևյալ քայլերը՝_
+                    _Try the following steps:_
 
-                    1.  _Հրավիրեք նոր անդամներ ձեր նախագիծ՝_ → Նախագծի նավիգացիայում անցեք [Անդամներ]({{opSetting:base_url}}/projects/demo-bcf-management-project/members?show_add_members=true)։
-                    2.  _Վերբեռնեք և դիտեք 3D-մոդելներ IFC ձևաչափով՝_ → Նախագծի նավիգացիայում անցեք [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf)։
-                    3.  _Ստեղծեք և կառավարեք ուղղակիորեն IFC մոդելին կապված BCF խնդիրներ՝_ → Անցեք [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Ստեղծել։
-                    4.  _Դիտեք ձեր նախագծի BCF նիշքերը՝_ → Նախագծի նավիգացիայում անցեք [BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)։
-                    5.  _Բեռնեք ձեր BCF նիշքերը՝_ → Անցեք [BCF → Ներմուծել։]({{opSetting:base_url}}/projects/demo-bcf-management-project/issues/upload)
-                    6.  _Ստեղծեք և թարմացրեք Գանտի գծապատկեր՝_ → Նախագծի նավիգացիայում անցեք [Գանտի գծապատկեր]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D)։
-                    7.  _Ակտիվացրեք լրացուցիչ մոդուլներ՝_ → Անցեք [Նախագծի կարգավորումներ → Մոդուլներ։]({{opSetting:base_url}}/projects/demo-bcf-management-project/settings/modules)
-                    8.  _Սիրու՞մ եք ճկուն մոտեցումը։ Ստեղծեք տախտակ՝_ → Անցեք [Տախտակներ]({{opSetting:base_url}}/projects/demo-bcf-management-project/boards)։
+                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/members?show_add_members=true) in the project navigation.
+                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in the project navigation.
+                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Create.
+                    4.  _View the BCF files in your project:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) in the project navigation.
+                    5.  _Load your BCF files:_ → Go to [BCF → Import.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/issues/upload)
+                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) in the project navigation.
+                    7.  _Activate further modules:_ → Go to [Project settings → Modules.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/settings/modules)
+                    8.  _You love the agile approach? Create a board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/boards).
 
-                    Այստեղ Դուք կգտնեք մեր [Օգտատիրոջ ուղեցույցները](https://www.openproject.org/docs/user-guide/)։
-                    Խնդրում ենք տեղեկացնել մեզ, եթե ունեք հարցեր կամ աջակցության կարիք։ Կապվեք մեզ հետ՝ [support\[at\]openproject.com](mailto:support@openproject.com)։
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Անդամներ

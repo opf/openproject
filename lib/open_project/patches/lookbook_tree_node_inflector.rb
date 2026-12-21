@@ -39,8 +39,6 @@ module OpenProject
   end
 end
 
-if Rails.env.local?
-  OpenProject::Patches.patch_gem_version "lookbook", "2.3.15" do
-    Lookbook::TreeNode.prepend OpenProject::Patches::LookbookTreeNodeInflector
-  end
+OpenProject::Patches.patch_gem_version "lookbook", "2.3.17" do
+  Lookbook::TreeNode.prepend OpenProject::Patches::LookbookTreeNodeInflector if Rails.env.local?
 end

@@ -30,7 +30,7 @@ See COPYRIGHT and LICENSE files for more details.
   component_wrapper(tag: "turbo-frame", target: "_top") do
     render(OpPrimer::BorderBoxListComponent.new(container: "admin-departments-detail")) do |list|
       list.with_header(title: header_title) do |header|
-        header.with_breadcrumbs do |crumbs|
+        header.with_breadcrumbs(aria: { label: t("departments.hierarchy") }) do |crumbs|
           breadcrumb_items.each do |item|
             crumbs.with_item(href: item[:href] || "#", target: nil) { item[:label] }
           end

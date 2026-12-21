@@ -50,8 +50,6 @@ Jira custom field types not listed above are skipped. This includes, but is not 
 
 If a field is skipped, its values are not imported and no OpenProject custom field is created for it.
 
-The Jira Story Points field is a regular Number field and is imported as a Float custom field named "Story Points", like any Number field with values on the imported issues. Its values do not go into OpenProject's own story points, so backlogs and burndown charts show no story points. See [Agile data that is currently not migrated](../sprints-and-agile-data/#agile-data-that-is-currently-not-migrated).
-
 ## Field type details and edge cases
 
 ### Checkboxes

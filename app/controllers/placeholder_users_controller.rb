@@ -46,7 +46,7 @@ class PlaceholderUsersController < ApplicationController
 
   def index
     @query = index_query
-    @placeholder_users = index_query.results.paginate(page: helpers.page_param(params), per_page: helpers.per_page_param(params))
+    @placeholder_users = helpers.paginate_within_bounds(index_query.results)
 
     respond_to do |format|
       format.html do
@@ -116,7 +116,7 @@ class PlaceholderUsersController < ApplicationController
     else
       respond_to do |format|
         format.html do
-          render action: :new, status: :unprocessable_entity
+          render action: :new, status: :unprocessable_content
         end
       end
     end
@@ -140,7 +140,7 @@ class PlaceholderUsersController < ApplicationController
 
       respond_to do |format|
         format.html do
-          render action: :edit, status: :unprocessable_entity
+          render action: :edit, status: :unprocessable_content
         end
       end
     end
