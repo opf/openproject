@@ -54,7 +54,7 @@ RSpec.describe WorkPackageWatchersTab::IndexComponent, type: :component do
     it "renders the current watchers" do
       render_component
 
-      principal = JSON.parse(page.find("opce-principal")["data-principal"])
+      principal = JSON.parse(page.find("opce-principal")["principal"])
       expect(principal["name"]).to eq(watcher_user.name)
     end
 

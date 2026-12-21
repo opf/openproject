@@ -25,11 +25,19 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { onTestFinished, vi } from 'vitest';
-
 import { addTurboGlobalListeners } from './turbo-global-listeners';
 
 describe('addTurboGlobalListeners — OPCE custom element morph guard', () => {
+  class UnmarkedListenerElement extends HTMLElement {}
+
+  class MarkedListenerElement extends HTMLElement {
+    static readonly opAttributeInputs = true;
+    static readonly observedAttributes = ['name'];
+  }
+
+  customElements.define('opce-test-listener-unmarked', UnmarkedListenerElement);
+  customElements.define('opce-test-listener-marked', MarkedListenerElement);
+
   let controller:AbortController;
 
   beforeEach(() => {
@@ -56,67 +64,58 @@ describe('addTurboGlobalListeners — OPCE custom element morph guard', () => {
     return template.content.firstElementChild as HTMLElement;
   }
 
-  function defineOpcePrincipal() {
-    if (customElements.get('opce-principal')) return;
-
-    customElements.define('opce-principal', class extends HTMLElement {
-      value:unknown;
-      get principal() { return this.value; }
-      set principal(value:unknown) { this.value = value; }
-    });
+  function appendElement(tagName:string):HTMLElement {
+    const element = document.createElement(tagName);
+    document.body.append(element);
+    return element;
   }
 
-  it('prevents morphing of opce-principal and assigns its changed data attributes to its inputs', () => {
-    defineOpcePrincipal();
-    document.body.innerHTML = '<opce-principal data-principal=\'{"id":1}\' data-hide-name="true"></opce-principal>';
-    const element = document.querySelector<HTMLElement & { principal:unknown }>('opce-principal')!;
+  it('prevents morphing of defined unmarked OPCE-* elements', () => {
+    const element = appendElement('opce-test-listener-unmarked');
 
-    const notCancelled = beforeMorph(element, parse('<opce-principal data-principal=\'{"id":2}\' data-test-selector="op-avatar"></opce-principal>'));
+    const notCancelled = beforeMorph(element, document.createElement('opce-test-listener-unmarked'));
 
     expect(notCancelled).toBe(false);
-    expect(element.principal).toEqual({ id: 2 });
-    expect(element.dataset.hideName).toBeUndefined();
-    expect(element.dataset.testSelector).toBe('op-avatar');
-    expect(Object.hasOwn(element, 'testSelector')).toBe(false);
   });
 
-  it('logs an input that is not valid JSON and keeps syncing the other data attributes', () => {
-    defineOpcePrincipal();
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-    onTestFinished(() => consoleError.mockRestore());
-    document.body.innerHTML = '<opce-principal data-principal=\'{"id":1}\'></opce-principal>';
-    const element = document.querySelector<HTMLElement & { principal:unknown }>('opce-principal')!;
-    element.principal = { id: 1 };
-
-    beforeMorph(element, parse('<opce-principal data-principal="{invalid" data-test-selector="op-avatar"></opce-principal>'));
-
-    expect(element.principal).toEqual({ id: 1 });
-    expect(element.dataset.testSelector).toBe('op-avatar');
-    expect(consoleError).toHaveBeenCalledWith("Couldn't parse the principal input of opce-principal:", '{invalid', expect.any(SyntaxError));
-  });
-
-  it('prevents morphing of other OPCE-* custom elements without touching their data attributes', () => {
-    document.body.innerHTML = '<opce-test-other data-value="1"></opce-test-other>';
-    const element = document.querySelector<HTMLElement>('opce-test-other')!;
-
-    const notCancelled = beforeMorph(element, parse('<opce-test-other data-value="2"></opce-test-other>'));
-
-    expect(notCancelled).toBe(false);
-    expect(element.dataset.value).toBe('1');
-  });
-
-  it('allows removing OPCE-* custom elements', () => {
-    document.body.innerHTML = '<opce-principal></opce-principal>';
-    const element = document.querySelector('opce-principal')!;
+  it('allows removing unmarked OPCE-* elements', () => {
+    const element = appendElement('opce-test-listener-unmarked');
 
     const notCancelled = beforeMorph(element);
 
     expect(notCancelled).toBe(true);
   });
 
+  it('refreshes attributes of marked elements while preventing the morph', () => {
+    const element = appendElement('opce-test-listener-marked');
+    element.setAttribute('name', 'old');
+    const next = document.createElement('opce-test-listener-marked');
+    next.setAttribute('name', 'new');
+
+    const notCancelled = beforeMorph(element, next);
+
+    expect(notCancelled).toBe(false);
+    expect(element.getAttribute('name')).toBe('new');
+  });
+
+  it('does not prevent removal of marked elements', () => {
+    const element = appendElement('opce-test-listener-marked');
+
+    const notCancelled = beforeMorph(element);
+
+    expect(notCancelled).toBe(true);
+  });
+
+  it('leaves OPCE-* elements morphable until their class is defined', () => {
+    const element = appendElement('opce-test-listener-undefined');
+
+    const notCancelled = beforeMorph(element, document.createElement('opce-test-listener-undefined'));
+
+    expect(notCancelled).toBe(true);
+  });
+
   it('leaves plain elements morphable', () => {
-    document.body.innerHTML = '<div></div>';
-    const element = document.querySelector('div')!;
+    const element = appendElement('div');
 
     const notCancelled = beforeMorph(element, parse('<div></div>'));
 
