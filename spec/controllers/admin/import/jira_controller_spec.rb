@@ -88,11 +88,6 @@ RSpec.describe Admin::Import::JiraController do
       expect(response).to have_http_status(:forbidden)
     end
 
-    it "returns forbidden for DELETE #clear_credential" do
-      delete :clear_credential, params: { id: jira.id, field: "personal_access_token" }
-      expect(response).to have_http_status(:forbidden)
-    end
-
     it "returns forbidden for POST #test_connection" do
       post :test_connection,
            params: { url: "https://jira.example.com", auth_method: "bearer", personal_access_token: "token" },
@@ -379,15 +374,38 @@ RSpec.describe Admin::Import::JiraController do
     end
 
     context "when saving only a new name" do
+      let(:jira) { create(:jira, personal_access_token: "stored_token") }
+
       before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
 
-      it "saves without checking the connection" do
+      it "saves without checking the connection and keeps the stored token" do
         patch :update, params: { id: jira.id, import_jira: { name: "Renamed" } }
 
         expect(Import::Jiras::CheckConnectionService).not_to have_received(:new)
         expect(jira.reload.name).to eq("Renamed")
+        expect(jira.personal_access_token).to eq("stored_token")
         expect(flash[:notice]).to eq(I18n.t(:notice_successful_update))
         expect(response).to redirect_to(admin_import_jira_path(jira.id))
+      end
+    end
+
+    context "when saving a cleared token field" do
+      before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
+
+      it "deletes the stored token" do
+        patch :update, params: { id: jira.id, import_jira: { personal_access_token: "" } }
+
+        expect(jira.reload.personal_access_token).to be_nil
+      end
+    end
+
+    context "when saving a new token" do
+      before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
+
+      it "stores the new token" do
+        patch :update, params: { id: jira.id, import_jira: { personal_access_token: "new_token" } }
+
+        expect(jira.reload.personal_access_token).to eq("new_token")
       end
     end
 
@@ -492,75 +510,12 @@ RSpec.describe Admin::Import::JiraController do
         expect(assigns(:jira)).to eq(jira)
       end
     end
-
-    describe "#jira_params" do
-      it "permits name, url, and personal_access_token" do
-        post :create, params: {
-          import_jira: {
-            name: "Test",
-            url: "https://test.example.com",
-            personal_access_token: "token",
-            unauthorized_param: "should_not_be_included"
-          }
-        }
-        # The service will be called without the unauthorized param
-        # This is tested indirectly through the create action tests
-      end
-    end
   end
 
   describe "layout and menu" do
     it "uses the admin layout" do
       get :index
       expect(response).to render_template(layout: "admin")
-    end
-  end
-
-  describe "DELETE #clear_credential" do
-    let(:jira_with_token) { create(:jira, personal_access_token: "secret_token") }
-    let(:jira_with_basic_auth) { create(:jira, auth_method: "basic", basic_auth_username: "user", basic_auth_password: "pass") }
-
-    it "deletes the personal access token" do
-      delete :clear_credential, params: { id: jira_with_token.id, field: "personal_access_token" }
-      expect(jira_with_token.reload.personal_access_token).to be_nil
-    end
-
-    it "deletes the basic auth password" do
-      delete :clear_credential, params: { id: jira_with_basic_auth.id, field: "basic_auth_password" }
-      expect(jira_with_basic_auth.reload.basic_auth_password).to be_nil
-    end
-
-    it "sets a success flash message for personal_access_token" do
-      delete :clear_credential, params: { id: jira_with_token.id, field: "personal_access_token" }
-      expect(flash[:notice]).to eq(I18n.t(:"admin.jira.personal_access_token_deleted"))
-    end
-
-    it "sets a success flash message for basic_auth_password" do
-      delete :clear_credential, params: { id: jira_with_basic_auth.id, field: "basic_auth_password" }
-      expect(flash[:notice]).to eq(I18n.t(:"admin.jira.basic_auth_password_deleted"))
-    end
-
-    it "does not clear unauthorized fields" do
-      jira_with_token.update!(name: "Original Name")
-      delete :clear_credential, params: { id: jira_with_token.id, field: "name" }
-      expect(jira_with_token.reload.name).to eq("Original Name")
-    end
-
-    it "redirects to edit page" do
-      delete :clear_credential, params: { id: jira_with_token.id, field: "personal_access_token" }
-      expect(response).to redirect_to(edit_admin_import_jira_path(jira_with_token))
-    end
-
-    it "returns see_other status" do
-      delete :clear_credential, params: { id: jira_with_token.id, field: "personal_access_token" }
-      expect(response).to have_http_status(:see_other)
-    end
-
-    context "when jira does not exist" do
-      it "returns 404" do
-        delete :clear_credential, params: { id: 999_999, field: "personal_access_token" }
-        expect(response).to have_http_status(:not_found)
-      end
     end
   end
 
@@ -629,12 +584,18 @@ RSpec.describe Admin::Import::JiraController do
     context "with an existing configuration" do
       let(:jira) { create(:jira, name: "My Jira", url:, personal_access_token: "stored_token") }
 
-      it "uses the stored token when the token field is blank" do
-        test_connection(form_values.merge(personal_access_token: ""), jira:)
+      it "uses the stored token when the token field is not sent" do
+        test_connection(form_values.except(:personal_access_token), jira:)
 
         expect(response).to have_http_status(:ok)
         expect(WebMock).to have_requested(:get, "#{url}/rest/api/2/serverInfo")
           .with(headers: { "Authorization" => "Bearer stored_token" })
+      end
+
+      it "reports the missing token when the token field was cleared" do
+        test_connection(form_values.merge(personal_access_token: ""), jira:)
+
+        expect(response.body).to include("ERR_PERSONAL_ACCESS_TOKEN_MISSING")
       end
 
       it "does not save the form values" do
@@ -649,38 +610,11 @@ RSpec.describe Admin::Import::JiraController do
         create(:jira, :with_basic_auth, url:, basic_auth_username: "user", basic_auth_password: "stored_pass")
       end
 
-      it "uses the stored password when the password field is blank" do
-        test_connection({ url:, auth_method: "basic", basic_auth_username: "user", basic_auth_password: "" }, jira:)
+      it "uses the stored password when the password field is not sent" do
+        test_connection({ url:, auth_method: "basic", basic_auth_username: "user" }, jira:)
 
         expect(WebMock).to have_requested(:get, "#{url}/rest/api/2/serverInfo")
           .with(basic_auth: %w[user stored_pass])
-      end
-    end
-  end
-
-  describe "PATCH #update with blank token" do
-    let(:update_service) { instance_double(Import::Jiras::UpdateService) }
-    let(:service_result) { ServiceResult.success(result: jira) }
-
-    before do
-      allow(Import::Jiras::UpdateService).to receive(:new)
-        .with(user: admin, model: jira)
-        .and_return(update_service)
-      allow(update_service).to receive(:call).and_return(service_result)
-    end
-
-    it "does not include personal_access_token in params when blank" do
-      patch :update, params: { id: jira.id, import_jira: { name: "Updated", url: "https://example.com", personal_access_token: "" } }
-      expect(update_service).to have_received(:call) do |args|
-        expect(args).not_to have_key(:personal_access_token)
-        expect(args).not_to have_key("personal_access_token")
-      end
-    end
-
-    it "includes personal_access_token when provided" do
-      patch :update, params: { id: jira.id, import_jira: { name: "Updated", url: "https://example.com", personal_access_token: "new_token" } }
-      expect(update_service).to have_received(:call) do |args|
-        expect(args["personal_access_token"]).to eq("new_token")
       end
     end
   end

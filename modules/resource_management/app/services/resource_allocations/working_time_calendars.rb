@@ -27,38 +27,39 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module ResourcePlannerViews::UserCardList
-  class UtilizationBarComponent < ApplicationComponent
-    include OpPrimer::ComponentHelpers
-
-    def initialize(value:)
-      super
-
-      @value = value
+module ResourceAllocations
+  class WorkingTimeCalendars
+    def initialize(users:, range:)
+      @users = users
+      @range = range
+      @calendars = {}
     end
 
-    def render?
-      !@value.nil?
-    end
+    # Nil for a user without a working schedule, whose capacity is unknown.
+    def for(user)
+      working_hours = working_hours_by_user[user.id]
+      return if working_hours.nil?
 
-    def label
-      helpers.number_to_percentage(@value, precision: 0)
+      @calendars[user.id] ||=
+        WorkingTimeCalendar.new(user:, range: @range, working_hours:, global_non_working_days:,
+                                non_working_ranges: non_working_ranges_by_user.fetch(user.id, []))
     end
 
     private
 
-    def bar_percentage
-      @value.clamp(0, 100)
+    def working_hours_by_user
+      @working_hours_by_user ||= UserWorkingHours.where(user: @users).order(:valid_from).group_by(&:user_id)
     end
 
-    def bar_color
-      if @value > 100
-        :danger_emphasis
-      elsif @value == 100
-        :success_emphasis
-      else
-        :accent_emphasis
-      end
+    def non_working_ranges_by_user
+      @non_working_ranges_by_user ||=
+        UserNonWorkingTime.where(user: @users).overlapping(@range)
+                          .group_by(&:user_id)
+                          .transform_values { |times| times.map { |time| time.start_date..time.end_date } }
+    end
+
+    def global_non_working_days
+      @global_non_working_days ||= NonWorkingDay.for_dates(@range).pluck(:date).to_set
     end
   end
 end

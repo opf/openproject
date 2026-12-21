@@ -27,33 +27,37 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "rails_helper"
+require "spec_helper"
 
-RSpec.describe ResourcePlannerViews::UserCardList::UtilizationBarComponent, type: :component do
-  def bar(value) = described_class.new(value:)
+RSpec.describe "Login back_url", :skip_2fa_stage, :skip_csrf, type: :rails_request do
+  let(:password) { "adminADMIN!" }
+  let(:user) { create(:user, password:, password_confirmation: password, force_password_change: false) }
 
-  it "renders nothing without a value" do
-    render_inline(bar(nil))
+  %w[
+    http:/example.org
+    https:/example.org
+    HTTPS:/example.org/foo
+    javascript:/alert(1)
+  ].each do |back_url|
+    context "with back_url #{back_url}" do
+      it "redirects to the home page after a password login" do
+        post "/login", params: { username: user.login, password:, back_url: }
 
-    expect(page).to have_no_test_selector("utilization-bar")
+        expect(response).to redirect_to(home_url)
+      end
+
+      it "redirects to the home page when already logged in" do
+        post "/login", params: { username: user.login, password: }
+        get "/login", params: { back_url: }
+
+        expect(response).to redirect_to(home_url)
+      end
+    end
   end
 
-  describe "the bar color and width by utilization" do
-    it "is accent and proportional below 100%" do
-      expect(bar(34).send(:bar_color)).to eq(:accent_emphasis)
-      expect(bar(34).send(:bar_percentage)).to eq(34)
-    end
+  it "keeps a same-host path" do
+    post "/login", params: { username: user.login, password:, back_url: "/projects" }
 
-    it "is success exactly at 100%" do
-      expect(bar(100).send(:bar_color)).to eq(:success_emphasis)
-    end
-
-    it "is danger and capped at 100% above full, while the label keeps the real ratio" do
-      expect(bar(150).send(:bar_color)).to eq(:danger_emphasis)
-      expect(bar(150).send(:bar_percentage)).to eq(100)
-
-      render_inline(bar(150))
-      expect(page).to have_css("[data-test-selector='utilization-bar'][aria-label='150%']")
-    end
+    expect(response).to redirect_to("/projects")
   end
 end

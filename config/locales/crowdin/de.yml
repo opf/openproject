@@ -3347,7 +3347,7 @@ de:
       department_created: Die Abteilung wurde erfolgreich erstellt.
       user_added: Der Benutzer wurde erfolgreich zur Abteilung hinzugefügt.
       user_removed: Der Benutzer wurde erfolgreich aus der Abteilung entfernt.
-    hierarchy: Organizational hierarchy
+    hierarchy: Organisationshierarchie
     move_user_dialog:
       confirm: Benutzer verschieben
       description: "%{user} ist derzeit Mitglied von %{from_department}. Wenn Sie ihn verschieben wird er aus dieser Abteilung entfernt."
@@ -6928,9 +6928,9 @@ de:
   setting_work_package_multiple_versions: Mehrere Zielversionen
   setting_work_package_properties: Arbeitspaket-Eigenschaften
   setting_work_package_startdate_is_adddate: Neue Arbeitspakete haben "Heute" als Anfangsdatum
-  setting_work_packages_identifier_classic: Instance-wide numerical sequence
+  setting_work_packages_identifier_classic: Instanzweite numerische Sequenz
   setting_work_packages_identifier_classic_caption: 'Jedes Arbeitspaket erhält eine sequentielle Nummer beginnend mit 1 (z.B. #1234). Die Nummern sind innerhalb dieser Instanz eindeutig. Sie bleiben also gleich, auch wenn Arbeitspakete zwischen Projekten verschoben werden.'
-  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
+  setting_work_packages_identifier_semantic: Projektspezifische semantische Kennungen (Standard)
   setting_work_packages_identifier_semantic_caption: Jedes Projekt hat eine eindeutige Projektkennung, die einer Zahl vorangestellt wird (z. B. PROJ-11). Die Nummerierung beginnt in jedem Projekt bei 1. Wenn ein Arbeitspaket in ein anderes Projekt verschoben wird, wird eine neue Kennung generiert, die alte bleibt jedoch weiterhin gültig.
   setting_work_packages_projects_export_limit: Arbeitspakete / Exportlimit für Projekte
   setting_work_packages_projects_export_limit_text: 'Maximale Anzahl von Arbeitspaketen oder Projekten, die in einem einzelnen Export enthalten sein können. Größere Exporte werden auf diesen Grenzwert gekürzt.
@@ -7479,8 +7479,8 @@ de:
     help_and_support: Hilfe und Support
   total_progress: Gesamtfortschritt
   tree_view:
-    default_error_text: Something went wrong
-    default_retry_button_label: Retry
+    default_error_text: Es ist ein Fehler aufgetreten
+    default_retry_button_label: Erneut versuchen
     label_empty_sub_tree: Keine Einträge
   types:
     aspect_descriptions:

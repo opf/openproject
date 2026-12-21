@@ -199,6 +199,12 @@ module Import
       get("/rest/api/2/applicationrole")
     end
 
+    # Jira lists every licensed application, but only an installed one is defined:
+    # https://docs.atlassian.com/software/jira/docs/api/10.3.0/com/atlassian/jira/application/ApplicationRole.html#isDefined()
+    def jira_software_available?
+      applicationrole.any? { |role| role["key"] == "jira-software" && role["defined"] }
+    end
+
     def all_cluster_nodes
       get("/rest/api/2/cluster/nodes")
     end

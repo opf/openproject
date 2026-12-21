@@ -1,3 +1,23 @@
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+# See COPYRIGHT and LICENSE files for more details.
+#++
 ---
 ko:
   activerecord:
@@ -218,7 +238,6 @@ ko:
       blank_in_timeframe: 이 사용자에게는 선택한 시간 프레임 내에 할당된 작업 패키지가 없습니다.
       hidden_work_package: 내게 표시되지 않는 작업 패키지
       title: 이용
-      total_time: 총 %{hours}
     user_card_list:
       add_user_dialog:
         title: 사용자 추가
@@ -253,6 +272,7 @@ ko:
         manual_description: 이 보기에 사용자를 추가하여 시간 경과에 따른 할당을 확인합니다.
         title: 표시할 사용자 없음
       no_work_schedule: 이 사용자에 대해 계획된 근무 스케줄 없음
+      no_working_time: No working time in this period
       overbooked: 이 사용자는 선택한 기간에 초과 할당되었습니다.
       overbooked_tooltip:
         dates: "%{dates}의 근무 시간 초과"

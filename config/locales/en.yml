@@ -1701,7 +1701,6 @@ en:
           Please, help us improve the Jira Migrator with your feedback and private data donations. You can [join the development community](link) of the Jira Migrator.
         description: "The Jira Migrator is currently in beta. We support Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira 8 requires basic auth. Cloud instances are not supported at this time."
         title: "Beta - Try it out!"
-      basic_auth_password_deleted: "Basic auth password was successfully deleted."
       blank:
         description: "Configure a Jira host to start importing items from Jira to this OpenProject instance."
         title: "No Jira hosts configured yet"
@@ -1807,8 +1806,6 @@ en:
           administrator: "The user must be a Jira administrator."
           project_member: "The user must be a member of every Jira project you want to migrate."
           title: "Requirements for the Jira user behind the credentials"
-        delete_basic_auth_password_confirm: "Are you sure you want to delete the basic auth password? This will disable the Jira connection."
-        delete_personal_access_token_confirm: "Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection."
         exclude_resolution_fields_caption: "You can exclude the resolution and resolution date fields from the import for this configuration."
         fields:
           basic_auth_password: "Password"
@@ -1819,7 +1816,6 @@ en:
           url: "Jira Server/Data Center URL"
         label_testing: "Testing configuration..."
         personal_access_token_caption: "The token must belong to a Jira administrator."
-      personal_access_token_deleted: "Personal access token (PAT) was successfully deleted."
       run:
         actions:
           button_edit: "Edit run"

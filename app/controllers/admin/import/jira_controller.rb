@@ -36,7 +36,7 @@ module Admin::Import
     menu_item :jira_import
 
     before_action :require_admin
-    before_action :set_jira, only: %i[show edit update destroy clear_credential]
+    before_action :set_jira, only: %i[show edit update destroy]
 
     def index
       @jira_instances = Import::Jira.order(created_at: :desc)
@@ -72,16 +72,6 @@ module Admin::Import
       redirect_to action: :index, status: :see_other
     end
 
-    def clear_credential
-      field = params[:field]
-
-      if %w[personal_access_token basic_auth_password].include?(field)
-        @jira.update!(field => nil)
-        flash[:notice] = t(:"admin.jira.#{field}_deleted")
-      end
-      redirect_to(edit_admin_import_jira_path(@jira), status: :see_other)
-    end
-
     def test_connection
       stream_connection_check
       respond_with_turbo_streams
@@ -104,7 +94,7 @@ module Admin::Import
     end
 
     def jira_params
-      permitted = params.expect(
+      params.expect(
         import_jira: %i[name
                         url
                         personal_access_token
@@ -113,10 +103,6 @@ module Admin::Import
                         basic_auth_username
                         basic_auth_password]
       )
-      %i[personal_access_token basic_auth_password].each do |credential|
-        permitted.delete(credential) if permitted[credential].blank?
-      end
-      permitted
     end
 
     def handle_service_result(result, notice:, failure_view:)

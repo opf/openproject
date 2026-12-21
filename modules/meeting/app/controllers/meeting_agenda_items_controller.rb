@@ -585,6 +585,7 @@ class MeetingAgendaItemsController < ApplicationController
   def respond_to_section_move(call)
     if call.success?
       update_agenda_after_move_via_turbo_stream
+      update_sidebar_attachments_component_via_turbo_stream
     else
       generic_call_failure_response(call)
     end
@@ -596,6 +597,7 @@ class MeetingAgendaItemsController < ApplicationController
     return respond_with_refused_move(call.message) if call.failure?
 
     update_agenda_after_move_via_turbo_stream
+    update_sidebar_attachments_component_via_turbo_stream
     respond_with_turbo_streams
   end
 

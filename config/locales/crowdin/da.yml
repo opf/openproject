@@ -3635,7 +3635,7 @@ da:
   error_no_type_in_project: Der er ikke tilknyttet en type til dette projekt. Tjek venligst projektindstillingerne.
   error_omniauth_invalid_auth: Godkendelsesoplysningerne fra identitetsudbyderen var ugyldige. Kontakt din administrator for at få hjælp.
   error_omniauth_provider_incomplete: Du kan ikke logge ind med %{provider} lige nu, fordi denne loginmetode ikke er sat helt op. Kontakt din administrator.
-  error_omniauth_registration_timed_out: Registrering via en ekstern godkendelsestjeneste er udløbet. Prøv venligst igen.
+  error_omniauth_registration_timed_out: Registrering via en ekstern godkendelsesudbyder er udløbet. Prøv igen.
   error_password_change_failed: Der opstod en fejl under ændring af adgangskoden.
   error_pdf_date_range_too_long: Den valgte periode for arbejdspakker overskrider grænsen for PDF-eksport. Begræns perioden til højst %{years} år.
   error_pdf_export_too_many_columns: Der er valgt for mange kolonner til PDF-eksporten. Vælg færre kolonner.
@@ -7922,8 +7922,8 @@ da:
     active: aktiv
     all: alle
     assign_random_password: Tildel tilfældig adgangskode (tilsendt bruger via e-mail)
-    authentication_provider: Godkendelsetjeneste
-    authentication_settings_disabled_due_to_external_authentication: 'Denne bruger logger på gennem en ekstern godkendelsestjeneste, så der er ikke en OpenProject-adgangskode, der kan ændres.
+    authentication_provider: Godkendelsesudbyder
+    authentication_settings_disabled_due_to_external_authentication: 'Denne bruger logger på gennem en ekstern godkendelsesudbyder, så der er ikke en OpenProject-adgangskode, der kan ændres.
 
       '
     authorization_rejected: Du har ikke adgang til at logge ind.

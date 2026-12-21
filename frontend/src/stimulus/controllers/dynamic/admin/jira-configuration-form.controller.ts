@@ -28,9 +28,9 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
-  static targets = ['button'];
+  static targets = ['storedCredential'];
 
-  declare readonly buttonTargets:HTMLButtonElement[];
+  declare readonly storedCredentialTargets:HTMLElement[];
 
   connect():void {
     document.addEventListener('turbo:before-cache', this.clearBeforeCache);
@@ -46,9 +46,13 @@ export default class extends Controller {
     });
   };
 
-  disableButtons():void {
-    this.buttonTargets.forEach((button) => {
-      button.disabled = true;
-    });
+  clearCredential({ currentTarget }:Event):void {
+    const storedCredential = this.storedCredentialTargets.find((target) => target.contains(currentTarget as Node));
+    const template = storedCredential?.querySelector('template');
+    if (!storedCredential || !template) return;
+
+    const input = template.content.querySelector('input');
+    storedCredential.replaceWith(template.content);
+    input?.focus();
   }
 }

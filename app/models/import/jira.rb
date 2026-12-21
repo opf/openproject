@@ -46,7 +46,7 @@ module Import
             as: :subject, class_name: "HealthReport", inverse_of: false, dependent: nil
 
     normalizes :url, with: ->(url) { url.strip }
-    normalizes :basic_auth_username, with: ->(username) { username.presence }
+    normalizes :basic_auth_username, :personal_access_token, :basic_auth_password, with: ->(value) { value.presence }
 
     validate :url_must_be_http_or_https
 

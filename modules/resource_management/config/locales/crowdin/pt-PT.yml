@@ -1,3 +1,23 @@
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+# See COPYRIGHT and LICENSE files for more details.
+#++
 ---
 pt-PT:
   activerecord:
@@ -224,7 +244,6 @@ pt-PT:
       blank_in_timeframe: Este utilizador não tem pacotes de trabalho atribuídos no período selecionado.
       hidden_work_package: Pacote de trabalho que não está visível para si
       title: Utilização
-      total_time: "%{hours} total"
     user_card_list:
       add_user_dialog:
         title: Adicionar utilizador
@@ -259,6 +278,7 @@ pt-PT:
         manual_description: Adicione utilizadores a esta vista para ver a sua alocação ao longo do tempo.
         title: Não existem utilizadores a apresentar.
       no_work_schedule: Não existe qualquer horário de trabalho previsto para este utilizador
+      no_working_time: No working time in this period
       overbooked: Este utilizador excedeu a sua quota no período selecionado.
       overbooked_tooltip:
         dates: Além do horário de trabalho em %{dates}
