@@ -49,7 +49,7 @@ The Jira Migrator is currently in beta and supports the following data:
 - Story points, rounded up to whole numbers
 - Issue links (blocks, relates to, duplicates, etc.)
 - Logged work (worklogs) as time entries
-- A subset of custom fields (see [Custom fields migration](./custom-fields/)), including votes and environmental field
+- A subset of custom fields (see [Custom fields migration](./custom-fields/))
 - Involved users and groups (see [Users, groups, roles and permissions](./users-groups-permissions/))
 - The reporter of an issue, in a new optional **Reporter** field on work packages (read-only)
 - Statuses
