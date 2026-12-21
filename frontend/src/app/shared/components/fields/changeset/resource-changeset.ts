@@ -120,8 +120,10 @@ export class ResourceChangeset<T extends HalResource = HalResource> {
   /**
    * Build the request attributes against the fresh form
    */
-  public async buildRequestPayload():Promise<object> {
-    await this.getForm();
+  public async buildRequestPayload({ loadForm = true }:{ loadForm?:boolean } = {}):Promise<object> {
+    if (loadForm) {
+      await this.getForm();
+    }
 
     // Changing attributes such as project or type refreshes the form schema.
     // Do not build a save payload from the previous schema while that request

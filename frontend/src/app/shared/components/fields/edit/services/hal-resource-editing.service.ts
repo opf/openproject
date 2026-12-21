@@ -88,6 +88,10 @@ export class ResourceChangesetCommit<T extends HalResource = HalResource> {
   }
 }
 
+export interface ResourceSaveOptions {
+  loadForm?:boolean;
+}
+
 export type ResourceChangesetClass = new(...args:ConstructorParameters<typeof ResourceChangeset>) => ResourceChangeset;
 
 @Injectable()
@@ -103,9 +107,12 @@ export class HalResourceEditingService extends StateCacheService<ResourceChanges
     super(new ChangesetStates().changesets);
   }
 
-  public async save<V extends HalResource, T extends ResourceChangeset<V>>(change:T):Promise<ResourceChangesetCommit<V>> {
+  public async save<V extends HalResource, T extends ResourceChangeset<V>>(
+    change:T,
+    { loadForm = true }:ResourceSaveOptions = {},
+  ):Promise<ResourceChangesetCommit<V>> {
     // Form the payload we're going to save
-    const payload = await change.buildRequestPayload();
+    const payload = await change.buildRequestPayload({ loadForm });
     const savedResource = await (change.pristineResource.$links.updateImmediately as CallableHalLink)(payload) as V;
 
     // Initialize any potentially new HAL values

@@ -345,7 +345,7 @@ export function registerWorkPackageMouseHandler(this:void,
     const ids = (querySpace.tableRendered.value ?? []).map((row) => row.workPackageId);
 
     return (loadingIndicator.table.promise = halEditing
-      .save<WorkPackageResource, WorkPackageChangeset>(change)
+      .save<WorkPackageResource, WorkPackageChangeset>(change, { loadForm: false })
       .then((result) => {
         notificationService.showSave(result.resource);
         return lastValueFrom(apiv3Service
