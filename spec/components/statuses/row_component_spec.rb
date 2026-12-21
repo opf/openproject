@@ -180,7 +180,7 @@ RSpec.describe Statuses::RowComponent, type: :component do
         link = default_link
 
         expect(link).to have_text("2")
-        expect(link).to have_css("svg.octicon-home")
+        expect(link).to have_css("svg.octicon-move-to-start")
       end
 
       it "explains the default count on hover or keyboard focus" do
@@ -195,7 +195,7 @@ RSpec.describe Statuses::RowComponent, type: :component do
 
       it "shows the count without the default marker" do
         expect(rendered_component).to have_link("1 workflow")
-        expect(rendered_component).to have_no_css("svg.octicon-home")
+        expect(rendered_component).to have_no_css("svg.octicon-move-to-start")
       end
     end
   end

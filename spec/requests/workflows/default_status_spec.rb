@@ -121,7 +121,7 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
       select = dialog.find_field("Default status")
       label = dialog.find("label[for='#{select[:id]}']")
 
-      expect(label).to have_css("svg.octicon-home[aria-hidden='true']")
+      expect(label).to have_css("svg.octicon-move-to-start[aria-hidden='true']")
     end
 
     it "explains it in a plain caption" do
