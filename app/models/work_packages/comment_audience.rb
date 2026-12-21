@@ -58,6 +58,9 @@ module WorkPackages
     # A component shown above the text of a comment for this audience, nil for none.
     def comment_details(_journal) = nil
 
+    # A component shown below the comment editor while this audience is picked, nil for none.
+    def composer_details(work_package:) = nil # rubocop:disable Lint/UnusedMethodArgument
+
     # How the comment was delivered to this audience, nil if it wasn't sent through it.
     def delivery(_journal) = nil
 

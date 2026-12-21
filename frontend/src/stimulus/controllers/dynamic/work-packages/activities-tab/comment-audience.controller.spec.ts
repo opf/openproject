@@ -123,6 +123,7 @@ describe('Activities tab comment audience controller', () => {
             ${audienceItem('letter', false, 'mail', 'channel-highlight')}
             ${audienceItem('fax', false, 'device-desktop', 'channel-highlight')}
           </div>
+          <div class="d-none" data-${IDENTIFIER}-target="details" data-audience="letter"></div>
         </div>
       </div>
     `);
@@ -195,5 +196,16 @@ describe('Activities tab comment audience controller', () => {
     item('letter').click();
     expect(menuIcon().dataset.icon).toBe('mail');
     expect(ctx.container.querySelectorAll(`[data-${IDENTIFIER}-target="audienceIcon"]`)).toHaveLength(4);
+  });
+
+  it('shows the details of the selected audience only', async () => {
+    await renderCommentForm();
+    const details = ctx.container.querySelector<HTMLElement>(`[data-${IDENTIFIER}-target="details"]`)!;
+
+    item('letter').click();
+    expect(details.classList.contains('d-none')).toBe(false);
+
+    item('regular').click();
+    expect(details.classList.contains('d-none')).toBe(true);
   });
 });

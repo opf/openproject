@@ -34,13 +34,14 @@ export default class CommentAudienceController extends BaseController {
   declare readonly workPackagesActivitiesTabEditorOutlet:EditorController;
   private get editorOutlet() { return this.workPackagesActivitiesTabEditorOutlet; }
 
-  static targets = ['confirmationDialog', 'audienceMenu', 'menuIcon', 'audienceIcon', 'formContainer', 'learnMoreLink'];
+  static targets = ['confirmationDialog', 'audienceMenu', 'menuIcon', 'audienceIcon', 'formContainer', 'learnMoreLink', 'details'];
   declare readonly confirmationDialogTargets:HTMLDialogElement[];
   declare readonly audienceMenuTarget:HTMLElement;
   declare readonly menuIconTarget:SVGElement;
   declare readonly audienceIconTargets:SVGElement[];
   declare readonly formContainerTarget:HTMLElement;
   declare readonly learnMoreLinkTargets:HTMLElement[];
+  declare readonly detailsTargets:HTMLElement[];
   declare readonly hasAudienceMenuTarget:boolean;
   declare readonly hasMenuIconTarget:boolean;
 
@@ -146,6 +147,12 @@ export default class CommentAudienceController extends BaseController {
     });
   }
 
+  private showDetailsOf(audience:HTMLElement):void {
+    this.detailsTargets.forEach((details) => {
+      details.classList.toggle(this.hiddenClass, details.dataset.audience !== audience.dataset.audience);
+    });
+  }
+
   private async sanitizeInternalMentions():Promise<void> {
     if (this.ckEditorInstance) {
       const editorData = this.ckEditorInstance.getData({ trim: 'none' });
@@ -241,6 +248,7 @@ export default class CommentAudienceController extends BaseController {
     this.highlight(audience);
     this.showIconOf(audience);
     this.showLearnMoreLinkOf(audience);
+    this.showDetailsOf(audience);
     this.isInternalValue = this.isInternal(audience);
   }
 
