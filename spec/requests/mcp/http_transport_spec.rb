@@ -95,6 +95,23 @@ RSpec.describe "MCP HTTP transport" do
     end
   end
 
+  describe "the initialize handshake" do
+    it "negotiates a legacy protocol version and keeps serving requests without a session" do
+      post_mcp({ jsonrpc: "2.0", id: 1, method: "initialize",
+                 params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1.0" } } })
+
+      expect(last_response).to have_http_status(200)
+      result = JSON.parse(last_response.body).fetch("result")
+      expect(result["protocolVersion"]).to eq("2025-06-18")
+      expect(result["capabilities"]).to have_key("tools")
+
+      post_mcp({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
+
+      expect(last_response).to have_http_status(200)
+      expect(JSON.parse(last_response.body).dig("result", "tools")).to be_present
+    end
+  end
+
   describe "exception reporting" do
     before do
       allow(OpenProject::Appsignal).to receive(:enabled?).and_return(true)
