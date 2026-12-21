@@ -30,12 +30,15 @@ import { Controller } from '@hotwired/stimulus';
 type ConnectionState = 'live' | 'offline' | 'recovered';
 
 export default class ConnectionStatusController extends Controller {
-  static targets = ['live', 'offline', 'recovered'];
+  static targets = ['live', 'offline', 'unsavedChanges', 'recovered'];
 
   declare readonly offlineTarget:HTMLElement;
+  declare readonly unsavedChangesTarget:HTMLElement;
   declare readonly recoveredTarget:HTMLElement;
   declare readonly liveTargets:HTMLElement[];
 
+  private state:ConnectionState = 'live';
+  private unsavedChanges = false;
   private recoveryTimeout:ReturnType<typeof setTimeout>|null = null;
 
   showOffline():void {
@@ -43,8 +46,14 @@ export default class ConnectionStatusController extends Controller {
     this.activateState('offline');
   }
 
+  updateUnsavedChanges({ detail }:CustomEvent<{ unsavedChanges:boolean }>):void {
+    this.unsavedChanges = detail.unsavedChanges;
+    this.render();
+  }
+
   showRecovered():void {
     this.clearRecoveryTimeout();
+    this.unsavedChanges = false;
     this.activateState('recovered');
 
     this.recoveryTimeout = setTimeout(() => this.activateState('live'), 5000);
@@ -55,9 +64,17 @@ export default class ConnectionStatusController extends Controller {
   }
 
   private activateState(state:ConnectionState):void {
-    this.offlineTarget.hidden = state !== 'offline';
-    this.recoveredTarget.hidden = state !== 'recovered';
-    this.liveTargets.forEach((el) => { el.hidden = state !== 'live'; });
+    this.state = state;
+    this.render();
+  }
+
+  private render():void {
+    const offline = this.state === 'offline';
+
+    this.offlineTarget.hidden = !offline || this.unsavedChanges;
+    this.unsavedChangesTarget.hidden = !offline || !this.unsavedChanges;
+    this.recoveredTarget.hidden = this.state !== 'recovered';
+    this.liveTargets.forEach((el) => { el.hidden = this.state !== 'live'; });
   }
 
   private clearRecoveryTimeout():void {

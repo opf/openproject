@@ -141,6 +141,8 @@ en:
     info_line:
       connection_restored: "You are now back online."
       currently_offline: "You are currently offline."
+      unsaved_changes: "There are unsaved changes"
+      unsaved_changes_explanation: "Your unsaved changes to this document will be stored in this browser and applied as soon as the connection is back or the next time the document gets opened. Please be aware that logging out or clearing the browser's local data will delete the unsaved changes."
 
     label_attachment_author: "Attachment author"
     label_categories: "Categories"

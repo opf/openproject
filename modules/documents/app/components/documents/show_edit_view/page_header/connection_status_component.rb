@@ -33,6 +33,32 @@ module Documents
       class ConnectionStatusComponent < ApplicationComponent
         include OpPrimer::ComponentHelpers
         include OpTurbo::Streamable
+
+        private
+
+        def unsaved_changes_info
+          render(
+            Primer::Alpha::Overlay.new(
+              title: t("documents.info_line.unsaved_changes"),
+              visually_hide_title: true,
+              role: :dialog,
+              size: :small
+            )
+          ) do |overlay|
+            overlay.with_show_button(
+              icon: :info,
+              scheme: :invisible,
+              size: :small,
+              display: :inline_flex,
+              vertical_align: :middle,
+              mt: -1,
+              mb: -1,
+              aria: { label: t(:label_more_information) },
+              test_selector: "unsaved-changes-info"
+            )
+            overlay.with_body(pt: 3) { t("documents.info_line.unsaved_changes_explanation") }
+          end
+        end
       end
     end
   end

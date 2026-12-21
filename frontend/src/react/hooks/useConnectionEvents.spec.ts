@@ -28,12 +28,18 @@
 import { renderHook } from '@testing-library/react';
 import { useConnectionEvents } from './useConnectionEvents';
 
-const EVENTS = ['documents:connection-error', 'documents:editor-blocked', 'documents:connection-recovery'];
+const EVENTS = [
+  'documents:connection-error',
+  'documents:unsaved-changes',
+  'documents:editor-blocked',
+  'documents:connection-recovery',
+];
 
 interface ConnectionState {
   offlineMode:boolean;
   blockingOffline:boolean;
   sessionEnded?:boolean;
+  unsavedChanges?:boolean;
 }
 
 describe('useConnectionEvents', () => {
@@ -41,7 +47,14 @@ describe('useConnectionEvents', () => {
 
   let blockedReasons:string[];
 
+  let unsavedChanges:boolean[];
+
   const record = (event:Event) => {
+    if (event.type === 'documents:unsaved-changes') {
+      unsavedChanges.push((event as CustomEvent<{ unsavedChanges:boolean }>).detail.unsavedChanges);
+      return;
+    }
+
     dispatched.push(event.type);
 
     if (event.type === 'documents:editor-blocked') {
@@ -50,12 +63,13 @@ describe('useConnectionEvents', () => {
   };
 
   const render = (initial:ConnectionState) => {
-    return renderHook((state:ConnectionState) => useConnectionEvents({ sessionEnded: false, ...state }), { initialProps: initial });
+    return renderHook((state:ConnectionState) => useConnectionEvents({ sessionEnded: false, unsavedChanges: false, ...state }), { initialProps: initial });
   };
 
   beforeEach(() => {
     dispatched = [];
     blockedReasons = [];
+    unsavedChanges = [];
     EVENTS.forEach((type) => window.addEventListener(type, record));
   });
 
@@ -123,5 +137,29 @@ describe('useConnectionEvents', () => {
     rerender({ offlineMode: true, blockingOffline: true, sessionEnded: true });
 
     expect(blockedReasons).toEqual(['unavailable', 'session_ended']);
+  });
+
+  it('reports unsaved changes only while offline', () => {
+    const { rerender } = render({ offlineMode: false, blockingOffline: false, unsavedChanges: true });
+
+    rerender({ offlineMode: true, blockingOffline: false, unsavedChanges: true });
+    rerender({ offlineMode: true, blockingOffline: false, unsavedChanges: false });
+    rerender({ offlineMode: false, blockingOffline: false, unsavedChanges: false });
+
+    expect(unsavedChanges).toEqual([true, false]);
+  });
+
+  it('reports the connection error before the unsaved changes', () => {
+    const order:string[] = [];
+    const listener = (event:Event) => order.push(event.type);
+    window.addEventListener('documents:connection-error', listener);
+    window.addEventListener('documents:unsaved-changes', listener);
+
+    const { rerender } = render({ offlineMode: false, blockingOffline: false });
+    rerender({ offlineMode: true, blockingOffline: false, unsavedChanges: true });
+
+    window.removeEventListener('documents:connection-error', listener);
+    window.removeEventListener('documents:unsaved-changes', listener);
+    expect(order).toEqual(['documents:connection-error', 'documents:unsaved-changes']);
   });
 });
