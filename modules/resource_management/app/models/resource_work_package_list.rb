@@ -30,4 +30,6 @@
 class ResourceWorkPackageList < PersistedView
   include ResourceManagement::Categorized
   include ResourceManagement::WorkPackageSelection
+
+  SORTABLE_LIST_TYPE = "resource-work-package"
 end

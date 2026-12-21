@@ -29,6 +29,8 @@
 
 module ResourcePlannerViews::WorkPackageList
   class TableComponent < ::OpPrimer::BorderBoxTableComponent
+    include ResourceManagement::PlannerRoutes
+
     columns :subject, :priority, :dates, :allocation, :allocated_members
 
     mobile_columns :subject, :priority
@@ -46,6 +48,23 @@ module ResourcePlannerViews::WorkPackageList
     end
 
     def manual? = view.manually_picked?
+
+    def container_id = "resource-planner-work-package-list"
+
+    def container_data
+      return {} unless manual?
+
+      {
+        controller: "sortable-lists sortable-lists--list",
+        sortable_lists_move_url_template_value: move_url_template,
+        sortable_lists_sortable_lists__list_outlet: "##{container_id}",
+        sortable_lists_sortable_lists__item_outlet: "##{container_id} [data-controller~='sortable-lists--item']",
+        sortable_lists__list_type_value: ResourceWorkPackageList::SORTABLE_LIST_TYPE,
+        sortable_lists__list_accepted_type_value: ResourceWorkPackageList::SORTABLE_LIST_TYPE,
+        sortable_lists__list_name_value: view.name,
+        sortable_lists__list_rows_container_element: ":scope > .#{rows_container_class}"
+      }
+    end
 
     # The allocations of a work package, taken from the page-wide map the
     # controller loaded; shared by the allocation progress and members columns.
@@ -88,6 +107,15 @@ module ResourcePlannerViews::WorkPackageList
 
     def blank_description
       I18n.t("resource_management.work_package_list.blank.description")
+    end
+
+    private
+
+    # Built from the route helper with a sentinel so relative-URL-root
+    # installations keep working; {id} is expanded client-side.
+    def move_url_template
+      id_placeholder = "__id__"
+      reorder_planner_view_work_package_path(resource_planner, view, id_placeholder).sub(id_placeholder, "{id}")
     end
   end
 end

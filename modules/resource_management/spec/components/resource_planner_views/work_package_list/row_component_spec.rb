@@ -143,8 +143,8 @@ RSpec.describe ResourcePlannerViews::WorkPackageList::RowComponent, type: :compo
       expect(rendered).to have_text(I18n.t("#{i18n_ns}.remove"))
     end
 
-    it "renders a drag handle" do
-      expect(rendered).to have_css(".DragHandle")
+    it "attaches the drag handle to the sortable item" do
+      expect(rendered).to have_css(".DragHandle[data-sortable-lists--item-target='handle']")
     end
 
     it "confirms before removing" do

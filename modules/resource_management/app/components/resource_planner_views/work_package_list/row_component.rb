@@ -33,20 +33,15 @@ module ResourcePlannerViews::WorkPackageList
 
     alias_method :work_package, :model
 
-    # Must match the container's accepted type in ContentComponent so the
-    # drag-and-drop controller only accepts rows from this list.
-    DRAGGABLE_TYPE = "resource-work-package"
-
-    # `row_data` runs while the parent table builds the row, before this
-    # component enters the render pipeline, so `helpers` is unavailable — hence
-    # the direct route-helpers call.
     def row_data
       return {} unless manual?
 
       {
-        draggable_type: DRAGGABLE_TYPE,
-        draggable_id: work_package.id,
-        drop_url: reorder_planner_view_work_package_path(table.resource_planner, table.view, work_package.id)
+        controller: "sortable-lists--item",
+        sortable_lists__item_target: "preview",
+        sortable_lists__item_id_value: work_package.id,
+        sortable_lists__item_type_value: ResourceWorkPackageList::SORTABLE_LIST_TYPE,
+        sortable_lists__item_label_value: work_package.subject
       }
     end
 
@@ -54,13 +49,13 @@ module ResourcePlannerViews::WorkPackageList
       "resource-work-package-row-#{work_package.id}" if manual?
     end
 
-    # Manual lists prepend a drag handle — the drag-and-drop controller only
-    # starts a drag from a `.DragHandle`.
     def subject
       return subject_content unless manual?
 
       flex_layout(align_items: :center) do |row|
-        row.with_column(mr: 2) { render(Primer::OpenProject::DragHandle.new) }
+        row.with_column(mr: 2) do
+          render(Primer::OpenProject::DragHandle.new(data: { sortable_lists__item_target: "handle" }))
+        end
         row.with_column(flex: 1) { subject_content }
       end
     end
