@@ -62,6 +62,7 @@ import { HoursDurationEditFieldComponent } from 'core-app/shared/components/fiel
 import { ProgressPopoverEditFieldComponent } from 'core-app/shared/components/fields/edit/field-types/progress-popover-edit-field.component';
 import { OpExclusionInfoComponent } from 'core-app/shared/components/fields/display/info/op-exclusion-info.component';
 import { UserEditFieldComponent } from './edit/field-types/user-edit-field.component';
+import { CategoriesEditFieldComponent } from 'core-app/shared/components/fields/edit/field-types/categories-edit-field/categories-edit-field.component';
 import { VersionsEditFieldComponent } from 'core-app/shared/components/fields/edit/field-types/versions-edit-field.component';
 import { LabelsEditFieldComponent } from 'core-app/shared/components/fields/edit/field-types/labels-edit-field.component';
 import { DaysDurationEditFieldComponent } from 'core-app/shared/components/fields/edit/field-types/days-duration-edit-field.component';
@@ -121,6 +122,7 @@ import { FormsModule } from '@angular/forms';
     ProjectEditFieldComponent,
     UserEditFieldComponent,
     VersionsEditFieldComponent,
+    CategoriesEditFieldComponent,
     LabelsEditFieldComponent,
     WorkPackageEditFieldComponent,
     EditFormComponent,

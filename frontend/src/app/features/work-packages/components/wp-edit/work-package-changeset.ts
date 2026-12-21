@@ -33,6 +33,19 @@ import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 
 export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource> {
+  /** Set once the user settled the assignee, so the server must not apply a category default on create. */
+  private skipDefaultAssignee = false;
+
+  /** Records that the user settled the assignee, so the server must not apply a category default on create. */
+  public markAssigneeSettled():void {
+    if (isNewResource(this.pristineResource)) this.skipDefaultAssignee = true;
+  }
+
+  /** Whether the create form already settled the assignee, either by a dialog answer or by an assignee change. */
+  public get assigneeSettled():boolean {
+    return this.skipDefaultAssignee || (isNewResource(this.pristineResource) && this.contains('assignee'));
+  }
+
   public setValue(key:string, val:unknown) {
     super.setValue(key, val);
 
@@ -75,7 +88,13 @@ export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource>
       }
     }
 
-    return this.applyLabelLinks(super.applyChanges(payload));
+    const result = this.applyLabelLinks(super.applyChanges(payload));
+
+    if (this.assigneeSettled) {
+      result._meta = { ...result._meta, skipDefaultAssignee: true };
+    }
+
+    return result;
   }
 
   private applyLabelLinks(payload:ChangesetPayload):ChangesetPayload {

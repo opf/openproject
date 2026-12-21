@@ -1,0 +1,64 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= render(Primer::Alpha::Dialog.new(**dialog_arguments)) do |dialog| %>
+  <% dialog.with_header %>
+
+  <% dialog.with_body do %>
+    <%= render(Primer::Box.new(display: :flex, align_items: :center, flex_wrap: :wrap, classes: "gap-1", mb: 3)) do %>
+      <% if assignee %>
+        <%= render(Primer::Beta::Text.new) { I18n.t("work_packages.category_assignee_conflict.assigned_to") } %>
+        <%= render(Users::AvatarComponent.new(user: assignee, size: :mini, link: false, show_name: true, hover_card: { active: false })) %>
+      <% else %>
+        <%= render(Primer::Beta::Text.new) { I18n.t("work_packages.category_assignee_conflict.unassigned") } %>
+      <% end %>
+    <% end %>
+
+    <%= render(Primer::OpenProject::InsetBox.new(border: false, mb: 3)) do %>
+      <%= render(Primer::Alpha::Stack.new(tag: :dl, gap: :condensed, m: 0)) do %>
+        <% conflict.suggestions.each do |suggestion| %>
+          <%= render(Primer::Box.new(display: :flex, align_items: :center)) do %>
+            <%= render(Primer::BaseComponent.new(tag: :dt, col: 4, flex_shrink: 0, pr: 3, font_weight: :bold, word_break: :break_word)) { suggestion.category.name } %>
+            <%= render(Primer::BaseComponent.new(tag: :dd, flex: 1, m: 0, classes: "min-width-0")) do %>
+              <%= render(Users::AvatarComponent.new(user: suggestion.assignee, size: :mini, link: false, show_name: true, hover_card: { active: false })) %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <%= primer_form_with(**form_arguments) do |form| %>
+      <%= render(form_class.new(form, conflict:, question:)) %>
+    <% end %>
+  <% end %>
+
+  <% dialog.with_footer do %>
+    <%= render(Primer::Beta::Button.new(data: { "close-dialog-id": DIALOG_ID })) { I18n.t(:button_cancel) } %>
+    <%= render(Primer::Beta::Button.new(**apply_button_arguments)) { I18n.t(:button_apply) } %>
+  <% end %>
+<% end %>

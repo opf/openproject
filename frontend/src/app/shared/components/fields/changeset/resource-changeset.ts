@@ -48,7 +48,7 @@ export const PROXY_IDENTIFIER = '__is_changeset_proxy';
 export interface ChangesetPayload {
   [key:string]:unknown;
   _links:Record<string, unknown>;
-  _meta?:{ validateCustomFields?:boolean };
+  _meta?:{ validateCustomFields?:boolean; skipDefaultAssignee?:boolean };
 }
 
 type LinkedValue = { href:string|null }|{ href:string }[];
