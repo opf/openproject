@@ -30,6 +30,7 @@
 module MeetingAgendaItems
   class DropService < ::BaseServices::BaseCallable
     include JournalizeWorkPackageActivity
+    include Concerns::CopyAttachments
 
     attr_reader :user
 
@@ -48,6 +49,7 @@ module MeetingAgendaItems
       service_call = perform_drop
       return service_call if service_call.failure?
 
+      copy_attachments_from_meeting(@meeting_agenda_item, @old_section.meeting_id)
       journalize_move_on_work_package
       journalize_meetings
 

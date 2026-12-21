@@ -57,4 +57,85 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
       expect(component.remaining_projects_count(jobs, [jobs.second])).to eq(0)
     end
   end
+
+  describe "jobs shown for a stage in progress", with_good_job_batches: [Import::JiraCreateProjectWorkPackagesJob] do
+    let(:jira_import) { create(:jira_import, jira: create(:jira), author: create(:admin)) }
+    let(:jira_projects) do
+      %w[A B C D E F G].index_with { |name| create(:jira_project, jira_import:, payload: { "name" => name }) }
+    end
+    let(:batch) do
+      GoodJob::Batch.enqueue do
+        jira_projects.each_value do |jira_project|
+          Import::JiraCreateProjectWorkPackagesJob
+            .set(good_job_labels: ["stage_8"])
+            .perform_later(jira_import.id, jira_project.id)
+        end
+      end
+    end
+    let(:shown_projects) { page.text.scan(/Create work packages for '(\w)'/).flatten }
+
+    def job_for(project_name)
+      batch._record.jobs.find { |job| job.serialized_params["arguments"].last == jira_projects[project_name].id }
+    end
+
+    def start_job(project_name, performed_at)
+      job_for(project_name).update!(performed_at:)
+    end
+
+    def finish_jobs(*project_names, error: nil)
+      project_names.each { |name| job_for(name).update!(finished_at: Time.current, error:) }
+    end
+
+    context "when more than four jobs are running" do
+      before do
+        start_job("B", 2.minutes.ago)
+        start_job("C", 4.minutes.ago)
+        start_job("E", 1.minute.ago)
+        start_job("F", 5.minutes.ago)
+        start_job("G", 3.minutes.ago)
+      end
+
+      it "keeps the four that started first when another one starts" do
+        start_job("A", Time.current)
+        render_inline(described_class.new(batch:))
+
+        expect(shown_projects).to eq(%w[F C G B])
+      end
+
+      it "replaces a finished job with the next running one, below the others" do
+        finish_jobs("C")
+        render_inline(described_class.new(batch:))
+
+        expect(shown_projects).to eq(%w[F G B E])
+      end
+    end
+
+    context "when fewer than four jobs are running" do
+      before do
+        start_job("C", 1.minute.ago)
+        start_job("F", 2.minutes.ago)
+      end
+
+      it "fills up with waiting jobs in a fixed order" do
+        next_waiting_projects = %w[A B D E G].min_by(2) { |name| job_for(name).id }
+        render_inline(described_class.new(batch:))
+
+        expect(shown_projects).to eq(["F", "C", *next_waiting_projects])
+      end
+    end
+
+    context "when a failed job is retried" do
+      before do
+        finish_jobs("A", "B", "C", "D", "E", "F")
+        finish_jobs("G", error: "StandardError: Failed")
+        batch.retry
+      end
+
+      it "shows it before the finished ones" do
+        render_inline(described_class.new(batch:))
+
+        expect(shown_projects.first).to eq("G")
+      end
+    end
+  end
 end

@@ -407,5 +407,29 @@ RSpec.describe Import::JiraImportJournals, "integration" do
         expect(desc).to be_present
       end
     end
+
+    context "with a Component field change" do
+      let(:component_item) do
+        [{ "field" => "Component", "fromString" => nil, "toString" => "Backend" }]
+      end
+
+      before do
+        service.add_history(history: [history_entry(created: "2022-03-15T11:00:00.000+0000", items: component_item)])
+        service.call
+      end
+
+      it "renames the field from Component to Category" do
+        journal = work_package.journals.reload.last
+        items = journal.cause_import_history.first["items"]
+        expect(items.first["field"]).to eq("Category")
+      end
+
+      it "preserves the original values" do
+        journal = work_package.journals.reload.last
+        items = journal.cause_import_history.first["items"]
+        expect(items.first["fromString"]).to be_nil
+        expect(items.first["toString"]).to eq("Backend")
+      end
+    end
   end
 end
