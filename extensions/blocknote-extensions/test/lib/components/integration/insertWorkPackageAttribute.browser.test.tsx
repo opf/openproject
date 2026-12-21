@@ -8,7 +8,7 @@ import { openProjectWorkPackageAttributeInlineSpec } from '../../../../lib';
 import { openEditorAndType, openWorkPackageAttributeDialog, SEARCH_PLACEHOLDER } from '../../../helpers/editorHelpers';
 import { worker } from '../../../mocks/browser';
 import { requestedWorkPackageIds } from '../../../mocks/handlers';
-import { mockAttributeWorkPackage, mockMilestoneWorkPackage } from '../../../mocks/workPackageAttributes';
+import { mockAttributeWorkPackage, mockMilestoneWorkPackage, mockSpentUnits, SPENT_UNITS_HREF } from '../../../mocks/workPackageAttributes';
 import { loadServerErrorWorkPackages, requestsDuring } from '../../../helpers/requestHelpers';
 import { recordFrames, untilStill } from '../../../helpers/animationHelpers';
 
@@ -39,6 +39,12 @@ function answerSearchWith(elements:object[]) {
       (requestedWorkPackageIds(request) ? undefined : HttpResponse.json({ _embedded: { elements } })))
   );
 }
+
+const workPackageWith = (type:string, subject:string) => ({
+  ...mockAttributeWorkPackage,
+  subject,
+  _links: { ...mockAttributeWorkPackage._links, type: { ...mockAttributeWorkPackage._links.type, title: type } },
+});
 
 async function pickWorkPackage(term:string, subject:string) {
   await userEvent.fill(workPackageField(), term);
@@ -80,6 +86,22 @@ describe('Insert work package attribute', () => {
     await expect.element(preview()).toHaveTextContent('Choose a work package and an attribute');
     await expect.element(insertButton()).toBeDisabled();
     expect(getComputedStyle(insertButton().element()).backgroundColor).toBe('rgb(149, 216, 166)');
+  });
+
+  it('centers what the preview shows vertically', async () => {
+    const expectCentered = (content:Element) => {
+      const box = preview().element().getBoundingClientRect();
+      const { top, bottom } = content.getBoundingClientRect();
+      expect(Math.abs((top - box.top) - (box.bottom - bottom))).toBeLessThanOrEqual(1);
+    };
+
+    await openWorkPackageAttributeDialog();
+    expectCentered(preview().getByText('Choose a work package and an attribute').element());
+
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Status');
+    await expect.element(preview()).toHaveTextContent('In progress');
+    expectCentered(preview().element().querySelector('.op-bn-wp-attribute')!);
   });
 
   it('draws its preview with the colors of the editor it was opened from', async () => {
@@ -171,17 +193,43 @@ describe('Insert work package attribute', () => {
     await expect.element(workPackageField()).not.toHaveAttribute('title');
   });
 
+  describe.each([
+    { fit: 'a short type', type: 'Feature', subject: 'Redesign onboarding flow' },
+    { fit: 'a type wider than 40% next to a short subject', type: 'Long'.repeat(7), subject: 'Fix' },
+  ])('with $fit', ({ type, subject }) => {
+    const clippedIn = (row:ReturnType<typeof page.getByRole>) => [type, subject].filter((text) => {
+      const element = row.getByText(text, { exact: true }).element();
+      return element.scrollWidth > element.clientWidth;
+    });
+
+    beforeEach(() => {
+      answerSearchWith([workPackageWith(type, subject)]);
+    });
+
+    it('shows the whole type and subject of the chosen work package', async () => {
+      await openWorkPackageAttributeDialog();
+      await pickWorkPackage(subject, subject);
+
+      expect(clippedIn(selectedWorkPackage())).toEqual([]);
+    });
+
+    it('shows the whole type and subject of a result', async () => {
+      await openWorkPackageAttributeDialog();
+      await userEvent.type(page.getByPlaceholder(SEARCH_PLACEHOLDER), subject);
+      const option = page.getByRole('option', { name: new RegExp(subject) });
+      await expect.element(option).toBeVisible();
+
+      expect(clippedIn(option)).toEqual([]);
+    });
+  });
+
   describe('with a long type', () => {
     const type = 'Very'.repeat(30);
     const subject = 'Test'.repeat(40);
     const widthOf = (element:Element) => element.getBoundingClientRect().width;
 
     beforeEach(() => {
-      answerSearchWith([{
-        ...mockAttributeWorkPackage,
-        subject,
-        _links: { ...mockAttributeWorkPackage._links, type: { ...mockAttributeWorkPackage._links.type, title: type } },
-      }]);
+      answerSearchWith([workPackageWith(type, subject)]);
     });
 
     it('keeps a result within the list, leaving room for its subject', async () => {
@@ -263,6 +311,64 @@ describe('Insert work package attribute', () => {
     await userEvent.click(insertButton());
 
     await vi.waitFor(() => expect(attributeProps()[0]).toMatchObject({ attribute: 'Content owner', display: 'value' }));
+  });
+
+  it('previews and inserts the spent units, which the work package only links to', async () => {
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
+    await userEvent.click(insertButton());
+
+    await expect.element(page.getByRole('button', { name: '1 Work phone, 2.5 Car kilometers' })).toBeVisible();
+  });
+
+  it('previews the spent units as loading until they arrive', async () => {
+    let answer:() => void = () => {};
+    const answered = new Promise<void>((resolve) => { answer = resolve; });
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, async () => {
+      await answered;
+      return HttpResponse.json(mockSpentUnits);
+    }));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('Spent units…');
+    answer();
+    await expect.element(preview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
+  });
+
+  it('previews spent units that cannot be loaded as unavailable, and still inserts them', async () => {
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('Unavailable: error');
+    await expect.element(preview()).not.toHaveTextContent('Choose a work package and an attribute');
+    await expect.element(insertButton()).toBeEnabled();
+    await userEvent.click(insertButton());
+
+    await vi.waitFor(() => expect(attributeProps()[0]).toMatchObject({ attribute: 'costsByType' }));
+    await expect.element(page.getByRole('button', { name: 'Unavailable: error' })).toBeVisible();
+  });
+
+  it('previews only the label of the spent units without loading them, until their value is asked for', async () => {
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+
+    const requests = await requestsDuring(SPENT_UNITS_HREF, async () => {
+      await userEvent.click(page.getByRole('radio', { name: 'Label', exact: true }));
+      await pickAttribute('Spent units');
+      await expect.element(preview().getByText('Spent units', { exact: true })).toBeVisible();
+    });
+    expect(requests).toEqual([]);
+
+    await userEvent.click(page.getByRole('radio', { name: 'Value', exact: true }));
+    await expect.element(preview()).toHaveTextContent('Unavailable: error');
   });
 
   it('leaves nothing behind when cancelled', async () => {
@@ -426,7 +532,7 @@ describe('Insert work package attribute', () => {
     expect(labels.at(-1)).toBe('% Complete');
 
     await userEvent.keyboard('s');
-    await expect.element(attributeField).toHaveAttribute('aria-activedescendant', `op-bn-wp-attribute-select-list-option-${labels.indexOf('Start date')}`);
+    await expect.element(attributeField).toHaveAttribute('aria-activedescendant', `op-bn-wp-attribute-select-list-option-${labels.indexOf('Spent units')}`);
   });
 
   it('prefills the next invocation with the previous choice, which can be cleared', async () => {
@@ -702,7 +808,7 @@ describe('Insert work package attribute', () => {
       expect(selectionMarks()).toEqual({ ring: true, other: 0 });
     });
 
-    it('selects no text when clicked', async () => {
+    it('selects no text when clicked', { tags: ['webkit'] }, async () => {
       await openWorkPackageAttributeDialog();
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
@@ -713,7 +819,7 @@ describe('Insert work package attribute', () => {
       await expect.element(page.getByTestId('popover-content')).toBeVisible();
       const selected = document.getSelection()?.toString() ?? '';
       expect(selected).not.toContain('Kick-off');
-      expect(getComputedStyle(page.getByText('Kick-off').element()).userSelect).toBe('none');
+      expect(getComputedStyle(page.getByText('Kick-off').element()).webkitUserSelect).toBe('none');
     });
 
     it('keeps the blocks nested in an empty line', async () => {

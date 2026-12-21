@@ -6,6 +6,7 @@ tr:
         oidc_group_name: OpenID grup tanımlayıcısı
       openid_connect/provider:
         acr_values: ACR değerleri
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Yetkilendirme bitiş noktası
         claims: Bilgiler
         client_id: İstemci ID
@@ -69,6 +70,9 @@ tr:
         title: Düzenli ifadeleri test et
     instructions:
       acr_values: 'Zorunlu olmayan bilgileri daha kolay bir biçimde talep edin. Daha fazla bilgi için [acr_values hakkındaki belgelerimize] (docs_url) bakın.
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'Kullanıcı bilgisi ve id göstergesi uç noktaları için ek bilgi talebinde bulunabilirsiniz. Daha fazla bilgi için lütfen [OpenID bağlantı belgelerimize] (docs_url) bakın.

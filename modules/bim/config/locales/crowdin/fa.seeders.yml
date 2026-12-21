@@ -73,18 +73,18 @@ fa:
       welcome:
         title: به نسخه BIM OpenProject خوش آمدید!
         text: |
-          برای شروع و آشنایی با چند نمونه، پروژه‌های نمایشی را بررسی کنید.
+          برای شروع، نگاهی به پروژه‌های نمونه بیندازید.
 
-          * [(نمایشی) پروژهٔ ساخت‌وساز]({{opSetting:base_url}}/projects/demo-construction-project): برنامه‌ریزی، فرایند BIM، مدیریت BCF و اجرا، همه در یک نگاه.
-              * [(نمایشی) برنامه‌ریزی و اجرا]({{opSetting:base_url}}/projects/demo-planning-constructing-project): برنامه‌ریزی کلاسیک و مدیریت ساخت.
-              * [(نمایشی) پروژهٔ BIM]({{opSetting:base_url}}/projects/demo-bim-project): فرایند BIM و هماهنگی.
-                  * [(نمایشی) مدیریت BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project): مدیریت BCF.
+          * [(نمونه) پروژه ساخت‌وساز]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project): برنامه‌ریزی، فرایند BIM، مدیریت BCF و اجرا در یک نگاه.
+              * [(نمونه) برنامه‌ریزی و اجرا]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): برنامه‌ریزی و مدیریت ساخت‌وساز به روش سنتی.
+              * [(نمونه) پروژه BIM]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): فرایند و هماهنگی BIM.
+                  * [(نمونه) مدیریت BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project): مدیریت BCF.
 
-          همچنین می‌توانید یک [پروژهٔ جدید]({{opSetting:base_url}}/projects/new) خالی ایجاد کنید.
+          همچنین می‌توانید یک [پروژه جدید]({{opSetting:base_url}}/projects/new) خالی ایجاد کنید.
 
-          همکاری را متوقف نکنید؛ با متن‌باز و ذهنی باز.
+          همیشه به همکاری ادامه دهید، با نرم‌افزار متن‌باز و ذهنی باز.
 
-          می‌توانید این متن خوش‌آمدگویی را [اینجا]({{opSetting:base_url}}/admin/settings/general) تغییر دهید.
+          می‌توانید متن خوشامدگویی را از [اینجا]({{opSetting:base_url}}/admin/settings/general) تغییر دهید.
       projects:
         demo-construction-project:
           name: "(دمو) پروژه عمرانی"
@@ -122,25 +122,25 @@ fa:
                 options:
                   name: شروع کار
                   text: |
-                    خوشحالیم که به ما پیوستید! پیشنهاد می‌کنیم برای شروع چند مورد را در اوپن‌پروجکت امتحان کنید.
+                    خوشحالیم که به ما پیوستید! برای شروع کار با OpenProject پیشنهاد می‌کنیم چند قابلیت را امتحان کنید.
 
-                    پیش از شروع، توجه داشته باشید این پروژهٔ نمونه به دو پروژهٔ جدا تقسیم شده است:
+                    پیش از شروع، توجه داشته باشید که این پروژه نمونه به دو پروژه مجزا تقسیم شده است:
 
-                    1.  [پروژهٔ ساخت‌وساز]({{opSetting:base_url}}/projects/demo-planning-constructing-project): در اینجا نقش‌های کلاسیک، چند گردش‌کار و بسته‌های کاری پروژهٔ ساخت‌وساز را خواهید یافت.
-                    2.  [ایجاد مدل BIM]({{opSetting:base_url}}/projects/demo-bim-project): این پروژه نیز نقش‌ها، گردش‌کارها و بسته‌های کاری ارائه می‌کند، اما با تمرکز ویژه بر BIM.
+                    1.  [پروژه ساخت‌وساز]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): در این بخش نقش‌های رایج، چند گردش کار و بسته‌های کاری مربوط به پروژه ساخت‌وساز خود را پیدا می‌کنید.
+                    2.  [ایجاد مدل BIM]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): این پروژه نیز نقش‌ها، گردش‌های کار و بسته‌های کاری دارد که به‌طور خاص برای BIM طراحی شده‌اند.
 
-                    _مراحل زیر را امتحان کنید:_
+                    _این مراحل را امتحان کنید:_
 
-                    1.  _اعضای جدید را به پروژه دعوت کنید_: → در پیمایش پروژه به [اعضا]({{opSetting:base_url}}/projects/demo-construction-project/members) بروید.
-                    2.  _کارهای پروژه‌ها را مشاهده کنید_: → در پیمایش پروژه به [بسته‌های کاری]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
-                    3.  _یک بستهٔ کاری جدید ایجاد کنید_: → به [بسته‌های کاری → ایجاد]({{opSetting:base_url}}/projects/demo-construction-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11) بروید.
-                    4.  _نمودار گانت را ایجاد و به‌روزرسانی کنید_: → در پیمایش پروژه به [نمودار گانت]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
-                    5.  _ماژول‌های بیشتری فعال کنید_: → به [تنظیمات پروژه → ماژول‌ها]({{opSetting:base_url}}/projects/demo-construction-project/settings/modules) بروید.
-                    6.  _برای مرور Issueهای BCF نمای کاشی را ببینید_: → به [بسته‌های کاری]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) بروید.
-                    7.  _به‌صورت Agile کار می‌کنید؟ بردهای جدید را امتحان کنید_: → به [بردها]({{opSetting:base_url}}/projects/demo-construction-project/boards) بروید.
+                    1.  _دعوت از اعضای جدید به پروژه_: → در منوی پروژه به [اعضا]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members) بروید.
+                    2.  _مشاهده کارهای پروژه‌ها_: → در منوی پروژه به [بسته‌های کاری]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
+                    3.  _ایجاد بسته کاری جدید_: → به [بسته‌های کاری → ایجاد]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11) بروید.
+                    4.  _ایجاد و به‌روزرسانی نمودار گانت_: → در منوی پروژه به [نمودار گانت]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
+                    5.  _فعال‌سازی ماژول‌های بیشتر_: → به [تنظیمات پروژه → ماژول‌ها]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules) بروید.
+                    6.  _برای دیدن مسائل BCF در یک نگاه، نمای کاشی‌وار را امتحان کنید:_ → به [بسته‌های کاری]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) بروید.
+                    7.  _به روش چابک کار می‌کنید؟ تابلوهای جدید ما را امتحان کنید:_ → به [تابلوها]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards) بروید.
 
-                    [راهنماهای کاربر](https://www.openproject.org/docs/user-guide/) را اینجا می‌توانید پیدا کنید.
-                    اگر سؤال دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    [راهنماهای کاربری](https://www.openproject.org/docs/user-guide/) را اینجا بخوانید.
+                    اگر سؤالی دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: اعضا
@@ -181,21 +181,21 @@ fa:
                 options:
                   name: شروع کار
                   text: |
-                    خوشحالیم که به ما پیوستید! پیشنهاد می‌کنیم برای شروع چند مورد را در اوپن‌پروجکت امتحان کنید.
+                    خوشحالیم که به ما پیوستید! برای شروع کار با OpenProject پیشنهاد می‌کنیم چند قابلیت را امتحان کنید.
 
-                    در این پروژه نقش‌های کلاسیک، چند گردش‌کار و بسته‌های کاری مناسب پروژهٔ ساخت‌وساز را خواهید یافت.
+                    در این بخش نقش‌های رایج، چند گردش کار و بسته‌های کاری مربوط به پروژه ساخت‌وساز خود را پیدا می‌کنید.
 
-                    _مراحل زیر را امتحان کنید:_
+                    _این مراحل را امتحان کنید:_
 
-                    1.  _اعضای جدید را به پروژه دعوت کنید:_ → در پیمایش پروژه به [اعضا]({{opSetting:base_url}}/projects/demo-planning-constructing-project/members) بروید.
-                    2.  _کارهای پروژه‌ها را مشاهده کنید:_ → در پیمایش پروژه به [بسته‌های کاری]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
-                    3.  _یک بستهٔ کاری جدید ایجاد کنید:_ → به [بسته‌های کاری → ایجاد]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11) بروید.
-                    4.  _نمودار گانت را ایجاد و به‌روزرسانی کنید:_ → در پیمایش پروژه به [نمودار گانت]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
-                    5.  _ماژول‌های بیشتری فعال کنید:_ → به [تنظیمات پروژه → ماژول‌ها]({{opSetting:base_url}}/projects/demo-planning-constructing-project/settings/modules) بروید.
-                    6.  _به‌صورت Agile کار می‌کنید؟ یک برد جدید ایجاد کنید:_ → به [بردها]({{opSetting:base_url}}/projects/demo-planning-constructing-project/boards) بروید.
+                    1.  _دعوت از اعضای جدید به پروژه:_ → در منوی پروژه به [اعضا]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members) بروید.
+                    2.  _مشاهده کارهای پروژه‌ها:_ → در منوی پروژه به [بسته‌های کاری]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
+                    3.  _ایجاد بسته کاری جدید:_ → به [بسته‌های کاری → ایجاد]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11) بروید.
+                    4.  _ایجاد و به‌روزرسانی نمودار گانت:_ → در منوی پروژه به [نمودار گانت]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
+                    5.  _فعال‌سازی ماژول‌های بیشتر:_ → به [تنظیمات پروژه → ماژول‌ها]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules) بروید.
+                    6.  _به روش چابک کار می‌کنید؟ تابلوی جدیدی بسازید:_ → به [تابلوها]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards) بروید.
 
-                    [راهنماهای کاربر](https://www.openproject.org/docs/user-guide/) را اینجا می‌توانید پیدا کنید.
-                    اگر سؤال دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    [راهنماهای کاربری](https://www.openproject.org/docs/user-guide/) را اینجا بخوانید.
+                    اگر سؤالی دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: اعضا
@@ -209,9 +209,9 @@ fa:
             item_0:
               subject: پروژه شروع عملیات ساختمانی
               description: |-
-                جلسهٔ Kickoff آغاز پروژه را در شرکت شما رسمی می‌کند. همهٔ افراد پروژه باید برای اولین جلسهٔ توجیهی دعوت شوند.
+                جلسه آغاز پروژه، شروع رسمی کار در شرکت شماست. همه افراد درگیر در پروژه را برای آشنایی اولیه با آن به این جلسه دعوت کنید.
 
-                گام بعدی می‌تواند بررسی برنامهٔ زمانی و تنظیم قرارها از طریق [نمودار گانت]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) باشد.
+                در گام بعد می‌توانید با مراجعه به [نمودار گانت]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) زمان‌بندی را بررسی و تاریخ قرارها را تنظیم کنید.
             item_1:
               subject: ارزیابی پایه
               description: این نوع از نظر سلسله‌مراتبی والد نوع‌های &quot;Clash&quot; و &quot;Request&quot; است و بنابراین یک یادداشت عمومی را نمایش می‌دهد.
@@ -435,24 +435,24 @@ fa:
                 options:
                   name: شروع کار
                   text: |
-                    خوشحالیم که به ما پیوستید! پیشنهاد می‌کنیم برای شروع چند مورد را در اوپن‌پروجکت امتحان کنید.
+                    خوشحالیم که به ما پیوستید! برای شروع کار با OpenProject پیشنهاد می‌کنیم چند قابلیت را امتحان کنید.
 
-                    این پروژهٔ نمایشی نقش‌ها، گردش‌کارها و بسته‌های کاری تخصصی BIM را ارائه می‌کند.
+                    در این پروژه نمونه، نقش‌ها، گردش‌های کار و بسته‌های کاری ویژه BIM در اختیارتان قرار می‌گیرند.
 
-                    _مراحل زیر را امتحان کنید:_
+                    _این مراحل را امتحان کنید:_
 
-                    1.  _اعضای جدید را به پروژه دعوت کنید:_ → در پیمایش پروژه به [اعضا]({{opSetting:base_url}}/projects/demo-bim-project/members) بروید.
-                    2.  _مدل‌های سه‌بعدی با فرمت IFC را بارگذاری و مشاهده کنید:_ → در پیمایش پروژه به [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) بروید.
-                    3.  _Issueهای BCF را که مستقیماً به مدل IFC متصل‌اند ایجاد و مدیریت کنید:_ → به [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → ایجاد بروید.
-                    4.  _کارهای پروژه‌ها را مشاهده کنید:_ → در پیمایش پروژه به [بسته‌های کاری]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
-                    5.  _یک بستهٔ کاری جدید ایجاد کنید:_ → به [بسته‌های کاری → ایجاد]({{opSetting:base_url}}/projects/demo-bim-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11) بروید.
-                    6.  _نمودار گانت را ایجاد و به‌روزرسانی کنید:_ → به [نمودار گانت]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
-                    7.  _ماژول‌های بیشتری فعال کنید:_ → به [تنظیمات پروژه → ماژول‌ها]({{opSetting:base_url}}/projects/demo-bim-project/settings/modules) بروید.
-                    8.  _برای مرور Issueهای BCF نمای کاشی را ببینید:_ → به [بسته‌های کاری]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) بروید.
-                    9.  _به‌صورت Agile کار می‌کنید؟ یک برد جدید ایجاد کنید:_ → به [بردها]({{opSetting:base_url}}/projects/demo-bim-project/boards) بروید.
+                    1.  _دعوت از اعضای جدید به پروژه:_ → در منوی پروژه به [اعضا]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members) بروید.
+                    2.  _بارگذاری و مشاهده مدل‌های سه‌بعدی با قالب IFC:_ → در منوی پروژه به [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) بروید.
+                    3.  _ایجاد و مدیریت مسائل BCF که مستقیماً به مدل IFC پیوند دارند:_ → به [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) بروید → ایجاد را انتخاب کنید.
+                    4.  _مشاهده کارهای پروژه‌ها:_ → در منوی پروژه به [بسته‌های کاری]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
+                    5.  _ایجاد بسته کاری جدید:_ → به [بسته‌های کاری → ایجاد]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11) بروید.
+                    6.  _ایجاد و به‌روزرسانی نمودار گانت:_ → در منوی پروژه به [نمودار گانت]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) بروید.
+                    7.  _فعال‌سازی ماژول‌های بیشتر:_ → به [تنظیمات پروژه → ماژول‌ها]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules) بروید.
+                    8.  _برای دیدن مسائل BCF در یک نگاه، نمای کاشی‌وار را امتحان کنید:_ → به [بسته‌های کاری]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) بروید.
+                    9.  _به روش چابک کار می‌کنید؟ تابلوی جدیدی بسازید:_ → به [تابلوها]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards) بروید.
 
-                    [راهنماهای کاربر](https://www.openproject.org/docs/user-guide/) را اینجا می‌توانید پیدا کنید.
-                    اگر سؤال دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    [راهنماهای کاربری](https://www.openproject.org/docs/user-guide/) را اینجا بخوانید.
+                    اگر سؤالی دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: اعضا
@@ -466,9 +466,9 @@ fa:
             item_0:
               subject: آغاز پروژهٔ ایجاد مدل BIM
               description: |-
-                جلسهٔ Kickoff آغاز پروژه را در شرکت شما رسمی می‌کند. کل تیم پروژه باید برای اولین جلسهٔ توجیهی دعوت شوند.
+                جلسه آغاز پروژه، شروع رسمی کار در شرکت شماست. همه اعضای تیم پروژه را برای آشنایی اولیه با پروژه به این جلسه دعوت کنید.
 
-                گام بعدی می‌تواند بررسی برنامهٔ زمانی و تنظیم قرارها از طریق [نمودار گانت]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) باشد.
+                در گام بعد می‌توانید با مراجعه به [نمودار گانت]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) زمان‌بندی را بررسی و تاریخ قرارها را تنظیم کنید.
             item_1:
               subject: آماده‌سازی پروژه
               description: این نوع از نظر سلسله‌مراتبی والد نوع‌های &quot;Clash&quot; و &quot;Request&quot; است و بنابراین یک یادداشت عمومی را نمایش می‌دهد.
@@ -725,23 +725,23 @@ fa:
                 options:
                   name: شروع کار
                   text: |
-                    خوشحالیم که به ما پیوستید! برای شروع کار با OpenProject پیشنهاد می‌کنیم چند مورد را امتحان کنید.
+                    خوشحالیم که به ما پیوستید! برای شروع کار با OpenProject پیشنهاد می‌کنیم چند قابلیت را امتحان کنید.
 
-                    این پروژهٔ نمایشی قابلیت‌های مدیریت BCF را نشان می‌دهد.
+                    این پروژه نمونه قابلیت‌های مدیریت BCF را نشان می‌دهد.
 
-                    _مراحل پیشنهادی:_
+                    _این مراحل را امتحان کنید:_
 
-                    1.  _اعضای جدید را به پروژه دعوت کنید:_ → در ناوبری پروژه به [اعضا]({{opSetting:base_url}}/projects/demo-bcf-management-project/members?show_add_members=true) بروید.
-                    2.  _مدل‌های سه‌بعدی با فرمت IFC را بارگذاری و مشاهده کنید:_ → در ناوبری پروژه به [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) بروید.
-                    3.  _Issueهای BCF متصل مستقیم به مدل IFC را ایجاد و مدیریت کنید:_ → به [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → ایجاد بروید.
-                    4.  _فایل‌های BCF پروژه را ببینید:_ → در ناوبری پروژه به [BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) بروید.
-                    5.  _فایل‌های BCF را بارگذاری کنید:_ → به [BCF → Import.]({{opSetting:base_url}}/projects/demo-bcf-management-project/issues/upload) بروید.
-                    6.  _نمودار گانت را ایجاد و به‌روزرسانی کنید:_ → در ناوبری پروژه به [نمودار گانت]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) بروید.
-                    7.  _ماژول‌های بیشتری فعال کنید:_ → به [تنظیمات پروژه → ماژول‌ها.]({{opSetting:base_url}}/projects/demo-bcf-management-project/settings/modules) بروید.
-                    8.  _روش Agile را دوست دارید؟ یک برد بسازید:_ → به [بردها]({{opSetting:base_url}}/projects/demo-bcf-management-project/boards) بروید.
+                    1.  _دعوت از اعضای جدید به پروژه:_ → در منوی پروژه به [اعضا]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/members?show_add_members=true) بروید.
+                    2.  _بارگذاری و مشاهده مدل‌های سه‌بعدی با قالب IFC:_ → در منوی پروژه به [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) بروید.
+                    3.  _ایجاد و مدیریت مسائل BCF که مستقیماً به مدل IFC پیوند دارند:_ → به [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) بروید → ایجاد را انتخاب کنید.
+                    4.  _مشاهده فایل‌های BCF پروژه:_ → در منوی پروژه به [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) بروید.
+                    5.  _بارگیری فایل‌های BCF:_ → به [BCF → واردسازی]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/issues/upload) بروید.
+                    6.  _ایجاد و به‌روزرسانی نمودار گانت:_ → در منوی پروژه به [نمودار گانت]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) بروید.
+                    7.  _فعال‌سازی ماژول‌های بیشتر:_ → به [تنظیمات پروژه → ماژول‌ها]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/settings/modules) بروید.
+                    8.  _به روش چابک علاقه دارید؟ یک تابلو بسازید:_ → به [تابلوها]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/boards) بروید.
 
-                    [راهنمای کاربران](https://www.openproject.org/docs/user-guide/) را اینجا خواهید یافت.
-                    اگر پرسش یا نیاز به پشتیبانی دارید با ما تماس بگیرید: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    [راهنماهای کاربری](https://www.openproject.org/docs/user-guide/) را اینجا بخوانید.
+                    اگر سؤالی دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: اعضا

@@ -34,7 +34,7 @@ import {
   OpTableAction,
 } from 'core-app/features/work-packages/components/wp-table/table-actions/table-action';
 import { octiconElement } from 'core-app/shared/helpers/op-icon-builder';
-import { ICON_MAP } from 'core-app/shared/components/primer/dynamic-icon-map';
+import { kebabHorizontalIconData } from '@openproject/octicons-angular';
 
 export class OpContextMenuTableAction extends OpTableAction {
   public readonly identifier = 'open-context-menu-action';
@@ -50,7 +50,7 @@ export class OpContextMenuTableAction extends OpTableAction {
     contextMenu.setAttribute('aria-haspopup', 'menu');
     contextMenu.setAttribute('aria-expanded', 'false');
 
-    contextMenu.appendChild(octiconElement(ICON_MAP['kebab-horizontal'], 'small', 'Button-visual'));
+    contextMenu.appendChild(octiconElement(kebabHorizontalIconData, 'small', 'Button-visual'));
 
     return withTooltip(contextMenu, this.text.linkTitle, 'label', rowActionTooltipDirection);
   }

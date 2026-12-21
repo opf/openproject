@@ -3,163 +3,165 @@ fa:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Webhook user
-        url: GitLab URL
-        webhook_secret: Webhook secret
+        gitlab_user: کاربر وب‌هوک
+        url: نشانی وب GitLab
+        webhook_secret: کلید محرمانه وب‌هوک
       repositories/provider:
-        created_at: Created
-        name: Name
+        created_at: تاریخ ایجاد
+        name: نام
     errors:
       models: {}
     models:
       repositories/gitlab_provider:
-        one: GitLab provider
-        other: GitLab providers
+        one: ارائه‌دهنده GitLab
+        other: ارائه‌دهندگان GitLab
       repositories/provider:
-        one: Repository provider
-        other: Repository providers
-  permission_show_repository_content: Show repository content
-  project_module_repositories: Repositories
+        one: ارائه‌دهنده مخزن
+        other: ارائه‌دهندگان مخزن
+  permission_show_repository_content: نمایش محتوای مخزن
+  project_module_repositories: مخازن
   repositories:
     admin:
       buttons:
-        save_and_continue: Save and continue
+        save_and_continue: ذخیره و ادامه
       destroy_confirmation_dialog_component:
         delete_result:
-          branches_and_commits: All branches and commits received from this provider and their links to work packages.
-          issues: All issues received from this provider and their links to work packages.
-          merge_requests: All merge requests and pipelines received from this provider and their links to work packages.
-        description_html: 'The repository provider %{provider} will be deleted together with all data OpenProject received from it. This includes:'
-        heading: Permanently delete this repository provider?
-        title: Delete repository provider
+          branches_and_commits: همه شاخه‌ها و کامیت‌های دریافتی از این ارائه‌دهنده و پیوندهای آن‌ها به بسته‌های کاری.
+          issues: همه مسائل دریافتی از این ارائه‌دهنده و پیوندهای آن‌ها به بسته‌های کاری.
+          merge_requests: همه درخواست‌های ادغام و پایپ‌لاین‌های دریافتی از این ارائه‌دهنده و پیوندهای آن‌ها به بسته‌های کاری.
+        description_html: 'ارائه‌دهنده مخزن «%{provider}» همراه با همه داده‌هایی که OpenProject از آن دریافت کرده است حذف می‌شود. این داده‌ها شامل موارد زیر است:'
+        heading: این ارائه‌دهنده مخزن برای همیشه حذف شود؟
+        title: حذف ارائه‌دهنده مخزن
       gitlab_integration:
-        go_to_repositories: Go to Repositories
-        moved_notice: GitLab is now configured as a repository provider in the new Repositories section of the administration.
-      index_description: Connect repository providers to show issues, merge requests, branches and commits in the work packages they reference.
-      label_add_new: Add new repository provider
-      label_new_provider: New %{provider_type} provider
-      label_provider: Repository provider
-      menu: Repositories
-      open_provider: Open
+        go_to_repositories: رفتن به مخازن
+        moved_notice: پیکربندی GitLab به‌عنوان ارائه‌دهنده مخزن اکنون در بخش جدید «مخازن» در قسمت مدیریت انجام می‌شود.
+      index_description: ارائه‌دهندگان مخزن را متصل کنید تا در هر بسته کاری، مسائل، درخواست‌های ادغام، شاخه‌ها و کامیت‌هایی را ببینید که به آن بسته ارجاع داده‌اند.
+      label_add_new: افزودن ارائه‌دهنده جدید مخزن
+      label_new_provider: ارائه‌دهنده جدید %{provider_type}
+      label_provider: ارائه‌دهنده مخزن
+      menu: مخازن
+      open_provider: باز کردن
       regenerate_webhook_secret_dialog_component:
-        confirm_button: Regenerate secret
-        description: The current webhook secret will stop working immediately. You have to enter the new secret in all webhooks of this provider.
-        heading: Regenerate the webhook secret?
-        title: Regenerate webhook secret
+        confirm_button: تولید مجدد کلید محرمانه
+        description: کلید محرمانه فعلی وب‌هوک بلافاصله از اعتبار می‌افتد. باید کلید جدید را در همه وب‌هوک‌های این ارائه‌دهنده وارد کنید.
+        heading: کلید محرمانه وب‌هوک دوباره تولید شود؟
+        title: تولید مجدد کلید محرمانه وب‌هوک
       sections:
-        general_information: General information
-        webhook: Webhook
+        general_information: اطلاعات عمومی
+        webhook: وب‌هوک
       steps:
         general_information:
-          edit: Edit provider configuration
-          name_caption: Give the provider a name so that users can tell multiple providers apart.
-          title: Provider configuration
-          url_caption: The address of your GitLab instance, including the https://. Webhooks are accepted for all projects below this address.
+          edit: ویرایش پیکربندی ارائه‌دهنده
+          name_caption: برای ارائه‌دهنده نامی انتخاب کنید تا کاربران بتوانند آن را از سایر ارائه‌دهندگان تشخیص دهند.
+          title: پیکربندی ارائه‌دهنده
+          url_caption: نشانی نمونه GitLab خود را با پیشوند https:// وارد کنید. وب‌هوک‌های همه پروژه‌های زیرمجموعه این نشانی پذیرفته می‌شوند.
         webhook:
-          description_configured: The webhook secret is configured.
-          description_pending: No webhook secret is configured. Requests to the webhook are accepted without verification, which may allow unauthorized actors to forge events.
-          edit: Show webhook configuration
-          form_description: Create a webhook in your GitLab projects or groups with the following URL and secret token.
-          regenerate_secret: Regenerate secret
-          secret: Secret token
-          secret_caption: Copy this value into the "Secret token" field of the GitLab webhook.
-          title: Webhook configuration
-          url: URL
-          url_caption: Replace %{placeholder} with an API key of the webhook user.
+          description_configured: کلید محرمانه وب‌هوک تنظیم شده است.
+          description_pending: کلید محرمانه وب‌هوک تنظیم نشده است. درخواست‌های وب‌هوک بدون اعتبارسنجی پذیرفته می‌شوند و این وضعیت ممکن است به افراد غیرمجاز امکان جعل رویدادها را بدهد.
+          edit: نمایش پیکربندی وب‌هوک
+          form_description: با نشانی وب و توکن محرمانه زیر، در پروژه‌ها یا گروه‌های GitLab خود یک وب‌هوک ایجاد کنید.
+          regenerate_secret: تولید مجدد کلید محرمانه
+          secret: توکن محرمانه
+          secret_caption: این مقدار را در فیلد «Secret token» وب‌هوک GitLab کپی کنید.
+          title: پیکربندی وب‌هوک
+          url: نشانی وب
+          url_caption: به‌جای %{placeholder} یکی از کلیدهای API کاربر وب‌هوک را وارد کنید.
         webhook_user:
-          caption: When set, webhook requests authenticated with any other user's API key are rejected.
-          description_any_user: Webhooks may be sent with the API key of any user.
-          description_pending: No webhook user has been chosen yet.
-          description_user: Webhooks have to be sent with an API key of %{name}.
-          edit: Edit webhook user
-          form_description: The OpenProject user whose API key authenticates webhook requests. This user also posts automated comments on work packages and needs permission to view and comment on them.
-          title: Webhook user
+          caption: با تعیین این کاربر، درخواست‌های وب‌هوکی که با کلید API کاربر دیگری احراز هویت شوند، رد می‌شوند.
+          description_any_user: برای ارسال وب‌هوک‌ها می‌توان از کلید API هر کاربری استفاده کرد.
+          description_pending: هنوز کاربری برای وب‌هوک انتخاب نشده است.
+          description_user: وب‌هوک‌ها باید با یکی از کلیدهای API کاربر «%{name}» ارسال شوند.
+          edit: ویرایش کاربر وب‌هوک
+          form_description: کاربر OpenProject که درخواست‌های وب‌هوک با کلید API او احراز هویت می‌شوند. نظرات خودکار روی بسته‌های کاری نیز با حساب این کاربر ثبت می‌شوند، بنابراین او به مجوز مشاهده بسته‌های کاری و ثبت نظر روی آن‌ها نیاز دارد.
+          title: کاربر وب‌هوک
       table:
-        blank_description: Add a repository provider to see its activity in work packages.
-        blank_title: No repository providers configured yet
-        provider_type: Provider
+        blank_description: برای دیدن فعالیت‌های یک ارائه‌دهنده مخزن در بسته‌های کاری، آن را اضافه کنید.
+        blank_title: هنوز هیچ ارائه‌دهنده مخزنی پیکربندی نشده است
+        provider_type: ارائه‌دهنده
     branch_component:
-      copy_name: Copy branch name
-      create_merge_request: Create merge request
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+      copy_name: کپی نام شاخه
+      create_merge_request: ایجاد درخواست ادغام
+      updated_at: در %{date_time} به‌روز شد.
+      updated_by: آخرین به‌روزرسانی توسط %{name}.
     commit_component:
-      authored_at: Authored on %{date_time}.
-      copy_sha: Copy SHA to clipboard
-      created_by: Created by %{name}.
+      authored_at: در %{date_time} نوشته شد.
+      copy_sha: کپی شناسه SHA در کلیپ‌بورد
+      created_by: 'ایجادکننده: %{name}.'
       empty_message: "<empty commit message>"
     git_snippets_dialog_component:
-      branch_name: Branch name
-      commit_message: Commit message
-      copy_branch_name: Copy branch name
-      copy_commit_message: Copy commit message
-      copy_create_branch_command: Copy command to create a branch with empty commit
-      create_branch_with_empty_commit: Create branch with empty commit
-      title: Git quick snippets
+      branch_name: نام شاخه
+      commit_message: پیام کامیت
+      copy_branch_name: کپی نام شاخه
+      copy_commit_message: کپی پیام کامیت
+      copy_create_branch_command: کپی فرمان ایجاد شاخه با کامیت خالی
+      create_branch_with_empty_commit: ایجاد شاخه با کامیت خالی
+      title: قطعه‌کدهای آماده Git
     gitlab:
-      issue_closed_referenced_comment: "**Issue Closed:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url}) has been closed by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      issue_opened_referenced_comment: "**Issue Opened:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url}) has been opened by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      issue_reopened_referenced_comment: "**Issue Reopened:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url}) has been reopened by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_closed_comment: "**MR Closed:** Merge request %{mr_number} [%{mr_title}](%{mr_url}) for [%{repository}](%{repository_url}) has been closed by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_merged_comment: "**MR Merged:** Merge request %{mr_number} [%{mr_title}](%{mr_url}) for [%{repository}](%{repository_url}) has been merged by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_opened_comment: "**MR Opened:** Merge request %{mr_number} [%{mr_title}](%{mr_url}) for [%{repository}](%{repository_url}) has been opened by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_reopened_comment: "**MR Reopened:** Merge request %{mr_number} [%{mr_title}](%{mr_url}) for [%{repository}](%{repository_url}) has been reopened by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      note_commit_referenced_comment: "**Referenced in Commit:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in a Commit Note [%{commit_id}](%{commit_url}) on [%{repository}](%{repository_url}): %{commit_note}\n"
-      note_issue_commented_comment: "**Commented in Issue:** [%{gitlab_user}](%{gitlab_user_url}) commented this WP in Issue %{issue_number} [%{issue_title}](%{issue_url}) on [%{repository}](%{repository_url}): %{issue_note}\n"
-      note_issue_referenced_comment: "**Referenced in Issue:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Issue %{issue_number} [%{issue_title}](%{issue_url}) on [%{repository}](%{repository_url}): %{issue_note}\n"
-      note_mr_commented_comment: "**Commented in MR:** [%{gitlab_user}](%{gitlab_user_url}) commented this WP in Merge Request %{mr_number} [%{mr_title}](%{mr_url}) on [%{repository}](%{repository_url}): %{mr_note}\n"
-      note_mr_referenced_comment: "**Referenced in MR:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Merge Request %{mr_number} [%{mr_title}](%{mr_url}) on [%{repository}](%{repository_url}): %{mr_note}\n"
-      note_snippet_referenced_comment: "**Referenced in Snippet:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) on [%{repository}](%{repository_url}): %{snippet_note}\n"
-      push_single_commit_comment_with_ref: "**Pushed in %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) pushed [%{commit_number}](%{commit_url}) to [%{repository}](%{repository_url}) at %{commit_timestamp}: %{commit_note}\n"
+      issue_closed_referenced_comment: "**مسئله بسته شد:** مسئله شماره %{issue_number} با عنوان [%{issue_title}](%{issue_url}) در مخزن [%{repository}](%{repository_url}) به‌دست [%{gitlab_user}](%{gitlab_user_url}) بسته شد.\n"
+      issue_opened_referenced_comment: "**مسئله باز شد:** مسئله شماره %{issue_number} با عنوان [%{issue_title}](%{issue_url}) در مخزن [%{repository}](%{repository_url}) به‌دست [%{gitlab_user}](%{gitlab_user_url}) باز شد.\n"
+      issue_reopened_referenced_comment: "**مسئله دوباره باز شد:** مسئله شماره %{issue_number} با عنوان [%{issue_title}](%{issue_url}) در مخزن [%{repository}](%{repository_url}) به‌دست [%{gitlab_user}](%{gitlab_user_url}) دوباره باز شد.\n"
+      merge_request_closed_comment: "**درخواست ادغام بسته شد:** درخواست ادغام شماره %{mr_number} با عنوان [%{mr_title}](%{mr_url}) در مخزن [%{repository}](%{repository_url}) به‌دست [%{gitlab_user}](%{gitlab_user_url}) بسته شد.\n"
+      merge_request_merged_comment: "**ادغام انجام شد:** درخواست ادغام شماره %{mr_number} با عنوان [%{mr_title}](%{mr_url}) در مخزن [%{repository}](%{repository_url}) به‌دست [%{gitlab_user}](%{gitlab_user_url}) ادغام شد.\n"
+      merge_request_opened_comment: "**درخواست ادغام باز شد:** درخواست ادغام شماره %{mr_number} با عنوان [%{mr_title}](%{mr_url}) در مخزن [%{repository}](%{repository_url}) به‌دست [%{gitlab_user}](%{gitlab_user_url}) باز شد.\n"
+      merge_request_reopened_comment: "**درخواست ادغام دوباره باز شد:** درخواست ادغام شماره %{mr_number} با عنوان [%{mr_title}](%{mr_url}) در مخزن [%{repository}](%{repository_url}) به‌دست [%{gitlab_user}](%{gitlab_user_url}) دوباره باز شد.\n"
+      note_commit_referenced_comment: "**ارجاع در کامیت:** [%{gitlab_user}](%{gitlab_user_url}) در یادداشت کامیت [%{commit_id}](%{commit_url}) در مخزن [%{repository}](%{repository_url}) به این بسته کاری ارجاع داد: %{commit_note}\n"
+      note_issue_commented_comment: "**ثبت نظر در مسئله:** [%{gitlab_user}](%{gitlab_user_url}) در مسئله شماره %{issue_number} با عنوان [%{issue_title}](%{issue_url}) در مخزن [%{repository}](%{repository_url}) درباره این بسته کاری نظر داد: %{issue_note}\n"
+      note_issue_referenced_comment: "**ارجاع در مسئله:** [%{gitlab_user}](%{gitlab_user_url}) در مسئله شماره %{issue_number} با عنوان [%{issue_title}](%{issue_url}) در مخزن [%{repository}](%{repository_url}) به این بسته کاری ارجاع داد: %{issue_note}\n"
+      note_mr_commented_comment: "**ثبت نظر در درخواست ادغام:** [%{gitlab_user}](%{gitlab_user_url}) در درخواست ادغام شماره %{mr_number} با عنوان [%{mr_title}](%{mr_url}) در مخزن [%{repository}](%{repository_url}) درباره این بسته کاری نظر داد: %{mr_note}\n"
+      note_mr_referenced_comment: "**ارجاع در درخواست ادغام:** [%{gitlab_user}](%{gitlab_user_url}) در درخواست ادغام شماره %{mr_number} با عنوان [%{mr_title}](%{mr_url}) در مخزن [%{repository}](%{repository_url}) به این بسته کاری ارجاع داد: %{mr_note}\n"
+      note_snippet_referenced_comment: "**ارجاع در قطعه‌کد:** [%{gitlab_user}](%{gitlab_user_url}) در قطعه‌کد شماره %{snippet_number} با عنوان [%{snippet_title}](%{snippet_url}) در مخزن [%{repository}](%{repository_url}) به این بسته کاری ارجاع داد: %{snippet_note}\n"
+      push_single_commit_comment_with_ref: "**ارسال به %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) در %{commit_timestamp} کامیت [%{commit_number}](%{commit_url}) را به مخزن [%{repository}](%{repository_url}) ارسال کرد: %{commit_note}\n"
     issue_component:
       states:
-        closed: Closed
-        opened: Open
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+        closed: بسته
+        opened: باز
+      updated_at: در %{date_time} به‌روز شد.
+      updated_by: آخرین به‌روزرسانی توسط %{name}.
     merge_request_component:
+      job_list_title: کارهای پایپ‌لاین
       pipeline_statuses:
-        canceled: Canceled
-        canceling: Canceling
-        created: Created
-        failed: Failed
-        manual: Manual
-        pending: Pending
-        preparing: Preparing
-        running: Running
-        scheduled: Scheduled
-        skipped: Skipped
-        success: Success
-        waiting_for_callback: Waiting for callback
-        waiting_for_resource: Waiting for resource
+        canceled: لغوشده
+        canceling: در حال لغو
+        created: ایجادشده
+        failed: ناموفق
+        manual: دستی
+        pending: در انتظار
+        preparing: در حال آماده‌سازی
+        running: در حال اجرا
+        scheduled: زمان‌بندی‌شده
+        skipped: صرف‌نظرشده
+        success: موفق
+        waiting_for_callback: در انتظار فراخوانی بازگشتی
+        waiting_for_resource: در انتظار منبع
+      show_pipeline_details: نمایش جزئیات پایپ‌لاین
       states:
-        closed: Closed
-        locked: Locked
-        merged: Merged
-        opened: Open
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+        closed: بسته
+        locked: قفل‌شده
+        merged: ادغام‌شده
+        opened: باز
+      updated_at: در %{date_time} به‌روز شد.
+      updated_by: آخرین به‌روزرسانی توسط %{name}.
     provider_types:
       gitlab:
         name: GitLab
     work_package_tab_component:
       blank_slates:
         branches:
-          description_html: Link a branch by naming the branch, so that it starts with %{code} or only %{identifier}.
-          title: No branches
+          description_html: برای پیوند دادن شاخه، نام آن را طوری انتخاب کنید که با %{code} یا فقط با %{identifier} شروع شود.
+          title: شاخه‌ای وجود ندارد
         commits:
-          description_html: Link a commit by adding the code %{code} or the URL %{url} to the commit message.
-          title: No commits
+          description_html: برای پیوند دادن یک کامیت، کد %{code} یا نشانی %{url} را به پیام کامیت اضافه کنید.
+          title: کامیتی وجود ندارد
         issues:
-          description_html: Link an issue by adding the code %{code} to the title or description.
-          title: No issues
+          description_html: برای پیوند دادن یک مسئله، کد %{code} را به عنوان یا توضیحات آن اضافه کنید.
+          title: مسئله‌ای وجود ندارد
         merge_requests:
-          description_html: Link a merge request by adding the code %{code} to the title or description.
-          title: No merge requests
-      branches: Branches
-      commits: Commits
-      description_html: Link an existing GitLab element by adding the code %{code} to the title or description.
-      git_snippets: Git snippets
-      issues: Issues
-      merge_requests: Merge requests
-      snippets_button_label: Git snippets
+          description_html: برای پیوند دادن یک درخواست ادغام، کد %{code} را به عنوان یا توضیحات آن اضافه کنید.
+          title: درخواست ادغامی وجود ندارد
+      branches: شاخه‌ها
+      commits: کامیت‌ها
+      description_html: برای پیوند دادن یکی از موارد موجود در GitLab، کد %{code} را به عنوان یا توضیحات آن اضافه کنید.
+      git_snippets: قطعه‌کدهای Git
+      issues: مسائل
+      merge_requests: درخواست‌های ادغام
+      snippets_button_label: قطعه‌کدهای Git

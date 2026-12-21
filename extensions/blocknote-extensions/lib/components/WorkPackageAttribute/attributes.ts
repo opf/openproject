@@ -1,4 +1,4 @@
-import type { WorkPackage, WorkPackageSchema } from '../../openProjectTypes';
+import type { HalElement, WorkPackage, WorkPackageSchema } from '../../openProjectTypes';
 import { formatDate, formatDateTime, type DateTimeSettings } from '../../utils/dateTime';
 
 export interface WorkPackageAttribute {
@@ -98,12 +98,51 @@ export interface FormatOptions extends DateTimeSettings {
 interface LinkValue { title?:string | null; href?:string | null }
 type TitledLink = LinkValue & { title:string };
 
+const nonEmptyString = (value:unknown):string | undefined => (typeof value === 'string' && value !== '' ? value : undefined);
+
+type Links = Record<string, LinkValue | LinkValue[] | null | undefined>;
+
+const linksOfWorkPackage = (workPackage:WorkPackage) => workPackage._links as Links | null | undefined;
+
 /** The links an attribute holds, or undefined when it is no link at all. */
 function linksOf(workPackage:WorkPackage, attribute:WorkPackageAttribute):TitledLink[] | undefined {
-  const links = workPackage._links as Record<string, LinkValue | LinkValue[] | null | undefined> | null | undefined;
+  const links = linksOfWorkPackage(workPackage);
   if (!links || !(attribute.key in links)) return undefined;
   const link = links[attribute.key];
   return (Array.isArray(link) ? link : link ? [link] : []).filter((entry):entry is TitledLink => Boolean(entry.title));
+}
+
+const isLinkedCollection = (attribute:WorkPackageAttribute) => attribute.type === 'Collection';
+
+const singleLink = (link:Links[string]) => (link && !Array.isArray(link) ? link : undefined);
+
+// The collection endpoint embeds none of these, so they are loaded on their own.
+export function linkedCollectionHref(workPackage:WorkPackage, attribute:WorkPackageAttribute):string | undefined {
+  if (!isLinkedCollection(attribute)) return undefined;
+  return nonEmptyString(singleLink(linksOfWorkPackage(workPackage)?.[attribute.key])?.href);
+}
+
+// Intl.NumberFormat rounds to 3 fraction digits by default, which would cut off
+// units entered with more precision. 15 significant digits is the most a double
+// keeps exactly, so the entered value is shown in full without floating-point
+// noise like 0.30000000000000004.
+const DOUBLE_SIGNIFICANT_DIGITS = 15;
+
+function formatUnits(units:number, locale:string):string {
+  return new Intl.NumberFormat(locale, { maximumSignificantDigits: DOUBLE_SIGNIFICANT_DIGITS }).format(units);
+}
+
+function formatElement(element:HalElement, locale:string):string | undefined {
+  const { spentUnits, name, _links: links } = element;
+  const costType = nonEmptyString(singleLink(links?.costType)?.title);
+  if (typeof spentUnits === 'number' && costType) return `${formatUnits(spentUnits, locale)} ${costType}`;
+
+  return nonEmptyString(singleLink(links?.self)?.title) ?? nonEmptyString(name);
+}
+
+function formatCollection(elements:readonly HalElement[], locale:string):string {
+  const parts = elements.map((element) => formatElement(element, locale)).filter((part) => part !== undefined);
+  return parts.length > 0 ? parts.join(', ') : EMPTY_VALUE;
 }
 
 const ISO_DURATION = /^P(?:(\d+(?:\.\d+)?)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$/;
@@ -147,7 +186,10 @@ export function formatAttributeValue(
   workPackage:WorkPackage,
   attribute:WorkPackageAttribute,
   options:FormatOptions,
+  linkedCollection:readonly HalElement[] = [],
 ):string {
+  if (isLinkedCollection(attribute)) return formatCollection(linkedCollection, options.locale);
+
   const links = linksOf(workPackage, attribute);
   if (links) return links.length > 0 ? links.map((link) => link.title).join(', ') : EMPTY_VALUE;
 

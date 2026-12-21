@@ -4,7 +4,7 @@ import {
   isNonWorkingDay,
   loadNonWorkingDays,
 } from '../../../../lib/components/CreateWorkPackage/nonWorkingDays';
-import { initOpenProjectApi } from '../../../../lib/services/openProjectApi';
+import { initOpenProjectApi } from '../../../../lib/services/openProjectApi/client';
 import { answering, pathOf } from '../../../helpers/fetchHelpers';
 
 const weekdays = [1, 2, 3, 4, 5, 6, 7].map((day) => ({ day, working: day < 6 }));

@@ -29,7 +29,7 @@
 
 module Import
   module JiraOpenProjectReferenceCreation
-    private
+    module_function
 
     def create_reference!(op_leg:, jira_leg:, jira_import:, uses_existing:)
       Import::JiraOpenProjectReference.insert_all(

@@ -50,10 +50,10 @@ es:
       work_package:
         backlog_bucket: Bucket de backlog
         backlog_inbox: Bandeja de entrada de backlog
-        backlogs_work_package_type: Tipo de Backlog
+        backlogs_work_package_type: Tipo de backlog
         position: Posición
         sprint: Sprint
-        story_points: Puntos de Historia
+        story_points: Story Points
     errors:
       messages:
         cannot_start_while_receiving_shared_sprints: no se puede iniciar mientras otro proyecto está recibiendo sprints compartidos.
@@ -90,13 +90,13 @@ es:
             backlog_bucket:
               backlog_bucket_from_another_project: debe pertenecer al mismo proyecto que el paquete de trabajo.
             blocks_ids:
-              can_only_contain_work_packages_of_current_sprint: solo puede conter IDs de paquetes de trabajo en el sprint actual.
-              must_block_at_least_one_work_package: debe contener el ID de por lo menos un ticket.
+              can_only_contain_work_packages_of_current_sprint: solo puede contener ID de paquetes de trabajo del sprint actual.
+              must_block_at_least_one_work_package: debe contener el ID de al menos un ticket.
             sprint:
               not_assignable: no se puede asignar, ya que o bien no se ha compartido con el proyecto o bien ya se ha completado.
               not_eligible_for_moving: no hay ningún sprint activo en el proyecto del que se ha sacado el paquete de trabajo.
             version_id:
-              task_version_must_be_the_same_as_story_version: debe coincidir con la versión de la historia principal.
+              task_version_must_be_the_same_as_story_version: debe ser la misma que la versión de la historia principal.
           backlog_bucket_xor_sprint: no se puede asignar tanto a un sprint como a un bucket de backlog.
     models:
       backlog_bucket:
@@ -173,7 +173,7 @@ es:
     index_subheader_component:
       label_search_by_subject: Buscar paquetes de trabajo por tema
     label_burndown_chart: Diagrama Burndown
-    label_is_done_status: El estado %{status_name} significa completado
+    label_is_done_status: El estado %{status_name} significa hecho
     label_sprint_board: Tablero Sprint
     label_sprint_report: Informe del sprint
     move_to_bucket_dialog_component:
@@ -185,7 +185,7 @@ es:
     points_label:
       one: punto
       other: puntos
-    positions_could_not_be_rebuilt: Las posiciones no pudieron ser reconstruidas.
+    positions_could_not_be_rebuilt: No se pudieron reconstruir las posiciones.
     positions_rebuilt_successfully: Posiciones reconstruidas con éxito.
     rebuild: Reconstruir
     rebuild_positions: Reconstruir posiciones
@@ -241,17 +241,17 @@ es:
               description: El gráfico de trabajo pendiente aparecerá aquí una vez que el sprint contenga paquetes de trabajo abiertos con tiempo estimado.
               heading: No hay trabajo para mostrar
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: El gráfico de trabajo pendiente aparecerá aquí cuando el sprint contenga paquetes de trabajo abiertos con story points estimados.
               heading: No hay trabajo para mostrar
             not_started:
               description: El gráfico de burndown aparecerá aquí después de que comience el sprint.
               heading: No hay trabajo para mostrar
             not_started_without_estimated_hours:
               description: El gráfico de trabajo pendiente aparecerá aquí después de que comience el sprint, una vez que el sprint contenga paquetes de trabajo abiertos con tiempo estimado.
-              heading: No work to display
+              heading: No hay trabajo para mostrar
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: El gráfico de trabajo pendiente aparecerá aquí después de que comience el sprint, cuando el sprint contenga paquetes de trabajo abiertos con story points estimados.
+              heading: No hay trabajo para mostrar
             too_long:
               description: La duración del sprint ha superado el límite de 1 año del intervalo de tiempo del gráfico de burndown.
               heading: No hay gráfico para mostrar
@@ -270,17 +270,17 @@ es:
               description: El gráfico de avance aparecerá aquí una vez que el sprint contenga paquetes de trabajo con tiempo estimado.
               heading: No hay trabajo para mostrar
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: El gráfico de avance aparecerá aquí cuando el sprint contenga paquetes de trabajo con story points estimados.
               heading: No hay trabajo para mostrar
             not_started:
               description: El gráfico de burnup aparecerá aquí después de que comience el sprint.
               heading: No hay trabajo para mostrar
             not_started_without_estimated_hours:
               description: El gráfico de avance aparecerá aquí después de que comience el sprint, una vez que el sprint contenga paquetes de trabajo con tiempo estimado.
-              heading: No work to display
+              heading: No hay trabajo para mostrar
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: El gráfico de avance aparecerá aquí después de que comience el sprint, cuando el sprint contenga paquetes de trabajo con story points estimados.
+              heading: No hay trabajo para mostrar
             too_long:
               description: La duración del sprint ha superado el límite de 1 año del intervalo de tiempo del gráfico de burnup.
               heading: No hay gráfico para mostrar
@@ -339,6 +339,9 @@ es:
               one: Gráfico de barras del tiempo estimado comprometido y completado del último sprint.
               other: Gráfico de barras del tiempo estimado comprometido y completado de los últimos %{count} sprints.
           summary_average: 'Velocidad media: %{average}.'
+          summary_story_points:
+            one: "%{value} punto de historia"
+            other: "%{value} puntos de historia"
           title: Gráfico de velocidad
           velocity: "%{sprint}:"
           y_axis_title:
@@ -385,7 +388,7 @@ es:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: Los paquetes de trabajo que se añadan después de que comience el sprint aparecerán aquí.
               not_started:
                 description: Los paquetes de trabajo añadidos aparecerán aquí una vez que comience el sprint.
             title: Aumento del alcance tras el inicio del sprint
@@ -401,7 +404,7 @@ es:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: Los paquetes de trabajo que se quiten después de que comience el sprint aparecerán aquí.
               not_started:
                 description: Los paquetes de trabajo eliminados aparecerán aquí una vez que comience el sprint.
             title: Reducción del alcance tras el inicio del sprint
@@ -438,7 +441,7 @@ es:
       one: "%{count} punto de historia"
       other: "%{count} puntos de historia"
     types_and_statuses: Tipos y estados
-    unassigned: No asignado
+    unassigned: Sin asignar
     user_preference:
       button_update_backlogs: Actualizar módulo de trabajos pendientes
       header_backlogs: Módulo de trabajos pendientes
@@ -451,7 +454,7 @@ es:
         move_to_sprint: Mover al sprint
         no_batch_actions: No hay acciones disponibles para los paquetes de trabajo seleccionados.
         stale_selection: La selección ha cambiado. Actualícela antes de mover paquetes de trabajo.
-    work_package_is_closed: El paquete de trabajo esta terminado, cuando
+    work_package_is_closed: El paquete de trabajo está terminado, cuando
     work_packages:
       add_existing_dialog:
         invalid_target: El destino al que quieres añadir no es válido.
@@ -499,7 +502,7 @@ es:
   label_backlogs: Backlogs
   label_burndown_chart: Diagrama Burndown
   label_inbox: Bandeja de entrada
-  label_points_burn_down: Abajo
+  label_points_burn_down: Reducción
   label_points_burn_up: Arriba
   label_sprint_board: Tablero Sprint
   label_sprint_edit: Editar sprint

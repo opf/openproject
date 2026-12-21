@@ -129,6 +129,7 @@ export class AddExistingPaneComponent extends UntilDestroyedMixin implements OnI
     );
 
   text = {
+    title: this.I18n.t('js.team_planner.add_existing_title'),
     empty_state: this.I18n.t('js.team_planner.quick_add.empty_state'),
     placeholder: this.I18n.t('js.team_planner.quick_add.search_placeholder'),
     no_results: this.I18n.t('js.autocompleter.notFoundText'),

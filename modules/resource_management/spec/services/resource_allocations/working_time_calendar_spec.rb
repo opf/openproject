@@ -118,6 +118,25 @@ RSpec.describe ResourceAllocations::WorkingTimeCalendar do
     end
   end
 
+  context "when working hours are passed in" do
+    let(:working_hours) { [build(:user_working_hours, user:, valid_from: Date.new(2025, 1, 1), monday: 240)] }
+
+    subject(:calendar) { described_class.new(user:, range:, working_hours:) }
+
+    it "uses the given records rather than the stored ones" do
+      expect(calendar.capacity_on(monday)).to eq(240)
+    end
+  end
+
+  context "when non-working ranges are passed in" do
+    subject(:calendar) { described_class.new(user:, range:, non_working_ranges: [monday..monday]) }
+
+    it "uses the given ranges rather than querying the user's non-working times" do
+      expect(calendar.capacity_on(monday)).to eq(0)
+      expect(calendar.capacity_on(Date.new(2026, 1, 6))).to eq(480)
+    end
+  end
+
   it "ignores the system working_days setting", with_settings: { working_days: [6] } do
     expect(calendar.capacity_on(monday)).to eq(480) # a Monday, despite the setting saying only Saturday
     expect(calendar.capacity_on(saturday)).to eq(0) # the user works zero Saturday minutes

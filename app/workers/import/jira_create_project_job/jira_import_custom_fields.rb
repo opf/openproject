@@ -32,13 +32,17 @@ module Import
     module JiraImportCustomFields
       JIRA_IMPORT_GROUP_KEY = "Jira import"
       SYSTEM_FIELD_CUSTOM_FIELDS = {
-        "resolutiondate" => { name: "Resolution Date", field_format: "datetime" }
+        "resolutiondate" => { name: "Resolution Date", field_format: "datetime" },
+        "environment" => { name: "Environment", field_format: "text" },
+        "votes" => { name: "Votes migrated from Jira", field_format: "int" }
       }.freeze
 
       def create_system_field_custom_fields
+        import_issues = Import::JiraIssue.where(jira_import_id: @jira_import.id)
+
         SYSTEM_FIELD_CUSTOM_FIELDS.each do |field, options|
           next if exclude_system_field?(field)
-          next unless Import::JiraIssue.where(jira_import_id: @jira_import.id).with_field_set(field).any?
+          next unless system_field_used?(import_issues, field)
 
           OpenProject::Mutex.with_advisory_lock(@jira_import, lock_key) do
             find_or_create_system_field_custom_field(field, **options)
@@ -48,6 +52,18 @@ module Import
 
       def exclude_system_field?(field)
         field == "resolutiondate" && @jira_import.exclude_resolution_fields?
+      end
+
+      def system_field_used?(issues, field)
+        (field == "votes" ? issues.with_votes : issues.with_field_set(field)).exists?
+      end
+
+      def system_field_value(jira_issue, field)
+        if field == "votes"
+          jira_issue.payload.dig("fields", "votes", "votes")&.nonzero?
+        else
+          jira_issue.payload.dig("fields", field)
+        end
       end
 
       def system_field_custom_field(field_key)
@@ -103,6 +119,7 @@ module Import
       end
 
       def build_registry_entries_for_field(jira_field)
+        return [] if Import::JiraAgileFields::StoryPoints.field?(jira_field)
         return [] unless JiraImportCustomFieldBuilder.supported?(jira_field)
 
         if multicheckbox_field?(jira_field)
@@ -369,7 +386,7 @@ module Import
       end
 
       def reuse_custom_field(custom_field, jira_field)
-        Rails.logger.tagged("jira_object_type:customField", "jira_object_id_or_name:#{custom_field.name}") do
+        with_log_context(jira_object_type: "customField", jira_object_id_or_name: custom_field.name) do
           Rails.logger.debug "Reusing custom field"
         end
         create_reference!(op_leg: custom_field, jira_leg: jira_field, jira_import: @jira_import, uses_existing: true)
@@ -390,16 +407,14 @@ module Import
       end
 
       def create_work_package_custom_field(error_name:, **params)
-        Rails.logger.tagged("jira_object_type:customField", "jira_object_id_or_name:#{params[:name]}") do
+        with_log_context(jira_object_type: "customField", jira_object_id_or_name: params[:name]) do
           Rails.logger.debug "Creating custom field"
           service_call = CustomFields::CreateService
             .new(user: @system_user)
             .call(type: "WorkPackageCustomField", is_required: false, is_for_all: false, **params)
           return service_call.result if service_call.success?
 
-          message = I18n.t("admin.jira.errors.custom_field_creation_failed", name: error_name, message: service_call.message)
-          Rails.logger.error message
-          raise message
+          raise I18n.t("admin.jira.errors.custom_field_creation_failed", name: error_name, message: service_call.message)
         end
       end
 

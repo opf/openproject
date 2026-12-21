@@ -79,8 +79,8 @@ fa:
         time_entry:
           attributes:
             base:
-              cannot_edit_time_entry: You don't have permissions to edit this time entry.
-              cannot_log_for_this_work_package: You don't have permissions to log time for this work package.
+              cannot_edit_time_entry: اجازه ویرایش این رکورد ثبت زمان را ندارید.
+              cannot_log_for_this_work_package: اجازه ثبت زمان برای این بسته کاری را ندارید.
             entity:
               blank: "«ثبت‌شده برای» نمی‌تواند خالی باشد."
               format: "%{message}"
@@ -98,7 +98,7 @@ fa:
               invalid_time: زمان نامعتبر است. زمان باید بین 00:00 و 23:59 باشد.
             user_id:
               format: "%{message}"
-              no_access_to_entity: The selected user doesn't have access to this work package.
+              no_access_to_entity: کاربر انتخاب‌شده به این بسته کاری دسترسی ندارد.
           duplicate_ongoing: تایمر دیگری در حال اجراست. در هر لحظه فقط یک تایمر می‌تواند فعال باشد.
         work_package:
           is_not_a_valid_target_for_cost_entries: پکیج‌کاری شماره %{id} به عنوان مقصد معتبری برای تخصیص موارد هزینه نمی‌باشد.

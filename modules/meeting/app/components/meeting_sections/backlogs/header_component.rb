@@ -62,7 +62,7 @@ module MeetingSections
     end
 
     def edit_enabled?
-      !@meeting.closed? && User.current.allowed_in_project?(:manage_agendas, @meeting.project)
+      @backlog.agenda_editable?
     end
 
     def clear_action_item(menu)

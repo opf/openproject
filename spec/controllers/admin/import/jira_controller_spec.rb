@@ -42,8 +42,12 @@ RSpec.describe Admin::Import::JiraController do
     }
   end
 
+  let(:connection_check) { ServiceResult.success(result: instance_double(HealthReport, unhealthy?: false, warning?: false)) }
+
   before do
     login_as(admin)
+    allow(Import::Jiras::CheckConnectionService).to receive(:new)
+      .and_return(instance_double(Import::Jiras::CheckConnectionService, call: connection_check))
   end
 
   describe "authorization" do
@@ -81,11 +85,6 @@ RSpec.describe Admin::Import::JiraController do
 
     it "returns forbidden for DELETE #destroy" do
       delete :destroy, params: { id: jira.id }
-      expect(response).to have_http_status(:forbidden)
-    end
-
-    it "returns forbidden for DELETE #clear_credential" do
-      delete :clear_credential, params: { id: jira.id, field: "personal_access_token" }
       expect(response).to have_http_status(:forbidden)
     end
 
@@ -218,6 +217,39 @@ RSpec.describe Admin::Import::JiraController do
         expect(Import::Jiras::CreateService).to have_received(:new).with(user: admin)
         expect(create_service).to have_received(:call)
       end
+
+      it "checks the connection of the saved configuration" do
+        post :create, params: { import_jira: jira_params }
+        expect(Import::Jiras::CheckConnectionService).to have_received(:new).with(jira)
+      end
+
+      context "when the connection check fails" do
+        let(:connection_check) { ServiceResult.failure(result: instance_double(HealthReport, id: 42, unhealthy?: true)) }
+
+        it "opens the failed connection check on the edit page of the saved configuration" do
+          post :create, params: { import_jira: jira_params }
+
+          expect(response).to redirect_to(edit_admin_import_jira_path(jira))
+          expect(flash[:op_modal]).to eq(component: Admin::Import::Jira::ConnectionCheckDialogComponent.name,
+                                         parameters: { health_report_id: 42 })
+          expect(flash[:notice]).to be_nil
+        end
+      end
+
+      context "when the connection check warns" do
+        let(:connection_check) do
+          ServiceResult.success(result: instance_double(HealthReport, id: 43, unhealthy?: false, warning?: true))
+        end
+
+        it "opens the warning on the edit page of the saved configuration" do
+          post :create, params: { import_jira: jira_params }
+
+          expect(response).to redirect_to(edit_admin_import_jira_path(jira))
+          expect(flash[:op_modal]).to eq(component: Admin::Import::Jira::ConnectionCheckDialogComponent.name,
+                                         parameters: { health_report_id: 43 })
+          expect(flash[:notice]).to be_nil
+        end
+      end
     end
 
     context "when creation fails" do
@@ -295,6 +327,85 @@ RSpec.describe Admin::Import::JiraController do
         patch :update, params: { id: jira.id, import_jira: update_params }
         expect(Import::Jiras::UpdateService).to have_received(:new).with(user: admin, model: jira)
         expect(update_service).to have_received(:call)
+      end
+    end
+
+    context "when saving changed connection settings" do
+      let(:jira) { create(:jira, name: "My Jira") }
+
+      before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
+
+      it "checks the connection of the saved configuration" do
+        patch :update, params: { id: jira.id, import_jira: { url: "https://updated.example.com" } }
+
+        expect(Import::Jiras::CheckConnectionService).to have_received(:new).with(jira)
+        expect(flash[:notice]).to eq(I18n.t(:notice_successful_update))
+        expect(response).to redirect_to(admin_import_jira_path(jira.id))
+      end
+
+      context "when the connection check fails" do
+        let(:connection_check) { ServiceResult.failure(result: instance_double(HealthReport, id: 42, unhealthy?: true)) }
+
+        it "opens the failed connection check on the edit page" do
+          patch :update, params: { id: jira.id, import_jira: { url: "https://updated.example.com" } }
+
+          expect(response).to redirect_to(edit_admin_import_jira_path(jira))
+          expect(flash[:op_modal]).to eq(component: Admin::Import::Jira::ConnectionCheckDialogComponent.name,
+                                         parameters: { health_report_id: 42 })
+          expect(flash[:notice]).to be_nil
+        end
+      end
+    end
+
+    context "when saving a configuration whose credential was deleted" do
+      let(:jira) { create(:jira, personal_access_token: nil) }
+      let(:connection_check) { ServiceResult.failure(result: instance_double(HealthReport, id: 42, unhealthy?: true)) }
+
+      before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
+
+      it "checks the connection and opens the failed check" do
+        patch :update, params: { id: jira.id, import_jira: { name: "Renamed" } }
+
+        expect(Import::Jiras::CheckConnectionService).to have_received(:new).with(jira)
+        expect(response).to redirect_to(edit_admin_import_jira_path(jira))
+        expect(flash[:op_modal]).to eq(component: Admin::Import::Jira::ConnectionCheckDialogComponent.name,
+                                       parameters: { health_report_id: 42 })
+      end
+    end
+
+    context "when saving only a new name" do
+      let(:jira) { create(:jira, personal_access_token: "stored_token") }
+
+      before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
+
+      it "saves without checking the connection and keeps the stored token" do
+        patch :update, params: { id: jira.id, import_jira: { name: "Renamed" } }
+
+        expect(Import::Jiras::CheckConnectionService).not_to have_received(:new)
+        expect(jira.reload.name).to eq("Renamed")
+        expect(jira.personal_access_token).to eq("stored_token")
+        expect(flash[:notice]).to eq(I18n.t(:notice_successful_update))
+        expect(response).to redirect_to(admin_import_jira_path(jira.id))
+      end
+    end
+
+    context "when saving a cleared token field" do
+      before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
+
+      it "deletes the stored token" do
+        patch :update, params: { id: jira.id, import_jira: { personal_access_token: "" } }
+
+        expect(jira.reload.personal_access_token).to be_nil
+      end
+    end
+
+    context "when saving a new token" do
+      before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
+
+      it "stores the new token" do
+        patch :update, params: { id: jira.id, import_jira: { personal_access_token: "new_token" } }
+
+        expect(jira.reload.personal_access_token).to eq("new_token")
       end
     end
 
@@ -399,21 +510,6 @@ RSpec.describe Admin::Import::JiraController do
         expect(assigns(:jira)).to eq(jira)
       end
     end
-
-    describe "#jira_params" do
-      it "permits name, url, and personal_access_token" do
-        post :create, params: {
-          import_jira: {
-            name: "Test",
-            url: "https://test.example.com",
-            personal_access_token: "token",
-            unauthorized_param: "should_not_be_included"
-          }
-        }
-        # The service will be called without the unauthorized param
-        # This is tested indirectly through the create action tests
-      end
-    end
   end
 
   describe "layout and menu" do
@@ -423,377 +519,102 @@ RSpec.describe Admin::Import::JiraController do
     end
   end
 
-  describe "DELETE #clear_credential" do
-    let(:jira_with_token) { create(:jira, personal_access_token: "secret_token") }
-    let(:jira_with_basic_auth) { create(:jira, auth_method: "basic", basic_auth_username: "user", basic_auth_password: "pass") }
+  describe "#test_connection", :webmock do
+    include_context "with Jira connection stubs"
 
-    it "deletes the personal access token" do
-      delete :clear_credential, params: { id: jira_with_token.id, field: "personal_access_token" }
-      expect(jira_with_token.reload.personal_access_token).to be_nil
-    end
+    let(:form_values) { { url:, auth_method: "bearer", personal_access_token: "token" } }
 
-    it "deletes the basic auth password" do
-      delete :clear_credential, params: { id: jira_with_basic_auth.id, field: "basic_auth_password" }
-      expect(jira_with_basic_auth.reload.basic_auth_password).to be_nil
-    end
-
-    it "sets a success flash message for personal_access_token" do
-      delete :clear_credential, params: { id: jira_with_token.id, field: "personal_access_token" }
-      expect(flash[:notice]).to eq(I18n.t(:"admin.jira.personal_access_token_deleted"))
-    end
-
-    it "sets a success flash message for basic_auth_password" do
-      delete :clear_credential, params: { id: jira_with_basic_auth.id, field: "basic_auth_password" }
-      expect(flash[:notice]).to eq(I18n.t(:"admin.jira.basic_auth_password_deleted"))
-    end
-
-    it "does not clear unauthorized fields" do
-      jira_with_token.update!(name: "Original Name")
-      delete :clear_credential, params: { id: jira_with_token.id, field: "name" }
-      expect(jira_with_token.reload.name).to eq("Original Name")
-    end
-
-    it "redirects to edit page" do
-      delete :clear_credential, params: { id: jira_with_token.id, field: "personal_access_token" }
-      expect(response).to redirect_to(edit_admin_import_jira_path(jira_with_token))
-    end
-
-    it "returns see_other status" do
-      delete :clear_credential, params: { id: jira_with_token.id, field: "personal_access_token" }
-      expect(response).to have_http_status(:see_other)
-    end
-
-    context "when jira does not exist" do
-      it "returns 404" do
-        delete :clear_credential, params: { id: 999_999, field: "personal_access_token" }
-        expect(response).to have_http_status(:not_found)
+    def test_connection(values = form_values, jira: nil)
+      if jira
+        patch :test_connection, params: { id: jira.id, import_jira: values }, format: :turbo_stream
+      else
+        post :test_connection, params: { import_jira: values }, format: :turbo_stream
       end
     end
-  end
 
-  describe "POST #test_connection" do
-    let(:jira_client) { instance_double(Import::JiraClient) }
-    let(:administrator) { true }
+    it "streams the connection check of the form values" do
+      test_connection
 
-    before do
-      allow(Import::JiraClient).to receive(:new).and_return(jira_client)
-      allow(jira_client).to receive(:administrator?).and_return(administrator)
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(Admin::Import::Jira::ConnectionCheckComponent.wrapper_key)
+      expect(response.body).to include(I18n.t("admin.jira.connection_check.form_values_checked"))
+      expect(response.body).to include(I18n.t("health_reports.common.checks.success"))
     end
 
-    context "with bearer auth" do
-      let(:server_info) do
-        {
-          "serverTitle" => "My Jira Server",
-          "version" => "9.0.0"
-        }
-      end
+    it "does not store the report" do
+      expect { test_connection }.not_to change(HealthReport, :count)
+    end
 
+    context "when the Jira user is not an administrator" do
+      let(:administrator) { false }
+
+      it "reports the failed check" do
+        test_connection
+
+        expect(response.body).to include("ERR_NOT_ADMINISTRATOR")
+        expect(response.body).to include(I18n.t("admin.jira.connection_check.errors.not_administrator"))
+      end
+    end
+
+    context "when the check fails unexpectedly" do
       before do
-        allow(jira_client).to receive(:server_info).and_return(server_info)
+        allow(OpenProject.logger).to receive(:error)
+        stub_request(:get, "#{url}/rest/api/2/serverInfo").to_raise(RuntimeError.new("unexpected"))
       end
 
-      it "returns a success message" do
-        post :test_connection,
-             params: { url: "https://jira.example.com", auth_method: "bearer", personal_access_token: "token" },
-             format: :turbo_stream
+      it "reports the error and shows a generic message instead of failing the request" do
+        test_connection
+
         expect(response).to have_http_status(:ok)
-        expect(response.body).to include(I18n.t(:"admin.jira.test.success", server: "My Jira Server", version: "9.0.0"))
-      end
-
-      it "creates Import::JiraClient with bearer credentials" do
-        post :test_connection,
-             params: { url: "https://jira.example.com", auth_method: "bearer", personal_access_token: "token" },
-             format: :turbo_stream
-        expect(Import::JiraClient).to have_received(:new).with(
-          url: "https://jira.example.com",
-          auth_method: "bearer",
-          personal_access_token: "token",
-          basic_auth_username: nil,
-          basic_auth_password: nil
-        )
-      end
-
-      context "when the token does not belong to a Jira administrator" do
-        let(:administrator) { false }
-
-        it "asks for an admin token" do
-          post :test_connection,
-               params: { url: "https://jira.example.com", auth_method: "bearer", personal_access_token: "token" },
-               format: :turbo_stream
-          expect(response.body).to include(I18n.t(:"admin.jira.test.not_administrator.bearer"))
-          expect(response.body).not_to include(I18n.t(:"admin.jira.test.success", server: "My Jira Server", version: "9.0.0"))
-        end
+        expect(response.body).to include(I18n.t("js.error.internal"))
+        expect(OpenProject.logger).to have_received(:error)
+          .with("Testing the Jira connection failed", exception: an_instance_of(RuntimeError))
       end
     end
 
-    context "with basic auth" do
-      let(:server_info) do
-        {
-          "serverTitle" => "My Jira Server",
-          "version" => "9.0.0"
-        }
-      end
+    context "when the URL is invalid" do
+      it "reports the failed check without asking Jira" do
+        test_connection(form_values.merge(url: "ftp://jira.example.com"))
 
-      before do
-        allow(jira_client).to receive(:server_info).and_return(server_info)
+        expect(response.body).to include("ERR_INVALID_URL")
+        expect(myself_request).not_to have_been_requested
       end
+    end
 
-      it "returns a success message" do
-        post :test_connection,
-             params: {
-               url: "https://jira.example.com",
-               auth_method: "basic",
-               basic_auth_username: "user",
-               basic_auth_password: "pass"
-             },
-             format: :turbo_stream
+    context "with an existing configuration" do
+      let(:jira) { create(:jira, name: "My Jira", url:, personal_access_token: "stored_token") }
+
+      it "uses the stored token when the token field is not sent" do
+        test_connection(form_values.except(:personal_access_token), jira:)
+
         expect(response).to have_http_status(:ok)
-        expect(response.body).to include(I18n.t(:"admin.jira.test.success", server: "My Jira Server", version: "9.0.0"))
+        expect(WebMock).to have_requested(:get, "#{url}/rest/api/2/serverInfo")
+          .with(headers: { "Authorization" => "Bearer stored_token" })
       end
 
-      it "creates Import::JiraClient with basic auth credentials" do
-        post :test_connection,
-             params: {
-               url: "https://jira.example.com",
-               auth_method: "basic",
-               basic_auth_username: "user",
-               basic_auth_password: "pass"
-             },
-             format: :turbo_stream
-        expect(Import::JiraClient).to have_received(:new).with(
-          url: "https://jira.example.com",
-          auth_method: "basic",
-          personal_access_token: nil,
-          basic_auth_username: "user",
-          basic_auth_password: "pass"
-        )
+      it "reports the missing token when the token field was cleared" do
+        test_connection(form_values.merge(personal_access_token: ""), jira:)
+
+        expect(response.body).to include("ERR_PERSONAL_ACCESS_TOKEN_MISSING")
       end
 
-      context "when the user is not a Jira administrator" do
-        let(:administrator) { false }
+      it "does not save the form values" do
+        test_connection(form_values.merge(name: "Renamed"), jira:)
 
-        it "asks for a Jira administrator" do
-          post :test_connection,
-               params: {
-                 url: "https://jira.example.com",
-                 auth_method: "basic",
-                 basic_auth_username: "user",
-                 basic_auth_password: "pass"
-               },
-               format: :turbo_stream
-          expect(response.body).to include(I18n.t(:"admin.jira.test.not_administrator.basic"))
-        end
+        expect(jira.reload.name).to eq("My Jira")
       end
     end
 
-    context "when using stored credentials from existing jira" do
-      let(:jira_with_token) { create(:jira, personal_access_token: "stored_token") }
-      let(:jira_with_basic) do
-        create(:jira, auth_method: "basic", personal_access_token: nil, basic_auth_username: "user",
-                      basic_auth_password: "stored_pass")
-      end
-      let(:server_info) { { "serverTitle" => "Jira", "version" => "9.0" } }
-
-      before do
-        allow(jira_client).to receive(:server_info).and_return(server_info)
+    context "with an existing basic auth configuration" do
+      let(:jira) do
+        create(:jira, :with_basic_auth, url:, basic_auth_username: "user", basic_auth_password: "stored_pass")
       end
 
-      it "uses the stored token when personal_access_token param is blank" do
-        post :test_connection,
-             params: {
-               jira_id: jira_with_token.id,
-               url: "https://jira.example.com",
-               auth_method: "bearer",
-               personal_access_token: ""
-             },
-             format: :turbo_stream
-        expect(Import::JiraClient).to have_received(:new).with(
-          url: "https://jira.example.com",
-          auth_method: "bearer",
-          personal_access_token: "stored_token",
-          basic_auth_username: nil,
-          basic_auth_password: nil
-        )
-      end
+      it "uses the stored password when the password field is not sent" do
+        test_connection({ url:, auth_method: "basic", basic_auth_username: "user" }, jira:)
 
-      it "uses the stored basic auth password when param is blank" do
-        post :test_connection,
-             params: {
-               jira_id: jira_with_basic.id,
-               url: "https://jira.example.com",
-               auth_method: "basic",
-               basic_auth_username: "user",
-               basic_auth_password: ""
-             },
-             format: :turbo_stream
-        expect(Import::JiraClient).to have_received(:new).with(
-          url: "https://jira.example.com",
-          auth_method: "basic",
-          personal_access_token: nil,
-          basic_auth_username: "user",
-          basic_auth_password: "stored_pass"
-        )
-      end
-    end
-
-    context "when server_info response has missing fields" do
-      before do
-        allow(jira_client).to receive(:server_info).and_return({})
-      end
-
-      it "uses fallback values" do
-        post :test_connection,
-             params: {
-               url: "https://jira.example.com",
-               auth_method: "bearer",
-               personal_access_token: "token"
-             },
-             format: :turbo_stream
-        expect(response.body).to include(I18n.t(:"admin.jira.test.success", server: Import::Jira.model_name, version: "?"))
-      end
-    end
-
-    context "when server_info returns non-hash" do
-      before do
-        allow(jira_client).to receive(:server_info).and_return(nil)
-      end
-
-      it "returns a failed message" do
-        post :test_connection,
-             params: {
-               url: "https://jira.example.com",
-               auth_method: "bearer",
-               personal_access_token: "token"
-             },
-             format: :turbo_stream
-        expect(response.body).to include(I18n.t(:"admin.jira.test.failed"))
-      end
-    end
-
-    context "when URL is invalid" do
-      it "returns an invalid URL error" do
-        post :test_connection, params: { url: "not-a-valid-url", auth_method: "bearer", personal_access_token: "token" },
-                               format: :turbo_stream
-        expect(response.body).to include(I18n.t(:"admin.jira.test.invalid_url"))
-      end
-
-      it "rejects ftp URLs" do
-        post :test_connection, params: { url: "ftp://jira.example.com", auth_method: "bearer", personal_access_token: "token" },
-                               format: :turbo_stream
-        expect(response.body).to include(I18n.t(:"admin.jira.test.invalid_url"))
-      end
-    end
-
-    context "when Import::JiraClient raises ConnectionError" do
-      before do
-        allow(jira_client).to receive(:server_info).and_raise(Import::JiraClient::ConnectionError.new("Connection refused"))
-      end
-
-      it "returns a connection error message" do
-        post :test_connection,
-             params: {
-               url: "https://jira.example.com",
-               auth_method: "bearer",
-               personal_access_token: "token"
-             },
-             format: :turbo_stream
-        expect(response.body).to include(I18n.t(:"admin.jira.test.connection_error", message: "Connection refused"))
-      end
-    end
-
-    context "when Import::JiraClient raises ParseError" do
-      before do
-        allow(jira_client).to receive(:server_info).and_raise(Import::JiraClient::ParseError.new("Invalid JSON"))
-      end
-
-      it "returns a parse error message" do
-        post :test_connection,
-             params: {
-               url: "https://jira.example.com",
-               auth_method: "bearer",
-               personal_access_token: "token"
-             },
-             format: :turbo_stream
-        expect(response.body).to include(I18n.t(:"admin.jira.test.parse_error"))
-      end
-    end
-
-    context "when Import::JiraClient raises ApiError" do
-      before do
-        allow(jira_client).to receive(:server_info).and_raise(
-          Import::JiraClient::ApiError.new("Unauthorized", status: 401, response_body: "", response_headers: {})
-        )
-      end
-
-      it "returns an API error message" do
-        post :test_connection,
-             params: {
-               url: "https://jira.example.com",
-               auth_method: "bearer",
-               personal_access_token: "token"
-             },
-             format: :turbo_stream
-        expect(response.body).to include(I18n.t(:"admin.jira.test.api_error", status: 401))
-      end
-    end
-
-    context "when Import::JiraClient raises Error" do
-      before do
-        allow(Import::JiraClient).to receive(:new).and_raise(Import::JiraClient::Error.new("Missing credentials"))
-      end
-
-      it "returns the error message" do
-        post :test_connection, params: { url: "https://jira.example.com", auth_method: "bearer", personal_access_token: "" },
-                               format: :turbo_stream
-        expect(response.body).to include("Missing credentials")
-      end
-    end
-
-    context "when an unexpected error occurs" do
-      before do
-        allow(jira_client).to receive(:server_info).and_raise(StandardError.new("Unexpected"))
-        allow(Rails.logger).to receive(:error)
-      end
-
-      it "returns a generic error message" do
-        post :test_connection,
-             params: { url: "https://jira.example.com", auth_method: "bearer", personal_access_token: "token" },
-             format: :turbo_stream
-        expect(response.body).to include(I18n.t(:"admin.jira.test.error"))
-      end
-
-      it "logs the error" do
-        post :test_connection,
-             params: { url: "https://jira.example.com", auth_method: "bearer", personal_access_token: "token" },
-             format: :turbo_stream
-        expect(Rails.logger).to have_received(:error).with(/Unexpected error testing Jira configuration/)
-      end
-    end
-  end
-
-  describe "PATCH #update with blank token" do
-    let(:update_service) { instance_double(Import::Jiras::UpdateService) }
-    let(:service_result) { ServiceResult.success(result: jira) }
-
-    before do
-      allow(Import::Jiras::UpdateService).to receive(:new)
-        .with(user: admin, model: jira)
-        .and_return(update_service)
-      allow(update_service).to receive(:call).and_return(service_result)
-    end
-
-    it "does not include personal_access_token in params when blank" do
-      patch :update, params: { id: jira.id, import_jira: { name: "Updated", url: "https://example.com", personal_access_token: "" } }
-      expect(update_service).to have_received(:call) do |args|
-        expect(args).not_to have_key(:personal_access_token)
-        expect(args).not_to have_key("personal_access_token")
-      end
-    end
-
-    it "includes personal_access_token when provided" do
-      patch :update, params: { id: jira.id, import_jira: { name: "Updated", url: "https://example.com", personal_access_token: "new_token" } }
-      expect(update_service).to have_received(:call) do |args|
-        expect(args["personal_access_token"]).to eq("new_token")
+        expect(WebMock).to have_requested(:get, "#{url}/rest/api/2/serverInfo")
+          .with(basic_auth: %w[user stored_pass])
       end
     end
   end

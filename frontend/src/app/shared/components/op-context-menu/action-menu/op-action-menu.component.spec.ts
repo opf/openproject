@@ -38,6 +38,12 @@ import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.di
 import { OpActionMenuComponent } from './op-action-menu.component';
 import type { ActionMenuElement } from '@openproject/primer-view-components/app/components/primer/alpha/action_menu/action_menu_element';
 import { OpActionMenuTriggerDirective } from './op-action-menu-trigger.directive';
+import {
+  ChevronDownIconComponent,
+  LockIconComponent,
+  MoveToTopIconComponent,
+  OpArrowInIconComponent,
+} from '@openproject/octicons-angular';
 
 describe('OpActionMenuComponent', () => {
   let fixture:ComponentFixture<OpActionMenuComponent>;
@@ -51,10 +57,10 @@ describe('OpActionMenuComponent', () => {
     { divider: true },
     {
       linkText: 'Move',
-      octicon: 'op-arrow-in',
+      octicon: OpArrowInIconComponent,
       children: [
-        { linkText: 'Move to top', octicon: 'move-to-top', disabled: true, onClick: () => { clicked.push('top'); return true; } },
-        { linkText: 'Move down', octicon: 'chevron-down', onClick: () => { clicked.push('down'); return true; } },
+        { linkText: 'Move to top', octicon: MoveToTopIconComponent, disabled: true, onClick: () => { clicked.push('top'); return true; } },
+        { linkText: 'Move down', octicon: ChevronDownIconComponent, onClick: () => { clicked.push('down'); return true; } },
         { linkText: 'Hidden child', hidden: true, onClick: () => true },
       ],
     },
@@ -103,19 +109,29 @@ describe('OpActionMenuComponent', () => {
     expect(item).not.toHaveClass('__hl_uppercase');
   });
 
+  it('renders the leading Octicon and a chevron on a submenu item', () => {
+    const item = within(menu()).getByRole('menuitem', { name: 'Move', hidden: true });
+
+    expect(item.querySelector('.ActionListItem-visual--leading svg[op-arrow-in-icon] path')?.getAttribute('d')).toBeTruthy();
+    expect(item.querySelector('.ActionListItem-visual--trailing svg[chevron-right-icon] path')?.getAttribute('d')).toBeTruthy();
+  });
+
   it('puts octiconClass on the leading Octicon', () => {
-    fixture.componentRef.setInput('items', [{ linkText: 'Locked', octicon: 'lock', octiconClass: '__hl_foreground __hl_status_3' }]);
+    fixture.componentRef.setInput('items', [{ linkText: 'Locked', octicon: LockIconComponent, octiconClass: '__hl_foreground __hl_status_3' }]);
     fixture.detectChanges();
 
     const item = within(menu()).getByRole('menuitem', { name: 'Locked', hidden: true });
 
-    expect(item.querySelector('svg')).toHaveClass('__hl_foreground', '__hl_status_3');
+    const lock = item.querySelector('svg[lock-icon]');
+
+    expect(lock).toHaveClass('octicon-lock', '__hl_foreground', '__hl_status_3');
+    expect(lock?.querySelector('path')?.getAttribute('d')).toBeTruthy();
   });
 
   it('puts dotClass on a dot in the leading visual and aligns its label with Octicon items', async () => {
     fixture.componentRef.setInput('items', [
       { linkText: 'New', dotClass: '__hl_dot __hl_status_1' },
-      { linkText: 'Locked', octicon: 'lock' },
+      { linkText: 'Locked', octicon: LockIconComponent },
     ]);
     await open();
 
@@ -130,7 +146,7 @@ describe('OpActionMenuComponent', () => {
   it('centers a leading dot where Octicon items center their icon', async () => {
     fixture.componentRef.setInput('items', [
       { linkText: 'New', dotClass: '__hl_dot __hl_status_1' },
-      { linkText: 'Locked', octicon: 'lock' },
+      { linkText: 'Locked', octicon: LockIconComponent },
     ]);
     await open();
 
@@ -201,7 +217,7 @@ describe('OpActionMenuComponent', () => {
 
     const checked = within(menu()).getByRole('menuitemcheckbox', { name: 'Checked' });
     const unchecked = within(menu()).getByRole('menuitemcheckbox', { name: 'Unchecked' });
-    const checkmark = (item:HTMLElement) => item.querySelector<SVGElement>('.ActionListItem-singleSelectCheckmark')!;
+    const checkmark = (item:HTMLElement) => item.querySelector<SVGElement>('svg[check-icon].ActionListItem-singleSelectCheckmark')!;
 
     expect(checkmark(checked)).toHaveClass('octicon-check');
     expect(checkmark(checked)).toBeVisible();

@@ -75,10 +75,10 @@ ca:
         text: |
           Consulteu els projectes de demostració per començar amb alguns exemples.
 
-          * [(Demo) Projecte de construcció]({{opSetting:base_url}}/projects/demo-construction-project): planificació, procés BIM, gestió de BCF i construcció, tot d'un cop d'ull.
-              * [(Demo) Planificació i construcció]({{opSetting:base_url}}/projects/demo-planning-constructing-project): planificació clàssica i gestió de la construcció.
-              * [(Demo) Projecte BIM]({{opSetting:base_url}}/projects/demo-bim-project): procés i coordinació BIM.
-                  * [(Demo) Gestió de BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project): gestió de BCF.
+          * [(Demo) Projecte de construcció]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project): planificació, procés BIM, gestió de BCF i construcció, tot d'un cop d'ull.
+              * [(Demo) Planificació i construcció]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): planificació clàssica i gestió de la construcció.
+              * [(Demo) Projecte BIM]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): procés i coordinació BIM.
+                  * [(Demo) Gestió de BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project): gestió de BCF.
 
           També podeu crear un [projecte nou]({{opSetting:base_url}}/projects/new) en blanc.
 
@@ -120,25 +120,25 @@ ca:
                 options:
                   name: Primers passos
                   text: |
-                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
+                    Ens alegra que us hi hàgiu unit! Us suggerim que proveu unes quantes coses per començar amb OpenProject.
 
                     Però abans de començar, heu de saber que aquest projecte d'exemple es divideix en dos projectes diferents:
 
-                    1.  [Projecte de construcció]({{opSetting:base_url}}/projects/demo-planning-constructing-project): aquí trobareu els rols clàssics, alguns fluxos de treball i paquets de treball per al vostre projecte de construcció.
-                    2.  [Creació del model BIM]({{opSetting:base_url}}/projects/demo-bim-project): aquest projecte també ofereix rols, fluxos de treball i paquets de treball, però especialment en el context BIM.
+                    1.  [Projecte de construcció]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): aquí trobareu els rols clàssics, alguns fluxos de treball i paquets de treball per al vostre projecte de construcció.
+                    2.  [Creació del model BIM]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): aquest projecte també ofereix rols, fluxos de treball i paquets de treball, però específicament en el context BIM.
 
                     _Proveu els passos següents:_
 
-                    1.  _Convideu membres nous al vostre projecte_: → Aneu a [Membres]({{opSetting:base_url}}/projects/demo-construction-project/members) a la navegació del projecte.
-                    2.  _Consulteu la feina dels vostres projectes_: → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
-                    3.  _Creeu un paquet de treball nou_: → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/demo-construction-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Creeu i actualitzeu un diagrama de Gantt_: → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
-                    5.  _Activeu més mòduls_: → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/demo-construction-project/settings/modules).
-                    6.  _Consulteu la vista de targetes per tenir una visió general de les vostres incidències BCF:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    7.  _Treballeu amb metodologies àgils? Doneu un cop d'ull als nostres taulers nous:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/demo-construction-project/boards)
+                    1.  _Convideu membres nous al vostre projecte_: → Aneu a [Membres]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members) a la navegació del projecte.
+                    2.  _Vegeu la feina dels vostres projectes_: → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    3.  _Creeu un paquet de treball nou_: → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Creeu i actualitzeu un diagrama de Gantt_: → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    5.  _Activeu més mòduls_: → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules).
+                    6.  _Consulteu la vista de targetes per tenir una visió general de les vostres incidències BCF:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    7.  _Treballeu de manera àgil? Descobriu els nostres taulers nous:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards)
 
                     Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
-                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu amb nosaltres: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membres
@@ -179,21 +179,21 @@ ca:
                 options:
                   name: Primers passos
                   text: |
-                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
+                    Ens alegra que us hi hàgiu unit! Us suggerim que proveu unes quantes coses per començar amb OpenProject.
 
                     Aquí trobareu els rols clàssics, alguns fluxos de treball i paquets de treball per al vostre projecte de construcció.
 
                     _Proveu els passos següents:_
 
-                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/demo-planning-constructing-project/members) a la navegació del projecte.
-                    2.  _Consulteu la feina dels vostres projectes:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
-                    3.  _Creeu un paquet de treball nou:_ → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
-                    5.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/demo-planning-constructing-project/settings/modules).
-                    6.  _Treballeu amb metodologies àgils? Creeu un tauler nou:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/demo-planning-constructing-project/boards)
+                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members) a la navegació del projecte.
+                    2.  _Vegeu la feina dels vostres projectes:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    3.  _Creeu un paquet de treball nou:_ → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    5.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules).
+                    6.  _Treballeu de manera àgil? Creeu un tauler nou:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards)
 
                     Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
-                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu amb nosaltres: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membres
@@ -207,9 +207,9 @@ ca:
             item_0:
               subject: Inici del projecte de construcció
               description: |-
-                La reunió d'inici marca el començament del projecte a la vostra empresa. Totes les persones que formen part d'aquest projecte haurien de ser convidades a la reunió d'inici per a una primera presentació.
+                La reunió d'inici del projecte en marca el començament a la vostra empresa. Totes les persones que formen part d'aquest projecte haurien de ser convidades a la reunió d'inici per a una primera sessió informativa.
 
-                El pas següent podria ser revisar el calendari i ajustar les cites consultant el [diagrama de Gantt]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                El pas següent podria ser consultar el calendari i ajustar les cites mirant el [diagrama de Gantt]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
             item_1:
               subject: Avaluació bàsica
               description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
@@ -433,24 +433,24 @@ ca:
                 options:
                   name: Primers passos
                   text: |
-                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
+                    Ens alegra que us hi hàgiu unit! Us suggerim que proveu unes quantes coses per començar amb OpenProject.
 
-                    Aquest projecte de demostració ofereix rols, fluxos de treball i paquets de treball especialitzats per a BIM.
+                    Aquest projecte de demostració ofereix rols, fluxos de treball i paquets de treball especialitzats en BIM.
 
                     _Proveu els passos següents:_
 
-                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/demo-bim-project/members) a la navegació del projecte.
-                    2.  _Pugeu i visualitzeu models 3D en format IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) a la navegació del projecte.
-                    3.  _Creeu i gestioneu incidències BCF vinculades directament al model IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Crea.
-                    4.  _Consulteu la feina dels vostres projectes:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
-                    5.  _Creeu un paquet de treball nou:_ → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/demo-bim-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    6.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
-                    7.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/demo-bim-project/settings/modules).
-                    8.  _Consulteu la vista de targetes per tenir una visió general de les vostres incidències BCF:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    9.  _Treballeu amb metodologies àgils? Creeu un tauler nou:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/demo-bim-project/boards)
+                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members) a la navegació del projecte.
+                    2.  _Pugeu i visualitzeu models 3D en format IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) a la navegació del projecte.
+                    3.  _Creeu i gestioneu incidències BCF enllaçades directament al model IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Crea.
+                    4.  _Vegeu la feina dels vostres projectes:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    5.  _Creeu un paquet de treball nou:_ → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    6.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    7.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules).
+                    8.  _Consulteu la vista de targetes per tenir una visió general de les vostres incidències BCF:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    9.  _Treballeu de manera àgil? Creeu un tauler nou:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards)
 
                     Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
-                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu amb nosaltres: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membres
@@ -464,9 +464,9 @@ ca:
             item_0:
               subject: Inici del projecte de creació del model BIM
               description: |-
-                La reunió d'inici marca el començament del projecte a la vostra empresa. Tot l'equip del projecte hauria de ser convidat a la reunió d'inici per a una primera presentació.
+                La reunió d'inici del projecte en marca el començament a la vostra empresa. Tot l'equip del projecte hauria de ser convidat a la reunió d'inici per a una primera sessió informativa.
 
-                El pas següent podria ser revisar el calendari i ajustar les cites consultant el [diagrama de Gantt]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                El pas següent podria ser consultar el calendari i ajustar les cites mirant el [diagrama de Gantt]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
             item_1:
               subject: Preparació del projecte
               description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
@@ -709,23 +709,23 @@ ca:
                 options:
                   name: Primers passos
                   text: |
-                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
+                    Ens alegra que us hi hàgiu unit! Us suggerim que proveu unes quantes coses per començar amb OpenProject.
 
                     Aquest projecte de demostració mostra les funcionalitats de gestió de BCF.
 
                     _Proveu els passos següents:_
 
-                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/demo-bcf-management-project/members?show_add_members=true) a la navegació del projecte.
-                    2.  _Pugeu i visualitzeu models 3D en format IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) a la navegació del projecte.
-                    3.  _Creeu i gestioneu incidències BCF vinculades directament al model IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Crea.
-                    4.  _Consulteu els fitxers BCF del vostre projecte:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) a la navegació del projecte.
-                    5.  _Carregueu els vostres fitxers BCF:_ → Aneu a [BCF → Importa.]({{opSetting:base_url}}/projects/demo-bcf-management-project/issues/upload)
-                    6.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) a la navegació del projecte.
-                    7.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls.]({{opSetting:base_url}}/projects/demo-bcf-management-project/settings/modules)
-                    8.  _Us agrada l'enfocament àgil? Creeu un tauler:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/demo-bcf-management-project/boards).
+                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/members?show_add_members=true) a la navegació del projecte.
+                    2.  _Pugeu i visualitzeu models 3D en format IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) a la navegació del projecte.
+                    3.  _Creeu i gestioneu incidències BCF enllaçades directament al model IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Crea.
+                    4.  _Vegeu els fitxers BCF del vostre projecte:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) a la navegació del projecte.
+                    5.  _Carregueu els vostres fitxers BCF:_ → Aneu a [BCF → Importa.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/issues/upload)
+                    6.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) a la navegació del projecte.
+                    7.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/settings/modules)
+                    8.  _Us agrada l'enfocament àgil? Creeu un tauler:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/boards).
 
                     Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
-                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu amb nosaltres: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membres

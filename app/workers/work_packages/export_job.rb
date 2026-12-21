@@ -27,8 +27,6 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "active_storage/filename"
-
 module WorkPackages
   class ExportJob < ::Exports::ExportJob
     self.model = WorkPackage

@@ -470,6 +470,7 @@ export const SuggestionList = styled.div<{ $closing?:boolean }>`
 
 export const SuggestionItem = styled.div<{ $focused:boolean; $selected?:boolean }>`
   display: flex;
+  container-type: inline-size;
   align-items: center;
   gap: ${rowGap};
   /*  The indent is drawn by the level lines rather than by padding, so that

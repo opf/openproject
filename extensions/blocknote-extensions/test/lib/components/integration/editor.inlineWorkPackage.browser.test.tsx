@@ -164,7 +164,7 @@ describe('Inline chip - cancel', () => {
     renderEditor({ onEditor: (instance) => { editor = instance; } });
     await openEditorAndType('Before /');
     await userEvent.click(page.getByText('Link existing work package').first());
-    await expect.element(page.getByPlaceholder(SEARCH_PLACEHOLDER)).toBeVisible();
+    await expect.element(page.getByPlaceholder(SEARCH_PLACEHOLDER)).toHaveFocus();
 
     await userEvent.keyboard('{Escape}');
 

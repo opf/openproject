@@ -45,7 +45,7 @@ module Toasts
     # asserting that none remain.
     def expect_and_dismiss_all_toasters(message: nil, type: :success, wait: 20)
       expect_toast(type:, message:, wait:)
-      wait_for_network_idle(duration: 1) if using_cuprite?
+      wait_for_network_idle(interval: 1) if using_cuprite?
 
       while page.has_css?(".op-toast.-#{type}", wait: 1)
         page.document.synchronize do

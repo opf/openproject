@@ -87,14 +87,6 @@
 # Previous versions had nil. Rails 7.0+ default is 5.
 # Rails.application.config.action_mailer.smtp_timeout = 5
 
-# https://guides.rubyonrails.org/configuring.html#config-active-storage-video-preview-arguments
-# The ActiveStorage video previewer will now use scene change detection to generate
-# better preview images (rather than the previous default of using the first frame
-# of the video).
-# Previous versions used "-y -vframes 1 -f image2".
-# Rails.application.config.active_storage.video_preview_arguments =
-#   "-vf 'select=eq(n\\,0)+eq(key\\,1)+gt(scene\\,0.015),loop=loop=-1:size=2,trim=start_frame=1' -frames:v 1 -f image2"
-
 # https://guides.rubyonrails.org/configuring.html#config-active-record-automatic-scope-inversing
 # Automatically infer `inverse_of` for associations with a scope.
 # Previous versions had false. Rails 7.0+ default is true.
@@ -117,15 +109,6 @@ Rails.application.config.active_record.partial_inserts = false
 # Previous versions had false. Rails 7.0+ default is true.
 # `raise_on_open_redirects` is deprecated in Rails 8.2; use `action_on_open_redirect` instead.
 Rails.application.config.action_controller.action_on_open_redirect = :raise
-
-# https://guides.rubyonrails.org/configuring.html#config-active-storage-variant-processor
-# Change the variant processor for Active Storage.
-# Changing this default means updating all places in your code that
-# generate variants to use image processing macros and ruby-vips
-# operations. See the upgrading guide for detail on the changes required.
-# The `:mini_magick` option is not deprecated; it's fine to keep using it.
-# Previous versions had :mini_magick. Rails 7.0+ default is :vips.
-# Rails.application.config.active_storage.variant_processor = :vips
 
 # https://guides.rubyonrails.org/configuring.html#config-action-controller-wrap-parameters-by-default
 # Enable parameter wrapping for JSON.
@@ -194,16 +177,6 @@ Rails.application.config.action_dispatch.default_headers = {
 # Change the return value of `ActionDispatch::Request#content_type` to the Content-Type header without modification.
 # Previous versions had true. Rails 7.0+ default is false.
 # Rails.application.config.action_dispatch.return_only_request_media_type_on_content_type = false
-
-# https://guides.rubyonrails.org/configuring.html#config-active-storage-multiple-file-field-include-hidden
-# Active Storage `has_many_attached` relationships will default to replacing the current
-# collection instead of appending to it. Thus, to support submitting an empty collection,
-# the `file_field` helper will render an hidden field `include_hidden` by default when
-# `multiple_file_field_include_hidden` is set to `true`.
-# See https://guides.rubyonrails.org/configuring.html#config-active-storage-multiple-file-field-include-hidden
-# for more information.
-# Previous versions had false. Rails 7.0+ default is true.
-# Rails.application.config.active_storage.multiple_file_field_include_hidden = true
 
 # https://guides.rubyonrails.org/configuring.html#config-active-support-disable-to-s-conversion
 # ** Please read carefully, this must be configured in config/application.rb (NOT this file) **

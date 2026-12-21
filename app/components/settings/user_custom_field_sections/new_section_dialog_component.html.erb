@@ -5,6 +5,7 @@
         id: MODAL_ID,
         data: { "keep-open-on-submit": true }
       )
-    ) do %>
+    ) do |dialog| %>
+    <% dialog.with_header(variant: :large) %>
     <%= render(Settings::UserCustomFieldSections::DialogBodyFormComponent.new) %>
 <% end %>

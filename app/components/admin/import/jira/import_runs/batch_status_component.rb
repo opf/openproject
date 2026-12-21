@@ -32,7 +32,7 @@ module Admin::Import::Jira::ImportRuns
     include OpPrimer::ComponentHelpers
     include Admin::Import::Jira::ImportRunsHelper
 
-    JOB_PRIORITY_FOR_IN_PROGRESS_STAGE = Hash.new(999).merge(running: 0, discarded: 1)
+    JOB_PRIORITY_FOR_IN_PROGRESS_STAGE = Hash.new(2).merge(running: 0, discarded: 1, succeeded: 3)
 
     STAGES = [
       { number: 1, icon: :gear },
@@ -58,7 +58,7 @@ module Admin::Import::Jira::ImportRuns
     def call
       return if @batch.blank?
 
-      batch_jobs = @batch._record.jobs.order(:created_at).group_by(&:labels)
+      batch_jobs = @batch._record.jobs.order(:created_at, :id).group_by(&:labels)
       flex_layout(style: "gap: 8px;") do |flex|
         STAGES.each do |stage|
           stage_jobs = batch_jobs[Array("stage_#{stage[:number]}")] || []
@@ -123,7 +123,7 @@ module Admin::Import::Jira::ImportRuns
                   box.with_row do
                     render(Admin::Import::Jira::ImportRuns::JobStatusComponent.new(job:))
                   end
-                  box.with_row(style: "background-color: #FFEBE9;") do
+                  box.with_row(bg: :danger) do
                     flex_layout(style: "gap: 16px;") do |flex|
                       flex.with_row do
                         render(Primer::OpenProject::CollapsibleSection.new(collapsed: true)) do |section|
@@ -139,8 +139,7 @@ module Admin::Import::Jira::ImportRuns
                             if full_backtrace.present?
                               app_backtrace = Rails.backtrace_cleaner.clean(full_backtrace)
                               app_backtrace_html_id_prefix = "job-#{job.id}-application-trace"
-                              render(Primer::Beta::BorderBox.new(style: "background-color: #F6F8FA;", p: 3, border: true,
-                                                                 border_radius: 2)) do |box|
+                              render(Primer::Beta::BorderBox.new(bg: :subtle, p: 3, border: true, border_radius: 2)) do |box|
                                 box.with_row do
                                   # TODO: set label to useful for screen readers text.
                                   render(Primer::Alpha::UnderlinePanels.new(label: "")) do |component|
@@ -204,7 +203,7 @@ module Admin::Import::Jira::ImportRuns
                 end
               end
               if stage_in_progress
-                sorted_stage_jobs = stage_jobs.sort_by { |job| JOB_PRIORITY_FOR_IN_PROGRESS_STAGE[job.status] }
+                sorted_stage_jobs = in_display_order(stage_jobs)
                 shown_jobs = sorted_stage_jobs.first(4)
                 shown_jobs.each do |job|
                   box.with_row do
@@ -238,6 +237,10 @@ module Admin::Import::Jira::ImportRuns
     end
 
     private
+
+    def in_display_order(stage_jobs)
+      stage_jobs.sort_by { |job| [JOB_PRIORITY_FOR_IN_PROGRESS_STAGE[job.status], job.last_status_at, job.id] }
+    end
 
     def jira_project_ids(jobs)
       jobs.filter_map { |job| job.serialized_params.dig("arguments", 1) }.to_set

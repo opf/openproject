@@ -57,8 +57,13 @@ RSpec.describe ProjectQueries::SetAttributesService, type: :model do
   let(:params) { {} }
   let!(:custom_field) do
     build_stubbed(:project_custom_field, id: 1) do |cf|
+      visible_scope = instance_double(ActiveRecord::Relation, pluck: [cf.id])
       allow(ProjectCustomField)
         .to receive(:visible)
+              .and_return(visible_scope)
+      allow(visible_scope)
+        .to receive(:preload)
+              .with(:custom_options)
               .and_return([cf])
     end
   end

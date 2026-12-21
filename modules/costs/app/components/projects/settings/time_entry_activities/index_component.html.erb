@@ -31,7 +31,7 @@ See COPYRIGHT and LICENSE files for more details.
         container: "project-time-entry-activities"
       )
     ) do |list| %>
-  <% list.with_header(title: TimeEntryActivity.model_name.human(count: 2)) %>
+  <% list.with_header(title: TimeEntryActivity.model_name.human(count: 2), title_tag: :h3) %>
 
   <% activities.each do |activity| %>
     <% list.with_item do %>

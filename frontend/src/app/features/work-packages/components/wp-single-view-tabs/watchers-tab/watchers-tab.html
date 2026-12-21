@@ -1,31 +1,23 @@
-<div id="detail-panel-watchers">
-  @if (error) {
-    <div class="op-toast -error"
-      >
-      <div class="op-toast--content">
-        <p [textContent]="text.loadingError"></p>
+<div id="work-package-watchers-container">
+  <turbo-frame [src]="turboFrameSrc" id="work-package-watchers-tab-content" loading="lazy">
+    <div class="Box Box--condensed op-border-box-list op-border-box-list_header-padding-condensed" aria-hidden="true">
+      <div class="Box-header">
+        <div class="SkeletonBox" style="width: 140px; height: 1lh"></div>
       </div>
+      <ul>
+        <li class="Box-row d-flex flex-items-center">
+          <div class="SkeletonBox mr-2" style="width: 20px; height: 20px; border-radius: 50%"></div>
+          <div class="SkeletonBox" style="width: 130px; height: 1lh"></div>
+        </li>
+        <li class="Box-row d-flex flex-items-center">
+          <div class="SkeletonBox mr-2" style="width: 20px; height: 20px; border-radius: 50%"></div>
+          <div class="SkeletonBox" style="width: 170px; height: 1lh"></div>
+        </li>
+        <li class="Box-row d-flex flex-items-center">
+          <div class="SkeletonBox mr-2" style="width: 20px; height: 20px; border-radius: 50%"></div>
+          <div class="SkeletonBox" style="width: 100px; height: 1lh"></div>
+        </li>
+      </ul>
     </div>
-  }
-  <div [hidden]="error">
-    <div class="work-package--watchers form--selected-value--list"
-      [ngClass]="{'-read-only': !allowedToRemove}">
-
-      @for (watcher of watching; track watcher.href) {
-        <op-wp-watcher-entry [watcher]="watcher" />
-      }
-    </div>
-    <div class="work-package--watchers-lookup hide-when-print"
-      [hidden]="!allowedToAdd">
-      <form name="watcherForm" novalidate>
-        <op-user-autocompleter (change)="addWatcher($event)"
-          [url]="availableWatchersPath"
-          [resetOnChange]="true"
-          [focusDirectly]="false"
-          appendTo="body"
-          class="wp-watcher--autocomplete"
-         />
-      </form>
-    </div>
-  </div>
+  </turbo-frame>
 </div>

@@ -106,9 +106,12 @@ module LlmServerHelpers
     )
   end
 
-  # Stubs POST <base_url>/embeddings, returning a vector of the requested size.
+  # Stubs POST <base_url>/embeddings, returning a vector of +dimensions+ size.
+  # With +answer_with_dimensions_from_request+, a request carrying a dimensions
+  # parameter is answered at that size instead.
   def mock_llm_embeddings_response(base_url,
                                    dimensions: 4,
+                                   answer_with_dimensions_from_request: false,
                                    response_code: 200,
                                    body: nil,
                                    timeout: false)
@@ -116,18 +119,21 @@ module LlmServerHelpers
 
     return stub.to_timeout if timeout
 
-    payload = body || {
-      object: "list",
-      model: "bge-m3",
-      data: [{ object: "embedding", index: 0, embedding: Array.new(dimensions) { 0.1 } }],
-      usage: { prompt_tokens: 1, total_tokens: 1 }
-    }
+    stub.to_return do |request|
+      size = (JSON.parse(request.body)["dimensions"] if answer_with_dimensions_from_request) || dimensions
+      payload = body || {
+        object: "list",
+        model: "bge-m3",
+        data: [{ object: "embedding", index: 0, embedding: Array.new(size) { 0.1 } }],
+        usage: { prompt_tokens: 1, total_tokens: 1 }
+      }
 
-    stub.to_return(
-      status: response_code,
-      headers: { "Content-Type" => "application/json" },
-      body: payload.is_a?(String) ? payload : payload.to_json
-    )
+      {
+        status: response_code,
+        headers: { "Content-Type" => "application/json" },
+        body: payload.is_a?(String) ? payload : payload.to_json
+      }
+    end
   end
 
   # example.com resolves publicly, but a spec that needs a literal or private

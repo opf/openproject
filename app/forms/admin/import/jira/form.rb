@@ -29,34 +29,11 @@
 
 module Admin::Import::Jira
   class Form < ApplicationForm
-    # rubocop:disable-next Metrics/AbcSize
     def credential_field(group, input_name:, caption: nil)
-      if model.persisted? && model.public_send(input_name).present?
-        group.html_content do
-          render(Primer::BaseComponent.new(tag: :div, classes: "FormControl")) do
-            helpers.safe_join([credential_row(input_name), input_caption(caption)])
-          end
-        end
-
-        group.text_field(
-          name: input_name,
-          label: I18n.t("admin.jira.form.fields.#{input_name}"),
-          hidden: true,
-          value: "",
-          data: { "admin--jira-configuration-form-target": input_name.to_s.camelize(:lower) }
-        )
+      if credential_stored?(input_name)
+        group.html_content { stored_credential(input_name, caption) }
       else
-        group.text_field(
-          name: input_name,
-          label: I18n.t("admin.jira.form.fields.#{input_name}"),
-          type: :password,
-          value: nil,
-          caption:,
-          required: !model.persisted?,
-          input_width: :large,
-          autocomplete: "off",
-          data: { "admin--jira-configuration-form-target": input_name.to_s.camelize(:lower) }
-        )
+        group.text_field(name: input_name, required: !model.persisted?, **credential_input_options(input_name, caption))
       end
     end
 
@@ -73,16 +50,10 @@ module Admin::Import::Jira
         label: I18n.t("admin.jira.form.fields.url"),
         required: true,
         input_width: :large,
-        type: :url,
-        data: { "admin--jira-configuration-form-target": "url" }
+        type: :url
       )
 
-      f.radio_button_group(
-        name: :auth_method,
-        data: {
-          "admin--jira-configuration-form-target": "authMethodGroup"
-        }
-      ) do |group|
+      f.radio_button_group(name: :auth_method) do |group|
         group.radio_button(
           value: "bearer",
           label: I18n.t("admin.jira.form.auth_method.bearer.label"),
@@ -158,7 +129,7 @@ module Admin::Import::Jira
           name: :submit,
           label: model.persisted? ? I18n.t("admin.jira.form.button_save") : I18n.t("admin.jira.form.button_add"),
           scheme: :primary,
-          data: { "admin--jira-configuration-form-target": "button" }
+          data: { turbo_submits_with: I18n.t("admin.jira.form.label_testing") }
         )
 
         button_group.button(
@@ -168,17 +139,28 @@ module Admin::Import::Jira
           tag: :a,
           href: url_helpers.admin_import_jira_index_path
         )
-
-        button_group.button(
-          name: :test_connection,
-          label: I18n.t("admin.jira.form.button_test_connection"),
-          scheme: :default,
-          data: { action: "click->admin--jira-configuration-form#testConnection" }
-        )
       end
     end
 
     private
+
+    def credential_stored?(input_name)
+      model.public_send(input_name).present? && !model.attribute_changed?(input_name)
+    end
+
+    def stored_credential(input_name, caption)
+      render(
+        Primer::BaseComponent.new(
+          tag: :div,
+          classes: "FormControl",
+          data: { "admin--jira-configuration-form-target": "storedCredential" }
+        )
+      ) do
+        helpers.safe_join(
+          [credential_row(input_name), input_caption(caption), credential_input_template(input_name, caption)]
+        )
+      end
+    end
 
     def credential_row(input_name)
       render(
@@ -204,15 +186,8 @@ module Admin::Import::Jira
               icon: :trash,
               scheme: :danger,
               size: :medium,
-              tag: :a,
-              href: url_helpers.clear_credential_admin_import_jira_path(model, field: input_name),
               "aria-label": I18n.t("admin.jira.form.button_delete_#{input_name}"),
-              data: {
-                "admin--jira-configuration-form-target": "button",
-                turbo_method: :delete,
-                turbo_confirm: I18n.t("admin.jira.form.delete_#{input_name}_confirm"),
-                action: "click->admin--jira-configuration-form#disableButtons"
-              }
+              data: { action: "admin--jira-configuration-form#clearCredential" }
             )
           )
         end
@@ -223,6 +198,29 @@ module Admin::Import::Jira
       return if caption.blank?
 
       render(Primer::BaseComponent.new(tag: :span, classes: "FormControl-caption")) { caption }
+    end
+
+    def credential_input_template(input_name, caption)
+      helpers.content_tag(:template) do
+        render(
+          Primer::Alpha::TextField.new(
+            name: @builder.field_name(input_name),
+            id: @builder.field_id(input_name),
+            **credential_input_options(input_name, caption)
+          )
+        )
+      end
+    end
+
+    def credential_input_options(input_name, caption)
+      {
+        label: I18n.t("admin.jira.form.fields.#{input_name}"),
+        type: :password,
+        value: nil,
+        caption:,
+        input_width: :large,
+        autocomplete: "off"
+      }
     end
   end
 end

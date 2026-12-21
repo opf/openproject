@@ -38,6 +38,7 @@ import {
   GlobalEditFormChangesTrackerService,
 } from 'core-app/shared/components/fields/edit/services/global-edit-form-changes-tracker/global-edit-form-changes-tracker.service';
 import { accessKeys } from 'core-app/shared/directives/a11y/access-keys';
+import { InfoIconComponent } from '@openproject/octicons-angular';
 
 @Component({
   templateUrl: '../wp-button.template.html',
@@ -64,7 +65,7 @@ export class WorkPackageDetailsViewButtonComponent extends AbstractWorkPackageBu
 
   public buttonClass = 'toolbar-icon';
 
-  readonly icon = 'info';
+  readonly icon = InfoIconComponent;
 
   public activateLabel:string;
 

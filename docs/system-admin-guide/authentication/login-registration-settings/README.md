@@ -47,12 +47,7 @@ Under the _Single Sign-On (SSO)_ tab you can adjust following settings:
 
 1. Select a **direct login SSO provider**. If this option is active, login requests will be redirected to the configured Omniauth provider. This will disable the login dropdown and sign-in page. 
 
-2. Allow **remapping of existing users**. If enabled, this option allows any configured identity provider to authenticate existing users based on their login, even if those users have never previously signed in with that provider. This feature is particularly useful when migrating your OpenProject instance to a new SSO provider.
-
-> [!IMPORTANT]
-> It is **not recommended** when using an identity provider that is not trusted by all users in your instance, as this may introduce security risks.
-
-3. Select who may use **Password login**:
+2. Select who may use **Password login**:
 
 - **Allow for everyone** :  Anyone with an internal password can sign in with it, including users linked to an identity provider. This is the default and corresponds to the previous behavior.
 - **Disallow for SSO users**: Users linked to an identity provider cannot sign in with their internal password. Other users can continue using password authentication.
@@ -70,6 +65,24 @@ For **Disallow for SSO users** and **Disallow for everyone**, you can select **U
 
 
 ![SSO tab under login and registration settings in OpenProject system administration](openproject_system_admin_guide_authentication_settings_sso_tab.png)
+
+## Remapping existing users
+
+Remapping lets an identity provider log in users who already have an account in OpenProject, for example users who signed in with a password or through LDAP until now. OpenProject compares the login sent by the identity provider with the username of the existing account. If the provider does not send a login, OpenProject uses the email. After the first login, the account is linked to the identity provider and stays linked.
+
+You turn remapping on or off for each identity provider with the **Allow remapping of existing users** option in the settings of an [OpenID Connect provider](../openid-providers/) or a [SAML provider](../saml/). The option is off for new providers. Providers that existed before this option was introduced keep the value of the former global setting.
+
+> [!WARNING]
+> Remapping hands over existing accounts by design, and this has security implications. While the option is on, anyone who can sign in at that identity provider with a login or email that matches an OpenProject user is logged in as that user. This includes administrators. The link to the identity provider stays when you turn the option off again.
+>
+> Only turn the option on for an identity provider that does not let its users choose or change their own login or email. Turn it on while you move users to that provider, and turn it off when they have signed in.
+
+OpenProject does not remap:
+
+- Locked users.
+- Users who are already linked to the same identity provider. A different identity from that provider does not replace the existing link.
+
+Users who are linked to a different identity provider are remapped and keep both links. Deleting the old identity provider removes its links.
 
 ## Registration settings
 

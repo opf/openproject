@@ -508,10 +508,10 @@ RSpec.describe "Meetings CRUD",
           show_page.select_section_action(second_section, "Delete")
         end
 
-        expect { item_in_second_section.reload }.to raise_error(ActiveRecord::RecordNotFound)
-
         # no sections are left, and so the blankslate will be rendered
         show_page.expect_blankslate
+
+        expect { item_in_second_section.reload }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end
 
