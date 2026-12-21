@@ -28,13 +28,11 @@ See COPYRIGHT and LICENSE files for more details.
 
 <%= component_wrapper(data: wrapper_data) do %>
   <%=
-    primer_form_with(
-      id: FORM_ID,
+    settings_primer_form_with(
       model:,
       scope: :inference_provider,
       url: form_url,
-      method: http_method,
-      data: { turbo: true }
+      method: http_method
     ) do |f|
       render(::InferenceProviders::Form.new(f))
     end

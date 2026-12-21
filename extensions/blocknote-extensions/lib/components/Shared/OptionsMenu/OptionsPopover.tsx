@@ -66,10 +66,7 @@ const PopBtn = styled.button<{ $danger?:boolean }>`
   line-height: 1;
   &:hover,
   &:focus-visible {
-    background-color: var(
-      --bn-colors-highlights-gray-background,
-      #f5f5f5
-    );
+    background-color: var(--op-item-hover-bg);
   }
   ${menuItemFocusStyles}
   svg { flex-shrink: 0; }

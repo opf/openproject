@@ -36,6 +36,17 @@ module CustomStylesHelper
   DARK_HEADER_BG_COLOR = "#010409"
   LIGHT_HIGH_CONTRAST_HEADER_BG_COLOR = "#eff2f5"
 
+  THEME_LOGO_FIELDS = {
+    light: :theme_logo,
+    light_high_contrast: :theme_logo_light_high_contrast,
+    dark: :theme_logo_dark
+  }.freeze
+
+  RU_LOGO_SUBSTITUTIONS = {
+    "logo_openproject.png" => "logo-black-bg-ua.png",
+    "logo_openproject_white_big.png" => "logo-white-bg-ua.png"
+  }.freeze
+
   def pdf_tab?
     selected = selected_tab(design_tabs)
     selected && selected[:pdf]
@@ -214,19 +225,14 @@ module CustomStylesHelper
   end
 
   def default_logo_urls
-    desktop_light = asset_path(I18n.locale == :ru ? "logo-white-bg-ua.png" : "logo_openproject_white_big.png")
-    desktop_light_high_contrast = if OpenProject::Configuration.bim?
-                                    asset_path("bim/logo_openproject_bim_big_coloured.png")
-                                  else
-                                    asset_path(I18n.locale == :ru ? "logo-black-bg-ua.png" : "logo_openproject.png")
-                                  end
+    theme = default_theme
     mobile_white = asset_path("icon_logo_white.svg")
 
     {
       desktop: {
-        light: desktop_light,
-        light_high_contrast: desktop_light_high_contrast,
-        dark: desktop_light
+        light: locale_aware_theme_logo(theme[:logo]),
+        light_high_contrast: locale_aware_theme_logo(theme[:logo_light_high_contrast]),
+        dark: locale_aware_theme_logo(theme[:logo_dark])
       },
       mobile: {
         light: asset_path("icon_logo.svg"),
@@ -237,14 +243,24 @@ module CustomStylesHelper
     }
   end
 
+  def default_theme
+    name = if OpenProject::Configuration.bim?
+             OpenProject::CustomStyles::ColorThemes::BIM_THEME_NAME
+           else
+             OpenProject::CustomStyles::ColorThemes::DEFAULT_THEME_NAME
+           end
+
+    color_theme(name)
+  end
+
   def logo_urls_with_custom_style(custom_style, defaults)
     desktop, mobile = custom_logo_urls(custom_style).fetch_values(:desktop, :mobile)
-    theme_logo = locale_aware_theme_logo(custom_style)
+    theme_logos = theme_logo_urls(custom_style)
 
     desktop = desktop_fallback_to_mobile(custom_style, desktop, mobile)
 
     {
-      desktop: defaults[:desktop].merge({ light: theme_logo, dark: theme_logo }.compact).merge(desktop.compact),
+      desktop: defaults[:desktop].merge(theme_logos.compact).merge(desktop.compact),
       mobile: defaults[:mobile].merge(mobile.compact).merge(white: mobile[:light] || defaults.dig(:mobile, :white))
     }
   end
@@ -261,11 +277,14 @@ module CustomStylesHelper
     end
   end
 
-  def locale_aware_theme_logo(custom_style)
-    return if custom_style.theme_logo.blank?
+  def theme_logo_urls(custom_style)
+    THEME_LOGO_FIELDS.transform_values { |field| locale_aware_theme_logo(custom_style.public_send(field)) }
+  end
 
-    logo = custom_style.theme_logo
-    logo = "logo-black-bg-ua.png" if I18n.locale == :ru && logo == "logo_openproject.png"
+  def locale_aware_theme_logo(logo)
+    return if logo.blank?
+
+    logo = RU_LOGO_SUBSTITUTIONS.fetch(logo, logo) if I18n.locale == :ru
 
     asset_path(logo)
   end

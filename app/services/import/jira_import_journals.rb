@@ -151,7 +151,7 @@ module Import
       return false unless current
 
       same_minute?(current["created"], entry["created"]) &&
-        current["author"]["displayName"] == entry.dig("author", "displayName") &&
+        current["author"]["key"] == entry.dig("author", "key") &&
         !(current[:has_description] && entry_has_description?(entry))
     end
 
@@ -163,7 +163,7 @@ module Import
     def new_group_from(entry)
       items = entry["items"] || []
       { "created" => entry["created"],
-        "author" => { "displayName" => entry.dig("author", "displayName") },
+        "author" => { "displayName" => entry.dig("author", "displayName"), "key" => entry.dig("author", "key") },
         "items" => items.dup,
         has_description: entry_has_description?(entry) }
     end
