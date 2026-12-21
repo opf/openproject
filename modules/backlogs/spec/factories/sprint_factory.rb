@@ -48,12 +48,6 @@ FactoryBot.define do
         fail ArgumentError, "Use trait :in_planning, :active or :completed instead of setting status", caller
       end
 
-      sprint.status =
-        if sprint.completed_at? then "completed"
-        elsif sprint.started_at? then "active"
-        else "in_planning"
-        end
-
       from_trait = context.status_from_trait
       next if sprint.status == (from_trait || "in_planning")
 
@@ -63,8 +57,6 @@ FactoryBot.define do
         fail ArgumentError, "Use trait :#{sprint.status} for a sprint with these status timestamps", caller
       end
     end
-
-    callback(:after_stub) { |sprint, _context| sprint.clear_status_change } # stubs should not be dirty
 
     trait :in_planning do
       status_from_trait { "in_planning" }

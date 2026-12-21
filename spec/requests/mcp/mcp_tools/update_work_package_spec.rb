@@ -100,6 +100,7 @@ RSpec.describe McpTools::UpdateWorkPackage do
     it "responds with an error" do
       mcp_request
       expect(result_item.fetch("error")).to eq("Information has been updated by at least one other user in the meantime.")
+      expect(parsed_results.fetch("isError")).to be(true)
     end
 
     it "does not update the work package" do

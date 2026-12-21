@@ -37,7 +37,7 @@ ruby File.read(File.expand_path(".ruby-version", __dir__)).strip
 
 gem "actionpack-xml_parser", "~> 2.0.0"
 gem "activerecord-import", "~> 3.0.1"
-gem "activerecord-session_store", "~> 2.3.0"
+gem "activerecord-session_store", "~> 2.3.1"
 gem "ox"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "responders", "~> 3.2"
@@ -154,7 +154,7 @@ gem "matrix", "~> 0.4.3"
 
 gem "mcp", "~> 1.11.0"
 
-gem "meta-tags", "~> 2.24.0"
+gem "meta-tags", "~> 2.25.0"
 
 gem "paper_trail", "~> 17.0.0"
 
@@ -174,12 +174,12 @@ gem "ice_cube", "~> 0.17.0"
 group :production do
   # we use dalli as standard memcache client
   # requires memcached 1.6+
-  gem "dalli", "~> 5.4.0"
+  gem "dalli", "~> 5.5.0"
   gem "redis", "~> 6.1.1"
 end
 
 gem "i18n-js", "~> 4.2.4"
-gem "rails-i18n", "~> 8.1.0"
+gem "rails-i18n", "~> 8.1.2"
 
 gem "propshaft", "~> 1.3.2"
 
@@ -195,9 +195,9 @@ gem "fog-aws"
 gem "ssrf_filter", "~> 1.6"
 gem "web-push", "~> 3.1"
 
-gem "aws-sdk-core", "~> 3.269"
+gem "aws-sdk-core", "~> 3.274"
 # File upload via fog + screenshots on travis
-gem "aws-sdk-s3", "~> 1.244"
+gem "aws-sdk-s3", "~> 1.247"
 
 gem "openproject-token", "~> 8.17.0"
 
@@ -205,7 +205,7 @@ gem "plaintext", "~> 0.4.0"
 
 gem "ruby-progressbar", "~> 1.13.0", require: false
 
-gem "mini_magick", "~> 5.4.0", require: false
+gem "mini_magick", "~> 5.4.1", require: false
 
 gem "validate_url"
 
@@ -263,14 +263,14 @@ gem "lookbook", "2.3.17"
 gem "inline_svg", "~> 1.10.0"
 
 # Require factory_bot for usage with openproject plugins testing
-gem "factory_bot", "~> 6.6.0", require: false
+gem "factory_bot", "~> 6.7.0", require: false
 # require factory_bot_rails for convenience in core development
 gem "factory_bot_rails", "~> 6.5.0", require: false
 
 gem "turbo_power", "~> 0.8.0"
 gem "turbo-rails", "~> 2.0.20"
 
-gem "httpx", "~> 1.9.0"
+gem "httpx", "~> 1.9.3"
 
 group :test do
   gem "launchy", "~> 3.1.0"
@@ -287,7 +287,7 @@ group :test do
   gem "rspec-rails", "~> 8.1.0", group: :development
 
   # Retry failures within the same environment
-  gem "retriable", "~> 4.2.0"
+  gem "retriable", "~> 5.0.2"
   gem "rspec-retry", "~> 0.6.1"
 
   # Accessibility tests
@@ -319,11 +319,11 @@ group :test do
   # Record your test suite's HTTP interactions and replay them during future test runs for fast, deterministic, accurate tests.
   gem "vcr"
   # Mock backend requests (for ruby tests)
-  gem "webmock", "~> 3.32", require: false
+  gem "webmock", "~> 3.42", require: false
 
   # Mock selenium requests through proxy (for feature tests)
   gem "puffing-billy", "~> 4.0.0"
-  gem "table_print", "~> 1.5.6"
+  gem "table_print", "~> 1.6.0"
 
   gem "equivalent-xml", "~> 0.6"
   gem "json_spec", "~> 1.1.4"
@@ -349,6 +349,8 @@ group :development do
 end
 
 group :development, :test do
+  gem "bootsnap", require: false
+
   gem "dotenv-rails"
 
   # Tracing and profiling gems
@@ -430,7 +432,7 @@ gem "dentaku", "~> 4.2.0"
 gem "counter_culture", "~> 3.14"
 
 group :postgres do
-  gem "pg", "~> 1.7.0"
+  gem "pg", "~> 1.7.1"
 end
 
 # Support application loading when no database exists yet.

@@ -327,8 +327,7 @@ module Import
             story_points: @story_points_field.value(jira_issue),
             start_date: nil,
             due_date:,
-            # Otherwise SetAttributesService moves the due date to the next working day.
-            ignore_non_working_days: due_on_non_working_day?(due_date),
+            ignore_non_working_days: true,
             estimated_hours: (original_estimate_seconds / 3600.0 if original_estimate_seconds),
             remaining_hours: (remaining_estimate_seconds / 3600.0 if remaining_estimate_seconds),
             skip_semantic_id_allocation: true,
@@ -403,14 +402,6 @@ module Import
             .where(jira_import: @jira_import, origin_id: origin_ids)
             .filter_map { |jc| @jira_import.find_op_leg(jc)&.id }
         end || []
-    end
-
-    def due_on_non_working_day?(due_date)
-      due_date.present? && working_days.non_working?(due_date)
-    end
-
-    def working_days
-      @working_days ||= WorkPackages::Shared::WorkingDays.new
     end
 
     def prepare_attachments(jira_issue, project)

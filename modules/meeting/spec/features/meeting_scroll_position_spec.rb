@@ -148,11 +148,11 @@ RSpec.describe "Meeting scroll position",
 
     before do
       25.times do |i|
-        meeting = create(:recurring_meeting_occurrence,
-                         project:,
-                         author: user,
-                         recurring_meeting:,
-                         start_time: (i + 4).weeks.from_now + 10.hours)
+        create(:recurring_meeting_occurrence,
+               project:,
+               author: user,
+               recurring_meeting:,
+               start_time: (i + 4).weeks.from_now + 10.hours)
       end
     end
 

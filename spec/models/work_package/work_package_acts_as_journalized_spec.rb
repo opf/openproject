@@ -1330,42 +1330,23 @@ RSpec.describe WorkPackage do
       end
     end
 
-    context "on consecutive label deletions within aggregation time", with_settings: { journal_aggregation_time_minutes: 5 } do
-      shared_let(:journable) do
-        create(:work_package, journals: { 10.minutes.ago => { user: } })
+    it_behaves_like "consecutive record deletions within aggregation time" do
+      def deletion_cause(ids, names)
+        Journal::CausedByLabelDeletion.new(label_ids: ids, label_names: names)
       end
 
-      def journalize(cause)
-        Journals::CreateService.new(journable, user).call(cause:)
+      def other_deletion_cause
+        Journal::CausedByCategoryDeletion.new(category_ids: [1], category_names: ["A"])
+      end
+    end
+
+    it_behaves_like "consecutive record deletions within aggregation time" do
+      def deletion_cause(ids, names)
+        Journal::CausedByCategoryDeletion.new(category_ids: ids, category_names: names)
       end
 
-      before do
-        journalize(Journal::CausedByLabelDeletion.new(label_ids: [1], label_names: ["A"]))
-      end
-
-      it "aggregates consecutive label deletions into one journal listing every label" do
-        expect { journalize(Journal::CausedByLabelDeletion.new(label_ids: [2], label_names: ["B"])) }
-          .not_to change { journable.journals.count }
-
-        expect(journable.journals.reload.last.cause)
-          .to eq("type" => "label_deleted", "label_ids" => [1, 2], "label_names" => %w[A B])
-      end
-
-      it "keeps one name per deleted label when labels share a name" do
-        journalize(Journal::CausedByLabelDeletion.new(label_ids: [2], label_names: ["A"]))
-
-        expect(journable.journals.reload.last.cause)
-          .to eq("type" => "label_deleted", "label_ids" => [1, 2], "label_names" => %w[A A])
-      end
-
-      it "does not aggregate an unrelated cause into the label deletion journal" do
-        expect { journalize(Journal::CausedByWorkPackageParentDeletion.new) }
-          .to change { journable.journals.count }.by(1)
-
-        expect(journable.journals.reload[-2].cause)
-          .to eq("type" => "label_deleted", "label_ids" => [1], "label_names" => ["A"])
-        expect(journable.journals.reload.last.cause)
-          .to eq(Journal::CausedByWorkPackageParentDeletion.new.to_hash)
+      def other_deletion_cause
+        Journal::CausedByLabelDeletion.new(label_ids: [1], label_names: ["A"])
       end
     end
 

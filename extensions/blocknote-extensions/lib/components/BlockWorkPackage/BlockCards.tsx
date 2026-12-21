@@ -10,6 +10,7 @@ import {
   WorkPackageTitleLink,
   WRAP_OPPORTUNITY,
 } from '../WorkPackage/atoms';
+import { CHIP_STYLES } from '../WorkPackage/tokens';
 import {
   typeColor,
   statusColor,
@@ -54,7 +55,7 @@ function buildTitle(workPackage:WorkPackage, linkTitle:boolean) {
 const CardBase = styled.div<{ $inDropdown:boolean }>`
   ${defaultWpVariables}
   padding: var(--spacer-m) var(--spacer-l);
-  border-radius: var(--bn-border-radius);
+  border-radius: ${CHIP_STYLES.radius};
 
   ${({ $inDropdown }) =>
     $inDropdown &&
