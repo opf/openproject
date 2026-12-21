@@ -1,5 +1,6 @@
 services:
   traefik:
+    container_name: openproject-dev-traefik
     profiles:
       - traefik
       - keycloak

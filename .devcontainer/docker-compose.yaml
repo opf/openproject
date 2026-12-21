@@ -15,6 +15,7 @@ networks:
   openproject: {}
 services:
   openproject:
+    container_name: openproject-dev
     profiles:
       - base
     depends_on:
@@ -74,6 +75,7 @@ services:
       OPENPROJECT_OPENID__CONNECT_KEYCLOAK_USERINFO__ENDPOINT: /realms/master/protocol/openid-connect/userinfo
       OPENPROJECT_OPENID__CONNECT_KEYCLOAK_END__SESSION__ENDPOINT: https://keycloak.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}/realms/master/protocol/openid-connect/logout
   postgresql:
+    container_name: openproject-dev-db
     image: pgvector/pgvector:pg17-trixie
     restart: always
     shm_size: 128mb

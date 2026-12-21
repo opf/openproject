@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# Remove all OpenProject devcontainer containers (the fixed "openproject-dev*"
+# names) - frees container names, ports and memory when switching worktrees or
+# editions. Volumes (database, gems, tmp) are kept.
+
+set -euo pipefail
+
+docker ps -aq --filter name=openproject-dev | xargs -r docker rm -f

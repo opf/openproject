@@ -23,6 +23,7 @@ services:
       - apk add --no-cache bash curl jq && exec bash /seed/seed.sh
 
   squashtm:
+    container_name: openproject-dev-squashtm
     image: squashtest/squash
     restart: unless-stopped
     profiles:
@@ -52,6 +53,7 @@ services:
       start_period: 30s
 
   squashtm-db:
+    container_name: openproject-dev-squashtm-db
     image: postgres:17
     networks:
       openproject:

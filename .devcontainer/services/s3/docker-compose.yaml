@@ -21,6 +21,7 @@ services:
       - apk add --no-cache curl && exec sh /setup.sh
 
   rustfs:
+    container_name: openproject-dev-s3
     image: rustfs/rustfs:latest
     restart: unless-stopped
     profiles:

@@ -60,9 +60,29 @@ if [ -f "${SERVER_PID_FILE}" ] &&
   rm -f "${SERVER_PID_FILE}"
 fi
 
-screen -L -Logfile "${DEVCONTAINER_DIR}/logs/backend.log" -dmS backend bundle exec rails server -u puma -b 0.0.0.0
-screen -L -Logfile "${DEVCONTAINER_DIR}/logs/frontend.log" -dmS frontend npm run serve
-screen -L -Logfile "${DEVCONTAINER_DIR}/logs/worker.log" -dmS worker bundle exec good_job start
+start_backend() { screen -L -Logfile "${DEVCONTAINER_DIR}/logs/backend.log" -dmS backend bundle exec rails server -u puma -b 0.0.0.0; }
+start_frontend() { screen -L -Logfile "${DEVCONTAINER_DIR}/logs/frontend.log" -dmS frontend npm run serve; }
+start_worker() { screen -L -Logfile "${DEVCONTAINER_DIR}/logs/worker.log" -dmS worker bundle exec good_job start; }
+
+screen_running() { screen -ls 2>/dev/null | grep -qE "\.${1}\b"; }
+
+# --ensure runs as postAttachCommand on every "devcontainer up" or IDE attach:
+# revive crashed screens, leave running ones alone
+if [ "${1:-}" = "--ensure" ]; then
+  screen_running backend || start_backend
+  screen_running frontend || start_frontend
+  screen_running worker || start_worker
+  exit 0
+fi
+
+for SCREEN in backend frontend worker; do
+  screen -S "${SCREEN}" -X quit 2>/dev/null || true
+done
+screen -wipe >/dev/null 2>&1 || true
+
+start_backend
+start_frontend
+start_worker
 
 cat <<EOF
 
