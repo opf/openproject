@@ -179,6 +179,10 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     it "uses it as the th tag's accessible name" do
       expect(rendered).to have_css("th[aria-label='Name']")
     end
+
+    it "wraps it in the element that shortens overflowing text" do
+      expect(rendered).to have_css(".table-header-cell--content > .table-header-cell--caption", exact_text: "Name")
+    end
   end
 
   context "without a caption" do

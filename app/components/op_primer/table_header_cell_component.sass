@@ -24,14 +24,21 @@
   &:hover
     background: var(--bgColor-muted)
 
-.table-header-cell--content
-  @include text-shortener
+  &:focus-visible
+    outline-offset: -2px
 
+.table-header-cell--content
   display: flex
   align-items: center
   inline-size: 100%
   min-inline-size: 40px
   max-inline-size: var(--table-header-cell-content-max-inline-size)
+  white-space: nowrap
+
+.table-header-cell--caption
+  @include text-shortener
+
+  min-inline-size: 0
 
 .table-header-cell--icon
   flex: 0 0 auto
