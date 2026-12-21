@@ -30,26 +30,6 @@
 require "spec_helper"
 
 RSpec.describe Sprints::WorkPackageBreakdown do
-  # Backdates a journalized attribute change, mirroring the helper in burndown_spec.rb
-  def set_attribute_journalized(work_package, attribute, value, changed_at)
-    work_package.reload
-    work_package.send(attribute, value)
-    work_package.save!
-    if work_package.journals.many?
-      work_package.journals[-2].update_columns(validity_period: work_package.journals[-2].created_at...changed_at)
-    end
-    work_package.journals[-1].update_columns(created_at: changed_at, updated_at: changed_at,
-                                             validity_period: changed_at..Float::INFINITY)
-  end
-
-  def backdate_creation_journal(work_package)
-    work_package.last_journal.update_columns(
-      created_at: work_package.created_at,
-      updated_at: work_package.created_at,
-      validity_period: work_package.created_at..Float::INFINITY
-    )
-  end
-
   let(:project) { create(:project) }
   let(:role) { create(:project_role, permissions: [:view_work_packages]) }
   let(:type_feature) { create(:type_feature) }
@@ -210,22 +190,18 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     let!(:open_work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 5,
                             estimated_hours: 10,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
+                            journals: { sprint.start_date - 1.day => {} })
     end
 
     let!(:closed_work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_closed, story_points: 3,
                             estimated_hours: 6,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
+                            journals: { sprint.start_date - 1.day => {} })
     end
 
     let!(:other_project_work_package) do
       create(:work_package, type: type_feature, status: issue_open, story_points: 100, estimated_hours: 200,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
-    end
-
-    before do
-      [open_work_package, closed_work_package, other_project_work_package].each { |wp| backdate_creation_journal(wp) }
+                            journals: { sprint.start_date - 1.day => {} })
     end
 
     it "counts the work packages assigned to the sprint at the reference date, excluding other projects" do
@@ -318,25 +294,21 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     let!(:stable_work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 5,
                             estimated_hours: 9,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
+                            journals: { sprint.start_date - 1.day => {} })
     end
-
-    before { backdate_creation_journal(stable_work_package) }
 
     context "when more work packages were added than removed" do
       let!(:added_work_package_one) do
         create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 2,
                               estimated_hours: 3,
-                              created_at: sprint.start_date + 3.days, updated_at: sprint.start_date + 3.days)
+                              journals: { sprint.start_date + 3.days => {} })
       end
 
       let!(:added_work_package_two) do
         create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 3,
                               estimated_hours: 4,
-                              created_at: sprint.start_date + 3.days, updated_at: sprint.start_date + 3.days)
+                              journals: { sprint.start_date + 3.days => {} })
       end
-
-      before { [added_work_package_one, added_work_package_two].each { |wp| backdate_creation_journal(wp) } }
 
       it "counts the additions, unaffected by the unchanged stable work package" do
         result = breakdown.changed_after_start
@@ -351,14 +323,12 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
     context "when a work package was removed and none were added" do
       let!(:removed_work_package) do
-        create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 4,
+        create(:work_package, project:, type: type_feature, status: issue_open, story_points: 4,
                               estimated_hours: 9,
-                              created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
-      end
-
-      before do
-        backdate_creation_journal(removed_work_package)
-        set_attribute_journalized(removed_work_package, :sprint_id=, nil, sprint.start_date + 2.days)
+                              journals: {
+                                sprint.start_date - 1.day => { sprint_id: sprint.id },
+                                sprint.start_date + 2.days => {}
+                              })
       end
 
       it "counts the removal" do
@@ -376,13 +346,11 @@ RSpec.describe Sprints::WorkPackageBreakdown do
       let!(:flipping_work_package) do
         create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 1,
                               estimated_hours: 2,
-                              created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
-      end
-
-      before do
-        backdate_creation_journal(flipping_work_package)
-        set_attribute_journalized(flipping_work_package, :sprint_id=, nil, sprint.start_date + 1.day)
-        set_attribute_journalized(flipping_work_package, :sprint_id=, sprint.id, sprint.start_date + 2.days)
+                              journals: {
+                                sprint.start_date - 1.day => {},
+                                sprint.start_date + 1.day => { sprint_id: nil },
+                                sprint.start_date + 2.days => {}
+                              })
       end
 
       it "reports no change at all, matching how the 'View all' baseline comparison would show it" do
@@ -398,16 +366,14 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
     context "when a work package flips an odd number of times, ending outside the sprint" do
       let!(:flipping_work_package) do
-        create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 6,
+        create(:work_package, project:, type: type_feature, status: issue_open, story_points: 6,
                               estimated_hours: 11,
-                              created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
-      end
-
-      before do
-        backdate_creation_journal(flipping_work_package)
-        set_attribute_journalized(flipping_work_package, :sprint_id=, nil, sprint.start_date + 1.day)
-        set_attribute_journalized(flipping_work_package, :sprint_id=, sprint.id, sprint.start_date + 2.days)
-        set_attribute_journalized(flipping_work_package, :sprint_id=, nil, sprint.start_date + 3.days)
+                              journals: {
+                                sprint.start_date - 1.day => { sprint_id: sprint.id },
+                                sprint.start_date + 1.day => {},
+                                sprint.start_date + 2.days => { sprint_id: sprint.id },
+                                sprint.start_date + 3.days => {}
+                              })
       end
 
       it "counts it once as removed, based on its final state rather than its three events" do
@@ -508,32 +474,29 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
     let!(:stable_work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 5,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
+                            journals: { sprint.start_date - 1.day => {} })
     end
 
     let!(:added_work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 2,
-                            created_at: sprint.start_date + 3.days, updated_at: sprint.start_date + 3.days)
+                            journals: { sprint.start_date + 3.days => {} })
     end
 
     let!(:removed_work_package) do
-      create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 4,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
+      create(:work_package, project:, type: type_feature, status: issue_open, story_points: 4,
+                            journals: {
+                              sprint.start_date - 1.day => { sprint_id: sprint.id },
+                              sprint.start_date + 2.days => {}
+                            })
     end
 
     let!(:flipping_work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 1,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
-    end
-
-    before do
-      [stable_work_package, added_work_package, removed_work_package, flipping_work_package].each do |wp|
-        backdate_creation_journal(wp)
-      end
-
-      set_attribute_journalized(removed_work_package, :sprint_id=, nil, sprint.start_date + 2.days)
-      set_attribute_journalized(flipping_work_package, :sprint_id=, nil, sprint.start_date + 1.day)
-      set_attribute_journalized(flipping_work_package, :sprint_id=, sprint.id, sprint.start_date + 2.days)
+                            journals: {
+                              sprint.start_date - 1.day => {},
+                              sprint.start_date + 1.day => { sprint_id: nil },
+                              sprint.start_date + 2.days => {}
+                            })
     end
 
     it "returns the ids of the work packages that entered the sprint" do
@@ -554,8 +517,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
     let!(:closed_work_package) do
       create(:work_package, project:, sprint:, type: type_feature, status: issue_closed, story_points: 3,
-                            created_at: sprint.start_date - 1.day, updated_at: sprint.start_date - 1.day)
-        .tap { backdate_creation_journal(it) }
+                            journals: { sprint.start_date - 1.day => {} })
     end
 
     before do

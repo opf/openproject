@@ -34,7 +34,6 @@ class Journal < ApplicationRecord
   include ::JournalChanges
   include ::JournalFormatter
   include ::Acts::Journalized::FormatHooks
-  include Journal::Timestamps
   include Reactable
 
   # Inline attachments for Journal#notes aka comments
@@ -145,7 +144,18 @@ class Journal < ApplicationRecord
 
   belongs_to :user
   belongs_to :journable, polymorphic: true
-  belongs_to :data, polymorphic: true, dependent: :destroy
+  # The data row references its journal. data_type is derived from journable_type so that preloading
+  # can tell the data tables apart; the database deletes the data row along with the journal.
+  attribute :data_type, :string
+  belongs_to :data,
+             polymorphic: true,
+             foreign_key: :id,
+             primary_key: :journal_id,
+             foreign_type: :data_type,
+             optional: true,
+             autosave: false,
+             inverse_of: false
+  after_initialize :derive_data_type
 
   has_many :agenda_item_journals, class_name: "Journal::MeetingAgendaItemJournal", dependent: :delete_all
   has_many :participant_journals, class_name: "Journal::MeetingParticipantJournal", dependent: :delete_all
@@ -308,7 +318,19 @@ class Journal < ApplicationRecord
                    end
   end
 
+  def self.data_type_for(journable_type)
+    @data_types ||= Hash.new { |types, type| types[type] = type.safe_constantize&.journal_class&.name }
+    @data_types[journable_type]
+  end
+
   private
+
+  def derive_data_type
+    return unless has_attribute?(:journable_type) && journable_type
+
+    self.data_type = self.class.data_type_for(journable_type)
+    clear_attribute_change(:data_type)
+  end
 
   def has_file_links?
     journable.respond_to?(:file_links)

@@ -103,9 +103,9 @@ module Journable::Timestamps
   #     WorkPackage.find(1).at_timestamp(1.year.ago)
   #
   def at_timestamp(timestamp)
-    return unless journal = journals.at_timestamp(timestamp).first
+    return unless data = self.class.journal_class.where(journable_id: id).at_timestamp(timestamp).first
 
-    journable = self.class.instantiate(historic_attributes(journal, timestamp))
+    journable = self.class.instantiate(historic_attributes(data, timestamp))
     ::Journable::WithHistoricAttributes.load_journal_associations(journable)
     journable.readonly!
     journable
@@ -121,12 +121,10 @@ module Journable::Timestamps
 
   private
 
-  def historic_attributes(journal, timestamp)
-    journal.data.attributes.merge(
+  def historic_attributes(data, timestamp)
+    data.attributes.except("journable_id", "validity_period").merge(
       "id" => id,
-      "updated_at" => journal.updated_at,
       "timestamp" => timestamp,
-      "journal_id" => journal.id,
       **self.class.column_names_missing_in_journal.index_with(nil),
       **attributes.slice(*self.class.column_names_from_current_record)
     )

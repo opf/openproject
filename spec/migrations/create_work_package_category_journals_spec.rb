@@ -32,6 +32,8 @@ require Rails.root.join("db/migrate/20261124120000_create_work_package_category_
 
 RSpec.describe CreateWorkPackageCategoryJournals, type: :model,
                                                   with_settings: { journal_aggregation_time_minutes: 0 } do
+  include_context "with journal data on journals"
+
   subject(:migrate) { ActiveRecord::Migration.suppress_messages { described_class.new.migrate(:up) } }
 
   let(:project) { create(:project) }
@@ -48,6 +50,8 @@ RSpec.describe CreateWorkPackageCategoryJournals, type: :model,
 
     # Journals exist but the snapshot table does not yet.
     ActiveRecord::Base.connection.drop_table(:work_package_category_journals)
+
+    move_journal_data_back_to_journals
   end
 
   it "creates a snapshot row per journal, matching that journal's category_id" do

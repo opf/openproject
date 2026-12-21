@@ -48,11 +48,8 @@ module Import
       creation_journal = work_package.journals.first
       return unless creation_journal
 
-      creation_journal.update_columns(
-        created_at: parsed,
-        updated_at: parsed,
-        validity_period: (parsed..)
-      )
+      creation_journal.update_columns(created_at: parsed, updated_at: parsed)
+      creation_journal.data.update_columns(updated_at: parsed, validity_period: (parsed..))
     end
 
     def add_history(history:)

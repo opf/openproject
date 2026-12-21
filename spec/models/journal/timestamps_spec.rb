@@ -38,14 +38,14 @@ RSpec.describe Journal::Timestamps do
   describe ".at_timestamp" do
     let(:timestamp) { Time.zone.now }
 
-    subject { Journal.at_timestamp(timestamp) }
+    subject { Journal::WorkPackageJournal.at_timestamp(timestamp) }
 
     it "returns an active-record relation" do
       expect(subject).to be_a ActiveRecord::Relation
     end
 
     describe "when appended to a where clause" do
-      subject { Journal.where(user_id: work_package.author_id).at_timestamp(timestamp) }
+      subject { Journal::WorkPackageJournal.where(project_id: work_package.project_id).at_timestamp(timestamp) }
 
       it "returns an active-record relation" do
         expect(subject).to be_a ActiveRecord::Relation
@@ -53,7 +53,7 @@ RSpec.describe Journal::Timestamps do
     end
 
     describe "when prepended to a where clause" do
-      subject { Journal.at_timestamp(timestamp).where(user_id: work_package.author_id) }
+      subject { Journal::WorkPackageJournal.at_timestamp(timestamp).where(project_id: work_package.project_id) }
 
       it "returns an active-record relation" do
         expect(subject).to be_a ActiveRecord::Relation
@@ -97,10 +97,11 @@ RSpec.describe Journal::Timestamps do
       it "converts the timestamp to UTC in the generated SQL" do
         sql = Time.use_zone("America/New_York") do
           est_time = Time.zone.parse("2022-08-01 11:30:00")
-          Journal.at_timestamp(est_time).to_sql
+          Journal::WorkPackageJournal.at_timestamp(est_time).to_sql
         end
         expect(sql)
-          .to include(/validity_period @> timestamp with time zone '2022-08-01 15:30:00 UTC'/)
+          .to include("lower(work_package_journals.validity_period) <= timestamp with time zone '2022-08-01 15:30:00 UTC'")
+          .and include("upper(work_package_journals.validity_period) > timestamp with time zone '2022-08-01 15:30:00 UTC'")
       end
     end
 
@@ -135,7 +136,7 @@ RSpec.describe Journal::Timestamps do
         let(:timestamp) { monday }
 
         it "returns only the Monday journal because this is the most current on Monday" do
-          expect(subject).to eq [monday_journal]
+          expect(subject).to eq [monday_journal.data]
         end
       end
 
@@ -143,7 +144,7 @@ RSpec.describe Journal::Timestamps do
         let(:timestamp) { tuesday }
 
         it "returns only the Monday journal because this is the most current on Tuesday" do
-          expect(subject).to eq [monday_journal]
+          expect(subject).to eq [monday_journal.data]
         end
       end
 
@@ -151,7 +152,7 @@ RSpec.describe Journal::Timestamps do
         let(:timestamp) { wednesday }
 
         it "returns only the Wednesday journal because this is the most current on Wednesday" do
-          expect(subject).to eq [wednesday_journal]
+          expect(subject).to eq [wednesday_journal.data]
         end
       end
 
@@ -159,7 +160,7 @@ RSpec.describe Journal::Timestamps do
         let(:timestamp) { thursday }
 
         it "returns only the Wednesday journal because this is the most current on Thursday" do
-          expect(subject).to eq [wednesday_journal]
+          expect(subject).to eq [wednesday_journal.data]
         end
       end
 
@@ -167,12 +168,12 @@ RSpec.describe Journal::Timestamps do
         let(:timestamp) { friday }
 
         it "returns only the Friday journal because this is the most current on Friday" do
-          expect(subject).to eq [friday_journal]
+          expect(subject).to eq [friday_journal.data]
         end
       end
 
-      describe "when at_timestamp is called on an association" do
-        subject { journable.journals.at_timestamp(timestamp) }
+      describe "when at_timestamp is scoped to the journable" do
+        subject { Journal::WorkPackageJournal.where(journable_id: journable.id).at_timestamp(timestamp) }
 
         describe ".at_timestamp(something before Monday)" do
           let(:timestamp) { before_monday }
@@ -186,7 +187,7 @@ RSpec.describe Journal::Timestamps do
           let(:timestamp) { monday }
 
           it "returns only the Monday journal because this is the most current on Monday" do
-            expect(subject).to eq [monday_journal]
+            expect(subject).to eq [monday_journal.data]
           end
         end
 
@@ -194,7 +195,7 @@ RSpec.describe Journal::Timestamps do
           let(:timestamp) { tuesday }
 
           it "returns only the Monday journal because this is the most current on Tuesday" do
-            expect(subject).to eq [monday_journal]
+            expect(subject).to eq [monday_journal.data]
           end
         end
 
@@ -202,7 +203,7 @@ RSpec.describe Journal::Timestamps do
           let(:timestamp) { wednesday }
 
           it "returns only the Wednesday journal because this is the most current on Wednesday" do
-            expect(subject).to eq [wednesday_journal]
+            expect(subject).to eq [wednesday_journal.data]
           end
         end
 
@@ -210,7 +211,7 @@ RSpec.describe Journal::Timestamps do
           let(:timestamp) { thursday }
 
           it "returns only the Wednesday journal because this is the most current on Thursday" do
-            expect(subject).to eq [wednesday_journal]
+            expect(subject).to eq [wednesday_journal.data]
           end
         end
 
@@ -218,7 +219,7 @@ RSpec.describe Journal::Timestamps do
           let(:timestamp) { friday }
 
           it "returns only the Friday journal because this is the most current on Friday" do
-            expect(subject).to eq [friday_journal]
+            expect(subject).to eq [friday_journal.data]
           end
         end
       end

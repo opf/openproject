@@ -1749,7 +1749,7 @@ RSpec.describe WorkPackage do
     end
 
     it "removes the journal data" do
-      expect(Journal::WorkPackageJournal.find_by(id: journal.data_id))
+      expect(Journal::WorkPackageJournal.find_by(journal_id: journal.id))
         .to be_nil
     end
 
