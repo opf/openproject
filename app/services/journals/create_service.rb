@@ -55,7 +55,7 @@ module Journals
     def call(notes: "", audience: :regular, cause: CauseOfChange::NoCause.new, skip_aggregation: false)
       raise CauseOfChange::InvalidCauseError.new(cause) unless cause.is_a?(CauseOfChange::Base)
 
-      audience = (audience || :regular).to_s
+      audience = (audience.presence || :regular).to_s
 
       Journal.transaction do
         journal = create_journal(notes, audience, cause, skip_aggregation)
