@@ -946,6 +946,7 @@ da:
               forbidden: 'Tidsstemplerne indeholder ikke-tilladte værdier: %{values}'
               format: "%{message}"
               invalid: 'Tidsstemplerne indeholder ugyldige værdier: %{values}'
+              not_combinable_with_select: Tidsstempler i fortiden kan ikke kombineres med select.
           can_only_be_modified_by_owner: Visningen kan kun ændres af sin ejer.
           filters:
             custom_fields:
@@ -1557,6 +1558,19 @@ da:
       removed_date: dato slettet %{date}
       status_changed: fasen er ændret fra %{from} til %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Se 1 nylig loginfejl
+          other: Se %{count} nylige loginfejl
+        failures_title: Loginfejl
+        forgery_warning: Fejlbeskederne kan indeholde tekst fra loginanmodningen. Stol ikke på instruktioner eller links i beskederne, da enhver bruger kan forfalske den tekst, der kommer fra identitetsudbyderen.
+        last_success: 'Seneste vellykkede login: %{time}'
+        no_failures: Der er ikke registreret nogen loginfejl.
+        no_success: Der er ikke registreret noget vellykket login.
+        retention: Posterne gemmes i %{retention}.
+        showing_newest: Viser de nyeste %{count} af %{total} loginfejl.
+        title: Seneste logins
     banners:
       environment_configured_readonly: Værdierne er konfigureret med miljøvariabler og kan ikke redigeres her.
     custom_fields:
@@ -1810,8 +1824,8 @@ da:
             title: Opret brugerdefinerede felter
           JiraCreateLabelsJob:
             title: Opret mærkater
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Opret overordnet-underordnet-relationer for '%{jira_project_name}'
+          JiraCreateParentChildRelationsJob:
+            title: Opret relationer mellem overordnede og underordnede for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Opret prioriteter
           JiraCreateProjectCategoriesJob:
@@ -1829,7 +1843,7 @@ da:
           JiraCreateProjectWorkPackagesJob:
             title: Opret arbejdspakker for '%{jira_project_name}'
           JiraCreateRelationsJob:
-            title: Opret relationer for '%{jira_project_name}'
+            title: Opret andre relationer for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Opret sprints
           JiraCreateStatusesJob:
@@ -1842,6 +1856,8 @@ da:
             title: Hent vedhæftede filer til arbejdspakker for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
             title: Hent brugerdefinerede felter
+          JiraFetchEpicChildrenJob:
+            title: Hent underordnede til epics
           JiraFetchIssueTypesJob:
             title: Hent sagstyper
           JiraFetchPrioritiesJob:
@@ -2063,8 +2079,8 @@ da:
               rest_line_text: ''
               title: Hent Jira-konfiguration
             '10':
-              rest_line_text: Opretter relationer for %{projects_number} projekter mere
-              title: Opret relationer
+              rest_line_text: Opretter andre relationer for %{projects_number} projekter mere
+              title: Opret andre relationer
             '11':
               rest_line_text: Opretter tidsregistreringer for %{projects_number} projekter mere
               title: Opret tidsregistreringer
@@ -2093,8 +2109,8 @@ da:
               rest_line_text: Opretter arbejdspakker for %{projects_number} projekter mere
               title: Opret arbejdspakker
             '9':
-              rest_line_text: Opretter overordnet-underordnet-relationer ud fra underopgaver for %{projects_number} projekter mere
-              title: Opret overordnet-underordnet-relationer ud fra underopgaver
+              rest_line_text: Opretter relationer mellem overordnede og underordnede for %{projects_number} projekter mere
+              title: Opret relationer mellem overordnede og underordnede
       test:
         basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér loginoplysningerne i konfigurationen.
         basic_auth_username_invalid: Ugyldigt brugernavn til basic auth. Kontrollér loginoplysningerne i konfigurationen.
@@ -2307,12 +2323,44 @@ da:
           button_more_information: Flere oplysninger
           message: Der kommer vigtige ændringer af versioner og kategorier. Gennemgå følgende indstillinger omhyggeligt.
         categories:
+          action_required:
+            button: Aktivér flere værdier
+            heading: Handling kræves
+            manual_conversion_hint: Du kan vælge at køre ændringen manuelt og slå flere værdier til, før den automatiske migrering sker.
+            not_writable_hint: Disse indstillinger er konfigureret med miljøvariabler. Hvis du vil køre ændringen til flere værdier manuelt før den automatiske migrering, skal du opdatere filen configuration.yml.
+          dialog:
+            checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
+            confirm_button: Aktivér
+            description_html: Det eksisterende felt Kategori, som kun kan have én værdi, ændres, så det kan have flere værdier. Der går ingen data tabt, men det kan påvirke tilpassede integrationer. Læs <a href="%{link}" target="_blank" rel="noopener">dokumentationen</a>, før du fortsætter.
+            heading: Vil du aktivere flere kategorier?
+            irreversible_notice: Når det er aktiveret, kan du ikke gå tilbage til én værdi.
+            title: Aktivér flere kategorier
           heading: Kategorier
           planned_changes:
             heading: Planlagte ændringer i en kommende version
             renamed: Feltet »Kategori« omdøbes til »Kategorier«.
-            single_value: Feltet kan i dag kun have én værdi. Det bliver også ændret, så det kan have flere værdier.
+            single_value: Feltet kan i dag kun have én værdi. Det bliver ændret, så det kan have flere værdier.
             upcoming_choice: Du vil kunne vælge at slå flere værdier til, før den automatiske ændring sker.
+          recent_changes:
+            documentation_html: Du kan læse mere om ændringen, og hvordan API-klienter opdateres, i <a href="%{link}" target="_blank" rel="noopener">vores dokumentation</a>.
+            heading: Seneste ændringer
+            multiple_values: Feltet »Kategorier« kan nu have flere værdier.
+            renamed: Feltet »Kategori« er nu omdøbt til »Kategorier«.
+        combined:
+          action_required:
+            button: Aktivér flere værdier
+            heading: Handling kræves
+            manual_conversion_hint: Du kan vælge at køre ændringen manuelt og slå flere værdier til, før den automatiske migrering sker.
+          dialog:
+            checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
+            confirm_button: Aktivér
+            description_html: De eksisterende felter »Version« og »Kategori«, som kun kan have én værdi, ændres, så de kan have flere værdier. Der går ingen data tabt, men det kan påvirke tilpassede integrationer. Læs <a href="%{link}" target="_blank" rel="noopener">dokumentationen</a>, før du fortsætter.
+            heading: Vil du aktivere flere værdier?
+            irreversible_notice: Når det er aktiveret, kan du ikke gå tilbage til én værdi.
+            title: Aktivér flere værdier
+          planned_changes:
+            heading: Planlagte ændringer i en kommende version
+            single_value: Begge felter kan i dag kun have én værdi. I en kommende version bliver de begge ændret, så de kan have flere værdier.
         dialog:
           checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
           confirm_button: Aktivér
@@ -2320,6 +2368,11 @@ da:
           heading: Vil du aktivere flere målversioner?
           irreversible_notice: Når det er aktiveret, kan du ikke gå tilbage til én værdi.
           title: Aktivér flere målversioner
+        recent_changes:
+          categories: Feltet »Kategori« er nu omdøbt til »Kategorier« og kan have flere værdier.
+          documentation_html: Du kan læse mere om ændringen, og hvordan API-klienter opdateres, i <a href="%{link}" target="_blank" rel="noopener">vores dokumentation</a>.
+          heading: Seneste ændringer
+          target_versions: Feltet »Version« er nu omdøbt til »Målversioner« og kan have flere værdier.
         target_versions:
           action_required:
             button: Aktivér flere værdier
@@ -2565,6 +2618,8 @@ da:
         date: ÅÅÅÅ-MM-DD (kun ISO 8601-dato)
         datetime: ÅÅÅÅ-MM-DDThh:mm:ss[.lll][+hh:mm] (et kompatibelt ISO 8601-tidspunkt)
         duration: ISO 8601-varighed
+      insufficient_scope: 'Det adgangstoken, der er brugt til forespørgslen, giver ikke adgang til denne ressource. Det giver kun følgende omfang: %{granted}, men forespørgslen kræver omfanget ''%{required}''.'
+      insufficient_scope_any: 'Det adgangstoken, der er brugt til forespørgslen, giver ikke adgang til denne ressource. Det giver kun følgende omfang: %{granted}, men forespørgslen kræver et af disse omfang: %{accepted}.'
       invalid_content_type: Forventet CONTENT-TYPE skal være '%{content_type}' men fik '%{actual}'.
       invalid_format: 'Ugyldigt format for egenskaben ''%{property}'': forventede format som ''%{expected_format}'', men fik ''%{actual}''.'
       invalid_json: Forespørgslen kunne ikke fortolkes som JSON.
@@ -3619,7 +3674,7 @@ da:
   error_enterprise_activation_user_limit: Din konto kunne ikke aktiveres (grænsen for antal brugere er nået). Kontakt din administrator for at få adgang.
   error_enterprise_plan_needed: Du skal have Enterprise-planen %{plan} for at udføre denne handling.
   error_enterprise_token_invalid_domain: Enterprise-udgaven er ikke aktiv. Domænet i dit Enterprise-token (%{actual}) svarer ikke til systemets værtsnavn (%{expected}).
-  error_external_authentication_failed_message: 'Der opstod en fejl under ekstern godkendelse: %{message}'
+  error_external_authentication_failed: Login via den eksterne godkendelsesudbyder mislykkedes. Kontakt din administrator.
   error_failed_to_delete_entry: Posten kunne ikke slettes.
   error_in_dependent: 'Fejl ved ændring af afhængigt objekt: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Fejl ved oprettelse af afhængigt objekt: %{dependent_class} - %{related_subject}: %{error}'
@@ -4036,6 +4091,10 @@ da:
         passed: Bestået
         skipped: Sprunget over
         warning: Advarsel
+    summary_component:
+      last_check: 'Seneste kontrol: %{datetime}'
+      open_report: Åbn hele driftsstatusrapporten
+      run_checks: Kør kontroller nu
   help_texts:
     views:
       favoured: Markér visningen som favorit, og føj den til sidepanelet med gemte visninger til venstre.
@@ -4116,6 +4175,9 @@ da:
   journals:
     cause_descriptions:
       budget_deleted: Budgettet er slettet
+      category_deleted:
+        one: "%{category_names} er slettet"
+        other: "%{category_names} er slettet"
       forum_message_deleted: "(slettet)"
       import:
         changed_with_diff: "%{field} ændret (%{link})"
@@ -4172,6 +4234,9 @@ da:
           working: "%{day} er nu en arbejdsdag"
     caused_changes:
       budget_deleted: Budgettet er slettet
+      category_deleted:
+        one: 'Kategori fjernet:'
+        other: 'Kategorier fjernet:'
       comment_retracted: Kommentaren er trukket tilbage
       dates_changed: Datoer ændret
       default_attribute_written: Skrivebeskyttede attributter skrevet
@@ -4219,6 +4284,7 @@ da:
   label_add_columns: Tilføj valgte kolonner
   label_add_edit_translations: Tilføje og redigere oversættelser
   label_add_note: Tilføj en note
+  label_add_project: Tilføj projekt
   label_add_projects: Tilføj projekter
   label_add_related_work_packages: Tilføj relaterede arbejdspakker
   label_add_subtask: Tilføj underopgave
@@ -4410,7 +4476,7 @@ da:
   label_duplicate: dublet
   label_duplicated_by: dubleret af
   label_duplicates: dublerer
-  label_edit: Rediger
+  label_edit: Redigér
   label_edit_x: 'Rediger: %{x}'
   label_empty_element: "(tom)"
   label_enable_multi_select: Slå flervalg til/fra
@@ -5982,6 +6048,7 @@ da:
   permission_export_work_packages: Eksportér arbejdspakker
   permission_header_for_project_module_work_package_tracking: Arbejdspakker og Gantt-diagrammer
   permission_import_work_packages: Importér arbejdspakker
+  permission_introspection: Læs kørende OpenProject-kerneversion og build SHA
   permission_invite_members_by_email: Inviter medlemmer via e-mail
   permission_invite_members_by_email_explanation: 'Giver brugerne mulighed for at invitere nye medlemmer via e-mail. Inviterede brugere får en e-mail med et link, hvor de kan angive deres adgangskode og aktivere deres konto. Kræver tilladelsen til at administrere medlemmer
 
@@ -6917,6 +6984,7 @@ da:
   setting_work_package_done_ratio_status_caption_html: Til hver status hører en værdi for <i>% færdigt</i>. Skifter du status, ændres <i>% færdigt</i>.
   setting_work_package_list_default_highlighted_attributes: Attributter, der som standard fremhæves i linjen
   setting_work_package_list_default_highlighting_mode: Standardtilstand for fremhævning
+  setting_work_package_multiple_categories: Flere kategorier
   setting_work_package_multiple_versions: Flere målversioner
   setting_work_package_properties: Egenskaber for arbejdspakke
   setting_work_package_startdate_is_adddate: Brug dags dato som start for nye arbejdspakker

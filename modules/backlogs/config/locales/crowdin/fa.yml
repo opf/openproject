@@ -40,6 +40,7 @@ fa:
         origin_source: سامانه مبدأ
         origin_url: نشانی وب مبدأ
         sharing: اشتراک‌گذاری
+        started_at: زمان شروع
         statuses:
           active: فعال
           completed: تکمیل‌شده
