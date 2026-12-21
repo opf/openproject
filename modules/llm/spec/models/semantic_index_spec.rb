@@ -92,6 +92,48 @@ RSpec.describe SemanticIndex do
 
       expect(semantic_index).to have_attributes(context_token_length: nil, embedding_vector_dimensions: nil)
     end
+
+    context "with a model whose vectors are larger than can be stored" do
+      let(:large_model) do
+        create(:llm_model, inference_provider: provider, admin_context_window: 8_192).tap do |model|
+          create(:llm_capability_verdict, inference_provider: provider, model_id: model.external_id,
+                                          capability: "embeddings", state: "supported",
+                                          detail: { "dimensions" => WorkPackageEmbedding::DIMENSIONS + 96 })
+          create(:llm_capability_verdict, inference_provider: provider, model_id: model.external_id,
+                                          capability: "custom_dimensions", state: "supported")
+        end
+      end
+
+      it "caps the prefilled dimensions at the storable maximum when custom dimensions are supported" do
+        semantic_index.llm_model = large_model
+
+        semantic_index.prefill_from_model(previous: nil)
+
+        expect(semantic_index).to have_attributes(embedding_vector_dimensions: WorkPackageEmbedding::DIMENSIONS,
+                                                  send_dimensions: true)
+      end
+
+      it "keeps the model's own dimensions when custom dimensions are unsupported" do
+        provider.capability_verdicts.find_by!(model_id: large_model.external_id, capability: "custom_dimensions")
+                .update!(state: "unsupported")
+        semantic_index.llm_model = large_model
+
+        semantic_index.prefill_from_model(previous: nil)
+
+        expect(semantic_index).to have_attributes(embedding_vector_dimensions: WorkPackageEmbedding::DIMENSIONS + 96,
+                                                  send_dimensions: false)
+      end
+
+      it "replaces a capped value when another model is chosen" do
+        semantic_index.llm_model = large_model
+        semantic_index.prefill_from_model(previous: nil)
+        semantic_index.llm_model = second_model
+
+        semantic_index.prefill_from_model(previous: large_model)
+
+        expect(semantic_index).to have_attributes(embedding_vector_dimensions: 768)
+      end
+    end
   end
 
   it "requires a title" do
