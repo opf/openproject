@@ -31,6 +31,8 @@ module Backlogs::WorkPackages
   # Contract used for moving work packages to the product backlog (sprint = nil, backlog_bucket = nil):
   #   * at the end of a sprint
   #   * upon bucket deletion
+  # Backlogs::WorkPackages::MoveService also uses it for moves into a sprint, as it only
+  # limits the writable attributes. The caller validates the destination once for the whole move.
   # It does not enforce permissions as this change is carried out in the background.
   class MoveToBacklogContract < ModelContract
     attribute :sprint

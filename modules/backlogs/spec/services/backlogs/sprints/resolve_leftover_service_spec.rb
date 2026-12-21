@@ -239,7 +239,7 @@ RSpec.describe Backlogs::Sprints::ResolveLeftoverService do
 
     it "fails without moving anything", :aggregate_failures do
       expect(result).to be_failure
-      expect(result.message).to eq(I18n.t("backlogs.resolve_leftover_sprint_dialog_component.not_leftover"))
+      expect(result.message).to eq("This sprint is no longer in conflict with the sprint sharing settings.")
       expect(project_work_packages.map(&:sprint)).to all(eq(leftover_sprint))
     end
   end

@@ -27,40 +27,59 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class Backlogs::Sprints::ResolveLeftoverService
-  FAILURE_MESSAGES = {
-    unauthorized: :notice_not_authorized,
-    not_leftover: "backlogs.resolve_leftover_sprint_dialog_component.not_leftover",
-    invalid_target: "backlogs.resolve_leftover_sprint_dialog_component.invalid_target"
-  }.freeze
-
+class Backlogs::Sprints::ResolveLeftoverService < BaseServices::BaseContracted
   Destination = Data.define(:sprint, :at_bottom) do
     def target = sprint ? Backlogs::Target.for(sprint) : Backlogs::Target::InboxId
   end
 
-  attr_reader :user, :sprint, :project
+  attr_reader :project
 
   def initialize(user:, sprint:, project:)
-    @user = user
-    @sprint = sprint
+    super(user:, contract_options: { project: })
+    self.model = sprint
     @project = project
   end
 
-  def call(action:, move_to_sprint_id: nil)
-    return failure(:unauthorized) unless user.allowed_in_project?(:manage_sprint_items, project)
+  protected
 
-    destination = destination_for(action.to_s, move_to_sprint_id)
-    return failure(:invalid_target) unless destination
+  def validate_params
+    self.contract_options = contract_options.merge(destination:)
 
-    move_work_packages(destination)
+    super
+  end
+
+  def before_perform(service_call)
+    @work_packages = destination ? locked_work_packages : []
+
+    service_call
+  end
+
+  def persist(service_call)
+    move_call = Backlogs::WorkPackages::MoveService
+                  .new(user:)
+                  .call(work_packages: @work_packages, sprint: destination.sprint, at_bottom: destination.at_bottom)
+
+    service_call.add_dependent!(move_call)
+    service_call.message = move_call.message if move_call.failure?
+    service_call
+  end
+
+  def default_contract_class
+    Backlogs::Sprints::ResolveLeftoverContract
   end
 
   private
 
+  def destination
+    return @destination if defined?(@destination)
+
+    @destination = destination_for(params[:action].to_s, params[:move_to_sprint_id])
+  end
+
   def destination_for(action, move_to_sprint_id)
     case action
     when "move_to_sprint"
-      target_sprint = Sprint.assignable(project:, user:).find_by(id: move_to_sprint_id)
+      target_sprint = Sprint.find_by(id: move_to_sprint_id)
       Destination.new(sprint: target_sprint, at_bottom: false) if target_sprint
     when "move_to_top_of_backlog"
       Destination.new(sprint: nil, at_bottom: false)
@@ -69,63 +88,23 @@ class Backlogs::Sprints::ResolveLeftoverService
     end
   end
 
-  def move_work_packages(destination)
-    result = nil
+  def locked_work_packages
+    locks.acquire_before_placement(prev_id: nil)
 
-    WorkPackage.transaction do
-      locks = locks_for(destination)
-      locks.acquire_before_placement(prev_id: nil)
-
-      result = if sprint.leftover_in?(project)
-                 move_all(locked_work_packages(locks, destination), destination)
-               else
-                 failure(:not_leftover)
-               end
-      raise ActiveRecord::Rollback if result.failure?
-    end
-
-    result
-  end
-
-  # Inserting each work package at the top in descending order keeps the original order,
-  # as does appending each one at the bottom in ascending order.
-  def locked_work_packages(locks, destination)
-    work_packages = sprint.work_packages.where(project:).reorder(position: destination.at_bottom ? :asc : :desc).to_a
+    work_packages = model.work_packages.where(project:).to_a
     locks.acquire_members(work_packages:, anchor: nil)
 
-    still_in_leftover = WorkPackage.where(id: work_packages.map(&:id), project:, sprint:).pluck(:id)
-    work_packages.select { still_in_leftover.include?(it.id) }
+    still_in_leftover(work_packages)
   end
 
-  def locks_for(destination)
-    Backlogs::WorkPackages::BatchMoveLocks.new(project:,
-                                               source_targets: [Backlogs::Target.for(sprint)],
-                                               target: destination.target)
+  def locks
+    @locks ||= Backlogs::WorkPackages::BatchMoveLocks.new(project:,
+                                                          source_targets: [Backlogs::Target.for(model)],
+                                                          target: destination.target)
   end
 
-  def move_all(work_packages, destination)
-    result = ServiceResult.success(result: sprint)
-
-    work_packages.each do |work_package|
-      # Each move shifts the positions of the remaining work packages, leaving loaded records stale.
-      work_package.reload
-      result.add_dependent!(move(work_package, destination))
-    end
-
-    result.message = result.dependent_results.find(&:failure?)&.message if result.failure?
-    result
-  end
-
-  def move(work_package, destination)
-    attributes = { sprint: destination.sprint }
-    attributes[:position] = 1 unless destination.at_bottom
-
-    ::WorkPackages::UpdateService
-      .new(user:, model: work_package, contract_class: Backlogs::WorkPackages::ResolveLeftoverMoveContract)
-      .call(**attributes, journal_skip_aggregation: true, send_notifications: false)
-  end
-
-  def failure(reason)
-    ServiceResult.failure(message: I18n.t(FAILURE_MESSAGES.fetch(reason)))
+  def still_in_leftover(work_packages)
+    ids = WorkPackage.where(id: work_packages.map(&:id), project:, sprint: model).pluck(:id)
+    work_packages.select { ids.include?(it.id) }
   end
 end

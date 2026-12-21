@@ -27,22 +27,38 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Backlogs::WorkPackages
-  # Leaves out the regular work package checks so that read-only work packages can be moved out
-  # of a leftover sprint as well. Permissions are checked by Backlogs::Sprints::ResolveLeftoverService.
-  class ResolveLeftoverMoveContract < ModelContract
-    attribute :sprint
-    attribute :position
+module Backlogs::Sprints
+  class ResolveLeftoverContract < ModelContract
+    validate :user_allowed_to_resolve
+    validate :sprint_is_leftover
+    validate :destination_is_assignable
 
-    validate :sprint_assignable
+    def self.model
+      Sprint
+    end
 
     private
 
-    def sprint_assignable
-      return if model.sprint_id.nil?
-      return if Sprint.assignable(project: model.project, user:).exists?(id: model.sprint_id)
+    def project = options[:project]
 
-      errors.add(:sprint, :not_assignable)
+    def destination = options[:destination]
+
+    def user_allowed_to_resolve
+      errors.add(:base, :error_unauthorized) unless user.allowed_in_project?(:manage_sprint_items, project)
+    end
+
+    def sprint_is_leftover
+      errors.add(:base, :not_leftover) unless model.leftover_in?(project)
+    end
+
+    def destination_is_assignable
+      return if destination && (destination.sprint.nil? || assignable_sprint?(destination.sprint))
+
+      errors.add(:base, :invalid_target)
+    end
+
+    def assignable_sprint?(sprint)
+      Sprint.assignable(project:, user:).exists?(id: sprint.id)
     end
   end
 end
