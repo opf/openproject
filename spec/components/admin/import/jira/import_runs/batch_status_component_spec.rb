@@ -48,15 +48,17 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
     when :succeeded then { performed_at: 1.minute.ago, finished_at: Time.current }
     when :discarded then { performed_at: 1.minute.ago, finished_at: Time.current, error: "RuntimeError: Something broke" }
     when :running then { performed_at: 1.minute.ago }
+    when :queued then {}
     end
   end
 
   describe "line for the remaining projects of a running stage" do
+    let(:stage) { 8 }
     let(:shown_jobs_projects) { [10, 11, 12, 13] } # 4 jobs running jobs are shown in full detail
 
     before do
-      shown_jobs_projects.each { create_stage_job(:running, stage: 8, project: it) }
-      hidden_jobs_projects.each { create_stage_job(:queued, stage: 8, project: it) }
+      shown_jobs_projects.each { create_stage_job(:running, stage:, project: it) }
+      hidden_jobs_projects.each { create_stage_job(:queued, stage:, project: it) }
     end
 
     subject(:remaining_projects) do

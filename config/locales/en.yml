@@ -2089,7 +2089,6 @@ en:
           stage_succeeded_label: "Completed"
           stages:
             "1":
-              rest_line_text: ""
               title: "Fetch Jira configuration"
             "10":
               rest_line_text: "Creating relations for %{projects_number} more projects"
@@ -2104,13 +2103,10 @@ en:
               rest_line_text: "Fetching components, issues, boards and versions for %{projects_number} more projects"
               title: "Fetch project components, issues, boards and versions"
             "3":
-              rest_line_text: ""
               title: "Fetch users, sprints and custom fields"
             "4":
-              rest_line_text: ""
               title: "Create users, groups and memberships"
             "5":
-              rest_line_text: ""
               title: "Create roles, custom fields, types, statuses and priorities"
             "6":
               rest_line_text: "Creating %{projects_number} more projects"

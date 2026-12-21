@@ -211,12 +211,8 @@ module Admin::Import::Jira::ImportRuns
                       render(Admin::Import::Jira::ImportRuns::JobStatusComponent.new(job: sorted_stage_jobs[4]))
                     end
                   else
-                    box.with_row do
-                      render(Primer::Beta::Text.new(color: :muted, test_selector: "stage-more-projects-#{stage[:number]}")) do
-                        I18n.t(:"admin.jira.run.wizard.stages.#{stage[:number]}.rest_line_text",
-                               projects_number: remaining_projects_count(stage_jobs, shown_jobs))
-                      end
-                    end
+                    more_projects_line = more_projects_line(stage, stage_jobs, shown_jobs)
+                    box.with_row { more_projects_line } if more_projects_line
                   end
                 end
               end
@@ -228,9 +224,13 @@ module Admin::Import::Jira::ImportRuns
 
     private
 
-    # A stage runs several jobs per project, so the projects left over are those without a row.
-    def remaining_projects_count(stage_jobs, shown_jobs)
-      (jira_project_ids(stage_jobs) - jira_project_ids(shown_jobs)).size
+    def more_projects_line(stage, stage_jobs, shown_jobs)
+      projects_number = (jira_project_ids(stage_jobs) - jira_project_ids(shown_jobs)).size
+      return if projects_number.zero?
+
+      render(Primer::Beta::Text.new(color: :muted, test_selector: "stage-more-projects-#{stage[:number]}")) do
+        I18n.t(:"admin.jira.run.wizard.stages.#{stage[:number]}.rest_line_text", projects_number:)
+      end
     end
 
     def in_display_order(stage_jobs)
