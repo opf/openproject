@@ -43,6 +43,7 @@ RSpec.describe "MCP HTTP transport" do
   def post_mcp(body, headers: {})
     header "Authorization", "Bearer #{access_token.plaintext_token}"
     header "Content-Type", "application/json"
+    header "Accept", "application/json, text/event-stream"
     headers.each { |name, value| header name, value }
     post "/mcp", body.to_json
   end
