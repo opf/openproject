@@ -2091,16 +2091,24 @@ en:
             "1":
               title: "Fetch Jira configuration"
             "10":
-              rest_line_text: "Creating relations for %{projects_number} more projects"
+              rest_line_text:
+                one: "Creating relations for %{count} more project"
+                other: "Creating relations for %{count} more projects"
               title: "Create relations"
             "11":
-              rest_line_text: "Creating time entries for %{projects_number} more projects"
+              rest_line_text:
+                one: "Creating time entries for %{count} more project"
+                other: "Creating time entries for %{count} more projects"
               title: "Create time entries"
             "12":
-              rest_line_text: "Downloading attachments for %{projects_number} more projects"
+              rest_line_text:
+                one: "Downloading attachments for %{count} more project"
+                other: "Downloading attachments for %{count} more projects"
               title: "Download attachments"
             "2":
-              rest_line_text: "Fetching components, issues, boards and versions for %{projects_number} more projects"
+              rest_line_text:
+                one: "Fetching components, issues, boards and versions for %{count} more project"
+                other: "Fetching components, issues, boards and versions for %{count} more projects"
               title: "Fetch project components, issues, boards and versions"
             "3":
               title: "Fetch users, sprints and custom fields"
@@ -2109,16 +2117,24 @@ en:
             "5":
               title: "Create roles, custom fields, types, statuses and priorities"
             "6":
-              rest_line_text: "Creating %{projects_number} more projects"
+              rest_line_text:
+                one: "Creating %{count} more project"
+                other: "Creating %{count} more projects"
               title: "Create projects"
             "7":
-              rest_line_text: "Creating categories, versions, sprints and type variants for %{projects_number} more projects"
+              rest_line_text:
+                one: "Creating categories, versions, sprints and type variants for %{count} more project"
+                other: "Creating categories, versions, sprints and type variants for %{count} more projects"
               title: "Create categories, project versions, sprints and type variants"
             "8":
-              rest_line_text: "Creating work packages for %{projects_number} more projects"
+              rest_line_text:
+                one: "Creating work packages for %{count} more project"
+                other: "Creating work packages for %{count} more projects"
               title: "Create work packages"
             "9":
-              rest_line_text: "Creating parent-child relations from subtasks for %{projects_number} more projects"
+              rest_line_text:
+                one: "Creating parent-child relations from subtasks for %{count} more project"
+                other: "Creating parent-child relations from subtasks for %{count} more projects"
               title: "Create parent-child relations from subtasks"
       test:
         basic_auth_password_invalid: "Invalid basic auth password. Please check your credentials in the configuration."

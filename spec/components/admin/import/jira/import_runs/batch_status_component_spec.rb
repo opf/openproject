@@ -78,7 +78,7 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
       let(:hidden_jobs_projects) { [14, 14] }
 
       it "counts the project once" do
-        expect(remaining_projects).to have_text("Creating work packages for 1 more projects")
+        expect(remaining_projects).to have_text("Creating work packages for 1 more project")
       end
     end
 
@@ -86,7 +86,74 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
       let(:hidden_jobs_projects) { [nil, 14] }
 
       it "counts only the jobs of projects" do
-        expect(remaining_projects).to have_text("Creating work packages for 1 more projects")
+        expect(remaining_projects).to have_text("Creating work packages for 1 more project")
+      end
+    end
+
+    context "with all hidden jobs belonging to projects that have a row" do
+      let(:hidden_jobs_projects) { [10, 11, 12] }
+
+      it "shows no line" do
+        render_inline(component)
+        expect(page).to have_no_test_selector("stage-more-projects-8")
+      end
+    end
+
+    context "with a stage whose jobs all run for the whole import" do
+      let(:stage) { 5 }
+      let(:shown_jobs_projects) { [nil, nil, nil, nil] }
+      let(:hidden_jobs_projects) { [nil, nil] }
+
+      it "shows no line" do
+        render_inline(component)
+        expect(page).to have_no_test_selector("stage-more-projects-5")
+        expect(page).to have_no_text("Translation missing")
+      end
+    end
+  end
+
+  describe "job rows of a running stage" do
+    subject(:job_rows) do
+      statuses.each { create_stage_job(it) }
+      render_inline(component)
+      page.all(test_selector("job-row"))
+    end
+
+    def failed_rows = job_rows.map { it.has_selector?(test_selector("job-error")) }
+
+    context "with failed and running jobs" do
+      let(:statuses) { %i[running running discarded running running running running discarded] }
+
+      it "shows the failed jobs first, followed by up to 4 running jobs" do
+        expect(failed_rows).to eq([true, true, false, false, false, false])
+      end
+
+      it "shows the error of a failed job in its row" do
+        expect(job_rows.first).to have_test_selector("job-error", text: "Error: RuntimeError: Something broke")
+      end
+    end
+
+    context "with more than 4 failed jobs" do
+      let(:statuses) { %i[discarded discarded discarded discarded discarded running] }
+
+      it "shows all failed jobs" do
+        expect(failed_rows).to eq([true, true, true, true, true, false])
+      end
+    end
+
+    context "with exactly 5 running jobs" do
+      let(:statuses) { %i[running running running running running] }
+
+      it "shows all of them without errors" do
+        expect(failed_rows).to eq([false, false, false, false, false])
+      end
+    end
+
+    context "with more than 5 running jobs" do
+      let(:statuses) { %i[running running running running running running] }
+
+      it "shows 4 of them" do
+        expect(failed_rows).to eq([false, false, false, false])
       end
     end
   end
