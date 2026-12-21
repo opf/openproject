@@ -113,7 +113,11 @@ module Projects
     end
 
     def hierarchy_header_arguments
-      arguments = { id: "project-table--hierarchy-header", caption: t(:label_project_hierarchy), icon: :"op-hierarchy" }
+      arguments = {
+        caption: t(:label_project_hierarchy),
+        icon: :"op-hierarchy",
+        data: { test_selector: "project-table-hierarchy-header" }
+      }
       return arguments.merge(order: query.orders.first.direction) if sorted_by_lft?
 
       arguments.merge(hierarchy_sort_link_arguments)

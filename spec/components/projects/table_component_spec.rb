@@ -43,7 +43,7 @@ RSpec.describe Projects::TableComponent, type: :component do
         render_inline(described_class.new(query:, current_user: user))
       end
     end
-    page.find("th#project-table--hierarchy-header")
+    page.find("th[data-test-selector='project-table-hierarchy-header']")
   end
 
   describe "hierarchy header" do
