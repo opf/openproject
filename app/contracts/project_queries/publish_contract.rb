@@ -33,8 +33,18 @@ module ProjectQueries
 
     attribute :public
 
+    validate :user_allowed_to_manage_public_queries
+
     def validate_model?
       false
+    end
+
+    private
+
+    def user_allowed_to_manage_public_queries
+      unless user.allowed_globally?(:manage_public_project_queries)
+        errors.add :base, :error_unauthorized
+      end
     end
   end
 end

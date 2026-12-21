@@ -82,7 +82,7 @@ class WorkPackage::PDFExport::WorkPackageListToPdf < WorkPackage::Exports::Query
   end
 
   def export!
-    success(render_work_packages(query.results.work_packages))
+    success(render_work_packages(visible_work_packages))
   rescue Prawn::Errors::CannotFit => e
     error(e, I18n.t(:error_pdf_export_too_many_columns))
   rescue Exports::PDF::Components::Gantt::InvalidDateRangeError => e

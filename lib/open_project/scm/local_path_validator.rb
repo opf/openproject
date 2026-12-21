@@ -85,6 +85,7 @@ module OpenProject
       def forbidden_roots
         roots = [
           OpenProject::Configuration.scm_local_checkout_path,
+          OpenProject::Configuration.attachments_storage_path.to_s,
           Repository::Git.managed_root,
           Repository::Subversion.managed_root
         ]
