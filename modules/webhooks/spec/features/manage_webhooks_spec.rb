@@ -118,6 +118,36 @@ RSpec.describe "Manage webhooks through UI", :js do
       expect(page).to have_text I18n.t("webhooks.outgoing.no_results_table")
     end
 
+    context "when validation fails" do
+      it "keeps the selected events on create" do
+        visit new_admin_outgoing_webhook_path
+
+        fill_in "webhook_url", with: "http://example.org"
+        find('input[type="checkbox"][value="work_package:created"]').check
+        click_on "Create"
+
+        expect(page).to have_text "Name can't be blank"
+        expect(page).to have_checked_field(type: "checkbox", with: "work_package:created")
+        expect(page).to have_unchecked_field(type: "checkbox", with: "work_package:updated")
+      end
+
+      it "keeps the newly selected events on edit" do
+        webhook = create(:webhook, name: "testing", event_names: %w(work_package:created))
+
+        visit edit_admin_outgoing_webhook_path(webhook)
+
+        fill_in "webhook_name", with: ""
+        find('input[type="checkbox"][value="work_package:created"]').uncheck
+        find('input[type="checkbox"][value="work_package:updated"]').check
+        click_on "Save"
+
+        expect(page).to have_text "Name can't be blank"
+        expect(page).to have_unchecked_field(type: "checkbox", with: "work_package:created")
+        expect(page).to have_checked_field(type: "checkbox", with: "work_package:updated")
+        expect(webhook.reload.event_names).to eq %w(work_package:created)
+      end
+    end
+
     context "with existing webhook" do
       let!(:webhook) { create(:webhook, name: "testing") }
       let!(:log) { create(:webhook_log, response_headers: { test: :foo }, webhook:) }
