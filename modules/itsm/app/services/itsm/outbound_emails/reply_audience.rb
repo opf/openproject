@@ -53,7 +53,7 @@ module ITSM
       end
 
       def deliver(journal)
-        SendReplyService.new.call(journal:)
+        QueueReplyService.new.call(journal:).on_success { SendReplyJob.perform_later(journal) }
       end
     end
   end

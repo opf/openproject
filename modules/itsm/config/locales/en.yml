@@ -47,6 +47,7 @@ en:
         itsm/email_thread:
           address_not_allowed: The SMTP server address is not allowed.
           no_outgoing_mailbox: The project has no outgoing mailbox.
+          not_available: Replying to the recipients is no longer possible for this work package.
           too_many_confirmations: Too many confirmations were sent to the requester recently.
           unreachable: The SMTP server could not be reached.
         itsm/incoming_mailbox:
