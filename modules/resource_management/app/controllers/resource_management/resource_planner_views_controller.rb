@@ -231,12 +231,19 @@ module ::ResourceManagement
     # Positions are re-packed 1..n afterwards so menu moves and drag-drop stay
     # consistent and sparse positions left by the work-package table are tolerated.
     def move_to_index(work_package_id)
-      ordered = @view.effective_query.ordered_work_packages.order(:position).to_a
-      from = ordered.index { |owp| owp.work_package_id == work_package_id.to_i }
-      return if from.nil?
+      with_locked_order do |ordered|
+        from = ordered.index { |owp| owp.work_package_id == work_package_id.to_i }
+        next if from.nil?
 
-      target = yield(from, ordered.size).clamp(0, ordered.size - 1)
-      reorder_and_repack(ordered, from, target) unless target == from
+        target = yield(from, ordered.size).clamp(0, ordered.size - 1)
+        reorder_and_repack(ordered, from, target) unless target == from
+      end
+    end
+
+    def with_locked_order
+      OrderedWorkPackage.transaction do
+        yield @view.effective_query.ordered_work_packages.lock.order(:position).to_a
+      end
     end
 
     def reorder_and_repack(ordered, from, target)
