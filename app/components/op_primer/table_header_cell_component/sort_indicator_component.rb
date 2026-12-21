@@ -36,7 +36,7 @@ module OpPrimer
       end
 
       def render?
-        ARIA_SORT.key?(@order)
+        TableHeaderCellComponent::ARIA_SORT.key?(@order)
       end
 
       def call

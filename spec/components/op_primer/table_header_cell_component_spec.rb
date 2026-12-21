@@ -75,7 +75,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
       let(:content) { "Custom content" }
 
       it "raises an error, as the content could nest interactive elements in the link" do
-        expect { rendered }.to raise_error(ArgumentError)
+        expect { rendered }.to raise_error(ArgumentError, /href cannot wrap custom content/)
       end
     end
   end
