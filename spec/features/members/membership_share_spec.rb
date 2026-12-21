@@ -82,6 +82,26 @@ RSpec.describe "Shared users in the members table", :js do
     SeleniumHubWaiter.wait
   end
 
+  it "adds a project role to a user who only has shares, after showing an error when none is selected" do
+    members_page.click_row_action!(members_page.find_user(shared_user.name), "Manage roles")
+
+    members_page.in_user_row(shared_user) { click_on "Add" }
+
+    members_page.expect_flash(type: :error, message: "Roles need to be assigned.")
+    expect(members_page).to have_user shared_user.name
+
+    members_page.click_row_action!(members_page.find_user(shared_user.name), "Manage roles")
+    members_page.in_user_row(shared_user) do
+      check "Developer"
+      click_on "Add"
+    end
+
+    members_page.expect_flash(message: "Added #{shared_user.name} to the project.")
+    members_page.in_user_row(shared_user) do
+      expect(page).to have_css("td.roles", text: "Developer")
+    end
+  end
+
   it "shows the shared users in the members table and allows filtering it" do
     expect(members_page).to have_user active_user.name
     expect(members_page).to have_user shared_user.name

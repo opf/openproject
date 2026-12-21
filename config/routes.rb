@@ -771,9 +771,11 @@ Rails.application.routes.draw do
 
     resources :categories, except: %i[index show], shallow: true
 
-    resources :members, only: %i[index create update] do
+    resources :members, only: %i[index new create update] do
       collection do
         delete "by_principal/:principal_id", action: :destroy_by_principal
+        get "by_principal/:principal_id/delete_dialog", action: :delete_dialog, as: :delete_dialog
+        get "by_principal/:principal_id/delete_shares_dialog", action: :delete_shares_dialog, as: :delete_shares_dialog
 
         get :autocomplete_for_member
         get :menu, to: "members/menus#show"
