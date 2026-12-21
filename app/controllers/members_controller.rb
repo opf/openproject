@@ -62,9 +62,9 @@ class MembersController < ApplicationController
     if overall_result.empty?
       respond_with_member_form_errors(I18n.t("activerecord.errors.models.member.principal_blank"))
     elsif succeeded.empty?
-      respond_with_member_form_errors(create_error_message(failed))
+      respond_with_member_form_errors(error_message_for(failed))
     else
-      flash[:error] = create_error_message(failed) if failed.any?
+      flash[:error] = error_message_for(failed) if failed.any?
       respond_with_member_create_success(succeeded.map(&:result))
     end
   end
@@ -77,12 +77,10 @@ class MembersController < ApplicationController
     if service_call.success?
       flash[:notice] = I18n.t(:notice_successful_update)
     else
-      display_error(service_call)
+      flash[:error] = error_message_for([service_call])
     end
 
-    redirect_to project_members_path(project_id: @project,
-                                     page: params[:page],
-                                     per_page: params[:per_page])
+    redirect_to paginated_members_path
   end
 
   def destroy_by_principal # rubocop:disable Metrics/AbcSize
@@ -95,7 +93,7 @@ class MembersController < ApplicationController
     if service_call.success?
       flash[:notice] = I18n.t(:notice_member_removed, user: principal.name)
     else
-      display_error(service_call)
+      flash[:error] = error_message_for([service_call])
     end
 
     redirect_to project_members_path(project_id: @project), status: :see_other
@@ -247,7 +245,7 @@ class MembersController < ApplicationController
     redirect_to project_members_path(project_id: @project, status: "all"), status: :see_other
   end
 
-  def create_error_message(failed_results)
+  def error_message_for(failed_results)
     failed_results.flat_map { it.errors.full_messages }.compact.uniq.join(", ")
   end
 
@@ -267,8 +265,11 @@ class MembersController < ApplicationController
   def respond_with_member_role_form_errors(message)
     flash[:error] = message
 
-    redirect_to project_members_path(project_id: @project, page: params[:page], per_page: params[:per_page]),
-                status: :see_other
+    redirect_to paginated_members_path, status: :see_other
+  end
+
+  def paginated_members_path
+    project_members_path(project_id: @project, page: params[:page], per_page: params[:per_page])
   end
 
   def set_roles_and_principles!
@@ -308,9 +309,5 @@ class MembersController < ApplicationController
     group_ids = Group.where(id: members.map(&:user_id)).pluck(:id)
 
     members.sort_by { |m| group_ids.include?(m.user_id) ? 1 : -1 }
-  end
-
-  def display_error(service_call)
-    flash.now[:error] = service_call.errors.full_messages.compact.join(", ")
   end
 end
