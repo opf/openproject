@@ -113,14 +113,14 @@ RSpec.describe "Topic form", :skip_csrf, type: :rails_request do
 
       editor = html.find("#reply opce-ckeditor-augmented-textarea", visible: :all)
       expect(editor[:class]).to include("ck-editor-primer-adjusted")
-      expect(editor["data-editor-type"]).to eq('"constrained"')
-      expect(editor["data-storage-key"]).to eq(%("forum-topic-#{topic.id}-reply-new"))
+      expect(editor["editor-type"]).to eq("constrained")
+      expect(editor["storage-key"]).to eq("forum-topic-#{topic.id}-reply-new")
     end
 
     it "keeps the full editor for topics" do
       get new_project_forum_topic_path(project, forum)
 
-      expect(html.find("opce-ckeditor-augmented-textarea", visible: :all)["data-editor-type"]).to be_nil
+      expect(html.find("opce-ckeditor-augmented-textarea", visible: :all)["editor-type"]).to be_nil
     end
 
     it "titles the reply after its topic" do

@@ -37,16 +37,13 @@ module OpenProject::TextFormatting::Formats
       end
 
       def wikitoolbar_for(field_id, **context)
-        # Pass an optional resource to the CKEditor instance
-        resource = context.fetch(:resource, {})
-        helpers.angular_component_tag "opce-ckeditor-augmented-textarea",
-                                      inputs: {
-                                        textAreaId: field_id,
-                                        editorType: context[:editor_type] || "full",
-                                        previewContext: context[:preview_context],
-                                        resource:,
-                                        macros: context.fetch(:macros, true)
-                                      }
+        helpers.custom_element_tag.opce_ckeditor_augmented_textarea(
+          text_area_id: field_id,
+          editor_type: context[:editor_type] || "full",
+          preview_context: context[:preview_context],
+          resource: context.fetch(:resource, {}).to_json,
+          macros: context.fetch(:macros, true)
+        )
       end
 
       protected

@@ -62,7 +62,7 @@ RSpec.describe Primer::OpenProject::Forms::RichTextArea, type: :forms do
 
     it "renders the rich text area" do
       expect(rendered_form).to have_element "opce-ckeditor-augmented-textarea",
-                                            "data-text-area-id": text_area_id.to_json
+                                            "text-area-id": text_area_id
     end
   end
 
@@ -86,7 +86,7 @@ RSpec.describe Primer::OpenProject::Forms::RichTextArea, type: :forms do
 
       it "renders the rich text area" do
         expect(rendered_form).to have_element "opce-ckeditor-augmented-textarea",
-                                              "data-text-area-id": "ultimate_answer".to_json
+                                              "text-area-id": "ultimate_answer"
       end
     end
 
@@ -117,7 +117,7 @@ RSpec.describe Primer::OpenProject::Forms::RichTextArea, type: :forms do
 
       it "renders the rich text area" do
         expect(rendered_form).to have_element "opce-ckeditor-augmented-textarea",
-                                              "data-text-area-id": "super_form_ultimate_answer".to_json
+                                              "text-area-id": "super_form_ultimate_answer"
       end
     end
 
@@ -125,6 +125,74 @@ RSpec.describe Primer::OpenProject::Forms::RichTextArea, type: :forms do
       let(:params) { { id: "explicit_id", rich_text_options: {} } }
 
       it_behaves_like "successful render", text_area_id: "super_form_explicit_id"
+    end
+  end
+
+  context "with editor options" do
+    let(:namespace) { nil }
+    let(:resource) { { _links: { attachments: { href: "/api/v3/things/1/attachments" } } } }
+    let(:params) do
+      {
+        rich_text_options: {
+          editorType: "constrained",
+          "macros" => "wiki",
+          storage_key: "thing-1",
+          previewContext: "/api/v3/projects/1",
+          showAttachments: false,
+          primerized: true,
+          additionalToolbarItems: %w[horizontalLine],
+          resource:,
+          with_text_formatting: true,
+          footer: "Footer text",
+          data: { "custom-field-id": 3 }
+        }
+      }
+    end
+
+    it "renders the editor inputs as plain attributes" do
+      expect(rendered_form).to have_element "opce-ckeditor-augmented-textarea" do |element|
+        expect(element["editor-type"]).to eq("constrained")
+        expect(element["macros"]).to eq("wiki")
+        expect(element["storage-key"]).to eq("thing-1")
+        expect(element["preview-context"]).to eq("/api/v3/projects/1")
+        expect(element["show-attachments"]).to eq("false")
+        expect(element["primerized"]).to eq("")
+        expect(element["turbo-mode"]).to eq("")
+        expect(element["additional-toolbar-items"]).to eq('["horizontalLine"]')
+        expect(element["resource"]).to be_json_eql(resource.to_json)
+        expect(element["data-custom-field-id"]).to eq("3")
+        expect(element["data-test-selector"]).to eq("augmented-text-area-ultimate_answer")
+      end
+    end
+
+    it "keeps non-input options off the element" do
+      expect(rendered_form).to have_element "opce-ckeditor-augmented-textarea" do |element|
+        expect(element.native.attributes.keys).not_to include("with-text-formatting", "footer", "data-footer")
+      end
+      expect(rendered_form).to have_text "Footer text"
+    end
+  end
+
+  context "with turbo mode disabled and a symbol macros option" do
+    let(:namespace) { nil }
+    let(:params) { { rich_text_options: { turboMode: false, macros: :none } } }
+
+    it "renders both as string attributes" do
+      expect(rendered_form).to have_element "opce-ckeditor-augmented-textarea" do |element|
+        expect(element["turbo-mode"]).to eq("false")
+        expect(element["macros"]).to eq("none")
+      end
+    end
+  end
+
+  context "without editor options" do
+    let(:namespace) { nil }
+
+    it "turns macros off and omits the resource" do
+      expect(rendered_form).to have_element "opce-ckeditor-augmented-textarea" do |element|
+        expect(element["macros"]).to eq("false")
+        expect(element["resource"]).to be_nil
+      end
     end
   end
 end

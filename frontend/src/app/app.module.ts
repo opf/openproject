@@ -391,10 +391,10 @@ export class OpenProjectModule implements DoBootstrap {
     registerCustomElement('opce-macro-wp-quickinfo', WorkPackageQuickinfoMacroComponent, { injector });
     registerCustomElement('opce-ckeditor-augmented-textarea', CkeditorAugmentedTextareaComponent, { injector });
     registerCustomElement('opce-draggable-autocompleter', DraggableAutocompleteComponent, { injector });
-    registerCustomElement('opce-static-attribute-help-text', StaticAttributeHelpTextComponent, { injector });
+    registerCustomElement('opce-static-attribute-help-text', StaticAttributeHelpTextComponent, { injector }, { attributeInputs: true });
     registerCustomElement('opce-exclusion-info', OpExclusionInfoComponent, { injector });
     registerCustomElement('opce-attachments', OpAttachmentsComponent, { injector });
-    registerCustomElement('opce-storage-login-button', StorageLoginButtonComponent, { injector });
+    registerCustomElement('opce-storage-login-button', StorageLoginButtonComponent, { injector }, { attributeInputs: true });
     registerCustomElement('opce-custom-modal-overlay', OpCustomModalOverlayComponent, { injector });
 
     registerCustomElement('opce-notification-center', InAppNotificationCenterComponent, { injector });
