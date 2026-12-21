@@ -65,7 +65,8 @@ module LdapGroups
                 { controller: table.target_controller, ldap_group_id: model.id, action: :destroy_info },
                 class: "icon icon-delete",
                 title: t(:button_delete),
-                data: { turbo_stream: true }
+                data: { turbo_stream: true },
+                aria: { label: t(:button_delete_item, item: model.group.name) }
       end
     end
   end

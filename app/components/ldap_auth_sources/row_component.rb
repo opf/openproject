@@ -63,7 +63,8 @@ module LdapAuthSources
               { controller: "ldap_auth_sources", id: model.id, action: :destroy },
               data: { turbo_method: :delete, turbo_confirm: I18n.t(:text_are_you_sure) },
               class: "icon icon-delete",
-              title: I18n.t(:button_delete)
+              title: I18n.t(:button_delete),
+              aria: { label: t(:button_delete_item, item: model.name) }
     end
   end
 end
