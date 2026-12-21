@@ -49,6 +49,7 @@ module Import
     def perform(jira_import_id)
       @jira_import = Import::JiraImport.find(jira_import_id)
       client = @jira_import.jira.client
+      ensure_project_keys_are_free!(client, @jira_import.projects)
       selected = collect_metadata(client, @jira_import.projects)
       @jira_import.update!(selected:)
       @jira_import.transition_to!(:projects_meta_done, selected:)
@@ -90,6 +91,28 @@ module Import
     end
 
     private
+
+    def ensure_project_keys_are_free!(client, projects)
+      conflicting_projects = projects_with_taken_key(projects)
+
+      return if conflicting_projects.empty?
+
+      # Re-fetch the projects from Jira in case they were updated since the selection (e.g. before a retry)
+      fresh_projects = conflicting_projects.map { client.project(it["id"]) }
+      conflicting_projects = projects_with_taken_key(fresh_projects)
+
+      return if conflicting_projects.empty?
+
+      conflicting_project_names = conflicting_projects.map { "#{it['name']} (#{it['key']})" }
+      raise I18n.t(:"admin.jira.run.project_keys_taken",
+                   count: conflicting_project_names.size,
+                   projects: conflicting_project_names.to_sentence)
+    end
+
+    def projects_with_taken_key(projects)
+      taken_keys = Project.ids_by_identifier(projects.pluck("key")).keys
+      projects.select { taken_keys.include?(it["key"]) }
+    end
 
     def transition_to_error(error)
       @jira_import&.transition_to!(:projects_meta_error, error: error.message, error_backtrace: error.backtrace)
