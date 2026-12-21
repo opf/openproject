@@ -325,37 +325,34 @@ describe('Sortable lists item controller', () => {
     expect(element.getAttribute('data-drop-target-for-element')).toEqual('true');
   });
 
-  it('suspends dragging while a text field in the item has focus', () => {
+  it('suspends dragging for a press in a text field in the item', () => {
     const element = document.createElement('li');
     const input = document.createElement('input');
+    const text = document.createElement('p');
     input.type = 'text';
-    element.appendChild(input);
+    element.append(input, text);
     connectedControllerFor(element);
 
-    fireEvent.focusIn(input);
+    fireEvent.pointerDown(input);
 
     expect(element).toHaveAttribute('draggable', 'false');
 
-    fireEvent.focusOut(input, { relatedTarget: null });
+    fireEvent.pointerDown(text);
 
     expect(element).toHaveAttribute('draggable', 'true');
   });
 
-  it('stays suspended when re-registered while a text field has focus', () => {
+  it('keeps suspending presses in a text field after re-registering', () => {
     const element = document.createElement('li');
     const input = document.createElement('input');
     input.type = 'text';
     element.appendChild(input);
-    document.body.appendChild(element);
     const controller = connectedControllerFor(element);
-    input.focus();
-    expect(input).toHaveFocus();
 
     controller.reregister();
+    fireEvent.pointerDown(input);
 
     expect(element).toHaveAttribute('draggable', 'false');
-
-    element.remove();
   });
 
   it('lets text outside the drag handle be selected by turning dragging off on press', () => {
@@ -392,7 +389,6 @@ describe('Sortable lists item controller', () => {
     element.appendChild(input);
     const controller = connectedControllerFor(element);
 
-    fireEvent.focusIn(input);
     controller.disconnect();
     fireEvent.pointerDown(input);
 

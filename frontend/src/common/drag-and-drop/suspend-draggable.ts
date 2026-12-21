@@ -39,44 +39,28 @@ import { isTextEditable } from 'core-common/interactive-element-helper';
   https://community.openproject.org/wp/OP-20124
   https://bugzilla.mozilla.org/show_bug.cgi?id=1853069
 
-  This module suspends draggable when
-  - the focus is already in a text-editable child of the element, or
-  - the focus enters a text-editable child of the element, or
-  - the element has a drag handle and the user is not dragging from that handle.
+  This module suspends draggable when a press
+  - lands in a text-editable child of the element, or
+  - misses the drag handle of an element that has one.
+
+  Only the press decides.
 
   We don't need to clean up on pointerup, because a subsequent pointerdown on
   the handle or handle-less element would re-enable draggable just in time.
+
+  When changing this, test dragging, text selection and text selection in a text
+  field. Different browsers behave differently here.
  */
 export function suspendDraggable(
   element:HTMLElement,
   canDragFrom:(target:EventTarget|null) => boolean = () => true,
 ):() => void {
   const listeners = new AbortController();
-  const { signal } = listeners;
-  const setDraggable = (draggable:boolean) => element.setAttribute('draggable', String(draggable));
-
-  const { activeElement } = element.ownerDocument;
-  if (element.contains(activeElement) && isTextEditable(activeElement)) {
-    setDraggable(false);
-  }
-
-  element.addEventListener('focusin', (event) => {
-    if (isTextEditable(event.target)) {
-      setDraggable(false);
-    }
-  }, { signal });
-
-  element.addEventListener('focusout', (event) => {
-    const next = event.relatedTarget;
-    const staysInTextField = next instanceof Node && element.contains(next) && isTextEditable(next);
-    if (!staysInTextField) {
-      setDraggable(true);
-    }
-  }, { signal });
 
   element.addEventListener('pointerdown', (event) => {
-    setDraggable(!isTextEditable(event.target) && canDragFrom(event.target));
-  }, { signal, capture: true });
+    const draggable = !isTextEditable(event.target) && canDragFrom(event.target);
+    element.setAttribute('draggable', String(draggable));
+  }, { signal: listeners.signal, capture: true });
 
   return () => listeners.abort();
 }
