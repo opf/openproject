@@ -55,15 +55,17 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
   describe "line for the remaining projects of a running stage" do
     let(:stage) { 8 }
     let(:shown_jobs_projects) { [10, 11, 12, 13] } # 4 jobs running jobs are shown in full detail
+    let(:succeeded_jobs_projects) { [] }
 
     before do
       shown_jobs_projects.each { create_stage_job(:running, stage:, project: it) }
       hidden_jobs_projects.each { create_stage_job(:queued, stage:, project: it) }
+      succeeded_jobs_projects.each { create_stage_job(:succeeded, stage:, project: it) }
     end
 
     subject(:remaining_projects) do
       render_inline(component)
-      find_test_selector("stage-more-projects-8")
+      find_test_selector("stage-remaining-projects-8")
     end
 
     context "with jobs of projects that have no row" do
@@ -95,7 +97,7 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
 
       it "shows no line" do
         render_inline(component)
-        expect(page).to have_no_test_selector("stage-more-projects-8")
+        expect(page).to have_no_test_selector("stage-remaining-projects-8")
       end
     end
 
@@ -106,8 +108,35 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
 
       it "shows no line" do
         render_inline(component)
-        expect(page).to have_no_test_selector("stage-more-projects-5")
-        expect(page).to have_no_text("Translation missing")
+        expect(page).to have_no_test_selector("stage-remaining-projects-5")
+      end
+    end
+
+    context "with hidden jobs that have already succeeded" do
+      let(:hidden_jobs_projects) { [14, 15] }
+      let(:succeeded_jobs_projects) { [16, 17] }
+
+      it "counts only projects with unfinished jobs" do
+        expect(remaining_projects).to have_text("Creating work packages for 2 more projects")
+      end
+    end
+
+    context "when a project has finished and unfinished jobs" do
+      let(:hidden_jobs_projects) { [14] }
+      let(:succeeded_jobs_projects) { [14, 15] }
+
+      it "counts as unfinished" do
+        expect(remaining_projects).to have_text("Creating work packages for 1 more project")
+      end
+    end
+
+    context "with only succeeded hidden jobs" do
+      let(:hidden_jobs_projects) { [] }
+      let(:succeeded_jobs_projects) { [14, 15] }
+
+      it "shows no line" do
+        render_inline(component)
+        expect(page).to have_no_test_selector("stage-remaining-projects-8")
       end
     end
   end

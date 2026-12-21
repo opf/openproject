@@ -206,8 +206,8 @@ module Admin::Import::Jira::ImportRuns
                     concat(job_error(job)) if job.status == :discarded
                   end
                 end
-                more_projects_line = more_projects_line(stage, stage_jobs, shown_jobs)
-                box.with_row { more_projects_line } if more_projects_line
+                remaining_projects_line = remaining_projects_line(stage, stage_jobs, shown_jobs)
+                box.with_row { remaining_projects_line } if remaining_projects_line
               end
             end
           end
@@ -217,12 +217,13 @@ module Admin::Import::Jira::ImportRuns
 
     private
 
-    def more_projects_line(stage, stage_jobs, shown_jobs)
-      projects_number = (jira_project_ids(stage_jobs) - jira_project_ids(shown_jobs)).size
-      return if projects_number.zero?
+    def remaining_projects_line(stage, stage_jobs, shown_jobs)
+      unfinished_jobs = stage_jobs.reject { it.status == :succeeded }
+      pending_projects = (jira_project_ids(unfinished_jobs) - jira_project_ids(shown_jobs))
+      return if pending_projects.empty?
 
-      render(Primer::Beta::Text.new(color: :muted, test_selector: "stage-more-projects-#{stage[:number]}")) do
-        I18n.t(:"admin.jira.run.wizard.stages.#{stage[:number]}.rest_line_text", count: projects_number)
+      render(Primer::Beta::Text.new(color: :muted, test_selector: "stage-remaining-projects-#{stage[:number]}")) do
+        I18n.t(:"admin.jira.run.wizard.stages.#{stage[:number]}.rest_line_text", count: pending_projects.size)
       end
     end
 
