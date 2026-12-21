@@ -1,0 +1,24 @@
+# This is an example for the `docker-compose.override.yml`.
+#
+# Put your override at docker-compose.override.yml for `bin/compose` and plain
+# `docker compose` from the repository root, or at
+# .devcontainer/docker-compose.override.yml for the devcontainer tooling (VS
+# Code, Dev Container CLI). Override files merge over the base configuration;
+# see https://docs.docker.com/reference/compose-file/merge/ for !reset and
+# !override.
+#
+# The development stack's services are `openproject` and `postgresql`; the
+# test stack's (profile "testing") are `backend-test`, `db-test`,
+# `frontend-test`, `selenium-hub`, `chrome`, `firefox` and `cuprite-chrome`.
+
+services:
+  db-test:
+    # expose the test database on the host, e.g. for debugging failing specs
+    # ports:
+    #   - "127.0.0.1:5433:5432"
+
+  chrome:
+    # VNC access to the chrome test container (password: secret),
+    # see "Running tests" in the docker development docs
+    # ports:
+    #   - "127.0.0.1:5900:5900"
