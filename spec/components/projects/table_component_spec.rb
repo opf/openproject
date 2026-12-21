@@ -78,5 +78,14 @@ RSpec.describe Projects::TableComponent, type: :component do
         expect(hierarchy_header).to have_no_css("a")
       end
     end
+
+    context "when the table is sorted by hierarchy descending" do
+      let(:order) { { lft: :desc } }
+
+      it "marks the header as sorted descending" do
+        expect(hierarchy_header["aria-sort"]).to eq("descending")
+        expect(hierarchy_header).to have_octicon(:"sort-desc")
+      end
+    end
   end
 end

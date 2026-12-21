@@ -114,9 +114,13 @@ module Projects
 
     def hierarchy_header_arguments
       arguments = { id: "project-table--hierarchy-header", caption: t(:label_project_hierarchy), icon: :"op-hierarchy" }
-      return arguments.merge(order: :asc) if sorted_by_lft?
+      return arguments.merge(order: query.orders.first.direction) if sorted_by_lft?
 
-      arguments.merge(
+      arguments.merge(hierarchy_sort_link_arguments)
+    end
+
+    def hierarchy_sort_link_arguments
+      {
         href: projects_path(
           sortBy: JSON.dump([%w[lft asc]]),
           **helpers.projects_query_params.slice(*helpers.projects_query_param_names_for_sort)
@@ -125,7 +129,7 @@ module Projects
           title: t(:label_sort_by, value: %("#{t(:label_project_hierarchy)}")),
           data: { turbo_stream: true }
         }
-      )
+      }
     end
 
     def order_options(select, turbo: false)
