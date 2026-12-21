@@ -3,7 +3,7 @@ import type { WorkPackage } from '../../openProjectTypes';
 import { SearchContainer } from './SearchContainer';
 import { SearchDropdown } from './SearchDropdown';
 import { BlockCard } from '../WorkPackage/Block/BlockCard';
-import { useAnchoredPopover, PopoverPortal } from '../WorkPackage/Shared/anchoredPopover';
+import { useAnchoredPopover, PopoverPortal } from '../Shared/anchoredPopover';
 import { useElementHeight } from '../../hooks/useElementHeight';
 import { useCanCreateWorkPackages } from '../../hooks/useCanCreateWorkPackages';
 

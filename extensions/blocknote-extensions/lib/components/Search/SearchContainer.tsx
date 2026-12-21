@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { defaultWpVariables, menuSurfaceStyles } from '../WorkPackage/Shared/atoms';
+import { nodeVariables, menuSurfaceStyles } from '../Shared/styles';
 import { FLOATING_Z_INDEX } from '../../utils/zIndex';
 
 export const SEARCH_INPUT_ID = 'op-bn-wp-search-input';
@@ -14,7 +14,7 @@ export const SEARCH_INPUT_ID = 'op-bn-wp-search-input';
 export const SearchContainer = styled.div.attrs({
   className: 'op-bn-search',
 })<{ $flipped:boolean }>`
-  ${defaultWpVariables}
+  ${nodeVariables}
   position: absolute;
   z-index: ${FLOATING_Z_INDEX.search};
   top: 1.6em;

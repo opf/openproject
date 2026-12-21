@@ -13,8 +13,12 @@ import { BlockCard } from './BlockCard';
 import { UnavailableCard } from '../Shared/UnavailableCard';
 import { WpOptionsPopover } from '../Shared/OptionsPopover';
 import { PendingWorkPackagePopover } from '../Shared/PendingWorkPackagePopover';
-import { defaultWpVariables, hideBlockNoteSelectionOverlay, nonSelectableStyles } from '../Shared/atoms';
-import { NODE_STYLES } from '../Shared/tokens';
+import {
+  nodeVariables,
+  hideBlockNoteSelectionOverlay,
+  nonSelectableStyles,
+} from '../../Shared/styles';
+import { NODE_STYLES } from '../../Shared/tokens';
 import { moveCursorAfterBlock } from '../../../utils/cursor';
 import { hideSafariPhantomSelection, isGapCursor, selectBlockNode } from '../../../utils/selection';
 import { pendingBlockRegistry } from './pendingBlockRegistry';
@@ -31,7 +35,7 @@ import { describeLinkedWorkPackage, unavailableKindOf, workPackageLabel } from '
 import { useTranslation } from 'react-i18next';
 
 const Block = styled.div.attrs({ className: 'op-bn-extensions', 'data-testid': 'block-wp-wrapper' })<{ $pending?:boolean; $selected?:boolean }>`
-  ${defaultWpVariables}
+  ${nodeVariables}
   background-color: ${({ $pending }) => ($pending ? 'transparent' : 'var(--op-node-bg)')};
   ${nonSelectableStyles}
   border-radius: ${NODE_STYLES.radius};

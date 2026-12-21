@@ -2,7 +2,6 @@ import styled from 'styled-components';
 import type { WorkPackage } from '../../../openProjectTypes';
 import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 import {
-  defaultWpVariables,
   WorkPackageId,
   WorkPackageType,
   WorkPackageStatus,
@@ -10,7 +9,8 @@ import {
   WorkPackageTitleLink,
   WRAP_OPPORTUNITY,
 } from '../Shared/atoms';
-import { NODE_STYLES } from '../Shared/tokens';
+import { nodeVariables } from '../../Shared/styles';
+import { NODE_STYLES } from '../../Shared/tokens';
 import {
   typeColor,
   statusColor,
@@ -53,7 +53,7 @@ function buildTitle(workPackage:WorkPackage, linkTitle:boolean) {
 }
 
 const CardBase = styled.div<{ $inDropdown:boolean }>`
-  ${defaultWpVariables}
+  ${nodeVariables}
   padding: var(--spacer-m) var(--spacer-l);
   border-radius: ${NODE_STYLES.radius};
 

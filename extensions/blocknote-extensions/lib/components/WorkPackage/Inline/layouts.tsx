@@ -1,7 +1,11 @@
 import { css } from 'styled-components';
 import styled from 'styled-components';
-import { NODE_STYLES } from '../Shared/tokens';
-import { defaultWpVariables, hideBlockNoteSelectionOverlay, nonSelectableStyles } from '../Shared/atoms';
+import { NODE_STYLES } from '../../Shared/tokens';
+import {
+  nodeVariables,
+  hideBlockNoteSelectionOverlay,
+  nonSelectableStyles,
+} from '../../Shared/styles';
 
 const inlineBaseStyles = css`
   display: inline;
@@ -41,7 +45,7 @@ export const InlineWpFrame = styled.span.attrs({
   className: 'op-bn-inline-wp',
   contentEditable: false,
 })<{ selected?:boolean }>`
-  ${defaultWpVariables}
+  ${nodeVariables}
   display: inline;
   cursor: pointer;
   ${nonSelectableStyles}

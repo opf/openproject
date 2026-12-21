@@ -1,11 +1,11 @@
 import styled from 'styled-components';
-import { NODE_STYLES } from '../../WorkPackage/Shared/tokens';
+import { NODE_STYLES } from '../../Shared/tokens';
 import {
   colorDotStyles,
-  defaultWpVariables,
+  nodeVariables,
   hideBlockNoteSelectionOverlay,
   nonSelectableStyles,
-} from '../../WorkPackage/Shared/atoms';
+} from '../../Shared/styles';
 import { FieldLabel, PickerControl } from '../../Shared/atoms';
 
 // Drawn inward, so that it adds nothing to the height.
@@ -19,7 +19,7 @@ export const MutedText = styled.span`
 export const AttributeSurface = styled.span.attrs({
   className: 'op-bn-wp-attribute',
 })`
-  ${defaultWpVariables}
+  ${nodeVariables}
   ${nonSelectableStyles}
   display: inline;
   padding: ${NODE_STYLES.padding.s};
@@ -151,7 +151,7 @@ export const BlockAttributeFrame = styled.div.attrs({
   className: 'op-bn-wp-attribute-block',
   contentEditable: false,
 })<{ $selected?:boolean }>`
-  ${defaultWpVariables}
+  ${nodeVariables}
   ${nonSelectableStyles}
   position: relative;
   padding: var(--spacer-m) var(--spacer-l);

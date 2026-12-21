@@ -1,13 +1,9 @@
 import type { ReactNode } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-import {
-  defaultWpVariables,
-  WorkPackageId,
-  WorkPackageTitleLink,
-  workPackageLinkProps,
-} from './atoms';
-import { NODE_STYLES } from './tokens';
+import { WorkPackageId, WorkPackageTitleLink, workPackageLinkProps } from './atoms';
+import { nodeVariables } from '../../Shared/styles';
+import { NODE_STYLES } from '../../Shared/tokens';
 import { formatWorkPackageId } from '../../../utils/id';
 import type { MenuButtonProps } from '../../../utils/a11y';
 
@@ -23,7 +19,7 @@ interface UnavailableCardProps {
 const UnavailableWorkPackage = styled.div.attrs({
   className: 'op-bn-work-package-placeholder',
 })`
-  ${defaultWpVariables}
+  ${nodeVariables}
   padding: var(--spacer-m) var(--spacer-l);
   border-radius: var(--bn-border-radius-small);
 `;
