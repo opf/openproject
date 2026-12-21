@@ -3,8 +3,8 @@ import type { WorkPackage } from '../openProjectTypes';
 import type { BlockWpSize, InlineWpSize } from '../components/WorkPackage/Shared/types';
 import { fullySelectedParagraphIds } from './blockContent';
 import { placeCursorAfterBlock } from './cursor';
-import { chipContentOf } from './inlineChipActions';
-import type { ChipContent } from './inlineChipActions';
+import { inlineWpContentOf } from './inlineActions';
+import type { InlineWpContent } from './inlineActions';
 import { BLOCK_WP_TYPE } from './nodeTypes';
 
 const BLOCK_WP_SIZE:BlockWpSize = 'm';
@@ -38,7 +38,7 @@ function insertBlockWorkPackage(editor:AnyEditor, blockIds:string[], workPackage
 }
 
 function insertInlineWorkPackage(editor:AnyEditor, workPackage:WorkPackage):void {
-  const content:(ChipContent | TextContent)[] = [chipContentOf(workPackage, INLINE_WP_SIZE)];
+  const content:(InlineWpContent | TextContent)[] = [inlineWpContentOf(workPackage, INLINE_WP_SIZE)];
   if (!spaceFollowsSelection(editor)) content.push({ type: 'text', text: ' ', styles: {} });
 
   (editor.insertInlineContent as (content:unknown[]) => void)(content);

@@ -16,12 +16,12 @@ import type { WorkPackage } from '../../../../lib/openProjectTypes';
 
 const wait = (ms:number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const chipElement = () => page.getByText('#123').first().element().closest('.op-bn-inline-wp')!;
+const inlineWpElement = () => page.getByText('#123').first().element().closest('.op-bn-inline-wp')!;
 
 const indicator = () => page.getByTestId('wp-preview-indicator');
 
-const pressChip = (chip:Element) =>
-  chip.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+const pressInlineWp = (inlineWp:Element) =>
+  inlineWp.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
 
 const previewWp:WorkPackage = {
   id: 123,
@@ -57,7 +57,7 @@ function PreviewHarness({ anchorTop, workPackage = previewWp }:{ anchorTop:numbe
   );
 }
 
-describe('Inline chip - XXS hover preview', () => {
+describe('Inline WP - XXS hover preview', () => {
   it('shows no preview before hovering', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
@@ -65,7 +65,7 @@ describe('Inline chip - XXS hover preview', () => {
     await expect.element(page.getByTestId('wp-preview')).not.toBeInTheDocument();
   });
 
-  it('hovering an XXS chip shows a card preview with type, status and subject', async () => {
+  it('hovering an XXS inline WP shows a card preview with type, status and subject', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 
@@ -89,7 +89,7 @@ describe('Inline chip - XXS hover preview', () => {
     await expect.element(page.getByTestId('wp-preview')).not.toBeInTheDocument();
   });
 
-  it('clicking the chip opens the options popover and hides the hover preview', async () => {
+  it('clicking the inline WP opens the options popover and hides the hover preview', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 
@@ -102,7 +102,7 @@ describe('Inline chip - XXS hover preview', () => {
     await expect.element(page.getByTestId('wp-preview')).not.toBeInTheDocument();
   });
 
-  it('does not re-show the preview when hovering the chip while the options menu is open', async () => {
+  it('does not re-show the preview when hovering the inline WP while the options menu is open', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 
@@ -116,7 +116,7 @@ describe('Inline chip - XXS hover preview', () => {
     await expect.element(page.getByTestId('popover-content')).toBeVisible();
   });
 
-  it('does not show a preview when hovering an S chip', async () => {
+  it('does not show a preview when hovering an S inline WP', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 
@@ -128,8 +128,8 @@ describe('Inline chip - XXS hover preview', () => {
   });
 });
 
-describe('Inline chip - XXS preview indicator (touch)', () => {
-  // The chip reads (hover: hover) once per mount, so touch has to be faked before rendering.
+describe('Inline WP - XXS preview indicator (touch)', () => {
+  // The inline WP reads (hover: hover) once per mount, so touch has to be faked before rendering.
   beforeEach(() => {
     vi.stubGlobal('matchMedia', (query:string) => ({
       matches: false,
@@ -145,22 +145,22 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  async function renderChip() {
+  async function renderInlineWp() {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
     await expect.element(indicator()).toBeVisible();
   }
 
-  it('renders the indicator inside the chip pill', async () => {
-    await renderChip();
+  it('renders the indicator inside the inline WP pill', async () => {
+    await renderInlineWp();
 
-    const pill = chipElement().querySelector('.op-bn-inline-wp-base')!;
+    const pill = inlineWpElement().querySelector('.op-bn-inline-wp-base')!;
     expect(pill.contains(indicator().element())).toBe(true);
     expect(indicator().element().getAttribute('aria-label')).toBe('Show details of work package #123');
   });
 
   it('tapping the indicator opens the preview', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     await userEvent.click(indicator());
 
@@ -170,7 +170,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('tapping the indicator again closes the preview', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     await userEvent.click(indicator());
     await expect.element(page.getByTestId('wp-preview')).toBeVisible();
@@ -180,7 +180,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('opens the preview from the keyboard', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     indicator().element().focus();
     await userEvent.keyboard('{Enter}');
@@ -188,8 +188,8 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
     await expect.element(page.getByTestId('wp-preview')).toBeVisible();
   });
 
-  it('tapping the chip beside the indicator opens the options popover, not the preview', async () => {
-    await renderChip();
+  it('tapping the inline WP beside the indicator opens the options popover, not the preview', async () => {
+    await renderInlineWp();
 
     await openInlineWorkPackagePopover();
 
@@ -197,7 +197,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('tapping the indicator while the options popover is open swaps it for the preview', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     await openInlineWorkPackagePopover();
     await userEvent.click(indicator());
@@ -207,7 +207,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('opens the preview from a touch that never becomes a click', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     tapElement(indicator().element());
 
@@ -216,7 +216,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('closes the preview with a second such touch', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     tapElement(indicator().element());
     await expect.element(page.getByTestId('wp-preview')).toBeVisible();
@@ -226,9 +226,9 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it("centers the icon on the identifier's capital letters", async () => {
-    await renderChip();
+    await renderInlineWp();
 
-    const id = chipElement().querySelector('.op-bn-work-package--id')!;
+    const id = inlineWpElement().querySelector('.op-bn-work-package--id')!;
     const probe = document.createElement('span');
     probe.style.cssText = 'display:inline-block;width:0;height:1cap';
     id.appendChild(probe);
@@ -242,10 +242,10 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
     expect(icon.height).toBeLessThan(capBox.height * 1.3);
   });
 
-  it('exposes the chip and the indicator as two separate buttons', async () => {
-    await renderChip();
+  it('exposes the inline WP and the indicator as two separate buttons', async () => {
+    await renderInlineWp();
 
-    expect(chipElement().getAttribute('role')).toBeNull();
+    expect(inlineWpElement().getAttribute('role')).toBeNull();
     expect(indicator().element().tagName).toBe('BUTTON');
 
     const id = page.getByText('#123').first().element();
@@ -254,7 +254,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('closes the preview when the user taps outside', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     await userEvent.click(indicator());
     await expect.element(page.getByTestId('wp-preview')).toBeVisible();
@@ -264,7 +264,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('keeps the preview open while its text is being pressed to select it', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     tapElement(indicator().element());
     await expect.element(page.getByTestId('wp-preview')).toBeVisible();
@@ -278,7 +278,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('closes the preview when the user touches outside', async () => {
-    await renderChip();
+    await renderInlineWp();
 
     tapElement(indicator().element());
     await expect.element(page.getByTestId('wp-preview')).toBeVisible();
@@ -288,21 +288,21 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 
   it('does not open a preview on a long press', async () => {
-    await renderChip();
+    await renderInlineWp();
 
-    pressChip(chipElement());
+    pressInlineWp(inlineWpElement());
     await wait(800);
 
     await expect.element(page.getByTestId('wp-preview')).not.toBeInTheDocument();
   });
 
   it('leaves the touch gesture to the browser so native selection still works', async () => {
-    await renderChip();
+    await renderInlineWp();
 
-    expect(getComputedStyle(chipElement()).touchAction).not.toBe('none');
+    expect(getComputedStyle(inlineWpElement()).touchAction).not.toBe('none');
   });
 
-  it('shows no indicator on an S chip', async () => {
+  it('shows no indicator on an S inline WP', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 
@@ -311,7 +311,7 @@ describe('Inline chip - XXS preview indicator (touch)', () => {
   });
 });
 
-describe('Inline chip - XXS preview indicator (hover devices)', () => {
+describe('Inline WP - XXS preview indicator (hover devices)', () => {
   it('shows no indicator when the pointer can hover', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');

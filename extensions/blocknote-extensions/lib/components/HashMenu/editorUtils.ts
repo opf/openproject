@@ -1,7 +1,7 @@
 import type { Node } from 'prosemirror-model';
 import type { AnyEditor } from '../../editorTypes';
 import type { WorkPackage } from '../../openProjectTypes';
-import { chipContentOf } from '../../utils/inlineChipActions';
+import { inlineWpContentOf } from '../../utils/inlineActions';
 import { insertBlockInLine } from '../../utils/blockInLine';
 import { insertPendingInline, removePendingInline } from '../../utils/pendingInline';
 import { BLOCK_WP_TYPE, INLINE_WP_TYPE } from '../../utils/nodeTypes';
@@ -16,7 +16,7 @@ export function insertWpForTarget(
   workPackage:WorkPackage,
   target:HashTarget
 ):void {
-  if (target.kind === 'inline') insertWpChip(editor, workPackage, target.size);
+  if (target.kind === 'inline') insertInlineWp(editor, workPackage, target.size);
   else if (target.kind === 'block') insertWpBlockCard(editor, workPackage, target.size);
 }
 
@@ -29,17 +29,17 @@ export function createWpForTarget(
     type: INLINE_WP_TYPE,
     withSpacer: false,
     entry: (pendingWpid):PendingWorkPackage => ({
-      onResolve: (workPackage) => replacePendingChip(editor, pendingWpid, () => insertWpForTarget(editor, workPackage, target)),
-      onCancel: () => replacePendingChip(editor, pendingWpid, () => restoreHashQuery(editor, query)),
+      onResolve: (workPackage) => replacePendingInlineWp(editor, pendingWpid, () => insertWpForTarget(editor, workPackage, target)),
+      onCancel: () => replacePendingInlineWp(editor, pendingWpid, () => restoreHashQuery(editor, query)),
       mode: 'create',
       initialSubject: subjectOf(query),
     }),
   });
 }
 
-// The cursor stays right behind the pending chip while the form is open, so
-// removing the chip leaves it where the replacement belongs.
-function replacePendingChip(editor:AnyEditor, pendingWpid:string, insertReplacement:() => void):void {
+// The cursor stays right behind the pending inline WP while the form is open, so
+// removing the inline WP leaves it where the replacement belongs.
+function replacePendingInlineWp(editor:AnyEditor, pendingWpid:string, insertReplacement:() => void):void {
   editor.focus();
   editor.transact(() => {
     if (removePendingInline(editor, pendingWpid, INLINE_WP_TYPE)) insertReplacement();
@@ -47,7 +47,7 @@ function replacePendingChip(editor:AnyEditor, pendingWpid:string, insertReplacem
 }
 
 /**
- * Inserts a chip followed by a trailing space at the cursor, then removes any
+ * Inserts an inline WP followed by a trailing space at the cursor, then removes any
  * leftover trigger hashes immediately before it.
  *
  * `insertInlineContent` leaves the cursor directly after the space, which is
@@ -57,12 +57,12 @@ function replacePendingChip(editor:AnyEditor, pendingWpid:string, insertReplacem
  * leaves the editor in a state where the following native keyboard input
  * (e.g. Backspace) is silently dropped.
  */
-export function insertWpChip(
+export function insertInlineWp(
   editor:AnyEditor,
   workPackage:WorkPackage,
   size:InlineWpSize
 ):void {
-  insertChipAtCursor(editor, workPackage, size, { withTrailingSpace: true });
+  insertInlineWpAtCursor(editor, workPackage, size, { withTrailingSpace: true });
   editor.focus();
 }
 
@@ -78,19 +78,19 @@ function insertWpBlockCard(
   });
 }
 
-function insertChipAtCursor(
+function insertInlineWpAtCursor(
   editor:AnyEditor,
   workPackage:WorkPackage,
   size:InlineWpSize,
   { withTrailingSpace }:{ withTrailingSpace:boolean }
 ):number {
-  const content:unknown[] = [chipContentOf(workPackage, size)];
+  const content:unknown[] = [inlineWpContentOf(workPackage, size)];
   if (withTrailingSpace) content.push({ type: 'text', text: ' ', styles: {} });
 
-  const chipPosition = editor.transact((tr) => tr.selection.from);
+  const inlineWpPosition = editor.transact((tr) => tr.selection.from);
   (editor.insertInlineContent as (content:unknown[]) => void)(content);
 
-  return removeTriggerBeforeChip(editor, chipPosition);
+  return removeTriggerBeforeInlineWp(editor, inlineWpPosition);
 }
 
 export function restoreHashQuery(editor:AnyEditor, query:string):void {
@@ -101,15 +101,15 @@ export function restoreHashQuery(editor:AnyEditor, query:string):void {
 
 /**
  * Removes the leftover trigger hashes (`#`/`##`/`###`) that BlockNote's
- * suggestion menu leaves directly before the chip for `##`-and-longer triggers,
- * and returns the chip's position afterwards.
+ * suggestion menu leaves directly before the inline WP for `##`-and-longer triggers,
+ * and returns the inline WP's position afterwards.
  */
-export function removeTriggerBeforeChip(editor:AnyEditor, chipPosition:number):number {
+export function removeTriggerBeforeInlineWp(editor:AnyEditor, inlineWpPosition:number):number {
   return editor.transact((tr) => {
-    if (tr.doc.nodeAt(chipPosition)?.type.name !== INLINE_WP_TYPE) return chipPosition;
+    if (tr.doc.nodeAt(inlineWpPosition)?.type.name !== INLINE_WP_TYPE) return inlineWpPosition;
 
-    const triggerStart = triggerStartBefore(tr.doc, chipPosition);
-    if (triggerStart < chipPosition) tr.delete(triggerStart, chipPosition);
+    const triggerStart = triggerStartBefore(tr.doc, inlineWpPosition);
+    if (triggerStart < inlineWpPosition) tr.delete(triggerStart, inlineWpPosition);
     return triggerStart;
   });
 }

@@ -13,7 +13,7 @@ interface PendingWorkPackagePopoverProps {
 }
 
 /**
- * Asks for the work package a pending chip or block stands for: one to link, or
+ * Asks for the work package a pending inline WP or block stands for: one to link, or
  * one to create. The search hands over to the form in place, so a work package
  * created from it lands where the search was opened.
  */

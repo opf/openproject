@@ -6,7 +6,7 @@ import {
   statusTextColor,
   statusBackgroundColor,
 } from '../../../services/colors';
-import { ChipBaseXXS, ChipBaseXS, ChipBaseS } from './chipLayouts';
+import { InlineBaseXXS, InlineBaseXS, InlineBaseS } from './layouts';
 import {
   WorkPackageId,
   WorkPackageType,
@@ -28,24 +28,24 @@ const titleLinkProps = (wp:WorkPackage) => ({
   $compact: true,
 });
 
-interface WpChipProps {
+interface InlineWpProps {
   wp:WorkPackage;
   menuButton?:MenuButtonProps;
 }
 
 // XXS — "#ID"
-export const WpChipXXS = ({ wp, menuButton, preview }:WpChipProps & { preview:WorkPackagePreview }) => (
-  <ChipBaseXXS>
+export const InlineWpXXS = ({ wp, menuButton, preview }:InlineWpProps & { preview:WorkPackagePreview }) => (
+  <InlineBaseXXS>
     <WorkPackageId as="span" $compact {...menuButton}>
       {formatWorkPackageId(resolvedDisplayId(wp))}
     </WorkPackageId>
     <PreviewIndicator preview={preview} displayId={resolvedDisplayId(wp)} />
-  </ChipBaseXXS>
+  </InlineBaseXXS>
 );
 
 // XS — "#ID TYPE subject"
-export const WpChipXS = ({ wp, menuButton }:WpChipProps) => (
-  <ChipBaseXS>
+export const InlineWpXS = ({ wp, menuButton }:InlineWpProps) => (
+  <InlineBaseXS>
     <WorkPackageId as="span" $compact {...menuButton}>{formatWorkPackageId(resolvedDisplayId(wp))}</WorkPackageId>
     {WRAP_OPPORTUNITY}
     {wp._links?.type?.title && (
@@ -57,12 +57,12 @@ export const WpChipXS = ({ wp, menuButton }:WpChipProps) => (
     <WorkPackageTitleLink {...titleLinkProps(wp)}>
       {wp.subject}
     </WorkPackageTitleLink>
-  </ChipBaseXS>
+  </InlineBaseXS>
 );
 
 // S — "#ID TYPE [Status] subject"
-export const WpChipS = ({ wp, menuButton }:WpChipProps) => (
-  <ChipBaseS>
+export const InlineWpS = ({ wp, menuButton }:InlineWpProps) => (
+  <InlineBaseS>
     <WorkPackageId as="span" $compact {...menuButton}>{formatWorkPackageId(resolvedDisplayId(wp))}</WorkPackageId>
     {WRAP_OPPORTUNITY}
     {wp._links?.type?.title && (
@@ -86,5 +86,5 @@ export const WpChipS = ({ wp, menuButton }:WpChipProps) => (
     <WorkPackageTitleLink {...titleLinkProps(wp)}>
       {wp.subject}
     </WorkPackageTitleLink>
-  </ChipBaseS>
+  </InlineBaseS>
 );

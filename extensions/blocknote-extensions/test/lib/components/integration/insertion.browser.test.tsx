@@ -21,7 +21,7 @@ describe('Hash trigger - data loss regression', () => {
     await expect.element(editor).toMatchTextContent(/Hello.*world example/);
   });
 
-  it('preserves surrounding text when inserting an S-size chip via ###', async () => {
+  it('preserves surrounding text when inserting an S-size inline WP via ###', async () => {
     renderEditor();
 
     const editor = page.getByRole('textbox');

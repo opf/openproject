@@ -41,7 +41,7 @@ describe('Undo (Ctrl+Z)', () => {
     await expect.element(editor).not.toMatchTextContent('first');
   });
 
-  it('undoes chip inserted via slash menu — chip is gone', async () => {
+  it('undoes inline WP inserted via slash menu — inline WP is gone', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await expect.element(page.getByText('#123')).toBeVisible();
@@ -53,7 +53,7 @@ describe('Undo (Ctrl+Z)', () => {
     await expect.element(page.getByTestId('op-bn-work-package--type')).not.toBeInTheDocument();
   });
 
-  it('undoes chip inserted via ### hash — chip is gone', async () => {
+  it('undoes inline WP inserted via ### hash — inline WP is gone', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('###');
     await expect.element(page.getByText('#123')).toBeVisible();
@@ -75,7 +75,7 @@ describe('Undo (Ctrl+Z)', () => {
     await expect.element(page.getByText('#123')).not.toBeInTheDocument();
   });
 
-  it('undoes inline -> block conversion — block card is gone, inline chip is restored', async () => {
+  it('undoes inline -> block conversion — block card is gone, inline WP is restored', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     // ProseMirror's newGroupDelay defaults to 500ms - pause longer to keep insertion and conversion as separate undo steps
@@ -90,7 +90,7 @@ describe('Undo (Ctrl+Z)', () => {
     await expect.element(page.getByText('In Progress')).toBeVisible();
   });
 
-  it('undoes block -> inline conversion — inline chip is gone, block card is restored', async () => {
+  it('undoes block -> inline conversion — inline WP is gone, block card is restored', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await convertToCompactCard();

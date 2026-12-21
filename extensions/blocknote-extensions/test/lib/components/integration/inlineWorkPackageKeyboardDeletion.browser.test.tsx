@@ -3,8 +3,8 @@ import { page, userEvent } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
 import { insertInlineWorkPackageViaHash, openEditorAndType } from '../../../helpers/editorHelpers';
 
-describe('Inline chip - keyboard deletion', () => {
-  it('Backspace removes the chip without affecting other text in the document', async () => {
+describe('Inline WP - keyboard deletion', () => {
+  it('Backspace removes the inline WP without affecting other text in the document', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 
@@ -20,7 +20,7 @@ describe('Inline chip - keyboard deletion', () => {
     await expect.element(page.getByText('keep this text')).toBeVisible();
   });
 
-  it('Delete removes the chip without affecting other text in the document', async () => {
+  it('Delete removes the inline WP without affecting other text in the document', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 

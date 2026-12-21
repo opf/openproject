@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { BlockNoteEditor } from '@blocknote/core';
 import { isPendingWpid } from '../../utils/pending';
 import { BLOCK_WP_ATTRIBUTE_TYPE, INLINE_WP_ATTRIBUTE_TYPE } from '../../utils/nodeTypes';
-import { findInlineChipAtDOM, removeInlineChipAt, selectInlineChipAtDOM } from '../../utils/inlineChipActions';
+import { findInlineNodeAtDOM, removeInlineNodeAt, selectInlineNodeAtDOM } from '../../utils/inlineActions';
 import { useColors } from '../../services/colors';
 import { useIsNodeInSelection } from '../../hooks/useIsNodeInSelection';
 import { useCloseOptionsOnDeselect } from '../../hooks/useCloseOptionsOnDeselect';
@@ -41,13 +41,13 @@ function ResolvedAttributeInline({ content, editor, contentRef, onDisplayChange 
   useCloseOptionsOnDeselect(inSelection, options);
 
   function selectAttributeNode() {
-    if (editor && elementRef.current) selectInlineChipAtDOM(editor, elementRef.current, INLINE_WP_ATTRIBUTE_TYPE);
+    if (editor && elementRef.current) selectInlineNodeAtDOM(editor, elementRef.current, INLINE_WP_ATTRIBUTE_TYPE);
   }
 
   function removeAttributeNode() {
     if (!editor || !elementRef.current) return;
-    const node = findInlineChipAtDOM(editor, elementRef.current, INLINE_WP_ATTRIBUTE_TYPE);
-    if (node) removeInlineChipAt(editor, node.position, INLINE_WP_ATTRIBUTE_TYPE);
+    const node = findInlineNodeAtDOM(editor, elementRef.current, INLINE_WP_ATTRIBUTE_TYPE);
+    if (node) removeInlineNodeAt(editor, node.position, INLINE_WP_ATTRIBUTE_TYPE);
   }
 
   return (

@@ -7,43 +7,43 @@ import { insertBlockInLine } from './blockInLine';
 import { BLOCK_WP_TYPE, INLINE_WP_TYPE } from './nodeTypes';
 import { hideSafariPhantomSelection } from './selection';
 
-// Direct, position-based operations on inline work package chips.
+// Direct, position-based operations on inline work packages.
 //
-// The chip's React component locates its own ProseMirror node via its DOM
-// element (`findInlineChipAtDOM`) and mutates the document directly. This
-// replaces the former event bridge (`wpBridge`) that addressed chips by a
+// The inline WP's React component locates its own ProseMirror node via its DOM
+// element (`findInlineNodeAtDOM`) and mutates the document directly. This
+// replaces the former event bridge (`wpBridge`) that addressed inline WPs by a
 // persisted `instanceId` prop — which leaked into clipboard HTML and required
 // paste-time deduplication. A position uniquely identifies one node instance,
 // so copies are independent by construction.
 
-export interface FoundInlineChip {
+export interface FoundInlineNode {
   position:number;
   node:ProsemirrorNode;
 }
 
-export interface ChipContent {
+export interface InlineWpContent {
   type:typeof INLINE_WP_TYPE;
   props:{ wpid:string; size:InlineWpSize; displayId:string };
 }
 
 /**
- * Resolves the chip's own DOM element to its ProseMirror node and position.
+ * Resolves the inline WP's own DOM element to its ProseMirror node and position.
  *
  * `posAtDOM` may return the position directly before the atom node or the
  * position inside its node-view wrapper (off by one), so both candidates are
  * checked and verified by node type.
  */
-export function findInlineChipAtDOM(
+export function findInlineNodeAtDOM(
   editor:AnyEditor,
-  chipDom:HTMLElement,
+  element:HTMLElement,
   type:string = INLINE_WP_TYPE,
-):FoundInlineChip | null {
+):FoundInlineNode | null {
   const view = editor.prosemirrorView;
   if (!view) return null;
 
   let basePosition:number;
   try {
-    basePosition = view.posAtDOM(chipDom, 0);
+    basePosition = view.posAtDOM(element, 0);
   } catch {
     return null;
   }
@@ -56,36 +56,36 @@ export function findInlineChipAtDOM(
   return null;
 }
 
-/** The inline content one chip is inserted from. */
-export function chipContentOf(workPackage:WorkPackage, size:InlineWpSize):ChipContent {
+/** The inline content one inline WP is inserted from. */
+export function inlineWpContentOf(workPackage:WorkPackage, size:InlineWpSize):InlineWpContent {
   return {
     type: INLINE_WP_TYPE,
     props: { wpid: String(workPackage.id), size, displayId: workPackage.displayId },
   };
 }
 
-function chipAt(editor:AnyEditor, position:number, type:string = INLINE_WP_TYPE):ProsemirrorNode | null {
+function inlineNodeAt(editor:AnyEditor, position:number, type:string = INLINE_WP_TYPE):ProsemirrorNode | null {
   return editor.transact((tr) => {
     const node = tr.doc.nodeAt(position);
     return node?.type.name === type ? node : null;
   });
 }
 
-export function selectInlineChipAt(editor:AnyEditor, position:number, type:string = INLINE_WP_TYPE):void {
-  if (!chipAt(editor, position, type)) return;
+export function selectInlineNodeAt(editor:AnyEditor, position:number, type:string = INLINE_WP_TYPE):void {
+  if (!inlineNodeAt(editor, position, type)) return;
   editor.transact((tr) => {
     tr.setSelection(NodeSelection.create(tr.doc, position));
   });
   hideSafariPhantomSelection(editor);
 }
 
-export function selectInlineChipAtDOM(editor:AnyEditor, chipDom:HTMLElement, type:string = INLINE_WP_TYPE):void {
-  const chip = findInlineChipAtDOM(editor, chipDom, type);
-  if (chip) selectInlineChipAt(editor, chip.position, type);
+export function selectInlineNodeAtDOM(editor:AnyEditor, element:HTMLElement, type:string = INLINE_WP_TYPE):void {
+  const found = findInlineNodeAtDOM(editor, element, type);
+  if (found) selectInlineNodeAt(editor, found.position, type);
 }
 
-export function removeInlineChipAt(editor:AnyEditor, position:number, type:string = INLINE_WP_TYPE):void {
-  const node = chipAt(editor, position, type);
+export function removeInlineNodeAt(editor:AnyEditor, position:number, type:string = INLINE_WP_TYPE):void {
+  const node = inlineNodeAt(editor, position, type);
   if (!node) return;
   editor.transact((tr) => {
     tr.delete(position, position + node.nodeSize);
@@ -93,15 +93,15 @@ export function removeInlineChipAt(editor:AnyEditor, position:number, type:strin
 }
 
 /**
- * Replaces the inline chip at `position` with a block work package card,
+ * Replaces the inline WP at `position` with a block work package card,
  * splitting the surrounding paragraph content around it.
  */
-export function promoteInlineChipToBlockAt(
+export function promoteInlineWpToBlockAt(
   editor:AnyEditor,
   position:number,
   size:BlockWpSize = 'm'
 ):void {
-  const node = chipAt(editor, position);
+  const node = inlineNodeAt(editor, position);
   if (!node) return;
 
   // wpid must be a positive integer
@@ -115,9 +115,9 @@ export function promoteInlineChipToBlockAt(
 }
 
 /**
- * Replaces a block work package card with an inline chip in its own paragraph.
+ * Replaces a block work package card with an inline WP in its own paragraph.
  */
-export function convertBlockToInlineChip(
+export function convertBlockToInlineWp(
   editor:AnyEditor,
   blockId:string,
   wpid:number,

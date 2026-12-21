@@ -7,9 +7,9 @@ import type { BlockWpSize, InlineWpSize } from '../WorkPackage/Shared/types';
  * What the hash menu inserts for the work package the user picks. How many `#`
  * characters precede the search query decides it:
  *
- *   #query -> inline chip, "xxs" (ID only)
- *   ##query -> inline chip, "xs" (ID + type + subject)
- *   ###query -> inline chip, "s" (ID + type + status + subject)
+ *   #query -> inline WP, "xxs" (ID only)
+ *   ##query -> inline WP, "xs" (ID + type + subject)
+ *   ###query -> inline WP, "s" (ID + type + status + subject)
  *   ####query -> block card, "m"
  *   #####... -> nothing; the hashes stay on screen as typed
  */
@@ -46,7 +46,7 @@ export function canOpenHashMenu(transaction:Transaction):boolean {
   return trailingHashes(transaction.doc, transaction.selection.from) < MAX_TRIGGER_HASHES;
 }
 
-// Keeps hash runs on either side of an atom node (an inline chip) apart.
+// Keeps hash runs on either side of an atom node (an inline WP) apart.
 const LEAF_PLACEHOLDER = '\uFFFC';
 
 function trailingHashes(doc:ProsemirrorNode, position:number):number {

@@ -25,7 +25,7 @@ export function describeUnavailableWorkPackage(t:TFunction, displayId:string, ki
   return `${spokenWorkPackageLabel(t, displayId)}, ${t(`unavailableWorkPackage.${kind}.short_message`)}`;
 }
 
-// A compact chip hides its status; a tiny one shows everything in its hover preview.
+// A compact inline WP hides its status; a tiny one shows everything in its hover preview.
 export function describeLinkedWorkPackage(
   t:TFunction,
   displayId:string,

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { useWorkPackage } from '../../../hooks/useWorkPackage';
 import { useColors } from '../../../services/colors';
-import { convertBlockToInlineChip } from '../../../utils/inlineChipActions';
+import { convertBlockToInlineWp } from '../../../utils/inlineActions';
 import type { WorkPackage } from '../../../openProjectTypes';
 import type { InlineWpSize, BlockWpSize } from '../Shared/types';
 import type { BlockWorkPackageProps } from './types';
@@ -14,7 +14,7 @@ import { UnavailableCard } from '../Shared/UnavailableCard';
 import { WpOptionsPopover } from '../Shared/OptionsPopover';
 import { PendingWorkPackagePopover } from '../Shared/PendingWorkPackagePopover';
 import { defaultWpVariables, hideBlockNoteSelectionOverlay, nonSelectableStyles } from '../Shared/atoms';
-import { CHIP_STYLES } from '../Shared/tokens';
+import { NODE_STYLES } from '../Shared/tokens';
 import { moveCursorAfterBlock } from '../../../utils/cursor';
 import { hideSafariPhantomSelection, isGapCursor, selectBlockNode } from '../../../utils/selection';
 import { pendingBlockRegistry } from './pendingBlockRegistry';
@@ -32,11 +32,11 @@ import { useTranslation } from 'react-i18next';
 
 const Block = styled.div.attrs({ className: 'op-bn-extensions', 'data-testid': 'block-wp-wrapper' })<{ $pending?:boolean; $selected?:boolean }>`
   ${defaultWpVariables}
-  background-color: ${({ $pending }) => ($pending ? 'transparent' : 'var(--op-chip-bg)')};
+  background-color: ${({ $pending }) => ($pending ? 'transparent' : 'var(--op-node-bg)')};
   ${nonSelectableStyles}
-  border-radius: ${CHIP_STYLES.radius};
-  box-shadow: ${({ $selected, $pending }) => ($selected && !$pending ? CHIP_STYLES.focusShadow : 'none')};
-  background-image: ${({ $selected, $pending }) => ($selected && !$pending ? CHIP_STYLES.focusFill : 'none')};
+  border-radius: ${NODE_STYLES.radius};
+  box-shadow: ${({ $selected, $pending }) => ($selected && !$pending ? NODE_STYLES.focusShadow : 'none')};
+  background-image: ${({ $selected, $pending }) => ($selected && !$pending ? NODE_STYLES.focusFill : 'none')};
   ${({ $pending }) => $pending && 'position: relative;'}
   ${hideBlockNoteSelectionOverlay}
 `;
@@ -157,7 +157,7 @@ export const BlockWorkPackageComponent = ({
 
   const handleConvertToInline = (size:InlineWpSize) => {
     if (!block.props.wpid) return;
-    convertBlockToInlineChip(editor, block.id, block.props.wpid, size);
+    convertBlockToInlineWp(editor, block.id, block.props.wpid, size);
   };
 
   const handleResizeBlock = (size:BlockWpSize) => {

@@ -1,22 +1,22 @@
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { WpChipXS, WpChipS } from '../../../../lib/components/WorkPackage/Inline/InlineChips';
+import { InlineWpXS, InlineWpS } from '../../../../lib/components/WorkPackage/Inline/InlineWpSizes';
 import { mockWorkPackage } from '../../../mocks/handlers';
 
 // Container narrow enough that the meta cluster (#ID TYPE [STATUS]) cannot sit on a single
 // line, but wide enough for the widest single part. The ID and the status pill are
 // `white-space: nowrap`, so the cluster can only stay inside the container by wrapping
-// *between* parts, at the zero-width space that separates them. The S chip has the extra
-// (wide) status pill, so it needs more room for its widest single part than the XS chip does.
+// *between* parts, at the zero-width space that separates them. The S inline WP has the extra
+// (wide) status pill, so it needs more room for its widest single part than the XS inline WP does.
 const S_NARROW_WIDTH = '110px';
 const XS_NARROW_WIDTH = '80px';
 
-describe('InlineChips - wrap between meta parts', () => {
-  it('WpChipS wraps between parts instead of overflowing a narrow container', async () => {
+describe('InlineWpSizes - wrap between meta parts', () => {
+  it('InlineWpS wraps between parts instead of overflowing a narrow container', async () => {
     render(
       <div data-testid="narrow-wrapper" style={{ width: S_NARROW_WIDTH }}>
-        <WpChipS wp={mockWorkPackage} />
+        <InlineWpS wp={mockWorkPackage} />
       </div>
     );
 
@@ -28,15 +28,15 @@ describe('InlineChips - wrap between meta parts', () => {
     await expect.element(page.getByText(mockWorkPackage.subject)).toBeVisible();
 
     const wrapperElement = await wrapperLocator.element();
-    // scrollWidth > clientWidth means the chip overflows horizontally (the meta cluster could
+    // scrollWidth > clientWidth means the inline WP overflows horizontally (the meta cluster could
     // not break). Wrapping between parts keeps scrollWidth === clientWidth.
     expect(wrapperElement.scrollWidth).toBeLessThanOrEqual(wrapperElement.clientWidth);
   });
 
-  it('WpChipXS wraps between parts instead of overflowing a narrow container', async () => {
+  it('InlineWpXS wraps between parts instead of overflowing a narrow container', async () => {
     render(
       <div data-testid="narrow-wrapper" style={{ width: XS_NARROW_WIDTH }}>
-        <WpChipXS wp={mockWorkPackage} />
+        <InlineWpXS wp={mockWorkPackage} />
       </div>
     );
 
@@ -57,13 +57,13 @@ describe('InlineChips - wrap between meta parts', () => {
 
     render(
       <div data-testid="narrow-wrapper" style={{ width: '320px' }}>
-        <WpChipS wp={wp} />
+        <InlineWpS wp={wp} />
       </div>
     );
     return page.getByTestId('narrow-wrapper');
   };
 
-  it('WpChipS wraps a type that is wider than the container', async () => {
+  it('InlineWpS wraps a type that is wider than the container', async () => {
     const typeTitle = 'TYPE WITH EXCEPTIONALLY LONG NAME TO MATCH WHAT CECILE HAS ON THE QA INSTANCE';
     const wrapperLocator = renderWithType(typeTitle);
 
@@ -74,7 +74,7 @@ describe('InlineChips - wrap between meta parts', () => {
     expect(wrapperElement.scrollWidth).toBeLessThanOrEqual(wrapperElement.clientWidth);
   });
 
-  it('WpChipS breaks a type that is a single word wider than the container', async () => {
+  it('InlineWpS breaks a type that is a single word wider than the container', async () => {
     const typeTitle = 'VERYVERYVERYVERYVERYVERYVERYVERYVERYVERYVERYVERYLONGTYPE';
     const wrapperLocator = renderWithType(typeTitle);
 
@@ -82,7 +82,7 @@ describe('InlineChips - wrap between meta parts', () => {
     await expect.element(page.getByText(typeTitle)).toBeVisible();
 
     const wrapperElement = await wrapperLocator.element();
-    const chipPadding = 2 * 6;
-    expect(wrapperElement.scrollWidth - wrapperElement.clientWidth).toBeLessThanOrEqual(chipPadding);
+    const inlineWpPadding = 2 * 6;
+    expect(wrapperElement.scrollWidth - wrapperElement.clientWidth).toBeLessThanOrEqual(inlineWpPadding);
   });
 });

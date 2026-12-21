@@ -29,7 +29,7 @@ export interface WpPreviewPopoverProps {
   children:ReactNode;
 }
 
-// Hover / indicator preview for tiny (xxs) inline chips.
+// Hover / indicator preview for tiny (xxs) inline WPs.
 export const WpPreviewPopover = ({
   anchorEl,
   onMouseEnter,
@@ -42,7 +42,7 @@ export const WpPreviewPopover = ({
   return (
     <PopoverPortal anchorEl={anchorEl}>
       {/* Prevent editor/parent handlers from stealing focus while interacting with the preview.
-          Touch too, or pressing its text to select it counts as a press outside the chip. */}
+          Touch too, or pressing its text to select it counts as a press outside the inline WP. */}
       <PreviewContainer
         ref={containerRef}
         onMouseDown={(e) => e.stopPropagation()}

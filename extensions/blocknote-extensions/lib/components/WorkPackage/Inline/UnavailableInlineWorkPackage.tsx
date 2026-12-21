@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { EyeClosedIcon, AlertIcon } from '@primer/octicons-react';
-import { ChipBase, ChipBaseXXS, InlineChip } from './chipLayouts';
+import { InlineBase, InlineBaseXXS, InlineWpFrame } from './layouts';
 import { WorkPackageId, WorkPackageTitleLink, workPackageLinkProps } from '../Shared/atoms';
 import { WpPreviewPopover } from '../Shared/PreviewPopover';
 import { UnavailableCard } from '../Shared/UnavailableCard';
@@ -14,7 +14,7 @@ import type { TapActivationProps } from '../../../utils/tapActivation';
 import type { InlineWpSize } from '../Shared/types';
 import type { WorkPackagePreview } from '../../../hooks/useWorkPackagePreview';
 
-export interface UnavailableChipProps {
+export interface UnavailableInlineWorkPackageProps {
   kind:UnavailableKind;
   size:InlineWpSize;
   displayId:string;
@@ -31,7 +31,7 @@ const UnavailableLabel = styled.span`
   color: var(--bn-colors-editor-text);
 `;
 
-export const UnavailableChip = ({
+export const UnavailableInlineWorkPackage = ({
   kind,
   size,
   displayId,
@@ -42,7 +42,7 @@ export const UnavailableChip = ({
   preview,
   onActivation,
   optionsPopover,
-}:UnavailableChipProps) => {
+}:UnavailableInlineWorkPackageProps) => {
   const { t } = useTranslation();
   const { previewOpen, triggerProps, cardProps } = preview;
 
@@ -58,7 +58,7 @@ export const UnavailableChip = ({
 
   // xxs stays tiny (icon only); the full message lives in the preview.
   const iconOnly = size === 'xxs';
-  const Base = iconOnly ? ChipBaseXXS : ChipBase;
+  const Base = iconOnly ? InlineBaseXXS : InlineBase;
   const showPreview = iconOnly && previewOpen;
   // Icon-only, the icon stands in for the identifier as what opens the options.
   const menuButton = menuButtonProps(
@@ -67,7 +67,7 @@ export const UnavailableChip = ({
   );
 
   return (
-    <InlineChip
+    <InlineWpFrame
       ref={setRef}
       data-drag-handle
       selected={selected}
@@ -103,6 +103,6 @@ export const UnavailableChip = ({
       )}
 
       {optionsPopover}
-    </InlineChip>
+    </InlineWpFrame>
   );
 };

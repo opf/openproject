@@ -47,9 +47,9 @@ function renderAttribute(attribute:string, display:string, wpid = '321') {
   });
 }
 
-function chip() {
+function inlineAttribute() {
   const element = document.querySelector('.op-bn-wp-attribute');
-  if (!element) throw new Error('No attribute chip rendered');
+  if (!element) throw new Error('No inline attribute rendered');
   return element;
 }
 
@@ -57,10 +57,10 @@ describe('Inline work package attribute', () => {
   it('shows the value of the attribute', async () => {
     renderAttribute('Content owner', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Jean Cérien, Hugo Martins'));
-    expect(chip().getAttribute('title')).toBe('PROJ-321 · Redesign onboarding flow');
-    expect(getComputedStyle(chip()).backgroundColor).toBe('rgb(255, 255, 255)');
-    expect(getComputedStyle(chip()).boxShadow).toBe('rgb(209, 217, 224) 0px 0px 0px 1px inset');
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Jean Cérien, Hugo Martins'));
+    expect(inlineAttribute().getAttribute('title')).toBe('PROJ-321 · Redesign onboarding flow');
+    expect(getComputedStyle(inlineAttribute()).backgroundColor).toBe('rgb(255, 255, 255)');
+    expect(getComputedStyle(inlineAttribute()).boxShadow).toBe('rgb(209, 217, 224) 0px 0px 0px 1px inset');
   });
 
   it('is as tall as an inline work package beside it', async () => {
@@ -75,7 +75,7 @@ describe('Inline work package attribute', () => {
       }],
     });
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Subject: Redesign onboarding flow'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Subject: Redesign onboarding flow'));
     await expect.element(page.getByText('Fix login bug')).toBeVisible();
     const height = (selector:string) => document.querySelector(selector)!.getBoundingClientRect().height;
     expect(height('.op-bn-wp-attribute')).toBeCloseTo(height('.op-bn-inline-wp-base'), 0);
@@ -84,19 +84,19 @@ describe('Inline work package attribute', () => {
   it('shows a date in the date format of the user', async () => {
     renderAttribute('startDate', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('14.09.2026'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('14.09.2026'));
   });
 
   it('shows a date time in the formats and time zone of the user', async () => {
     renderAttribute('createdAt', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('01.09.2026 22:30'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('01.09.2026 22:30'));
   });
 
   it('asks for the date settings of the user only for dates', async () => {
     const asked = await requestsDuring('/api/v3/configuration', async () => {
       renderAttribute('status', 'value');
-      await vi.waitFor(() => expect(chip().textContent).toBe('In progress'));
+      await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('In progress'));
     });
 
     expect(asked).toEqual([]);
@@ -105,13 +105,13 @@ describe('Inline work package attribute', () => {
   it('shows the label of the attribute', async () => {
     renderAttribute('status', 'label');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Status'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Status'));
   });
 
   it('shows label and value', async () => {
     renderAttribute('status', 'both');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Status: In progress'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Status: In progress'));
   });
 
   it('loads a work package and its schema in a single request for all of its attributes', async () => {
@@ -131,27 +131,27 @@ describe('Inline work package attribute', () => {
   it('says so when the work package no longer has the attribute', async () => {
     renderAttribute('Designer', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Designer unavailable'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Designer unavailable'));
   });
 
   it('says so when the work package cannot be seen', async () => {
     loadUnavailableWorkPackages(321);
     renderAttribute('status', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Work package unavailable: no permission'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Work package unavailable: no permission'));
   });
 
   it('shows the spent units, which the work package only links to', async () => {
     renderAttribute('Spent units', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('1 Work phone, 2.5 Car kilometers'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('1 Work phone, 2.5 Car kilometers'));
   });
 
   it('says so when the spent units cannot be loaded', async () => {
     worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
     renderAttribute('Spent units', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Unavailable: error'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Unavailable: error'));
   });
 
   it('shows only the label of the spent units without loading them', async () => {
@@ -159,7 +159,7 @@ describe('Inline work package attribute', () => {
 
     const requests = await requestsDuring(SPENT_UNITS_HREF, async () => {
       renderAttribute('Spent units', 'label');
-      await vi.waitFor(() => expect(chip().textContent).toBe('Spent units'));
+      await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Spent units'));
     });
 
     expect(requests).toEqual([]);
@@ -195,20 +195,20 @@ describe('Inline work package attribute', () => {
 });
 
 describe('Values of work package attributes', () => {
-  const avatars = () => Array.from(chip().querySelectorAll<HTMLElement>('.op-bn-wp-attribute--avatar'));
+  const avatars = () => Array.from(inlineAttribute().querySelectorAll<HTMLElement>('.op-bn-wp-attribute--avatar'));
 
   it('puts a dot in the color of the status before it', async () => {
     renderAttribute('status', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('In progress'));
-    await vi.waitFor(() => expect(getComputedStyle(chip().querySelector('.op-bn-wp-attribute--dot')!).backgroundColor).toBe('rgb(112, 133, 134)'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('In progress'));
+    await vi.waitFor(() => expect(getComputedStyle(inlineAttribute().querySelector('.op-bn-wp-attribute--dot')!).backgroundColor).toBe('rgb(112, 133, 134)'));
   });
 
   it('puts a dot in the color of the priority before it', async () => {
     renderAttribute('priority', 'both');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Priority: High'));
-    await vi.waitFor(() => expect(getComputedStyle(chip().querySelector('.op-bn-wp-attribute--dot')!).backgroundColor).toBe('rgb(202, 43, 25)'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Priority: High'));
+    await vi.waitFor(() => expect(getComputedStyle(inlineAttribute().querySelector('.op-bn-wp-attribute--dot')!).backgroundColor).toBe('rgb(202, 43, 25)'));
   });
 
   it('writes the type in capitals, as work packages show it', async () => {
@@ -222,7 +222,7 @@ describe('Values of work package attributes', () => {
   it('shows the picture of a user who has one', async () => {
     renderAttribute('assignee', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Mira Hofmann'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Mira Hofmann'));
     expect(avatars().map((avatar) => avatar.dataset.initials)).toEqual(['MH']);
     await vi.waitFor(() => expect(getComputedStyle(avatars()[0].querySelector('img')!).visibility).toBe('visible'));
   });
@@ -235,7 +235,7 @@ describe('Values of work package attributes', () => {
     expect(document.fonts.check('600 14px Inter')).toBe(true);
     await vi.waitFor(() => expect(avatars()).toHaveLength(1));
 
-    const box = chip().getClientRects()[0];
+    const box = inlineAttribute().getClientRects()[0];
     const avatar = avatars()[0].getBoundingClientRect();
     const above = avatar.top - box.top;
     const below = box.bottom - avatar.bottom;
@@ -249,7 +249,7 @@ describe('Values of work package attributes', () => {
   it('shows the initials of everyone without a picture', async () => {
     renderAttribute('Content owner', 'value');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Jean Cérien, Hugo Martins'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Jean Cérien, Hugo Martins'));
     expect(avatars().map((avatar) => avatar.dataset.initials)).toEqual(['JC', 'HM']);
     expect(getComputedStyle(avatars()[0], '::before').content).toBe('"JC"');
     await vi.waitFor(() => expect(avatars()[0].querySelector('img')).not.toBeNull());
@@ -259,7 +259,7 @@ describe('Values of work package attributes', () => {
   it('decorates nothing when only the label is shown', async () => {
     renderAttribute('assignee', 'label');
 
-    await vi.waitFor(() => expect(chip().textContent).toBe('Assignee'));
+    await vi.waitFor(() => expect(inlineAttribute().textContent).toBe('Assignee'));
     expect(avatars()).toEqual([]);
   });
 });
@@ -283,7 +283,7 @@ describe('Work package attributes in a text selection', () => {
   it.each([
     ['the light DOM', async (options:Parameters<typeof renderEditor>[0]) => { renderEditor(options); return document.body; }],
     ['a shadow DOM', async (options:Parameters<typeof renderEditor>[0]) => (await renderEditorInShadowDom(options)).shadowRoot],
-  ])('outline inline chips while the selection covers them in %s', { tags: ['webkit'] }, async (_, render) => {
+  ])('outline inline attributes and inline WPs while the selection covers them in %s', { tags: ['webkit'] }, async (_, render) => {
     let editor:AnyEditor | undefined;
     const root = await render({
       onEditor: (instance) => { editor = instance; },

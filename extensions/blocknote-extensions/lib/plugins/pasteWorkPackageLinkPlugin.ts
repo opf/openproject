@@ -24,7 +24,7 @@ function isReference(part:PastePart):part is Reference {
 
 /**
  * Turns pasted work package references of this OpenProject instance into card
- * blocks (empty paragraph, reference only) or inline chips (otherwise);
+ * blocks (empty paragraph, reference only) or inline WPs (otherwise);
  * surrounding text and non-work-package links are kept untouched.
  *
  * Inspects the pasted slice, not the ClipboardEvent: BlockNote's
@@ -213,10 +213,10 @@ function canInsertInlineWorkPackage(editor:AnyEditor):boolean {
 }
 
 /**
- * Swaps every resolved reference for a chip and keeps the surrounding content;
+ * Swaps every resolved reference for an inline WP and keeps the surrounding content;
  * unresolvable references fall back to a plain link. A trailing space is added
- * when a chip ends the run so the cursor lands after it. Deliberately does not
- * reuse insertWpChip of HashMenu/editorUtils.ts: that helper strips a `#`
+ * when an inline WP ends the run so the cursor lands after it. Deliberately does not
+ * reuse insertInlineWp of HashMenu/editorUtils.ts: that helper strips a `#`
  * trigger, which on the paste path would delete a legitimate character.
  */
 async function insertInlineWorkPackages(editor:AnyEditor, parts:PastePart[]):Promise<void> {
@@ -225,26 +225,26 @@ async function insertInlineWorkPackages(editor:AnyEditor, parts:PastePart[]):Pro
   );
 
   const content:unknown[] = [];
-  let lastIsChip = false;
+  let lastIsInlineWp = false;
   parts.forEach((part, index) => {
     if (!isReference(part)) {
       content.push(part.keep);
-      lastIsChip = false;
+      lastIsInlineWp = false;
       return;
     }
     const wp = resolved[index];
     if (wp) {
       content.push({ type: 'openProjectWorkPackageInline', props: { wpid: String(wp.wpid), size: 's', displayId: wp.displayId } });
-      lastIsChip = true;
+      lastIsInlineWp = true;
     }
     else {
       content.push(plainLink(part.href));
-      lastIsChip = false;
+      lastIsInlineWp = false;
     }
   });
 
   if (content.length === 0) return;
-  if (lastIsChip) content.push({ type: 'text', text: ' ', styles: {} });
+  if (lastIsInlineWp) content.push({ type: 'text', text: ' ', styles: {} });
 
   // Still the paste, for the plugins that act on pasted content.
   editor.transact((tr) => {

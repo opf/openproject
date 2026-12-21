@@ -12,10 +12,10 @@ import {
 import { INLINE_WP_TYPE } from '../../../lib/utils/nodeTypes';
 import {
   blockContent,
-  chipContent,
+  inlineWpContent,
   createHeadlessEditor,
   createHeadlessEditorWithText,
-  nthChipPosition,
+  nthInlineWpPosition,
   textContent,
 } from '../../helpers/headlessEditor';
 
@@ -105,7 +105,7 @@ describe('inPlaceHandlers', () => {
 
 describe('removePendingInline', () => {
   it('keeps what follows the placeholder when it is not a space', () => {
-    const editor = createHeadlessEditor([textContent('a'), chipContent('pending:x'), textContent('b')]);
+    const editor = createHeadlessEditor([textContent('a'), inlineWpContent('pending:x'), textContent('b')]);
 
     expect(removePendingInline(editor, 'pending:x', INLINE_WP_TYPE, { withSpacer: true })).toBe(true);
 
@@ -121,28 +121,28 @@ describe('removePendingInline', () => {
 
 describe('findPendingInline', () => {
   it('finds the placeholder with the given pending wpid', () => {
-    const editor = createHeadlessEditor([textContent('a'), chipContent('pending:x'), textContent('b')]);
+    const editor = createHeadlessEditor([textContent('a'), inlineWpContent('pending:x'), textContent('b')]);
 
     const found = findPendingInline(editor.prosemirrorState.doc, 'pending:x', INLINE_WP_TYPE);
 
     expect(found?.node.attrs.wpid).toBe('pending:x');
-    expect(found?.position).toBe(nthChipPosition(editor, 0));
+    expect(found?.position).toBe(nthInlineWpPosition(editor, 0));
   });
 
   it('finds nothing when no placeholder matches', () => {
-    const editor = createHeadlessEditor([textContent('a'), chipContent('1')]);
+    const editor = createHeadlessEditor([textContent('a'), inlineWpContent('1')]);
 
     expect(findPendingInline(editor.prosemirrorState.doc, 'pending:x', INLINE_WP_TYPE)).toBeNull();
   });
 
   it('finds nothing for a wpid that is not pending, even if a node carries it', () => {
-    const editor = createHeadlessEditor([chipContent('1')]);
+    const editor = createHeadlessEditor([inlineWpContent('1')]);
 
     expect(findPendingInline(editor.prosemirrorState.doc, '1', INLINE_WP_TYPE)).toBeNull();
   });
 
   it('finds nothing of another node type', () => {
-    const editor = createHeadlessEditor([chipContent('pending:x')]);
+    const editor = createHeadlessEditor([inlineWpContent('pending:x')]);
 
     expect(findPendingInline(editor.prosemirrorState.doc, 'pending:x', 'openProjectWorkPackageAttributeInline')).toBeNull();
   });

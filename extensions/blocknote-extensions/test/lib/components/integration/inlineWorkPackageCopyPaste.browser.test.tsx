@@ -3,8 +3,8 @@ import { page, userEvent } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
 import { insertInlineWorkPackageViaSlashMenu, insertInlineWorkPackageViaHash } from '../../../helpers/editorHelpers';
 
-describe('Inline chip - single block copy/paste', () => {
-  it('copies a chip when the chip is clicked and Ctrl+C is pressed without surrounding text', async () => {
+describe('Inline WP - single block copy/paste', () => {
+  it('copies an inline WP when the inline WP is clicked and Ctrl+C is pressed without surrounding text', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 
@@ -23,7 +23,7 @@ describe('Inline chip - single block copy/paste', () => {
   });
 });
 
-describe('Inline chip - copy/paste independence', () => {
+describe('Inline WP - copy/paste independence', () => {
   it('resizing the original does not affect the copy', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();

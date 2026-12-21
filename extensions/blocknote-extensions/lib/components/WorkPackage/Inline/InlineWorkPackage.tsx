@@ -2,21 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import { useWorkPackage } from '../../../hooks/useWorkPackage';
 import { useWorkPackagePreview } from '../../../hooks/useWorkPackagePreview';
 import { useColors } from '../../../services/colors';
-import { ChipBase, InlineChip } from './chipLayouts';
+import { InlineBase, InlineWpFrame } from './layouts';
 import { WorkPackageId } from '../Shared/atoms';
-import { WpChipXXS, WpChipXS, WpChipS } from './InlineChips';
-import { UnavailableChip } from './UnavailableChip';
+import { InlineWpXXS, InlineWpXS, InlineWpS } from './InlineWpSizes';
+import { UnavailableInlineWorkPackage } from './UnavailableInlineWorkPackage';
 import { PendingWorkPackagePopover } from '../Shared/PendingWorkPackagePopover';
 import { WpOptionsPopover } from '../Shared/OptionsPopover';
 import { WpPreviewPopover } from '../Shared/PreviewPopover';
 import { pendingWorkPackages } from './pending';
 import type { InlineWpSize } from '../Shared/types';
 import {
-  findInlineChipAtDOM,
-  selectInlineChipAtDOM,
-  removeInlineChipAt,
-  promoteInlineChipToBlockAt,
-} from '../../../utils/inlineChipActions';
+  findInlineNodeAtDOM,
+  selectInlineNodeAtDOM,
+  removeInlineNodeAt,
+  promoteInlineWpToBlockAt,
+} from '../../../utils/inlineActions';
 import { BlockCard } from '../Block/BlockCard';
 import { useTranslation } from 'react-i18next';
 import { useIsNodeInSelection } from '../../../hooks/useIsNodeInSelection';
@@ -31,7 +31,7 @@ import { usePressOutside } from '../../../hooks/usePressOutside';
 import { useCloseOptionsOnDeselect } from '../../../hooks/useCloseOptionsOnDeselect';
 import type { BlockNoteEditor } from '@blocknote/core';
 
-export interface InlineWorkPackageChipProps {
+export interface InlineWorkPackageProps {
   inlineContent:{ props:{ wpid:string; size:string; displayId:string } };
   contentRef:(node:HTMLElement | null) => void;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -43,7 +43,7 @@ export interface InlineWorkPackageChipProps {
   }) => void;
 }
 
-export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updateInlineContent }:InlineWorkPackageChipProps) => {
+export const InlineWorkPackage = ({ inlineContent, contentRef, editor, updateInlineContent }:InlineWorkPackageProps) => {
   const { t } = useTranslation();
   const rawWpid = inlineContent.props.wpid;
   const displayId = inlineContent.props.displayId || rawWpid;
@@ -63,8 +63,8 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
   }, [wp?.displayId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const options = useOptionsMenu();
-  const chipRef = useRef<HTMLElement | null>(null);
-  const [chipEl, setChipEl] = useState<HTMLElement | null>(null);
+  const inlineWpRef = useRef<HTMLElement | null>(null);
+  const [inlineWpEl, setInlineWpEl] = useState<HTMLElement | null>(null);
 
   const preview = useWorkPackagePreview({
     enabled: size === 'xxs',
@@ -74,7 +74,7 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
   });
   const { previewOpen, closePreview, triggerProps, cardProps } = preview;
 
-  const isEditorSelected = useIsNodeInSelection(chipRef, editor);
+  const isEditorSelected = useIsNodeInSelection(inlineWpRef, editor);
   useCloseOptionsOnDeselect(isEditorSelected, options);
 
   useSuppressFormattingToolbar(editor, options.isOpen || previewOpen);
@@ -88,18 +88,18 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
     options.open(true);
   });
 
-  useSelectionAnnouncement(chipRef, editor, describeLinkedWorkPackage(t, displayId, size, wp, unavailableKind));
+  useSelectionAnnouncement(inlineWpRef, editor, describeLinkedWorkPackage(t, displayId, size, wp, unavailableKind));
 
   const setRef = (node:HTMLElement | null) => {
-    chipRef.current = node;
-    if (pending || node === null) setChipEl(node);
+    inlineWpRef.current = node;
+    if (pending || node === null) setInlineWpEl(node);
     optionsHostRef(node);
     contentRef(node);
   };
 
   const selectWorkPackageNode = () => {
-    if (!editor || !chipRef.current) return;
-    selectInlineChipAtDOM(editor, chipRef.current);
+    if (!editor || !inlineWpRef.current) return;
+    selectInlineNodeAtDOM(editor, inlineWpRef.current);
     editor.getExtension('formattingToolbar')?.store?.setState(false);
   };
 
@@ -112,13 +112,13 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
   const tapProps = useTapActivation();
   // The closure is handed to the element, not run while rendering.
   // eslint-disable-next-line react-hooks/refs
-  const onChipActivation = tapProps((event) => {
+  const onInlineWpActivation = tapProps((event) => {
     event?.preventDefault();
     event?.stopPropagation();
     toggleOptions(isKeyboardClick(event));
   });
 
-  usePressOutside(chipRef, options.isOpen || previewOpen, () => {
+  usePressOutside(inlineWpRef, options.isOpen || previewOpen, () => {
     options.close();
     closePreview();
   });
@@ -129,7 +129,7 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
       displayId={displayId}
       currentSize={size}
       // eslint-disable-next-line react-hooks/refs
-      anchorEl={chipRef.current}
+      anchorEl={inlineWpRef.current}
       autoFocus={options.takesFocus}
       onClose={options.close}
       onRestoreFocus={() => editor?.focus()}
@@ -137,42 +137,42 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
         updateInlineContent?.({ type: 'openProjectWorkPackageInline', props: { ...inlineContent.props, size: newSize } });
       }}
       onConvertToBlock={(blockSize) => {
-        if (!editor || !chipRef.current) return;
-        const chip = findInlineChipAtDOM(editor, chipRef.current);
-        if (chip) promoteInlineChipToBlockAt(editor, chip.position, blockSize);
+        if (!editor || !inlineWpRef.current) return;
+        const inlineWp = findInlineNodeAtDOM(editor, inlineWpRef.current);
+        if (inlineWp) promoteInlineWpToBlockAt(editor, inlineWp.position, blockSize);
       }}
       onRemove={() => {
-        if (!editor || !chipRef.current) return;
-        const chip = findInlineChipAtDOM(editor, chipRef.current);
-        if (chip) removeInlineChipAt(editor, chip.position);
+        if (!editor || !inlineWpRef.current) return;
+        const inlineWp = findInlineNodeAtDOM(editor, inlineWpRef.current);
+        if (inlineWp) removeInlineNodeAt(editor, inlineWp.position);
       }}
     />
   );
 
   if (pending) {
     return (
-      <InlineChip ref={setRef}>
-        {chipEl && (
+      <InlineWpFrame ref={setRef}>
+        {inlineWpEl && (
           <PendingWorkPackagePopover
             mode={pending.mode}
             initialSubject={pending.initialSubject}
-            anchorEl={chipEl}
+            anchorEl={inlineWpEl}
             onResolve={pending.onResolve}
             onCancel={pending.onCancel}
           />
         )}
-      </InlineChip>
+      </InlineWpFrame>
     );
   }
 
   // Loading
   if (wpid && loading) {
     return (
-      <InlineChip ref={setRef} selected={isEditorSelected} data-drag-handle>
-        <ChipBase>
+      <InlineWpFrame ref={setRef} selected={isEditorSelected} data-drag-handle>
+        <InlineBase>
           <WorkPackageId as="span" $compact>#{wpid}…</WorkPackageId>
-        </ChipBase>
-      </InlineChip>
+        </InlineBase>
+      </InlineWpFrame>
     );
   }
 
@@ -183,21 +183,21 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
     const menuButton = menuButtonProps(workPackageLabel(t, wp.displayId), options.isOpen);
 
     return (
-      <InlineChip
+      <InlineWpFrame
         data-drag-handle
         ref={setRef}
         selected={options.isOpen || isEditorSelected}
         {...triggerProps}
-        {...onChipActivation}
+        {...onInlineWpActivation}
       >
-        {size === 'xxs' && <WpChipXXS wp={wp} preview={preview} menuButton={menuButton} />}
-        {size === 'xs' && <WpChipXS wp={wp} menuButton={menuButton} />}
-        {size === 's' && <WpChipS wp={wp} menuButton={menuButton} />}
+        {size === 'xxs' && <InlineWpXXS wp={wp} preview={preview} menuButton={menuButton} />}
+        {size === 'xs' && <InlineWpXS wp={wp} menuButton={menuButton} />}
+        {size === 's' && <InlineWpS wp={wp} menuButton={menuButton} />}
 
         {showPreview && (
           <WpPreviewPopover
             // eslint-disable-next-line react-hooks/refs
-            anchorEl={chipRef.current}
+            anchorEl={inlineWpRef.current}
             {...cardProps}
           >
             <BlockCard workPackage={wp} size="m" linkTitle />
@@ -205,24 +205,24 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
         )}
 
         {options.isOpen && optionsPopover}
-      </InlineChip>
+      </InlineWpFrame>
     );
   }
 
   // Unavailable: the work package exists but this user cannot see it, or the fetch failed
   if (wpid && unavailableKind) {
     return (
-      <UnavailableChip
+      <UnavailableInlineWorkPackage
         kind={unavailableKind}
         size={size}
         displayId={displayId}
         setRef={setRef}
         // eslint-disable-next-line react-hooks/refs
-        anchorEl={chipRef.current}
+        anchorEl={inlineWpRef.current}
         selected={options.isOpen || isEditorSelected}
         optionsOpen={options.isOpen}
         preview={preview}
-        onActivation={onChipActivation}
+        onActivation={onInlineWpActivation}
         optionsPopover={options.isOpen && optionsPopover}
       />
     );
@@ -231,13 +231,13 @@ export const InlineWorkPackageChip = ({ inlineContent, contentRef, editor, updat
   // Unknown / transitional
   if (wpid) {
     return (
-      <InlineChip ref={setRef} data-drag-handle selected={isEditorSelected} style={{ opacity: 0.6 }}>
-        <ChipBase>
+      <InlineWpFrame ref={setRef} data-drag-handle selected={isEditorSelected} style={{ opacity: 0.6 }}>
+        <InlineBase>
           <WorkPackageId as="span" $compact>#{wpid}</WorkPackageId>
-        </ChipBase>
-      </InlineChip>
+        </InlineBase>
+      </InlineWpFrame>
     );
   }
 
-  return <InlineChip ref={setRef} />;
+  return <InlineWpFrame ref={setRef} />;
 };

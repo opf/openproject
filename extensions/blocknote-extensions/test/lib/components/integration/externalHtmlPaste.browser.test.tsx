@@ -37,7 +37,7 @@ describe('Paste external HTML — block work package', () => {
 });
 
 describe('Paste external HTML — inline work package', () => {
-  it('recreates an inline chip from serialized HTML', async () => {
+  it('recreates an inline WP from serialized HTML', async () => {
     renderEditor();
     await userEvent.click(page.getByRole('textbox'));
 

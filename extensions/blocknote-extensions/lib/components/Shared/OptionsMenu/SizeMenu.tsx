@@ -126,7 +126,7 @@ export const SizeMenu = ({
                 aria-checked={key === activeSize}
                 $active={key === activeSize}
                 onMouseDown={(event) => event.preventDefault()}
-                // Kept from the chip the menu is rendered in, which would open the options again.
+                // Kept from the inline WP the menu is rendered in, which would open the options again.
                 {...tapProps((event) => {
                   event?.stopPropagation();
                   pick();

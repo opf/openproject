@@ -23,7 +23,7 @@ interface VisibleRect {
 const clamp = (value:number, min:number, max:number):number =>
   Math.max(min, Math.min(value, max));
 
-// For a chip wrapped across lines, getBoundingClientRect() returns the union of
+// For an inline WP wrapped across lines, getBoundingClientRect() returns the union of
 // its line fragments (left edge = start of line). The first fragment is where
 // the link actually starts, so anchor to it.
 const getAnchorRect = (el:HTMLElement):DOMRect =>
@@ -181,7 +181,7 @@ export const useAnchoredPopover = ({
 
   useEffect(() => {
     if (!anchorEl) return;
-    // The chip rerenders on every editor transaction, and a fresh DOMRect would
+    // The inline WP rerenders on every editor transaction, and a fresh DOMRect would
     // reposition the popover on each of them.
     const update = () => {
       setAnchorRect((previous) => {

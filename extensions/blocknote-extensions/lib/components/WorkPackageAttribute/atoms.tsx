@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { CHIP_STYLES } from '../WorkPackage/Shared/tokens';
+import { NODE_STYLES } from '../WorkPackage/Shared/tokens';
 import {
   colorDotStyles,
   defaultWpVariables,
@@ -24,13 +24,13 @@ export const AttributeSurface = styled.span.attrs({
   ${defaultWpVariables}
   ${nonSelectableStyles}
   display: inline;
-  padding: ${CHIP_STYLES.padding.s};
-  border-radius: ${CHIP_STYLES.radius};
+  padding: ${NODE_STYLES.padding.s};
+  border-radius: ${NODE_STYLES.radius};
   box-shadow: ${ATTRIBUTE_BORDER};
   background: var(--bn-colors-editor-background, #ffffff);
   color: var(--bn-colors-editor-text);
   /*  Sized like an inline work package: the box from the small font, the text set larger inside.  */
-  font-size: ${CHIP_STYLES.fontSize};
+  font-size: ${NODE_STYLES.fontSize};
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   overflow-wrap: anywhere;
@@ -43,7 +43,7 @@ export const AttributeSurface = styled.span.attrs({
 export const AttributeInline = styled(AttributeSurface).attrs({ contentEditable: false })<{ $selected?:boolean }>`
   position: relative;
   cursor: pointer;
-  box-shadow: ${({ $selected }) => ($selected ? CHIP_STYLES.inlineFocusShadow : ATTRIBUTE_BORDER)};
+  box-shadow: ${({ $selected }) => ($selected ? NODE_STYLES.inlineFocusShadow : ATTRIBUTE_BORDER)};
   ${hideBlockNoteSelectionOverlay}
 `;
 
@@ -217,11 +217,11 @@ export const AttributeBlockFrame = styled.div.attrs({
   position: relative;
   padding: var(--spacer-m) var(--spacer-l);
   border: 1px solid var(--borderColor-default, #d1d9e0);
-  border-radius: ${CHIP_STYLES.radius};
+  border-radius: ${NODE_STYLES.radius};
   color: var(--bn-colors-editor-text);
   cursor: pointer;
-  box-shadow: ${({ $selected }) => ($selected ? CHIP_STYLES.focusShadow : 'none')};
-  background-image: ${({ $selected }) => ($selected ? CHIP_STYLES.focusFill : 'none')};
+  box-shadow: ${({ $selected }) => ($selected ? NODE_STYLES.focusShadow : 'none')};
+  background-image: ${({ $selected }) => ($selected ? NODE_STYLES.focusFill : 'none')};
   ${hideBlockNoteSelectionOverlay}
 `;
 
@@ -283,7 +283,7 @@ export const AvatarSlot = styled.span`
   position: relative;
   padding-left: 1.05em;
   margin-right: 0.3em;
-  font-size: ${CHIP_STYLES.fontSize};
+  font-size: ${NODE_STYLES.fontSize};
 `;
 
 export const Avatar = styled.span.attrs({ className: 'op-bn-wp-attribute--avatar', 'aria-hidden': true })<{ $color:string }>`

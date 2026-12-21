@@ -26,14 +26,14 @@ export const defaultWpVariables = css`
   --lightness-threshold: 0.453;
   --background-alpha: 0.18;
 
-  --op-chip-bg: var(--bgColor-muted, #f6f8fa);
+  --op-node-bg: var(--bgColor-muted, #f6f8fa);
   --op-item-hover-bg: var(--bn-colors-highlights-gray-background, #f0f0f0);
   --op-wp-meta-color: ${metaTextColor};
 
   [data-color-scheme="dark"] & {
     --lightness-threshold: 0.6;
     --background-alpha: 0.10;
-    --op-chip-bg: var(--bgColor-muted, #151b23);
+    --op-node-bg: var(--bgColor-muted, #151b23);
     --op-item-hover-bg: rgba(255, 255, 255, 0.12);
   }
 `;
@@ -62,7 +62,7 @@ export const colorDotStyles = (size:string) => css<{ $color:string }>`
 
 // The -webkit- prefix is not redundant: Safari (including iOS) implements only the prefixed
 // property and styled-components v6 no longer auto-prefixes, so unprefixed alone leaves the
-// chip text selectable there. Belongs on the container only: `user-select` is not inherited,
+// inline WP text selectable there. Belongs on the container only: `user-select` is not inherited,
 // but `auto` on a descendant resolves to `none` under a non-selectable parent.
 export const nonSelectableStyles = css`
   -webkit-user-select: none;
@@ -149,7 +149,7 @@ export const workPackageLinkProps = (displayId:string) => ({
   href: linkToWorkPackage(displayId),
   target: '_blank' as const,
   rel: 'noopener noreferrer',
-  /*  keep link clicks from toggling the surrounding chip/card popover  */
+  /*  keep link clicks from toggling the surrounding inline or block WP popover  */
   onClick: (e:MouseEvent) => e.stopPropagation(),
 });
 

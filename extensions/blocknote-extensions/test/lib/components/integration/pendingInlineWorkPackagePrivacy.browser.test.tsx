@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { InlineWorkPackageChip } from '../../../../lib/components/WorkPackage/Inline/InlineWorkPackageChip';
+import { InlineWorkPackage } from '../../../../lib/components/WorkPackage/Inline/InlineWorkPackage';
 import { renderEditor } from '../../../helpers/renderEditor';
 
-// Regression coverage for real-time collaboration privacy: a pending work
-// package chip/block is only "resolvable" (shows a search dialog) on the
+// Regression coverage for real-time collaboration privacy: a pending inline
+// or block work package is only "resolvable" (shows a search dialog) on the
 // client that inserted it. That gate lives entirely in a local, in-memory
 // registry (`pendingWorkPackages`, `pendingBlockRegistry`) that is
 // never synced — only the node's own props (wpid/size/displayId, or an
@@ -17,26 +17,26 @@ afterEach(() => {
   cleanup();
 });
 
-describe('Pending work package chip/block privacy', () => {
-  it('inline: renders nothing interactive for a pending chip that was never registered locally', async () => {
+describe('Pending inline work package/block privacy', () => {
+  it('inline: renders nothing interactive for a pending inline WP that was never registered locally', async () => {
     render(
-      <InlineWorkPackageChip
+      <InlineWorkPackage
         inlineContent={{ props: { wpid: 'pending:not-registered-uuid', size: 's', displayId: '' } }}
         contentRef={vi.fn()}
       />,
     );
 
-    // No search dialog for this "foreign" pending chip.
+    // No search dialog for this "foreign" pending inline WP.
     await expect
       .element(page.getByPlaceholder('Search by work package ID or subject'))
       .not.toBeInTheDocument();
     // No accidental work package resolution/fetch either.
     await expect.element(page.getByText('Fix login bug')).not.toBeInTheDocument();
 
-    // The chip element itself exists but is empty (an inert placeholder).
-    const chip = document.querySelector('.op-bn-inline-wp');
-    expect(chip).not.toBeNull();
-    expect(chip?.textContent).toBe('');
+    // The inline WP element itself exists but is empty (an inert placeholder).
+    const inlineWp = document.querySelector('.op-bn-inline-wp');
+    expect(inlineWp).not.toBeNull();
+    expect(inlineWp?.textContent).toBe('');
   });
 
   it('block: renders no search dropdown for a work package block that was never registered locally', async () => {

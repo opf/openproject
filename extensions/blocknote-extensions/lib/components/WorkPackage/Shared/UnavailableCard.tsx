@@ -7,7 +7,7 @@ import {
   WorkPackageTitleLink,
   workPackageLinkProps,
 } from './atoms';
-import { CHIP_STYLES } from './tokens';
+import { NODE_STYLES } from './tokens';
 import { formatWorkPackageId } from '../../../utils/id';
 import type { MenuButtonProps } from '../../../utils/a11y';
 
@@ -41,7 +41,7 @@ const UnavailableMessageHeader = styled.div.attrs({
   color: var(--bn-colors-editor-text) !important;
   display: flex;
   align-items: center;
-  gap: ${CHIP_STYLES.gap};
+  gap: ${NODE_STYLES.gap};
 `;
 
 export const UnavailableCard = ({ headerKey, messageKey, icon, displayId, linkHeader, menuButton }:UnavailableCardProps) => {

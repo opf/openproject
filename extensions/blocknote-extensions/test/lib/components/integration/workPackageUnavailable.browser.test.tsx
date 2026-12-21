@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { useState } from 'react';
-import { InlineWorkPackageChip } from '../../../../lib/components/WorkPackage/Inline/InlineWorkPackageChip';
+import { InlineWorkPackage } from '../../../../lib/components/WorkPackage/Inline/InlineWorkPackage';
 import { worker } from '../../../mocks/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
 import { insertBlockWorkPackageViaSlashMenu } from '../../../helpers/editorHelpers';
@@ -33,23 +33,23 @@ async function insertUnavailableInlineWorkPackage() {
   await expect.element(searchInput).not.toBeInTheDocument();
 }
 
-describe('Inline chip - unavailable work package', () => {
+describe('Inline WP - unavailable work package', () => {
   it('shows eye-closed icon and "Work package unavailable: no permission" on 404', async () => {
     loadUnavailableWorkPackages(999);
 
     render(
-      <InlineWorkPackageChip
+      <InlineWorkPackage
         inlineContent={{ props: { wpid: '999', size: 's', displayId: '999' } }}
         contentRef={vi.fn()}
       />
     );
 
     await expect.element(page.getByText('Work package unavailable: no permission')).toBeVisible();
-    const chip = page.getByText('Work package unavailable: no permission').element().closest('.op-bn-inline-wp');
-    expect(chip?.querySelector('.octicon-eye-closed')).not.toBeNull();
+    const inlineWp = page.getByText('Work package unavailable: no permission').element().closest('.op-bn-inline-wp');
+    expect(inlineWp?.querySelector('.octicon-eye-closed')).not.toBeNull();
 
-    expect(chip?.querySelector('.op-bn-work-package--id')?.textContent).toBe('#999');
-    const link = chip?.querySelector('a');
+    expect(inlineWp?.querySelector('.op-bn-work-package--id')?.textContent).toBe('#999');
+    const link = inlineWp?.querySelector('a');
     expect(link?.textContent).toBe('Work package unavailable: no permission');
     expect(link?.getAttribute('href')).toBe('http://localhost:3000/wp/999');
   });
@@ -58,7 +58,7 @@ describe('Inline chip - unavailable work package', () => {
     loadServerErrorWorkPackages(999);
 
     render(
-      <InlineWorkPackageChip
+      <InlineWorkPackage
         inlineContent={{ props: { wpid: '999', size: 's', displayId: '999' } }}
         contentRef={vi.fn()}
       />
@@ -74,7 +74,7 @@ describe('Inline chip - unavailable work package', () => {
     loadUnavailableWorkPackages(999);
 
     render(
-      <InlineWorkPackageChip
+      <InlineWorkPackage
         inlineContent={{ props: { wpid: '999', size: 'xxs', displayId: '999' } }}
         contentRef={vi.fn()}
       />
@@ -83,10 +83,10 @@ describe('Inline chip - unavailable work package', () => {
     await vi.waitFor(() => {
       expect(document.querySelector('.op-bn-inline-wp .octicon-eye-closed')).not.toBeNull();
     });
-    const chip = document.querySelector('.op-bn-inline-wp');
-    expect(chip?.textContent).toBe('');
+    const inlineWp = document.querySelector('.op-bn-inline-wp');
+    expect(inlineWp?.textContent).toBe('');
     // The full message now lives in the preview, not a native tooltip.
-    expect(chip?.getAttribute('title')).toBeNull();
+    expect(inlineWp?.getAttribute('title')).toBeNull();
     const icon = page.getByRole('button', { name: 'Work package #999, Work package unavailable: no permission' });
     await expect.element(icon).toHaveAttribute('aria-haspopup', 'menu');
   });
@@ -94,11 +94,11 @@ describe('Inline chip - unavailable work package', () => {
   it('shows the unavailable card in the preview on hover for size xxs', async () => {
     loadUnavailableWorkPackages(999);
 
-    // Off the corner: vitest 5 starts the pointer at (0,0), so hovering a chip
+    // Off the corner: vitest 5 starts the pointer at (0,0), so hovering an inline WP
     // rendered there never fires mouseenter.
     render(
       <div style={{ padding: 20 }}>
-        <InlineWorkPackageChip
+        <InlineWorkPackage
           inlineContent={{ props: { wpid: '999', size: 'xxs', instanceId: 'test-xxs-preview' } }}
           contentRef={vi.fn()}
         />
@@ -148,30 +148,30 @@ describe('Inline chip - unavailable work package', () => {
       expect(document.querySelectorAll('.op-bn-inline-wp').length).toBe(2);
     });
   });
-  it('shows the work package once the chip points to one that is already loaded', async () => {
+  it('shows the work package once the inline WP points to one that is already loaded', async () => {
     loadUnavailableWorkPackages(999);
-    const chipFor = (wpid:string) => (
-      <InlineWorkPackageChip inlineContent={{ props: { wpid, size: 's', displayId: wpid } }} contentRef={vi.fn()} />
+    const inlineWpFor = (wpid:string) => (
+      <InlineWorkPackage inlineContent={{ props: { wpid, size: 's', displayId: wpid } }} contentRef={vi.fn()} />
     );
 
-    const { rerender } = await render(chipFor('123'));
+    const { rerender } = await render(inlineWpFor('123'));
     await expect.element(page.getByText('Fix login bug')).toBeVisible();
 
-    await rerender(chipFor('999'));
+    await rerender(inlineWpFor('999'));
     await expect.element(page.getByText('Work package unavailable: no permission')).toBeVisible();
 
-    await rerender(chipFor('123'));
+    await rerender(inlineWpFor('123'));
     await expect.element(page.getByText('Fix login bug')).toBeVisible();
   });
 });
 
-// Unauthorized chip whose size is held in state, so resizing re-renders
-function UnavailableChipWrapper({ initialSize }:{ initialSize:string }) {
+// Unauthorized inline WP whose size is held in state, so resizing re-renders
+function UnavailableInlineWorkPackageWrapper({ initialSize }:{ initialSize:string }) {
   const [size, setSize] = useState(initialSize);
 
   return (
     <div style={{ paddingTop: '200px', paddingLeft: '20px' }}>
-      <InlineWorkPackageChip
+      <InlineWorkPackage
         inlineContent={{ props: { wpid: '999', size, displayId: '999' } }}
         contentRef={vi.fn()}
         updateInlineContent={(update) => setSize(update.props.size)}
@@ -200,7 +200,7 @@ describe('Unavailable work package - preview indicator (touch)', () => {
     loadUnavailableWorkPackages(999);
 
     render(
-      <InlineWorkPackageChip
+      <InlineWorkPackage
         inlineContent={{ props: { wpid: '999', size: 'xxs', displayId: '999' } }}
         contentRef={vi.fn()}
       />
@@ -220,10 +220,10 @@ describe('Unavailable work package - preview indicator (touch)', () => {
 });
 
 describe('Unavailable work package - options popover (BNE-112)', () => {
-  it('inline chip: opens the popover with the Open button and resizes', async () => {
+  it('inline WP: opens the popover with the Open button and resizes', async () => {
     loadUnavailableWorkPackages(999);
 
-    render(<UnavailableChipWrapper initialSize="s" />);
+    render(<UnavailableInlineWorkPackageWrapper initialSize="s" />);
 
     await expect.element(page.getByText('Work package unavailable: no permission')).toBeVisible();
     // click the identifier, not the label — the whole label is a link
@@ -241,7 +241,7 @@ describe('Unavailable work package - options popover (BNE-112)', () => {
       .toBeVisible();
   });
 
-  it('inline chip: removes the chip from the document', async () => {
+  it('inline WP: removes the inline WP from the document', async () => {
     loadUnavailableWorkPackages(123);
 
     renderEditor();
