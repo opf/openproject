@@ -38,10 +38,8 @@ module Sprints::Scopes::Leftover
     # of the project is removed. Completed sprints are never leftovers, so the reports of
     # past sprints keep working.
     def leftover_for(project)
-      from_work_packages = WorkPackage.where(project:).where.not(sprint_id: nil)
-
-      where(id: from_work_packages.select(:sprint_id))
-        .where.not(project_id: project.sprint_source.select(:id))
+      with_work_packages_in(project)
+        .where.not(id: native_to_sprint_source(project))
         .not_completed
     end
   end
