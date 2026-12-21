@@ -72,7 +72,7 @@ sv:
       acr_values: 'Begär icke-nödvändiga anspråk i ett enklare format. Mer information finns i [vår dokumentation om acr_values](docs_url).
 
         '
-      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+      allow_remapping_of_existing_users: 'Om det här aktiveras loggar leverantören in befintliga användare vars användarnamn eller e-postadress matchar, även administratörer. Aktivera det bara om du tänker flytta befintliga användare till leverantören. Funktionen gör det möjligt att ta över befintliga konton, vilket kan innebära en säkerhetsrisk.
 
         '
       claims: 'Du kan begära ytterligare anspråk för slutpunkterna userinfo och id token. Mer information finns i [vår OpenID Connect-dokumentation](docs_url).
@@ -85,7 +85,7 @@ sv:
       group_regexes: Ett mönster med reguljärt uttryck per rad. Läs [dokumentationen](docs_url) för mer information om hur du gör detta.
       group_regexes_detail_html: Du kan valfritt definiera mönster med reguljära uttryck för att matcha gruppnamn från gruppanspråket. Om du till exempel anger mönstret <code>^Level1/Level2/([\w/]+)$</code> extraheras gruppen ”Groupname/SubGroup” från ett svar som innehåller ”Level1/Level2/GroupName/SubGroup”. Om inget mönster matchar ignoreras gruppen. Lämna tomt för att synkronisera alla grupper med deras fullständiga gruppnamn.
       group_regexes_testing: Klicka på ”Testa mönster” för att testa ditt reguljära uttryck mot exempeldata från OIDC userinfo.
-      group_sync: Automatically extract and synchronize group membership information from the identity provider.
+      group_sync: Hämta och synkronisera automatiskt information om gruppmedlemskap från identitetsleverantören.
       groups_claim: Ange namnet på det anspråk som förväntas innehålla namnen på de grupper som användaren är medlem i.
       limit_self_registration: Om aktiverad, kan användare bara registrera sig med denna leverantör om konfigurationen på leverantörens ände tillåter det.
       mapping_admin: 'Ange en anpassad mappning i userinfo-svaret som ska användas för administratörsstatusen. Ett booleskt attribut förväntas returneras.
@@ -168,7 +168,7 @@ sv:
       delete_result_1: Ta bort leverantören från listan över tillgängliga leverantörer.
       delete_result_direct: Den här leverantören är markerad som leverantör för direktinloggning. Inställningen tas bort och användarna omdirigeras inte längre till leverantören för inloggning.
       delete_result_user_count:
-        one: "%{count} user is currently still using this provider. They will need to be re-invited or logging in with another provider."
+        one: "%{count} användare använder fortfarande den här leverantören. Användaren måste bjudas in på nytt eller logga in via en annan leverantör."
         other: "%{count} användare använder fortfarande den här leverantören. De måste bjudas in på nytt eller logga in med en annan leverantör."
         zero: Ingen användare använder för närvarande den här leverantören. Ingen ytterligare åtgärd krävs.
       input_delete_confirmation_html: Ange leverantörsnamnet %{name} för att bekräfta borttagningen.
