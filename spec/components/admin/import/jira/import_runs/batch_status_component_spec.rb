@@ -30,31 +30,62 @@
 require "rails_helper"
 
 RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :component do
-  describe "#remaining_projects_count" do
-    subject(:component) { described_class.new(batch: nil) }
+  let(:batch_record) { GoodJob::BatchRecord.create! }
+  let(:batch) { GoodJob::Batch.new(_record: batch_record) }
+  let(:component) { described_class.new(batch:) }
 
-    def job(*arguments)
-      instance_double(GoodJob::Job, serialized_params: { "arguments" => arguments })
+  def create_stage_job(status, stage: 5, project: nil)
+    GoodJob::Job.create!(
+      batch_id: batch_record.id,
+      labels: ["stage_#{stage}"],
+      serialized_params: Import::JiraCreateTypesJob.new(*[1, project].compact).serialize,
+      **job_status_attributes(status)
+    )
+  end
+
+  def job_status_attributes(status)
+    case status
+    when :succeeded then { performed_at: 1.minute.ago, finished_at: Time.current }
+    when :discarded then { performed_at: 1.minute.ago, finished_at: Time.current, error: "RuntimeError: Something broke" }
+    when :running then { performed_at: 1.minute.ago }
+    end
+  end
+
+  describe "line for the remaining projects of a running stage" do
+    let(:shown_jobs_projects) { [10, 11, 12, 13] } # 4 jobs running jobs are shown in full detail
+
+    before do
+      shown_jobs_projects.each { create_stage_job(:running, stage: 8, project: it) }
+      hidden_jobs_projects.each { create_stage_job(:queued, stage: 8, project: it) }
     end
 
-    it "counts the projects of a stage that have no job on display" do
-      jobs = [job(1, 10), job(1, 10), job(1, 11), job(1, 12), job(1, 12)]
-
-      expect(component.remaining_projects_count(jobs, jobs.first(4))).to eq(0)
-      expect(component.remaining_projects_count(jobs, jobs.first(2))).to eq(2)
+    subject(:remaining_projects) do
+      render_inline(component)
+      find_test_selector("stage-more-projects-8")
     end
 
-    it "counts a project once however many jobs of it are left" do
-      jobs = [job(1, 10), job(1, 10), job(1, 10)]
+    context "with jobs of projects that have no row" do
+      let(:hidden_jobs_projects) { [12, 14, 15] }
 
-      expect(component.remaining_projects_count(jobs, [])).to eq(1)
+      it "counts only the projects without a row" do
+        expect(remaining_projects).to have_text("Creating work packages for 2 more projects")
+      end
     end
 
-    it "ignores jobs that run for the whole import rather than one project" do
-      jobs = [job(1), job(1, 10)]
+    context "with several jobs of the same project left" do
+      let(:hidden_jobs_projects) { [14, 14] }
 
-      expect(component.remaining_projects_count(jobs, [])).to eq(1)
-      expect(component.remaining_projects_count(jobs, [jobs.second])).to eq(0)
+      it "counts the project once" do
+        expect(remaining_projects).to have_text("Creating work packages for 1 more projects")
+      end
+    end
+
+    context "with a job that runs for the whole import" do
+      let(:hidden_jobs_projects) { [nil, 14] }
+
+      it "counts only the jobs of projects" do
+        expect(remaining_projects).to have_text("Creating work packages for 1 more projects")
+      end
     end
   end
 
@@ -63,27 +94,6 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
       statuses.each { create_stage_job(it) }
       render_inline(component)
       find_test_selector("stage-header-5")
-    end
-
-    let(:batch_record) { GoodJob::BatchRecord.create! }
-    let(:batch) { GoodJob::Batch.new(_record: batch_record) }
-    let(:component) { described_class.new(batch:) }
-
-    def create_stage_job(status)
-      GoodJob::Job.create!(
-        batch_id: batch_record.id,
-        labels: ["stage_5"],
-        serialized_params: Import::JiraCreateTypesJob.new(1).serialize,
-        **job_status_attributes(status)
-      )
-    end
-
-    def job_status_attributes(status)
-      case status
-      when :succeeded then { performed_at: 1.minute.ago, finished_at: Time.current }
-      when :discarded then { performed_at: 1.minute.ago, finished_at: Time.current, error: "RuntimeError: Something broke" }
-      when :running then { performed_at: 1.minute.ago }
-      end
     end
 
     context "without jobs" do

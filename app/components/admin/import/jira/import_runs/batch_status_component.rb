@@ -212,7 +212,7 @@ module Admin::Import::Jira::ImportRuns
                     end
                   else
                     box.with_row do
-                      render(Primer::Beta::Text.new(color: :muted)) do
+                      render(Primer::Beta::Text.new(color: :muted, test_selector: "stage-more-projects-#{stage[:number]}")) do
                         I18n.t(:"admin.jira.run.wizard.stages.#{stage[:number]}.rest_line_text",
                                projects_number: remaining_projects_count(stage_jobs, shown_jobs))
                       end
@@ -226,12 +226,12 @@ module Admin::Import::Jira::ImportRuns
       end
     end
 
+    private
+
     # A stage runs several jobs per project, so the projects left over are those without a row.
     def remaining_projects_count(stage_jobs, shown_jobs)
       (jira_project_ids(stage_jobs) - jira_project_ids(shown_jobs)).size
     end
-
-    private
 
     def in_display_order(stage_jobs)
       stage_jobs.sort_by { |job| [JOB_PRIORITY_FOR_IN_PROGRESS_STAGE[job.status], job.last_status_at, job.id] }
