@@ -152,7 +152,7 @@ module OpenProject
         # If the operation throws an exception or the operation yields a non-zero exit code
         # we rethrow a +CommandFailed+ with a meaningful error message
         def capture_out(args, opts = {})
-          output, err, code = Open3.capture3(client_command, *args, opts.slice(:binmode, :chdir))
+          output, err, code = Open3.capture3(*open3_command(args, opts[:env], opts.slice(:binmode, :chdir)))
           if code != 0
             error_msg = "SCM command failed: Non-zero exit code (#{code}) for `#{client_command}`"
             logger.error(error_msg)
@@ -174,7 +174,7 @@ module OpenProject
         # +CommandFailed+ with a meaningful error message.
         def popen3(args, opts = {}, &)
           logger.debug "Shelling out: `#{stripped_command(args)}`"
-          Open3.popen3(client_command, *args, opts, &)
+          Open3.popen3(*open3_command(args, opts[:env], opts.except(:env)), &)
         rescue Exceptions::SCMError => e
           raise e
         rescue StandardError => e
@@ -218,6 +218,10 @@ module OpenProject
         end
 
         private
+
+        def open3_command(args, env, spawn_options)
+          [env, client_command, *args, spawn_options].compact
+        end
 
         ##
         # Counts the repositories by files in ruby.

@@ -576,6 +576,316 @@ RSpec.describe OpenProject::SCM::Adapters::Git do
     end
   end
 
+  describe "remote checkout" do
+    include_context "with tmpdir"
+
+    let(:upstream) { File.join(tmpdir, "upstream.git") }
+    let(:checkouts) { File.join(tmpdir, "checkouts") }
+    let(:checkout_path) { File.join(checkouts, "remote-project") }
+    let(:adapter) { described_class.new("file://#{upstream}", nil, nil, nil, nil, "remote-project") }
+    let(:initial_commit) do
+      blob, = Open3.capture2("git", "--git-dir", upstream, "hash-object", "-w", "--stdin", stdin_data: "one\n")
+      tree, = Open3.capture2("git", "--git-dir", upstream, "mktree",
+                             stdin_data: "100644 blob #{blob.strip}\tfile.txt\n")
+      commit, = Open3.capture2("git", "--git-dir", upstream, "hash-object", "-w", "-t", "commit", "--stdin",
+                               stdin_data: <<~COMMIT)
+                                 tree #{tree.strip}
+                                 author x <x@example.com> 0 +0000
+                                 committer x <x@example.com> 0 +0000
+
+                                 initial
+                               COMMIT
+      commit.strip
+    end
+
+    before do
+      allow(OpenProject::Configuration).to receive(:scm_local_checkout_path).and_return(checkouts)
+
+      system("git", "init", "--quiet", "--bare", "--initial-branch=master", upstream, exception: true)
+      system("git", "--git-dir", upstream, "update-ref", "refs/heads/master", initial_commit, exception: true)
+    end
+
+    shared_examples "a usable bare checkout" do
+      it "is bare" do
+        expect(adapter).to be_bare
+      end
+
+      it "reads the repository" do
+        expect(adapter.lastrev("", nil).identifier).to eq(initial_commit)
+        expect(adapter.entries("", nil).map(&:name)).to contain_exactly("file.txt")
+        expect(adapter.cat("file.txt")).to eq("one\n")
+        expect(adapter.annotate("file.txt").lines).to eq(["one"])
+      end
+
+      it "picks up new commits and branches on refresh" do
+        tree, = Open3.capture2("git", "--git-dir", upstream, "rev-parse", "master^{tree}")
+        second_commit, = Open3.capture2("git", "--git-dir", upstream, "hash-object", "-w", "-t", "commit", "--stdin",
+                                        stdin_data: <<~COMMIT)
+                                          tree #{tree.strip}
+                                          parent #{initial_commit}
+                                          author x <x@example.com> 0 +0000
+                                          committer x <x@example.com> 0 +0000
+
+                                          second
+                                        COMMIT
+        system("git", "--git-dir", upstream, "update-ref", "refs/heads/master", second_commit.strip, exception: true)
+        system("git", "--git-dir", upstream, "update-ref", "refs/heads/feature", initial_commit, exception: true)
+
+        adapter.refresh_repository!
+
+        expect(adapter.branches).to contain_exactly("master", "feature")
+        expect(adapter.lastrev("", nil).identifier).to eq(second_commit.strip)
+      end
+    end
+
+    context "when cloned freshly" do
+      before do
+        adapter.refresh_repository!
+      end
+
+      it_behaves_like "a usable bare checkout"
+
+      it "keeps the repository directly in the checkout path" do
+        expect(Dir.children(checkout_path)).to include("HEAD", "objects", "refs")
+        expect(Dir.children(checkout_path)).not_to include(".git", "file.txt")
+      end
+    end
+
+    context "when converted from a working tree checkout" do
+      before do
+        system("git", "clone", "--quiet", "file://#{upstream}", checkout_path, exception: true)
+        File.write(File.join(checkout_path, ".git", "description"), "kept from the working tree checkout")
+        File.write(File.join(checkout_path, "planted"), "")
+
+        adapter.refresh_repository!
+      end
+
+      it_behaves_like "a usable bare checkout"
+
+      it "keeps only the former git directory in the checkout path" do
+        expect(Dir.children(checkout_path)).to contain_exactly(".git")
+        expect(File.read(File.join(checkout_path, ".git", "description"))).to eq("kept from the working tree checkout")
+      end
+
+      it "drops the remote tracking refs of the working tree checkout" do
+        remote_refs, = Open3.capture2("git", "-C", checkout_path, "for-each-ref", "refs/remotes")
+
+        expect(remote_refs).to be_empty
+      end
+    end
+
+    context "when resuming a conversion that was interrupted after removing the remote" do
+      before do
+        system("git", "clone", "--quiet", "file://#{upstream}", checkout_path, exception: true)
+        system("git", "-C", checkout_path, "rm", "-r", "--quiet", ".", exception: true)
+        system("git", "-C", checkout_path, "remote", "remove", "origin", exception: true)
+
+        adapter.refresh_repository!
+      end
+
+      it_behaves_like "a usable bare checkout"
+    end
+
+    it "refreshes while holding a lock on the checkout path" do
+      allow(OpenProject::Mutex).to receive(:with_advisory_lock).and_call_original
+
+      adapter.refresh_repository!
+
+      expect(OpenProject::Mutex).to have_received(:with_advisory_lock)
+        .with(Repository, "scm_refresh_#{checkout_path}")
+    end
+  end
+
+  describe "registered repository with a working tree" do
+    include_context "with tmpdir"
+
+    let(:source) { File.join(tmpdir, "source") }
+    let(:checkouts) { File.join(tmpdir, "checkouts") }
+    let(:adapter) { described_class.new(url, nil, nil, nil, nil, "local-project") }
+
+    before do
+      allow(OpenProject::Configuration).to receive(:scm_local_checkout_path).and_return(checkouts)
+
+      system("git", "init", "--quiet", "--initial-branch=master", source, exception: true)
+      File.write(File.join(source, "file.txt"), "one\n")
+      system("git", "-C", source, "add", "file.txt", exception: true)
+      system("git", "-C", source, "-c", "user.name=x", "-c", "user.email=x@example.com", "-c", "commit.gpgsign=false",
+             "-c", "core.hooksPath=/dev/null", "commit", "--quiet", "-m", "initial", exception: true)
+    end
+
+    shared_examples "leaves the registered repository untouched" do
+      it "keeps its working tree" do
+        adapter.check_availability!
+        adapter.lastrev("", nil)
+        adapter.check_availability!
+
+        expect(Dir.children(source)).to contain_exactly(".git", "file.txt")
+        bare, = Open3.capture2("git", "-C", source, "rev-parse", "--is-bare-repository")
+        expect(bare.strip).to eq("false")
+      end
+    end
+
+    context "when registered by its path" do
+      let(:url) { File.join(source, ".git") }
+
+      it_behaves_like "leaves the registered repository untouched"
+
+      it "does not clone it" do
+        adapter.check_availability!
+
+        expect(Dir).not_to exist(checkouts)
+      end
+    end
+
+    context "when registered by a file:// URL" do
+      let(:url) { "file://#{source}" }
+
+      it_behaves_like "leaves the registered repository untouched"
+
+      it "only makes the clone bare" do
+        adapter.check_availability!
+
+        expect(adapter).to be_bare
+        expect(Dir.children(File.join(checkouts, "local-project"))).not_to include("file.txt", ".git")
+      end
+    end
+  end
+
+  describe "repository config that runs a program" do
+    # CI mounts /tmp as noexec, which would stop git from running the program at all
+    let(:tmpdir) { Dir.mktmpdir("git-config-program", Rails.root.join("tmp")) }
+    let(:repo_dir) { File.join(tmpdir, "repo.git") }
+    let(:program) { File.join(tmpdir, "program.sh") }
+    let(:marker) { File.join(tmpdir, "executed") }
+    let(:adapter) { described_class.new(repo_dir, nil, nil, nil, nil, "test-identifier") }
+
+    after { FileUtils.remove_entry(tmpdir) }
+
+    before do
+      File.write(program, "#!/bin/sh\ntouch #{marker}\nexit 1\n")
+      File.chmod(0o755, program)
+
+      system("git", "init", "--quiet", "--bare", "--initial-branch=master", repo_dir, exception: true)
+      first_blob, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "--stdin",
+                                   stdin_data: "one\n")
+      second_blob, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "--stdin",
+                                    stdin_data: "one\ntwo\n")
+      first_tree, = Open3.capture2("git", "--git-dir", repo_dir, "mktree",
+                                   stdin_data: "100644 blob #{first_blob.strip}\tfile.txt\n")
+      second_tree, = Open3.capture2("git", "--git-dir", repo_dir, "mktree",
+                                    stdin_data: "100644 blob #{second_blob.strip}\tfile.txt\n")
+      first_commit, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "commit", "--stdin",
+                                     stdin_data: <<~COMMIT)
+                                       tree #{first_tree.strip}
+                                       author x <x@example.com> 0 +0000
+                                       committer x <x@example.com> 0 +0000
+
+                                       first
+                                     COMMIT
+      signed_commit, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "commit", "--stdin",
+                                      stdin_data: <<~COMMIT)
+                                        tree #{second_tree.strip}
+                                        parent #{first_commit.strip}
+                                        author x <x@example.com> 0 +0000
+                                        committer x <x@example.com> 0 +0000
+                                        gpgsig -----BEGIN PGP SIGNATURE-----
+                                         AAAA
+                                         -----END PGP SIGNATURE-----
+
+                                        signed
+                                      COMMIT
+      system("git", "--git-dir", repo_dir, "update-ref", "refs/heads/master", signed_commit.strip, exception: true)
+      promisor_commit, = Open3.capture2("git", "--git-dir", repo_dir, "hash-object", "-w", "-t", "commit", "--stdin",
+                                        stdin_data: <<~COMMIT)
+                                          tree 1111111111111111111111111111111111111111
+                                          author x <x@example.com> 0 +0000
+                                          committer x <x@example.com> 0 +0000
+
+                                          missing tree
+                                        COMMIT
+      system("git", "--git-dir", repo_dir, "update-ref", "refs/heads/promisor", promisor_commit.strip, exception: true)
+
+      File.write(File.join(repo_dir, "info", "attributes"), "* diff=probe\n")
+      system("git", "--git-dir", repo_dir, "config", "core.repositoryformatversion", "1", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "log.showSignature", "true", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "gpg.program", program, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "diff.external", program, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "diff.probe.command", program, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "diff.probe.textconv", program, exception: true)
+      system("git", "--git-dir", repo_dir, "config", "extensions.partialClone", "origin", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "remote.origin.promisor", "true", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "remote.origin.partialCloneFilter", "blob:none", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "remote.origin.url", "ext::#{program}", exception: true)
+      system("git", "--git-dir", repo_dir, "config", "protocol.ext.allow", "always", exception: true)
+    end
+
+    it "is run by a plain git log through the signature check" do
+      Open3.capture2e("git", "--git-dir", repo_dir, "log", "-1")
+
+      expect(File).to exist(marker)
+    end
+
+    it "is run by a plain git diff through the diff driver" do
+      Open3.capture2e("git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "diff", "master~1", "master")
+
+      expect(File).to exist(marker)
+    end
+
+    it "is run by a plain git log with patches through the textconv driver" do
+      Open3.capture2e("git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "log", "-p", "--no-ext-diff", "-1")
+
+      expect(File).to exist(marker)
+    end
+
+    it "is run by a plain git log through a lazy promisor fetch" do
+      Open3.capture2e("git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "log", "--raw", "promisor")
+
+      expect(File).to exist(marker)
+    end
+
+    it "is not run when the adapter reads history" do
+      adapter.info
+      adapter.lastrev("", nil)
+      adapter.revisions("", nil, nil)
+
+      expect(File).not_to exist(marker)
+    end
+
+    it "does not fetch missing objects when the adapter reads history" do
+      expect { adapter.revisions("", nil, "promisor") }
+        .to raise_error(OpenProject::SCM::Exceptions::CommandFailed)
+
+      expect(File).not_to exist(marker)
+    end
+
+    it "is not run when the adapter reads files" do
+      adapter.entries("", "master")
+      adapter.cat("file.txt", "master")
+      adapter.annotate("file.txt", "master")
+
+      expect(File).not_to exist(marker)
+    end
+
+    it "is not run when the adapter builds diffs" do
+      adapter.diff("file.txt", "master")
+      adapter.diff("file.txt", "master", "master~1")
+
+      expect(File).not_to exist(marker)
+    end
+
+    it "passes the config overrides to git" do
+      allow(Open3).to receive(:capture3).and_call_original
+
+      adapter.lastrev("", nil)
+
+      expect(Open3).to have_received(:capture3)
+        .with(
+          hash_including("GIT_ALLOW_PROTOCOL" => "", "GIT_NO_LAZY_FETCH" => "1"),
+          "git", "--git-dir", repo_dir, "-c", "log.showSignature=false", "-c", "core.fsmonitor=false", any_args
+        )
+    end
+  end
+
   context "with a local repository" do
     it_behaves_like "git adapter specs"
   end
