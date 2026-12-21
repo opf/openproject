@@ -55,6 +55,9 @@ module WorkPackages
     # Errors are logged, the comment stays in any case.
     def deliver(_journal) = nil
 
+    # A component shown above the text of a comment for this audience, nil for none.
+    def comment_details(_journal) = nil
+
     # How the comment was delivered to this audience, nil if it wasn't sent through it.
     def delivery(_journal) = nil
 

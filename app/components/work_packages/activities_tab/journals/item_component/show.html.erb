@@ -2,6 +2,11 @@
   component_wrapper do
     if journal.notes.present?
       flex_layout do |journal_container|
+        if comment_details&.render?
+          journal_container.with_row(mt: 1, mb: 2) do
+            render(comment_details)
+          end
+        end
         journal_container.with_row do
           render(Primer::Box.new(mt: 1, classes: "op-uc-container")) do
             format_text(journal, :notes)

@@ -144,7 +144,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
       let(:notification) { nil }
       let(:audience) do
         instance_double(WorkPackages::CommentAudience,
-                        key: "letter", label: "Letter", icon: :mail, highlight: :external, delivery:)
+                        key: "letter", label: "Letter", icon: :mail, highlight: :external, delivery:, comment_details: nil)
       end
       let(:delivery) { nil }
 

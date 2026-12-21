@@ -40,14 +40,29 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent::Show, type:
     create(:work_package_journal, journable: work_package, user: author, notes: "A comment", version: 2)
   end
 
+  let(:comment_audience) { WorkPackages::CommentAudiences.default }
+
   current_user { user }
 
   before do
+    allow(WorkPackages::CommentAudiences).to receive(:of).with(journal).and_return(comment_audience)
     render_inline(described_class.new(journal:, filter: :all, grouped_emoji_reactions: {}))
   end
 
   it "does not offer reactions without comment permission" do
     expect(page).to have_no_test_selector("add-reactions-button")
+  end
+
+  context "with a comment for an audience that adds details" do
+    let(:comment_audience) { instance_double(WorkPackages::CommentAudience, comment_details:) }
+    let(:comment_details) do
+      Primer::Beta::Text.new(test_selector: "letter-details").with_content("Posted to the requester")
+    end
+
+    it "shows them above the comment" do
+      expect(page).to have_test_selector("letter-details", text: "Posted to the requester")
+      expect(page.text).to match(/Posted to the requester.*A comment/m)
+    end
   end
 
   context "with comment permission" do
