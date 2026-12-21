@@ -2,6 +2,19 @@
   render(
     Primer::Alpha::ActionMenu::List.new(menu_id:)
   ) do |menu|
+    if redeliverable?
+      menu.with_item(
+        label: I18n.t("activities.work_packages.activity_tab.redeliver"),
+        tag: :button,
+        href: redeliver_work_package_activity_path(journal.journable, journal),
+        form_arguments: { method: :post, data: { turbo_stream: true } },
+        content_arguments: { data: { test_selector: "op-wp-journal-#{journal.id}-redeliver" } }
+      ) do |item|
+        item.with_leading_visual_icon(icon: :sync)
+      end
+      menu.with_divider
+    end
+
     menu.with_item(
       label: t("button_copy_link_to_clipboard"),
       tag: :"clipboard-copy",

@@ -75,7 +75,28 @@
                     end
                   end
 
-                  if comment_audience.highlight
+                  if delivery
+                    header_end_container.with_column(mr: 2) do
+                      render(
+                        Primer::Beta::Octicon.new(
+                          delivery.icon,
+                          size: :small,
+                          id: delivery_icon_id,
+                          aria: { label: delivery.description },
+                          data: { test_selector: "op-journal-delivered-icon" },
+                          color: delivery_icon_color
+                        )
+                      ) +
+                      render(
+                        Primer::Alpha::Tooltip.new(
+                          for_id: delivery_icon_id,
+                          type: :label,
+                          text: delivery.description,
+                          direction: :s
+                        )
+                      )
+                    end
+                  elsif comment_audience.highlight
                     header_end_container.with_column(mr: 2) do
                       render(
                         Primer::Beta::Octicon.new(

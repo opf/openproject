@@ -82,6 +82,16 @@ module WorkPackages
           @comment_audience ||= WorkPackages::CommentAudiences.of(journal)
         end
 
+        def delivery
+          return @delivery if defined?(@delivery)
+
+          @delivery = comment_audience.delivery(journal)
+        end
+
+        def delivery_icon_id = "op-journal-#{journal.id}-delivery"
+
+        def delivery_icon_color = delivery.state == :failed ? :danger : :severe
+
         def show_comment_container?
           (journal.notes.present? || noop?) && filter != Filters::ONLY_CHANGES
         end

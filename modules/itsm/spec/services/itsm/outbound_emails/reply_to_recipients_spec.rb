@@ -48,7 +48,6 @@ RSpec.describe "Replying to the recipients of a help desk request", # rubocop:di
   let(:delivered) { ActionMailer::Base.deliveries.last }
 
   before do
-    stub_const("ITSM::OutboundEmails::ReplyAvailability::BACKEND_IMPLEMENTED", true)
     create(:itsm_email_message, thread:, message_id: "request@customer.example")
     create(:itsm_outgoing_mailbox, project:, sender_email: "support@example.com")
     with_ssrf_ip_allowlist(%w[203.0.113.10])
@@ -64,16 +63,7 @@ RSpec.describe "Replying to the recipients of a help desk request", # rubocop:di
                                          cc: ["colleague@customer.example"],
                                          in_reply_to: "request@customer.example")
     expect(delivered.body.encoded).to include("We replaced the toner.")
-    expect(ITSM::EmailMessage.replies_to(journal).sole).to have_attributes(status: "sent")
-  end
-
-  context "when replying isn't turned on yet" do
-    before { stub_const("ITSM::OutboundEmails::ReplyAvailability::BACKEND_IMPLEMENTED", false) }
-
-    it "saves nothing" do
-      expect { add_comment }.not_to change(work_package.journals, :count)
-      expect(add_comment.errors.full_messages).to eq(["Comment audience is not available."])
-    end
+    expect(WorkPackages::CommentAudiences.delivery(journal)).to have_attributes(state: :delivered)
   end
 
   context "with a regular comment" do
@@ -83,7 +73,7 @@ RSpec.describe "Replying to the recipients of a help desk request", # rubocop:di
       journal = perform_enqueued_jobs { add_comment }.result
 
       expect(ActionMailer::Base.deliveries.select { it.to.include?("requester@customer.example") }).to be_empty
-      expect(ITSM::EmailMessage.replies_to(journal)).to be_empty
+      expect(WorkPackages::CommentAudiences.delivery(journal)).to be_nil
     end
   end
 

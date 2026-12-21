@@ -120,6 +120,7 @@ class Journal < ApplicationRecord
 
   VALID_CAUSE_TYPES = (%w[
     category_deleted
+    comment_delivery
     comment_retracted
     default_attribute_written
     email

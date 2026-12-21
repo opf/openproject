@@ -44,6 +44,10 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
   let(:thread) { create(:itsm_email_thread, work_package:, recipients: ["colleague@customer.example"]) }
   let(:delivered) { ActionMailer::Base.deliveries.last }
   let(:sent_message) { result.result }
+  let(:delivery_entries) do
+    result
+    work_package.journals.reload.select { it.cause["type"] == Journal::CausedByCommentDelivery::TYPE }
+  end
 
   let!(:request) { create(:itsm_email_message, thread:, message_id: "request@customer.example") }
   let!(:outgoing_mailbox) do
@@ -51,7 +55,6 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
   end
 
   before do
-    stub_const("ITSM::OutboundEmails::ReplyAvailability::BACKEND_IMPLEMENTED", true)
     with_ssrf_ip_allowlist(%w[203.0.113.10])
     allow(OpenProject::SsrfProtection).to receive(:resolver).and_return(->(_host) { [IPAddr.new("203.0.113.10")] })
     allow(ITSM::HelpdeskMailer).to receive(:mailbox_delivery_method).and_return(:test)
@@ -73,6 +76,10 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
                                             direction: "outbound",
                                             status: "sent",
                                             message_id: delivered.message_id)
+  end
+
+  it "adds nothing to the activity" do
+    expect(delivery_entries).to be_empty
   end
 
   context "when the reply was already sent" do
@@ -151,6 +158,23 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
       expect(queued_reply.reload).to have_attributes(status: "failed", error_code: "unreachable")
     end
 
+    it "adds the failure to the activity as the system" do
+      expect(delivery_entries).to contain_exactly(
+        have_attributes(user: User.system,
+                        cause: { "type" => "comment_delivery", "audience" => "email_reply", "journal_id" => journal.id,
+                                 "status" => "failed", "error_code" => "unreachable" })
+      )
+    end
+
+    context "when adding it to the activity fails" do
+      before { allow(Journals::CreateService).to receive(:new).and_raise(ActiveRecord::LockWaitTimeout) }
+
+      it "still marks the reply as not sent" do
+        expect(result.errors.symbols_for(:base)).to eq([:unreachable])
+        expect(queued_reply.reload).to have_attributes(status: "failed", error_code: "unreachable")
+      end
+    end
+
     context "when it will be tried again" do
       let(:retry_later) { true }
 
@@ -158,6 +182,46 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
         expect(result.errors.symbols_for(:base)).to eq([:unreachable])
         expect(queued_reply.reload).to have_attributes(status: "queued", error_code: "unreachable")
       end
+
+      it "adds the first retry to the activity" do
+        expect(delivery_entries.map(&:cause))
+          .to contain_exactly(include("status" => "queued", "error_code" => "unreachable"))
+      end
+
+      context "when an earlier try was already retried" do
+        let!(:queued_reply) do
+          create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", error_code: "unreachable",
+                                      from_address: "support@example.com")
+        end
+
+        it "adds nothing more to the activity" do
+          expect(delivery_entries).to be_empty
+        end
+      end
+    end
+  end
+
+  context "when a reply gets through after a problem" do
+    let!(:queued_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
+    end
+    let!(:problem) do
+      Journals::CreateService
+        .new(work_package, User.system)
+        .call(cause: Journal::CausedByCommentDelivery.new(audience: "email_reply", journal_id: journal.id, status: "failed"))
+        .result
+    end
+
+    it "adds the delivery to the activity" do
+      expect(result).to be_success
+      expect(delivery_entries.map(&:cause)).to contain_exactly(
+        problem.cause,
+        { "type" => "comment_delivery", "audience" => "email_reply", "journal_id" => journal.id, "status" => "sent" }
+      )
+    end
+
+    it "notifies nobody" do
+      expect { result }.not_to change(Notification, :count)
     end
   end
 
