@@ -32,19 +32,17 @@ module Backlogs
     include OpTurbo::ComponentStream
 
     SPRINT_STATE_ACTIONS = %i[start finish].freeze
-    LEFTOVER_RESOLUTION_ACTIONS = %i[resolve_dialog resolve].freeze
     SHARED_SPRINT_EDIT_ACTIONS = %i[edit_dialog update refresh_form].freeze
     SPRINTLESS_ACTIONS = %i[index new_dialog create].freeze
 
     skip_before_action :load_sprint, only: SPRINTLESS_ACTIONS
-    skip_before_action :authorize, only: SPRINT_STATE_ACTIONS + SHARED_SPRINT_EDIT_ACTIONS + LEFTOVER_RESOLUTION_ACTIONS
+    skip_before_action :authorize, only: SPRINT_STATE_ACTIONS + SHARED_SPRINT_EDIT_ACTIONS
 
     before_action :load_sprint_from_form_id, only: :refresh_form
     before_action :deny_leftover_sprint_access!, only: SPRINT_STATE_ACTIONS + SHARED_SPRINT_EDIT_ACTIONS
     before_action :authorize_sprint_edit!, only: SHARED_SPRINT_EDIT_ACTIONS
     before_action :authorize_start!, only: :start
     before_action :authorize_finish!, only: :finish
-    before_action :authorize_leftover_resolution!, only: LEFTOVER_RESOLUTION_ACTIONS
 
     current_menu_item %i[index] do
       :all_sprints
@@ -211,12 +209,6 @@ module Backlogs
 
     def deny_leftover_sprint_access!
       deny_access if @sprint&.persisted? && @sprint.leftover_in?(@project)
-    end
-
-    def authorize_leftover_resolution!
-      return deny_access unless current_user.allowed_in_project?(:manage_sprint_items, @project)
-
-      deny_access(not_found: true) unless @sprint.leftover_in?(@project)
     end
 
     def authorize_sprint_edit!

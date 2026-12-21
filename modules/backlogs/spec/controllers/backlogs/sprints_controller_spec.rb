@@ -1010,14 +1010,6 @@ RSpec.describe Backlogs::SprintsController do
             expect(response).to have_http_status :forbidden
           end
         end
-
-        context "when the sprint is not a leftover" do
-          it "responds with not found" do
-            get :resolve_dialog, params: { project_id: project.id, sprint_id: planned_sprint.id }, format: :turbo_stream
-
-            expect(response).to have_http_status :not_found
-          end
-        end
       end
 
       describe "POST #resolve" do
@@ -1030,6 +1022,16 @@ RSpec.describe Backlogs::SprintsController do
           expect(response).to be_successful
           expect(response.body).to have_turbo_stream action: "redirect_to"
           expect(work_package.reload.sprint).to eq(active_sprint)
+        end
+
+        it "refuses to resolve a sprint that is not a leftover", :aggregate_failures do
+          post :resolve,
+               params: { project_id: project.id, sprint_id: planned_sprint.id,
+                         unfinished_action: "move_to_top_of_backlog" },
+               format: :turbo_stream
+
+          expect(response).to have_http_status :unprocessable_content
+          expect(response.body).to include("This sprint is no longer in conflict with the sprint sharing settings.")
         end
 
         it "fails for a target that is a leftover sprint itself", :aggregate_failures do
