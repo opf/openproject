@@ -134,18 +134,25 @@ module Import
         elsif batch.properties[:stage] == 10
           start_stage(batch, 11) do
             find_each_imported_project(jira_import) do |jira_project|
-              Import::JiraCreateProjectTimeEntriesJob.set(good_job_labels: ["stage_11"])
+              Import::JiraAddMigrationJournalsJob.set(good_job_labels: ["stage_11"])
                 .perform_later(jira_import.id, jira_project.id)
             end
           end
         elsif batch.properties[:stage] == 11
           start_stage(batch, 12) do
             find_each_imported_project(jira_import) do |jira_project|
-              Import::JiraDownloadProjectWorkPackageAttachmentsJob.set(good_job_labels: ["stage_12"])
+              Import::JiraCreateProjectTimeEntriesJob.set(good_job_labels: ["stage_12"])
                 .perform_later(jira_import.id, jira_project.id)
             end
           end
         elsif batch.properties[:stage] == 12
+          start_stage(batch, 13) do
+            find_each_imported_project(jira_import) do |jira_project|
+              Import::JiraDownloadProjectWorkPackageAttachmentsJob.set(good_job_labels: ["stage_13"])
+                .perform_later(jira_import.id, jira_project.id)
+            end
+          end
+        elsif batch.properties[:stage] == 13
           Rails.logger.info "Import finished in #{run_duration(jira_import)}"
           jira_import.transition_to!(:imported)
         end

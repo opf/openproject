@@ -59,7 +59,9 @@ module Acts::Journalized
     end
 
     def save_journals
-      return true unless Journal::CreationConfiguration.active?
+      if Journal::AggregationConfiguration.merging?
+        return merge_into_existing_journal
+      end
 
       with_ensured_journal_attributes do
         create_call = Journals::CreateService
@@ -79,6 +81,11 @@ module Acts::Journalized
 
         create_call.success?
       end
+    end
+
+    def merge_into_existing_journal
+      target = Journal::AggregationConfiguration.merge_from_first? ? :from_first : :last
+      Journals::MergeSnapshotService.new(self, target:).call.success?
     end
 
     def touch_and_save_journals

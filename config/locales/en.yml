@@ -1856,6 +1856,8 @@ en:
             title: "Create versions for '%{jira_project_name}'"
           JiraCreateProjectWorkPackagesJob:
             title: "Create work packages for '%{jira_project_name}'"
+          JiraAddMigrationJournalsJob:
+            title: "Add migration journals for '%{jira_project_name}'"
           JiraCreateRelationsJob:
             title: "Create relations for '%{jira_project_name}'"
           JiraCreateSprintsJob:

@@ -500,7 +500,10 @@ module Import
       end
 
       journal_service.call
-      journal_service.add_migration_entry(updated_at: jira_updated_at)
+
+      # Preserve Jira's updated_at timestamp on the work package.
+      # The migration journal will be added later (after relations are set) and will restore this timestamp.
+      work_package.update_column(:updated_at, Time.zone.parse(jira_updated_at.to_s)) if jira_updated_at.present?
     end
 
     def create_watchers(work_package, jira_issue, project)
