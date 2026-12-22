@@ -146,26 +146,24 @@ class Repository::Git < Repository
     revisions.reject! { |r| recent_revisions.include?(r.scmid) }
 
     # Save the remaining ones to the database
-    unless revisions.nil?
-      revisions.each do |rev|
-        transaction do
-          changeset = Changeset.new(
-            repository: self,
-            revision: rev.identifier,
-            scmid: rev.scmid,
-            committer: rev.author,
-            committed_on: rev.time,
-            comments: rev.message
-          )
+    revisions&.each do |rev|
+      transaction do
+        changeset = Changeset.new(
+          repository: self,
+          revision: rev.identifier,
+          scmid: rev.scmid,
+          committer: rev.author,
+          committed_on: rev.time,
+          comments: rev.message
+        )
 
-          if changeset.save
-            rev.paths.each do |file|
-              Change.create(
-                changeset:,
-                action: file[:action],
-                path: file[:path]
-              )
-            end
+        if changeset.save
+          rev.paths.each do |file|
+            Change.create(
+              changeset:,
+              action: file[:action],
+              path: file[:path]
+            )
           end
         end
       end
@@ -174,9 +172,9 @@ class Repository::Git < Repository
 
   def latest_changesets(path, rev, limit = 10)
     revisions = scm.revisions(path, nil, rev, limit:, all: false)
-    return [] if revisions.nil? || revisions.empty?
+    return [] if revisions.blank?
 
-    changesets.where(["scmid IN (?)", revisions.map!(&:scmid)])
+    changesets.where(scmid: revisions.map!(&:scmid))
       .order(Arel.sql("committed_on DESC"))
   end
 
