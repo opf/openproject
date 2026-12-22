@@ -354,27 +354,13 @@ Log levels:
 
 ## Best practices for Jira migrations
 
-### 1. Preparation
+Always test the import with a test instance of OpenProject before you migrate production data. The following pages support you in planning and carrying out your migration:
 
-- Review the [Jira Pre-Migration checklist](./pre-migration-checklist/).
+- [Pre-migration checklist](./pre-migration-checklist/) and [post-migration checklist](./post-migration-checklist/): technical steps in Jira and OpenProject before and after an import
+- [Organizational checklists](../jira-migration-framework/checklists/): decisions, acceptance, go-live, rollback and archiving
+- [Jira migration framework](../jira-migration-framework/): structured approach for large migrations with many projects and teams
 
-### 2. Testing
-
-- Set up a test instance of OpenProject.
-- Migrate a small subset of data using the Jira Migrator.
-- Verify field mappings, attachments, and relationships.
-
-### 3. Execution
-
-- Perform the full migration after successful testing.
-- Validate data integrity after import.
-- Recreate workflows, permissions, and boards in OpenProject as required.
-
-### 4. Post-migration
-
-- Review the [Jira Post-Migration checklist](./post-migration-checklist/).
-- Provide training to users.
-- Archive or decommission the legacy system if applicable.
+For small migrations with only a few projects, the checklists are usually sufficient.
 
 
 ## Current status and next steps of the Jira Migrator
