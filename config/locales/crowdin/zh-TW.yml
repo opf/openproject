@@ -1569,7 +1569,6 @@ zh-TW:
           '
         description: Jira Migrator 目前為測試版。我們支援 Jira Server/Data Center 8.x、9.x、10.x 和 11.x 版。Jira 8 需要使用基本驗證。目前不支援雲端實例。
         title: 測試版 - 立即試用！
-      basic_auth_password_deleted: 已成功刪除基本驗證密碼。
       blank:
         description: 設定 Jira 主機，即可開始將項目從 Jira 匯入至此 OpenProject 實例。
         title: 尚未設定任何 Jira 主機
@@ -1581,7 +1580,7 @@ zh-TW:
         connection_timeout: 連線至 Jira 伺服器逾時：%{message}
         parse_error: 無法解析 Jira API 回應：%{message}
         ssl_error: 連線至 Jira 伺服器時發生 SSL 錯誤：%{message}
-        ssrf_blocked: 連線已封鎖：Jira 主機解析為私人 IP 位址。若您的 Jira 實例在內部網路上執行，請透過 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 環境變數允許其 IP。
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jira API 在 %{path} 沒有端點（狀態 %{status}）
       columns:
         added: 新增時間
@@ -1627,7 +1626,7 @@ zh-TW:
           not_jira: 此 URL 上的伺服器回應方式不像 Jira。請檢查 URL。
           personal_access_token_missing: 未輸入個人存取權杖。
           ssl_error: 與 Jira 的安全連線失敗。請確認 Jira 憑證有效且受 OpenProject 信任。
-          ssrf_blocked: Jira 主機解析為私人 IP 位址，OpenProject 會封鎖此類位址。若 Jira 在內部網路上執行，請將其 IP 位址加入 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 環境變數，並重新啟動 OpenProject。
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira 未在時限內回應。請檢查 URL，以及 OpenProject 能否連線至 Jira 伺服器。
           unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira 的回應方式不符合 OpenProject 的預期。請確認 URL 指向 Jira。
@@ -1669,8 +1668,6 @@ zh-TW:
           administrator: 使用者必須是 Jira 管理員。
           project_member: 使用者必須是所有要遷移之 Jira 專案的成員。
           title: 憑證所屬 Jira 使用者的要求
-        delete_basic_auth_password_confirm: 確定要刪除基本驗證密碼嗎？這將停用 Jira 連線。
-        delete_personal_access_token_confirm: 確定要刪除個人存取權杖（PAT）嗎？這將停用 Jira 連線。
         exclude_resolution_fields_caption: 您可以在此設定中，將解決方式與解決日期欄位排除在匯入之外。
         fields:
           basic_auth_password: 密碼
@@ -1681,7 +1678,6 @@ zh-TW:
           url: Jira Server/Data Center URL
         label_testing: 正在測試設定...
         personal_access_token_caption: 權杖必須屬於 Jira 管理員。
-      personal_access_token_deleted: 已成功刪除個人存取權杖（PAT）。
       run:
         actions:
           button_edit: 編輯執行
@@ -1811,6 +1807,7 @@ zh-TW:
 
               '
             title: 請確認您已有備份！
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               other: "%{count} 個議題"
@@ -1936,45 +1933,51 @@ zh-TW:
             info: 只有 Jira 權杖擁有者為成員的專案才能選為匯入範圍。
             title: 選擇要匯入的專案
           stage_discarded_label: 錯誤
+          stage_failed_count:
+            other: "%{count} failed"
           stage_in_progress_label: 進度
           stage_job_error: 錯誤
           stage_succeeded_label: 已完成
           stages:
             '1':
-              rest_line_text: ''
               title: 擷取 Jira 設定
             '10':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立關聯
+              rest_line_text:
+                other: Creating relations for %{count} more projects
               title: 建立關聯
             '11':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立工時紀錄
+              rest_line_text:
+                other: Creating time entries for %{count} more projects
               title: 建立工時紀錄
             '12':
-              rest_line_text: 正在為另外 %{projects_number} 個專案下載附件
+              rest_line_text:
+                other: Downloading attachments for %{count} more projects
               title: 下載附件
             '2':
-              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              rest_line_text:
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Fetch project components, issues, boards and versions
             '3':
-              rest_line_text: ''
               title: 擷取使用者、衝刺與自訂欄位
             '4':
-              rest_line_text: ''
               title: 建立使用者、群組與成員資格
             '5':
-              rest_line_text: ''
               title: Create roles, custom fields, types, statuses and priorities
             '6':
-              rest_line_text: 正在建立另外 %{projects_number} 個專案
+              rest_line_text:
+                other: Creating %{count} more projects
               title: 建立專案
             '7':
-              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              rest_line_text:
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Create categories, project versions, sprints and type variants
             '8':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立任務
+              rest_line_text:
+                other: Creating work packages for %{count} more projects
               title: 建立任務
             '9':
-              rest_line_text: 正在為另外 %{projects_number} 個專案從子任務建立父子關聯
+              rest_line_text:
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: 從子任務建立父子關聯
       test:
         basic_auth_password_invalid: 基本驗證密碼無效。請檢查設定中的憑證。
