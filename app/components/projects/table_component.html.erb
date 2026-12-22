@@ -48,7 +48,13 @@ See COPYRIGHT and LICENSE files for more details.
               <tr>
                 <% columns.each do |column| %>
                   <% if column.attribute == :hierarchy %>
-                    <%= render OpPrimer::TableHeaderCellComponent.new(**hierarchy_header_arguments) %>
+                    <%= render OpPrimer::TableHeaderCellComponent.new(**hierarchy_header_arguments) do %>
+                      <%= content_tag :a, **hierarchy_link_arguments do %>
+                        <%= render Primer::Beta::Octicon.new(icon: :"op-hierarchy") %>
+                        <span class="sr-only"><%= t(:label_project_hierarchy) %></span>
+                        <%= render OpPrimer::TableHeaderCellComponent::SortIndicatorComponent.new(order: hierarchy_order) %>
+                      <% end %>
+                    <% end %>
                   <% else %>
                     <% if use_quick_action_table_headers? %>
                       <%= quick_action_table_header column, order_options(column, turbo: true) %>

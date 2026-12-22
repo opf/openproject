@@ -50,9 +50,10 @@ RSpec.describe Projects::TableComponent, type: :component do
     context "when the table is not sorted by hierarchy" do
       let(:order) { { name: :asc } }
 
-      it "shows the caption next to the hierarchy icon" do
+      it "shows only the hierarchy icon, with the caption for screen readers" do
+        expect(hierarchy_header["aria-label"]).to eq("Project hierarchy")
+        expect(hierarchy_header).to have_css("a > .sr-only", exact_text: "Project hierarchy")
         expect(hierarchy_header).to have_octicon(:"op-hierarchy")
-        expect(hierarchy_header).to have_text("Project hierarchy")
       end
 
       it "links to sorting by hierarchy" do
@@ -75,7 +76,7 @@ RSpec.describe Projects::TableComponent, type: :component do
       end
 
       it "does not link to sorting by hierarchy" do
-        expect(hierarchy_header).to have_no_css("a")
+        expect(hierarchy_header).to have_no_link
       end
     end
 
