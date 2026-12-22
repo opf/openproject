@@ -59,8 +59,6 @@ module WorkPackages
         find(journal.audience) || default
       end
 
-      def delivery(journal) = of(journal).delivery(journal)
-
       def recorded_delivery(cause) = find(cause.audience)&.recorded_delivery(cause)
 
       def redeliverable(journal, user:)

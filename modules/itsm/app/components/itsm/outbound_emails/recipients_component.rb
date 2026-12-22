@@ -32,7 +32,7 @@ module ITSM
     class RecipientsComponent < ApplicationComponent
       include OpPrimer::ComponentHelpers
 
-      def initialize(to_addresses:, cc_addresses:, requester_email: nil, requester_name: nil)
+      def initialize(to_addresses:, cc_addresses:, requester_email:, requester_name:)
         super()
 
         @to_addresses = to_addresses

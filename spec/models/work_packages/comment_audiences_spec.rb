@@ -38,7 +38,6 @@ RSpec.describe WorkPackages::CommentAudiences do
     instance_double(WorkPackages::CommentAudience,
                     key: "letter",
                     available?: true,
-                    delivery:,
                     delivery_changed_journal_ids: [1, 2],
                     redeliverable?: redeliverable)
   end
@@ -153,20 +152,6 @@ RSpec.describe WorkPackages::CommentAudiences do
 
       it "refuses it" do
         expect { described_class.of(journal) }.to raise_error(ArgumentError, /Project journals/)
-      end
-    end
-  end
-
-  describe ".delivery" do
-    it "returns nothing for a regular comment" do
-      expect(described_class.delivery(journal)).to be_nil
-    end
-
-    context "with a comment for an audience that delivers it" do
-      before { allow(described_class).to receive(:of).with(journal).and_return(letter) }
-
-      it "returns how the comment was delivered to its audience" do
-        expect(described_class.delivery(journal)).to eq(delivery)
       end
     end
   end

@@ -28,7 +28,7 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%=
-  render(Primer::Box.new(bg: :subtle, border: true, border_radius: 2, px: 3, py: 2, test_selector: "op-itsm-recipients")) do
+  render(Primer::Box.new(bg: :subtle, border: true, border_radius: 2, px: 3, py: 2)) do
     flex_layout do |rows|
       if to_addresses.any?
         rows.with_row(flex_layout: true, align_items: :flex_start, test_selector: "op-itsm-recipients-requester") do |row|
