@@ -415,6 +415,24 @@ describe('Activities tab auto-scrolling controller', () => {
       expect(window.location.hash).toBe('#comment-139');
     });
 
+    it('intercepts a link to a rendered comment that uses another path of the activity', async () => {
+      await renderActivities();
+      const link = addCommentBodyLink(`${window.location.origin}/projects/demo/work_packages/DP-35/activity#comment-139`);
+
+      clickLink(link);
+
+      expect(window.location.hash).toBe('#comment-139');
+    });
+
+    it('follows a link to the activity when the comment is not rendered', async () => {
+      await renderActivities();
+      const link = addCommentBodyLink(`${window.location.origin}/projects/demo/work_packages/DP-35/activity#comment-999`);
+
+      clickLink(link);
+
+      expect(window.location.hash).toBe('');
+    });
+
     it('leaves a link to a different page for normal navigation', async () => {
       await renderActivities();
       const link = addCommentBodyLink(`${window.location.origin}/another/page#comment-139`);

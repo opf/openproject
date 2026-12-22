@@ -273,8 +273,8 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
 
     it do
       expect(cause).to render_html_variant(
-        "<strong><a href=\"/work_packages/#{work_package.id}/activity#comment-42\">Letter not sent</a></strong>: " \
-        "The post office is closed."
+        "<strong><a href=\"/projects/#{work_package.project.identifier}/work_packages/#{work_package.display_id}" \
+        "/activity#comment-42\">Letter not sent</a></strong>: The post office is closed."
       )
     end
 

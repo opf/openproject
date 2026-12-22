@@ -81,7 +81,7 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
   end
 
   def delivered_comment_path
-    "#{work_package_path(@journal.journable_id)}/activity#comment-#{cause['journal_id']}"
+    "#{project_work_package_path(@journal.project, @journal.journable)}/activity#comment-#{cause['journal_id']}"
   end
 
   def caused_change
