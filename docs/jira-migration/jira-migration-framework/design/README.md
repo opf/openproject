@@ -38,6 +38,8 @@ flowchart LR
 - **Main result:** An implementation plan for phase 3, validated in [three pilots](#pilots), and infrastructure that is ready for operation
 - **Phase completion:** Approval of the implementation plan
 
+## The pilots at a glance
+
 The [three pilots](#pilots) are the central part of this phase. In the pilots, teams do their real daily work in OpenProject for the first time. This shows whether the plan holds up in practice, and the findings turn a draft into a reliable implementation plan.
 
 ```mermaid
