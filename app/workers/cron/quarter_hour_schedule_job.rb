@@ -39,7 +39,9 @@ module Cron::QuarterHourScheduleJob
 
     good_job_concurrency_rule(
       enqueue_limit: 1,
-      perform_limit: 1
+      perform_limit: 1,
+      label: -> { self.class.name },
+      apply_label: true
     )
 
     # The job is scheduled to run every 15 minutes. If the job before takes longer
