@@ -178,6 +178,7 @@ module Projects::SprintSettings
 
   def not_sharing_sprints!
     return if not_sharing_sprints?
+    return self.sprint_sharing = NO_SHARING if new_record?
 
     update_column(:settings, settings.merge("sprint_sharing" => NO_SHARING))
   end

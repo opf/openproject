@@ -138,11 +138,20 @@ module OpenProject
       end
 
       def available_project_modules(sorted: false)
-        modules = project_modules - disabled_project_modules
+        modules = without_unavailable_dependencies(project_modules - disabled_project_modules - disabled_module_names)
 
         modules.sort_by! { |name| I18n.t(:"project_module_#{name}") } if sorted
 
         modules
+      end
+
+      # Modules that would be available if not for a dependency that is not.
+      def project_modules_lacking_dependencies
+        project_modules - disabled_project_modules - disabled_module_names - available_project_modules
+      end
+
+      def unavailable_dependencies(name)
+        modules_with_dependencies_appended([name]) - [name.to_s] - available_project_modules.map(&:to_s)
       end
 
       def default_project_modules
@@ -172,6 +181,39 @@ module OpenProject
 
       def modules_permissions(modules)
         permissions.select { |p| p.project_module.nil? || modules.include?(p.project_module.to_s) }
+      end
+
+      # Returns the given module names plus every module they depend on, resolved transitively
+      def modules_with_dependencies_appended(names)
+        dependencies = module_dependencies
+
+        resolved = []
+        pending = Array(names).map(&:to_s).compact_blank
+
+        while (name = pending.shift)
+          next if resolved.include?(name)
+
+          resolved << name
+          pending.concat(dependencies.fetch(name, []))
+        end
+
+        resolved
+      end
+
+      def available_modules_with_dependencies(names)
+        available = available_project_modules.map(&:to_s)
+
+        modules_with_dependencies_appended(Array(names).map(&:to_s) & available)
+      end
+
+      # Maps each module onto those of the given modules that depend on it, directly or
+      # transitively. Modules nothing depends on are absent from the map.
+      def modules_required_by(names)
+        Array(names).map(&:to_s).each_with_object({}) do |name, map|
+          (modules_with_dependencies_appended([name]) - [name]).each do |dependency|
+            (map[dependency] ||= []) << name
+          end
+        end
       end
 
       def module_enterprise_feature?(name)
@@ -208,6 +250,7 @@ module OpenProject
 
         module_permissions = original_permissions.select { |p| p.project_module.to_s == module_name.to_s }
         module_permissions.each(&:disable!)
+        disabled_module_names << module_name.to_sym
 
         clear_caches
       end
@@ -224,9 +267,29 @@ module OpenProject
         @public_permissions = nil
         @disabled_permissions = nil
         @permissions = nil
+        @module_dependencies = nil
       end
 
       private
+
+      def module_dependencies
+        @module_dependencies ||= modules.to_h { |mod| [mod[:name].to_s, Array(mod[:dependencies]).map(&:to_s)] }
+      end
+
+      def disabled_module_names
+        @disabled_module_names ||= []
+      end
+
+      def without_unavailable_dependencies(candidates)
+        loop do
+          names = candidates.map(&:to_s)
+          remaining = candidates.select { |name| (module_dependencies.fetch(name.to_s, []) - names).empty? }
+
+          return remaining if remaining.size == candidates.size
+
+          candidates = remaining
+        end
+      end
 
       def normalized_controller_action_string(action)
         controller = if action[:controller]&.to_s&.starts_with?("/")

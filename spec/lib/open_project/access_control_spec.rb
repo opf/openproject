@@ -251,6 +251,152 @@ RSpec.describe OpenProject::AccessControl do
     end
   end
 
+  describe ".modules_with_dependencies_appended" do
+    include_context "with blank access control state"
+
+    before do
+      described_class.map do |map|
+        map.project_module :standalone_module
+        map.project_module :base_module
+        map.project_module :middle_module, dependencies: :base_module
+        map.project_module :top_module, dependencies: :middle_module
+        map.project_module :looping_module, dependencies: :other_looping_module
+        map.project_module :other_looping_module, dependencies: :looping_module
+      end
+    end
+
+    it "returns a module without dependencies unchanged" do
+      expect(described_class.modules_with_dependencies_appended(%w[standalone_module]))
+        .to eq(%w[standalone_module])
+    end
+
+    it "appends dependencies transitively" do
+      expect(described_class.modules_with_dependencies_appended(%w[top_module]))
+        .to eq(%w[top_module middle_module base_module])
+    end
+
+    it "does not duplicate a dependency that is already given" do
+      expect(described_class.modules_with_dependencies_appended(%w[top_module base_module]))
+        .to eq(%w[top_module base_module middle_module])
+    end
+
+    it "terminates on cyclic dependencies" do
+      expect(described_class.modules_with_dependencies_appended(%w[looping_module]))
+        .to contain_exactly("looping_module", "other_looping_module")
+    end
+
+    it "returns strings for symbol input and ignores blanks" do
+      expect(described_class.modules_with_dependencies_appended([:top_module, "", nil]))
+        .to eq(%w[top_module middle_module base_module])
+    end
+
+    it "returns an empty array when given nothing" do
+      expect(described_class.modules_with_dependencies_appended(nil)).to eq([])
+    end
+  end
+
+  describe ".available_modules_with_dependencies" do
+    include_context "with blank access control state"
+
+    let(:base_available) { true }
+
+    before do
+      available = -> { base_available }
+
+      described_class.map do |map|
+        map.project_module :standalone_module
+        map.project_module :base_module, if: ->(*) { available.call }
+        map.project_module :middle_module, dependencies: :base_module
+        map.project_module :top_module, dependencies: :middle_module
+      end
+    end
+
+    it "appends dependencies transitively" do
+      expect(described_class.available_modules_with_dependencies(%w[top_module]))
+        .to eq(%w[top_module middle_module base_module])
+    end
+
+    it "returns strings for symbol input and ignores blanks" do
+      expect(described_class.available_modules_with_dependencies([:standalone_module, "", nil]))
+        .to eq(%w[standalone_module])
+    end
+
+    context "when a dependency is not available" do
+      let(:base_available) { false }
+
+      it "drops the modules that are not available" do
+        expect(described_class.available_modules_with_dependencies(%w[standalone_module top_module base_module]))
+          .to eq(%w[standalone_module])
+      end
+    end
+
+    it "drops unregistered modules" do
+      expect(described_class.available_modules_with_dependencies(%w[standalone_module removed_module]))
+        .to eq(%w[standalone_module])
+    end
+  end
+
+  describe ".project_modules_lacking_dependencies and .unavailable_dependencies" do
+    include_context "with blank access control state"
+
+    before do
+      described_class.map do |map|
+        map.project_module :standalone_module
+        map.project_module :hidden_module, if: ->(*) { false }
+        map.project_module :middle_module, dependencies: :hidden_module
+        map.project_module :top_module, dependencies: :middle_module
+      end
+    end
+
+    it "lists the modules that are only unavailable because of a dependency" do
+      expect(described_class.project_modules_lacking_dependencies).to contain_exactly(:middle_module, :top_module)
+    end
+
+    it "names the dependencies that are not available" do
+      expect(described_class.unavailable_dependencies("top_module")).to contain_exactly("middle_module", "hidden_module")
+    end
+  end
+
+  describe ".modules_required_by" do
+    include_context "with blank access control state"
+
+    before do
+      described_class.map do |map|
+        map.project_module :standalone_module
+        map.project_module :base_module
+        map.project_module :middle_module, dependencies: :base_module
+        map.project_module :top_module, dependencies: :middle_module
+        map.project_module :other_top_module, dependencies: :base_module
+      end
+    end
+
+    it "maps a dependency onto the modules requiring it, transitively" do
+      expect(described_class.modules_required_by(%w[top_module]))
+        .to eq("middle_module" => %w[top_module], "base_module" => %w[top_module])
+    end
+
+    it "collects every module requiring the same dependency" do
+      expect(described_class.modules_required_by(%w[top_module other_top_module])["base_module"])
+        .to contain_exactly("top_module", "other_top_module")
+    end
+
+    it "omits modules nothing depends on" do
+      expect(described_class.modules_required_by(%w[standalone_module])).to be_empty
+    end
+
+    it "accepts symbols without a module requiring itself" do
+      expect(described_class.modules_required_by([:top_module]))
+        .to eq("middle_module" => %w[top_module], "base_module" => %w[top_module])
+    end
+
+    it "does not gain entries from being read" do
+      required_by = described_class.modules_required_by(%w[standalone_module])
+      required_by.fetch("standalone_module", [])
+
+      expect(required_by).to be_empty
+    end
+  end
+
   describe ".work_package_permissions" do
     include_context "with blank access control state"
 
@@ -373,6 +519,53 @@ RSpec.describe OpenProject::AccessControl do
           if_state[:available] = false
           expect(described_class.available_project_modules).not_to include(:dynamic_module)
         end
+      end
+    end
+
+    context "when a dependency is not available" do
+      before do
+        described_class.map do |map|
+          map.project_module :unavailable_base_module, if: ->(*) { false }
+          map.project_module :middle_module, dependencies: :unavailable_base_module
+          map.project_module :top_module, dependencies: :middle_module
+          map.project_module :looping_module, dependencies: %i[other_looping_module unavailable_base_module]
+          map.project_module :other_looping_module, dependencies: :looping_module
+        end
+      end
+
+      it "excludes the modules depending on it, directly or transitively" do
+        expect(available_project_modules).not_to include(:middle_module, :top_module)
+      end
+
+      it "excludes a dependency cycle containing it" do
+        expect(available_project_modules).not_to include(:looping_module, :other_looping_module)
+      end
+
+      it "keeps the modules not depending on it" do
+        expect(available_project_modules).to include(:project_module, :mixed_module, :dependent_module)
+      end
+    end
+
+    context "when a module is disabled by configuration" do
+      before do
+        # Plugins register enabled_by_default! separately from their permissions.
+        described_class.map do |map|
+          map.project_module(:plugin_module, &:enabled_by_default!)
+          map.project_module(:plugin_module) do |mod|
+            mod.permission :plugin_permission, { dont: :care }, permissible_on: :project
+          end
+          map.project_module :plugin_dependent_module, dependencies: :plugin_module
+        end
+
+        described_class.disable_modules_permissions(:plugin_module)
+      end
+
+      it "is not considered available" do
+        expect(available_project_modules).not_to include(:plugin_module)
+      end
+
+      it "makes the modules depending on it unavailable" do
+        expect(available_project_modules).not_to include(:plugin_dependent_module)
       end
     end
 
