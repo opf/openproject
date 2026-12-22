@@ -107,8 +107,3 @@ function matching(roots:readonly HTMLElement[], selector:string):Set<HTMLElement
 export function navigableCells(row:HTMLTableRowElement):HTMLTableCellElement[] {
   return Array.from(row.cells).filter((cell) => cell.classList.contains(navigableCellClassName));
 }
-
-/** The indexes into `navigableCells(row)` of the cells that arrow keys pass over. */
-export function skippedCellIndexes(row:HTMLTableRowElement):number[] {
-  return navigableCells(row).flatMap((cell, index) => (cell.hasAttribute(skippedCellAttribute) ? [index] : []));
-}

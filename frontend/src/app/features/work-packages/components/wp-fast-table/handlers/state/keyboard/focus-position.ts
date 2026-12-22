@@ -37,8 +37,8 @@ export interface NavigableRow {
   key:RowKey;
   kind:RowKind;
   hidden:boolean;
-  cellCount:number;
-  skipped?:readonly number[];
+  /** One entry per navigable cell, false where arrow keys pass over it. */
+  stops:readonly boolean[];
   expanded:boolean|null;
   groupIdentifier?:string;
 }
@@ -72,18 +72,18 @@ function positionOn(row:NavigableRow, cell:number|null, desiredColumn:number|nul
   return row.groupIdentifier === undefined ? position : { ...position, groupIdentifier: row.groupIdentifier };
 }
 
-function stopsOf(row:NavigableRow):number[] {
-  const indexes = Array.from({ length: row.cellCount }, (_, index) => index);
-  const { skipped } = row;
-  return skipped ? indexes.filter((index) => !skipped.includes(index)) : indexes;
-}
+function nearestStop(stops:readonly boolean[], column:number):number {
+  const before = stops.lastIndexOf(true, column);
+  const after = stops.indexOf(true, column);
+  if (before === -1 || after === -1) {
+    return Math.max(before, after);
+  }
 
-function nearestStop(stops:readonly number[], column:number):number {
-  return stops.reduce((best, stop) => (Math.abs(stop - column) < Math.abs(best - column) ? stop : best));
+  return after - column < column - before ? after : before;
 }
 
 function visibleIndexes(rows:readonly NavigableRow[], requireCells:boolean):number[] {
-  return rows.flatMap((row, index) => (row.hidden || (requireCells && stopsOf(row).length === 0) ? [] : [index]));
+  return rows.flatMap((row, index) => (row.hidden || (requireCells && !row.stops.includes(true)) ? [] : [index]));
 }
 
 function landOn(row:NavigableRow, cellFocus:boolean, desiredColumn:number|null):FocusPosition {
@@ -92,7 +92,7 @@ function landOn(row:NavigableRow, cellFocus:boolean, desiredColumn:number|null):
   }
 
   const column = desiredColumn ?? 0;
-  return positionOn(row, nearestStop(stopsOf(row), Math.min(column, row.cellCount - 1)), column);
+  return positionOn(row, nearestStop(row.stops, column), column);
 }
 
 function sameLanding(a:FocusPosition, b:FocusPosition):boolean {
@@ -142,8 +142,7 @@ function moveToEdge(
     return toResult(landOn(target, cellFocus, position.desiredColumn), position);
   }
 
-  const stops = stopsOf(target);
-  const cell = edge === 'first' ? stops[0] : stops[stops.length - 1];
+  const cell = edge === 'first' ? target.stops.indexOf(true) : target.stops.lastIndexOf(true);
   return toResult(positionOn(target, cell, cell), position);
 }
 
@@ -181,15 +180,15 @@ const CELL_FOCUS = {
 
 function navigateHorizontally(row:NavigableRow, position:FocusPosition, to:Extract<Movement, { type:'cell' }>['to']):NavResult {
   const cell = position.cell ?? 0;
-  const stops = stopsOf(row);
+  const { stops } = row;
   const landing = {
-    first: stops[0],
-    last: stops[stops.length - 1],
-    previous: stops.filter((stop) => stop < cell).pop(),
-    next: stops.find((stop) => stop > cell),
+    first: stops.indexOf(true),
+    last: stops.lastIndexOf(true),
+    previous: stops.slice(0, cell).lastIndexOf(true),
+    next: stops.indexOf(true, cell + 1),
   }[to];
 
-  if (landing === undefined) {
+  if (landing === -1) {
     return to === 'previous' ? toResult(positionOn(row, null, position.desiredColumn), position) : NONE;
   }
 
@@ -208,8 +207,8 @@ function move(rows:readonly NavigableRow[], row:NavigableRow, position:FocusPosi
       if (row.expanded === false) {
         return { type: 'expand', row };
       }
-      const [first] = stopsOf(row);
-      return first === undefined ? NONE : { type: 'move', position: positionOn(row, first, first) };
+      const first = row.stops.indexOf(true);
+      return first === -1 ? NONE : { type: 'move', position: positionOn(row, first, first) };
     }
     case 'collapse':
       return row.expanded === true ? { type: 'collapse', row } : NONE;
@@ -269,11 +268,12 @@ export function nearestPosition(rows:readonly NavigableRow[], index:number):Focu
 }
 
 function retainedCell(row:NavigableRow, cell:number|null):number|null {
-  if (cell === null || cell < row.cellCount) {
+  if (cell === null || cell < row.stops.length) {
     return cell;
   }
 
-  return stopsOf(row).pop() ?? null;
+  const last = row.stops.lastIndexOf(true);
+  return last === -1 ? null : last;
 }
 
 /** Keeps focus on the same row after a re-render, on the row that hides it when it is hidden, else on the nearest visible row. */

@@ -33,15 +33,19 @@ import {
   reconcilePosition,
 } from './focus-position';
 
+function stops(count:number, skipped:number[] = []):boolean[] {
+  return Array.from({ length: count }, (_, index) => !skipped.includes(index));
+}
+
 function buildRows():NavigableRow[] {
   return [
-    { key: 'header', kind: 'header', hidden: false, cellCount: 3, expanded: null },
-    { key: 'A', kind: 'workPackage', hidden: false, cellCount: 3, expanded: null },
-    { key: '0:header', kind: 'groupHeader', hidden: false, cellCount: 1, expanded: true, groupIdentifier: 'g' },
-    { key: 'B', kind: 'workPackage', hidden: true, cellCount: 3, expanded: null },
-    { key: 'C', kind: 'workPackage', hidden: false, cellCount: 3, expanded: false },
-    { key: '0:sums', kind: 'sums', hidden: false, cellCount: 3, expanded: null, groupIdentifier: 'g' },
-    { key: 'totals', kind: 'totals', hidden: false, cellCount: 3, expanded: null },
+    { key: 'header', kind: 'header', hidden: false, stops: stops(3), expanded: null },
+    { key: 'A', kind: 'workPackage', hidden: false, stops: stops(3), expanded: null },
+    { key: '0:header', kind: 'groupHeader', hidden: false, stops: stops(1), expanded: true, groupIdentifier: 'g' },
+    { key: 'B', kind: 'workPackage', hidden: true, stops: stops(3), expanded: null },
+    { key: 'C', kind: 'workPackage', hidden: false, stops: stops(3), expanded: false },
+    { key: '0:sums', kind: 'sums', hidden: false, stops: stops(3), expanded: null, groupIdentifier: 'g' },
+    { key: 'totals', kind: 'totals', hidden: false, stops: stops(3), expanded: null },
   ];
 }
 
@@ -200,19 +204,19 @@ describe('focus position model', () => {
 
   it('reconcilePosition does not rebind a removed group to another group at the same ordinal', () => {
     const rows = buildRows().filter((r) => !r.groupIdentifier);
-    rows.splice(rows.length - 1, 0, { key: '0:header', kind: 'groupHeader', hidden: false, cellCount: 1, expanded: true, groupIdentifier: 'h' });
+    rows.splice(rows.length - 1, 0, { key: '0:header', kind: 'groupHeader', hidden: false, stops: stops(1), expanded: true, groupIdentifier: 'h' });
 
     expect(reconcilePosition(rows, row('0:header'), 2)).toEqual(row('A'));
   });
 
   it('reconcilePosition falls back to row focus when the row has no cells', () => {
-    const rows = buildRows().map((r) => (r.key === 'A' ? { ...r, cellCount: 0 } : r));
+    const rows = buildRows().map((r) => (r.key === 'A' ? { ...r, stops: stops(0) } : r));
 
     expect(reconcilePosition(rows, cell('A', 1), 1)).toEqual({ key: 'A', cell: null, desiredColumn: 1 });
   });
 
   it('ArrowRight on a row without cells does nothing', () => {
-    const rows = buildRows().map((candidate) => (candidate.key === 'A' ? { ...candidate, cellCount: 0 } : candidate));
+    const rows = buildRows().map((candidate) => (candidate.key === 'A' ? { ...candidate, stops: stops(0) } : candidate));
 
     expect(computeNextPosition(rows, row('A'), 'ArrowRight', 5)).toEqual({ type: 'none' });
   });
@@ -228,10 +232,10 @@ describe('focus position model', () => {
   });
 
   describe('on a row with skipped cells', () => {
-    const withSkippedSums = (skipped:number[]) => buildRows().map((r) => (r.key === '0:sums' ? { ...r, cellCount: 4, skipped } : r));
+    const withSkippedSums = (skipped:number[]) => buildRows().map((r) => (r.key === '0:sums' ? { ...r, stops: stops(4, skipped) } : r));
 
     it('ArrowDown lands on the nearest stop and keeps the desired column', () => {
-      const rows = withSkippedSums([1, 2]).map((r) => (r.key === 'C' ? { ...r, cellCount: 4 } : r));
+      const rows = withSkippedSums([1, 2]).map((r) => (r.key === 'C' ? { ...r, stops: stops(4) } : r));
 
       expect(computeNextPosition(rows, cell('C', 1), 'ArrowDown', 5)).toEqual(move(cell('0:sums', 0, 1)));
       expect(computeNextPosition(rows, cell('C', 2), 'ArrowDown', 5)).toEqual(move(cell('0:sums', 3, 2)));
@@ -260,7 +264,7 @@ describe('focus position model', () => {
     });
 
     it('CtrlEnd lands on the last stop of the last row', () => {
-      const rows = buildRows().map((r) => (r.key === 'totals' ? { ...r, skipped: [2] } : r));
+      const rows = buildRows().map((r) => (r.key === 'totals' ? { ...r, stops: stops(3, [2]) } : r));
 
       expect(computeNextPosition(rows, cell('A', 0), 'CtrlEnd', 5)).toEqual(move(cell('totals', 1)));
     });
@@ -282,7 +286,7 @@ describe('focus position model', () => {
     });
 
     it('PageDown from a row whose every cell is skipped counts only the rows with stops below it', () => {
-      const rows = buildRows().map((r) => (r.key === 'A' ? { ...r, skipped: [0, 1, 2] } : r));
+      const rows = buildRows().map((r) => (r.key === 'A' ? { ...r, stops: stops(3, [0, 1, 2]) } : r));
 
       expect(computeNextPosition(rows, cell('A', 1), 'PageDown', 2)).toEqual(move(cell('C', 1)));
       expect(computeNextPosition(rows, cell('A', 1), 'PageDown', 3)).toEqual(move(cell('0:sums', 1)));
@@ -296,7 +300,7 @@ describe('focus position model', () => {
     });
 
     it('cell focus on a row whose every cell is skipped is none past the edges', () => {
-      const rows = buildRows().map((r) => (r.key === 'totals' || r.key === 'header' ? { ...r, skipped: [0, 1, 2] } : r));
+      const rows = buildRows().map((r) => (r.key === 'totals' || r.key === 'header' ? { ...r, stops: stops(3, [0, 1, 2]) } : r));
 
       expect(computeNextPosition(rows, cell('totals', 1), 'ArrowDown', 5)).toEqual({ type: 'none' });
       expect(computeNextPosition(rows, cell('totals', 1), 'ArrowUp', 5)).toEqual(move(cell('0:sums', 1)));
