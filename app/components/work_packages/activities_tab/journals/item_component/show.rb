@@ -48,7 +48,7 @@ module WorkPackages
         def comment_details
           return @comment_details if defined?(@comment_details)
 
-          @comment_details = WorkPackages::CommentAudiences.of(journal).comment_details(journal)
+          @comment_details = WorkPackages::CommentAudiences.of(journal).comment_details(journal, user: User.current)
         end
 
         def menu_id

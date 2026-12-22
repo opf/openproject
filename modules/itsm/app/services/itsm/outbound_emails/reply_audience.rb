@@ -78,11 +78,13 @@ module ITSM
         delivery_of(status, error_code)
       end
 
-      def comment_details(journal)
+      def comment_details(journal, user:)
         return unless ITSM.helpdesk_available?
 
         to_addresses, cc_addresses, requester_email, requester_name = reply_recipients(journal.journable_id)[journal.id]
-        RecipientsComponent.new(to_addresses:, cc_addresses:, requester_email:, requester_name:) if to_addresses
+        return unless to_addresses && user.allowed_in_work_package?(:add_work_package_comments, journal.journable)
+
+        RecipientsComponent.new(to_addresses:, cc_addresses:, requester_email:, requester_name:)
       end
 
       def composer_details(work_package:)

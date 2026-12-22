@@ -203,9 +203,11 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
   end
 
   describe "#comment_details", type: :component, with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
-    subject(:details) { audience.comment_details(journal) }
+    subject(:details) { audience.comment_details(journal, user:) }
 
     let(:thread) { create(:itsm_email_thread, work_package:, requester_name: "Max Mustermann") }
+    let(:permissions) { %i[view_work_packages add_work_package_comments] }
+    let(:user) { create(:user, member_with_permissions: { work_package.project => permissions }) }
 
     it "shows nothing when the email was never queued" do
       expect(details).to be_nil
@@ -229,7 +231,17 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       it "looks up the replies of the work package once per request" do
         other = create(:work_package_journal, journable: work_package, notes: "Another one", version: 3)
 
-        expect { [journal, other].each { audience.comment_details(it) } }.to have_a_query_limit(1)
+        audience.comment_details(journal, user:)
+
+        expect { audience.comment_details(other, user:) }.to have_a_query_limit(0)
+      end
+
+      context "when the user may not comment" do
+        let(:permissions) { %i[view_work_packages] }
+
+        it "keeps the addresses to those who can reply" do
+          expect(details).to be_nil
+        end
       end
     end
 
