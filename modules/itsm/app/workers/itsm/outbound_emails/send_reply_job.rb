@@ -32,20 +32,13 @@ module ITSM
     class SendReplyJob < SendEmailJob
       discard_on ActiveJob::DeserializationError
 
-      def perform(journal, sender_id)
-        @sender_id = sender_id
-        super(journal)
-      end
-
       def email_name = "Reply"
 
       def log_subject(journal) = "comment #{journal.id}"
 
       private
 
-      attr_reader :sender_id
-
-      def send_email(journal, retry_later:) = SendReplyService.new.call(journal:, sender_id:, retry_later:)
+      def send_email(journal, sender_id, retry_later:) = SendReplyService.new.call(journal:, sender_id:, retry_later:)
     end
   end
 end
