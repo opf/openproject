@@ -67,6 +67,22 @@ RSpec.describe Backlogs::WorkPackages::MoveService do
     end
   end
 
+  context "when a work package has no position" do
+    let!(:backlog_work_package) { create(:work_package, project:, position: 1) }
+
+    before { first_work_package.update_columns(position: nil) }
+
+    subject(:result) { instance.call(work_packages:, sprint: nil, at_bottom: true) }
+
+    it "keeps it after the positioned ones, as they are displayed", :aggregate_failures do
+      expect(source_sprint.work_packages_for(project).to_a).to eq([second_work_package, first_work_package])
+
+      expect(result).to be_success
+      expect(WorkPackage.where(project:, sprint: nil, backlog_bucket: nil).order(:position).to_a)
+        .to eq([backlog_work_package, second_work_package, first_work_package])
+    end
+  end
+
   context "when a move fails" do
     before do
       allow(WorkPackages::UpdateService).to receive(:new).and_wrap_original do |new_service, **arguments|

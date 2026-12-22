@@ -54,7 +54,7 @@ class Backlogs::WorkPackages::MoveService
   # Inserting each work package at the top in descending order keeps the original order,
   # as does appending each one at the bottom in ascending order.
   def in_move_order(work_packages, at_bottom)
-    by_position = work_packages.sort_by { it.position.to_i }
+    by_position = work_packages.sort_by { [it.position.nil? ? 1 : 0, it.position.to_i, it.id] }
     at_bottom ? by_position : by_position.reverse
   end
 
