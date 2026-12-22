@@ -304,14 +304,18 @@ describe('focus position model', () => {
       expect(computeNextPosition(rows, cell('header', 1), 'ArrowDown', 5)).toEqual(move(cell('A', 1)));
     });
 
-    it('reconcilePosition moves a cell that is now skipped to the nearest stop', () => {
-      expect(reconcilePosition(withSkippedSums([1, 2]), cell('0:sums', 2), 5)).toEqual(cell('0:sums', 3, 2));
-      expect(reconcilePosition(withSkippedSums([1, 2]), cell('0:sums', 1), 5)).toEqual(cell('0:sums', 0, 1));
+    it('reconcilePosition keeps a skipped cell', () => {
+      expect(reconcilePosition(withSkippedSums([1, 2]), cell('0:sums', 2), 5)).toEqual(cell('0:sums', 2));
+      expect(reconcilePosition(withSkippedSums([0, 1, 2, 3]), cell('0:sums', 1), 5)).toEqual(cell('0:sums', 1));
     });
 
-    it('reconcilePosition falls back to row focus when every cell of the row is skipped', () => {
-      expect(reconcilePosition(withSkippedSums([0, 1, 2, 3]), cell('0:sums', 1), 5))
-        .toEqual({ ...row('0:sums'), desiredColumn: 1 });
+    it('reconcilePosition moves a cell that no longer exists to the last stop', () => {
+      expect(reconcilePosition(withSkippedSums([1, 3]), cell('0:sums', 5), 5)).toEqual(cell('0:sums', 2, 5));
+    });
+
+    it('reconcilePosition falls back to row focus when the cell no longer exists and every other is skipped', () => {
+      expect(reconcilePosition(withSkippedSums([0, 1, 2, 3]), cell('0:sums', 5), 5))
+        .toEqual({ ...row('0:sums'), desiredColumn: 5 });
     });
   });
 

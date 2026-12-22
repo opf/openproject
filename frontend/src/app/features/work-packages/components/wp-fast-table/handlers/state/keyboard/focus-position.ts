@@ -268,6 +268,14 @@ export function nearestPosition(rows:readonly NavigableRow[], index:number):Focu
   return nearest === null ? null : positionOn(rows[nearest], null, null);
 }
 
+function retainedCell(row:NavigableRow, cell:number|null):number|null {
+  if (cell === null || cell < row.cellCount) {
+    return cell;
+  }
+
+  return stopsOf(row).pop() ?? null;
+}
+
 /** Keeps focus on the same row after a re-render, on the row that hides it when it is hidden, else on the nearest visible row. */
 export function reconcilePosition(
   rows:readonly NavigableRow[],
@@ -278,11 +286,7 @@ export function reconcilePosition(
   const kept = rows[index];
 
   if (kept && !kept.hidden) {
-    const stops = stopsOf(kept);
-    const cell = previous.cell === null || stops.length === 0
-      ? null
-      : nearestStop(stops, Math.min(previous.cell, kept.cellCount - 1));
-    return positionOn(kept, cell, previous.desiredColumn);
+    return positionOn(kept, retainedCell(kept, previous.cell), previous.desiredColumn);
   }
 
   const owner = kept && rows.slice(0, index).reverse().find((row) => !row.hidden);

@@ -932,6 +932,19 @@ describe('KeyboardNavigationTransformer', () => {
       pressActive('ArrowLeft');
       expect(cell(table.groupSums(0), 0)).toHaveFocus();
     });
+
+    it('ArrowRight still leaves a clicked empty cell after Ctrl+A', async () => {
+      const table = await mountWithSums();
+      fireEvent.mouseDown(cell(table.groupSums(0), 1));
+      cell(table.groupSums(0), 1).focus();
+      expect(cell(table.groupSums(0), 1)).toHaveFocus();
+
+      pressActive('a', { code: 'KeyA', ctrlKey: true });
+      expect(selectedIds(table)).toEqual(['1', '2', '3']);
+      pressActive('ArrowRight');
+
+      expect(cell(table.groupSums(0), 3)).toHaveFocus();
+    });
   });
 
   describe('on group sums rows without any sum shown', () => {
