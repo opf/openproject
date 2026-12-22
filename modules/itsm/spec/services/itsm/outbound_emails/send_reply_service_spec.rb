@@ -40,7 +40,8 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
   let(:sender) { user }
   let(:work_package) { create(:work_package, project:, subject: "Printer is broken") }
   let(:journal) do
-    create(:work_package_journal, journable: work_package, user:, notes: "We replaced the toner.", version: 2)
+    create(:work_package_journal, journable: work_package, user:, audience: :email_reply, notes: "We replaced the toner.",
+                                  version: 2)
   end
   let(:thread) { create(:itsm_email_thread, work_package:, recipients: ["colleague@customer.example"]) }
   let(:delivered) { ActionMailer::Base.deliveries.last }

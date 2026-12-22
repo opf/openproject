@@ -74,7 +74,7 @@ module ITSM
 
       def delivery_cause
         Journal::CausedByCommentDelivery.new(
-          audience: ReplyAudience.new.key,
+          audience: journal.audience,
           journal_id: journal.id,
           status: message.status,
           error_code: (message.error_code unless message.sent?)
