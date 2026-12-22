@@ -95,6 +95,11 @@ const grouped:Partial<TableHarnessOptions> = {
   ],
 };
 
+const groupedWithSums:Partial<TableHarnessOptions> = {
+  ...grouped,
+  groups: grouped.groups!.map((group) => ({ ...group, sums: { estimatedTime: 3 } })),
+};
+
 describe('KeyboardNavigationTransformer', () => {
   usePlatform();
   const harnesses:TableHarness[] = [];
@@ -894,9 +899,8 @@ describe('KeyboardNavigationTransformer', () => {
 
   describe('on group sums rows with empty cells', () => {
     const mountWithSums = () => mount({
-      ...grouped,
+      ...groupedWithSums,
       columns: ['id', 'subject', 'status', 'estimatedTime'],
-      groups: grouped.groups!.map((group) => ({ ...group, sums: { estimatedTime: 3 } as never })),
     });
 
     it('marks only the empty navigable cells as skipped', async () => {
@@ -949,10 +953,9 @@ describe('KeyboardNavigationTransformer', () => {
 
   describe('on group sums rows without any sum shown', () => {
     const mountWithoutShownSums = () => mount({
-      ...grouped,
+      ...groupedWithSums,
       columns: ['id', 'subject', 'status'],
       configuration: { dragAndDropEnabled: true },
-      groups: grouped.groups!.map((group) => ({ ...group, sums: { estimatedTime: 3 } as never })),
     });
 
     it('marks every navigable cell as skipped', async () => {

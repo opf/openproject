@@ -92,6 +92,7 @@ import type { Edge } from 'core-common/drag-and-drop/reorder';
 import { rowGroupClassName } from '../builders/modes/grouped/grouped-classes.constants';
 import { groupedRowClassName } from '../builders/modes/grouped/grouped-rows-helpers';
 import { TableHandlerRegistry } from '../handlers/table-handler-registry';
+import { totalsRowOf } from '../helpers/structural-rows';
 import { locatePredecessorBySelector } from '../helpers/wp-table-row-helpers';
 import type { MutationExit, PaintScope } from '../row-mutations';
 import { WorkPackageTable } from '../wp-fast-table';
@@ -318,8 +319,7 @@ const unbuildableColumns:WorkPackageTableConfigurationObject = {
   dragAndDropEnabled: false,
 };
 
-const totalsRowSelector = '.work-package-table > tbody:not(.work-package--results-tbody) > tr.wp-table--sums-row';
-const sumsSchemaHref = '/api/v3/work_packages/schemas/sums';
+export const sumsSchemaHref = '/api/v3/work_packages/schemas/sums';
 
 export function buildTable(options:TableHarnessOptions):TableHarness {
   const dragService = new FakeDragAndDropService();
@@ -380,11 +380,16 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
 
   let fixtures = options.workPackages;
   let destroyed = false;
-  let totalsFilled = !options.productionMarkup;
+  const totalsRow = () => {
+    const row = totalsRowOf(table);
+    if (!row) {
+      throw new Error('No totals row rendered; build the table with productionMarkup');
+    }
+    return row;
+  };
   const fillTotalsRow = () => {
-    if (totalsFilled) return;
-    totalsFilled = true;
-    new GroupSumsBuilder(injector, table).renderColumns(options.totalSums ?? {}, productionMarkupElement<HTMLTableRowElement>(dom.wrapper, totalsRowSelector), 'total');
+    if (!options.productionMarkup || totalsRow().hasChildNodes()) return;
+    new GroupSumsBuilder(injector, table).renderColumns(options.totalSums ?? {}, totalsRow(), 'total');
   };
   let cancelButton:InlineCreateCancelButton|null = null;
   const inlineCreateRowBuilder = () => {
@@ -496,9 +501,7 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
       return Array.from(productionMarkupElement(dom.wrapper, 'thead tr').querySelectorAll<HTMLTableCellElement>('th'));
     },
 
-    totalsRow() {
-      return productionMarkupElement<HTMLTableRowElement>(dom.wrapper, totalsRowSelector);
-    },
+    totalsRow,
 
     timelineRow(workPackageId) {
       const row = dom.timelineBody.querySelector<HTMLElement>(`.wp-timeline-cell[data-work-package-id="${workPackageId}"]`);

@@ -66,7 +66,7 @@ import { WorkPackageStatesInitializationService } from 'core-app/features/work-p
 import { WorkPackagesListInvalidQueryService } from 'core-app/features/work-packages/components/wp-list/wp-list-invalid-query.service';
 import { UrlParamsHelperService } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
 import { WorkPackageRelationsHierarchyService } from 'core-app/features/work-packages/components/wp-relations/wp-relations-hierarchy/wp-relations-hierarchy.service';
-import { buildDom, buildQuery, buildTable, TableHarness } from '../../testing/table-harness';
+import { buildDom, buildQuery, buildTable, sumsSchemaHref, TableHarness } from '../../testing/table-harness';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
 
 function deferred<T>() {
@@ -158,7 +158,7 @@ describe('accepted table drag persistence lifetime', () => {
       { provide: HalResourceNotificationService, useValue: notify },
       { provide: SchemaCacheService, useValue: {
         of: () => ({ isAttributeEditable: () => true, ofProperty: () => undefined, mappedName: (name:string) => name }),
-        state: (href:unknown) => ({ value: href === '/api/v3/work_packages/schemas/sums' ? {} : undefined }),
+        state: (href:unknown) => ({ value: href === sumsSchemaHref ? {} : undefined }),
       } },
       { provide: ApiV3Service, useValue: {
         work_packages: {

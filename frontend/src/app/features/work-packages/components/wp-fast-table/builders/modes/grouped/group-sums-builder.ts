@@ -72,14 +72,12 @@ export class GroupSumsBuilder extends SingleRowBuilder {
 
       if (navigable && div.hasChildNodes()) {
         td.setAttribute('aria-describedby', labelId);
+      } else if (navigable && i > 0) {
+        td.setAttribute(skippedCellAttribute, '');
       }
 
       if (i === 0) {
         this.appendFirstLabel(div, labelId);
-      }
-
-      if (navigable && !div.hasChildNodes()) {
-        td.setAttribute(skippedCellAttribute, '');
       }
 
       td.appendChild(div);

@@ -203,13 +203,8 @@ function move(rows:readonly NavigableRow[], row:NavigableRow, position:FocusPosi
       return moveToEdge(rows, position, movement.edge, movement.column);
     case 'cell':
       return navigateHorizontally(row, position, movement.to);
-    case 'expand': {
-      if (row.expanded === false) {
-        return { type: 'expand', row };
-      }
-      const first = row.stops.indexOf(true);
-      return first === -1 ? NONE : { type: 'move', position: positionOn(row, first, first) };
-    }
+    case 'expand':
+      return row.expanded === false ? { type: 'expand', row } : navigateHorizontally(row, position, 'first');
     case 'collapse':
       return row.expanded === true ? { type: 'collapse', row } : NONE;
   }
