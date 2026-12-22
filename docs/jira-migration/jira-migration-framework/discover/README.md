@@ -67,7 +67,7 @@ Understand the starting point, define the scope of the migration, and clarify th
 - Draft a high-level target architecture, including hosting and user management
 - Determine the required OpenProject edition, number of users and Enterprise add-ons, and include the costs in the budget
 
-### Preparation for phase 2
+### Pilots and fit-gap workshops
 
 - Select the projects for the [three pilots](../design/#pilots) and the key users, and confirm their participation with the business units
 - Prepare the [fit-gap workshops](../design/#fit-gap-workshops): determine which projects need one, collect their gaps and critical workflows, name the participants from the business units, and include the workshops in the schedule
@@ -96,7 +96,7 @@ Understand the starting point, define the scope of the migration, and clarify th
 - High-level resource, budget and time plans are available, including [buffers](../#plan-buffers)
 - The read-only or shutdown date for Jira is set, based on the remaining license term
 
-**Preparation for phase 2**
+**Pilots and fit-gap workshops**
 
 - The projects for the showcase, reference and cluster pilots as well as the key users are selected
 - The projects that need a fit-gap workshop are identified, and the workshops are prepared and scheduled

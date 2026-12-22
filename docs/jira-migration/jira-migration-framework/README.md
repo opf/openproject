@@ -85,7 +85,7 @@ block-beta
     classDef design fill:#0F41B5,stroke:#0F41B5,stroke-width:1px;
     classDef deliver fill:#0E2045,stroke:#0E2045,stroke-width:1px;
     classDef buffer fill:#D5EFDC,stroke:#1F883D,stroke-width:1px;
-    classDef cross fill:#EADDFB,stroke:#8250DF,stroke-width:1px;
+    classDef cross fill:#E7EEFC,stroke:#0F41B5,stroke-width:1px;
 
     class P1 discover
     class P2 design
