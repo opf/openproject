@@ -35,8 +35,10 @@ module Llm
   class DetectCapabilitiesJob < ApplicationJob
     include GoodJob::ActiveJobExtensions::Concurrency
 
-    good_job_control_concurrency_with(enqueue_limit: 1, perform_limit: 1,
-                                      key: -> { "#{self.class.name}-#{arguments.first}" })
+    good_job_concurrency_rule(enqueue_limit: 1,
+                              perform_limit: 1,
+                              label: -> { "#{self.class.name}-#{arguments.first}" },
+                              apply_label: true)
 
     def perform(inference_provider_id)
       provider = InferenceProvider.find_by(id: inference_provider_id)

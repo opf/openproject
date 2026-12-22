@@ -30,18 +30,20 @@
 module RecurringMeetings
   class InitNextOccurrenceJob < ApplicationJob
     include GoodJob::ActiveJobExtensions::Concurrency
+
     discard_on ActiveJob::DeserializationError
 
-    CONCURRENCY_KEY_BASE = "RecurringMeetings::InitNextOccurrenceJob-".freeze
+    CONCURRENCY_KEY_BASE = "RecurringMeetings::InitNextOccurrenceJob-"
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       # Allow the running job to enqueue the next one
       total_limit: 2,
       # But allow only one enqueued job
       enqueue_limit: 1,
       # And one running job
       perform_limit: 1,
-      key: -> { self.class.unique_key(arguments.first) }
+      label: -> { self.class.unique_key(arguments.first) },
+      apply_label: true
     )
 
     def self.delete_jobs(recurring_meeting)

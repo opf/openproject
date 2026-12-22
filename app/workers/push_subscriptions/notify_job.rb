@@ -39,9 +39,10 @@ class PushSubscriptions::NotifyJob < ApplicationJob
 
   queue_with_priority :notification
 
-  good_job_control_concurrency_with(
+  good_job_concurrency_rule(
     enqueue_limit: 1,
-    key: -> { [self.class.name, *arguments].join("-") }
+    label: -> { [self.class.name, *arguments].join("-") },
+    apply_label: true
   )
 
   Retry = Data.define(:server_delay)

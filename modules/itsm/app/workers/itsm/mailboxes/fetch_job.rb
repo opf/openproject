@@ -34,10 +34,11 @@ module ITSM
 
       queue_with_priority :low
 
-      good_job_control_concurrency_with(
+      good_job_concurrency_rule(
         enqueue_limit: 1,
         perform_limit: 1,
-        key: -> { "#{self.class.name}-#{arguments.first.id}" }
+        label: -> { "#{self.class.name}-#{arguments.first.id}" },
+        apply_label: true
       )
 
       discard_on ActiveJob::DeserializationError

@@ -33,11 +33,12 @@ module Storages
 
     queue_as :transactional
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       total_limit: 2,
       enqueue_limit: 1,
       perform_limit: 1,
-      key: -> { "#{self.class.name}-#{arguments.last[:storage].id}" }
+      label: -> { "#{self.class.name}-#{arguments.last[:storage].id}" },
+      apply_label: true
     )
 
     retry_on GoodJob::ActiveJobExtensions::Concurrency::ConcurrencyExceededError,

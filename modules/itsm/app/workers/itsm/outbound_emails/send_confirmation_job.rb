@@ -38,9 +38,10 @@ module ITSM
 
       queue_with_priority :notification
 
-      good_job_control_concurrency_with(
+      good_job_concurrency_rule(
         perform_limit: 1,
-        key: -> { "#{self.class.name}-#{arguments.first.id}" }
+        label: -> { "#{self.class.name}-#{arguments.first.id}" },
+        apply_label: true
       )
 
       retry_on DeliveryFailed, wait: :polynomially_longer, attempts: 10 do |job, _error|

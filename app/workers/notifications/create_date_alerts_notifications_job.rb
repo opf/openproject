@@ -31,9 +31,10 @@ module Notifications
   class CreateDateAlertsNotificationsJob < ApplicationJob
     include GoodJob::ActiveJobExtensions::Concurrency
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       total_limit: 1,
-      key: -> { "#{self.class.name}-#{arguments.last}" }
+      label: -> { "#{self.class.name}-#{arguments.last}" },
+      apply_label: true
     )
 
     def perform(user)
