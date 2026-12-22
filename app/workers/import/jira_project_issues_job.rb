@@ -107,16 +107,10 @@ module Import
     end
 
     def deleted_user(jira_user_key)
-      deleted_users_by_key[jira_user_key]
-    end
-
-    def deleted_users_by_key
-      @deleted_users_by_key ||= Hash.new do |cache, jira_user_key|
-        cache[jira_user_key] = with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user_key) do
-          Rails.logger.warn "Import::JiraUser with jira_user_key #{jira_user_key} not found! Using DeletedUser instead."
-          DeletedUser.first
-        end
+      with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user_key) do
+        Rails.logger.warn "Import::JiraUser with jira_user_key #{jira_user_key} not found! Using DeletedUser instead."
       end
+      @deleted_user ||= DeletedUser.first
     end
   end
 end
