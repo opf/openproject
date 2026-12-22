@@ -75,7 +75,7 @@ RSpec.describe Admin::Settings::CustomFields::RowComponent, type: :component do
     context "when the field is required" do
       let(:custom_field) { build_stubbed(:work_package_custom_field, id: 4242, is_required: true) }
 
-      it "renders a labelled checkmark" do
+      it "renders a labeled checkmark" do
         expect(rendered_component).to have_css("svg.octicon-check[aria-label='This field is required']")
       end
     end

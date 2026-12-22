@@ -46,7 +46,7 @@ RSpec.describe Webhooks::Outgoing::Webhooks::RowComponent, type: :component do
     context "when enabled" do
       let(:webhook) { build_stubbed(:webhook, enabled: true) }
 
-      it "renders a labelled checkmark" do
+      it "renders a labeled checkmark" do
         expect(rendered_component).to have_octicon :check
         expect(rendered_component).to have_css("svg.octicon-check[aria-label='Webhook is enabled']")
       end
