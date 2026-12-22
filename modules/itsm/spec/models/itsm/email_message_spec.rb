@@ -90,6 +90,30 @@ RSpec.describe ITSM::EmailMessage do
     end
   end
 
+  describe "#queue_from" do
+    let(:mailbox) { build_stubbed(:itsm_outgoing_mailbox, sender_email: "support@example.com") }
+    let(:message) { thread.messages.outbound.new }
+
+    it "stores a new email with a Message-ID of the mailbox's domain" do
+      expect(message.queue_from(mailbox)).to be(true)
+      expect(message.reload).to have_attributes(status: "queued", from_address: "support@example.com",
+                                                to_addresses: [thread.requester_email],
+                                                message_id: end_with("@example.com"))
+    end
+
+    context "with an email that could not be sent" do
+      let(:message) do
+        create(:itsm_email_message, thread:, message_id:, direction: "outbound", status: "failed",
+                                    error_code: "delivery_failed", error_message: "451 try again later")
+      end
+
+      it "queues the same email again" do
+        expect(message.queue_from(mailbox)).to be(true)
+        expect(message.reload).to have_attributes(status: "queued", error_code: nil, error_message: nil, message_id:)
+      end
+    end
+  end
+
   context "with an unknown direction" do
     let(:direction) { "sideways" }
 

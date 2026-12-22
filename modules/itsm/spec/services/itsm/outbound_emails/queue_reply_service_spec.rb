@@ -61,6 +61,17 @@ RSpec.describe ITSM::OutboundEmails::QueueReplyService,
     end
   end
 
+  context "when an earlier try could not be sent" do
+    let!(:failed_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed", from_address: "support@example.com")
+    end
+
+    it "queues the same email again" do
+      expect(result.result).to eq(failed_reply)
+      expect(failed_reply.reload).to be_queued
+    end
+  end
+
   context "when the project has no outgoing mailbox" do
     let!(:outgoing_mailbox) { nil }
 

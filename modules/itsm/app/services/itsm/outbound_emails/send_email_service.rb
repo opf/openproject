@@ -44,10 +44,7 @@ module ITSM
         sent = sent_message
         return ServiceResult.success(result: sent) if sent
 
-        steps.either(
-          ->(message) { ServiceResult.success(result: message) },
-          ->(error) { failed(error) }
-        )
+        steps.either(->(email) { sent(email) }, ->(error) { failed(error) })
       end
 
       private
@@ -69,8 +66,7 @@ module ITSM
         mailbox = yield outgoing_mailbox
         addresses = yield checked_addresses(mailbox.mail_server)
         yield queue_message(mailbox)
-        email = yield transmit(mailbox, addresses)
-        sent(email)
+        transmit(mailbox, addresses)
       end
 
       def outgoing_mailbox
@@ -83,15 +79,7 @@ module ITSM
       end
 
       def queue_message(mailbox)
-        message.assign_attributes(message_attributes(mailbox))
-
-        message.save ? Success(message) : failure(:invalid)
-      end
-
-      def message_attributes(mailbox)
-        attributes = MessageAttributes.from_thread(thread, mailbox).to_h
-
-        message.persisted? ? attributes.except(:message_id) : attributes
+        message.queue_from(mailbox) ? Success(message) : failure(:invalid)
       end
 
       def transmit(mailbox, addresses)
@@ -124,7 +112,7 @@ module ITSM
 
       def sent(email)
         message.update!(status: :sent, to_addresses: Array(email.to), cc_addresses: Array(email.cc))
-        Success(message)
+        ServiceResult.success(result: message)
       end
 
       def failed(error)

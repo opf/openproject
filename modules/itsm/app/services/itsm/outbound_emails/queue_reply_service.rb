@@ -29,10 +29,21 @@
 
 module ITSM
   module OutboundEmails
-    class QueueReplyService < SendReplyService
-      private
+    class QueueReplyService < BaseService
+      protected
 
-      def steps = outgoing_mailbox.bind { queue_message(it) }
+      def perform
+        journal = params[:journal]
+        thread = EmailThread.find_by!(work_package_id: journal.journable_id)
+        sent = thread.sent_reply(journal)
+        return ServiceResult.success(result: sent) if sent
+
+        mailbox = OutgoingMailbox.first_of(thread.work_package.project)
+        return service_failure(:no_outgoing_mailbox, result: thread) unless mailbox
+
+        reply = thread.unsent_reply(journal)
+        ServiceResult.new(success: reply.queue_from(mailbox), result: reply)
+      end
     end
   end
 end
