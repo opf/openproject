@@ -397,7 +397,6 @@ ro:
       label_pending: în așteptare
       no_report: Niciun raport disponibil
       no_report_description: Rulează acum verificările pentru un raport complet privind starea de sănătate pentru acest fișier de stocare.
-      open_report: Deschide raportul complet de sănătate
       project_folders:
         subtitle: Automatically managed project folders
       since: since %{datetime}
@@ -534,6 +533,7 @@ ro:
       project_settings:
         edit: Edit the file storage to this project
         members_connection_status: Members connection status
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Adaugă un fișier de stocare în acest proiect
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

@@ -397,7 +397,6 @@ pt-PT:
       label_pending: Pendente
       no_report: Nenhum relatório disponível
       no_report_description: Execute agora as verificações para obter um relatório de estado de saúde completo para este armazenamento de ficheiros.
-      open_report: Abrir relatório de saúde completo
       project_folders:
         subtitle: Pastas do projeto geridas automaticamente
       since: desde %{datetime}
@@ -532,6 +531,7 @@ pt-PT:
       project_settings:
         edit: Edite o armazenamento de ficheiros para este projeto
         members_connection_status: Estado da ligação dos membros
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Adicionar um armazenamento de ficheiros a este projeto
       project_storage_members:
         subtitle_html: Verifique o estado da ligação para o armazenamento %{storage_name_link} de todos os membros do projeto.

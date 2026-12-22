@@ -403,7 +403,6 @@ uk:
       label_pending: Очікування
       no_report: Немає доступних звітів
       no_report_description: Запустіть перевірки, щоб отримати комплексний звіт про справність цього файлового сховища.
-      open_report: Відкрити комплексний звіт про справність
       project_folders:
         subtitle: Папки проєкту з автоматичним керуванням
       since: з %{datetime}
@@ -540,6 +539,7 @@ uk:
       project_settings:
         edit: Редагувати файлове сховище для цього проєкту
         members_connection_status: Стан підключення учасників
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Додайте сховище файлів до цього проєкту
       project_storage_members:
         subtitle_html: Перевірте стан підключення до сховища %{storage_name_link} для всіх учасників проєкту.

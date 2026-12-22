@@ -63,6 +63,10 @@ da:
               tls_failed: Der kunne ikke oprettes en sikker forbindelse til mailserveren. Tjek dens certifikat.
               unreachable: Mailserveren kunne ikke nås.
               work_package_not_created: Der kunne ikke oprettes en arbejdspakke ud fra en e-mail, fx fordi et obligatorisk brugerdefineret felt mangler en standardværdi. E-mailen bliver i postkassen og forsøges igen. Se detaljer i OpenProjects worker-log.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: Værten skal være et gyldigt værtsnavn eller en gyldig IP-adresse.
     models:
       itsm/email_message:
         one: E-mail
@@ -97,9 +101,7 @@ da:
       server_configuration_form:
         encryption: Kryptering
         imap:
-          instruction: 'Konfigurer IMAP-serveren til at omdanne indgående e-mails til arbejdspakker. OpenProject har ingen mekanisme, der forhindrer forfalskede afsendere (spoofing). Sørg derfor for, at den konfigurerede mailserver udfører SPF-, DKIM- og DMARC-kontrol og sætter e-mails, der ikke består, i karantæne.
-
-            '
+          instruction: Konfigurer IMAP-serveren til at omdanne indgående e-mails til arbejdspakker. OpenProject har ingen mekanisme, der forhindrer forfalskede afsendere (spoofing). Sørg derfor for, at den konfigurerede mailserver udfører SPF-, DKIM- og DMARC-kontrol og sætter e-mails, der ikke består, i karantæne.
           title: Konfiguration af IMAP-server
         name: Servernavn
         port: Serverport
@@ -125,26 +127,16 @@ da:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'Postkassens e-mailadresse bruges i headeren `reply_to` i udgående e-mails.
-
-            '
+          email_caption: Postkassens e-mailadresse bruges i headeren `reply_to` i udgående e-mails.
           incoming_email: Indgående e-mail
-          incoming_email_description: 'Konfigurer en IMAP-postkasse til indgående e-mail. Bemærk, at OpenProject lader e-mails, der ikke kan behandles, blive i indbakken, og at det er projektadministratorernes ansvar at behandle de resterende e-mails.
-
-            '
+          incoming_email_description: Konfigurer en IMAP-postkasse til indgående e-mail. Bemærk, at OpenProject lader e-mails, der ikke kan behandles, blive i indbakken, og at det er projektadministratorernes ansvar at behandle de resterende e-mails.
         outgoing_mail_configuration_form_component:
           outgoing_email: Udgående e-mail
           outgoing_email_description: Konfigurer oplysningerne om en SMTP-server til udgående e-mail.
-          sender_email_caption: 'Postkassens e-mailadresse vises som afsenderadresse i udgående e-mails.
-
-            '
+          sender_email_caption: Postkassens e-mailadresse vises som afsenderadresse i udgående e-mails.
       helpdesk_component:
-        helpdesk_disabled: 'Helpdesk-funktionen er slået fra for hele installationen. Kontakt din systemadministrator.
-
-          '
-        mail_server_configuration_missing: 'Konfigurationen af IMAP- og SMTP-mailservere er ufuldstændig eller mangler. Kontakt din systemadministrator.
-
-          '
+        helpdesk_disabled: Helpdesk-funktionen er slået fra for hele installationen. Kontakt din systemadministrator.
+        mail_server_configuration_missing: Konfigurationen af IMAP- og SMTP-mailservere er ufuldstændig eller mangler. Kontakt din systemadministrator.
         mailbox_configuration: Konfiguration af postkasser
       incoming_mail_configuration_component:
         description: Konfigurer en IMAP-postkasse til indgående e-mails.
@@ -154,6 +146,12 @@ da:
         description: Konfigurer en SMTP-postkasse til udgående e-mails.
         edit: Rediger konfigurationen af udgående e-mail
         title: Udgående e-mail
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(intet emne)"
   label_email_without_text: "(ingen tekst)"
   label_helpdesk: Helpdesk

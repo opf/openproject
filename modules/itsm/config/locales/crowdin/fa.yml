@@ -63,6 +63,10 @@ fa:
               tls_failed: برقراری اتصال امن به سرور ایمیل ممکن نشد. گواهی سرور را بررسی کنید.
               unreachable: دسترسی به سرور ایمیل ممکن نشد.
               work_package_not_created: ایجاد بسته کاری از روی ایمیل ممکن نشد. برای مثال، ممکن است یک فیلد سفارشی الزامی مقدار پیش‌فرض نداشته باشد. ایمیل در صندوق می‌ماند و پردازش آن دوباره امتحان می‌شود. برای جزئیات، گزارش‌های پردازشگر پس‌زمینه OpenProject را بررسی کنید.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: برای میزبان باید نام میزبان یا نشانی IP معتبر وارد کنید.
     models:
       itsm/email_message:
         one: پیام ایمیل
@@ -97,9 +101,7 @@ fa:
       server_configuration_form:
         encryption: رمزگذاری
         imap:
-          instruction: 'برای تبدیل ایمیل‌های ورودی به بسته‌های کاری، سرور IMAP را پیکربندی کنید. OpenProject سازوکاری برای جلوگیری از جعل هویت فرستنده ایمیل ندارد. مطمئن شوید سرور ایمیل پیکربندی‌شده بررسی‌های SPF، DKIM و DMARC را انجام می‌دهد و ایمیل‌هایی را که در این بررسی‌ها رد می‌شوند قرنطینه می‌کند.
-
-            '
+          instruction: برای تبدیل ایمیل‌های ورودی به بسته‌های کاری، سرور IMAP را پیکربندی کنید. OpenProject سازوکاری برای جلوگیری از جعل هویت فرستنده ایمیل ندارد. مطمئن شوید سرور ایمیل پیکربندی‌شده بررسی‌های SPF، DKIM و DMARC را انجام می‌دهد و ایمیل‌هایی را که در این بررسی‌ها رد می‌شوند قرنطینه می‌کند.
           title: پیکربندی سرور IMAP
         name: نام سرور
         port: درگاه سرور
@@ -125,26 +127,16 @@ fa:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'از نشانی ایمیل این صندوق برای تنظیم سرآیند `reply_to` در ایمیل‌های خروجی استفاده می‌شود.
-
-            '
+          email_caption: از نشانی ایمیل این صندوق برای تنظیم سرآیند `reply_to` در ایمیل‌های خروجی استفاده می‌شود.
           incoming_email: ایمیل ورودی
-          incoming_email_description: 'برای دریافت ایمیل‌های ورودی، یک صندوق IMAP پیکربندی کنید. ایمیل‌هایی که OpenProject نمی‌تواند پردازش کند در صندوق ورودی می‌مانند. رسیدگی به ایمیل‌های باقی‌مانده بر عهده مدیران پروژه است.
-
-            '
+          incoming_email_description: برای دریافت ایمیل‌های ورودی، یک صندوق IMAP پیکربندی کنید. ایمیل‌هایی که OpenProject نمی‌تواند پردازش کند در صندوق ورودی می‌مانند. رسیدگی به ایمیل‌های باقی‌مانده بر عهده مدیران پروژه است.
         outgoing_mail_configuration_form_component:
           outgoing_email: ایمیل خروجی
           outgoing_email_description: مشخصات سرور SMTP را برای ارسال ایمیل‌های خروجی تنظیم کنید.
-          sender_email_caption: 'نشانی ایمیل این صندوق به‌عنوان نشانی فرستنده در ایمیل‌های خروجی نمایش داده می‌شود.
-
-            '
+          sender_email_caption: نشانی ایمیل این صندوق به‌عنوان نشانی فرستنده در ایمیل‌های خروجی نمایش داده می‌شود.
       helpdesk_component:
-        helpdesk_disabled: 'قابلیت میز پشتیبانی در کل این نمونه غیرفعال است. با مدیر سامانه تماس بگیرید.
-
-          '
-        mail_server_configuration_missing: 'سرورهای ایمیل IMAP و SMTP پیکربندی نشده‌اند یا پیکربندی آن‌ها ناقص است. با مدیر سامانه تماس بگیرید.
-
-          '
+        helpdesk_disabled: قابلیت میز پشتیبانی در کل این نمونه غیرفعال است. با مدیر سامانه تماس بگیرید.
+        mail_server_configuration_missing: سرورهای ایمیل IMAP و SMTP پیکربندی نشده‌اند یا پیکربندی آن‌ها ناقص است. با مدیر سامانه تماس بگیرید.
         mailbox_configuration: پیکربندی صندوق ایمیل
       incoming_mail_configuration_component:
         description: یک صندوق IMAP برای ایمیل‌های ورودی پیکربندی کنید.
@@ -154,6 +146,12 @@ fa:
         description: یک صندوق SMTP برای ایمیل‌های خروجی پیکربندی کنید.
         edit: ویرایش پیکربندی ایمیل خروجی
         title: ایمیل خروجی
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(بدون موضوع)"
   label_email_without_text: "(بدون متن)"
   label_helpdesk: میز پشتیبانی

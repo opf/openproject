@@ -391,7 +391,6 @@ hy:
       label_pending: Սպասման մեջ
       no_report: Հաշվետվություն հասանելի չէ
       no_report_description: Գործարկեք ստուգումներն այժմ՝ այս նիշքերի պահեստի առողջության կարգավիճակի ամբողջական հաշվետվությունը ստանալու համար։
-      open_report: Բացել առողջության ամբողջական հաշվետվությունը
       project_folders:
         subtitle: Ավտոմատ կառավարվող նախագծի պանակներ
       since: "%{datetime}-ից սկսած"
@@ -528,6 +527,7 @@ hy:
       project_settings:
         edit: Խմբագրել այս նախագծի նիշքերի պահեստը
         members_connection_status: Անդամների միացման կարգավիճակ
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Ավելացնել նիշքերի պահեստ այս նախագծին
       project_storage_members:
         subtitle_html: Ստուգեք %{storage_name_link} պահեստի միացման կարգավիճակը նախագծի բոլոր անդամների համար։

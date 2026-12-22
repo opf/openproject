@@ -946,6 +946,7 @@ fr:
               forbidden: 'Les horodatages contiennent des valeurs interdites : %{values}'
               format: "%{message}"
               invalid: 'Les horodatages contiennent des valeurs non valides : %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: La requête ne peut être modifiée que par son propriétaire.
           filters:
             custom_fields:
@@ -1497,6 +1498,7 @@ fr:
           description: Votre commentaire sera visible pour tous ceux qui peuvent accéder à ce lot de travaux. Voulez-vous continuer ?
           heading: Rendre ce commentaire public ?
           title: Rendre ce commentaire public ?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Masquer les mises à jour relatives aux réunions
         label_activity_show_all: Tout afficher
         label_activity_show_only_changes: Afficher uniquement les modifications
@@ -1509,6 +1511,8 @@ fr:
         label_who: Qui ?
         no_results_description_text: Choisissez « Tout afficher » pour afficher toutes les activités et tous les commentaires
         no_results_title_text: Aucune activité à afficher
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Voulez-vous vraiment supprimer votre commentaire ? Le contenu que vous avez rédigé sera perdu.
   activity:
     filter:
@@ -1557,6 +1561,19 @@ fr:
       removed_date: date de suppression %{date}
       status_changed: phase changée de %{from} à %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Ces valeurs sont configurées par des variables d'environnement et ne peuvent pas être modifiées ici.
     custom_fields:
@@ -1806,7 +1823,7 @@ fr:
             title: Créer les champs personnalisés
           JiraCreateLabelsJob:
             title: Créer les étiquettes
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Créer les relations parent-enfant pour « %{jira_project_name} »
           JiraCreatePrioritiesJob:
             title: Créer les priorités
@@ -1825,7 +1842,7 @@ fr:
           JiraCreateProjectWorkPackagesJob:
             title: Créer des lots de travaux pour « %{jira_project_name} »
           JiraCreateRelationsJob:
-            title: Créer les relations pour « %{jira_project_name} »
+            title: Créer les autres relations pour « %{jira_project_name} »
           JiraCreateSprintsJob:
             title: Créer les sprints
           JiraCreateStatusesJob:
@@ -1838,6 +1855,8 @@ fr:
             title: Télécharger les pièces jointes des lots de travaux pour « %{jira_project_name} »
           JiraFetchCustomFieldJob:
             title: Récupérer les champs personnalisés
+          JiraFetchEpicChildrenJob:
+            title: Récupérer les éléments enfants des epics
           JiraFetchIssueTypesJob:
             title: Récupérer les types de tickets
           JiraFetchPrioritiesJob:
@@ -2060,53 +2079,41 @@ fr:
           stage_succeeded_label: Terminé
           stages:
             '1':
+              rest_line_text: ''
               title: Récupérer la configuration de Jira
             '10':
-              rest_line_text:
-                one: Creating relations for %{count} more project
-                other: Creating relations for %{count} more projects
-              title: Créer les relations
+              rest_line_text: Création des autres relations pour %{projects_number} projets supplémentaires
+              title: Créer les autres relations
             '11':
-              rest_line_text:
-                one: Creating time entries for %{count} more project
-                other: Creating time entries for %{count} more projects
+              rest_line_text: Création des saisies de temps pour %{projects_number} autres projets
               title: Créer les saisies de temps
             '12':
-              rest_line_text:
-                one: Downloading attachments for %{count} more project
-                other: Downloading attachments for %{count} more projects
+              rest_line_text: Téléchargement des pièces jointes pour %{projects_number} autres projets
               title: Télécharger les pièces jointes
             '2':
-              rest_line_text:
-                one: Fetching components, issues, boards and versions for %{count} more project
-                other: Fetching components, issues, boards and versions for %{count} more projects
+              rest_line_text: Récupération des composants, des tickets, des tableaux et des versions pour %{projects_number} autres projets
               title: Récupérer les composants, les tickets, les tableaux et les versions des projets
             '3':
+              rest_line_text: ''
               title: Récupérer les utilisateurs, les sprints et les champs personnalisés
             '4':
+              rest_line_text: ''
               title: Créer les utilisateurs, les groupes et les appartenances
             '5':
+              rest_line_text: ''
               title: Créer les rôles, les champs personnalisés, les types, les statuts et les priorités
             '6':
-              rest_line_text:
-                one: Creating %{count} more project
-                other: Creating %{count} more projects
+              rest_line_text: Création de %{projects_number} autres projets
               title: Créer les projets
             '7':
-              rest_line_text:
-                one: Creating categories, versions, sprints and type variants for %{count} more project
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+              rest_line_text: Création des catégories, des versions, des sprints et des variantes de types pour %{projects_number} autres projets
               title: Créer les catégories, les versions des projets, les sprints et les variantes de types
             '8':
-              rest_line_text:
-                one: Creating work packages for %{count} more project
-                other: Creating work packages for %{count} more projects
+              rest_line_text: Création des lots de travaux pour %{projects_number} autres projets
               title: Créer les lots de travaux
             '9':
-              rest_line_text:
-                one: Creating parent-child relations from subtasks for %{count} more project
-                other: Creating parent-child relations from subtasks for %{count} more projects
-              title: Créer les relations parent-enfant à partir des sous-tâches
+              rest_line_text: Création des relations parent-enfant pour %{projects_number} autres projets
+              title: Créer les relations parent-enfant
       test:
         basic_auth_password_invalid: Mot de passe d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
         basic_auth_username_invalid: Nom d'utilisateur d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
@@ -2319,12 +2326,44 @@ fr:
           button_more_information: Plus d'informations
           message: Des changements importants vont prochainement être apportés aux versions et aux catégories. Veuillez examiner attentivement les paramètres suivants.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Catégories
           planned_changes:
             heading: Modifications prévues dans une prochaine version
             renamed: Le champ « Catégorie » sera renommé « Catégories ».
-            single_value: Ce champ n'accepte actuellement qu'une seule valeur. Il sera également modifié pour permettre la saisie de plusieurs valeurs.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Vous pourrez choisir d'activer la prise en charge de plusieurs valeurs avant que cette conversion automatique n'ait lieu.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Je comprends que cette action n'est pas réversible
           confirm_button: Activer
@@ -2332,6 +2371,11 @@ fr:
           heading: Activer plusieurs versions cibles ?
           irreversible_notice: Une fois cette option activée, il ne sera plus possible de revenir à une seule valeur.
           title: Activer plusieurs versions cibles
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Activer plusieurs valeurs
@@ -2577,6 +2621,8 @@ fr:
         date: AAAA-MM-JJ (date ISO 8601 uniquement)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (n'importe quelle date heure compatible ISO 8601)
         duration: durée ISO 8601
+      insufficient_scope: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite la portée « %{required} ».
+      insufficient_scope_any: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite l'une des portées %{accepted}.
       invalid_content_type: CONTENT-TYPE attendu «%{content_type} » , mais est à «%{actual} ».
       invalid_format: 'Format invalide pour la propriété "%{property}" : un format de type "%{expected_format}" est requis, mais la valeur invalide "%{actual}" a été reçue.'
       invalid_json: La demande n'a pas pu être analysée au format JSON.
@@ -2834,15 +2880,18 @@ fr:
   button_create_and_continue: Créer et continuer
   button_decline: Refuser
   button_delete: Supprimer
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Supprimer l'élément de menu
   button_delete_permanently: Supprimer définitivement
   button_delete_watcher: Supprimer l'observateur %{name}
   button_disable: Désactiver
   button_download: Télécharger
+  button_download_item: Download %{item}
   button_duplicate: Dupliquer
   button_duplicate_and_follow: Dupliquer et suivre
   button_edit: Éditer
   button_edit_associated_wikipage: 'Modifier la page wiki associée : %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Modifier les congés
   button_enable: Activer
   button_expand_all: Tout déplier
@@ -3629,7 +3678,7 @@ fr:
   error_enterprise_activation_user_limit: Votre compte n'a pas pu être activé (limite d'utilisateurs atteinte). Veuillez contacter votre administrateur pour obtenir l'accès.
   error_enterprise_plan_needed: Vous avez besoin de souscrire à l'abonnement Enterprise %{plan} pour effectuer cette action.
   error_enterprise_token_invalid_domain: L'édition Enterprise n'est pas active. Le domaine de votre jeton Enterprise (%{actual}) ne correspond pas au nom d'hôte du système (%{expected}).
-  error_external_authentication_failed_message: 'Une erreur s''est produite lors de l''authentification externe : %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Échec lors de la suppression de cette entrée.
   error_in_dependent: 'Erreur lors de la tentative de modification de l''objet dépendant : %{dependent_class} #%{related_id} - %{related_subject} : %{error}'
   error_in_new_dependent: 'Erreur lors de la tentative de création d''un objet dépendant : %{dependent_class} - %{related_subject} : %{error}'
@@ -4046,6 +4095,10 @@ fr:
         passed: Approuvé
         skipped: Ignoré
         warning: Avertissement
+    summary_component:
+      last_check: 'Dernière vérification : %{datetime}'
+      open_report: Ouvrir le bilan de santé complet
+      run_checks: Lancer les vérifications maintenant
   help_texts:
     views:
       favoured: Marquez cette vue comme favorite et ajoutez-la à la barre latérale des vues enregistrées, à gauche.
@@ -4126,6 +4179,9 @@ fr:
   journals:
     cause_descriptions:
       budget_deleted: Le budget a été supprimé
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(supprimé)"
       import:
         changed_with_diff: "%{field} modifié (%{link})"
@@ -4182,6 +4238,9 @@ fr:
           working: "%{day} est maintenant un jour ouvrable"
     caused_changes:
       budget_deleted: Le budget a été supprimé
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Commentaire retiré
       dates_changed: Dates modifiées
       default_attribute_written: Attributs en lecture seule écrits
@@ -4229,6 +4288,7 @@ fr:
   label_add_columns: Ajouter les colonnes sélectionnées
   label_add_edit_translations: Ajouter et modifier des traductions
   label_add_note: Ajouter une note
+  label_add_project: Add project
   label_add_projects: Ajouter des projets
   label_add_related_work_packages: Ajouter des Lots de travaux associés
   label_add_subtask: Ajouter une sous-tâche
@@ -5995,6 +6055,7 @@ fr:
   permission_export_work_packages: Exporter les lots de travaux
   permission_header_for_project_module_work_package_tracking: Lots de travaux et diagrammes de Gantt
   permission_import_work_packages: Importer des lots de travaux
+  permission_introspection: Consulter la version principale d'OpenProject et du build SHA en cours d'exécution
   permission_invite_members_by_email: Inviter des membres par e-mail
   permission_invite_members_by_email_explanation: 'Permet aux utilisateurs d''inviter de nouveaux membres par e-mail. Les utilisateurs invités recevront un e-mail contenant un lien leur permettant de définir leur mot de passe et d''activer leur compte. Cela dépend de l''autorisation de gérer les membres
 
@@ -6934,6 +6995,7 @@ fr:
   setting_work_package_done_ratio_status_caption_html: Chaque statut est associé à une valeur de <i>% réalisé</i>. Le changement de statut modifie le <i>% réalisé</i>.
   setting_work_package_list_default_highlighted_attributes: Attributs en ligne mis en surbrillance par défaut
   setting_work_package_list_default_highlighting_mode: Mode de surbrillance par défaut
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Plusieurs versions cibles
   setting_work_package_properties: Propriétés du lot de travaux
   setting_work_package_startdate_is_adddate: Utiliser la date actuelle comme date de début des nouveaux lots de travaux
