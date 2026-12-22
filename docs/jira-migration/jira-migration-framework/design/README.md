@@ -3,7 +3,7 @@ sidebar_navigation:
   title: "Phase 2: Design"
   priority: 980
 description: Phase 2 of the Jira migration framework - create an implementation plan, validate it in three pilots and prepare organization and infrastructure.
-keywords: Jira migration framework, Design phase, implementation plan, test migration, showcase pilot, reference pilot, edge-case pilot, change management
+keywords: Jira migration framework, Design phase, implementation plan, test migration, showcase pilot, reference pilot, cluster pilot, fit-gap workshop, change management
 ---
 
 # Phase 2: Design
@@ -12,13 +12,14 @@ Plan and validate
 
 **Phase completion:** Approval of the implementation plan
 
-| Topic                               | Content                                                                  |
-| ----------------------------------- | ------------------------------------------------------------------------ |
-| [Goal](#goal)                       | What phase 2 achieves                                                    |
-| [Activities](#activities)           | What to do in phase 2                                                    |
-| [Test migrations](#test-migrations) | Technical dry run and special cases in the data                          |
-| [Pilots](#pilots)                   | Showcase, reference and edge-case pilot, including criteria and sequence |
-| [Results](#results)                 | What is available at the end of phase 2                                  |
+| Topic                                   | Content                                                                |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| [Goal](#goal)                           | What phase 2 achieves                                                  |
+| [Activities](#activities)               | What to do in phase 2                                                  |
+| [Test migrations](#test-migrations)     | Technical dry run and special cases in the data                        |
+| [Pilots](#pilots)                       | Showcase, reference and cluster pilot, including criteria and sequence |
+| [Fit-gap workshops](#fit-gap-workshops) | How to handle gaps that only affect individual projects                |
+| [Results](#results)                     | What is available at the end of phase 2                                |
 
 ## Goal
 
@@ -33,8 +34,9 @@ Create a complete implementation plan that has been validated in pilots, and pre
 - Define standard checks, acceptance criteria and [go-live criteria](../checklists/#go-live-criteria), including which defects block a cutover
 - Carry out a [technical dry run](#technical-dry-run) with a test project before the first pilot
 - Finalize the [level 2 classification](../classification-and-wave-planning/#level-2-how-is-it-migrated) for each project together with the business unit
-- Run and evaluate [three pilots](#pilots) (showcase, reference and edge case) against predefined success criteria
-- Design and validate the target vision for [cross-project use cases](../cross-project-use-cases/) (for example portfolio and project overviews, cross-project reports and, where applicable, a BI connection)
+- Run and evaluate [three pilots](#pilots) (showcase, reference and cluster) against predefined success criteria
+- Carry out [fit-gap workshops](#fit-gap-workshops) for projects with individual gaps, and define and test how gaps are handled (acceptance criteria, decision paths, feedback to product management)
+- Design the target vision for [cross-project use cases](../cross-project-use-cases/) (for example portfolio and project overviews, cross-project reports and, where applicable, a BI connection)
 - Define an interim solution for the period in which both systems run in parallel (for example combined reporting from Jira and OpenProject)
 - Create the [wave plan](../classification-and-wave-planning/#wave-planning-when-is-it-migrated) and resource plan based on the matrix and the dependency clusters, including [buffers](../#plan-buffers)
 - Develop a change concept (training, onboarding, communication)
@@ -62,18 +64,15 @@ Before the first pilot, migrate a representative standard or test project comple
 
 The risks of a data migration often lie in the exceptions. Search for them specifically in Jira and include them in the test migrations, before they appear in a production wave. The pre-migration checklist contains a list of [typical special cases](../../jira-migrator/pre-migration-checklist/#special-cases-to-test).
 
-> [!NOTE]
-> These special cases concern the *data*. The [edge-case pilot](#edge-case-pilot) has a different purpose. It tests whether *workflows* are viable with low feature parity.
-
 ## Pilots
 
-Three pilots with different purposes validate the implementation plan. Each one answers a different question: Are users enthusiastic about OpenProject? Does the implementation plan hold up in practice? Do the workflows of the teams still work where feature parity is low?
+Three pilots with different purposes validate the implementation plan. Each one answers a different question: Are users enthusiastic about OpenProject? Does the implementation plan hold up in practice for typical projects? Does the migration also work across project boundaries?
 
 | Pilot | Purpose | Selection criteria | Matrix position | Validates |
 | ----- | ------- | ------------------ | --------------- | --------- |
 | **Showcase pilot** | Create enthusiasm and enable key users to act as multipliers | Project owned by key users, high feature parity, visible in the organization | Quick wins | Basic migration procedure, infrastructure, onboarding, training concept |
-| **Reference pilot** | Validate the implementation plan under real conditions | Typical for most of the portfolio, most common level 2 path, typical gaps | Upper middle | Mapping, effort estimate, acceptance criteria, cutover, handling of gaps |
-| **Edge-case pilot** | Test whether workflows are viable with low feature parity | Low feature parity, low complexity, team open to co-design | Rethink | Acceptance of workarounds, blocking gaps, boundary between adapting and replacing |
+| **Reference pilot** | Validate the implementation plan for typical projects | Typical for most of the portfolio, most common level 2 path, most common recurring gaps | Upper middle | Mapping, effort estimate, acceptance criteria, cutover, handling of recurring gaps |
+| **Cluster pilot** | Validate cross-project use cases, dependencies and the transition period | Two to three linked projects with a shared report or overview that is actually used, moderate complexity | Several quadrants possible | Migration of links, cross-project reporting, interim reporting, cluster logic of the wave planning |
 
 The matrix positions refer to the [wave planning matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated). The level 2 paths are described in the [project classification](../classification-and-wave-planning/#level-2-how-is-it-migrated).
 
@@ -83,19 +82,13 @@ The showcase pilot is in the hands of key users. A success story told by respect
 
 ### Reference pilot
 
-The reference pilot needs to test the difficult parts of the plan. It therefore includes at least one typical gap, the most common level 2 migration path (usually Remodel) and at least one real [cross-project use case](../cross-project-use-cases/).
+The reference pilot needs to test the difficult parts of the plan. It therefore includes the most common level 2 migration path (usually Remodel) and the gaps that occur most often in the portfolio. Only findings on recurring gaps can be applied to many projects.
 
-### Edge-case pilot
+### Cluster pilot
 
-The greatest risk of a migration often lies not in the technology, but in teams being unable to map their workflows. This can only be tested in everyday work. The edge-case pilot is deliberately taken from the **Rethink** quadrant: the low complexity ensures that technical problems do not distort the result.
+The showcase pilot and the reference pilot each look at a single project. However, many risks only arise between projects: cross-project reports, links, and the transition period in which data is spread across two systems.
 
-To prevent frustration, the following rules apply:
-
-- The pilot is openly communicated as an experiment and co-design, not as a migration
-- Success means a well-founded decision, not necessarily acceptance. "This workflow belongs in a different tool" is also a good result
-- Acceptance criteria for workarounds are agreed in advance, and process owners and experienced team members take part in the evaluation
-- Jira remains available as a fallback during the pilot
-- The findings are fed back to OpenProject product management in a structured way. This gives the pilot team real influence on the roadmap
+The cluster pilot migrates a small group of linked projects together. If they are deliberately migrated in two steps, the pilot also tests interim reporting. The people who use the report, for example management or the PMO, take part in the evaluation. See [cross-project use cases](../cross-project-use-cases/) for more information.
 
 ### Criteria for all pilots
 
@@ -111,15 +104,27 @@ To prevent frustration, the following rules apply:
 
 1. A **[technical dry run](#technical-dry-run)** with a test project takes place before the first pilot. It uncovers technical problems before key users are involved.
 2. The **showcase pilot** is the first pilot. Its risk is low, it confirms the infrastructure and migration procedure with real users, and its success creates momentum. It also enables the key users early on, so that they can support the other two pilots as champions.
-3. The **reference pilot** and the **edge-case pilot** follow, either in parallel or slightly staggered.
+3. The **reference pilot** and the **cluster pilot** follow, either in parallel or slightly staggered.
+
+## Fit-gap workshops
+
+Projects with low feature parity usually differ greatly from each other: one depends on a specific app, the next on a complex workflow, and a third on a special report. The findings of a single pilot for such cases could not be applied to other projects. Gaps are therefore handled depending on how often they occur:
+
+- **Recurring gaps** are tested in the [reference pilot](#reference-pilot), because the findings apply to many projects.
+- **Individual gaps** are assessed for each project in a fit-gap workshop. The team works through its real workflows with its own data in the test environment. The result is a decision: workaround, adaptation or replacement.
+
+Workshops for projects in the quadrants **Rethink** and **Critical cases** of the [wave planning matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated) take place in phase 2, or at the latest before the wave of the respective project.
+
+The first workshops are also used to test how gaps are handled: acceptance criteria, decision paths and feedback to OpenProject product management. After that, this procedure applies to all further workshops.
 
 ## Results
 
 - **The validated implementation plan for phase 3 is available and approved** (waves, resources, migration procedure including mapping, acceptance and go-live criteria, cutover procedure)
 - All three pilots are completed and evaluated, and the findings are incorporated into the implementation plan
+- A decision is available for all projects with low feature parity: workaround, adaptation or replacement
 - The technical dry run was completed without open showstoppers before the first pilot
 - The production and test environments are ready for operation, including user management
-- The target vision and interim solution for cross-project use cases are validated
+- The target vision and interim solution for cross-project use cases are validated in the cluster pilot
 - The change concept is available (training and onboarding plan, communication plan)
 - The support, governance and operations concept is available (Who does what? Who is allowed to do what? Which internal services are available?)
 - The archiving concept for legacy data is available

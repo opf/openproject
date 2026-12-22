@@ -115,7 +115,7 @@ The framework is intended as a common language for customers, partners and OpenP
 
 - **Customers** get a transparent approach with clear decision points.
 - **Partners** can carry out assessments, classification and wave planning consistently, and base their quotes on comparable categories.
-- **OpenProject** receives structured feedback from pilots and waves on which gaps most often make migrations difficult, and can address them in product development.
+- **OpenProject** receives structured feedback from pilots, fit-gap workshops and waves on which gaps most often make migrations difficult, and can address them in product development.
 
 The total duration, the proportions of the phases and all criteria are guidelines. They are adapted to your specific situation during phase 1.
 

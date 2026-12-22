@@ -43,6 +43,7 @@ The [standard checks](../checklists/#standard-checks-after-each-migration) are c
 
 - Carry out the waves according to the implementation plan: preparation, migration, validation and acceptance by the business unit, cutover, and hypercare
 - Clean up the data of the projects in Jira before each wave, according to the rules from phase 1
+- Complete the [fit-gap workshops](../design/#fit-gap-workshops) for projects with individual gaps before their wave at the latest
 - Complete the checklist [before each cutover](../checklists/#before-each-cutover), including user information, backup and [rollback plan](../checklists/#backup-and-rollback-plan)
 - Run [interim reporting](../cross-project-use-cases/) for each wave, and switch it off as soon as all affected projects are migrated
 - Collect lessons learned after each wave, and update the procedure, effort estimates and [matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated)

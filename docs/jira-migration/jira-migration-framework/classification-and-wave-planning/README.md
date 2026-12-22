@@ -93,10 +93,9 @@ quadrantChart
     quadrant-4 "Critical cases"
     "Showcase pilot": [0.13, 0.85]
     "Reference pilot": [0.61, 0.62]
-    "Edge-case pilot": [0.13, 0.35]
 ```
 
-The points show the typical position of the three [pilots](../design/#pilots).
+The points show the typical position of the [showcase pilot and the reference pilot](../design/#pilots). The cluster pilot covers several linked projects and is not assigned to a specific quadrant.
 
 | Quadrant | Description | Waves | Typical path |
 | -------- | ----------- | ----- | ------------ |
@@ -118,7 +117,7 @@ Optionally, you can show the number of users as the size of the project points. 
 
 ### Dependency clusters
 
-The matrix looks at each project individually and does not show dependencies. Projects that share reports or are closely linked are therefore grouped into clusters and migrated in the same wave where possible. If the projects in a cluster are in different quadrants, the most difficult project usually determines the timing for the entire cluster.
+The matrix looks at each project individually and does not show dependencies. Projects that share reports or are closely linked are therefore grouped into clusters and migrated in the same wave where possible. If the projects in a cluster are in different quadrants, the most difficult project usually determines the timing for the entire cluster. The [cluster pilot](../design/#cluster-pilot) tests this logic in phase 2 with a real example.
 
 See [cross-project use cases](../cross-project-use-cases/) for how to identify these dependencies.
 
