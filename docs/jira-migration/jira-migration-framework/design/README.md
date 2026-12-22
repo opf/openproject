@@ -12,6 +12,14 @@ Plan and validate
 
 **Phase completion:** Approval of the implementation plan
 
+| Topic                               | Content                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| [Goal](#goal)                       | What phase 2 achieves                                                    |
+| [Activities](#activities)           | What to do in phase 2                                                    |
+| [Test migrations](#test-migrations) | Technical dry run and special cases in the data                          |
+| [Pilots](#pilots)                   | Showcase, reference and edge-case pilot, including criteria and sequence |
+| [Results](#results)                 | What is available at the end of phase 2                                  |
+
 ## Goal
 
 Create a complete implementation plan that has been validated in pilots, and prepare the organization and infrastructure so that phase 3 can be carried out as planned. The pilots are a means to an end: the decisive result is a reliable plan.

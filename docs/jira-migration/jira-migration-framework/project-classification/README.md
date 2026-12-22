@@ -10,6 +10,14 @@ keywords: Jira migration framework, project classification, relocate, remodel, r
 
 Projects are classified on two levels. Level 1 answers *whether* a project moves to OpenProject. Level 2 answers *how* the projects to be migrated are moved. It therefore determines effort, wave planning and staffing needs.
 
+| Topic                                                                         | Content                                                            |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [Involve the business units](#involve-the-business-units)                     | Why each project is discussed with the responsible business unit   |
+| [Level 1: What happens to the project?](#level-1-what-happens-to-the-project) | Migrate, archive, delete or replace                                |
+| [Level 2: How is it migrated?](#level-2-how-is-it-migrated)                   | Relocate, remodel, rebuild or restart, including decision criteria |
+| [Archive legacy data](#archive-legacy-data)                                   | How to handle data that is not migrated                            |
+| [Classification in each phase](#classification-in-each-phase)                 | What is classified when                                            |
+
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart TB

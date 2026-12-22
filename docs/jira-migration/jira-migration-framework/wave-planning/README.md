@@ -10,6 +10,15 @@ keywords: Jira migration framework, wave planning, migration waves, feature pari
 
 Wave planning combines two views. The matrix shows *when* an individual project is ready for migration. The dependency clusters show *which projects* need to migrate *together*.
 
+| Topic                                                                                                               | Content                                                |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [The matrix: feature parity and project complexity](#the-matrix-feature-parity-and-project-complexity)              | Which projects are migrated early, and which late      |
+| [Rating the axes](#rating-the-axes)                                                                                 | How to rate feature parity and complexity consistently |
+| [Dependency clusters](#dependency-clusters)                                                                         | Which projects need to be migrated together            |
+| [Waves and import runs](#waves-and-import-runs)                                                                     | How waves relate to import runs in the Jira Migrator   |
+| [Buffers between waves](#buffers-between-waves)                                                                     | How to prevent delays from affecting the next wave     |
+| [How the matrix and classification complement each other](#how-the-matrix-and-classification-complement-each-other) | How the quadrant and the migration path relate         |
+
 ## The matrix: feature parity and project complexity
 
 ```mermaid

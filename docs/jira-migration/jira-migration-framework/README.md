@@ -19,6 +19,14 @@ As a guideline, a migration takes about one to two years, including buffers. To 
 > [!TIP]
 > **Small migrations:** If you only move a few projects with simple workflows and no critical apps, you usually do not need the full framework. Use the [organizational checklists](./checklists/) together with the technical checklists of the Jira Migrator.
 
+| Topic                                                                           | Content                                                            |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [Guiding principles](#guiding-principles)                                       | The principles behind the framework                                |
+| [The three phases](#the-three-phases)                                           | How the phases build on each other, including duration and buffers |
+| [Supporting tools](#supporting-tools)                                           | Project classification, wave planning and cross-project use cases  |
+| [Working with OpenProject and partners](#working-with-openproject-and-partners) | How customers, partners and OpenProject use the framework          |
+| [Related documentation](#related-documentation)                                 | Checklists, Jira Migrator and FAQ                                  |
+
 ## Guiding principles
 
 - **Understand first, then decide.** Each phase ends with a gate at which you make a deliberate decision on how to proceed.

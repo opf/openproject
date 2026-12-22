@@ -13,6 +13,16 @@ These checklists cover the organizational side of a migration from Jira to OpenP
 > [!TIP]
 > **Small migrations:** If you only move a few projects with simple workflows and no critical apps, these checklists and the technical checklists are usually sufficient. You do not need the full [migration framework](../).
 
+| Topic                                                                         | Content                                                                                 |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [Planning](#planning)                                                         | Decisions and prerequisites, including data that is not migrated and restricted content |
+| [Before the first test migration](#before-the-first-test-migration)           | What must be in place before you start testing                                          |
+| [Standard checks after each migration](#standard-checks-after-each-migration) | Minimum checks as a basis for acceptance                                                |
+| [Go-live criteria](#go-live-criteria)                                         | Which defects block the cutover and which do not                                        |
+| [Before each cutover](#before-each-cutover)                                   | User information, training and acceptance                                               |
+| [Backup and rollback plan](#backup-and-rollback-plan)                         | How to return to the previous state if serious problems occur                           |
+| [Before Jira is shut down](#before-jira-is-shut-down)                         | How to archive data and keep it accessible                                              |
+
 ## Planning
 
 Complete these points before you start with the first test migration. In the migration framework, they belong to [phase 1](../discover/).
