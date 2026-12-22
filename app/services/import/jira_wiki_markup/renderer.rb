@@ -64,9 +64,10 @@ module Import
         "(flagoff)" => "\u{1F3F3}\u{FE0F}"
       }.freeze
 
-      def initialize(document, attachment_paths_by_name:)
+      def initialize(document, attachment_paths_by_name:, users_by_username:)
         @document = document
         @attachment_paths_by_name = attachment_paths_by_name
+        @users_by_username = users_by_username
       end
 
       def render
@@ -169,7 +170,9 @@ module Import
       end
 
       def cell_renderer
-        @cell_renderer ||= HtmlCellRenderer.new(@document, attachment_paths_by_name: @attachment_paths_by_name)
+        @cell_renderer ||= HtmlCellRenderer.new(@document,
+                                                attachment_paths_by_name: @attachment_paths_by_name,
+                                                users_by_username: @users_by_username)
       end
 
       # Markdown has no panel, so it becomes its title above its content. Jira does
@@ -349,7 +352,7 @@ module Import
       end
 
       def render_mention(node)
-        user = User.find_by(login: node.username)
+        user = @users_by_username[node.username]
         if user
           escaped_name = ERB::Util.html_escape(user.name)
           %(<mention class="mention" data-id="#{
