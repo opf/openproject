@@ -33,7 +33,7 @@ class ApplyWorkingDaysChangeJobBase < ApplicationJob
 
   queue_with_priority :above_normal
 
-  good_job_control_concurrency_with(
+  good_job_concurrency_rule(
     total_limit: 1
   )
 

@@ -36,9 +36,10 @@ class WorkPackages::Progress::Job < ApplicationJob
 
   queue_with_priority :default
 
-  good_job_control_concurrency_with(
+  good_job_concurrency_rule(
     perform_limit: 1,
-    key: -> { "WorkPackagesProgressJob" }
+    label: -> { "WorkPackagesProgressJob" },
+    apply_label: true
   )
 
   retry_on GoodJob::ActiveJobExtensions::Concurrency::ConcurrencyExceededError,
