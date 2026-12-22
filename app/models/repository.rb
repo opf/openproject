@@ -62,12 +62,14 @@ class Repository < ApplicationRecord
   # The SCM binaries resolve the host again on every invocation, so this only
   # guards the configured URL and cannot prevent DNS rebinding.
   def validate_remote_host
-    scheme_and_authority = url.to_s[%r{\A[^/]*//[^/]*}]
-    uri = URI.parse(scheme_and_authority.to_s)
-    return if uri.scheme == "file" || uri.hostname.blank?
-    return if OpenProject::SsrfProtection.safe_ip?(uri.hostname)
+    uri = remote_uri
+    return if uri.nil?
 
-    errors.add(:url, :ssrf_filtered)
+    if uri.hostname.blank?
+      errors.add(:url, :invalid_url)
+    elsif !OpenProject::SsrfProtection.safe_ip?(uri.hostname)
+      errors.add(:url, :ssrf_filtered)
+    end
   rescue URI::InvalidURIError
     errors.add(:url, :invalid_url)
   end
@@ -453,5 +455,12 @@ class Repository < ApplicationRecord
       errors.add(:base, service.localized_rejected_reason)
       raise ActiveRecord::Rollback
     end
+  end
+
+  private
+
+  def remote_uri
+    uri = URI.parse(url.to_s[%r{\A[^/]*//[^/]*}].to_s)
+    uri unless uri.scheme.nil? || uri.scheme == "file"
   end
 end
