@@ -74,7 +74,6 @@ This list shows what the Jira Migrator currently does not import. To decide with
 
 - [ ] Confirm your Jira instance is reachable from OpenProject by using [the connection test](../#connection-check).
 - [ ] If you're on an OpenProject Enterprise plan, check your available user seats against the number of currently-active Jira users you're about to migrate. Not relevant if you're on the free Community edition. Increase your seat count before the migration, or split the migration into several import runs.
-- [ ] **Enable project-based semantic identifiers** in OpenProject.
 - [ ] **Take a full OpenProject backup.** Approving an import run is irreversible; reverting is only possible while the run is still "in review."
 - [ ] **Allow project-specific variants for existing types the import will reuse.** Jira issue types are matched to OpenProject types by name, and the import gives each project its own variant of the type. If **Allow project-specific variants** is turned off for a matching type, the import stops with an error at the first issue of that type. Turn it on in the type's settings, or rename the issue type in Jira.
 - [ ] **Audit existing OpenProject custom fields** for name collisions with fields you expect to import. A same-name field of the same format is reused rather than duplicated, and for List and Hierarchy fields that happens only when the existing field's options already cover every value the import needs — otherwise you get an auto-renamed extra field (e.g., My Field (2)).

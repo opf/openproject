@@ -99,8 +99,9 @@ Before the first pilot, migrate a representative standard or test project comple
 
 1. Migrate the project completely, using the defined mapping.
 2. Run the [standard checks](../checklists/#standard-checks-after-each-migration) and record how long the migration takes.
-3. Fix the problems found, and adjust the mapping and migration procedure.
+3. Fix the problems found, adjust the mapping and migration procedure, and document the settings required in Jira and OpenProject.
 4. Remove the migrated project and repeat the dry run until no showstoppers remain.
+5. Repeat the measurement with one of your largest projects, because the import time of a small project cannot simply be extrapolated.
 
 ### Special cases in the data
 
@@ -166,6 +167,8 @@ The first workshops are also used to test how gaps are handled: acceptance crite
 - **The validated implementation plan for phase 3 is available and approved** (waves, resources, migration procedure including mapping, acceptance and go-live criteria, cutover procedure)
 - **All three pilots are completed and evaluated**, and the findings are incorporated into the implementation plan
 - The technical dry run was completed without open showstoppers before the first pilot
+- The import times are measured, and the migration windows for the waves can be planned
+- The settings required in Jira and OpenProject for the import are tested and documented, for example API access, permissions, server capacity and network access (see [pre-migration checklist](../../jira-migrator/pre-migration-checklist/))
 
 **Infrastructure and target model**
 

@@ -119,7 +119,7 @@ See [Users, groups, roles and permissions](../jira-migrator/users-groups-permiss
 
 Follow the [Jira migration framework](../jira-migration-framework/). It divides the migration into three phases, from the analysis through validation in pilots to the migration in waves. The [project classification and wave planning](../jira-migration-framework/classification-and-wave-planning/) help you decide whether, how and when each project is migrated.
 
-Several measured [test migrations](../jira-migration-framework/design/#test-migrations) provide a reliable basis for planning. The duration can depend on Jira API performance, rate limits, OpenProject capacity, data inconsistencies and attachment volume. Test with different types of projects, for example a standard project, a highly customized project, a large project and a project that uses important marketplace apps. Record import duration, warnings, manual corrections and validation results, and use them to estimate the full migration.
+[Test migrations](../jira-migration-framework/design/#test-migrations) show early on how long the import takes and which problems occur in your data. The duration depends, among other things, on the data volume, the attachments and the performance of your Jira instance.
 
 ## Can OpenProject replace Jira Software for Scrum, Kanban and SAFe?
 
