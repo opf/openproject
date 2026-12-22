@@ -71,6 +71,7 @@ module Planner
         .call(name: I18n.t("planner.project_name"), public: false, workspace_type: "project")
         .on_success do |call|
           call.result.update!(enabled_module_names: MODULES,
+                              personal_workspace: true,
                               project_types: [ProjectType.new(type: variant.type, variant:)])
         end
     end

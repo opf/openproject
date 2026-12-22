@@ -99,6 +99,10 @@ module Planner
       end
     end
 
+    patches %i[Project User]
+    patch_with_namespace :Projects, :UnarchiveContract
+    patch_with_namespace :Ldap, :BaseService
+
     initializer "planner.event_subscriptions" do
       Rails.application.config.after_initialize do
         OpenProject::Notifications.subscribe(OpenProject::Events::MEMBER_DESTROYED) do |payload|

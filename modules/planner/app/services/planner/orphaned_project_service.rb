@@ -39,6 +39,8 @@ module Planner
     def call
       return ServiceResult.success unless orphaned_planner_project?
 
+      # Scheduling the deletion archives the project first, which nobody is permitted to do here.
+      Projects::ArchiveService.new(user: User.system, model: project, contract_class: EmptyContract).call
       Projects::ScheduleDeletionService.new(user: User.system, model: project).call
     end
 
