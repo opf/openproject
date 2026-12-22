@@ -23,7 +23,7 @@
     "@html-eslint/parser": "^0.69.0",
     "@stylistic/eslint-plugin": "^6.1.0",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/codemirror": "5.60.17",
     "@types/dom-navigation": "^1.0.7",
