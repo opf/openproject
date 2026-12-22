@@ -16,7 +16,7 @@ Plan and validate
 | --------------------------------------- | ---------------------------------------------------------------------- |
 | [Goal](#goal)                           | What phase 2 achieves                                                  |
 | [Activities](#activities)               | What to do in phase 2                                                  |
-| [Test migrations](#test-migrations)     | Technical dry run and special cases in the data                        |
+| [Test migrations](#test-migrations)     | How to find and fix technical problems before the first pilot          |
 | [Pilots](#pilots)                       | Showcase, reference and cluster pilot, including criteria and sequence |
 | [Fit-gap workshops](#fit-gap-workshops) | How to handle gaps that only affect individual projects                |
 | [Results](#results)                     | What is available at the end of phase 2                                |
@@ -30,7 +30,7 @@ The [three pilots](#pilots) are the central part of this phase. In the pilots, t
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
-    T["<b>Preparation</b><br/>Mapping, test migrations,<br/>technical dry run"]
+    T["<b>Preparation</b><br/>Mapping and<br/>test migrations"]
     S["<b>Showcase pilot</b><br/>Create enthusiasm"]
     R["<b>Reference pilot</b><br/>Validate the plan for<br/>typical projects"]
     C["<b>Cluster pilot</b><br/>Validate cross-project<br/>use cases"]
@@ -62,9 +62,8 @@ flowchart LR
 
 - Clean up shared configuration and the data of the pilot projects in Jira before the test migrations, according to the rules from phase 1
 - Define standard checks, acceptance criteria and [go-live criteria](../checklists/#go-live-criteria), including which defects block a cutover
-- Carry out a [technical dry run](#technical-dry-run) with a test project before the first pilot
-- Carry out [test migrations](#test-migrations), including special cases in the data, and define the migration procedure
-- Select the pilot projects from the candidates identified in phase 1, and agree on success criteria for each pilot
+- Carry out [test migrations](#test-migrations), including special cases in the data, before the first pilot, and define the migration procedure
+- Agree on success criteria for each pilot with the teams selected in phase 1
 
 > [!TIP]
 > **Data clean-up:** Do not clean up all projects at once in phase 2. Teams continue to work in Jira, so data that is cleaned up early becomes outdated again before a late wave. Clean up the data of the remaining projects during the preparation of their wave. Projects with the paths Rebuild and Restart usually need little or no clean-up.
@@ -91,21 +90,16 @@ flowchart LR
 
 ## Test migrations
 
-Complete the checklist [before the first test migration](../checklists/#before-the-first-test-migration). Check the [current status and limitations](../../jira-migrator/) of the Jira Migrator when you define your migration procedure. The [field mapping reference](../../jira-migrator/field-mapping/) describes how Jira data is mapped.
+Before the first pilot, carry out test migrations in the test environment. They are purely technical and do not involve key users. They ensure that technical problems do not first appear in the showcase pilot, which is meant to create enthusiasm.
 
-### Technical dry run
+Complete the checklist [before the first test migration](../checklists/#before-the-first-test-migration), and check the [current status and limitations](../../jira-migrator/) of the Jira Migrator. The [field mapping reference](../../jira-migrator/field-mapping/) describes how Jira data is mapped.
 
-Before the first pilot, migrate a representative standard or test project completely in the test environment. The dry run is purely technical and does not involve key users. It ensures that technical problems do not first appear in the showcase pilot, which is meant to create enthusiasm.
-
-1. Migrate the project completely, using the defined mapping.
-2. Run the [standard checks](../checklists/#standard-checks-after-each-migration) and record how long the migration takes.
-3. Fix the problems found, adjust the mapping and migration procedure, and document the settings required in Jira and OpenProject.
-4. Remove the migrated project and repeat the dry run until no showstoppers remain.
-5. Repeat the measurement with one of your largest projects, because the import time of a small project cannot simply be extrapolated.
-
-### Special cases in the data
-
-The risks of a data migration often lie in the exceptions. Search for them specifically in Jira and include them in the test migrations, before they appear in a production wave. The pre-migration checklist contains a list of [typical special cases](../../jira-migrator/pre-migration-checklist/#special-cases-to-test).
+1. Migrate a representative standard or test project completely, using the defined mapping.
+2. Include special cases in the data. The risks of a data migration often lie in the exceptions, so search for them specifically in Jira. The pre-migration checklist contains a list of [typical special cases](../../jira-migrator/pre-migration-checklist/#special-cases-to-test).
+3. Run the [standard checks](../checklists/#standard-checks-after-each-migration) and record how long the migration takes.
+4. Fix the problems found, adjust the mapping and migration procedure, and document the settings required in Jira and OpenProject.
+5. Remove the migrated data and repeat the test migration until no showstoppers remain.
+6. Repeat the measurement with one of your largest projects, because the import time of a small project cannot simply be extrapolated.
 
 ## Pilots
 
@@ -145,7 +139,7 @@ The cluster pilot migrates a small group of linked projects together. If they ar
 
 ### Sequence of the pilots
 
-1. A **[technical dry run](#technical-dry-run)** with a test project takes place before the first pilot. It uncovers technical problems before key users are involved.
+1. The **[test migrations](#test-migrations)** are completed before the first pilot. They uncover technical problems before key users are involved.
 2. The **showcase pilot** is the first pilot. Its risk is low, it confirms the infrastructure and migration procedure with real users, and its success creates momentum. It also enables the key users early on, so that they can support the other two pilots as champions.
 3. The **reference pilot** and the **cluster pilot** follow, either in parallel or slightly staggered.
 
@@ -166,7 +160,7 @@ The first workshops are also used to test how gaps are handled: acceptance crite
 
 - **The validated implementation plan for phase 3 is available and approved** (waves, resources, migration procedure including mapping, acceptance and go-live criteria, cutover procedure)
 - **All three pilots are completed and evaluated**, and the findings are incorporated into the implementation plan
-- The technical dry run was completed without open showstoppers before the first pilot
+- The test migrations were completed without open showstoppers before the first pilot
 - The import times are measured, and the migration windows for the waves can be planned
 - The settings required in Jira and OpenProject for the import are tested and documented, for example API access, permissions, server capacity and network access (see [pre-migration checklist](../../jira-migrator/pre-migration-checklist/))
 
