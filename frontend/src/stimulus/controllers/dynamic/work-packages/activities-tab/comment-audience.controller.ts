@@ -139,17 +139,9 @@ export default class CommentAudienceController extends BaseController {
     this.menuIconTarget.replaceWith(copy);
   }
 
-  private showLearnMoreLinkOf(audience:HTMLElement):void {
-    if (this.isMobile()) return; // hidden on mobile
-
-    this.learnMoreLinkTargets.forEach((link) => {
-      link.classList.toggle(this.hiddenClass, link.dataset.audience !== audience.dataset.audience);
-    });
-  }
-
-  private showDetailsOf(audience:HTMLElement):void {
-    this.detailsTargets.forEach((details) => {
-      details.classList.toggle(this.hiddenClass, details.dataset.audience !== audience.dataset.audience);
+  private showOnlyThoseOf(audience:HTMLElement, elements:HTMLElement[]):void {
+    elements.forEach((element) => {
+      element.classList.toggle(this.hiddenClass, element.dataset.audience !== audience.dataset.audience);
     });
   }
 
@@ -247,8 +239,8 @@ export default class CommentAudienceController extends BaseController {
   private applyAudience(audience:HTMLElement):void {
     this.highlight(audience);
     this.showIconOf(audience);
-    this.showLearnMoreLinkOf(audience);
-    this.showDetailsOf(audience);
+    if (!this.isMobile()) this.showOnlyThoseOf(audience, this.learnMoreLinkTargets); // hidden on mobile
+    this.showOnlyThoseOf(audience, this.detailsTargets);
     this.isInternalValue = this.isInternal(audience);
   }
 
