@@ -85,7 +85,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
       let(:arguments) { { caption: "Name", link_arguments: { title: "Sort by name" } } }
 
       it "raises an error, as there is no link to apply them to" do
-        expect { rendered }.to raise_error(ArgumentError)
+        expect { rendered }.to raise_error(ArgumentError, /link arguments need a href/)
       end
     end
 
@@ -127,7 +127,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     let(:arguments) { { caption: "Name", order: :sideways } }
 
     it "raises an error" do
-      expect { rendered }.to raise_error(ArgumentError)
+      expect { rendered }.to raise_error(ArgumentError, /order must be nil or one of/)
     end
   end
 
@@ -162,7 +162,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
       let(:content) { "Custom content" }
 
       it "raises an error" do
-        expect { rendered }.to raise_error(ArgumentError)
+        expect { rendered }.to raise_error(ArgumentError, /icon cannot wrap custom content/)
       end
     end
   end
