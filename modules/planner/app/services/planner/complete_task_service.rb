@@ -46,10 +46,10 @@ module Planner
 
     attr_reader :user, :work_package
 
-    def closed_status = assignable_statuses.find(&:is_closed?)
+    def closed_status = assignable_statuses.find(&:closed?)
 
     def open_status
-      open = assignable_statuses.reject(&:is_closed?)
+      open = assignable_statuses.reject(&:closed?)
       open.find(&:is_default?) || open.first
     end
 
