@@ -27,6 +27,18 @@ The following guides will help you through the different stages of your Jira mig
 | [Jira migration FAQ](./faq/)                            | Find answers to frequently asked questions about migrating from Jira to OpenProject. |
 | [Combined Confluence & Jira migration](./combined-confluence-and-jira-migration/) | Learn how to preserve links between Jira issues and Confluence pages when migrating to OpenProject and XWiki. |
 
+## Plan your migration with the Jira migration framework
+
+The Jira migration framework is a structured approach for moving your organization from Jira Data Center to OpenProject. It divides the migration into three phases:
+
+- **[Discover](./jira-migration-framework/discover/):** analyze your Jira environment and decide whether and how to migrate
+- **[Design](./jira-migration-framework/design/):** plan the migration and validate the plan in three pilots
+- **[Deliver](./jira-migration-framework/deliver/):** migrate your projects in waves and move to regular operation
+
+If you only move a few projects, the [organizational checklists](./jira-migration-framework/checklists/) together with the technical checklists of the Jira Migrator are usually sufficient.
+
+For an overview of the phases and the timeline, see the [Jira migration framework](./jira-migration-framework/).
+
 ## Import Jira data into OpenProject
 
 The Jira Migrator is an import tool integrated into OpenProject. It enables administrators to transfer supported data from Jira Server and Jira Data Center instances to OpenProject, including projects, issues, attachments, comments and selected custom fields.

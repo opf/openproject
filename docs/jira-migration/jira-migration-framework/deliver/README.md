@@ -31,9 +31,8 @@ flowchart LR
     class P1,G1,P2,G2 faded
 ```
 
-| Main result | Phase completion |
-| ----------- | ---------------- |
-| A migrated and enabled organization, with Jira shut down | Formal project acceptance |
+- **Main result:** A migrated and enabled organization, with Jira shut down
+- **Phase completion:** Formal project acceptance
 
 ## Goal
 

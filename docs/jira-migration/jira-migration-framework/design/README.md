@@ -31,9 +31,8 @@ flowchart LR
     class P1,G1,P3,G3 faded
 ```
 
-| Main result | Phase completion |
-| ----------- | ---------------- |
-| An implementation plan for phase 3, validated in [three pilots](#pilots), and infrastructure that is ready for operation | Approval of the implementation plan |
+- **Main result:** An implementation plan for phase 3, validated in [three pilots](#pilots), and infrastructure that is ready for operation
+- **Phase completion:** Approval of the implementation plan
 
 | Topic                                   | Content                                                                |
 | --------------------------------------- | ---------------------------------------------------------------------- |

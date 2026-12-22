@@ -31,9 +31,8 @@ flowchart LR
     class P2,G2,P3,G3 faded
 ```
 
-| Main result | Phase completion |
-| ----------- | ---------------- |
-| A sound basis for decision-making, including project classification, high-level target architecture and outline plan | Go/no-go decision by the project sponsor or steering committee |
+- **Main result:** A sound basis for decision-making, including project classification, high-level target architecture and outline plan
+- **Phase completion:** Go/no-go decision by the project sponsor or steering committee
 
 ## Goal
 

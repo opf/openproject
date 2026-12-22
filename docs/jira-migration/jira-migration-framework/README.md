@@ -10,11 +10,17 @@ keywords: Jira migration framework, Jira Data Center migration, migration phases
 
 Atlassian has announced the [end of life of its Data Center products](https://www.atlassian.com/licensing/data-center-end-of-life). On March 28, 2029, licenses for Jira Data Center and the associated Marketplace apps expire, and the systems become read-only. Existing customers can only purchase new licenses and expansions until March 30, 2028. Many organizations therefore need to decide where to move.
 
-Moving to OpenProject involves more than migrating data. Teams change the way they work, workflows need to be mapped, and configurations, apps and reports that have grown over the years need to be reviewed. The OpenProject migration framework provides a structured, proven approach for this transition.
+Moving to OpenProject involves more than migrating data. Teams change the way they work, workflows need to be mapped, and configurations, apps and reports that have grown over the years need to be reviewed. The OpenProject migration framework provides a structured, proven approach for this transition. It is based on five principles:
+
+- **Understand first, then decide:** each phase ends with a deliberate decision on how to proceed.
+- **Validate before scaling:** the plan is tested with real teams before all projects are migrated.
+- **Ways of working, not just data:** what counts is that your teams can work well with OpenProject.
+- **See the whole portfolio:** projects, dependencies and cross-project use cases are planned together.
+- **Bring people along:** key users, change management and communication are part of every phase.
 
 The framework divides the migration into three phases: **Discover** (analyze and decide), **Design** (plan and validate) and **Deliver** (migrate and hand over). Each phase ends with a formal decision point. Project classification and wave planning determine whether, how and when each project is migrated. Cross-project use cases such as reporting are a separate workstream that runs alongside all three phases.
 
-As a guideline, a migration takes about one to two years, including buffers. To replace Jira Data Center before the licenses expire, start in early 2027, or as soon as possible for large Jira environments.
+As a guideline, a migration takes about one to two and a half years, including buffers. To replace Jira Data Center before the licenses expire, start in early 2027. Large Jira environments should start right away.
 
 > [!TIP]
 > **Small migrations:** If you only move a few projects with simple workflows and no critical apps, you usually do not need the full framework. Use the [organizational checklists](./checklists/) together with the technical checklists of the Jira Migrator.
@@ -24,7 +30,6 @@ As a guideline, a migration takes about one to two years, including buffers. To 
 | [The three phases](#the-three-phases)           | How the phases build on each other, and what each one delivers |
 | [Timeline](#timeline)                           | How long a migration takes, and how to plan buffers            |
 | [Across all phases](#across-all-phases)         | Classification, wave planning and cross-project use cases      |
-| [Guiding principles](#guiding-principles)       | The principles behind the framework                            |
 | [Get support](#get-support)                     | Consulting and partners                                        |
 | [Related documentation](#related-documentation) | Checklists, Jira Migrator and FAQ                              |
 
@@ -63,7 +68,7 @@ flowchart LR
 
 ## Timeline
 
-With buffers, a migration takes about one to two years in total, depending on the size and complexity of your Jira environment. The following diagram shows how the phases relate to each other in length:
+With buffers, a migration takes about one to two and a half years in total, depending on the size and complexity of your Jira environment. The following diagram shows how the phases relate to each other in length:
 
 ```mermaid
 %%{init: {'theme':'base'}}%%
@@ -80,7 +85,7 @@ block-beta
     classDef design fill:#0F41B5,stroke:#0F41B5,stroke-width:1px;
     classDef deliver fill:#0E2045,stroke:#0E2045,stroke-width:1px;
     classDef buffer fill:#D5EFDC,stroke:#1F883D,stroke-width:1px;
-    classDef cross fill:#FFFFFF,stroke:#0F41B5,stroke-width:1px;
+    classDef cross fill:#EADDFB,stroke:#8250DF,stroke-width:1px;
 
     class P1 discover
     class P2 design
@@ -105,14 +110,6 @@ Two topics are not limited to a single phase:
 
 - **[Project classification and wave planning](./classification-and-wave-planning/)** determines whether, how and when each project is migrated. It starts with an initial assessment in Discover, is finalized in Design and is refined after each wave in Deliver.
 - **[Cross-project use cases](./cross-project-use-cases/)** are a separate workstream that runs alongside all three phases. It ensures that reporting, portfolio management and links between projects work throughout the migration.
-
-## Guiding principles
-
-- **Understand first, then decide.** Each phase ends with a gate at which you make a deliberate decision on how to proceed.
-- **Validate before scaling.** Phase 3 executes a plan that was tested under real conditions in phase 2.
-- **Ways of working, not just data.** The focus is on feature parity and on whether OpenProject works for the workflows of your teams.
-- **Portfolio view.** Projects, dependencies and cross-project use cases are planned together.
-- **Bring people along.** Key users, change management and communication are part of every phase.
 
 ## Get support
 
