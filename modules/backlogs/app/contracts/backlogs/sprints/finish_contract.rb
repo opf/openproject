@@ -31,8 +31,8 @@ module Backlogs::Sprints
   class FinishContract < ModelContract
     validate :sprint_must_be_active
     validate :user_allowed_to_finish
-    validate :no_unfinished_work_packages
     validate :move_to_sprint_eligible, if: -> { options.key?(:move_to_sprint) }
+    validate :no_unfinished_work_packages, unless: :invalid_move_to_sprint?
 
     def self.model
       Sprint
@@ -49,10 +49,16 @@ module Backlogs::Sprints
     end
 
     def move_to_sprint_eligible
-      move_to_sprint = options[:move_to_sprint]
-      return if move_to_sprint && Sprint.native_to_sprint_source(model.project).in_planning.exists?(id: move_to_sprint.id)
+      errors.add(:base, :invalid_target) if invalid_move_to_sprint?
+    end
 
-      errors.add(:base, :invalid_target)
+    def invalid_move_to_sprint?
+      return false unless options.key?(:move_to_sprint)
+      return @invalid_move_to_sprint if defined?(@invalid_move_to_sprint)
+
+      move_to_sprint = options[:move_to_sprint]
+      @invalid_move_to_sprint =
+        !(move_to_sprint && Sprint.native_to_sprint_source(model.project).in_planning.exists?(id: move_to_sprint.id))
     end
 
     def no_unfinished_work_packages
