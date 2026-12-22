@@ -100,7 +100,7 @@ module Admin
           {
             turbo_action: :advance,
             controller: "sortable-lists",
-            sortable_lists_move_url_template_value: move_url_template,
+            sortable_lists_move_url_template_value: drop_url_template,
             sortable_lists_sortable_lists__list_outlet: "##{wrapper_key} [data-controller~='sortable-lists--list']",
             sortable_lists_sortable_lists__item_outlet: "##{wrapper_key} [data-controller~='sortable-lists--item']"
           }
@@ -108,12 +108,12 @@ module Admin
 
         # Built from the route helper with a sentinel so relative-URL-root
         # installations keep working; {id} is expanded client-side.
-        def move_url_template
+        def drop_url_template
           id_placeholder = "__id__"
           path = if project_custom_field_context?
-                   move_admin_settings_project_custom_field_item_path(root.custom_field_id, id_placeholder)
+                   drop_admin_settings_project_custom_field_item_path(root.custom_field_id, id_placeholder)
                  else
-                   move_custom_field_item_path(root.custom_field_id, id_placeholder)
+                   drop_custom_field_item_path(root.custom_field_id, id_placeholder)
                  end
 
           path.sub(id_placeholder, "{id}")

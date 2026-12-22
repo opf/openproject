@@ -41,8 +41,8 @@ module Admin
 
         before_action :require_admin
         before_action :find_custom_field
-        before_action :find_active_item, except: %i[edit update move change_parent destroy]
-        before_action :find_non_root_item, only: %i[edit update move change_parent destroy]
+        before_action :find_active_item, except: %i[edit update drop change_parent destroy]
+        before_action :find_non_root_item, only: %i[edit update drop change_parent destroy]
 
         # See https://github.com/hotwired/turbo-rails?tab=readme-ov-file#a-note-on-custom-layouts
         def admin_or_frame_layout
@@ -91,7 +91,7 @@ module Admin
           end
         end
 
-        def move
+        def drop
           sort_order = requested_sort_order
           return render_move_error(I18n.t(:error_invalid_list_move_anchor)) if sort_order.nil?
 

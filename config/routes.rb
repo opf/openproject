@@ -469,7 +469,7 @@ Rails.application.routes.draw do
         post :change_parent, action: :change_parent
         get :delete, action: :deletion_dialog
         get :item_actions
-        put :move
+        put :drop
         get :new_child, action: :new
         post :new_child, action: :create
       end
@@ -1034,7 +1034,7 @@ Rails.application.routes.draw do
             post :change_parent, action: :change_parent
             get :delete, action: :deletion_dialog
             get :item_actions
-            put :move
+            put :drop
             get :new_child, action: :new
             post :new_child, action: :create
           end
@@ -1075,7 +1075,7 @@ Rails.application.routes.draw do
             post :change_parent, action: :change_parent
             get :delete, action: :deletion_dialog
             get :item_actions
-            put :move
+            put :drop
             get :new_child, action: :new
             post :new_child, action: :create
           end

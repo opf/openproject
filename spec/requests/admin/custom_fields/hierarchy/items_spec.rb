@@ -79,7 +79,7 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
       end
 
       it "forbids reordering an item" do
-        put "#{items_path}/#{han.id}/move", params: { list_type: "custom_field_hierarchy_item", prev_id: "" }
+        put "#{items_path}/#{han.id}/drop", params: { list_type: "custom_field_hierarchy_item", prev_id: "" }
 
         expect(response).to have_http_status(:forbidden)
         expect(han.reload.sort_order).to eq(2)
@@ -377,14 +377,14 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
         end
       end
 
-      describe "PUT move" do
+      describe "PUT drop" do
         let(:moved_item) { han }
         let(:prev_id) { "" }
         let(:list_id) { moved_item.parent_id }
         let(:move_params) { { list_type: "custom_field_hierarchy_item", list_id:, prev_id: } }
 
         subject(:move_request) do
-          put "#{items_path}/#{moved_item.id}/move", params: move_params, headers: turbo_stream_headers
+          put "#{items_path}/#{moved_item.id}/drop", params: move_params, headers: turbo_stream_headers
         end
 
         shared_examples "rejecting the move" do
@@ -885,7 +885,7 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
         end
 
         it "does not reorder the item" do
-          put "#{items_path}/#{foreign_item.id}/move",
+          put "#{items_path}/#{foreign_item.id}/drop",
               params: { list_type: "custom_field_hierarchy_item", prev_id: luke.id }
 
           expect(response).to have_http_status(:not_found)

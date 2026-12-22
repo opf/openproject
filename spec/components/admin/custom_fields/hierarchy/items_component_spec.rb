@@ -97,7 +97,7 @@ RSpec.describe Admin::CustomFields::Hierarchy::ItemsComponent, type: :component,
       expect(root_element["data-controller"]).to eq("sortable-lists")
       expect(root_element["data-turbo-action"]).to eq("advance")
       expect(root_element["data-sortable-lists-move-url-template-value"])
-        .to eq("/admin/settings/work_package_custom_fields/#{custom_field.id}/items/{id}/move")
+        .to eq("/admin/settings/work_package_custom_fields/#{custom_field.id}/items/{id}/drop")
     end
 
     it "wires every child as a sortable item with a handle", :aggregate_failures do
@@ -124,7 +124,7 @@ RSpec.describe Admin::CustomFields::Hierarchy::ItemsComponent, type: :component,
     it "moves items through the project custom field route" do
       expect(page).to have_css(
         "[data-sortable-lists-move-url-template-value=" \
-        "'/admin/settings/project_custom_fields/#{custom_field.id}/items/{id}/move']"
+        "'/admin/settings/project_custom_fields/#{custom_field.id}/items/{id}/drop']"
       )
     end
   end
