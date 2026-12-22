@@ -266,7 +266,7 @@ OpenProject provides several installation mechanisms:
 **Guidelines**
 
 - _Use Immutable Tags_: Provide specific, immutable tags for Docker images and fixed packaged versions to ensure consistency and provide clear upgrade paths instead of automatically pulling the latest image
-- _Scan for Vulnerabilities_: Regularly scan container images for vulnerabilities and promptly update them. On top of static code analysis for code and dependencies (see above), OpenProject uses Docker Scout for its public docker images to be informed of which vulnerabilities exist in the base images.
+- _Scan for Vulnerabilities_: Regularly scan container images for vulnerabilities and promptly update them. On top of static code analysis for code and dependencies (see above), OpenProject uses Docker Scout for its slim, slim-bim and Hocuspocus images to be informed of which vulnerabilities exist in the base images.
 - _Minimal base Images_: Use minimal base images for Docker containers to reduce the attack surface. OpenProject currently uses a slim `ruby:${version}-slim-${debian}` image as its base.
 - _Configuration Management_: Ensure configuration management is consistent between deployments. OpenProject provides an interface to ENV-based configuration for packages and Docker to ensure both can be configured similarly. Where necessary, different configuration mechanisms are documented for the different installation mechanisms.
 - _Resource Limits_: Set resource limits and requests in container definitions to prevent resource contention. The packaged installation provides a set of default scaling services. The OpenProject helm-charts define limits and resource requirements in the helm values.
@@ -276,10 +276,11 @@ OpenProject provides several installation mechanisms:
 
 **Artifact integrity and attestations**
 
-OpenProject publishes signed and attested container images so that consumers and operators can verify the origin and integrity of the delivery artifacts before deployment:
+OpenProject scans and signs the slim, slim-bim and Hocuspocus images. The all-in-one image is excluded from automated image scans, signing and attestations.
 
-- All public images are signed using [Sigstore cosign](https://github.com/sigstore/cosign) with keyless (OIDC) signing, allowing consumers to cryptographically verify that an image was built and published by OpenProject.
-- Each image carries signed attestations:
+- We sign these images with [Sigstore cosign](https://github.com/sigstore/cosign) using keyless (OIDC) signing so operators can verify the publisher.
+- Each signed image carries the following attestations
+  - a **ClamAV malware scan report** for all platforms in the published image
   - a **Release attestation** documenting build provenance, including the source package, build workflow, git ref, commit SHA, actor and timestamp
   - a **Software Bill of Materials (SBOM)** in CycloneDX 1.6 format listing all components contained in the image
   - a **Vulnerability Exploitability eXchange (VEX)** document in CycloneDX 1.6 format describing the exploitability status of known vulnerabilities in the image
