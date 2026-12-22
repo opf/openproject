@@ -113,6 +113,16 @@ If a project initiation request was configured for the template you are using, a
 
 Read more about [project initiation request (Enterprise add-on)](../../user-guide/projects/project-initiation-request).
 
+### Project settings and modules
+
+Which modules and features are active in a new project depends on how the project was created:
+
+- **Blank project**: Visibility, enabled modules, the wiki and internal comments (Enterprise add-on) follow the defaults set by an administrator under [Administration → Projects → New project](../../system-admin-guide/projects/new-project/). By default, internal comments are enabled.
+- **Project based on a template**: Modules and settings are inherited from the template.
+- **Duplicated from another project**: You choose which modules and settings to copy. Settings you don't copy are not taken over from the original project.
+
+Project admins can change these settings at any time in the [project settings](../../user-guide/projects/project-settings/). For example, they can turn internal comments on or off under [Project settings → Work packages → Internal comments](../../user-guide/projects/project-settings/work-packages/#work-package-internal-comments-enterprise-add-on).
+
 ### Project members
 
 The project members of a newly created project depend on how the project was created:
