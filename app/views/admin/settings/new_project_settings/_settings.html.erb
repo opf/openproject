@@ -27,11 +27,18 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%=
-  settings_primer_form_with(
-    scope: :settings,
-    url: admin_settings_new_project_path(tab: "settings"),
-    method: :patch
-  ) do |f|
-    render(Settings::NewProjectSettingsForm.new(f))
+  render(Primer::Box.new(id: "new-project-settings-form")) do
+    settings_primer_form_with(
+      scope: :settings,
+      url: admin_settings_new_project_path(tab: "settings"),
+      method: :patch,
+      data: {
+        controller: "refresh-on-form-changes",
+        refresh_on_form_changes_target: "form",
+        refresh_on_form_changes_turbo_stream_url_value: form_admin_settings_new_project_path
+      }
+    ) do |f|
+      render(Settings::NewProjectSettingsForm.new(f, submitted: local_assigns[:submitted]))
+    end
   end
 %>
