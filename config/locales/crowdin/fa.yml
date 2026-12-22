@@ -1496,6 +1496,7 @@ fa:
           description: دیدگاه شما برای هر کسی که به این بسته کاری دسترسی داشته باشد قابل مشاهده خواهد بود. مطمئنید می‌خواهید این کار را انجام دهید؟
           heading: این دیدگاه عمومی شود؟
           title: این دیدگاه عمومی شود؟
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: پنهان‌کردن به‌روزرسانی‌های جلسات
         label_activity_show_all: نمایش همه موارد
         label_activity_show_only_changes: فقط نمایش تغییرات
@@ -1508,6 +1509,8 @@ fa:
         label_who: چه کسی؟
         no_results_description_text: برای نمایش همه فعالیت‌ها و دیدگاه‌ها «نمایش همه موارد» را انتخاب کنید
         no_results_title_text: فعالیتی برای نمایش وجود ندارد
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: مطمئنید می‌خواهید دیدگاه خود را کنار بگذارید؟ محتوایی که نوشته‌اید از دست خواهد رفت.
   activity:
     filter:
@@ -1691,7 +1694,6 @@ fa:
           '
         description: ابزار مهاجرت از Jira در حال حاضر در مرحله بتاست. از نسخه‌های 8.x، 9.x، 10.x و 11.x نرم‌افزار Jira Server/Data Center پشتیبانی می‌کنیم. برای Jira 8 باید از احراز هویت پایه استفاده کنید. در حال حاضر از نمونه‌های ابری پشتیبانی نمی‌شود.
         title: Beta - امتحانش کنید!
-      basic_auth_password_deleted: گذرواژه احراز هویت پایه با موفقیت حذف شد.
       blank:
         description: برای شروع واردکردن موارد از Jira به این نمونه OpenProject، یک میزبان Jira پیکربندی کنید.
         title: هنوز هیچ میزبان Jira پیکربندی نشده است
@@ -1703,7 +1705,7 @@ fa:
         connection_timeout: 'مهلت اتصال به سرور Jira تمام شد: %{message}'
         parse_error: 'تجزیه پاسخ Jira API ناموفق بود: %{message}'
         ssl_error: 'خطای SSL هنگام اتصال به سرور Jira: %{message}'
-        ssrf_blocked: 'اتصال مسدود شد: میزبان Jira به یک نشانی IP خصوصی Resolve می‌شود. اگر نمونه Jira شما روی شبکه داخلی اجرا می‌شود، IP آن را از طریق متغیر محیطی OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST مجاز کنید.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: API جیرا در مسیر %{path} هیچ endpointی ندارد (وضعیت %{status})
       columns:
         added: افزوده‌شده
@@ -1749,7 +1751,7 @@ fa:
           not_jira: پاسخ سرور در این نشانی با پاسخ مورد انتظار از Jira مطابقت ندارد. نشانی وب را بررسی کنید.
           personal_access_token_missing: توکن دسترسی شخصی وارد نشده است.
           ssl_error: برقراری اتصال امن به Jira ناموفق بود. مطمئن شوید گواهی Jira معتبر است و OpenProject به آن اعتماد دارد.
-          ssrf_blocked: نام میزبان Jira به یک نشانی IP خصوصی تبدیل می‌شود که OpenProject آن را مسدود می‌کند. اگر Jira در شبکه داخلی اجرا می‌شود، نشانی IP آن را به متغیر محیطی OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST اضافه و OpenProject را دوباره راه‌اندازی کنید.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: سرور Jira به‌موقع پاسخ نداد. نشانی وب را بررسی کنید و مطمئن شوید OpenProject به سرور Jira دسترسی دارد.
           unauthorized: سامانه Jira اطلاعات احراز هویت را رد کرد. مطمئن شوید این اطلاعات درست هستند و اعتبارشان منقضی نشده است.
           unexpected_error: پاسخ Jira برای OpenProject غیرمنتظره بود. مطمئن شوید نشانی وب به Jira اشاره می‌کند.
@@ -1791,8 +1793,6 @@ fa:
           administrator: کاربر باید مدیر Jira باشد.
           project_member: کاربر باید عضو تمام پروژه‌های Jira باشد که می‌خواهید منتقل کنید.
           title: الزامات کاربری که اطلاعات احراز هویت Jira متعلق به اوست
-        delete_basic_auth_password_confirm: آیا مطمئنید می‌خواهید گذرواژه احراز هویت پایه را حذف کنید؟ این کار اتصال Jira را غیرفعال می‌کند.
-        delete_personal_access_token_confirm: آیا مطمئنید می‌خواهید توکن دسترسی شخصی (PAT) را حذف کنید؟ این کار اتصال Jira را غیرفعال می‌کند.
         exclude_resolution_fields_caption: می‌توانید فیلدهای وضعیت حل مسئله و تاریخ حل مسئله را از واردسازی این پیکربندی مستثنا کنید.
         fields:
           basic_auth_password: گذرواژه
@@ -1803,7 +1803,6 @@ fa:
           url: نشانی Jira Server/Data Center
         label_testing: در حال آزمایش پیکربندی...
         personal_access_token_caption: توکن باید متعلق به یک مدیر Jira باشد.
-      personal_access_token_deleted: توکن دسترسی شخصی (PAT) با موفقیت حذف شد.
       run:
         actions:
           button_edit: ویرایش اجرا
@@ -1935,6 +1934,7 @@ fa:
 
               '
             title: لطفاً مطمئن شوید نسخه پشتیبان دارید!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} مسئله"
@@ -2069,6 +2069,9 @@ fa:
             info: فقط پروژه‌هایی که مالک توکن Jira عضو آن‌هاست قابل انتخاب به‌عنوان دامنه Import هستند.
             title: انتخاب پروژه‌ها برای Import
           stage_discarded_label: خطا
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: پیشرفت
           stage_job_error: خطا
           stage_succeeded_label: تکمیل‌شده
@@ -2877,15 +2880,18 @@ fa:
   button_create_and_continue: ذخیره و ادامه
   button_decline: ردکردن
   button_delete: حذف
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: حذف آیتم های منو
   button_delete_permanently: حذف دائمی
   button_delete_watcher: حذف دنبال‌کننده %{name}
   button_disable: غیرفعال‌کردن
   button_download: دریافت
+  button_download_item: Download %{item}
   button_duplicate: نسخه برداری
   button_duplicate_and_follow: تکثیر و دنبال‌کردن
   button_edit: ویرایش
   button_edit_associated_wikipage: 'ویرایش صفحه Wiki مرتبط: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: ویرایش مرخصی
   button_enable: فعال‌کردن
   button_expand_all: باز کردن همه

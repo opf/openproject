@@ -1714,6 +1714,7 @@ ru:
           description: Ваш комментарий будет виден всем, кто может получить доступ к этому пакету работ. Вы уверены, что хотите это сделать?
           heading: Сделать этот комментарий публичным?
           title: Сделать этот комментарий публичным?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Скрыть обновления о встречах
         label_activity_show_all: Показать всё
         label_activity_show_only_changes: Показать только изменения
@@ -1726,6 +1727,8 @@ ru:
         label_who: Кто?
         no_results_description_text: Выберите "Показать всё" для отображения всей деятельности и комментариев
         no_results_title_text: Нет деятельности для отображения
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Вы уверены, что хотите удалить свой комментарий? Написанный вами текст будет утрачен.
   activity:
     filter:
@@ -1915,7 +1918,6 @@ ru:
           '
         description: The Jira Migrator is currently in beta. We support Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira 8 requires basic auth. Cloud instances are not supported at this time.
         title: Бета-версия - попробовать!
-      basic_auth_password_deleted: Basic auth password was successfully deleted.
       blank:
         description: Настройте хост Jira, чтобы начать импортировать элементы из Jira в этот экземпляр OpenProject.
         title: Хосты Jira еще не настроены
@@ -1927,7 +1929,7 @@ ru:
         connection_timeout: 'Время подключения к серверу Jira истекло: %{message}'
         parse_error: 'Не удалось разобрать ответ Jira API: %{message}'
         ssl_error: 'Ошибка SSL при подключении к серверу Jira: %{message}'
-        ssrf_blocked: 'Соединение заблокировано: хост Jira резолвится в частный IP-адрес. Если ваш экземпляр Jira работает во внутренней сети, добавьте его IP-адрес в список разрешенных через переменную среды OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: У Jira API нет конечной точки %{path} (статус %{status})
       columns:
         added: Добавлено
@@ -1973,7 +1975,7 @@ ru:
           not_jira: The server at this URL did not answer like Jira. Check the URL.
           personal_access_token_missing: No personal access token is entered.
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
-          ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
           unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
@@ -2015,8 +2017,6 @@ ru:
           administrator: The user must be a Jira administrator.
           project_member: The user must be a member of every Jira project you want to migrate.
           title: Requirements for the Jira user behind the credentials
-        delete_basic_auth_password_confirm: Are you sure you want to delete the basic auth password? This will disable the Jira connection.
-        delete_personal_access_token_confirm: Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection.
         exclude_resolution_fields_caption: You can exclude the resolution and resolution date fields from the import for this configuration.
         fields:
           basic_auth_password: Password
@@ -2027,7 +2027,6 @@ ru:
           url: URL сервера/центра обработки данных Jira
         label_testing: Тестирование конфигурации...
         personal_access_token_caption: The token must belong to a Jira administrator.
-      personal_access_token_deleted: Personal access token (PAT) was successfully deleted.
       run:
         actions:
           button_edit: Редактировать запуск
@@ -2159,6 +2158,7 @@ ru:
 
               '
             title: Пожалуйста, убедитесь, что у Вас есть резервная копия!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} issue"
@@ -2311,6 +2311,11 @@ ru:
             info: Только проекты, в которых владелец токена Jira является участником, выбираются в качестве области импорта.
             title: Выберите проекты для импорта
           stage_discarded_label: Error
+          stage_failed_count:
+            one: "%{count} failed"
+            few: "%{count} failed"
+            many: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Progress
           stage_job_error: Error
           stage_succeeded_label: Completed
@@ -3135,15 +3140,18 @@ ru:
   button_create_and_continue: Создать и продолжить
   button_decline: Отклонить
   button_delete: Удалить
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Удаление пункта меню
   button_delete_permanently: Удалить навсегда
   button_delete_watcher: Удаление наблюдателя %{name}
   button_disable: Отключить
   button_download: Скачать
+  button_download_item: Download %{item}
   button_duplicate: Дублировать
   button_duplicate_and_follow: Дублировать и следовать
   button_edit: Правка
   button_edit_associated_wikipage: 'Редактировать связанную wiki-страницу: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Редактировать время отдыха
   button_enable: Включить
   button_expand_all: Развернуть все

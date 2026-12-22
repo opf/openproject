@@ -525,6 +525,7 @@ fr:
       project_settings:
         edit: Modifier l'espace de stockage de fichiers pour ce projet
         members_connection_status: Statut de connexion des membres
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Ajouter un stockage de fichiers à ce projet
       project_storage_members:
         subtitle_html: Vérifiez l'état de connexion de tous les membres du projet à l'espace de stockage %{storage_name_link}.

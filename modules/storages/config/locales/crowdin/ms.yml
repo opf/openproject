@@ -519,6 +519,7 @@ ms:
       project_settings:
         edit: Edit storan fail ke projek ini
         members_connection_status: Status sambungan ahli
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Tambah storan fail ke projek ini
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

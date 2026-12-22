@@ -527,6 +527,7 @@ nl:
       project_settings:
         edit: Bewerk de bestandsopslag voor dit project
         members_connection_status: Verbindingsstatus leden
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Voeg een bestandsopslag toe aan dit project
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

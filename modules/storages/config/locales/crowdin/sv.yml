@@ -527,6 +527,7 @@ sv:
       project_settings:
         edit: Redigera fillagringen för det här projektet
         members_connection_status: Medlemmarnas anslutningsstatus
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Lägg till en fillagring i det här projektet
       project_storage_members:
         subtitle_html: Kontrollera anslutningsstatusen för lagringen %{storage_name_link} för alla projektmedlemmar.

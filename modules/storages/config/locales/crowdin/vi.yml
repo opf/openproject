@@ -521,6 +521,7 @@ vi:
       project_settings:
         edit: Chỉnh sửa lưu trữ tập tin cho dự án này
         members_connection_status: Trạng thái kết nối thành viên
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Thêm nơi lưu trữ tệp vào dự án này
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

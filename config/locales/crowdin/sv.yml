@@ -1498,6 +1498,7 @@ sv:
           description: Din kommentar blir synlig för alla som har åtkomst till det här arbetspaketet. Är du säker på att du vill göra detta?
           heading: Göra den här kommentaren offentlig?
           title: Göra den här kommentaren offentlig?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Dölj mötesuppdateringar
         label_activity_show_all: Visa allting
         label_activity_show_only_changes: Visa endast ändringar
@@ -1510,6 +1511,8 @@ sv:
         label_who: Vem?
         no_results_description_text: Välj ”Visa allt” för att visa all aktivitet och alla kommentarer
         no_results_title_text: Ingen aktivitet att visa
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Är du säker på att du vill avfärda din kommentar? Det innehåll du har skrivit går förlorat.
   activity:
     filter:
@@ -1693,7 +1696,6 @@ sv:
           '
         description: Jira-migreringsverktyget är för närvarande i betaversion. Vi stöder Jira Server/Data Center version 8.x, 9.x, 10.x och 11.x. Jira 8 kräver grundläggande autentisering. Molninstanser stöds inte för närvarande.
         title: Beta – Prova!
-      basic_auth_password_deleted: Lösenordet för grundläggande autentisering har tagits bort.
       blank:
         description: Konfigurera en Jira-värd för att börja importera objekt från Jira till den här OpenProject-instansen.
         title: Inga Jira-värdar har konfigurerats ännu
@@ -1705,7 +1707,7 @@ sv:
         connection_timeout: 'Tidsgränsen för anslutningen till Jira-servern överskreds: %{message}'
         parse_error: 'Det gick inte att tolka svaret från Jira-API:t: %{message}'
         ssl_error: 'SSL-fel vid anslutning till Jira-servern: %{message}'
-        ssrf_blocked: 'Anslutningen blockerades: Jira-värden matchar en privat IP-adress. Om Jira-instansen körs i ett internt nätverk tillåter du dess IP-adress via miljövariabeln OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jira-API:et saknar slutpunkt på %{path} (status %{status})
       columns:
         added: Tillagd
@@ -1751,7 +1753,7 @@ sv:
           not_jira: Servern på adressen svarade inte som Jira. Kontrollera adressen.
           personal_access_token_missing: Ingen personlig åtkomsttoken har angetts.
           ssl_error: Den säkra anslutningen till Jira misslyckades. Kontrollera att Jira-certifikatet är giltigt och betrott av OpenProject.
-          ssrf_blocked: Jira-värdnamnet pekar på en privat IP-adress, vilket OpenProject blockerar. Om Jira körs i ett internt nätverk lägger du till dess IP-adress i miljövariabeln OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST och startar om OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira svarade inte i tid. Kontrollera adressen och att OpenProject kan nå Jira-servern.
           unauthorized: Jira avvisade autentiseringsuppgifterna. Kontrollera att de stämmer och inte har gått ut.
           unexpected_error: Jira svarade på ett oväntat sätt. Kontrollera att adressen leder till Jira.
@@ -1793,8 +1795,6 @@ sv:
           administrator: Användaren måste vara Jira-administratör.
           project_member: Användaren måste vara medlem i alla Jira-projekt som du vill migrera.
           title: Krav på Jira-kontot som autentiseringsuppgifterna tillhör
-        delete_basic_auth_password_confirm: Vill du ta bort lösenordet för grundläggande autentisering? Då inaktiveras Jira-anslutningen.
-        delete_personal_access_token_confirm: Vill du ta bort den personliga åtkomsttokenen (PAT)? Då inaktiveras Jira-anslutningen.
         exclude_resolution_fields_caption: Du kan utesluta fälten för lösning och lösningsdatum från importen för den här konfigurationen.
         fields:
           basic_auth_password: Lösenord
@@ -1805,7 +1805,6 @@ sv:
           url: URL till Jira Server/Data Center
         label_testing: Testar konfigurationen...
         personal_access_token_caption: Åtkomsttokenen måste tillhöra en Jira-administratör.
-      personal_access_token_deleted: Den personliga åtkomsttokenen (PAT) har tagits bort.
       run:
         actions:
           button_edit: Redigera körning
@@ -1937,6 +1936,7 @@ sv:
 
               '
             title: Se till att du har en säkerhetskopia!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} ärende"
@@ -2071,6 +2071,9 @@ sv:
             info: Endast projekt där ägaren till Jira-token är medlem kan väljas som importomfattning.
             title: Välj projekt att importera
           stage_discarded_label: Fel
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Pågår
           stage_job_error: Fel
           stage_succeeded_label: Klart
@@ -2877,15 +2880,18 @@ sv:
   button_create_and_continue: Skapa och fortsätt
   button_decline: Avslå
   button_delete: Ta bort
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Ta bort menyalternativ
   button_delete_permanently: Ta bort permanent
   button_delete_watcher: Ta bort bevakare %{name}
   button_disable: Inaktivera
   button_download: Ladda ner
+  button_download_item: Download %{item}
   button_duplicate: Duplicera
   button_duplicate_and_follow: Duplicera och följ
   button_edit: Redigera
   button_edit_associated_wikipage: 'Redigera tillhörande wikisida: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Redigera ledighet
   button_enable: Aktivera
   button_expand_all: Expandera alla

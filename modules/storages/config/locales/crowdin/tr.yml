@@ -527,6 +527,7 @@ tr:
       project_settings:
         edit: Dosya deposunu bu proje için düzenleyin
         members_connection_status: Üye bağlantı durumu
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Bu projeye bir dosya deposu ekle
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

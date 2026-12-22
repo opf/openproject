@@ -140,6 +140,12 @@ ko:
         description: 발신 이메일을 보낼 SMTP 메일함을 구성합니다.
         edit: 발신 메일 구성 편집
         title: 발신 이메일
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(제목 없음)"
   label_email_without_text: "(텍스트 없음)"
   label_helpdesk: 헬프 데스크

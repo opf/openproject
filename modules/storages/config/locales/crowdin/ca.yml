@@ -527,6 +527,7 @@ ca:
       project_settings:
         edit: Editar l'emmagatzematge de fitxers a aquest projecte
         members_connection_status: Estat de connexió dels membres
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Afegeix un emmagatzematge de fitxers a aquest projecte
       project_storage_members:
         subtitle_html: Comproveu l'estat de connexió de tots els membres del projecte amb l'emmagatzematge %{storage_name_link}.

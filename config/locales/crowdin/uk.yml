@@ -1718,6 +1718,7 @@ uk:
           description: Ваш коментар буде видимий усім, хто має доступ до цього пакета робіт. Продовжити?
           heading: Зробити цей коментар загальнодоступним?
           title: Зробити цей коментар загальнодоступним?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Сховати оновлення про наради
         label_activity_show_all: Показати все
         label_activity_show_only_changes: Показувати лише зміни
@@ -1730,6 +1731,8 @@ uk:
         label_who: Хто?
         no_results_description_text: Виберіть "Показати все", щоб показати всі дії і коментарі
         no_results_title_text: Немає дій
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Хочете відхилити свій коментар? Введений вами вміст буде втрачено.
   activity:
     filter:
@@ -1919,7 +1922,6 @@ uk:
           '
         description: Засіб міграції з Jira наразі перебуває на етапі бета-тестування. Підтримуються версії Jira Server/Data Center 8.x, 9.x, 10.x і 11.x. Для Jira 8 потрібна базова автентифікація. Хмарні екземпляри наразі не підтримуються.
         title: Спробуйте бета-версію!
-      basic_auth_password_deleted: Пароль для базової автентифікації успішно видалено.
       blank:
         description: Налаштуйте хост Jira, щоб почати імпорт елементів із Jira в цей екземпляр OpenProject.
         title: Ще немає налаштованих хостів Jira
@@ -1931,7 +1933,7 @@ uk:
         connection_timeout: 'Час очікування на встановлення з’єднання до сервера Jira минув: %{message}'
         parse_error: 'Не вдалося проаналізувати відповідь Jira API: %{message}'
         ssl_error: 'При підключенні до сервера Jira сталася помилка SSL: %{message}'
-        ssrf_blocked: 'З’єднання заблоковано: хост Jira розпізнається як приватна IP-адреса. Якщо ваш екземпляр Jira працює у внутрішній мережі, дозвольте її IP-адресу за допомогою змінної середовища OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: У ira API немає кінцевої точки за адресою %{path} (статус %{status})
       columns:
         added: Додано
@@ -1977,7 +1979,7 @@ uk:
           not_jira: Відповідь сервера за цим URL не схожа на відповідь Jira. Перевірте URL.
           personal_access_token_missing: Не введено персональний маркер доступу.
           ssl_error: Не вдалося встановити захищене з’єднання з Jira. Переконайтеся, що сертифікат Jira дійсний і що OpenProject йому довіряє.
-          ssrf_blocked: Ім’я хоста Jira відповідає приватній IP-адресі, яку OpenProject блокує. Якщо Jira працює у внутрішній мережі, додайте її IP-адресу до змінної середовища OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST і перезапустіть OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira не відповіла вчасно. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
           unauthorized: Jira відхилила облікові дані. Перевірте, чи вони правильні та чи не закінчився строк їхньої дії.
           unexpected_error: OpenProject отримав неочікувану відповідь від Jira. Переконайтеся, що URL веде до Jira.
@@ -2019,8 +2021,6 @@ uk:
           administrator: Обліковий запис повинен мати права адміністратора Jira.
           project_member: Обліковий запис має бути серед учасників кожного проєкту Jira, який потрібно перенести.
           title: Вимоги до облікового запису Jira, якому належать облікові дані
-        delete_basic_auth_password_confirm: Ви впевнені, що хочете видалити пароль для базової автентифікації? Це вимкне з’єднання з Jira.
-        delete_personal_access_token_confirm: Ви впевнені, що хочете видалити персональний маркер доступу (PAT)? Це вимкне з’єднання з Jira.
         exclude_resolution_fields_caption: Для цієї конфігурації можна не імпортувати поля «Рішення» та «Дата рішення».
         fields:
           basic_auth_password: Пароль
@@ -2031,7 +2031,6 @@ uk:
           url: URL-адреса Jira Server / Data Center
         label_testing: Перевірка конфігурації…
         personal_access_token_caption: Маркер має належати обліковому запису з правами адміністратора Jira.
-      personal_access_token_deleted: Персональний маркер доступу (PAT) успішно видалено.
       run:
         actions:
           button_edit: Змінити цикл
@@ -2163,6 +2162,7 @@ uk:
 
               '
             title: Переконайтеся, що у вас є резервна копія!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} завдання"
@@ -2315,6 +2315,11 @@ uk:
             info: В обсяг імпорту можна включити лише ті проєкти, учасником яких є власник маркера Jira.
             title: Виберіть проєкти для імпорту
           stage_discarded_label: Помилка
+          stage_failed_count:
+            one: "%{count} failed"
+            few: "%{count} failed"
+            many: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Прогрес
           stage_job_error: Помилка
           stage_succeeded_label: Завершений
@@ -3135,15 +3140,18 @@ uk:
   button_create_and_continue: Створити та продовжити
   button_decline: Відхилити
   button_delete: Видалити
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Видалити пункт меню
   button_delete_permanently: Видалити назавжди
   button_delete_watcher: Видалити спостерігача %{name}
   button_disable: Вимкнути
   button_download: Завантажити
+  button_download_item: Download %{item}
   button_duplicate: Дублювати
   button_duplicate_and_follow: Дублювати й стежити
   button_edit: Редагувати
   button_edit_associated_wikipage: 'Редагувати пов’язану сторінку Wiki: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Редагувати вільний час
   button_enable: Увімкнути
   button_expand_all: Розгорнути все

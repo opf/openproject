@@ -525,6 +525,7 @@ de:
       project_settings:
         edit: Dateispeicher in diesem Projekt bearbeiten
         members_connection_status: Verbindungsstatus der Mitglieder
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Einen Dateispeicher zum Projekt hinzufügen
       project_storage_members:
         subtitle_html: Überprüfen Sie den Verbindungsstatus für den Speicher- %{storage_name_link} aller Projektmitglieder.
