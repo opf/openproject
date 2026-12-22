@@ -195,7 +195,7 @@ class WorkPackages::ActivitiesTabController < ApplicationController
 
   def redeliver
     audience = WorkPackages::CommentAudiences.redeliverable(@journal, user: User.current)
-    call = audience&.redeliver(@journal)
+    call = audience&.redeliver(@journal, user: User.current)
 
     if call&.success?
       update_item_show_component(journal: @journal, grouped_emoji_reactions: grouped_emoji_reactions_for_journal)

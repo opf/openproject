@@ -66,8 +66,8 @@ module WorkPackages
 
     def redeliverable?(_journal, user:) = false # rubocop:disable Lint/UnusedMethodArgument
 
-    # Sends a comment again whose delivery failed for good. Returns a ServiceResult.
-    def redeliver(_journal) = raise(SubclassResponsibilityError)
+    # Sends a comment again on behalf of the user, after its delivery failed for good. Returns a ServiceResult.
+    def redeliver(_journal, user:) = raise(SubclassResponsibilityError)
 
     # How a delivery recorded as a Journal::CausedByCommentDelivery reads, nil if unknown.
     def recorded_delivery(_cause) = nil

@@ -80,7 +80,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       audience.deliver(journal)
 
       expect(service).to have_received(:call).with(journal:)
-      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
+      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal, journal.user_id)
     end
 
     context "when the job can't be enqueued", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
@@ -123,6 +123,12 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
 
     it { is_expected.to be(true) }
 
+    context "when replying wasn't possible then, but is now" do
+      let(:error_code) { "not_available" }
+
+      it { is_expected.to be(true) }
+    end
+
     context "when the email was never queued" do
       let(:status) { nil }
       let(:error_code) { nil }
@@ -148,7 +154,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       it { is_expected.to be(false) }
     end
 
-    %w[recipient_rejected message_too_large not_available].each do |code|
+    %w[recipient_rejected message_too_large].each do |code|
       context "when it failed with #{code}, which sending the same email again can't fix" do
         let(:error_code) { code }
 
@@ -167,10 +173,10 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     it "queues the same email again and sends it in the background" do
       expect(audience.delivery(journal)).to have_attributes(state: :failed)
 
-      expect(audience.redeliver(journal)).to be_success
+      expect(audience.redeliver(journal, user:)).to be_success
 
       expect(failed_reply.reload).to have_attributes(status: "queued", error_code: nil)
-      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
+      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal, user.id)
       expect(audience.delivery(journal)).to have_attributes(state: :pending)
     end
 
@@ -178,7 +184,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       before { failed_reply.update!(status: "queued") }
 
       it "does nothing" do
-        expect(audience.redeliver(journal)).to be_failure
+        expect(audience.redeliver(journal, user:)).to be_failure
         expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
       end
     end
@@ -189,10 +195,10 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       before { thread }
 
       it "queues it and sends it in the background" do
-        expect(audience.redeliver(journal)).to be_success
+        expect(audience.redeliver(journal, user:)).to be_success
 
         expect(ITSM::EmailMessage.replies_to(journal)).to contain_exactly(have_attributes(status: "queued"))
-        expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
+        expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal, user.id)
       end
     end
   end

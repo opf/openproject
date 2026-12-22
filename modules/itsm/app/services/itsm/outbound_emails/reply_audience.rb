@@ -39,7 +39,7 @@ module ITSM
         "invalid" => :unexpected,
         "unexpected_error" => :unexpected
       }.freeze
-      UNRESENDABLE_ERRORS = %w[recipient_rejected message_too_large not_available].freeze
+      UNRESENDABLE_ERRORS = %w[recipient_rejected message_too_large].freeze
 
       def key = "email_reply"
 
@@ -65,12 +65,7 @@ module ITSM
 
       def editable? = false
 
-      # In one transaction, as an email without a job would stay queued forever.
-      def deliver(journal)
-        EmailMessage.transaction do
-          QueueReplyService.new.call(journal:).on_success { SendReplyJob.perform_later(journal) }
-        end
-      end
+      def deliver(journal) = queue(journal, sender: journal.user)
 
       def delivery(journal)
         return unless ITSM.helpdesk_available?
@@ -109,14 +104,14 @@ module ITSM
           available?(work_package: journal.journable, user:)
       end
 
-      def redeliver(journal)
+      def redeliver(journal, user:)
         RequestStore.delete(reply_statuses_key(journal.journable_id))
 
         Journal.transaction do
           journal.lock!
           next ServiceResult.failure if EmailMessage.replies_to(journal).where.not(status: :failed).exists?
 
-          deliver(journal)
+          queue(journal, sender: user)
         end
       end
 
@@ -127,6 +122,13 @@ module ITSM
       end
 
       private
+
+      # In one transaction, as an email without a job would stay queued forever.
+      def queue(journal, sender:)
+        EmailMessage.transaction do
+          QueueReplyService.new.call(journal:).on_success { SendReplyJob.perform_later(journal, sender.id) }
+        end
+      end
 
       def delivery_of(status = nil, error_code = nil)
         case status

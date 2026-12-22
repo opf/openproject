@@ -176,7 +176,7 @@ RSpec.describe "Work package activities tab",
       post redeliver_work_package_activity_path(work_package, comment), headers: turbo_stream_headers
 
       expect(response).to have_http_status(:ok)
-      expect(audience).to have_received(:redeliver).with(comment)
+      expect(audience).to have_received(:redeliver).with(comment, user: User.current)
       expect(response.body).to include("work-packages-activities-tab-journals-item-component-#{comment.id}")
     end
 

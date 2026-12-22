@@ -82,7 +82,8 @@ module ITSM
       end
 
       def allowed
-        available = ReplyAvailability.new(work_package: journal.journable, user: journal.user).available?
+        sender = User.find_by(id: params.fetch(:sender_id))
+        available = sender && ReplyAvailability.new(work_package: journal.journable, user: sender).available?
 
         available ? Success() : failure(:not_available)
       end

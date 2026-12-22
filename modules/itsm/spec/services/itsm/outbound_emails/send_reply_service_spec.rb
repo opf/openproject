@@ -33,10 +33,11 @@ require_module_spec_helper
 RSpec.describe ITSM::OutboundEmails::SendReplyService,
                with_flag: { helpdesk: true },
                with_settings: { helpdesk_enabled: true } do
-  subject(:result) { described_class.new.call(journal:) }
+  subject(:result) { described_class.new.call(journal:, sender_id: sender.id) }
 
   let(:project) { create(:project, enabled_module_names: %i[work_package_tracking helpdesk]) }
   let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments] }) }
+  let(:sender) { user }
   let(:work_package) { create(:work_package, project:, subject: "Printer is broken") }
   let(:journal) do
     create(:work_package_journal, journable: work_package, user:, notes: "We replaced the toner.", version: 2)
@@ -143,6 +144,33 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
     end
   end
 
+  context "when someone else sends the reply again" do
+    let(:sender) { create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments] }) }
+
+    before { Member.where(principal: user).destroy_all }
+
+    it "sends it, even when the author can't reply anymore" do
+      expect(result).to be_success
+      expect(delivered.to).to eq(["requester@customer.example"])
+    end
+
+    context "when they can't reply" do
+      let(:sender) { create(:user) }
+
+      it "sends nothing" do
+        expect(result.errors.symbols_for(:base)).to eq([:not_available])
+      end
+    end
+
+    context "when they were deleted in the meantime" do
+      before { allow(User).to receive(:find_by).with(id: sender.id).and_return(nil) }
+
+      it "sends nothing" do
+        expect(result.errors.symbols_for(:base)).to eq([:not_available])
+      end
+    end
+  end
+
   context "when something fails before the email is sent" do
     let!(:queued_reply) do
       create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
@@ -162,7 +190,7 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
       create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
     end
 
-    subject(:result) { described_class.new.call(journal:, retry_later:) }
+    subject(:result) { described_class.new.call(journal:, sender_id: sender.id, retry_later:) }
 
     before { allow(OpenProject::SsrfProtection).to receive(:resolver).and_return(->(_host) { [] }) }
 
