@@ -72,6 +72,23 @@ RSpec.describe Admin::Settings::CustomFields::RowComponent, type: :component do
       expect(rendered_component).to have_no_css("action-menu")
     end
 
+    context "when the field is required" do
+      let(:custom_field) { build_stubbed(:work_package_custom_field, id: 4242, is_required: true) }
+
+      it "renders a labeled checkmark" do
+        expect(rendered_component).to have_css("svg.octicon-check[aria-label='This field is required']")
+      end
+    end
+
+    context "when the field is optional" do
+      let(:custom_field) { build_stubbed(:work_package_custom_field, id: 4242, is_required: false) }
+
+      it "renders no checkmark, but a screen reader text" do
+        expect(rendered_component).not_to have_octicon :check
+        expect(rendered_component).to have_css(".sr-only", text: "This field is optional", visible: :all)
+      end
+    end
+
     context "when the field is contained in forms" do
       let(:form_counts) { { 4242 => 3 } }
 

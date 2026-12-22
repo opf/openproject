@@ -26,18 +26,32 @@
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
-
-module ::Webhooks
+module Webhooks
   module Outgoing
-    module Deliveries
-      class ResponseComponent < ApplicationComponent
-        property :id
-        property :response_headers
-        property :response_body
+    class SelectedProjectsForm < ApplicationForm
+      form do |f|
+        f.project_autocompleter(
+          name: :selected_project_ids,
+          label: I18n.t("webhooks.outgoing.form.selected_project_ids.title"),
+          visually_hide_label: true,
+          invalid: model.errors.include?(:project_ids),
+          validation_message: model.errors.messages_for(:project_ids).to_sentence.presence,
+          autocomplete_options: {
+            multiple: true,
+            focusDirectly: false,
+            with_search_icon: true,
+            model: selected_projects.map { |project| { id: project.id, name: project.name } },
+            inputValue: selected_projects.map(&:id),
+            inputName: "webhook[selected_project_ids]",
+            data: { test_selector: "webhook-selected-projects" }
+          }
+        )
+      end
 
-        def response_body_title
-          model.class.human_attribute_name(:response_body)
-        end
+      private
+
+      def selected_projects
+        @selected_projects ||= model.all_projects? ? [] : model.projects.to_a
       end
     end
   end
