@@ -45,17 +45,37 @@ See COPYRIGHT and LICENSE files for more details.
       variant: :large,
       video: "enterprise/text_assistant.mp4"
     ) do %>
-  <% unless @feature.available? %>
+  <% unless @llm_available %>
     <%= render(
           Primer::Alpha::Banner.new(
             scheme: :warning,
-            icon: :alert,
-            test_selector: "llm-semantic-search--pgvector-unavailable"
+            dismiss_scheme: :remove,
+            mb: 3,
+            test_selector: "semantic-search-llm-disabled-banner"
           )
-        ) do %>
-      <%= link_translate("llm.pgvector.unavailable", links: { docs_url: OpenProject::Llm::Pgvector::DOCS_URL }) %>
+        ) do |banner| %>
+      <% banner.with_action_button(tag: :a, href: ai_landing_path) { t("admin.semantic_searches.show.llm_disabled_button") } %>
+      <%= link_translate(
+            "admin.semantic_searches.show.llm_disabled_warning",
+            links: { llm_settings_url: ai_landing_path },
+            external: false
+          ) %>
     <% end %>
   <% end %>
 
-  <%= render(LlmConnections::SemanticIndexes::BoxComponent.new) %>
+  <% if @llm_available %>
+    <% unless @feature.available? %>
+      <%= render(
+            Primer::Alpha::Banner.new(
+              scheme: :warning,
+              icon: :alert,
+              test_selector: "llm-semantic-search--pgvector-unavailable"
+            )
+          ) do %>
+        <%= link_translate("llm.pgvector.unavailable", links: { docs_url: OpenProject::Llm::Pgvector::DOCS_URL }) %>
+      <% end %>
+    <% end %>
+
+    <%= render(LlmConnections::SemanticIndexes::BoxComponent.new) %>
+  <% end %>
 <% end %>
