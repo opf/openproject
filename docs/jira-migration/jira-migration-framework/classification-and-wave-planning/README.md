@@ -109,12 +109,12 @@ quadrantChart
 
 The points show the typical position of the [showcase pilot and the reference pilot](../design/#pilots). The cluster pilot covers several linked projects and is not assigned to a specific quadrant.
 
-| Quadrant | Description | Waves | Typical path |
-| -------- | ----------- | ----- | ------------ |
+| Quadrant | Description | Waves | Typical path (level 2) |
+| -------- | ----------- | ----- | ---------------------- |
 | **Quick wins** | High parity, low complexity. These projects show early success, and build trust and routine in the migration team. | Early | Relocate |
 | **Predictable large projects** | High parity, high complexity. OpenProject covers the requirements. The challenge lies in scope and coordination. | Middle | Relocate or Remodel |
 | **Rethink** | Low parity, low complexity. Small projects that depend on features which OpenProject solves differently. | Early to middle | Rebuild or Restart |
-| **Critical cases** | Low parity, high complexity. These projects need time for decisions on gaps (workaround, roadmap, replacement tool). | Late | Remodel, Rebuild or Replace |
+| **Critical cases** | Low parity, high complexity. These projects need time for decisions on gaps, for example a workaround or a planned feature. If a critical gap cannot be closed, the level 1 decision changes from Migrate to Replace. | Late | Remodel or Rebuild |
 
 The quadrant suggests a likely [migration path](#level-2-how-is-it-migrated) but does not decide it. For example, a quick win can still be a Restart if the history is not needed.
 

@@ -44,7 +44,7 @@ The Jira Migrator does not import all Jira data. Go through the list of [data th
 - **Accept the loss:** the data is not needed in daily work, or access through the [archive](#before-jira-is-shut-down) is sufficient
 - **Export separately:** the data is exported from Jira before the migration and stored outside of OpenProject
 - **Recreate manually:** the data or configuration is set up again in OpenProject after the migration
-- **Replace:** a different tool covers the use case
+- **Use a different tool:** another tool covers this function, for example test management
 - **Wait:** the project is migrated later because the feature is planned for the Jira Migrator
 
 If an item would block the migration, contact OpenProject before you decide on the migration.
