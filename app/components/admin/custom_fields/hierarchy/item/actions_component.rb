@@ -33,6 +33,7 @@ module Admin
       module Item
         class ActionsComponent < ApplicationComponent
           include OpPrimer::ComponentHelpers
+          include SortableLists::MoveMenu
 
           def initialize(item)
             super
@@ -57,15 +58,8 @@ module Admin
 
             with_item_group(menu) { change_parent_item(menu) }
 
-            with_item_group(menu) do
-              unless first_item?
-                move_to_top_action_item(menu)
-                move_up_action_item(menu)
-              end
-              unless last_item?
-                move_down_action_item(menu)
-                move_to_bottom_action_item(menu)
-              end
+            with_item_group(menu, divider_arguments: { data: { sortable_lists__item_target: "moveDivider" } }) do
+              with_move_items(menu) if item.siblings.any?
             end
 
             with_item_group(menu) { deletion_action_item(menu) }
@@ -74,14 +68,6 @@ module Admin
           private
 
           alias_method :item, :model
-
-          def first_item?
-            item.sort_order == 0
-          end
-
-          def last_item?
-            item.sort_order == item.parent.children.length - 1
-          end
 
           def project_custom_field_context?
             @root.custom_field.is_a?(ProjectCustomField)
@@ -166,74 +152,6 @@ module Admin
               href:,
               content_arguments: { data: { controller: "async-dialog" } }
             ) { it.with_leading_visual_icon(icon: "arrow-switch") }
-          end
-
-          def move_to_top_action_item(menu)
-            form_inputs = [{ name: "new_sort_order", value: 0 }]
-            href = if project_custom_field_context?
-                     move_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     move_custom_field_item_path(custom_field_id, item)
-                   end
-
-            menu.with_item(label: I18n.t(:label_sort_highest),
-                           tag: :button,
-                           href:,
-                           content_arguments: { data: { turbo_frame: ItemsComponent.wrapper_key } },
-                           form_arguments: { method: :post, inputs: form_inputs }) do |item|
-              item.with_leading_visual_icon(icon: "move-to-top")
-            end
-          end
-
-          def move_up_action_item(menu)
-            form_inputs = [{ name: "new_sort_order", value: item.sort_order - 1 }]
-            href = if project_custom_field_context?
-                     move_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     move_custom_field_item_path(custom_field_id, item)
-                   end
-
-            menu.with_item(label: I18n.t(:label_sort_higher),
-                           tag: :button,
-                           href:,
-                           content_arguments: { data: { turbo_frame: ItemsComponent.wrapper_key } },
-                           form_arguments: { method: :post, inputs: form_inputs }) do |item|
-              item.with_leading_visual_icon(icon: "chevron-up")
-            end
-          end
-
-          def move_down_action_item(menu)
-            form_inputs = [{ name: "new_sort_order", value: item.sort_order + 2 }]
-            href = if project_custom_field_context?
-                     move_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     move_custom_field_item_path(custom_field_id, item)
-                   end
-
-            menu.with_item(label: I18n.t(:label_sort_lower),
-                           tag: :button,
-                           href:,
-                           content_arguments: { data: { turbo_frame: ItemsComponent.wrapper_key } },
-                           form_arguments: { method: :post, inputs: form_inputs }) do |item|
-              item.with_leading_visual_icon(icon: "chevron-down")
-            end
-          end
-
-          def move_to_bottom_action_item(menu)
-            form_inputs = [{ name: "new_sort_order", value: item.parent.children.length + 1 }]
-            href = if project_custom_field_context?
-                     move_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     move_custom_field_item_path(custom_field_id, item)
-                   end
-
-            menu.with_item(label: I18n.t(:label_sort_lowest),
-                           tag: :button,
-                           href:,
-                           content_arguments: { data: { turbo_frame: ItemsComponent.wrapper_key } },
-                           form_arguments: { method: :post, inputs: form_inputs }) do |item|
-              item.with_leading_visual_icon(icon: "move-to-bottom")
-            end
           end
 
           def deletion_action_item(menu)

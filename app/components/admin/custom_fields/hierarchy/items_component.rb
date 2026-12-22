@@ -68,14 +68,6 @@ module Admin
           list.sort { |a, b| [a.sort_order.to_i, a.id.to_i] <=> [b.sort_order.to_i, b.id.to_i] }
         end
 
-        def item_header
-          render(Primer::Beta::Breadcrumbs.new(data: { test_selector: "hierarchy-breadcrumbs" })) do |loaf|
-            slices.each do |slice|
-              loaf.with_item(href: slice[:href], target: nil) { slice[:label] }
-            end
-          end
-        end
-
         def blank_icon
           model.root? ? "list-ordered" : "op-arrow-in"
         end
@@ -103,6 +95,65 @@ module Admin
         end
 
         private
+
+        def wrapper_data_attributes
+          {
+            turbo_action: :advance,
+            controller: "sortable-lists",
+            sortable_lists_move_url_template_value: move_url_template,
+            sortable_lists_sortable_lists__list_outlet: "##{wrapper_key} [data-controller~='sortable-lists--list']",
+            sortable_lists_sortable_lists__item_outlet: "##{wrapper_key} [data-controller~='sortable-lists--item']"
+          }
+        end
+
+        # Built from the route helper with a sentinel so relative-URL-root
+        # installations keep working; {id} is expanded client-side.
+        def move_url_template
+          id_placeholder = "__id__"
+          path = if project_custom_field_context?
+                   move_admin_settings_project_custom_field_item_path(root.custom_field_id, id_placeholder)
+                 else
+                   move_custom_field_item_path(root.custom_field_id, id_placeholder)
+                 end
+
+          path.sub(id_placeholder, "{id}")
+        end
+
+        def list_data
+          {
+            controller: "sortable-lists--list",
+            sortable_lists__list_type_value: CustomField::Hierarchy::Item::SORTABLE_LIST_TYPE,
+            sortable_lists__list_id_value: model.id,
+            sortable_lists__list_accepted_type_value: CustomField::Hierarchy::Item::SORTABLE_LIST_TYPE,
+            sortable_lists__list_name_value: list_title,
+            sortable_lists__list_drop_position_value: "start"
+          }
+        end
+
+        def item_data(item)
+          return {} if item.new_record?
+
+          {
+            controller: "sortable-lists--item",
+            sortable_lists__item_id_value: item.id,
+            sortable_lists__item_type_value: CustomField::Hierarchy::Item::SORTABLE_LIST_TYPE,
+            sortable_lists__item_label_value: item.label
+          }
+        end
+
+        def list_title
+          model.root? ? root.custom_field.name : model.label
+        end
+
+        def blank_action_arguments
+          return {} unless items_addable?
+
+          {
+            action_label: I18n.t(:label_value),
+            action_icon: :plus,
+            action_arguments: { href: new_item_path }
+          }
+        end
 
         def project_custom_field_context?
           root.custom_field.is_a?(ProjectCustomField)

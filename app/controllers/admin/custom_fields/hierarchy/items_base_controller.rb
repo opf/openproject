@@ -33,6 +33,9 @@ module Admin
       class ItemsBaseController < ApplicationController
         include OpTurbo::ComponentStream
         include TreeViewFormValues
+        include SortableLists::DropRequestValidation
+
+        configure_drop_request list_type: CustomField::Hierarchy::Item::SORTABLE_LIST_TYPE, list_id_scoped: true
 
         layout :admin_or_frame_layout
 
@@ -89,11 +92,18 @@ module Admin
         end
 
         def move
-          ::CustomFields::Hierarchy::Items::UpdateService
-            .new(user: current_user, model: @active_item)
-            .call(sort_order: params.require(:new_sort_order))
+          sort_order = requested_sort_order
+          return render_move_error(I18n.t(:error_invalid_list_move_anchor)) if sort_order.nil?
 
-          redirect_to action: :show, id: @active_item.parent, status: :see_other
+          call = ::CustomFields::Hierarchy::Items::UpdateService
+            .new(user: current_user, model: @active_item)
+            .call(sort_order:)
+
+          if call.success?
+            render_moved_items
+          else
+            render_move_error(call.errors.full_messages.to_sentence)
+          end
         end
 
         def change_parent
@@ -145,6 +155,25 @@ module Admin
         end
 
         private
+
+        def requested_sort_order
+          return unless valid_drop_request? && drop_params[:list_id] == @active_item.parent_id.to_s
+          return 0 if drop_params[:prev_id] == ""
+
+          anchor_id = Lists::MoveAfterAnchor.canonical_id(drop_params[:prev_id])
+          anchor = @active_item.siblings.find_by(id: anchor_id) if anchor_id
+          anchor.sort_order + 1 if anchor
+        end
+
+        def render_moved_items
+          update_via_turbo_stream(component: ItemsComponent.new(item: @active_item.parent.reload), method: :morph)
+          respond_with_turbo_streams
+        end
+
+        def render_move_error(message)
+          render_error_flash_message_via_turbo_stream(message:)
+          respond_with_turbo_streams(status: :unprocessable_content)
+        end
 
         def create_item_params
           params.expect(custom_field_hierarchy_item: %i[label short weight sort_order])
