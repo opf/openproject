@@ -278,4 +278,60 @@ RSpec.describe OpenProject::SCM::LocalPathValidator do
       it_behaves_like "allowed through"
     end
   end
+
+  describe ".outside_allowed_roots?" do
+    subject { described_class.outside_allowed_roots?(value, allowed_roots) }
+
+    let(:allowed_roots) { ["/srv/external"] }
+
+    context "with a path inside an allowed root" do
+      let(:value) { "/srv/external/repo.git" }
+
+      it { is_expected.to be false }
+    end
+
+    context "with a path outside of the allowed roots" do
+      let(:value) { "/srv/other/repo.git" }
+
+      it { is_expected.to be true }
+    end
+
+    context "with a file URL inside an allowed root" do
+      let(:value) { "file:///srv/external/repo.git" }
+
+      it { is_expected.to be false }
+    end
+
+    context "with a file URL that encodes the path into the authority" do
+      let(:value) { "file://%2fsrv%2fexternal%2frepo.git" }
+
+      it { is_expected.to be true }
+    end
+
+    context "with a path no local path can be derived from" do
+      let(:value) { "~no-such-user/repo.git" }
+
+      it { is_expected.to be true }
+    end
+
+    %w[
+      https://git.example.org/repo.git
+      git://git.example.org/repo.git
+      svn://svn.example.org/repo
+      svn+ssh://svn.example.org/repo
+    ].each do |remote_url|
+      context "with the remote URL #{remote_url} and no allowed roots" do
+        let(:value) { remote_url }
+        let(:allowed_roots) { [] }
+
+        it { is_expected.to be false }
+      end
+    end
+
+    context "with a blank value" do
+      let(:value) { nil }
+
+      it { is_expected.to be false }
+    end
+  end
 end
