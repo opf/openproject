@@ -48,7 +48,7 @@ module Meetings
     end
 
     def call
-      return unless Journal::NotificationConfiguration.active? && meeting.send_emails?
+      return unless Journal::NotificationConfiguration.enabled? && meeting.send_emails?
 
       prepare_changes
 

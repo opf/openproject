@@ -108,7 +108,7 @@ module Import
       Rails.logger.debug { "Setting parent of #{child_wp.id} to #{parent_wp.id}" }
 
       preserving_updated_at(child_wp, parent_wp) do
-        Journal::AggregationConfiguration.with(:from_first) do
+        Journal::SilentUpdateConfiguration.with(:all_snapshots) do
           call = WorkPackages::UpdateService
             .new(user: User.system, model: child_wp, contract_class: EmptyContract)
             .call(parent_id: parent_wp.id)

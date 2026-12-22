@@ -46,8 +46,6 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
-# These hooks make sure journals are properly created and updated with Redmine user detail,
-# notes and associated custom fields
 module Acts::Journalized
   module SaveHooks
     def self.included(base)
@@ -59,33 +57,11 @@ module Acts::Journalized
     end
 
     def save_journals
-      if Journal::AggregationConfiguration.merging?
-        return merge_into_existing_journal
-      end
+      return true if silent_update_snapshots
 
       with_ensured_journal_attributes do
-        create_call = Journals::CreateService
-                      .new(self, @journal_user)
-                      .call(notes: @journal_notes,
-                            internal: @journal_internal,
-                            cause: @journal_cause,
-                            skip_aggregation: @journal_skip_aggregation)
-
-        if create_call.success? && create_call.result
-          OpenProject::Notifications.send(OpenProject::Events::JOURNAL_CREATED,
-                                          changes: previous_changes,
-                                          journal: create_call.result,
-                                          send_notification: Journal::NotificationConfiguration.active?,
-                                          trigger_callbacks: Journal::EventConfiguration.active?)
-        end
-
-        create_call.success?
+        create_journal_and_notify
       end
-    end
-
-    def merge_into_existing_journal
-      target = Journal::AggregationConfiguration.merge_from_first? ? :from_first : :last
-      Journals::MergeSnapshotService.new(self, target:).call.success?
     end
 
     def touch_and_save_journals
@@ -101,6 +77,40 @@ module Acts::Journalized
     end
 
     private
+
+    def silent_update_snapshots
+      snapshot_ids = case Journal::SilentUpdateConfiguration.value
+                     when :all_snapshots
+                       journals.pluck(:data_id)
+                     when :last_snapshot
+                       journals.order(version: :desc).limit(1).pluck(:data_id)
+                     end
+      return false if snapshot_ids.blank?
+
+      attributes = journaled_columns_names.index_with { |column| send(column) }
+      self.class.journal_class.where(id: snapshot_ids).update_all(attributes)
+
+      true
+    end
+
+    def create_journal_and_notify
+      create_call = Journals::CreateService
+                      .new(self, @journal_user)
+                      .call(notes: @journal_notes,
+                            internal: @journal_internal,
+                            cause: @journal_cause,
+                            skip_aggregation: @journal_skip_aggregation)
+
+      if create_call.success? && create_call.result
+        OpenProject::Notifications.send(OpenProject::Events::JOURNAL_CREATED,
+                                        changes: previous_changes,
+                                        journal: create_call.result,
+                                        send_notification: Journal::NotificationConfiguration.enabled?,
+                                        trigger_callbacks: Journal::EventConfiguration.enabled?)
+      end
+
+      create_call.success?
+    end
 
     def with_ensured_journal_attributes
       self.journal_user ||= User.current

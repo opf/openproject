@@ -29,4 +29,7 @@
 
 # Controls whether notifications are sent out for created journals.
 class Journal::NotificationConfiguration < Journal::Configuration
+  class << self
+    def enabled? = value == true
+  end
 end

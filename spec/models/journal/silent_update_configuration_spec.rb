@@ -29,43 +29,36 @@
 
 require "spec_helper"
 
-RSpec.describe Journal::AggregationConfiguration do
+RSpec.describe Journal::SilentUpdateConfiguration do
   describe ".with" do
     it "raises ArgumentError for invalid modes" do
       expect { described_class.with(:invalid) { nil } }.to raise_error(ArgumentError, /Invalid mode/)
     end
 
-    it "accepts :from_first mode" do
-      expect { described_class.with(:from_first) { nil } }.not_to raise_error
+    it "accepts :all_snapshots mode" do
+      expect { described_class.with(:all_snapshots) { nil } }.not_to raise_error
     end
 
-    it "accepts :to_last mode" do
-      expect { described_class.with(:to_last) { nil } }.not_to raise_error
+    it "accepts :last_snapshot mode" do
+      expect { described_class.with(:last_snapshot) { nil } }.not_to raise_error
     end
 
-    it "sets the mode within the block for :from_first" do
-      described_class.with(:from_first) do
-        expect(described_class.mode).to eq(:from_first)
-        expect(described_class.merge_from_first?).to be true
-        expect(described_class.merge_to_last?).to be false
-        expect(described_class.merging?).to be true
+    it "sets the mode within the block for :all_snapshots" do
+      described_class.with(:all_snapshots) do
+        expect(described_class.value).to eq(:all_snapshots)
       end
     end
 
-    it "sets the mode within the block for :to_last" do
-      described_class.with(:to_last) do
-        expect(described_class.mode).to eq(:to_last)
-        expect(described_class.merge_from_first?).to be false
-        expect(described_class.merge_to_last?).to be true
-        expect(described_class.merging?).to be true
+    it "sets the mode within the block for :last_snapshot" do
+      described_class.with(:last_snapshot) do
+        expect(described_class.value).to eq(:last_snapshot)
       end
     end
 
     it "resets the mode after the block" do
-      described_class.with(:from_first) { nil }
+      described_class.with(:all_snapshots) { nil }
 
-      expect(described_class.mode).to be_nil
-      expect(described_class.merging?).to be false
+      expect(described_class.value).to be_nil
     end
 
     context "with nested calls" do
@@ -76,22 +69,22 @@ RSpec.describe Journal::AggregationConfiguration do
       end
 
       it "keeps the outer mode and logs a warning for different inner mode" do
-        described_class.with(:from_first) do
-          described_class.with(:to_last) do
-            expect(described_class.mode).to eq(:from_first)
+        described_class.with(:all_snapshots) do
+          described_class.with(:last_snapshot) do
+            expect(described_class.value).to eq(:all_snapshots)
           end
         end
 
         expect(logged_messages).to include(
-          "Ignoring setting journal aggregation configuration to 'to_last' " \
-          "as a parent block already set it to from_first"
+          "Ignoring setting journal silent update configuration to 'last_snapshot' " \
+          "as a parent block already set it to all_snapshots"
         )
       end
 
       it "does not log a warning when inner mode matches outer mode" do
-        described_class.with(:from_first) do
-          described_class.with(:from_first) do
-            expect(described_class.mode).to eq(:from_first)
+        described_class.with(:all_snapshots) do
+          described_class.with(:all_snapshots) do
+            expect(described_class.value).to eq(:all_snapshots)
           end
         end
 

@@ -57,35 +57,35 @@ class Journal::Configuration
       end
     end
 
-    def active?
-      @active ||= Concurrent::ThreadLocalVar.new(default_value)
-      @active.value
+    def value
+      @value ||= Concurrent::ThreadLocalVar.new(default_value)
+      @value.value
     end
 
     protected
 
-    def with_first(value)
-      old_value = active?
+    def with_first(new_value)
+      old_value = value
       self.already_set = true
-      self.active = value
+      self.value = new_value
 
       yield
     ensure
-      self.active = old_value
+      self.value = old_value
       self.already_set = false
     end
 
-    def log_warning(value)
-      return if active? == value
+    def log_warning(new_value)
+      return if value == new_value
 
       Rails.logger.debug do
-        "Ignoring setting #{configuration_name} to '#{value}' " \
-          "as a parent block already set it to #{active?}"
+        "Ignoring setting #{configuration_name} to '#{new_value}' " \
+          "as a parent block already set it to #{value}"
       end
     end
 
-    def active=(value)
-      @active.value = value
+    def value=(new_value)
+      @value.value = new_value
     end
 
     def already_set?

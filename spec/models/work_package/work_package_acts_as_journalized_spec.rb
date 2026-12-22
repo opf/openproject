@@ -1732,6 +1732,55 @@ RSpec.describe WorkPackage do
                        },
                        expect_new_journal: true
     end
+
+    context "with Journal::SilentUpdateConfiguration",
+            with_settings: { journal_aggregation_time_minutes: 0 } do
+      shared_let(:parent_work_package) { create(:work_package) }
+
+      let(:work_package) do
+        create(:work_package, subject: "Original subject").tap do |wp|
+          wp.update!(subject: "Updated subject")
+        end
+      end
+
+      context "with :all_snapshots mode" do
+        it "updates all journals' data snapshots without creating a new journal" do
+          work_package.update_column(:parent_id, parent_work_package.id)
+
+          Journal::SilentUpdateConfiguration.with(:all_snapshots) do
+            expect { work_package.save! }.not_to change { work_package.journals.count }
+          end
+
+          work_package.journals.reload.each do |journal|
+            expect(journal.data.reload.parent_id).to eq(parent_work_package.id)
+          end
+        end
+      end
+
+      context "with :last_snapshot mode" do
+        it "updates only the last journal's data snapshot without creating a new journal" do
+          work_package.update_column(:parent_id, parent_work_package.id)
+
+          Journal::SilentUpdateConfiguration.with(:last_snapshot) do
+            expect { work_package.save! }.not_to change { work_package.journals.count }
+          end
+
+          last_journal = work_package.journals.order(version: :desc).first
+          expect(last_journal.data.reload.parent_id).to eq(parent_work_package.id)
+        end
+      end
+
+      context "when no snapshots to update (e.g. creating a new work package)" do
+        it "falls back to creating the initial journal" do
+          Journal::SilentUpdateConfiguration.with(:all_snapshots) do
+            work_package = create(:work_package, subject: "New work package")
+
+            expect(work_package.journals.count).to eq(1)
+            expect(work_package.journals.first.data.subject).to eq("New work package")
+          end
+        end
+      end
+    end
   end
 
   describe "#destroy" do

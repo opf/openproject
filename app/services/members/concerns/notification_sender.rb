@@ -50,7 +50,7 @@ module Members::Concerns::NotificationSender
       # Because this class is mixed in in a service using around_call hook, it
       # can not rely on Service#perform method setting the send_notifications
       # configuration. It would be nice to unify both.
-      params.fetch(:send_notifications, Journal::NotificationConfiguration.active?)
+      params.fetch(:send_notifications, Journal::NotificationConfiguration.enabled?)
     end
 
     def event_type

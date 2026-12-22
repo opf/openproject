@@ -30,4 +30,7 @@
 # Controls whether event callbacks (workflows, aggregation jobs) are triggered
 # for created/updated journals.
 class Journal::EventConfiguration < Journal::Configuration
+  class << self
+    def enabled? = value == true
+  end
 end

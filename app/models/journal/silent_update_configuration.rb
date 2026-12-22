@@ -27,25 +27,34 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# Controls how changes are journalized.
+# Updates journal data snapshots without creating new journal entries.
 #
-# By default, changes create a new journal entry. This configuration allows
-# merging changes into existing journals instead:
+# Use this during imports or migrations to control how changes appear in
+# the activity log.
 #
-#   # Merge changes into all existing journals (from first to last)
-#   Journal::AggregationConfiguration.with(:from_first) do
-#     work_package.update(parent_id: parent.id)
-#   end
+# Modes:
 #
-#   # Merge changes into the last journal only
-#   Journal::AggregationConfiguration.with(:to_last) do
+#   :all_snapshots - Updates ALL existing snapshots. The change will NOT
+#                    appear in the activity because all journals will have
+#                    the same value (no diff between them).
+#
+#   :last_snapshot - Updates only the LAST snapshot. The change WILL appear
+#                    in the last activity entry as a diff between the last
+#                    journal and its predecessor.
+#
+# Examples:
+#
+#   # Change does not appear in activity entries
+#   Journal::SilentUpdateConfiguration.with(:all_snapshots) do
 #     work_package.update(some_attribute: value)
 #   end
 #
-# When merging, no new journal is created. Instead, the target journal(s)'
-# data snapshot(s) are updated to reflect the current state of the journable.
-class Journal::AggregationConfiguration < Journal::Configuration
-  MODES = %i[from_first to_last].freeze
+#   # Change appears in the last activity entry
+#   Journal::SilentUpdateConfiguration.with(:last_snapshot) do
+#     work_package.update(some_attribute: value)
+#   end
+class Journal::SilentUpdateConfiguration < Journal::Configuration
+  MODES = %i[all_snapshots last_snapshot].freeze
 
   class << self
     def default_value = nil
@@ -54,22 +63,6 @@ class Journal::AggregationConfiguration < Journal::Configuration
       raise ArgumentError, "Invalid mode: #{mode}. Must be one of: #{MODES.join(', ')}" unless MODES.include?(mode)
 
       super
-    end
-
-    def mode
-      active?
-    end
-
-    def merge_from_first?
-      mode == :from_first
-    end
-
-    def merge_to_last?
-      mode == :to_last
-    end
-
-    def merging?
-      mode.present?
     end
   end
 end

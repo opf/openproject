@@ -52,7 +52,7 @@ RSpec.describe Import::JiraAddMigrationJournalsJob do
       expect(work_package.journals.count).to eq(journal_count_before + 1)
     end
 
-    it "creates the journal with CausedByImport migrated cause" do
+    it "creates the journal with 'migrated import' cause" do
       add_migration_journals
 
       work_package = WorkPackage.find("DPPP-6")
