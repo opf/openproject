@@ -32,6 +32,7 @@ import { TextDisplayField } from 'core-app/shared/components/fields/display/fiel
 import { WorkPackageViewTimelineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-timeline.service';
 import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
+import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { WorkPackageChangeset } from 'core-app/features/work-packages/components/wp-edit/work-package-changeset';
 import { buildWorkPackage } from '../../../wp-fast-table/testing/work-package-fixture';
 import { configureTimelineTesting, mountTimeline } from '../testing/timeline-harness';
@@ -245,6 +246,23 @@ describe('TimelineCellRenderer', () => {
       expect(tooltip).not.toBeNull();
       expect(tooltip).toHaveTextContent(`Previous dates: ${moment('2026-11-03').format('L')} - ${moment('2026-11-06').format('L')}`);
       expect(mount.side.querySelector('.baseline-connector')).toBeNull();
+    });
+
+    it('formats the baseline tooltip dates in the user date format', () => {
+      activateBaseline();
+      stubTranslations({ 'js.work_packages.baseline.previous_dates_tooltip': 'Previous dates: %{start_date} - %{finish_date}' });
+      const configuration = mount.injector.get(ConfigurationService);
+      vi.spyOn(configuration, 'dateFormatPresent').mockReturnValue(true);
+      vi.spyOn(configuration, 'dateFormat').mockReturnValue('DD.MM.YYYY');
+      const renderInfo = baselineInfo({ startDate: '2026-11-03', dueDate: '2026-11-06' });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+
+      const baselineBar = mount.side.querySelector<HTMLElement>('.baseline-bar')!;
+      const tooltip = mount.side.querySelector(`tool-tip[for="${baselineBar.id}"]`);
+      expect(tooltip).toHaveTextContent('Previous dates: 03.11.2026 - 06.11.2026');
     });
 
     it('connects the baseline bar to the current bar when the baseline lies fully in the past', () => {
