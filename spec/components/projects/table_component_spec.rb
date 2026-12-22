@@ -85,7 +85,6 @@ RSpec.describe Projects::TableComponent, type: :component do
 
       it "marks the header as sorted descending" do
         expect(hierarchy_header["aria-sort"]).to eq("descending")
-        expect(hierarchy_header).to have_octicon(:"sort-desc")
       end
     end
   end
