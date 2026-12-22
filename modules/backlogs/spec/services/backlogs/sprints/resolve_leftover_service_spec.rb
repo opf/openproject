@@ -258,4 +258,22 @@ RSpec.describe Backlogs::Sprints::ResolveLeftoverService do
       expect(completed_jobs.map { it["arguments"].last }).to all(be(false))
     end
   end
+
+  context "when the destination sprint has a lower id than the leftover sprint" do
+    shared_let(:earlier_sprint) { create(:sprint, project:) }
+
+    subject(:result) { instance.call(action: "move_to_sprint", move_to_sprint_id: earlier_sprint.id) }
+
+    it "locks both sprints in id order, like batch moves do", :aggregate_failures do
+      locked_sprints = []
+      allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_wrap_original do |lock, entry, *args, &block|
+        locked_sprints << entry if entry.is_a?(Sprint)
+        lock.call(entry, *args, &block)
+      end
+
+      expect(result).to be_success
+      expect(earlier_sprint.id).to be < leftover_sprint.id
+      expect(locked_sprints.uniq.first).to eq(earlier_sprint)
+    end
+  end
 end

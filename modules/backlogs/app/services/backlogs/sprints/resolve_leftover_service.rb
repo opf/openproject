@@ -42,6 +42,12 @@ class Backlogs::Sprints::ResolveLeftoverService < BaseServices::BaseContracted
 
   protected
 
+  # BatchMoveLocks locks this sprint together with the destination, ordered like batch moves do.
+  # Locking this sprint up front, as the default context would, could deadlock with a batch move.
+  def service_context(send_notifications:, &)
+    in_user_context(send_notifications:, &)
+  end
+
   def validate_params
     self.contract_options = contract_options.merge(destination:)
 
