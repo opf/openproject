@@ -3,6 +3,13 @@
     <table class="generic-table">
       <thead>
         <tr>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Hierarchy", order: :asc, padded: false) do %>
+            <a href="?sortBy=hierarchy" class="table-header-cell--action">
+              <%= render Primer::Beta::Octicon.new(icon: :"op-hierarchy") %>
+              <span class="sr-only">Hierarchy</span>
+              <%= render OpPrimer::TableHeaderCellComponent::SortIndicatorComponent.new(order: :asc) %>
+            </a>
+          <% end %>
           <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Name", order: :desc, padded: false) do %>
             <%= render Primer::Alpha::ActionMenu.new(menu_id: "sort-header-preview-menu", display: :flex, flex: 1) do |menu| %>
               <% menu.with_show_button(
@@ -24,6 +31,7 @@
       </thead>
       <tbody>
         <tr>
+          <td></td>
           <td>Name value</td>
         </tr>
       </tbody>

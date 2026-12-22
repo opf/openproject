@@ -32,15 +32,13 @@ module OpPrimer
   class TableHeaderCellComponentPreview < ViewComponent::Preview
     # Sortable headers render a link that fills the header cell and highlights on hover.
     # The header the table is currently sorted by shows the sort direction. Headers
-    # without a `href` cannot be sorted and render their caption without a link. An
-    # `icon` is shown in front of the caption.
+    # without a `href` cannot be sorted and render their caption without a link.
     # @label Default
     def default
       render_with_template(
         template: "op_primer/table_header_cell_component_preview/table",
         locals: {
           headers: [
-            OpPrimer::TableHeaderCellComponent.new(caption: "Hierarchy", icon: :"op-hierarchy", href: "#"),
             OpPrimer::TableHeaderCellComponent.new(caption: "Name", href: "#", order: :asc),
             OpPrimer::TableHeaderCellComponent.new(caption: "Status", href: "#"),
             OpPrimer::TableHeaderCellComponent.new(caption: "Created on", href: "#"),
@@ -51,8 +49,11 @@ module OpPrimer
     end
 
     # Content passed as a block replaces the caption and the sort indicator, for
-    # example an action menu. An interactive element in the content with the
-    # `table-header-cell--action` class fills the header and highlights on hover.
+    # example an action menu or an icon-only sort link. Pass `padded: false` and give
+    # the interactive element in the content the `table-header-cell--action` class, so
+    # that it fills the header and highlights on hover. Keep passing the `caption`, for
+    # the header's accessible name, and the `order`, for its `aria-sort` state; render
+    # the `SortIndicatorComponent` in the content to show the sort direction.
     # @label With custom content
     def with_custom_content
       render_with_template(template: "op_primer/table_header_cell_component_preview/with_custom_content")
@@ -62,16 +63,14 @@ module OpPrimer
     # @param caption [String]
     # @param sortable [Boolean]
     # @param order [Symbol] select [none, asc, desc]
-    # @param icon [Symbol] select [none, op-hierarchy, star-fill]
-    def playground(caption: "Name", sortable: true, order: :none, icon: :none)
+    def playground(caption: "Name", sortable: true, order: :none)
       render_with_template(
         template: "op_primer/table_header_cell_component_preview/table",
         locals: {
           headers: [
             OpPrimer::TableHeaderCellComponent.new(caption:,
                                                    href: sortable ? "#" : nil,
-                                                   order: order.to_sym == :none ? nil : order,
-                                                   icon: icon.to_sym == :none ? nil : icon.to_sym)
+                                                   order: order.to_sym == :none ? nil : order)
           ]
         }
       )

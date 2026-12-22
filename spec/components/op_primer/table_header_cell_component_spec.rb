@@ -142,31 +142,6 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     end
   end
 
-  context "with an icon" do
-    let(:arguments) { { caption: "Hierarchy", icon: :"op-hierarchy", href: "/projects?sort=lft", order: :asc } }
-
-    it "shows the icon in front of the visible caption and the sort indicator" do
-      expect(rendered).to have_css("th[aria-label='Hierarchy'][aria-sort='ascending'] > a.table-header-cell--action")
-      expect(rendered).to have_css(".table-header-cell--content > .table-header-cell--icon.octicon-op-hierarchy")
-      expect(rendered).to have_css(".table-header-cell--content", exact_text: "Hierarchy", normalize_ws: true)
-      expect(rendered).to have_no_css(".sr-only")
-      expect(rendered).to have_octicon(:"sort-asc")
-    end
-
-    it "keeps the action's padding" do
-      expect(rendered).to have_no_css(".table-header-cell--action_no-padding")
-    end
-
-    context "with content" do
-      let(:arguments) { { caption: "Hierarchy", icon: :"op-hierarchy" } }
-      let(:content) { "Custom content" }
-
-      it "raises an error" do
-        expect { rendered }.to raise_error(ArgumentError, /icon cannot wrap custom content/)
-      end
-    end
-  end
-
   context "with padded: false" do
     let(:arguments) { { caption: "Name", padded: false } }
 

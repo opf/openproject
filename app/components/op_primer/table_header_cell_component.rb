@@ -33,13 +33,12 @@ module OpPrimer
 
     attr_reader :caption
 
-    def initialize(caption: nil, href: nil, order: nil, icon: nil, padded: true, link_arguments: {}, **th_arguments)
+    def initialize(caption: nil, href: nil, order: nil, padded: true, link_arguments: {}, **th_arguments)
       super()
 
       @caption = caption
       @href = href
       @order = order&.to_sym
-      @icon = icon
       @padded = padded
       @link_arguments = link_arguments
       @th_arguments = th_arguments
@@ -50,12 +49,11 @@ module OpPrimer
 
     def before_render
       raise ArgumentError, "a header with a href cannot wrap custom content" if @href && content?
-      raise ArgumentError, "a header with an icon cannot wrap custom content" if @icon && content?
     end
 
     private
 
-    attr_reader :href, :order, :icon
+    attr_reader :href, :order
 
     # The caption is the header cell's explicit accessible name. Without it, the name is
     # derived from the cell's contents, which can include an action menu's trigger text and

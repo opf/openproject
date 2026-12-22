@@ -31,7 +31,6 @@ See COPYRIGHT and LICENSE files for more details.
     <% if content? %>
       <%= content %>
     <% else %>
-      <% if icon %><%= render Primer::Beta::Octicon.new(icon:, classes: "table-header-cell--icon") %><% end %>
       <span class="table-header-cell--caption"><%= caption %></span><%= render SortIndicatorComponent.new(order:) %>
     <% end %>
   </div>
