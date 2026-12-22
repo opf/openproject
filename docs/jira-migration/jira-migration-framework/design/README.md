@@ -11,24 +11,24 @@ keywords: Jira migration framework, Design phase, implementation plan, test migr
 **Plan and validate:** How exactly do we implement the migration, and does it work in practice?
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045'}}}%%
+%%{init: {'theme':'base', 'flowchart': {'padding':6, 'nodeSpacing':30, 'rankSpacing':30}, 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
-    P1["<b>1. Discover</b>"]
-    G1{{"Go/no-go decision"}}
-    P2["<b>2. Design</b>"]
-    G2{{"Plan approval"}}
-    P3["<b>3. Deliver</b>"]
-    G3{{"Project acceptance"}}
+    P1["<div style='width:112px;height:72px;padding-top:0px'><b>1. Discover</b><br/>Analyze<br/>and decide</div>"]
+    G1{{"<div style='width:88px;height:63px;padding-top:15px'>Go/no-go<br/>decision</div>"}}
+    P2["<div style='width:112px;height:72px;padding-top:0px'><b>2. Design</b><br/>Plan and<br/>validate</div>"]
+    G2{{"<div style='width:88px;height:63px;padding-top:15px'>Plan<br/>approval</div>"}}
+    P3["<div style='width:112px;height:72px;padding-top:0px'><b>3. Deliver</b><br/>Migrate and<br/>hand over</div>"]
+    G3{{"<div style='width:88px;height:63px;padding-top:15px'>Project<br/>acceptance</div>"}}
 
     P1 --> G1 --> P2 --> G2 --> P3 --> G3
 
-    classDef current fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef design fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
     classDef gate fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
-    classDef other fill:#E7EEFC,stroke:#AFC6F4,stroke-width:1px,color:#3270DB;
+    classDef faded fill:#E7EEFC,stroke:#AFC6F4,stroke-width:1px,color:#3270DB;
 
-    class P2 current
+    class P2 design
     class G2 gate
-    class P1,G1,P3,G3 other
+    class P1,G1,P3,G3 faded
 ```
 
 | Main result | Phase completion |
@@ -51,25 +51,25 @@ Create a complete implementation plan that has been validated in pilots, and pre
 The [three pilots](#pilots) are the central part of this phase. In the pilots, teams do their real daily work in OpenProject for the first time. This shows whether the plan holds up in practice, and the findings turn a draft into a reliable implementation plan.
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
+%%{init: {'theme':'base', 'flowchart': {'padding':6, 'nodeSpacing':30, 'rankSpacing':30}, 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
-    T["<b>Preparation</b><br/>Mapping and<br/>test migrations"]
-    S["<b>Showcase pilot</b><br/>Create enthusiasm"]
-    R["<b>Reference pilot</b><br/>Validate the plan for<br/>typical projects"]
-    C["<b>Cluster pilot</b><br/>Validate cross-project<br/>use cases"]
-    P{{"Implementation<br/>plan approval"}}
+    T["<div style='width:188px;height:72px;padding-top:0px'><b>Preparation</b><br/>Mapping and<br/>test migrations</div>"]
+    S["<div style='width:188px;height:60px;padding-top:12px'><b>Showcase pilot</b><br/>Create enthusiasm</div>"]
+    R["<div style='width:188px;height:72px;padding-top:0px'><b>Reference pilot</b><br/>Validate the plan for<br/>typical projects</div>"]
+    C["<div style='width:188px;height:72px;padding-top:0px'><b>Cluster pilot</b><br/>Validate cross-project<br/>use cases</div>"]
+    P{{"<div style='width:164px;height:63px;padding-top:15px'>Plan<br/>approval</div>"}}
 
     T --> S
     S --> R & C
     R & C --> P
 
-    classDef light fill:#E7EEFC,stroke:#0F41B5,stroke-width:1px,color:#0F41B5;
-    classDef primary fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
-    classDef green fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
+    classDef preparation fill:#E7EEFC,stroke:#0F41B5,stroke-width:1px,color:#0F41B5;
+    classDef design fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef gate fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
 
-    class T light
-    class S,R,C primary
-    class P green
+    class T preparation
+    class S,R,C design
+    class P gate
 ```
 
 ## Activities

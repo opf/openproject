@@ -11,24 +11,24 @@ keywords: Jira migration framework, Deliver phase, migration waves, cutover, hyp
 **Migrate and hand over:** How do we bring all teams safely into regular operation?
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045'}}}%%
+%%{init: {'theme':'base', 'flowchart': {'padding':6, 'nodeSpacing':30, 'rankSpacing':30}, 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
-    P1["<b>1. Discover</b>"]
-    G1{{"Go/no-go decision"}}
-    P2["<b>2. Design</b>"]
-    G2{{"Plan approval"}}
-    P3["<b>3. Deliver</b>"]
-    G3{{"Project acceptance"}}
+    P1["<div style='width:112px;height:72px;padding-top:0px'><b>1. Discover</b><br/>Analyze<br/>and decide</div>"]
+    G1{{"<div style='width:88px;height:63px;padding-top:15px'>Go/no-go<br/>decision</div>"}}
+    P2["<div style='width:112px;height:72px;padding-top:0px'><b>2. Design</b><br/>Plan and<br/>validate</div>"]
+    G2{{"<div style='width:88px;height:63px;padding-top:15px'>Plan<br/>approval</div>"}}
+    P3["<div style='width:112px;height:72px;padding-top:0px'><b>3. Deliver</b><br/>Migrate and<br/>hand over</div>"]
+    G3{{"<div style='width:88px;height:63px;padding-top:15px'>Project<br/>acceptance</div>"}}
 
     P1 --> G1 --> P2 --> G2 --> P3 --> G3
 
-    classDef current fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef deliver fill:#0E2045,stroke:#0E2045,stroke-width:1px,color:#FFFFFF;
     classDef gate fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
-    classDef other fill:#E7EEFC,stroke:#AFC6F4,stroke-width:1px,color:#3270DB;
+    classDef faded fill:#E7EEFC,stroke:#AFC6F4,stroke-width:1px,color:#3270DB;
 
-    class P3 current
+    class P3 deliver
     class G3 gate
-    class P1,G1,P2,G2 other
+    class P1,G1,P2,G2 faded
 ```
 
 | Main result | Phase completion |
@@ -44,20 +44,20 @@ Carry out the migration in waves, enable all users, establish regular operation 
 Every wave follows the same cycle. The findings from one wave improve the next.
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
+%%{init: {'theme':'base', 'flowchart': {'padding':6, 'nodeSpacing':30, 'rankSpacing':30}, 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
-    A["<b>Preparation</b><br/>Communication, training,<br/>data clean-up"]
-    B["<b>Migration</b><br/>Data and<br/>configuration"]
-    C["<b>Validation</b><br/>Acceptance by<br/>business unit"]
-    D["<b>Cutover</b><br/>Jira projects<br/>read-only"]
-    E["<b>Hypercare</b><br/>Intensive<br/>support"]
+    A["<div style='width:140px;height:72px;padding-top:0px'><b>Preparation</b><br/>Communication,<br/>training, clean-up</div>"]
+    B["<div style='width:140px;height:72px;padding-top:0px'><b>Migration</b><br/>Data and<br/>configuration</div>"]
+    C["<div style='width:140px;height:72px;padding-top:0px'><b>Validation</b><br/>Acceptance by<br/>business unit</div>"]
+    D["<div style='width:140px;height:72px;padding-top:0px'><b>Cutover</b><br/>Jira projects<br/>read-only</div>"]
+    E["<div style='width:140px;height:72px;padding-top:0px'><b>Hypercare</b><br/>Intensive<br/>support</div>"]
 
     A --> B --> C --> D --> E
     E -. "Lessons learned feed into the next wave" .-> A
 
-    classDef primary fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef deliver fill:#0E2045,stroke:#0E2045,stroke-width:1px,color:#FFFFFF;
 
-    class A,B,C,D,E primary
+    class A,B,C,D,E deliver
 ```
 
 The [standard checks](../checklists/#standard-checks-after-each-migration) are carried out during validation. The [go-live criteria](../checklists/#go-live-criteria) determine whether the cutover can take place. Defects that do not block the cutover are added to a follow-up list and fixed during hypercare.

@@ -19,76 +19,41 @@ As a guideline, a migration takes about one to two years, including buffers. To 
 > [!TIP]
 > **Small migrations:** If you only move a few projects with simple workflows and no critical apps, you usually do not need the full framework. Use the [organizational checklists](./checklists/) together with the technical checklists of the Jira Migrator.
 
-| Topic                                           | Content                                                            |
-| ----------------------------------------------- | ------------------------------------------------------------------ |
-| [Guiding principles](#guiding-principles)       | The principles behind the framework                                |
-| [The three phases](#the-three-phases)           | How the phases build on each other, including duration and buffers |
-| [Across all phases](#across-all-phases)         | Classification, wave planning and cross-project use cases          |
-| [Get support](#get-support)                     | Consulting and partners                                            |
-| [Related documentation](#related-documentation) | Checklists, Jira Migrator and FAQ                                  |
-
-## Guiding principles
-
-- **Understand first, then decide.** Each phase ends with a gate at which you make a deliberate decision on how to proceed.
-- **Validate before scaling.** Phase 3 executes a plan that was tested under real conditions in phase 2.
-- **Ways of working, not just data.** The focus is on feature parity and on whether OpenProject works for the workflows of your teams.
-- **Portfolio view.** Projects, dependencies and cross-project use cases are planned together.
-- **Bring people along.** Key users, change management and communication are part of every phase.
+| Topic                                           | Content                                                        |
+| ----------------------------------------------- | -------------------------------------------------------------- |
+| [The three phases](#the-three-phases)           | How the phases build on each other, and what each one delivers |
+| [Timeline](#timeline)                           | How long a migration takes, and how to plan buffers            |
+| [Across all phases](#across-all-phases)         | Classification, wave planning and cross-project use cases      |
+| [Guiding principles](#guiding-principles)       | The principles behind the framework                            |
+| [Get support](#get-support)                     | Consulting and partners                                        |
+| [Related documentation](#related-documentation) | Checklists, Jira Migrator and FAQ                              |
 
 ## The three phases
 
 The phases build on each other. Discover creates a sound basis for decision-making. Design turns it into a complete implementation plan that has been validated in pilots. Deliver executes this plan in waves and moves OpenProject into regular operation.
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
+%%{init: {'theme':'base', 'flowchart': {'padding':6, 'nodeSpacing':30, 'rankSpacing':30}, 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
-    P1["<b>Phase 1: Discover</b><br/>Analyze and decide"]
-    G1{{"Go/no-go<br/>decision"}}
-    P2["<b>Phase 2: Design</b><br/>Plan and validate"]
-    G2{{"Implementation<br/>plan approval"}}
-    P3["<b>Phase 3: Deliver</b><br/>Migrate and hand over"]
-    G3{{"Formal project<br/>acceptance"}}
+    P1["<div style='width:112px;height:72px;padding-top:0px'><b>1. Discover</b><br/>Analyze<br/>and decide</div>"]
+    G1{{"<div style='width:88px;height:63px;padding-top:15px'>Go/no-go<br/>decision</div>"}}
+    P2["<div style='width:112px;height:72px;padding-top:0px'><b>2. Design</b><br/>Plan and<br/>validate</div>"]
+    G2{{"<div style='width:88px;height:63px;padding-top:15px'>Plan<br/>approval</div>"}}
+    P3["<div style='width:112px;height:72px;padding-top:0px'><b>3. Deliver</b><br/>Migrate and<br/>hand over</div>"]
+    G3{{"<div style='width:88px;height:63px;padding-top:15px'>Project<br/>acceptance</div>"}}
 
     P1 --> G1 --> P2 --> G2 --> P3 --> G3
 
-    classDef medium fill:#3270DB,stroke:#3270DB,stroke-width:1px,color:#FFFFFF;
-    classDef primary fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
-    classDef navy fill:#0E2045,stroke:#0E2045,stroke-width:1px,color:#FFFFFF;
-    classDef green fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
+    classDef discover fill:#3270DB,stroke:#3270DB,stroke-width:1px,color:#FFFFFF;
+    classDef design fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef deliver fill:#0E2045,stroke:#0E2045,stroke-width:1px,color:#FFFFFF;
+    classDef gate fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
 
-    class P1 medium
-    class P2 primary
-    class P3 navy
-    class G1,G2,G3 green
+    class P1 discover
+    class P2 design
+    class P3 deliver
+    class G1,G2,G3 gate
 ```
-
-The following diagram shows how the phases relate to each other in length. With buffers, a migration takes about one to two years in total, depending on the size and complexity of your Jira environment.
-
-```mermaid
-%%{init: {'theme':'base'}}%%
-block-beta
-    columns 20
-    P1["Phase 1<br/>Discover"]:2
-    B1["Buffer"]:1
-    P2["Phase 2<br/>Design"]:4
-    B2["Buffer"]:1
-    P3["Phase 3<br/>Deliver"]:12
-    X["Cross-project use cases"]:20
-
-    classDef light fill:#D6E2FA,stroke:#0F41B5,stroke-width:1px;
-    classDef medium fill:#AFC6F4,stroke:#0F41B5,stroke-width:1px;
-    classDef strong fill:#86A7EE,stroke:#0F41B5,stroke-width:1px;
-    classDef buffer fill:#D5EFDC,stroke:#1F883D,stroke-width:1px;
-    classDef cross fill:#FFFFFF,stroke:#0F41B5,stroke-width:1px;
-
-    class P1 light
-    class P2 medium
-    class P3 strong
-    class B1,B2 buffer
-    class X cross
-```
-
-The buffers between the waves are part of phase 3. [Cross-project use cases](./cross-project-use-cases/) are a workstream that runs alongside all phases.
 
 | Phase | Key question | Main result | Phase completion |
 | ----- | ------------ | ----------- | ---------------- |
@@ -96,7 +61,37 @@ The buffers between the waves are part of phase 3. [Cross-project use cases](./c
 | [2. Design](./design/)<br>Plan and validate | How exactly do we implement the migration, and does it work in practice? | Implementation plan for phase 3, validated in [three pilots](./design/#pilots), and infrastructure that is ready for operation | Approval of the implementation plan |
 | [3. Deliver](./deliver/)<br>Migrate and hand over | How do we bring all teams safely into regular operation? | Migrated and enabled organization, with Jira shut down | Formal project acceptance |
 
-The total duration, the proportions of the phases and all criteria are guidelines. They are adapted to your specific situation during phase 1.
+## Timeline
+
+With buffers, a migration takes about one to two years in total, depending on the size and complexity of your Jira environment. The following diagram shows how the phases relate to each other in length:
+
+```mermaid
+%%{init: {'theme':'base'}}%%
+block-beta
+    columns 20
+    P1["<span style='color:#FFFFFF'>Phase 1<br/>Discover</span>"]:2
+    B1["Buffer"]:1
+    P2["<span style='color:#FFFFFF'>Phase 2<br/>Design</span>"]:4
+    B2["Buffer"]:1
+    P3["<span style='color:#FFFFFF'>Phase 3<br/>Deliver</span>"]:12
+    X["Cross-project use cases"]:20
+
+    classDef discover fill:#3270DB,stroke:#3270DB,stroke-width:1px;
+    classDef design fill:#0F41B5,stroke:#0F41B5,stroke-width:1px;
+    classDef deliver fill:#0E2045,stroke:#0E2045,stroke-width:1px;
+    classDef buffer fill:#D5EFDC,stroke:#1F883D,stroke-width:1px;
+    classDef cross fill:#FFFFFF,stroke:#0F41B5,stroke-width:1px;
+
+    class P1 discover
+    class P2 design
+    class P3 deliver
+    class B1,B2 buffer
+    class X cross
+```
+
+The buffers between the waves are part of phase 3. [Cross-project use cases](./cross-project-use-cases/) are a workstream that runs alongside all phases.
+
+The total duration and the proportions of the phases are guidelines. They are adapted to your specific situation during phase 1.
 
 ### Plan buffers
 
@@ -110,6 +105,14 @@ Two topics are not limited to a single phase:
 
 - **[Project classification and wave planning](./classification-and-wave-planning/)** determines whether, how and when each project is migrated. It starts with an initial assessment in Discover, is finalized in Design and is refined after each wave in Deliver.
 - **[Cross-project use cases](./cross-project-use-cases/)** are a separate workstream that runs alongside all three phases. It ensures that reporting, portfolio management and links between projects work throughout the migration.
+
+## Guiding principles
+
+- **Understand first, then decide.** Each phase ends with a gate at which you make a deliberate decision on how to proceed.
+- **Validate before scaling.** Phase 3 executes a plan that was tested under real conditions in phase 2.
+- **Ways of working, not just data.** The focus is on feature parity and on whether OpenProject works for the workflows of your teams.
+- **Portfolio view.** Projects, dependencies and cross-project use cases are planned together.
+- **Bring people along.** Key users, change management and communication are part of every phase.
 
 ## Get support
 
