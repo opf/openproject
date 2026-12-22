@@ -41,7 +41,7 @@ RSpec.describe Planner::CreateTaskService do
   end
   let(:team_project) { create(:project) }
   let(:user) do
-    create(:user, member_with_permissions: { team_project => %i[view_work_packages manage_work_package_relations] })
+    create(:user, member_with_permissions: { team_project => %i[view_work_packages] })
   end
   let(:team_work_package) { create(:work_package, project: team_project) }
   let(:hidden_work_package) { create(:work_package) }
@@ -96,10 +96,11 @@ RSpec.describe Planner::CreateTaskService do
       "Questions on ##{team_work_package.id} and ###{hidden_work_package.id}, not #99999 or C#"
     end
 
-    it "relates the task to the visible ones" do
+    it "privately links the task to the visible ones, without a relation" do
       expect(subject).to be_success
-      expect(Relation.where(from: task).pluck(:to_id, :relation_type))
-        .to contain_exactly([team_work_package.id, Relation::TYPE_RELATES])
+      expect(Planner::TaskLink.pluck(:user_id, :task_id, :work_package_id))
+        .to contain_exactly([user.id, task.id, team_work_package.id])
+      expect(Relation.count).to eq(0)
     end
   end
 

@@ -64,4 +64,6 @@
       end
     end
   %>
+
+  <%= helpers.call_hook(:view_work_package_relations_tab_bottom, work_package:) %>
 <% end %>

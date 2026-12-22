@@ -80,6 +80,10 @@ en:
       description: "Tasks left over from earlier days and tasks without a date show up here."
       empty: "Nothing overdue. Nice."
     planned_for: "Planned for %{date}"
+    private_tasks:
+      description: "Only you can see these."
+      planned: "Work on this work package"
+      title: "Private tasks"
     project_name: "My work"
     quick_add:
       label: "New to-do"

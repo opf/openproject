@@ -58,9 +58,7 @@ module Planner
 
     def link_references(task)
       (References.for(user, [task]).values.uniq - [task]).each do |work_package|
-        Relations::CreateService
-          .new(user:)
-          .call(from: task, to: work_package, relation_type: Relation::TYPE_RELATES)
+        TaskLink.create!(user:, task:, work_package:)
       end
     end
   end

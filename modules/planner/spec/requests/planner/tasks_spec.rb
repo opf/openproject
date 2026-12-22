@@ -101,7 +101,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
 
       before do
         create(:member, project: team_project, principal: user,
-                        roles: [create(:project_role, permissions: %i[view_work_packages manage_work_package_relations])])
+                        roles: [create(:project_role, permissions: %i[view_work_packages])])
       end
 
       it "offers to search open work packages outside My work, below the to-do's text" do
@@ -135,7 +135,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
              headers:)
 
         expect(WorkPackage.last.subject).to eq("Ask Maya ##{work_package.display_id}")
-        expect(Relation.where(from: WorkPackage.last, to: work_package)).to exist
+        expect(Planner::TaskLink.where(user:, task: WorkPackage.last, work_package:)).to exist
       end
 
       it "adds a plain to-do when no work package is picked" do
@@ -369,7 +369,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
         task = WorkPackage.last
         expect(task).to have_attributes(subject: "Write Maya about the docs ##{work_package.display_id}",
                                         description: "Docs for the API")
-        expect(Relation.where(from: task, to: work_package)).to exist
+        expect(Planner::TaskLink.where(user:, task:, work_package:)).to exist
         expect(response.body).to include(%(action="closeDialog" target="#{Planner::AddTodoDialogComponent::DIALOG_ID}"))
         expect(response.body).to include("Added to Afternoon in My planner.")
         expect(response.body).not_to include("planner_sidemenu")

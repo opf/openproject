@@ -43,7 +43,7 @@ RSpec.describe "Adding a to-do in My planner", :js, with_flag: { planner: true }
   end
   let(:team_project) { create(:project) }
   let(:user) do
-    create(:user, member_with_permissions: { team_project => %i[view_work_packages manage_work_package_relations] })
+    create(:user, member_with_permissions: { team_project => %i[view_work_packages] })
   end
   let!(:work_package) { create(:work_package, project: team_project, subject: "Wiki permissions") }
 

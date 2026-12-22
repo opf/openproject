@@ -103,6 +103,10 @@ module Planner
     patch_with_namespace :Projects, :UnarchiveContract
     patch_with_namespace :Ldap, :BaseService
 
+    config.to_prepare do
+      Planner::Hooks
+    end
+
     initializer "planner.event_subscriptions" do
       Rails.application.config.after_initialize do
         OpenProject::Notifications.subscribe(OpenProject::Events::MEMBER_DESTROYED) do |payload|

@@ -41,7 +41,7 @@ RSpec.describe Planner::AddWorkPackageService do
   end
   let(:team_project) { create(:project) }
   let(:user) do
-    create(:user, member_with_permissions: { team_project => %i[view_work_packages manage_work_package_relations] })
+    create(:user, member_with_permissions: { team_project => %i[view_work_packages] })
   end
   let(:work_package) { create(:work_package, project: team_project) }
   let(:planner_project) { Planner::ProjectService.new(user).call.result }
@@ -58,7 +58,7 @@ RSpec.describe Planner::AddWorkPackageService do
     task = subject.result
     expect(task.subject).to eq("##{work_package.display_id}")
     expect(Planner::DayPartField.find.day_part_of(task)).to eq(:afternoon)
-    expect(Relation.where(from: task, to: work_package)).to exist
+    expect(Planner::TaskLink.where(user:, task:, work_package:)).to exist
   end
 
   context "with a later day and a day part" do

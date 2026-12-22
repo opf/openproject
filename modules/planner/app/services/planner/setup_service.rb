@@ -35,14 +35,14 @@ module Planner
     Setup = Data.define(:variant, :role)
 
     # Without "Add work packages", core keeps "My work" out of every create and move picker, so to-dos
-    # are only added in My planner (see CreateTaskContract).
+    # are only added in My planner (see CreateTaskContract). Without "Manage work package relations", a
+    # to-do cannot be related to a shared work package, which would reveal it there (see TaskLink).
     ROLE_PERMISSIONS = %i[
       view_project
       view_work_packages
       edit_work_packages
       change_work_package_status
       delete_work_packages
-      manage_work_package_relations
       add_work_package_comments
       edit_own_work_package_comments
       add_work_package_attachments
