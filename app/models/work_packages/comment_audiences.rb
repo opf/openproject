@@ -61,6 +61,8 @@ module WorkPackages
 
       def delivery(journal) = of(journal).delivery(journal)
 
+      def recorded_delivery(cause) = find(cause.audience)&.recorded_delivery(cause)
+
       def redeliverable(journal, user:)
         audience = of(journal)
         audience if audience.redeliverable?(journal, user:)

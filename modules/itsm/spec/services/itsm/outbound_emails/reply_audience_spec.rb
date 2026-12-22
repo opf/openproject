@@ -208,7 +208,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       cause = Journal::CausedByCommentDelivery.new(audience: "email_reply", journal_id: 1,
                                                    status: "failed", error_code: "recipient_rejected")
 
-      expect(audience.recorded_delivery(cause.to_hash))
+      expect(audience.recorded_delivery(cause))
         .to have_attributes(state: :failed,
                             label: "Could not be sent to the recipients by email",
                             reason: "The mail server rejected a recipient's address.")
@@ -218,7 +218,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       cause = Journal::CausedByCommentDelivery.new(audience: "email_reply", journal_id: 1,
                                                    status: "queued", error_code: "unreachable")
 
-      expect(audience.recorded_delivery(cause.to_hash))
+      expect(audience.recorded_delivery(cause))
         .to have_attributes(state: :pending, reason: "The mail server can't be reached or is busy. Trying again.")
     end
   end

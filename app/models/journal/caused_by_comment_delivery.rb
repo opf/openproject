@@ -30,7 +30,19 @@
 class Journal::CausedByCommentDelivery < CauseOfChange::Base
   TYPE = "comment_delivery"
 
+  attr_reader :audience, :journal_id, :status, :error_code
+
+  # Reads the cause stored in a journal, nil if it is another one.
+  def self.from(cause)
+    new(**cause.symbolize_keys.slice(:audience, :journal_id, :status, :error_code)) if cause["type"] == TYPE
+  end
+
   def initialize(audience:, journal_id:, status:, error_code: nil)
-    super(TYPE, { "audience" => audience, "journal_id" => journal_id, "status" => status, "error_code" => error_code }.compact)
+    @audience = audience
+    @journal_id = journal_id
+    @status = status
+    @error_code = error_code
+
+    super(TYPE, { audience:, journal_id:, status:, error_code: }.compact)
   end
 end

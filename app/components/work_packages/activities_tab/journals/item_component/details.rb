@@ -121,14 +121,17 @@ module WorkPackages
         def delivery
           return @delivery if defined?(@delivery)
 
-          cause = journal.cause
-          @delivery = (WorkPackages::CommentAudiences.find(cause["audience"])&.recorded_delivery(cause) if delivery_entry?)
+          @delivery = delivery_cause && WorkPackages::CommentAudiences.recorded_delivery(delivery_cause)
         end
 
-        def delivery_entry? = journal.cause_type == Journal::CausedByCommentDelivery::TYPE
+        def delivery_cause
+          return @delivery_cause if defined?(@delivery_cause)
+
+          @delivery_cause = Journal::CausedByCommentDelivery.from(journal.cause)
+        end
 
         def changeset_data
-          return {} if delivery_entry?
+          return {} if delivery_cause
 
           {
             "journal-with-changeset-updated-at": journal.updated_at.to_i,
@@ -274,7 +277,7 @@ module WorkPackages
             my: 1,
             align_items: :flex_start,
             classes: "work-packages-activities-tab-journals-item-component-details--journal-detail-container",
-            data: { turbo: false, "work-package-change": !delivery_entry? || nil }
+            data: { turbo: false, "work-package-change": delivery_cause.nil? || nil }
           ) do |detail_container|
             render_stem_line(detail_container)
             render_detail_description(detail_container, rendered_detail)

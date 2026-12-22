@@ -171,6 +171,25 @@ RSpec.describe WorkPackages::CommentAudiences do
     end
   end
 
+  describe ".recorded_delivery" do
+    let(:audience) { "letter" }
+    let(:cause) { Journal::CausedByCommentDelivery.new(audience:, journal_id: 1, status: "sent") }
+
+    before { allow(letter).to receive(:recorded_delivery).with(cause).and_return(delivery) }
+
+    it "asks the audience of the entry" do
+      expect(described_class.recorded_delivery(cause)).to eq(delivery)
+    end
+
+    context "when the audience is gone" do
+      let(:audience) { "pigeon" }
+
+      it "is nothing" do
+        expect(described_class.recorded_delivery(cause)).to be_nil
+      end
+    end
+  end
+
   describe ".redeliverable" do
     before { allow(described_class).to receive(:of).with(journal).and_return(letter) }
 

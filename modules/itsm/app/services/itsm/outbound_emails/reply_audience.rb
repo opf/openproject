@@ -84,7 +84,7 @@ module ITSM
         recipients(thread, to_addresses: [thread.requester_email], cc_addresses: thread.recipients)
       end
 
-      def recorded_delivery(cause) = delivery_of(cause["status"], cause["error_code"])
+      def recorded_delivery(cause) = delivery_of(cause.status, cause.error_code)
 
       def redeliverable?(journal, user:)
         return false unless ITSM.helpdesk_available?
