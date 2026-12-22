@@ -238,7 +238,7 @@ en:
       header_description: "Connect OpenProject to an LLM server and review the models it offers."
       switch:
         disable: "Disable LLMs"
-        enable: "Enable LLM"
+        enable: "Enable LLMs"
       tabs:
         connection: "Inference providers"
         models: "Models"
