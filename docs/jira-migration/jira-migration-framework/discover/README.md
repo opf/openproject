@@ -80,4 +80,4 @@ Understand the starting point, define the scope of the migration, and clarify th
 
 ## Next step
 
-Complete the [planning checklist](../checklists/#planning). After a positive go/no-go decision, continue with [Phase 2: Design](../design/).
+After a positive go/no-go decision, continue with [Phase 2: Design](../design/).
