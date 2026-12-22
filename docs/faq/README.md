@@ -281,7 +281,7 @@ To migrate from Bitnami **to Enterprise on-premises** please use [this instructi
 
 ### How can I migrate from JIRA/Confluence to OpenProject?
 
-Please consult [JIRA migration overview page](../installation-and-operations/jira-migration/) for an overview of all existing options.
+Please consult [JIRA migration overview page](../jira-migration/) for an overview of all existing options.
 
 ### How can I migrate from Community edition or Enterprise on-premises to Enterprise cloud?
 

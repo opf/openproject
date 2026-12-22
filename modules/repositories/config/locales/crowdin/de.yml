@@ -8,7 +8,7 @@ de:
       repositories/provider:
         created_at: Erstellt
         name: Name
-        webhook_user: Webhook user
+        webhook_user: Webhook-Benutzer
     errors:
       models: {}
     models:

@@ -249,7 +249,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     Ascii85 (2.0.2)
-    action_text-trix (2.1.19)
+    action_text-trix (2.1.21)
       railties
     actioncable (8.1.4.1)
       actionpack (= 8.1.4.1)
@@ -364,8 +364,8 @@ GEM
     awesome_nested_set (3.9.0)
       activerecord (>= 4.0.0, < 8.2)
     aws-eventstream (1.4.1)
-    aws-partitions (1.1318.0)
-    aws-sdk-core (3.273.0)
+    aws-partitions (1.1320.0)
+    aws-sdk-core (3.274.0)
       aws-eventstream (~> 1, >= 1.4.1)
       aws-partitions (~> 1, >= 1.992.0)
       aws-sigv4 (~> 1.9)
@@ -374,15 +374,15 @@ GEM
       jmespath (~> 1, >= 1.6.1)
       logger
       rexml (~> 3.4, >= 3.4.2)
-    aws-sdk-kms (1.145.0)
-      aws-sdk-core (~> 3, >= 3.270.0)
+    aws-sdk-kms (1.146.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
       aws-sigv4 (~> 1.5)
-    aws-sdk-s3 (1.246.1)
-      aws-sdk-core (~> 3, >= 3.269.0)
+    aws-sdk-s3 (1.247.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
       aws-sdk-kms (~> 1)
       aws-sigv4 (~> 1.5)
-    aws-sdk-sns (1.133.0)
-      aws-sdk-core (~> 3, >= 3.270.0)
+    aws-sdk-sns (1.134.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
       aws-sigv4 (~> 1.5)
     aws-sigv4 (1.12.1)
       aws-eventstream (~> 1, >= 1.0.2)
@@ -400,7 +400,7 @@ GEM
       erubi (~> 1.4)
       parser (>= 2.4)
       smart_properties
-    bigdecimal (4.1.3)
+    bigdecimal (4.1.4)
     bindata (2.5.1)
     bootsnap (1.26.2)
       msgpack (~> 1.5)
@@ -480,7 +480,7 @@ GEM
     crack (1.0.1)
       bigdecimal
       rexml
-    crass (1.0.9)
+    crass (1.0.10)
     css_parser (3.4.0)
       addressable
       base64
@@ -489,7 +489,7 @@ GEM
     cuprite (1.0)
       capybara (~> 3.0)
       ferrum (~> 1.0)
-    dalli (5.4.0)
+    dalli (5.5.0)
       logger
     danger (9.6.2)
       base64 (~> 0.2)
@@ -785,7 +785,7 @@ GEM
     jmespath (1.7.0)
     job-iteration (1.19.0)
       activejob (>= 7.1)
-    json (3.2.0)
+    json (3.3.0)
     json-jwt (1.17.2)
       activesupport (>= 4.2)
       aes_key_wrap
@@ -923,7 +923,7 @@ GEM
       sawyer (~> 0.9)
     okcomputer (1.20.0)
       benchmark
-    omniauth (2.4.2)
+    omniauth (2.4.3)
       hashie (>= 3.5.2)
       logger
       rack (>= 2.2.8)
@@ -1099,15 +1099,15 @@ GEM
     prawn-table (0.2.2)
       prawn (>= 1.3.0, < 3.0.0)
     prettyprint (0.2.1)
-    prism (2.2.0)
-    prism (2.2.0-aarch64-linux-gnu)
-    prism (2.2.0-aarch64-linux-musl)
-    prism (2.2.0-arm-linux-gnu)
-    prism (2.2.0-arm-linux-musl)
-    prism (2.2.0-arm64-darwin)
-    prism (2.2.0-x86_64-darwin)
-    prism (2.2.0-x86_64-linux-gnu)
-    prism (2.2.0-x86_64-linux-musl)
+    prism (2.3.0)
+    prism (2.3.0-aarch64-linux-gnu)
+    prism (2.3.0-aarch64-linux-musl)
+    prism (2.3.0-arm-linux-gnu)
+    prism (2.3.0-arm-linux-musl)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x86_64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
+    prism (2.3.0-x86_64-linux-musl)
     process_executer (4.1.3)
       track_open_instances (~> 0.1)
     prometheus-client-mmap (1.7.2)
@@ -1282,8 +1282,8 @@ GEM
     responders (3.2.1)
       actionpack (>= 7.0)
       railties (>= 7.0)
-    retriable (5.0.1)
-    rexml (3.4.6)
+    retriable (5.0.2)
+    rexml (3.4.7)
     rinku (2.0.6)
     roar (1.2.0)
       representable (~> 3.1)
@@ -1349,10 +1349,9 @@ GEM
       rack (>= 1.1)
       rubocop (>= 1.89.0, < 2.0)
       rubocop-ast (>= 1.44.0, < 2.0)
-    rubocop-rspec (3.10.2)
+    rubocop-rspec (3.11.0)
       lint_roller (~> 1.1)
-      regexp_parser (>= 2.0)
-      rubocop (~> 1.86, >= 1.86.2)
+      rubocop (~> 1.92)
     rubocop-rspec_rails (2.33.0)
       lint_roller (~> 1.1)
       rubocop (~> 1.89)
@@ -1389,7 +1388,7 @@ GEM
     rubyzip (3.4.1)
     safety_net_attestation (0.5.0)
       jwt (>= 2.0, < 4.0)
-    sanitize (7.0.3)
+    sanitize (7.0.4)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
     sawyer (0.9.3)
@@ -1578,8 +1577,8 @@ DEPENDENCIES
   appsignal (~> 5.0)
   auto_strip_attributes (~> 3.0)
   awesome_nested_set (~> 3.9.0)
-  aws-sdk-core (~> 3.273)
-  aws-sdk-s3 (~> 1.246)
+  aws-sdk-core (~> 3.274)
+  aws-sdk-s3 (~> 1.247)
   axe-core-rspec
   bcrypt (~> 3.1.22)
   bootsnap
@@ -1603,7 +1602,7 @@ DEPENDENCIES
   counter_culture (~> 3.14)
   csv (~> 3.3)
   cuprite (~> 1.0)
-  dalli (~> 5.4.0)
+  dalli (~> 5.5.0)
   danger (~> 9.6.1)
   date_validator (~> 0.12.0)
   dentaku (~> 4.2.0)
@@ -1753,7 +1752,7 @@ DEPENDENCIES
   redis (~> 6.1.1)
   request_store (~> 1.7.0)
   responders (~> 3.2)
-  retriable (~> 5.0.1)
+  retriable (~> 5.0.2)
   rinku (~> 2.0.4)
   roar (~> 1.2.0)
   rouge (~> 5.1.0)
@@ -1814,7 +1813,7 @@ DEPENDENCIES
 
 CHECKSUMS
   Ascii85 (2.0.2) sha256=b3e3101d74a0af28e4bdad58778758c7418112917d11db0a79e89af1e8f336e1
-  action_text-trix (2.1.19) sha256=7012f59421009cf284aa651294896414d653a61a2417c9b8714c8476d2f74009
+  action_text-trix (2.1.21) sha256=819376b7972a2f6a94263b66aa9199efd16a1349999aefb83ca691cb33dca982
   actioncable (8.1.4.1) sha256=007670f7297973e94809e9f32a56624a7aa60b6e9d6696cd078064ce86d1c7fc
   actionmailbox (8.1.4.1) sha256=18b43dd842bf3a3e31b8e38b7917c21e48c128fc8b263c893481cc66ee1a8f78
   actionmailer (8.1.4.1) sha256=a7b71dedf744e48dd6751e97350634edce9a2f7beeceac332dcccb91729ad066
@@ -1846,11 +1845,11 @@ CHECKSUMS
   auto_strip_attributes (3.0.0) sha256=a8612fe3e877247813b8429eac47938177115896efbea4f9b1a2029fa7d535d8
   awesome_nested_set (3.9.0) sha256=3ce99e816550f97f4de118e621630070aacf24928b920fe4a68846578a8daaed
   aws-eventstream (1.4.1) sha256=ceb6a99c61df4bb00344e54aed0351574beca24f87a0d1487d1d2ed80929ce96
-  aws-partitions (1.1318.0) sha256=7ce8d11e650692451594f3720c187f4c3a6ec518b013ba7be90164f7790c4709
-  aws-sdk-core (3.273.0) sha256=4b67314b0769612d551141c606e34a5b27e994a213f69e8c69b9e683f65f7558
-  aws-sdk-kms (1.145.0) sha256=ddbe86fca434f9a28bd0480b68fc0ce8bae555b6fd41b370bb00caa2dcf58853
-  aws-sdk-s3 (1.246.1) sha256=8e9ee1e6c8bce1c5e740705162a4f68c0ff8dc91156f74a231754ac62475d038
-  aws-sdk-sns (1.133.0) sha256=69a02ae093fe524847726a32c50c4c43a780272913d0dd0d0a2a5f31be17efc2
+  aws-partitions (1.1320.0) sha256=dcb9ab51367b2a6147d0389f591bd274843a355264666c27328b62a1f2eaf0a5
+  aws-sdk-core (3.274.0) sha256=9f851298562ac5cfd5a20894327e6c41746718a19d2ba60a2dd8d8f93143a670
+  aws-sdk-kms (1.146.0) sha256=3c99d0fc02244c4d5ca5c916b322f0ee1faa3f1bd52de4324b9431d87c68665e
+  aws-sdk-s3 (1.247.0) sha256=51c9b7825e81304ebdd2eb0f451fec9e86d368893126884e5f847e216fb0e3c4
+  aws-sdk-sns (1.134.0) sha256=82c0f1e39c97d8ef3697d213f20c81f12fa4b94bc57289a3aa7b9a805e3fc0c1
   aws-sigv4 (1.12.1) sha256=6973ff95cb0fd0dc58ba26e90e9510a2219525d07620c8babeb70ef831826c00
   axe-core-api (4.14.0) sha256=61fa8065b6643d3faa82527220fafff5b80d3beed4a19c198782f415d8ad8ac0
   axe-core-rspec (4.14.0) sha256=c4dc9afc16a82bcbb4351955f12c4ff60ceb9a71307d9b56226ee2f692e06c6d
@@ -1858,7 +1857,7 @@ CHECKSUMS
   bcrypt (3.1.22) sha256=1f0072e88c2d705d94aff7f2c5cb02eb3f1ec4b8368671e19112527489f29032
   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
   better_html (2.2.0) sha256=e68ab66ab09696b708333bbf35e8aa3c107500ba7892f528e2111624bdd8cf76
-  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   bindata (2.5.1) sha256=53186a1ec2da943d4cb413583d680644eb810aacbf8902497aac8f191fad9e58
   bootsnap (1.26.2) sha256=f0d749dcda6bf5e3d324bc7e126009b2127d2b83db74273d8ded3b4c8e322bb7
   brakeman (8.1.1) sha256=a038d25ef911be910171222d2355e11ff5b5048cc4e2f08e7a4c11eccd4f418a
@@ -1902,11 +1901,11 @@ CHECKSUMS
   costs (1.0.0)
   counter_culture (3.14.0) sha256=386f10ba78837123443597212284f166a498abf36af4b6e85e2f280b908760f3
   crack (1.0.1) sha256=ff4a10390cd31d66440b7524eb1841874db86201d5b70032028553130b6d4c7e
-  crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
+  crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
   css_parser (3.4.0) sha256=0df3355c4e53fb872dd4cb46b10969c8722a010bc0fa38deb6589cd7e0387d15
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
-  dalli (5.4.0) sha256=8b014bc2557d8868d0362144329bc060d32925e0e7a999430d6f8bb7e57d54f7
+  dalli (5.5.0) sha256=ef8767ef27e9e2883086b95b8794ddc129be182615103ed21b61f4964bffab7e
   danger (9.6.2) sha256=6c5529f23346ca0c5a24d34c6a9d7705c8bd71ab5cf697f931789792031a6685
   date (3.6.0) sha256=18ac945c4e24ebd93534f8eab8c2fd8c5604b3e977105b3798d62a1e8d27b580
   date_validator (0.12.0) sha256=68c9834da240347b9c17441c553a183572508617ebfbe8c020020f3192ce3058
@@ -2014,7 +2013,7 @@ CHECKSUMS
   iso8601 (0.13.0) sha256=298c2b15b7be5fa95a1372813d36a2257656cd8e906dfbc1f5cb409851425aa2
   jmespath (1.7.0) sha256=bc157b11bf3fd676b1156d64370f62c65d9d5a9b5dd827360957f42321d76ca7
   job-iteration (1.19.0) sha256=c6d958a9d4e0f2385f5f351597d27d274109e63a747f0e15489a4f37565394e0
-  json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
+  json (3.3.0) sha256=94cf56d788d6c3f7728e8e8d8d1a33f6423f8497a65239c0710dd6a3320f4a0a
   json-jwt (1.17.2) sha256=97e37c1c3e22e9e1d74a1c0d77319c5cdc8a636226e5dbb1664b0b34eddcf1c9
   json-schema (6.2.1) sha256=c0bf6113d772348bfd159fb096950beeb1e1e25aaeea50b676bd45191d8dbdf3
   json_schemer (2.5.0) sha256=2f01fb4cce721a4e08dd068fc2030cffd0702a7f333f1ea2be6e8991f00ae396
@@ -2073,7 +2072,7 @@ CHECKSUMS
   nokogiri (1.19.7-x86_64-linux-musl) sha256=464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546
   octokit (10.0.0) sha256=82e99a539b7637b7e905e6d277bb0c1a4bed56735935cc33db6da7eae49a24e8
   okcomputer (1.20.0) sha256=cc0cc3bcd3abea12705493bc557d7002f090b9fe189cf78072fe0c3c60c6a223
-  omniauth (2.4.2) sha256=c2c94fa578de19a4eb90150c96cd80c316ceb6e067d4fd1c7921048dcc882a65
+  omniauth (2.4.3) sha256=c71ae97f1efaa14aca180d2a5c4bc062ec2ead1c062b4d6f01f381c084d8ce1d
   omniauth-openid-connect (0.5.0)
   omniauth-openid_connect-providers (0.2.0)
   omniauth-rails_csrf_protection (2.0.1) sha256=c6e3204d7e3925bb537cb52d50fdfc9f05293f1a9d87c5d4ab4ca3a39ba8c32d
@@ -2173,15 +2172,15 @@ CHECKSUMS
   prawn (2.4.0) sha256=82062744f7126c2d77501da253a154271790254dfa8c309b8e52e79bc5de2abd
   prawn-table (0.2.2) sha256=336d46e39e003f77bf973337a958af6a68300b941c85cb22288872dc2b36addb
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
-  prism (2.2.0) sha256=34e8bfae4d247e14d24e21b3db8486745d3e6683582d5103ceff6372f674d1c1
-  prism (2.2.0-aarch64-linux-gnu) sha256=8b39a2c36d3bf2b377eddf9668bedbb814a40a7b753cc7f1eb2d59aa4dd23bfb
-  prism (2.2.0-aarch64-linux-musl) sha256=18f9e0c75aaa91bd242ac1cad8147ec5da77b8880c5c127c9ccbf25555e1d175
-  prism (2.2.0-arm-linux-gnu) sha256=c4ff0dac5fba0f42dce15ff0dd8e62a5f2cbc5b2808db93727ef70031f32036b
-  prism (2.2.0-arm-linux-musl) sha256=a9c4f3987edf833437fda1cced31505721f163eb327b8bfeb90c8a29eceb4bd2
-  prism (2.2.0-arm64-darwin) sha256=df4b99c09e5e5289c7208ac32fd2fa0b92a86abc921a216993374f21c17696dd
-  prism (2.2.0-x86_64-darwin) sha256=18459993aac1540c74ccc1972e59b8208fb0bda2b9f4e31b836b4d3c0527be17
-  prism (2.2.0-x86_64-linux-gnu) sha256=be8d63b7769a6c0fe78a17768f42ac9d1a747cb138dc1ea2440c7216e7969eaf
-  prism (2.2.0-x86_64-linux-musl) sha256=36883d2b8d9f17500fb4fa61b46f07982123b07d0b2cd61b37157a5ac3095b47
+  prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
+  prism (2.3.0-aarch64-linux-gnu) sha256=ff27b3b05bed81018e58ea5f2ecf581105e1e674364317e917546146d559a4d6
+  prism (2.3.0-aarch64-linux-musl) sha256=db53559b8d4ae4c750155a6a5832ebab2ed8ca39733b7aadf8faeab87688ba70
+  prism (2.3.0-arm-linux-gnu) sha256=d44b027baa19e08054759e30b31aff621e369d38c8f4e17653c782c965f1915f
+  prism (2.3.0-arm-linux-musl) sha256=63dbff22557be6207a279a521569f9a1eeac9b75bf65492405cf63df3df6ce5a
+  prism (2.3.0-arm64-darwin) sha256=eb3e9d3553ab777df9551da6f98490b5235f3823ad42dc8704a58c007bd32c04
+  prism (2.3.0-x86_64-darwin) sha256=0d4c420f30979e0f4596f154627b8b869df1e0a01676887059185c227463ab78
+  prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
+  prism (2.3.0-x86_64-linux-musl) sha256=e431e11aa598aef88563449db6f58bb60217634be1721f662af8d8a3e4d4261c
   process_executer (4.1.3) sha256=57f4b179fbb6e947676e179187ea6ec64a35d7125eaa31e2b9a1fe91ff18abf0
   prometheus-client-mmap (1.7.2) sha256=88bfb6d2548297b31a97365b054b366805056bd76078f37b8b3c3013c3923e0a
   prometheus-client-mmap (1.7.2-aarch64-linux-gnu) sha256=de25731ba85dc9089e1f2cd798431688e55302b4d76eb7d6ee90b3c490613468
@@ -2239,8 +2238,8 @@ CHECKSUMS
   representable (3.3.1) sha256=8a5fc8eef99f598147eee0390f606386268b429a840419fcfd3f7a8ccc40f566
   request_store (1.7.0) sha256=e1b75d5346a315f452242a68c937ef8e48b215b9453a77a6c0acdca2934c88cb
   responders (3.2.1) sha256=c2772970cbda654c0e772d852e5a851e82cd8e96f5fa958650861ba75b8ffa84
-  retriable (5.0.1) sha256=181cc7ae5fe9b289b6611f0223ee8c5cd361175238fd602a2cd48c8b81c30742
-  rexml (3.4.6) sha256=258473526af7df4e357fab235c778de0eec86c8914ca6e3ea494a72295c48a10
+  retriable (5.0.2) sha256=0296af0a670ad134c6bed6b7c764a1ef8fc145ee3640328c1f7ecbece5dc1449
+  rexml (3.4.7) sha256=b54f660eccf6bde386725e01292b2e9552d522a14750021034656444b8f31618
   rinku (2.0.6) sha256=8b60670e3143f3db2b37efa262971ce3619ec23092045498ef9f077d82828d7d
   roar (1.2.0) sha256=8db4d1ca79c57a5fb746c16c0d5661d7c3e0de3d9553dc016a88d2dba2929d08
   rotp (6.4.0) sha256=e2de8e0dfda5729b430f384e6233432bf0402c4f57ca270fa0cc1b5a42ed49f2
@@ -2260,7 +2259,7 @@ CHECKSUMS
   rubocop-openproject (0.8.0) sha256=7177cd78c4a0ac7fa5c38eb7960707f815fa6de41ad356c9279b7c6ac72048c1
   rubocop-performance (1.27.0) sha256=eeeb1374d062a368ee1c787b70eb0b0cc4b184cb1f8565f424760946146d61ce
   rubocop-rails (2.38.0) sha256=6e2b7c532efa95e3050371bec20b8f5b025662acead8bc70ee31f0e3e6fa2f06
-  rubocop-rspec (3.10.2) sha256=0b3e2ecc592cd10ecbf0095bb58d1e357905276e069643523cc19eb7495f65e2
+  rubocop-rspec (3.11.0) sha256=3be37ecf0330634f4e53e0491ed71424daf004e33120bb6c7c5e17d67267c091
   rubocop-rspec_rails (2.33.0) sha256=669e0a7a9a5fca6d6ccaf853ac65b5b8bdfde3519f604616f2c5278cbf565689
   ruby-duration (3.2.3) sha256=eb3d13b1df85067a015a8fb2ed8f1eec842a3b721e47c9b6fd74d2f356069784
   ruby-next-core (1.2.1) sha256=ddba3e986e127143299a26bde8bdbeedd4bc738a1a765e499f9634f361551f79
@@ -2273,7 +2272,7 @@ CHECKSUMS
   rubytree (2.2.3) sha256=e007c42d04374b31e21ccee85d756cce0ced708131251a8d0f6c84dc9e1cbdf7
   rubyzip (3.4.1) sha256=0a79e745b5c25872ebd148457df5665da8530ed8626c993b01457128f173ca02
   safety_net_attestation (0.5.0) sha256=c8cd01dd550dbe8553862918af6355a04672db11d218ec96104ce3955293f2aa
-  sanitize (7.0.3) sha256=7f92d7b56843ecb36924bc5b7a360a09af281aeef88fd603fe02c7070c2f9d78
+  sanitize (7.0.4) sha256=1faef296fcb2fff8d1eb395af73c2d69bccecd447ad2d5c812a964ee4735d856
   sawyer (0.9.3) sha256=0d0f19298408047037638639fe62f4794483fb04320269169bd41af2bdcf5e41
   schematist (1.1.0) sha256=905d8f0286830926e77e0d631bee325ee741c4b99640bc99735593b40ba73e7b
   scimitar (2.15.0) sha256=700901afab9303b705a8f37644cd733ee3c3819b168d24a14a48dec060b16d63

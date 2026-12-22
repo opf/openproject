@@ -537,6 +537,7 @@ pl:
       project_settings:
         edit: Edytuj magazyn plików tego projektu
         members_connection_status: Status połączenia członków
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Dodaj magazyn plików do tego projektu
       project_storage_members:
         subtitle_html: Sprawdź status połączenia magazynu %{storage_name_link} wszystkich członków projektu.

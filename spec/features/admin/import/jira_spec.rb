@@ -118,24 +118,34 @@ RSpec.describe "Jira instance configuration", :js do
   end
 
   describe "edit form" do
-    let!(:jira) { create(:jira, name: "My Jira", id: 9) }
+    let!(:jira) { create(:jira, name: "My Jira", personal_access_token: "stored_token") }
 
     before { visit edit_admin_import_jira_path(jira) }
 
     it "shows the masked token with a delete button and the administrator caption when a token is present" do
       expect(page).to have_field("Personal access token (PAT)", with: "*********", disabled: true)
-      expect(page).to have_css("[href='/admin/import/jira/9/clear_credential?field=personal_access_token']")
+      expect(page).to have_button(accessible_name: "Delete PAT")
       expect(page).to have_css(".FormControl-caption", text: "The token must belong to a Jira administrator.")
     end
 
-    it "deletes the token, confirms the deletion and shows the token input field" do
-      accept_confirm do
-        find("[href='/admin/import/jira/9/clear_credential?field=personal_access_token']").click
-      end
+    it "clears the token field and keeps the other changes without saving them" do
+      fill_in "Name", with: "Renamed Jira"
+      click_button accessible_name: "Delete PAT"
 
-      expect_flash(message: "Personal access token (PAT) was successfully deleted.")
-      expect(page).to have_field("Personal access token (PAT)", type: "text", type: "password", disabled: false)
-      expect(jira.reload.personal_access_token).to be_nil
+      expect(page).to have_field("Personal access token (PAT)", type: "password", with: "", disabled: false)
+      expect(page).to have_field("Name", with: "Renamed Jira")
+      expect(jira.reload.personal_access_token).to eq("stored_token")
+    end
+
+    it "keeps the cleared token field empty and the token stored when saving fails" do
+      click_button accessible_name: "Delete PAT"
+      fill_in "Personal access token (PAT)", with: "new_token"
+      fill_in "Name", with: ""
+      click_on "Save configuration"
+
+      expect(page).to have_text("Jira instance name can't be blank")
+      expect(page).to have_field("Personal access token (PAT)", type: "password", with: "", disabled: false)
+      expect(jira.reload.personal_access_token).to eq("stored_token")
     end
 
     it "shows an error when saving without a name" do
@@ -185,6 +195,31 @@ RSpec.describe "Jira instance configuration", :js do
 
       expect(page).to have_text(I18n.t(:notice_successful_update))
       expect(myself_request).not_to have_been_requested
+    end
+
+    it "stores the token entered after deleting the stored one" do
+      jira = create(:jira, name: "My Jira", url:)
+
+      visit edit_admin_import_jira_path(jira)
+      click_button accessible_name: "Delete PAT"
+      fill_in "Personal access token (PAT)", with: "new_token"
+      click_on "Save configuration"
+
+      expect(page).to have_text(I18n.t(:notice_successful_update))
+      expect(jira.reload.personal_access_token).to eq("new_token")
+    end
+
+    it "deletes the token when saving the cleared token field and shows the failed check" do
+      jira = create(:jira, name: "My Jira", url:)
+
+      visit edit_admin_import_jira_path(jira)
+      click_button accessible_name: "Delete PAT"
+      click_on "Save configuration"
+
+      within_modal "Connection check failed" do
+        expect(page).to have_text("The configuration is saved, but the check Credentials failed.")
+      end
+      expect(jira.reload.personal_access_token).to be_nil
     end
 
     context "when Jira rejects the credentials" do

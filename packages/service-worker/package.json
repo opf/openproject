@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^6.0.2",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@vitest/eslint-plugin": "^1.6.28",
     "esbuild": "0.28.2",
     "eslint": "^10.16.0",
@@ -24,7 +24,7 @@
     "globals": "^17.15.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,

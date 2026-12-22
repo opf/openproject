@@ -146,6 +146,12 @@ it:
         description: Configura una casella di posta SMTP per le email in uscita.
         edit: Modifica la configurazione della posta in uscita
         title: Email in uscita
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(nessun oggetto)"
   label_email_without_text: "(nessun testo)"
   label_helpdesk: Help desk

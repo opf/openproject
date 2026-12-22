@@ -56,70 +56,16 @@ RSpec.describe Categories::DeleteService, with_settings: { journal_aggregation_t
       perform_enqueued_jobs { service.call(**) }
     end
 
-    describe "enqueueing" do
-      before { clear_enqueued_jobs }
+    it_behaves_like "a delete service journalizing the affected work packages" do
+      let(:record) { category }
+      let(:service_user) { user }
+      let(:unaffected_record) { create(:category, project:) }
+      let(:job_class) { Categories::JournalizeDeletionJob }
+      let(:job_arguments) { { category_id: category.id, category_name: category.name } }
+      let(:affected_work_package_ids) { [work_package.id] }
 
-      context "when a work package has the category" do
-        it "enqueues a single journalization job for it, on behalf of the service user" do
-          service.call
-
-          expect(enqueued_jobs.pluck("job_class")).to eq ["Categories::JournalizeDeletionJob"]
-          expect(Categories::JournalizeDeletionJob)
-            .to have_been_enqueued.with(work_package_ids: [work_package.id],
-                                        category_id: category.id,
-                                        category_name: category.name,
-                                        user_id: user.id)
-        end
-      end
-
-      context "when more work packages have the category than fit in one job" do
-        before do
-          stub_const("#{described_class}::WORK_PACKAGES_PER_JOB", 1)
-          create(:work_package, project:, category:)
-        end
-
-        it "enqueues one job per slice" do
-          service.call
-
-          expect(Categories::JournalizeDeletionJob).to have_been_enqueued.exactly(2).times
-        end
-      end
-
-      context "when no work package has the category" do
-        let(:service) { described_class.new(user:, model: create(:category, project:)) }
-
-        it "enqueues nothing" do
-          service.call
-
-          expect(enqueued_jobs).to be_empty
-        end
-      end
-
-      context "when a concurrent request already deleted the category" do
-        before { Category.where(id: category.id).delete_all }
-
-        it "succeeds without enqueueing anything" do
-          expect(service.call).to be_success
-          expect(enqueued_jobs).to be_empty
-        end
-      end
-
-      context "without the permission" do
-        let(:service) { described_class.new(user: create(:user), model: category) }
-        let!(:result) { service.call }
-
-        it "fails as unauthorized" do
-          expect(result).to be_failure
-          expect(result.errors.symbols_for(:base)).to include(:error_unauthorized)
-        end
-
-        it "keeps the category" do
-          expect(Category.where(id: category.id)).to exist
-        end
-
-        it "enqueues nothing" do
-          expect(enqueued_jobs).to be_empty
-        end
+      def add_affected_work_package
+        create(:work_package, project:, category:).id
       end
     end
 

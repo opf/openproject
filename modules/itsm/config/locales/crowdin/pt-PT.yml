@@ -146,6 +146,12 @@ pt-PT:
         description: Configure uma caixa de correio SMTP para e-mails enviados.
         edit: Editar configuração de e-mail enviado
         title: E-mail enviado
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(sem assunto)"
   label_email_without_text: "(sem texto)"
   label_helpdesk: Centro de apoio

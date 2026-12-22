@@ -771,9 +771,11 @@ Rails.application.routes.draw do
 
     resources :categories, except: %i[index show], shallow: true
 
-    resources :members, only: %i[index create update] do
+    resources :members, only: %i[index new create update] do
       collection do
         delete "by_principal/:principal_id", action: :destroy_by_principal
+        get "by_principal/:principal_id/delete_dialog", action: :delete_dialog, as: :delete_dialog
+        get "by_principal/:principal_id/delete_shares_dialog", action: :delete_shares_dialog, as: :delete_shares_dialog
 
         get :autocomplete_for_member
         get :menu, to: "members/menus#show"
@@ -979,7 +981,11 @@ Rails.application.routes.draw do
       end
       resource :versions_and_categories, controller: "/admin/settings/versions_and_categories", only: %i[show] do
         post :enable_multiple_versions, on: :member
+        post :enable_multiple_categories, on: :member
+        post :enable_multiple_values, on: :member
         get :confirm_dialog, on: :member, defaults: { format: :turbo_stream }
+        get :confirm_categories_dialog, on: :member, defaults: { format: :turbo_stream }
+        get :confirm_values_dialog, on: :member, defaults: { format: :turbo_stream }
       end
       resources :work_package_priorities, except: [:show] do
         member do
@@ -1190,7 +1196,6 @@ Rails.application.routes.draw do
         end
         member do
           patch :test_connection
-          delete :clear_credential
         end
         resources :run, controller: "/admin/import/jira/import_runs", module: :jiras, except: %i[new index] do
           member do

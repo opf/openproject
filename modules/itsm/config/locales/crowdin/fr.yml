@@ -146,6 +146,12 @@ fr:
         description: Configurez une boîte aux lettres SMTP pour les e-mails sortants.
         edit: Modifier la configuration des e-mails sortants
         title: E-mail sortant
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(sans objet)"
   label_email_without_text: "(aucun texte)"
   label_helpdesk: Service d'assistance

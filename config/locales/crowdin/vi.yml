@@ -1390,6 +1390,7 @@ vi:
           description: Nhận xét của bạn sẽ hiển thị với bất kỳ ai có thể truy cập gói công việc này. Bạn có chắc chắn muốn làm điều này?
           heading: Công khai nhận xét này?
           title: Công khai nhận xét này?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Hide meetings updates
         label_activity_show_all: Hiển thị mọi thứ
         label_activity_show_only_changes: Chỉ hiển thị các thay đổi
@@ -1402,6 +1403,8 @@ vi:
         label_who: Ai?
         no_results_description_text: Chọn "Hiển thị mọi thứ" để hiển thị tất cả hoạt động và nhận xét
         no_results_title_text: Không có hoạt động nào để hiển thị
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Are you sure you want to dismiss your comment? The content that you have written will be lost.
   activity:
     filter:
@@ -1448,6 +1451,18 @@ vi:
       removed_date: ngày xóa %{date}
       status_changed: phase changed from %{from} to %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: These values are configured via environment variables and cannot be edited here.
     custom_fields:
@@ -1570,7 +1585,6 @@ vi:
           '
         description: The Jira Migrator is currently in beta. We support Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira 8 requires basic auth. Cloud instances are not supported at this time.
         title: Beta - Try it out!
-      basic_auth_password_deleted: Basic auth password was successfully deleted.
       blank:
         description: Configure a Jira host to start importing items from Jira to this OpenProject instance.
         title: No Jira hosts configured yet
@@ -1582,7 +1596,7 @@ vi:
         connection_timeout: 'Connection to Jira server timed out: %{message}'
         parse_error: 'Failed to parse Jira API response: %{message}'
         ssl_error: 'SSL error connecting to Jira server: %{message}'
-        ssrf_blocked: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jira API has no endpoint at %{path} (status %{status})
       columns:
         added: Added
@@ -1628,7 +1642,7 @@ vi:
           not_jira: The server at this URL did not answer like Jira. Check the URL.
           personal_access_token_missing: No personal access token is entered.
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
-          ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
           unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
@@ -1670,8 +1684,6 @@ vi:
           administrator: The user must be a Jira administrator.
           project_member: The user must be a member of every Jira project you want to migrate.
           title: Requirements for the Jira user behind the credentials
-        delete_basic_auth_password_confirm: Are you sure you want to delete the basic auth password? This will disable the Jira connection.
-        delete_personal_access_token_confirm: Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection.
         exclude_resolution_fields_caption: You can exclude the resolution and resolution date fields from the import for this configuration.
         fields:
           basic_auth_password: Password
@@ -1682,7 +1694,6 @@ vi:
           url: Jira Server/Data Center URL
         label_testing: Testing cấu hình...
         personal_access_token_caption: The token must belong to a Jira administrator.
-      personal_access_token_deleted: Personal access token (PAT) was successfully deleted.
       run:
         actions:
           button_edit: Edit run
@@ -1814,6 +1825,7 @@ vi:
 
               '
             title: Please make sure you have a backup!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               other: "%{count} issues"
@@ -1939,6 +1951,8 @@ vi:
             info: Only projects where the Jira token owner is member are selectable as import scope.
             title: Select projects to import
           stage_discarded_label: Error
+          stage_failed_count:
+            other: "%{count} failed"
           stage_in_progress_label: Progress
           stage_job_error: Error
           stage_succeeded_label: Completed
@@ -2188,12 +2202,44 @@ vi:
           button_more_information: More information
           message: There are important upcoming changes to versions and categories. Please carefully review the following settings.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categories
           planned_changes:
             heading: Planned changes in a future release
             renamed: The “Category” field will be renamed “Categories”.
-            single_value: This field is currently single-value. It will also be converted to allow multiple values.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: You will be able to choose to enable multiple values before this automatic conversion happens.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: I understand that this action is not reversible
           confirm_button: Enable
@@ -2201,6 +2247,11 @@ vi:
           heading: Enable multiple target versions?
           irreversible_notice: Once enabled, it will not be possible to go back to single values.
           title: Enable multiple target versions
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Enable multiple values
@@ -2703,15 +2754,18 @@ vi:
   button_create_and_continue: Tạo và tiếp tục
   button_decline: Từ chối
   button_delete: Xoá
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Xóa mục trình đơn
   button_delete_permanently: Xóa vĩnh viễn
   button_delete_watcher: Xóa watcher %{name}
   button_disable: vô hiệu hóa
   button_download: Tải
+  button_download_item: Download %{item}
   button_duplicate: Nhân đôi
   button_duplicate_and_follow: Nhân bản và làm theo
   button_edit: Chỉnh sửa
   button_edit_associated_wikipage: 'Chỉnh sửa trang wiki liên quan: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Edit time off
   button_enable: Kích hoạt
   button_expand_all: Mở rộng tất cả
@@ -3475,7 +3529,7 @@ vi:
   error_enterprise_activation_user_limit: Không thể kích hoạt tài khoản của bạn (đã đạt đến giới hạn người dùng). Vui lòng liên hệ với quản trị viên của bạn để có quyền truy cập.
   error_enterprise_plan_needed: Bạn cần có gói doanh nghiệp %{plan} để thực hiện hành động này.
   error_enterprise_token_invalid_domain: Phiên bản Enterprise không hoạt động. Miền mã thông báo Doanh nghiệp của bạn (%{actual}) không khớp với tên máy chủ của hệ thống (%{expected}).
-  error_external_authentication_failed_message: 'Đã xảy ra lỗi trong quá trình xác thực bên ngoài: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Không xóa được mục này.
   error_in_dependent: 'Lỗi khi cố gắng thay đổi đối tượng phụ thuộc: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Lỗi khi tạo đối tượng phụ thuộc: %{dependent_class} - %{related_subject}: %{error}'
@@ -3964,6 +4018,8 @@ vi:
   journals:
     cause_descriptions:
       budget_deleted: Budget has been deleted
+      category_deleted:
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(deleted)"
       import:
         changed_with_diff: "%{field} changed (%{link})"
@@ -4019,6 +4075,8 @@ vi:
           working: "%{day} hiện đang hoạt động"
     caused_changes:
       budget_deleted: Budget has been deleted
+      category_deleted:
+        other: 'Categories removed:'
       comment_retracted: Comment retracted
       dates_changed: Ngày đã thay đổi
       default_attribute_written: Thuộc tính chỉ đọc được viết
@@ -4066,6 +4124,7 @@ vi:
   label_add_columns: Thêm cột đang chọn
   label_add_edit_translations: Thêm và chỉnh sửa bản dịch
   label_add_note: Thêm ghi chú
+  label_add_project: Add project
   label_add_projects: Thêm dự án
   label_add_related_work_packages: Thêm work package liên quan
   label_add_subtask: Thêm subtask
@@ -6749,6 +6808,7 @@ vi:
   setting_work_package_done_ratio_status_caption_html: Mỗi trạng thái có một giá trị <i>% Hoàn thành</i> được liên kết với nó. Việc thay đổi trạng thái sẽ thay đổi <i>% Hoàn thành</i>.
   setting_work_package_list_default_highlighted_attributes: Thuộc tính được đánh dấu nội tuyến mặc định
   setting_work_package_list_default_highlighting_mode: Chế độ đánh dấu mặc định
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Multiple target versions
   setting_work_package_properties: Thuộc tính gói công việc
   setting_work_package_startdate_is_adddate: Sử dụng ngày hiện tại làm ngày bắt đầu cho các gói công việc mới

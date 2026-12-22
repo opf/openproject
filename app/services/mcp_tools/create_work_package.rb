@@ -30,7 +30,8 @@
 module McpTools
   class CreateWorkPackage < Base
     default_title "Create work package"
-    default_description "Create a new work package."
+    default_description "Create a new work package. Call get_work_package_form first to learn which attributes " \
+                        "and links are writable here and which of them are required."
 
     name "create_work_package"
     annotations read_only: false, idempotent: false, destructive: false
@@ -44,6 +45,7 @@ module McpTools
           description: "JSON Representation of the work package to be created. The format is the same as accepted by APIv3.",
           properties: {
             _links: {
+              type: "object",
               description: "Contains related resources, such as projects, statuses, types, etc. They are represented as links, " \
                            "i.e. objects with an 'href' property."
             }

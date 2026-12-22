@@ -1498,6 +1498,7 @@ ca:
           description: El vostre comentari serà visible per a qualsevol persona que pugui accedir a aquest paquet de treball. Segur que voleu fer-ho?
           heading: Voleu fer públic aquest comentari?
           title: Voleu fer públic aquest comentari?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Amaga les actualitzacions de les reunions
         label_activity_show_all: Mostra-ho tot
         label_activity_show_only_changes: Mostra només els canvis
@@ -1510,6 +1511,8 @@ ca:
         label_who: Qui?
         no_results_description_text: Trieu «Mostra-ho tot» per mostrar tota l'activitat i els comentaris
         no_results_title_text: No hi ha activitat per mostrar
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Segur que voleu descartar el comentari? Es perdrà el contingut que heu escrit.
   activity:
     filter:
@@ -1558,6 +1561,19 @@ ca:
       removed_date: s'ha suprimit la data %{date}
       status_changed: la fase ha canviat de %{from} a %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Aquests valors es configuren mitjançant variables d'entorn i no es poden editar aquí.
     custom_fields:
@@ -1680,7 +1696,6 @@ ca:
           '
         description: El migrador de Jira es troba actualment en fase beta. Admetem les versions 8.x, 9.x, 10.x i 11.x de Jira Server/Data Center. Jira 8 requereix autenticació bàsica. De moment no s'admeten les instàncies al núvol.
         title: 'Beta: proveu-ho!'
-      basic_auth_password_deleted: S'ha suprimit correctament la contrasenya d'autenticació bàsica.
       blank:
         description: Configureu un amfitrió de Jira per començar a importar elements de Jira a aquesta instància d'OpenProject.
         title: Encara no hi ha cap amfitrió de Jira configurat
@@ -1692,7 +1707,7 @@ ca:
         connection_timeout: 'S''ha esgotat el temps de connexió amb el servidor de Jira: %{message}'
         parse_error: 'No s''ha pogut analitzar la resposta de l''API de Jira: %{message}'
         ssl_error: 'Error SSL en connectar al servidor de Jira: %{message}'
-        ssrf_blocked: 'S''ha bloquejat la connexió: l''amfitrió de Jira es resol a una adreça IP privada. Si la vostra instància de Jira s''executa en una xarxa interna, permeteu-ne la IP amb la variable d''entorn OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: L'API de Jira no té cap punt final a %{path} (estat %{status})
       columns:
         added: Afegits
@@ -1738,7 +1753,7 @@ ca:
           not_jira: El servidor d'aquest URL no ha respost com ho faria Jira. Comproveu l'URL.
           personal_access_token_missing: No s'ha introduït cap token d'accés personal.
           ssl_error: La connexió segura amb Jira ha fallat. Comproveu que el certificat de Jira sigui vàlid i que OpenProject hi confiï.
-          ssrf_blocked: L'amfitrió de Jira es resol a una adreça IP privada, que OpenProject bloqueja. Si Jira s'executa en una xarxa interna, afegiu-ne l'adreça IP a la variable d'entorn OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i reinicieu OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira no ha respost a temps. Comproveu l'URL i que OpenProject pugui accedir al servidor de Jira.
           unauthorized: Jira ha rebutjat les credencials. Comproveu que siguin correctes i que no hagin caducat.
           unexpected_error: Jira ha respost d'una manera que OpenProject no esperava. Comproveu que l'URL apunti a Jira.
@@ -1780,8 +1795,6 @@ ca:
           administrator: L'usuari ha de ser administrador de Jira.
           project_member: L'usuari ha de ser membre de tots els projectes de Jira que vulgueu migrar.
           title: Requisits per a l'usuari de Jira associat a les credencials
-        delete_basic_auth_password_confirm: Segur que voleu suprimir la contrasenya d'autenticació bàsica? Es desactivarà la connexió amb Jira.
-        delete_personal_access_token_confirm: Segur que voleu suprimir el token d'accés personal (PAT)? Es desactivarà la connexió amb Jira.
         exclude_resolution_fields_caption: Podeu excloure de la importació els camps de resolució i de data de resolució per a aquesta configuració.
         fields:
           basic_auth_password: Contrasenya
@@ -1792,7 +1805,6 @@ ca:
           url: URL de Jira Server/Data Center
         label_testing: S'està provant la configuració...
         personal_access_token_caption: El token ha de pertànyer a un administrador de Jira.
-      personal_access_token_deleted: S'ha suprimit correctament el token d'accés personal (PAT).
       run:
         actions:
           button_edit: Edita l'execució
@@ -1924,6 +1936,7 @@ ca:
 
               '
             title: Assegureu-vos que teniu una còpia de seguretat!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} incidència"
@@ -2058,6 +2071,9 @@ ca:
             info: Només es poden seleccionar com a abast de la importació els projectes dels quals és membre el propietari del token de Jira.
             title: Selecciona els projectes que s'importaran
           stage_discarded_label: Error
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Progrés
           stage_job_error: Error
           stage_succeeded_label: Completat
@@ -2310,12 +2326,44 @@ ca:
           button_more_information: Més informació
           message: Properament hi haurà canvis importants a les versions i les categories. Reviseu amb atenció els paràmetres següents.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categories
           planned_changes:
             heading: Canvis previstos en un llançament futur
             renamed: El camp «Categoria» passarà a dir-se «Categories».
-            single_value: Ara mateix, aquest camp només admet un valor. També es convertirà perquè admeti diversos valors.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Podreu triar activar els valors múltiples abans que es faci aquesta conversió automàtica.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Entenc que aquesta acció és irreversible
           confirm_button: Activa
@@ -2323,6 +2371,11 @@ ca:
           heading: Voleu activar les versions de destinació múltiples?
           irreversible_notice: Un cop activat, no es podrà tornar als valors únics.
           title: Activa les versions de destinació múltiples
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Activa els valors múltiples
@@ -2827,15 +2880,18 @@ ca:
   button_create_and_continue: Crear i continuar
   button_decline: Rebutja
   button_delete: Esborrar
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Suprimeix element de menú
   button_delete_permanently: Suprimeix definitivament
   button_delete_watcher: Suprimir l'observador %{name}
   button_disable: Desactiva
   button_download: Descàrrega
+  button_download_item: Download %{item}
   button_duplicate: Duplicar
   button_duplicate_and_follow: Duplica i continua
   button_edit: Editar
   button_edit_associated_wikipage: 'Edita la pàgina wiki associada: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Edita l'absència
   button_enable: Activa
   button_expand_all: Expandeix tot
@@ -3622,7 +3678,7 @@ ca:
   error_enterprise_activation_user_limit: El teu compte no s'ha pogut activar (límit d'usuaris assolit). Si us plau, contacte amb el teu administrador per obtenir accés.
   error_enterprise_plan_needed: Necessiteu el pla Enterprise %{plan} per dur a terme aquesta acció.
   error_enterprise_token_invalid_domain: L'edició Enterprise no està activa. El domini del token Enterprise (%{actual}) no concorda amb el nom d'allotjament del sistema (%{expected}).
-  error_external_authentication_failed_message: 'S''ha produït un error durant l''autenticació externa: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Error a l'eliminar aquesta entrada.
   error_in_dependent: 'Error en intentar alterar objectes dependents: %{dependent_class} #%{related_id} -%{related_subject}: %{error}'
   error_in_new_dependent: 'Error en intentar crear objectes dependents: %{dependent_class} - %{related_subject}: %{error}'
@@ -4121,6 +4177,9 @@ ca:
   journals:
     cause_descriptions:
       budget_deleted: S'ha suprimit el pressupost
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(suprimida)"
       import:
         changed_with_diff: "%{field} ha canviat (%{link})"
@@ -4177,6 +4236,9 @@ ca:
           working: "%{day} és ara laboral"
     caused_changes:
       budget_deleted: S'ha suprimit el pressupost
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Comentari retirat
       dates_changed: Les dates han canviat
       default_attribute_written: Atributs de només lectura escrits
@@ -4224,6 +4286,7 @@ ca:
   label_add_columns: Afegir columnes seleccionades
   label_add_edit_translations: Afegeixi i editi traduccions
   label_add_note: Afegir una nota
+  label_add_project: Add project
   label_add_projects: Afegeix projectes
   label_add_related_work_packages: Afegir paquets de treball relacionats
   label_add_subtask: Afegir subtasca
@@ -6919,6 +6982,7 @@ ca:
   setting_work_package_done_ratio_status_caption_html: Cada estat té associat un valor de <i>% completat</i>. Canviar l'estat canviarà el <i>% completat</i>.
   setting_work_package_list_default_highlighted_attributes: Atributs de destacament en línia per defecte
   setting_work_package_list_default_highlighting_mode: Mètode de destacament per defecte
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Versions de destinació múltiples
   setting_work_package_properties: Propietats de paquet de treball
   setting_work_package_startdate_is_adddate: Utilitzar la data actual com a data d'inici dels paquets de treball nous

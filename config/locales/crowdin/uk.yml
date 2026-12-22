@@ -1718,6 +1718,7 @@ uk:
           description: Ваш коментар буде видимий усім, хто має доступ до цього пакета робіт. Продовжити?
           heading: Зробити цей коментар загальнодоступним?
           title: Зробити цей коментар загальнодоступним?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Сховати оновлення про наради
         label_activity_show_all: Показати все
         label_activity_show_only_changes: Показувати лише зміни
@@ -1730,6 +1731,8 @@ uk:
         label_who: Хто?
         no_results_description_text: Виберіть "Показати все", щоб показати всі дії і коментарі
         no_results_title_text: Немає дій
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Хочете відхилити свій коментар? Введений вами вміст буде втрачено.
   activity:
     filter:
@@ -1782,6 +1785,21 @@ uk:
       removed_date: видалено %{date}
       status_changed: фазу змінено з %{from} на %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          few: Inspect %{count} recent login errors
+          many: Inspect %{count} recent login errors
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Ці значення налаштовуються за допомогою змінних середовища, і їх не можна змінити тут.
     custom_fields:
@@ -1904,7 +1922,6 @@ uk:
           '
         description: Засіб міграції з Jira наразі перебуває на етапі бета-тестування. Підтримуються версії Jira Server/Data Center 8.x, 9.x, 10.x і 11.x. Для Jira 8 потрібна базова автентифікація. Хмарні екземпляри наразі не підтримуються.
         title: Спробуйте бета-версію!
-      basic_auth_password_deleted: Пароль для базової автентифікації успішно видалено.
       blank:
         description: Налаштуйте хост Jira, щоб почати імпорт елементів із Jira в цей екземпляр OpenProject.
         title: Ще немає налаштованих хостів Jira
@@ -1916,7 +1933,7 @@ uk:
         connection_timeout: 'Час очікування на встановлення з’єднання до сервера Jira минув: %{message}'
         parse_error: 'Не вдалося проаналізувати відповідь Jira API: %{message}'
         ssl_error: 'При підключенні до сервера Jira сталася помилка SSL: %{message}'
-        ssrf_blocked: 'З’єднання заблоковано: хост Jira розпізнається як приватна IP-адреса. Якщо ваш екземпляр Jira працює у внутрішній мережі, дозвольте її IP-адресу за допомогою змінної середовища OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: У ira API немає кінцевої точки за адресою %{path} (статус %{status})
       columns:
         added: Додано
@@ -1962,7 +1979,7 @@ uk:
           not_jira: Відповідь сервера за цим URL не схожа на відповідь Jira. Перевірте URL.
           personal_access_token_missing: Не введено персональний маркер доступу.
           ssl_error: Не вдалося встановити захищене з’єднання з Jira. Переконайтеся, що сертифікат Jira дійсний і що OpenProject йому довіряє.
-          ssrf_blocked: Ім’я хоста Jira відповідає приватній IP-адресі, яку OpenProject блокує. Якщо Jira працює у внутрішній мережі, додайте її IP-адресу до змінної середовища OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST і перезапустіть OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira не відповіла вчасно. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
           unauthorized: Jira відхилила облікові дані. Перевірте, чи вони правильні та чи не закінчився строк їхньої дії.
           unexpected_error: OpenProject отримав неочікувану відповідь від Jira. Переконайтеся, що URL веде до Jira.
@@ -2004,8 +2021,6 @@ uk:
           administrator: Обліковий запис повинен мати права адміністратора Jira.
           project_member: Обліковий запис має бути серед учасників кожного проєкту Jira, який потрібно перенести.
           title: Вимоги до облікового запису Jira, якому належать облікові дані
-        delete_basic_auth_password_confirm: Ви впевнені, що хочете видалити пароль для базової автентифікації? Це вимкне з’єднання з Jira.
-        delete_personal_access_token_confirm: Ви впевнені, що хочете видалити персональний маркер доступу (PAT)? Це вимкне з’єднання з Jira.
         exclude_resolution_fields_caption: Для цієї конфігурації можна не імпортувати поля «Рішення» та «Дата рішення».
         fields:
           basic_auth_password: Пароль
@@ -2016,7 +2031,6 @@ uk:
           url: URL-адреса Jira Server / Data Center
         label_testing: Перевірка конфігурації…
         personal_access_token_caption: Маркер має належати обліковому запису з правами адміністратора Jira.
-      personal_access_token_deleted: Персональний маркер доступу (PAT) успішно видалено.
       run:
         actions:
           button_edit: Змінити цикл
@@ -2148,6 +2162,7 @@ uk:
 
               '
             title: Переконайтеся, що у вас є резервна копія!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} завдання"
@@ -2300,6 +2315,11 @@ uk:
             info: В обсяг імпорту можна включити лише ті проєкти, учасником яких є власник маркера Jira.
             title: Виберіть проєкти для імпорту
           stage_discarded_label: Помилка
+          stage_failed_count:
+            one: "%{count} failed"
+            few: "%{count} failed"
+            many: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Прогрес
           stage_job_error: Помилка
           stage_succeeded_label: Завершений
@@ -2558,12 +2578,44 @@ uk:
           button_more_information: Докладніше
           message: Незабаром будуть важливі зміни, повʼязані з версіями й категоріями. Уважно ознайомтеся з налаштуваннями, наведеними нижче.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Категорії
           planned_changes:
             heading: Заплановані зміни в майбутньому випуску
             renamed: Поле «Категорія» буде перейменовано на «Категорії».
-            single_value: Це поле, яке зараз підтримує лише одне значення, також буде конвертовано в багатозначне.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Ви зможете самостійно ввімкнути підтримку кількох значень, перш ніж відбудеться автоматична конвертація.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Я розумію, що цю дію не можна буде скасувати
           confirm_button: Увімкнути
@@ -2571,6 +2623,11 @@ uk:
           heading: Увімкнути підтримку кількох цільових версій?
           irreversible_notice: Якщо ввімкнути, повернутися до використання лише одного значення буде неможливо.
           title: Увімкнути підтримку кількох цільових версій
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Увімкнути підтримку кількох значень
@@ -3083,15 +3140,18 @@ uk:
   button_create_and_continue: Створити та продовжити
   button_decline: Відхилити
   button_delete: Видалити
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Видалити пункт меню
   button_delete_permanently: Видалити назавжди
   button_delete_watcher: Видалити спостерігача %{name}
   button_disable: Вимкнути
   button_download: Завантажити
+  button_download_item: Download %{item}
   button_duplicate: Дублювати
   button_duplicate_and_follow: Дублювати й стежити
   button_edit: Редагувати
   button_edit_associated_wikipage: 'Редагувати пов’язану сторінку Wiki: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Редагувати вільний час
   button_enable: Увімкнути
   button_expand_all: Розгорнути все
@@ -3924,7 +3984,7 @@ uk:
   error_enterprise_activation_user_limit: Ваш обліковий запис не можна активувати (досягнуто обмеження користувача). Щоб отримати доступ, зверніться до свого адміністратора.
   error_enterprise_plan_needed: Щоб виконати цю дію, потрібен корпоративний план %{plan}.
   error_enterprise_token_invalid_domain: Версія Enterprise не активна. Домен вашого маркера Enterprise (%{actual}) не збігається з іменем хосту системи (%{expected}).
-  error_external_authentication_failed_message: 'Під час зовнішньої автентифікації сталася помилка: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Не вдалося видалити цей запис.
   error_in_dependent: 'Помилка спроби змінити залежний об''єкт: %{dependent_class} %{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Не вдалося створити залежний об’єкт: %{dependent_class} – %{related_subject}: %{error}'
@@ -4449,6 +4509,11 @@ uk:
   journals:
     cause_descriptions:
       budget_deleted: Бюджет видалено
+      category_deleted:
+        one: "%{category_names} was deleted"
+        few: "%{category_names} were deleted"
+        many: "%{category_names} were deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(видалено)"
       import:
         changed_with_diff: Поле «%{field}» змінено (%{link})
@@ -4507,6 +4572,11 @@ uk:
           working: "%{day} зараз робочий"
     caused_changes:
       budget_deleted: Бюджет видалено
+      category_deleted:
+        one: 'Category removed:'
+        few: 'Categories removed:'
+        many: 'Categories removed:'
+        other: 'Categories removed:'
       comment_retracted: Коментар відкликано
       dates_changed: Дати змінено
       default_attribute_written: Атрибути лише для читання записано
@@ -4554,6 +4624,7 @@ uk:
   label_add_columns: Додати вибрані стовпці
   label_add_edit_translations: Додайте та редагуйте переклади
   label_add_note: Додати зауваження
+  label_add_project: Add project
   label_add_projects: Додати проєкти
   label_add_related_work_packages: Додати відповідні робочі пакети
   label_add_subtask: Додати підзавдання
@@ -7323,6 +7394,7 @@ uk:
   setting_work_package_done_ratio_status_caption_html: Кожен статус <i>% Завершення</i> має пов'язане з ним значення. Зміна статусу змінить <i>% Завершення</i>.
   setting_work_package_list_default_highlighted_attributes: Стандартні вбудовані виділені атрибути
   setting_work_package_list_default_highlighting_mode: Режим виділення за умовчанням
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Кілька цільових версій
   setting_work_package_properties: Властивості робочого пакета
   setting_work_package_startdate_is_adddate: Використовувати поточну дату в якості дати початку роботи для нових пакетів

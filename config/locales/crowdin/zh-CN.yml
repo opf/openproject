@@ -1390,6 +1390,7 @@ zh-CN:
           description: 您的评论将对任何能够访问此工作包的人可见。您确定要这样做吗？
           heading: 公开此评论吗？
           title: 公开此评论吗？
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: 隐藏会议动态
         label_activity_show_all: 显示所有
         label_activity_show_only_changes: 仅显示更改
@@ -1402,6 +1403,8 @@ zh-CN:
         label_who: 谁？
         no_results_description_text: 选择 "显示所有 "可以显示所有活动和评论
         no_results_title_text: 没有显示的活动
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: 确定要关闭您的评论吗？您编写的内容将丢失。
   activity:
     filter:
@@ -1448,6 +1451,18 @@ zh-CN:
       removed_date: 删除日期%{date}
       status_changed: 阶段从“%{from}”更改为“%{to}”
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: 这些值通过环境变量配置，无法在此处编辑。
     custom_fields:
@@ -1570,7 +1585,6 @@ zh-CN:
           '
         description: Jira Migrator 目前处于测试阶段。我们支持 Jira Server/Data Center 版本 8.x、9.x、10.x 和 11.x。Jira 8 需要基本身份验证。目前不支持云实例。
         title: 测试版 - 试试吧！
-      basic_auth_password_deleted: 已成功删除基本身份验证密码。
       blank:
         description: 配置 Jira 主机，以开始将 Jira 中的条目导入此 OpenProject 实例。
         title: 尚未配置 Jira 主机
@@ -1582,7 +1596,7 @@ zh-CN:
         connection_timeout: 与 Jira 服务器的连接超时：%{message}
         parse_error: 无法解析 Jira API 响应：%{message}
         ssl_error: 连接到 Jira 服务器时发生 SSL 错误：%{message}
-        ssrf_blocked: 连接被阻止：Jira 主机解析到一个私有 IP 地址。如果 Jira 实例在内部网络上运行，请通过 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 环境变量允许其 IP。
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jira API 在 %{path} 处没有端点（状态 %{status}）
       columns:
         added: 已添加
@@ -1628,7 +1642,7 @@ zh-CN:
           not_jira: 此 URL 对应的服务器未按 Jira 的方式响应。请检查 URL。
           personal_access_token_missing: 未输入个人访问令牌。
           ssl_error: 与 Jira 的安全连接失败。请检查 Jira 证书是否有效且受 OpenProject 信任。
-          ssrf_blocked: Jira 主机解析为私有 IP 地址，OpenProject 会阻止该地址。如果 Jira 在内部网络中运行，请将其 IP 地址添加到 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 环境变量中，然后重启 OpenProject。
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira 未及时响应。请检查 URL 并确认 OpenProject 可以访问 Jira 服务器。
           unauthorized: Jira 拒绝了凭据。请检查凭据是否正确且未过期。
           unexpected_error: Jira 的响应方式不符合 OpenProject 的预期。请检查 URL 是否指向 Jira。
@@ -1670,8 +1684,6 @@ zh-CN:
           administrator: 该用户必须是 Jira 管理员。
           project_member: 该用户必须是您想要迁移的每个 Jira 项目的成员。
           title: 凭据所属 Jira 用户的要求
-        delete_basic_auth_password_confirm: 确定要删除基本身份验证密码吗？此操作将禁用 Jira 连接。
-        delete_personal_access_token_confirm: 确定要删除个人访问令牌 (PAT) 吗？此操作将禁用 Jira 连接。
         exclude_resolution_fields_caption: 您可以针对此配置从导入中排除解决结果和解决日期字段。
         fields:
           basic_auth_password: 密码
@@ -1682,7 +1694,6 @@ zh-CN:
           url: Jira 服务器/数据中心 URL
         label_testing: 正在测试配置…
         personal_access_token_caption: 该令牌必须属于 Jira 管理员。
-      personal_access_token_deleted: 已成功删除个人访问令牌 (PAT)。
       run:
         actions:
           button_edit: 编辑运行
@@ -1814,6 +1825,7 @@ zh-CN:
 
               '
             title: 请确保您有备份！
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               other: "%{count} 个问题"
@@ -1939,6 +1951,8 @@ zh-CN:
             info: 只有 Jira 令牌所有者为成员的项目才能被选作导入范围。
             title: 选择要导入的项目
           stage_discarded_label: 错误
+          stage_failed_count:
+            other: "%{count} failed"
           stage_in_progress_label: 进度
           stage_job_error: 错误
           stage_succeeded_label: 已完成
@@ -2193,12 +2207,44 @@ zh-CN:
           button_more_information: 更多信息
           message: 版本和类别方面即将进行重要调整。请仔细检查以下设置。
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: 类别
           planned_changes:
             heading: 未来版本中的计划变更
             renamed: "“Category”（类别）字段将更名为“Categories”（类别）。"
-            single_value: 此字段目前为单值字段。它也将转换为允许多个值。
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: 您可以选择在进行此自动转换之前启用多个值。
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: 我明白此操作无法撤消
           confirm_button: 启用
@@ -2206,6 +2252,11 @@ zh-CN:
           heading: 是否启用多个目标版本？
           irreversible_notice: 启用后，将无法再切换回单个值。
           title: 启用多个目标版本
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: 启用多个值
@@ -2708,15 +2759,18 @@ zh-CN:
   button_create_and_continue: 创建并继续
   button_decline: 拒绝
   button_delete: 删除
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: 删除菜单项
   button_delete_permanently: 永久删除
   button_delete_watcher: 删除关注者 %{name}
   button_disable: 禁用
   button_download: 下载
+  button_download_item: Download %{item}
   button_duplicate: 复制
   button_duplicate_and_follow: 复制并跟踪
   button_edit: 编辑
   button_edit_associated_wikipage: 编辑关联的 WiKi 页面：%{page_title}
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: 编辑休息时间
   button_enable: 启用
   button_expand_all: 全部展开
@@ -3480,7 +3534,7 @@ zh-CN:
   error_enterprise_activation_user_limit: 无法激活您的帐户 (已达到用户限制)。请与管理员联系以获取访问权限。
   error_enterprise_plan_needed: 您需要 %{plan}企业版方案才能执行此操作。
   error_enterprise_token_invalid_domain: 企业版未激活。您的企业版令牌的域名（%{actual}）与系统的主机名（%{expected}）不匹配。
-  error_external_authentication_failed_message: 外部身份验证过程中发生错误： %{message}
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: 无法删除此条目。
   error_in_dependent: '尝试更改依赖对象时出错：%{dependent_class} #%{related_id} - %{related_subject}：%{error}'
   error_in_new_dependent: '尝试创建依赖对象时出错：%{dependent_class} - %{related_subject}: %{error}'
@@ -3969,6 +4023,8 @@ zh-CN:
   journals:
     cause_descriptions:
       budget_deleted: 预算已删除
+      category_deleted:
+        other: "%{category_names} were deleted"
       forum_message_deleted: "（已删除）"
       import:
         changed_with_diff: "“%{field}”已更改 (%{link})"
@@ -4024,6 +4080,8 @@ zh-CN:
           working: "%{day}现在是工作日"
     caused_changes:
       budget_deleted: 预算已删除
+      category_deleted:
+        other: 'Categories removed:'
       comment_retracted: 评论已撤回
       dates_changed: 日期已更改
       default_attribute_written: 已写入只读属性
@@ -4071,6 +4129,7 @@ zh-CN:
   label_add_columns: 添加所选的列
   label_add_edit_translations: 添加和编辑翻译
   label_add_note: 添加注释
+  label_add_project: Add project
   label_add_projects: 添加项目
   label_add_related_work_packages: 添加相关的工作包
   label_add_subtask: 添加子任务
@@ -6734,6 +6793,7 @@ zh-CN:
   setting_work_package_done_ratio_status_caption_html: 每个状态都有一个与之相关的<i>完成%</i>值。更改状态将改变<i>完成%</i>。
   setting_work_package_list_default_highlighted_attributes: 默认内联突出显示属性
   setting_work_package_list_default_highlighting_mode: 默认突出显示模式
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: 多个目标版本
   setting_work_package_properties: 工作包属性
   setting_work_package_startdate_is_adddate: 使用当前日期作为新工作包的开始日期

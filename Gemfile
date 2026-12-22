@@ -174,7 +174,7 @@ gem "ice_cube", "~> 0.17.0"
 group :production do
   # we use dalli as standard memcache client
   # requires memcached 1.6+
-  gem "dalli", "~> 5.4.0"
+  gem "dalli", "~> 5.5.0"
   gem "redis", "~> 6.1.1"
 end
 
@@ -195,9 +195,9 @@ gem "fog-aws"
 gem "ssrf_filter", "~> 1.6"
 gem "web-push", "~> 3.1"
 
-gem "aws-sdk-core", "~> 3.273"
+gem "aws-sdk-core", "~> 3.274"
 # File upload via fog + screenshots on travis
-gem "aws-sdk-s3", "~> 1.246"
+gem "aws-sdk-s3", "~> 1.247"
 
 gem "openproject-token", "~> 8.17.0"
 
@@ -287,7 +287,7 @@ group :test do
   gem "rspec-rails", "~> 8.1.0", group: :development
 
   # Retry failures within the same environment
-  gem "retriable", "~> 5.0.1"
+  gem "retriable", "~> 5.0.2"
   gem "rspec-retry", "~> 0.6.1"
 
   # Accessibility tests

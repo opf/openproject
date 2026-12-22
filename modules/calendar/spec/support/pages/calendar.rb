@@ -173,6 +173,7 @@ module Pages
 
     def expect_delete_button(query)
       expect(page).to have_test_selector "calendar-remove-#{query.id}"
+      expect(page).to have_link(accessible_name: "Delete #{query.name}", exact: true)
     end
 
     def expect_no_delete_button(query)

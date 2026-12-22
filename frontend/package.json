@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@angular-builders/custom-esbuild": "^22.0.0",
-    "@angular/build": "22.1.9",
+    "@angular/build": "22.3.2",
     "@angular/language-service": "22.3.3",
     "@ckeditor/ckeditor5-autosave": "49.0.1",
     "@ckeditor/ckeditor5-core": "49.0.1",
@@ -21,7 +21,7 @@
     "@eslint/json": "^2.1.2",
     "@html-eslint/eslint-plugin": "^0.69.0",
     "@html-eslint/parser": "^0.69.0",
-    "@stylistic/eslint-plugin": "^6.0.2",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
@@ -37,14 +37,14 @@
     "@types/node": "^26.6.6",
     "@types/pako": "^2.0.4",
     "@types/rails__request.js": "^0.0.1",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/resize-observer-browser": "^0.1.4",
     "@types/urijs": "^1.19.26",
     "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.72.2",
-    "@vitest/browser-playwright": "^5.1.1",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@typescript-eslint/parser": "8.74.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "angular-eslint": "^22.8.0",
     "browserslist": "^4.28.8",
@@ -61,13 +61,13 @@
     "ts-node": "~10.9.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "wscat": "^6.1.0"
   },
   "dependencies": {
     "@angular/animations": "^22.2.3",
-    "@angular/cdk": "^22.3.3",
-    "@angular/cli": "^22.3.1",
+    "@angular/cdk": "^22.3.4",
+    "@angular/cli": "^22.3.2",
     "@angular/common": "^22.3.3",
     "@angular/compiler": "^22.3.3",
     "@angular/compiler-cli": "^22.3.3",
@@ -201,7 +201,7 @@
     "os": false
   },
   "scripts": {
-    "analyze": "ng build --configuration production --stats-json && npx esbuild-visualizer --metadata ../public/assets/frontend/stats.json",
+    "analyze": "ng build --configuration production --stats-json && npx esbuild-visualizer --metadata ../public/assets/frontend/browser-stats.json",
     "build": "node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --configuration production --named-chunks --source-map",
     "build:watch": "node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --watch --named-chunks",
     "ci:plugins:register_frontend": "node ci-plugins-generator.mjs",
@@ -216,10 +216,6 @@
     "postinstall": "patch-package"
   },
   "overrides": {
-    "@angular/build": {
-      ".": "$@angular/build",
-      "piscina": "5.3.2"
-    },
     "@blocknote/math-block": {
       "katex": "$katex"
     },
@@ -235,7 +231,7 @@
     "esbuild@0.28.2": true,
     "fsevents@2.3.2": true,
     "fsevents@2.3.3": true,
-    "lmdb@3.5.6": true,
-    "msgpackr-extract@3.0.4": true
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true
   }
 }

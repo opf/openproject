@@ -148,9 +148,9 @@ fa:
   caption_meeting_template_select: برای کپی خودکار موارد دستور جلسه، یک الگو انتخاب کنید
   caption_template_project_select: لطفاً پروژه‌ای را که الگوی جلسه در آن ایجاد می‌شود انتخاب کنید
   description_attended: حضور داشت
-  error_agenda_item_moved: This agenda item has been moved in the meantime.
-  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
-  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
+  error_agenda_item_moved: در این فاصله، این مورد دستور جلسه جابه‌جا شده است.
+  error_agenda_item_not_found: این مورد دستور جلسه دیگر وجود ندارد. ممکن است در این فاصله حذف شده باشد.
+  error_meeting_section_not_found: این بخش دیگر وجود ندارد. ممکن است در این فاصله حذف شده باشد.
   error_notification: ارسال اعلان ناموفق بود.
   error_notification_with_errors: 'ارسال اعلان ناموفق بود. به گیرندگان زیر اطلاع داده نشد: %{recipients}'
   events:
@@ -327,7 +327,7 @@ fa:
   meeting:
     agenda_sorting:
       change: تغییر روش مرتب‌سازی
-      current_mode: Currently in %{mode} mode.
+      current_mode: اکنون در حالت «%{mode}» هستید.
       invalid_reaction: برای موارد دستور جلسه فقط رأی مثبت و منفی مجاز است.
       manual: دستی
       manual_description: می‌توانید موارد دستور جلسه را با کشیدن و رهاکردن به بالا یا پایین، به ترتیب دلخواه مرتب کنید.
@@ -727,7 +727,7 @@ fa:
   text_agenda_backlog_clear_description: 'آیا مطمئن هستید که می‌خواهید همه موارد موجود در بک‌لاگ دستور جلسه را حذف کنید؟ این اقدام قابل بازگشت نیست.
 
     '
-  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
+  text_agenda_item_already_in_backlog: این مورد دستور جلسه از قبل در فهرست کارهای معوق است.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} جلسه لغوشده"
   text_agenda_item_dialog_skipping_cancelled_one: جلسه لغوشده در %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} جلسه بسته"
@@ -741,7 +741,7 @@ fa:
   text_agenda_item_no_available_occurrence: نوبت پیشِ رویی در دسترس نیست.
   text_agenda_item_no_notes: یادداشتی ارائه نشده است
   text_agenda_item_not_editable_anymore: این مورد دستور جلسه دیگر قابل ویرایش نیست.
-  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
+  text_agenda_item_not_in_backlog: این مورد دستور جلسه دیگر در فهرست کارهای معوق نیست.
   text_agenda_item_title: مورد دستور جلسه «%{title}»
   text_agenda_work_package_deleted: مورد دستور جلسه برای بسته کاری حذف‌شده
   text_backlog_clear_error: هنگام تلاش برای پاک‌کردن بک‌لاگ یک یا چند خطا رخ داد.
@@ -779,7 +779,7 @@ fa:
   text_meeting_template_blank_slate: می‌توانید برای جلسات یک‌باره یک الگوی جدید ایجاد کنید
   text_meeting_template_blank_slate_heading: الگویی برای نمایش وجود ندارد
   text_meeting_template_sharing_description: این الگو را می‌توان با زیرپروژه‌ها یا سایر پروژه‌های این نمونه به اشتراک گذاشت. فقط موارد دستور جلسه و پیوست‌ها کپی خواهند شد.
-  text_meeting_without_backlog: This meeting has no backlog.
+  text_meeting_without_backlog: این جلسه فهرست کارهای معوق ندارد.
   text_notificiation_invited: 'این ایمیل حاوی ورودی ics برای جلسه زیر است:'
   text_onetime_meeting_template_banner: در حال حاضر یک الگوی جلسه را ویرایش می‌کنید. می‌توانید از این الگو برای ایجاد جلسات یک‌باره با دستور جلسه از پیش تعریف‌شده استفاده کنید. تغییرات روی جلساتی که قبلاً ایجاد شده‌اند اثر ندارد.
   text_onetime_meeting_template_empty_description: موارد دستور جلسه، بخش‌ها و پیوست‌ها را اینجا اضافه کنید. آن‌ها در هر جلسه‌ای که با این الگو ایجاد شود قرار خواهند گرفت.

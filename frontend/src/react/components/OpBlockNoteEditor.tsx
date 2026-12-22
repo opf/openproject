@@ -51,7 +51,7 @@ import {
   getOpenProjectSlashMenuItems,
   OpenProjectHashMenu,
 } from '@openproject/blocknote-extensions';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo } from 'react';
 import * as Y from 'yjs';
 import { useBlockNoteAttachments } from '../hooks/useBlockNoteAttachments';
 import { useBlockNoteLocale } from '../hooks/useBlockNoteLocale';
@@ -165,19 +165,6 @@ export function OpBlockNoteEditor({
 
   // A layout effect, so the theme is set before the diagram previews render in their effects.
   useLayoutEffect(() => applyDiagramTheme(theme), [theme]);
-
-  // Works around a BlockNote/Yjs bootstrap race (COMMS-909): the initial sync leaves BlockNote's
-  // `data-prev-type` transition decoration stuck on the first block, so a heading renders at
-  // body-text size until the next transaction clears it. Dispatch one before first paint.
-  const forcedInitialBlockRefreshRef = useRef(false);
-  useLayoutEffect(() => {
-    if (!hocuspocusProvider || forcedInitialBlockRefreshRef.current) {
-      return;
-    }
-
-    forcedInitialBlockRefreshRef.current = true;
-    editor.transact((tr) => tr.setMeta('addToHistory', false));
-  }, [editor, hocuspocusProvider]);
 
   const getCustomSlashMenuItems = useCallback((editorInstance:EditorType) => [
     ...combineByGroup(

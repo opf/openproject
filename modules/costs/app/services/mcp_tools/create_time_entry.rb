@@ -44,6 +44,7 @@ module McpTools
           description: "JSON Representation of the time entry to be created. The format is the same as accepted by APIv3.",
           properties: {
             _links: {
+              type: :object,
               description: "Contains related resources, such as the entity that this entry is associated to.",
               properties: {
                 entity: { type: :object },

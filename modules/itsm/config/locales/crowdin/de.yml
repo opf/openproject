@@ -146,6 +146,12 @@ de:
         description: Richten Sie ein SMTP-Postfach für ausgehende E-Mails ein.
         edit: Konfiguration für ausgehende E-Mails bearbeiten
         title: Ausgehende E-Mail
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(kein Betreff)"
   label_email_without_text: "(kein Text)"
   label_helpdesk: Helpdesk

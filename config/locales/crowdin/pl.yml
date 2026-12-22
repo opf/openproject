@@ -1714,6 +1714,7 @@ pl:
           description: Twój komentarz będzie widoczny dla każdego, kto ma dostęp do tego pakietu roboczego. Czy na pewno chcesz to zrobić?
           heading: Upublicznić ten komentarz?
           title: Upublicznić ten komentarz?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Ukryj aktualizacje spotkań
         label_activity_show_all: Pokaż wszystko
         label_activity_show_only_changes: Pokaż tylko zmiany
@@ -1726,6 +1727,8 @@ pl:
         label_who: Kto?
         no_results_description_text: Wybierz opcję „Pokaż wszystko”, aby wyświetlić całą aktywność i wszystkie komentarze
         no_results_title_text: Brak aktywności do wyświetlania
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Czy na pewno chcesz odrzucić swój komentarz? Wpisana treść zostanie utracona.
   activity:
     filter:
@@ -1778,6 +1781,21 @@ pl:
       removed_date: data usunięcia %{date}
       status_changed: zmieniono fazę z %{from} na %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          few: Inspect %{count} recent login errors
+          many: Inspect %{count} recent login errors
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Wartości te są konfigurowane za pomocą zmiennych środowiskowych i nie można ich edytować tutaj.
     custom_fields:
@@ -1900,7 +1918,6 @@ pl:
           '
         description: Jira Migrator jest obecnie w wersji beta. Obsługujemy Jira Server/Data Center w wersjach 8.x, 9.x, 10.x i 11.x. Jira 8 wymaga uwierzytelniania podstawowego. Wystąpienia w chmurze nie są obecnie obsługiwane.
         title: Wersja beta — wypróbuj!
-      basic_auth_password_deleted: Usunięto hasło do uwierzytelniania podstawowego.
       blank:
         description: Skonfiguruj host usługi Jira, aby rozpocząć importowanie elementów z Jira do tego wystąpienia OpenProject.
         title: Nie skonfigurowano jeszcze hostów Jira
@@ -1912,7 +1929,7 @@ pl:
         connection_timeout: 'Upłynął limit czasu połączenia z serwerem Jira: %{message}'
         parse_error: 'Nie udało się przeanalizować odpowiedzi interfejsu API usługi Jira: %{message}'
         ssl_error: 'Błąd SSL podczas łączenia się z serwerem Jira: %{message}'
-        ssrf_blocked: 'Połączenie zablokowane: host Jira jest rozpoznawany jako prywatny adres IP. Jeśli instancja Jira działa w sieci wewnętrznej, należy zezwolić na jej adres IP za pomocą zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Interfejs API Jira nie ma systemu końcowego w lokalizacji %{path} (status %{status})
       columns:
         added: Dodano
@@ -1958,7 +1975,7 @@ pl:
           not_jira: Serwer pod tym adresem URL nie odpowiedział jak Jira. Sprawdź adres URL.
           personal_access_token_missing: Nie wprowadzono osobistego tokenu dostępu.
           ssl_error: Nie udało się nawiązać bezpiecznego połączenia z Jira. Sprawdź, czy certyfikat Jira jest ważny i czy OpenProject mu ufa.
-          ssrf_blocked: Nazwa hosta Jira wskazuje na prywatny adres IP, blokowany przez OpenProject. Jeśli Jira działa w sieci wewnętrznej, dodaj adres IP jej serwera do zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i uruchom ponownie OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira nie odpowiedziała na czas. Sprawdź, czy adres URL jest poprawny i czy OpenProject może połączyć się z serwerem Jira.
           unauthorized: Jira odrzuciła poświadczenia. Sprawdź, czy są poprawne i czy nie wygasły.
           unexpected_error: Jira zwróciła odpowiedź, której OpenProject się nie spodziewał. Sprawdź, czy adres URL wskazuje na Jira.
@@ -2000,8 +2017,6 @@ pl:
           administrator: Konto użytkownika musi mieć uprawnienia administratora Jira.
           project_member: Konto użytkownika musi należeć do każdego projektu Jira, który chcesz przenieść.
           title: Wymagania dotyczące konta Jira powiązanego z danymi uwierzytelniającymi
-        delete_basic_auth_password_confirm: Czy na pewno chcesz usunąć hasło do uwierzytelniania podstawowego? Spowoduje to wyłączenie połączenia z Jira.
-        delete_personal_access_token_confirm: Czy na pewno chcesz usunąć osobisty token dostępu (PAT)? Spowoduje to wyłączenie połączenia z Jira.
         exclude_resolution_fields_caption: W tej konfiguracji możesz wykluczyć z importu pola rozpoznania i daty rozpoznania.
         fields:
           basic_auth_password: Hasło
@@ -2012,7 +2027,6 @@ pl:
           url: Adres URL serwera / centrum danych Jira
         label_testing: Testowanie konfiguracji...
         personal_access_token_caption: Token musi być powiązany z kontem z uprawnieniami administratora Jira.
-      personal_access_token_deleted: Usunięto osobisty token dostępu (PAT).
       run:
         actions:
           button_edit: Edytuj uruchomienie
@@ -2144,6 +2158,7 @@ pl:
 
               '
             title: Upewnij się, że masz kopię zapasową!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} zgłoszenie"
@@ -2296,6 +2311,11 @@ pl:
             info: Jako zakres importu można wybrać jedynie te projekty, których członkiem jest właściciel tokenu Jira.
             title: Wybierz projekty do zaimportowania
           stage_discarded_label: Błąd
+          stage_failed_count:
+            one: "%{count} failed"
+            few: "%{count} failed"
+            many: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Postęp
           stage_job_error: Błąd
           stage_succeeded_label: Ukończony
@@ -2554,12 +2574,44 @@ pl:
           button_more_information: Więcej informacji
           message: Wkrótce nastąpią istotne zmiany dotyczące wersji i kategorii. Dokładnie zapoznaj się z poniższymi ustawieniami.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Kategorie
           planned_changes:
             heading: Planowane zmiany w przyszłej wersji
             renamed: Nazwa pola „Kategoria” zostanie zmieniona na „Kategorie”.
-            single_value: To pole obecnie pozwala na wprowadzenie tylko jednej wartości. Zostanie ono również zmodyfikowane tak, aby umożliwić wprowadzenie wielu wartości.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Można będzie wybrać włączenie wielu wartości, nim nastąpi ta automatyczna konwersja.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Rozumiem, że to działanie jest nieodwracalne
           confirm_button: Włącz
@@ -2567,6 +2619,11 @@ pl:
           heading: Włączyć wiele wersji docelowych?
           irreversible_notice: Po włączeniu tej opcji nie będzie można powrócić do pojedynczych wartości.
           title: Włącz wiele wersji docelowych
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Włącz wiele wartości
@@ -3079,15 +3136,18 @@ pl:
   button_create_and_continue: Utwórz i kontynuuj
   button_decline: Odrzuć
   button_delete: Usuń
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Usuń element menu
   button_delete_permanently: Usuń trwale
   button_delete_watcher: Usunąć obserwatora %{name}
   button_disable: Wyłącz
   button_download: Pobierz
+  button_download_item: Download %{item}
   button_duplicate: Duplikat
   button_duplicate_and_follow: Zduplikuj i śledź
   button_edit: Edycja
   button_edit_associated_wikipage: 'Edytuj powiązaną stronę Wiki: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Edytuj czas wolny
   button_enable: Włącz
   button_expand_all: Rozwiń wszystkie
@@ -3918,7 +3978,7 @@ pl:
   error_enterprise_activation_user_limit: Twoje konto nie mogło zostać aktywowane (osiągnięty limit użytkownika). Skontaktuj się z administratorem, aby uzyskać dostęp.
   error_enterprise_plan_needed: Aby wykonać to działanie, potrzebujesz planu %{plan} Enterprise.
   error_enterprise_token_invalid_domain: Wersja Enterprise jest nieaktywna. Domena twojego tokenu Enterprise (%{actual}) nie odpowiada nazwie hosta systemu (%{expected}).
-  error_external_authentication_failed_message: 'Podczas uwierzytelniania zewnętrznego wystąpił błąd: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Nie udało się usunąć tego wpisu.
   error_in_dependent: 'Błąd podczas próby zmiany obiektu zależnego: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Błąd podczas próby utworzenia obiektu zależnego: %{dependent_class} — %{related_subject}: %{error}'
@@ -4441,6 +4501,11 @@ pl:
   journals:
     cause_descriptions:
       budget_deleted: Budżet został usunięty
+      category_deleted:
+        one: "%{category_names} was deleted"
+        few: "%{category_names} were deleted"
+        many: "%{category_names} were deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(usunięto)"
       import:
         changed_with_diff: Zmieniono pole %{field} (%{link})
@@ -4499,6 +4564,11 @@ pl:
           working: "%{day} jest teraz dniem roboczym"
     caused_changes:
       budget_deleted: Budżet został usunięty
+      category_deleted:
+        one: 'Category removed:'
+        few: 'Categories removed:'
+        many: 'Categories removed:'
+        other: 'Categories removed:'
       comment_retracted: Wycofano komentarz
       dates_changed: Daty zostały zmienione
       default_attribute_written: Zapisano atrybuty tylko do odczytu
@@ -4546,6 +4616,7 @@ pl:
   label_add_columns: Dodaj wybrane kolumny
   label_add_edit_translations: Dodawanie i edycja tłumaczeń
   label_add_note: Dodaj notatkę
+  label_add_project: Add project
   label_add_projects: Dodaj projekty
   label_add_related_work_packages: Dodaj powiązane pakiety robocze
   label_add_subtask: Dodać zadanie podrzędne
@@ -7309,6 +7380,7 @@ pl:
   setting_work_package_done_ratio_status_caption_html: Każdy status ma powiązaną wartość parametru <i>% Ukończenia</i>. Zmiana statusu zmieni <i>% Ukończenia</i>.
   setting_work_package_list_default_highlighted_attributes: Domyślnie wyróżniane atrybuty wyświetlane w treści
   setting_work_package_list_default_highlighting_mode: Domyślny tryb wyróżniania
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Wiele wersji docelowych
   setting_work_package_properties: Właściwości pakietu roboczego
   setting_work_package_startdate_is_adddate: Użyj bieżącej daty jako daty początkowej dla nowych pakietów roboczych

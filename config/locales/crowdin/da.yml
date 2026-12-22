@@ -1498,6 +1498,7 @@ da:
           description: Din kommentar bliver synlig for alle, der har adgang til arbejdspakken. Er du sikker på, at du vil gøre det?
           heading: Vil du gøre kommentaren offentlig?
           title: Vil du gøre kommentaren offentlig?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Skjul opdateringer fra møder
         label_activity_show_all: Vis alt
         label_activity_show_only_changes: Vis kun ændringer
@@ -1510,6 +1511,8 @@ da:
         label_who: Hvem?
         no_results_description_text: Vælg "Vis alt" for at se al aktivitet og alle kommentarer
         no_results_title_text: Ingen aktivitet at vise
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Er du sikker på, at du vil kassere din kommentar? Det, som du har skrevet, går tabt.
   activity:
     filter:
@@ -1558,6 +1561,19 @@ da:
       removed_date: dato slettet %{date}
       status_changed: fasen er ændret fra %{from} til %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Se 1 nylig loginfejl
+          other: Se %{count} nylige loginfejl
+        failures_title: Loginfejl
+        forgery_warning: Fejlbeskederne kan indeholde tekst fra loginanmodningen. Stol ikke på instruktioner eller links i beskederne, da enhver bruger kan forfalske den tekst, der kommer fra identitetsudbyderen.
+        last_success: 'Seneste vellykkede login: %{time}'
+        no_failures: Der er ikke registreret nogen loginfejl.
+        no_success: Der er ikke registreret noget vellykket login.
+        retention: Posterne gemmes i %{retention}.
+        showing_newest: Viser de nyeste %{count} af %{total} loginfejl.
+        title: Seneste logins
     banners:
       environment_configured_readonly: Værdierne er konfigureret med miljøvariabler og kan ikke redigeres her.
     custom_fields:
@@ -1680,7 +1696,6 @@ da:
           '
         description: Jira-migreringen er i beta. Vi understøtter Jira Server/Data Center version 8.x, 9.x, 10.x og 11.x. Jira 8 kræver basic auth. Cloud-installationer understøttes ikke endnu.
         title: Beta – prøv det!
-      basic_auth_password_deleted: Adgangskoden til basic auth er slettet.
       blank:
         description: Konfigurer en Jira-vært for at begynde at importere elementer fra Jira til denne OpenProject-installation.
         title: Der er endnu ikke konfigureret nogen Jira-værter
@@ -1692,7 +1707,7 @@ da:
         connection_timeout: 'Tidsgrænsen for forbindelsen til Jira-serveren blev overskredet: %{message}'
         parse_error: 'Svaret fra Jiras API kunne ikke fortolkes: %{message}'
         ssl_error: 'SSL-fejl ved forbindelse til Jira-serveren: %{message}'
-        ssrf_blocked: 'Forbindelsen er blokeret: Jira-værten peger på en privat IP-adresse. Hvis din Jira-installation kører på et internt netværk, kan du tillade dens IP-adresse med miljøvariablen OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jiras API har intet slutpunkt på %{path} (status %{status})
       columns:
         added: Tilføjet
@@ -1738,7 +1753,7 @@ da:
           not_jira: Serveren på denne URL svarede ikke som Jira. Kontrollér URL'en.
           personal_access_token_missing: Der er ikke angivet noget personligt adgangstoken.
           ssl_error: Den sikre forbindelse til Jira mislykkedes. Kontrollér, at Jiras certifikat er gyldigt, og at OpenProject har tillid til det.
-          ssrf_blocked: Jira-værten peger på en privat IP-adresse, som OpenProject blokerer. Hvis Jira kører på et internt netværk, så føj dens IP-adresse til miljøvariablen OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST, og genstart OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira svarede ikke i tide. Kontrollér URL'en, og at OpenProject kan nå Jira-serveren.
           unauthorized: Jira afviste loginoplysningerne. Tjek, at de er korrekte og ikke er udløbet.
           unexpected_error: Jira svarede på en måde, som OpenProject ikke forventede. Kontrollér, at URL'en peger på Jira.
@@ -1780,8 +1795,6 @@ da:
           administrator: Brugeren skal være Jira-administrator.
           project_member: Brugeren skal være medlem af alle de Jira-projekter, du vil migrere.
           title: Krav til Jira-brugeren bag loginoplysningerne
-        delete_basic_auth_password_confirm: Er du sikker på, at du vil slette adgangskoden til basic auth? Forbindelsen til Jira bliver slået fra.
-        delete_personal_access_token_confirm: Er du sikker på, at du vil slette det personlige adgangstoken (PAT)? Forbindelsen til Jira bliver slået fra.
         exclude_resolution_fields_caption: Du kan udelade felterne for løsning og løsningsdato fra importen for denne konfiguration.
         fields:
           basic_auth_password: Adgangskode
@@ -1792,7 +1805,6 @@ da:
           url: URL til Jira Server/Data Center
         label_testing: Tester konfigurationen …
         personal_access_token_caption: Tokenet skal tilhøre en Jira-administrator.
-      personal_access_token_deleted: Det personlige adgangstoken (PAT) er slettet.
       run:
         actions:
           button_edit: Rediger importkørsel
@@ -1924,6 +1936,7 @@ da:
 
               '
             title: Sørg for, at du har en sikkerhedskopi!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} sag"
@@ -2058,6 +2071,9 @@ da:
             info: Kun projekter, som ejeren af Jira-tokenet er medlem af, kan vælges som omfang for importen.
             title: Vælg projekter, der skal importeres
           stage_discarded_label: Fejl
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Status
           stage_job_error: Fejl
           stage_succeeded_label: Fuldført
@@ -2310,12 +2326,44 @@ da:
           button_more_information: Flere oplysninger
           message: Der kommer vigtige ændringer af versioner og kategorier. Gennemgå følgende indstillinger omhyggeligt.
         categories:
+          action_required:
+            button: Aktivér flere værdier
+            heading: Handling kræves
+            manual_conversion_hint: Du kan vælge at køre ændringen manuelt og slå flere værdier til, før den automatiske migrering sker.
+            not_writable_hint: Disse indstillinger er konfigureret med miljøvariabler. Hvis du vil køre ændringen til flere værdier manuelt før den automatiske migrering, skal du opdatere filen configuration.yml.
+          dialog:
+            checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
+            confirm_button: Aktivér
+            description_html: Det eksisterende felt Kategori, som kun kan have én værdi, ændres, så det kan have flere værdier. Der går ingen data tabt, men det kan påvirke tilpassede integrationer. Læs <a href="%{link}" target="_blank" rel="noopener">dokumentationen</a>, før du fortsætter.
+            heading: Vil du aktivere flere kategorier?
+            irreversible_notice: Når det er aktiveret, kan du ikke gå tilbage til én værdi.
+            title: Aktivér flere kategorier
           heading: Kategorier
           planned_changes:
             heading: Planlagte ændringer i en kommende version
             renamed: Feltet »Kategori« omdøbes til »Kategorier«.
-            single_value: Feltet kan i dag kun have én værdi. Det bliver også ændret, så det kan have flere værdier.
+            single_value: Feltet kan i dag kun have én værdi. Det bliver ændret, så det kan have flere værdier.
             upcoming_choice: Du vil kunne vælge at slå flere værdier til, før den automatiske ændring sker.
+          recent_changes:
+            documentation_html: Du kan læse mere om ændringen, og hvordan API-klienter opdateres, i <a href="%{link}" target="_blank" rel="noopener">vores dokumentation</a>.
+            heading: Seneste ændringer
+            multiple_values: Feltet »Kategorier« kan nu have flere værdier.
+            renamed: Feltet »Kategori« er nu omdøbt til »Kategorier«.
+        combined:
+          action_required:
+            button: Aktivér flere værdier
+            heading: Handling kræves
+            manual_conversion_hint: Du kan vælge at køre ændringen manuelt og slå flere værdier til, før den automatiske migrering sker.
+          dialog:
+            checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
+            confirm_button: Aktivér
+            description_html: De eksisterende felter »Version« og »Kategori«, som kun kan have én værdi, ændres, så de kan have flere værdier. Der går ingen data tabt, men det kan påvirke tilpassede integrationer. Læs <a href="%{link}" target="_blank" rel="noopener">dokumentationen</a>, før du fortsætter.
+            heading: Vil du aktivere flere værdier?
+            irreversible_notice: Når det er aktiveret, kan du ikke gå tilbage til én værdi.
+            title: Aktivér flere værdier
+          planned_changes:
+            heading: Planlagte ændringer i en kommende version
+            single_value: Begge felter kan i dag kun have én værdi. I en kommende version bliver de begge ændret, så de kan have flere værdier.
         dialog:
           checkbox_label: Jeg forstår, at handlingen ikke kan fortrydes
           confirm_button: Aktivér
@@ -2323,6 +2371,11 @@ da:
           heading: Vil du aktivere flere målversioner?
           irreversible_notice: Når det er aktiveret, kan du ikke gå tilbage til én værdi.
           title: Aktivér flere målversioner
+        recent_changes:
+          categories: Feltet »Kategori« er nu omdøbt til »Kategorier« og kan have flere værdier.
+          documentation_html: Du kan læse mere om ændringen, og hvordan API-klienter opdateres, i <a href="%{link}" target="_blank" rel="noopener">vores dokumentation</a>.
+          heading: Seneste ændringer
+          target_versions: Feltet »Version« er nu omdøbt til »Målversioner« og kan have flere værdier.
         target_versions:
           action_required:
             button: Aktivér flere værdier
@@ -2829,15 +2882,18 @@ da:
   button_create_and_continue: Opret og fortsæt
   button_decline: Afvis
   button_delete: Slet
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Slet menupunkt
   button_delete_permanently: Slet permanent
   button_delete_watcher: Slet følger %{name}
   button_disable: Deaktiver
   button_download: Hent
+  button_download_item: Download %{item}
   button_duplicate: Lav dublet
   button_duplicate_and_follow: Dupliker, og gå til kopien
   button_edit: Rediger
   button_edit_associated_wikipage: 'Rediger tilknyttet wiki-side: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Rediger fravær
   button_enable: Aktivér
   button_expand_all: Fold alle ud
@@ -3624,7 +3680,7 @@ da:
   error_enterprise_activation_user_limit: Din konto kunne ikke aktiveres (grænsen for antal brugere er nået). Kontakt din administrator for at få adgang.
   error_enterprise_plan_needed: Du skal have Enterprise-planen %{plan} for at udføre denne handling.
   error_enterprise_token_invalid_domain: Enterprise-udgaven er ikke aktiv. Domænet i dit Enterprise-token (%{actual}) svarer ikke til systemets værtsnavn (%{expected}).
-  error_external_authentication_failed_message: 'Der opstod en fejl under ekstern godkendelse: %{message}'
+  error_external_authentication_failed: Login via den eksterne godkendelsesudbyder mislykkedes. Kontakt din administrator.
   error_failed_to_delete_entry: Posten kunne ikke slettes.
   error_in_dependent: 'Fejl ved ændring af afhængigt objekt: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Fejl ved oprettelse af afhængigt objekt: %{dependent_class} - %{related_subject}: %{error}'
@@ -3640,7 +3696,7 @@ da:
   error_no_type_in_project: Der er ikke tilknyttet en type til dette projekt. Tjek venligst projektindstillingerne.
   error_omniauth_invalid_auth: Godkendelsesoplysningerne fra identitetsudbyderen var ugyldige. Kontakt din administrator for at få hjælp.
   error_omniauth_provider_incomplete: Du kan ikke logge ind med %{provider} lige nu, fordi denne loginmetode ikke er sat helt op. Kontakt din administrator.
-  error_omniauth_registration_timed_out: Registrering via en ekstern godkendelsestjeneste er udløbet. Prøv venligst igen.
+  error_omniauth_registration_timed_out: Registrering via en ekstern godkendelsesudbyder er udløbet. Prøv igen.
   error_password_change_failed: Der opstod en fejl under ændring af adgangskoden.
   error_pdf_date_range_too_long: Den valgte periode for arbejdspakker overskrider grænsen for PDF-eksport. Begræns perioden til højst %{years} år.
   error_pdf_export_too_many_columns: Der er valgt for mange kolonner til PDF-eksporten. Vælg færre kolonner.
@@ -4125,6 +4181,9 @@ da:
   journals:
     cause_descriptions:
       budget_deleted: Budgettet er slettet
+      category_deleted:
+        one: "%{category_names} er slettet"
+        other: "%{category_names} er slettet"
       forum_message_deleted: "(slettet)"
       import:
         changed_with_diff: "%{field} ændret (%{link})"
@@ -4181,6 +4240,9 @@ da:
           working: "%{day} er nu en arbejdsdag"
     caused_changes:
       budget_deleted: Budgettet er slettet
+      category_deleted:
+        one: 'Kategori fjernet:'
+        other: 'Kategorier fjernet:'
       comment_retracted: Kommentaren er trukket tilbage
       dates_changed: Datoer ændret
       default_attribute_written: Skrivebeskyttede attributter skrevet
@@ -4228,6 +4290,7 @@ da:
   label_add_columns: Tilføj valgte kolonner
   label_add_edit_translations: Tilføje og redigere oversættelser
   label_add_note: Tilføj en note
+  label_add_project: Tilføj projekt
   label_add_projects: Tilføj projekter
   label_add_related_work_packages: Tilføj relaterede arbejdspakker
   label_add_subtask: Tilføj underopgave
@@ -6927,6 +6990,7 @@ da:
   setting_work_package_done_ratio_status_caption_html: Til hver status hører en værdi for <i>% færdigt</i>. Skifter du status, ændres <i>% færdigt</i>.
   setting_work_package_list_default_highlighted_attributes: Attributter, der som standard fremhæves i linjen
   setting_work_package_list_default_highlighting_mode: Standardtilstand for fremhævning
+  setting_work_package_multiple_categories: Flere kategorier
   setting_work_package_multiple_versions: Flere målversioner
   setting_work_package_properties: Egenskaber for arbejdspakke
   setting_work_package_startdate_is_adddate: Brug dags dato som start for nye arbejdspakker
@@ -7932,8 +7996,8 @@ da:
     active: aktiv
     all: alle
     assign_random_password: Tildel tilfældig adgangskode (tilsendt bruger via e-mail)
-    authentication_provider: Godkendelsetjeneste
-    authentication_settings_disabled_due_to_external_authentication: 'Denne bruger logger på gennem en ekstern godkendelsestjeneste, så der er ikke en OpenProject-adgangskode, der kan ændres.
+    authentication_provider: Godkendelsesudbyder
+    authentication_settings_disabled_due_to_external_authentication: 'Denne bruger logger på gennem en ekstern godkendelsesudbyder, så der er ikke en OpenProject-adgangskode, der kan ændres.
 
       '
     authorization_rejected: Du har ikke adgang til at logge ind.

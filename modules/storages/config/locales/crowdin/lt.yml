@@ -537,6 +537,7 @@ lt:
       project_settings:
         edit: Keisti šio projekto failų saugyklą
         members_connection_status: Narių jungties būsena
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Pridėti failų saugyklą šiam projektui
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

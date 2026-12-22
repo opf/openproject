@@ -39,16 +39,17 @@ module ResourceAllocations
   class WorkingTimeCalendar
     WDAY_TO_COLUMN = UserWorkingHours::DAY_ABBR_INDEX.invert.freeze
 
-    # `global_non_working_days` lets a caller iterating several users share one
-    # `NonWorkingDay` lookup instead of refetching per user. It may cover a wider
-    # span than `range` (only dates within `range` are consulted); when omitted
-    # the global non-working days for `range` are fetched here.
-    def initialize(user:, range:, global_non_working_days: nil)
+    # `global_non_working_days`, `working_hours` and `non_working_ranges` let a
+    # caller iterating several users load them once for all users instead of per
+    # user. They may cover a wider span than `range` (only dates within `range`
+    # are consulted); `working_hours` must be ordered by `valid_from`. Each one
+    # omitted is fetched here.
+    def initialize(user:, range:, global_non_working_days: nil, working_hours: nil, non_working_ranges: nil)
       @user = user
       @range = range
-      @working_hours = UserWorkingHours.for_user(user).order(:valid_from).to_a
+      @working_hours = working_hours || UserWorkingHours.for_user(user).order(:valid_from).to_a
       @global_non_working_days = global_non_working_days || NonWorkingDay.for_dates(range).pluck(:date).to_set
-      @non_working_ranges = load_non_working_ranges(range)
+      @non_working_ranges = non_working_ranges || load_non_working_ranges(range)
       @capacities = {}
     end
 

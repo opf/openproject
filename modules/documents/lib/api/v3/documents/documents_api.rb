@@ -1,8 +1,5 @@
 # frozen_string_literal: true
 
-require "base64"
-require "json"
-
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -67,14 +64,20 @@ module API
                                                             embed_links: true)
             end
 
+            params do
+              optional :title, type: String
+              optional :description, type: String
+              optional :content_binary, type: String
+            end
             route_setting :oauth_scopes, [::OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE]
             patch do
               doc = document
-              request_body = JSON.parse(request.body.read)
+              attributes = declared(params, include_missing: false)
+                             .slice(:title, :description, :content_binary)
 
               result = ::Documents::UpdateService
                 .new(user: current_user, model: doc)
-                .call(request_body)
+                .call(attributes)
 
               if result.success?
                 ::API::V3::Documents::DocumentRepresenter.new(doc,

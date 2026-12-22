@@ -5,7 +5,7 @@ fa:
       itsm/email_message:
         direction: جهت
         from_address: فرستنده
-        journal: Journal
+        journal: سابقه فعالیت
         message_id: شناسه پیام
         status: وضعیت
         subject: موضوع
@@ -40,33 +40,33 @@ fa:
     errors:
       models:
         itsm/email_message:
-          delivery_failed: The email could not be sent.
-          delivery_rejected: The SMTP server rejected the email.
-          not_delivered: The email was not sent because all recipients are blocked or the email limit is reached.
-          unexpected_error: The email could not be sent because of an unexpected error.
+          delivery_failed: ارسال ایمیل ممکن نشد.
+          delivery_rejected: سرور SMTP ایمیل را رد کرد.
+          not_delivered: ایمیل ارسال نشد، چون همه گیرندگان مسدود شده‌اند یا تعداد ایمیل‌ها به سقف مجاز رسیده است.
+          unexpected_error: به دلیل خطایی غیرمنتظره، ارسال ایمیل ممکن نشد.
         itsm/email_thread:
-          address_not_allowed: The SMTP server address is not allowed.
-          no_outgoing_mailbox: The project has no outgoing mailbox.
-          too_many_confirmations: Too many confirmations were sent to the requester recently.
-          unreachable: The SMTP server could not be reached.
+          address_not_allowed: نشانی سرور SMTP مجاز نیست.
+          no_outgoing_mailbox: این پروژه صندوق ایمیل خروجی ندارد.
+          too_many_confirmations: اخیراً تعداد زیادی پیام تأیید برای درخواست‌کننده ارسال شده است.
+          unreachable: دسترسی به سرور SMTP ممکن نشد.
         itsm/incoming_mailbox:
           attributes:
             base:
-              address_not_allowed: The mail server resolves to a blocked address. If it runs on an internal network, allow its IP via the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable.
-              authentication_failed: 'The mail server rejected the login: %{server_message}'
-              fetch_in_progress: The mailbox is already being checked.
-              inactive: The mailbox is paused.
-              processing_failed: The emails could not be processed. They stay in the mailbox and are tried again. Check the OpenProject worker logs for details.
-              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
-              server_error: 'The mail server returned an error: %{server_message}'
-              timeout: The mail server stopped responding.
-              tls_failed: No secure connection to the mail server could be established. Check its certificate.
-              unreachable: The mail server could not be reached.
-              work_package_not_created: No work package could be created from an email, for example because of a required custom field without a default value. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              address_not_allowed: نام سرور ایمیل به نشانی مسدودشده‌ای تبدیل می‌شود. اگر سرور در شبکه داخلی اجرا می‌شود، نشانی IP آن را از طریق متغیر محیطی OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST مجاز کنید.
+              authentication_failed: 'سرور ایمیل درخواست ورود را رد کرد: %{server_message}'
+              fetch_in_progress: بررسی صندوق ایمیل از قبل در حال انجام است.
+              inactive: بررسی صندوق ایمیل موقتاً متوقف شده است.
+              processing_failed: پردازش ایمیل‌ها ممکن نشد. ایمیل‌ها در صندوق می‌مانند و پردازش آن‌ها دوباره امتحان می‌شود. برای جزئیات، گزارش‌های پردازشگر پس‌زمینه OpenProject را بررسی کنید.
+              reply_not_added: افزودن پاسخ به بسته کاری مربوط به آن ممکن نشد. برای مثال، ممکن است کاربر میز پشتیبانی اجازه ثبت نظر روی آن بسته کاری را نداشته باشد. ایمیل در صندوق می‌ماند و پردازش آن دوباره امتحان می‌شود. برای جزئیات، گزارش‌های پردازشگر پس‌زمینه OpenProject را بررسی کنید.
+              server_error: 'سرور ایمیل خطایی برگرداند: %{server_message}'
+              timeout: سرور ایمیل دیگر پاسخ نمی‌دهد.
+              tls_failed: برقراری اتصال امن به سرور ایمیل ممکن نشد. گواهی سرور را بررسی کنید.
+              unreachable: دسترسی به سرور ایمیل ممکن نشد.
+              work_package_not_created: ایجاد بسته کاری از روی ایمیل ممکن نشد. برای مثال، ممکن است یک فیلد سفارشی الزامی مقدار پیش‌فرض نداشته باشد. ایمیل در صندوق می‌ماند و پردازش آن دوباره امتحان می‌شود. برای جزئیات، گزارش‌های پردازشگر پس‌زمینه OpenProject را بررسی کنید.
         itsm/mail_server:
           attributes:
             host:
-              invalid: The host must be a valid hostname or IP address.
+              invalid: برای میزبان باید نام میزبان یا نشانی IP معتبر وارد کنید.
     models:
       itsm/email_message:
         one: پیام ایمیل
@@ -75,8 +75,8 @@ fa:
         one: رشته گفتگوهای ایمیلی
         other: رشته گفتگوهای ایمیلی
       itsm/helpdesk_role:
-        one: Help desk role
-        other: Help desk roles
+        one: نقش میز پشتیبانی
+        other: نقش‌های میز پشتیبانی
       itsm/incoming_mailbox:
         one: صندوق ورودی
         other: صندوق‌های ورودی
@@ -89,67 +89,73 @@ fa:
   itsm:
     admin:
       description: امکان ایجاد بسته‌های کاری از طریق ایمیل‌های دریافتی با سرور IMAP و پاسخ‌دادن به آن‌ها از طریق سرور SMTP را فعال می‌کند.
-      enable_helpdesk: Enable help desk in this instance
-      helpdesk_not_enabled: 'The help desk could not be turned on, because its role or user could not be created: %{reason}'
+      enable_helpdesk: فعال‌سازی میز پشتیبانی در این نمونه
+      helpdesk_not_enabled: 'میز پشتیبانی فعال نشد، چون ایجاد نقش یا کاربر آن ممکن نشد: %{reason}'
       helpdesk_set_by_environment: قابلیت میز پشتیبانی از طریق متغیر محیطی تنظیم شده و در اینجا قابل تغییر نیست.
       imap_server_configuration_component:
         description: سرور IMAP را برای تبدیل ایمیل‌های دریافتی به بسته‌های کاری تنظیم کنید.
         edit: ویرایش پیکربندی سرور IMAP
         title: پیکربندی سرور IMAP
       mail_servers: سرورهای ایمیل
-      port: Port
+      port: درگاه
       server_configuration_form:
-        encryption: Encryption
+        encryption: رمزگذاری
         imap:
-          instruction: Configure the IMAP server to transform incoming emails to work packages. Note that OpenProject has no mechanism to stop email spoofing, please, ensure that the configured mail server performs SPF, DKIM, and DMARC checks, and quarantines emails that fail them.
-          title: IMAP server configuration
-        name: Server name
-        port: Server port
+          instruction: برای تبدیل ایمیل‌های ورودی به بسته‌های کاری، سرور IMAP را پیکربندی کنید. OpenProject سازوکاری برای جلوگیری از جعل هویت فرستنده ایمیل ندارد. مطمئن شوید سرور ایمیل پیکربندی‌شده بررسی‌های SPF، DKIM و DMARC را انجام می‌دهد و ایمیل‌هایی را که در این بررسی‌ها رد می‌شوند قرنطینه می‌کند.
+          title: پیکربندی سرور IMAP
+        name: نام سرور
+        port: درگاه سرور
         smtp:
-          instruction: Configure the SMTP server to reply emails directly from the work packages activity.
-          title: SMTP server configuration
+          instruction: سرور SMTP را برای پاسخ مستقیم به ایمیل‌ها از بخش فعالیت بسته‌های کاری تنظیم کنید.
+          title: پیکربندی سرور SMTP
       smtp_server_configuration_component:
         description: سرور SMTP را برای پاسخ مستقیم به ایمیل‌ها از بخش فعالیت بسته‌های کاری تنظیم کنید.
         edit: ویرایش پیکربندی سرور SMTP
         title: پیکربندی سرور SMTP
     helpdesk_mailer:
       confirmation:
-        greeting: Hello %{name},
-        received: we have received your request "%{subject}" and recorded it as %{id}.
-        reply: To add information to your request, reply to this email.
+        greeting: سلام %{name}،
+        received: درخواست شما با موضوع «%{subject}» را دریافت و با شناسه %{id} ثبت کردیم.
+        reply: برای افزودن اطلاعات به درخواست خود، به همین ایمیل پاسخ دهید.
     inbound_emails:
-      not_attached: 'Not attached: %{files}'
+      not_attached: 'فایل‌های پیوست‌نشده: %{files}'
       not_attached_reasons:
-        failed: could not be saved
-        file_too_large: larger than %{size}
-        not_allowed: attachments not allowed on this work package
-        not_allowlisted: file type not allowed
+        failed: ذخیره نشد
+        file_too_large: بزرگ‌تر از %{size}
+        not_allowed: افزودن پیوست به این بسته کاری مجاز نیست
+        not_allowlisted: نوع فایل مجاز نیست
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-          incoming_email: Incoming email
-          incoming_email_description: Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+          email_caption: از نشانی ایمیل این صندوق برای تنظیم سرآیند `reply_to` در ایمیل‌های خروجی استفاده می‌شود.
+          incoming_email: ایمیل ورودی
+          incoming_email_description: برای دریافت ایمیل‌های ورودی، یک صندوق IMAP پیکربندی کنید. ایمیل‌هایی که OpenProject نمی‌تواند پردازش کند در صندوق ورودی می‌مانند. رسیدگی به ایمیل‌های باقی‌مانده بر عهده مدیران پروژه است.
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: The email address of this mailbox will be visible as the sending address for outgoing emails.
+          outgoing_email: ایمیل خروجی
+          outgoing_email_description: مشخصات سرور SMTP را برای ارسال ایمیل‌های خروجی تنظیم کنید.
+          sender_email_caption: نشانی ایمیل این صندوق به‌عنوان نشانی فرستنده در ایمیل‌های خروجی نمایش داده می‌شود.
       helpdesk_component:
-        helpdesk_disabled: The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-        mail_server_configuration_missing: The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-        mailbox_configuration: Mailbox configuration
+        helpdesk_disabled: قابلیت میز پشتیبانی در کل این نمونه غیرفعال است. با مدیر سامانه تماس بگیرید.
+        mail_server_configuration_missing: سرورهای ایمیل IMAP و SMTP پیکربندی نشده‌اند یا پیکربندی آن‌ها ناقص است. با مدیر سامانه تماس بگیرید.
+        mailbox_configuration: پیکربندی صندوق ایمیل
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
+        description: یک صندوق IMAP برای ایمیل‌های ورودی پیکربندی کنید.
+        edit: ویرایش پیکربندی ایمیل ورودی
+        title: ایمیل ورودی
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
-  label_email_without_subject: "(no subject)"
-  label_email_without_text: "(no text)"
+        description: یک صندوق SMTP برای ایمیل‌های خروجی پیکربندی کنید.
+        edit: ویرایش پیکربندی ایمیل خروجی
+        title: ایمیل خروجی
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
+  label_email_without_subject: "(بدون موضوع)"
+  label_email_without_text: "(بدون متن)"
   label_helpdesk: میز پشتیبانی
-  label_helpdesk_role: Help desk
-  label_helpdesk_user: Help desk
+  label_helpdesk_role: میز پشتیبانی
+  label_helpdesk_user: میز پشتیبانی
   permission_manage_helpdesk: مدیریت میز پشتیبانی
   project_module_helpdesk: میز پشتیبانی

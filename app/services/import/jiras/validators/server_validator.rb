@@ -51,7 +51,7 @@ module Import
           pass_check(:reachable)
           pass_check(:credentials_accepted)
         rescue Import::JiraClient::ConnectionError => e
-          fail_check(:reachable, e.reason)
+          fail_check(:reachable, e.reason, context: e.context)
         rescue Import::JiraClient::UnauthorizedError, Import::JiraClient::ForbiddenError => e
           pass_check(:reachable)
           fail_check(:credentials_accepted, e.reason, context: e.context)

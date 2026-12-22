@@ -77,6 +77,7 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
     expect(response).to have_turbo_stream(action: "update", target: "meeting-sections-backlogs-container-component",
                                           method: "morph")
     expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-new-button-component")
+    expect(response).to have_turbo_stream(action: "update", target: "meetings-side-panel-attachments-component")
     expect(response).to have_turbo_stream(action: "dispatchEvent") do |streams|
       expect(streams.pluck("event-name")).to eq([Meetings::ShowComponent::AGENDA_RECONCILED_EVENT])
     end
@@ -222,6 +223,7 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
       expect(response).to have_http_status(:ok)
       expect(backlog_item.reload).to have_attributes(meeting_section: section_two, meeting:)
       expect(item_ids(section_two)).to eq([third_item.id, backlog_item.id])
+      expect(response).to have_turbo_stream(action: "update", target: "meetings-side-panel-attachments-component")
     end
 
     it "reorders the series backlog from an occurrence", :aggregate_failures do
@@ -388,6 +390,7 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
         expect(response).to have_http_status(:ok)
         expect(backlog_item.reload).to have_attributes(meeting_section: section_two, meeting:)
         expect(item_ids(section_two)).to eq([third_item.id, backlog_item.id])
+        expect(response).to have_turbo_stream(action: "update", target: "meetings-side-panel-attachments-component")
       end
 
       it "does not reach a series backlog item from an occurrence of another series" do

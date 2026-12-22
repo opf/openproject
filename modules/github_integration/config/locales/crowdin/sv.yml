@@ -33,8 +33,8 @@ sv:
         one: GitHub-kontrollkörning
         other: GitHub-kontrollkörningar
       github_pull_request:
-        one: GitHub-pull request
-        other: GitHub-pull requests
+        one: GitHub-pull-begäran
+        other: GitHub-pull-begäranden
       github_user:
         one: GitHub-användare
         other: GitHub-användare
@@ -43,15 +43,15 @@ sv:
     changed_files_count: Ändrade filer
     comments_count: Antal kommentarer
     deletions_count: Antal borttagningar
-    github: GitHub identifier
+    github: GitHub-ID
     github_app_owner_avatar_url: URL till ägarens avatar
     github_avatar_url: Avatar-URL
-    github_html_url: URL till pull request
-    github_login: GitHub-inloggning
-    github_updated_at: Uppdaterad den
+    github_html_url: URL till pull-begäran
+    github_login: GitHub-användarnamn
+    github_updated_at: Uppdaterad
     host: Värd
     labels: Etiketter
-    repository: Versionsarkiv
+    repository: Kodförråd
     review_comments_count: Antal granskningskommentarer
   button_add_deploy_target: Lägg till distributionsmål
   label_deploy_target: Distributionsmål
@@ -67,7 +67,7 @@ sv:
     description: Integrerar OpenProject och GitHub för ett bättre arbetsflöde
     name: OpenProject GitHub-integration
   project_module_github: GitHub
-  text_deploy_target_api_key_info: 'En OpenProject-[API-nyckel](docs_url) som tillhör en användare med global introspektionsbehörighet.
+  text_deploy_target_api_key_info: 'En [API-nyckel för OpenProject](docs_url) som tillhör en användare med global behörighet att läsa OpenProjects versions- och bygginformation.
 
     '
   text_deploy_target_type_info: 'För närvarande stöder vi endast OpenProject självt.
@@ -76,7 +76,7 @@ sv:
   text_github_comment_user_info: 'OpenProject-användaren vars API-nyckel ska användas för att autentisera inkommande webhook-begäranden. När den anges avvisas begäranden som autentiserats med någon annan användares uppgifter. Den här användaren publicerar även automatiska kommentarer om distributionsstatus på arbetspaket. Om den inte anges används systemanvändaren som standard.
 
     '
-  text_github_webhook_secret_info: 'En hemlig token som delas med GitHub när webhooken konfigureras. När den anges verifierar OpenProject X-Hub-Signature-256-huvudet för varje inkommande begäran och avvisar nyttolaster som inte matchar. Lämna tomt för att hoppa över verifieringen (rekommenderas inte).
+  text_github_webhook_secret_info: 'En hemlig token som delas med GitHub när webhooken konfigureras. När den anges verifierar OpenProject värdet i HTTP-huvudet X-Hub-Signature-256 för varje inkommande begäran och avvisar nyttolaster som inte stämmer. Lämna fältet tomt om du vill hoppa över verifieringen (rekommenderas inte).
 
     '
   text_github_webhook_secret_missing_warning: 'Ingen webhook-hemlighet är konfigurerad. Alla begäranden till GitHub-webhookens slutpunkt accepteras utan verifiering, vilket kan göra det möjligt för obehöriga aktörer att förfalska händelser. Det rekommenderas starkt att ange en hemlighet.

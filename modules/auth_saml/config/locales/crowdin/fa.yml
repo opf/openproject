@@ -3,7 +3,7 @@ fa:
   activerecord:
     attributes:
       saml/provider:
-        allow_remapping_of_existing_users: Allow remapping of existing users
+        allow_remapping_of_existing_users: اجازه نگاشت مجدد کاربران موجود
         allowed_clock_drift: اختلاف مجاز ساعت
         assertion_consumer_service_url: آدرس ACS (سرویس احراز هویت سخت افزاری)
         authn_requests_signed: امضای SAML AuthnRequestها
@@ -48,7 +48,7 @@ fa:
         '
       title: پارامترهای پیکربندی پروتکل احراز هویت سخت افزاری
     instructions:
-      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+      allow_remapping_of_existing_users: 'با فعال کردن این گزینه، ارائه‌دهنده به کاربران موجود، از جمله مدیران، اجازه می‌دهد در صورت تطابق نام کاربری یا ایمیل وارد شوند. این قابلیت می‌تواند به تصاحب حساب‌های موجود منجر شود و خطر امنیتی به همراه دارد. فقط در صورتی آن را فعال کنید که قصد دارید کاربران موجود را به این ارائه‌دهنده منتقل کنید.
 
         '
       allowed_clock_drift: 'میزان خطای مجاز، بر حسب ثانیه، هنگام اعتبارسنجی مُهرهای زمانی پاسخ ارائه‌دهنده هویت. کسرهای ثانیه نیز پذیرفته می‌شوند. فقط زمانی از این گزینه استفاده کنید که مشخص باشد ساعت OpenProject و ارائه‌دهنده هویت با هم همگام نیستند، و مقدار را تا حد ممکن پایین نگه دارید (پیش‌فرض: 0).

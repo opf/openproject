@@ -68,7 +68,7 @@ RSpec.describe "Project storage members connection status view", :js do
 
       expect(page).to have_title("Files")
       expect(page).to have_text(storage.name)
-      page.find(".icon.icon-group").click
+      click_on accessible_name: "Members connection status: #{storage.name}", exact: true
 
       # Members connection status page
       expected_current_path = project_settings_project_storage_members_path(project_id: project,
@@ -98,7 +98,7 @@ RSpec.describe "Project storage members connection status view", :js do
 
       expect(page).to have_title("Files")
       expect(page).to have_text(storage.name)
-      page.find(".icon.icon-group").click
+      click_on accessible_name: "Members connection status: #{storage.name}", exact: true
 
       # Members connection status page
       expect(page).to have_current_path project_settings_project_storage_members_path(project_id: project,
@@ -135,7 +135,7 @@ RSpec.describe "Project storage members connection status view", :js do
 
         expect(page).to have_title("Files")
         expect(page).to have_text(storage.name)
-        page.find(".icon.icon-group").click
+        click_on accessible_name: "Members connection status: #{storage.name}", exact: true
 
         # Members connection status page
         expect(page).to have_current_path project_settings_project_storage_members_path(project_id: project,
@@ -172,7 +172,7 @@ RSpec.describe "Project storage members connection status view", :js do
 
     expect(page).to have_title("Files")
     expect(page).to have_text(storage.name)
-    page.find(".icon.icon-group").click
+    click_on accessible_name: "Members connection status: #{storage.name}", exact: true
 
     # Members connection status page
     expected_current_path = project_settings_project_storage_members_path(project_id: project_no_members,

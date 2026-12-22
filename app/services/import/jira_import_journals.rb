@@ -33,6 +33,10 @@ module Import
     # guarantees strictly increasing timestamps.
     TIMESTAMP_STEP = Rational(1, 1_000_000).seconds
 
+    JIRA_TO_OP_FIELD_NAMES = {
+      "Component" => "Category"
+    }.freeze
+
     attr_reader :work_package
 
     def initialize(work_package:, attachment_paths_by_name: {})
@@ -147,7 +151,7 @@ module Import
       return false unless current
 
       same_minute?(current["created"], entry["created"]) &&
-        current["author"]["displayName"] == entry.dig("author", "displayName") &&
+        current["author"]["key"] == entry.dig("author", "key") &&
         !(current[:has_description] && entry_has_description?(entry))
     end
 
@@ -159,7 +163,7 @@ module Import
     def new_group_from(entry)
       items = entry["items"] || []
       { "created" => entry["created"],
-        "author" => { "displayName" => entry.dig("author", "displayName") },
+        "author" => { "displayName" => entry.dig("author", "displayName"), "key" => entry.dig("author", "key") },
         "items" => items.dup,
         has_description: entry_has_description?(entry) }
     end
@@ -190,14 +194,14 @@ module Import
       return [] if items.blank?
 
       items.map do |item|
-        if item["field"]&.downcase == "description"
-          item.merge(
-            "fromString" => convert_rich_text(item["fromString"]),
-            "toString" => convert_rich_text(item["toString"])
-          )
-        else
-          item
+        field = JIRA_TO_OP_FIELD_NAMES.fetch(item["field"], item["field"])
+        converted = item.merge("field" => field)
+
+        if field&.downcase == "description"
+          converted["fromString"] = convert_rich_text(item["fromString"])
+          converted["toString"] = convert_rich_text(item["toString"])
         end
+        converted
       end
     end
 

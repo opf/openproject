@@ -1,0 +1,83 @@
+volumes:
+  xwiki-data:
+  xwiki-db-data:
+services:
+  xwiki-setup:
+    profiles:
+      - xwiki
+    image: alpine:3.22
+    restart: on-failure
+    networks:
+      openproject:
+    depends_on:
+      xwiki:
+        condition: service_started
+    environment:
+      OPENPROJECT_DOCKER_DEV_TLD: ${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+      XWIKI_SUPERADMIN_PASSWORD: ${XWIKI_SUPERADMIN_PASSWORD:-openproject}
+      XWIKI_ADMIN_PASSWORD: ${XWIKI_ADMIN_PASSWORD:-admin}
+      XWIKI_OIDC_PROVIDER_VERSION: ${XWIKI_OIDC_PROVIDER_VERSION:-2.31.0}
+      XWIKI_OPENPROJECT_INTEGRATION_VERSION: ${XWIKI_OPENPROJECT_INTEGRATION_VERSION:-1.5.1}
+      CURL_CA_BUNDLE: /tls/ca-certificates.crt
+    volumes:
+      - ./setup.sh:/setup.sh:ro,z
+      - cacert:/tls:ro,z
+    command:
+      - sh
+      - -c
+      - apk add --no-cache bash curl jq && exec bash /setup.sh
+
+  xwiki:
+    profiles:
+      - xwiki
+    image: xwiki:stable-postgres-tomcat
+    restart: unless-stopped
+    networks:
+      openproject:
+    depends_on:
+      xwiki-db:
+        condition: service_healthy
+      ca-bundle:
+        condition: service_completed_successfully
+    environment:
+      DB_HOST: xwiki-db
+      DB_DATABASE: ${XWIKI_DB_NAME:-xwiki}
+      DB_USER: ${XWIKI_DB_USER:-xwiki}
+      DB_PASSWORD: ${XWIKI_DB_PASSWORD:-xwiki}
+      XWIKI_SUPERADMIN_PASSWORD: ${XWIKI_SUPERADMIN_PASSWORD:-openproject}
+    entrypoint:
+      - bash
+      - /usr/local/bin/xwiki-entrypoint.sh
+    command:
+      - xwiki
+    volumes:
+      - xwiki-data:/usr/local/xwiki:Z
+      - cacert:/tls:ro,z
+      - ./xwiki-entrypoint.sh:/usr/local/bin/xwiki-entrypoint.sh:ro,z
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.xwiki.rule=Host(`xwiki.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`)"
+      - "traefik.http.routers.xwiki.entrypoints=websecure"
+      - "traefik.http.routers.xwiki.service=xwiki"
+      - "traefik.http.services.xwiki.loadbalancer.server.port=8080"
+
+  xwiki-db:
+    profiles:
+      - xwiki
+    image: postgres:17
+    restart: unless-stopped
+    networks:
+      openproject:
+    environment:
+      POSTGRES_USER: ${XWIKI_DB_USER:-xwiki}
+      POSTGRES_PASSWORD: ${XWIKI_DB_PASSWORD:-xwiki}
+      POSTGRES_DB: ${XWIKI_DB_NAME:-xwiki}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale-provider=builtin --locale=C.UTF-8
+    volumes:
+      - xwiki-db-data:/var/lib/postgresql/data:Z
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s

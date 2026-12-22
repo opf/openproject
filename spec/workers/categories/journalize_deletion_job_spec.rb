@@ -52,42 +52,7 @@ RSpec.describe Categories::JournalizeDeletionJob, type: :job, with_settings: { j
     category.destroy
   end
 
-  it "writes one journal per work package" do
-    expect { perform }.to change(Journal, :count).by(2)
-  end
-
-  it "records the deleted category as the cause of each journal" do
-    perform
-
-    expect(work_packages.map { it.reload.last_journal.cause }).to all(eq(cause))
-  end
-
-  it "adds no further journal when run again" do
-    perform
-
-    expect { perform }.not_to change(Journal, :count)
-  end
-
-  context "when subscribed to journal creation events" do
-    let(:events) { [] }
-    let!(:subscription) { OpenProject::Notifications.subscribe(OpenProject::Events::JOURNAL_CREATED) { events << it } }
-
-    after { OpenProject::Notifications.unsubscribe(OpenProject::Events::JOURNAL_CREATED, subscription) }
-
-    it "publishes no event" do
-      perform
-
-      expect(events).to be_empty
-    end
-  end
-
-  context "when a work package was deleted before the job runs" do
-    before { work_packages.first.reload.destroy }
-
-    it "journals the remaining work package" do
-      expect { perform }.to change { work_packages.last.journals.count }.by(1)
-    end
-  end
+  it_behaves_like "a job journalizing a record deletion"
 
   context "when another user saves the work package between the deletion and the job run" do
     let(:other_user) { create(:user) }
@@ -104,16 +69,6 @@ RSpec.describe Categories::JournalizeDeletionJob, type: :job, with_settings: { j
       expect(work_package.journals[-2].details).to include("categories")
       expect(work_package.last_journal.user).to eq(admin)
       expect(work_package.last_journal.cause).to eq(cause)
-    end
-  end
-
-  context "when the user no longer exists" do
-    let(:user_id) { 0 }
-
-    it "authors the journals as the deleted user" do
-      perform
-
-      expect(work_packages.first.reload.last_journal.user).to eq(DeletedUser.first)
     end
   end
 end
