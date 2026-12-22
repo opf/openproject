@@ -87,5 +87,17 @@ RSpec.describe Projects::TableComponent, type: :component do
         expect(hierarchy_header["aria-sort"]).to eq("descending")
       end
     end
+
+    context "when the table is sorted by hierarchy with an invalid direction" do
+      let(:order) { { lft: :up } }
+
+      it "does not mark the header as sorted" do
+        expect(hierarchy_header["aria-sort"]).to be_nil
+      end
+
+      it "links to sorting by hierarchy" do
+        expect(hierarchy_header).to have_css("a[href]:not([aria-disabled])")
+      end
+    end
   end
 end

@@ -233,7 +233,8 @@ module Projects
     end
 
     def sorted_by_lft?
-      query.orders.first&.attribute == :lft
+      order = query.orders.first
+      order&.attribute == :lft && order.valid?
     end
 
     def has_custom_field_column?
