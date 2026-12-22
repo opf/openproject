@@ -48,11 +48,15 @@ module ITSM
           ->(message) { ServiceResult.success(result: message) },
           ->(error) { failed(error) }
         )
+      rescue StandardError => e
+        raise if transmitted
+
+        failed(unexpected_error(e).failure)
       end
 
       private
 
-      attr_reader :previous_error_code
+      attr_reader :previous_error_code, :transmitted
 
       def thread = raise(SubclassResponsibilityError)
 
@@ -74,6 +78,7 @@ module ITSM
         addresses = yield checked_addresses(mailbox.mail_server)
         yield queue_message(mailbox)
         email = yield transmit(mailbox, addresses)
+        @transmitted = true
         sent(email)
       end
 

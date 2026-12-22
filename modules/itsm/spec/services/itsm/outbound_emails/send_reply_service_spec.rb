@@ -143,6 +143,19 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
     end
   end
 
+  context "when something fails before the email is sent" do
+    let!(:queued_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
+    end
+
+    before { allow(ITSM::OutboundEmails::ReplyAvailability).to receive(:new).and_raise(ActiveRecord::LockWaitTimeout) }
+
+    it "marks the reply as not sent" do
+      expect(result.errors.symbols_for(:base)).to eq([:unexpected_error])
+      expect(queued_reply.reload).to have_attributes(status: "failed", error_code: "unexpected_error")
+    end
+  end
+
   context "when the SMTP server cannot be reached" do
     let(:retry_later) { false }
     let!(:queued_reply) do

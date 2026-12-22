@@ -83,6 +83,21 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
     end
 
+    context "when the job can't be enqueued", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+      before do
+        allow(ITSM::OutboundEmails::QueueReplyService).to receive(:new).and_call_original
+        allow(ITSM::OutboundEmails::SendReplyJob).to receive(:perform_later).and_raise(ActiveJob::EnqueueError)
+        create(:itsm_outgoing_mailbox, project: work_package.project)
+        thread
+      end
+
+      it "doesn't leave the reply queued, so it can be sent again" do
+        expect { ActiveRecord::Base.transaction(requires_new: true) { audience.deliver(journal) } }
+          .to raise_error(ActiveJob::EnqueueError)
+        expect(ITSM::EmailMessage.replies_to(journal)).to be_empty
+      end
+    end
+
     context "when the reply could not be stored" do
       let(:queued) { false }
 

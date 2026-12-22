@@ -65,8 +65,11 @@ module ITSM
 
       def editable? = false
 
+      # In one transaction, as an email without a job would stay queued forever.
       def deliver(journal)
-        QueueReplyService.new.call(journal:).on_success { SendReplyJob.perform_later(journal) }
+        EmailMessage.transaction do
+          QueueReplyService.new.call(journal:).on_success { SendReplyJob.perform_later(journal) }
+        end
       end
 
       def delivery(journal)
