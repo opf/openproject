@@ -99,6 +99,24 @@ RSpec.describe "Keyword search on the search page", :js,
     table.expect_work_package_subject(semantic_match.subject)
   end
 
+  context "when on a later page", with_settings: { per_page_options: "1" } do
+    let(:pagination) { Components::TablePagination.new }
+
+    it "switches to the keyword search, returning to the first page" do
+      visit search_path(q: "login problems", filter: "work_packages", scope: "all")
+      pagination.expect_range(1, 1, 3)
+
+      pagination.go_to_page(2)
+      pagination.expect_range(2, 2, 3)
+
+      open_advanced_filters
+      checkbox.check
+
+      pagination.expect_range(1, 1, 2)
+      table.ensure_work_package_not_listed!(semantic_match)
+    end
+  end
+
   context "when the user prefers the keyword search" do
     before { admin.pref.update!(search_mode: "keyword") }
 

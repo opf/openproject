@@ -84,6 +84,7 @@ module ::Query::Results::Sums
 
   def sums_work_package_scope(grouped)
     scope = WorkPackage
+            .visible
             .where(id: work_packages)
             .except(:order, :select)
             .select(sums_work_package_scope_selects(grouped))

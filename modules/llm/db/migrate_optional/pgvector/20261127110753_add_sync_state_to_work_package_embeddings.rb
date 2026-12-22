@@ -29,6 +29,8 @@
 
 class AddSyncStateToWorkPackageEmbeddings < ActiveRecord::Migration[8.1]
   def up
+    execute "TRUNCATE work_package_embeddings"
+
     change_table :work_package_embeddings, bulk: true do |t|
       t.datetime :work_package_updated_at
       t.string :embedded_text_digest, limit: 32

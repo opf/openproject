@@ -1190,7 +1190,6 @@ Rails.application.routes.draw do
         end
         member do
           patch :test_connection
-          delete :clear_credential
         end
         resources :run, controller: "/admin/import/jira/import_runs", module: :jiras, except: %i[new index] do
           member do

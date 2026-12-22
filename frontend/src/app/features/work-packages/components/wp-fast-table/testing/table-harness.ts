@@ -116,6 +116,7 @@ import { outsideGridAttribute } from '../handlers/state/keyboard/roving-tabindex
 import { QueryColumn } from 'core-app/features/work-packages/components/wp-query/query-column';
 import { WorkPackageViewSelectionGesturesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-selection-gestures.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
+import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 
 /** A relation column: `relationType` builds an `ofType` column, `children: true` the child relations column. */
 export type RelationColumnSpec = { id:string, relationType:string }|{ id:string, children:true };
@@ -740,8 +741,13 @@ export function harnessProviders(dragService:FakeDragAndDropService, options:Tab
     OpActionMenuService,
     {
       provide: ConfigurationService,
-      useValue: { requireDoubleClickForInlineEdit: () => !!options.requireDoubleClickForInlineEdit },
+      useValue: {
+        requireDoubleClickForInlineEdit: () => !!options.requireDoubleClickForInlineEdit,
+        dateFormatPresent: () => false,
+        dateFormat: () => '',
+      },
     },
+    TimezoneService,
     {
       provide: OpTableActionsService,
       useFactory: () => {

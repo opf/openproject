@@ -1,9 +1,29 @@
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+# See COPYRIGHT and LICENSE files for more details.
+#++
 ---
 sv:
   activerecord:
     attributes:
       placeholder_user:
-        resource_allocations: Resource allocations
+        resource_allocations: Resursallokeringar
         user_filter: Filterkriterier
       resource_allocation:
         allocated_hours: Timmar
@@ -30,7 +50,7 @@ sv:
     errors:
       models:
         placeholder_user:
-          used_in_resource_allocations: This placeholder user is still used in resource allocations. Reassign or remove these allocations before deleting it.
+          used_in_resource_allocations: Platshållaranvändaren används fortfarande i resursallokeringar. Tilldela dem till någon annan eller ta bort dem innan du tar bort användaren.
         resource_allocation:
           attributes:
             end_date:
@@ -80,9 +100,9 @@ sv:
         title: Resurshantering
   label_resource_management: Resurshantering
   permission_allocate_user_resources: Tilldela användarresurser
-  permission_allocate_user_resources_explanation: Allows users to create, update, and delete resource allocations within a resource planner. This includes allocating users or placeholder users to work packages and adjusting the allocated time and date range.
-  permission_assign_users_to_generic_allocations: Assign users to placeholder user allocations
-  permission_assign_users_to_generic_allocations_explanation: Allows users to use the Staffing view to assign users to resource allocations that were made for a placeholder user. It does not allow creating or editing allocations.
+  permission_allocate_user_resources_explanation: Låter användare skapa, uppdatera och ta bort resursallokeringar i en resursplanerare. Det omfattar att allokera användare eller platshållaranvändare till arbetspaket och justera allokerad tid och datumintervall.
+  permission_assign_users_to_generic_allocations: Tilldela användare till platshållarallokeringar
+  permission_assign_users_to_generic_allocations_explanation: Låter användare tilldela resursallokeringar för en platshållaranvändare till riktiga användare i bemanningsvyn. Behörigheten ger inte rätt att skapa eller redigera allokeringar.
   permission_manage_public_global_resource_planners: Hantera offentliga globala resursplanerare
   permission_manage_public_global_resource_planners_explanation: Tillåter användare att publicera egna globala resursplanerare och hantera globala resursplanerare som andra användare har delat offentligt. Behörigheten ger inte tillgång till globala resursplanerare som inte har delats offentligt.
   permission_manage_public_resource_planners: Hantera offentliga resursplanerare
@@ -107,7 +127,7 @@ sv:
       criteria:
         empty: Inga kriterier angivna.
         label: Kriterier
-      deleted_assignee: The user assigned to this allocation has been deleted. You can keep the allocation as it is or pick someone else.
+      deleted_assignee: Användaren som tilldelats den här allokeringen har tagits bort. Du kan behålla allokeringen som den är eller välja någon annan.
       missing_working_hours:
         none: Den valda användaren har inga arbetstider angivna för dessa datum och räknas därför som att sakna kapacitet.
         partial: Den valda användaren har inga arbetstider angivna för %{dates}, så dessa dagar räknas som att sakna kapacitet.
@@ -115,14 +135,14 @@ sv:
         description: De valda resursdatumen, %{resource_dates}, ligger utanför arbetspaketets datum, %{work_package_dates}.
       overbooking:
         description: Den valda användaren, %{user}, skulle tilldelas mer tid än sina arbetstimmar under den här perioden.
-        overtime_summary_html: This allocation adds %{hours} between %{start_date} and %{end_date}, <strong>causing %{overtime} of overtime between %{overtime_start_date} and %{overtime_end_date}</strong>.
+        overtime_summary_html: Den här allokeringen lägger till %{hours} mellan %{start_date} och %{end_date}, <strong>vilket medför %{overtime} övertid mellan %{overtime_start_date} och %{overtime_end_date}</strong>.
         schedule_availability: "%{schedule} (%{factor} % tillgänglig för projektarbete)"
         schedule_change: till %{date}, därefter %{schedule}
         schedule_note: Den här användaren arbetar %{schedule}.
         submit: Tilldela övertid
         title: Vill du tilldela användaren övertid?
-        unplannable: "%{user} has no working day between %{start_date} and %{end_date}, so this allocation cannot be planned."
-      staffed_from: Staffed from placeholder user %{placeholder}
+        unplannable: "%{user} har ingen arbetsdag mellan %{start_date} och %{end_date}, så den här allokeringen kan inte planeras."
+      staffed_from: Bemannad från platshållaranvändaren %{placeholder}
       submit: Tilldela
       success_message: Resursen har tilldelats.
       title: Tilldela resurs
@@ -133,9 +153,9 @@ sv:
     assignment_dialog:
       available: "%{hours} tillgängliga"
       confirm_overtime: Tilldela ändå
-      filter_criteria: Criteria
+      filter_criteria: Kriterier
       no_candidates:
-        description: No project member matches the criteria of this placeholder user.
+        description: Ingen projektmedlem matchar platshållaranvändarens kriterier.
         title: Inga matchande medlemmar
       no_schedule: Den här användaren har inget arbetsschema konfigurerat, så vi kan inte avgöra om tilldelningen passar.
       overbooked_detail: Den här användaren har %{available} tillgängligt under perioden, medan arbetspaketet kräver %{requested}.
@@ -186,7 +206,7 @@ sv:
     staffing:
       assign: Tilldela användare
       blank:
-        description: All placeholder user allocations in this project have a user assigned.
+        description: Alla allokeringar för platshållaranvändare i projektet har tilldelats en användare.
         title: Inget att bemanna
       columns:
         dates: Datum
@@ -224,7 +244,6 @@ sv:
       blank_in_timeframe: Den här användaren har inga tilldelade arbetspaket under den valda tidsperioden.
       hidden_work_package: Arbetspaketet är inte synligt för dig
       title: Utnyttjandegrad
-      total_time: "%{hours} totalt"
     user_card_list:
       add_user_dialog:
         title: Lägg till användare
@@ -259,10 +278,11 @@ sv:
         manual_description: Lägg till användare i den här vyn för att se deras tilldelning över tid.
         title: Inga användare att visa
       no_work_schedule: Inget arbetsschema planerat för den här användaren
+      no_working_time: Ingen arbetstid under den här perioden
       overbooked: Den här användaren är övertilldelad under den valda perioden.
       overbooked_tooltip:
-        dates: Beyond working hours on %{dates}
-        unplannable: This user has no working day in this period.
+        dates: Utöver arbetstiden på %{dates}
+        unplannable: Användaren har ingen arbetsdag under den här perioden.
       subheader:
         add_user: Lägg till användare
     view_types:
@@ -329,8 +349,8 @@ sv:
     work_package_timeline:
       allocation_bar:
         matching_members_description:
-          one: "%{count} member of this project matches the criteria of the placeholder user."
-          other: "%{count} members of this project match the criteria of the placeholder user."
+          one: "%{count} medlem i projektet matchar platshållaranvändarens kriterier."
+          other: "%{count} medlemmar i projektet matchar platshållaranvändarens kriterier."
       blank:
         add_work_package: Lägg till arbetspaket
         configure_view: Konfigurera vy

@@ -65,6 +65,7 @@ RSpec.describe ResourcePlannerViews::UserTimeline::ContentComponent, type: :comp
       expect(el["#{prefix}-initial-view-value"]).to eq("resourceTimelineDays")
       expect(el["#{prefix}-selection-param-value"]).to eq("principal_id")
       expect(el["#{prefix}-reload-event-name-value"]).to eq("op-dispatched:resource-allocations:changed")
+      expect(el["#{prefix}-refetch-resources-on-navigate-value"]).to eq("true")
     end
 
     it "omits the range values when the planner has no date range" do

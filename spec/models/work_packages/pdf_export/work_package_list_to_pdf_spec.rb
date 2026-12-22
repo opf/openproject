@@ -203,6 +203,8 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
 
   context "with a historic query containing a work package that is currently invisible",
           with_ee: %i[baseline_comparison] do
+    let(:options) { { pdf_export_type: "table" } }
+    let(:export_pdf) { export.export! }
     let(:private_project) { create(:project) }
     let(:historic_time) { 2.days.ago }
     let(:move_time) { 1.day.ago }
@@ -217,6 +219,9 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
         }
       )
     end
+    let!(:visible_work_package) do
+      create(:work_package, :created_in_past, now: historic_time - 1.hour, project:, subject: "Visible subject")
+    end
     let(:query) do
       build(:query, user:, project: nil).tap do |query|
         query.filters.clear
@@ -225,8 +230,9 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       end
     end
 
-    it "does not export the currently invisible work package" do
-      expect(export.work_packages).not_to include(moved_work_package)
+    it "omits the currently invisible work package from the rendered PDF" do
+      expect(pdf_strings).to include(visible_work_package.subject)
+      expect(pdf_strings).not_to include(moved_work_package.subject)
     end
   end
 

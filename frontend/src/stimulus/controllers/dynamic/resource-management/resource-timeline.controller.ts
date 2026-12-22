@@ -79,6 +79,7 @@ export default class ResourceTimelineController extends Controller {
     // the first render is centered — see `initialFocusDate`.
     rangeStart: String,
     rangeEnd: String,
+    refetchResourcesOnNavigate: Boolean,
   };
 
   declare readonly calendarTarget:HTMLElement;
@@ -97,6 +98,7 @@ export default class ResourceTimelineController extends Controller {
   declare readonly selectionParamValue:string;
   declare readonly rangeStartValue:string;
   declare readonly rangeEndValue:string;
+  declare readonly refetchResourcesOnNavigateValue:boolean;
 
   private calendar?:Calendar;
 
@@ -204,8 +206,16 @@ export default class ResourceTimelineController extends Controller {
         cellContent: (arg) => ({ html: (arg.resource?.extendedProps?.html as string) || '' }),
       }],
       resourceOrder: 'order',
-      resources: (_info, success, failure) => {
-        fetch(this.resourcesUrlValue, { headers: { Accept: 'application/json' } })
+      // FullCalendar only passes the visible start/end to the resources feed
+      // when it refetches resources on navigation.
+      refetchResourcesOnNavigate: this.refetchResourcesOnNavigateValue,
+      resources: (info, success, failure) => {
+        const url = new URL(this.resourcesUrlValue, window.location.origin);
+        if (info.startStr && info.endStr) {
+          url.searchParams.set('start', info.startStr);
+          url.searchParams.set('end', info.endStr);
+        }
+        fetch(url.toString(), { headers: { Accept: 'application/json' } })
           .then((response) => response.json())
           .then((data:{ resources:ResourceInput[] }) => success(data.resources))
           .catch(failure);
