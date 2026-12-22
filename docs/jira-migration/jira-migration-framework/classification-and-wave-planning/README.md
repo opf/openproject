@@ -114,9 +114,11 @@ The points show the typical position of the [showcase pilot and the reference pi
 | **Quick wins** | High parity, low complexity. These projects show early success, and build trust and routine in the migration team. | Early | Relocate |
 | **Predictable large projects** | High parity, high complexity. OpenProject covers the requirements. The challenge lies in scope and coordination. | Middle | Relocate or Remodel |
 | **Rethink** | Low parity, low complexity. Small projects that depend on features which OpenProject solves differently. | Early to middle | Rebuild or Restart |
-| **Critical cases** | Low parity, high complexity. These projects need time for decisions on gaps, for example a workaround or a planned feature. If a critical gap cannot be closed, the level 1 decision changes from Migrate to Replace. | Late | Remodel or Rebuild |
+| **Critical cases** | Low parity, high complexity. These projects need time for decisions on gaps, for example a workaround or a planned feature. If a critical gap cannot be closed, the level 1 decision changes from Migrate to Replace. | Late | Rebuild or Restart |
 
-The quadrant suggests a likely [migration path](#level-2-how-is-it-migrated) but does not decide it. For example, a quick win can still be a Restart if the history is not needed.
+Feature parity mainly determines the path: with high parity, the team can keep its way of working, and with low parity, it needs to change. Project complexity mainly determines the timing and the effort.
+
+The quadrant suggests a likely [migration path](#level-2-how-is-it-migrated) but does not decide it. For example, a quick win can still be a Restart if the history is not needed, and a critical case can be a Remodel if a workaround closes the gap.
 
 ### Rating the axes
 
@@ -137,7 +139,7 @@ See [cross-project use cases](../cross-project-use-cases/) for how to identify t
 
 A wave is an organizational unit: the teams that switch to OpenProject together. An import run is a technical unit in the Jira Migrator. A wave can consist of one or more import runs.
 
-Technical dependencies can influence which projects belong in the same wave, for example custom fields that are shared by several projects. Consider the notes on [splitting the migration into several import runs](../../jira-migrator/pre-migration-checklist/#splitting-the-migration-into-several-import-runs) when you form the clusters. Waves also allow you to increase the number of OpenProject users step by step.
+Technical dependencies can influence which projects belong in the same wave, for example custom fields that are shared by several projects. Consider the notes on [splitting the migration into several import runs](../../jira-migrator/pre-migration-checklist/#splitting-the-migration-into-several-import-runs) when you form the clusters. Waves also allow you to increase the number of OpenProject users step by step, because an import run only activates its new users when it is approved.
 
 ### Buffers between waves
 
