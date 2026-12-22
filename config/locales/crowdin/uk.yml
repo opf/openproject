@@ -1903,7 +1903,6 @@ uk:
           '
         description: Засіб міграції з Jira наразі перебуває на етапі бета-тестування. Підтримуються версії Jira Server/Data Center 8.x, 9.x, 10.x і 11.x. Для Jira 8 потрібна базова автентифікація. Хмарні екземпляри наразі не підтримуються.
         title: Спробуйте бета-версію!
-      basic_auth_password_deleted: Пароль для базової автентифікації успішно видалено.
       blank:
         description: Налаштуйте хост Jira, щоб почати імпорт елементів із Jira в цей екземпляр OpenProject.
         title: Ще немає налаштованих хостів Jira
@@ -1915,7 +1914,7 @@ uk:
         connection_timeout: 'Час очікування на встановлення з’єднання до сервера Jira минув: %{message}'
         parse_error: 'Не вдалося проаналізувати відповідь Jira API: %{message}'
         ssl_error: 'При підключенні до сервера Jira сталася помилка SSL: %{message}'
-        ssrf_blocked: 'З’єднання заблоковано: хост Jira розпізнається як приватна IP-адреса. Якщо ваш екземпляр Jira працює у внутрішній мережі, дозвольте її IP-адресу за допомогою змінної середовища OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: У ira API немає кінцевої точки за адресою %{path} (статус %{status})
       columns:
         added: Додано
@@ -1961,7 +1960,7 @@ uk:
           not_jira: Відповідь сервера за цим URL не схожа на відповідь Jira. Перевірте URL.
           personal_access_token_missing: Не введено персональний маркер доступу.
           ssl_error: Не вдалося встановити захищене з’єднання з Jira. Переконайтеся, що сертифікат Jira дійсний і що OpenProject йому довіряє.
-          ssrf_blocked: Ім’я хоста Jira відповідає приватній IP-адресі, яку OpenProject блокує. Якщо Jira працює у внутрішній мережі, додайте її IP-адресу до змінної середовища OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST і перезапустіть OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira не відповіла вчасно. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
           unauthorized: Jira відхилила облікові дані. Перевірте, чи вони правильні та чи не закінчився строк їхньої дії.
           unexpected_error: OpenProject отримав неочікувану відповідь від Jira. Переконайтеся, що URL веде до Jira.
@@ -2003,8 +2002,6 @@ uk:
           administrator: Обліковий запис повинен мати права адміністратора Jira.
           project_member: Обліковий запис має бути серед учасників кожного проєкту Jira, який потрібно перенести.
           title: Вимоги до облікового запису Jira, якому належать облікові дані
-        delete_basic_auth_password_confirm: Ви впевнені, що хочете видалити пароль для базової автентифікації? Це вимкне з’єднання з Jira.
-        delete_personal_access_token_confirm: Ви впевнені, що хочете видалити персональний маркер доступу (PAT)? Це вимкне з’єднання з Jira.
         exclude_resolution_fields_caption: Для цієї конфігурації можна не імпортувати поля «Рішення» та «Дата рішення».
         fields:
           basic_auth_password: Пароль
@@ -2015,7 +2012,6 @@ uk:
           url: URL-адреса Jira Server / Data Center
         label_testing: Перевірка конфігурації…
         personal_access_token_caption: Маркер має належати обліковому запису з правами адміністратора Jira.
-      personal_access_token_deleted: Персональний маркер доступу (PAT) успішно видалено.
       run:
         actions:
           button_edit: Змінити цикл
@@ -2145,6 +2141,7 @@ uk:
 
               '
             title: Переконайтеся, що у вас є резервна копія!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} завдання"
@@ -2297,45 +2294,78 @@ uk:
             info: В обсяг імпорту можна включити лише ті проєкти, учасником яких є власник маркера Jira.
             title: Виберіть проєкти для імпорту
           stage_discarded_label: Помилка
+          stage_failed_count:
+            one: "%{count} failed"
+            few: "%{count} failed"
+            many: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Прогрес
           stage_job_error: Помилка
           stage_succeeded_label: Завершений
           stages:
             '1':
-              rest_line_text: ''
               title: Отримати конфігурацію Jira
             '10':
-              rest_line_text: Створення зв’язків для решти проєктів (%{projects_number})
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                few: Creating relations for %{count} more projects
+                many: Creating relations for %{count} more projects
+                other: Creating relations for %{count} more projects
               title: Створити зв’язки
             '11':
-              rest_line_text: Створення записів обліку часу для решти проєктів (%{projects_number})
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                few: Creating time entries for %{count} more projects
+                many: Creating time entries for %{count} more projects
+                other: Creating time entries for %{count} more projects
               title: Створити записи обліку часу
             '12':
-              rest_line_text: Завантаження вкладень для решти проєктів (%{projects_number})
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                few: Downloading attachments for %{count} more projects
+                many: Downloading attachments for %{count} more projects
+                other: Downloading attachments for %{count} more projects
               title: Завантажити вкладення
             '2':
-              rest_line_text: Отримання компонентів, завдань, дощок і версій для решти проєктів (%{projects_number})
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                few: Fetching components, issues, boards and versions for %{count} more projects
+                many: Fetching components, issues, boards and versions for %{count} more projects
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Отримати компоненти, завдання, дошки й версії проєктів
             '3':
-              rest_line_text: ''
               title: Отримати користувачів, спринти та користувацькі поля
             '4':
-              rest_line_text: ''
               title: Створити користувачів, групи та записи про членство
             '5':
-              rest_line_text: ''
               title: Створити ролі, користувацькі поля, типи, статуси й пріоритети
             '6':
-              rest_line_text: Створення решти проєктів (%{projects_number})
+              rest_line_text:
+                one: Creating %{count} more project
+                few: Creating %{count} more projects
+                many: Creating %{count} more projects
+                other: Creating %{count} more projects
               title: Створення проєктів
             '7':
-              rest_line_text: Створення категорій, версій, спринтів і варіантів типів для решти проєктів (%{projects_number})
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                few: Creating categories, versions, sprints and type variants for %{count} more projects
+                many: Creating categories, versions, sprints and type variants for %{count} more projects
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Створити категорії, версії проєктів, спринти й варіанти типів
             '8':
-              rest_line_text: Створення пакетів робіт для решти проєктів (%{projects_number})
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                few: Creating work packages for %{count} more projects
+                many: Creating work packages for %{count} more projects
+                other: Creating work packages for %{count} more projects
               title: Створити пакети робіт
             '9':
-              rest_line_text: Створення ієрархічних зв’язків на основі підзавдань для решти проєктів (%{projects_number})
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                few: Creating parent-child relations from subtasks for %{count} more projects
+                many: Creating parent-child relations from subtasks for %{count} more projects
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: Створити ієрархічні зв’язки на основі підзавдань
       test:
         basic_auth_password_invalid: Неправильний пароль для базової автентифікації. Перевірте облікові дані в конфігурації.

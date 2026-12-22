@@ -1899,7 +1899,6 @@ pl:
           '
         description: Jira Migrator jest obecnie w wersji beta. Obsługujemy Jira Server/Data Center w wersjach 8.x, 9.x, 10.x i 11.x. Jira 8 wymaga uwierzytelniania podstawowego. Wystąpienia w chmurze nie są obecnie obsługiwane.
         title: Wersja beta — wypróbuj!
-      basic_auth_password_deleted: Usunięto hasło do uwierzytelniania podstawowego.
       blank:
         description: Skonfiguruj host usługi Jira, aby rozpocząć importowanie elementów z Jira do tego wystąpienia OpenProject.
         title: Nie skonfigurowano jeszcze hostów Jira
@@ -1911,7 +1910,7 @@ pl:
         connection_timeout: 'Upłynął limit czasu połączenia z serwerem Jira: %{message}'
         parse_error: 'Nie udało się przeanalizować odpowiedzi interfejsu API usługi Jira: %{message}'
         ssl_error: 'Błąd SSL podczas łączenia się z serwerem Jira: %{message}'
-        ssrf_blocked: 'Połączenie zablokowane: host Jira jest rozpoznawany jako prywatny adres IP. Jeśli instancja Jira działa w sieci wewnętrznej, należy zezwolić na jej adres IP za pomocą zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Interfejs API Jira nie ma systemu końcowego w lokalizacji %{path} (status %{status})
       columns:
         added: Dodano
@@ -1957,7 +1956,7 @@ pl:
           not_jira: Serwer pod tym adresem URL nie odpowiedział jak Jira. Sprawdź adres URL.
           personal_access_token_missing: Nie wprowadzono osobistego tokenu dostępu.
           ssl_error: Nie udało się nawiązać bezpiecznego połączenia z Jira. Sprawdź, czy certyfikat Jira jest ważny i czy OpenProject mu ufa.
-          ssrf_blocked: Nazwa hosta Jira wskazuje na prywatny adres IP, blokowany przez OpenProject. Jeśli Jira działa w sieci wewnętrznej, dodaj adres IP jej serwera do zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i uruchom ponownie OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira nie odpowiedziała na czas. Sprawdź, czy adres URL jest poprawny i czy OpenProject może połączyć się z serwerem Jira.
           unauthorized: Jira odrzuciła poświadczenia. Sprawdź, czy są poprawne i czy nie wygasły.
           unexpected_error: Jira zwróciła odpowiedź, której OpenProject się nie spodziewał. Sprawdź, czy adres URL wskazuje na Jira.
@@ -1999,8 +1998,6 @@ pl:
           administrator: Konto użytkownika musi mieć uprawnienia administratora Jira.
           project_member: Konto użytkownika musi należeć do każdego projektu Jira, który chcesz przenieść.
           title: Wymagania dotyczące konta Jira powiązanego z danymi uwierzytelniającymi
-        delete_basic_auth_password_confirm: Czy na pewno chcesz usunąć hasło do uwierzytelniania podstawowego? Spowoduje to wyłączenie połączenia z Jira.
-        delete_personal_access_token_confirm: Czy na pewno chcesz usunąć osobisty token dostępu (PAT)? Spowoduje to wyłączenie połączenia z Jira.
         exclude_resolution_fields_caption: W tej konfiguracji możesz wykluczyć z importu pola rozpoznania i daty rozpoznania.
         fields:
           basic_auth_password: Hasło
@@ -2011,7 +2008,6 @@ pl:
           url: Adres URL serwera / centrum danych Jira
         label_testing: Testowanie konfiguracji...
         personal_access_token_caption: Token musi być powiązany z kontem z uprawnieniami administratora Jira.
-      personal_access_token_deleted: Usunięto osobisty token dostępu (PAT).
       run:
         actions:
           button_edit: Edytuj uruchomienie
@@ -2141,6 +2137,7 @@ pl:
 
               '
             title: Upewnij się, że masz kopię zapasową!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} zgłoszenie"
@@ -2293,45 +2290,78 @@ pl:
             info: Jako zakres importu można wybrać jedynie te projekty, których członkiem jest właściciel tokenu Jira.
             title: Wybierz projekty do zaimportowania
           stage_discarded_label: Błąd
+          stage_failed_count:
+            one: "%{count} failed"
+            few: "%{count} failed"
+            many: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Postęp
           stage_job_error: Błąd
           stage_succeeded_label: Ukończony
           stages:
             '1':
-              rest_line_text: ''
               title: Pobierz konfigurację Jira
             '10':
-              rest_line_text: Tworzenie relacji dla jeszcze %{projects_number} projektów
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                few: Creating relations for %{count} more projects
+                many: Creating relations for %{count} more projects
+                other: Creating relations for %{count} more projects
               title: Utwórz relacje
             '11':
-              rest_line_text: Tworzenie wpisów czasu pracy dla jeszcze %{projects_number} projektów
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                few: Creating time entries for %{count} more projects
+                many: Creating time entries for %{count} more projects
+                other: Creating time entries for %{count} more projects
               title: Utwórz wpisy czasu pracy
             '12':
-              rest_line_text: Pobieranie załączników dla jeszcze %{projects_number} projektów
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                few: Downloading attachments for %{count} more projects
+                many: Downloading attachments for %{count} more projects
+                other: Downloading attachments for %{count} more projects
               title: Pobierz załączniki
             '2':
-              rest_line_text: Pobieranie komponentów, zgłoszeń, tablic i wersji dla jeszcze %{projects_number} projektów
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                few: Fetching components, issues, boards and versions for %{count} more projects
+                many: Fetching components, issues, boards and versions for %{count} more projects
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Pobierz komponenty, zgłoszenia, tablice i wersje projektów
             '3':
-              rest_line_text: ''
               title: Pobierz użytkowników, sprinty i pola niestandardowe
             '4':
-              rest_line_text: ''
               title: Utwórz użytkowników, grupy i członkostwa
             '5':
-              rest_line_text: ''
               title: Utwórz role, pola niestandardowe, typy, statusy i priorytety
             '6':
-              rest_line_text: Tworzenie jeszcze %{projects_number} projektów
+              rest_line_text:
+                one: Creating %{count} more project
+                few: Creating %{count} more projects
+                many: Creating %{count} more projects
+                other: Creating %{count} more projects
               title: Utwórz projekty
             '7':
-              rest_line_text: Tworzenie kategorii, wersji, sprintów i wariantów typów dla jeszcze %{projects_number} projektów
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                few: Creating categories, versions, sprints and type variants for %{count} more projects
+                many: Creating categories, versions, sprints and type variants for %{count} more projects
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Utwórz kategorie, wersje projektów, sprinty i warianty typów
             '8':
-              rest_line_text: Tworzenie pakietów roboczych dla jeszcze %{projects_number} projektów
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                few: Creating work packages for %{count} more projects
+                many: Creating work packages for %{count} more projects
+                other: Creating work packages for %{count} more projects
               title: Utwórz pakiety robocze
             '9':
-              rest_line_text: Tworzenie relacji nadrzędności i podrzędności na podstawie podzadań dla kolejnych projektów (%{projects_number})
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                few: Creating parent-child relations from subtasks for %{count} more projects
+                many: Creating parent-child relations from subtasks for %{count} more projects
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: Utwórz relacje nadrzędności i podrzędności na podstawie podzadań
       test:
         basic_auth_password_invalid: Nieprawidłowe hasło do uwierzytelniania podstawowego. Sprawdź dane uwierzytelniające w konfiguracji.
