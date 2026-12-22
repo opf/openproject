@@ -34,7 +34,6 @@ module ITSM
       include Dry::Monads::Do.for(:steps)
 
       REJECTIONS = [Net::SMTPFatalError, Net::SMTPSyntaxError, Net::SMTPUnsupportedCommand].freeze
-      RETRIED_ERRORS = %i[delivery_failed unreachable].freeze
       DELIVERY_ERRORS = [Net::SMTPError, OpenSSL::SSL::SSLError, SocketError, SystemCallError, IOError, Timeout::Error].freeze
       SMTP_ANSWER = /\A(?<reply>\d{3})[ -](?:(?<status>\d\.\d{1,3}\.\d{1,3})\b)?/
 
@@ -48,9 +47,15 @@ module ITSM
           ->(message) { ServiceResult.success(result: message) },
           ->(error) { failed(error) }
         )
+      rescue StandardError => e
+        raise if transmitted
+
+        failed(unexpected_error(e).failure)
       end
 
       private
+
+      attr_reader :previous_error_code, :transmitted
 
       def thread = raise(SubclassResponsibilityError)
 
@@ -62,7 +67,9 @@ module ITSM
 
       def allowed = Success()
 
-      def message = @message ||= unsent_message
+      def message_updated = nil
+
+      def message = @message ||= unsent_message.tap { @previous_error_code = it.error_code }
 
       def steps
         yield allowed
@@ -70,6 +77,7 @@ module ITSM
         addresses = yield checked_addresses(mailbox.mail_server)
         yield queue_message(mailbox)
         email = yield transmit(mailbox, addresses)
+        @transmitted = true
         sent(email)
       end
 
@@ -124,17 +132,22 @@ module ITSM
 
       def sent(email)
         message.update!(status: :sent, to_addresses: Array(email.to), cc_addresses: Array(email.cc))
+        message_updated
         Success(message)
       end
 
       def failed(error)
-        return service_failure(error.code, result: thread) unless thread && message.persisted?
+        store_failure(error) if thread && message.persisted?
 
-        message.update!(status: retried?(error.code) ? :queued : :failed, error_code: error.code, error_message: error.payload)
-        service_failure(error.code, result: message)
+        service_failure(error.code, result: thread && message)
       end
 
-      def retried?(code) = params.fetch(:retry_later, false) && RETRIED_ERRORS.include?(code)
+      def store_failure(error)
+        message.update!(status: retried?(error.code) ? :queued : :failed, error_code: error.code, error_message: error.payload)
+        message_updated
+      end
+
+      def retried?(code) = params.fetch(:retry_later, false) && DeliveryErrors.of(code).retried
 
       def failure(code, error_message = nil) = Failure(SimpleError.new(source: self.class, code:, payload: error_message))
     end

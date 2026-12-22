@@ -164,6 +164,34 @@ RSpec.describe "Work package activities tab",
     end
   end
 
+  describe "POST redeliver", :skip_csrf do
+    let(:turbo_stream_headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
+    let(:audience) { instance_double(WorkPackages::CommentAudience, redeliver: ServiceResult.success) }
+
+    before do
+      allow(WorkPackages::CommentAudiences).to receive(:redeliverable).and_return(audience)
+    end
+
+    it "sends the comment again and updates it" do
+      post redeliver_work_package_activity_path(work_package, comment), headers: turbo_stream_headers
+
+      expect(response).to have_http_status(:ok)
+      expect(audience).to have_received(:redeliver).with(comment, user: User.current)
+      expect(response.body).to include("work-packages-activities-tab-journals-item-component-#{comment.id}")
+    end
+
+    context "when the comment can't be sent again, e.g. while it is still being sent" do
+      let(:audience) { nil }
+
+      it "explains it" do
+        post redeliver_work_package_activity_path(work_package, comment), headers: turbo_stream_headers
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("The comment could not be sent again.")
+      end
+    end
+  end
+
   describe "comment errors", :skip_csrf do
     let(:turbo_stream_headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
 

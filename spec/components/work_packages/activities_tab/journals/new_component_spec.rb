@@ -49,6 +49,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
                     internal?: false,
                     highlight: :external,
                     help_url: "https://example.com/letters",
+                    composer_details: Primer::Beta::Text.new.with_content("Posted to the requester"),
                     confirmation: WorkPackages::CommentAudience::Confirmation.new(
                       title: "Send this comment by letter?",
                       description: "Everyone gets a letter.",
@@ -116,6 +117,15 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
     expect(page).to have_test_selector("op-work-package-comment-confirmation-dialog-letter",
                                        text: "Send letter", visible: :all)
     expect(page).to have_no_test_selector("op-work-package-comment-confirmation-dialog-internal", visible: :all)
+  end
+
+  it "shows the details of each audience that has some, hidden until it's picked" do
+    rendered_component
+
+    details = "[data-work-packages--activities-tab--comment-audience-target='details']"
+
+    expect(page).to have_css("#{details}[data-audience='letter'].d-none", text: "Posted to the requester", visible: :all)
+    expect(page).to have_css(details, count: 1, visible: :all)
   end
 
   context "when the user can't write internal comments" do

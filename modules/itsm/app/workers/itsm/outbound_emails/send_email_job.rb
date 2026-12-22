@@ -48,9 +48,9 @@ module ITSM
         Rails.logger.warn { "#{job.email_name} for #{subject} not sent after #{job.executions} attempts" }
       end
 
-      def perform(record)
+      def perform(record, *details)
         Rails.logger.tagged("ITSM", log_subject(record)) do
-          send_email(record, retry_later: executions < ATTEMPTS).on_failure { not_sent(it) }
+          send_email(record, *details, retry_later: executions < ATTEMPTS).on_failure { not_sent(it) }
         end
       end
 
@@ -60,12 +60,12 @@ module ITSM
 
       private
 
-      def send_email(_record, retry_later:) = raise(SubclassResponsibilityError)
+      def send_email(_record, *_details, retry_later:) = raise(SubclassResponsibilityError)
 
       def not_sent(result)
         codes = result.errors.symbols_for(:base)
         reason = ["#{email_name} not sent (#{codes.join(', ')})", server_message(result.result)].compact.join(": ")
-        raise DeliveryFailed, reason if codes.intersect?(SendEmailService::RETRIED_ERRORS)
+        raise DeliveryFailed, reason if codes.any? { DeliveryErrors.of(it).retried }
 
         Rails.logger.warn { reason }
       end

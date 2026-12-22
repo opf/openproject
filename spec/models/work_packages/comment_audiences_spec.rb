@@ -37,8 +37,12 @@ RSpec.describe WorkPackages::CommentAudiences do
   let(:letter) do
     instance_double(WorkPackages::CommentAudience,
                     key: "letter",
-                    available?: true)
+                    available?: true,
+                    delivery_changed_journal_ids: [1, 2],
+                    redeliverable?: redeliverable)
   end
+  let(:redeliverable) { true }
+  let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
 
   before do
     allow(described_class).to receive(:registry).and_return(
@@ -149,6 +153,48 @@ RSpec.describe WorkPackages::CommentAudiences do
       it "refuses it" do
         expect { described_class.of(journal) }.to raise_error(ArgumentError, /Project journals/)
       end
+    end
+  end
+
+  describe ".recorded_delivery" do
+    let(:audience) { "letter" }
+    let(:cause) { Journal::CausedByCommentDelivery.new(audience:, journal_id: 1, status: "sent") }
+
+    before { allow(letter).to receive(:recorded_delivery).with(cause).and_return(delivery) }
+
+    it "asks the audience of the entry" do
+      expect(described_class.recorded_delivery(cause)).to eq(delivery)
+    end
+
+    context "when the audience is gone" do
+      let(:audience) { "pigeon" }
+
+      it "is nothing" do
+        expect(described_class.recorded_delivery(cause)).to be_nil
+      end
+    end
+  end
+
+  describe ".redeliverable" do
+    before { allow(described_class).to receive(:of).with(journal).and_return(letter) }
+
+    it "returns the audience that can send the comment again for the user" do
+      expect(described_class.redeliverable(journal, user:)).to eq(letter)
+      expect(letter).to have_received(:redeliverable?).with(journal, user:)
+    end
+
+    context "when no audience can send it again" do
+      let(:redeliverable) { false }
+
+      it "returns nothing" do
+        expect(described_class.redeliverable(journal, user:)).to be_nil
+      end
+    end
+  end
+
+  describe ".delivery_changed_journal_ids" do
+    it "collects the comments of all audiences whose delivery changed" do
+      expect(described_class.delivery_changed_journal_ids(work_package:, since: 1.minute.ago)).to eq([1, 2])
     end
   end
 end

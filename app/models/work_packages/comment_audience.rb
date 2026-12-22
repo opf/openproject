@@ -54,5 +54,25 @@ module WorkPackages
 
     # Errors are logged, the comment stays in any case.
     def deliver(_journal) = nil
+
+    # A component shown above the text of a comment for this audience, nil for none.
+    def comment_details(_journal, user:) = nil # rubocop:disable Lint/UnusedMethodArgument
+
+    # A component shown below the comment editor while this audience is picked, nil for none.
+    def composer_details(work_package:) = nil # rubocop:disable Lint/UnusedMethodArgument
+
+    # How the comment was delivered to this audience, nil if it wasn't sent through it.
+    def delivery(_journal) = nil
+
+    def redeliverable?(_journal, user:) = false # rubocop:disable Lint/UnusedMethodArgument
+
+    # Sends a comment again on behalf of the user, after its delivery failed for good. Returns a ServiceResult.
+    def redeliver(_journal, user:) = raise(SubclassResponsibilityError)
+
+    # How a delivery recorded as a Journal::CausedByCommentDelivery reads, nil if unknown.
+    def recorded_delivery(_cause) = nil
+
+    # Comments whose delivery changed after the given time, so the activity can show the new state.
+    def delivery_changed_journal_ids(work_package:, since:) = [] # rubocop:disable Lint/UnusedMethodArgument
   end
 end

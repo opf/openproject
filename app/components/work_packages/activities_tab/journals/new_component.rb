@@ -80,6 +80,15 @@ module WorkPackages
           comment_audiences.select(&:help_url)
         end
 
+        def audience_details
+          return [] unless selecting_comment_audience?
+
+          comment_audiences.filter_map do |audience|
+            details = audience.composer_details(work_package:)
+            [audience, details] if details&.render?
+          end
+        end
+
         def comment_audience_menu_data
           {
             comment_audience_stimulus_controller("-target") => "audienceMenu",

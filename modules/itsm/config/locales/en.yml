@@ -40,15 +40,17 @@ en:
     errors:
       models:
         itsm/email_message:
+          address_not_allowed: The SMTP server address is not allowed.
           delivery_failed: The email could not be sent.
           delivery_rejected: The SMTP server rejected the email.
-          not_delivered: The email was not sent because all recipients are blocked or the email limit is reached.
-          unexpected_error: The email could not be sent because of an unexpected error.
-        itsm/email_thread:
-          address_not_allowed: The SMTP server address is not allowed.
+          message_refused: The SMTP server refused the email because of its security policy.
+          message_too_large: The email is too large for the SMTP server.
           no_outgoing_mailbox: The project has no outgoing mailbox.
           not_available: Replying to the recipients is no longer possible for this work package.
+          not_delivered: The email was not sent because all recipients are blocked or the email limit is reached.
+          recipient_rejected: The SMTP server rejected the address of a recipient.
           too_many_confirmations: Too many confirmations were sent to the requester recently.
+          unexpected_error: The email could not be sent because of an unexpected error.
           unreachable: The SMTP server could not be reached.
         itsm/incoming_mailbox:
           attributes:
@@ -168,12 +170,27 @@ en:
         description: Configure an SMTP mailbox for outgoing emails.
         edit: Edit outgoing mail configuration
         title: Outgoing email
+    recipients:
+      cc: "CC:"
+      requester: "Requester:"
     reply_audience:
       confirmation_button_text: Reply to recipients
       confirmation_description: >-
         Your comment will be visible to anyone who can access this work package
         and will be emailed to the requester and the recipients. Are you sure you want to do this?
       confirmation_title: Email this comment to the recipients?
+      delivery:
+        delivered: Sent to the recipients by email
+        failed: Could not be sent to the recipients by email
+        pending: Sending to the recipients by email
+        reasons:
+          mailbox: The outgoing mailbox isn't working. Ask an administrator to check the help desk settings.
+          message_too_large: The email is too large for the mail server. Reply with fewer files.
+          not_available: Replying is no longer possible for this work package.
+          not_delivered: Emails to the recipients' domains are blocked. Ask an administrator.
+          recipient_rejected: The mail server rejected a recipient's address.
+          retrying: The mail server can't be reached or is busy. Trying again.
+          unexpected: An unexpected error occurred. Ask an administrator.
       description: >-
         Add a regular comment that will also trigger an email to the requester and recipients of this work package.
         It can't be edited once posted.

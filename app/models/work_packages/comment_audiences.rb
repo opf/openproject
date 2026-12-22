@@ -59,6 +59,17 @@ module WorkPackages
         find(journal.audience) || default
       end
 
+      def recorded_delivery(cause) = find(cause.audience)&.recorded_delivery(cause)
+
+      def redeliverable(journal, user:)
+        audience = of(journal)
+        audience if audience.redeliverable?(journal, user:)
+      end
+
+      def delivery_changed_journal_ids(work_package:, since:)
+        registry.values.flat_map { it.delivery_changed_journal_ids(work_package:, since:) }.uniq
+      end
+
       private
 
       def registry

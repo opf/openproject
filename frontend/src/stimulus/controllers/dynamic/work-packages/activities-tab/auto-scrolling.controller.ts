@@ -38,6 +38,8 @@ const STREAM_SETTLE_MS = 1000;
 const KEYBOARD_SETTLE_MS = 300; // poll arrives with the keyboard already down
 const SUBMIT_KEYBOARD_DISMISS_MS = 800; // own comment sent, keyboard dismissing
 
+const ACTIVITY_PATH = /\/work_packages\/[^/]+\/activity$/;
+
 interface CustomEventWithIdParam extends Event {
   params:{
     id:string;
@@ -225,9 +227,10 @@ export default class AutoScrollingController extends BaseController {
 
   private sameActivityPageCommentAnchor(link:HTMLAnchorElement):ActivityAnchor | null {
     const target = new URL(link.href, window.location.href);
-    if (target.origin !== window.location.origin || target.pathname !== window.location.pathname) {
-      return null;
-    }
+    if (target.origin !== window.location.origin) { return null; }
+    // The split view and numeric IDs have other paths for the same activity. Comment IDs are
+    // unique, so a comment that is rendered here is the one the link points to.
+    if (target.pathname !== window.location.pathname && !ACTIVITY_PATH.test(target.pathname)) { return null; }
 
     const anchor = UrlHelpers.extractActivityAnchor(target.hash);
     return anchor?.type === ActivityAnchorType.Comment ? anchor : null;

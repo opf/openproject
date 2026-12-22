@@ -36,6 +36,7 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
   include OpenProject::JournalFormatter::CauseMeetingRendering
   include OpenProject::JournalFormatter::CauseForumMessageRendering
   include OpenProject::JournalFormatter::CauseEmailRendering
+  include OpenProject::JournalFormatter::CauseCommentDeliveryRendering
   include ActionView::Helpers::SanitizeHelper
   include ActionView::Helpers::TranslationHelper
 
@@ -50,6 +51,7 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     return forum_message_cause_message if forum_message_cause?
     return email_cause_message if email_cause?
     return caused_change if comment_retracted_cause?
+    return comment_delivery_message if comment_delivery_cause?
 
     "#{caused_change} #{cause_description}"
   end

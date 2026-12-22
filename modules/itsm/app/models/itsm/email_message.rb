@@ -62,9 +62,12 @@ module ITSM
     validates :from_address, presence: true
 
     scope :confirmations, -> { outbound.where(journal_id: nil) }
+    scope :replies, -> { outbound.where.not(journal_id: nil) }
     scope :replies_to, ->(journal) { outbound.where(journal:) }
+    scope :of_work_package, ->(work_package_id) { joins(:thread).where(itsm_email_threads: { work_package_id: }) }
     scope :sent_to, ->(address) { outbound.sent.where("? = ANY(to_addresses)", address) }
     scope :created_since, ->(time) { where(created_at: time..) }
+    scope :updated_after, ->(time) { where(arel_table[:updated_at].gt(time)) }
     scope :referring_to, ->(message_id) do
       where(in_reply_to: message_id).or(where("? = ANY(referenced_message_ids)", message_id))
     end

@@ -34,13 +34,14 @@ export default class CommentAudienceController extends BaseController {
   declare readonly workPackagesActivitiesTabEditorOutlet:EditorController;
   private get editorOutlet() { return this.workPackagesActivitiesTabEditorOutlet; }
 
-  static targets = ['confirmationDialog', 'audienceMenu', 'menuIcon', 'audienceIcon', 'formContainer', 'learnMoreLink'];
+  static targets = ['confirmationDialog', 'audienceMenu', 'menuIcon', 'audienceIcon', 'formContainer', 'learnMoreLink', 'details'];
   declare readonly confirmationDialogTargets:HTMLDialogElement[];
   declare readonly audienceMenuTarget:HTMLElement;
   declare readonly menuIconTarget:SVGElement;
   declare readonly audienceIconTargets:SVGElement[];
   declare readonly formContainerTarget:HTMLElement;
   declare readonly learnMoreLinkTargets:HTMLElement[];
+  declare readonly detailsTargets:HTMLElement[];
   declare readonly hasAudienceMenuTarget:boolean;
   declare readonly hasMenuIconTarget:boolean;
 
@@ -138,11 +139,9 @@ export default class CommentAudienceController extends BaseController {
     this.menuIconTarget.replaceWith(copy);
   }
 
-  private showLearnMoreLinkOf(audience:HTMLElement):void {
-    if (this.isMobile()) return; // hidden on mobile
-
-    this.learnMoreLinkTargets.forEach((link) => {
-      link.classList.toggle(this.hiddenClass, link.dataset.audience !== audience.dataset.audience);
+  private showOnlyThoseOf(audience:HTMLElement, elements:HTMLElement[]):void {
+    elements.forEach((element) => {
+      element.classList.toggle(this.hiddenClass, element.dataset.audience !== audience.dataset.audience);
     });
   }
 
@@ -240,7 +239,8 @@ export default class CommentAudienceController extends BaseController {
   private applyAudience(audience:HTMLElement):void {
     this.highlight(audience);
     this.showIconOf(audience);
-    this.showLearnMoreLinkOf(audience);
+    if (!this.isMobile()) this.showOnlyThoseOf(audience, this.learnMoreLinkTargets); // hidden on mobile
+    this.showOnlyThoseOf(audience, this.detailsTargets);
     this.isInternalValue = this.isInternal(audience);
   }
 

@@ -46,8 +46,44 @@ module ITSM
 
       def build_email(message, mailbox, addresses) = HelpdeskMailer.reply(message, mailbox, addresses)
 
+      def message_updated
+        return unless journaled_delivery?
+
+        OpenProject::Mutex.with_advisory_lock_transaction(journal.journable) do
+          Journal::NotificationConfiguration.with(false) do
+            Journals::CreateService.new(journal.journable, User.system).call(cause: delivery_cause, skip_aggregation: true)
+          end
+        end
+      rescue StandardError => e
+        OpenProject.logger.error("Adding the delivery of comment #{journal.id} to the activity failed", exception: e)
+      end
+
+      def journaled_delivery?
+        case message.status
+        in "queued" then previous_error_code.nil?
+        in "failed" then true
+        in "sent" then problem_recorded?
+        end
+      end
+
+      def problem_recorded?
+        recorded = { type: Journal::CausedByCommentDelivery::TYPE, journal_id: journal.id }
+
+        journal.journable.journals.exists?(["cause @> ?", recorded.to_json])
+      end
+
+      def delivery_cause
+        Journal::CausedByCommentDelivery.new(
+          audience: journal.audience,
+          journal_id: journal.id,
+          status: message.status,
+          error_code: (message.error_code unless message.sent?)
+        )
+      end
+
       def allowed
-        available = ReplyAvailability.new(work_package: journal.journable, user: journal.user).available?
+        sender = User.find_by(id: params.fetch(:sender_id))
+        available = sender && ReplyAvailability.new(work_package: journal.journable, user: sender).available?
 
         available ? Success() : failure(:not_available)
       end

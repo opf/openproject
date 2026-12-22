@@ -66,6 +66,16 @@
               )
             end
 
+            audience_details.each do |audience, details|
+              form_container.with_row(
+                mb: 3,
+                display: :none,
+                data: { "#{comment_audience_stimulus_controller}-target": "details", audience: audience.key }
+              ) do
+                render(details)
+              end
+            end
+
             form_container.with_row(flex_layout: true, justify_content: selecting_comment_audience? ? :space_between : :flex_end) do |form_container_row|
               if selecting_comment_audience?
                 form_container_row.with_column(flex_layout: true, align_items: :center) do |comment_audience_container|

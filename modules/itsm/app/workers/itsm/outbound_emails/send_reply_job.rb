@@ -38,7 +38,7 @@ module ITSM
 
       private
 
-      def send_email(journal, retry_later:) = SendReplyService.new.call(journal:, retry_later:)
+      def send_email(journal, sender_id, retry_later:) = SendReplyService.new.call(journal:, sender_id:, retry_later:)
     end
   end
 end

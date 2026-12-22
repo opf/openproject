@@ -135,6 +135,28 @@ describe('Activities tab polling controller', () => {
     expect(request).toHaveBeenCalledTimes(1);
   });
 
+  describe('when the poll returns entries of other users', () => {
+    const entry = (attributes:string) => `<div data-journal-with-changeset-updated-at="1" data-journal-with-changeset-user-id="3"></div><div ${attributes}></div>`;
+
+    it.each([
+      ['refreshes the work package for a change', 'data-work-package-change="true"', 1],
+      ['does not refresh it for anything else', '', 0],
+    ])('%s', async (_name, attributes, refreshes) => {
+      await renderPolling();
+      const root = ctx.container.querySelector('[data-controller="work-packages--activities-tab--polling"]')!;
+      root.innerHTML = entry(attributes);
+      request.mockResolvedValue({ html: entry(attributes), headers: new Headers() });
+      const refresh = vi.fn().mockResolvedValue(undefined);
+
+      resolveContext({
+        services: { turboRequests: { request }, apiV3Service: { work_packages: { id: () => ({ refresh }) } } },
+      });
+      await vi.advanceTimersByTimeAsync(10200);
+
+      expect(refresh).toHaveBeenCalledTimes(refreshes);
+    });
+  });
+
   describe('circuit breaker', () => {
     it('halts polling after a not-found poll response', async () => {
       await renderPolling();

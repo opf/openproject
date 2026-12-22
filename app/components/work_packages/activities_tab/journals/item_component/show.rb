@@ -45,6 +45,12 @@ module WorkPackages
           @grouped_emoji_reactions = grouped_emoji_reactions
         end
 
+        def comment_details
+          return @comment_details if defined?(@comment_details)
+
+          @comment_details = WorkPackages::CommentAudiences.of(journal).comment_details(journal, user: User.current)
+        end
+
         def menu_id
           ItemComponent::AddReactions.menu_id(journal)
         end

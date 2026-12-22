@@ -33,17 +33,23 @@ require_module_spec_helper
 RSpec.describe ITSM::OutboundEmails::SendReplyService,
                with_flag: { helpdesk: true },
                with_settings: { helpdesk_enabled: true } do
-  subject(:result) { described_class.new.call(journal:) }
+  subject(:result) { described_class.new.call(journal:, sender_id: sender.id) }
 
   let(:project) { create(:project, enabled_module_names: %i[work_package_tracking helpdesk]) }
   let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments] }) }
+  let(:sender) { user }
   let(:work_package) { create(:work_package, project:, subject: "Printer is broken") }
   let(:journal) do
-    create(:work_package_journal, journable: work_package, user:, notes: "We replaced the toner.", version: 2)
+    create(:work_package_journal, journable: work_package, user:, audience: :email_reply, notes: "We replaced the toner.",
+                                  version: 2)
   end
   let(:thread) { create(:itsm_email_thread, work_package:, recipients: ["colleague@customer.example"]) }
   let(:delivered) { ActionMailer::Base.deliveries.last }
   let(:sent_message) { result.result }
+  let(:delivery_entries) do
+    result
+    work_package.journals.reload.select { it.cause["type"] == Journal::CausedByCommentDelivery::TYPE }
+  end
 
   let!(:request) { create(:itsm_email_message, thread:, message_id: "request@customer.example") }
   let!(:outgoing_mailbox) do
@@ -51,7 +57,6 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
   end
 
   before do
-    stub_const("ITSM::OutboundEmails::ReplyAvailability::BACKEND_IMPLEMENTED", true)
     with_ssrf_ip_allowlist(%w[203.0.113.10])
     allow(OpenProject::SsrfProtection).to receive(:resolver).and_return(->(_host) { [IPAddr.new("203.0.113.10")] })
     allow(ITSM::HelpdeskMailer).to receive(:mailbox_delivery_method).and_return(:test)
@@ -73,6 +78,10 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
                                             direction: "outbound",
                                             status: "sent",
                                             message_id: delivered.message_id)
+  end
+
+  it "adds nothing to the activity" do
+    expect(delivery_entries).to be_empty
   end
 
   context "when the reply was already sent" do
@@ -136,19 +145,76 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
     end
   end
 
+  context "when someone else sends the reply again" do
+    let(:sender) { create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments] }) }
+
+    before { Member.where(principal: user).destroy_all }
+
+    it "sends it, even when the author can't reply anymore" do
+      expect(result).to be_success
+      expect(delivered.to).to eq(["requester@customer.example"])
+    end
+
+    context "when they can't reply" do
+      let(:sender) { create(:user) }
+
+      it "sends nothing" do
+        expect(result.errors.symbols_for(:base)).to eq([:not_available])
+      end
+    end
+
+    context "when they were deleted in the meantime" do
+      before { allow(User).to receive(:find_by).with(id: sender.id).and_return(nil) }
+
+      it "sends nothing" do
+        expect(result.errors.symbols_for(:base)).to eq([:not_available])
+      end
+    end
+  end
+
+  context "when something fails before the email is sent" do
+    let!(:queued_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
+    end
+
+    before { allow(ITSM::OutboundEmails::ReplyAvailability).to receive(:new).and_raise(ActiveRecord::LockWaitTimeout) }
+
+    it "marks the reply as not sent" do
+      expect(result.errors.symbols_for(:base)).to eq([:unexpected_error])
+      expect(queued_reply.reload).to have_attributes(status: "failed", error_code: "unexpected_error")
+    end
+  end
+
   context "when the SMTP server cannot be reached" do
     let(:retry_later) { false }
     let!(:queued_reply) do
       create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
     end
 
-    subject(:result) { described_class.new.call(journal:, retry_later:) }
+    subject(:result) { described_class.new.call(journal:, sender_id: sender.id, retry_later:) }
 
     before { allow(OpenProject::SsrfProtection).to receive(:resolver).and_return(->(_host) { [] }) }
 
     it "marks the reply as not sent" do
       expect(result.errors.symbols_for(:base)).to eq([:unreachable])
       expect(queued_reply.reload).to have_attributes(status: "failed", error_code: "unreachable")
+    end
+
+    it "adds the failure to the activity as the system" do
+      expect(delivery_entries).to contain_exactly(
+        have_attributes(user: User.system,
+                        cause: { "type" => "comment_delivery", "audience" => "email_reply", "journal_id" => journal.id,
+                                 "status" => "failed", "error_code" => "unreachable" })
+      )
+    end
+
+    context "when adding it to the activity fails" do
+      before { allow(Journals::CreateService).to receive(:new).and_raise(ActiveRecord::LockWaitTimeout) }
+
+      it "still marks the reply as not sent" do
+        expect(result.errors.symbols_for(:base)).to eq([:unreachable])
+        expect(queued_reply.reload).to have_attributes(status: "failed", error_code: "unreachable")
+      end
     end
 
     context "when it will be tried again" do
@@ -158,6 +224,46 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
         expect(result.errors.symbols_for(:base)).to eq([:unreachable])
         expect(queued_reply.reload).to have_attributes(status: "queued", error_code: "unreachable")
       end
+
+      it "adds the first retry to the activity" do
+        expect(delivery_entries.map(&:cause))
+          .to contain_exactly(include("status" => "queued", "error_code" => "unreachable"))
+      end
+
+      context "when an earlier try was already retried" do
+        let!(:queued_reply) do
+          create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", error_code: "unreachable",
+                                      from_address: "support@example.com")
+        end
+
+        it "adds nothing more to the activity" do
+          expect(delivery_entries).to be_empty
+        end
+      end
+    end
+  end
+
+  context "when a reply gets through after a problem" do
+    let!(:queued_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
+    end
+    let!(:problem) do
+      Journals::CreateService
+        .new(work_package, User.system)
+        .call(cause: Journal::CausedByCommentDelivery.new(audience: "email_reply", journal_id: journal.id, status: "failed"))
+        .result
+    end
+
+    it "adds the delivery to the activity" do
+      expect(result).to be_success
+      expect(delivery_entries.map(&:cause)).to contain_exactly(
+        problem.cause,
+        { "type" => "comment_delivery", "audience" => "email_reply", "journal_id" => journal.id, "status" => "sent" }
+      )
+    end
+
+    it "notifies nobody" do
+      expect { result }.not_to change(Notification, :count)
     end
   end
 
