@@ -55,6 +55,14 @@ RSpec.describe Queries::Sprints::Filters::AssignableToWorkspaceFilter do
       expect(instance.apply_to(Sprint.all)).to contain_exactly(own_sprint)
     end
 
+    context "when the user can see the workspace but not its sprints" do
+      current_user { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
+
+      it "returns no sprints" do
+        expect(instance.apply_to(Sprint.all)).to be_empty
+      end
+    end
+
     it "ignores workspaces the user cannot see" do
       filter = described_class.create!(name: :assignable_to_workspace, operator: "=", values: [invisible_project.id.to_s])
 

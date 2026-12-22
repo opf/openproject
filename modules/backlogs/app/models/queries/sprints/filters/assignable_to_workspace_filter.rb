@@ -33,7 +33,7 @@ class Queries::Sprints::Filters::AssignableToWorkspaceFilter < Queries::Sprints:
   end
 
   def allowed_values_subset
-    @allowed_values_subset ||= ::Project.visible
+    @allowed_values_subset ||= ::Project.allowed_to(User.current, :view_sprints)
   end
 
   def available_operators
@@ -49,7 +49,7 @@ class Queries::Sprints::Filters::AssignableToWorkspaceFilter < Queries::Sprints:
   end
 
   def apply_to(query_scope)
-    sprint_sources = ::Project.sprint_source_for(::Project.visible.where(id: values))
+    sprint_sources = ::Project.sprint_source_for(allowed_values_subset.where(id: values))
 
     query_scope
       .where(project_id: sprint_sources.select(:id))
