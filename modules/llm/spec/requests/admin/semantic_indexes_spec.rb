@@ -59,6 +59,17 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     end
   end
 
+  describe "with the LLM features switched off", with_settings: { llm_features_enabled: false } do
+    it "redirects the actions to the LLM settings without creating" do
+      get new_dialog_semantic_indexes_path
+      expect(response).to redirect_to(llm_connection_path)
+      expect(flash[:notice]).to eq(I18n.t("admin.llm_connections.disabled_notice"))
+
+      expect { post semantic_indexes_path, params: valid_params }.not_to change(SemanticIndex, :count)
+      expect(response).to redirect_to(llm_connection_path)
+    end
+  end
+
   describe "with the semantic search flag on but pgvector unavailable" do
     before { allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false) }
 
@@ -143,6 +154,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
                                          text: I18n.t("admin.semantic_indexes.box.empty_title"))
       expect(page).to have_test_selector("llm-semantic-index--box",
                                          text: I18n.t("admin.semantic_indexes.box.empty_description"))
+      expect(page).to have_no_test_selector("semantic-search-llm-disabled-banner")
     end
 
     it "lists the page in the sidebar between the text assistant and MCP",
@@ -182,12 +194,26 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response).to have_http_status(:not_found)
     end
 
-    it "sends the administrator to the LLM settings while the features are off",
-       with_settings: { llm_features_enabled: false } do
-      get semantic_search_path
+    context "when the LLM features are switched off", with_settings: { llm_features_enabled: false } do
+      it "renders the page with a disabled warning instead of redirecting to the LLM connection settings" do
+        get semantic_search_path
 
-      expect(response).to redirect_to(llm_connection_path)
-      expect(flash[:notice]).to eq(I18n.t("admin.llm_connections.disabled_notice"))
+        expect(response).to have_http_status(:ok)
+        expect(page).to have_test_selector("semantic-search-llm-disabled-banner")
+        expect(page).to have_link(I18n.t("admin.semantic_searches.show.llm_disabled_button"), href: llm_connection_path)
+        expect(page).to have_no_test_selector("llm-semantic-index--box")
+      end
+
+      context "without an enterprise token", with_ee: false do
+        it "renders the enterprise banner" do
+          get semantic_search_path
+
+          expect(response).to have_http_status(:ok)
+          expect(page).to have_test_selector("op-enterprise-banner")
+          expect(page).to have_no_test_selector("llm-semantic-index--box")
+          expect(page).to have_no_test_selector("semantic-search-llm-disabled-banner")
+        end
+      end
     end
   end
 
@@ -665,31 +691,48 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
   end
 
   describe "GET status" do
-    it "reports the progress of a semantic index that is indexing and keeps polling" do
+    def poll(reference = nil)
+      get status_semantic_indexes_path(reference:), headers: turbo_headers
+    end
+
+    def current_reference = LlmConnections::SemanticIndexes::BoxComponent.new.reference
+
+    it "morphs the box of a semantic index that started indexing and keeps polling" do
+      create(:semantic_index, :indexing)
+
+      poll
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('action="replace"', "poll-for-changes",
+                                       'data-poll-for-changes-continuous-value="true"',
+                                       "data-poll-for-changes-reference-value=\"#{current_reference}\"")
+      expect(response.body).to include('method="morph"')
+    end
+
+    it "updates only the status cells while the same semantic indexes are indexing" do
       semantic_index = create(:semantic_index, :indexing)
       create(:work_package_embedding, semantic_index:)
       create(:work_package_embedding, semantic_index:, embedding: nil, failed_at: Time.current)
       create_list(:work_package, 2)
 
-      get status_semantic_indexes_path, headers: turbo_headers
+      poll(current_reference)
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("turbo-stream",
-                                       I18n.t("admin.semantic_indexes.indexing.progress", percentage: 50),
-                                       "poll-for-changes")
-      expect(response.body).to include('method="morph"', 'data-poll-for-changes-continuous-value="true"')
+      expect(response.body).to include('action="update"',
+                                       "target=\"llm-connections-semantic-indexes-status-component-#{semantic_index.id}\"",
+                                       I18n.t("admin.semantic_indexes.indexing.progress", percentage: 50))
+      expect(response.body).not_to include('action="replace"')
     end
 
     it "morphs the box with a recorded error and drops the poller once nothing is indexing" do
       create(:semantic_index, error_message: "Some Error")
 
-      get status_semantic_indexes_path, headers: turbo_headers
+      poll("outdated")
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("turbo-stream",
+      expect(response.body).to include('action="replace"', 'method="morph"',
                                        I18n.t("admin.semantic_indexes.states.failed"),
-                                       "Some Error",
-                                       'method="morph"')
+                                       "Some Error")
       expect(response.body).not_to include("poll-for-changes")
     end
   end

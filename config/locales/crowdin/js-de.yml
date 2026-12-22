@@ -1149,10 +1149,10 @@ de:
       table:
         configure_button: Arbeitspaket-Tabelle konfigurieren
         expansion:
-          hierarchy_collapsed: Hierarchy collapsed.
-          hierarchy_expanded: Hierarchy expanded.
-          relation_collapsed: "%{column} relations collapsed."
-          relation_expanded: "%{column} relations expanded."
+          hierarchy_collapsed: Hierarchie ausgeblendet.
+          hierarchy_expanded: Hierarchie eingeblendet.
+          relation_collapsed: "%{column}-Beziehungen ausgeblendet."
+          relation_expanded: "%{column}-Beziehungen eingeblendet."
         grid_actions_header: Aktionen
         grid_baseline_header: Vergleichsstatus
         relations_button: Beziehungen in %{column} für %{work_package}

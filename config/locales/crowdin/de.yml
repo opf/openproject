@@ -1087,7 +1087,7 @@ de:
         work_package:
           attributes:
             assigned_to:
-              does_not_exist: The specified assignee does not exist.
+              does_not_exist: Die zugewiesene Person existiert nicht.
               format: "%{message}"
             category:
               does_not_exist: Die angegebene Kategorie existiert nicht.
@@ -1679,7 +1679,6 @@ de:
           '
         description: Dieser Jira Migrator befindet sich derzeit in der Beta-Phase. Wir unterstützen derzeit Jira Server/Data Center Versionen 8.x, 9.x, 10.x und 11.x. Jira 8 benötigt Basic-Authentifizierung. Cloud-Instanzen werden derzeit nicht unterstützt.
         title: Beta - Probieren Sie es aus!
-      basic_auth_password_deleted: Das Passwort für die Basic-Authentifizierung wurde erfolgreich gelöscht.
       blank:
         description: Konfigurieren Sie einen Jira-Host, um mit dem Import von Elementen aus Jira in diese OpenProject-Instanz zu beginnen.
         title: Noch keine Jira-Hosts konfiguriert
@@ -1691,7 +1690,7 @@ de:
         connection_timeout: 'Die Verbindung zum Jira-Server wurde unterbrochen: %{message}'
         parse_error: 'Die Jira API-Antwort konnte nicht gelesen werden: %{message}'
         ssl_error: 'SSL-Fehler bei der Verbindung zum Jira-Server: %{message}'
-        ssrf_blocked: 'Verbindung blockiert: Der Jira-Host wird zu einer privaten IP-Adresse aufgelöst. Wenn Ihre Jira-Instanz in einem internen Netzwerk läuft, erlauben Sie ihre IP über die OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST Umgebungsvariable.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Die Jira-API verfügt über keinen Endpunkt unter %{path} (Status %{status})
       columns:
         added: Hinzugefügt
@@ -1737,7 +1736,7 @@ de:
           not_jira: Der Server unter dieser URL hat nicht wie als Jira geantwortet. Bitte überprüfen Sie die URL.
           personal_access_token_missing: Es wurde kein persönliches Zugriffstoken eingegeben.
           ssl_error: Die sichere Verbindung zu Jira ist fehlgeschlagen. Bitte überprüfen Sie, ob das Jira-Zertifikat gültig ist und von OpenProject als vertrauenswürdig eingestuft wird.
-          ssrf_blocked: Der Jira-Host wird auf eine private IP-Adresse aufgelöst, die von OpenProject blockiert wird. Falls Jira in einem internen Netzwerk ausgeführt wird, fügen Sie dessen IP-Adresse der Umgebungsvariablen „OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST“ hinzu und starten Sie OpenProject neu.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira hat nicht rechtzeitig geantwortet. Überprüfen Sie die URL und stellen Sie sicher, dass OpenProject den Jira-Server erreichen kann.
           unauthorized: Jira hat die Anmeldedaten abgelehnt. Bitte überprüfen Sie, ob diese korrekt sind und nicht abgelaufen sind.
           unexpected_error: Jira hat auf eine Weise geantwortet, mit der OpenProject nicht gerechnet hatte. Bitte überprüfen Sie, ob die URL auf Jira verweist.
@@ -1779,8 +1778,6 @@ de:
           administrator: Der Benutzer muss Jira-Administrator sein.
           project_member: Der Benutzer muss Mitglied in jedem Jira-Projekt sein, das Sie migrieren möchten.
           title: Voraussetzungen für den Jira-Nutzer hinter den Anmeldedaten
-        delete_basic_auth_password_confirm: Sind Sie sicher, dass Sie das Passwort für die Basic-Authentifizierung löschen möchten? Dadurch wird die Jira-Verbindung deaktiviert.
-        delete_personal_access_token_confirm: Sind Sie sicher, dass Sie das persönliche Zugriffstoken (PAT) löschen möchten? Dadurch wird die Jira-Verbindung deaktiviert.
         exclude_resolution_fields_caption: Sie können die Felder „Lösung“ und „Erledigt“ (Resolution) beim Import für diese Konfiguration ausschließen.
         fields:
           basic_auth_password: Passwort
@@ -1791,7 +1788,6 @@ de:
           url: Jira Server/Datencenter URL
         label_testing: Teste Konfiguration...
         personal_access_token_caption: Das Token muss einem Jira-Administrator gehören.
-      personal_access_token_deleted: Das persönliche Zugriffstoken (PAT) wurde erfolgreich gelöscht.
       run:
         actions:
           button_edit: Import bearbeiten
@@ -1921,6 +1917,7 @@ de:
 
               '
             title: Bitte stellen Sie sicher, dass Sie ein Backup haben!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} Ticket"
@@ -2055,45 +2052,60 @@ de:
             info: Nur Projekte, bei denen der Besitzer des Jira Token Mitglied ist, sind für den Import auswählbar.
             title: Projekte zum Importieren auswählen
           stage_discarded_label: Fehler
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Fortschritt
           stage_job_error: Fehler
           stage_succeeded_label: Abgeschlossen
           stages:
             '1':
-              rest_line_text: ''
               title: Jira-Konfiguration abrufen
             '10':
-              rest_line_text: Beziehungen für %{projects_number} weitere Projekte erstellen
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                other: Creating relations for %{count} more projects
               title: Beziehungen erstellen
             '11':
-              rest_line_text: Zeiteinträge für %{projects_number} weitere Projekte erstellen
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Zeiteinträge erstellen
             '12':
-              rest_line_text: Anhänge für %{projects_number} weitere Projekte herunterladen
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Anhänge herunterladen
             '2':
-              rest_line_text: Issues, Boards und Versionen für %{projects_number} weitere Projekte abrufen
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Komponenten, Vorgänge, Boards und Versionen abrufen
             '3':
-              rest_line_text: ''
               title: Benutzer, Sprints und benutzerdefinierte Felder abrufen
             '4':
-              rest_line_text: ''
               title: Benutzer, Gruppen und Mitgliedschaften erstellen
             '5':
-              rest_line_text: ''
               title: Rollen, benutzerdefinierte Felder, Typen, Status und Prioritäten erstellen
             '6':
-              rest_line_text: "%{projects_number} weitere Projekte erstellen"
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Projekte erstellen
             '7':
-              rest_line_text: Erstellen von Kategorien, Versionen, Sprints und Varianten für %{projects_number} weitere Projekte
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Kategorien, Projektversionen, Sprints und Varianten erstellen
             '8':
-              rest_line_text: Arbeitspaketen für %{projects_number} weitere Projekte erstellen
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Arbeitspakete erstellen
             '9':
-              rest_line_text: Eltern-Kind-Beziehungen für %{projects_number} weitere Projekte erstellen
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: Eltern-Kind-Beziehungen aus Unteraufgaben erstellen
       test:
         basic_auth_password_invalid: Ungültiges Passwort für die Basic-Authentifizierung. Bitte überprüfen Sie Ihre Anmeldedaten in der Konfiguration.
@@ -3347,6 +3359,7 @@ de:
       department_created: Die Abteilung wurde erfolgreich erstellt.
       user_added: Der Benutzer wurde erfolgreich zur Abteilung hinzugefügt.
       user_removed: Der Benutzer wurde erfolgreich aus der Abteilung entfernt.
+    hierarchy: Organisationshierarchie
     move_user_dialog:
       confirm: Benutzer verschieben
       description: "%{user} ist derzeit Mitglied von %{from_department}. Wenn Sie ihn verschieben wird er aus dieser Abteilung entfernt."
@@ -3454,7 +3467,7 @@ de:
       virus_scanning: Antivirus-Überprüfung
       weighted_item_lists: Gewichtete Listen
       work_package_query_relation_columns: Arbeitspaket-Relationsspalten
-      work_package_sharing: Teilen von Arbeitspaketen mit externen Nutzer:innen
+      work_package_sharing: Teilen von Arbeitspaketen mit externen Benutzern
       work_package_subject_generation: Arbeitspaket-Betreff Generierung
       xwiki_integration: XWiki Integration
     teaser:
@@ -4052,30 +4065,30 @@ de:
         '18_1':
           new_features_list:
             line_0:
-              description: Use project-specific values while maintaining central administrative control (Premium plan).
-              title: Custom fields
+              description: Verwenden Sie projektspezifische Werte und behalten Sie dabei die zentrale administrative Kontrolle (Premium-Tarif).
+              title: Benutzerdefinierte Felder
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Find work packages by meaning, not just keywords (Professional plan).
-              title: Semantic search
+              description: Suchen Sie nach Arbeitspaketen anhand ihrer Bedeutung und nicht nur anhand von Stichwörtern (Professional-Tarif).
+              title: Semantische Suche
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Visualize schedule changes with Baseline (Basic plan).
-              title: Gantt charts
+              description: Visualisieren Sie Terminänderungen mit „Baseline“ (Basis-Tarif).
+              title: Gantt-Diagramme
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
-              title: Documents
+              description: Bearbeiten Sie Dokumente auch im Offline-Modus; fügen Sie mathematische Formeln und Code-Blöcke mit Syntaxhervorhebung hinzu.
+              title: Dokumente
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
-              title: Text assistant
+              description: Optimieren Sie KI-generierte Antworten, indem Sie das Modell, den Denkaufwand und die Temperatur konfigurieren (Professional-Tarif).
+              title: Textassistent
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Migrate additional data, including story points, reporters and votes.
+              description: Migrieren Sie weitere Daten, darunter Story-Punkte, Reporter und Abstimmungen.
               title: Jira Migrator
               url: https://www.openproject.org/docs/release-notes/18-1-0/
-          new_features_title: 'The release contains various new features and improvements, such as:
+          new_features_title: 'Dieses Release enthält verschiedene neue Funktionen und Verbesserungen, wie z. B:
 
             '
         header: Lesen Sie über neue Funktionen und Updates.
@@ -6684,7 +6697,7 @@ de:
   setting_accessibility_mode_for_anonymous: Barrierefreien Modus für nicht angemeldete Nutzer aktivieren
   setting_activity_days_default: Anzahl Tage pro Seite der Projekt-Aktivität
   setting_after_first_login_redirect_url: Weiterleitung nach erster Anmeldung
-  setting_after_first_login_redirect_url_text_html: 'Legen Sie einen Pfad fest, an den Nutzer:innen nach der ersten Anmeldung weitergeleitet werden. Wenn leer, führt er auf die Startseite des Onboarding-Tours. <br/> Beispiel: <code>/my/page</code>
+  setting_after_first_login_redirect_url_text_html: 'Legen Sie einen Pfad fest, an den Nutzer nach der ersten Anmeldung weitergeleitet werden. Wenn leer, führt er auf die Startseite des Onboarding-Tours. <br/> Beispiel: <code>/my/page</code>
 
     '
   setting_after_login_default_redirect_url: Weiterleitung nach Anmeldung
@@ -6927,9 +6940,9 @@ de:
   setting_work_package_multiple_versions: Mehrere Zielversionen
   setting_work_package_properties: Arbeitspaket-Eigenschaften
   setting_work_package_startdate_is_adddate: Neue Arbeitspakete haben "Heute" als Anfangsdatum
-  setting_work_packages_identifier_classic: Instanzweite numerische Sequenz (Standard)
+  setting_work_packages_identifier_classic: Instanzweite numerische Sequenz
   setting_work_packages_identifier_classic_caption: 'Jedes Arbeitspaket erhält eine sequentielle Nummer beginnend mit 1 (z.B. #1234). Die Nummern sind innerhalb dieser Instanz eindeutig. Sie bleiben also gleich, auch wenn Arbeitspakete zwischen Projekten verschoben werden.'
-  setting_work_packages_identifier_semantic: Projektspezifische semantische Kennungen
+  setting_work_packages_identifier_semantic: Projektspezifische semantische Kennungen (Standard)
   setting_work_packages_identifier_semantic_caption: Jedes Projekt hat eine eindeutige Projektkennung, die einer Zahl vorangestellt wird (z. B. PROJ-11). Die Nummerierung beginnt in jedem Projekt bei 1. Wenn ein Arbeitspaket in ein anderes Projekt verschoben wird, wird eine neue Kennung generiert, die alte bleibt jedoch weiterhin gültig.
   setting_work_packages_projects_export_limit: Arbeitspakete / Exportlimit für Projekte
   setting_work_packages_projects_export_limit_text: 'Maximale Anzahl von Arbeitspaketen oder Projekten, die in einem einzelnen Export enthalten sein können. Größere Exporte werden auf diesen Grenzwert gekürzt.
@@ -7183,28 +7196,28 @@ de:
     label_search_placeholder: Suche nach Benutzer oder E-Mail-Adresse
     label_toggle_all: Alle Freigaben umschalten
     project_queries:
-      access_warning: Die Nutzer:innen sehen nur die Projekte, auf welche sie Zugriff haben. Die gemeinsame Nutzung von Projektlisten hat keine Auswirkungen auf die Berechtigungen für einzelne Projekte.
+      access_warning: Den Benutzern werden nur die Projekte angezeigt, auf die sie Zugriff haben. Das Freigeben von Projektlisten hat keine Auswirkungen auf die Berechtigungen für einzelne Projekte.
       blank_state:
         private:
           description: Diese Projektliste wird derzeit mit niemandem geteilt. Nur Sie haben Zugriff.
           header: 'Nicht geteilt: Privat'
         public:
-          description: Alle Nutzer:innen können die Projektliste sehen. Sie können einzelne Nutzer:innen mit zusätzlichen Rechten hinzufügen.
-          header: Mit allen Nutzer:innen teilen
+          description: Alle Benutzer können die Projektliste sehen. Einzelne Benutzer können Sie mit zusätzlichen Rechten hinzufügen.
+          header: Für alle freigegeben
       permissions:
         edit: Bearbeiten
         edit_description: Kann diese Projektliste anzeigen, teilen und bearbeiten.
         view: Anzeigen
         view_description: Kann diese Projektliste ansehen.
       public_flag:
-        caption: Alle Nutzer:innen können diese Projektliste sehen. Diejenigen mit dem globalen Recht “Projektlisten bearbeiten” können diese Projektlisten bearbeiten.
-        label: Mit allen Nutzer:innen von %{instance_name} teilen
+        caption: Alle Benutzer können diese Projektliste sehen. Benutzer mit dem globalen Recht „Projektlisten bearbeiten“ können diese Projektliste bearbeiten.
+        label: Teilen Sie dies mit allen unter %{instance_name}
       publishing_denied: Ihnen fehlt die Berechtigung Projektlisten zu veröffentlichen.
       upsell:
         message: Das Teilen von Projektlisten mit einzelnen Nutzern ist ein Enterprise Add-on
       user_details:
         can_manage_public_lists: Kann die Liste aufgrund globaler Rechte modifizieren
-        can_view_because_public: Kann die Liste bereits sehen da die Liste mit allen Nutzer:innen geteilt wird.
+        can_view_because_public: Kann die Liste bereits sehen, da sie mit allen Benutzern geteilt wird
         owner: Besitzer der Liste
     remove: Entfernen
     share: Teilen
@@ -7478,6 +7491,8 @@ de:
     help_and_support: Hilfe und Support
   total_progress: Gesamtfortschritt
   tree_view:
+    default_error_text: Es ist ein Fehler aufgetreten
+    default_retry_button_label: Erneut versuchen
     label_empty_sub_tree: Keine Einträge
   types:
     aspect_descriptions:

@@ -66,6 +66,10 @@ module Meetings
         )
       end
 
+      def update_sidebar_attachments_component_via_turbo_stream(meeting: @meeting)
+        update_via_turbo_stream(component: Meetings::SidePanel::AttachmentsComponent.new(meeting:))
+      end
+
       def update_sidebar_details_component_via_turbo_stream(meeting: @meeting)
         return if meeting.onetime_template?
 

@@ -35,11 +35,11 @@ sv:
         goal: Sprintmål
         name: Sprintnamn
         origin: Ursprung
-        origin_host: Origin host
-        origin_id: Origin ID
-        origin_source: Origin source
-        origin_url: Origin URL
-        sharing: Delas
+        origin_host: Ursprungsvärd
+        origin_id: Ursprungs-ID
+        origin_source: Ursprungskälla
+        origin_url: Ursprungs-URL
+        sharing: Delning
         statuses:
           active: Aktiv
           completed: Slutförd
@@ -58,7 +58,7 @@ sv:
       messages:
         cannot_start_while_receiving_shared_sprints: kan inte startas medan projektet tar emot delade sprintar.
         dates_required: Start- och slutdatum krävs för att starta sprinten.
-        finish_date_in_past: cannot be started as long as the planned finish date is in the past.
+        finish_date_in_past: kan inte startas om det planerade slutdatumet har passerat.
         must_be_in_planning: måste vara under planering för att kunna startas.
         only_one_active_sprint_allowed: endast en aktiv sprint är tillåten per projekt.
       models:
@@ -73,14 +73,14 @@ sv:
               share_all_projects_already_taken: kan inte ställas in eftersom projektet ”%{name}” redan delar med alla projekt.
               share_all_projects_already_taken_anonymous: kan inte ställas in eftersom ett annat projekt redan delar med alla projekt.
               work_packages_still_linked_to_shared_sprints: kan inte ändras eftersom arbetspaket fortfarande är länkade till delade sprintar. Ta först bort tilldelningen från dem.
-          receiving_sprints: tar emot delade sprintar. Egna sprintar kan inte skapas.
+          receiving_sprints: Projektet tar emot delade sprintar. Egna sprintar går inte att skapa.
         sprint:
           attributes:
             base:
               format: "%{message}"
               unfinished_work_packages:
-                one: There is %{count} work package that was not completed in this sprint.
-                other: There are %{count} work packages that were not completed in this sprint.
+                one: Det finns %{count} arbetspaket som inte slutfördes i sprinten.
+                other: Det finns %{count} arbetspaket som inte slutfördes i sprinten.
             status:
               not_active: är inte aktiv och kan därför inte stängas.
         sprint_goal:
@@ -142,10 +142,10 @@ sv:
       title: Ta bort backlogggruppen?
     created_resolved_chart:
       series:
-        created: Created
-        resolved: Resolved
+        created: Skapade
+        resolved: Lösta
     estimation_unit: Enheter
-    excluded_work_package_types_caption: 'Välj vilka arbetspaketstyper som ska döljas från backloggen. Objekt av de valda typerna visas inte automatiskt i backloggen, så att den kan fokusera på det arbete som är relevant för teamet. Till exempel kan typer som epics eller milstolpar, som hanteras på en högre nivå, döljas så att backloggen fokuserar på åtgärdbara objekt.
+    excluded_work_package_types_caption: 'Välj vilka typer av arbetspaket som ska döljas i backloggen. Arbetspaket av de valda typerna visas då inte där, så att backloggen hålls fokuserad på teamets viktiga arbete. Typer som epiker eller milstolpar hanteras ofta på en övergripande nivå och kan döljas för att lyfta fram sådant som teamet behöver arbeta med.
 
       '
     finish_sprint_dialog_component:
@@ -167,8 +167,8 @@ sv:
       drop_zone_label: Släpp här för att lägga till objektet
       label_actions: Inkorgsåtgärder
       show_more:
-        one: Show %{count} more item
-        other: Show %{count} more items
+        one: Visa %{count} objekt till
+        other: Visa %{count} objekt till
       title: Inkorg
     index_subheader_component:
       label_search_by_subject: Sök arbetspaket efter ämne
@@ -192,8 +192,8 @@ sv:
     remaining_hours: Återstående arbete
     selected_work_packages_component:
       label:
-        one: "%{count} selected work package"
-        other: "%{count} selected work packages"
+        one: "%{count} markerat arbetspaket"
+        other: "%{count} markerade arbetspaket"
     sharing: Delning av sprintar
     sprint_component:
       action_menu:
@@ -207,7 +207,7 @@ sv:
       label_complete_sprint: Slutför sprint
       label_start_sprint: Starta sprint
       start_sprint_disabled_reason_active_sprint: En annan sprint är redan aktiv.
-      start_sprint_disabled_reason_finish_date_in_past: The planned finish date is in the past. Correct the sprint dates first.
+      start_sprint_disabled_reason_finish_date_in_past: Det planerade slutdatumet har passerat. Ändra sprintens datum först.
       start_sprint_disabled_reason_missing_dates: Start- och slutdatum krävs för att starta sprinten.
       start_sprint_disabled_reason_receiving_shared_sprints: Projektets egna sprintar kan inte startas medan det tar emot delade sprintar.
       start_sprint_disabled_reason_shared_sprint: Den här sprinten kommer från ett annat projekt som inte stöder flera aktiva sprintar.
@@ -219,206 +219,206 @@ sv:
       shared_sprint_warning_banner: Det här är en delad sprint. Du har inte de behörigheter som krävs för att redigera den.
     sprint_reports:
       header_infoline_component:
-        planned_html: 'Planned: %{range}'
-        started_at: 'Start time:'
+        planned_html: 'Planerad: %{range}'
+        started_at: 'Starttid:'
       navigation_component:
-        next: Next
-        previous: Previous
+        next: Nästa
+        previous: Föregående
       page_header_component:
         breadcrumb: Rapport
         title: Rapport för %{sprint}
       report_unavailable_blankslate_component:
         missing_dates:
-          description: Sprint start and finish dates are necessary for the report to show.
-          heading: Missing sprint dates
+          description: Sprinten måste ha ett start- och slutdatum för att rapporten ska kunna visas.
+          heading: Sprintdatum saknas
         planned_dates_in_past:
-          description: The sprint was planned, but it was never executed. Change the planned start and finish dates to a future time in order to see the sprint report.
-          heading: Planned sprint dates are in the past
+          description: Sprinten planerades men genomfördes aldrig. Ändra planerade start- och slutdatum till framtida datum så att sprintrapporten kan visas.
+          heading: Sprintens planerade datum har passerat
       widgets:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: Burndown-diagrammet visas här när sprinten innehåller öppna arbetspaket med uppskattad tid.
+              heading: Inget arbete att visa
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: Burndown-diagrammet visas här när sprinten innehåller öppna arbetspaket med uppskattade berättelsepoäng.
+              heading: Inget arbete att visa
             not_started:
-              description: The burndown chart will appear here after the sprint starts.
-              heading: No work to display
+              description: Burndown-diagrammet visas här när sprinten har startat.
+              heading: Inget arbete att visa
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: Burndown-diagrammet visas här när sprinten har startat och innehåller öppna arbetspaket med uppskattad tid.
+              heading: Inget arbete att visa
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: Burndown-diagrammet visas här när sprinten har startat och innehåller öppna arbetspaket med uppskattade berättelsepoäng.
+              heading: Inget arbete att visa
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burndown chart's timespan.
-              heading: No chart to display
+              description: Sprintens längd överskrider gränsen på 1 år för tidsintervallet i burndown-diagrammet.
+              heading: Inget diagram att visa
           series:
-            guideline: Guideline
+            guideline: Riktlinje
             projection:
-              story_points: Remaining story points (projection)
-              time: Remaining estimated time (projection)
+              story_points: Återstående berättelsepoäng (prognos)
+              time: Återstående uppskattad tid (prognos)
             remaining:
-              story_points: Remaining story points
-              time: Remaining estimated time
-          title: Burndown chart
+              story_points: Återstående berättelsepoäng
+              time: Återstående uppskattad tid
+          title: Burndown-diagram
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: Burnup-diagrammet visas här när sprinten innehåller arbetspaket med uppskattad tid.
+              heading: Inget arbete att visa
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: Burnup-diagrammet visas här när sprinten innehåller arbetspaket med uppskattade berättelsepoäng.
+              heading: Inget arbete att visa
             not_started:
-              description: The burnup chart will appear here after the sprint starts.
-              heading: No work to display
+              description: Burnup-diagrammet visas här när sprinten har startat.
+              heading: Inget arbete att visa
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: Burnup-diagrammet visas här när sprinten har startat och innehåller arbetspaket med uppskattad tid.
+              heading: Inget arbete att visa
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: Burnup-diagrammet visas här när sprinten har startat och innehåller arbetspaket med uppskattade berättelsepoäng.
+              heading: Inget arbete att visa
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burnup chart's timespan.
-              heading: No chart to display
+              description: Sprintens längd överskrider gränsen på 1 år för tidsintervallet i burnup-diagrammet.
+              heading: Inget diagram att visa
           series:
-            completed: Completed work
-            guideline: Guideline
-            projection: Total work scope (projection)
-            scope: Total work scope
-          title: Burnup chart
+            completed: Slutfört arbete
+            guideline: Riktlinje
+            projection: Total arbetsomfattning (prognos)
+            scope: Total arbetsomfattning
+          title: Burnup-diagram
         created_resolved_chart:
           blankslate:
             no_work:
-              description: The created vs resolved chart will appear here once a work package has been created or resolved within the sprint.
-              heading: No work to display
+              description: Diagrammet över skapade och lösta arbetspaket visas här när ni skapar eller löser ett arbetspaket under sprinten.
+              heading: Inget arbete att visa
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the created vs resolved chart's timespan.
-              heading: No chart to display
-          title: Created vs resolved work packages
+              description: Sprintens längd överskrider gränsen på 1 år för tidsintervallet i diagrammet över skapade och lösta arbetspaket.
+              heading: Inget diagram att visa
+          title: Skapade och lösta arbetspaket
         epic_progress:
           blankslate:
             no_epics:
-              description: The epic progress chart will appear here once the sprint contains work packages tied to an epic.
-              heading: No epics to display
+              description: Diagrammet över epikens framsteg visas här när sprinten innehåller arbetspaket kopplade till en epik.
+              heading: Inga epiker att visa
           card:
             progress:
               story_points:
-                one: "%{resolved} / %{count} story point"
-                other: "%{resolved} / %{count} story points"
+                one: "%{resolved} / %{count} berättelsepoäng"
+                other: "%{resolved} / %{count} berättelsepoäng"
               time: "%{resolved} / %{count}"
               work_packages:
-                one: "%{resolved} / %{count} work package"
-                other: "%{resolved} / %{count} work packages"
+                one: "%{resolved} / %{count} arbetspaket"
+                other: "%{resolved} / %{count} arbetspaket"
             progress_label:
               story_points:
-                one: "%{epic}: %{resolved} of %{count} story point completed"
-                other: "%{epic}: %{resolved} of %{count} story points completed"
-              time: "%{epic}: %{resolved} of %{count} completed"
+                one: "%{epic}: %{resolved} av %{count} berättelsepoäng avklarad"
+                other: "%{epic}: %{resolved} av %{count} berättelsepoäng avklarade"
+              time: "%{epic}: %{resolved} av %{count} avklarat"
               work_packages:
-                one: "%{epic}: %{resolved} of %{count} work package completed"
-                other: "%{epic}: %{resolved} of %{count} work packages completed"
+                one: "%{epic}: %{resolved} av %{count} arbetspaket slutfört"
+                other: "%{epic}: %{resolved} av %{count} arbetspaket slutförda"
             work_package_completed: "(%{percentage})"
-          title: Epic progress
+          title: Epikens framsteg
         velocity_chart:
           average:
-            one: 'Average of previous sprint:'
-            other: 'Average of previous %{count} sprints:'
-          average_legend: Average
-          committed: Committed
-          completed: Completed
-          story_points: "%{value} SP"
+            one: 'Genomsnitt för föregående sprint:'
+            other: 'Genomsnitt för de föregående %{count} sprintarna:'
+          average_legend: Genomsnitt
+          committed: Planerat
+          completed: Slutfört
+          story_points: "%{value} berättelsepoäng"
           summary:
             story_points:
-              one: Bar chart of committed and completed story points of the last sprint.
-              other: Bar chart of committed and completed story points of the last %{count} sprints.
+              one: Stapeldiagram över planerade och slutförda berättelsepoäng i den senaste sprinten.
+              other: Stapeldiagram över planerade och slutförda berättelsepoäng i de senaste %{count} sprintarna.
             time:
-              one: Bar chart of committed and completed estimated time of the last sprint.
-              other: Bar chart of committed and completed estimated time of the last %{count} sprints.
-          summary_average: 'Average velocity: %{average}.'
+              one: Stapeldiagram över uppskattad tid som planerats in respektive slutförts under den senaste sprinten.
+              other: Stapeldiagram över uppskattad tid som planerats in respektive slutförts under de senaste %{count} sprintarna.
+          summary_average: 'Genomsnittlig arbetstakt: %{average}.'
           summary_story_points:
-            one: "%{value} story point"
-            other: "%{value} story points"
-          title: Velocity chart
+            one: "%{value} berättelsepoäng"
+            other: "%{value} berättelsepoäng"
+          title: Diagram över arbetstakt
           velocity: "%{sprint}:"
           y_axis_title:
-            story_points: Story points
-            time: Estimated time
+            story_points: Berättelsepoäng
+            time: Uppskattad tid
         work_package_graph:
           blankslate:
             no_work:
-              description: The work package graph will appear here once the sprint has received a work package.
-              heading: No work to display
+              description: Diagrammet över arbetspaketen visas här när sprinten har fått ett arbetspaket.
+              heading: Inget arbete att visa
           summary:
-            completed: 'Bar chart of the work packages in the sprint when it was completed, by status: %{description}.'
-            current: 'Bar chart of the work packages currently in the sprint, by status: %{description}.'
+            completed: 'Stapeldiagram över statusen för arbetspaketen i sprinten när den slutfördes: %{description}.'
+            current: 'Stapeldiagram över statusen för arbetspaketen som just nu ingår i sprinten: %{description}.'
           title: Graf för arbetspaket
         work_package_overview:
           blocks:
             changed_after_start:
               change_html: "+%{added} %{divider} -%{removed}"
               heading: Omfattningsändring
-              story_points_change_html: "+%{added} %{divider} -%{removed} story points"
+              story_points_change_html: "+%{added} %{divider} -%{removed} berättelsepoäng"
             completed:
               heading: Slutförd
             initially_planned:
-              heading: Ursprungligen planerat
+              heading: Planerat från början
             unfinished:
               heading: Inte slutfört
           breakdown_block:
             blocks:
               show_all: Visa alla
-              show_all_label: 'View all: %{heading}'
+              show_all_label: 'Visa alla: %{heading}'
           closed_work_packages: Stängda arbetspaket
-          completed_estimated_time: Completed estimated time
-          completed_story_points: Completed story points
+          completed_estimated_time: Uppskattad tid för slutfört arbete
+          completed_story_points: Slutförda berättelsepoäng
           progress_summary:
             story_points:
-              one: "%{percentage} (%{resolved} of %{count} story point)"
-              other: "%{percentage} (%{resolved} of %{count} story points)"
-            time: "%{percentage} (%{resolved} of %{count})"
+              one: "%{percentage} (%{resolved} av %{count} berättelsepoäng)"
+              other: "%{percentage} (%{resolved} av %{count} berättelsepoäng)"
+            time: "%{percentage} (%{resolved} av %{count})"
             work_packages:
-              one: "%{percentage} (%{resolved} of %{count} work package)"
-              other: "%{percentage} (%{resolved} of %{count} work packages)"
-          title: Work packages within the sprint
+              one: "%{percentage} (%{resolved} av %{count} arbetspaket)"
+              other: "%{percentage} (%{resolved} av %{count} arbetspaket)"
+          title: Arbetspaket i sprinten
         work_package_table:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: Arbetspaket som läggs till efter sprintstart visas här.
               not_started:
-                description: Added work packages will appear here after the sprint starts.
-            title: Scope increase after sprint start
+                description: Arbetspaket som läggs till efter sprintstart visas här.
+            title: Ökad omfattning efter sprintstart
           blankslate:
-            heading: No work packages to display
+            heading: Inga arbetspaket att visa
           completed:
             blankslate:
               empty:
-                description: Work packages that were completed in the sprint will appear here.
+                description: Arbetspaket som slutfördes under sprinten visas här.
               not_started:
-                description: Completed work packages will appear here after the sprint starts.
-            title: Completed work
+                description: Slutförda arbetspaket visas här när sprinten har startat.
+            title: Slutfört arbete
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: Arbetspaket som tas bort efter sprintstart visas här.
               not_started:
-                description: Removed work packages will appear here after the sprint starts.
-            title: Scope decrease after sprint start
+                description: Arbetspaket som tas bort efter sprintstart visas här.
+            title: Minskad omfattning efter sprintstart
           unfinished:
             blankslate:
               empty:
-                description: All work packages in this sprint are completed.
-                heading: Wow, all done!
+                description: Alla arbetspaket i sprinten är slutförda.
+                heading: Toppen, allt är klart!
               not_started:
-                description: Unfinished work packages will appear here after the sprint starts.
-            title: Unfinished work
+                description: Oavslutade arbetspaket visas här när sprinten har startat.
+            title: Oavslutat arbete
     sprints:
       date_cell_component:
-        planned: "(planned)"
+        planned: "(planerad)"
       row_component:
         action_menu:
           edit_sprint: Redigera sprint
@@ -434,7 +434,7 @@ sv:
         settings_link_text: projektinställningarna
         title: Inga sprintar ännu
       button_new_sprint: Ny sprint
-    statuses_considered_closed_caption: 'Välj de statusar som representerar ett stängt eller avslutat tillstånd i arbetsflödet. Dessa behandlas som tillståndet ”Stängd” i rapportering (t.ex. burndown) och sprintplanering. Statusar som Klar, Löst eller Åtgärdas inte kan till exempel alla representera ett stängt arbetsobjekt i er process.
+    statuses_considered_closed_caption: 'Välj vilka statusar i arbetsflödet som betyder att ett arbetspaket är stängt eller avslutat. De räknas som statusen ”Stängd” i rapporter (t.ex. i Burndown-diagrammet) och i sprintplaneringen. Statusar som ”Klar”, ”Löst” och ”Åtgärdas inte” kan till exempel alla betyda att ett arbetspaket är stängt i ert arbetsflöde.
 
       '
     story_points:
@@ -443,8 +443,8 @@ sv:
     types_and_statuses: Typer och statusar
     unassigned: Ej tilldelad
     user_preference:
-      button_update_backlogs: Uppdatera backlogmodul
-      header_backlogs: Backlogmodul
+      button_update_backlogs: Uppdatera backloggmodulen
+      header_backlogs: Backloggmodul
     work_package_card_menu_component:
       action_menu:
         copy_work_package_id: Kopiera arbetspakets-ID
@@ -452,8 +452,8 @@ sv:
         move_to_backlog_bucket: Flytta till backlogggrupp
         move_to_inbox: Flytta till backloggens inkorg
         move_to_sprint: Flytta till sprint
-        no_batch_actions: No actions available for the selected work packages.
-        stale_selection: The selection has changed. Refresh it before moving work packages.
+        no_batch_actions: Det finns inga åtgärder för de markerade arbetspaketen.
+        stale_selection: Markeringen har ändrats. Uppdatera den innan du flyttar arbetspaketen.
     work_package_is_closed: Arbetspaket är klart, när
     work_packages:
       add_existing_dialog:
@@ -462,7 +462,7 @@ sv:
       batch_update_service:
         mixed_projects: Alla arbetspaket i en grupp som flyttas samtidigt måste tillhöra samma projekt.
         stale_batch: Minst ett arbetspaket ändrades medan flytten förbereddes. Kontrollera de aktuella positionerna och försök igen.
-        stale_predecessor: Arbetspaketet som de andra skulle infogas efter har flyttats någon annanstans. Kontrollera de aktuella positionerna och försök igen.
+        stale_predecessor: Arbetspaketet som de andra skulle placeras efter har flyttats. Kontrollera de aktuella positionerna och försök igen.
         unavailable_target: Mållistan är inte längre tillgänglig. Läs in sidan på nytt och försök igen.
         unexpected_failure: Det gick inte att flytta arbetspaketen. Försök igen.
       move:
@@ -471,27 +471,27 @@ sv:
         invalid_ids: Listan över arbetspaket som ska flyttas är ogiltig.
         member_failed: "%{work_package}: %{reason}"
         moved_announcement:
-          one: "%{count} work package moved to %{list}, position %{first} of %{total}"
-          other: "%{count} work packages moved to %{list}, positions %{first} through %{last} of %{total}"
+          one: "%{count} arbetspaket flyttades till %{list}, position %{first} av %{total}"
+          other: "%{count} arbetspaket flyttades till %{list}, position %{first}–%{last} av %{total}"
         too_many_work_packages: Högst %{max} arbetspaket kan flyttas samtidigt.
         work_packages_not_found: Minst ett arbetspaket kunde inte hittas i det här projektet.
       move_to_bucket_dialog:
-        no_available_destinations: There are no available backlog buckets for these work packages.
+        no_available_destinations: Det finns inga tillgängliga backlogggrupper för de här arbetspaketen.
       move_to_sprint_dialog:
-        no_available_destinations: There are no available sprints for these work packages.
+        no_available_destinations: Det finns inga tillgängliga sprintar för de här arbetspaketen.
       update_service:
         invalid_target_type: 'list_type måste vara något av följande: backlog_bucket med ett list_id, sprint med ett list_id eller inbox utan ett list_id.'
         missing_target: list_type eller list_id måste anges.
   ee:
     features:
       multiple_active_sprints: Flera aktiva sprintar
-      sprint_report_pro_widgets: Full sprint report
+      sprint_report_pro_widgets: Fullständig sprintrapport
       sprint_sharing: Delning av sprintar
     upsell:
       multiple_active_sprints:
         description: Kör flera sprintar parallellt för olika team i projektet för större kontroll och flexibilitet.
       sprint_report_pro_widgets:
-        description: Add more charts, customize your report and access in-depth data about planning your team’s work.
+        description: Lägg till fler diagram, anpassa rapporten och få detaljerad information om planeringen av teamets arbete.
       sprint_sharing:
         description: Dela sprintar mellan projekt för att samordna team och arbete i skalade agila upplägg (SAFe).
   label_all_sprints: Alla sprintar
@@ -520,11 +520,11 @@ sv:
       '
     other: "%{count} arbetspaket flyttades till %{backlog} men visas inte eftersom deras typ eller status är undantagen från backloggen.\n"
   permission_create_sprints: Skapa sprintar
-  permission_manage_backlogs_configuration: Manage backlogs configuration
-  permission_manage_backlogs_configuration_explanation: 'Allows configuring the backlogs module including: choosing which work package types to hide from the backlog, defining which statuses represent a closed or finished state in the project''s workflow and selecting the unit for velocity.
+  permission_manage_backlogs_configuration: Hantera backlogginställningar
+  permission_manage_backlogs_configuration_explanation: 'Med den här behörigheten kan du konfigurera backloggmodulen: välja vilka typer av arbetspaket som ska döljas i backloggen, ange vilka statusar i projektets arbetsflöde som räknas som stängda eller slutförda och välja enhet för arbetstakt.
 
     '
-  permission_manage_sprint_items: Hantera sprintobjekt
+  permission_manage_sprint_items: Hantera arbetspaketen i sprinten
   permission_share_sprint: Dela sprint
   permission_start_complete_sprint: Starta/slutför sprint
   permission_view_sprints: Visa sprintar
@@ -547,8 +547,8 @@ sv:
             caption: Korten och diagrammen visar berättelsepoäng.
             label: Berättelsepoäng
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: Korten och diagrammen visar uppskattad tid.
+            label: Uppskattad tid
       backlog_sharing:
         options:
           no_sharing:
@@ -564,8 +564,8 @@ sv:
             disabled_caption_anonymous: Alternativet är inte tillgängligt eftersom ett annat projekt för närvarande delar med alla projekt och endast ett projekt kan göra detta.
             label: Alla projekt
           share_subprojects:
-            caption: Sprintar som skapas i det här projektet blir tillgängliga för alla delprojekt till det aktuella projektet.
-            info: När en sprint delas delas namn, status samt start- och slutdatum med alla projekt. Dessa kan inte ändras i projekt som tar emot och använder sprintarna.
+            caption: Alla delprojekt kan använda sprintar som skapas i det här projektet.
+            info: När en sprint delas blir namn, status samt start- och slutdatum tillgängliga i alla projekt. Projekt som tar emot och använder sprintarna kan inte ändra de här uppgifterna.
             label: Delprojekt
         sprint_sharing: Dela sprintar
       backlogs:
@@ -577,11 +577,11 @@ sv:
           heading: Antal aktiva sprintar
         multiple_active_sprints_component:
           cannot_turn_off: Flera sprintar är aktiva just nu. För att återgå till att endast tillåta en aktiv sprint åt gången måste du först se till att högst en sprint är aktiv.
-          not_available_html: Flera aktiva sprintar är inte tillgängliga när <a href=%{sprint_sharing_url}>sprintdelning</a> eller mottagning är aktiverad.
+          not_available_html: Flera aktiva sprintar är inte tillgängliga när <a href=%{sprint_sharing_url}>sprintdelning</a> eller mottagning av delade sprintar är aktiverad.
         sharing_form_component:
           disabled_due_to_multiple_active_sprints: Sprintdelning är inte tillgänglig när flera aktiva sprintar är aktiverade.
           sharing_description: Det här projektet kan antingen dela sina egna sprintar, ta emot delade sprintar eller hantera sprintar självständigt (ingen delning).
-          sharing_fallback_description: Utan en Enterprise-plan för företag är delningsalternativen begränsade till projektets egna sprintar. Den inställning som för närvarande är aktiv förblir aktiv.
+          sharing_fallback_description: Utan ett Enterprise-abonnemang begränsas sprintdelningen till projektets egna sprintar. Den aktiva inställningen fortsätter att gälla.
   query_fields:
     backlog_inbox: Backloggens inkorg
   remaining_hours: återstående arbete

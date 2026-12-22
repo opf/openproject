@@ -80,8 +80,8 @@ RSpec.describe Import::Jira do
       it { is_expected.not_to be_saved_change_to_connection }
     end
 
-    context "when the form sent the blank username of the hidden basic auth fields" do
-      before { jira.update!(basic_auth_username: "") }
+    context "when the form sent the blank username and password of the hidden basic auth fields" do
+      before { jira.update!(basic_auth_username: "", basic_auth_password: "") }
 
       it { is_expected.not_to be_saved_change_to_connection }
     end

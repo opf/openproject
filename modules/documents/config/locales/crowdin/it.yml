@@ -143,8 +143,8 @@ it:
           Impossibile aprire il documento perché il server della collaborazione in tempo reale sul testo non è raggiungibile.
           Se il problema persiste, contatta l'amministratore.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Accedi
+        description: La sessione è terminata. Accedi di nuovo per continuare a modificare. Le modifiche non ancora salvate vengono conservate in questo browser.
       tabs: Schede dei documenti
     subheader:
       filter:

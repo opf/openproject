@@ -27,33 +27,26 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "rails_helper"
+require "spec_helper"
 
-RSpec.describe ResourcePlannerViews::UserCardList::UtilizationBarComponent, type: :component do
-  def bar(value) = described_class.new(value:)
+RSpec.describe "Content-Security-Policy header on error pages" do
+  include CspHelper
 
-  it "renders nothing without a value" do
-    render_inline(bar(nil))
-
-    expect(page).to have_no_test_selector("utilization-bar")
+  before do
+    allow(Rails.application).to receive(:env_config).and_wrap_original do |original|
+      original.call.merge(
+        "action_dispatch.show_exceptions" => :all,
+        "action_dispatch.show_detailed_exceptions" => false
+      )
+    end
   end
 
-  describe "the bar color and width by utilization" do
-    it "is accent and proportional below 100%" do
-      expect(bar(34).send(:bar_color)).to eq(:accent_emphasis)
-      expect(bar(34).send(:bar_percentage)).to eq(34)
-    end
+  it "sends the policy with the nonce used by the page's scripts" do
+    get "/this/route/does/not/exist"
 
-    it "is success exactly at 100%" do
-      expect(bar(100).send(:bar_color)).to eq(:success_emphasis)
-    end
-
-    it "is danger and capped at 100% above full, while the label keeps the real ratio" do
-      expect(bar(150).send(:bar_color)).to eq(:danger_emphasis)
-      expect(bar(150).send(:bar_percentage)).to eq(100)
-
-      render_inline(bar(150))
-      expect(page).to have_css("[data-test-selector='utilization-bar'][aria-label='150%']")
-    end
+    expect(last_response).to have_http_status(:not_found)
+    csp = parse_csp(last_response.headers.fetch("Content-Security-Policy"))
+    script_nonce = Nokogiri::HTML(last_response.body).at_css("script[nonce]")["nonce"]
+    expect(csp["script-src"]).to include("'nonce-#{script_nonce}'")
   end
 end

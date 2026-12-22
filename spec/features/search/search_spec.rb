@@ -104,6 +104,10 @@ RSpec.describe "Search", :js, with_settings: { per_page_options: "5" } do
     global_search.submit_in_global_scope
   end
 
+  def open_advanced_filters
+    page.find(".advanced-filters--toggle").click
+  end
+
   before do
     project.reload
 
@@ -326,7 +330,7 @@ RSpec.describe "Search", :js, with_settings: { per_page_options: "5" } do
 
         # Expect that "Advanced filters" can refine the search:
         filters.expect_closed
-        page.find(".advanced-filters--toggle").click
+        open_advanced_filters
         filters.expect_open
         # As the project has a subproject, the filter for subprojectId is expected to be active.
         filters.expect_filter_by "subprojectId", "is empty", nil, "subprojectId"
@@ -361,7 +365,7 @@ RSpec.describe "Search", :js, with_settings: { per_page_options: "5" } do
 
         filters.expect_closed
         # ...and that advanced filter shall have copied the global search input value.
-        page.find(".advanced-filters--toggle").click
+        open_advanced_filters
         filters.expect_open
 
         # Expect that changing the search term without using the autocompleter will leave the project scope unchanged
@@ -424,7 +428,7 @@ RSpec.describe "Search", :js, with_settings: { per_page_options: "5" } do
         global_search.submit_in_current_project
 
         filters.expect_closed
-        page.find(".advanced-filters--toggle").click
+        open_advanced_filters
         filters.expect_open
         # As the current project (the subproject) has no subprojects, the filter for subprojectId is expected to be unavailable.
         filters.expect_no_filter_by "subprojectId", "subprojectId"
@@ -464,6 +468,25 @@ RSpec.describe "Search", :js, with_settings: { per_page_options: "5" } do
 
         expect(page)
           .to have_css(".search-highlight", text: query)
+      end
+    end
+
+    context "when filtering on a page other than the first", with_settings: { per_page_options: "1" } do
+      let!(:match) { create(:work_package, project:, subject: "Login problems handbook") }
+      let!(:other_match) { create(:work_package, project:, subject: "Login problems archive") }
+
+      let(:params) { [{ q: "login problems", filter: "work_packages", scope: "all" }] }
+      let(:filters) { Components::WorkPackages::Filters.new }
+      let(:pagination) { Components::TablePagination.new }
+
+      it "keeps the search text and returns to the first page" do
+        pagination.go_to_page(2)
+        pagination.expect_range(2, 2, 2)
+
+        open_advanced_filters
+        filters.add_filter_by("Status", "is (OR)", match.status.name)
+
+        pagination.expect_range(1, 1, 2)
       end
     end
   end

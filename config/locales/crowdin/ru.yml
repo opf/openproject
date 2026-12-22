@@ -1899,7 +1899,6 @@ ru:
           '
         description: The Jira Migrator is currently in beta. We support Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira 8 requires basic auth. Cloud instances are not supported at this time.
         title: Бета-версия - попробовать!
-      basic_auth_password_deleted: Basic auth password was successfully deleted.
       blank:
         description: Настройте хост Jira, чтобы начать импортировать элементы из Jira в этот экземпляр OpenProject.
         title: Хосты Jira еще не настроены
@@ -1911,7 +1910,7 @@ ru:
         connection_timeout: 'Время подключения к серверу Jira истекло: %{message}'
         parse_error: 'Не удалось разобрать ответ Jira API: %{message}'
         ssl_error: 'Ошибка SSL при подключении к серверу Jira: %{message}'
-        ssrf_blocked: 'Соединение заблокировано: хост Jira резолвится в частный IP-адрес. Если ваш экземпляр Jira работает во внутренней сети, добавьте его IP-адрес в список разрешенных через переменную среды OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: У Jira API нет конечной точки %{path} (статус %{status})
       columns:
         added: Добавлено
@@ -1957,7 +1956,7 @@ ru:
           not_jira: The server at this URL did not answer like Jira. Check the URL.
           personal_access_token_missing: No personal access token is entered.
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
-          ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
           unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
@@ -1999,8 +1998,6 @@ ru:
           administrator: The user must be a Jira administrator.
           project_member: The user must be a member of every Jira project you want to migrate.
           title: Requirements for the Jira user behind the credentials
-        delete_basic_auth_password_confirm: Are you sure you want to delete the basic auth password? This will disable the Jira connection.
-        delete_personal_access_token_confirm: Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection.
         exclude_resolution_fields_caption: You can exclude the resolution and resolution date fields from the import for this configuration.
         fields:
           basic_auth_password: Password
@@ -2011,7 +2008,6 @@ ru:
           url: URL сервера/центра обработки данных Jira
         label_testing: Тестирование конфигурации...
         personal_access_token_caption: The token must belong to a Jira administrator.
-      personal_access_token_deleted: Personal access token (PAT) was successfully deleted.
       run:
         actions:
           button_edit: Редактировать запуск
@@ -2141,6 +2137,7 @@ ru:
 
               '
             title: Пожалуйста, убедитесь, что у Вас есть резервная копия!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} issue"
@@ -2293,45 +2290,78 @@ ru:
             info: Только проекты, в которых владелец токена Jira является участником, выбираются в качестве области импорта.
             title: Выберите проекты для импорта
           stage_discarded_label: Error
+          stage_failed_count:
+            one: "%{count} failed"
+            few: "%{count} failed"
+            many: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Progress
           stage_job_error: Error
           stage_succeeded_label: Completed
           stages:
             '1':
-              rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                few: Creating relations for %{count} more projects
+                many: Creating relations for %{count} more projects
+                other: Creating relations for %{count} more projects
               title: Create relations
             '11':
-              rest_line_text: Creating time entries for %{projects_number} more projects
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                few: Creating time entries for %{count} more projects
+                many: Creating time entries for %{count} more projects
+                other: Creating time entries for %{count} more projects
               title: Create time entries
             '12':
-              rest_line_text: Downloading attachments for %{projects_number} more projects
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                few: Downloading attachments for %{count} more projects
+                many: Downloading attachments for %{count} more projects
+                other: Downloading attachments for %{count} more projects
               title: Download attachments
             '2':
-              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                few: Fetching components, issues, boards and versions for %{count} more projects
+                many: Fetching components, issues, boards and versions for %{count} more projects
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Fetch project components, issues, boards and versions
             '3':
-              rest_line_text: ''
               title: Fetch users, sprints and custom fields
             '4':
-              rest_line_text: ''
               title: Create users, groups and memberships
             '5':
-              rest_line_text: ''
               title: Create roles, custom fields, types, statuses and priorities
             '6':
-              rest_line_text: Creating %{projects_number} more projects
+              rest_line_text:
+                one: Creating %{count} more project
+                few: Creating %{count} more projects
+                many: Creating %{count} more projects
+                other: Creating %{count} more projects
               title: Create projects
             '7':
-              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                few: Creating categories, versions, sprints and type variants for %{count} more projects
+                many: Creating categories, versions, sprints and type variants for %{count} more projects
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Create categories, project versions, sprints and type variants
             '8':
-              rest_line_text: Creating work packages for %{projects_number} more projects
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                few: Creating work packages for %{count} more projects
+                many: Creating work packages for %{count} more projects
+                other: Creating work packages for %{count} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                few: Creating parent-child relations from subtasks for %{count} more projects
+                many: Creating parent-child relations from subtasks for %{count} more projects
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: Create parent-child relations from subtasks
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
@@ -3645,6 +3675,7 @@ ru:
       department_created: Подразделение было успешно создано.
       user_added: Пользователь успешно добавлен в подразделение.
       user_removed: Пользователь успешно удалён из подразделения.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Переместить пользователя
       description: "%{user} в настоящее время является членом %{from_department}. Перемещение удалит их из этого подразделения."
@@ -7301,9 +7332,9 @@ ru:
   setting_work_package_multiple_versions: Несколько целевых версий
   setting_work_package_properties: Свойства пакета работ
   setting_work_package_startdate_is_adddate: Использовать текущую дату как дату начала для новых пакетов работ
-  setting_work_packages_identifier_classic: Числовая последовательность для всего экземпляра (по умолчанию)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Каждый пакет работ получает последовательное число, начинающееся с 1 (например, #1234). Номера уникальны внутри экземпляра и остаются такими же, даже если пакеты работ перемещаются между проектами.'
-  setting_work_packages_identifier_semantic: Семантические идентификаторы на основе проекта
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Каждый проект имеет уникальный идентификатор проекта, начинающийся префикса и номера (например, PROJ-11). Нумерация каждого проекта начинается с 1. Если пакет работ перемещается в другой проект, создается новый идентификатор, но старый будет продолжать работать.
   setting_work_packages_projects_export_limit: Ограничение экспорта пакетов работ / проектов
   setting_work_packages_projects_export_limit_text: 'Максимальное количество пакетов работ или проектов, которые могут быть включены в один экспорт. Более крупный экспорт сокращается до этого предела.
@@ -7855,6 +7886,8 @@ ru:
     help_and_support: Помощь и поддержка
   total_progress: Общий прогресс
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Нет элементов
   types:
     aspect_descriptions:

@@ -108,13 +108,18 @@ module Llm
       # carrying a 4xx/5xx is an ordinary HTTPX::Response whose #error is also
       # populated (it delegates to #raise_for_status), so the response class, not
       # #error, is what distinguishes the two.
-      handle_transport_error(response) if response.is_a?(HTTPX::ErrorResponse)
+      raise_transport_error(response.error) if response.is_a?(HTTPX::ErrorResponse)
       handle_status(response)
       parse(response)
     rescue OpenProject::ServerSideRequestForgeryError
       # The SSRF plugin either raises directly or surfaces the error as
-      # response.error, which #handle_transport_error covers.
+      # response.error, which #raise_transport_error covers.
       raise SsrfError, "Host resolves to a blocked address"
+    rescue SystemCallError, SocketError, IOError => e
+      # httpx only turns a socket error into an ErrorResponse while it connects.
+      # macOS 27 reports a refused connection on the first read instead
+      # (https://bugs.ruby-lang.org/issues/22223), and that one is raised.
+      raise_transport_error(e)
     end
 
     # The key goes on first as a plain header so the connection's own headers can
@@ -135,13 +140,11 @@ module Llm
       raise Llm::Errors::InvalidUrlError, "Invalid URL"
     end
 
-    def handle_transport_error(response)
-      error = response.error
-
+    def raise_transport_error(error)
       case error
       when OpenProject::ServerSideRequestForgeryError
         raise SsrfError, "Host resolves to a blocked address"
-      when HTTPX::TimeoutError
+      when HTTPX::TimeoutError, Errno::ETIMEDOUT
         raise TimeoutError, "Request timed out"
       when OpenSSL::SSL::SSLError
         raise SslError, error.class.name

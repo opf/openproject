@@ -26,12 +26,12 @@ sv:
         select: Välj filer
         select_all: Välj alla
         selection:
-          none: Select files to link
-          one: Link %{count} file
-          other: Link %{count} files
+          none: Välj filer att länka
+          one: Länka %{count} fil
+          other: Länka %{count} filer
         success_create:
-          one: Successfully created %{count} file link.
-          other: Successfully created %{count} file links.
+          one: "%{count} filänk skapades."
+          other: "%{count} filänkar skapades."
         tooltip:
           not_found: Den här filen kunde inte hittas.
           not_logged_in: Logga in på lagringsutrymmet för att komma åt filen.

@@ -146,8 +146,8 @@ fa:
           سند باز نمی‌شود زیرا سرور همکاری متنی بلادرنگ در دسترس نیست.
           اگر مشکل ادامه داشت با مدیر سیستم تماس بگیرید.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: ورود
+        description: نشست شما به پایان رسیده است. برای ادامه ویرایش دوباره وارد شوید. تغییرات ذخیره‌نشده در این مرورگر حفظ شده‌اند.
       tabs: زبانه‌های سند
     subheader:
       filter:

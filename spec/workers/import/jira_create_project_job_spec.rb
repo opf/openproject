@@ -53,12 +53,22 @@ RSpec.describe Import::JiraCreateProjectJob do
     end
 
     context "when a project with the same identifier already exists" do
-      let!(:existing_project) { create(:project, identifier: jira_project_key, name: "Existing Project") }
+      before { create(:project, identifier: jira_project_key, name: "Existing Project") }
 
-      it "raises an error with the taken identifier and existing project info" do
+      it "raises an error naming the conflicting project" do
         expect { create_project }
           .to raise_error("You are trying to import a project with an already used identifier: #{jira_project_key}. " \
-                          "Please update the project identifier in Jira then click on Retry.")
+                          "Please delete the project \"Existing Project\" and then click on Retry.")
+      end
+    end
+
+    context "when the identifier is a former identifier of another project" do
+      before { create(:project, identifier: jira_project_key, name: "Renamed Project").update!(identifier: "RENAMED") }
+
+      it "raises an error naming that project" do
+        expect { create_project }
+          .to raise_error("You are trying to import a project with an already used identifier: #{jira_project_key}. " \
+                          "Please delete the project \"Renamed Project\" and then click on Retry.")
       end
     end
 

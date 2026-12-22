@@ -73,27 +73,27 @@ fa:
           name: نقش سراسری استاندارد
       ai_text_actions:
         item_0:
-          label: Structure
+          label: ساختاربندی
         item_1:
-          label: Proofread
+          label: ویرایش نگارشی
         item_2:
-          label: Rewrite
+          label: بازنویسی
         item_3:
-          label: Friendly
+          label: لحن دوستانه
         item_4:
-          label: Professional
+          label: لحن حرفه‌ای
         item_5:
-          label: Concise
+          label: مختصرسازی
         item_6:
-          label: Summarize
+          label: خلاصه‌سازی
         item_7:
-          label: Key points
+          label: نکات کلیدی
         item_8:
-          label: List
+          label: فهرست
         item_9:
-          label: Table
+          label: جدول
         item_10:
-          label: Suggest subject
+          label: پیشنهاد موضوع
     standard:
       project_phases:
         item_0:
@@ -133,15 +133,15 @@ fa:
           name: تضمین کیفیت
       labels:
         item_0:
-          name: Website
+          name: وب‌سایت
         item_1:
-          name: Marketing
+          name: بازاریابی
         item_2:
-          name: Speakers
+          name: سخنرانان
         item_3:
-          name: Security
+          name: امنیت
         item_4:
-          name: UX
+          name: تجربه کاربری
       projects:
         demo-project:
           name: پروژهٔ نمایشی
@@ -190,21 +190,21 @@ fa:
                 options:
                   name: شروع کار
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    خوشحالیم که به ما پیوستید! برای شروع کار با OpenProject پیشنهاد می‌کنیم چند قابلیت را امتحان کنید.
 
-                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
+                    در [راهنمای گام‌به‌گام]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true) با مهم‌ترین قابلیت‌ها آشنا شوید.
 
-                    _Try the following steps:_
+                    _این مراحل را امتحان کنید:_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
-                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
-                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
-                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
-                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
-                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *دعوت از اعضای جدید به پروژه*: &rightarrow; در منوی پروژه به [اعضا]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) بروید.
+                    2. *مشاهده کارهای پروژه*: &rightarrow; در منوی پروژه به [بسته‌های کاری]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) بروید.
+                    3. *ایجاد بسته کاری جدید*: &rightarrow; به [بسته‌های کاری &rightarrow; ایجاد]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new) بروید.
+                    4. *ایجاد و به‌روزرسانی برنامه پروژه*: &rightarrow; در منوی پروژه به [برنامه پروژه]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) بروید.
+                    5. *فعال‌سازی ماژول‌های بیشتر*: &rightarrow; به [تنظیمات پروژه &rightarrow; ماژول‌ها]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules) بروید.
+                    6. *تکمیل وظایف خود در پروژه*: &rightarrow; به [بسته‌های کاری &rightarrow; وظایف]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks) بروید.
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    [راهنماهای کاربری](https://www.openproject.org/docs/user-guide/) را اینجا بخوانید.
+                    اگر سؤالی دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: بسته‌های کاری
@@ -278,14 +278,14 @@ fa:
               wiki:
                 title: انتشار 1.0
                 content: |
-                  ### Release 1.0
+                  ### انتشار نسخه 1.0
 
-                  _Please document here what this release contains._
+                  _محتوای این نسخه را اینجا مستند کنید._
 
-                  * The work packages of this release are the ones with the target version 1.0.
-                  * The release date is the date of the *Release v1.0* milestone.
-                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
-                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
+                  * بسته‌های کاری این انتشار همان‌هایی هستند که نسخه هدفشان 1.0 است.
+                  * تاریخ انتشار با تاریخ نقطه عطف *انتشار نسخه 1.0* برابر است.
+                  * برای پیگیری پیشرفت همه نسخه‌ها، [نقشه راه]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) را باز کنید.
+                  * برای پیوند دادن صفحه دیگری از ویکی به یک نسخه، [تنظیمات پروژه &rightarrow; نسخه‌ها]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) را باز کنید.
           categories:
             item_0: دسته‌بندی ۱ (در تنظیمات پروژه تغییر دهید)
           queries:
@@ -320,21 +320,21 @@ fa:
                 options:
                   name: شروع کار
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    خوشحالیم که به ما پیوستید! برای شروع کار با OpenProject پیشنهاد می‌کنیم چند قابلیت را امتحان کنید.
 
-                    _Try the following steps:_
+                    _این مراحل را امتحان کنید:_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
-                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
-                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
-                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
-                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
-                    6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
-                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
+                    1. *دعوت از اعضای جدید به پروژه*: &rightarrow; در منوی پروژه به [اعضا]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) بروید.
+                    2. *مشاهده فهرست کارهای معوق محصول و اسپرینت‌ها*: &rightarrow; در منوی پروژه به [فهرست کارهای معوق]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) بروید.
+                    3. *ایجاد اسپرینت*: &rightarrow; به [فهرست کارهای معوق]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) بروید و برای ایجاد اسپرینت جدید روی «+ اسپرینت» کلیک کنید. برای برنامه‌ریزی کارها، بسته‌های کاری را از فهرست کارهای معوق به اسپرینت منتقل کنید. وقتی آماده شدید، روی «شروع اسپرینت» کلیک کنید.
+                    4. *مشاهده تابلوی اسپرینت*: &rightarrow; به [تابلوها]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) بروید &rightarrow; روی نام اسپرینت کلیک کنید تا تابلوی آن باز شود.
+                    5. *ایجاد بسته کاری جدید*: &rightarrow; به [بسته‌های کاری &rightarrow; ایجاد]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new) بروید.
+                    6. *ایجاد و به‌روزرسانی برنامه پروژه*: &rightarrow; در منوی پروژه به [برنامه پروژه](##query:scrum_project__query__project_plan) بروید.
+                    7. *فعال‌سازی ماژول‌های بیشتر*: &rightarrow; به [تنظیمات پروژه &rightarrow; ماژول‌ها]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules) بروید.
 
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    [راهنماهای کاربری](https://www.openproject.org/docs/user-guide/) را اینجا بخوانید.
+                    اگر سؤالی دارید یا به پشتیبانی نیاز دارید، با ما تماس بگیرید: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: بسته‌های کاری
@@ -393,51 +393,51 @@ fa:
             item_16:
               subject: انتشار نسخهٔ 2.0
           wiki: |
-            ### Sprint planning meeting
+            ### جلسه برنامه‌ریزی اسپرینت
 
-            _Please document here topics to the Sprint planning meeting_
+            _موضوعات جلسه برنامه‌ریزی اسپرینت را اینجا ثبت کنید._
 
-            * Time boxed (8 h)
-            * Input: Product Backlog
-            * Output: Sprint Backlog
+            * زمان تعیین‌شده (۸ ساعت)
+            * ورودی: فهرست کارهای معوق محصول
+            * خروجی: فهرست کارهای معوق اسپرینت
 
-            * Divided into two additional time boxes of 4 h:
+            * جلسه به دو بخش ۴ ساعته تقسیم می‌شود:
 
-                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
-                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
-
-
-            ### Daily Scrum meeting
-
-            _Please document here topics to the Daily Scrum meeting_
-
-            * Short, daily status meeting of the team.
-            * Time boxed (max. 15 min).
-            * Stand-up meeting to discuss the following topics from the Task board.
-                * What do I plan to do until the next Daily Scrum?
-                * What has blocked my work (Impediments)?
-            * Scrum Master moderates and notes down Sprint Impediments.
-            * Product Owner may participate may participate in order to stay informed.
-
-            ### Sprint Review meeting
-
-            _Please document here topics to the Sprint Review meeting_
-
-            * Time boxed (4 h).
-            * A maximum of one hour of preparation time per person.
-            * The team shows the product owner and other interested persons what has been achieved in this sprint.
-            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
-            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
-            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
+                * مالک محصول [فهرست کارهای معوق محصول]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) و اولویت‌ها را به تیم ارائه می‌کند و هدف اسپرینت را توضیح می‌دهد. تیم باید با این هدف موافقت کند. سپس مالک محصول و تیم با هم مواردی از فهرست کارهای معوق محصول را که تیم در اسپرینت بعدی انجام می‌دهد، اولویت‌بندی می‌کنند. تیم متعهد می‌شود موارد توافق‌شده را تحویل دهد.
+                * تیم به‌طور مستقل و بدون حضور مالک محصول، جزئیات کار را برنامه‌ریزی می‌کند و نیازمندی‌های مطرح‌شده را به وظایف کوچک‌تر تقسیم می‌کند تا [فهرست کارهای معوق اسپرینت]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) را نهایی کند.
 
 
-            ### Sprint Retrospective
+            ### جلسه اسکرام روزانه
 
-            _Please document here topics to the Sprint Retrospective meeting_
+            _موضوعات جلسه اسکرام روزانه را اینجا ثبت کنید._
 
-            * Time boxed (3 h).
-            * After Sprint Review, will be moderated by Scrum Master.
-            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
+            * جلسه کوتاه روزانه برای بررسی وضعیت تیم.
+            * حداکثر زمان جلسه ۱۵ دقیقه است.
+            * جلسه به‌صورت ایستاده برگزار می‌شود و اعضای تیم با توجه به تابلوی وظایف به پرسش‌های زیر پاسخ می‌دهند.
+                * تا اسکرام روزانه بعدی قصد دارم چه کارهایی انجام دهم؟
+                * چه موانعی جلوی پیشرفت کارم را گرفته‌اند؟
+            * اسکرام‌مستر جلسه را هدایت و موانع اسپرینت را ثبت می‌کند.
+            * مالک محصول هم می‌تواند برای اطلاع از روند کار در جلسه شرکت کند.
+
+            ### جلسه بازبینی اسپرینت
+
+            _موضوعات جلسه بازبینی اسپرینت را اینجا ثبت کنید._
+
+            * زمان تعیین‌شده برای جلسه ۴ ساعت است.
+            * هر نفر حداکثر یک ساعت برای آماده‌سازی فرصت دارد.
+            * تیم دستاوردهای این اسپرینت را به مالک محصول و سایر علاقه‌مندان نشان می‌دهد.
+            * مهم است که فقط قابلیت‌های تکمیل‌شده محصول (افزوده‌های محصول) را نمایش دهید. از ماکت و اسلایدهای پاورپوینت استفاده نکنید!
+            * از بازخورد مالک محصول، ذی‌نفعان و دیگران استقبال می‌شود و این بازخوردها در ادامه کار لحاظ خواهند شد.
+            * مالک محصول بر اساس قابلیت‌های نمایش‌داده‌شده تصمیم می‌گیرد که این افزوده محصول را منتشر کند یا توسعه آن را ادامه دهد. این امکان می‌تواند بازگشت سرمایه را جلو بیندازد.
+
+
+            ### بازنگری اسپرینت
+
+            _موضوعات جلسه بازنگری اسپرینت را اینجا ثبت کنید._
+
+            * زمان تعیین‌شده برای جلسه ۳ ساعت است.
+            * این جلسه پس از بازبینی اسپرینت و با هدایت اسکرام‌مستر برگزار می‌شود.
+            * تیم درباره اسپرینت گفت‌وگو می‌کند. چه چیزهایی خوب پیش رفت و چه چیزهایی را باید بهبود دهیم تا در اسپرینت بعدی بهره‌وری بیشتری داشته باشیم یا حتی از کارمان بیشتر لذت ببریم؟
       statuses:
         item_0:
           name: جدید

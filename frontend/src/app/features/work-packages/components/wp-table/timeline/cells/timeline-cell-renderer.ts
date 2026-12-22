@@ -40,6 +40,7 @@ import { withTooltip } from 'core-app/shared/helpers/tooltip-helper';
 import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { WeekdayService } from 'core-app/core/days/weekday.service';
+import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { WorkPackageTimelineTableController } from '../container/wp-timeline-container.directive';
 import { WorkPackageCellLabels } from './wp-timeline-cell-labels';
 import {
@@ -85,6 +86,8 @@ export class TimelineCellRenderer {
   readonly schemaCache = lazyInject(SchemaCacheService, { injector: () => this.injector });
 
   readonly I18n = lazyInject(I18nService, { injector: () => this.injector });
+
+  readonly timezoneService = lazyInject(TimezoneService, { injector: () => this.injector });
 
   public text = {
     label_children_derived_duration: this.I18n().t('js.label_children_derived_duration'),
@@ -547,7 +550,7 @@ export class TimelineCellRenderer {
   }
 
   protected formattedBaselineDate(date:Moment):string {
-    return date.isValid() ? date.format('L') : '';
+    return date.isValid() ? date.format(this.timezoneService().getDateFormat()) : '';
   }
 
   /**

@@ -27,38 +27,37 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module ResourcePlannerViews::UserCardList
-  class UtilizationBarComponent < ApplicationComponent
-    include OpPrimer::ComponentHelpers
+require "spec_helper"
 
-    def initialize(value:)
-      super
+RSpec.describe "Login back_url", :skip_2fa_stage, :skip_csrf, type: :rails_request do
+  let(:password) { "adminADMIN!" }
+  let(:user) { create(:user, password:, password_confirmation: password, force_password_change: false) }
 
-      @value = value
-    end
+  %w[
+    http:/example.org
+    https:/example.org
+    HTTPS:/example.org/foo
+    javascript:/alert(1)
+  ].each do |back_url|
+    context "with back_url #{back_url}" do
+      it "redirects to the home page after a password login" do
+        post "/login", params: { username: user.login, password:, back_url: }
 
-    def render?
-      !@value.nil?
-    end
+        expect(response).to redirect_to(home_url)
+      end
 
-    def label
-      helpers.number_to_percentage(@value, precision: 0)
-    end
+      it "redirects to the home page when already logged in" do
+        post "/login", params: { username: user.login, password: }
+        get "/login", params: { back_url: }
 
-    private
-
-    def bar_percentage
-      @value.clamp(0, 100)
-    end
-
-    def bar_color
-      if @value > 100
-        :danger_emphasis
-      elsif @value == 100
-        :success_emphasis
-      else
-        :accent_emphasis
+        expect(response).to redirect_to(home_url)
       end
     end
+  end
+
+  it "keeps a same-host path" do
+    post "/login", params: { username: user.login, password:, back_url: "/projects" }
+
+    expect(response).to redirect_to("/projects")
   end
 end

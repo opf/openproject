@@ -54,36 +54,18 @@ See COPYRIGHT and LICENSE files for more details.
                     end
                   end
                 end
-
-                if utilization?
-                  line.with_column do
-                    render(Primer::Beta::Text.new(color: :muted)) do
-                      utilization_label
-                    end
-                  end
-                end
               end
             end
 
-            if utilization?
+            if capacity_known?
               header.with_row(mt: 1) do
-                render(ResourcePlannerViews::UserCardList::UtilizationBarComponent.new(value: utilization))
+                render(ResourceAllocations::HoursProgressComponent.new(value_hours: scheduled_hours, total_hours: capacity_hours))
               end
             end
 
             if timeframe
               header.with_row(mt: 1) do
-                flex_layout(align_items: :center, justify_content: :space_between) do |line|
-                  line.with_column do
-                    render(Primer::Beta::Text.new(font_size: :small, color: :muted)) { timeframe_label }
-                  end
-
-                  if capacity_known?
-                    line.with_column do
-                      render(Primer::Beta::Text.new(font_size: :small, color: :muted)) { capacity_label }
-                    end
-                  end
-                end
+                render(Primer::Beta::Text.new(font_size: :small, color: :muted)) { timeframe_label }
               end
             end
           end
