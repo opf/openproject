@@ -10,6 +10,10 @@ keywords: Jira migration framework, Deliver phase, migration waves, cutover, hyp
 
 **Migrate and hand over:** How do we bring all teams safely into regular operation?
 
+## Goal
+
+Carry out the migration in waves, enable all users, establish regular operation and replace Jira.
+
 ```mermaid
 %%{init: {'theme':'base', 'flowchart': {'padding':6, 'nodeSpacing':30, 'rankSpacing':30}, 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
@@ -33,10 +37,6 @@ flowchart LR
 
 - **Main result:** A migrated and enabled organization, with Jira shut down
 - **Phase completion:** Formal project acceptance
-
-## Goal
-
-Carry out the migration in waves, enable all users, establish regular operation and replace Jira.
 
 ## Steps in each wave
 

@@ -10,6 +10,10 @@ keywords: Jira migration framework, Design phase, implementation plan, test migr
 
 **Plan and validate:** How exactly do we implement the migration, and does it work in practice?
 
+## Goal
+
+Create a complete implementation plan that has been validated in pilots, and prepare the organization and infrastructure so that phase 3 can be carried out as planned.
+
 ```mermaid
 %%{init: {'theme':'base', 'flowchart': {'padding':6, 'nodeSpacing':30, 'rankSpacing':30}, 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
@@ -33,19 +37,6 @@ flowchart LR
 
 - **Main result:** An implementation plan for phase 3, validated in [three pilots](#pilots), and infrastructure that is ready for operation
 - **Phase completion:** Approval of the implementation plan
-
-| Topic                                   | Content                                                                |
-| --------------------------------------- | ---------------------------------------------------------------------- |
-| [Goal](#goal)                           | What phase 2 achieves                                                  |
-| [Activities](#activities)               | What to do in phase 2                                                  |
-| [Test migrations](#test-migrations)     | How to find and fix technical problems before the first pilot          |
-| [Pilots](#pilots)                       | Showcase, reference and cluster pilot, including criteria and sequence |
-| [Fit-gap workshops](#fit-gap-workshops) | How to handle gaps that only affect individual projects                |
-| [Results](#results)                     | What is available at the end of phase 2                                |
-
-## Goal
-
-Create a complete implementation plan that has been validated in pilots, and prepare the organization and infrastructure so that phase 3 can be carried out as planned.
 
 The [three pilots](#pilots) are the central part of this phase. In the pilots, teams do their real daily work in OpenProject for the first time. This shows whether the plan holds up in practice, and the findings turn a draft into a reliable implementation plan.
 

@@ -10,6 +10,10 @@ keywords: Jira migration framework, Discover phase, Jira assessment, migration s
 
 **Analyze and decide:** What do we have, what do we need, and is the move worthwhile?
 
+## Goal
+
+Understand the starting point, define the scope of the migration, and clarify the timeline, budget and organizational conditions.
+
 ```mermaid
 %%{init: {'theme':'base', 'flowchart': {'padding':6, 'nodeSpacing':30, 'rankSpacing':30}, 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
 flowchart LR
@@ -33,10 +37,6 @@ flowchart LR
 
 - **Main result:** A sound basis for decision-making, including project classification, high-level target architecture and outline plan
 - **Phase completion:** Go/no-go decision by the project sponsor or steering committee
-
-## Goal
-
-Understand the starting point, define the scope of the migration, and clarify the timeline, budget and organizational conditions. The phase results in a sound basis for deciding on the migration project.
 
 ## Activities
 
