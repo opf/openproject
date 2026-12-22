@@ -31,8 +31,8 @@ For more information, please see our [statement on security](https://www.openpro
 <!-- Warning: Anything within the below lines will be automatically removed by the release script -->
 <!-- BEGIN AUTOMATED SECTION -->
 
-- Bugfix: AI result pane buttons end below the window while the error banner shows \[[#84536](https://community.openproject.org/wp/84536)\]
-- Bugfix: Login page disabled when reducing page width \[[#84382](https://community.openproject.org/wp/84382)\]
+- Bugfix: AI result pane buttons end below the window while the error banner shows \[[AA-254](https://community.openproject.org/wp/AA-254)\]
+- Bugfix: Login page disabled when reducing page width \[[OP-20910](https://community.openproject.org/wp/OP-20910)\]
 
 <!-- END AUTOMATED SECTION -->
 <!-- Warning: Anything above this line will be automatically removed by the release script -->
