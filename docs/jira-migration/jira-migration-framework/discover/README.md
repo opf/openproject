@@ -64,6 +64,7 @@ Understand the starting point, define the scope of the migration, and clarify th
 - Position the projects roughly in the [wave planning matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated)
 - [Decide how to handle data that is not migrated](../checklists/#data-that-is-not-migrated) and [restricted content](../checklists/#restricted-content)
 - Clarify whether Confluence is also to be replaced, and plan this as a separate project (see [Combined Confluence and Jira migration](../../combined-confluence-and-jira-migration/))
+- Identify content that is only kept in Confluence because Jira lacked the features for it, for example project reports, and decide whether to move it to OpenProject. The Jira Migrator does not import this content, so plan the move as a separate task
 - Draft a high-level target architecture, including hosting and user management
 - Determine the required OpenProject edition, number of users and Enterprise add-ons, and include the costs in the budget
 

@@ -64,9 +64,20 @@ The four migration paths are ordered by the degree of change to data and configu
 | Category | Approach | Data | Configuration | Typical case | Effort |
 | -------- | -------- | ---- | ------------- | ------------ | ------ |
 | **Relocate**<br>Carry over | One-to-one migration with standard mapping | Complete | Largely carried over | Projects close to the standard with simple workflows | Low |
-| **Remodel**<br>Adapt | Data is migrated, and the configuration is adapted to the target model | Complete | Harmonized (types, workflows, fields) | Projects that have grown over time with many custom fields and workflows | Medium |
-| **Rebuild**<br>Set up anew | New setup in OpenProject, for example from a template, with only selected data migrated | Selective (for example open issues) | Redesigned | Processes are to change fundamentally | High |
+| **Remodel**<br>Adapt | Data is migrated, and the content is cleaned up and reorganized | Complete | Workflows remain or are simplified, and the organization of the content changes (hierarchies, types, fields) | Projects that never really fit Jira but fit OpenProject well, for example classic project management. Projects that have grown over time with many custom fields and workflows | Medium |
+| **Rebuild**<br>Set up anew | New setup in OpenProject, for example from a template, with only selected data migrated | Selective (for example open issues) | Redesigned, everything can change, including workflows | Processes are to change fundamentally | High |
 | **Restart**<br>Start fresh | New start without data migration, with Jira data archived | None (history archived) | New, usually from a template | History is not needed | Low to medium |
+
+### Remodel: Use the strengths of OpenProject
+
+Remodel includes cleaning up configurations that have grown over time, but it can achieve more. A core case is projects that were managed in Jira although it was never a good fit for them, for example classic project management. The workflows of the team remain or are simplified, and the content is organized in a way that suits the project:
+
+- **Hierarchies:** rework the structure completely, for example with [portfolios, programs and projects](../../../user-guide/portfolios/), phases, milestones and [work package hierarchies](../../../user-guide/work-packages/work-package-relations-hierarchies/)
+- **Scheduling:** plan with [Gantt charts](../../../user-guide/gantt-chart/) and dependencies instead of working around missing features with apps
+- **Project reporting:** report directly in OpenProject, for example with the [project status](../../../user-guide/projects/project-status/) and key project information on the [project home](../../../user-guide/projects/project-home/) page
+
+> [!TIP]
+> **Remodel or Rebuild?** With Remodel, the team keeps its existing issues and its workflows, which are simplified where useful. Only the organization of the content changes. With Rebuild, everything can change: workflows, structure and configuration are designed from scratch, and only selected data is migrated.
 
 ### Decision criteria for level 2
 
@@ -74,6 +85,7 @@ The four migration paths are ordered by the degree of change to data and configu
 - Value of historical data for daily work
 - Retention and compliance requirements
 - Desire for process change
+- Fit of the way of working: does OpenProject support it better than Jira did?
 - Dependency on apps or scripts
 
 ## Wave planning: When is it migrated?
