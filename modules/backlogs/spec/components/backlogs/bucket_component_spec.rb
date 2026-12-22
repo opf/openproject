@@ -92,9 +92,9 @@ RSpec.describe Backlogs::BucketComponent, type: :component do
 
       it "renders the generic work-package count in the header" do
         expect(rendered_component).to have_css(
-          ".Counter",
+          ".Counter[title='#{I18n.t(:label_x_work_packages, count: 1)}']",
           text: "1",
-          aria: { label: I18n.t(:label_x_work_packages, count: 1), live: "polite" }
+          aria: { live: "polite" }
         )
       end
 

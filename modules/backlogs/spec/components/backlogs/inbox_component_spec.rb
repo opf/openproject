@@ -98,10 +98,10 @@ RSpec.describe Backlogs::InboxComponent, type: :component do
 
     it "renders the work-package count" do
       expect(rendered_component).to have_css(
-        ".Counter",
-        text: "2",
-        aria: { label: I18n.t(:label_x_items, count: 2) }
+        ".Counter[title='#{I18n.t(:label_x_work_packages, count: 2)}']",
+        text: "2"
       )
+      expect(rendered_component).to have_css(".Counter .sr-only", text: I18n.t(:label_x_work_packages, count: 2))
     end
 
     it "renders the add work package menu actions" do
@@ -204,9 +204,8 @@ RSpec.describe Backlogs::InboxComponent, type: :component do
 
       it "renders the full work-package count in the header" do
         expect(rendered_component).to have_css(
-          ".Counter",
-          text: total.to_s,
-          aria: { label: I18n.t(:label_x_items, count: total) }
+          ".Counter[title='#{I18n.t(:label_x_work_packages, count: total)}']",
+          text: total.to_s
         )
       end
 

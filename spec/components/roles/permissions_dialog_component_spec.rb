@@ -70,7 +70,7 @@ RSpec.describe Roles::PermissionsDialogComponent, type: :component do
     end
 
     it "counts the permissions of each module" do
-      expect(subject).to have_css "[aria-label='1 permission']"
+      expect(subject).to have_css ".Counter[title='1 permission']"
     end
   end
 

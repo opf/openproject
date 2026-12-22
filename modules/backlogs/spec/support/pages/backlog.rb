@@ -163,8 +163,8 @@ module Pages
     def expect_inbox_work_package_count(count)
       within_backlog_inbox do
         expect(page).to have_css(
-          ".Counter",
-          accessible_name: I18n.t(:label_x_items, count:)
+          ".Counter[title='#{I18n.t(:label_x_work_packages, count:)}']",
+          text: count.to_s
         )
       end
     end
@@ -263,8 +263,8 @@ module Pages
     def expect_sprint_work_package_count(sprint, count)
       within(sprint_selector(sprint)) do
         expect(page).to have_css(
-          ".Counter",
-          accessible_name: I18n.t(:label_x_work_packages, count:)
+          ".Counter[title='#{I18n.t(:label_x_work_packages, count:)}']",
+          text: count.to_s
         )
       end
     end
@@ -295,8 +295,8 @@ module Pages
     def expect_backlog_bucket_work_package_count(bucket, count)
       within_backlog_bucket(bucket) do
         expect(page).to have_css(
-          ".Counter",
-          accessible_name: I18n.t(:label_x_work_packages, count:)
+          ".Counter[title='#{I18n.t(:label_x_work_packages, count:)}']",
+          text: count.to_s
         )
       end
     end

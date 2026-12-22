@@ -50,7 +50,7 @@ See COPYRIGHT and LICENSE files for more details.
       list.with_header(
         title: t(".title"),
         count: work_packages.size,
-        count_arguments: { scheme: :secondary },
+        count_arguments: { scheme: :secondary, title: I18n.t("label_x_work_packages", count: work_packages.size) },
         title_arguments: { font_size: 4 }
       ) do |header|
         header.with_menu(button_aria_label: t(".label_actions")) do |menu|
