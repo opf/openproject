@@ -61,6 +61,7 @@ module ResourcePlannerViews::WorkPackageList
         sortable_lists_sortable_lists__item_outlet: "##{container_id} [data-controller~='sortable-lists--item']",
         sortable_lists__list_type_value: ResourceWorkPackageList::SORTABLE_LIST_TYPE,
         sortable_lists__list_accepted_type_value: ResourceWorkPackageList::SORTABLE_LIST_TYPE,
+        sortable_lists__list_drop_position_value: "start",
         sortable_lists__list_name_value: view.name,
         sortable_lists__list_rows_container_element: ":scope > .#{rows_container_class}"
       }

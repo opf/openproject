@@ -52,6 +52,14 @@ module Pages
         end
       end
 
+      def drag_onto_header(work_package)
+        target = page.find(:columnheader, WorkPackage.human_attribute_name(:subject))
+
+        wait_for_turbo_stream do
+          perform_native_drag(source: drag_handle(work_package), target:)
+        end
+      end
+
       def move(work_package, direction_label)
         menu = open_controlled_menu(
           row(work_package).find(:button, accessible_name: I18n.t("resource_management.work_package_list.context_menu.label"))

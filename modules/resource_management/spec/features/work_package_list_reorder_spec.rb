@@ -81,6 +81,12 @@ RSpec.describe "Reordering a hand-picked work packages list", :js, :selenium, wi
     list.expect_page_order(charlie, bravo, *middle, alpha, juliett)
   end
 
+  it "moves a row dropped on the list header to the top" do
+    list.drag_onto_header(charlie)
+    list.expect_page_order(charlie, alpha, bravo, *middle, juliett)
+    list.expect_db_order(charlie, alpha, bravo, *middle, juliett)
+  end
+
   it "reorders through the move menu" do
     list.move(alpha, "Move to bottom")
     list.expect_db_order(bravo, charlie, *middle, juliett, alpha)

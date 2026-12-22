@@ -83,6 +83,7 @@ RSpec.describe ResourcePlannerViews::WorkPackageList::TableComponent, type: :com
           "#resource-planner-work-package-list" \
           "[data-controller='sortable-lists sortable-lists--list']" \
           "[data-sortable-lists--list-type-value='#{list_type}']" \
+          "[data-sortable-lists--list-drop-position-value='start']" \
           "[data-sortable-lists-move-url-template-value='#{template}']"
         )
       end
