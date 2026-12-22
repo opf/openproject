@@ -12,7 +12,7 @@ Atlassian has announced the [end of life of its Data Center products](https://ww
 
 Moving to OpenProject involves more than migrating data. Teams change the way they work, workflows need to be mapped, and configurations, apps and reports that have grown over the years need to be reviewed. The OpenProject migration framework gives customers and partners a shared, proven approach for this transition.
 
-The framework divides the migration into three phases: **Discover** (analyze and decide), **Design** (plan and validate) and **Deliver** (migrate and hand over). Each phase ends with a formal decision point. Three tools complement the phases: a two-level project classification, a matrix for wave planning, and an approach for cross-project use cases such as reporting.
+The framework divides the migration into three phases: **Discover** (analyze and decide), **Design** (plan and validate) and **Deliver** (migrate and hand over). Each phase ends with a formal decision point. Project classification and wave planning determine whether, how and when each project is migrated. Cross-project use cases such as reporting are a separate workstream that runs alongside all three phases.
 
 As a guideline, a migration takes about one to two years, including buffers. To replace Jira Data Center before the licenses expire, start in early 2027, or as soon as possible for large Jira environments.
 
@@ -23,7 +23,7 @@ As a guideline, a migration takes about one to two years, including buffers. To 
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | [Guiding principles](#guiding-principles)                                       | The principles behind the framework                                |
 | [The three phases](#the-three-phases)                                           | How the phases build on each other, including duration and buffers |
-| [Supporting tools](#supporting-tools)                                           | Project classification, wave planning and cross-project use cases  |
+| [Across all phases](#across-all-phases)                                         | Classification, wave planning and cross-project use cases          |
 | [Working with OpenProject and partners](#working-with-openproject-and-partners) | How customers, partners and OpenProject use the framework          |
 | [Related documentation](#related-documentation)                                 | Checklists, Jira Migrator and FAQ                                  |
 
@@ -73,19 +73,22 @@ block-beta
     P2["Phase 2<br/>Design"]:4
     B2["Buffer"]:1
     P3["Phase 3<br/>Deliver"]:12
+    X["Cross-project use cases"]:20
 
     classDef light fill:#D6E2FA,stroke:#0F41B5,stroke-width:1px;
     classDef medium fill:#AFC6F4,stroke:#0F41B5,stroke-width:1px;
     classDef strong fill:#86A7EE,stroke:#0F41B5,stroke-width:1px;
     classDef buffer fill:#D5EFDC,stroke:#1F883D,stroke-width:1px;
+    classDef cross fill:#FFFFFF,stroke:#0F41B5,stroke-width:1px;
 
     class P1 light
     class P2 medium
     class P3 strong
     class B1,B2 buffer
+    class X cross
 ```
 
-The buffers between the waves are part of phase 3.
+The buffers between the waves are part of phase 3. [Cross-project use cases](./cross-project-use-cases/) are a workstream that runs alongside all phases.
 
 | Phase | Key question | Main result | Phase completion |
 | ----- | ------------ | ----------- | ---------------- |
@@ -99,15 +102,12 @@ Plan explicit buffers after each gate and between the waves. Approvals by the st
 
 Reserve these buffers for the unexpected. Do not use them for additional scope or to move further projects forward.
 
-## Supporting tools
+## Across all phases
 
-Three tools are used across all phases. They make the migration easier to plan and compare:
+Two topics are not limited to a single phase:
 
-| Tool | Purpose |
-| ---- | ------- |
-| [Project classification](./project-classification/) | Determines on two levels *whether* and *how* a project is migrated. |
-| [Wave planning](./wave-planning/) | Positions projects by feature parity and complexity, and thereby determines *when* they are migrated. |
-| [Cross-project use cases](./cross-project-use-cases/) | Ensures that reporting, portfolio management and links between projects work throughout the migration. |
+- **[Project classification and wave planning](./classification-and-wave-planning/)** determines whether, how and when each project is migrated. It starts with an initial assessment in Discover, is finalized in Design and is refined after each wave in Deliver.
+- **[Cross-project use cases](./cross-project-use-cases/)** are a separate workstream that runs alongside all three phases. It ensures that reporting, portfolio management and links between projects work throughout the migration.
 
 ## Working with OpenProject and partners
 

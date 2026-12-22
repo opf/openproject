@@ -118,7 +118,7 @@ Problems often come from unusual data. Search for the following cases in Jira an
 
 ## Splitting the migration into several import runs
 
-Which projects move together is decided in [wave planning](../../jira-migration-framework/wave-planning/). If you split the migration into several import runs (batches), consider the following technical points.
+Which projects move together is decided in [wave planning](../../jira-migration-framework/classification-and-wave-planning/#wave-planning-when-is-it-migrated). If you split the migration into several import runs (batches), consider the following technical points.
 
 - [ ] **Group projects that share custom field options into the same batch.** Contexts are grouped per run, so importing such projects together is what merges their differing option sets and settles the field naming in one go — see the custom fields clean-up item above. Projects that share identical options are safe to split: a later batch reuses the field an earlier one created instead of adding a duplicate.
 - [ ] **Users and groups are safe to split across batches.** If the same person is a member of projects in different batches, they won't end up duplicated — a later batch recognizes their existing OpenProject account (matched by email or login) and reuses it rather than creating a second one. The same applies to groups, matched by name. You don't need every project a person touches in the same batch just to avoid duplicate accounts.

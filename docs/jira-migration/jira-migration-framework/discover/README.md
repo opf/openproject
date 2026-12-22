@@ -27,9 +27,9 @@ Understand the starting point, define the scope of the migration, and clarify th
 - Clarify whether Confluence is also to be replaced, and plan this as a separate project (see [Combined Confluence and Jira migration](../../combined-confluence-and-jira-migration/))
 - Conduct stakeholder interviews and workshops to capture the status quo, including the consumers of cross-project reports (for example management and PMO)
 - Record [cross-project use cases](../cross-project-use-cases/): reporting, dashboards, portfolio management, links, time tracking and shared configurations
-- [Classify the projects](../project-classification/) together with the business units: level 1 completely, level 2 as an initial assessment
+- [Classify the projects](../classification-and-wave-planning/) together with the business units: level 1 completely, level 2 as an initial assessment
 - [Decide how to handle data that is not migrated](../checklists/#data-that-is-not-migrated) and [restricted content](../checklists/#restricted-content)
-- Position the projects roughly in the [wave planning matrix](../wave-planning/)
+- Position the projects roughly in the [wave planning matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated)
 - Develop the target vision, risks and a high-level roadmap in workshops
 - Draft a high-level target architecture, including hosting and user management
 - Involve data protection, IT security and, where applicable, the works council at an early stage

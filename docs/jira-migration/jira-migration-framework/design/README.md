@@ -32,11 +32,11 @@ Create a complete implementation plan that has been validated in pilots, and pre
 - Carry out [test migrations](#test-migrations), including special cases in the data, and define the migration procedure
 - Define standard checks, acceptance criteria and [go-live criteria](../checklists/#go-live-criteria), including which defects block a cutover
 - Carry out a [technical dry run](#technical-dry-run) with a test project before the first pilot
-- Finalize the [level 2 classification](../project-classification/#level-2-how-is-it-migrated) for each project together with the business unit
+- Finalize the [level 2 classification](../classification-and-wave-planning/#level-2-how-is-it-migrated) for each project together with the business unit
 - Run and evaluate [three pilots](#pilots) (showcase, reference and edge case) against predefined success criteria
 - Design and validate the target vision for [cross-project use cases](../cross-project-use-cases/) (for example portfolio and project overviews, cross-project reports and, where applicable, a BI connection)
 - Define an interim solution for the period in which both systems run in parallel (for example combined reporting from Jira and OpenProject)
-- Create the [wave plan](../wave-planning/) and resource plan based on the matrix and the dependency clusters, including [buffers](../#plan-buffers)
+- Create the [wave plan](../classification-and-wave-planning/#wave-planning-when-is-it-migrated) and resource plan based on the matrix and the dependency clusters, including [buffers](../#plan-buffers)
 - Develop a change concept (training, onboarding, communication)
 - Develop a support, governance and operations concept
 - Develop an [archiving concept](../checklists/#before-jira-is-shut-down) for legacy data, including access after Jira is shut down
@@ -75,7 +75,7 @@ Three pilots with different purposes validate the implementation plan. Each one 
 | **Reference pilot** | Validate the implementation plan under real conditions | Typical for most of the portfolio, most common level 2 path, typical gaps | Upper middle | Mapping, effort estimate, acceptance criteria, cutover, handling of gaps |
 | **Edge-case pilot** | Test whether workflows are viable with low feature parity | Low feature parity, low complexity, team open to co-design | Rethink | Acceptance of workarounds, blocking gaps, boundary between adapting and replacing |
 
-The matrix positions refer to the [wave planning matrix](../wave-planning/). The level 2 paths are described in the [project classification](../project-classification/).
+The matrix positions refer to the [wave planning matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated). The level 2 paths are described in the [project classification](../classification-and-wave-planning/#level-2-how-is-it-migrated).
 
 ### Showcase pilot
 
