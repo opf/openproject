@@ -35,7 +35,7 @@ Complete these points before you start with the first test migration. In the mig
 - [ ] It is clarified whether Confluence is also to be replaced
 - [ ] Admin access and REST API access to Jira are available
 - [ ] The network connection between Jira and OpenProject is clarified, and the required approvals are requested
-- [ ] Data protection, IT security and, where applicable, the works council are involved
+- [ ] Data protection and IT security are involved
 
 ### Data that is not migrated
 

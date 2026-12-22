@@ -41,13 +41,18 @@ The [standard checks](../checklists/#standard-checks-after-each-migration) are c
 
 ## Activities
 
+### In each wave
+
 - Carry out the waves according to the implementation plan: preparation, migration, validation and acceptance by the business unit, cutover, and hypercare
 - Clean up the data of the projects in Jira before each wave, according to the rules from phase 1
-- Complete the [fit-gap workshops](../design/#fit-gap-workshops) for projects with individual gaps before their wave at the latest
+- Check before each wave whether the decisions from the [fit-gap workshops](../design/#fit-gap-workshops) are still valid
 - Complete the checklist [before each cutover](../checklists/#before-each-cutover), including user information, backup and [rollback plan](../checklists/#backup-and-rollback-plan)
 - Run [interim reporting](../cross-project-use-cases/) for each wave, and switch it off as soon as all affected projects are migrated
 - Collect lessons learned after each wave, and update the procedure, effort estimates and [matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated)
 - Keep the planned [buffers](../#plan-buffers) between the waves free for rework and unexpected events
+
+### Regular operation and Jira shutdown
+
 - Introduce support and governance processes
 - Hand over operational processes to the operations team (backup, updates, monitoring)
 - Continuously improve configuration and ways of working
@@ -55,10 +60,15 @@ The [standard checks](../checklists/#standard-checks-after-each-migration) are c
 
 ## Results
 
+**Migration and acceptance**
+
 - All data, projects, users and use cases in scope are migrated and accepted
 - The follow-up lists from all waves are completed
 - Cross-project use cases are fully covered in OpenProject
 - All users are enabled according to their role
+
+**Regular operation and Jira shutdown**
+
 - Support and governance processes are established
 - Operational processes are established, and the operations team works confidently and independently
 - Jira is shut down, and the remaining data is archived and accessible when needed

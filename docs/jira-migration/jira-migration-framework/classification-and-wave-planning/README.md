@@ -108,7 +108,7 @@ The quadrant suggests a likely [migration path](#level-2-how-is-it-migrated) but
 
 ### Rating the axes
 
-To ensure that customers and partners rate projects consistently, both axes are rated from 1 to 5 points based on defined criteria:
+To ensure that all projects are rated consistently, both axes are rated from 1 to 5 points based on defined criteria:
 
 - **Feature parity:** share of the Jira features, apps and configurations actually in use that OpenProject covers out of the box or through configuration. Critical gaps, such as an app that a team cannot work without, limit the rating regardless of this share.
 - **Project complexity:** data volume (issues, attachments), configuration (custom fields, workflows, issue types), integrations and scripts, number of users and teams involved, and business criticality.
@@ -140,7 +140,7 @@ Plan a [buffer](../#plan-buffers) between the waves, so that rework from one wav
 | **[Deliver](../deliver/)** | Each wave follows the defined path. Lessons learned refine the effort estimates for each category. | The matrix is updated after each wave, because closed gaps or new findings can move projects. |
 
 > [!TIP]
-> **For partners:** With standard effort ranges for each level 2 category, you can estimate a project portfolio quickly and consistently. The classification becomes a common language for quotes.
+> **Effort estimate:** Define standard effort ranges for each level 2 category. This allows you to estimate your entire project portfolio quickly and consistently.
 
 ## Archive legacy data
 

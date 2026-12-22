@@ -23,29 +23,71 @@ Plan and validate
 
 ## Goal
 
-Create a complete implementation plan that has been validated in pilots, and prepare the organization and infrastructure so that phase 3 can be carried out as planned. The pilots are a means to an end: the decisive result is a reliable plan.
+Create a complete implementation plan that has been validated in pilots, and prepare the organization and infrastructure so that phase 3 can be carried out as planned.
+
+The [three pilots](#pilots) are the central part of this phase. In the pilots, teams do their real daily work in OpenProject for the first time. This shows whether the plan holds up in practice, and the findings turn a draft into a reliable implementation plan.
+
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045', 'edgeLabelBackground':'#E7EEFC'}}}%%
+flowchart LR
+    T["<b>Preparation</b><br/>Mapping, test migrations,<br/>technical dry run"]
+    S["<b>Showcase pilot</b><br/>Create enthusiasm"]
+    R["<b>Reference pilot</b><br/>Validate the plan for<br/>typical projects"]
+    C["<b>Cluster pilot</b><br/>Validate cross-project<br/>use cases"]
+    P{{"Implementation<br/>plan approval"}}
+
+    T --> S
+    S --> R & C
+    R & C --> P
+
+    classDef light fill:#E7EEFC,stroke:#0F41B5,stroke-width:1px,color:#0F41B5;
+    classDef primary fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef green fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
+
+    class T light
+    class S,R,C primary
+    class P green
+```
 
 ## Activities
 
+### Infrastructure and target model
+
 - Finalize and set up the target infrastructure (production and test environments, user management and SSO, backup)
 - Define the mapping from Jira to OpenProject (issue types, statuses and workflows, custom fields, roles and permissions), and agree on common names for types, statuses and priorities across projects
-- Clean up shared configuration and the data of the pilot projects in Jira before the test migrations, according to the rules from phase 1
-- Carry out [test migrations](#test-migrations), including special cases in the data, and define the migration procedure
-- Define standard checks, acceptance criteria and [go-live criteria](../checklists/#go-live-criteria), including which defects block a cutover
-- Carry out a [technical dry run](#technical-dry-run) with a test project before the first pilot
-- Finalize the [level 2 classification](../classification-and-wave-planning/#level-2-how-is-it-migrated) for each project together with the business unit
-- Run and evaluate [three pilots](#pilots) (showcase, reference and cluster) against predefined success criteria
-- Carry out [fit-gap workshops](#fit-gap-workshops) for projects with individual gaps, and define and test how gaps are handled (acceptance criteria, decision paths, feedback to product management)
 - Design the target vision for [cross-project use cases](../cross-project-use-cases/) (for example portfolio and project overviews, cross-project reports and, where applicable, a BI connection)
 - Define an interim solution for the period in which both systems run in parallel (for example combined reporting from Jira and OpenProject)
-- Create the [wave plan](../classification-and-wave-planning/#wave-planning-when-is-it-migrated) and resource plan based on the matrix and the dependency clusters, including [buffers](../#plan-buffers)
-- Develop a change concept (training, onboarding, communication)
-- Develop a support, governance and operations concept
-- Develop an [archiving concept](../checklists/#before-jira-is-shut-down) for legacy data, including access after Jira is shut down
-- Prepare decision papers for use cases that cannot be covered
+
+### Pilot preparation
+
+- Clean up shared configuration and the data of the pilot projects in Jira before the test migrations, according to the rules from phase 1
+- Define standard checks, acceptance criteria and [go-live criteria](../checklists/#go-live-criteria), including which defects block a cutover
+- Carry out a [technical dry run](#technical-dry-run) with a test project before the first pilot
+- Carry out [test migrations](#test-migrations), including special cases in the data, and define the migration procedure
+- Select the pilot projects from the candidates identified in phase 1, and agree on success criteria for each pilot
 
 > [!TIP]
 > **Data clean-up:** Do not clean up all projects at once in phase 2. Teams continue to work in Jira, so data that is cleaned up early becomes outdated again before a late wave. Clean up the data of the remaining projects during the preparation of their wave. Projects with the paths Rebuild and Restart usually need little or no clean-up.
+
+### Pilot execution
+
+- Run the [showcase pilot](#showcase-pilot) with the key users
+- Run the [reference pilot](#reference-pilot) and the [cluster pilot](#cluster-pilot), supported by the key users as champions
+- Evaluate the pilots against the success criteria
+- Incorporate the findings into the mapping, the migration procedure and the implementation plan
+
+### Decisions and wave planning
+
+- Carry out [fit-gap workshops](#fit-gap-workshops) for projects with individual gaps, and define and test how gaps are handled (acceptance criteria, decision paths, feedback to product management)
+- Prepare decision papers for use cases that cannot be covered
+- Finalize the [level 2 classification](../classification-and-wave-planning/#level-2-how-is-it-migrated) for each project together with the business unit
+- Create the [wave plan](../classification-and-wave-planning/#wave-planning-when-is-it-migrated) and resource plan based on the matrix and the dependency clusters, including [buffers](../#plan-buffers)
+
+### Change, support and archiving
+
+- Develop a change concept (training, onboarding, communication)
+- Develop a support, governance and operations concept
+- Develop an [archiving concept](../checklists/#before-jira-is-shut-down) for legacy data, including access after Jira is shut down
 
 ## Test migrations
 
@@ -113,22 +155,33 @@ Projects with low feature parity usually differ greatly from each other: one dep
 - **Recurring gaps** are tested in the [reference pilot](#reference-pilot), because the findings apply to many projects.
 - **Individual gaps** are assessed for each project in a fit-gap workshop. The team works through its real workflows with its own data in the test environment. The result is a decision: workaround, adaptation or replacement.
 
-Workshops for projects in the quadrants **Rethink** and **Critical cases** of the [wave planning matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated) take place in phase 2, or at the latest before the wave of the respective project.
+Workshops for projects in the quadrants **Rethink** and **Critical cases** of the [wave planning matrix](../classification-and-wave-planning/#wave-planning-when-is-it-migrated) are prepared in [phase 1](../discover/) and take place in phase 2, before the implementation plan is approved. The decisions affect the wave plan, the budget and the shutdown date for Jira. If a lot of time passes before the wave of a project, briefly check during its preparation whether the decision is still valid, for example because OpenProject now covers the gap.
 
 The first workshops are also used to test how gaps are handled: acceptance criteria, decision paths and feedback to OpenProject product management. After that, this procedure applies to all further workshops.
 
 ## Results
 
+**Implementation plan and pilots**
+
 - **The validated implementation plan for phase 3 is available and approved** (waves, resources, migration procedure including mapping, acceptance and go-live criteria, cutover procedure)
-- All three pilots are completed and evaluated, and the findings are incorporated into the implementation plan
-- A decision is available for all projects with low feature parity: workaround, adaptation or replacement
+- **All three pilots are completed and evaluated**, and the findings are incorporated into the implementation plan
 - The technical dry run was completed without open showstoppers before the first pilot
+
+**Infrastructure and target model**
+
 - The production and test environments are ready for operation, including user management
 - The target vision and interim solution for cross-project use cases are validated in the cluster pilot
+
+**Decisions on gaps**
+
+- A decision is available for all projects with low feature parity: workaround, adaptation or replacement
+- A decision and a roadmap are available for use cases that cannot be covered, where applicable with replacement tools as separate projects
+
+**Change, support and archiving**
+
 - The change concept is available (training and onboarding plan, communication plan)
 - The support, governance and operations concept is available (Who does what? Who is allowed to do what? Which internal services are available?)
 - The archiving concept for legacy data is available
-- A decision and a roadmap are available for use cases that cannot be covered, where applicable with replacement tools as separate projects
 - The migration team is enabled, and key users are enabled to act as multipliers
 
 ## Next step
