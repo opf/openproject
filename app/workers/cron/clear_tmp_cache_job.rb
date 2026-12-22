@@ -31,7 +31,9 @@ module Cron
   class ClearTmpCacheJob < ApplicationJob
     include GoodJob::ActiveJobExtensions::Concurrency
 
-    good_job_concurrency_rule(total_limit: 1)
+    good_job_concurrency_rule(total_limit: 1,
+                              label: -> { self.class.name },
+                              apply_label: true)
 
     ##
     # Clear the tmp/cache directory in case a file caching is configured

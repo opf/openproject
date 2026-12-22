@@ -36,7 +36,7 @@
 class ProjectIdentifiers::RevertInstanceToClassicIdsJob < ApplicationJob
   include GoodJob::ActiveJobExtensions::Concurrency
 
-  good_job_concurrency_rule(total_limit: 1)
+  good_job_concurrency_rule(total_limit: 1, label: -> { self.class.name }, apply_label: true)
   # Cap at ~16 min of cumulative backoff; this is deemed enough for transient infra issues, and longer wait
   # increases customer pain due to stuck conversion in the UI
   retry_on StandardError, wait: :polynomially_longer, attempts: 5
