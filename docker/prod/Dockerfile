@@ -9,7 +9,7 @@ LABEL maintainer="operations@openproject.com"
 
 ARG NODE_VERSION="24.22.1"
 # npm bundled with node lags behind on patches for its vendored deps (e.g. tar)
-ARG NPM_VERSION="11.19.0"
+ARG NPM_VERSION="11.21.3"
 ARG BIM_SUPPORT=true
 ENV USE_JEMALLOC=false
 ENV DEBIAN_FRONTEND=noninteractive
@@ -65,7 +65,7 @@ RUN ./docker/prod/setup/preinstall-common.sh
 
 FROM runtime-base AS build-base
 ARG NODE_VERSION="24.22.1"
-ARG NPM_VERSION="11.19.0"
+ARG NPM_VERSION="11.21.3"
 
 # build-only dependencies
 COPY ./docker/prod/setup/preinstall-build.sh ./docker/prod/setup/preinstall-build.sh
