@@ -8,9 +8,32 @@ keywords: Jira migration framework, Design phase, implementation plan, test migr
 
 # Phase 2: Design
 
-Plan and validate
+**Plan and validate:** How exactly do we implement the migration, and does it work in practice?
 
-**Phase completion:** Approval of the implementation plan
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045'}}}%%
+flowchart LR
+    P1["<b>1. Discover</b>"]
+    G1{{"Go/no-go decision"}}
+    P2["<b>2. Design</b>"]
+    G2{{"Plan approval"}}
+    P3["<b>3. Deliver</b>"]
+    G3{{"Project acceptance"}}
+
+    P1 --> G1 --> P2 --> G2 --> P3 --> G3
+
+    classDef current fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef gate fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
+    classDef other fill:#E7EEFC,stroke:#AFC6F4,stroke-width:1px,color:#3270DB;
+
+    class P2 current
+    class G2 gate
+    class P1,G1,P3,G3 other
+```
+
+| Main result | Phase completion |
+| ----------- | ---------------- |
+| An implementation plan for phase 3, validated in [three pilots](#pilots), and infrastructure that is ready for operation | Approval of the implementation plan |
 
 | Topic                                   | Content                                                                |
 | --------------------------------------- | ---------------------------------------------------------------------- |

@@ -8,9 +8,32 @@ keywords: Jira migration framework, Discover phase, Jira assessment, migration s
 
 # Phase 1: Discover
 
-Analyze and decide
+**Analyze and decide:** What do we have, what do we need, and is the move worthwhile?
 
-**Phase completion:** Go/no-go decision by the project sponsor or steering committee
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045'}}}%%
+flowchart LR
+    P1["<b>1. Discover</b>"]
+    G1{{"Go/no-go decision"}}
+    P2["<b>2. Design</b>"]
+    G2{{"Plan approval"}}
+    P3["<b>3. Deliver</b>"]
+    G3{{"Project acceptance"}}
+
+    P1 --> G1 --> P2 --> G2 --> P3 --> G3
+
+    classDef current fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef gate fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
+    classDef other fill:#E7EEFC,stroke:#AFC6F4,stroke-width:1px,color:#3270DB;
+
+    class P1 current
+    class G1 gate
+    class P2,G2,P3,G3 other
+```
+
+| Main result | Phase completion |
+| ----------- | ---------------- |
+| A sound basis for decision-making, including project classification, high-level target architecture and outline plan | Go/no-go decision by the project sponsor or steering committee |
 
 ## Goal
 

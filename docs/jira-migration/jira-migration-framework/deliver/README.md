@@ -8,9 +8,32 @@ keywords: Jira migration framework, Deliver phase, migration waves, cutover, hyp
 
 # Phase 3: Deliver
 
-Migrate and hand over
+**Migrate and hand over:** How do we bring all teams safely into regular operation?
 
-**Phase completion:** Formal project acceptance
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'lineColor':'#3270DB', 'textColor':'#0E2045'}}}%%
+flowchart LR
+    P1["<b>1. Discover</b>"]
+    G1{{"Go/no-go decision"}}
+    P2["<b>2. Design</b>"]
+    G2{{"Plan approval"}}
+    P3["<b>3. Deliver</b>"]
+    G3{{"Project acceptance"}}
+
+    P1 --> G1 --> P2 --> G2 --> P3 --> G3
+
+    classDef current fill:#0F41B5,stroke:#0F41B5,stroke-width:1px,color:#FFFFFF;
+    classDef gate fill:#1F883D,stroke:#1F883D,stroke-width:1px,color:#FFFFFF;
+    classDef other fill:#E7EEFC,stroke:#AFC6F4,stroke-width:1px,color:#3270DB;
+
+    class P3 current
+    class G3 gate
+    class P1,G1,P2,G2 other
+```
+
+| Main result | Phase completion |
+| ----------- | ---------------- |
+| A migrated and enabled organization, with Jira shut down | Formal project acceptance |
 
 ## Goal
 
