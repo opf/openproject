@@ -30,17 +30,6 @@
 module ITSM
   module OutboundEmails
     class ReplyAudience < WorkPackages::CommentAudience
-      FAILURE_REASONS = {
-        "recipient_rejected" => :recipient_rejected,
-        "message_too_large" => :message_too_large,
-        "not_available" => :not_available,
-        "not_delivered" => :not_delivered,
-        "delivery_rejected" => :unexpected,
-        "invalid" => :unexpected,
-        "unexpected_error" => :unexpected
-      }.freeze
-      UNRESENDABLE_ERRORS = %w[recipient_rejected message_too_large].freeze
-
       def key = "email_reply"
 
       def label = I18n.t("itsm.reply_audience.label")
@@ -100,7 +89,7 @@ module ITSM
 
         status, error_code = reply_statuses(journal.journable_id)[journal.id]
 
-        [nil, "failed"].include?(status) && UNRESENDABLE_ERRORS.exclude?(error_code) &&
+        [nil, "failed"].include?(status) && (error_code.nil? || DeliveryErrors.of(error_code).resendable) &&
           available?(work_package: journal.journable, user:)
       end
 
@@ -134,7 +123,7 @@ module ITSM
         case status
         in "queued" then delivery_in(:pending, :clock, (reason(:retrying) if error_code))
         in "sent" then delivery_in(:delivered, icon)
-        in "failed" then delivery_in(:failed, :alert, (reason(FAILURE_REASONS.fetch(error_code, :mailbox)) if error_code))
+        in "failed" then delivery_in(:failed, :alert, (reason(DeliveryErrors.of(error_code).reason) if error_code))
         in nil then nil
         end
       end

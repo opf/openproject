@@ -34,7 +34,6 @@ module ITSM
       include Dry::Monads::Do.for(:steps)
 
       REJECTIONS = [Net::SMTPFatalError, Net::SMTPSyntaxError, Net::SMTPUnsupportedCommand].freeze
-      RETRIED_ERRORS = %i[delivery_failed unreachable].freeze
       DELIVERY_ERRORS = [Net::SMTPError, OpenSSL::SSL::SSLError, SocketError, SystemCallError, IOError, Timeout::Error].freeze
       SMTP_ANSWER = /\A(?<reply>\d{3})[ -](?:(?<status>\d\.\d{1,3}\.\d{1,3})\b)?/
 
@@ -138,14 +137,17 @@ module ITSM
       end
 
       def failed(error)
-        return service_failure(error.code, result: thread) unless thread && message.persisted?
+        store_failure(error) if thread && message.persisted?
 
-        message.update!(status: retried?(error.code) ? :queued : :failed, error_code: error.code, error_message: error.payload)
-        message_updated
-        service_failure(error.code, result: message)
+        service_failure(error.code, result: thread && message)
       end
 
-      def retried?(code) = params.fetch(:retry_later, false) && RETRIED_ERRORS.include?(code)
+      def store_failure(error)
+        message.update!(status: retried?(error.code) ? :queued : :failed, error_code: error.code, error_message: error.payload)
+        message_updated
+      end
+
+      def retried?(code) = params.fetch(:retry_later, false) && DeliveryErrors.of(code).retried
 
       def failure(code, error_message = nil) = Failure(SimpleError.new(source: self.class, code:, payload: error_message))
     end

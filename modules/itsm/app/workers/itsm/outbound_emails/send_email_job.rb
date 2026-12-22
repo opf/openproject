@@ -65,7 +65,7 @@ module ITSM
       def not_sent(result)
         codes = result.errors.symbols_for(:base)
         reason = ["#{email_name} not sent (#{codes.join(', ')})", server_message(result.result)].compact.join(": ")
-        raise DeliveryFailed, reason if codes.intersect?(SendEmailService::RETRIED_ERRORS)
+        raise DeliveryFailed, reason if codes.any? { DeliveryErrors.of(it).retried }
 
         Rails.logger.warn { reason }
       end

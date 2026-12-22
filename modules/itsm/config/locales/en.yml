@@ -40,15 +40,17 @@ en:
     errors:
       models:
         itsm/email_message:
+          address_not_allowed: The SMTP server address is not allowed.
           delivery_failed: The email could not be sent.
           delivery_rejected: The SMTP server rejected the email.
-          not_delivered: The email was not sent because all recipients are blocked or the email limit is reached.
-          unexpected_error: The email could not be sent because of an unexpected error.
-        itsm/email_thread:
-          address_not_allowed: The SMTP server address is not allowed.
+          message_refused: The SMTP server refused the email because of its security policy.
+          message_too_large: The email is too large for the SMTP server.
           no_outgoing_mailbox: The project has no outgoing mailbox.
           not_available: Replying to the recipients is no longer possible for this work package.
+          not_delivered: The email was not sent because all recipients are blocked or the email limit is reached.
+          recipient_rejected: The SMTP server rejected the address of a recipient.
           too_many_confirmations: Too many confirmations were sent to the requester recently.
+          unexpected_error: The email could not be sent because of an unexpected error.
           unreachable: The SMTP server could not be reached.
         itsm/incoming_mailbox:
           attributes:
