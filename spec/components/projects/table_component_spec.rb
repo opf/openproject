@@ -75,8 +75,8 @@ RSpec.describe Projects::TableComponent, type: :component do
         expect(hierarchy_header["aria-sort"]).to eq("ascending")
       end
 
-      it "does not link to sorting by hierarchy" do
-        expect(hierarchy_header).to have_no_link
+      it "disables the link to sorting by hierarchy" do
+        expect(hierarchy_header).to have_css("a[role='link'][aria-disabled='true']:not([href])")
       end
     end
 

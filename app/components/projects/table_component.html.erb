@@ -52,7 +52,6 @@ See COPYRIGHT and LICENSE files for more details.
                       <%= content_tag :a, **hierarchy_link_arguments do %>
                         <%= render Primer::Beta::Octicon.new(icon: :"op-hierarchy") %>
                         <span class="sr-only"><%= t(:label_project_hierarchy) %></span>
-                        <%= render OpPrimer::TableHeaderCellComponent::SortIndicatorComponent.new(order: hierarchy_order) %>
                       <% end %>
                     <% end %>
                   <% else %>

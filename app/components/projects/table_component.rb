@@ -126,17 +126,17 @@ module Projects
     end
 
     def hierarchy_link_arguments
-      {
-        href: hierarchy_sort_href,
+      arguments = {
         class: "table-header-cell--action",
         title: t(:label_sort_by, value: %("#{t(:label_project_hierarchy)}")),
         data: { turbo_stream: true }
       }
+      return arguments.merge(role: "link", "aria-disabled": "true") if sorted_by_lft?
+
+      arguments.merge(href: hierarchy_sort_href)
     end
 
     def hierarchy_sort_href
-      return if sorted_by_lft?
-
       projects_path(
         sortBy: JSON.dump([%w[lft asc]]),
         **helpers.projects_query_params.slice(*helpers.projects_query_param_names_for_sort)
