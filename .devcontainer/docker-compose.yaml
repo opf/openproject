@@ -8,6 +8,8 @@ include:
   - ./services/clamav/docker-compose.yaml
   - ./services/xwiki/docker-compose.yaml
 volumes:
+  bundle: {}
+  openproject-tmp: {}
   postgresql-data: {}
 networks:
   openproject: {}
@@ -47,6 +49,8 @@ services:
       - ../:/home/dev/openproject:z
       - /tmp/.X11-unix:/tmp/.X11-unix:z
       - cacert:/tls:ro,z
+      - bundle:/usr/local/bundle:z
+      - openproject-tmp:/home/dev/openproject/tmp:z
     environment:
       SSL_CERT_FILE: /tls/ca-certificates.crt
 
@@ -84,9 +88,7 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - postgresql-data:/var/lib/postgresql:Z
-        # Note: do not change this to /var/lib/postgresql/data!
-        # pgvector refuses to start if that specific directory is mounted!
+      - postgresql-data:/var/lib/postgresql/data:Z
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
