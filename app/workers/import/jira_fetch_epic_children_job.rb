@@ -39,34 +39,31 @@ module Import
     end
 
     def progress
-      jira_import = Import::JiraImport.find(arguments[0])
-      cursor = jira_import.get_job_cursor(self)
-      if cursor.present?
-        epics = epic_issues_scope(jira_import.id)
-        total = epics.count
-        current = epics.where(id: ..cursor).count
-        percentage = total.zero? ? 100.0 : (current.to_f / total * 100).round(2)
-        { current:, total:, percentage: }
-      else
-        { current: 0, total: 0, percentage: 0 }
-      end
+      cursor = Import::JiraImport.find(arguments[0]).get_job_cursor(self)
+      return { current: 0, total: 0, percentage: 0 } if cursor.blank?
+
+      current, total = cursor.values_at("current", "total")
+      percentage = (current.to_f / total * 100).round(2)
+      { current:, total:, percentage: }
     end
 
     def build_enumerator(jira_import_id, cursor:)
       prepare_jira_import_ivars(jira_import_id)
 
-      cursor ||= @jira_import.get_job_cursor(self)
-      enumerator_builder.active_record_on_records(
-        epic_issues_scope(jira_import_id),
-        cursor:
-      )
+      cursor ||= @jira_import.get_job_cursor(self)&.fetch("position")
+      epics = epic_issues
+      @total = epics.count
+      @current = cursor ? epics.where(id: ..cursor).count : 0
+
+      enumerator_builder.active_record_on_records(epics, cursor:)
     end
 
     def each_iteration(jira_issue, _jira_import_id)
-      epic_key = jira_issue.payload["key"]
-      with_log_context(jira_issue_key: epic_key) do
+      jira_issue_key = jira_issue.payload["key"]
+      with_log_context(jira_issue_key:) do
         fetch_epic_children(jira_issue)
-        @jira_import.set_job_cursor(self, jira_issue.id)
+        @current += 1
+        @jira_import.set_job_cursor(self, "position" => jira_issue.id, "current" => @current, "total" => @total)
       end
     end
 
@@ -88,10 +85,10 @@ module Import
       Rails.logger.warn "Could not fetch children for epic #{epic_key}: #{e.message}"
     end
 
-    def epic_issues_scope(jira_import_id)
-      Import::JiraIssue
-        .where(jira_import_id:)
-        .where("payload -> 'fields' -> 'issuetype' ->> 'name' ILIKE 'epic'")
+    def epic_issues
+      Import::JiraAgileFields::Epic
+        .from_client(@jira_client)
+        .epic_issues(Import::JiraIssue.where(jira_import_id: @jira_import.id))
     end
   end
 end
