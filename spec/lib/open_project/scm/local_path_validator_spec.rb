@@ -314,6 +314,16 @@ RSpec.describe OpenProject::SCM::LocalPathValidator do
       it { is_expected.to be true }
     end
 
+    context "with a file URL whose percent-encoded dot segments leave the allowed roots" do
+      let(:value) { "file:///srv/external/%2e%2e/%2e%2e/app/repositories/victim" }
+
+      it "is outside" do
+        pending "file URLs are only percent-decoded once the 18.0 path validation fix is merged forward"
+
+        expect(subject).to be true
+      end
+    end
+
     %w[
       https://git.example.org/repo.git
       git://git.example.org/repo.git
