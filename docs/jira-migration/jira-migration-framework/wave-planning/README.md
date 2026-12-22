@@ -26,7 +26,7 @@ quadrantChart
     "Edge-case pilot": [0.13, 0.35]
 ```
 
-The points show the typical position of the three [pilot types](../pilot-strategy/).
+The points show the typical position of the three [pilots](../design/#pilots).
 
 | Quadrant | Description | Waves | Typical path |
 | -------- | ----------- | ----- | ------------ |

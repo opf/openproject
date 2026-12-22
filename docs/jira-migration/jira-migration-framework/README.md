@@ -12,7 +12,7 @@ Atlassian has announced the [end of life of its Data Center products](https://ww
 
 Moving to OpenProject involves more than migrating data. Teams change the way they work, workflows need to be mapped, and configurations, apps and reports that have grown over the years need to be reviewed. The OpenProject migration framework gives customers and partners a shared, proven approach for this transition.
 
-The framework divides the migration into three phases: **Discover** (analyze and decide), **Design** (plan and validate) and **Deliver** (migrate and hand over). Each phase ends with a formal decision point. Four tools complement the phases: a two-level project classification, a matrix for wave planning, a pilot strategy with three pilot types, and an approach for cross-project use cases such as reporting.
+The framework divides the migration into three phases: **Discover** (analyze and decide), **Design** (plan and validate) and **Deliver** (migrate and hand over). Each phase ends with a formal decision point. Three tools complement the phases: a two-level project classification, a matrix for wave planning, and an approach for cross-project use cases such as reporting.
 
 As a guideline, a migration takes about one to two years, including buffers. To replace Jira Data Center before the licenses expire, start in early 2027, or as soon as possible for large Jira environments.
 
@@ -93,13 +93,12 @@ Reserve these buffers for the unexpected. Do not use them for additional scope o
 
 ## Supporting tools
 
-Four tools are used across all phases. They make the migration easier to plan and compare:
+Three tools are used across all phases. They make the migration easier to plan and compare:
 
 | Tool | Purpose |
 | ---- | ------- |
 | [Project classification](./project-classification/) | Determines on two levels *whether* and *how* a project is migrated. |
 | [Wave planning](./wave-planning/) | Positions projects by feature parity and complexity, and thereby determines *when* they are migrated. |
-| [Pilot strategy](./pilot-strategy/) | Validates the implementation plan from different angles with three pilot types. |
 | [Cross-project use cases](./cross-project-use-cases/) | Ensures that reporting, portfolio management and links between projects work throughout the migration. |
 
 ## Working with OpenProject and partners

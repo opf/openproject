@@ -18,5 +18,5 @@ Classification, matrix, pilots and waves all work at project level. However, man
 | Phase | Approach | Result |
 | ----- | -------- | ------ |
 | **[Discover](../discover/)** | Record cross-project use cases and their consumers. Document dependencies between projects. | Cross-project use cases and dependencies are documented |
-| **[Design](../design/)** | Design the target vision in OpenProject. Define an interim solution for running both systems in parallel. Form [dependency clusters](../wave-planning/#dependency-clusters) for wave planning. Test at least one use case in the [reference pilot](../pilot-strategy/#reference-pilot). | The target vision and interim solution are validated and part of the implementation plan |
+| **[Design](../design/)** | Design the target vision in OpenProject. Define an interim solution for running both systems in parallel. Form [dependency clusters](../wave-planning/#dependency-clusters) for wave planning. Test at least one use case in the [reference pilot](../design/#reference-pilot). | The target vision and interim solution are validated and part of the implementation plan |
 | **[Deliver](../deliver/)** | Run interim reporting for each wave, and switch it off as soon as all affected projects are migrated. | Cross-project use cases are fully covered in OpenProject |

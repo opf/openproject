@@ -34,7 +34,7 @@ Understand the starting point, define the scope of the migration, and clarify th
 - Draft a high-level target architecture, including hosting and user management
 - Involve data protection, IT security and, where applicable, the works council at an early stage
 - Provide OpenProject admin training for the core admin team
-- Identify [pilot candidates](../pilot-strategy/) and key users
+- Identify [pilot candidates](../design/#pilots) and key users
 
 > [!TIP]
 > **Works council:** In Germany, the works council generally has a right of co-determination when new IT systems are introduced. If it is involved too late, the project can be delayed by months. This is why its involvement belongs in phase 1.
