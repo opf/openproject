@@ -34,11 +34,14 @@
   min-inline-size: 40px
   white-space: nowrap
 
-.table-header-cell--caption
+.table-header-cell--content > *,
+.table-header-cell--caption,
+.table-header-cell--action .Button-label
   @include text-shortener
 
   max-inline-size: var(--table-header-cell-content-max-inline-size)
 
+.table-header-cell--caption,
 .table-header-cell--action .Button-label
   min-inline-size: 0
 
