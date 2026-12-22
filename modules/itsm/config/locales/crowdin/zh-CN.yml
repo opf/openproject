@@ -140,6 +140,12 @@ zh-CN:
         description: 为传出电子邮件配置 SMTP 邮箱。
         edit: 编辑传出邮件配置
         title: 传出电子邮件
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "（无主题）"
   label_email_without_text: "（无文本）"
   label_helpdesk: 服务台

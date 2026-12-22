@@ -533,6 +533,7 @@ hr:
       project_settings:
         edit: Edit the file storage to this project
         members_connection_status: Members connection status
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Add a file storage to this project
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

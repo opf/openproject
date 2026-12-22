@@ -525,6 +525,7 @@ fa:
       project_settings:
         edit: ویرایش فضای ذخیره‌سازی فایل این پروژه
         members_connection_status: وضعیت اتصال اعضا
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: افزودن فضای ذخیره‌سازی فایل به این پروژه
       project_storage_members:
         subtitle_html: وضعیت اتصال همهٔ اعضای پروژه به فضای ذخیره‌سازی %{storage_name_link} را بررسی کنید.

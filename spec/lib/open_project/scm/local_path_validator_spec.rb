@@ -33,9 +33,11 @@ RSpec.describe OpenProject::SCM::LocalPathValidator do
   let(:checkout_root)    { "/srv/openproject/repositories" }
   let(:managed_git_root) { "/srv/openproject/git" }
   let(:managed_svn_root) { "/srv/openproject/svn" }
+  let(:attachments_root) { Pathname("/srv/openproject/files") }
 
   before do
-    allow(OpenProject::Configuration).to receive(:scm_local_checkout_path).and_return(checkout_root)
+    allow(OpenProject::Configuration).to receive_messages(scm_local_checkout_path: checkout_root,
+                                                          attachments_storage_path: attachments_root)
     allow(Repository::Git).to receive(:managed_root).and_return(managed_git_root)
     allow(Repository::Subversion).to receive(:managed_root).and_return(managed_svn_root)
   end
@@ -155,6 +157,30 @@ RSpec.describe OpenProject::SCM::LocalPathValidator do
 
     context "with plain absolute path inside svn managed root" do
       let(:value) { "#{managed_svn_root}/other-project" }
+
+      it_behaves_like "flagged as forbidden"
+    end
+
+    context "with plain absolute path inside the attachments storage" do
+      let(:value) { "#{attachments_root}/attachment/file/42/gitfile.txt" }
+
+      it_behaves_like "flagged as forbidden"
+    end
+
+    context "with file:// URL inside the attachments storage" do
+      let(:value) { "file://#{attachments_root}/attachment/file/42/gitfile.txt" }
+
+      it_behaves_like "flagged as forbidden"
+    end
+
+    context "with an empty attachments storage directory" do
+      let(:tmpdir) { Dir.mktmpdir }
+      let(:attachments_root) { Pathname(tmpdir) }
+      let(:value) { File.join(tmpdir, "attachment/file/1/gitfile.txt") }
+
+      after do
+        FileUtils.rm_rf(tmpdir)
+      end
 
       it_behaves_like "flagged as forbidden"
     end

@@ -527,6 +527,7 @@ da:
       project_settings:
         edit: Rediger fillageret i dette projekt
         members_connection_status: Medlemmernes forbindelsesstatus
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Tilføj et fillager til dette projekt
       project_storage_members:
         subtitle_html: Tjek alle projektmedlemmers forbindelsesstatus til lageret %{storage_name_link}.

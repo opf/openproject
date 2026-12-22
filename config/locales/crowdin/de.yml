@@ -1498,6 +1498,7 @@ de:
           description: Ihr Kommentar wird für jeden sichtbar, der dieses Arbeitspaket sehen kann. Sind Sie sicher, dass Sie dies tun möchten?
           heading: Diesen Kommentar öffentlich machen?
           title: Diesen Kommentar öffentlich machen?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Meeting-Updates ausblenden
         label_activity_show_all: Alles anzeigen
         label_activity_show_only_changes: Nur Änderungen anzeigen
@@ -1510,6 +1511,8 @@ de:
         label_who: Wer?
         no_results_description_text: Wählen Sie "Alles anzeigen", um alle Aktivitäten und Kommentare anzuzeigen.
         no_results_title_text: Keine Aktivität anzuzeigen
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Sind Sie sicher, dass Sie Ihren Kommentar verwerfen möchten? Der verfasste Text geht dabei verloren.
   activity:
     filter:
@@ -1693,7 +1696,6 @@ de:
           '
         description: Dieser Jira Migrator befindet sich derzeit in der Beta-Phase. Wir unterstützen derzeit Jira Server/Data Center Versionen 8.x, 9.x, 10.x und 11.x. Jira 8 benötigt Basic-Authentifizierung. Cloud-Instanzen werden derzeit nicht unterstützt.
         title: Beta - Probieren Sie es aus!
-      basic_auth_password_deleted: Das Passwort für die Basic-Authentifizierung wurde erfolgreich gelöscht.
       blank:
         description: Konfigurieren Sie einen Jira-Host, um mit dem Import von Elementen aus Jira in diese OpenProject-Instanz zu beginnen.
         title: Noch keine Jira-Hosts konfiguriert
@@ -1705,7 +1707,7 @@ de:
         connection_timeout: 'Die Verbindung zum Jira-Server wurde unterbrochen: %{message}'
         parse_error: 'Die Jira API-Antwort konnte nicht gelesen werden: %{message}'
         ssl_error: 'SSL-Fehler bei der Verbindung zum Jira-Server: %{message}'
-        ssrf_blocked: 'Verbindung blockiert: Der Jira-Host wird zu einer privaten IP-Adresse aufgelöst. Wenn Ihre Jira-Instanz in einem internen Netzwerk läuft, erlauben Sie ihre IP über die OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST Umgebungsvariable.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Die Jira-API verfügt über keinen Endpunkt unter %{path} (Status %{status})
       columns:
         added: Hinzugefügt
@@ -1751,7 +1753,7 @@ de:
           not_jira: Der Server unter dieser URL hat nicht wie als Jira geantwortet. Bitte überprüfen Sie die URL.
           personal_access_token_missing: Es wurde kein persönliches Zugriffstoken eingegeben.
           ssl_error: Die sichere Verbindung zu Jira ist fehlgeschlagen. Bitte überprüfen Sie, ob das Jira-Zertifikat gültig ist und von OpenProject als vertrauenswürdig eingestuft wird.
-          ssrf_blocked: Der Jira-Host wird auf eine private IP-Adresse aufgelöst, die von OpenProject blockiert wird. Falls Jira in einem internen Netzwerk ausgeführt wird, fügen Sie dessen IP-Adresse der Umgebungsvariablen „OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST“ hinzu und starten Sie OpenProject neu.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira hat nicht rechtzeitig geantwortet. Überprüfen Sie die URL und stellen Sie sicher, dass OpenProject den Jira-Server erreichen kann.
           unauthorized: Jira hat die Anmeldedaten abgelehnt. Bitte überprüfen Sie, ob diese korrekt sind und nicht abgelaufen sind.
           unexpected_error: Jira hat auf eine Weise geantwortet, mit der OpenProject nicht gerechnet hatte. Bitte überprüfen Sie, ob die URL auf Jira verweist.
@@ -1793,8 +1795,6 @@ de:
           administrator: Der Benutzer muss Jira-Administrator sein.
           project_member: Der Benutzer muss Mitglied in jedem Jira-Projekt sein, das Sie migrieren möchten.
           title: Voraussetzungen für den Jira-Nutzer hinter den Anmeldedaten
-        delete_basic_auth_password_confirm: Sind Sie sicher, dass Sie das Passwort für die Basic-Authentifizierung löschen möchten? Dadurch wird die Jira-Verbindung deaktiviert.
-        delete_personal_access_token_confirm: Sind Sie sicher, dass Sie das persönliche Zugriffstoken (PAT) löschen möchten? Dadurch wird die Jira-Verbindung deaktiviert.
         exclude_resolution_fields_caption: Sie können die Felder „Lösung“ und „Erledigt“ (Resolution) beim Import für diese Konfiguration ausschließen.
         fields:
           basic_auth_password: Passwort
@@ -1805,7 +1805,6 @@ de:
           url: Jira Server/Datencenter URL
         label_testing: Teste Konfiguration...
         personal_access_token_caption: Das Token muss einem Jira-Administrator gehören.
-      personal_access_token_deleted: Das persönliche Zugriffstoken (PAT) wurde erfolgreich gelöscht.
       run:
         actions:
           button_edit: Import bearbeiten
@@ -1937,6 +1936,7 @@ de:
 
               '
             title: Bitte stellen Sie sicher, dass Sie ein Backup haben!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} Ticket"
@@ -2071,6 +2071,9 @@ de:
             info: Nur Projekte, bei denen der Besitzer des Jira Token Mitglied ist, sind für den Import auswählbar.
             title: Projekte zum Importieren auswählen
           stage_discarded_label: Fehler
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Fortschritt
           stage_job_error: Fehler
           stage_succeeded_label: Abgeschlossen
@@ -2879,15 +2882,18 @@ de:
   button_create_and_continue: Anlegen und weiter
   button_decline: Ablehnen
   button_delete: Löschen
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Menüpunkt entfernen
   button_delete_permanently: Endgültig löschen
   button_delete_watcher: Lösche Beobachter %{name}
   button_disable: Deaktivieren
   button_download: Download
+  button_download_item: Download %{item}
   button_duplicate: Duplizieren
   button_duplicate_and_follow: Duplizieren und folgen
   button_edit: Bearbeiten
   button_edit_associated_wikipage: 'Zugehörige Wiki-Seite bearbeiten: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Freie Zeiten bearbeiten
   button_enable: Aktivieren
   button_expand_all: Alle ausklappen

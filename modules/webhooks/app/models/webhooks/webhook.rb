@@ -69,7 +69,7 @@ module Webhooks
     end
 
     def event_names
-      events.pluck(:name)
+      events.map(&:name)
     end
 
     def event_names=(names)

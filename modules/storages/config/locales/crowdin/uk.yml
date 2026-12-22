@@ -539,6 +539,7 @@ uk:
       project_settings:
         edit: Редагувати файлове сховище для цього проєкту
         members_connection_status: Стан підключення учасників
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Додайте сховище файлів до цього проєкту
       project_storage_members:
         subtitle_html: Перевірте стан підключення до сховища %{storage_name_link} для всіх учасників проєкту.

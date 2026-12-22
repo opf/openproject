@@ -285,7 +285,7 @@ website:
   label: label_openproject_website
 jira_migration_docs:
   connection_check:
-    href: https://www.openproject.org/docs/installation-and-operations/jira-migration/#connection-check
+    href: https://www.openproject.org/docs/jira-migration/jira-migrator/#connection-check
 jira_migrator_project:
   href: https://community.openproject.org/projects/jira-migration/dashboard
 backup_guide:

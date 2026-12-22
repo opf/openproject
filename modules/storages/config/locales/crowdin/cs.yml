@@ -537,6 +537,7 @@ cs:
       project_settings:
         edit: Upravit úložiště souborů pro tento projekt
         members_connection_status: Stav připojení členů
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Přidat úložiště souborů k tomuto projektu
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.
