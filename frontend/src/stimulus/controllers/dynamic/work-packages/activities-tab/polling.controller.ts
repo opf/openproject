@@ -232,7 +232,7 @@ export default class PollingController extends BaseController {
   }
 
   private checkForAndHandleWorkPackageUpdate(html:string) {
-    if (html.includes('work-packages-activities-tab-journals-item-component-details--journal-detail-container')) {
+    if (html.includes('data-work-package-change')) {
       if (this.latestChangesetFromOtherUser()) {
         this.safeUpdateWorkPackageForms();
       }

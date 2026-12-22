@@ -122,9 +122,18 @@ module WorkPackages
           return @delivery if defined?(@delivery)
 
           cause = journal.cause
-          @delivery = if cause["type"] == Journal::CausedByCommentDelivery::TYPE
-                        WorkPackages::CommentAudiences.find(cause["audience"])&.recorded_delivery(cause)
-                      end
+          @delivery = (WorkPackages::CommentAudiences.find(cause["audience"])&.recorded_delivery(cause) if delivery_entry?)
+        end
+
+        def delivery_entry? = journal.cause_type == Journal::CausedByCommentDelivery::TYPE
+
+        def changeset_data
+          return {} if delivery_entry?
+
+          {
+            "journal-with-changeset-updated-at": journal.updated_at.to_i,
+            "journal-with-changeset-user-id": journal.user_id
+          }
         end
 
         def render_user_avatar(container)
@@ -265,7 +274,7 @@ module WorkPackages
             my: 1,
             align_items: :flex_start,
             classes: "work-packages-activities-tab-journals-item-component-details--journal-detail-container",
-            data: { turbo: false }
+            data: { turbo: false, "work-package-change": !delivery_entry? || nil }
           ) do |detail_container|
             render_stem_line(detail_container)
             render_detail_description(detail_container, rendered_detail)

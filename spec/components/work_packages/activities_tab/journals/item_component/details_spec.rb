@@ -136,6 +136,16 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent::Details, ty
     end
   end
 
+  context "for a change of the work package" do
+    let(:details) { { subject: %w[Old New] } }
+    let(:rendered) { { [:subject, %w[Old New]] => "Subject changed" } }
+
+    it "marks it, so that polling refreshes the work package" do
+      expect(page).to have_css("[data-work-package-change]", text: "Subject changed")
+      expect(page).to have_css("[data-journal-with-changeset-updated-at]")
+    end
+  end
+
   context "for the delivery of a comment" do
     let(:cause) { { "type" => "comment_delivery", "audience" => "letter", "journal_id" => 1, "status" => "failed" } }
     let(:journal) { build_stubbed(:work_package_journal, journable: work_package, user: User.system, version: 3, cause:) }
@@ -148,6 +158,11 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent::Details, ty
       expect(page).to have_test_selector("op-journal-delivery-icon")
       expect(page).to have_css(".octicon-alert[aria-label='Letter not sent']")
       expect(page).to have_no_css("opce-principal")
+    end
+
+    it "isn't marked as a change of the work package" do
+      expect(page).to have_no_css("[data-work-package-change]")
+      expect(page).to have_no_css("[data-journal-with-changeset-updated-at]")
     end
 
     context "when its audience is gone" do

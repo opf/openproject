@@ -5,8 +5,7 @@
       border: :left,
       classes: "work-packages-activities-tab-journals-item-component-details--journal-details-container",
       data: {
-        "journal-with-changeset-updated-at": journal.updated_at.to_i, # used by the stimulus controller to maintain state
-        "journal-with-changeset-user-id": journal.user_id, # used by the stimulus controller to maintain state
+        **changeset_data, # used by the stimulus controller to maintain state
         initial: journal.initial? # marks the creation entry so CSS can trim its stem at the bottom of a descending list
       }
     ) do |details_container|
