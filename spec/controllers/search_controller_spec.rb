@@ -138,12 +138,13 @@ RSpec.describe SearchController do
     context "when searching in all projects with an untransliterable character" do
       before do
         work_package_1.update_column(:subject, "Something 会议 something")
+        create(:attachment, container: work_package_2)
         get :index, params: { q: "会议", scope: "all" }
       end
 
       it_behaves_like "successful search"
 
-      it "returns the result", :aggregate_failures do
+      it "returns only the work package with the matching subject", :aggregate_failures do
         expect(assigns(:results).count).to be(1)
         expect(assigns(:results)).to include(work_package_1)
         expect(assigns(:results_count)).to be_a(Hash)
