@@ -946,6 +946,7 @@ ca:
               forbidden: 'La marca horària conté valors prohibits: %{values}'
               format: "%{message}"
               invalid: 'La marca horària conté valors invàlids: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: Només el propietari pot modificar la consulta.
           filters:
             custom_fields:
@@ -1497,6 +1498,7 @@ ca:
           description: El vostre comentari serà visible per a qualsevol persona que pugui accedir a aquest paquet de treball. Segur que voleu fer-ho?
           heading: Voleu fer públic aquest comentari?
           title: Voleu fer públic aquest comentari?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Amaga les actualitzacions de les reunions
         label_activity_show_all: Mostra-ho tot
         label_activity_show_only_changes: Mostra només els canvis
@@ -1509,6 +1511,8 @@ ca:
         label_who: Qui?
         no_results_description_text: Trieu «Mostra-ho tot» per mostrar tota l'activitat i els comentaris
         no_results_title_text: No hi ha activitat per mostrar
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Segur que voleu descartar el comentari? Es perdrà el contingut que heu escrit.
   activity:
     filter:
@@ -1557,6 +1561,19 @@ ca:
       removed_date: s'ha suprimit la data %{date}
       status_changed: la fase ha canviat de %{from} a %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Aquests valors es configuren mitjançant variables d'entorn i no es poden editar aquí.
     custom_fields:
@@ -1806,8 +1823,8 @@ ca:
             title: Crea camps personalitzats
           JiraCreateLabelsJob:
             title: Crea les etiquetes
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Crea les relacions pare-fill de «%{jira_project_name}»
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Crea les prioritats
           JiraCreateProjectCategoriesJob:
@@ -1825,7 +1842,7 @@ ca:
           JiraCreateProjectWorkPackagesJob:
             title: Crea paquets de treball per a «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: Crea les relacions de «%{jira_project_name}»
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Crear sprints
           JiraCreateStatusesJob:
@@ -1838,6 +1855,8 @@ ca:
             title: Baixa els fitxers adjunts dels paquets de treball de «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: Obtén els camps personalitzats
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: Obtén els tipus d'incidència
           JiraFetchPrioritiesJob:
@@ -2060,53 +2079,41 @@ ca:
           stage_succeeded_label: Completat
           stages:
             '1':
+              rest_line_text: ''
               title: Obtén la configuració de Jira
             '10':
-              rest_line_text:
-                one: Creating relations for %{count} more project
-                other: Creating relations for %{count} more projects
-              title: Crea les relacions
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
-              rest_line_text:
-                one: Creating time entries for %{count} more project
-                other: Creating time entries for %{count} more projects
+              rest_line_text: S'estan creant registres de temps per a %{projects_number} projectes més
               title: Crea els registres de temps
             '12':
-              rest_line_text:
-                one: Downloading attachments for %{count} more project
-                other: Downloading attachments for %{count} more projects
+              rest_line_text: S'estan baixant fitxers adjunts per a %{projects_number} projectes més
               title: Baixa els fitxers adjunts
             '2':
-              rest_line_text:
-                one: Fetching components, issues, boards and versions for %{count} more project
-                other: Fetching components, issues, boards and versions for %{count} more projects
+              rest_line_text: S'estan obtenint components, incidències, taulers i versions per a %{projects_number} projectes més
               title: Obtén els components, les incidències, els taulers i les versions dels projectes
             '3':
+              rest_line_text: ''
               title: Obtén els usuaris, els sprints i els camps personalitzats
             '4':
+              rest_line_text: ''
               title: Crea usuaris, grups i pertinences
             '5':
+              rest_line_text: ''
               title: Crea rols, camps personalitzats, tipus, estats i prioritats
             '6':
-              rest_line_text:
-                one: Creating %{count} more project
-                other: Creating %{count} more projects
+              rest_line_text: S'estan creant %{projects_number} projectes més
               title: Crea projectes
             '7':
-              rest_line_text:
-                one: Creating categories, versions, sprints and type variants for %{count} more project
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+              rest_line_text: S'estan creant categories, versions, sprints i variants de tipus per a %{projects_number} projectes més
               title: Crea categories, versions de projecte, sprints i variants de tipus
             '8':
-              rest_line_text:
-                one: Creating work packages for %{count} more project
-                other: Creating work packages for %{count} more projects
+              rest_line_text: S'estan creant paquets de treball per a %{projects_number} projectes més
               title: Crea paquets de treball
             '9':
-              rest_line_text:
-                one: Creating parent-child relations from subtasks for %{count} more project
-                other: Creating parent-child relations from subtasks for %{count} more projects
-              title: Crea relacions pare-fill a partir de subtasques
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: La contrasenya d'autenticació bàsica no és vàlida. Comproveu les credencials a la configuració.
         basic_auth_username_invalid: El nom d'usuari d'autenticació bàsica no és vàlid. Comproveu les credencials a la configuració.
@@ -2319,12 +2326,44 @@ ca:
           button_more_information: Més informació
           message: Properament hi haurà canvis importants a les versions i les categories. Reviseu amb atenció els paràmetres següents.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categories
           planned_changes:
             heading: Canvis previstos en un llançament futur
             renamed: El camp «Categoria» passarà a dir-se «Categories».
-            single_value: Ara mateix, aquest camp només admet un valor. També es convertirà perquè admeti diversos valors.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Podreu triar activar els valors múltiples abans que es faci aquesta conversió automàtica.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Entenc que aquesta acció és irreversible
           confirm_button: Activa
@@ -2332,6 +2371,11 @@ ca:
           heading: Voleu activar les versions de destinació múltiples?
           irreversible_notice: Un cop activat, no es podrà tornar als valors únics.
           title: Activa les versions de destinació múltiples
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Activa els valors múltiples
@@ -2577,6 +2621,8 @@ ca:
         date: AAAA-MM-DD ( només dates ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (qualsevol data o temps compatible amb la ISO 8601)
         duration: durada ISO 8601
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: La CLASSE-DE-CONTINGUT esperat és '%{content_type}' però s'ha trobat "%{actual}".
       invalid_format: 'Format no vàlid per a la propietat ''%{property}'': el format esperat és com "%{expected_format}", però s''ha trobat "%{actual}".'
       invalid_json: La petició no es pot analitzar com a JSON.
@@ -2834,15 +2880,18 @@ ca:
   button_create_and_continue: Crear i continuar
   button_decline: Rebutja
   button_delete: Esborrar
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Suprimeix element de menú
   button_delete_permanently: Suprimeix definitivament
   button_delete_watcher: Suprimir l'observador %{name}
   button_disable: Desactiva
   button_download: Descàrrega
+  button_download_item: Download %{item}
   button_duplicate: Duplicar
   button_duplicate_and_follow: Duplica i continua
   button_edit: Editar
   button_edit_associated_wikipage: 'Edita la pàgina wiki associada: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Edita l'absència
   button_enable: Activa
   button_expand_all: Expandeix tot
@@ -3629,7 +3678,7 @@ ca:
   error_enterprise_activation_user_limit: El teu compte no s'ha pogut activar (límit d'usuaris assolit). Si us plau, contacte amb el teu administrador per obtenir accés.
   error_enterprise_plan_needed: Necessiteu el pla Enterprise %{plan} per dur a terme aquesta acció.
   error_enterprise_token_invalid_domain: L'edició Enterprise no està activa. El domini del token Enterprise (%{actual}) no concorda amb el nom d'allotjament del sistema (%{expected}).
-  error_external_authentication_failed_message: 'S''ha produït un error durant l''autenticació externa: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Error a l'eliminar aquesta entrada.
   error_in_dependent: 'Error en intentar alterar objectes dependents: %{dependent_class} #%{related_id} -%{related_subject}: %{error}'
   error_in_new_dependent: 'Error en intentar crear objectes dependents: %{dependent_class} - %{related_subject}: %{error}'
@@ -4044,6 +4093,10 @@ ca:
         passed: Correcte
         skipped: Omesa
         warning: Avís
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: Marqueu aquesta vista com a preferida i afegiu-la a la barra lateral de vistes desades de l'esquerra.
@@ -4124,6 +4177,9 @@ ca:
   journals:
     cause_descriptions:
       budget_deleted: S'ha suprimit el pressupost
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(suprimida)"
       import:
         changed_with_diff: "%{field} ha canviat (%{link})"
@@ -4180,6 +4236,9 @@ ca:
           working: "%{day} és ara laboral"
     caused_changes:
       budget_deleted: S'ha suprimit el pressupost
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Comentari retirat
       dates_changed: Les dates han canviat
       default_attribute_written: Atributs de només lectura escrits
@@ -4227,6 +4286,7 @@ ca:
   label_add_columns: Afegir columnes seleccionades
   label_add_edit_translations: Afegeixi i editi traduccions
   label_add_note: Afegir una nota
+  label_add_project: Add project
   label_add_projects: Afegeix projectes
   label_add_related_work_packages: Afegir paquets de treball relacionats
   label_add_subtask: Afegir subtasca
@@ -5992,6 +6052,7 @@ ca:
   permission_export_work_packages: Exportar paquets de treball
   permission_header_for_project_module_work_package_tracking: Paquets de treball i diagrames de Gantt
   permission_import_work_packages: Importar paquets de treball
+  permission_introspection: Llegir la versió del nucli d'OpenProject en execució i l'SHA de la compilació
   permission_invite_members_by_email: Convidar membres per correu electrònic
   permission_invite_members_by_email_explanation: 'Permet als usuaris convidar membres nous per correu electrònic. Els usuaris convidats rebran un correu electrònic amb un enllaç per definir la contrasenya i activar el compte. Depèn del permís per gestionar membres
 
@@ -6921,6 +6982,7 @@ ca:
   setting_work_package_done_ratio_status_caption_html: Cada estat té associat un valor de <i>% completat</i>. Canviar l'estat canviarà el <i>% completat</i>.
   setting_work_package_list_default_highlighted_attributes: Atributs de destacament en línia per defecte
   setting_work_package_list_default_highlighting_mode: Mètode de destacament per defecte
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Versions de destinació múltiples
   setting_work_package_properties: Propietats de paquet de treball
   setting_work_package_startdate_is_adddate: Utilitzar la data actual com a data d'inici dels paquets de treball nous

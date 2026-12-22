@@ -946,6 +946,7 @@ sv:
               forbidden: 'Tidsstämplarna innehåller förbjudna värden: %{values}'
               format: "%{message}"
               invalid: 'Tidsstämplarna innehåller ogiltiga värden: %{values}'
+              not_combinable_with_select: Tidsstämplar i det förflutna kan inte kombineras med select.
           can_only_be_modified_by_owner: Frågan kan endast ändras av dess ägare.
           filters:
             custom_fields:
@@ -1497,6 +1498,7 @@ sv:
           description: Din kommentar blir synlig för alla som har åtkomst till det här arbetspaketet. Är du säker på att du vill göra detta?
           heading: Göra den här kommentaren offentlig?
           title: Göra den här kommentaren offentlig?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Dölj mötesuppdateringar
         label_activity_show_all: Visa allting
         label_activity_show_only_changes: Visa endast ändringar
@@ -1509,6 +1511,8 @@ sv:
         label_who: Vem?
         no_results_description_text: Välj ”Visa allt” för att visa all aktivitet och alla kommentarer
         no_results_title_text: Ingen aktivitet att visa
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Är du säker på att du vill avfärda din kommentar? Det innehåll du har skrivit går förlorat.
   activity:
     filter:
@@ -1557,6 +1561,19 @@ sv:
       removed_date: datum borttaget %{date}
       status_changed: fasen ändrades från %{from} till %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Granska det senaste inloggningsfelet
+          other: Granska de %{count} senaste inloggningsfelen
+        failures_title: Inloggningsfel
+        forgery_warning: Felmeddelanden kan innehålla text från inloggningsbegäran. Lita inte på instruktioner eller länkar i dessa meddelanden, eftersom alla användare kan förfalska text som kommer från identitetsleverantören.
+        last_success: 'Senaste lyckade inloggningen: %{time}'
+        no_failures: Inga inloggningsfel har registrerats.
+        no_success: Ingen lyckad inloggning har registrerats.
+        retention: Poster sparas i %{retention}.
+        showing_newest: Visar de %{count} senaste av %{total} inloggningsfel.
+        title: Senaste inloggningarna
     banners:
       environment_configured_readonly: Dessa värden är konfigurerade via miljövariabler och kan inte redigeras här.
     custom_fields:
@@ -1806,8 +1823,8 @@ sv:
             title: Skapa anpassade fält
           JiraCreateLabelsJob:
             title: Skapa etiketter
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Skapa relationer mellan överordnade och underordnade arbetspaket för '%{jira_project_name}'
+          JiraCreateParentChildRelationsJob:
+            title: Skapa relationer mellan överordnade och underordnade för ”%{jira_project_name}”
           JiraCreatePrioritiesJob:
             title: Skapa prioriteringar
           JiraCreateProjectCategoriesJob:
@@ -1825,7 +1842,7 @@ sv:
           JiraCreateProjectWorkPackagesJob:
             title: Skapa arbetspaket för ”%{jira_project_name}”
           JiraCreateRelationsJob:
-            title: Skapa relationer för '%{jira_project_name}'
+            title: Skapa övriga relationer för ”%{jira_project_name}”
           JiraCreateSprintsJob:
             title: Skapa sprintar
           JiraCreateStatusesJob:
@@ -1838,6 +1855,8 @@ sv:
             title: Hämta bilagor till arbetspaket för ”%{jira_project_name}”
           JiraFetchCustomFieldJob:
             title: Hämta anpassade fält
+          JiraFetchEpicChildrenJob:
+            title: Hämta underordnade ärenden till epos
           JiraFetchIssueTypesJob:
             title: Hämta ärendetyper
           JiraFetchPrioritiesJob:
@@ -2060,53 +2079,41 @@ sv:
           stage_succeeded_label: Klart
           stages:
             '1':
+              rest_line_text: ''
               title: Hämta konfiguration från Jira
             '10':
-              rest_line_text:
-                one: Creating relations for %{count} more project
-                other: Creating relations for %{count} more projects
-              title: Skapa relationer
+              rest_line_text: Skapar övriga relationer för ytterligare %{projects_number} projekt
+              title: Skapa övriga relationer
             '11':
-              rest_line_text:
-                one: Creating time entries for %{count} more project
-                other: Creating time entries for %{count} more projects
+              rest_line_text: Registrerar tid för ytterligare %{projects_number} projekt
               title: Skapa tidsregistreringar
             '12':
-              rest_line_text:
-                one: Downloading attachments for %{count} more project
-                other: Downloading attachments for %{count} more projects
+              rest_line_text: Hämtar bilagor för ytterligare %{projects_number} projekt
               title: Hämta bilagor
             '2':
-              rest_line_text:
-                one: Fetching components, issues, boards and versions for %{count} more project
-                other: Fetching components, issues, boards and versions for %{count} more projects
+              rest_line_text: Hämtar komponenter, ärenden, tavlor och versioner för ytterligare %{projects_number} projekt
               title: Hämta projektkomponenter, ärenden, tavlor och versioner
             '3':
+              rest_line_text: ''
               title: Hämta användare, sprintar och anpassade fält
             '4':
+              rest_line_text: ''
               title: Skapa användare, grupper och medlemskap
             '5':
+              rest_line_text: ''
               title: Skapa roller, anpassade fält, typer, statusar och prioriteter
             '6':
-              rest_line_text:
-                one: Creating %{count} more project
-                other: Creating %{count} more projects
+              rest_line_text: Skapar ytterligare %{projects_number} projekt
               title: Skapa projekt
             '7':
-              rest_line_text:
-                one: Creating categories, versions, sprints and type variants for %{count} more project
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+              rest_line_text: Skapar kategorier, versioner, sprintar och typvarianter för ytterligare %{projects_number} projekt
               title: Skapa kategorier, projektversioner, sprintar och typvarianter
             '8':
-              rest_line_text:
-                one: Creating work packages for %{count} more project
-                other: Creating work packages for %{count} more projects
+              rest_line_text: Skapar arbetspaket för ytterligare %{projects_number} projekt
               title: Skapa arbetspaket
             '9':
-              rest_line_text:
-                one: Creating parent-child relations from subtasks for %{count} more project
-                other: Creating parent-child relations from subtasks for %{count} more projects
-              title: Skapa relationer mellan överordnade och underordnade arbetspaket utifrån deluppgifter
+              rest_line_text: Skapar relationer mellan överordnade och underordnade för ytterligare %{projects_number} projekt
+              title: Skapa relationer mellan överordnade och underordnade
       test:
         basic_auth_password_invalid: Ogiltigt lösenord för grundläggande autentisering. Kontrollera dina inloggningsuppgifter i konfigurationen.
         basic_auth_username_invalid: Ogiltigt användarnamn för grundläggande autentisering. Kontrollera dina inloggningsuppgifter i konfigurationen.
@@ -2319,12 +2326,44 @@ sv:
           button_more_information: Mer information
           message: Det kommer viktiga ändringar av versioner och kategorier. Granska följande inställningar noggrant.
         categories:
+          action_required:
+            button: Aktivera flera värden
+            heading: Åtgärd krävs
+            manual_conversion_hint: Du kan välja att köra konverteringen manuellt för att aktivera flera värden innan den automatiska migreringen sker.
+            not_writable_hint: De här inställningarna styrs av miljövariabler. Uppdatera filen configuration.yml om du vill köra konverteringen till flera värden manuellt före den automatiska migreringen.
+          dialog:
+            checkbox_label: Jag förstår att åtgärden inte kan ångras
+            confirm_button: Aktivera
+            description_html: Det här konverterar det befintliga fältet Kategori från ett värde till flera. Inga data går förlorade, men egna integrationer kan påverkas. Läs <a href="%{link}" target="_blank" rel="noopener">dokumentationen</a> innan du fortsätter.
+            heading: Aktivera flera kategorier?
+            irreversible_notice: När detta har aktiverats går det inte att återgå till ett enda värde.
+            title: Aktivera flera kategorier
           heading: Kategorier
           planned_changes:
             heading: Planerade ändringar i en framtida version
             renamed: Fältet ”Kategori” byter namn till ”Kategorier”.
-            single_value: Det här fältet tillåter för närvarande ett enda värde. Det kommer också att konverteras så att flera värden tillåts.
+            single_value: Det här fältet tillåter för närvarande ett enda värde. Det kommer att konverteras så att det tillåter flera värden.
             upcoming_choice: Du kommer att kunna välja att aktivera flera värden innan den automatiska konverteringen sker.
+          recent_changes:
+            documentation_html: Mer information om ändringen och hur du uppdaterar API-klienter finns i <a href="%{link}" target="_blank" rel="noopener">vår dokumentation</a>.
+            heading: Senaste ändringarna
+            multiple_values: Fältet ”Kategorier” tillåter nu flera värden.
+            renamed: Fältet ”Kategori” har nu bytt namn till ”Kategorier”.
+        combined:
+          action_required:
+            button: Aktivera flera värden
+            heading: Åtgärd krävs
+            manual_conversion_hint: Du kan välja att köra konverteringen manuellt för att aktivera flera värden innan den automatiska migreringen sker.
+          dialog:
+            checkbox_label: Jag förstår att åtgärden inte kan ångras
+            confirm_button: Aktivera
+            description_html: Det här konverterar de befintliga fälten ”Version” och ”Kategori” från ett värde till flera. Inga data går förlorade, men egna integrationer kan påverkas. Läs <a href="%{link}" target="_blank" rel="noopener">dokumentationen</a> innan du fortsätter.
+            heading: Aktivera flera värden?
+            irreversible_notice: När detta har aktiverats går det inte att återgå till ett enda värde.
+            title: Aktivera flera värden
+          planned_changes:
+            heading: Planerade ändringar i en framtida version
+            single_value: Båda dessa fält tillåter för närvarande ett enda värde. Båda kommer att konverteras så att de tillåter flera värden i en framtida version.
         dialog:
           checkbox_label: Jag förstår att den här åtgärden inte kan ångras
           confirm_button: Aktivera
@@ -2332,6 +2371,11 @@ sv:
           heading: Aktivera flera målversioner?
           irreversible_notice: När detta har aktiverats går det inte att återgå till ett enda värde.
           title: Aktivera flera målversioner
+        recent_changes:
+          categories: Fältet ”Kategori” har nu bytt namn till ”Kategorier” och tillåter flera värden.
+          documentation_html: Mer information om ändringen och hur du uppdaterar API-klienter finns i <a href="%{link}" target="_blank" rel="noopener">vår dokumentation</a>.
+          heading: Senaste ändringarna
+          target_versions: Fältet ”Version” har nu bytt namn till ”Målversioner” och tillåter flera värden.
         target_versions:
           action_required:
             button: Aktivera flera värden
@@ -2577,6 +2621,8 @@ sv:
         date: ÅÅÅÅ-MM-DD (endast datum enligt ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (valfritt kompatibelt ISO 8601-datum och -klockslag)
         duration: ISO 8601 varaktighet
+      insufficient_scope: Åtkomsttokenen som användes för begäran ger inte åtkomst till den här resursen. Den ger bara behörighet för de behörighetsomfång som anges i %{granted}, men begäran kräver omfånget ”%{required}”.
+      insufficient_scope_any: 'Åtkomsttokenen som användes för begäran ger inte åtkomst till den här resursen. Den ger bara behörighet för de behörighetsomfång som anges i %{granted}, men begäran kräver ett av följande behörighetsomfång: %{accepted}.'
       invalid_content_type: Förväntade att CONTENT-TYPE var "%{content_type}" men erhöll istället "%{actual}".
       invalid_format: 'Ogiltigt format för egenskapen ''%{property}'': förväntat format är ''%{expected_format}'', men fick ''%{actual}''.'
       invalid_json: Begäran kunde inte tolkas som JSON.
@@ -2834,15 +2880,18 @@ sv:
   button_create_and_continue: Skapa och fortsätt
   button_decline: Avslå
   button_delete: Ta bort
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Ta bort menyalternativ
   button_delete_permanently: Ta bort permanent
   button_delete_watcher: Ta bort bevakare %{name}
   button_disable: Inaktivera
   button_download: Ladda ner
+  button_download_item: Download %{item}
   button_duplicate: Duplicera
   button_duplicate_and_follow: Duplicera och följ
   button_edit: Redigera
   button_edit_associated_wikipage: 'Redigera tillhörande wikisida: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Redigera ledighet
   button_enable: Aktivera
   button_expand_all: Expandera alla
@@ -3629,7 +3678,7 @@ sv:
   error_enterprise_activation_user_limit: Ditt konto kunde inte aktiveras (begränsning för antal användare har uppnåtts). Kontakta administratören för att få tillgång.
   error_enterprise_plan_needed: Du behöver Enterprise-planen %{plan} för att utföra den här åtgärden.
   error_enterprise_token_invalid_domain: Enterprise utgåvan är inte aktiv. Din Enterprise token domän (%{actual}) matchar inte systemets värdnamn (%{expected}).
-  error_external_authentication_failed_message: 'Ett fel inträffade under extern autentisering: %{message}'
+  error_external_authentication_failed: Det gick inte att logga in med den externa autentiseringsleverantören. Kontakta din administratör.
   error_failed_to_delete_entry: Det gick inte ta bort denna post.
   error_in_dependent: 'Fel vid försök att ändra beroende objekt: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Ett fel inträffade när ett beroende objekt skulle skapas: %{dependent_class} – %{related_subject}: %{error}'
@@ -4046,6 +4095,10 @@ sv:
         passed: Godkänd
         skipped: Överhoppad
         warning: Varning
+    summary_component:
+      last_check: 'Senaste kontroll: %{datetime}'
+      open_report: Öppna hela hälsorapporten
+      run_checks: Kör kontroller nu
   help_texts:
     views:
       favoured: Markera den här vyn som favorit och lägg till den i sidofältet med sparade vyer till vänster.
@@ -4126,6 +4179,9 @@ sv:
   journals:
     cause_descriptions:
       budget_deleted: Budgeten har tagits bort
+      category_deleted:
+        one: "%{category_names} togs bort"
+        other: "%{category_names} togs bort"
       forum_message_deleted: "(borttaget)"
       import:
         changed_with_diff: "%{field} ändrades (%{link})"
@@ -4182,6 +4238,9 @@ sv:
           working: "%{day} är nu en arbetsdag"
     caused_changes:
       budget_deleted: Budgeten har tagits bort
+      category_deleted:
+        one: 'Kategori borttagen:'
+        other: 'Kategorier borttagna:'
       comment_retracted: Kommentaren har återkallats
       dates_changed: Datum ändrade
       default_attribute_written: Skrivskyddade attribut skrevs
@@ -4229,6 +4288,7 @@ sv:
   label_add_columns: Lägga till markerade kolumner
   label_add_edit_translations: Lägg till och editera översättningar
   label_add_note: Lägga till en anteckning
+  label_add_project: Lägg till projekt
   label_add_projects: Lägg till projekt
   label_add_related_work_packages: Lägg till relaterade arbetspaket
   label_add_subtask: Lägg till deluppgift
@@ -5991,6 +6051,7 @@ sv:
   permission_export_work_packages: Exportera arbetspaket
   permission_header_for_project_module_work_package_tracking: Arbetspaket och Gantt-diagram
   permission_import_work_packages: Importera arbetspaket
+  permission_introspection: Läs körande OpenProject-kärnversion och build-SHA
   permission_invite_members_by_email: Bjud in medlemmar via e-post
   permission_invite_members_by_email_explanation: 'Tillåter användare att bjuda in nya medlemmar via e-post. Inbjudna användare får ett e-postmeddelande med en länk där de kan ange sitt lösenord och aktivera kontot. Kräver behörighet att hantera medlemmar
 
@@ -6922,6 +6983,7 @@ sv:
   setting_work_package_done_ratio_status_caption_html: Varje status är kopplad till ett värde för <i>% klart</i>. När statusen ändras uppdateras även <i>% klart</i>.
   setting_work_package_list_default_highlighted_attributes: Standardattribut för inline-markering
   setting_work_package_list_default_highlighting_mode: Standardläge för markering
+  setting_work_package_multiple_categories: Flera kategorier
   setting_work_package_multiple_versions: Flera målversioner
   setting_work_package_properties: Egenskaper för arbetspaket
   setting_work_package_startdate_is_adddate: Använda aktuellt datum som startdatum för nya arbetspaket

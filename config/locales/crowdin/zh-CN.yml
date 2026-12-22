@@ -216,7 +216,7 @@ zh-CN:
         column_count: 列数
         page: 页
         row_count: 行数
-        widgets: 微件
+        widgets: 小部件
       group:
         avatar_color: 备用颜色
         avatar_text: 头像文本
@@ -945,6 +945,7 @@ zh-CN:
               forbidden: '时间戳包含禁用值: %{values}'
               format: "%{message}"
               invalid: '时间戳包含无效值: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: 查询只能由其所有者修改
           filters:
             custom_fields:
@@ -1389,6 +1390,7 @@ zh-CN:
           description: 您的评论将对任何能够访问此工作包的人可见。您确定要这样做吗？
           heading: 公开此评论吗？
           title: 公开此评论吗？
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: 隐藏会议动态
         label_activity_show_all: 显示所有
         label_activity_show_only_changes: 仅显示更改
@@ -1401,6 +1403,8 @@ zh-CN:
         label_who: 谁？
         no_results_description_text: 选择 "显示所有 "可以显示所有活动和评论
         no_results_title_text: 没有显示的活动
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: 确定要关闭您的评论吗？您编写的内容将丢失。
   activity:
     filter:
@@ -1447,6 +1451,18 @@ zh-CN:
       removed_date: 删除日期%{date}
       status_changed: 阶段从“%{from}”更改为“%{to}”
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: 这些值通过环境变量配置，无法在此处编辑。
     custom_fields:
@@ -1538,7 +1554,7 @@ zh-CN:
         title: 删除企业令牌
       enterprise_link: 如需了解详细信息，请单击此处。
       get_quote: 获取报价
-      order: 订购本地部署版的 Enterprise edition
+      order: 订购本地部署的 Enterprise edition
       paste: 粘贴您企业版的支持令牌
       replace_token: 替换您当前的支持令牌
       required_for_feature: 此功能仅限具激活的企业版支持令牌的订阅者使用。
@@ -1696,8 +1712,8 @@ zh-CN:
             title: 创建自定义字段
           JiraCreateLabelsJob:
             title: 创建标签
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: 为 '%{jira_project_name}' 创建父子关系
+          JiraCreateParentChildRelationsJob:
+            title: 为“%{jira_project_name}”创建父子关系
           JiraCreatePrioritiesJob:
             title: 创建优先级
           JiraCreateProjectCategoriesJob:
@@ -1715,7 +1731,7 @@ zh-CN:
           JiraCreateProjectWorkPackagesJob:
             title: 为 '%{jira_project_name}' 创建工作包
           JiraCreateRelationsJob:
-            title: 为 '%{jira_project_name}' 创建关系
+            title: 为“%{jira_project_name}”创建其他关系
           JiraCreateSprintsJob:
             title: 创建冲刺
           JiraCreateStatusesJob:
@@ -1728,6 +1744,8 @@ zh-CN:
             title: 下载 '%{jira_project_name}' 的工作包附件
           JiraFetchCustomFieldJob:
             title: 获取自定义字段
+          JiraFetchEpicChildrenJob:
+            title: 获取史诗的子项
           JiraFetchIssueTypesJob:
             title: 获取问题类型
           JiraFetchPrioritiesJob:
@@ -1940,45 +1958,41 @@ zh-CN:
           stage_succeeded_label: 已完成
           stages:
             '1':
+              rest_line_text: ''
               title: 获取 Jira 配置
             '10':
-              rest_line_text:
-                other: Creating relations for %{count} more projects
-              title: 创建关系
+              rest_line_text: 正在为其余 %{projects_number} 个项目创建其他关系
+              title: 创建其他关系
             '11':
-              rest_line_text:
-                other: Creating time entries for %{count} more projects
+              rest_line_text: 正在为其他 %{projects_number} 个项目创建时间条目
               title: 创建时间条目
             '12':
-              rest_line_text:
-                other: Downloading attachments for %{count} more projects
+              rest_line_text: 正在为其他 %{projects_number} 个项目下载附件
               title: 下载附件
             '2':
-              rest_line_text:
-                other: Fetching components, issues, boards and versions for %{count} more projects
+              rest_line_text: 正在为其他 %{projects_number} 个项目获取组件、问题、面板和版本
               title: 获取项目组件、问题、面板和版本
             '3':
+              rest_line_text: ''
               title: 获取用户、冲刺和自定义字段
             '4':
+              rest_line_text: ''
               title: 创建用户、群组和成员资格
             '5':
+              rest_line_text: ''
               title: 创建角色、自定义字段、类型、状态和优先级
             '6':
-              rest_line_text:
-                other: Creating %{count} more projects
+              rest_line_text: 正在创建其他 %{projects_number} 个项目
               title: 创建项目
             '7':
-              rest_line_text:
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+              rest_line_text: 正在为其他 %{projects_number} 个项目创建类别、版本、冲刺和类型变体
               title: 创建类别、项目版本、冲刺和类型变体
             '8':
-              rest_line_text:
-                other: Creating work packages for %{count} more projects
+              rest_line_text: 正在为其他 %{projects_number} 个项目创建工作包
               title: 创建工作包
             '9':
-              rest_line_text:
-                other: Creating parent-child relations from subtasks for %{count} more projects
-              title: 基于子任务创建父子关系
+              rest_line_text: 正在为其余 %{projects_number} 个项目创建父子关系
+              title: 创建父子关系
       test:
         basic_auth_password_invalid: 基本身份验证密码无效。请检查配置中的凭据。
         basic_auth_username_invalid: 基本身份验证用户名无效。请检查配置中的凭据。
@@ -2193,12 +2207,44 @@ zh-CN:
           button_more_information: 更多信息
           message: 版本和类别方面即将进行重要调整。请仔细检查以下设置。
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: 类别
           planned_changes:
             heading: 未来版本中的计划变更
             renamed: "“Category”（类别）字段将更名为“Categories”（类别）。"
-            single_value: 此字段目前为单值字段。它也将转换为允许多个值。
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: 您可以选择在进行此自动转换之前启用多个值。
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: 我明白此操作无法撤消
           confirm_button: 启用
@@ -2206,6 +2252,11 @@ zh-CN:
           heading: 是否启用多个目标版本？
           irreversible_notice: 启用后，将无法再切换回单个值。
           title: 启用多个目标版本
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: 启用多个值
@@ -2449,6 +2500,8 @@ zh-CN:
         date: YYYY-MM-DD（仅适用于 ISO 8601 日期）
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm]（任何兼容的 ISO 8601 日期时间）
         duration: ISO 8601 持续时间
+      insufficient_scope: 此请求使用的访问令牌无权访问此资源。该令牌仅授予范围 %{granted}，但此请求需要范围“%{required}”。
+      insufficient_scope_any: 此请求使用的访问令牌无权访问此资源。该令牌仅授予范围 %{granted}，但此请求需要以下范围之一：%{accepted}。
       invalid_content_type: 预期CONTENT-TYPE为%{content_type}，但是获得了'%{actual}'。
       invalid_format: "'%{property}' 属性的格式无效: 需要的格式是 '%{expected_format}'，但得到的是 '%{actual}'。"
       invalid_json: 请求无法被解析成JSON格式。
@@ -2706,15 +2759,18 @@ zh-CN:
   button_create_and_continue: 创建并继续
   button_decline: 拒绝
   button_delete: 删除
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: 删除菜单项
   button_delete_permanently: 永久删除
   button_delete_watcher: 删除关注者 %{name}
   button_disable: 禁用
   button_download: 下载
+  button_download_item: Download %{item}
   button_duplicate: 复制
   button_duplicate_and_follow: 复制并跟踪
   button_edit: 编辑
   button_edit_associated_wikipage: 编辑关联的 WiKi 页面：%{page_title}
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: 编辑休息时间
   button_enable: 启用
   button_expand_all: 全部展开
@@ -3478,7 +3534,7 @@ zh-CN:
   error_enterprise_activation_user_limit: 无法激活您的帐户 (已达到用户限制)。请与管理员联系以获取访问权限。
   error_enterprise_plan_needed: 您需要 %{plan}企业版方案才能执行此操作。
   error_enterprise_token_invalid_domain: 企业版未激活。您的企业版令牌的域名（%{actual}）与系统的主机名（%{expected}）不匹配。
-  error_external_authentication_failed_message: 外部身份验证过程中发生错误： %{message}
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: 无法删除此条目。
   error_in_dependent: '尝试更改依赖对象时出错：%{dependent_class} #%{related_id} - %{related_subject}：%{error}'
   error_in_new_dependent: '尝试创建依赖对象时出错：%{dependent_class} - %{related_subject}: %{error}'
@@ -3883,6 +3939,10 @@ zh-CN:
         passed: 通过
         skipped: 已跳过
         warning: 警告
+    summary_component:
+      last_check: 上次检查时间：%{datetime}
+      open_report: 打开完整的健康报告
+      run_checks: 立即运行检查
   help_texts:
     views:
       favoured: 将此视图标记为收藏项，并添加到左侧的已保存视图边栏中。
@@ -3963,6 +4023,8 @@ zh-CN:
   journals:
     cause_descriptions:
       budget_deleted: 预算已删除
+      category_deleted:
+        other: "%{category_names} were deleted"
       forum_message_deleted: "（已删除）"
       import:
         changed_with_diff: "“%{field}”已更改 (%{link})"
@@ -4018,6 +4080,8 @@ zh-CN:
           working: "%{day}现在是工作日"
     caused_changes:
       budget_deleted: 预算已删除
+      category_deleted:
+        other: 'Categories removed:'
       comment_retracted: 评论已撤回
       dates_changed: 日期已更改
       default_attribute_written: 已写入只读属性
@@ -4065,6 +4129,7 @@ zh-CN:
   label_add_columns: 添加所选的列
   label_add_edit_translations: 添加和编辑翻译
   label_add_note: 添加注释
+  label_add_project: Add project
   label_add_projects: 添加项目
   label_add_related_work_packages: 添加相关的工作包
   label_add_subtask: 添加子任务
@@ -4629,7 +4694,7 @@ zh-CN:
   label_revision_plural: 修订
   label_roadmap: 路线图
   label_roadmap_due_in: "%{value} 到期"
-  label_roadmap_edit: 编辑路线图%{name}
+  label_roadmap_edit: 编辑路线图 %{name}
   label_roadmap_no_work_packages: 该版本没有工作包。
   label_roadmap_overdue: "%{value} 超时"
   label_role_and_permissions: 角色和权限
@@ -5814,6 +5879,7 @@ zh-CN:
   permission_export_work_packages: 导出工作包
   permission_header_for_project_module_work_package_tracking: 工作包和甘特图
   permission_import_work_packages: 导入工作包
+  permission_introspection: 读取运行 OpenProject 核心版本并编译SHA
   permission_invite_members_by_email: 通过电子邮件邀请成员
   permission_invite_members_by_email_explanation: '允许用户通过电子邮件邀请新会员。邀请用户将收到一封包含链接的电子邮件来设置密码并激活他们的帐户。 依赖于管理会员的权限
 
@@ -6415,7 +6481,7 @@ zh-CN:
       setup_documentation_details: 如果您在配置新文件存储方面需要帮助，请查看文档：
       setup_documentation_details_link_text: 文件存储设置
       show_warning_details: 要使用此文件存储，请记得在每个所需项目的项目设置中激活模块和特定存储。
-      update_timeout: 在 N 分钟内保留存储库最后所需的磁盘空间信息。由于计算存储库所需的磁盘空间可能增加系统开销，增加该值可以减少性能影响。
+      update_timeout: 在 N 分钟内保留存储库最后所需磁盘空间的信息。由于计算存储库所需的磁盘空间可能增加系统开销，增加该值可以减少性能影响。
     subversion:
       existing_introduction: 如果您已有本地 Git 存储库，可以将其链接到 OpenProject 来访问。
       existing_title: 现有的 Subversion 存储库
@@ -6694,7 +6760,7 @@ zh-CN:
   setting_smtp_user_name: SMTP 用户名
   setting_start_of_week: 一周起始日
   setting_sys_api_description: 存储库管理网页服务提供了集成的，用户授权的存储库访问。
-  setting_sys_api_enabled: 启用存储库管理网页服务
+  setting_sys_api_enabled: 启用版本库管理 web 服务
   setting_sys_api_key: API 密钥
   setting_time_format: 时间
   setting_total_percent_complete_mode: 计算 完成% 层次结构总数
@@ -6727,6 +6793,7 @@ zh-CN:
   setting_work_package_done_ratio_status_caption_html: 每个状态都有一个与之相关的<i>完成%</i>值。更改状态将改变<i>完成%</i>。
   setting_work_package_list_default_highlighted_attributes: 默认内联突出显示属性
   setting_work_package_list_default_highlighting_mode: 默认突出显示模式
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: 多个目标版本
   setting_work_package_properties: 工作包属性
   setting_work_package_startdate_is_adddate: 使用当前日期作为新工作包的开始日期
@@ -7933,7 +8000,7 @@ zh-CN:
   warning_user_limit_reached_admin_html: '添加额外的用户将超出当前限值。请[升级您的方案](upgrade_url)，以确保外部用户能够访问此实例。
 
     '
-  warning_user_limit_reached_instructions: '您已达到用户限制（%{current}/%{max} 活跃用户）。请联系 sales@openproject.com 升级您的企业版计划以添加额外用户。
+  warning_user_limit_reached_instructions: '您达到了用户限制（%{current}/%{max}活跃用户）。 请联系sales@openproject.com以升级您的Enterprise edition计划并添加其他用户。
 
     '
   wiki:

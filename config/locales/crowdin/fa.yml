@@ -944,6 +944,7 @@ fa:
               forbidden: 'Timestampها دارای مقادیر ممنوع هستند: %{values}'
               format: "%{message}"
               invalid: 'Timestampها دارای مقادیر نامعتبر هستند: %{values}'
+              not_combinable_with_select: برچسب‌های زمانی مربوط به گذشته را نمی‌توان همراه با پارامتر select به کار برد.
           can_only_be_modified_by_owner: Query فقط توسط مالک آن قابل تغییر است.
           filters:
             custom_fields:
@@ -1495,6 +1496,7 @@ fa:
           description: دیدگاه شما برای هر کسی که به این بسته کاری دسترسی داشته باشد قابل مشاهده خواهد بود. مطمئنید می‌خواهید این کار را انجام دهید؟
           heading: این دیدگاه عمومی شود؟
           title: این دیدگاه عمومی شود؟
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: پنهان‌کردن به‌روزرسانی‌های جلسات
         label_activity_show_all: نمایش همه موارد
         label_activity_show_only_changes: فقط نمایش تغییرات
@@ -1507,6 +1509,8 @@ fa:
         label_who: چه کسی؟
         no_results_description_text: برای نمایش همه فعالیت‌ها و دیدگاه‌ها «نمایش همه موارد» را انتخاب کنید
         no_results_title_text: فعالیتی برای نمایش وجود ندارد
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: مطمئنید می‌خواهید دیدگاه خود را کنار بگذارید؟ محتوایی که نوشته‌اید از دست خواهد رفت.
   activity:
     filter:
@@ -1555,6 +1559,19 @@ fa:
       removed_date: تاریخ %{date} حذف شد
       status_changed: مرحله از «%{from}» به «%{to}» تغییر کرد
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: این مقادیر از طریق متغیرهای محیطی پیکربندی شده‌اند و در اینجا قابل ویرایش نیستند.
     custom_fields:
@@ -1804,7 +1821,7 @@ fa:
             title: ایجاد فیلدهای سفارشی
           JiraCreateLabelsJob:
             title: ایجاد برچسب‌ها
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: ایجاد روابط والد و فرزند برای «%{jira_project_name}»
           JiraCreatePrioritiesJob:
             title: ایجاد اولویت‌ها
@@ -1823,7 +1840,7 @@ fa:
           JiraCreateProjectWorkPackagesJob:
             title: ایجاد بسته‌های کاری «%{jira_project_name}»
           JiraCreateRelationsJob:
-            title: ایجاد روابط برای «%{jira_project_name}»
+            title: ایجاد سایر روابط برای «%{jira_project_name}»
           JiraCreateSprintsJob:
             title: ایجاد اسپرینت‌ها
           JiraCreateStatusesJob:
@@ -1836,6 +1853,8 @@ fa:
             title: دریافت پیوست‌های بسته‌های کاری «%{jira_project_name}»
           JiraFetchCustomFieldJob:
             title: دریافت فیلدهای سفارشی
+          JiraFetchEpicChildrenJob:
+            title: دریافت موارد زیرمجموعه اپیک‌ها
           JiraFetchIssueTypesJob:
             title: دریافت انواع مسئله
           JiraFetchPrioritiesJob:
@@ -2058,53 +2077,41 @@ fa:
           stage_succeeded_label: تکمیل‌شده
           stages:
             '1':
+              rest_line_text: ''
               title: دریافت پیکربندی Jira
             '10':
-              rest_line_text:
-                one: Creating relations for %{count} more project
-                other: Creating relations for %{count} more projects
-              title: ایجاد روابط
+              rest_line_text: در حال ایجاد سایر روابط برای %{projects_number} پروژه دیگر
+              title: ایجاد سایر روابط
             '11':
-              rest_line_text:
-                one: Creating time entries for %{count} more project
-                other: Creating time entries for %{count} more projects
+              rest_line_text: در حال ایجاد ورودی‌های ثبت زمان برای %{projects_number} پروژه دیگر
               title: ایجاد ورودی‌های ثبت زمان
             '12':
-              rest_line_text:
-                one: Downloading attachments for %{count} more project
-                other: Downloading attachments for %{count} more projects
+              rest_line_text: در حال دریافت پیوست‌های %{projects_number} پروژه دیگر
               title: دریافت پیوست‌ها
             '2':
-              rest_line_text:
-                one: Fetching components, issues, boards and versions for %{count} more project
-                other: Fetching components, issues, boards and versions for %{count} more projects
+              rest_line_text: در حال دریافت مؤلفه‌ها، مسائل، تابلوها و نسخه‌های %{projects_number} پروژه دیگر
               title: دریافت مؤلفه‌ها، مسائل، تابلوها و نسخه‌های پروژه‌ها
             '3':
+              rest_line_text: ''
               title: دریافت کاربران، اسپرینت‌ها و فیلدهای سفارشی
             '4':
+              rest_line_text: ''
               title: ایجاد کاربران، گروه‌ها و عضویت‌ها
             '5':
+              rest_line_text: ''
               title: ایجاد نقش‌ها، فیلدهای سفارشی، انواع بسته کاری، وضعیت‌ها و اولویت‌ها
             '6':
-              rest_line_text:
-                one: Creating %{count} more project
-                other: Creating %{count} more projects
+              rest_line_text: در حال ایجاد %{projects_number} پروژه دیگر
               title: ایجاد پروژه‌ها
             '7':
-              rest_line_text:
-                one: Creating categories, versions, sprints and type variants for %{count} more project
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+              rest_line_text: در حال ایجاد دسته‌بندی‌ها، نسخه‌ها، اسپرینت‌ها و گونه‌های نوع بسته کاری برای %{projects_number} پروژه دیگر
               title: ایجاد دسته‌بندی‌ها، نسخه‌های پروژه، اسپرینت‌ها و گونه‌های نوع بسته کاری
             '8':
-              rest_line_text:
-                one: Creating work packages for %{count} more project
-                other: Creating work packages for %{count} more projects
+              rest_line_text: در حال ایجاد بسته‌های کاری برای %{projects_number} پروژه دیگر
               title: ایجاد بسته‌های کاری
             '9':
-              rest_line_text:
-                one: Creating parent-child relations from subtasks for %{count} more project
-                other: Creating parent-child relations from subtasks for %{count} more projects
-              title: ایجاد روابط والد و فرزند از زیرکارها
+              rest_line_text: در حال ایجاد روابط والد و فرزند برای %{projects_number} پروژه دیگر
+              title: ایجاد روابط والد و فرزند
       test:
         basic_auth_password_invalid: گذرواژه احراز هویت پایه نامعتبر است. اطلاعات ورود در پیکربندی را بررسی کنید.
         basic_auth_username_invalid: نام کاربری احراز هویت پایه نامعتبر است. اطلاعات ورود در پیکربندی را بررسی کنید.
@@ -2317,12 +2324,44 @@ fa:
           button_more_information: اطلاعات بیشتر
           message: تغییرات مهمی برای نسخه‌ها و دسته‌بندی‌ها در راه است. لطفاً تنظیمات زیر را با دقت بررسی کنید.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: دسته‌بندی‌ها
           planned_changes:
             heading: تغییرات برنامه‌ریزی‌شده در نسخه آینده
             renamed: فیلد «دسته‌بندی» به «دسته‌بندی‌ها» تغییرنام خواهد یافت.
-            single_value: این فیلد در حال حاضر تک‌مقداری است و به چندمقداری تبدیل خواهد شد.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: پیش از انجام این تبدیل خودکار می‌توانید فعال‌سازی چند مقدار را انتخاب کنید.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: می‌دانم که این اقدام قابل بازگشت نیست
           confirm_button: فعال‌کردن
@@ -2330,6 +2369,11 @@ fa:
           heading: چند نسخه هدف فعال شود؟
           irreversible_notice: پس از فعال‌سازی، بازگشت به حالت تک‌مقداری ممکن نخواهد بود.
           title: فعال‌کردن چند نسخه هدف
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: فعال‌کردن چند مقدار
@@ -2575,6 +2619,8 @@ fa:
         date: YYYY-MM-DD (فقط تاریخ ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (هر تاریخ‌وزمان سازگار با ISO 8601)
         duration: مدت‌زمان ISO 8601
+      insufficient_scope: توکن دسترسی این درخواست اجازه دسترسی به این منبع را نمی‌دهد. دامنه دسترسی توکن به %{granted} محدود است، اما این درخواست به دامنه «%{required}» نیاز دارد.
+      insufficient_scope_any: توکن دسترسی این درخواست اجازه دسترسی به این منبع را نمی‌دهد. دامنه دسترسی توکن به %{granted} محدود است، اما این درخواست به یکی از دامنه‌های %{accepted} نیاز دارد.
       invalid_content_type: انتظار می‌رفت CONTENT-TYPE برابر '%{content_type}' باشد، اما '%{actual}' دریافت شد.
       invalid_format: 'قالب ویژگی ''%{property}'' نامعتبر است: قالبی مانند ''%{expected_format}'' انتظار می‌رفت، اما ''%{actual}'' دریافت شد.'
       invalid_json: این درخواست را نمی توان به عنوان JSON تجزیه کرد.
@@ -2632,7 +2678,7 @@ fa:
     body: بدنه
     category: دسته‌بندی
     color: رنگ
-    comment: دیدگاه
+    comment: نظر
     comments: دیدگاه
     content: محتوا
     created_at: ایجادشده در
@@ -2834,15 +2880,18 @@ fa:
   button_create_and_continue: ذخیره و ادامه
   button_decline: ردکردن
   button_delete: حذف
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: حذف آیتم های منو
   button_delete_permanently: حذف دائمی
   button_delete_watcher: حذف دنبال‌کننده %{name}
   button_disable: غیرفعال‌کردن
   button_download: دریافت
+  button_download_item: Download %{item}
   button_duplicate: نسخه برداری
   button_duplicate_and_follow: تکثیر و دنبال‌کردن
   button_edit: ویرایش
   button_edit_associated_wikipage: 'ویرایش صفحه Wiki مرتبط: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: ویرایش مرخصی
   button_enable: فعال‌کردن
   button_expand_all: باز کردن همه
@@ -3627,7 +3676,7 @@ fa:
   error_enterprise_activation_user_limit: حساب شما فعال نشد (سقف کاربران پر شده است). برای دریافت دسترسی با مدیر خود تماس بگیرید.
   error_enterprise_plan_needed: برای انجام این اقدام به طرح Enterprise %{plan} نیاز دارید.
   error_enterprise_token_invalid_domain: نسخه Enterprise فعال نیست. دامنه توکن Enterprise شما (%{actual}) با Hostname سیستم (%{expected}) مطابقت ندارد.
-  error_external_authentication_failed_message: 'هنگام احراز هویت خارجی خطایی رخ داد: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: حذف این ورودی ناموفق بود.
   error_in_dependent: 'خطا هنگام تغییر شیء وابسته: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'خطا هنگام ایجاد شیء وابسته: %{dependent_class} - %{related_subject}: %{error}'
@@ -4044,6 +4093,10 @@ fa:
         passed: موفق
         skipped: ردشده
         warning: هشدار
+    summary_component:
+      last_check: 'آخرین بررسی: %{datetime}'
+      open_report: باز کردن گزارش کامل سلامت
+      run_checks: اجرای فوری بررسی‌ها
   help_texts:
     views:
       favoured: این نما را به موارد دلخواه اضافه کنید تا در نوار کناری نماهای ذخیره‌شده در سمت چپ قرار گیرد.
@@ -4124,6 +4177,9 @@ fa:
   journals:
     cause_descriptions:
       budget_deleted: بودجه حذف شده است
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(حذف‌شده)"
       import:
         changed_with_diff: "%{field} تغییر کرد (%{link})"
@@ -4180,6 +4236,9 @@ fa:
           working: "%{day} اکنون کاری است"
     caused_changes:
       budget_deleted: بودجه حذف شده است
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: نظر پس گرفته شد
       dates_changed: تاریخ‌ها تغییر کردند
       default_attribute_written: ویژگی‌های فقط‌خواندنی نوشته شدند
@@ -4227,6 +4286,7 @@ fa:
   label_add_columns: افزودن ستون‌های انتخاب‌شده
   label_add_edit_translations: افزودن و ویرایش ترجمه‌ها
   label_add_note: افزودن یادداشت
+  label_add_project: Add project
   label_add_projects: افزودن پروژه‌ها
   label_add_related_work_packages: افزودن بسته‌های کاری مرتبط
   label_add_subtask: افزودن زیرکار
@@ -5991,6 +6051,7 @@ fa:
   permission_export_work_packages: خروجی‌گرفتن از بسته‌های کاری
   permission_header_for_project_module_work_package_tracking: بسته‌های کاری و نمودارهای گانت
   permission_import_work_packages: واردسازی بسته‌های کاری
+  permission_introspection: خواندن نسخه در حال اجرای OpenProject Core و SHA ساخت
   permission_invite_members_by_email: دعوت اعضا از طریق ایمیل
   permission_invite_members_by_email_explanation: 'به کاربران اجازه می‌دهد اعضای جدید را از طریق ایمیل دعوت کنند. کاربران دعوت‌شده ایمیلی با پیوند تنظیم گذرواژه و فعال‌سازی حساب دریافت می‌کنند. وابسته به مجوز مدیریت اعضا است.
 
@@ -6932,6 +6993,7 @@ fa:
   setting_work_package_done_ratio_status_caption_html: هر وضعیت یک مقدار <i>٪ تکمیل</i> مرتبط دارد. تغییر وضعیت، <i>٪ تکمیل</i> را تغییر می‌دهد.
   setting_work_package_list_default_highlighted_attributes: ویژگی‌های برجسته Inline پیش‌فرض
   setting_work_package_list_default_highlighting_mode: حالت برجسته‌سازی پیش‌فرض
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: چند نسخه هدف
   setting_work_package_properties: ویژگی‌های بسته کاری
   setting_work_package_startdate_is_adddate: استفاده از تاریخ فعلی به‌عنوان تاریخ شروع بسته‌های کاری جدید

@@ -113,30 +113,26 @@ pt-BR:
         empty_title: Nenhum provedor de inferência ainda
         new: Novo provedor
         title: Provedores de inferência
-      delete_api_key:
-        description: O OpenProject deixará de enviar uma chave de API para este servidor. Os recursos continuarão funcionando apenas se o servidor não exigir autenticação. Você poderá inserir uma nova chave a qualquer momento.
-        heading: Remover a chave de API armazenada?
-        menu_label: Remover chave de API
-        success: A chave de API foi removida.
-        title: Remover chave de API
       destroy:
         description: As configurações armazenadas, incluindo a chave de API, e a lista de modelos serão removidas. Esta ação não pode ser desfeita.
         heading: Excluir %{title}?
         title: Excluir provedor de inferência
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Editar "%{title}"
-        new_title: Novo provedor de inferência
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: Qual API o servidor utiliza. Escolha OpenAI para a maioria dos gateways e servidores auto-hospedados.
         api_format_caption_stored: Qual API o servidor utiliza. Após alterá-la, atualize a lista de modelos na aba Modelos.
         api_key_caption: A chave com a qual o OpenProject se autentica. Deixe em branco se o servidor não exigir autenticação.
         api_key_caption_discarded: A chave que você inseriu não foi salva e não é mostrada novamente. Insira-a mais uma vez para salvá-la.
-        api_key_remove: Remover chave
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: O URL base do servidor, por exemplo, https://example.com/v1.
         base_url_caption_locked: Para usar outro servidor, crie um novo provedor.
+        save_anyway: Save anyway
         server_description: Conecte o OpenProject a um servidor compatível com a API %{api_format} para que os recursos de IA possam utilizá-lo. O URL do host abaixo determina qual servidor será usado.
         title_caption: Deixe em branco para usar um valor padrão para o servidor.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: Integridade
         checking_models: Verificando modelos…
@@ -153,6 +149,9 @@ pt-BR:
         delete: Excluir
         results: Resultados
         run_health_check: Executar verificação de integridade
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: A pesquisa semântica usará <b>%{title}</b> imediatamente.

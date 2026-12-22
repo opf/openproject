@@ -385,7 +385,6 @@ ko:
       label_pending: 대기 중
       no_report: 사용 가능한 보고서 없음
       no_report_description: 이 파일 저장소에 대한 전체 상태 보고서를 보려면 지금 검사를 실행하세요.
-      open_report: 전체 상태 보고서 열기
       project_folders:
         subtitle: 자동으로 관리되는 프로젝트 폴더
       since: "%{datetime} 이후"
@@ -520,6 +519,7 @@ ko:
       project_settings:
         edit: 이 프로젝트에 대한 파일 저장소 편집
         members_connection_status: 멤버 연결 상태
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: 이 프로젝트에 파일 저장소 추가
       project_storage_members:
         subtitle_html: 모든 프로젝트 멤버의 저장소 %{storage_name_link}에 대한 연결 상태를 확인하세요.

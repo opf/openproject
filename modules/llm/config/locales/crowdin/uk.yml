@@ -115,30 +115,26 @@ uk:
         empty_title: Постачальників інференсу ще немає
         new: Новий постачальник
         title: Постачальники інференсу
-      delete_api_key:
-        description: OpenProject більше не надсилатиме ключ API на цей сервер. Функції працюватимуть лише за умови, що сервер не вимагає автентифікації. Новий ключ можна ввести будь-коли.
-        heading: Видалити збережений ключ API?
-        menu_label: Видалити ключ API
-        success: Ключ API видалено.
-        title: Видалити ключ API
       destroy:
         description: Його збережені налаштування, зокрема ключ API, а також список моделей буде видалено. Цю дію неможливо скасувати.
         heading: Видалити %{title}?
         title: Видалити постачальника інференсу
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Редагувати «%{title}»
-        new_title: Новий постачальник інференсу
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: API, який підтримує сервер. Для більшості шлюзів і серверів, розгорнутих самостійно, виберіть OpenAI.
         api_format_caption_stored: API, який підтримує сервер. Після зміни оновіть список моделей на вкладці «Моделі».
         api_key_caption: Ключ, за допомогою якого OpenProject проходить автентифікацію. Залиште поле порожнім, якщо сервер не вимагає автентифікації.
         api_key_caption_discarded: Введений ключ не збережено, і він більше не відображається. Введіть його ще раз, щоб зберегти.
-        api_key_remove: Видалити ключ
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: Базова URL-адреса сервера, наприклад https://example.com/v1.
         base_url_caption_locked: Щоб використовувати інший сервер, створіть нового постачальника.
+        save_anyway: Save anyway
         server_description: Підключіть OpenProject до сервера, який підтримує API %{api_format}, щоб функції ШІ могли його використовувати. URL-адреса нижче визначає, до якого сервера підключатися.
         title_caption: Залиште поле порожнім, щоб використати значення за замовчуванням для сервера.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: Стан
         checking_models: Перевірка моделей…
@@ -159,6 +155,9 @@ uk:
         delete: Видалити
         results: Результати
         run_health_check: Запустити перевірку стану
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: Семантичний пошук одразу використовуватиме <b>%{title}</b>.
