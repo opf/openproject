@@ -27,10 +27,11 @@ export function createWpForTarget(
 ):void {
   insertPendingInline(editor, pendingWorkPackages, {
     type: INLINE_WP_TYPE,
+    props: (pendingId) => ({ wpid: pendingId }),
     withSpacer: false,
-    entry: (pendingWpid):PendingWorkPackage => ({
-      onResolve: (workPackage) => replacePendingInlineWp(editor, pendingWpid, () => insertWpForTarget(editor, workPackage, target)),
-      onCancel: () => replacePendingInlineWp(editor, pendingWpid, () => restoreHashQuery(editor, query)),
+    entry: (pendingId):PendingWorkPackage => ({
+      onResolve: (workPackage) => replacePendingInlineWp(editor, pendingId, () => insertWpForTarget(editor, workPackage, target)),
+      onCancel: () => replacePendingInlineWp(editor, pendingId, () => restoreHashQuery(editor, query)),
       mode: 'create',
       initialSubject: subjectOf(query),
     }),
@@ -39,10 +40,10 @@ export function createWpForTarget(
 
 // The cursor stays right behind the pending inline WP while the form is open, so
 // removing the inline WP leaves it where the replacement belongs.
-function replacePendingInlineWp(editor:AnyEditor, pendingWpid:string, insertReplacement:() => void):void {
+function replacePendingInlineWp(editor:AnyEditor, pendingId:string, insertReplacement:() => void):void {
   editor.focus();
   editor.transact(() => {
-    if (removePendingInline(editor, pendingWpid, INLINE_WP_TYPE)) insertReplacement();
+    if (removePendingInline(editor, pendingId, INLINE_WP_TYPE)) insertReplacement();
   });
 }
 

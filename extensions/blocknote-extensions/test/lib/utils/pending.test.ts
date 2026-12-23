@@ -1,31 +1,31 @@
 import { describe, it, expect, vi } from 'vitest';
-import { createPendingRegistry, isPendingWpid, makePendingWpid } from '../../../lib/utils/pending';
+import { createPendingRegistry, isPendingId, makePendingId } from '../../../lib/utils/pending';
 
 function registered() {
   const registry = createPendingRegistry<string>();
-  const wpid = makePendingWpid();
+  const id = makePendingId();
   const entry = { onResolve: vi.fn(), onCancel: vi.fn() };
-  registry.register(wpid, entry);
-  return { registry, wpid, entry };
+  registry.register(id, entry);
+  return { registry, id, entry };
 }
 
-describe('makePendingWpid', () => {
-  it('makes a new pending wpid each time', () => {
-    const first = makePendingWpid();
+describe('makePendingId', () => {
+  it('makes a new pending id each time', () => {
+    const first = makePendingId();
 
-    expect(isPendingWpid(first)).toBe(true);
-    expect(makePendingWpid()).not.toBe(first);
+    expect(isPendingId(first)).toBe(true);
+    expect(makePendingId()).not.toBe(first);
   });
 });
 
 describe('createPendingRegistry', () => {
-  it('hands out what was registered for a pending wpid', () => {
-    const { registry, wpid } = registered();
+  it('hands out what was registered for a pending id', () => {
+    const { registry, id } = registered();
 
-    expect(registry.get(wpid)).toBeDefined();
+    expect(registry.get(id)).toBeDefined();
   });
 
-  it('knows nothing of a wpid that is not pending', () => {
+  it('knows nothing of an id that is not pending', () => {
     const registry = createPendingRegistry<string>();
     registry.register('42', { onResolve: vi.fn(), onCancel: vi.fn() });
 
@@ -34,37 +34,37 @@ describe('createPendingRegistry', () => {
 
   it('keeps what an entry carries besides its handlers', () => {
     const registry = createPendingRegistry<string, { onResolve:() => void, onCancel:() => void, mode:string }>();
-    const wpid = makePendingWpid();
+    const id = makePendingId();
 
-    registry.register(wpid, { onResolve: vi.fn(), onCancel: vi.fn(), mode: 'create' });
+    registry.register(id, { onResolve: vi.fn(), onCancel: vi.fn(), mode: 'create' });
 
-    expect(registry.get(wpid)?.mode).toBe('create');
+    expect(registry.get(id)?.mode).toBe('create');
   });
 
   it('drops an entry once it is resolved, and passes the result on', () => {
-    const { registry, wpid, entry } = registered();
+    const { registry, id, entry } = registered();
 
-    registry.get(wpid)!.onResolve('result');
+    registry.get(id)!.onResolve('result');
 
     expect(entry.onResolve).toHaveBeenCalledWith('result');
-    expect(registry.get(wpid)).toBeUndefined();
+    expect(registry.get(id)).toBeUndefined();
   });
 
   it('drops an entry once it is cancelled', () => {
-    const { registry, wpid, entry } = registered();
+    const { registry, id, entry } = registered();
 
-    registry.get(wpid)!.onCancel();
+    registry.get(id)!.onCancel();
 
     expect(entry.onCancel).toHaveBeenCalled();
-    expect(registry.get(wpid)).toBeUndefined();
+    expect(registry.get(id)).toBeUndefined();
   });
 
   it('drops an entry on request without calling it', () => {
-    const { registry, wpid, entry } = registered();
+    const { registry, id, entry } = registered();
 
-    registry.unregister(wpid);
+    registry.unregister(id);
 
-    expect(registry.get(wpid)).toBeUndefined();
+    expect(registry.get(id)).toBeUndefined();
     expect(entry.onCancel).not.toHaveBeenCalled();
   });
 });

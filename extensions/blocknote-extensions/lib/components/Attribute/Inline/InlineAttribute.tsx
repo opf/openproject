@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { BlockNoteEditor } from '@blocknote/core';
-import { isPendingWpid } from '../../../utils/pending';
+import { isPendingId } from '../../../utils/pending';
 import { findInlineNodeAtDOM, removeInlineNodeAt, selectInlineNodeAtDOM } from '../../../utils/inlineActions';
 import { useColors } from '../../../services/colors';
 import { useIsNodeInSelection } from '../../../hooks/useIsNodeInSelection';
@@ -123,7 +123,7 @@ export function InlineAttribute<Resource extends AttributeResource>(props:Inline
   }
 
   // Another collaborator's dialog is still open on it.
-  if (isPendingWpid(reference.id)) return <span ref={contentRef} />;
+  if (isPendingId(reference.id)) return <span ref={contentRef} />;
 
   return <ResolvedInlineAttribute {...props} />;
 }

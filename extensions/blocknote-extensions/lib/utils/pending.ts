@@ -8,17 +8,17 @@ export interface PendingHandlers<Result> {
 }
 
 export interface PendingRegistry<Result, Entry extends PendingHandlers<Result>> {
-  get:(wpid:string) => Entry | undefined;
-  register:(wpid:string, entry:Entry) => void;
-  unregister:(wpid:string) => void;
+  get:(id:string) => Entry | undefined;
+  register:(id:string, entry:Entry) => void;
+  unregister:(id:string) => void;
 }
 
-export function makePendingWpid():string {
+export function makePendingId():string {
   return `${PENDING_PREFIX}${uniqueId()}`;
 }
 
-export function isPendingWpid(wpid:string):boolean {
-  return wpid.startsWith(PENDING_PREFIX);
+export function isPendingId(id:string):boolean {
+  return id.startsWith(PENDING_PREFIX);
 }
 
 export function createPendingRegistry<
@@ -28,20 +28,20 @@ export function createPendingRegistry<
   const entries = new Map<string, Entry>();
 
   return {
-    get: (wpid) => (isPendingWpid(wpid) ? entries.get(wpid) : undefined),
-    register: (wpid, entry) => {
-      entries.set(wpid, {
+    get: (id) => (isPendingId(id) ? entries.get(id) : undefined),
+    register: (id, entry) => {
+      entries.set(id, {
         ...entry,
         onResolve: (result:Result) => {
-          entries.delete(wpid);
+          entries.delete(id);
           entry.onResolve(result);
         },
         onCancel: () => {
-          entries.delete(wpid);
+          entries.delete(id);
           entry.onCancel();
         },
       });
     },
-    unregister: (wpid) => { entries.delete(wpid); },
+    unregister: (id) => { entries.delete(id); },
   };
 }
