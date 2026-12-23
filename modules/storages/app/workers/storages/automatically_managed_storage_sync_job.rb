@@ -30,7 +30,6 @@
 module Storages
   class AutomaticallyManagedStorageSyncJob < ApplicationJob
     include GoodJob::ActiveJobExtensions::Concurrency
-    extend ::DebounceableJob
 
     queue_with_priority :above_normal
     queue_as :long_running
@@ -52,8 +51,6 @@ module Storages
         )
       end
     end
-
-    def self.key(storage) = "sync-#{storage}-#{storage.id}"
 
     def perform(storage)
       return unless storage.configured? && storage.automatic_management_enabled?
