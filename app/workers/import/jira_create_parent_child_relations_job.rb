@@ -31,7 +31,6 @@ module Import
   class JiraCreateParentChildRelationsJob < ProgressableJob
     include Import::JiraJobLogging
 
-    EPIC_LINK_FIELD_SCHEMA = "com.pyxis.greenhopper.jira:gh-epic-link"
     MAX_STALE_RETRIES = 3
 
     def text
@@ -57,7 +56,7 @@ module Import
     def build_enumerator(jira_import_id, jira_project_id, cursor:)
       @jira_import = Import::JiraImport.find(jira_import_id)
       @jira_base_url = @jira_import.jira.url
-      @epic_link_field_ids = find_epic_link_field_ids
+      @epic_link = Import::JiraAgileFields::EpicLink.from_staged_fields(@jira_import)
       @epic_key_to_issue_map = build_epic_key_map
 
       cursor ||= @jira_import.get_job_cursor(self)
@@ -90,13 +89,6 @@ module Import
 
     private
 
-    def find_epic_link_field_ids
-      Import::JiraField
-        .where(jira_import: @jira_import)
-        .where("payload #>> '{schema,custom}' = ?", EPIC_LINK_FIELD_SCHEMA)
-        .pluck(:origin_id)
-    end
-
     # rubocop:disable-next Metrics/AbcSize
     def set_subtask_parent(jira_issue)
       parent_data = jira_issue.payload.dig("fields", "parent")
@@ -125,7 +117,7 @@ module Import
     end
 
     def link_to_epic(jira_issue)
-      epic_key = extract_epic_key(jira_issue)
+      epic_key = @epic_link.epic_key(jira_issue)
       return if epic_key.blank?
 
       child_wp = @jira_import.find_op_leg(jira_issue)
@@ -139,14 +131,6 @@ module Import
       end
 
       set_parent(child_wp, epic_wp)
-    end
-
-    def extract_epic_key(jira_issue)
-      @epic_link_field_ids.each do |field_id|
-        value = jira_issue.payload.dig("fields", field_id)
-        return value if value.present?
-      end
-      nil
     end
 
     def find_epic_work_package(epic_key)
