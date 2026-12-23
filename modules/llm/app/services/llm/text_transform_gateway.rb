@@ -30,6 +30,12 @@
 module Llm
   class TextTransformGateway < AI::TextTransforms::Gateway
     FEATURE = :description_assistant
+    MONOTONIC_CLOCK = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
+
+    def initialize(clock: MONOTONIC_CLOCK)
+      super()
+      @clock = clock
+    end
 
     def readiness
       ready = resolution.ready?
@@ -71,8 +77,8 @@ module Llm
       ThinkingCheck.new(state: result.state, reason: result.reason)
     end
 
-    def stream(system:, user:, timeout:, temperature: nil, &)
-      text = complete(system:, user:, timeout:, temperature:, &).content.to_s
+    def stream(system:, user:, timeout:, temperature: nil, deadline: nil, &)
+      text = complete(system:, user:, timeout:, temperature:, deadline:, &).content.to_s
       raise AI::TextTransforms::Errors::Upstream, "empty completion" if text.strip.empty?
 
       text
@@ -99,16 +105,25 @@ module Llm
       @resolution ||= Llm::Runtime.for(FEATURE)
     end
 
-    def complete(system:, user:, timeout:, temperature:, &)
+    def complete(system:, user:, timeout:, temperature:, deadline:, &)
       thinking = true
 
       begin
         retryable = [(:temperature unless temperature.nil?), (:thinking if thinking)].compact
-        ask(request(system:, timeout:, temperature:, thinking:), user, retryable:, &)
+        ask(request(system:, timeout: attempt_timeout(timeout, deadline), temperature:, thinking:), user, retryable:, &)
       rescue ParameterRejected => e
         e.parameter == :thinking ? thinking = false : temperature = nil
         retry
       end
+    end
+
+    def attempt_timeout(timeout, deadline)
+      return timeout if deadline.nil?
+
+      remaining = deadline - @clock.call
+      raise AI::TextTransforms::Errors::TimedOut, "deadline exceeded" unless remaining.positive?
+
+      [timeout, remaining].min
     end
 
     def request(system:, timeout:, temperature:, thinking:)

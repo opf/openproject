@@ -37,18 +37,13 @@ import { TurboRequestsService } from 'core-app/core/turbo/turbo-requests.service
 import { ToastService } from 'core-app/shared/components/toaster/toast.service';
 import type { Marker, ModelRange } from '@ckeditor/ckeditor5-engine';
 import type { ICKEditorInstance } from 'core-app/shared/components/editor/components/ckeditor/ckeditor.types';
-import idFromLink from 'core-app/features/hal/helpers/id-from-link';
-import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
+import { workPackageContext } from 'core-app/core/ai-actions/work-package-context';
 
 export interface IAiTextAction {
   id:number;
   label:string;
   position:number;
   injectsTypeTemplate:boolean;
-}
-
-interface ILinked {
-  href?:string|null;
 }
 
 interface IEditorContextResource {
@@ -356,24 +351,17 @@ export class AiActionsService {
     resource:IEditorContextResource|undefined,
     field:string|undefined,
   ):IDescriptionContext|null|undefined {
-    if (resource?._type !== 'WorkPackage' || field !== 'description') {
+    const context = field === 'description' ? workPackageContext(resource) : null;
+    if (!context) {
       return undefined;
     }
 
-    if (!isNewResource(resource)) {
-      return { workPackageId: resource.id! };
+    if (context.workPackageId) {
+      return { workPackageId: context.workPackageId };
     }
 
-    const projectId = this.linkedId(resource, 'project');
-    const typeId = this.linkedId(resource, 'type');
+    const { projectId, typeId } = context;
 
     return projectId && typeId ? { projectId, typeId } : null;
-  }
-
-  private linkedId(resource:IEditorContextResource, name:'project'|'type'):string|null {
-    const value = resource[name] as ILinked|null|undefined;
-    const href = value === undefined ? (resource.$links?.[name] as ILinked|undefined)?.href : value?.href;
-
-    return href ? idFromLink(href) : null;
   }
 }

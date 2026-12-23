@@ -46,8 +46,8 @@ module AI
         Readiness.new(@ready, @ready ? nil : :fake)
       end
 
-      def stream(system:, user:, timeout:, temperature: nil)
-        @calls << { system:, user:, timeout:, temperature: }
+      def stream(system:, user:, timeout:, temperature: nil, deadline: nil)
+        @calls << { system:, user:, timeout:, temperature:, **({ deadline: } if deadline) }
         raise @error if @error && @raise_after.nil?
 
         @deltas.each_with_index do |delta, index|
