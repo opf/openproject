@@ -323,6 +323,8 @@ module OpenProject::Storages
                exec_context: :decorator,
                getter: ->(*) {},
                setter: ->(fragment:, **) do
+                 # When the frontend sends back exactly what it read, this may give us the link to the file_links
+                 # collection instead of an array, which is fine and we won't interpret as a file link to set
                  next unless fragment.is_a?(Array)
 
                  ids = fragment.map do |link|
@@ -335,7 +337,7 @@ module OpenProject::Storages
                  represented.file_links_ids = ids
                end,
                skip_render: ->(*) { true },
-               linked_resource: true,
+               linked_resource: :collection,
                uncacheable: true
     end
 

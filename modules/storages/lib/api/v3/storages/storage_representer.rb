@@ -83,7 +83,7 @@ module API::V3::Storages
                  getter: ->(*) {},
                  setter:,
                  skip_render: true,
-                 linked_resource: true
+                 linked_resource: :single_entity
       end
     end
 
