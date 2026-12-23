@@ -255,10 +255,28 @@ RSpec.describe "Admin LLM models", :llm_server_helpers, :skip_csrf, :webmock,
         expect(flash[:notice]).to eq(I18n.t("admin.llm_connections.disabled_notice"))
       end
 
-      it "sends the administrator to the settings while no connection is stored" do
-        get llm_models_path
+      context "without a provider" do
+        it "says that models need a provider and leads to adding one" do
+          get llm_models_path
 
-        expect(response).to redirect_to(llm_connection_path)
+          expect(response).to have_http_status(:ok)
+          expect(page).to have_css("[data-test-selector='llm-models--no-provider'] a[href='#{new_inference_provider_path}']")
+          expect(response.body).to include(I18n.t("admin.llm_models.no_provider"))
+          expect(response.body).to include("llm-settings--tabs")
+        end
+
+        it "shows the same page for the address of a provider that is gone" do
+          get llm_models_path(inference_provider_id: 0)
+
+          expect(response).to have_http_status(:ok)
+          expect(page).to have_css("[data-test-selector='llm-models--no-provider']")
+        end
+
+        it "keeps the other pages of the models behind a provider" do
+          get new_llm_model_path
+
+          expect(response).to redirect_to(llm_connection_path)
+        end
       end
     end
   end

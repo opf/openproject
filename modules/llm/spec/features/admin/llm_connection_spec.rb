@@ -66,38 +66,56 @@ RSpec.describe "LLM connection administration",
   end
 
   context "when nothing is configured yet" do
-    it "renders an accessible, empty settings page" do
+    it "renders an accessible page while LLMs are disabled" do
       visit llm_connection_path
 
-      check "Enable LLMs for this instance"
-
-      expect(page).to have_field("Host URL")
+      expect(page).to have_test_selector("llm-connection--disabled")
+      expect(page).to have_no_test_selector("llm-inference-provider--box")
       expect(page).to be_axe_clean
     end
 
-    it "hides the server settings until the connection is enabled" do
+    it "enables LLMs with one click and then asks for the first provider" do
       visit llm_connection_path
 
-      expect(page).to have_field("Host URL", visible: :hidden)
+      within_test_selector("llm-connection--disabled") { click_on "Enable LLM" }
 
-      check "Enable LLMs for this instance"
+      expect(page).to have_text(I18n.t("admin.llm_connections.update.success"))
+      expect(page).to have_test_selector("llm-inference-provider--blank-new-button")
+      expect(page).to have_no_test_selector("llm-connection--disabled")
+      expect(InferenceProvider.count).to eq(0)
 
-      expect(page).to have_field("Host URL")
+      # Without the flash banner, which sits outside the page landmarks.
+      visit llm_connection_path
+
+      expect(page).to be_axe_clean
     end
 
-    it "offers the models tab only once the connection is enabled",
+    it "enables LLMs from the page header as well" do
+      visit llm_connection_path
+
+      find_test_selector("llm-connection--switch").click
+
+      expect(page).to have_test_selector("llm-inference-provider--blank-new-button")
+      expect(page).to have_test_selector("llm-connection--switch", text: "Disable LLMs")
+    end
+
+    it "adds the first provider from the empty list",
        with_flag: { llm_connection: true, semantic_search: true } do
       mock_llm_models_response(base_url)
+      Setting.llm_features_enabled = true
 
       visit llm_connection_path
 
-      expect(page).to have_no_test_selector("llm-settings--tabs")
+      find_test_selector("llm-inference-provider--blank-new-button").click
 
-      check "Enable LLMs for this instance"
-      fill_in "Host URL", with: base_url
-      click_on "Save"
+      within_test_selector("llm-inference-provider--form") do
+        fill_in "Host URL", with: base_url
+        fill_in "API key", with: "sk-typed"
+        find_test_selector("llm-inference-provider--submit").click
+      end
 
       expect(page).to have_test_selector("llm-settings--tabs")
+      expect(InferenceProvider.sole).to have_attributes(title: "example.com", api_key: "sk-typed")
 
       within_test_selector("llm-settings--tabs") { click_on "Models" }
 
@@ -105,64 +123,32 @@ RSpec.describe "LLM connection administration",
       within_test_selector("llm-settings--tabs") { expect(page).to have_no_link("Feature configuration") }
     end
 
-    it "switches the features off again while no provider exists" do
+    it "leads from the models tab to the first provider" do
       Setting.llm_features_enabled = true
 
       visit llm_connection_path
 
-      expect(page).to have_field("Host URL")
+      within_test_selector("llm-settings--tabs") { click_on "Models" }
 
-      uncheck "Enable LLMs for this instance"
-      click_on "Save"
+      expect(page).to have_current_path(llm_models_path)
+      expect(page).to be_axe_clean
+
+      within_test_selector("llm-models--no-provider") { click_on I18n.t("admin.inference_providers.box.new") }
+
+      expect(page).to have_test_selector("llm-inference-provider--form")
+    end
+
+    it "disables LLMs again while no provider exists" do
+      Setting.llm_features_enabled = true
+
+      visit llm_connection_path
+
+      find_test_selector("llm-connection--switch").click
+      within_test_selector("llm-connection--disable-dialog") { click_on "Disable LLMs" }
 
       expect(page).to have_text(I18n.t("admin.llm_connections.update.disabled"))
-      expect(page).to have_field("Enable LLMs for this instance", checked: false)
-      expect(page).to have_field("Host URL", visible: :hidden)
+      expect(page).to have_test_selector("llm-connection--disabled")
       expect(Setting.llm_features_enabled?).to be(false)
-    end
-
-    it "creates the provider and switches the features on with one save" do
-      mock_llm_models_response(base_url)
-
-      visit llm_connection_path
-
-      check "Enable LLMs for this instance"
-      fill_in "Host URL", with: base_url
-      fill_in "API key", with: "sk-typed"
-      click_on "Save"
-
-      expect(page).to have_test_selector("llm-settings--tabs")
-      expect(page).to have_no_field("Host URL")
-      expect(InferenceProvider.sole).to have_attributes(title: "example.com", api_key: "sk-typed")
-    end
-
-    it "saves nothing when the server refuses, and keeps the form as it was" do
-      mock_llm_models_response(base_url, response_code: 401)
-
-      visit llm_connection_path
-
-      check "Enable LLMs for this instance"
-      fill_in "Host URL", with: base_url
-      fill_in "API key", with: "sk-typed"
-      click_on "Save"
-
-      expect(page).to have_text("was rejected by the LLM server")
-      expect(page).to have_checked_field("Enable LLMs for this instance")
-      expect(page).to have_field("Host URL", with: base_url)
-      expect(InferenceProvider.count).to eq(0)
-    end
-
-    it "describes the server the selected API format expects" do
-      visit llm_connection_path
-
-      check "Enable LLMs for this instance"
-
-      expect(page).to have_text("speaks the OpenAI API")
-
-      select "Anthropic", from: "API format"
-
-      expect(page).to have_text("speaks the Anthropic API")
-      expect(page).to have_no_text("speaks the OpenAI API")
     end
   end
 
@@ -237,6 +223,18 @@ RSpec.describe "LLM connection administration",
       open_new_provider_page
 
       expect(page).to be_axe_clean
+    end
+
+    it "describes the server the selected API format expects" do
+      visit llm_connection_path
+      open_new_provider_page
+
+      expect(page).to have_text("speaks the OpenAI API")
+
+      select "Anthropic", from: "API format"
+
+      expect(page).to have_text("speaks the Anthropic API")
+      expect(page).to have_no_text("speaks the OpenAI API")
     end
 
     it "adds a provider on its own page" do
@@ -362,7 +360,7 @@ RSpec.describe "LLM connection administration",
       expect(stored.reload.title).to eq("Renamed")
     end
 
-    it "deletes the last provider and returns to the form" do
+    it "deletes the last provider and returns to the empty list" do
       visit llm_connection_path
 
       choose_row_action(stored, I18n.t("admin.inference_providers.menu.delete"))
@@ -372,8 +370,37 @@ RSpec.describe "LLM connection administration",
       end
 
       expect(page).to have_text(I18n.t(:notice_successful_delete))
-      expect(page).to have_field("Host URL")
+      expect(page).to have_test_selector("llm-inference-provider--blank-new-button")
       expect(InferenceProvider.count).to eq(0)
+    end
+
+    it "disables LLMs only after confirmation, and restores the providers when they are enabled again" do
+      visit llm_connection_path
+
+      find_test_selector("llm-connection--switch").click
+
+      within_test_selector("llm-connection--disable-dialog") do
+        expect(page).to have_text(I18n.t("admin.llm_connections.disable_dialog.description"))
+        # The danger button of Primer's dialog misses the contrast threshold.
+        expect(page).to be_axe_clean.within("##{LlmConnections::DisableDialogComponent::DIALOG_ID}")
+                                    .skipping("color-contrast")
+        click_on I18n.t(:button_cancel)
+      end
+
+      expect(page).to have_test_selector("llm-inference-provider--row-#{stored.id}")
+      expect(Setting.llm_features_enabled?).to be(true)
+
+      find_test_selector("llm-connection--switch").click
+      within_test_selector("llm-connection--disable-dialog") { click_on "Disable LLMs" }
+
+      expect(page).to have_text(I18n.t("admin.llm_connections.update.disabled"))
+      expect(page).to have_test_selector("llm-connection--disabled")
+      expect(page).to have_no_text("Stored")
+      expect(stored.reload.api_key).to eq("sk-elsewhere")
+
+      within_test_selector("llm-connection--disabled") { click_on "Enable LLM" }
+
+      expect(page).to have_test_selector("llm-inference-provider--row-#{stored.id}")
     end
 
     it "says what keeps a provider in use from being deleted" do

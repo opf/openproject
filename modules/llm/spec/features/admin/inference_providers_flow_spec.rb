@@ -77,10 +77,14 @@ RSpec.describe "Setting up several inference providers",
 
     expect(page).to have_no_test_selector("llm-settings--tabs")
 
-    check "Enable LLMs for this instance"
-    fill_in "Display name", with: "First"
-    fill_in "Host URL", with: first_url
-    click_on "Save"
+    within_test_selector("llm-connection--disabled") { click_on "Enable LLM" }
+    find_test_selector("llm-inference-provider--blank-new-button").click
+
+    within_test_selector("llm-inference-provider--form") do
+      fill_in "Display name", with: "First"
+      fill_in "Host URL", with: first_url
+      find_test_selector("llm-inference-provider--submit").click
+    end
 
     expect(page).to have_test_selector("llm-settings--tabs")
 
@@ -188,7 +192,6 @@ RSpec.describe "Setting up several inference providers",
 
     within_test_selector("llm-inference-provider--delete-dialog") { click_on I18n.t(:button_delete) }
 
-    expect(page).to have_field("Host URL")
-    expect(page).to have_no_test_selector("llm-settings--tabs")
+    expect(page).to have_test_selector("llm-inference-provider--blank-new-button")
   end
 end

@@ -30,7 +30,7 @@
 Rails.application.routes.draw do
   scope "admin" do
     resource :llm_connection, only: %i[show update], controller: "admin/llm_connections" do
-      post :setup
+      get :disable_dialog, defaults: { format: :turbo_stream }
     end
 
     resources :inference_providers, only: %i[new create edit update destroy], controller: "admin/inference_providers" do
