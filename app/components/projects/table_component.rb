@@ -122,7 +122,7 @@ module Projects
     end
 
     def hierarchy_order
-      query.orders.first.direction if sorted_by_lft?
+      query.orders.first.direction if sorted_by_hierarchy?
     end
 
     def hierarchy_link_arguments
@@ -131,7 +131,7 @@ module Projects
         title: t(:label_sort_by, value: %("#{t(:label_project_hierarchy)}")),
         data: { turbo_stream: true }
       }
-      return arguments.merge(role: "link", "aria-disabled": "true") if sorted_by_lft?
+      return arguments.merge(role: "link", "aria-disabled": "true") if sorted_by_hierarchy?
 
       arguments.merge(href: hierarchy_sort_href)
     end
@@ -233,6 +233,10 @@ module Projects
     end
 
     def sorted_by_lft?
+      query.orders.first&.attribute == :lft
+    end
+
+    def sorted_by_hierarchy?
       order = query.orders.first
       order&.attribute.to_s == "lft" && order.valid?
     end
