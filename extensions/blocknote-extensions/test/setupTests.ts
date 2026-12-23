@@ -4,7 +4,7 @@ import { worker } from './mocks/browser';
 import { initializeOpBlockNoteExtensions } from '../lib';
 import { clearWorkPackageCache } from '../lib/services/workPackageLoader';
 import * as createWorkPackageChoice from '../lib/components/CreateWorkPackage/lastChoice';
-import * as attributeChoice from '../lib/components/Attribute/WorkPackage/lastChoice';
+import { workPackageAttributes } from '../lib/components/Attribute/WorkPackage/source';
 import { clearPickerCache } from '../lib/components/Shared/usePickerOptions';
 import { clearNonWorkingDays } from '../lib/components/CreateWorkPackage/nonWorkingDays';
 import { clearDateTimeSettings } from '../lib/services/dateTimeSettings';
@@ -15,7 +15,7 @@ beforeEach(async () => {
   await page.viewport(DESKTOP.width, DESKTOP.height);
   clearWorkPackageCache();
   createWorkPackageChoice.forgetChoice();
-  attributeChoice.forgetChoice();
+  workPackageAttributes.choices.forget();
   clearPickerCache();
   clearDateTimeSettings();
   clearNonWorkingDays();

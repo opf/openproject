@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { TFunction } from 'i18next';
+import type { DocumentMemory } from '../../../utils/documentMemory';
 import type { AttributeKeyAliases, AttributeSchema } from './attributes';
 import type { AttributeChoice, AttributeReference, AttributeResource, ReadyAttribute } from './types';
 
@@ -27,15 +28,12 @@ export interface AttributeTexts {
   picker:string;
   pickFirst:string;
   previewEmpty:string;
-  loadFailed:string;
-  notAvailable:string;
   menuAriaLabel:string;
   openAriaLabel:string;
   removeAriaLabel:string;
   selectedDescription:string;
   selectedValueDescription:string;
   unauthorized:string;
-  error:string;
 }
 
 /**
@@ -62,6 +60,6 @@ export interface AttributeSource<Resource extends AttributeResource = AttributeR
   /** Shows the value of a ready attribute; a source may show some attributes in their own way. */
   Value:ComponentType<{ resolved:ReadyAttribute<Resource> }>;
 
-  lastChoice:() => AttributeChoice | undefined;
-  rememberChoice:(choice:AttributeChoice) => void;
+  /** What was inserted last, to prefill the next dialog with. */
+  choices:DocumentMemory<AttributeChoice>;
 }

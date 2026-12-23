@@ -10,7 +10,7 @@ export function unresolvedAttributeText(
 ):string {
   if (resolved.state === 'loading') return `${reference}…`;
   if (resolved.state === 'missing') return t('workPackageAttribute.missing', { attribute: reference });
-  return t(texts[resolved.state]);
+  return t(resolved.state === 'unauthorized' ? texts.unauthorized : 'unavailableWorkPackage.error.short_message');
 }
 
 export function attributeIdentity<Resource extends AttributeResource>(

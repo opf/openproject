@@ -2,12 +2,12 @@ import { useWorkPackage } from '../../../hooks/useWorkPackage';
 import type { WorkPackage } from '../../../openProjectTypes';
 import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 import { cachedWorkPackageSchema } from '../../../services/workPackageLoader';
+import { createDocumentMemory } from '../../../utils/documentMemory';
 import { formatWorkPackageId, spokenWorkPackageId } from '../../../utils/id';
 import { BLOCK_WP_ATTRIBUTE_TYPE, INLINE_WP_ATTRIBUTE_TYPE } from '../../../utils/nodeTypes';
 import type { AttributeKeyAliases } from '../Shared/attributes';
 import type { AttributeSource, LoadedResource } from '../Shared/source';
 import type { AttributeReference } from '../Shared/types';
-import { lastChoice, rememberChoice } from './lastChoice';
 import { WorkPackageAttributeValue } from './WorkPackageAttributeValue';
 import { WorkPackagePicker } from './WorkPackagePicker';
 
@@ -53,15 +53,12 @@ export const workPackageAttributes:AttributeSource<WorkPackage> = {
     picker: 'workPackageAttribute.dialog.workPackage',
     pickFirst: 'workPackageAttribute.dialog.attributeDisabled',
     previewEmpty: 'workPackageAttribute.dialog.previewEmpty',
-    loadFailed: 'workPackageAttribute.dialog.loadFailed',
-    notAvailable: 'workPackageAttribute.dialog.notAvailable',
     menuAriaLabel: 'workPackageAttribute.options.menuAriaLabel',
     openAriaLabel: 'options.openAriaLabel',
     removeAriaLabel: 'workPackageAttribute.options.removeAriaLabel',
     selectedDescription: 'workPackageAttribute.options.selectedDescription',
     selectedValueDescription: 'workPackageAttribute.options.selectedValueDescription',
     unauthorized: 'unavailableWorkPackage.unauthorized.short_message',
-    error: 'unavailableWorkPackage.error.short_message',
   },
   keyAliases: WORK_PACKAGE_KEY_ALIASES,
   propsOf: ({ id, displayId, attribute, display }) => ({ wpid: id, displayId, attribute, display }),
@@ -76,6 +73,5 @@ export const workPackageAttributes:AttributeSource<WorkPackage> = {
   Picker: WorkPackagePicker,
   Value: WorkPackageAttributeValue,
 
-  lastChoice,
-  rememberChoice,
+  choices: createDocumentMemory(),
 };
