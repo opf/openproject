@@ -273,8 +273,15 @@ class CustomField < ApplicationRecord
   def custom_field_hierarchy_items
     return [] if hierarchy_root.nil?
 
+    # Parents come before their children, so each path is built from the
+    # parent's path instead of loading the ancestors of every item.
+    paths = {}
+
     hierarchy_root.descendants_preordered.map do |item|
-      [item.ancestry_path(include_shorts_and_weights: true), item.id]
+      path = [paths[item.parent_id], item.label].compact.join(" / ")
+      paths[item.id] = path
+
+      [item.suffix.empty? ? path : "#{path} #{item.suffix}", item.id]
     end
   end
 
