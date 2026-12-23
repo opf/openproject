@@ -1856,8 +1856,8 @@ en:
             title: "Create versions for '%{jira_project_name}'"
           JiraCreateProjectWorkPackagesJob:
             title: "Create work packages for '%{jira_project_name}'"
-          JiraAddMigrationJournalsJob:
-            title: "Add migration journals for '%{jira_project_name}'"
+          JiraCreateMigrationJournalsJob:
+            title: "Create work package migration journals for '%{jira_project_name}'"
           JiraCreateRelationsJob:
             title: "Create relations for '%{jira_project_name}'"
           JiraCreateSprintsJob:
@@ -2097,9 +2097,12 @@ en:
               rest_line_text: "Creating relations for %{projects_number} more projects"
               title: "Create relations"
             "11":
+              rest_line_text: "Create work package migration journals for %{projects_number} more projects"
+              title: "Create work package migration journals"
+            "12":
               rest_line_text: "Creating time entries for %{projects_number} more projects"
               title: "Create time entries"
-            "12":
+            "13":
               rest_line_text: "Downloading attachments for %{projects_number} more projects"
               title: "Download attachments"
             "2":

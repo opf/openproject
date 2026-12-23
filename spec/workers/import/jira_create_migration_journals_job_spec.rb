@@ -29,7 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraAddMigrationJournalsJob do
+RSpec.describe Import::JiraCreateMigrationJournalsJob do
   include_context "with a jira demo issue"
 
   before do

@@ -134,7 +134,7 @@ module Import
         elsif batch.properties[:stage] == 10
           start_stage(batch, 11) do
             find_each_imported_project(jira_import) do |jira_project|
-              Import::JiraAddMigrationJournalsJob.set(good_job_labels: ["stage_11"])
+              Import::JiraCreateMigrationJournalsJob.set(good_job_labels: ["stage_11"])
                 .perform_later(jira_import.id, jira_project.id)
             end
           end

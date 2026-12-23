@@ -28,7 +28,7 @@
 #++
 
 module Import
-  class JiraAddMigrationJournalsJob < ProgressableJob
+  class JiraCreateMigrationJournalsJob < ProgressableJob
     include Import::JiraJobLogging
 
     def text
