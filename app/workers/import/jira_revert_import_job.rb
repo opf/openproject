@@ -241,7 +241,8 @@ module Import
 
             # delete_projects runs first, so any work package left is from outside this import
             next if WorkPackage.exists?(WORK_PACKAGE_ASSOCIATIONS.fetch(ref.op_entity_class) => op_leg)
-            next if op_leg.try(:workflow_default?)
+            # The import's own workflows are gone by now, so any left is from outside this import too
+            next if op_leg.is_a?(Status) && op_leg.workflow_count.positive?
 
             Rails.logger.debug { "Deleting #{ref.op_entity_class}" }
             destroy_with_own_workflows(op_leg)

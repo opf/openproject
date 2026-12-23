@@ -252,6 +252,19 @@ RSpec.describe Import::JiraRevertImportJob do
       end
     end
 
+    context "when a workflow outside the import has transitions to the imported status" do
+      let!(:transition) { create(:status_transition, new_status: status) }
+
+      it "keeps the status and the transitions and deletes the rest" do
+        job.send(:delete_types_statuses_and_issue_priorities)
+
+        expect(Status).to exist(status.id)
+        expect(Workflows::StatusTransition).to exist(transition.id)
+        expect(Type).not_to exist(type.id)
+        expect(IssuePriority).not_to exist(priority.id)
+      end
+    end
+
     context "when a type existed before the import" do
       let!(:pre_existing_type) { create(:type) }
 
