@@ -67,6 +67,27 @@ RSpec.describe Repository::Git, "with a local directory" do
       it_behaves_like "points into the checkout directory"
     end
 
+    context "with a file URL with a percent-encoded separator" do
+      let(:url) { "file://#{workdir}%2fcheckouts/sample/g" }
+
+      it_behaves_like "points into the checkout directory"
+    end
+
+    context "with a file URL with percent-encoded dot segments" do
+      let(:url) { "file://#{workdir}/%2e%2e/#{File.basename(workdir)}/checkouts/sample/g" }
+
+      it_behaves_like "points into the checkout directory"
+    end
+
+    context "with a file URL that encodes the path into the authority" do
+      let(:url) { "file://#{git_dir.gsub('/', '%2f')}" }
+
+      it "is invalid" do
+        expect(instance).not_to be_valid
+        expect(instance.errors.details[:url]).to include(error: :invalid, value: url)
+      end
+    end
+
     context "with a relative path outside of the managed directories" do
       let(:url) { "../external/repo.git" }
 
@@ -125,6 +146,14 @@ RSpec.describe Repository::Git, "with a local directory" do
     it "does not run a diff program configured in the repository for an annotation" do
       expect(adapter.annotate("f.txt")).to be_present
       expect(File).not_to exist(marker)
+    end
+
+    context "with an authority in front of the path" do
+      let(:adapter) { OpenProject::SCM::Adapters::Git.new("//example.com#{git_dir}", nil, nil, nil, "UTF-8", "sample") }
+
+      it "does not open the repository at the path without the authority" do
+        expect { adapter.branches }.to raise_error(OpenProject::SCM::Exceptions::CommandFailed)
+      end
     end
   end
 end
