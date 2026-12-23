@@ -1099,9 +1099,6 @@ en:
             assigned_to:
               does_not_exist: "The specified assignee does not exist."
               format: "%{message}"
-            category:
-              does_not_exist: "The specified category does not exist."
-              only_same_project_categories_allowed: "The category of a work package must be within the same project as the work package."
             done_ratio:
               cannot_be_set_when_work_is_zero: "cannot be set when Work is 0h"
               does_not_match_work_and_remaining_work: "does not match Work and Remaining work"
@@ -1171,7 +1168,6 @@ en:
             type:
               cannot_be_milestone_due_to_children: "cannot be a milestone because this work package has children."
           categories_only_allow_single_value: "Categories can only hold a single value."
-          category_and_categories_mutually_exclusive: "Category and categories cannot be set to different values at the same time."
           is_not_a_valid_target_for_time_entries: "Work package #%{id} is not a valid target for reassigning the time entries."
           readonly_status: "The work package is in a readonly status so its attributes cannot be changed."
           target_versions_only_allow_single_value: "Target Versions can only hold a single value."
