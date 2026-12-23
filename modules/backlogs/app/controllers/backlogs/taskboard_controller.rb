@@ -31,6 +31,8 @@ module Backlogs
   class TaskboardController < BaseController
     menu_item :backlogs
 
+    before_action :deny_leftover_sprint
+
     def show
       @board = @sprint.task_board_for(@project)
 

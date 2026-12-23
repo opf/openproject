@@ -70,6 +70,21 @@ RSpec.describe Backlogs::TaskboardController do
       end
     end
 
+    context "for a leftover sprint with a board" do
+      let(:permissions) { %i[view_sprints view_work_packages] }
+      let(:sprint) { create(:sprint, :active, project: create(:project)) }
+
+      before do
+        create(:work_package, project:, sprint:)
+        board.update!(linked: sprint)
+        get :show, params: { project_id: project.identifier, sprint_id: sprint.id }
+      end
+
+      it "returns not found" do
+        expect(response).to have_http_status :not_found
+      end
+    end
+
     context "when the board does not exist" do
       let(:permissions) { %i[view_sprints view_work_packages] }
 

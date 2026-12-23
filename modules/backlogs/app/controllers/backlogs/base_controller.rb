@@ -52,5 +52,9 @@ module Backlogs
 
       @sprint = Sprint.for_project(@project).visible.find(@sprint_id)
     end
+
+    def deny_leftover_sprint
+      deny_access(not_found: true) if @sprint&.leftover_in?(@project)
+    end
   end
 end

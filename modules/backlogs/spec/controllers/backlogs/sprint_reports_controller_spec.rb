@@ -49,6 +49,30 @@ RSpec.describe Backlogs::SprintReportsController do
       expect(assigns(:sprint)).to eq(sprint)
     end
 
+    context "for a leftover sprint" do
+      let(:sprint) { create(:sprint, :active, project: create(:project)) }
+
+      before { create(:work_package, project:, sprint:) }
+
+      it "responds with not_found" do
+        get :show, params: { project_id: project.id, sprint_id: sprint.id }
+
+        expect(response).to have_http_status :not_found
+      end
+    end
+
+    context "for a completed sprint of another project that holds work packages of the project" do
+      let(:sprint) { create(:sprint, :completed, project: create(:project)) }
+
+      before { create(:work_package, project:, sprint:) }
+
+      it "responds with success" do
+        get :show, params: { project_id: project.id, sprint_id: sprint.id }
+
+        expect(response).to have_http_status :ok
+      end
+    end
+
     context "without the 'view_sprints' permission" do
       let(:permissions) { %i[view_work_packages show_board_views] }
 

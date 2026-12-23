@@ -29,6 +29,8 @@
 
 module Backlogs
   class SprintReportsController < BaseController
+    before_action :deny_leftover_sprint
+
     current_menu_item %i[show] do
       :all_sprints
     end
