@@ -11,15 +11,15 @@ hy:
         enabled: Միացված
         events: Իրադարձություններ
         projects: Միացված նախագծեր
-        secret: Ստորագրության գաղտնիք
+        secret: Ստորագրության գաղտնի բանալի
         url: Տվյալների URL
     models:
       webhooks/log:
-        one: Webhook log
-        other: Webhook logs
+        one: Վեբհուկի մատյան
+        other: Վեբհուկների մատյաններ
       webhooks/webhook:
-        one: Webhook
-        other: Webhooks
+        one: Վեբհուկ
+        other: Վեբհուկներ
   plugin_openproject_webhooks:
     description: Ապահովում է հավելումների API՝ OpenProject-ի վեբհուկներին աջակցելու համար՝ երրորդ կողմերի հետ ավելի լավ ինտեգրացիայի նպատակով։
     name: OpenProject-ի վեբհուկներ
@@ -64,7 +64,7 @@ hy:
       label_add_new: Ավելացնել նոր վեբհուկ
       label_edit: Խմբագրել վեբհուկը
       label_x_events:
-        one: "%{count} event"
+        one: "%{count} իրադարձություն"
         other: "%{count} իրադարձություն"
         zero: Իրադարձություններ չկան
       no_results_table: Վեբհուկներ դեռ սահմանված չեն։

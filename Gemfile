@@ -252,8 +252,8 @@ gem "opentelemetry-instrumentation-rails", require: false
 gem "opentelemetry-instrumentation-rake", require: false
 gem "opentelemetry-instrumentation-redis", require: false
 
-gem "openproject-octicons", "~>19.38.0"
-gem "openproject-octicons_helper", "~>19.38.0"
+gem "openproject-octicons", "~>19.40.0"
+gem "openproject-octicons_helper", "~>19.40.0"
 gem "openproject-primer_view_components", "~> 0.98.3"
 gem "view_component", "~> 4.25.0"
 

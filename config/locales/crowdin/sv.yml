@@ -1864,7 +1864,10 @@ sv:
             title: Hämtar metadata om de valda projekten
           JiraRevertImportJob:
             title: Återställer den här importen från Jira
-        project_identifier_taken: 'Du försöker importera ett projekt med en identifierare som redan används: %{taken_identifier}. Uppdatera projektidentifieraren i Jira och klicka sedan på Försök igen.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Typen ”%{type}” tillåter inte projektspecifika varianter. Tillåt dem i typens inställningar och försök sedan importera igen.
         remove_error: En Jira-importkörning kan inte tas bort medan den körs
         side_panel:

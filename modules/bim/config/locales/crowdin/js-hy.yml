@@ -16,7 +16,7 @@ hy:
       viewpoint: Դիտակետ
     ifc_models:
       empty_warning: Այս նախագիծը դեռ չունի IFC մոդելներ։
-      keyboard_input_disabled: Դիտիչը ստեղնաշարային կառավարում չունի։ Սեղմեք դիտիչի վրա՝ ստեղնաշարային կառավարումը դիտիչին փոխանցելու համար։
+      keyboard_input_disabled: Դիտիչը դեռ չի կառավարվում ստեղնաշարով։ Սեղմեք դիտիչի վրա՝ ստեղնաշարով կառավարումն ակտիվացնելու համար։
       models:
         ifc_models: IFC մոդելներ
       use_this_link_to_manage: Օգտագործեք այս հղումը Ձեր IFC մոդելները վերբեռնելու և կառավարելու համար
@@ -25,5 +25,5 @@ hy:
         split_cards: Դիտիչ և քարտեր
         viewer: Դիտիչ
     revit:
-      revit_add_in: Revit Add-In
+      revit_add_in: Revit-ի հավելում
       revit_add_in_settings: Revit Add-In-ի կարգավորումներ

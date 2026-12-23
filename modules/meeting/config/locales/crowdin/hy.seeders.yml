@@ -13,18 +13,18 @@ hy:
           meeting_agenda_items:
             item_0:
               title: Բարի լուր
-              notes: What went well this week?
+              notes: Ի՞նչն է լավ ստացվել այս շաբաթ։
             item_1:
-              title: Team updates
-              notes: News and focused topics for the upcoming week.
+              title: Թիմի նորությունները
+              notes: Նորություններ և առաջիկա շաբաթվա հիմնական թեմաները։
             item_2:
-              notes: "**Today's topic**: Organizing the open-source conference."
+              notes: "**Այսօրվա թեման**՝ բաց կոդով ծրագրաշարի համաժողովի կազմակերպում։"
             item_3:
-              title: Review of quarterly goals
-              notes: Assessing the status and progress of the defined quarterly goals.
+              title: Եռամսյակային նպատակների վերանայում
+              notes: Եռամսյակի համար սահմանված նպատակների իրականացման վիճակի և առաջընթացի գնահատում։
             item_4:
-              title: Core values feedback
-              notes: Highlight employees who have lived the core values this week.
+              title: Հետադարձ կապ հիմնական արժեքների վերաբերյալ
+              notes: Առանձնացրեք այն աշխատակիցներին, որոնք այս շաբաթ իրենց գործունեությամբ դրսևորել են մեր հիմնական արժեքները։
             item_5:
-              title: General topics
-              notes: Solving or discussing topics together.
+              title: Ընդհանուր թեմաներ
+              notes: Հարցերի համատեղ քննարկում կամ լուծում։

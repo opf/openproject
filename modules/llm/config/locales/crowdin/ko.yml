@@ -211,6 +211,10 @@ ko:
       toggle_automatic_indexing:
         disabled: "'%{title}' 자동 색인 생성이 비활성화되었습니다."
         enabled: "'%{title}' 자동 색인 생성이 활성화되었습니다."
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: LLM 기능을 켜고 추론 제공자에 연결해야 합니다. 먼저 여기에서 설정하세요.
       form:

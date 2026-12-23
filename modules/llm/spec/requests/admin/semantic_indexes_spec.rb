@@ -59,6 +59,17 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     end
   end
 
+  describe "with the LLM features switched off", with_settings: { llm_features_enabled: false } do
+    it "redirects the actions to the LLM settings without creating" do
+      get new_dialog_semantic_indexes_path
+      expect(response).to redirect_to(llm_connection_path)
+      expect(flash[:notice]).to eq(I18n.t("admin.llm_connections.disabled_notice"))
+
+      expect { post semantic_indexes_path, params: valid_params }.not_to change(SemanticIndex, :count)
+      expect(response).to redirect_to(llm_connection_path)
+    end
+  end
+
   describe "with the semantic search flag on but pgvector unavailable" do
     before { allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false) }
 
@@ -143,6 +154,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
                                          text: I18n.t("admin.semantic_indexes.box.empty_title"))
       expect(page).to have_test_selector("llm-semantic-index--box",
                                          text: I18n.t("admin.semantic_indexes.box.empty_description"))
+      expect(page).to have_no_test_selector("semantic-search-llm-disabled-banner")
     end
 
     it "lists the page in the sidebar between the text assistant and MCP",
@@ -182,12 +194,26 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response).to have_http_status(:not_found)
     end
 
-    it "sends the administrator to the LLM settings while the features are off",
-       with_settings: { llm_features_enabled: false } do
-      get semantic_search_path
+    context "when the LLM features are switched off", with_settings: { llm_features_enabled: false } do
+      it "renders the page with a disabled warning instead of redirecting to the LLM connection settings" do
+        get semantic_search_path
 
-      expect(response).to redirect_to(llm_connection_path)
-      expect(flash[:notice]).to eq(I18n.t("admin.llm_connections.disabled_notice"))
+        expect(response).to have_http_status(:ok)
+        expect(page).to have_test_selector("semantic-search-llm-disabled-banner")
+        expect(page).to have_link(I18n.t("admin.semantic_searches.show.llm_disabled_button"), href: llm_connection_path)
+        expect(page).to have_no_test_selector("llm-semantic-index--box")
+      end
+
+      context "without an enterprise token", with_ee: false do
+        it "renders the enterprise banner" do
+          get semantic_search_path
+
+          expect(response).to have_http_status(:ok)
+          expect(page).to have_test_selector("op-enterprise-banner")
+          expect(page).to have_no_test_selector("llm-semantic-index--box")
+          expect(page).to have_no_test_selector("semantic-search-llm-disabled-banner")
+        end
+      end
     end
   end
 

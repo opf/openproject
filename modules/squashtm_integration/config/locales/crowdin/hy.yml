@@ -3,174 +3,174 @@ hy:
   activerecord:
     attributes:
       squashtm_integration/project_link:
-        project: Project
-        squashtm_project: SquashTM project
+        project: Նախագիծ
+        squashtm_project: SquashTM նախագիծ
       squashtm_integration/server:
-        api_token: API token
-        base_url: SquashTM URL
+        api_token: API թոքեն
+        base_url: SquashTM-ի URL
       squashtm_integration/work_package_link:
-        squashtm_requirement: SquashTM requirement
-        work_package: Work package
+        squashtm_requirement: SquashTM-ի պահանջ
+        work_package: Աշխատանքային փաթեթ
     errors:
       models:
         squashtm_integration/project_link:
           attributes:
             base:
-              project_already_linked: The project is already linked to a SquashTM project.
-              squashtm_project_not_found: The SquashTM project %{squashtm_project_id} does not exist or is not visible to the SquashTM account used by OpenProject.
-              squashtm_project_unavailable: The SquashTM project %{squashtm_project_id} could not be verified because the SquashTM server is not reachable. Please try again later.
-              squashtm_server_not_configured: No SquashTM server is configured. Please contact your instance administrator.
+              project_already_linked: Նախագիծն արդեն կապված է SquashTM նախագծի հետ։
+              squashtm_project_not_found: SquashTM-ի %{squashtm_project_id} նախագիծը գոյություն չունի կամ տեսանելի չէ OpenProject-ի օգտագործած SquashTM հաշվին։
+              squashtm_project_unavailable: Չհաջողվեց ստուգել SquashTM-ի %{squashtm_project_id} նախագիծը, քանի որ SquashTM սերվերն անհասանելի է։ Փորձեք ավելի ուշ։
+              squashtm_server_not_configured: SquashTM սերվեր կազմաձևված չէ։ Դիմեք Ձեր համակարգի ադմինիստրատորին։
               work_packages_linked:
-                one: 1 work package is still linked to a SquashTM requirement. Remove its link to unlink the project.
-                other: "%{count} work packages are still linked to SquashTM requirements. Remove their links to unlink the project."
+                one: 1 աշխատանքային փաթեթ դեռ կապված է SquashTM-ի պահանջի հետ։ Նախագծի կապը խզելու համար նախ հեռացրեք այդ կապը։
+                other: "%{count} աշխատանքային փաթեթ դեռ կապված է SquashTM-ի պահանջների հետ։ Նախագծի կապը խզելու համար նախ հեռացրեք այդ կապերը։"
         squashtm_integration/server:
           attributes:
             base:
-              api_token_rejected: The SquashTM server rejected the API token.
-              base_url_cannot_be_connected_to: The SquashTM server at %{url} could not be reached. Please ensure it is running and reachable from OpenProject.
-              base_url_invalid: The SquashTM URL %{url} is not a valid URL.
-              base_url_not_squashtm: The server at %{url} did not answer like a SquashTM server. Please check that the URL includes the SquashTM context path (for example https://squashtm.example.com/squash).
-              base_url_request_timed_out: The SquashTM server at %{url} did not respond in time. Please ensure it is reachable and not overloaded.
-              base_url_server_error: The SquashTM server at %{url} responded with an error (HTTP %{status}). Please ensure it is running and healthy.
-              base_url_ssl_error: The SquashTM server at %{url} could not be reached over a secure connection. Please check its TLS certificate.
-              base_url_ssrf_filtered: The SquashTM URL %{url} resolves to a blocked address. If the server runs on an internal network, allow its IP via the %{env_name} environment variable.
-              singleton: Only one SquashTM server can be configured.
-              squashtm_version_unsupported: The SquashTM server runs version %{version}, but version %{minimum} or newer is required.
+              api_token_rejected: SquashTM սերվերը մերժեց API թոքենը։
+              base_url_cannot_be_connected_to: Չհաջողվեց կապ հաստատել %{url} հասցեի SquashTM սերվերի հետ։ Համոզվեք, որ այն աշխատում է և հասանելի է OpenProject-ից։
+              base_url_invalid: SquashTM-ի %{url} URL-ն անվավեր է։
+              base_url_not_squashtm: "%{url} հասցեի սերվերի պատասխանը չի համապատասխանում SquashTM սերվերի ակնկալվող պատասխանին։ Ստուգեք՝ արդյոք URL-ը ներառում է SquashTM-ի համատեքստի ուղին (օրինակ՝ https://squashtm.example.com/squash)։"
+              base_url_request_timed_out: "%{url} հասցեի SquashTM սերվերը ժամանակին չի պատասխանել։ Համոզվեք, որ այն հասանելի է և գերբեռնված չէ։"
+              base_url_server_error: "%{url} հասցեի SquashTM սերվերը սխալ է վերադարձրել (HTTP %{status})։ Համոզվեք, որ այն միացված է և նորմալ է աշխատում։"
+              base_url_ssl_error: Չհաջողվեց անվտանգ կապ հաստատել %{url} հասցեի SquashTM սերվերի հետ։ Ստուգեք դրա TLS վկայագիրը։
+              base_url_ssrf_filtered: SquashTM-ի %{url} URL-ը համապատասխանում է արգելափակված հասցեի։ Եթե սերվերն աշխատում է ներքին ցանցում, թույլատրեք դրա IP հասցեն %{env_name} միջավայրի փոփոխականի միջոցով։
+              singleton: Կարելի է կազմաձևել միայն մեկ SquashTM սերվեր։
+              squashtm_version_unsupported: SquashTM սերվերն աշխատում է %{version} տարբերակով, մինչդեռ պահանջվում է %{minimum} կամ ավելի նոր տարբերակ։
         squashtm_integration/work_package_link:
           attributes:
             base:
-              squashtm_project_not_linked: This project is not linked to a SquashTM project.
-              squashtm_requirement_not_found: The SquashTM requirement %{squashtm_requirement_id} does not exist or is not visible to the SquashTM account used by OpenProject.
-              squashtm_requirement_not_in_linked_project: The SquashTM requirement %{squashtm_requirement_id} does not belong to the SquashTM project linked to this project.
-              squashtm_requirement_unavailable: The SquashTM requirement %{squashtm_requirement_id} could not be verified because the SquashTM server is not reachable. Please try again later.
-              squashtm_server_not_configured: No SquashTM server is configured. Please contact your instance administrator.
-              work_package_already_linked: The work package is already linked to a SquashTM requirement.
+              squashtm_project_not_linked: Այս նախագիծը կապված չէ SquashTM նախագծի հետ։
+              squashtm_requirement_not_found: SquashTM-ի %{squashtm_requirement_id} պահանջը գոյություն չունի կամ տեսանելի չէ OpenProject-ի օգտագործած SquashTM հաշվին։
+              squashtm_requirement_not_in_linked_project: SquashTM-ի %{squashtm_requirement_id} պահանջը չի պատկանում այս նախագծի հետ կապված SquashTM նախագծին։
+              squashtm_requirement_unavailable: Չհաջողվեց ստուգել SquashTM-ի %{squashtm_requirement_id} պահանջը, քանի որ SquashTM սերվերն անհասանելի է։ Փորձեք ավելի ուշ։
+              squashtm_server_not_configured: SquashTM սերվեր կազմաձևված չէ։ Դիմեք Ձեր համակարգի ադմինիստրատորին։
+              work_package_already_linked: Աշխատանքային փաթեթն արդեն կապված է SquashTM-ի պահանջի հետ։
   journals:
     cause_descriptions:
       squashtm_requirement: "%{name}"
       squashtm_requirement_id_only: ID %{id}
       squashtm_requirement_with_reference: "%{reference} – %{name}"
     caused_changes:
-      squashtm_requirement_linked: 'SquashTM requirement linked:'
-      squashtm_requirement_unlinked: 'SquashTM requirement unlinked:'
-  permission_manage_squashtm_integration: Manage SquashTM integration
-  permission_manage_squashtm_requirements: Manage SquashTM requirements
-  permission_view_squashtm: View SquashTM
+      squashtm_requirement_linked: Կապվել է SquashTM-ի պահանջը՝
+      squashtm_requirement_unlinked: Հեռացվել է SquashTM-ի պահանջի հետ կապը՝
+  permission_manage_squashtm_integration: Կառավարել SquashTM-ի ինտեգրումը
+  permission_manage_squashtm_requirements: Կառավարել SquashTM-ի պահանջները
+  permission_view_squashtm: Դիտել SquashTM-ը
   project_module_squashtm: SquashTM
   squashtm_integration:
     admin:
       delete_server_dialog_component:
-        description: Work packages will no longer show SquashTM test results until a server is configured again.
-        heading: Delete the SquashTM server configuration?
-        title: Delete SquashTM server
+        description: Աշխատանքային փաթեթներում այլևս չեն ցուցադրվի SquashTM-ի թեստերի արդյունքները, քանի դեռ սերվերը կրկին չի կազմաձևվել։
+        heading: Ջնջե՞լ SquashTM սերվերի կազմաձևը։
+        title: Ջնջել SquashTM սերվերը
       server_form:
-        api_token_caption: A personal API token of the SquashTM account OpenProject uses. Everything this account can read in SquashTM can be shown in OpenProject.
-        api_token_caption_stored: A token is stored. Leave this field empty to keep it, or enter a new token to replace it.
-        base_url_caption: The address of the SquashTM server, including its context path.
+        api_token_caption: OpenProject-ի օգտագործած SquashTM հաշվի անձնական API թոքենը։ Բոլոր տվյալները, որոնք այս հաշիվը կարող է կարդալ SquashTM-ում, կարող են ցուցադրվել OpenProject-ում։
+        api_token_caption_stored: Թոքենը պահպանված է։ Այն պահելու համար դաշտը թողեք դատարկ, իսկ փոխարինելու համար մուտքագրեք նոր թոքեն։
+        base_url_caption: SquashTM սերվերի հասցեն՝ ներառյալ համատեքստի ուղին։
       servers:
         show:
-          description: Connect OpenProject to a SquashTM server to show test cases, executions and results on work packages.
-          linked_html: OpenProject is linked to the SquashTM server at %{url}.
-          test_connection: Test connection
-          testing_connection: Testing connection...
+          description: Միացրեք OpenProject-ը SquashTM սերվերին՝ աշխատանքային փաթեթներում թեստային սցենարները, դրանց կատարումներն ու արդյունքները ցուցադրելու համար։
+          linked_html: OpenProject-ը կապված է %{url} հասցեի SquashTM սերվերի հետ։
+          test_connection: Ստուգել կապը
+          testing_connection: Կապը ստուգվում է...
           title: SquashTM
-          unlink: Unlink
+          unlink: Խզել կապը
         test_connection:
-          failure: 'The connection to SquashTM failed: %{reason}'
-          success: The connection to SquashTM was successful.
+          failure: Չհաջողվեց կապ հաստատել SquashTM-ի հետ՝ %{reason}
+          success: SquashTM-ի հետ կապը հաջողությամբ հաստատվեց։
         update:
-          connection_warning: 'The settings were saved, but the connection to SquashTM failed: %{reason}'
+          connection_warning: Կարգավորումները պահպանվեցին, սակայն չհաջողվեց կապ հաստատել SquashTM-ի հետ՝ %{reason}
     execution_statuses:
-      blocked: Blocked
-      cancelled: Cancelled
-      error: Error
-      failure: Failed
-      not_executed: Not executed
-      not_found: Not found
-      not_run: Not run
-      ready: Ready
-      running: Running
-      settled: Settled
-      skipped: Skipped
-      success: Passed
-      untestable: Untestable
-      warning: Warning
+      blocked: Արգելափակված
+      cancelled: Չեղարկված
+      error: Սխալ
+      failure: Ձախողված
+      not_executed: Չի կատարվել
+      not_found: Չի գտնվել
+      not_run: Չի գործարկվել
+      ready: Պատրաստ է
+      running: Կատարվում է
+      settled: Կարգավորված է
+      skipped: Բաց թողնված
+      success: Հաջողված
+      untestable: Հնարավոր չէ թեստավորել
+      warning: Նախազգուշացում
     project_settings:
       delete_project_link_dialog_component:
-        confirm: Unlink
-        description: Work packages of this project will no longer show SquashTM test results.
-        heading: Unlink the SquashTM project %{name}?
-        no_work_packages_linked: No work package is currently linked to a SquashTM requirement.
-        title: Unlink SquashTM project
+        confirm: Խզել կապը
+        description: Այս նախագծի աշխատանքային փաթեթներում այլևս չեն ցուցադրվի SquashTM-ի թեստերի արդյունքները։
+        heading: Խզե՞լ կապը SquashTM-ի «%{name}» նախագծի հետ։
+        no_work_packages_linked: Այս պահին որևէ աշխատանքային փաթեթ կապված չէ SquashTM-ի պահանջի հետ։
+        title: Խզել կապը SquashTM նախագծի հետ
         unlink_work_packages:
-          one: Remove the SquashTM requirement link and unlink project
-          other: Remove all %{count} SquashTM requirement links and unlink project
+          one: Հեռացնել SquashTM-ի պահանջի հետ կապը և խզել նախագծի կապը
+          other: Հեռացնել SquashTM-ի պահանջների հետ բոլոր %{count} կապերը և խզել նախագծի կապը
       linked_project_component:
-        linked_to_html: This project is linked to the SquashTM project %{name}.
-        unlink: Unlink
+        linked_to_html: Այս նախագիծը կապված է SquashTM-ի «%{name}» նախագծի հետ։
+        unlink: Խզել կապը
       linked_work_packages_component:
         linked:
-          one: '1 work package is still linked to a SquashTM requirement:'
-          other: "%{count} work packages are still linked to SquashTM requirements:"
+          one: 1 աշխատանքային փաթեթ դեռ կապված է SquashTM-ի պահանջի հետ՝
+          other: "%{count} աշխատանքային փաթեթ դեռ կապված է SquashTM-ի պահանջների հետ՝"
         more:
-          one: and 1 more work package
-          other: and %{count} more work packages
+          one: և ևս 1 աշխատանքային փաթեթ
+          other: և ևս %{count} աշխատանքային փաթեթ
       project_link_form:
-        squashtm_project_caption: Only projects visible to the SquashTM account used by OpenProject are listed.
-        squashtm_project_prompt: Select a SquashTM project
+        squashtm_project_caption: Ցուցակում ներառված են միայն այն նախագծերը, որոնք տեսանելի են OpenProject-ի օգտագործած SquashTM հաշվին։
+        squashtm_project_prompt: Ընտրեք SquashTM նախագիծ
       project_links:
         destroy:
-          success: The SquashTM project was unlinked.
+          success: SquashTM նախագծի հետ կապը խզվեց։
         show:
-          description: Link this project to a SquashTM project to show its test cases, executions and results on work packages.
-          not_linked: This project is not linked to a SquashTM project.
+          description: Կապեք այս նախագիծը SquashTM նախագծի հետ՝ աշխատանքային փաթեթներում դրա թեստային սցենարները, դրանց կատարումներն ու արդյունքները ցուցադրելու համար։
+          not_linked: Այս նախագիծը կապված չէ SquashTM նախագծի հետ։
       status_banner_component:
-        linked_project_missing: The linked SquashTM project %{name} is no longer visible in SquashTM. It may have been deleted, or the SquashTM account used by OpenProject may have lost access to it.
-        projects_unavailable: The SquashTM projects could not be loaded because the SquashTM server is not reachable. Please try again later or contact your instance administrator.
-        server_not_configured: No SquashTM server is configured for this OpenProject instance. Please contact your instance administrator to set up the SquashTM integration.
+        linked_project_missing: Կապված «%{name}» նախագիծն այլևս տեսանելի չէ SquashTM-ում։ Հնարավոր է՝ այն ջնջվել է, կամ OpenProject-ի օգտագործած SquashTM հաշիվը կորցրել է դրա հասանելիությունը։
+        projects_unavailable: Չհաջողվեց բեռնել SquashTM նախագծերը, քանի որ SquashTM սերվերն անհասանելի է։ Փորձեք ավելի ուշ կամ դիմեք Ձեր համակարգի ադմինիստրատորին։
+        server_not_configured: Այս OpenProject համակարգի համար SquashTM սերվեր կազմաձևված չէ։ SquashTM-ի ինտեգրումը կարգավորելու համար դիմեք Ձեր համակարգի ադմինիստրատորին։
     requirement_statuses:
-      approved: Approved
-      obsolete: Obsolete
-      under_review: Under review
-      work_in_progress: Work in progress
+      approved: Հաստատված է
+      obsolete: Հնացած է
+      under_review: Վերանայման փուլում է
+      work_in_progress: Աշխատանքն ընթացքի մեջ է
     work_package_tab:
       delete_requirement_link_dialog_component:
-        confirm: Unlink
-        description: The test cases of this requirement will no longer be shown on this work package.
-        heading: Unlink the SquashTM requirement %{name}?
-        title: Unlink SquashTM requirement
+        confirm: Խզել կապը
+        description: Այս պահանջի թեստային սցենարներն այլևս չեն ցուցադրվի այս աշխատանքային փաթեթում։
+        heading: Խզե՞լ կապը SquashTM-ի «%{name}» պահանջի հետ։
+        title: Խզել կապը SquashTM-ի պահանջի հետ
       lazy_frame_component:
-        loading: Loading from SquashTM…
+        loading: Տվյալները բեռնվում են SquashTM-ից…
       linked_requirement_component:
         no_test_cases:
-          description: No test case in SquashTM verifies this requirement yet.
-          title: No test cases
-        requirement: Requirement
-        requirement_missing: The linked SquashTM requirement is no longer visible in SquashTM. It may have been deleted, or the SquashTM account used by OpenProject may have lost access to it.
-        test_cases: Test cases
-        unavailable: The test cases could not be loaded because the SquashTM server is not reachable. Please try again later.
+          description: SquashTM-ում դեռ չկա այս պահանջը ստուգող թեստային սցենար։
+          title: Թեստային սցենարներ չկան
+        requirement: Պահանջ
+        requirement_missing: Կապված պահանջն այլևս տեսանելի չէ SquashTM-ում։ Հնարավոր է՝ այն ջնջվել է, կամ OpenProject-ի օգտագործած SquashTM հաշիվը կորցրել է դրա հասանելիությունը։
+        test_cases: Թեստային սցենարներ
+        unavailable: Չհաջողվեց բեռնել թեստային սցենարները, քանի որ SquashTM սերվերն անհասանելի է։ Փորձեք ավելի ուշ։
       no_server_component:
-        admin_description: No SquashTM server is configured for this OpenProject instance. Configure one in the administration to show SquashTM test results here.
-        configure: Configure SquashTM
-        description: No SquashTM server is configured for this OpenProject instance. Please contact your instance administrator to set up the SquashTM integration.
-        heading: SquashTM is not available
+        admin_description: Այս OpenProject համակարգի համար SquashTM սերվեր կազմաձևված չէ։ SquashTM-ի թեստերի արդյունքներն այստեղ ցուցադրելու համար կազմաձևեք սերվերը կառավարման բաժնում։
+        configure: Կազմաձևել SquashTM-ը
+        description: Այս OpenProject համակարգի համար SquashTM սերվեր կազմաձևված չէ։ SquashTM-ի ինտեգրումը կարգավորելու համար դիմեք Ձեր համակարգի ադմինիստրատորին։
+        heading: SquashTM-ն անհասանելի է
       not_linked_component:
         blankslate:
-          description: Link a SquashTM requirement to see its test cases and their latest results here.
-          heading: No SquashTM requirement linked
-        requirement: Requirement
+          description: Կապեք SquashTM-ի պահանջը՝ այստեղ դրա թեստային սցենարներն ու վերջին արդյունքները տեսնելու համար։
+          heading: SquashTM-ի հետ կապված պահանջ չկա
+        requirement: Պահանջ
       project_not_linked_component:
-        configure: Link SquashTM project
-        description: This project is not linked to a SquashTM project yet. Please contact a project administrator to set up the link.
-        heading: No SquashTM project linked
-        manager_description: Link this project to a SquashTM project to link its requirements to work packages.
+        configure: Կապել SquashTM նախագիծը
+        description: Այս նախագիծը դեռ կապված չէ SquashTM նախագծի հետ։ Կապը կարգավորելու համար դիմեք նախագծի ադմինիստրատորին։
+        heading: Կապված SquashTM նախագիծ չկա
+        manager_description: Կապեք այս նախագիծը SquashTM նախագծի հետ, որպեսզի կարողանաք դրա պահանջները կապել աշխատանքային փաթեթներին։
       requirement_component:
-        unlink: Unlink
+        unlink: Խզել կապը
       requirement_link_form:
-        prompt: Select a SquashTM requirement
-        submit: Link requirement
+        prompt: Ընտրեք SquashTM-ի պահանջ
+        submit: Կապել պահանջը
       requirement_link_form_component:
-        requirements_unavailable: The SquashTM requirements could not be loaded because the SquashTM server is not reachable. Please try again later.
+        requirements_unavailable: Չհաջողվեց բեռնել SquashTM-ի պահանջները, քանի որ SquashTM սերվերն անհասանելի է։ Փորձեք ավելի ուշ։
       test_case_component:
-        last_execution: Last executed by %{user} on %{date_time}
-        not_executed: Not executed yet
+        last_execution: Վերջին անգամ կատարել է %{user} օգտատերը՝ %{date_time}
+        not_executed: Դեռ չի կատարվել

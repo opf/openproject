@@ -215,6 +215,10 @@ fa:
       toggle_automatic_indexing:
         disabled: نمایه‌سازی خودکار «%{title}» غیرفعال شد.
         enabled: نمایه‌سازی خودکار «%{title}» فعال شد.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: ابتدا در همین بخش قابلیت‌های LLM را فعال و به یک ارائه‌دهنده خدمات استنتاج متصل کنید.
       form:

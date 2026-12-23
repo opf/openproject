@@ -1864,7 +1864,10 @@ de:
             title: Meta-Daten der ausgewählten Projekte abrufen
           JiraRevertImportJob:
             title: Import wird rückgängig gemacht
-        project_identifier_taken: 'Sie versuchen ein Projekt mit einem bereits verwendeten Identifikator zu importieren: %{taken_identifier}. Bitte aktualisieren Sie die Projektkennung in Jira und klicken Sie dann auf Wiederholen.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Der Typ „%{type}“ lässt keine projektspezifischen Varianten zu. Aktivieren Sie diese in den Einstellungen des Typs und versuchen Sie den Import anschließend erneut.
         remove_error: Ein Jira-Import kann nicht entfernt werden während er läuft
         side_panel:
