@@ -44,8 +44,9 @@ module McpTools
       properties: {
         id: {
           type: %i[number array],
-          description: "The ID of the custom field that shall be fetched. Can also be an array of IDs to fetch " \
-                       "multiple custom fields at once."
+          items: { type: "number" },
+          description: "The ID of the custom field that shall be fetched. " \
+                       "Pass a list of IDs to fetch multiple custom fields in a single call."
         },
         name: {
           type: :string,

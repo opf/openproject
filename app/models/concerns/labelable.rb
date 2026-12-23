@@ -36,7 +36,6 @@ module Labelable
     has_many :labelings, as: :labelable, dependent: :delete_all
     has_many :labels, -> { order(:id) }, through: :labelings
 
-    scope :labeled_with, ->(label) { joins(:labelings).where(labelings: { label_id: label }) }
     scope :without_labels, -> { where.not(id: Labeling.where(labelable_type: polymorphic_name).select(:labelable_id)) }
 
     before_save :abort_save_with_label_names

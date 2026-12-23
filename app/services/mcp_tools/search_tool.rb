@@ -29,6 +29,8 @@
 
 module McpTools
   class SearchTool < Base
+    MAX_FILTER_VALUES = 100
+
     class << self
       def pagination_enabled?
         @pagination_enabled || false
@@ -68,6 +70,11 @@ module McpTools
       # Defines a filter for selecting results through input parameters. Only one of filter_proc and filter_class are allowed at
       # the same time. If none is provided, a default where-based filter is created, using name as the filtered attribute name.
       #
+      # Depending on its input schema a parameter takes a single value or a list to match any element of. Sometimes a
+      # the filter behind the search may not properly support it, e.g. NameFilter with the "~" operator would silently
+      # ignore all but the first, so we need to check before advertising a list, because surprising results for the LLM
+      # would be worse.
+      #
       # Filters defined here can later be applied by the tool implementation using #apply_filters.
       #
       # @param name [Symbol] The name of the input parameter used for filtering.
@@ -76,6 +83,7 @@ module McpTools
       # @param operator [String] When using a filter_class, this is the operator that will be used for filtering. Default: "="
       # @param filter_proc [Proc] A callback procedure used for filtering that must accept two arguments:
       #                           The base scope that the filter applies to and the value that's used as a filter input.
+      #
       # @example
       #   filter :id
       #
@@ -106,14 +114,25 @@ module McpTools
     private
 
     def call(page: nil, level_of_detail: "reduced", **filters_and_scope_params)
+      limit_error = filter_value_limit_error(filters_and_scope_params)
+      return limit_error if limit_error
+
       scope_params = filters_and_scope_params.slice(*scope_param_names)
       filters = filters_and_scope_params.except(*scope_param_names).reverse_merge(default_filters)
       base_scope(**scope_params).bind do |scope|
-        filtered = apply_filters(scope, filters)
-        items, total = apply_pagination(filtered, page)
+        items, total = apply_pagination(apply_filters(scope, filters), page)
 
         Success({ items: items.map { |item| apply_lod(format_item(item), level_of_detail:) }, total: })
       end
+    end
+
+    # If the client sends too many (e.g. thousands of) filters, we want to tell that with a proper message instead of a
+    # 500 when postgres rejects the large filter
+    def filter_value_limit_error(filters)
+      name, values = filters.find { |_, list| list.is_a?(Array) && list.size > MAX_FILTER_VALUES }
+      return if name.nil?
+
+      Failure("Filter #{name} accepts at most #{MAX_FILTER_VALUES} values, got #{values.size}.")
     end
 
     def apply_filters(scope, params)

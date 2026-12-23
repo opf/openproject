@@ -47,7 +47,11 @@ module McpTools
       additionalProperties: false,
       properties: {
         name: { type: "string", description: "Name of the portfolio. Accepts partial names, not case-sensitive." },
-        identifier: { type: "string", description: "Portfolio identifier. Case-sensitive, matching exactly." },
+        identifier: {
+          type: %w[string array],
+          items: { type: "string" },
+          description: "Portfolio identifier. Case-sensitive, matching exactly. Pass a list to match several identifiers."
+        },
         status_code: { type: "string", enum: Project.status_codes.keys, description: "The portfolio status." }
       }
     )

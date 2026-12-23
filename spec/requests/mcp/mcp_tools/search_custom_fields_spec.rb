@@ -81,6 +81,16 @@ RSpec.describe McpTools::SearchCustomFields do
     end
   end
 
+  context "when filtering by a list of ids" do
+    let(:call_args) { { id: [custom_field_one.id, custom_field_two.id] } }
+
+    it "finds both custom fields" do
+      mcp_request
+      expect(parsed_results.dig("structuredContent", "items").pluck("id"))
+        .to contain_exactly(custom_field_one.id, custom_field_two.id)
+    end
+  end
+
   context "when filtering by the full custom field name" do
     let(:call_args) { { name: "One custom field" } }
 
