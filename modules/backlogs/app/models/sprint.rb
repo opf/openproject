@@ -38,6 +38,11 @@ class Sprint < ApplicationRecord
            inverse_of: :sprint,
            dependent: :delete_all
 
+  has_many :executions,
+           class_name: "SprintExecution",
+           inverse_of: :sprint,
+           dependent: :delete_all
+
   accepts_nested_attributes_for :goals,
                                 allow_destroy: true,
                                 reject_if: ->(attributes) {
