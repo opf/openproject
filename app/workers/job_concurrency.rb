@@ -36,27 +36,19 @@ module JobConcurrency
 
   ##
   # Run the concurrency check of good_job without actually trying to enqueue it
-  # Will call the provided block in case the job would be cancelled
-  # rubocop:disable-next Metrics/AbcSize, Metrics/PerceivedComplexity
+  # Will call the provided block in case the job would be canceled
+  # Inspired by Concurrency#_good_job_concurrency_before_enqueue
   def check_concurrency
-    enqueue_limit = self.class.good_job_concurrency_config[:enqueue_limit]
-    enqueue_limit = instance_exec(&enqueue_limit) if enqueue_limit.respond_to?(:call)
-    enqueue_limit = nil unless enqueue_limit.present? && (0...Float::INFINITY).cover?(enqueue_limit)
+    concurrency_rules = self.class.good_job_concurrency_rules
 
-    unless enqueue_limit
-      total_limit = self.class.good_job_concurrency_config[:total_limit]
-      total_limit = instance_exec(&total_limit) if total_limit.respond_to?(:call)
-      total_limit = nil unless total_limit.present? && (0...Float::INFINITY).cover?(total_limit)
+    exceeded = nil
+    concurrency_rules.each do |rule|
+      # Evaluates all enqueue time rules, returning non-nil if limits exceed.
+      exceeded = rule.evaluate(self, :enqueue)
+
+      break if exceeded
     end
 
-    limit = enqueue_limit || total_limit
-    # Regression #OP-19861
-    # Count ALL unfinished jobs, including ones currently performing. Excluding
-    # advisory-locked (running) jobs allowed a second settings save while
-    # ApplyWorkingDaysChangeJob was still running; GoodJob then aborted enqueue
-    # of the follow-up job.
-    enqueued_jobs = GoodJob::Job.where(concurrency_key: good_job_concurrency_key).unfinished.count
-
-    yield if limit.present? && enqueued_jobs + 1 > limit
+    yield if exceeded
   end
 end
