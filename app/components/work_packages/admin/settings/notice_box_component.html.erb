@@ -27,7 +27,7 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%= render(Primer::OpenProject::InsetBox.new(**system_arguments)) do |box| %>
-  <% box.with_title(tag: :h4) { heading } %>
+  <% box.with_title(tag: heading_tag) { heading } %>
   <% rows.each do |row| %>
     <%= row %>
   <% end %>

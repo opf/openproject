@@ -179,24 +179,33 @@ RSpec.describe "Open the Repositories tab", :js do
         repositories_tab.wait_for_tab_loaded
       end
 
-      it "shows the repositories tab with an empty message" do
+      it "shows the repositories tab with collapsed sections and an empty message after expansion" do
         tabs.expect_no_counter(repositories_tab_element)
 
+        expect(page).to have_no_text("No issues")
+        expect(page).to have_no_text("No merge requests")
+        expect(page).to have_no_text("No branches")
+        expect(page).to have_no_text("No commits")
+
+        repositories_tab.expand_section("issues")
         expect(page).to have_text("No issues")
         expect(page).to have_css(".octicon-issue-opened")
         expect(page).to have_text("Link an issue by adding the code OP##{work_package.display_id} to " \
                                   "the title or description.")
 
+        repositories_tab.expand_section("merge_requests")
         expect(page).to have_text("No merge requests")
         expect(page).to have_css(".octicon-git-pull-request")
         expect(page).to have_text("Link a merge request by adding the code OP##{work_package.display_id} to " \
                                   "the title or description.")
 
+        repositories_tab.expand_section("branches")
         expect(page).to have_text("No branches")
         expect(page).to have_css(".octicon-git-branch")
         expect(page).to have_text("Link a branch by naming the branch, so that it starts with " \
                                   "#{work_package.type.name.parameterize}/#{branch_id} or only #{branch_id}.")
 
+        repositories_tab.expand_section("commits")
         expect(page).to have_text("No commits")
         expect(page).to have_css(".octicon-git-commit")
         expect(page).to have_text("Link a commit by adding the code OP##{work_package.display_id} or the URL " \

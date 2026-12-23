@@ -104,12 +104,50 @@ if [ -z "$installation_type" ]; then
   ${CLI} config:set OPENPROJECT_INSTALLATION__TYPE=packager
 fi
 
+# Runs a packager rake task, which runs as the app user, and stores the
+# settings it prints (see lib/tasks/packager.rake). The app user may not write
+# the configuration, and root loads it as shell code: accept only the settings
+# these tasks make, with values that cannot break out of their quotes.
+run_packager_rake() {
+  local output status line setting key value pattern
+  output="$(mktemp)"
+  ${CLI} run rake "$@" | tee "$output"
+  status="${PIPESTATUS[0]}"
+  if [ "$status" -ne 0 ]; then
+    rm -f "$output"
+    return "$status"
+  fi
+  while IFS= read -r line; do
+    case "$line" in
+      "OPENPROJECT_PACKAGER_CONFIG_SET "*) ;;
+      *) continue ;;
+    esac
+    setting="${line#OPENPROJECT_PACKAGER_CONFIG_SET }"
+    key="${setting%%=*}"
+    value="${setting#*=}"
+    case "$key" in
+      OPENPROJECT_HTTPS|OPENPROJECT_HSTS) pattern='^(true|false)$' ;;
+      RECOMPILE_RAILS_ASSETS) pattern='^$' ;;
+      OPENPROJECT_HOST__NAME) pattern='^[][A-Za-z0-9._:-]+$' ;;
+      RAILS_RELATIVE_URL_ROOT) pattern='^(/[A-Za-z0-9._~-]+)*$' ;;
+      *) pattern='' ;;
+    esac
+    if [ -z "$pattern" ] || ! printf '%s\n' "$value" | grep -Eq "$pattern"; then
+      echo "Refusing setting from the packager tasks: ${setting}" >&2
+      rm -f "$output"
+      return 1
+    fi
+    ${CLI} config:set "${key}=${value}"
+  done < "$output"
+  rm -f "$output"
+}
+
 # Allow other tasks to run before the environment is loaded
-${CLI} run rake "packager:before_postinstall"
+run_packager_rake "packager:before_postinstall"
 
 # Use the OpenProject internal setup
 ${CLI} run rake "db:migrate"
-${CLI} run rake "db:seed packager:postinstall"
+run_packager_rake "db:seed" "packager:postinstall"
 
 # For some reason RHEL8 creates files with chmod 0600
 find "${APP_HOME}/public" -type f -exec chmod 0644 {} \;

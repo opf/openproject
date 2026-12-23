@@ -29,26 +29,21 @@
 
 module Members
   class DeleteWorkPackageSharesDialogComponent < ::ApplicationComponent # rubocop:disable OpenProject/AddPreviewForViewComponent
-    options :row
+    include OpTurbo::Streamable
+    include Members::MembershipLinks
 
-    delegate :table,
-             :shared_work_packages_count,
-             :all_shared_work_packages_count,
-             :shared_work_packages_link,
-             :all_shared_work_packages_link,
-             :administration_settings_link,
-             :may_manage_user?,
-             to: :row
-
-    delegate :shared_role_id,
-             :shared_role_name,
-             to: :table
+    options :project, :shared_role_id, :shared_role_name
+    options may_manage_user: false
 
     delegate :principal,
              :other_shared_work_packages_count?,
              :direct_shared_work_packages_count?,
              :inherited_shared_work_packages_count?,
              to: :model
+
+    def member = model
+
+    def may_manage_user? = may_manage_user
 
     def paragraph(&) = render(Primer::Beta::Text.new(tag: "p"), &)
     def button(**, &) = render(Primer::Beta::Button.new(**), &)
@@ -67,8 +62,8 @@ module Members
       url_for(
         controller: "/members",
         action: "destroy_by_principal",
-        project_id: row.project,
-        principal_id: row.principal,
+        project_id: project,
+        principal_id: principal,
         work_package_shares_role_id:
       )
     end

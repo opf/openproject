@@ -37,6 +37,7 @@ module Primer
         delegate :builder, :form, :name, :label, :description, :icon, :accept, :preview_url, :preview_class,
                  :preview_data, :filename, :delete_path, :invalid_file_message, :max_size,
                  :file_too_large_message, to: :@input
+        delegate :tag, to: :@view_context
 
         def initialize(input:)
           super()
@@ -60,7 +61,6 @@ module Primer
         def preview_attributes
           {
             class: class_names("FormControl-file-field-preview", preview_class),
-            alt: "",
             src: preview_url,
             data: { "file-field-target": "preview" }.merge(preview_data)
           }.compact

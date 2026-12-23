@@ -65,7 +65,11 @@ module Admin
         end
 
         def is_required # rubocop:disable Naming/PredicatePrefix
-          checkmark(custom_field.is_required?)
+          checkmark(
+            custom_field.is_required?,
+            checked_alt_text: t("custom_fields.is_required"),
+            unchecked_alt_text: t("custom_fields.is_optional")
+          )
         end
 
         def used_in_projects

@@ -78,6 +78,10 @@ Rails.application.config.after_initialize do
       "AI::TextTransformRuns::CleanupJob": {
         cron: "*/10 * * * *",
         class: AI::TextTransformRuns::CleanupJob.name
+      },
+      "AuthProviderLoginLogs::CleanupJob": {
+        cron: "23 * * * *",
+        class: AuthProviderLoginLogs::CleanupJob.name
       }
     }
   )

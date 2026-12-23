@@ -30,27 +30,34 @@
 require "rails_helper"
 
 RSpec.describe Webhooks::Outgoing::Webhooks::TableComponent, type: :component do
-  def render_component(...)
-    render_inline(described_class.new(...))
-  end
-
   subject(:rendered_component) do
-    render_component(rows: webhooks)
+    render_inline(described_class.new(rows: webhooks))
   end
 
   context "with no webhooks" do
-    let(:webhooks) { create_list(:webhook, 0) }
+    let(:webhooks) { [] }
 
-    it_behaves_like "rendering generic table", expected_headers_count: 6, expected_rows_count: 1
-
-    it "renders 'no webhooks' message" do
-      expect(rendered_component).to have_selector(:row, text: "No webhooks have been defined yet.")
-    end
+    it_behaves_like "rendering Blank Slate", heading: "No webhooks have been defined yet.", icon: :webhook
   end
 
   context "with webhooks" do
     let(:webhooks) { create_list(:webhook, 2) }
 
-    it_behaves_like "rendering generic table", expected_headers_count: 6, expected_rows_count: 2
+    it_behaves_like "rendering Border Box Grid heading", text: "Name"
+    it_behaves_like "rendering Border Box Grid heading", text: "Active"
+    it_behaves_like "rendering Border Box Grid heading", text: "Enabled projects"
+    it_behaves_like "rendering Border Box Grid heading", text: "Events"
+    it_behaves_like "rendering Border Box Grid mobile heading", text: "Webhooks"
+    it_behaves_like "rendering Border Box Grid rows", row_count: 2, col_count: 4
+
+    it "does not render a description column" do
+      expect(rendered_component).to have_no_selector(:columnheader, "Description")
+    end
+
+    it "renders one row per webhook" do
+      webhooks.each do |webhook|
+        expect(rendered_component).to have_test_selector("webhook-row-#{webhook.id}")
+      end
+    end
   end
 end

@@ -33,6 +33,7 @@ class AuthProvider < ApplicationRecord
   has_many :scim_clients, dependent: :restrict_with_error
 
   has_many :user_auth_provider_links, dependent: :destroy
+  has_many :login_logs, class_name: "AuthProviderLoginLog", dependent: :delete_all
   has_many :users,
            -> { where(type: "User") },
            through: :user_auth_provider_links,

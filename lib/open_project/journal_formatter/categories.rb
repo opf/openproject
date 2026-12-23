@@ -30,6 +30,10 @@
 class OpenProject::JournalFormatter::Categories < OpenProject::JournalFormatter::JoinedAssociation
   private
 
+  def deletion_cause_class
+    Journal::CausedByCategoryDeletion
+  end
+
   def name_or_placeholder(object)
     return I18n.t(:label_deleted_category) if object.nil?
 

@@ -153,13 +153,21 @@ module OpenProject
 
           Rails.logger.info "Converting working tree checkout #{checkout_path} into a bare repository"
 
+          remove_working_tree!
+          reset_origin_remote!
+          configure_fetching_branches!
+          capture_git(%w[config core.bare true])
+        end
+
+        def remove_working_tree!
           capture_git(%w[rm -r --quiet --force --ignore-unmatch .])
           capture_git(%w[clean -ffdx --quiet])
+        end
+
+        def reset_origin_remote!
           remotes = capture_git(%w[remote]).split
           capture_git(%w[remote remove origin]) if remotes.include?("origin")
           capture_git(["remote", "add", "origin", checkout_uri])
-          configure_fetching_branches!
-          capture_git(%w[config core.bare true])
         end
 
         def configure_fetching_branches!

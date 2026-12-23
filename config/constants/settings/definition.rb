@@ -165,6 +165,14 @@ module Settings
         env_alias: "OPENPROJECT_REST__API__ENABLED",
         format: :boolean
       },
+      auth_provider_login_log_retention_seconds: {
+        description: "How long successful and failed logins through external authentication providers are kept " \
+                     "before a cron job removes them. Set to 0 to turn off the login log.",
+        format: :integer,
+        writable: false,
+        default: 1.day,
+        allowed: (0..)
+      },
       auth_source_sso: {
         description: "Configuration for Header-based Single Sign-On",
         format: :hash,
@@ -1698,7 +1706,7 @@ module Settings
       if valid_for?(value)
         self.writable = false
       else
-        raise ArgumentError, "Value for #{name} must be one of #{allowed.join(', ')} but is #{value}"
+        raise ArgumentError, "Value for #{name} must be #{allowed_description} but is #{value}"
       end
     end
 
@@ -2079,6 +2087,18 @@ module Settings
       else
         value
       end
+    end
+
+    def allowed_description
+      return range_description(allowed) if allowed.is_a?(Range)
+
+      "one of #{allowed.respond_to?(:join) ? allowed.join(', ') : allowed}"
+    end
+
+    def range_description(range)
+      lower = "at least #{range.begin}" if range.begin
+      upper = "#{range.exclude_end? ? 'less than' : 'at most'} #{range.end}" if range.end
+      [lower, upper].compact.join(" and ")
     end
   end
 end

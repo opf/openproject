@@ -579,6 +579,11 @@ export class OpAutocompleterComponent<T = IAutocompleteItem>
     this.model = value;
   }
 
+  restoreSelection(value:unknown):void {
+    this.model = value;
+    this.ngSelectInstance?.writeValue(value);
+  }
+
   onChange = (_:unknown):void => undefined;
 
   onTouched = (_:unknown):void => undefined;
