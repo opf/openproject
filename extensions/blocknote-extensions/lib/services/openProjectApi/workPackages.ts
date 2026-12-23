@@ -15,6 +15,9 @@ export function linkToNewWorkPackage(projectId?:string):string {
 
 const WP_ID_URL_PATTERN = '\\d+|[A-Za-z][A-Za-z0-9_]*-\\d+';
 
+// Case-sensitive, like the work package references of OpenProject's text formatting.
+export const WP_ID_TEXT_PATTERN = '\\d+|[A-Z][A-Z0-9_]*-\\d+';
+
 const WP_ID_REGEX = new RegExp(`^(?:${WP_ID_URL_PATTERN})$`);
 const WP_URL_REGEX = new RegExp(`^/(?:wp|(?:projects/[^/]+/)?work_packages)(?:/details)?/(${WP_ID_URL_PATTERN})(?:[/?#]|$)`);
 
@@ -35,10 +38,11 @@ export function parseWorkPackageUrl(url:string):string | null {
   const path = instancePathOf(url);
   if (path === null) return null;
   const match = WP_URL_REGEX.exec(path);
-  if (!match) return null;
-  const id = match[1];
-  if (/^\d+$/.test(id)) return Number(id) > 0 ? id : null;
-  return id;
+  return match ? validWorkPackageId(match[1]) : null;
+}
+
+export function validWorkPackageId(id:string):string | null {
+  return /^\d+$/.test(id) && Number(id) === 0 ? null : id;
 }
 
 export function fetchWorkPackage(id:string | number):Promise<WorkPackage> {

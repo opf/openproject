@@ -4,20 +4,8 @@ import { page, userEvent } from 'vitest/browser';
 import { BlockNoteSchema, defaultInlineContentSpecs } from '@blocknote/core';
 import { openProjectWorkPackageBlockSpec } from '../../../../lib';
 import { renderEditor } from '../../../helpers/renderEditor';
-import { openEditorAndStartBulletList } from '../../../helpers/editorHelpers';
+import { openEditorAndStartBulletList, pastePlainText } from '../../../helpers/editorHelpers';
 import { worker } from '../../../mocks/browser';
-
-// Simulate pasting a plain text URL by dispatching a ClipboardEvent carrying
-// only text/plain data, as a browser does when copying from the address bar.
-function pastePlainText(plain:string) {
-  const el = document.querySelector('[contenteditable]');
-  if (!(el instanceof HTMLElement)) {
-    throw new Error('Could not find a [contenteditable] element to dispatch paste on');
-  }
-  const dt = new DataTransfer();
-  dt.setData('text/plain', plain);
-  el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
-}
 
 describe('Paste work package URL', () => {
   afterEach(() => worker.resetHandlers());
