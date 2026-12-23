@@ -100,7 +100,7 @@ RSpec.describe "Wiki menu items", :js do
       expect(page).to have_link(wiki_page.title, exact: true)
     end
 
-    find(:button, accessible_name: "Go back one menu level").click
+    find(:button, accessible_name: "Go back").click
 
     within(:navigation, "Side Menu") do
       expect(page).to have_link(wiki_page.title)
@@ -129,7 +129,7 @@ RSpec.describe "Wiki menu items", :js do
 
     # the item is visible on top level
     visit(project_wiki_path(project, wiki_page))
-    find(:button, accessible_name: "Go back one menu level").click
+    find(:button, accessible_name: "Go back").click
 
     within(:navigation, "Side Menu") do
       expect(page).to have_link("Custom page name")

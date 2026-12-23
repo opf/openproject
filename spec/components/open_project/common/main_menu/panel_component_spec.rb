@@ -88,7 +88,7 @@ RSpec.describe OpenProject::Common::MainMenu::PanelComponent, type: :component d
   end
 
   it "renders a back button wired to ascend" do
-    expect(rendered_component).to have_button(accessible_name: "Go back one menu level") do |button|
+    expect(rendered_component).to have_button(accessible_name: "Go back") do |button|
       button["data-action"] == "menus--main#ascend" &&
         button["data-menus--main-name-param"] == "gantt" &&
         button["data-tour-selector"] == "main-menu--arrow-left_gantt"

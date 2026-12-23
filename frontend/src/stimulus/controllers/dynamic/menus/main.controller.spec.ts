@@ -76,11 +76,11 @@ describe('Main menu controller', () => {
           </ul>
         </div>
         <section data-menus--main-target="panel" data-name="wp"${rootHidden ? '' : ' hidden'}>
-          <button type="button" data-action="menus--main#ascend" data-menus--main-name-param="wp">Go back one menu level</button>
+          <button type="button" data-action="menus--main#ascend" data-menus--main-name-param="wp">Go back</button>
           <a href="/wp">Work packages</a>
         </section>
         <section data-menus--main-target="panel" data-name="boards" hidden>
-          <button type="button" data-action="menus--main#ascend" data-menus--main-name-param="boards">Go back one menu level</button>
+          <button type="button" data-action="menus--main#ascend" data-menus--main-name-param="boards">Go back</button>
           <a href="/boards">Boards</a>
         </section>
       </div>
