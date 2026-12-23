@@ -30,6 +30,8 @@ pl:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: W ciągu ostatnich dni nie dokonano żadnych dostaw dla tego webhooka.
         time: Czas dostawy
         title: Ostatnie dostawy
@@ -50,6 +52,7 @@ pl:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Włączone zdarzenia
         introduction: 'Wyślij żądanie POST na adres URL zawartości każdego zdarzenia w subskrybowanym projekcie. Zawartość będzie odpowiadała reprezentacji modyfikowanego obiektu w APIv3.
 

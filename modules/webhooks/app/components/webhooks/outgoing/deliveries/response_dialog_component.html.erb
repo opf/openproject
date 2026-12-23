@@ -1,0 +1,63 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%=
+  render(Primer::Alpha::Dialog.new(title: response_body_title, id: dialog_id, size: :large)) do |dialog|
+    dialog.with_show_button(scheme: :link, test_selector: "webhook-delivery-response-button-#{id}") do |button|
+      button.with_leading_visual_icon(icon: :info)
+      t(:button_show)
+    end
+
+    dialog.with_body(test_selector: "webhook-delivery-response-#{id}") do
+      flex_layout do |body|
+        body.with_row do
+          render(Primer::Beta::Heading.new(tag: :h3, font_size: 5, mb: 2)) { response_headers_title }
+        end
+        body.with_row(mb: 3) do
+          render(Primer::Beta::Markdown.new(test_selector: "webhook-delivery-response-headers")) do
+            content_tag(:pre) do
+              safe_join(response_headers.map { |k, v| safe_join([content_tag(:strong, k), ":  ", content_tag(:span, v)]) }, tag.br)
+            end
+          end
+        end
+        body.with_row do
+          render(Primer::Beta::Heading.new(tag: :h3, font_size: 5, mb: 2)) { response_body_section_title }
+        end
+        body.with_row do
+          render(Primer::Beta::Markdown.new(test_selector: "webhook-delivery-response-body")) do
+            content_tag(:pre, response_body)
+          end
+        end
+      end
+    end
+
+    dialog.with_footer do
+      render(Primer::Beta::Button.new(data: { close_dialog_id: dialog_id })) { t(:button_close) }
+    end
+  end
+%>

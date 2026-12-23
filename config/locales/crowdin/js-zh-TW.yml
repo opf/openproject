@@ -1031,6 +1031,7 @@ zh-TW:
       label_filter_add: 新增條件
       label_filter_by_text: 用文字篩選
       label_options: 選項
+      label_related_information: Related information
       limited_results: 手動排序模式下只能顯示 %{count} 個任務。請通過篩選減少結果，或者切換到自動排序模式。
       message_error_during_bulk_delete: 刪除任務時發生錯誤。
       message_successful_bulk_delete: 成功刪除任務。
@@ -1134,6 +1135,11 @@ zh-TW:
         title: 參與任務
       table:
         configure_button: 設定任務
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: 動作
         grid_baseline_header: 比較狀態
         relations_button: "%{work_package} 在 %{column} 中的關聯"

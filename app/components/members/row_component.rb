@@ -30,6 +30,7 @@
 module Members
   class RowComponent < ::RowComponent # rubocop:disable OpenProject/AddPreviewForViewComponent
     include RolesHelper
+    include Members::MembershipLinks
 
     property :principal
     delegate :project, to: :table
@@ -81,43 +82,6 @@ module Members
       shared_work_packages_link
     end
 
-    def shared_work_packages_count = member.shared_work_package_ids.length
-
-    def shared_work_packages_link
-      link_to I18n.t(:label_x_work_packages, count: shared_work_packages_count),
-              shared_work_packages_url,
-              target: "_blank",
-              rel: "noopener"
-    end
-
-    def shared_work_packages_url
-      if member.other_shared_work_packages_count.zero?
-        all_shared_work_packages_url
-      else
-        helpers.project_work_packages_with_ids_path(member.shared_work_package_ids, member.project)
-      end
-    end
-
-    delegate :all_shared_work_packages_count, to: :member
-
-    def all_shared_work_packages_link
-      link_to I18n.t(:label_x_work_packages, count: all_shared_work_packages_count),
-              all_shared_work_packages_url,
-              target: "_blank",
-              rel: "noopener"
-    end
-
-    def all_shared_work_packages_url
-      helpers.project_work_packages_shared_with_path(principal, member.project)
-    end
-
-    def administration_settings_link
-      link_to "administration settings",
-              edit_user_path(model.principal, tab: :groups),
-              target: "_blank",
-              rel: "noopener"
-    end
-
     def roles_label
       project_roles = member.roles.grep(ProjectRole).uniq.sort
       label = role_names_with_permissions_preview(project_roles)
@@ -164,8 +128,6 @@ module Members
       helpers.translate_user_status(model.principal.status)
     end
 
-    def shared_work_packages? = member.shared_work_package_ids.present?
-
     def may_update? = table.authorize_update
     def may_delete? = table.authorize_delete
     def may_view_shared_work_packages? = table.authorize_work_package_shares_view
@@ -189,14 +151,15 @@ module Members
           render(Primer::Alpha::ActionMenu.new) do |menu|
             menu.with_show_button(scheme: :invisible, size: :small, icon: :"kebab-horizontal", "aria-label": t(:button_actions),
                                   tooltip_direction: :w)
-            actions.each do |action_options|
-              action_options => {scheme:, label:, icon:, **button_options}
-              menu.with_item(scheme:, label:, content_arguments: button_options) do |item|
-                item.with_leading_visual_icon(icon:)
-              end
-            end
+            actions.each { |action_options| add_menu_item(menu, **action_options) }
           end
         ]
+      end
+    end
+
+    def add_menu_item(menu, scheme:, label:, icon:, href: nil, **content_arguments)
+      menu.with_item(scheme:, label:, href:, content_arguments: content_arguments.except(:tag)) do |item|
+        item.with_leading_visual_icon(icon:)
       end
     end
 
@@ -222,19 +185,13 @@ module Members
     end
 
     def delete_action_options
-      dialog = Members::DeleteMemberDialogComponent.new(member, row: self)
-
-      content_for :content_body do
-        render(dialog)
-      end
-
       {
         scheme: :danger,
         icon: "op-person-remove",
         label: I18n.t(:button_remove_member),
-        data: {
-          show_dialog_id: dialog.id
-        }
+        tag: :a,
+        href: delete_dialog_project_members_path(project, principal),
+        data: { controller: "async-dialog" }
       }
     end
 
@@ -249,19 +206,13 @@ module Members
     end
 
     def delete_work_package_shares_action_options
-      dialog = Members::DeleteWorkPackageSharesDialogComponent.new(member, row: self)
-
-      content_for :content_body do
-        render(dialog)
-      end
-
       {
         scheme: :danger,
         icon: :trash,
         label: I18n.t(:button_revoke_work_package_shares),
-        data: {
-          show_dialog_id: dialog.id
-        }
+        tag: :a,
+        href: delete_shares_dialog_project_members_path(project, principal, shared_role_id: table.shared_role_id),
+        data: { controller: "async-dialog" }
       }
     end
 

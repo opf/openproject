@@ -53,14 +53,29 @@ class OmniAuthLoginController < ApplicationController
     # Extract auth info and perform check / login or activate user
     auth_hash = request.env["omniauth.auth"]
     handle_omniauth_authentication(auth_hash)
+  rescue StandardError => e
+    handle_callback_error(e)
   end
 
   def failure
     log_omniauth_failure
-    show_error I18n.t(:error_external_authentication_failed_message, message: omniauth_error)
+    AuthProviderLoginLog.record(slug: request.env["omniauth.error.strategy"]&.name,
+                                success: false,
+                                error_type: request.env["omniauth.error.type"],
+                                message: omniauth_error_details)
+    show_error I18n.t(:error_external_authentication_failed)
   end
 
   private
+
+  def handle_callback_error(error)
+    op_handle_error(error)
+    AuthProviderLoginLog.record(slug: request.env["omniauth.strategy"]&.name,
+                                success: false,
+                                error_type: :internal,
+                                message: "#{error.class}: #{error.message}")
+    show_error I18n.t(:error_external_authentication_failed)
+  end
 
   def log_omniauth_failure
     type = request.env["omniauth.error.type"] || "internal"
@@ -70,6 +85,11 @@ class OmniAuthLoginController < ApplicationController
   def omniauth_error
     message = request.env["omniauth.error"] || request.env["omniauth.error.type"] || request.env["omniauth.error.message"]
     message&.to_s || "Unknown error"
+  end
+
+  def omniauth_error_details
+    error = request.env["omniauth.error"]
+    error.is_a?(Exception) ? "#{error.class}: #{error.message}" : omniauth_error
   end
 
   # Avoid remembering the back_url if we're coming from the login page

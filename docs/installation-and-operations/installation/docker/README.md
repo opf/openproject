@@ -49,9 +49,9 @@ We recommend to use non-floating tags for production systems, and use the built-
 
 ## Verifying image integrity and provenance
 
-Every OpenProject image published to Docker Hub is signed and embeds signed attestations, so you can verify where an image came from and what it contains before you deploy it. This is optional, but recommended for production and air-gapped installations.
+You can verify the origin and contents of the `slim`, `slim-bim` and Hocuspocus images before deployment. We recommend verification for production and air-gapped installations. The all-in-one image is excluded from automated image scans, signing and attestations.
 
-The following artifacts are attached to each image and signed with [Sigstore cosign](https://github.com/sigstore/cosign) using keyless (OIDC) signing:
+OpenProject signs the following attestations with [Sigstore cosign](https://github.com/sigstore/cosign) using keyless (OIDC) signing.
 
 | Attestation | Predicate type | Purpose |
 |-------------|----------------|---------|
@@ -59,6 +59,7 @@ The following artifacts are attached to each image and signed with [Sigstore cos
 | SBOM | `https://cyclonedx.org/bom/v1.6` | Software Bill of Materials listing every component in the image |
 | VEX (CycloneDX) | `https://cyclonedx.org/vex/v1.6` | Exploitability statement of known vulnerabilities that are not fixable in the underlying containers |
 | VEX (OpenVEX) | `https://openvex.dev/ns/v0.2.0` | The same attestation in the format that Docker Scout expects |
+| Malware scan | `https://scout.docker.com/virus/v0.1` | ClamAV scanner image digest and scan report for all platforms |
 
 ### Verify the signature and attestations
 
@@ -70,7 +71,7 @@ Verify the image signature:
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/opf/openproject-flavours/\.github/workflows/.+$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  openproject/openproject:18
+  openproject/openproject:18-slim
 ```
 
 Verify each attestation:
@@ -80,20 +81,38 @@ cosign verify-attestation \
   --type https://cyclonedx.org/bom/v1.6 \
   --certificate-identity-regexp '^https://github\.com/opf/openproject-flavours/\.github/workflows/.+$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  openproject/openproject:18
+  openproject/openproject:18-slim
 ```
 
-Repeat with the other predicate types from the table to verify the release attestation and the VEX documents. For production, pin the check to an immutable digest (`openproject/openproject@sha256:...`) instead of a tag. To list everything attached to an image, run `cosign tree openproject/openproject:18`.
+Repeat with the other predicate types from the table to verify the release attestation, VEX documents and malware scan report. For production, pin the check to an immutable digest (`openproject/openproject@sha256:...`) instead of a tag. To list everything attached to an image, run `cosign tree openproject/openproject:18-slim`.
 
 ### Read the Bill of Materials
 
 The SBOM lists every component and version in the image. You can view it with Docker Scout:
 
 ```shell
-docker scout sbom openproject/openproject:18
+docker scout sbom openproject/openproject:18-slim
 ```
 
 The signed copy lives in the SBOM attestation above, so an operator can confirm the component list has not been altered.
+
+### Verify the malware scan report
+
+Set `DIGEST` to the digest of the image you plan to deploy. For a multi-platform image, use the digest of the image index. The example uses Cosign to verify OpenProject's signature and [jq](https://jqlang.org/) to decode the report in [Docker Scout's malware scan format](https://docs.docker.com/dhi/explore/malware-scanning/).
+
+```bash
+set -o pipefail
+DIGEST="sha256:..."
+
+cosign verify-attestation \
+  --type https://scout.docker.com/virus/v0.1 \
+  --certificate-identity-regexp '^https://github\.com/opf/openproject-flavours/\.github/workflows/.+$' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  "openproject/openproject@${DIGEST}" \
+  | jq -er '.payload | @base64d | fromjson | .predicate.scanner | .uri, (.report | @base64d)'
+```
+
+Check that verification succeeds. The report lists the ClamAV engine and signature database versions, scan times and file counts. In reports with a duplicate count, each scan input is a non-empty regular file or an image metadata blob. Files that share both a path and a SHA-256 digest count once across layers and platforms. ClamAV also inspects nested archives, so the data scanned can exceed the image size. Older reports count whole layer blobs and metadata blobs.
 
 ### Vulnerability scanning and VEX
 
@@ -102,7 +121,7 @@ OpenProject scans its published images with [Docker Scout](https://www.docker.co
 To apply OpenProject's triage when you scan an image yourself, tell Scout to trust the OpenProject author:
 
 ```shell
-docker scout cves openproject/openproject:18 \
+docker scout cves openproject/openproject:18-slim \
   --vex-author 'OpenProject Foundation <operations@openproject.com>'
 ```
 

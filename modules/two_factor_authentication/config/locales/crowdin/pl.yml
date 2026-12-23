@@ -180,7 +180,7 @@ pl:
       label_active_strategies: Aktywne strategie uwierzytelniania 2FA
       label_enforced: Wymuszaj uwierzytelnianie 2FA
       label_remember: Pamiętaj login uwierzyteniania 2FA
-      text_configuration: 'Uwaga: te wartości reprezentują bieżącą konfigurację całej aplikacji. Nie można wyłączyć ustawień wymuszonych przez konfigurację ani zmienić bieżących aktywnych strategii, ponieważ wymagają one ponownego uruchomienia serwera.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Aby uzyskać dodatkowe informacje, sprawdź przewodnik po konfiguracji.

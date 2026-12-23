@@ -168,7 +168,7 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
   end
 
   {
-    SsrfFilter::PrivateIPAddress => :ssrf_blocked,
+    SsrfFilter::PrivateIPAddress => :ssrf_filtered,
     OpenSSL::SSL::SSLError => :ssl_error,
     Net::OpenTimeout => :timeout,
     Errno::ETIMEDOUT => :timeout,

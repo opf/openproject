@@ -14,6 +14,7 @@ The OpenProject security team scores every confirmed vulnerability with the [CVS
 
 - We score a vulnerability against a **default installation** of the **latest stable** version of OpenProject.
 - If an attack only works with a non-default configuration, the configuration lowers the score (see [Attack complexity](#attack-complexity-ac)). If it relies on a voluntarily downgraded configuration or on settings we do not recommend, we usually do not treat it as a vulnerability (see [criteria for security vulnerabilities](../statement-on-security/#criteria-for-security-vulnerabilities)).
+  - Seeded Roles and their configuration of permissions are not part of the default configuration. The roles that come with a new installation are only a suggestion, and we encourage organizations to set up roles that fit their own needs or modify the permissions as they intend the roles to be used.
 - We score what has been demonstrated. If a worse outcome would require an additional step that has not been shown to exist in OpenProject, we mention that outcome in our assessment, but it does not determine the score.
 - When several vulnerabilities are chained, we score the chain only if every step works on its own against a default installation.
 

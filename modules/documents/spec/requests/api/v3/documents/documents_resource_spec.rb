@@ -136,6 +136,7 @@ RSpec.describe "API v3 documents resource" do
     let(:request_body) do
       {
         title: "Updated Document Title",
+        description: "Updated description",
         content_binary: "dGVzdCBkYXRh" # base64 encoded "test data"
       }
     end
@@ -158,8 +159,68 @@ RSpec.describe "API v3 documents resource" do
         .at_path("title")
 
       expect(subject.body)
+        .to be_json_eql("Updated description".to_json)
+        .at_path("description/raw")
+
+      expect(subject.body)
         .to be_json_eql("dGVzdCBkYXRh".to_json)
         .at_path("contentBinary")
+    end
+
+    context "with an unknown attribute" do
+      let(:request_body) do
+        {
+          title: "Updated Document Title",
+          foo: "bar"
+        }
+      end
+
+      it "ignores it and updates the document" do
+        expect(subject.status).to be(200)
+        expect(document.reload.title).to eq("Updated Document Title")
+      end
+    end
+
+    context "with a project_id in the body" do
+      let(:target_project) { create(:project, members: { current_user => role }) }
+      let(:request_body) do
+        {
+          title: "Updated Document Title",
+          project_id: target_project.id
+        }
+      end
+
+      it "does not move the document" do
+        expect(subject.status).to be(200)
+        expect(document.reload.project_id).to eq(project.id)
+      end
+    end
+
+    context "with an attribute of the wrong type" do
+      let(:request_body) do
+        {
+          title: "Updated Document Title",
+          description: { raw: "Updated description" }
+        }
+      end
+
+      it "returns 400 BAD REQUEST" do
+        expect(subject.status).to be(400)
+      end
+
+      it "does not update the document" do
+        expect(document.reload.title).not_to eq("Updated Document Title")
+      end
+    end
+
+    context "with a malformed body" do
+      before do
+        patch path, "{ not json", "CONTENT_TYPE" => "application/json"
+      end
+
+      it "returns 400 BAD REQUEST" do
+        expect(subject.status).to be(400)
+      end
     end
 
     context "when lacking edit permissions" do
@@ -171,18 +232,13 @@ RSpec.describe "API v3 documents resource" do
       end
 
       context "when trying to move document to another project where user can manage documents" do
-        let(:target_project) { create(:project) }
+        let(:target_project) { create(:project, members: { current_user => target_role }) }
         let(:target_role) { create(:project_role, permissions: %i(view_documents manage_documents)) }
         let(:request_body) do
           {
             project_id: target_project.id,
             title: "Moved Document Title"
           }
-        end
-
-        before do
-          create(:member, principal: current_user, project: target_project, roles: [target_role])
-          document # ensure the source document exists before patching
         end
 
         it "returns 403 FORBIDDEN" do

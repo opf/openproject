@@ -391,7 +391,6 @@ it:
       label_pending: In sospeso
       no_report: Nessun report disponibile
       no_report_description: Esegui subito i controlli per ottenere un report completo sullo stato di integrità di questo archivio file.
-      open_report: Apri il report completo sulla salute
       project_folders:
         subtitle: Cartelle di progetto gestite automaticamente
       since: dal giorno %{datetime}
@@ -528,6 +527,7 @@ it:
       project_settings:
         edit: Modifica l'archiviazione dei file per questo progetto
         members_connection_status: Stato della connessione dei membri
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Aggiungi un archivio file al progetto
       project_storage_members:
         subtitle_html: Controlla lo stato della connessione per lo spazio di archiviazione %{storage_name_link} di tutti i membri del progetto.

@@ -87,7 +87,6 @@ li:
     collaboration_token:
       errors:
         collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
         invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
         not_collaborative: The document does not support real-time collaboration.
     delete_dialog:
@@ -166,6 +165,10 @@ li:
   label_document_title: Titel
   label_document_type: Soort
   label_documents: Dokumente
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Manage documents
   permission_view_documents: Documente bekieke
   plugin_openproject_documents:

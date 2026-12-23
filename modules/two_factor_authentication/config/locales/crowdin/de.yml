@@ -170,7 +170,7 @@ de:
       label_active_strategies: Aktive 2FA-Strategien
       label_enforced: Erzwinge 2FA
       label_remember: 2FA-Anmeldung speichern
-      text_configuration: 'Hinweis: Diese Werte zeigen die aktuell systemweite Konfiguration. Sie können keine Einstellung überschreiben, die über diese Konfiguration erzwungen werden.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Weitere Informationen finden Sie im Konfigurationshandbuch.

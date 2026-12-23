@@ -88,8 +88,8 @@ it:
         injects_type_template: Inserisci il modello del tipo di pacchetto di lavoro
         label: Etichetta
         prompt: Prompt
-        result_mode: Result
-        temperature: Temperature
+        result_mode: Risultato
+        temperature: Temperatura
         types: Tipi di pacchetti di lavoro
         usage_scope: Ambito
       ai/text_transform_run:
@@ -478,7 +478,7 @@ it:
         avatar_type: Tipo di avatar
         button_update_alerts: Aggiorna gli avvisi
         button_update_look_and_feel: Aggiorna l'aspetto
-        button_update_search: Update search
+        button_update_search: Aggiorna ricerca
         button_update_user_information: Aggiorna il profilo
         comments_sorting: Visualizza le attività della macro-attività ordinate per
         daily_reminders: Promemoria giornalieri
@@ -491,7 +491,7 @@ it:
         force_light_theme_contrast_caption: Utilizza la versione ad alto contrasto della modalità Chiara quando è selezionata la modalità colore automatica.
         header_alerts: Avvisi
         header_look_and_feel: Aspetto
-        header_search: Search
+        header_search: Cerca
         impaired: Modalità di accesso facilitato
         increase_contrast: Aumenta contrasto
         increase_contrast_caption: Aumenta il contrasto nella modalità colore selezionata.
@@ -499,11 +499,11 @@ it:
         mode_guideline: Alcune modalità sovrascriveranno i colori personalizzati del tema per l'accessibilità e la leggibilità. Seleziona la modalità Chiara per il supporto completo del tema personalizzato.
         require_double_click_for_inline_edit: Richiedi un doppio clic per modificare i campi
         require_double_click_for_inline_edit_caption: Se l'opzione è attiva, serve un doppio clic per modificare un campo. In questo modo è più facile selezionare e copiare il testo, ad esempio nella descrizione di una macro-attività.
-        search_mode: Default search mode
-        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_mode: Modalità di ricerca predefinita
+        search_mode_caption: La ricerca ibrida aggiunge macro-attività con un significato simile ai risultati per parola chiave. Puoi comunque cambiare la modalità per una singola ricerca nei filtri avanzati.
         search_modes:
-          hybrid: Hybrid
-          keyword: Keyword
+          hybrid: Ibrida
+          keyword: Parola chiave
         theme: Modalità colore
         time_format: Formato del tempo
         time_zone: Fuso orario
@@ -560,7 +560,7 @@ it:
         duration: Durata
         end_deletion: Fine cancellazione
         end_insertion: Fine inserimento
-        external_links: External links
+        external_links: Link esterni
         identifier: Identificatore
         ignore_non_working_days: Ignora giorni non lavorativi
         include_non_working_days:
@@ -619,7 +619,7 @@ it:
         blocked_domain: non è consentito. Utilizza un indirizzo email di un dominio diverso.
         cannot_delete_mapping: è necessario. Non può essere cancellato.
         cant_link_a_work_package_with_a_descendant: Una macro-attività non può essere collegato a una delle sue sottoattività.
-        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
+        changed_together_with_type: non può essere modificato insieme al tipo. Modifica prima il tipo, poi lo stato.
         circular_dependency: Questa relazione creerebbe una dipendenza circolare.
         configured_via_env: La configurazione di questo oggetto viene gestita tramite variabili ambiente e non può essere modificata durante l'esecuzione.
         confirmation: non coincide con %{attribute}.
@@ -705,11 +705,11 @@ it:
         ai/text_action:
           attributes:
             temperature:
-              model_not_offered: could not be tested because the LLM server does not offer the selected model.
-              not_allowed: cannot be set because the model does not allow a custom temperature.
-              out_of_range: must be between %{min} and %{max}.
-              rejected: is not accepted by the model.
-              unchecked: could not be tested because %{reason}.
+              model_not_offered: non è stata verificata perché il server LLM non offre il modello selezionato.
+              not_allowed: non può essere impostata perché il modello non consente una temperatura personalizzata.
+              out_of_range: deve essere compresa tra %{min} e %{max}.
+              rejected: non è accettata dal modello.
+              unchecked: non è stata verificata perché %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -946,6 +946,7 @@ it:
               forbidden: 'Le marche orarie contengono valori proibiti: %{values}'
               format: "%{message}"
               invalid: 'Le marche orarie contengono valori non validi: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: La query può essere modificata solo dal suo proprietario.
           filters:
             custom_fields:
@@ -975,7 +976,7 @@ it:
           must_not_point_to_openproject_directory: non deve puntare a una directory di repository gestita da OpenProject.
           no_directory: non è una directory.
           not_available: Il gestore SCM non è disponibile
-          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
+          not_in_allowed_local_paths: non si trova in una directory consentita per i repository locali.
           not_whitelisted: non è consentito dalla configurazione.
         role:
           attributes:
@@ -984,16 +985,16 @@ it:
         setting:
           attributes:
             base:
-              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
-              ai_text_assistant_temperature_negative: The default temperature must not be negative.
-              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
-              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
-              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
-              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
-              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
-              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
-              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
-              ai_text_assistant_unavailable: The text assistant is not available.
+              ai_text_assistant_model_not_offered: Il server LLM non offre questo modello. Aggiorna l'elenco dei modelli nelle impostazioni LLM.
+              ai_text_assistant_temperature_negative: La temperatura predefinita non deve essere negativa.
+              ai_text_assistant_temperature_not_a_number: La temperatura predefinita deve essere un numero.
+              ai_text_assistant_temperature_not_allowed: Il modello non consente una temperatura personalizzata.
+              ai_text_assistant_temperature_out_of_range: La temperatura predefinita deve essere compresa tra %{min} e %{max}.
+              ai_text_assistant_temperature_rejected: Il modello non accetta questa temperatura predefinita.
+              ai_text_assistant_temperature_unchecked: Non è stato possibile verificare la temperatura predefinita perché %{reason}.
+              ai_text_assistant_thinking_rejected: Il modello non accetta questo valore di ragionamento.
+              ai_text_assistant_thinking_unchecked: Non è stato possibile verificare il valore di ragionamento perché %{reason}.
+              ai_text_assistant_unavailable: L'assistente di scrittura non è disponibile.
               durations_are_not_positive_numbers: Le durate devono essere numeri positivi.
               hours_per_day_are_missing: Deve essere definito il numero di ore al giorno.
               hours_per_day_is_out_of_bounds: Le ore al giorno non possono essere più di 24.
@@ -1087,6 +1088,7 @@ it:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: La persona assegnataria specificata non esiste.
               format: "%{message}"
             category:
               does_not_exist: La categoria specificata non esiste.
@@ -1129,7 +1131,7 @@ it:
             priority_id:
               only_active_priorities_allowed: deve essere attivo.
             project_id:
-              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
+              descendants_would_cross_projects: 'non può essere modificato: uno o più discendenti rimarrebbero in un progetto diverso da quello della macro-attività padre, il che non è consentito mentre le relazioni tra macro-attività di progetti diversi sono disattivate.'
             remaining_hours:
               cant_exceed_work: non può essere superiore a Lavoro.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: deve essere vuoto quando il Lavoro è vuoto e la % completamento è 100%.
@@ -1496,6 +1498,7 @@ it:
           description: Il tuo commento sarà visibile a chiunque possa accedere a questa macro-attività. Vuoi continuare?
           heading: Rendere pubblico questo commento?
           title: Rendere pubblico questo commento?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Nascondi gli aggiornamenti delle riunioni
         label_activity_show_all: Mostra tutto
         label_activity_show_only_changes: Mostra solo le modifiche
@@ -1508,6 +1511,8 @@ it:
         label_who: Chi?
         no_results_description_text: Scegli "Mostra tutto" per mostrare tutte le attività e i commenti
         no_results_title_text: Nessuna attività da visualizzare
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Vuoi davvero annullare il commento? Il contenuto che hai scritto andrà perso.
   activity:
     filter:
@@ -1556,6 +1561,19 @@ it:
       removed_date: data cancellata %{date}
       status_changed: stato della fase passato da %{from} a %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Questi valori sono configurati tramite variabili ambiente e non possono essere modificati qui.
     custom_fields:
@@ -1678,7 +1696,6 @@ it:
           '
         description: Lo strumento di migrazione da Jira è attualmente in versione beta. Sono supportate le versioni 8.x, 9.x, 10.x e 11.x di Jira Server/Data Center. Jira 8 richiede l'autenticazione di base. Al momento le istanze cloud non sono supportate.
         title: Beta - Provalo!
-      basic_auth_password_deleted: La password per l'autenticazione di base è stata eliminata.
       blank:
         description: Configura un host Jira per iniziare a importare elementi da Jira a questa istanza di OpenProject.
         title: Nessun host Jira ancora configurato
@@ -1690,7 +1707,7 @@ it:
         connection_timeout: 'La connessione al server Jira è scaduta: %{message}'
         parse_error: 'Impossibile analizzare la risposta dell''API Jira: %{message}'
         ssl_error: 'Errore di connessione SSL al server Jira: %{message}'
-        ssrf_blocked: 'Connessione bloccata: l''host Jira viene risolto in un indirizzo IP privato. Se la tua istanza Jira è in esecuzione su una rete interna, autorizza il suo IP tramite la variabile d''ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: L'API Jira non dispone di un endpoint in %{path} (stato %{status})
       columns:
         added: Aggiunta
@@ -1700,7 +1717,7 @@ it:
         projects: Progetti
         server_url: URL del server
       configuration:
-        edit: Edit configuration
+        edit: Modifica configurazione
         new: Nuova configurazione
         title: Configurazione Jira
       connection_check:
@@ -1725,20 +1742,20 @@ it:
           basic_auth_password_missing: Non è stata inserita alcuna password per l'autenticazione di base.
           basic_auth_required: Lo strumento di migrazione da Jira richiede l'autenticazione di base per Jira %{version}. Seleziona l'autenticazione di base e inserisci il nome utente e la password di un account con permessi di amministrazione di Jira.
           basic_auth_username_missing: Non è stato inserito alcun nome utente per l'autenticazione di base.
-          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
-          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
+          captcha_challenge: Jira richiede a questo account di risolvere un CAPTCHA dopo tentativi di accesso non riusciti. Accedi a Jira in un browser con questo account, quindi riprova.
+          forbidden: Jira non consente questo account o questo metodo di autenticazione. Se l'autenticazione di base è disattivata in Jira, usa invece un token di accesso personale.
           invalid_response: Il server a questo URL non ha risposto in formato JSON. Verifica l'URL.
           invalid_url: Inserisci un URL valido che inizi con http:// o https://.
-          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
-          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
+          jira_cloud: Jira Cloud non è ancora supportato. L'importazione potrebbe non funzionare come previsto. Procedi a tuo rischio.
+          no_application_access: L'account Jira associato a queste credenziali non dispone dell'accesso all'applicazione. Usa le credenziali di un account con permessi di amministrazione di Jira che disponga dell'accesso all'applicazione.
           not_administrator: L'account Jira associato a queste credenziali non dispone dei permessi di amministrazione. Usa le credenziali di un account con permessi di amministrazione di Jira.
           not_found: Il server a questo URL non espone un'API di Jira. Verifica l'URL.
           not_jira: Il server a questo URL non ha risposto come un server Jira. Verifica l'URL.
           personal_access_token_missing: Non è stato inserito alcun token di accesso personale.
           ssl_error: Non è stato possibile stabilire una connessione sicura a Jira. Verifica che il certificato di Jira sia valido e considerato attendibile da OpenProject.
-          ssrf_blocked: Il nome host di Jira viene risolto in un indirizzo IP privato che OpenProject blocca. Se Jira è in esecuzione su una rete interna, aggiungi il suo indirizzo IP alla variabile d'ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST e riavvia OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira non ha risposto entro il tempo previsto. Verifica l'URL e assicurati che OpenProject possa raggiungere il server Jira.
-          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
+          unauthorized: Jira ha rifiutato le credenziali. Verifica che siano corrette e che non siano scadute.
           unexpected_error: Jira ha restituito una risposta imprevista per OpenProject. Verifica che l'URL punti a Jira.
           unknown_version: OpenProject non ha potuto determinare la versione di Jira. L'importazione potrebbe non funzionare come previsto. Procedi a tuo rischio.
           unreachable: Impossibile raggiungere Jira. Verifica l'URL e assicurati che OpenProject possa raggiungere il server Jira.
@@ -1748,7 +1765,7 @@ it:
         not_checked: Verifica non ancora eseguita.
         server:
           auth_method_supported: Metodo di autenticazione
-          credentials_accepted: Credentials accepted
+          credentials_accepted: Credenziali accettate
           header: Server Jira
           reachable: Server raggiungibile
           responds_as_jira: Risponde come server Jira
@@ -1778,8 +1795,6 @@ it:
           administrator: L'account utente deve disporre dei permessi di amministrazione di Jira.
           project_member: L'account utente deve far parte di tutti i progetti Jira da migrare.
           title: Requisiti per l'account utente Jira associato alle credenziali
-        delete_basic_auth_password_confirm: Vuoi davvero eliminare la password per l'autenticazione di base? Questa azione disattiverà la connessione a Jira.
-        delete_personal_access_token_confirm: Vuoi davvero eliminare il token di accesso personale (PAT)? Questa azione disattiverà la connessione a Jira.
         exclude_resolution_fields_caption: Escludi i campi “Risoluzione” e “Data di risoluzione” per questa configurazione.
         fields:
           basic_auth_password: Password
@@ -1790,7 +1805,6 @@ it:
           url: URL del server/data center Jira
         label_testing: Configurazione di test...
         personal_access_token_caption: Il token deve appartenere a un account con permessi di amministrazione di Jira.
-      personal_access_token_deleted: Il token di accesso personale (PAT) è stato eliminato.
       run:
         actions:
           button_edit: Modifica esecuzione
@@ -1809,12 +1823,12 @@ it:
             title: Crea campi personalizzati
           JiraCreateLabelsJob:
             title: Crea etichette
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Crea relazioni tra macro-attività padre e figlie per “%{jira_project_name}”
+          JiraCreateParentChildRelationsJob:
+            title: Crea relazioni gerarchiche per "%{jira_project_name}"
           JiraCreatePrioritiesJob:
-            title: Create priorities
+            title: Crea priorità
           JiraCreateProjectCategoriesJob:
-            title: Create categories for '%{jira_project_name}'
+            title: Crea categorie per "%{jira_project_name}"
           JiraCreateProjectJob:
             title: Crea il progetto "%{jira_project_name}"
           JiraCreateProjectRoleJob:
@@ -1822,25 +1836,27 @@ it:
           JiraCreateProjectTimeEntriesJob:
             title: Crea registrazioni del tempo per "%{jira_project_name}"
           JiraCreateProjectTypeVariantsJob:
-            title: Create type variants for '%{jira_project_name}'
+            title: Crea varianti di tipo per "%{jira_project_name}"
           JiraCreateProjectVersionsJob:
             title: Crea versioni per "%{jira_project_name}"
           JiraCreateProjectWorkPackagesJob:
             title: Crea macro-attività per “%{jira_project_name}”
           JiraCreateRelationsJob:
-            title: Crea relazioni per "%{jira_project_name}"
+            title: Crea altre relazioni per "%{jira_project_name}"
           JiraCreateSprintsJob:
             title: Crea gli sprint
           JiraCreateStatusesJob:
-            title: Create statuses
+            title: Crea stati
           JiraCreateTypesJob:
-            title: Create types
+            title: Crea tipi
           JiraCreateUsersJob:
             title: Crea utenti
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Scarica gli allegati delle macro-attività per “%{jira_project_name}”
           JiraFetchCustomFieldJob:
             title: Recupera i campi personalizzati
+          JiraFetchEpicChildrenJob:
+            title: Recupera gli elementi figli delle epic
           JiraFetchIssueTypesJob:
             title: Recupera i tipi di elementi di lavoro
           JiraFetchPrioritiesJob:
@@ -1848,7 +1864,7 @@ it:
           JiraFetchProjectBoardsJob:
             title: Recupera le bacheche del progetto "%{jira_project_name}"
           JiraFetchProjectComponentsJob:
-            title: Fetch components for project '%{jira_project_name}'
+            title: Recupera i componenti del progetto "%{jira_project_name}"
           JiraFetchProjectIssuesJob:
             title: Recupera gli elementi di lavoro del progetto "%{jira_project_name}"
           JiraFetchProjectVersionsJob:
@@ -1868,7 +1884,7 @@ it:
           JiraRevertImportJob:
             title: Annullamento di questa importazione da Jira
         project_identifier_taken: 'Stai tentando di importare un progetto con un identificatore già utilizzato: %{taken_identifier}. Aggiorna l''identificatore del progetto in Jira e poi fai clic su Riprova.'
-        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
+        project_variants_not_allowed: Il tipo "%{type}" non consente varianti specifiche del progetto. Consentile nelle impostazioni del tipo, poi riprova l'importazione.
         remove_error: Un'importazione di Jira non può essere rimossa mentre è in esecuzione
         side_panel:
           open_history: Apri la cronologia delle esecuzioni
@@ -1895,7 +1911,7 @@ it:
           reverting: Ripristino
         step_not_available: Questa azione non è disponibile nello stato attuale dell'esecuzione dell'importazione.
         title: Importa esecuzione
-        type_variant_description: Imported from Jira project %{project_name}
+        type_variant_description: Importato dal progetto Jira %{project_name}
         wizard:
           application_trace: Traccia dell'applicazione
           button_abort: Interrompi
@@ -1920,6 +1936,7 @@ it:
 
               '
             title: Assicurati di avere un backup!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} elemento di lavoro"
@@ -2054,6 +2071,9 @@ it:
             info: Come ambito di importazione sono selezionabili solo i progetti di cui è membro il proprietario del token Jira.
             title: Seleziona i progetti da importare
           stage_discarded_label: Errore
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Avanzamento
           stage_job_error: Errore
           stage_succeeded_label: Completate
@@ -2062,8 +2082,8 @@ it:
               rest_line_text: ''
               title: Recupera la configurazione di Jira
             '10':
-              rest_line_text: Creazione di relazioni per altri %{projects_number} progetti
-              title: Crea relazioni
+              rest_line_text: Creazione di altre relazioni per altri %{projects_number} progetti
+              title: Crea altre relazioni
             '11':
               rest_line_text: Creazione di registrazioni del tempo per altri %{projects_number} progetti
               title: Crea registrazioni del tempo
@@ -2071,8 +2091,8 @@ it:
               rest_line_text: Download degli allegati per altri %{projects_number} progetti
               title: Scarica gli allegati
             '2':
-              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
-              title: Fetch project components, issues, boards and versions
+              rest_line_text: Recupero di componenti, elementi di lavoro, bacheche e versioni per altri %{projects_number} progetti
+              title: Recupera componenti, elementi di lavoro, bacheche e versioni dei progetti
             '3':
               rest_line_text: ''
               title: Recupera account utente, sprint e campi personalizzati
@@ -2081,19 +2101,19 @@ it:
               title: Crea account utente, gruppi e appartenenze
             '5':
               rest_line_text: ''
-              title: Create roles, custom fields, types, statuses and priorities
+              title: Crea ruoli, campi personalizzati, tipi, stati e priorità
             '6':
               rest_line_text: Creazione di altri %{projects_number} progetti
               title: Crea progetti
             '7':
-              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
-              title: Create categories, project versions, sprints and type variants
+              rest_line_text: Creazione di categorie, versioni, sprint e varianti di tipo per altri %{projects_number} progetti
+              title: Crea categorie, versioni dei progetti, sprint e varianti di tipo
             '8':
               rest_line_text: Creazione di macro-attività per altri %{projects_number} progetti
               title: Crea macro-attività
             '9':
-              rest_line_text: Creazione di relazioni gerarchiche tra macro-attività a partire dalle sottoattività di altri %{projects_number} progetti
-              title: Crea relazioni gerarchiche tra macro-attività a partire dalle sottoattività
+              rest_line_text: Creazione di relazioni gerarchiche per altri %{projects_number} progetti
+              title: Crea relazioni gerarchiche
       test:
         basic_auth_password_invalid: Password per l'autenticazione di base non valida. Verifica le credenziali nella configurazione.
         basic_auth_username_invalid: Nome utente per l'autenticazione di base non valido. Verifica le credenziali nella configurazione.
@@ -2115,7 +2135,7 @@ it:
           other: L'etichetta <strong>%{name}</strong> verrà rimossa da %{count} macro-attività che la usano attualmente. Vuoi davvero eliminarla?
       dialog_component:
         create_title: Crea etichetta
-        rename_label_title: Rename label
+        rename_label_title: Rinomina etichetta
       index:
         description: Tutti gli utenti che possono modificare le macro-attività possono assegnare liberamente alle macro-attività etichette esistenti o crearne subito di nuove. Sono incluse tutte le etichette create dagli utenti in tutti i progetti.
       row_component:
@@ -2306,12 +2326,44 @@ it:
           button_more_information: Ulteriori informazioni
           message: Sono previste importanti modifiche alle versioni e alle categorie. Esamina attentamente le seguenti impostazioni.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categorie
           planned_changes:
             heading: Modifiche previste in una versione futura
             renamed: Il campo "Categoria" verrà rinominato "Categorie".
-            single_value: Questo campo attualmente accetta un solo valore. Verrà inoltre convertito per consentire più valori.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Potrai scegliere di abilitare più valori prima che avvenga questa conversione automatica.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Sono consapevole che questa azione non è reversibile
           confirm_button: Abilita
@@ -2319,6 +2371,11 @@ it:
           heading: Abilitare più versioni di destinazione?
           irreversible_notice: Una volta abilitate, non sarà possibile tornare ai valori singoli.
           title: Abilita più versioni di destinazione
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Abilita più valori
@@ -2384,21 +2441,21 @@ it:
       form:
         injects_type_template_caption: Se si seleziona questa opzione, il modello di descrizione del tipo di pacchetto di lavoro viene aggiunto automaticamente al prompt. Il prompt dovrebbe indicare come usare il modello.
         label_caption: Questo è il nome che apparirà nell'editor.
-        result_mode_caption: Choose what users can do with the generated text.
+        result_mode_caption: Scegli cosa possono fare gli utenti con il testo generato.
         select_types: Seleziona tipi
-        temperature_caption: Overrides the default temperature for this action.
-        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
-        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
-        temperature_unsupported: The selected model does not allow a custom temperature.
+        temperature_caption: Sostituisce la temperatura predefinita per questa azione.
+        temperature_caption_free_text: Sostituisce la temperatura predefinita per questa azione. Al salvataggio viene testata con una breve richiesta.
+        temperature_muted_by_thinking: Non inviata mentre il ragionamento è attivo, poiché il provider del modello non accetta una temperatura insieme a un livello di ragionamento.
+        temperature_unsupported: Il modello selezionato non consente una temperatura personalizzata.
         types_caption: Aggiungi i tipi di pacchetto di lavoro per cui rendere disponibile questa azione. Tutte le varianti disponibili verranno incluse automaticamente.
         usage_scope_caption: 'Puoi scegliere dove mostrare questa azione: ovunque (inclusi commenti, wiki e campi personalizzati), per tutti i tipi di pacchetto di lavoro o solo per alcuni tipi.'
       index:
-        assistant_details_title: Assistant details
+        assistant_details_title: Dettagli dell'assistente
         description: L'assistente di scrittura offre azioni basate su modelli linguistici di grandi dimensioni (LLM) per aiutare a scrivere, organizzare e rivedere le descrizioni dei pacchetti di lavoro. Qui puoi creare nuove azioni con prompt e istruzioni personalizzati.
         label_add_action: Azione
         label_aria_add_action: Aggiungi azione
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
+        llm_disabled_button: Vai alle impostazioni LLM
+        llm_disabled_warning: Le [impostazioni LLM](llm_settings_url) sono disattivate. Attiva gli LLM per questa istanza per garantire il funzionamento dell'assistente testuale.
         section_title: Azioni
       index_component:
         blank_slate:
@@ -2412,11 +2469,11 @@ it:
         title: Nuova azione di testo
       result_modes:
         copy:
-          caption: Users can copy the generated text, but it does not replace their text.
-          label: Copy only
+          caption: Gli utenti possono copiare il testo generato, ma questo non sostituisce il loro testo.
+          label: Solo copia
         replace:
-          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
-          label: Replace text
+          caption: Il testo generato sostituisce il testo selezionato o l'intero testo se non è selezionato nulla. Gli utenti possono anche copiarlo.
+          label: Sostituisci testo
       row_component:
         label_actions: Menu delle azioni
         label_toggle: Attiva o disattiva %{label}
@@ -2424,14 +2481,14 @@ it:
           one: "%{count} tipo di pacchetto di lavoro"
           other: "%{count} tipi di pacchetto di lavoro"
       unchecked_reasons:
-        connection_error: the LLM server could not be reached
-        default: the LLM server did not give a clear answer
-        http_404: the LLM server does not offer the selected model
-        http_408: the LLM server did not answer in time
-        http_429: the LLM server is limiting requests, try again later
-        not_configured: no model is available for the text assistant
-        timeout_error: the LLM server did not answer in time
-        unauthorized: the LLM server rejected the API key
+        connection_error: impossibile raggiungere il server LLM
+        default: il server LLM non ha fornito una risposta chiara
+        http_404: il server LLM non offre il modello selezionato
+        http_408: il server LLM non ha risposto in tempo
+        http_429: il server LLM sta limitando le richieste, riprova più tardi
+        not_configured: nessun modello disponibile per l'assistente testuale
+        timeout_error: il server LLM non ha risposto in tempo
+        unauthorized: il server LLM ha rifiutato la chiave API
       usage_scopes:
         all_work_package_types: Tutti i tipi di pacchetto di lavoro
         everywhere: Ovunque
@@ -2491,7 +2548,7 @@ it:
       errors:
         connection_failed: Non è stato possibile raggiungere il servizio IA.
         context_too_long: Il testo è troppo lungo per il modello di IA. Accorcialo e riprova.
-        interrupted: Generating the text was interrupted before it finished.
+        interrupted: La generazione del testo è stata interrotta prima del completamento.
         not_available: L'assistente di scrittura non è disponibile.
         rate_limited: Il servizio di IA è occupato. Riprova tra poco.
         timeout: Il servizio IA non ha risposto in tempo.
@@ -2499,14 +2556,14 @@ it:
       pane:
         cancel: Annulla
         close: Chiudi
-        copied: Copied
+        copied: Copiato
         copy: Copia
         discard: Annulla modifiche
         editor_gone: L'editor non è più aperto, quindi non puoi sostituire il testo. Puoi comunque copiarlo.
         failed_title: Generazione non riuscita
         generating: Generazione in corso…
         mentions_converted: Le nuove menzioni nel suggerimento dell'IA sono state convertite in testo normale per evitare l'invio involontario di notifiche. Dopo aver selezionato "Sostituisci", puoi reinserire le menzioni nell'editor.
-        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
+        mentions_converted_copy_only: Le nuove menzioni nel suggerimento dell'IA sono state convertite in testo normale per evitare l'invio involontario di notifiche.
         replace: Sostituisci
         request_failed: La richiesta non è riuscita. Chiudi il pannello del risultato e riprova.
         selection_gone: Il testo selezionato non è più presente, quindi non puoi sostituirlo. Puoi comunque copiare il risultato.
@@ -2515,7 +2572,7 @@ it:
         title: Risultato dell'IA
         try_again: Riprova
   announcements:
-    caption: This will also be visible to all users, including those who are not logged in.
+    caption: Sarà visibile anche a tutte le persone, comprese quelle che non hanno effettuato l'accesso.
     content: Contenuto
     is_active: attualmente visualizzato
     is_inactive: attualmente non visualizzato
@@ -2564,6 +2621,8 @@ it:
         date: AAAA-MM-GG (solo date ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (qualsiasi formato data e ora compatibile con ISO 8601)
         duration: Durata ISO 8601
+      insufficient_scope: Il token di accesso usato per questa richiesta non consente l'accesso a questa risorsa. Concede solo gli ambiti %{granted}, ma questa richiesta richiede l'ambito "%{required}".
+      insufficient_scope_any: Il token di accesso usato per questa richiesta non consente l'accesso a questa risorsa. Concede solo gli ambiti %{granted}, ma questa richiesta richiede uno degli ambiti %{accepted}.
       invalid_content_type: Il CONTENT-TYPE avrebbe dovuto essere '%{content_type}', ma si è ottenuto '%{actual}'.
       invalid_format: 'Formato non valido per la proprietà ''%{property}'': previsto un formato del tipo ''%{expected_format}'', rispetto al tipo attuale ''%{actual}''.'
       invalid_json: La richiesta non può essere analizzata come JSON.
@@ -2823,15 +2882,18 @@ it:
   button_create_and_continue: Crea e continua
   button_decline: Rifiuto
   button_delete: Cancella
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Elimina voce di menu
   button_delete_permanently: Elimina definitivamente
   button_delete_watcher: Eliminare osservatore %{name}
   button_disable: Disabilita
   button_download: Scarica
+  button_download_item: Download %{item}
   button_duplicate: Duplica
   button_duplicate_and_follow: Duplica e segui
   button_edit: Modifica
   button_edit_associated_wikipage: 'Modifica pagina wiki associata: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Modifica assenze
   button_enable: Abilita
   button_expand_all: Espandi tutto
@@ -3134,6 +3196,8 @@ it:
       visible_on_user_card:
         all: Se selezionata, il valore di questo campo viene mostrato nella scheda informazioni dell'utente quando si passa il puntatore su un utente nell'intera applicazione.
     is_enabled_globally: Abilitato a livello globale
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: e altri %{count}
     no_results_title_text: Al momento non esistono campi personalizzati.
@@ -3346,6 +3410,7 @@ it:
       department_created: Il reparto è stato creato con successo.
       user_added: L'utente è stato aggiunto correttamente al reparto.
       user_removed: L'utente è stato rimosso dal reparto.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Sposta utente
       description: "%{user} è attualmente membro di %{from_department}. Se lo sposti, verrà rimosso da quel reparto."
@@ -3429,7 +3494,7 @@ it:
       board_view: Schede avanzate
       calculated_values: Valori calcolati
       capture_external_links: Intercetta link esterni
-      custom_actions: Automations
+      custom_actions: Automazioni
       custom_field_hierarchies: Gerarchie
       customize_life_cycle: Personalizza il ciclo di vita
       define_custom_style: Tema e logo personalizzati
@@ -3504,8 +3569,8 @@ it:
       capture_external_links:
         description: Previeni gli attacchi di ingegneria sociale intercettando e avvisando gli utenti dei link esterni prima che li visitino.
       custom_actions:
-        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
-        title: Automations
+        description: Le automazioni sono scorciatoie che con un clic eseguono una serie di azioni predefinite, che puoi rendere disponibili su determinate macro-attività in base a stato, ruolo, tipo o progetto.
+        title: Automazioni
       custom_field_hierarchies:
         description: I campi personalizzati gerarchici consentono di organizzare strutture gerarchiche di macro-attività e progetti utilizzando elenchi di selezione multilivello.
       customize_life_cycle:
@@ -3617,7 +3682,7 @@ it:
   error_enterprise_activation_user_limit: Il tuo account potrebbe non essere attivo (raggiunto il limite utente). Si prega di contattare l'amministratore per ottenere l'accesso.
   error_enterprise_plan_needed: Hai bisogno del piano aziendale %{plan} per eseguire questa azione.
   error_enterprise_token_invalid_domain: L'Enterprise edition non è attiva. Il dominio del token Enterprise (%{actual}) non corrisponde al nome host del sistema (%{expected}).
-  error_external_authentication_failed_message: 'Si è verificato un errore durante l''autenticazione esterna: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Cancellazione voce non riuscita.
   error_in_dependent: 'Errore nel tentativo di modificare l''oggetto dipendente: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Errore nel tentativo di creare un oggetto dipendente: %{dependent_class} - %{related_subject}: %{error}'
@@ -3692,11 +3757,11 @@ it:
       heading: PDF demo
     dialog:
       columns:
-        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
+        input_caption_gantt: Seleziona fino a %{count} colonne da mostrare nel grafico. I campi di testo lungo non sono disponibili.
         input_caption_report: Per impostazione predefinita, tutti gli attributi aggiunti come colonne nell'elenco della macro-attività sono selezionati. I campi di testo lunghi non sono disponibili nella tabella degli attributi, ma possono essere visualizzati sotto di essa.
         input_caption_required: Non è possibile esportare la visualizzazione senza alcuna colonna. Aggiungi almeno una colonna.
         input_caption_table: Per impostazione predefinita, tutti gli attributi aggiunti come colonne nell'elenco della macro-attività sono selezionati. I campi di testo lunghi non sono disponibili nelle esportazioni basate su tabelle.
-        input_label_gantt: Add columns next to the chart
+        input_label_gantt: Aggiungi colonne accanto al grafico
         input_label_report: Aggiungi colonne alla tabella degli attributi
       format:
         label: Formato file
@@ -3709,8 +3774,8 @@ it:
             label: XLS
       pdf:
         column_width:
-          caption: Width of each day, week, month or quarter in the chart.
-          label: Date column width
+          caption: Larghezza di ogni giorno, settimana, mese o trimestre nel grafico.
+          label: Larghezza della colonna delle date
           options:
             medium: Media
             narrow: Stretta
@@ -3729,11 +3794,11 @@ it:
               caption: Esporta l'elenco delle macro-attività in una tabella con le colonne desiderate.
               label: Tabella
         gantt_include_without_dates:
-          caption: Work packages without start and finish date are listed with empty chart cells.
-          label: Include work packages without dates
+          caption: Le macro-attività senza data di inizio e di fine sono elencate con celle del grafico vuote.
+          label: Includi macro-attività senza date
         gantt_repeat_id:
-          caption: Charts spanning several pages show the work package ID on every page.
-          label: Repeat work package ID on every page
+          caption: I grafici che occupano più pagine mostrano l'ID della macro-attività su ogni pagina.
+          label: Ripeti l'ID della macro-attività su ogni pagina
         gantt_zoom_levels:
           caption: Seleziona il livello di zoom per le date visualizzate nel grafico.
           label: Livelli di zoom
@@ -4032,6 +4097,10 @@ it:
         passed: Superato
         skipped: Saltato
         warning: Avviso
+    summary_component:
+      last_check: 'Ultima verifica: %{datetime}'
+      open_report: Apri il report completo sullo stato
+      run_checks: Esegui i controlli ora
   help_texts:
     views:
       favoured: Segna questa vista come preferita e aggiungila alla barra laterale delle viste salvate a sinistra.
@@ -4048,36 +4117,32 @@ it:
     blocks:
       community: Comunità di OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personalizza i tipi con flussi di lavoro e moduli condivisi o specifici per progetto.
-              title: Varianti dei tipi
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Usa valori specifici per progetto mantenendo il controllo amministrativo centralizzato (piano Premium).
+              title: Campi personalizzati
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Monitora l'avanzamento degli sprint (edizione Community) e approfondisci l'analisi con i grafici delle macro-attività create e risolte e di avanzamento delle epic (piano Professional).
-              title: Report agili
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Trova le macro-attività in base al significato, non solo alle parole chiave (piano Professional).
+              title: Ricerca semantica
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Correggi, riscrivi e struttura i testi direttamente in OpenProject (piano Professional).
-              title: Assistente di scrittura IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualizza le modifiche alla pianificazione con Baseline (piano Basic).
+              title: Diagrammi di Gantt
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organizza e trova più facilmente le macro-attività correlate.
-              title: Etichette delle macro-attività
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Modifica i documenti anche offline; aggiungi formule matematiche e blocchi di codice con evidenziazione della sintassi.
+              title: Documenti
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Pianifica le risorse su più progetti, anche con account segnaposto, e gestisci le allocazioni delle macro-attività e la pianificazione giornaliera personale (piano Premium).
-              title: Gestione avanzata delle risorse
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Perfeziona le risposte generate dall'IA configurando il modello, l'impegno di ragionamento e la temperatura (piano Professional).
+              title: Assistente per il testo
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Usa le funzionalità migliorate per la navigazione da tastiera, il supporto per i lettori di schermo e la verifica del contrasto dei colori.
-              title: Accessibilità migliorata
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Collega assistenti IA esterni a OpenProject.
-              title: Server MCP disponibile nell'edizione Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Migra dati aggiuntivi, tra cui story point, segnalanti e voti.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
           new_features_title: 'Questa versione include diverse nuove funzionalità e miglioramenti, tra cui:
 
             '
@@ -4116,6 +4181,9 @@ it:
   journals:
     cause_descriptions:
       budget_deleted: Il budget è stato cancellato
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(eliminata)"
       import:
         changed_with_diff: "%{field} modificato (%{link})"
@@ -4153,7 +4221,7 @@ it:
         totals_removed_from_childless_work_packages: I totali di lavoro e avanzamento vengono rimossi automaticamente per le macro-attività non principali con l'<a href="%{href}" target="_blank">aggiornamento della versione</a>. Questa è un'attività di manutenzione e può essere tranquillamente ignorata.
       total_percent_complete_mode_changed_to_simple_average: I valori di Lavoro delle macro-attività figlie vengono ignorati.
       total_percent_complete_mode_changed_to_work_weighted_average: Le macro-attività figlie senza Lavoro vengono ignorate.
-      type_changed: to the default status of type %{type}
+      type_changed: allo stato predefinito del tipo %{type}
       unaccessable_work_package_changed: da modifiche a macro-attività correlata
       work_package_children_changed_times: da modifiche al figlio %{link}
       work_package_children_changed_values: in seguito alla modifica dei valori nella macro-attività figlia %{link}
@@ -4172,6 +4240,9 @@ it:
           working: "%{day} ora è lavorativo"
     caused_changes:
       budget_deleted: Il budget è stato cancellato
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Commento ritirato
       dates_changed: Date cambiate
       default_attribute_written: Attributi di sola lettura scritti
@@ -4192,7 +4263,7 @@ it:
       system_update: 'Aggiornamento del sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Il calcolo dei totali della % completamento si basa ora su una media semplice dei soli valori della % completamento.
       total_percent_complete_mode_changed_to_work_weighted_average: Il calcolo dei totali della % completamento è ora ponderato in base al Lavoro.
-      type_changed: Status updated
+      type_changed: Stato aggiornato
       work_package_children_changed_values: Aggiornato automaticamente
       work_package_duplicate_closed: 'Macro-attività duplicata aggiornata:'
       work_package_parent_deleted: Genitore rimosso
@@ -4219,6 +4290,7 @@ it:
   label_add_columns: Aggiungi colonne selezionate
   label_add_edit_translations: Aggiungi e modifica traduzioni
   label_add_note: Aggiungi nota
+  label_add_project: Add project
   label_add_projects: Aggiungi progetti
   label_add_related_work_packages: Aggiungi macro-attività correlate
   label_add_subtask: Aggiungi sotto-attività
@@ -4381,12 +4453,12 @@ it:
   label_delete_project: Elimina progetto
   label_delete_user: Elimina utente
   label_deleted: cancellato
-  label_deleted_category: "(deleted category)"
+  label_deleted_category: "(categoria eliminata)"
   label_deleted_custom_field: "(campo personalizzato eliminato)"
   label_deleted_custom_item: "(valore eliminato)"
   label_deleted_custom_option: "(opzione eliminata)"
   label_deleted_label: "(etichetta eliminata)"
-  label_deleted_type: "(deleted type)"
+  label_deleted_type: "(tipo eliminato)"
   label_deleted_version: "(versione eliminata)"
   label_departments: Organizzazione
   label_departments_description_html: 'Definisci la struttura della tua azienda creando reparti e sottoreparti in modo gerarchico. In questo modo puoi rispecchiare le linee di riporto e mantenere una panoramica chiara e strutturata della tua organizzazione in OpenProject. Puoi anche importare una struttura organizzativa esistente tramite la [Sincronizzazione dei dipartimenti LDAP](ldap_docs_article).
@@ -5984,6 +6056,7 @@ it:
   permission_export_work_packages: Esportare macro-attività
   permission_header_for_project_module_work_package_tracking: Macro-attività e diagrammi di Gantt
   permission_import_work_packages: Importa macro-attività
+  permission_introspection: Leggi la versione core di OpenProject e crea SHA
   permission_invite_members_by_email: Invita i membri via email
   permission_invite_members_by_email_explanation: 'Consente agli utenti di invitare nuovi membri tramite email. Gli utenti invitati riceveranno un''email con un link per impostare la password e attivare il proprio account. Dipende dall''autorizzazione a gestire i membri
 
@@ -6690,8 +6763,8 @@ it:
   setting_after_login_default_redirect_url_example_html: 'Imposta un percorso predefinito per reindirizzare gli utenti dopo l''accesso, se non è stato fornito alcun link di ritorno. Reindirizza alla home page se non impostato. <br/> Esempio: %{example_code}
 
     '
-  setting_ai_text_assistant_temperature: Default temperature
-  setting_ai_text_assistant_thinking: Thinking effort
+  setting_ai_text_assistant_temperature: Temperatura predefinita
+  setting_ai_text_assistant_thinking: Livello di ragionamento
   setting_allowed_link_protocols: Protocolli di collegamento consentiti
   setting_allowed_link_protocols_text_html: Consenti che questi protocolli vengano visualizzati come link nelle descrizioni delle macro-attività, nei campi di testo lunghi e nei commenti. Ad esempio, %{tel_code} o %{element_code}. Inserisci un protocollo per riga. <br/> I protocolli %{http_code}, %{https_code} e %{mailto_code} sono sempre consentiti.
   setting_antivirus_scan_action: Azione sul file infetto
@@ -6769,8 +6842,8 @@ it:
     '
   setting_date_format: Data
   setting_default_language: Lingua predefinita
-  setting_default_projects_internal_comments: Enable internal comments for new projects by default
-  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
+  setting_default_projects_internal_comments: Abilita i commenti interni per impostazione predefinita nei nuovi progetti
+  setting_default_projects_internal_comments_caption: Si applica ai nuovi progetti creati senza un modello. I commenti interni richiedono il componente aggiuntivo Enterprise.
   setting_default_projects_modules: Moduli abilitati in automatico su nuovi progetti
   setting_default_projects_public: I nuovi progetti sono pubblici come impostazione predefinita
   setting_default_projects_wiki: Abilita la funzionalità wiki per impostazione predefinita nei nuovi progetti
@@ -6923,12 +6996,13 @@ it:
   setting_work_package_done_ratio_status_caption_html: Ogni stato ha un valore di <i>% completamento</i> associato a esso. Cambiando lo stato cambierà la <i>% completamento</i>.
   setting_work_package_list_default_highlighted_attributes: Attributi evidenziati in linea predefiniti
   setting_work_package_list_default_highlighting_mode: Modalità evidenziazione predefinita
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Più versioni di destinazione
   setting_work_package_properties: Proprietà della macro-attività
   setting_work_package_startdate_is_adddate: Usa la data corrente come data di inizio per le nuove macro-attività
-  setting_work_packages_identifier_classic: Sequenza numerica a livello di istanza (predefinita)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Ogni macro-attività riceve un numero sequenziale a partire da 1 (ad esempio #1234). I numeri sono univoci all''interno dell''istanza e rimangono invariati anche se le macro-attività vengono spostate tra progetti.'
-  setting_work_packages_identifier_semantic: Identificatori semantici basati su progetti
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Ogni progetto ha un identificatore univoco composto dall'identificatore del progetto e da un numero (ad esempio PROJ-11). La numerazione di ciascun progetto parte da 1. Se una macro-attività viene spostata in un altro progetto, viene generato un nuovo identificatore, ma quello precedente continuerà a funzionare.
   setting_work_packages_projects_export_limit: Limite di esportazione di macro-attività/progetti
   setting_work_packages_projects_export_limit_text: 'Numero massimo di macro-attività o progetti che possono essere inclusi in una singola esportazione. Le esportazioni che superano questo limite verranno troncate.
@@ -7125,10 +7199,10 @@ it:
         label_built_in_attribute_actions: Azioni integrate degli attributi
       custom_field_row_component:
         label_user_custom_field_actions: Azioni degli attributi utente
-      label_open_move_to_section_dialog: Move to section…
+      label_open_move_to_section_dialog: Sposta nella sezione…
       move_to_section_dialog_component:
-        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
-        title: Move to section
+        description_html: Sposta <strong>%{name}</strong> dalla sezione <strong>%{section}</strong> a un'altra sezione.
+        title: Sposta nella sezione
       show_component:
         label_add_attribute: Aggiungi un attributo utente
         label_edit_section: Modifica titolo
@@ -7477,6 +7551,8 @@ it:
     help_and_support: Guida e Assistenza
   total_progress: Progresso totale
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Nessun elemento
   types:
     aspect_descriptions:
@@ -7551,7 +7627,7 @@ it:
       placeholder_description: Questo passo sarà disponibile presto.
       progress_label: Passo %{number} di %{total}
       start:
-        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
+        more_information: Per maggiori informazioni, guarda il [tutorial](video) o leggi la [documentazione](docs).
         next_heading: Cosa succede dopo?
         submit: Inizia
         type:
@@ -8271,12 +8347,12 @@ it:
       required_description: Contrassegna questa macro-attività come obbligatoria per quella correlata
       requires_description: Contrassegna la macro-attività correlata come obbligatoria per questa
   work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
+    button_add_watcher: Aggiungi osservatore
+    currently_watching: Osservatori attuali
     empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
+      description: Al momento nessuno osserva questa macro-attività.
+      not_allowed: Non hai i permessi per visualizzare l'elenco degli osservatori.
+      title: Nessun osservatore
   work_packages:
     assign_to_me:
       success: "%{work_package} è ora assegnato a te."
@@ -8324,8 +8400,8 @@ it:
         other: Non puoi eliminare %{count} macro-attività discendenti perché non disponi dei permessi necessari in %{projects}. Verranno conservate, ma tutte le loro relazioni gerarchiche verranno rimosse.
     bulk_move_dialog:
       descendants_choice:
-        heading: The selected work packages have descendants. Do you want to move them as well?
-        self_only_label: Move just the selected work packages
+        heading: Le macro-attività selezionate hanno dei discendenti. Vuoi spostare anche questi ultimi?
+        self_only_label: Sposta solo le macro-attività selezionate
     datepicker_modal:
       banner:
         description:
@@ -8541,21 +8617,24 @@ it:
       unsupported_for_multiple_projects: Il comando sposta/copia multiplo non è supportato per macroattività da più progetti
     move_dialog:
       descendants_choice:
-        heading: This work package has descendants. Do you want to move them as well?
-        self_only_label: Move just this work package
+        heading: Questa macro-attività ha dei discendenti. Vuoi spostare anche questi ultimi?
+        self_only_label: Sposta solo questa macro-attività
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
-        title: Move all descendants too?
-        with_descendants_caption: Child work packages will also be moved to the new project.
-        with_descendants_label: Include all descendants
-      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
-      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
+        self_only_caption: Le macro-attività figlie rimarranno nel loro progetto attuale, ma manterranno comunque questa come macro-attività padre.
+        title: Spostare anche tutti i discendenti?
+        with_descendants_caption: Anche le macro-attività figlie verranno spostate nel nuovo progetto.
+        with_descendants_label: Includi tutti i discendenti
+      permission_banner: Verranno spostate solo le macro-attività che hai il permesso di modificare. Le altre rimarranno nel progetto attuale.
+      same_project_required_notice: Le relazioni tra macro-attività di progetti diversi sono disattivate, quindi verranno spostati anche tutti i discendenti. Lo spostamento non riuscirà se non hai il permesso di spostarli tutti.
     sharing:
       missing_workflow_warning:
         link_message: Configura i flussi di lavoro nell'amministrazione.
         message: Nessun flusso di lavoro è configurato per il ruolo "Editor di macro-attività". Senza un flusso di lavoro, la condivisione con l'utente non può alterare lo stato della macro-attività. I flussi di lavoro possono essere copiati. Seleziona un tipo di origine (ad esempio "Attività") e un ruolo di origine (ad esempio "Membro"). Quindi seleziona i tipi obiettivo. Per cominciare, potresti selezionare tutti i tipi come obiettivi. Infine, seleziona il ruolo "Editor di macro-attività" come destinazione e premi "Copia". Dopo aver creato le impostazioni predefinite, perfeziona i flussi di lavoro come fai per ogni altro ruolo.
         title: Flusso di lavoro mancante per la condivisione di macro-attività
+    split_view:
+      new_work_package: Nuova macro-attività
+      work_package_details: Dettagli della macro-attività
     summary:
       reports:
         assigned_to:

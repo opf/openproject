@@ -34,6 +34,7 @@ import {
 import { DeviceService } from 'core-app/core/browser/device.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { OpModalService } from 'core-app/shared/components/modal/modal.service';
+import { PortalOutletTarget } from 'core-app/shared/components/modal/portal-outlet-target.enum';
 import { OpWpDatePickerModalComponent } from 'core-app/shared/components/datepicker/wp-date-picker-modal/wp-date-picker.modal';
 
 @Directive()
@@ -74,6 +75,8 @@ export abstract class DatePickerEditFieldComponent extends EditFieldComponent im
   }
 
   public onInputFocused():void {
+    if (this.opened || this.componentDestroyed) return;
+
     this
       .change
       .getForm(true)
@@ -87,11 +90,19 @@ export abstract class DatePickerEditFieldComponent extends EditFieldComponent im
   }
 
   public showDatePickerModal():void {
+    if (this.opened) return;
+
     this.opModalService
       .show(
         OpWpDatePickerModalComponent,
         this.injector,
         { resource: this.resource, name: this.name, change: this.change },
+        false,
+        false,
+        PortalOutletTarget.Default,
+        // Refocusing this input on close would re-trigger `onInputFocused` and
+        // re-open the modal it just closed.
+        null,
       )
       .subscribe((modal) => {
         modal

@@ -24,29 +24,29 @@ hy:
   activerecord:
     models:
       deploy_status_check:
-        one: Deployment status check
-        other: Deployment status checks
+        one: Տեղակայման կարգավիճակի ստուգում
+        other: Տեղակայման կարգավիճակի ստուգումներ
       deploy_target:
-        one: Deployment target
-        other: Deployment targets
+        one: Տեղակայման թիրախ
+        other: Տեղակայման թիրախներ
       github_check_run:
-        one: GitHub check run
-        other: GitHub check runs
+        one: GitHub-ի ստուգման գործարկում
+        other: GitHub-ի ստուգումների գործարկումներ
       github_pull_request:
-        one: GitHub pull request
-        other: GitHub pull requests
+        one: GitHub-ի փոփոխությունների միավորման հարցում
+        other: GitHub-ի փոփոխությունների միավորման հարցումներ
       github_user:
-        one: GitHub user
-        other: GitHub users
+        one: GitHub-ի օգտատեր
+        other: GitHub-ի օգտատերեր
   attributes:
     additions_count: Ավելացումների թիվ
     changed_files_count: Փոփոխված նիշքեր
     comments_count: Մեկնաբանությունների քանակ
     deletions_count: Ջնջումների թիվ
-    github: GitHub identifier
+    github: GitHub-ի նույնացուցիչ
     github_app_owner_avatar_url: Սեփականատիրոջ ավատարի URL
     github_avatar_url: Ավատարի URL
-    github_html_url: Ձգման հարցման URL
+    github_html_url: Փոփոխությունների միավորման հարցման URL
     github_login: GitHub-ի օգտանուն
     github_updated_at: Թարմացվել է
     host: Հոսթ
@@ -59,10 +59,9 @@ hy:
   label_deploy_target_plural: Տեղակայման թիրախներ
   label_github_comment_user: GitHub-ի կատարող
   label_github_integration: GitHub-ի ինտեգրացիա
-  label_github_webhook_secret: Վեբհուկի գաղտնիք
+  label_github_webhook_secret: Վեբհուկի գաղտնի բանալի
   notice_deploy_target_created: Տեղակայման թիրախը ստեղծվել է
   notice_deploy_target_destroyed: Տեղակայման թիրախը ջնջվել է
-  permission_introspection: Ընթերցել OpenProject-ի աշխատող միջուկի տարբերակը և կառուցման SHA-ն
   permission_show_github_content: Ցուցադրել GitHub-ի բովանդակությունը
   plugin_openproject_github_integration:
     description: Ինտեգրում է OpenProject-ը և GitHub-ը՝ ավելի լավ աշխատանքային հոսքի համար
@@ -80,7 +79,7 @@ hy:
   text_github_webhook_secret_info: 'Գաղտնի թոքեն, որը համօգտագործվում է GitHub-ի հետ վեբհուկը կազմաձևելիս։ Երբ սահմանված է, OpenProject-ը ստուգում է X-Hub-Signature-256 վերնագիրը յուրաքանչյուր մուտքային հարցումում՝ մերժելով չհամապատասխանող տվյալները։ Թողեք դատարկ՝ ստուգումը բաց թողնելու համար (խորհուրդ չի տրվում)։
 
     '
-  text_github_webhook_secret_missing_warning: 'Վեբհուկի գաղտնիք կազմաձևված չէ։ GitHub-ի վեբհուկի վերջնակետին ուղղված ցանկացած հարցում կընդունվի առանց ստուգման, ինչը կարող է թույլ տալ չլիազորված անձանց կեղծել իրադարձությունները։ Խստորեն խորհուրդ է տրվում սահմանել գաղտնիք։
+  text_github_webhook_secret_missing_warning: 'Վեբհուկի գաղտնի բանալի սահմանված չէ։ GitHub-ի վեբհուկի վերջնակետին ուղղված ցանկացած հարցում կընդունվի առանց ստուգման, ինչը կարող է թույլ տալ չլիազորված անձանց կեղծել իրադարձությունները։ Խստորեն խորհուրդ է տրվում սահմանել գաղտնի բանալի։
 
     '
   text_pull_request_deployed_to: "%{pr_link} տեղակայվել է %{deploy_target_link}-ում"

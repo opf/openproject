@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1.345.0
+        uses: ruby/setup-ruby@v1.349.0
         with:
           bundler-cache: true
 
@@ -49,6 +49,6 @@ jobs:
 
       - name: Upload SARIF
         if: ${{ !cancelled() }}
-        uses: github/codeql-action/upload-sarif@v4.39.5
+        uses: github/codeql-action/upload-sarif@v4.39.6
         with:
           sarif_file: output.sarif.json

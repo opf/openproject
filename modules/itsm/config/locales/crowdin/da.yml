@@ -57,12 +57,16 @@ da:
               fetch_in_progress: Postkassen bliver allerede tjekket.
               inactive: Postkassen er sat på pause.
               processing_failed: E-mailene kunne ikke behandles. De bliver i postkassen og forsøges igen. Se detaljer i OpenProjects worker-log.
-              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              reply_not_added: Et svar kunne ikke føjes til arbejdspakken, fx fordi helpdesk-brugeren ikke må kommentere den. E-mailen bliver i postkassen, og der forsøges igen. Se OpenProjects worker-logfiler for detaljer.
               server_error: 'Mailserveren returnerede en fejl: %{server_message}'
               timeout: Mailserveren holdt op med at svare.
               tls_failed: Der kunne ikke oprettes en sikker forbindelse til mailserveren. Tjek dens certifikat.
               unreachable: Mailserveren kunne ikke nås.
               work_package_not_created: Der kunne ikke oprettes en arbejdspakke ud fra en e-mail, fx fordi et obligatorisk brugerdefineret felt mangler en standardværdi. E-mailen bliver i postkassen og forsøges igen. Se detaljer i OpenProjects worker-log.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: Værten skal være et gyldigt værtsnavn eller en gyldig IP-adresse.
     models:
       itsm/email_message:
         one: E-mail
@@ -97,9 +101,7 @@ da:
       server_configuration_form:
         encryption: Kryptering
         imap:
-          instruction: 'Konfigurer IMAP-serveren til at omdanne indgående e-mails til arbejdspakker. OpenProject har ingen mekanisme, der forhindrer forfalskede afsendere (spoofing). Sørg derfor for, at den konfigurerede mailserver udfører SPF-, DKIM- og DMARC-kontrol og sætter e-mails, der ikke består, i karantæne.
-
-            '
+          instruction: Konfigurer IMAP-serveren til at omdanne indgående e-mails til arbejdspakker. OpenProject har ingen mekanisme, der forhindrer forfalskede afsendere (spoofing). Sørg derfor for, at den konfigurerede mailserver udfører SPF-, DKIM- og DMARC-kontrol og sætter e-mails, der ikke består, i karantæne.
           title: Konfiguration af IMAP-server
         name: Servernavn
         port: Serverport
@@ -116,35 +118,25 @@ da:
         received: Vi har modtaget din henvendelse "%{subject}" og registreret den som %{id}.
         reply: Svar på denne e-mail for at tilføje oplysninger til din henvendelse.
     inbound_emails:
-      not_attached: 'Not attached: %{files}'
+      not_attached: 'Ikke vedhæftet: %{files}'
       not_attached_reasons:
-        failed: could not be saved
-        file_too_large: larger than %{size}
-        not_allowed: attachments not allowed on this work package
-        not_allowlisted: file type not allowed
+        failed: kunne ikke gemmes
+        file_too_large: større end %{size}
+        not_allowed: vedhæftede filer er ikke tilladt på denne arbejdspakke
+        not_allowlisted: filtypen er ikke tilladt
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'Postkassens e-mailadresse bruges i headeren `reply_to` i udgående e-mails.
-
-            '
+          email_caption: Postkassens e-mailadresse bruges i headeren `reply_to` i udgående e-mails.
           incoming_email: Indgående e-mail
-          incoming_email_description: 'Konfigurer en IMAP-postkasse til indgående e-mail. Bemærk, at OpenProject lader e-mails, der ikke kan behandles, blive i indbakken, og at det er projektadministratorernes ansvar at behandle de resterende e-mails.
-
-            '
+          incoming_email_description: Konfigurer en IMAP-postkasse til indgående e-mail. Bemærk, at OpenProject lader e-mails, der ikke kan behandles, blive i indbakken, og at det er projektadministratorernes ansvar at behandle de resterende e-mails.
         outgoing_mail_configuration_form_component:
           outgoing_email: Udgående e-mail
           outgoing_email_description: Konfigurer oplysningerne om en SMTP-server til udgående e-mail.
-          sender_email_caption: 'Postkassens e-mailadresse vises som afsenderadresse i udgående e-mails.
-
-            '
+          sender_email_caption: Postkassens e-mailadresse vises som afsenderadresse i udgående e-mails.
       helpdesk_component:
-        helpdesk_disabled: 'Helpdesk-funktionen er slået fra for hele installationen. Kontakt din systemadministrator.
-
-          '
-        mail_server_configuration_missing: 'Konfigurationen af IMAP- og SMTP-mailservere er ufuldstændig eller mangler. Kontakt din systemadministrator.
-
-          '
+        helpdesk_disabled: Helpdesk-funktionen er slået fra for hele installationen. Kontakt din systemadministrator.
+        mail_server_configuration_missing: Konfigurationen af IMAP- og SMTP-mailservere er ufuldstændig eller mangler. Kontakt din systemadministrator.
         mailbox_configuration: Konfiguration af postkasser
       incoming_mail_configuration_component:
         description: Konfigurer en IMAP-postkasse til indgående e-mails.
@@ -154,8 +146,14 @@ da:
         description: Konfigurer en SMTP-postkasse til udgående e-mails.
         edit: Rediger konfigurationen af udgående e-mail
         title: Udgående e-mail
+    reply_audience:
+      confirmation_button_text: Svar til modtagere
+      confirmation_description: Din kommentar bliver synlig for alle, der har adgang til arbejdspakken, og sendes via e-mail til anmoderen og modtagerne. Er du sikker på, at du vil gøre det?
+      confirmation_title: Vil du sende kommentaren til modtagerne via e-mail?
+      description: Tilføj en almindelig kommentar, som også sender en e-mail til anmoderen og modtagerne af arbejdspakken.
+      label: Svar til modtagere
   label_email_without_subject: "(intet emne)"
-  label_email_without_text: "(no text)"
+  label_email_without_text: "(ingen tekst)"
   label_helpdesk: Helpdesk
   label_helpdesk_role: Helpdesk
   label_helpdesk_user: Helpdesk

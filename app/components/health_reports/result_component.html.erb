@@ -58,7 +58,7 @@ See COPYRIGHT and LICENSE files for more details.
 
     if error_text.present?
       cell.with_row(mt: 1) do
-        render(Primer::Beta::Text.new(test_selector: "op-health-report--result-status")) do
+        render(Primer::Beta::Text.new(word_break: :break_word, test_selector: "op-health-report--result-status")) do
           error_text
         end
       end

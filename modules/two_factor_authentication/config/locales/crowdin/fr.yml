@@ -170,7 +170,7 @@ fr:
       label_active_strategies: Stratégies 2FA actives
       label_enforced: Forcer le 2FA
       label_remember: Se souvenir de la connexion 2FA
-      text_configuration: 'Remarque : Ces valeurs représentent la configuration actuelle de toute l''application. Vous ne pouvez pas désactiver des paramètres imposés par cette configuration ou changer les stratégies, car cela requiert un redémarrage du serveur.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Pour plus d'informations, consultez le guide de configuration.

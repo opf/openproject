@@ -27,6 +27,7 @@
 
 import { BlockNoteEditorOptions, BlockNoteSchema, combineByGroup, User } from '@blocknote/core';
 import { createCodeBlockSpec } from '../extensions/code-block';
+import { applyDiagramTheme } from '../extensions/diagram-theme';
 import { ExternalLinkA11yExtension } from '../extensions/external-link-a11y';
 import { ExternalLinkCaptureExtension } from '../extensions/external-link-capture';
 import { CollaborationCursorLabelFitExtension } from '../extensions/collaboration-cursor-label-fit';
@@ -36,6 +37,7 @@ import { filterSuggestionItems } from '@blocknote/core/extensions';
 import { withCollaboration } from '@blocknote/core/yjs';
 import { BlockNoteView } from '@blocknote/mantine';
 import { syntaxHighlighter } from '@blocknote/code-block';
+import { createReactDiagramBlockSpec, getDiagramSlashMenuItems } from '@blocknote/diagram-block';
 import { createReactInlineMathSpec, createReactMathBlockSpec, getMathSlashMenuItems } from '@blocknote/math-block';
 import { getDefaultReactSlashMenuItems, SuggestionMenuController, useCreateBlockNote } from '@blocknote/react';
 import { HocuspocusProvider } from '@hocuspocus/provider';
@@ -49,7 +51,7 @@ import {
   getOpenProjectSlashMenuItems,
   OpenProjectHashMenu,
 } from '@openproject/blocknote-extensions';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo } from 'react';
 import * as Y from 'yjs';
 import { useBlockNoteAttachments } from '../hooks/useBlockNoteAttachments';
 import { useBlockNoteLocale } from '../hooks/useBlockNoteLocale';
@@ -84,6 +86,7 @@ const schema = BlockNoteSchema.create().extend({
     openProjectWorkPackageBlock: openProjectWorkPackageBlockSpec(),
     openProjectWorkPackageAttributeBlock: openProjectWorkPackageAttributeBlockSpec(),
     mathBlock: createReactMathBlockSpec(),
+    diagram: createReactDiagramBlockSpec(),
   },
   inlineContentSpecs: {
     openProjectWorkPackageInline: openProjectWorkPackageInlineSpec,
@@ -160,21 +163,15 @@ export function OpBlockNoteEditor({
   type EditorType = typeof editor;
   const theme = useOpTheme();
 
-  // Works around a BlockNote/Yjs bootstrap race (COMMS-909): the initial sync leaves BlockNote's
-  // `data-prev-type` transition decoration stuck on the first block, so a heading renders at
-  // body-text size until the next transaction clears it. Dispatch one before first paint.
-  const forcedInitialBlockRefreshRef = useRef(false);
-  useLayoutEffect(() => {
-    if (!hocuspocusProvider || forcedInitialBlockRefreshRef.current) {
-      return;
-    }
-
-    forcedInitialBlockRefreshRef.current = true;
-    editor.transact((tr) => tr.setMeta('addToHistory', false));
-  }, [editor, hocuspocusProvider]);
+  // A layout effect, so the theme is set before the diagram previews render in their effects.
+  useLayoutEffect(() => applyDiagramTheme(theme), [theme]);
 
   const getCustomSlashMenuItems = useCallback((editorInstance:EditorType) => [
-    ...combineByGroup(getDefaultReactSlashMenuItems(editorInstance), getMathSlashMenuItems(editorInstance)),
+    ...combineByGroup(
+      getDefaultReactSlashMenuItems(editorInstance),
+      getMathSlashMenuItems(editorInstance),
+      getDiagramSlashMenuItems(editorInstance),
+    ),
     ...getOpenProjectSlashMenuItems(editorInstance),
   ], []);
 

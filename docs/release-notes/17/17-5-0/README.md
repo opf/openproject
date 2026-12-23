@@ -64,7 +64,7 @@ OpenProject 17.5 further improves the Jira Migrator that was [introduced in Beta
 
 This helps organizations maintain existing references, naming conventions, and established workflows when transitioning from Jira to OpenProject.
 
-In addition to Jira identifiers, OpenProject 17.5 also adds support for migrating due dates, estimated hours, and remaining hours. [Read more about the Jira Migrator in our documentation](../../../installation-and-operations/jira-migration/).
+In addition to Jira identifiers, OpenProject 17.5 also adds support for migrating due dates, estimated hours, and remaining hours. [Read more about the Jira Migrator in our documentation](../../../jira-migration/jira-migrator/).
 
 ### Option to exclude work package types from Backlogs
 

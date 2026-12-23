@@ -3,165 +3,165 @@ hy:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Webhook user
-        url: GitLab URL
-        webhook_secret: Webhook secret
+        url: GitLab-ի URL
+        webhook_secret: Վեբհուկի գաղտնի բանալի
       repositories/provider:
-        created_at: Created
-        name: Name
+        created_at: Ստեղծված
+        name: Անվանում
+        webhook_user: Վեբհուկի օգտատեր
     errors:
       models: {}
     models:
       repositories/gitlab_provider:
-        one: GitLab provider
-        other: GitLab providers
+        one: GitLab մատակարար
+        other: GitLab մատակարարներ
       repositories/provider:
-        one: Repository provider
-        other: Repository providers
-  permission_show_repository_content: Show repository content
-  project_module_repositories: Repositories
+        one: Պահոցի մատակարար
+        other: Պահոցների մատակարարներ
+  permission_show_repository_content: Ցույց տալ պահոցի բովանդակությունը
+  project_module_repositories: Պահոցներ
   repositories:
     admin:
       buttons:
-        save_and_continue: Save and continue
+        save_and_continue: Պահպանել և շարունակել
       destroy_confirmation_dialog_component:
         delete_result:
-          branches_and_commits: All branches and commits received from this provider and their links to work packages.
-          issues: All issues received from this provider and their links to work packages.
-          merge_requests: All merge requests and pipelines received from this provider and their links to work packages.
-        description_html: 'The repository provider %{provider} will be deleted together with all data OpenProject received from it. This includes:'
-        heading: Permanently delete this repository provider?
-        title: Delete repository provider
+          branches_and_commits: Այս մատակարարից ստացված բոլոր ճյուղերն ու կոմիտները և դրանց կապերը աշխատանքային փաթեթների հետ։
+          issues: Այս մատակարարից ստացված բոլոր խնդիրները և դրանց կապերը աշխատանքային փաթեթների հետ։
+          merge_requests: Այս մատակարարից ստացված բոլոր միաձուլման հարցումներն ու մշակման շղթաները և դրանց կապերը աշխատանքային փաթեթների հետ։
+        description_html: Պահոցի %{provider} մատակարարը կջնջվի դրանից OpenProject-ի ստացած բոլոր տվյալների հետ միասին։ Կջնջվեն նաև՝
+        heading: Ընդմի՞շտ ջնջել պահոցի այս մատակարարին։
+        title: Ջնջել պահոցի մատակարարին
       gitlab_integration:
-        go_to_repositories: Go to Repositories
-        moved_notice: GitLab is now configured as a repository provider in the new Repositories section of the administration.
-      index_description: Connect repository providers to show issues, merge requests, branches and commits in the work packages they reference.
-      label_add_new: Add new repository provider
-      label_new_provider: New %{provider_type} provider
-      label_provider: Repository provider
-      menu: Repositories
-      open_provider: Open
+        go_to_repositories: Անցնել «Պահոցներ» բաժին
+        moved_notice: GitLab-ն այժմ կազմաձևվում է որպես պահոցի մատակարար կառավարման նոր «Պահոցներ» բաժնում։
+      index_description: Միացրեք պահոցների մատակարարներին՝ խնդիրները, միաձուլման հարցումները, ճյուղերն ու կոմիտները ցուցադրելու այն աշխատանքային փաթեթներում, որոնց դրանք հղում են։
+      label_add_new: Ավելացնել պահոցի նոր մատակարար
+      label_new_provider: Նոր %{provider_type} մատակարար
+      label_provider: Պահոցի մատակարար
+      menu: Պահոցներ
+      open_provider: Բացել
       regenerate_webhook_secret_dialog_component:
-        confirm_button: Regenerate secret
-        description: The current webhook secret will stop working immediately. You have to enter the new secret in all webhooks of this provider.
-        heading: Regenerate the webhook secret?
-        title: Regenerate webhook secret
+        confirm_button: Ստեղծել նոր գաղտնի բանալի
+        description: Վեբհուկի ընթացիկ գաղտնի բանալին անմիջապես կդադարի գործել։ Պետք է մուտքագրեք նոր գաղտնի բանալին այս մատակարարի բոլոր վեբհուկերում։
+        heading: Ստեղծե՞լ վեբհուկի նոր գաղտնի բանալի։
+        title: Ստեղծել վեբհուկի նոր գաղտնի բանալի
       sections:
-        general_information: General information
-        webhook: Webhook
+        general_information: Ընդհանուր տեղեկություններ
+        webhook: Վեբհուկ
       steps:
         general_information:
-          edit: Edit provider configuration
-          name_caption: Give the provider a name so that users can tell multiple providers apart.
-          title: Provider configuration
-          url_caption: The address of your GitLab instance, including the https://. Webhooks are accepted for all projects below this address.
+          edit: Խմբագրել մատակարարի կազմաձևը
+          name_caption: Անուն տվեք մատակարարին, որպեսզի օգտատերերը կարողանան տարբերել մատակարարներին միմյանցից։
+          title: Մատակարարի կազմաձև
+          url_caption: Ձեր GitLab համակարգի հասցեն՝ ներառյալ https:// նախածանցը։ Վեբհուկերն ընդունվում են այս հասցեի տակ գտնվող բոլոր նախագծերի համար։
         webhook:
-          description_configured: The webhook secret is configured.
-          description_pending: No webhook secret is configured. Requests to the webhook are accepted without verification, which may allow unauthorized actors to forge events.
-          edit: Show webhook configuration
-          form_description: Create a webhook in your GitLab projects or groups with the following URL and secret token.
-          regenerate_secret: Regenerate secret
-          secret: Secret token
-          secret_caption: Copy this value into the "Secret token" field of the GitLab webhook.
-          title: Webhook configuration
+          description_configured: Վեբհուկի գաղտնի բանալին կազմաձևված է։
+          description_pending: Վեբհուկի գաղտնի բանալին կազմաձևված չէ։ Վեբհուկին ուղղված հարցումներն ընդունվում են առանց ստուգման, ինչը կարող է չարտոնված անձանց թույլ տալ կեղծել իրադարձությունները։
+          edit: Ցույց տալ վեբհուկի կազմաձևը
+          form_description: Ձեր GitLab նախագծերում կամ խմբերում ստեղծեք վեբհուկ՝ հետևյալ URL-ով և գաղտնի թոքենով։
+          regenerate_secret: Ստեղծել նոր գաղտնի բանալի
+          secret: Գաղտնի թոքեն
+          secret_caption: Պատճենեք այս արժեքը GitLab-ի վեբհուկի «Secret token» դաշտում։
+          title: Վեբհուկի կազմաձև
           url: URL
-          url_caption: Replace %{placeholder} with an API key of the webhook user.
+          url_caption: Փոխարինեք %{placeholder} տեղապահը վեբհուկի օգտատիրոջ API բանալիով։
         webhook_user:
-          caption: When set, webhook requests authenticated with any other user's API key are rejected.
-          description_any_user: Webhooks may be sent with the API key of any user.
-          description_pending: No webhook user has been chosen yet.
-          description_user: Webhooks have to be sent with an API key of %{name}.
-          edit: Edit webhook user
-          form_description: The OpenProject user whose API key authenticates webhook requests. This user also posts automated comments on work packages and needs permission to view and comment on them.
-          title: Webhook user
+          caption: Եթե սահմանված է, ցանկացած այլ օգտատիրոջ API բանալիով նույնականացված վեբհուկի հարցումները մերժվում են։
+          description_any_user: Վեբհուկերը կարելի է ուղարկել ցանկացած օգտատիրոջ API բանալիով։
+          description_pending: Վեբհուկի օգտատեր դեռ ընտրված չէ։
+          description_user: Վեբհուկերը պետք է ուղարկվեն %{name} օգտատիրոջ API բանալիով։
+          edit: Խմբագրել վեբհուկի օգտատիրոջը
+          form_description: OpenProject-ի օգտատերը, որի API բանալիով նույնականացվում են վեբհուկի հարցումները։ Այս օգտատիրոջ անունից աշխատանքային փաթեթներում հրապարակվում են նաև ինքնաշխատ մեկնաբանություններ, ուստի նա պետք է այդ փաթեթները դիտելու և մեկնաբանելու թույլտվություն ունենա։
+          title: Վեբհուկի օգտատեր
       table:
-        blank_description: Add a repository provider to see its activity in work packages.
-        blank_title: No repository providers configured yet
-        provider_type: Provider
+        blank_description: Ավելացրեք պահոցի մատակարար՝ աշխատանքային փաթեթներում դրա գործունեությունը տեսնելու համար։
+        blank_title: Պահոցի մատակարար դեռ կազմաձևված չէ
+        provider_type: Մատակարար
     branch_component:
-      copy_name: Copy branch name
-      create_merge_request: Create merge request
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+      copy_name: Պատճենել ճյուղի անունը
+      create_merge_request: Ստեղծել միաձուլման հարցում
+      updated_at: Թարմացվել է %{date_time}։
+      updated_by: Վերջին թարմացումը կատարել է %{name} օգտատերը։
     commit_component:
-      authored_at: Authored on %{date_time}.
-      copy_sha: Copy SHA to clipboard
-      created_by: Created by %{name}.
+      authored_at: Հեղինակման ամսաթիվը՝ %{date_time}։
+      copy_sha: Պատճենել SHA-ն փոխանակման բուֆերում
+      created_by: Ստեղծել է %{name} օգտատերը։
       empty_message: "<empty commit message>"
     git_snippets_dialog_component:
-      branch_name: Branch name
-      commit_message: Commit message
-      copy_branch_name: Copy branch name
-      copy_commit_message: Copy commit message
-      copy_create_branch_command: Copy command to create a branch with empty commit
-      create_branch_with_empty_commit: Create branch with empty commit
-      title: Git quick snippets
+      branch_name: Ճյուղի անվանում
+      commit_message: Կոմիտի հաղորդագրություն
+      copy_branch_name: Պատճենել ճյուղի անունը
+      copy_commit_message: Պատճենել կոմիտի հաղորդագրությունը
+      copy_create_branch_command: Պատճենել դատարկ կոմիտով ճյուղ ստեղծելու հրամանը
+      create_branch_with_empty_commit: Ստեղծել ճյուղ դատարկ կոմիտով
+      title: Git-ի պատրաստի հրամաններ
     gitlab:
-      issue_closed_referenced_comment: "**Issue Closed:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url}) has been closed by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      issue_opened_referenced_comment: "**Issue Opened:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url}) has been opened by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      issue_reopened_referenced_comment: "**Issue Reopened:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url}) has been reopened by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_closed_comment: "**MR Closed:** Merge request %{mr_number} [%{mr_title}](%{mr_url}) for [%{repository}](%{repository_url}) has been closed by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_merged_comment: "**MR Merged:** Merge request %{mr_number} [%{mr_title}](%{mr_url}) for [%{repository}](%{repository_url}) has been merged by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_opened_comment: "**MR Opened:** Merge request %{mr_number} [%{mr_title}](%{mr_url}) for [%{repository}](%{repository_url}) has been opened by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_reopened_comment: "**MR Reopened:** Merge request %{mr_number} [%{mr_title}](%{mr_url}) for [%{repository}](%{repository_url}) has been reopened by [%{gitlab_user}](%{gitlab_user_url}).\n"
-      note_commit_referenced_comment: "**Referenced in Commit:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in a Commit Note [%{commit_id}](%{commit_url}) on [%{repository}](%{repository_url}): %{commit_note}\n"
-      note_issue_commented_comment: "**Commented in Issue:** [%{gitlab_user}](%{gitlab_user_url}) commented this WP in Issue %{issue_number} [%{issue_title}](%{issue_url}) on [%{repository}](%{repository_url}): %{issue_note}\n"
-      note_issue_referenced_comment: "**Referenced in Issue:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Issue %{issue_number} [%{issue_title}](%{issue_url}) on [%{repository}](%{repository_url}): %{issue_note}\n"
-      note_mr_commented_comment: "**Commented in MR:** [%{gitlab_user}](%{gitlab_user_url}) commented this WP in Merge Request %{mr_number} [%{mr_title}](%{mr_url}) on [%{repository}](%{repository_url}): %{mr_note}\n"
-      note_mr_referenced_comment: "**Referenced in MR:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Merge Request %{mr_number} [%{mr_title}](%{mr_url}) on [%{repository}](%{repository_url}): %{mr_note}\n"
-      note_snippet_referenced_comment: "**Referenced in Snippet:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) on [%{repository}](%{repository_url}): %{snippet_note}\n"
-      push_single_commit_comment_with_ref: "**Pushed in %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) pushed [%{commit_number}](%{commit_url}) to [%{repository}](%{repository_url}) at %{commit_timestamp}: %{commit_note}\n"
+      issue_closed_referenced_comment: "**Խնդիրը փակվել է․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը փակել է [%{repository}](%{repository_url}) պահոցի %{issue_number} [%{issue_title}](%{issue_url}) խնդիրը։\n"
+      issue_opened_referenced_comment: "**Խնդիրը բացվել է․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը բացել է [%{repository}](%{repository_url}) պահոցի %{issue_number} [%{issue_title}](%{issue_url}) խնդիրը։\n"
+      issue_reopened_referenced_comment: "**Խնդիրը վերաբացվել է․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը վերաբացել է [%{repository}](%{repository_url}) պահոցի %{issue_number} [%{issue_title}](%{issue_url}) խնդիրը։\n"
+      merge_request_closed_comment: "**Միաձուլման հարցումը փակվել է․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը փակել է [%{repository}](%{repository_url}) պահոցի %{mr_number} [%{mr_title}](%{mr_url}) միաձուլման հարցումը։\n"
+      merge_request_merged_comment: "**Միաձուլումը կատարվել է․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը միաձուլել է [%{repository}](%{repository_url}) պահոցի %{mr_number} [%{mr_title}](%{mr_url}) հարցման փոփոխությունները։\n"
+      merge_request_opened_comment: "**Միաձուլման հարցումը բացվել է․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը բացել է [%{repository}](%{repository_url}) պահոցի %{mr_number} [%{mr_title}](%{mr_url}) միաձուլման հարցումը։\n"
+      merge_request_reopened_comment: "**Միաձուլման հարցումը վերաբացվել է․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը վերաբացել է [%{repository}](%{repository_url}) պահոցի %{mr_number} [%{mr_title}](%{mr_url}) միաձուլման հարցումը։\n"
+      note_commit_referenced_comment: "**Հղում կոմիտում․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը հղում է արել այս աշխատանքային փաթեթին [%{repository}](%{repository_url}) պահոցի [%{commit_id}](%{commit_url}) կոմիտի նշման մեջ՝ %{commit_note}\n"
+      note_issue_commented_comment: "**Մեկնաբանություն խնդրում․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը մեկնաբանել է այս աշխատանքային փաթեթը [%{repository}](%{repository_url}) պահոցի %{issue_number} [%{issue_title}](%{issue_url}) խնդրում՝ %{issue_note}\n"
+      note_issue_referenced_comment: "**Հղում խնդրում․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը հղում է արել այս աշխատանքային փաթեթին [%{repository}](%{repository_url}) պահոցի %{issue_number} [%{issue_title}](%{issue_url}) խնդրում՝ %{issue_note}\n"
+      note_mr_commented_comment: "**Մեկնաբանություն միաձուլման հարցման մեջ․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը մեկնաբանել է այս աշխատանքային փաթեթը [%{repository}](%{repository_url}) պահոցի %{mr_number} [%{mr_title}](%{mr_url}) միաձուլման հարցման մեջ՝ %{mr_note}\n"
+      note_mr_referenced_comment: "**Հղում միաձուլման հարցման մեջ․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը հղում է արել այս աշխատանքային փաթեթին [%{repository}](%{repository_url}) պահոցի %{mr_number} [%{mr_title}](%{mr_url}) միաձուլման հարցման մեջ՝ %{mr_note}\n"
+      note_snippet_referenced_comment: "**Հղում կոդի հատվածում․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերը հղում է արել այս աշխատանքային փաթեթին [%{repository}](%{repository_url}) պահոցի %{snippet_number} [%{snippet_title}](%{snippet_url}) կոդի հատվածում՝ %{snippet_note}\n"
+      push_single_commit_comment_with_ref: "**Ուղարկվել է %{reference}․** [%{gitlab_user}](%{gitlab_user_url}) օգտատերն ուղարկել է [%{commit_number}](%{commit_url}) կոմիտը [%{repository}](%{repository_url}) պահոց %{commit_timestamp} պահին՝ %{commit_note}\n"
     issue_component:
       states:
-        closed: Closed
-        opened: Open
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+        closed: Փակված
+        opened: Բաց
+      updated_at: Թարմացվել է %{date_time}։
+      updated_by: Վերջին թարմացումը կատարել է %{name} օգտատերը։
     merge_request_component:
-      job_list_title: Jobs of the pipeline
+      job_list_title: Մշակման շղթայի առաջադրանքներ
       pipeline_statuses:
-        canceled: Canceled
-        canceling: Canceling
-        created: Created
-        failed: Failed
-        manual: Manual
-        pending: Pending
-        preparing: Preparing
-        running: Running
-        scheduled: Scheduled
-        skipped: Skipped
-        success: Success
-        waiting_for_callback: Waiting for callback
-        waiting_for_resource: Waiting for resource
-      show_pipeline_details: Show pipeline details
+        canceled: Չեղարկված է
+        canceling: Չեղարկվում է
+        created: Ստեղծված
+        failed: Ձախողված
+        manual: Ձեռքով
+        pending: Սպասման մեջ
+        preparing: Նախապատրաստվում է
+        running: Կատարվում է
+        scheduled: Պլանավորված
+        skipped: Բաց թողնված
+        success: Հաջողություն
+        waiting_for_callback: Սպասում է հետկանչի
+        waiting_for_resource: Սպասում է ռեսուրսի
+      show_pipeline_details: Ցույց տալ մշակման շղթայի մանրամասները
       states:
-        closed: Closed
-        locked: Locked
-        merged: Merged
-        opened: Open
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+        closed: Փակված
+        locked: Կողպված
+        merged: Միաձուլված է
+        opened: Բաց
+      updated_at: Թարմացվել է %{date_time}։
+      updated_by: Վերջին թարմացումը կատարել է %{name} օգտատերը։
     provider_types:
       gitlab:
         name: GitLab
     work_package_tab_component:
       blank_slates:
         branches:
-          description_html: Link a branch by naming the branch, so that it starts with %{code} or only %{identifier}.
-          title: No branches
+          description_html: Ճյուղը կապելու համար այն անվանեք այնպես, որ անունն սկսվի %{code} կոդով կամ միայն %{identifier} նույնացուցիչով։
+          title: Ճյուղեր չկան
         commits:
-          description_html: Link a commit by adding the code %{code} or the URL %{url} to the commit message.
-          title: No commits
+          description_html: Կոմիտը կապելու համար դրա հաղորդագրության մեջ ավելացրեք %{code} կոդը կամ %{url} URL-ը։
+          title: Կոմիտներ չկան
         issues:
-          description_html: Link an issue by adding the code %{code} to the title or description.
-          title: No issues
+          description_html: Խնդիրը կապելու համար վերնագրում կամ նկարագրության մեջ ավելացրեք %{code} կոդը։
+          title: Խնդիրներ չկան
         merge_requests:
-          description_html: Link a merge request by adding the code %{code} to the title or description.
-          title: No merge requests
-      branches: Branches
-      commits: Commits
-      description_html: Link an existing GitLab element by adding the code %{code} to the title or description.
-      git_snippets: Git snippets
-      issues: Issues
-      merge_requests: Merge requests
-      snippets_button_label: Git snippets
+          description_html: Միաձուլման հարցումը կապելու համար վերնագրում կամ նկարագրության մեջ ավելացրեք %{code} կոդը։
+          title: Միաձուլման հարցումներ չկան
+      branches: Ճյուղեր
+      commits: Կոմիտներ
+      description_html: GitLab-ի առկա տարրը կապելու համար վերնագրում կամ նկարագրության մեջ ավելացրեք %{code} կոդը։
+      git_snippets: Git-ի հատվածներ
+      issues: Խնդիրներ
+      merge_requests: Միաձուլման հարցումներ
+      snippets_button_label: Git-ի հատվածներ

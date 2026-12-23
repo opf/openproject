@@ -3,161 +3,159 @@ hy:
   activerecord:
     attributes:
       itsm/email_message:
-        direction: Direction
-        from_address: From
-        journal: Journal
-        message_id: Message ID
-        status: Status
-        subject: Subject
+        direction: Ուղղություն
+        from_address: Ուղարկող
+        journal: Մատյան
+        message_id: Հաղորդագրության ID
+        status: Կարգավիճակ
+        subject: Վերնագիր
       itsm/email_thread:
-        recipients: Recipients
-        requester_email: Requester email
-        requester_name: Requester name
-        work_package: Work package
+        recipients: Ստացողներ
+        requester_email: Հարցում ուղարկողի էլ. հասցե
+        requester_name: Հարցում ուղարկողի անուն
+        work_package: Աշխատանքային փաթեթ
       itsm/incoming_mailbox:
-        active: Active
-        aliases: Known email addresses
-        email: Email address
-        mail_server: IMAP server
-        password: Password
-        project: Project
-        username: Username
+        active: Ակտիվ
+        aliases: Հայտնի էլ. հասցեներ
+        email: Էլ. հասցե
+        mail_server: IMAP սերվեր
+        password: Գաղտնաբառ
+        project: Նախագիծ
+        username: Օգտանուն
       itsm/mail_server:
-        encryption: Encryption
-        host: Server name
-        incoming_mailboxes: Incoming mailboxes
-        name: Name
-        outgoing_mailboxes: Outgoing mailboxes
-        port: Port
-        protocol: Protocol
+        encryption: Գաղտնագրում
+        host: Սերվերի անուն
+        incoming_mailboxes: Մուտքային փոստարկղեր
+        name: Անվանում
+        outgoing_mailboxes: Ելքային փոստարկղեր
+        port: Պորտ
+        protocol: Պրոտոկոլ
       itsm/outgoing_mailbox:
-        mail_server: SMTP server
-        password: Password
-        project: Project
-        sender_email: Sender email
-        sender_name: Sender name
-        username: Username
+        mail_server: SMTP սերվեր
+        password: Գաղտնաբառ
+        project: Նախագիծ
+        sender_email: Ուղարկողի էլ. հասցե
+        sender_name: Ուղարկողի անուն
+        username: Օգտանուն
     errors:
       models:
         itsm/email_message:
-          delivery_failed: The email could not be sent.
-          delivery_rejected: The SMTP server rejected the email.
-          not_delivered: The email was not sent because all recipients are blocked or the email limit is reached.
-          unexpected_error: The email could not be sent because of an unexpected error.
+          delivery_failed: Չհաջողվեց ուղարկել նամակը։
+          delivery_rejected: SMTP սերվերը մերժեց նամակը։
+          not_delivered: Նամակը չի ուղարկվել, քանի որ բոլոր ստացողներն արգելափակված են կամ նամակների սահմանաչափը սպառվել է։
+          unexpected_error: Անսպասելի սխալի պատճառով չհաջողվեց ուղարկել նամակը։
         itsm/email_thread:
-          address_not_allowed: The SMTP server address is not allowed.
-          no_outgoing_mailbox: The project has no outgoing mailbox.
-          too_many_confirmations: Too many confirmations were sent to the requester recently.
-          unreachable: The SMTP server could not be reached.
+          address_not_allowed: SMTP սերվերի հասցեն թույլատրված չէ։
+          no_outgoing_mailbox: Նախագիծը ելքային փոստարկղ չունի։
+          too_many_confirmations: Վերջերս հարցումն ուղարկողին չափազանց շատ հաստատումներ են ուղարկվել։
+          unreachable: Չհաջողվեց կապ հաստատել SMTP սերվերի հետ։
         itsm/incoming_mailbox:
           attributes:
             base:
-              address_not_allowed: The mail server resolves to a blocked address. If it runs on an internal network, allow its IP via the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable.
-              authentication_failed: 'The mail server rejected the login: %{server_message}'
-              fetch_in_progress: The mailbox is already being checked.
-              inactive: The mailbox is paused.
-              processing_failed: The emails could not be processed. They stay in the mailbox and are tried again. Check the OpenProject worker logs for details.
-              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
-              server_error: 'The mail server returned an error: %{server_message}'
-              timeout: The mail server stopped responding.
-              tls_failed: No secure connection to the mail server could be established. Check its certificate.
-              unreachable: The mail server could not be reached.
-              work_package_not_created: No work package could be created from an email, for example because of a required custom field without a default value. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              address_not_allowed: Փոստային սերվերի հասցեն արգելափակված է։ Եթե այն աշխատում է ներքին ցանցում, թույլատրեք դրա IP հասցեն OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST միջավայրի փոփոխականի միջոցով։
+              authentication_failed: Փոստային սերվերը մերժեց մուտքը՝ %{server_message}
+              fetch_in_progress: Փոստարկղն արդեն ստուգվում է։
+              inactive: Փոստարկղի աշխատանքը դադարեցված է։
+              processing_failed: Չհաջողվեց մշակել նամակները։ Դրանք մնում են փոստարկղում և կրկին կմշակվեն։ Մանրամասների համար ստուգեք OpenProject-ի ֆոնային գործընթացների մատյանները։
+              reply_not_added: Չհաջողվեց պատասխանը կցել համապատասխան աշխատանքային փաթեթին։ Օրինակ՝ աջակցության ծառայության օգտատերը գուցե չունի այդ փաթեթը մեկնաբանելու թույլտվություն։ Նամակը մնում է փոստարկղում, և համակարգը կրկին կփորձի մշակել այն։ Մանրամասների համար ստուգեք OpenProject-ի ֆոնային գործընթացների մատյանները։
+              server_error: Փոստային սերվերը սխալ վերադարձրեց՝ %{server_message}
+              timeout: Փոստային սերվերը դադարեց պատասխանել։
+              tls_failed: Չհաջողվեց անվտանգ կապ հաստատել փոստային սերվերի հետ։ Ստուգեք դրա վկայագիրը։
+              unreachable: Չհաջողվեց կապ հաստատել փոստային սերվերի հետ։
+              work_package_not_created: Չհաջողվեց նամակից ստեղծել աշխատանքային փաթեթ։ Պատճառ կարող է լինել, օրինակ, լռելյայն արժեք չունեցող պարտադիր հատուկ դաշտը։ Նամակը մնում է փոստարկղում, և համակարգը կրկին կփորձի մշակել այն։ Մանրամասների համար ստուգեք OpenProject-ի ֆոնային գործընթացների մատյանները։
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: Հոսթը պետք է լինի վավեր հոսթի անուն կամ IP հասցե։
     models:
       itsm/email_message:
-        one: Email message
-        other: Email messages
+        one: Էլեկտրոնային նամակ
+        other: Էլեկտրոնային նամակներ
       itsm/email_thread:
-        one: Email thread
-        other: Email threads
+        one: Նամակագրություն
+        other: Նամակագրություններ
       itsm/helpdesk_role:
-        one: Help desk role
-        other: Help desk roles
+        one: Աջակցության ծառայության դեր
+        other: Աջակցության ծառայության դերեր
       itsm/incoming_mailbox:
-        one: Incoming mailbox
-        other: Incoming mailboxes
+        one: Մուտքային փոստարկղ
+        other: Մուտքային փոստարկղեր
       itsm/mail_server:
-        one: Mail server
-        other: Mail servers
+        one: Փոստային սերվեր
+        other: Փոստային սերվերներ
       itsm/outgoing_mailbox:
-        one: Outgoing mailbox
-        other: Outgoing mailboxes
+        one: Ելքային փոստարկղ
+        other: Ելքային փոստարկղեր
   itsm:
     admin:
-      description: Enables the functionality to create work packages by sending emails using an IMAP server and reply to those using an SMTP server.
-      enable_helpdesk: Enable help desk in this instance
-      helpdesk_not_enabled: 'The help desk could not be turned on, because its role or user could not be created: %{reason}'
-      helpdesk_set_by_environment: The help desk feature is set by an environment variable and not changeable here.
+      description: Հնարավորություն է տալիս IMAP սերվերի միջոցով ստացվող նամակներից ստեղծել աշխատանքային փաթեթներ և պատասխանել այդ նամակներին SMTP սերվերի միջոցով։
+      enable_helpdesk: Միացնել աջակցության ծառայությունն այս համակարգում
+      helpdesk_not_enabled: Չհաջողվեց միացնել աջակցության ծառայությունը, քանի որ չհաջողվեց ստեղծել դրա դերը կամ օգտատիրոջը՝ %{reason}
+      helpdesk_set_by_environment: Աջակցության ծառայության գործառույթը կարգավորվում է միջավայրի փոփոխականով և այստեղ փոփոխման ենթակա չէ։
       imap_server_configuration_component:
-        description: Configure the IMAP server to transform incoming emails to work packages.
-        edit: Edit IMAP server configuration
-        title: IMAP server configuration
-      mail_servers: Mail servers
-      port: Port
+        description: Կազմաձևեք IMAP սերվերը՝ մուտքային նամակներն աշխատանքային փաթեթների վերածելու համար։
+        edit: Խմբագրել IMAP սերվերի կազմաձևը
+        title: IMAP սերվերի կազմաձև
+      mail_servers: Փոստային սերվերներ
+      port: Պորտ
       server_configuration_form:
-        encryption: Encryption
+        encryption: Գաղտնագրում
         imap:
-          instruction: 'Configure the IMAP server to transform incoming emails to work packages. Note that OpenProject has no mechanism to stop email spoofing, please, ensure that the configured mail server performs SPF, DKIM, and DMARC checks, and quarantines emails that fail them.
-
-            '
-          title: IMAP server configuration
-        name: Server name
-        port: Server port
+          instruction: Կազմաձևեք IMAP սերվերը՝ մուտքային նամակներն աշխատանքային փաթեթների վերածելու համար։ Հաշվի առեք, որ OpenProject-ը նամակների ուղարկողի հասցեի կեղծումը կանխելու մեխանիզմ չունի։ Համոզվեք, որ կազմաձևված փոստային սերվերը կատարում է SPF, DKIM և DMARC ստուգումներ ու մեկուսացնում է ստուգումները չանցած նամակները։
+          title: IMAP սերվերի կազմաձև
+        name: Սերվերի անուն
+        port: Սերվերի պորտ
         smtp:
-          instruction: Configure the SMTP server to reply emails directly from the work packages activity.
-          title: SMTP server configuration
+          instruction: Կազմաձևեք SMTP սերվերը՝ նամակներին անմիջապես աշխատանքային փաթեթների «Գործունեություն» բաժնից պատասխանելու համար։
+          title: SMTP սերվերի կազմաձև
       smtp_server_configuration_component:
-        description: Configure the SMTP server to reply emails directly from the work packages activity.
-        edit: Edit SMTP server configuration
-        title: SMTP server configuration
+        description: Կազմաձևեք SMTP սերվերը՝ նամակներին անմիջապես աշխատանքային փաթեթների «Գործունեություն» բաժնից պատասխանելու համար։
+        edit: Խմբագրել SMTP սերվերի կազմաձևը
+        title: SMTP սերվերի կազմաձև
     helpdesk_mailer:
       confirmation:
-        greeting: Hello %{name},
-        received: we have received your request "%{subject}" and recorded it as %{id}.
-        reply: To add information to your request, reply to this email.
+        greeting: Բարև՛, %{name},
+        received: ստացել ենք Ձեր «%{subject}» հարցումը և գրանցել այն %{id} համարով։
+        reply: Ձեր հարցմանը տեղեկություններ ավելացնելու համար պատասխանեք այս նամակին։
     inbound_emails:
-      not_attached: 'Not attached: %{files}'
+      not_attached: Չեն կցվել՝ %{files}
       not_attached_reasons:
-        failed: could not be saved
-        file_too_large: larger than %{size}
-        not_allowed: attachments not allowed on this work package
-        not_allowlisted: file type not allowed
+        failed: չհաջողվեց պահպանել
+        file_too_large: "%{size}-ից մեծ է"
+        not_allowed: այս աշխատանքային փաթեթին կցորդներ ավելացնել չի թույլատրվում
+        not_allowlisted: նիշքի տեսակն անթույլատրելի է
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-
-            '
-          incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
-
-            '
+          email_caption: Այս փոստարկղի էլ. հասցեն կօգտագործվի ելքային նամակների `reply_to` վերնագրի արժեքը սահմանելու համար։
+          incoming_email: Մուտքային էլ. փոստ
+          incoming_email_description: Կազմաձևեք IMAP փոստարկղը մուտքային նամակների համար։ Հաշվի առեք, որ OpenProject-ը չմշակված նամակները թողնում է մուտքային նամակների պանակում։ Դրանց մշակման համար պատասխանատու է նախագծի ադմինիստրատորը։
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
-
-            '
+          outgoing_email: Ելքային էլ. փոստ
+          outgoing_email_description: Կազմաձևեք SMTP սերվերի տվյալները ելքային նամակների համար։
+          sender_email_caption: Այս փոստարկղի էլ. հասցեն ելքային նամակներում կցուցադրվի որպես ուղարկողի հասցե։
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-
-          '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-
-          '
-        mailbox_configuration: Mailbox configuration
+        helpdesk_disabled: Աջակցության ծառայությունն անջատված է ամբողջ համակարգում։ Դիմեք Ձեր համակարգի ադմինիստրատորին։
+        mail_server_configuration_missing: IMAP և SMTP փոստային սերվերների կազմաձևը թերի է կամ բացակայում է։ Դիմեք Ձեր համակարգի ադմինիստրատորին։
+        mailbox_configuration: Փոստարկղի կազմաձև
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
+        description: Կազմաձևեք IMAP փոստարկղը մուտքային նամակների համար։
+        edit: Խմբագրել մուտքային փոստի կազմաձևը
+        title: Մուտքային էլ. փոստ
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
-  label_email_without_subject: "(no subject)"
-  label_email_without_text: "(no text)"
-  label_helpdesk: Help desk
-  label_helpdesk_role: Help desk
-  label_helpdesk_user: Help desk
-  permission_manage_helpdesk: Manage help desk
-  project_module_helpdesk: Help desk
+        description: Կազմաձևեք SMTP փոստարկղը ելքային նամակների համար։
+        edit: Խմբագրել ելքային փոստի կազմաձևը
+        title: Ելքային էլ. փոստ
+    reply_audience:
+      confirmation_button_text: Պատասխանել ստացողներին
+      confirmation_description: Ձեր մեկնաբանությունը տեսանելի կլինի բոլոր նրանց, ովքեր մուտք ունեն այս աշխատանքային փաթեթին, և էլ. փոստով կուղարկվի հարցումն ուղարկողին ու ստացողներին։ Համոզվա՞ծ եք, որ ցանկանում եք դա անել։
+      confirmation_title: Ուղարկե՞լ այս մեկնաբանությունը ստացողներին էլ. փոստով։
+      description: Ավելացրեք սովորական մեկնաբանություն, որը նաև էլ. փոստով կուղարկվի այս աշխատանքային փաթեթի հարցումն ուղարկողին ու ստացողներին։
+      label: Պատասխանել ստացողներին
+  label_email_without_subject: "(առանց վերնագրի)"
+  label_email_without_text: "(առանց տեքստի)"
+  label_helpdesk: Աջակցության ծառայություն
+  label_helpdesk_role: Աջակցության ծառայություն
+  label_helpdesk_user: Աջակցության ծառայություն
+  permission_manage_helpdesk: Կառավարել աջակցության ծառայությունը
+  project_module_helpdesk: Աջակցության ծառայություն

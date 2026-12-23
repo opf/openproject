@@ -170,7 +170,7 @@ tr:
       label_active_strategies: Aktif 2FA stratejileri
       label_enforced: 2FA'yı uygula
       label_remember: 2FA girişini hatırla
-      text_configuration: 'Not: Bu değerler geçerli uygulama genelinde yapılandırmayı temsil eder. Yapılandırmanın uyguladığı ayarları devre dışı bırakamaz veya mevcut aktif stratejileri değiştiremezsiniz, çünkü sunucunun yeniden başlatılmasını gerektirir.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Daha fazla bilgi için yapılandırma kılavuzunu kontrol edin.

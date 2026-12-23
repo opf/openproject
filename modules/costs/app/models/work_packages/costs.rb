@@ -101,6 +101,7 @@ module WorkPackages::Costs
       reassign_to = ::WorkPackage
                       .joins(:project)
                       .merge(Project.allowed_to(user, :edit_cost_entries))
+                      .where.not(id: work_packages)
                       .find_by(id: ids)
 
       if reassign_to.nil?

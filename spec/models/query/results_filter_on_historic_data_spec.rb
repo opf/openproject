@@ -275,8 +275,33 @@ RSpec.describe Query::Results,
         move_work_package_to_project(work_package, project_without_member, 3.minutes.ago)
       end
 
-      it "includes the work package (since the user was able to see it)" do
-        expect(subject).to include work_package
+      it "does not include the work package (since the user can no longer see it)" do
+        expect(subject).not_to include work_package
+      end
+
+      it "includes the work package in the work packages including formerly visible ones" do
+        expect(results.work_packages_including_formerly_visible).to include work_package
+      end
+
+      describe "sums" do
+        before do
+          work_package.update_columns(estimated_hours: 100)
+          work_package2.update_columns(estimated_hours: 5)
+          query.group_by = "project"
+        end
+
+        def estimated_hours(sums)
+          sums.find { |column, _| column.name == :estimated_hours }&.last
+        end
+
+        it "does not count the work package in the total sums" do
+          expect(estimated_hours(results.all_total_sums)).to eq 5
+        end
+
+        it "does not count the work package in the group sums" do
+          expect(results.all_group_sums.keys).to contain_exactly(project_with_member)
+          expect(estimated_hours(results.all_group_sums[project_with_member])).to eq 5
+        end
       end
     end
 
@@ -344,6 +369,30 @@ RSpec.describe Query::Results,
       it "does not include the work package since the user is not allowed to see the work package at the timestamps" do
         expect(subject).not_to include work_package
       end
+    end
+  end
+
+  describe "#all_total_sums" do
+    current_user { user1 }
+
+    let(:query) do
+      build(:query, user: user1, project: nil).tap do |query|
+        query.filters.clear
+        query.timestamps = [historic_time, Time.zone.now]
+      end
+    end
+    let(:estimated_hours_sum) do
+      query.results.all_total_sums.find { |column, _| column.name == :estimated_hours }.last
+    end
+
+    before do
+      work_package.update_column(:estimated_hours, 100)
+      work_package2.update_column(:estimated_hours, 5)
+      move_work_package_to_project(work_package, project_without_member, 3.minutes.ago)
+    end
+
+    it "does not sum up the current values of work packages the user can no longer see" do
+      expect(estimated_hours_sum).to eq 5
     end
   end
 end

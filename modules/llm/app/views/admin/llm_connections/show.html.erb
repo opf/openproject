@@ -37,12 +37,15 @@ See COPYRIGHT and LICENSE files for more details.
        { href: ai_landing_path, text: t("menus.admin.ai") },
        t("menus.admin.llm_connection")]
     )
+    llm_switch_action(header)
     render_tab_header_nav(header, llm_settings_tabs, test_selector: "llm-settings--tabs")
   end
 %>
 
-<%= render(LlmConnections::FormComponent.new(@connection, inference_provider: @inference_provider, features_enabled: @features_enabled)) %>
+<%= render(LlmConnections::EnvironmentNoticeComponent.new(@connection)) %>
 
-<% if @inference_provider.nil? && Setting.llm_features_enabled? %>
+<% if Setting.llm_features_enabled? %>
   <%= render(LlmConnections::InferenceProviders::BoxComponent.new(inference_providers: InferenceProvider.by_title)) %>
+<% else %>
+  <%= render(LlmConnections::DisabledBlankslateComponent.new) %>
 <% end %>

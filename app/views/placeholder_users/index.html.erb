@@ -27,20 +27,24 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 <% html_title t(:label_administration), t(:label_placeholder_user_plural) -%>
 
-<%=
-  render(Primer::OpenProject::PageHeader.new) do |header|
-    header.with_title { t(:label_placeholder_user_plural) }
-    header.with_breadcrumbs(
-      [
-        { href: admin_index_path, text: t("label_administration") },
-        { href: admin_settings_users_path, text: t(:label_user_and_permission) },
-        PlaceholderUser.model_name.human(count: :other)
-      ]
-    )
-  end
-%>
+<% content_for :content_header do %>
+  <%=
+    render(Primer::OpenProject::PageHeader.new) do |header|
+      header.with_title { t(:label_placeholder_user_plural) }
+      header.with_breadcrumbs(
+        [
+          { href: admin_index_path, text: t("label_administration") },
+          { href: admin_settings_users_path, text: t(:label_user_and_permission) },
+          PlaceholderUser.model_name.human(count: :other)
+        ]
+      )
+    end
+  %>
+  <% if EnterpriseToken.allows_to?(:placeholder_users) %>
+    <%= render PlaceholderUsers::IndexSubHeaderComponent.new(query: @query) %>
+  <% end %>
+<% end %>
 
 <%= with_enterprise_banner_guard(:placeholder_users, variant: :large, video: "enterprise/placeholder_users.mp4") do %>
-  <%= render PlaceholderUsers::IndexSubHeaderComponent.new(query: @query) %>
   <%= render PlaceholderUsers::TableComponent.new(rows: @placeholder_users) %>
 <% end %>

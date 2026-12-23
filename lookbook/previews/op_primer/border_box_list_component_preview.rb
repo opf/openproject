@@ -197,6 +197,7 @@ module OpPrimer
     # @param description text
     # @param interactive toggle
     # @param collapsible toggle
+    # @param collapsed toggle
     def playground(
       title_tag: :h4,
       count: :inferred,
@@ -206,7 +207,8 @@ module OpPrimer
       header_padding: :inherit,
       description: PLAYGROUND_DESCRIPTION,
       interactive: false,
-      collapsible: false
+      collapsible: false,
+      collapsed: false
     )
       render OpPrimer::BorderBoxListComponent.new(
         container: "border-box-list-playground-preview",
@@ -223,7 +225,8 @@ module OpPrimer
             scheme: count_scheme.to_sym,
             hide_if_zero: boolean_preview_param(hide_zero_count),
             aria: { label: "Visible list item count" }
-          }
+          },
+          collapsed: boolean_preview_param(collapsed)
         ) do |header|
           header.with_description_content(description) if description.present?
         end

@@ -30,6 +30,7 @@
 module MeetingAgendaItems
   class DropService < ::BaseServices::BaseCallable
     include JournalizeWorkPackageActivity
+    include Concerns::CopyAttachments
 
     attr_reader :user
 
@@ -48,6 +49,7 @@ module MeetingAgendaItems
       service_call = perform_drop
       return service_call if service_call.failure?
 
+      copy_attachments_from_meeting(@meeting_agenda_item, @old_section.meeting_id)
       journalize_move_on_work_package
       journalize_meetings
 
@@ -111,8 +113,7 @@ module MeetingAgendaItems
       locked_ids = MeetingSection
         .where(id: ids)
         .or(MeetingSection.where(meeting_id: @old_section.meeting_id, backlog: false))
-        .reorder(:id)
-        .lock
+        .lock_in_id_order
         .ids
       ids.all? { |id| locked_ids.include?(id) }
     end
@@ -122,8 +123,10 @@ module MeetingAgendaItems
     end
 
     def move_to_target_section
-      @meeting_agenda_item.remove_from_list
-      @meeting_agenda_item.update!(meeting_section: target_section)
+      @meeting_agenda_item.meeting_section = target_section
+      raise ActiveRecord::RecordInvalid, @meeting_agenda_item unless UpdateContract.new(@meeting_agenda_item, user).validate
+
+      @meeting_agenda_item.save!
     end
 
     def move_after_anchor

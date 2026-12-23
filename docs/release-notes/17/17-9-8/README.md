@@ -30,6 +30,17 @@ This report has been responsibly disclosed by GitHub user [turboflexer](https://
 
 For more information, please see the [GitHub advisory #GHSA-cm9j-c5pc-q325](https://github.com/opf/openproject/security/advisories/GHSA-cm9j-c5pc-q325)
 
+### GHSA-fwx5-8cmq-m2j3 -  Rails JSON&XML routes revive expired browser sessions and bypass the configured inactivity timeout
+When session inactivity expiration was enabled, an expired browser session could be revived by requesting a regular controller route with a &#x60;.json&#x60; suffix (for example the project member autocomplete). Such requests were treated as API requests based on their response format alone, so the session lifetime check was skipped even though the request was authenticated by the browser session cookie. Instead of terminating the session, OpenProject refreshed its activity timestamp, and the cookie became valid again for all regular pages.
+
+An attacker who had already obtained a victim&#x27;s session cookie by other means could use this to get around the configured inactivity timeout and regain all permissions of the expired session, including administrator access if the cookie belonged to an administrator. The vulnerability did not allow stealing session cookies or gaining privileges beyond those of the victim.
+
+The session expiration check is now applied to every request authenticated by a browser session, whatever response format is requested. Only requests authenticated by an API key are exempt.
+
+This report has been responsibly disclosed by GitHub user [Yutaka Sasaki](https://github.com/SAYUTIM) through GitHub advisories.
+
+For more information, please see the [GitHub advisory #GHSA-fwx5-8cmq-m2j3](https://github.com/opf/openproject/security/advisories/GHSA-fwx5-8cmq-m2j3)
+
 ### GHSA-gp67-gx74-36wg - Missing authorization (CWE-862/CWE-639) in meeting agenda items cancel_new renders foreign meeting section titles
 A broken authorization call resulted in rendering arbitrary meeting section titles in the `cancel_new` functionality of a meeting.
 

@@ -1058,6 +1058,7 @@ lt:
       label_filter_add: Pridėti filtrą
       label_filter_by_text: Filtruoti pagal tekstą
       label_options: Parinktys
+      label_related_information: Related information
       limited_results: Rankinio rikiavimo režime gali būti rodomi tik %{count} darbų paketai. Prašome sumažinti rezultatų skaičių filtrais arba persijungti į automatinį rikiavimą.
       message_error_during_bulk_delete: Įvyko klaida bandant trinti darbų paketus.
       message_successful_bulk_delete: Darbų paketai sėkmingai ištrinti.
@@ -1167,6 +1168,11 @@ lt:
         title: Dalintis darbo paketu
       table:
         configure_button: Sukonfigūruokite darbų paketo lentelę
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

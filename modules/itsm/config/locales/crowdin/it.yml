@@ -57,12 +57,16 @@ it:
               fetch_in_progress: È già in corso una verifica della casella di posta.
               inactive: La casella di posta è in pausa.
               processing_failed: Impossibile elaborare le email. Le email rimangono nella casella di posta e verrà effettuato un nuovo tentativo di elaborazione. Per maggiori dettagli, consulta i log del worker di OpenProject.
-              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              reply_not_added: Impossibile aggiungere una risposta alla relativa macro-attività, ad esempio perché l'utente dell'help desk non può commentarla. L'email rimane nella casella di posta e verrà effettuato un nuovo tentativo di elaborazione. Per maggiori dettagli, consulta i log del worker di OpenProject.
               server_error: 'Il server di posta ha restituito un errore: %{server_message}'
               timeout: Il server di posta ha smesso di rispondere.
               tls_failed: Impossibile stabilire una connessione sicura con il server di posta. Verifica il certificato del server.
               unreachable: Impossibile raggiungere il server di posta.
               work_package_not_created: Impossibile creare una macro-attività a partire da un'email, ad esempio perché un campo personalizzato obbligatorio è privo di un valore predefinito. L'email rimane nella casella di posta e verrà effettuato un nuovo tentativo di elaborazione. Per maggiori dettagli, consulta i log del worker di OpenProject.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: L'host deve essere un nome host o un indirizzo IP valido.
     models:
       itsm/email_message:
         one: Messaggio email
@@ -97,9 +101,7 @@ it:
       server_configuration_form:
         encryption: Crittografia
         imap:
-          instruction: 'Configura il server IMAP per trasformare le email in arrivo in pacchetti di lavoro. OpenProject non dispone di un meccanismo per impedire la falsificazione del mittente delle email. Assicurati che il server di posta configurato esegua le verifiche SPF, DKIM e DMARC e metta in quarantena le email che non le superano.
-
-            '
+          instruction: Configura il server IMAP per trasformare le email in arrivo in pacchetti di lavoro. OpenProject non dispone di un meccanismo per impedire la falsificazione del mittente delle email. Assicurati che il server di posta configurato esegua le verifiche SPF, DKIM e DMARC e metta in quarantena le email che non le superano.
           title: Configurazione del server IMAP
         name: Nome del server
         port: Porta del server
@@ -116,46 +118,42 @@ it:
         received: abbiamo ricevuto la tua richiesta "%{subject}" e l'abbiamo registrata con l'ID %{id}.
         reply: Per aggiungere informazioni alla tua richiesta, rispondi a questa email.
     inbound_emails:
-      not_attached: 'Not attached: %{files}'
+      not_attached: 'Non allegati: %{files}'
       not_attached_reasons:
-        failed: could not be saved
-        file_too_large: larger than %{size}
-        not_allowed: attachments not allowed on this work package
-        not_allowlisted: file type not allowed
+        failed: impossibile salvare
+        file_too_large: più grande di %{size}
+        not_allowed: allegati non consentiti su questa macro-attività
+        not_allowlisted: tipo di file non consentito
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-
-            '
-          incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
-
-            '
+          email_caption: L'indirizzo email di questa casella di posta verrà usato per impostare l'intestazione `reply_to` delle email in uscita.
+          incoming_email: Email in arrivo
+          incoming_email_description: 'Configura una casella di posta IMAP per le email in arrivo. OpenProject lascia nella casella di posta le email che non è in grado di elaborare: spetta a chi amministra il progetto elaborare le email rimanenti.'
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
-
-            '
+          outgoing_email: Email in uscita
+          outgoing_email_description: Configura i dettagli del server SMTP per le email in uscita.
+          sender_email_caption: L'indirizzo email di questa casella di posta sarà visibile come indirizzo del mittente nelle email in uscita.
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-
-          '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-
-          '
-        mailbox_configuration: Mailbox configuration
+        helpdesk_disabled: La funzionalità di help desk è disattivata per l'intera istanza. Contatta chi amministra il sistema.
+        mail_server_configuration_missing: La configurazione dei server di posta IMAP e SMTP è incompleta o mancante. Contatta chi amministra il sistema.
+        mailbox_configuration: Configurazione della casella di posta
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
+        description: Configura una casella di posta IMAP per le email in arrivo.
+        edit: Modifica la configurazione della posta in arrivo
+        title: Email in arrivo
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Configura una casella di posta SMTP per le email in uscita.
+        edit: Modifica la configurazione della posta in uscita
+        title: Email in uscita
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(nessun oggetto)"
-  label_email_without_text: "(no text)"
+  label_email_without_text: "(nessun testo)"
   label_helpdesk: Help desk
   label_helpdesk_role: Servizio di assistenza
   label_helpdesk_user: Servizio di assistenza

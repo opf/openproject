@@ -26,6 +26,8 @@ ca:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: No s'ha fet cap entrega per aquest webhook en els dies anteriors.
         time: Temps d'entrega
         title: Entregues recents
@@ -46,6 +48,7 @@ ca:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Esdeveniments activats
         introduction: 'Envia una sol·licitud POST a l''URL de càrrega de sota per qualsevol esdeveniment dels projectes en el que estàs subscrit. La càrrega correspondrà a la representació de l''APIv3  de l''objecte que s''està modificant.
 

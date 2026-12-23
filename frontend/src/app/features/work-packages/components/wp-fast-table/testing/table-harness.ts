@@ -116,6 +116,7 @@ import { isNavigableColumn, navigableCellClassName, outsideGridAttribute } from 
 import { QueryColumn } from 'core-app/features/work-packages/components/wp-query/query-column';
 import { WorkPackageViewSelectionGesturesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-selection-gestures.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
+import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 
 /** A relation column: `relationType` builds an `ofType` column, `children: true` the child relations column. */
 export type RelationColumnSpec = { id:string, relationType:string }|{ id:string, children:true };
@@ -730,8 +731,13 @@ export function harnessProviders(dragService:FakeDragAndDropService, options:Tab
     OpActionMenuService,
     {
       provide: ConfigurationService,
-      useValue: { requireDoubleClickForInlineEdit: () => !!options.requireDoubleClickForInlineEdit },
+      useValue: {
+        requireDoubleClickForInlineEdit: () => !!options.requireDoubleClickForInlineEdit,
+        dateFormatPresent: () => false,
+        dateFormat: () => '',
+      },
     },
+    TimezoneService,
     {
       provide: OpTableActionsService,
       useFactory: () => {
@@ -809,7 +815,7 @@ function fillProductionMarkup(wrapper:HTMLElement, query:QueryResource, configur
   const hasConfigurationCell = configuration.columnMenuEnabled || configuration.actionsColumnEnabled;
   const configurationCell = !hasConfigurationCell ? '' : `
     <th class="wp-table--configuration-modal--trigger wp-table--context-menu-th${navigable}">
-      ${configuration.columnMenuEnabled ? `<button type="button" class="wp-table--columns-selection"${tabindex}></button>` : ''}
+      ${configuration.columnMenuEnabled ? `<button type="button" aria-label="Configure view"${tabindex}></button>` : ''}
     </th>`;
 
   productionMarkupElement(wrapper, 'thead tr').innerHTML = headerCells + configurationCell;

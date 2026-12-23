@@ -11,11 +11,11 @@ hy:
       wikis/xwiki_provider:
         authentication_method: Նույնականացման եղանակ
         authentication_methods:
-          oauth2_sso: Single-Sign-On OpenID Connect ինքնության մատակարարի միջոցով
+          oauth2_sso: Միասնական մուտք OpenID Connect ինքնության մատակարարի միջոցով
           two_way_oauth2: Երկկողմանի OAuth 2.0 լիազորման կոդի հոսք
         token_exchange_scope: XWiki շրջանակ
         url: Համակարգի URL
-        wiki_audience: XWiki Audience
+        wiki_audience: XWiki-ի լսարան
     errors:
       models:
         wikis/provider:
@@ -28,11 +28,11 @@ hy:
         one: Ներդրված էջի հղում
         other: Ներդրված էջի հղումներ
       wikis/internal_provider:
-        one: Internal provider
-        other: Internal providers
+        one: Ներքին մատակարար
+        other: Ներքին մատակարարներ
       wikis/page_link:
-        one: Page link
-        other: Page links
+        one: Էջի հղում
+        other: Էջերի հղումներ
       wikis/provider:
         one: Վիքի մատակարար
         other: Վիքի մատակարարներ
@@ -44,11 +44,11 @@ hy:
         other: XWiki մատակարարներ
   menus:
     admin:
-      external_wiki_providers: External wiki providers
-      internal_wiki_provider: Project wikis
+      external_wiki_providers: Վիքիի արտաքին մատակարարներ
+      internal_wiki_provider: Նախագծերի վիքիներ
       wikis: Վիքիներ
     project_settings:
-      wiki: Project wiki
+      wiki: Նախագծի վիքի
   permission_manage_wiki_page_links: Կառավարել վիքի էջերի հղումները
   wikis:
     admin:
@@ -61,10 +61,10 @@ hy:
           provider_description: Խնդրում ենք նախքան կարգավորումը համոզվել, որ Ձեր XWiki համակարգում ունեք ադմինիստրատորի արտոնություններ։
         oauth_application_form_component:
           application_id: OpenProject OAuth հավելվածի ID
-          application_secret: OpenProject OAuth հավելվածի գաղտնիք
+          application_secret: OpenProject OAuth հավելվածի գաղտնի բանալի
         oauth_client_form_component:
           client_id: Վիքի OAuth հաճախորդի ID
-          client_secret: Վիքի OAuth հաճախորդի գաղտնիք
+          client_secret: Վիքիի OAuth հաճախորդի գաղտնի բանալի
       health_status:
         show:
           actions:
@@ -73,14 +73,14 @@ hy:
             run_checks: Գործարկել ստուգումներն այժմ
           last_check: Վերջին ստուգումը՝ %{datetime}
           no_health_report: Հաշվետվություն հասանելի չէ
-          no_health_report_description: Գործարկեք ստուգումներն այժմ՝ այս վիքի մատակարարի առողջության կարգավիճակի ամբողջական հաշվետվությունը ստանալու համար։
-          title: Առողջության հաշվետվություն
+          no_health_report_description: Գործարկեք ստուգումներն այժմ՝ վիքիի այս մատակարարի աշխատունակության մասին ամբողջական հաշվետվություն ստանալու համար։
+          title: Աշխատունակության հաշվետվություն
       internal_provider_form:
-        checkbox_caption: Allow projects to use project wikis along with external wiki providers
-        checkbox_label: Enable OpenProject project wikis
+        checkbox_caption: Թույլատրել նախագծերում օգտվել ինչպես նախագծի վիքիից, այնպես էլ վիքիի արտաքին մատակարարներից
+        checkbox_label: Միացնել OpenProject-ի նախագծերի վիքիները
       internal_wiki_provider:
         show:
-          description: Choose to enable or disable project wikis
+          description: Ընտրեք՝ միացնե՞լ, թե՞ անջատել նախագծերի վիքիները
       oauth_application_info_component:
         confirm_replace_oauth_application: Այս գործողությունը կվերակայի ընթացիկ OAuth հավատարմագրերը։ Հաստատելուց հետո Դուք պետք է կրկին մուտքագրեք հավատարմագրերը Ձեր XWiki համակարգում, և բոլոր օգտատերերը պետք է կրկին լիազորվեն։ Համոզվա՞ծ եք, որ ցանկանում եք շարունակել։
         label_oauth_client_id: OAuth հաճախորդի ID
@@ -90,20 +90,17 @@ hy:
         label_oauth_client_id: OAuth հաճախորդի ID
         replace_oauth_client: Փոխարինել XWiki OAuth հավելվածը
       redirect_uri_info_component:
-        description: The redirect URI is generated once the wiki OAuth client is configured.
+        description: Վերահղման URI-ն ստեղծվում է վիքիի OAuth հաճախորդը կազմաձևելուց հետո։
         label_uri: URI
-        show_redirect_uri: Show redirect URI
+        show_redirect_uri: Ցուցադրել վերահղման URI-ն
       side_panel:
         health_status_component:
-          last_check: Վերջին ստուգումը՝ %{datetime}
-          open_report: Բացել առողջության ամբողջական հաշվետվությունը
-          run_checks: Գործարկել ստուգումներն այժմ
-          title: Առողջության կարգավիճակի հաշվետվություն
+          title: Աշխատունակության մասին հաշվետվություն
       wiki_provider_list_component:
         label_creation_time: Ստեղծված
         label_name: Անվանում
         label_provider: Մատակարար
-        no_results_description: Ավելացրեք վիքի մատակարար՝ դրանք այստեղ տեսնելու համար։
+        no_results_description: Ավելացրեք վիքի մատակարար՝ այն այստեղ տեսնելու համար։
         no_results_title: Դուք դեռ չունեք կարգավորված վիքի մատակարարներ։
       wiki_providers:
         index_description: Ավելացրեք արտաքին վիքի ծառայություն՝ աշխատանքային փաթեթներն առկա վիքի էջերին հղելու կամ նորերն ուղղակիորեն OpenProject-ից ստեղծելու համար։
@@ -114,11 +111,11 @@ hy:
         name_caption: Տվեք Ձեր վիքի մատակարարին անվանում, որպեսզի օգտատերերը կարողանան տարբերել մի քանի վիքի հարթակներ։
         name_placeholder: XWiki գիտելիքների բազա
         new_provider_html: Լրացուցիչ տեղեկությունների համար կարդացեք մեր փաստաթղթերը [XWiki ինտեգրման կարգավորման մասին](docs_url)։
-        successful_setup: Wiki provider configured successfully!
+        successful_setup: Վիքիի մատակարարը հաջողությամբ կազմաձևվել է։
         oauth:
           openproject_oauth: OpenProject OAuth
-          redirect_uri: Redirect URI
-          redirect_uri_caption: Copy this value into the Redirect URI field of your XWiki OIDC client registration.
+          redirect_uri: Վերահղման URI
+          redirect_uri_caption: Պատճենեք այս արժեքը Ձեր XWiki OIDC հաճախորդի գրանցման ձևի «Redirect URI» դաշտում։
         sections:
           general_information: Ընդհանուր տեղեկություններ
           oauth_configuration: OAuth կազմաձևում
@@ -172,7 +169,7 @@ hy:
     index:
       column_last_edited: Վերջին խմբագրում
       column_name: Վիքի էջ
-      column_parent: Parent
+      column_parent: Ծնող
       column_project: Նախագիծ
       column_sub_pages: Ենթաէջեր
       filter_by_name: Զտել ըստ էջի անվանման
@@ -184,20 +181,20 @@ hy:
         all: Բոլոր վիքի էջերը
         main: Հիմնական վիքի էջերը
       sub_pages_count:
-        one: "%{count} sub-page"
-        other: "%{count} sub-pages"
+        one: "%{count} ենթաէջ"
+        other: "%{count} ենթաէջ"
     inline_wiki_page_dialog:
       title_add: Ավելացնել առկա վիքի էջ
       title_create: Ստեղծել նոր վիքի էջ
     instructions:
       xwiki:
         integration: XWiki-ի ադմինիստրավորում
-        oauth_application_details_html: Հաճախորդի գաղտնիքի արժեքն այս պատուհանը փակելուց հետո այլևս հասանելի չի լինի։ Խնդրում ենք պատճենել այս արժեքները [XWiki-ի OpenProject Integration կարգավորումներում](xwiki_admin_link)։
+        oauth_application_details_html: Այս պատուհանը փակելուց հետո հաճախորդի գաղտնի բանալու արժեքն այլևս հասանելի չի լինի։ Պատճենեք այս արժեքները [XWiki-ի հետ OpenProject-ի ինտեգրման կարգավորումներում](xwiki_admin_link)։
     link_existing_wiki_page_dialog:
       title: Ավելացնել առկա վիքի էջ
     oauth_login_component:
       connect_button: Միացնել %{provider} հաշիվը
-      description: Մտեք %{provider}-ում՝ այս OpenProject համակարգից կապակցված վիքի էջերը դիտելու և կառավարելու համար։
+      description: Մուտք գործեք %{provider}՝ OpenProject-ի այս համակարգից կապակցված վիքի էջերը դիտելու և կառավարելու համար։
       heading: Միացված չէ %{provider}-ին
     page_link_component:
       add_to_related_pages: Ավելացնել կապակցված էջերին
@@ -205,7 +202,7 @@ hy:
     page_link_forms:
       labels:
         page_title: Վերնագիր
-        parent: Parent
+        parent: Ծնող
         wiki_page: Վիքի էջ
       search:
         no_results: Վիքի էջեր չեն գտնվել
@@ -220,10 +217,10 @@ hy:
         parent: Որպես ծնող
     project_settings:
       project_internal_wiki_component:
-        blankslate_description: For this instance, project wikis are disabled globally and therefore can’t be enabled per project. Please, ask your administrator to enable the global wikis in the administration settings.
-        blankslate_title: Project wikis are disabled globally
+        blankslate_description: Այս համակարգում նախագծերի վիքիներն անջատված են ընդհանուր կարգավորումներում, ուստի դրանք հնարավոր չէ միացնել առանձին նախագծերի համար։ Խնդրեք Ձեր ադմինիստրատորին կառավարման կարգավորումներում միացնել վիքիներն ամբողջ համակարգի համար։
+        blankslate_title: Նախագծերի վիքիներն անջատված են ամբողջ համակարգում
         caption: Սա միացնում է ներկառուցված վիքիի ֆունկցիոնալությունը այս նախագծի համար։ Անդամները կկարողանան ստեղծել և ընթերցել OpenProject-ում պահվող վիքի էջեր։
-        enable: Enable the OpenProject wiki for this project
+        enable: Միացնել OpenProject-ի վիքին այս նախագծի համար
     provider_types:
       internal:
         name: OpenProject
@@ -240,4 +237,4 @@ hy:
         title: XWiki-ի ինտեգրացիա
     work_package_wikis_tab_component:
       inline_page_links: Հիշատակված է նկարագրության մեջ
-      referencing_pages: Հղվող էջեր
+      referencing_pages: Հղում պարունակող էջեր

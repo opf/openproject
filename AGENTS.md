@@ -17,6 +17,7 @@
 
 Before building or running checks, verify Ruby against [.ruby-version](.ruby-version), Node.js and npm against the engines in [package.json](package.json) and [frontend/package.json](frontend/package.json), and Bundler against `BUNDLED WITH` in [Gemfile.lock](Gemfile.lock). Rails and other gem requirements are defined in [Gemfile](Gemfile).
 
+- If the [Dev Container CLI](https://github.com/devcontainers/cli) is available (`command -v devcontainer`), prefer the [devcontainer setup](.devcontainer/README.md).
 - For native setup, read the [development environment guide](docs/development/development-environment/README.md) and follow the instructions for your operating system.
 - For Docker setup and commands, read the [Docker development setup](docs/development/development-environment/docker/README.md).
 - For setup or asset failures, consult the [development FAQ](docs/development/faq/README.md).
@@ -37,7 +38,7 @@ Before building or running checks, verify Ruby against [.ruby-version](.ruby-ver
 
 ## Checks Before Committing
 
-Run the linters and tests relevant to the changed files:
+Run the linters and tests relevant to the changed files (inside the container if you started one):
 
 - Ruby and ERB: follow the [code review guidelines](docs/development/code-review-guidelines/README.md#coding-style); use [lefthook.yml](lefthook.yml) for the configured checks.
 - JavaScript and TypeScript: follow the [frontend formatting guide](docs/development/style-guide/frontend/README.md#code-format) and run the [frontend typecheck](docs/development/testing/running-tests-locally/README.md#frontend-tests).

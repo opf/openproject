@@ -1074,6 +1074,7 @@ hu:
       label_filter_add: Szűrő hozzáadása
       label_filter_by_text: Szöveg szűrése
       label_options: Beállítások
+      label_related_information: Related information
       limited_results: Csak %{count} munkacsomag jeleníthető meg kézi rendezés módban. Kérjük, szűréssel csökkentse az eredményeket vagy váltson automatikus rendezésre.
       message_error_during_bulk_delete: Hiba történt a feladatcsoport törlése közben.
       message_successful_bulk_delete: Sikerült törölni a feladatcsoportokat.
@@ -1181,6 +1182,11 @@ hu:
         title: Share work package
       table:
         configure_button: Feladatcsoport táblázat beállítása
+        expansion:
+          hierarchy_collapsed: Hierarchy collapsed.
+          hierarchy_expanded: Hierarchy expanded.
+          relation_collapsed: "%{column} relations collapsed."
+          relation_expanded: "%{column} relations expanded."
         grid_actions_header: Actions
         grid_baseline_header: Comparison status
         relations_button: Relations in %{column} for %{work_package}

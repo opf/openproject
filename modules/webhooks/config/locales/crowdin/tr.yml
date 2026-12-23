@@ -26,6 +26,8 @@ tr:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Geçtiğimiz günlerde bu web kancası için teslimat yapılmadı.
         time: Teslimat süresi
         title: Son teslimatlar
@@ -46,6 +48,7 @@ tr:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Etkin etkinlikler
         introduction: 'Abone olduğunuz projedeki herhangi bir etkinlik için aşağıdaki payload URL''sine bir POST isteği gönderin. Yük, değiştirilen nesnenin APIv3 temsiline karşılık gelir.
 

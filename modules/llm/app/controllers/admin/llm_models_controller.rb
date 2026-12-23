@@ -38,10 +38,13 @@ module Admin
     before_action :require_feature
     before_action :require_admin
     before_action :set_connection
-    before_action :require_available
+    before_action :require_features_enabled
+    before_action :require_provider, except: %i[index]
     before_action :set_provider, only: %i[index search refresh new create update_defaults refresh_defaults]
 
     def index
+      return if @provider.nil?
+
       @query = ParamsToQueryService
                  .new(LlmModel, current_user, query_class: Queries::LlmModels::LlmModelQuery)
                  .call(params)
@@ -150,6 +153,8 @@ module Admin
     end
 
     def set_provider
+      return unless InferenceProvider.exists?
+
       @provider = if params[:inference_provider_id].present?
                     InferenceProvider.find(params.expect(:inference_provider_id))
                   else
@@ -195,11 +200,16 @@ module Admin
       render_404 unless OpenProject::FeatureDecisions.llm_connection_active?
     end
 
-    # The models are a tab of the LLM settings, and that tab is offered only
-    # while the AI features are switched on and a provider is stored.
-    def require_available
-      return if LlmConnection.available?
+    def require_features_enabled
+      redirect_to_settings unless Setting.llm_features_enabled?
+    end
 
+    # Only the list has something to show without a provider.
+    def require_provider
+      redirect_to_settings unless InferenceProvider.exists?
+    end
+
+    def redirect_to_settings
       flash[:notice] = t("admin.llm_connections.disabled_notice")
       redirect_to llm_connection_path, status: :see_other
     end

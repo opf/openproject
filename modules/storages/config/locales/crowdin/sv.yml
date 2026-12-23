@@ -96,15 +96,15 @@ sv:
       too_many_elements_created_at_once: Alltför många element skapade på en gång. Förväntade %{max} som mest, fick %{actual}.
   external_file_storages: Externa fillagringar
   permission_create_files: 'Automatiskt hanterade projektmappar: Skapa filer'
-  permission_create_files_explanation: Denna behörighet är endast tillgänglig för Nextcloud-lagring
+  permission_create_files_explanation: Den här behörigheten finns bara för Nextcloud-lagring
   permission_delete_files: 'Automatiskt hanterade projektmappar: Ta bort filer'
-  permission_delete_files_explanation: Denna behörighet är endast tillgänglig för Nextcloud-lagring
+  permission_delete_files_explanation: Den här behörigheten finns bara för Nextcloud-lagring
   permission_header_for_project_module_storages: Automatiskt hanterade projektmappar
   permission_manage_file_links: Hantera fillänkar
   permission_manage_files_in_project: Hantera filer i projektet
   permission_read_files: 'Automatiskt hanterade projektmappar: Läs filer'
   permission_share_files: 'Automatiskt hanterade projektmappar: Dela filer'
-  permission_share_files_explanation: Denna behörighet är endast tillgänglig för Nextcloud-lagring
+  permission_share_files_explanation: Den här behörigheten finns bara för Nextcloud-lagring
   permission_view_file_links: Visa fillänkar
   permission_write_files: 'Automatiskt hanterade projektmappar: Skriv filer'
   project_module_storages: Filer
@@ -175,7 +175,7 @@ sv:
               permission_not_set: kunde inte ange behörigheter för %{path}.
             remote_folders:
               not_allowed: "%{username} har inte åtkomst till mappen %{group_folder}. Kontrollera mappbehörigheterna i Nextcloud."
-              not_found: "%{group_folder} mappen kunde inte hittas. Kontrollera din Nextcloud-inställning."
+              not_found: Mappen %{group_folder} hittades inte. Kontrollera Nextcloud-inställningarna.
             remove_user_from_group:
               conflict: 'Användaren %{user} kunde inte tas bort från gruppen %{group} av följande anledning: %{reason}'
               failed_to_remove: 'Användaren %{user} kunde inte tas bort från gruppen %{group} av följande anledning: %{reason}'
@@ -186,11 +186,11 @@ sv:
             set_folders_permissions:
               permission_not_set: kunde inte ange behörigheter för %{path}.
           error: Ett oväntat fel inträffade. Kontrollera att din Nextcloud-instans går att nå och läs OpenProject-arbetarnas loggar för mer information
-          group_does_not_exist: "%{group} finns inte. Kontrollera din Nextcloud-instans-konfiguration."
+          group_does_not_exist: "%{group} finns inte. Kontrollera konfigurationen av din Nextcloud-instans."
           insufficient_privileges: OpenProject har inte tillräckliga behörigheter för att lägga till %{user} i %{group}. Kontrollera gruppinställningarna i Nextcloud.
           not_allowed: Nextcloud blockerade begäran.
-          not_found: OpenProject kunde inte hitta filen på Nextcloud Storage Provider. Kontrollera om den inte togs bort.
-          unauthorized: OpenProject kunde inte synkroniseras med Nextcloud. Kontrollera din lagrings- och Nextcloud-konfiguration.
+          not_found: OpenProject kunde inte hitta filen i Nextcloud-lagringen. Kontrollera att den inte har tagits bort.
+          unauthorized: OpenProject kunde inte synkronisera med Nextcloud. Kontrollera inställningarna för lagringen och Nextcloud.
           user_does_not_exist: "%{user} finns inte i Nextcloud."
         one_drive_sync_service:
           attributes:
@@ -209,7 +209,7 @@ sv:
               permission_not_set: kunde inte ange behörigheter för %{path}.
           error: Ett oväntat fel inträffade. Kontrollera att OneDrive går att nå och läs OpenProject-arbetarnas loggar för mer information.
           not_allowed: OpenProject fick inte åtkomst till din OneDrive-enhet. Kontrollera behörigheterna på Azure-programmet.
-          unauthorized: OpenProject kunde inte synkroniseras med OneDrive. Kontrollera din lagrings- och Azure-applikationskonfiguration.
+          unauthorized: OpenProject kunde inte synkronisera med OneDrive. Kontrollera inställningarna för lagringen och Azure-programmet.
           user_does_not_exist: "%{user} finns inte i Nextcloud."
         sharepoint_sync_service:
           attributes:
@@ -272,23 +272,23 @@ sv:
     error_invalid_provider_type: Välj en giltig lagringsleverantör.
     file_storage_view:
       access_management:
-        automatic_management: Aktivera automatiskt hanterad åtkomst och mappar
-        automatic_management_description: När en lagring läggs till i ett projekt kan varje projekt välja mellan automatiskt hanterad eller manuell hantering av mappar och åtkomst.
-        description: OpenProject kan automatiskt skapa och hantera projektmappar när en fillagring läggs till i ett projekt. Detta kan ge en mer organiserad mappstruktur och enkel åtkomsthantering som garanterar åtkomst för alla relevanta användare.
-        manual_management: Tillåt endast manuellt hanterad åtkomst och mappar
-        manual_management_description: Projekt som använder den här lagringen erbjuds inte alternativet med automatisk hantering. Mappar och åtkomst måste hanteras manuellt.
+        automatic_management: Aktivera automatisk hantering av åtkomst och mappar
+        automatic_management_description: När en lagring läggs till kan projektet välja mellan automatisk och manuell hantering av mappar och åtkomst.
+        description: OpenProject kan automatiskt skapa och hantera projektmappar när en fillagring läggs till i ett projekt. Det ger en mer organiserad mappstruktur och tydligare åtkomsthantering, så att alla berörda användare får åtkomst.
+        manual_management: Tillåt endast manuell hantering av åtkomst och mappar
+        manual_management_description: Projekt som använder den här lagringen får inte välja automatisk hantering. Mappar och åtkomst måste hanteras manuellt.
         setup_incomplete: Välj typ av hantering av användaråtkomst och skapande av mappar.
-        subtitle: Mapp- och åtkomsthantering
+        subtitle: Hantering av mappar och åtkomst
       access_management_section: Åtkomst och projektmappar
       automatically_managed_folders: Automatiskt hanterade mappar
       general_information: Allmän information
       oauth_configuration: OAuth konfiguration
       one_drive:
         access_management:
-          automatic_management: Aktivera automatiskt hanterad åtkomst och mappar
-          automatic_management_description: Varje projekt som använder den här fillagringen måste använda automatisk hantering av mappar och åtkomst. Manuell hantering är inte möjlig.
-          manual_management: Tillåt endast manuellt hanterad åtkomst och mappar
-          manual_management_description: Projekt som använder den här lagringen erbjuds inte alternativet med automatisk hantering. Mappar och åtkomst måste hanteras manuellt.
+          automatic_management: Aktivera automatisk hantering av åtkomst och mappar
+          automatic_management_description: Alla projekt som använder den här fillagringen måste använda automatisk hantering av mappar och åtkomst. Manuell hantering är inte möjlig.
+          manual_management: Tillåt endast manuell hantering av åtkomst och mappar
+          manual_management_description: Projekt som använder den här lagringen får inte välja automatisk hantering. Mappar och åtkomst måste hanteras manuellt.
       one_drive_oauth: Azure OAuth
       openproject_oauth: OpenProject OAuth
       project_folders: Projektmappar
@@ -391,7 +391,6 @@ sv:
       label_pending: Väntande
       no_report: Ingen rapport tillgänglig
       no_report_description: Kör kontrollerna nu för en fullständig hälsostatusrapport för denna fillagring.
-      open_report: Öppna fullständig hälsorapport
       project_folders:
         subtitle: Automatiskt hanterade projektmappar
       since: sedan %{datetime}
@@ -432,7 +431,7 @@ sv:
         integration: OneDrive
         missing_client_id_for_redirect_uri: Fyll i OAuth-värdena för att generera en URI
         oauth_client_redirect_uri: Kopiera detta värde till en ny webbomdirigerings-URI under Omdirigerings-URI:er.
-        oauth_client_secret: Om det inte finns någon applikationsklient hemlig under Klientuppgifter, vänligen skapa en ny.
+        oauth_client_secret: Om det inte finns någon klienthemlighet för programmet under Klientuppgifter skapar du en ny.
         oauth_configuration_html: Kopiera dessa värden från den önskade appen i [Azure-portalen](application_link).
         provider_configuration_html: Kontrollera att du har administratörsbehörighet i [Azure-portalen](application_link) eller kontakta din Microsoft-administratör innan du börjar konfigurera. I portalen måste du även registrera en Azure-app eller använda en befintlig för autentisering.
         tenant_id_html: Kopiera katalog-ID:t (klientorganisations-ID:t) från den önskade appen under Appregistreringar i [Azure-portalen](application_link).
@@ -482,7 +481,7 @@ sv:
     member_connection_status:
       connected: Ansluten
       connected_no_permissions: Användarrollen har inga lagringsbehörigheter
-      not_connectable: Ej anslutbar. Lagringen kräver inloggning via en SSO-leverantör, men användaren loggar inte in via SSO.
+      not_connectable: Kan inte ansluta. Lagringen kräver inloggning via en SSO-leverantör, men användaren loggar inte in via SSO.
       not_connected_html: Inte ansluten. Användaren bör logga in i lagringen via följande [länk](storage_login).
       not_connected_sso: Ännu inte ansluten. SSO bör ansluta användaren automatiskt när filer visas.
     members_no_results: Inga medlemmar att visa.
@@ -498,7 +497,7 @@ sv:
     oauth_grant_nudge_modal:
       cancel_button_label: Jag gör det senare
       heading: Inloggning till %{provider_type} krävs
-      login_button_accessible_name: "%{provider_type} log in to %{storage}"
+      login_button_accessible_name: Logga in på %{storage} med %{provider_type}
       login_button_label: "%{provider_type}-inloggning"
       project_settings:
         description: För att få åtkomst till projektmappen måste du logga in på %{storage}.
@@ -511,7 +510,7 @@ sv:
         title: Integrationskonfigurationen är slutförd
       timeout:
         link_text: hälsostatus för fillagringskonfigurationen
-        subtitle: OpenProject kunde inte ge dig tillgång till projektmappen inom den förväntade tidsperioden. Försök igen.<br><br> Om problemet kvarstår, kontakta din OpenProject administratör för att kontrollera %{storages_health_link}.
+        subtitle: OpenProject kunde inte ge dig åtkomst till projektmappen inom den förväntade tiden. Försök igen.<br><br>Kontakta OpenProjects administratör om problemet kvarstår, så att hen kan kontrollera %{storages_health_link}.
       waiting:
         subtitle: Ett ögonblick, det här kan ta en stund...
         title: Vi konfigurerar dina behörigheter för projektmappen.
@@ -528,6 +527,7 @@ sv:
       project_settings:
         edit: Redigera fillagringen för det här projektet
         members_connection_status: Medlemmarnas anslutningsstatus
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Lägg till en fillagring i det här projektet
       project_storage_members:
         subtitle_html: Kontrollera anslutningsstatusen för lagringen %{storage_name_link} för alla projektmedlemmar.
@@ -563,11 +563,11 @@ sv:
         label: Använd åtkomsttoken som erhålls vid användarinloggning
       manual:
         helptext: OpenProject byter ut en token med identitetsleverantören för den angivna målgruppen.
-        label: Ange manuellt målgrupp för vilken åtkomsttoken ska bytas (rekommenderas)
+        label: Ange manuellt målgruppen som åtkomsttoken ska bytas mot (rekommenderas)
     storage_list_blank_slate:
       description: Lägg till en lagring för att se dem här.
       heading: Du har inga lagringar ännu.
-    successful_storage_connection: Lagring ansluten framgångsrikt! Kom ihåg att aktivera lagring i fliken Projekt för varje önskat projekt för att använda den.
+    successful_storage_connection: Lagringen anslöts. Kom ihåg att aktivera den på fliken Projekt för varje projekt där du vill använda den.
     upsell:
       one_drive:
         description: |-

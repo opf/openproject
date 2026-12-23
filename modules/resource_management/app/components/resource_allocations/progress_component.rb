@@ -29,9 +29,8 @@
 
 module ResourceAllocations
   # Renders how much of a work package's scheduled work is covered by resource
-  # allocations: an "12h / 35h" label (allocated / scheduled), a percentage,
-  # and a colored bar. Shared by the work package list column and the
-  # allocations dialog.
+  # allocations. Shared by the work package list column and the allocations
+  # dialog.
   class ProgressComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
@@ -60,43 +59,6 @@ module ResourceAllocations
     # package's own estimate for a leaf (where `derived_estimated_hours` is nil).
     def scheduled_hours
       (work_package.derived_estimated_hours || work_package.estimated_hours).to_f
-    end
-
-    # Share of the scheduled work covered by allocations. Capped at 100 for the
-    # bar width; the raw value still drives the label and over-allocation color.
-    def ratio
-      return 0 unless work_scheduled?
-
-      ((allocated_hours / scheduled_hours) * 100).round
-    end
-
-    def bar_percentage
-      ratio.clamp(0, 100)
-    end
-
-    def bar_color
-      if ratio > 100
-        :danger_emphasis
-      elsif ratio == 100
-        :success_emphasis
-      else
-        :accent_emphasis
-      end
-    end
-
-    def summary
-      t("resource_management.allocation.summary",
-        allocated: hours_label(allocated_hours),
-        scheduled: hours_label(scheduled_hours))
-    end
-
-    def percentage_label
-      helpers.number_to_percentage(ratio, precision: 0)
-    end
-
-    def hours_label(hours)
-      t("resource_management.allocation.hours",
-        value: helpers.number_with_precision(hours, precision: 1, strip_insignificant_zeros: true))
     end
 
     def no_work_message

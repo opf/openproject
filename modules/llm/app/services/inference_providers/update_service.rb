@@ -29,5 +29,10 @@
 
 module InferenceProviders
   class UpdateService < ::BaseServices::Update
+    private
+
+    def after_perform(service_call)
+      super.tap { ::Llm::CheckProviderHealthJob.perform_later(service_call.result.id) if service_call.success? }
+    end
   end
 end

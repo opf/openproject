@@ -6,7 +6,7 @@ da:
         oidc_group_name: OpenID-gruppe-id
       openid_connect/provider:
         acr_values: ACR-værdier
-        allow_remapping_of_existing_users: Allow remapping of existing users
+        allow_remapping_of_existing_users: Tillad gentilknytning af eksisterende brugere
         authorization_endpoint: Autorisationsendepunkt
         claims: Claims
         client_id: Klient-id
@@ -72,7 +72,7 @@ da:
       acr_values: 'Anmod om claims, der ikke er essentielle, i et enklere format. Se [vores dokumentation om acr_values](docs_url) for at få flere oplysninger.
 
         '
-      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+      allow_remapping_of_existing_users: 'Hvis indstillingen er slået til, logger udbyderen eksisterende brugere ind, hvis deres login eller e-mail matcher – også administratorer. Slå den kun til, hvis du vil flytte eksisterende brugere over til denne udbyder, da den gør det muligt at overtage eksisterende konti, og det kan være en sikkerhedsrisiko.
 
         '
       claims: 'Du kan anmode om flere claims til endepunkterne for userinfo og ID-token. Se [vores dokumentation om OpenID Connect](docs_url) for at få flere oplysninger.

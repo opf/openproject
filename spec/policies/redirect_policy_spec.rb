@@ -77,6 +77,13 @@ RSpec.describe RedirectPolicy, type: :controller do
       //foo:bar@test.foo
       /../somedir
       /work_packages/../../secret
+      http:/test.foo
+      https:/test.foo/fake
+      HTTPS:/test.foo
+      http:///test.foo
+      javascript:/alert(1)
+      javascript://test.host/%0Aalert(1)
+      ftp://test.host/fake
     )
 
     uris.each do |uri|
@@ -86,6 +93,8 @@ RSpec.describe RedirectPolicy, type: :controller do
 
   it_behaves_like "ignores invalid URLs"
   it_behaves_like "valid redirect URL", "/work_packages/1234?filter=[foo,bar]"
+  it_behaves_like "valid redirect URL", "https://test.host/work_packages/1234"
+  it_behaves_like "valid redirect URL", "//test.host/work_packages/1234"
 
   it_behaves_like "valid redirect, escaped URL",
                   'http://test.host/?a=\11\15',

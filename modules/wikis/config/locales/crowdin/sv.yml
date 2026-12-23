@@ -95,9 +95,6 @@ sv:
         show_redirect_uri: Visa omdirigerings-URI
       side_panel:
         health_status_component:
-          last_check: 'Senaste kontroll: %{datetime}'
-          open_report: Öppna fullständig hälsorapport
-          run_checks: Kör kontroller nu
           title: Rapport om hälsostatus
       wiki_provider_list_component:
         label_creation_time: Skapad
@@ -184,8 +181,8 @@ sv:
         all: Alla Wiki-sidor
         main: Huvudsidor i Wiki
       sub_pages_count:
-        one: "%{count} sub-page"
-        other: "%{count} sub-pages"
+        one: "%{count} undersida"
+        other: "%{count} undersidor"
     inline_wiki_page_dialog:
       title_add: Lägg till befintlig Wiki-sida
       title_create: Skapa ny wikisida

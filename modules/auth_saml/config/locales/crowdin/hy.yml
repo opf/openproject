@@ -3,8 +3,8 @@ hy:
   activerecord:
     attributes:
       saml/provider:
-        allow_remapping_of_existing_users: Allow remapping of existing users
-        allowed_clock_drift: Allowed clock drift
+        allow_remapping_of_existing_users: Թույլատրել առկա օգտատերերի վերահամապատասխանեցումը
+        allowed_clock_drift: Ժամացույցների թույլատրելի շեղում
         assertion_consumer_service_url: ACS-ի (պնդումներն ընդունող ծառայության) URL
         authn_requests_signed: Ստորագրել SAML AuthnRequest-ները
         certificate: OpenProject-ի կողմից SAML հարցումների համար օգտագործվող վկայագիր
@@ -14,7 +14,7 @@ hy:
         icon: Հատուկ պատկերակ
         identifier: Նույնացուցիչ
         idp_cert: Ինքնության մատակարարի հանրային վկայագիր
-        idp_cert_fingerprint: Identity provider certificate fingerprint
+        idp_cert_fingerprint: Ինքնության մատակարարի վկայագրի մատնահետք
         idp_entity_id: Ինքնության մատակարարի entity ID
         idp_slo_service_url: Ինքնության մատակարարի ելքի վերջնակետ
         idp_sso_service_url: Ինքնության մատակարարի մուտքի վերջնակետ
@@ -23,7 +23,7 @@ hy:
         name_identifier_format: Անվան նույնացուցչի ձևաչափ
         private_key: OpenProject-ի SAML հարցումների համապատասխան մասնավոր բանալի
         scope: Շրջանակ
-        secret: Գաղտնիք
+        secret: Գաղտնի բանալի
         signature_method: Ստորագրության ալգորիթմ
         sp_entity_id: Ծառայության entity ID
         want_assertions_encrypted: Պահանջել գաղտնագրված պատասխաններ
@@ -37,10 +37,10 @@ hy:
           unmatched_private_key: չի պատկանում տրված վկայագրին
     models:
       saml/provider:
-        one: SAML provider
-        other: SAML providers
+        one: SAML մատակարար
+        other: SAML մատակարարներ
   saml:
-    delete_heading: Ջնջե՞լ այս SAML մատակարարը
+    delete_heading: Ջնջե՞լ այս SAML մատակարարը։
     delete_title: Ջնջել SAML մատակարարը
     info:
       description: 'Օգտագործեք այս պարամետրերը՝ Ձեր ինքնության մատակարարի միացումը OpenProject-ին կազմաձևելու համար։
@@ -48,10 +48,10 @@ hy:
         '
       title: SAML արձանագրության կազմաձևման պարամետրեր
     instructions:
-      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+      allow_remapping_of_existing_users: 'Միացնելու դեպքում այս մատակարարն ապահովում է համընկնող մուտքանուն կամ էլ․ հասցե ունեցող առկա օգտատերերի, ներառյալ ադմինիստրատորների մուտքը։ Միացրեք միայն այն դեպքում, եթե նախատեսում եք առկա օգտատերերին տեղափոխել այս մատակարարի մոտ, քանի որ դա հնարավորություն է տալիս տիրանալ առկա հաշիվներին և կարող է վտանգել անվտանգությունը։
 
         '
-      allowed_clock_drift: 'Tolerance in seconds applied when validating the timestamps of the identity provider response. Fractions of a second are accepted. Use this only if the clocks of OpenProject and the identity provider are known to be out of sync, and keep the value as low as possible (Default: 0).
+      allowed_clock_drift: 'Ինքնության մատակարարի պատասխանի ժամանակային դրոշմները ստուգելիս թույլատրելի շեղումը վայրկյաններով։ Կարելի է նշել նաև վայրկյանի մասեր։ Օգտագործեք միայն այն դեպքում, երբ հայտնի է, որ OpenProject-ի և ինքնության մատակարարի ժամացույցները համաժամեցված չեն։ Սահմանեք հնարավորինս փոքր արժեք (լռելյայն՝ 0)։
 
         '
       authn_requests_signed: 'Եթե ընտրված է, OpenProject-ը կստորագրի SAML AuthnRequest-ը։ Դուք պետք է ստորև բերված դաշտերում նշեք ստորագրման վկայագիրը և մասնավոր բանալին։
@@ -144,7 +144,7 @@ hy:
       want_assertions_encrypted: 'Եթե միացված է, պահանջել, որ ինքնության մատակարարը գաղտնագրի պնդման պատասխանը Ձեր տրամադրած վկայագրերի զույգով։
 
         '
-      want_assertions_signed: 'Եթե ընտրված է, OpenProject-ը կպահանջի ինքնության մատակարարից ստորագրված պատասխաններ՝ օգտագործելով իր վկայագրերի զույգը։ OpenProject-ը կստուգի ստորագրությունը հիմնական կազմաձևման բաժնի վկայագրի նկատմամբ։
+      want_assertions_signed: 'Եթե ընտրված է, OpenProject-ը կպահանջի, որ ինքնության մատակարարը ստորագրի պատասխանները՝ օգտագործելով իր վկայագրի բանալիների զույգը։ OpenProject-ը կստուգի ստորագրությունը հիմնական կազմաձևման բաժնում նշված վկայագրով։
 
         '
     menu_title: SAML մատակարարներ
@@ -158,8 +158,8 @@ hy:
       success: Կազմաձևումը հաջողությամբ թարմացվել է ինքնության մատակարարի մետատվյալների միջոցով։
     providers:
       apply_metadata:
-        expired: This metadata preview has expired or is invalid. Refresh the metadata again to review the latest configuration.
-        provider_changed: The provider configuration has changed since this preview. Refresh the metadata again to review the latest configuration.
+        expired: Մետատվյալների այս նախադիտման ժամկետը լրացել է կամ այն անվավեր է։ Վերջին կազմաձևը դիտելու համար կրկին թարմացրեք մետատվյալները։
+        provider_changed: Այս նախադիտումից հետո մատակարարի կազմաձևը փոխվել է։ Վերջին կազմաձևը դիտելու համար կրկին թարմացրեք մետատվյալները։
       attribute_mapping: Հատկանիշների համապատասխանեցում
       attribute_mapping_text: 'Հետևյալ դաշտերը որոշում են, թե SAML ինքնության մատակարարի տրամադրած որ հատկանիշներն են օգտագործվում OpenProject-ում օգտատիրոջ հատկանիշները լրացնելու համար
 
@@ -181,17 +181,17 @@ hy:
         dialog: Սա այն URL-ն է, որտեղ հասանելի են OpenProject-ի SAML մետատվյալները։ Ըստ ցանկության օգտագործեք այն Ձեր ինքնության մատակարարը կազմաձևելու համար՝
       metadata_changes:
         table_component:
-          current_value: Current value
-          mobile_title: Metadata changes
-          new_value: New value
+          current_value: Ընթացիկ արժեք
+          mobile_title: Մետատվյալների փոփոխություններ
+          new_value: Նոր արժեք
       no_results_table: SAML ինքնության մատակարարներ դեռ սահմանված չեն։
       notice_created: Նոր SAML ինքնության մատակարարը հաջողությամբ ստեղծվել է։
       plural: SAML ինքնության մատակարարներ
       refresh_metadata:
-        apply: Apply changes
-        description: Review the configuration fetched from your identity provider. Changes are saved only when you apply them.
-        no_changes: The metadata matches the current configuration.
-        title: Review metadata changes
+        apply: Կիրառել փոփոխությունները
+        description: Վերանայեք Ձեր ինքնության մատակարարից ստացված կազմաձևը։ Փոփոխությունները պահպանվում են միայն դրանք կիրառելիս։
+        no_changes: Մետատվյալները համապատասխանում են ընթացիկ կազմաձևին։
+        title: Վերանայել մետատվյալների փոփոխությունները
       request_attributes:
         format: Հատկանիշի ձևաչափ
         legend: 'Այս հատկանիշները ավելացվում են SAML XML մետատվյալներին՝ ինքնության մատակարարին հայտնելու համար, թե որ հատկանիշներն է պահանջում OpenProject-ը։ Հնարավոր է՝ Ձեզ դեռևս անհրաժեշտ լինի բացահայտորեն կազմաձևել Ձեր ինքնության մատակարարը՝ այս հատկանիշները ուղարկելու համար։ Խնդրում ենք դիմել Ձեր IdP-ի փաստաթղթերին։
@@ -205,7 +205,7 @@ hy:
         configuration: Հիմնական կազմաձևում
       section_texts:
         configuration: Կազմաձևեք ինքնության մատակարարի վերջնակետերի URL-ները, վկայագրերը և SAML-ի այլ ընտրանքները։
-        configuration_metadata: Այս տեղեկությունը նախապես լրացվել է տրամադրված մետատվյալների միջոցով։ Շատ դեպքերում, դրանք խմբագրման կարիք չունեն։
+        configuration_metadata: Այս տվյալները նախապես լրացվել են տրամադրված մետատվյալների հիման վրա։ Դրանք սովորաբար խմբագրման կարիք չունեն։
         display_name: Կազմաձևեք SAML մատակարարի ցուցադրվող անվանումը։
         encryption: Կազմաձևեք պնդումների ստորագրությունները և գաղտնագրումը SAML հարցումների ու պատասխանների համար։
         encryption_form: Ըստ ցանկության կարող եք գաղտնագրել պնդման պատասխանը կամ ստորագրել OpenProject-ից եկող հարցումները։
@@ -217,8 +217,8 @@ hy:
       seeded_from_env: Այս մատակարարը ստեղծվել է միջավայրի կազմաձևման հիման վրա։ Այն հնարավոր չէ խմբագրել։
       side_panel:
         refresh_metadata_component:
-          button: Refresh metadata
-          description: You can check if the configuration fetched from your identity provider has changed.
+          button: Թարմացնել մետատվյալները
+          description: Կարող եք ստուգել՝ արդյոք Ձեր ինքնության մատակարարից ստացված կազմաձևը փոխվել է։
       singular: SAML ինքնության մատակարար
       upsell:
         description: Միացրեք OpenProject-ը SAML ինքնության մատակարարին

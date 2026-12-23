@@ -6,7 +6,7 @@ sv:
         event_name: Händelsenamn
         response_body: Svar
         response_code: Svarskod
-        url: Payload-URL
+        url: Nyttolastens URL
       webhooks/webhook:
         enabled: Aktiverad
         events: Händelser
@@ -15,17 +15,19 @@ sv:
         url: Payload-URL
     models:
       webhooks/log:
-        one: Webhook-logg
-        other: Webhook-loggar
+        one: Webhooklogg
+        other: Webhookloggar
       webhooks/webhook:
         one: Webhook
-        other: Webbhookar
+        other: Webhookar
   plugin_openproject_webhooks:
     description: Tillhandahåller ett plug-in API för att stödja OpenProject webhooks för bättre integration med tredje part.
     name: Webhooks för OpenProject
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Inga leveranser har gjorts för denna webhook under de senaste dagarna.
         time: Leveranstid
         title: Senaste leveranserna
@@ -46,8 +48,9 @@ sv:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Aktiverade händelser
-        introduction: 'Skicka en POST begäran till payload URL nedan för alla händelser i projektet du prenumererar på. Payload kommer att motsvara APIv3-representationen av objektet som ändras.
+        introduction: 'Skicka en POST-begäran till nyttolastens URL nedan för varje händelse i projektet du prenumererar på. Nyttolasten motsvarar hur det ändrade objektet representeras i APIv3.
 
           '
         project_ids:
@@ -64,7 +67,7 @@ sv:
       label_add_new: Lägg till ny webhook
       label_edit: Redigera webhook
       label_x_events:
-        one: "%{count} event"
+        one: "%{count} händelse"
         other: "%{count} händelser"
         zero: Inga händelser
       no_results_table: Inga webhooks har definierats ännu.

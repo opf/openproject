@@ -24,6 +24,8 @@ ja:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: このWebhookへの配信は最近行われていません。
         time: 配信時間
         title: 最近の配信
@@ -44,6 +46,7 @@ ja:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: 有効なイベント
         introduction: 'サブスクライブしているプロジェクト内のイベントについて、以下のペイロード URL に POST リクエストを送信します。ペイロードは、変更されるオブジェクトの APIv3 表現に対応します。
 
