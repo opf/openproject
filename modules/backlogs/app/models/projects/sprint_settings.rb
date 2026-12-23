@@ -186,6 +186,10 @@ module Projects::SprintSettings
     sprint_sharing == SHARE_SUBPROJECTS
   end
 
+  def shares_own_sprints?
+    share_sprints_with_all_projects? || share_sprints_with_subprojects?
+  end
+
   def receive_shared_sprints?
     sprint_sharing == RECEIVE_SHARED
   end

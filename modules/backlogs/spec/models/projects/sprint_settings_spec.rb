@@ -232,6 +232,21 @@ RSpec.describe Projects::SprintSettings do
     end
   end
 
+  describe "#shares_own_sprints?" do
+    {
+      "no_sharing" => false,
+      "share_all_projects" => true,
+      "share_subprojects" => true,
+      "receive_shared" => false
+    }.each do |mode, expected|
+      it "is #{expected} for #{mode}" do
+        project.sprint_sharing = mode
+
+        expect(project.shares_own_sprints?).to be(expected)
+      end
+    end
+  end
+
   describe "SPRINT_MANAGEMENT_MODES" do
     it "defines all supported sprint management options" do
       expect(described_class::SPRINT_MANAGEMENT_MODES).to match_array(%w[centrally_managed team_managed])
