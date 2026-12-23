@@ -1864,7 +1864,10 @@ it:
             title: Recupero dei metadati dei progetti selezionati
           JiraRevertImportJob:
             title: Annullamento di questa importazione da Jira
-        project_identifier_taken: 'Stai tentando di importare un progetto con un identificatore già utilizzato: %{taken_identifier}. Aggiorna l''identificatore del progetto in Jira e poi fai clic su Riprova.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Il tipo "%{type}" non consente varianti specifiche del progetto. Consentile nelle impostazioni del tipo, poi riprova l'importazione.
         remove_error: Un'importazione di Jira non può essere rimossa mentre è in esecuzione
         side_panel:

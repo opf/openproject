@@ -53,7 +53,7 @@ import { KeyboardSelection } from './keyboard-selection';
 import type { NavigationCommand } from 'core-app/shared/helpers/navigation-keys';
 import { type ActivationKey, cellIntent, type KeyIntent } from './key-intent';
 import {
-  insideGrid, insideGridContent, navigableCellClassName, navigableCells, paintRovingTabindex, rovingStopSelector,
+  insideGrid, insideGridContent, navigableCellClassName, navigableCells, paintRovingTabindex, rovingStopSelector, skippedCellAttribute,
 } from './roving-tabindex';
 import { EditFieldHandler } from 'core-app/shared/components/fields/edit/editing-portal/edit-field-handler';
 import { CellInteraction } from './cell-interaction';
@@ -70,7 +70,7 @@ function navigableRow({ element, occurrence, state }:RowRecord, key:RowKey, kind
     key,
     kind,
     hidden: state.hidden,
-    cellCount: navigableCells(element).length,
+    stops: navigableCells(element).map((cell) => !cell.hasAttribute(skippedCellAttribute)),
     expanded: state.expanded,
   };
   return occurrence?.groupIdentifier === undefined ? row : { ...row, groupIdentifier: occurrence.groupIdentifier };

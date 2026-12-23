@@ -35,6 +35,7 @@ import {
 } from 'core-app/features/work-packages/components/wp-fast-table/builders/internal-sort-columns';
 
 export const navigableCellClassName = 'wp-table--navigable-cell';
+export const skippedCellAttribute = 'data-wp-table-skipped-cell';
 export const inlineCreateSelector = 'tbody[wpInlineCreate]';
 export const outsideGridAttribute = 'data-wp-table-outside-grid';
 const outsideGridSelector = `[${outsideGridAttribute}]`;

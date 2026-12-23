@@ -1,166 +1,166 @@
 export const en = {
   translation: {
     'slashMenu': {
-      'title': 'Link existing work package',
-      'subtext': 'Add a dynamic link to a single work package',
+      'title': "Կապել առկա աշխատանքային փաթեթը",
+      'subtext': "Ավելացնել մեկ աշխատանքային փաթեթի դինամիկ հղում",
       'create': {
-        'title': 'Create new work package',
-        'subtext': 'Create a work package and link it here'
+        'title': "Ստեղծել նոր աշխատանքային փաթեթ",
+        'subtext': "Ստեղծել աշխատանքային փաթեթ և կապել այստեղ"
       },
       'aliases': {
-        'workpackage': 'workpackage',
-        'work package': 'work package',
+        'workpackage': "աշխատանքային փաթեթ",
+        'work package': "աշխատանքային փաթեթ",
         'wp': 'wp',
-        'link': 'link',
-        'create': 'create',
-        'attribute': 'attribute'
+        'link': "հղում",
+        'create': "ստեղծել",
+        'attribute': "հատկանիշ"
       },
       'attribute': {
-        'title': 'Work package attribute',
-        'subtext': 'Insert a live attribute or custom field'
+        'title': "Աշխատանքային փաթեթի հատկանիշ",
+        'subtext': "Տեղադրել ինքնաթարմացվող հատկանիշ կամ հատուկ դաշտ"
       }
     },
     'formattingToolbar': {
-      'createWorkPackage': 'Create work package'
+      'createWorkPackage': "Ստեղծել աշխատանքային փաթեթ"
     },
     'createWorkPackage': {
-      'title': 'Create new work package',
-      'close': 'Close',
-      'cancel': 'Cancel',
-      'create': 'Create',
-      'creating': 'Creating…',
-      'selectPlaceholder': 'Please select…',
-      'searchPlaceholder': 'Type to search…',
-      'loading': 'Loading…',
-      'noResults': 'No results',
-      'filterBy': 'Filter the list',
-      'allValues': 'All',
-      'favorites': 'Favorites',
-      'clear': 'Clear',
-      'deselect': 'Remove selection',
-      'removeValue': 'Remove {{value}}',
-      'openOptions': 'Show options',
-      'closeOptions': 'Hide options',
-      'subjectPlaceholder': 'Enter subject here',
-      'subjectClipped': 'The selected text was too long and has been shortened to the first {{limit}} characters.',
-      'projectPlaceholder': 'Select a project…',
-      'loadFailed': 'The work package form could not be loaded: {{message}}',
-      'notAllowed': 'You are not allowed to create work packages.',
-      'validationFailed': 'Please correct the highlighted fields below.',
-      'requiredField': 'This field is required.',
-      'notANumber': 'Please enter a number.',
-      'notAWholeNumber': 'Please enter a whole number, without a decimal separator.',
-      'unsupportedField': '"{{field}}" cannot be set here.',
-      'unsupportedRequired': 'This work package requires a field that cannot be set here.',
-      'createInOpenProject': 'Create it in OpenProject'
+      'title': "Ստեղծել նոր աշխատանքային փաթեթ",
+      'close': "Փակել",
+      'cancel': "Չեղարկել",
+      'create': "Ստեղծել",
+      'creating': "Ստեղծվում է…",
+      'selectPlaceholder': "Ընտրեք…",
+      'searchPlaceholder': "Մուտքագրեք՝ որոնելու համար…",
+      'loading': "Բեռնվում է…",
+      'noResults': "Արդյունքներ չկան",
+      'filterBy': "Զտել ցուցակը",
+      'allValues': "Բոլորը",
+      'favorites': "Ընտրանի",
+      'clear': "Մաքրել",
+      'deselect': "Հեռացնել ընտրությունը",
+      'removeValue': "Հեռացնել {{value}} արժեքը",
+      'openOptions': "Ցուցադրել ընտրանքները",
+      'closeOptions': "Թաքցնել ընտրանքները",
+      'subjectPlaceholder': "Մուտքագրեք վերնագիրն այստեղ",
+      'subjectClipped': "Ընտրված տեքստը չափազանց երկար էր, ուստի պահպանվել են միայն առաջին {{limit}} նիշերը։",
+      'projectPlaceholder': "Ընտրեք նախագիծ…",
+      'loadFailed': "Չհաջողվեց բեռնել աշխատանքային փաթեթի ձևը՝ {{message}}",
+      'notAllowed': "Դուք աշխատանքային փաթեթներ ստեղծելու թույլտվություն չունեք։",
+      'validationFailed': "Ուղղեք ստորև ընդգծված դաշտերը։",
+      'requiredField': "Այս դաշտը պարտադիր է։",
+      'notANumber': "Մուտքագրեք թիվ։",
+      'notAWholeNumber': "Մուտքագրեք ամբողջ թիվ՝ առանց տասնորդական բաժանիչի։",
+      'unsupportedField': "«{{field}}» դաշտի արժեքն այստեղ հնարավոր չէ սահմանել։",
+      'unsupportedRequired': "Այս աշխատանքային փաթեթն ունի պարտադիր դաշտ, որի արժեքն այստեղ հնարավոր չէ սահմանել։",
+      'createInOpenProject': "Ստեղծել այն OpenProject-ում"
     },
     'search': {
-      'label': 'Link existing work package',
-      'placeholder': 'Search by work package ID or subject',
-      'dropdownAriaLabel': 'Work package search results',
-      'noResults': 'No results',
-      'error': 'Error. Unable to load content.',
-      'createWorkPackage': 'Create new work package'
+      'label': "Կապել առկա աշխատանքային փաթեթը",
+      'placeholder': "Որոնել աշխատանքային փաթեթի ID-ով կամ վերնագրով",
+      'dropdownAriaLabel': "Աշխատանքային փաթեթների որոնման արդյունքներ",
+      'noResults': "Արդյունքներ չկան",
+      'error': "Սխալ։ Չհաջողվեց բեռնել բովանդակությունը։",
+      'createWorkPackage': "Ստեղծել նոր աշխատանքային փաթեթ"
     },
     'unavailableWorkPackage': {
       'loading': {
-        'header': 'Loading',
-        'message': 'Please wait'
+        'header': "Բեռնվում է",
+        'message': "Խնդրում ենք սպասել"
       },
       'unauthorized': {
-        'header': 'Linked work package unavailable',
-        'message': 'You do not have permission to see this',
-        'short_message': 'Work package unavailable: no permission'
+        'header': "Կապված աշխատանքային փաթեթն անհասանելի է",
+        'message': "Դուք սա դիտելու թույլտվություն չունեք",
+        'short_message': "Աշխատանքային փաթեթն անհասանելի է․ թույլտվություն չկա"
       },
       'error': {
-        'header': 'Error',
-        'message': 'Could not load work package',
-        'short_message': 'Unavailable: error'
+        'header': "Սխալ",
+        'message': "Չհաջողվեց բեռնել աշխատանքային փաթեթը",
+        'short_message': "Անհասանելի է․ սխալ"
       }
     },
     'options': {
-      'openInNewTab': 'Open in new tab',
-      'openWorkPackage': 'Open {{id}}',
-      'changeSize': 'Change size',
-      'changeSizeAriaLabel': 'Change size: {{size}}',
-      'menuAriaLabel': 'Options for work package {{id}}',
-      'selectedAnnouncement': '{{description}}. Press Enter to open its options.',
-      'remove': 'Remove',
-      'removeAriaLabel': 'Remove work package',
-      'openAriaLabel': 'Open work package {{id}} in new tab',
-      'inlineSizeLabel': 'Inline size',
-      'blockSizeLabel': 'Block size',
-      'chipAriaLabel': 'Work package {{id}}',
-      'idDash': 'dash'
+      'openInNewTab': "Բացել նոր ներդիրում",
+      'openWorkPackage': "Բացել {{id}}-ը",
+      'changeSize': "Փոխել չափը",
+      'changeSizeAriaLabel': "Փոխել չափը՝ {{size}}",
+      'menuAriaLabel': "{{id}} աշխատանքային փաթեթի ընտրանքներ",
+      'selectedAnnouncement': "{{description}}։ Սեղմեք Enter՝ ընտրանքները բացելու համար։",
+      'remove': "Հեռացնել",
+      'removeAriaLabel': "Հեռացնել աշխատանքային փաթեթը",
+      'openAriaLabel': "Բացել {{id}} աշխատանքային փաթեթը նոր ներդիրում",
+      'inlineSizeLabel': "Տողային չափ",
+      'blockSizeLabel': "Բլոկի չափ",
+      'chipAriaLabel': "Աշխատանքային փաթեթ {{id}}",
+      'idDash': "գծիկ"
     },
     'preview': {
-      'showAriaLabel': 'Show details of work package {{id}}'
+      'showAriaLabel': "Ցույց տալ {{id}} աշխատանքային փաթեթի մանրամասները"
     },
     'sizes': {
       'xxs': {
-        'label': 'Tiny',
-        'desc': 'Identifier'
+        'label': "Շատ փոքր",
+        'desc': "Նույնացուցիչ"
       },
       'xs': {
-        'label': 'Compact',
-        'desc': 'Type, Identifier, Subject'
+        'label': "Սեղմ",
+        'desc': "Տեսակ, նույնացուցիչ, վերնագիր"
       },
       's': {
-        'label': 'Regular',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Սովորական",
+        'desc': "Կարգավիճակ, տեսակ, նույնացուցիչ, վերնագիր"
       },
       'm': {
-        'label': 'Compact card',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Սեղմ քարտ",
+        'desc': "Կարգավիճակ, տեսակ, նույնացուցիչ, վերնագիր"
       },
       'l': {
-        'label': 'Regular card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project'
+        'label': "Սովորական քարտ",
+        'desc': "Նույնացուցիչ, վերնագիր, տեսակ, կարգավիճակ, ծնող, նախագիծ"
       },
       'xl': {
-        'label': 'Full card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project, Description'
+        'label': "Ամբողջական քարտ",
+        'desc': "Նույնացուցիչ, վերնագիր, տեսակ, կարգավիճակ, ծնող, նախագիծ, նկարագրություն"
       }
     },
     'hashMenu': {
-      'typeToSearch': 'Type to search work packages…'
+      'typeToSearch': "Մուտքագրեք՝ աշխատանքային փաթեթներ որոնելու համար…"
     },
     'spinner': {
-      'ariaLabel': 'Loading'
+      'ariaLabel': "Բեռնվում է"
     },
     'workPackageAttribute': {
-      'missing': '{{attribute}} unavailable',
-      'yes': 'Yes',
-      'no': 'No',
-      'days_one': '{{count}} day',
-      'days_other': '{{count}} days',
+      'missing': "«{{attribute}}» հատկանիշն անհասանելի է",
+      'yes': "Այո",
+      'no': "Ոչ",
+      'days_one': "{{count}} օր",
+      'days_other': "{{count}} օր",
       'display': {
-        'label': 'Label',
-        'value': 'Value',
-        'both': 'Label + value'
+        'label': "Պիտակ",
+        'value': "Արժեք",
+        'both': "Պիտակ + արժեք"
       },
       'options': {
-        'menuAriaLabel': 'Options for {{attribute}} of work package {{id}}',
-        'removeAriaLabel': 'Remove work package attribute',
-        'selectedDescription': '{{attribute}} of work package {{id}}',
-        'selectedValueDescription': '{{attribute}} of work package {{id}}: {{value}}'
+        'menuAriaLabel': "{{id}} աշխատանքային փաթեթի «{{attribute}}» հատկանիշի ընտրանքները",
+        'removeAriaLabel': "Հեռացնել աշխատանքային փաթեթի հատկանիշը",
+        'selectedDescription': "{{id}} աշխատանքային փաթեթի «{{attribute}}» հատկանիշը",
+        'selectedValueDescription': "{{id}} աշխատանքային փաթեթի «{{attribute}}» հատկանիշը՝ {{value}}"
       },
       'dialog': {
-        'title': 'Insert work package attribute',
-        'workPackage': 'Work package',
-        'attribute': 'Attribute',
-        'attributePlaceholder': 'Select an attribute…',
-        'attributeDisabled': 'Select a work package first',
-        'attributeLoading': 'Loading attributes…',
-        'attributeUnavailable': 'Attributes unavailable',
-        'loadFailed': 'The attributes of {{id}} could not be loaded.',
-        'retry': 'Try again',
-        'prefilled': 'Prefilled with your last selection',
-        'notAvailable': '"{{attribute}}" is not available on {{id}}. Choose another attribute.',
-        'show': 'Show',
-        'preview': 'Preview',
-        'previewEmpty': 'Choose a work package and an attribute',
-        'insert': 'Insert'
+        'title': "Տեղադրել աշխատանքային փաթեթի հատկանիշ",
+        'workPackage': "Աշխատանքային փաթեթ",
+        'attribute': "Հատկանիշ",
+        'attributePlaceholder': "Ընտրեք հատկանիշ…",
+        'attributeDisabled': "Նախ ընտրեք աշխատանքային փաթեթ",
+        'attributeLoading': "Հատկանիշները բեռնվում են…",
+        'attributeUnavailable': "Հատկանիշներն անհասանելի են",
+        'loadFailed': "Չհաջողվեց բեռնել {{id}} աշխատանքային փաթեթի հատկանիշները։",
+        'retry': "Փորձել կրկին",
+        'prefilled': "Նախապես լրացված է Ձեր վերջին ընտրությամբ",
+        'notAvailable': "«{{attribute}}» հատկանիշը հասանելի չէ {{id}} աշխատանքային փաթեթի համար։ Ընտրեք այլ հատկանիշ։",
+        'show': "Ցուցադրել",
+        'preview': "Նախադիտել",
+        'previewEmpty': "Ընտրեք աշխատանքային փաթեթ և հատկանիշ",
+        'insert': "Զետեղել"
       }
     }
   }

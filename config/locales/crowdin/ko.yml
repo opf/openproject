@@ -1754,7 +1754,9 @@ ko:
             title: 선택한 프로젝트에 대한 메타데이터를 가져오는 중
           JiraRevertImportJob:
             title: 이 Jira 가져오기 실행을 되돌리는 중
-        project_identifier_taken: '이미 사용된 식별자가 있는 프로젝트를 가져오려고 합니다: %{taken_identifier}. Jira에서 프로젝트 식별자를 업데이트한 후에 ''다시 시도''를 클릭하세요.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: "'%{type}' 유형은 프로젝트별 변형을 허용하지 않습니다. 유형 설정에서 변형을 허용한 후 가져오기를 다시 시도하세요."
         remove_error: 실행되는 동안에는 Jira 가져오기 실행을 제거할 수 없습니다
         side_panel:

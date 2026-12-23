@@ -1862,7 +1862,10 @@ fa:
             title: دریافت فراداده پروژه‌های انتخاب‌شده
           JiraRevertImportJob:
             title: بازگرداندن تغییرات این اجرای واردسازی از Jira
-        project_identifier_taken: 'در حال واردکردن پروژه‌ای با شناسه از قبل استفاده‌شده هستید: %{taken_identifier}. لطفاً شناسه پروژه را در Jira به‌روزرسانی کرده و سپس روی تلاش مجدد کلیک کنید.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: نوع «%{type}» اجازه ایجاد گونه‌های ویژه پروژه را نمی‌دهد. این قابلیت را در تنظیمات نوع فعال کنید و واردسازی را دوباره انجام دهید.
         remove_error: اجرای Import از Jira در حال اجرا قابل حذف نیست
         side_panel:

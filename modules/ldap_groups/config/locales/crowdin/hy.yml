@@ -21,11 +21,11 @@ hy:
           must_contain_base_dn: Զտիչի base DN-ը պետք է ներառված լինի LDAP կապի base DN-ի մեջ
     models:
       ldap_groups/synchronized_filter:
-        one: LDAP Group synchronization filter
-        other: LDAP Group synchronization filters
+        one: LDAP խմբերի համաժամացման զտիչ
+        other: LDAP խմբերի համաժամացման զտիչներ
       ldap_groups/synchronized_group:
-        one: Synchronized LDAP group
-        other: Synchronized LDAP groups
+        one: Համաժամացված LDAP խումբ
+        other: Համաժամացված LDAP խմբեր
   ee:
     upsell:
       ldap_groups:
@@ -56,7 +56,7 @@ hy:
 
           '
       label_n_groups_found:
-        one: "%{count} group found by the filter"
+        one: Զտիչով գտնվել է %{count} խումբ
         other: Զտիչով գտնվել է %{count} խումբ
         zero: Զտիչով խմբեր չեն գտնվել
       plural: LDAP խմբերի համաժամացման զտիչներ
@@ -91,7 +91,7 @@ hy:
       plural: Համաժամացված LDAP խմբեր
       singular: Համաժամացված LDAP խումբ
       upsell:
-        description: Take advantage of synchronized LDAP groups to manage users, change their permissions and facilitate user management across groups.
+        description: Օգտագործեք համաժամացված LDAP խմբերը՝ օգտատերերին կառավարելու, նրանց թույլտվությունները փոխելու և տարբեր խմբերում օգտատերերի կառավարումը հեշտացնելու համար։
   plugin_openproject_ldap_groups:
     description: LDAP խմբերի անդամակցությունների համաժամացում։
     name: OpenProject LDAP խմբեր
