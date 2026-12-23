@@ -200,9 +200,15 @@ export async function placeCaretAtOffset(offset:number) {
   }
 }
 
-export async function openWorkPackageAttributeDialog() {
+async function openAttributeDialog(item:string, dialog:string) {
   await openEditorAndType('/attribute');
-  await expect.element(page.getByText('Work package attribute').first()).toBeVisible();
-  await userEvent.click(page.getByText('Work package attribute').first());
-  await expect.element(page.getByRole('dialog', { name: 'Insert work package attribute' })).toBeVisible();
+  await expect.element(page.getByText(item).first()).toBeVisible();
+  await userEvent.click(page.getByText(item).first());
+  await expect.element(page.getByRole('dialog', { name: dialog })).toBeVisible();
 }
+
+export const openWorkPackageAttributeDialog = () =>
+  openAttributeDialog('Work package attribute', 'Insert work package attribute');
+
+export const openProjectAttributeDialog = () =>
+  openAttributeDialog('Project attribute', 'Insert project attribute');

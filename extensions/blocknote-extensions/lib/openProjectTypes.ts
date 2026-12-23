@@ -19,6 +19,17 @@ export interface WorkPackage {
   } | null;
 }
 
+export interface Project {
+  id:number;
+  identifier:string;
+  name:string;
+  _links:{
+    self:{ href:string };
+    [key:string]:HalLink | HalLink[] | null | undefined;
+  };
+  [key:string]:unknown;
+}
+
 export interface WorkPackageCollection {
   _embedded:{
     elements:WorkPackage[];
@@ -75,6 +86,7 @@ export interface HalLink {
 export interface HalResource {
   id?:number | string;
   name?:string;
+  identifier?:string;
   subject?:string;
   value?:string;
   favorited?:boolean;

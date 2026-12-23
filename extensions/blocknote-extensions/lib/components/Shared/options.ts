@@ -3,6 +3,7 @@ import type { HalResource } from '../../openProjectTypes';
 export interface AllowedValue {
   href:string;
   label:string;
+  identifier?:string;
   favored?:boolean;
   ancestors?:string[];
 }
@@ -38,6 +39,7 @@ export function toAllowedValues(resources:HalResource[]):AllowedValue[] {
     return [{
       href,
       label,
+      ...(resource.identifier ? { identifier: resource.identifier } : {}),
       ...(resource.favorited ? { favored: true } : {}),
       ...(ancestors.length > 0 ? { ancestors } : {}),
     }];

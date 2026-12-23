@@ -94,7 +94,8 @@ export const InsertAttributeModal = <Resource extends AttributeResource>({
   const { resource: loaded, schema: loadedSchema, unauthorized, error, retry } = source.useResource(wantedId);
   // Until the load of another resource settles, the hook still holds the previous one.
   const loadedWanted = loaded && source.idOf(loaded).id === wantedId ? loaded : null;
-  const resource = picked ?? loadedWanted;
+  // A picker may know less of a resource than the resource loaded on its own.
+  const resource = loadedWanted ?? picked;
   const schema = loadedWanted ? loadedSchema : undefined;
   const schemaError = unauthorized || error || (!!loadedWanted && !schema);
   // What was prefilled is nothing the user would miss.

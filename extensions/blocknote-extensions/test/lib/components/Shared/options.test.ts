@@ -6,6 +6,7 @@ describe('toAllowedValues', () => {
     expect(toAllowedValues([
       {
         name: 'Subproject',
+        identifier: 'subproject',
         favorited: true,
         _links: {
           self: { href: '/api/v3/projects/3' },
@@ -20,6 +21,7 @@ describe('toAllowedValues', () => {
       {
         href: '/api/v3/projects/3',
         label: 'Subproject',
+        identifier: 'subproject',
         favored: true,
         ancestors: ['/api/v3/projects/1', '/api/v3/projects/2'],
       },

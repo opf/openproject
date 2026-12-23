@@ -1,4 +1,5 @@
 import { http, HttpResponse } from 'msw';
+import { mockOtherProject, mockProject, mockProjectSchema } from './projectAttributes';
 import {
   mockAttributeSchema,
   mockAttributeWorkPackage,
@@ -298,6 +299,8 @@ export const configuration = {
 
 const weekdays = [1, 2, 3, 4, 5, 6, 7].map((day) => ({ day, working: day < 6 }));
 
+const mockProjects = [mockProject, mockOtherProject];
+
 export const handlers = [
   http.get('http://localhost:3000/api/v3/configuration', () => HttpResponse.json(configuration)),
 
@@ -317,6 +320,15 @@ export const handlers = [
       sortsByHierarchy(request) ? [...listed].sort((one, other) => one.lft - other.lft) : listed,
       request
     );
+  }),
+
+  http.get('http://localhost:3000/api/v3/workspaces', ({ request }) => narrowed(mockProjects, request)),
+
+  http.get('http://localhost:3000/api/v3/workspaces/schema', () => HttpResponse.json(mockProjectSchema)),
+
+  http.get('http://localhost:3000/api/v3/workspaces/:id', ({ params }) => {
+    const project = mockProjects.find(({ id }) => String(id) === params.id);
+    return project ? HttpResponse.json(project) : HttpResponse.json({ _type: 'Error' }, { status: 404 });
   }),
 
   http.get('http://localhost:3000/api/v3/projects/:id/available_assignees', ({ request }) =>

@@ -3,6 +3,7 @@ import { TextSelection } from 'prosemirror-state';
 import {
   openProjectWorkPackageBlockSpec,
   openProjectWorkPackageInlineSpec,
+  openProjectProjectAttributeInlineSpec,
 } from '../../lib';
 import type { AnyEditor } from '../../lib/editorTypes';
 import { INLINE_WP_TYPE } from '../../lib/utils/nodeTypes';
@@ -13,6 +14,7 @@ const schema = BlockNoteSchema.create().extend({
   },
   inlineContentSpecs: {
     openProjectWorkPackageInline: openProjectWorkPackageInlineSpec,
+    openProjectProjectAttributeInline: openProjectProjectAttributeInlineSpec,
   },
 });
 

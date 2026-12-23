@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XCircleFillIcon } from '@primer/octicons-react';
 import { PickerToggle, toggleList } from './PickerToggle';
@@ -26,6 +26,7 @@ export interface ProjectPickerProps {
   placeholder:string;
   invalid?:boolean;
   describedBy?:string;
+  autoFocus?:boolean;
   onPick:(project:AllowedValue) => void;
   onDeselect:() => void;
 }
@@ -39,6 +40,7 @@ export const ProjectPicker = ({
   placeholder,
   invalid,
   describedBy,
+  autoFocus,
   onPick,
   onDeselect,
 }:ProjectPickerProps) => {
@@ -63,7 +65,12 @@ export const ProjectPicker = ({
     isOpen,
     favoredOnly: mode === 'favored',
     nested: true,
+    searchesById: true,
   });
+
+  useEffect(() => {
+    if (autoFocus) inputEl?.focus();
+  }, [autoFocus, inputEl]);
 
   const selectedIndex = options.findIndex((option) => option.href === value);
   const activeIndex = Math.min(

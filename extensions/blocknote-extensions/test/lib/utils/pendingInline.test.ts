@@ -146,4 +146,11 @@ describe('findPendingInline', () => {
 
     expect(findPendingInline(editor.prosemirrorState.doc, 'pending:x', 'openProjectWorkPackageAttributeInline')).toBeNull();
   });
+
+  it('finds the placeholder whichever prop holds its id', () => {
+    const type = 'openProjectProjectAttributeInline';
+    const editor = createHeadlessEditor([{ type, props: { projectId: 'pending:x' } }]);
+
+    expect(findPendingInline(editor.prosemirrorState.doc, 'pending:x', type)?.node.attrs.projectId).toBe('pending:x');
+  });
 });
