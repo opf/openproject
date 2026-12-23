@@ -170,7 +170,7 @@ fi:
       label_active_strategies: Aktiiviset kaksivaiheisen tunnistautumisen strategiat
       label_enforced: Vaadi kaksivaiheinen kirjautuminen
       label_remember: Muista kaksivaiheinen tunnistautuminen
-      text_configuration: 'Note: These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: For more information, check the configuration guide.

@@ -40,6 +40,7 @@ sv:
         origin_source: Ursprungskälla
         origin_url: Ursprungs-URL
         sharing: Delning
+        started_at: Starttid
         statuses:
           active: Aktiv
           completed: Slutförd

@@ -57,7 +57,6 @@ ko:
   label_github_webhook_secret: Webhook 비밀번호
   notice_deploy_target_created: 배포 대상 생성됨
   notice_deploy_target_destroyed: 배포 대상 삭제됨
-  permission_introspection: 실행 중인 OpenProject 코어 버전 읽기 및 SHA 빌드
   permission_show_github_content: GitHub 콘텐츠 표시
   plugin_openproject_github_integration:
     description: 개선된 워크플로를 위해 OpenProject와 GitHub를 통합합니다

@@ -112,30 +112,26 @@ zh-TW:
         empty_title: 尚無推論提供者
         new: 新增提供者
         title: 推論提供者
-      delete_api_key:
-        description: OpenProject 將停止向此伺服器傳送 API 金鑰。只有在伺服器不需要驗證時，功能才能繼續運作。您可以隨時輸入新的金鑰。
-        heading: 要移除已儲存的 API 金鑰嗎？
-        menu_label: 移除 API 金鑰
-        success: 已移除 API 金鑰。
-        title: 移除 API 金鑰
       destroy:
         description: 其已儲存的設定（包括 API 金鑰）及模型清單將被移除。此動作無法復原。
         heading: 要刪除 %{title} 嗎？
         title: 刪除推論提供者
         use: "%{use}（%{model}）"
-      dialog:
-        edit_title: 編輯「%{title}」
-        new_title: 新增推論提供者
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: 伺服器使用的 API。大多數閘道與自架伺服器請選擇 OpenAI。
         api_format_caption_stored: 伺服器使用的 API。變更後，請在「模型」分頁重新整理模型清單。
         api_key_caption: OpenProject 用來驗證的金鑰。若伺服器不需要驗證，請留空。
         api_key_caption_discarded: 您輸入的金鑰未儲存，也不會再次顯示。請再輸入一次以儲存。
-        api_key_remove: 移除金鑰
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: 伺服器的基本 URL，例如 https://example.com/v1。
         base_url_caption_locked: 若要使用其他伺服器，請建立新的提供者。
+        save_anyway: Save anyway
         server_description: 將 OpenProject 連接到使用 %{api_format} API 的伺服器，讓 AI 功能可以使用它。下方的主機 URL 決定要連接哪一台伺服器。
         title_caption: 留空則使用伺服器的預設名稱。
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: 健康狀態
         checking_models: 正在檢查模型…
@@ -150,6 +146,9 @@ zh-TW:
         delete: 刪除
         results: 結果
         run_health_check: 執行健康檢查
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: 語意搜尋將立即使用 <b>%{title}</b>。
@@ -211,10 +210,6 @@ zh-TW:
       toggle_automatic_indexing:
         disabled: Automatic indexing of "%{title}" was disabled.
         enabled: Automatic indexing of "%{title}" was enabled.
-    semantic_searches:
-      show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: LLM 功能需要先開啟並連接到推論提供者。請先在此完成設定。
       form:

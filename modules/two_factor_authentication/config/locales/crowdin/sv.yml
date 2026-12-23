@@ -170,7 +170,7 @@ sv:
       label_active_strategies: Aktiva 2FA strategier
       label_enforced: Tvinga 2FA
       label_remember: Kom ihåg 2FA inloggning
-      text_configuration: 'Obs: Dessa värden representerar den aktuella konfigurationen för hela programmet. Du kan inte inaktivera inställningar som tvingats av konfigurationen eller ändra de aktuella aktiva strategierna, eftersom de kräver en omstart av servern.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: För mer information, kolla konfigurationsguiden.

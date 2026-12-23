@@ -40,6 +40,7 @@ uk:
         origin_source: Джерело
         origin_url: URL джерела
         sharing: Надання доступу
+        started_at: Час початку
         statuses:
           active: Активний
           completed: Завершений

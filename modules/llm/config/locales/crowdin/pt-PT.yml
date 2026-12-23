@@ -113,30 +113,26 @@ pt-PT:
         empty_title: Ainda não existe nenhum fornecedor de inferência
         new: Novo fornecedor
         title: Fornecedores de inferência
-      delete_api_key:
-        description: O OpenProject deixará de enviar uma chave da API para este servidor. As funcionalidades só continuarão a funcionar se o servidor não exigir autenticação. Pode introduzir uma nova chave em qualquer altura.
-        heading: Remover a chave da API guardada?
-        menu_label: Remover chave da API
-        success: A chave da API foi removida.
-        title: Remover chave da API
       destroy:
         description: As definições guardadas, incluindo a chave da API, e a lista de modelos serão removidas. Esta ação não pode ser anulada.
         heading: Eliminar %{title}?
         title: Eliminar fornecedor de inferência
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Editar "%{title}"
-        new_title: Novo fornecedor de inferência
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: A API que o servidor utiliza. Escolha OpenAI para a maioria dos gateways e servidores auto-hospedados.
         api_format_caption_stored: A API que o servidor utiliza. Depois de a alterar, atualize a lista de modelos no separador Modelos.
         api_key_caption: A chave com que o OpenProject se autentica. Deixe em branco se o servidor não exigir autenticação.
         api_key_caption_discarded: A chave que introduziu não foi guardada e não é mostrada novamente. Introduza-a mais uma vez para a guardar.
-        api_key_remove: Remover chave
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: O URL base do servidor, por exemplo https://example.com/v1.
         base_url_caption_locked: Para utilizar outro servidor, crie um novo fornecedor.
+        save_anyway: Save anyway
         server_description: Ligue o OpenProject a um servidor que utilize a API %{api_format}, para que as funcionalidades de IA o possam usar. O URL do anfitrião abaixo determina de que servidor se trata.
         title_caption: Deixe em branco para utilizar uma predefinição para o servidor.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: Estado
         checking_models: A verificar modelos…
@@ -153,6 +149,9 @@ pt-PT:
         delete: Eliminar
         results: Resultados
         run_health_check: Executar verificação de estado
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: A pesquisa semântica vai utilizar <b>%{title}</b> de imediato.
@@ -215,10 +214,6 @@ pt-PT:
       toggle_automatic_indexing:
         disabled: A indexação automática de "%{title}" foi desativada.
         enabled: A indexação automática de "%{title}" foi ativada.
-    semantic_searches:
-      show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: As funcionalidades LLM têm de ser ativadas e ligadas a um fornecedor de inferência. Configure isso aqui primeiro.
       form:

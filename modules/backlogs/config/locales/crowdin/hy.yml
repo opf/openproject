@@ -40,6 +40,7 @@ hy:
         origin_source: Սկզբնաղբյուր
         origin_url: Սկզբնական URL
         sharing: Համօգտագործում
+        started_at: Սկզբի ժամ
         statuses:
           active: Ակտիվ
           completed: Ավարտված

@@ -95,9 +95,6 @@ hy:
         show_redirect_uri: Ցուցադրել վերահղման URI-ն
       side_panel:
         health_status_component:
-          last_check: Վերջին ստուգումը՝ %{datetime}
-          open_report: Բացել աշխատունակության ամբողջական հաշվետվությունը
-          run_checks: Գործարկել ստուգումներն այժմ
           title: Աշխատունակության մասին հաշվետվություն
       wiki_provider_list_component:
         label_creation_time: Ստեղծված

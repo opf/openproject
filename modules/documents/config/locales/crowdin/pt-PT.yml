@@ -85,7 +85,6 @@ pt-PT:
     collaboration_token:
       errors:
         collaboration_disabled: A colaboração em tempo real não está ativada.
-        collaboration_token_not_allowed: Os pedidos autenticados com uma ficha de colaboração não podem solicitar fichas de colaboração.
         invalid_previous_token: A ficha de colaboração anterior é inválida, já foi revogada ou não pertence a este documento e utilizador.
         not_collaborative: O documento não suporta colaboração em tempo real.
     delete_dialog:
@@ -164,6 +163,10 @@ pt-PT:
   label_document_title: Título
   label_document_type: Tipo
   label_documents: Documentos
+  oauth:
+    scopes:
+      op:resource:documents:read: Ler documentos
+      op:resource:documents:write: Escrever documentos
   permission_manage_documents: Gerir documentos
   permission_view_documents: Ver documentos
   plugin_openproject_documents:

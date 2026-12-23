@@ -113,30 +113,26 @@ sv:
         empty_title: Ingen inferensleverantör ännu
         new: Ny leverantör
         title: Inferensleverantörer
-      delete_api_key:
-        description: OpenProject slutar skicka en API-nyckel till den här servern. Funktionerna fortsätter bara att fungera om servern inte kräver autentisering. Du kan när som helst ange en ny nyckel.
-        heading: Ta bort den sparade API-nyckeln?
-        menu_label: Ta bort API-nyckel
-        success: API-nyckeln har tagits bort.
-        title: Ta bort API-nyckel
       destroy:
         description: Leverantörens sparade inställningar, inklusive API-nyckeln, och modellista tas bort. Det går inte att ångra.
         heading: Ta bort %{title}?
         title: Ta bort inferensleverantör
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Redigera ”%{title}”
-        new_title: Ny inferensleverantör
+      edit:
+        description: Ändra visningsnamnet, API-formatet eller nyckeln. Skapa en ny leverantör för att använda en annan server.
       form:
         api_format_caption: Vilket API servern använder. Välj OpenAI för de flesta gateways och egenhostade servrar.
         api_format_caption_stored: Vilket API servern använder. Uppdatera modellistan på fliken Modeller efter ändringen.
         api_key_caption: Nyckeln som OpenProject autentiserar sig med. Lämna tomt om servern inte kräver autentisering.
         api_key_caption_discarded: Nyckeln du angav sparades inte och visas inte igen. Ange den på nytt för att spara den.
-        api_key_remove: Ta bort nyckeln
+        api_key_caption_stored: Om du vill uppdatera den sparade API-nyckeln kan du tömma fältet för att ta bort den eller ange en ny för att ersätta den.
         base_url_caption: Serverns bas-URL, till exempel https://example.com/v1.
         base_url_caption_locked: Skapa en ny leverantör för att använda en annan server.
+        save_anyway: Spara ändå
         server_description: Anslut OpenProject till en server som använder %{api_format}-API:t så att AI-funktionerna kan använda det. Värd-URL:en nedan avgör vilken server som används.
         title_caption: Lämna tomt för att använda ett standardnamn för servern.
+        unverified_warning: "%{reason} Ingen använder ännu den här leverantören, så du kan spara den ändå. Driftkontrollen visar vad servern svarar."
+        validate_and_save: Validera och spara
       health:
         caption: Driftstatus
         checking_models: Kontrollerar modeller …
@@ -153,6 +149,9 @@ sv:
         delete: Ta bort
         results: Resultat
         run_health_check: Kör driftkontroll
+      new:
+        description: Lägg till en språkmodellsserver som AI-funktionerna kan använda.
+        title: Ny inferensleverantör
     semantic_indexes:
       activate:
         body_html: Semantisk sökning kommer omedelbart att använda <b>%{title}</b>.
@@ -215,10 +214,6 @@ sv:
       toggle_automatic_indexing:
         disabled: Automatisk indexering av ”%{title}” stängdes av.
         enabled: Automatisk indexering av ”%{title}” aktiverades.
-    semantic_searches:
-      show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: Språkmodellfunktionerna måste vara aktiverade och anslutna till en inferensleverantör. Konfigurera detta här först.
       form:

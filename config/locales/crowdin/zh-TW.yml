@@ -213,7 +213,7 @@ zh-TW:
         label: 標籤
         query: 查詢
       grids/grid:
-        column_count: 欄數
+        column_count: 欄數：
         page: 頁面
         row_count: 列數
         widgets: 小工具
@@ -814,7 +814,7 @@ zh-TW:
         grids/grid:
           end_before_start: 結束值必須大於開始值。
           outside: 不在網格內。
-          overlaps: 重疊。
+          overlaps: 重疊
         group:
           attributes:
             parent_id:
@@ -945,6 +945,7 @@ zh-TW:
               forbidden: '時間值錯誤: %{values}'
               format: "%{message}"
               invalid: '時間值錯誤: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: 查詢只能由其所有者修改
           filters:
             custom_fields:
@@ -1389,6 +1390,7 @@ zh-TW:
           description: 您的評論將對任何可以存取此工作單元的人皆可見。您確定要這樣做嗎？
           heading: 公開此評論？
           title: 公開此評論？
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: 隱藏會議更新
         label_activity_show_all: 全部顯示
         label_activity_show_only_changes: 僅顯示檔案異動
@@ -1401,6 +1403,8 @@ zh-TW:
         label_who: 什麼？
         no_results_description_text: 選擇「顯示所有內容」以顯示所有活動和留言
         no_results_title_text: 無活動顯示
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: 確定要捨棄您的留言嗎？您已撰寫的內容將會遺失。
   activity:
     filter:
@@ -1447,6 +1451,18 @@ zh-TW:
       removed_date: 已刪除日期：%{date}
       status_changed: 階段已從 %{from} 變更為 %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: 這些值是透過環境變數設定的，無法在此編輯。
     custom_fields:
@@ -1696,8 +1712,8 @@ zh-TW:
             title: 建立自訂欄位
           JiraCreateLabelsJob:
             title: 建立標籤
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: 為「%{jira_project_name}」建立父子關聯
+          JiraCreateParentChildRelationsJob:
+            title: Create parent-child relations for '%{jira_project_name}'
           JiraCreatePrioritiesJob:
             title: Create priorities
           JiraCreateProjectCategoriesJob:
@@ -1715,7 +1731,7 @@ zh-TW:
           JiraCreateProjectWorkPackagesJob:
             title: 為「%{jira_project_name}」建立任務
           JiraCreateRelationsJob:
-            title: 為「%{jira_project_name}」建立關聯
+            title: Create other relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: 建立衝刺
           JiraCreateStatusesJob:
@@ -1728,6 +1744,8 @@ zh-TW:
             title: 下載「%{jira_project_name}」的任務附件
           JiraFetchCustomFieldJob:
             title: 擷取自訂欄位
+          JiraFetchEpicChildrenJob:
+            title: Fetch epic children
           JiraFetchIssueTypesJob:
             title: 擷取議題類型
           JiraFetchPrioritiesJob:
@@ -1754,9 +1772,7 @@ zh-TW:
             title: 正在擷取所選專案的中繼資料
           JiraRevertImportJob:
             title: 正在還原此 Jira 匯入執行
-        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
-        project_keys_taken:
-          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
+        project_identifier_taken: 您嘗試匯入的專案使用了已被使用的識別碼：%{taken_identifier}。請在 Jira 中更新專案識別碼，然後按一下「重試」。
         project_variants_not_allowed: 類型「%{type}」不允許專案特定變體。請在類型設定中允許後，再重試匯入。
         remove_error: Jira 匯入執行正在執行時無法移除
         side_panel:
@@ -1942,45 +1958,41 @@ zh-TW:
           stage_succeeded_label: 已完成
           stages:
             '1':
+              rest_line_text: ''
               title: 擷取 Jira 設定
             '10':
-              rest_line_text:
-                other: Creating relations for %{count} more projects
-              title: 建立關聯
+              rest_line_text: Creating other relations for %{projects_number} more projects
+              title: Create other relations
             '11':
-              rest_line_text:
-                other: Creating time entries for %{count} more projects
+              rest_line_text: 正在為另外 %{projects_number} 個專案建立工時紀錄
               title: 建立工時紀錄
             '12':
-              rest_line_text:
-                other: Downloading attachments for %{count} more projects
+              rest_line_text: 正在為另外 %{projects_number} 個專案下載附件
               title: 下載附件
             '2':
-              rest_line_text:
-                other: Fetching components, issues, boards and versions for %{count} more projects
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
               title: Fetch project components, issues, boards and versions
             '3':
+              rest_line_text: ''
               title: 擷取使用者、衝刺與自訂欄位
             '4':
+              rest_line_text: ''
               title: 建立使用者、群組與成員資格
             '5':
+              rest_line_text: ''
               title: Create roles, custom fields, types, statuses and priorities
             '6':
-              rest_line_text:
-                other: Creating %{count} more projects
+              rest_line_text: 正在建立另外 %{projects_number} 個專案
               title: 建立專案
             '7':
-              rest_line_text:
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
               title: Create categories, project versions, sprints and type variants
             '8':
-              rest_line_text:
-                other: Creating work packages for %{count} more projects
+              rest_line_text: 正在為另外 %{projects_number} 個專案建立任務
               title: 建立任務
             '9':
-              rest_line_text:
-                other: Creating parent-child relations from subtasks for %{count} more projects
-              title: 從子任務建立父子關聯
+              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              title: Create parent-child relations
       test:
         basic_auth_password_invalid: 基本驗證密碼無效。請檢查設定中的憑證。
         basic_auth_username_invalid: 基本驗證使用者名稱無效。請檢查設定中的憑證。
@@ -2190,12 +2202,44 @@ zh-TW:
           button_more_information: 更多資訊
           message: 版本與分類即將有重要變更。請仔細檢查下列設定。
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: 分類
           planned_changes:
             heading: 未來版本的預定變更
             renamed: "「分類」欄位將重新命名為「分類（多選）」。"
-            single_value: 此欄位目前為單一值。它也將轉換為允許多個值。
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: 在自動轉換之前，您可以選擇先啟用多個值。
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: 我了解此動作無法復原
           confirm_button: 啟用
@@ -2203,6 +2247,11 @@ zh-TW:
           heading: 要啟用多個目標版本嗎？
           irreversible_notice: 啟用後將無法改回單一值。
           title: 啟用多個目標版本
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: 啟用多個值
@@ -2446,6 +2495,8 @@ zh-TW:
         date: YYYY-MM-DD (僅適用於 ISO 8601 日期)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm]（任何相容的 ISO 8601 日期時間）
         duration: ISO 8601 持續時間
+      insufficient_scope: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires the scope '%{required}'.
+      insufficient_scope_any: The access token used for this request does not grant access to this resource. It only grants the scope(s) %{granted}, but this request requires one of the scopes %{accepted}.
       invalid_content_type: 預期得到 '%{content_type}' 的內容類型，但得到了 '%{actual}'。
       invalid_format: "「%{property}」屬性的格式無效 ︰ 預期格式像 「%{expected_format}」，但 「%{actual}」。"
       invalid_json: 無法將請求解析為 JSON。
@@ -2703,15 +2754,18 @@ zh-TW:
   button_create_and_continue: 建立並繼續
   button_decline: 拒絕
   button_delete: 刪除
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: 刪除選單項目
   button_delete_permanently: 永久刪除
   button_delete_watcher: 刪除監看者 %{name}
   button_disable: 停用
   button_download: 下載
+  button_download_item: Download %{item}
   button_duplicate: 複本
   button_duplicate_and_follow: 複製並追蹤
   button_edit: 編輯
   button_edit_associated_wikipage: 編輯關聯的維基頁面：%{page_title}
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: 編輯休假
   button_enable: 啟用
   button_expand_all: 全部展開
@@ -3014,6 +3068,8 @@ zh-TW:
       visible_on_user_card:
         all: 勾選後，在應用程式中將滑鼠移到使用者上時，此欄位的值會顯示在使用者資訊卡中。
     is_enabled_globally: 已全域啟用
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: and %{count} more
     no_results_title_text: 目前沒有自訂欄位。
@@ -3473,7 +3529,7 @@ zh-TW:
   error_enterprise_activation_user_limit: 無法啟動您的帳戶 (已達到使用者限制)。請與管理員聯繫以獲取存取權限。
   error_enterprise_plan_needed: 您需要 %{plan} 企業方案才能執行此操作。
   error_enterprise_token_invalid_domain: 企業版未啟用。您的企業版令牌(Token)的域名（%{actual}）與系統的主機名（%{expected}）不匹配。
-  error_external_authentication_failed_message: 外部驗證時發生錯誤： %{message}
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: 刪除此項目失敗。
   error_in_dependent: '嘗試改變依賴物件時出錯： %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: '嘗試建立依附物件時出錯： %{dependent_class} - %{related_subject}: %{error}'
@@ -3878,6 +3934,10 @@ zh-TW:
         passed: 通過
         skipped: 已略過
         warning: 警告
+    summary_component:
+      last_check: 'Last check: %{datetime}'
+      open_report: Open full health report
+      run_checks: Run checks now
   help_texts:
     views:
       favoured: 將此檢視標記為最愛，並加入左側的已儲存檢視側邊欄。
@@ -3958,6 +4018,8 @@ zh-TW:
   journals:
     cause_descriptions:
       budget_deleted: 預算已被刪除
+      category_deleted:
+        other: "%{category_names} were deleted"
       forum_message_deleted: "（已刪除）"
       import:
         changed_with_diff: "%{field} 已變更（%{link}）"
@@ -4013,6 +4075,8 @@ zh-TW:
           working: "%{day} 已是工作日"
     caused_changes:
       budget_deleted: 預算已被刪除
+      category_deleted:
+        other: 'Categories removed:'
       comment_retracted: 留言已撤回
       dates_changed: 日期變更
       default_attribute_written: 已寫入只讀屬性
@@ -4060,6 +4124,7 @@ zh-TW:
   label_add_columns: 新增所選欄
   label_add_edit_translations: 加入翻譯
   label_add_note: 新增註記
+  label_add_project: Add project
   label_add_projects: 新增專案
   label_add_related_work_packages: 新增相關的任務
   label_add_subtask: 新增子任務
@@ -4293,7 +4358,7 @@ zh-TW:
   label_filter_add: 新增條件
   label_filter_any_name_attribute: 名稱屬性
   label_filter_by_column: 依 %{column} 篩選
-  label_filter_plural: 篩選條件
+  label_filter_plural: 篩選器
   label_filters_toggle: 顯示/隱藏篩選條件
   label_float: 浮點數
   label_folder: 資料夾
@@ -4315,10 +4380,10 @@ zh-TW:
   label_global_roles: 全域角色
   label_go_back: 回到上一層選單
   label_go_forward: 開啟 %{module} 子選單
-  label_greater_or_equal: 之前
+  label_greater_or_equal: ">="
   label_group: 群組
   label_group_attributes_plural: 群組屬性
-  label_group_by: 分類
+  label_group_by: 分組依據
   label_group_named: 群組名稱 %{name}
   label_group_new: 新增群組
   label_group_plural: 群組
@@ -4385,7 +4450,7 @@ zh-TW:
   label_ldap_auth_source_plural: LDAP 連線
   label_ldap_authentication: LDAP 認證
   label_learn_more: 了解更多
-  label_less_or_equal: 之後
+  label_less_or_equal: "<="
   label_less_than_ago: 幾天內
   label_life_cycle_step_plural: 專案生命週期
   label_link_url: 連結(URL)
@@ -4676,7 +4741,7 @@ zh-TW:
   label_storage_used_space: 已用磁碟空間
   label_string: 文字
   label_subitems: 子項目
-  label_subject_or_id: 名稱或 id
+  label_subject_or_id: 主旨或 id
   label_subproject: 子專案
   label_subproject_add: 新增子專案
   label_subproject_plural: 子專案
@@ -5809,6 +5874,7 @@ zh-TW:
   permission_export_work_packages: 匯出任務
   permission_header_for_project_module_work_package_tracking: 任務與甘特圖
   permission_import_work_packages: 匯入任務
+  permission_introspection: 讀取執行中的 OpenProject 核心版本和建立 SHA
   permission_invite_members_by_email: 透過電子郵件邀請會員
   permission_invite_members_by_email_explanation: '允許使用者透過電子郵件邀請新會員。受邀的使用者會收到一封電子郵件，內含設定密碼和啟動帳戶的連結。取決於管理會員的權限
 
@@ -6728,6 +6794,7 @@ zh-TW:
   setting_work_package_done_ratio_status_caption_html: 每個狀態都有一個與之相關的<i>完成百分比</i>值。變更狀態會變更<i>完成百分比</i>。
   setting_work_package_list_default_highlighted_attributes: 預設顯眼屬性
   setting_work_package_list_default_highlighting_mode: 預設顯示模式
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: 多個目標版本
   setting_work_package_properties: 任務屬性
   setting_work_package_startdate_is_adddate: 使用目前日期作為新任務的開始日期

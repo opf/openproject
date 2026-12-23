@@ -403,7 +403,6 @@ sk:
       label_pending: Pending
       no_report: No report available
       no_report_description: Run the checks now for a full health status report for this file storage.
-      open_report: Open full health report
       project_folders:
         subtitle: Automatically managed project folders
       since: since %{datetime}
@@ -540,6 +539,7 @@ sk:
       project_settings:
         edit: Edit the file storage to this project
         members_connection_status: Members connection status
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Add a file storage to this project
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

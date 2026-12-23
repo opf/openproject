@@ -24,6 +24,8 @@ id:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Tidak ada pengiriman yang dilakukan untuk webhook ini dalam beberapa hari terakhir.
         time: Waktu pengiriman
         title: Pengiriman terbaru
@@ -44,6 +46,7 @@ id:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Acara yang diaktifkan
         introduction: 'Kirim permintaan POST ke URL payload di bawah ini untuk acara apa pun dalam proyek langganan Anda.  Muatan akan sesuai dengan representasi APIv3 dari objek yang sedang dimodifikasi.
 

@@ -391,7 +391,6 @@ ca:
       label_pending: Pendent
       no_report: No hi ha cap informe disponible
       no_report_description: Executeu ara les comprovacions per obtenir un informe complet de l'estat de salut d'aquest emmagatzematge de fitxers.
-      open_report: Obre l'informe de salut complet
       project_folders:
         subtitle: Carpetes de projecte gestionades automàticament
       since: des del %{datetime}
@@ -528,6 +527,7 @@ ca:
       project_settings:
         edit: Editar l'emmagatzematge de fitxers a aquest projecte
         members_connection_status: Estat de connexió dels membres
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Afegeix un emmagatzematge de fitxers a aquest projecte
       project_storage_members:
         subtitle_html: Comproveu l'estat de connexió de tots els membres del projecte amb l'emmagatzematge %{storage_name_link}.

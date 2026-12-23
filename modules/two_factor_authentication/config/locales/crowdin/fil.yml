@@ -170,7 +170,7 @@ fil:
       label_active_strategies: Ang aktibo na 2Fa na mga deskarte
       label_enforced: Ang Ipatupad ang 2FA
       label_remember: Alalahanin ang pag-login sa 2FA
-      text_configuration: 'Paalala: Ang mga halaga na ito ay sumasagisag sa kasalukuyang malawak na aplikasyon sa kumpigurasyon. Hindi mo maaaring i-disable ang mga setting na pinatupad ng kumpigurasyon o baguhin ang kasalukuyang mga aktibo na deskarte, dahil sa sila ay nangangailangan ng muling paguumpisa ng server.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Para sa mas maraming impormasyon, suriin ang gabay sa kumpigurasyon.

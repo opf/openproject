@@ -180,7 +180,7 @@ lt:
       label_active_strategies: Aktyvios 2FA strategijos
       label_enforced: Įgalinti 2FA
       label_remember: Prisiminti 2FA prisijungimą
-      text_configuration: 'Pastaba: šios reikšmės atspindi dabartinę aplikacijos konfigūraciją. Jūs negalite išjungti nustatymų, kurie įgalinti konfigūracijoje arba pakeisti dabar aktyvių strategijų, nes tam reikia perstartuoti serverį.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Daugiau informacijos rasite konfigūravimo vadove.

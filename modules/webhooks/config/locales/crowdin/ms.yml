@@ -24,6 +24,8 @@ ms:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Tiada penghantaran yang telah dibuat pada webhook ini dalam beberapa hari yang lepas.
         time: Masa penghantaran
         title: Penghantaran terkini
@@ -44,6 +46,7 @@ ms:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Peristiwa yang dibenarkan
         introduction: 'Hantar permintaan POST ke muatan URL di bawah untuk sebarang peristiwa dalam projek yang telah anda langgan. Muatan akan bersepadan dengan objek dari perwakilan APIv3 yang sedang diubah suai.
 

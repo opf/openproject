@@ -26,6 +26,8 @@ hy:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Վերջին օրերին այս վեբհուկի համար առաքումներ չեն կատարվել։
         time: Առաքման ժամանակ
         title: Վերջին առաքումներ
@@ -46,6 +48,7 @@ hy:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Միացված իրադարձություններ
         introduction: 'Ուղարկեք POST հարցում ստորև նշված տվյալների URL-ին՝ այն նախագծի ցանկացած իրադարձության համար, որին բաժանորդագրված եք։ Տվյալները կհամապատասխանեն փոփոխվող օբյեկտի APIv3 ներկայացմանը։
 

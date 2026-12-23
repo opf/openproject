@@ -107,9 +107,6 @@ uk:
         show_redirect_uri: Показати URI переспрямування
       side_panel:
         health_status_component:
-          last_check: 'Остання перевірка: %{datetime}'
-          open_report: Відкрити комплексний звіт про стан справності
-          run_checks: Запустити перевірки зараз
           title: Звіт про стан справності
       wiki_provider_list_component:
         label_creation_time: Створено
