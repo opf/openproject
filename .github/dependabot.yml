@@ -96,6 +96,9 @@ updates:
       - dependency-name: "@openproject/primer-view-components"
       - dependency-name: "@primer/primitives"
       - dependency-name: "@primer/css"
+        # Stay on current version, as newer versions introduce critical vulnerabilities
+        # (see https://github.com/opf/openproject/pull/27345#issuecomment-7514628127)
+      - dependency-name: "@xeokit/xeokit-gltf-to-xkt"
 
   - package-ecosystem: "bundler"
     directory: "/"
