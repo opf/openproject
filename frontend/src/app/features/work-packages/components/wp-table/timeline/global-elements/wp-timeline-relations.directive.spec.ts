@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { waitFor } from '@testing-library/dom';
 import { RelationResource } from 'core-app/features/hal/resources/relation-resource';
 import { WorkPackageTableTimelineRelations } from './wp-timeline-relations.directive';
@@ -38,8 +38,16 @@ import { configureTimelineTesting, makeTable, mountTimeline } from '../testing/t
 
 describe('Timeline relation attachment ownership', () => {
   let m:ReturnType<typeof mountTimeline>;
-  beforeEach(async () => { await configureTimelineTesting(); m = mountTimeline(); });
-  afterEach(() => m.destroy());
+  beforeEach(async () => {
+    // Around New Year the viewport spans two years and requests days that finishDays() does not answer.
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-01T12:00:00') });
+    await configureTimelineTesting();
+    m = mountTimeline();
+  });
+  afterEach(() => {
+    m.destroy();
+    vi.useRealTimers();
+  });
   async function drawRelation() {
     const states = m.injector.get(States);
     const rows = ['1', '2'].map((id) => {
