@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { fetchAllowedValues } from '../../services/openProjectApi/allowedValues';
 import type { AllowedValuesQuery } from '../../services/openProjectApi/allowedValues';
-import { listedValues, toAllowedValues } from './formSchema';
-import type { AllowedValue, ListedValue } from '../Shared/options';
+import { listedValues, toAllowedValues, type AllowedValue, type ListedValue } from './options';
 
 const SEARCH_DEBOUNCE = 300;
 
@@ -96,7 +95,7 @@ export function usePickerOptions({
         })
         .catch((error:unknown) => {
           if (!active) return;
-          console.error('[create work package] Failed to load allowed values:', error);
+          console.error('[picker] Failed to load allowed values:', error);
           setFetched([]);
         })
         .finally(() => {

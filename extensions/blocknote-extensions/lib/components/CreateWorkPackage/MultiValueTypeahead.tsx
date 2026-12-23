@@ -3,9 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { XIcon } from '@primer/octicons-react';
 import { PickerToggle, toggleList } from '../Shared/PickerToggle';
 import { Suggestions, usePickerMotion } from '../Shared/Suggestions';
-import { usePickerOptions } from './usePickerOptions';
-import { isNested } from './formSchema';
-import type { AllowedValue } from '../Shared/options';
+import { usePickerOptions } from '../Shared/usePickerOptions';
+import { isNested, type AllowedValue } from '../Shared/options';
 import {
   Token,
   TokenField,
