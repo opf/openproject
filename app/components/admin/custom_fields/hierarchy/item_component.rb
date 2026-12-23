@@ -33,6 +33,7 @@ module Admin
       class ItemComponent < ApplicationComponent
         include OpTurbo::Streamable
         include OpPrimer::ComponentHelpers
+        include ::CustomFields::AdminRoutes
 
         class << self
           def menu_id(item:)
@@ -64,19 +65,11 @@ module Admin
         end
 
         def item_link
-          if project_custom_field_context?
-            admin_settings_project_custom_field_item_path(custom_field_id, model)
-          else
-            custom_field_item_path(custom_field_id, model)
-          end
+          custom_field_item_path(@custom_field, model)
         end
 
         def item_actions_href
-          if project_custom_field_context?
-            item_actions_admin_settings_project_custom_field_item_path(custom_field_id, model)
-          else
-            item_actions_custom_field_item_path(custom_field_id, model)
-          end
+          item_actions_custom_field_item_path(@custom_field, model)
         end
 
         def show_form? = @show_edit_form || model.new_record?
@@ -86,14 +79,6 @@ module Admin
         end
 
         def label_addition = model.suffix
-
-        private
-
-        def project_custom_field_context?
-          @project_custom_field_context ||= @custom_field.is_a?(ProjectCustomField)
-        end
-
-        def custom_field_id = @custom_field.id
       end
     end
   end

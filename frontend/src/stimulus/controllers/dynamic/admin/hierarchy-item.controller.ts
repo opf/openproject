@@ -103,7 +103,7 @@ export default class HierarchyItemController extends Controller {
   #updateSortOrder(originElement:HTMLElement, sortOrder:number | string):void {
     const { frameId = '', indexUrl = '', moveUrl = '' } = originElement.dataset;
 
-    fetch(new URL(moveUrl), {
+    fetch(moveUrl, {
       body: new URLSearchParams([['new_sort_order', sortOrder.toString()]]),
       method: 'POST',
       credentials: 'include',

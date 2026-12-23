@@ -38,6 +38,7 @@ module CustomFields
         attribute :weight
         attribute :parent_id
         attribute :sort_order
+        attribute :default_value
 
         validates :label, presence: true
         validates :weight, presence: true, if: :weighted_item_list?
@@ -48,8 +49,13 @@ module CustomFields
         validate :validate_unique_short, if: :parent?
         validate :validate_project_values_allowed, if: :project_specific_value?
         validate :validate_nesting_allowed, if: :nested?
+        validate :validate_default_value_global, if: :project_specific_value?
 
         private
+
+        def validate_default_value_global
+          errors.add(:default_value, :project_value) if model.default_value?
+        end
 
         def validate_project_values_allowed
           require_enterprise_feature(:project_specific_list_values)

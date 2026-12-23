@@ -35,7 +35,7 @@ RSpec.describe Admin::CustomFields::Projects::DeleteValueDialogComponent, type: 
 
   let(:project) { build_stubbed(:project, name: "Scrum project") }
   let(:custom_field) { build_stubbed(:list_wp_custom_field) }
-  let(:value) { build_stubbed(:custom_option, custom_field:, project:) }
+  let(:value) { build_stubbed(:hierarchy_item, parent: custom_field.hierarchy_root, project:) }
   let(:vc_test_controller_class) { Admin::Settings::WorkPackageCustomFields::ProjectSpecificValuesController }
 
   subject(:rendered) { render_inline(described_class.new(project:, value:)) }

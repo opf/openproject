@@ -51,18 +51,7 @@ module Admin
         attr_reader :custom_field, :project
 
         def rows
-          @rows ||= values_toggleable? ? all_rows : all_rows.select(&:enabled)
-        end
-
-        def all_rows
-          custom_field.list? ? option_rows : item_rows
-        end
-
-        def option_rows
-          custom_field.custom_options.where(project_id: [nil, project.id]).map do |option|
-            Row.new(id: option.id, label: option.value, depth: 0, caption: nil, enabled: enabled?(option),
-                    project_specific?: option.project_id.present?, required?: false, parent_project_specific?: false)
-          end
+          @rows ||= values_toggleable? ? item_rows : item_rows.select(&:enabled)
         end
 
         # The items come in pre-order, so every parent's row is known before its children.
@@ -120,7 +109,8 @@ module Admin
         end
 
         def sub_values_addable?
-          custom_field.allow_additional_project_values? && custom_field.hierarchical_list?
+          custom_field.allow_additional_project_values? && custom_field.hierarchical_list? &&
+            EnterpriseToken.allows_to?(:custom_field_hierarchies)
         end
 
         def own_value_changeable?(row)

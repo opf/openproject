@@ -34,6 +34,7 @@ module Admin
         include OpTurbo::Streamable
         include OpPrimer::ComponentHelpers
         include CustomFieldHierarchyTreeViewHelper
+        include ::CustomFields::AdminRoutes
 
         def initialize(item:, new_item: nil)
           super(item)
@@ -45,18 +46,13 @@ module Admin
         end
 
         def items_addable?
-          model.project_id.nil?
+          model.project_id.nil? && (model.root? || EnterpriseToken.allows_to?(:custom_field_hierarchies))
         end
 
         def new_item_path
           position = model.children.any? ? model.children.last.sort_order + 1 : 0
-          custom_field_id = root.custom_field_id
 
-          if project_custom_field_context?
-            new_child_admin_settings_project_custom_field_item_path(custom_field_id, model, position:)
-          else
-            new_child_custom_field_item_path(custom_field_id, model, position:)
-          end
+          new_child_custom_field_item_path(root.custom_field, model, position:)
         end
 
         def children
@@ -104,31 +100,18 @@ module Admin
 
         private
 
-        def project_custom_field_context?
-          root.custom_field.is_a?(ProjectCustomField)
-        end
-
         def branch(item)
           item.self_and_ancestors.reverse
         end
 
-        def slices # rubocop:disable Metrics/AbcSize
+        def slices
           custom_field = root.custom_field
 
           branch(model).map do |item|
-            if project_custom_field_context?
-              if item.root?
-                { href: admin_settings_project_custom_field_items_path(custom_field.id), label: custom_field.name }
-              else
-                {
-                  href: admin_settings_project_custom_field_item_path(custom_field.id, item),
-                  label: with_project_specific_label(item.label, item)
-                }
-              end
-            elsif item.root?
-              { href: custom_field_items_path(custom_field.id), label: custom_field.name }
+            if item.root?
+              { href: custom_field_items_path(custom_field), label: custom_field.name }
             else
-              { href: custom_field_item_path(custom_field.id, item), label: with_project_specific_label(item.label, item) }
+              { href: custom_field_item_path(custom_field, item), label: with_project_specific_label(item.label, item) }
             end
           end
         end

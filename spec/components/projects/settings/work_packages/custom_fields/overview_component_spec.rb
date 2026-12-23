@@ -53,13 +53,13 @@ RSpec.describe Projects::Settings::WorkPackages::CustomFields::OverviewComponent
   current_user { create(:user, member_with_permissions: { project => permissions }) }
 
   it "lists only the fields matching the query" do
-    query.where(:field_format, "=", %w[list])
+    query.where(:field_format, "=", %w[int])
 
     render_inline(described_class.new(project:, query:))
 
-    expect(page).to have_text("Department")
+    expect(page).to have_text("SKU")
+    expect(page).to have_no_text("Department")
     expect(page).to have_no_text("Supplier")
-    expect(page).to have_no_text("SKU")
   end
 
   it "links the fields with values, whether or not the project may manage them" do
@@ -96,7 +96,7 @@ RSpec.describe Projects::Settings::WorkPackages::CustomFields::OverviewComponent
   it "shows the format of each field" do
     render_inline(described_class.new(project:, query:))
 
-    expect(find_test_selector("project-custom-field-#{supplier.id}")).to have_text("Hierarchy")
+    expect(find_test_selector("project-custom-field-#{supplier.id}")).to have_text("List")
     expect(find_test_selector("project-custom-field-#{department.id}")).to have_text("List")
     expect(find_test_selector("project-custom-field-#{sku.id}")).to have_text("Integer")
   end
@@ -115,7 +115,7 @@ RSpec.describe Projects::Settings::WorkPackages::CustomFields::OverviewComponent
   context "with values of the project's own" do
     let!(:own_items) { create_list(:hierarchy_item, 2, parent: supplier.hierarchy_root, project:) }
     let!(:foreign_item) { create(:hierarchy_item, parent: supplier.hierarchy_root, project: other_project) }
-    let!(:own_option) { department.custom_options.create!(value: "Own", project:) }
+    let!(:own_option) { create(:hierarchy_item, parent: department.hierarchy_root, label: "Own", project:) }
 
     it "counts only the project's own values" do
       render_inline(described_class.new(project:, query:))
