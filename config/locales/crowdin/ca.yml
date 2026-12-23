@@ -560,6 +560,7 @@ ca:
         duration: Duració
         end_deletion: Final de la supressió
         end_insertion: Final de la inserció
+        has_spent_time: Has spent time
         external_links: Enllaços externs
         identifier: Identificador
         ignore_non_working_days: Ignora dies no laborals

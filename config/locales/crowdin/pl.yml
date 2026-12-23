@@ -561,6 +561,7 @@ pl:
         end_deletion: Koniec usuwania
         end_insertion: Koniec wstawiania
         external_links: Linki zewnętrzne
+        has_spent_time: Has spent time
         identifier: Identyfikator
         ignore_non_working_days: Ignoruj dni wolne od pracy
         include_non_working_days:
