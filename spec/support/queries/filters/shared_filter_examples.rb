@@ -83,6 +83,7 @@ RSpec.shared_examples_for "list query filter" do |scope: true|
   include_context "filter tests"
   let(:attribute) { raise "needs to be defined" }
   let(:valid_values) { raise "needs to be defined" }
+  let(:invalid_values) { ["inexistent"] }
   let(:type) { :list }
 
   if scope
@@ -130,7 +131,7 @@ RSpec.shared_examples_for "list query filter" do |scope: true|
     end
 
     context "for an invalid value" do
-      let(:values) { ["inexistent"] }
+      let(:values) { invalid_values }
 
       it "is invalid" do
         expect(instance).to be_invalid
@@ -143,6 +144,7 @@ RSpec.shared_examples_for "list_optional query filter" do
   include_context "filter tests"
   let(:attribute) { raise "needs to be defined" }
   let(:valid_values) { raise "needs to be defined" }
+  let(:invalid_values) { ["inexistent"] }
   let(:type) { :list_optional }
   let(:joins) { nil }
   let(:expected_base_scope) do
@@ -226,7 +228,7 @@ RSpec.shared_examples_for "list_optional query filter" do
     end
 
     context "for an invalid value" do
-      let(:values) { ["inexistent"] }
+      let(:values) { invalid_values }
 
       it "is invalid" do
         expect(instance).to be_invalid

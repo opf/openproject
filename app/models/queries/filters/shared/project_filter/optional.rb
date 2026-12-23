@@ -35,7 +35,7 @@ module Queries::Filters::Shared::ProjectFilter::Optional
 
   module InstanceMethods
     def value_objects
-      Project.visible.where(id: values)
+      visible_projects.where(id: project_ids)
     end
 
     def type
@@ -43,11 +43,7 @@ module Queries::Filters::Shared::ProjectFilter::Optional
     end
 
     def type_strategy
-      # Instead of getting the IDs of all the projects a user is allowed
-      # to see we only check that the value is an integer.  Non valid ids
-      # will then simply create an empty result but will not cause any
-      # harm.
-      @type_strategy ||= ::Queries::Filters::Strategies::IntegerListOptional.new(self)
+      @type_strategy ||= ::Queries::Filters::Strategies::ProjectListOptional.new(self)
     end
   end
 end
