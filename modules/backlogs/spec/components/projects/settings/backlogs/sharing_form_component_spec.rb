@@ -44,7 +44,7 @@ RSpec.describe Projects::Settings::Backlogs::SharingFormComponent, type: :compon
   context "with the team_managed_sprints feature flag active", with_flag: { team_managed_sprints: true } do
     it "renders the sprint sharing configuration with centrally managed sprints checked" do
       expect(rendered_component).to have_text("Sprint sharing configuration")
-      expect(rendered_component).to have_text("Define the level of control projects have over their shared sprints.")
+      expect(rendered_component).to have_text("Define the level of control workspaces have over their shared sprints.")
       expect(rendered_component).to have_checked_field("Centrally managed sprints")
       expect(rendered_component).to have_unchecked_field("Team managed sprints")
     end
