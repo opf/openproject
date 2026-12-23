@@ -547,6 +547,106 @@ RSpec.describe Sprint do
     end
   end
 
+  describe "team managed execution state", with_flag: { team_managed_sprints: true } do
+    let(:sprint_sharing) { Projects::SprintSettings::SHARE_SUBPROJECTS }
+    let(:sprint_management) { Projects::SprintSettings::TEAM_MANAGED }
+    let(:owner) { create(:project, sprint_sharing:, sprint_management:) }
+    let(:team) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    let(:central_started_at) { 3.days.ago.change(usec: 0) }
+    let(:central_completed_at) { 1.day.ago.change(usec: 0) }
+    let(:team_started_at) { 2.days.ago.change(usec: 0) }
+    let(:sprint) do
+      create(:sprint, :completed, project: owner, started_at: central_started_at, completed_at: central_completed_at)
+    end
+
+    describe "#team_managed?" do
+      it "is true when the owner shares its sprints and manages them per team" do
+        expect(sprint).to be_team_managed
+      end
+
+      context "when the owner shares with all projects" do
+        let(:sprint_sharing) { Projects::SprintSettings::SHARE_ALL_PROJECTS }
+
+        it { expect(sprint).to be_team_managed }
+      end
+
+      context "when the owner manages its sprints centrally" do
+        let(:sprint_management) { Projects::SprintSettings::CENTRALLY_MANAGED }
+
+        it { expect(sprint).not_to be_team_managed }
+      end
+
+      %w[no_sharing receive_shared].each do |mode|
+        context "when the owner stores team managed sprints but is set to #{mode}" do
+          let(:sprint_sharing) { mode }
+
+          it { expect(sprint).not_to be_team_managed }
+        end
+      end
+
+      context "with the team_managed_sprints feature flag inactive", with_flag: { team_managed_sprints: false } do
+        it { expect(sprint).not_to be_team_managed }
+      end
+    end
+
+    describe "#execution_for" do
+      let!(:execution) { create(:sprint_execution, sprint:, project: team) }
+
+      it "returns the execution of the given project" do
+        expect(sprint.execution_for(team)).to eq(execution)
+      end
+
+      it "returns nil when the project has no execution" do
+        expect(sprint.execution_for(owner)).to be_nil
+      end
+    end
+
+    describe "per project timestamps and status" do
+      context "when the project has an active execution" do
+        before { create(:sprint_execution, sprint:, project: team, started_at: team_started_at) }
+
+        it "reads them from the execution" do
+          expect(sprint.started_at_for(team)).to eq(team_started_at)
+          expect(sprint.completed_at_for(team)).to be_nil
+          expect(sprint.status_for(team)).to eq("active")
+        end
+      end
+
+      context "when the project has a completed execution" do
+        let(:team_completed_at) { 1.hour.ago.change(usec: 0) }
+
+        before do
+          create(:sprint_execution, sprint:, project: team, started_at: team_started_at, completed_at: team_completed_at)
+        end
+
+        it "reads them from the execution" do
+          expect(sprint.completed_at_for(team)).to eq(team_completed_at)
+          expect(sprint.status_for(team)).to eq("completed")
+        end
+      end
+
+      context "when the project has no execution" do
+        it "is in planning in that project regardless of the central state" do
+          expect(sprint.started_at_for(team)).to be_nil
+          expect(sprint.completed_at_for(team)).to be_nil
+          expect(sprint.status_for(team)).to eq("in_planning")
+        end
+      end
+
+      context "when the sprint is centrally managed" do
+        let(:sprint_management) { Projects::SprintSettings::CENTRALLY_MANAGED }
+
+        before { create(:sprint_execution, sprint:, project: team, started_at: team_started_at) }
+
+        it "reads them from the sprint, ignoring executions" do
+          expect(sprint.started_at_for(team)).to eq(central_started_at)
+          expect(sprint.completed_at_for(team)).to eq(central_completed_at)
+          expect(sprint.status_for(team)).to eq("completed")
+        end
+      end
+    end
+  end
+
   describe "#to_s" do
     it "returns the name" do
       expect(sprint.to_s).to eq("Sprint 1")
