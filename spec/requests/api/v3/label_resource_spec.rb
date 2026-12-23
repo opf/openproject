@@ -96,6 +96,18 @@ RSpec.describe "API v3 Label resource" do
           end
         end
 
+        context "with a typeahead filter" do
+          let(:get_path) do
+            filter = [{ typeahead: { operator: "**", values: ["ront"] } }]
+
+            "#{api_v3_paths.labels}?filters=#{CGI.escape(filter.to_json)}"
+          end
+
+          it_behaves_like "API V3 collection response", 1, 1, "Label" do
+            let(:elements) { [frontend] }
+          end
+        end
+
         context "with an unsupported filter" do
           let(:get_path) do
             filter = [{ bogus: { operator: "~", values: ["ront"] } }]
