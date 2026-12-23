@@ -53,13 +53,9 @@ module Sprints
       @user = user
     end
 
-    def created
-      @created ||= rebased(series.counts(project_journals))
-    end
+    def created = net_counts[:created]
 
-    def resolved
-      @resolved ||= rebased(series.counts(project_journals.where(status_id: project.statuses_considered_closed)))
-    end
+    def resolved = net_counts[:resolved]
 
     def anything_to_chart? = [created, resolved].any? { |points| points.any? { !it.value.zero? } }
 
@@ -83,14 +79,10 @@ module Sprints
       @series ||= ChartSeries.new(window:, user:)
     end
 
-    def rebased(points)
-      opening = points.first&.value || 0.0
-
-      points.map { ChartPoint.new(at: it.at, value: it.value - opening) }
-    end
-
-    def project_journals
-      Journal::WorkPackageJournal.where(project_id: project.id)
+    def net_counts
+      @net_counts ||= series.net_counts(Journal::WorkPackageJournal.where(project_id: project.id),
+                                        created: {},
+                                        resolved: { status_id: project.statuses_considered_closed })
     end
   end
 end

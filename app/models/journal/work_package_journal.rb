@@ -28,10 +28,14 @@
 #++
 
 class Journal::WorkPackageJournal < Journal::BaseJournal
+  include ::Scopes::Scoped
+
   self.table_name = "work_package_journals"
 
   belongs_to :project
   belongs_to :assigned_to, class_name: "Principal"
   belongs_to :responsible, class_name: "Principal"
   belongs_to :reporter, class_name: "User", optional: true
+
+  scopes :allowed_to
 end
