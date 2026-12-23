@@ -61,7 +61,9 @@ module WorkPackages::Scopes
       end
 
       def logged_in_non_admin_allowed_to(user, permissions)
-        project_ids, work_package_ids = member_project_and_work_package_ids(user, permissions)
+        project_ids, work_package_ids = RequestStore.fetch([:logged_in_non_admin_allowed_to, user.id, permissions.sort]) do
+          member_project_and_work_package_ids(user, permissions)
+        end
 
         where(arel_table[:project_id].in(project_ids).or(arel_table[:id].in(work_package_ids)))
       end
