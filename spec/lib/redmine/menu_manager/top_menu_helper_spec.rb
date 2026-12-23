@@ -146,8 +146,8 @@ RSpec.describe Redmine::MenuManager::TopMenuHelper, type: :helper do
     end
 
     context "when help is hidden", with_config: { hidden_menu_items: { "top_menu" => ["help"] } } do
-      it "renders nothing" do
-        expect(helper.render_help_top_menu_node).to be_blank
+      it "still renders the help menu" do
+        expect(helper.render_help_top_menu_node).to include("op-app-header--help-menu")
       end
 
       context "with a forced help link", with_config: { force_help_link: "https://example.com/help" } do
