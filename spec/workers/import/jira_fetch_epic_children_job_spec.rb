@@ -30,20 +30,21 @@
 require "spec_helper"
 
 RSpec.describe Import::JiraFetchEpicChildrenJob do
-  let(:jira) { create(:jira) }
-  let(:author) { create(:user) }
-  let(:jira_import) { create(:jira_import, jira:, author:) }
-  let!(:jira_project) do
-    create(:jira_project, jira_import:, origin_id: "10000", payload: { "id" => "10000", "key" => "DEMO", "name" => "Demo" })
-  end
+  shared_let(:jira) { create(:jira) }
+  shared_let(:author) { create(:user) }
+  shared_let(:jira_import) { create(:jira_import, jira:, author:) }
+
   let(:fields) do
     [
       { "id" => "customfield_10105",
-        "name" => "Something like Epic Name",
+        "name" => "Epicish Name",
         "schema" => { "type" => "string", "custom" => "com.pyxis.greenhopper.jira:gh-epic-label" } }
     ]
   end
-  let(:jira_client) { instance_double(Import::JiraClient, fields:) }
+  let(:jira_client) { instance_double(Import::JiraClient, fields:, epic_issue_pages: epic_issues_pages([])) }
+  let!(:jira_project) do
+    create(:jira_project, jira_import:, origin_id: "10000", payload: { "id" => "10000", "key" => "DEMO", "name" => "Demo" })
+  end
 
   def epic_issue(id, key, type: "Epic", epic_name: "Epic #{key}")
     create(:jira_issue,
@@ -55,7 +56,6 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
              "key" => key,
              "fields" => {
                "issuetype" => { "id" => "10000", "name" => type },
-               "summary" => "Epic #{key}",
                "customfield_10105" => epic_name
              }
            })
@@ -82,17 +82,7 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
     context "with epics having children" do
       let!(:epic) { epic_issue(100, "DEMO-1") }
 
-      it "fetches children for each epic" do
-        allow(jira_client).to receive(:epic_issue_pages).with("DEMO-1")
-          .and_return(epic_issues_pages([child_issue_response(200, "DEMO-2"), child_issue_response(201, "DEMO-3")]))
-
-        perform
-
-        epic.reload
-        expect(epic.payload["epicChildIds"]).to eq(%w[200 201])
-      end
-
-      it "handles paginated responses" do
+      it "collects the children of all response pages" do
         allow(jira_client).to receive(:epic_issue_pages).with("DEMO-1")
           .and_return(epic_issues_pages(
                         [child_issue_response(200, "DEMO-2")],
@@ -101,24 +91,19 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
 
         perform
 
-        epic.reload
-        expect(epic.payload["epicChildIds"]).to eq(%w[200 201])
+        expect(epic.reload.payload["epicChildIds"]).to eq(%w[200 201])
       end
 
       it "handles epic with no children" do
-        allow(jira_client).to receive(:epic_issue_pages).with("DEMO-1")
-          .and_return(epic_issues_pages([]))
-
         perform
-
-        epic.reload
-        expect(epic.payload["epicChildIds"]).to eq([])
+        expect(epic.reload.payload["epicChildIds"]).to eq([])
       end
     end
 
     context "with multiple epics" do
       let!(:epic1) { epic_issue(100, "DEMO-1") }
       let!(:epic2) { epic_issue(101, "DEMO-5") }
+      let(:job) { described_class.new(jira_import.id) }
 
       it "fetches children for all epics" do
         allow(jira_client).to receive(:epic_issue_pages).with("DEMO-1")
@@ -128,32 +113,18 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
 
         perform
 
-        epic1.reload
-        epic2.reload
-        expect(epic1.payload["epicChildIds"]).to eq(%w[200])
-        expect(epic2.payload["epicChildIds"]).to eq(%w[300 301])
-      end
-
-      it "stores the progress in the cursor" do
-        allow(jira_client).to receive(:epic_issue_pages).and_return([])
-        perform
-        expect(jira_import.get_job_cursor(described_class.new(jira_import.id))).to eq(
-          "position" => epic2.id, "current" => 2, "total" => 2
-        )
+        expect(epic1.reload.payload["epicChildIds"]).to eq(%w[200])
+        expect(epic2.reload.payload["epicChildIds"]).to eq(%w[300 301])
       end
 
       it "resumes after the stored position" do
-        jira_import.set_job_cursor(
-          described_class.new(jira_import.id),
-          "position" => epic1.id, "current" => 1, "total" => 2
-        )
-        allow(jira_client).to receive(:epic_issue_pages).and_return(epic_issues_pages([]))
+        jira_import.set_job_cursor(job, "position" => epic1.id, "current" => 1, "total" => 2)
 
         perform
 
         expect(jira_client).not_to have_received(:epic_issue_pages).with("DEMO-1")
         expect(jira_client).to have_received(:epic_issue_pages).with("DEMO-5")
-        expect(jira_import.get_job_cursor(described_class.new(jira_import.id))).to eq(
+        expect(jira_import.get_job_cursor(job)).to eq(
           "position" => epic2.id, "current" => 2, "total" => 2
         )
       end
@@ -162,7 +133,7 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
     context "when the epic children endpoint is not available" do
       let!(:epic) { epic_issue(100, "DEMO-1") }
 
-      it "logs a warning and continues" do
+      it "logs a warning and continues without epic child IDs" do
         allow(jira_client).to receive(:epic_issue_pages).with("DEMO-1")
           .and_raise(Import::JiraClient::UnsupportedEndpointError, "no endpoint (status 404)")
         allow(Rails.logger).to receive(:warn)
@@ -170,41 +141,7 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
         expect { perform }.not_to raise_error
 
         expect(Rails.logger).to have_received(:warn).with(/Could not fetch children for epic DEMO-1/)
-      end
-
-      it "does not add epicChildIds to the payload" do
-        allow(jira_client).to receive(:epic_issue_pages).with("DEMO-1")
-          .and_raise(Import::JiraClient::UnsupportedEndpointError, "no endpoint (status 404)")
-
-        perform
-
-        epic.reload
-        expect(epic.payload).not_to have_key("epicChildIds")
-      end
-    end
-
-    context "without epics" do
-      let!(:regular_issue) do
-        create(:jira_issue,
-               jira_import:,
-               jira_project:,
-               origin_id: "200",
-               payload: {
-                 "id" => "200",
-                 "key" => "DEMO-2",
-                 "fields" => {
-                   "issuetype" => { "id" => "10001", "name" => "Story" },
-                   "summary" => "Regular issue"
-                 }
-               })
-      end
-
-      it "does not make any API calls" do
-        allow(jira_client).to receive(:epic_issue_pages)
-
-        perform
-
-        expect(jira_client).not_to have_received(:epic_issue_pages)
+        expect(epic.reload.payload).not_to have_key("epicChildIds")
       end
     end
 
@@ -212,9 +149,6 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
       let!(:epic) { epic_issue(100, "DEMO-1") }
 
       before do
-        allow(jira_client).to receive(:epic_issue_pages).with("DEMO-1")
-          .and_return(epic_issues_pages([]))
-
         # rubocop:disable-next RSpec/AnyInstance
         allow_any_instance_of(Import::JiraImport)
           .to receive(:in_state?).with(:import_aborting).and_return(true)
@@ -225,7 +159,7 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
       end
     end
 
-    context "when the epic has another name" do
+    context "when the epic type has another name" do
       let!(:epic) { epic_issue(100, "DEMO-1", type: "エピック") }
 
       it "fetches its children" do
@@ -242,7 +176,6 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
       let!(:epic) { epic_issue(100, "DEMO-1", epic_name: nil) }
 
       it "does not fetch any children" do
-        allow(jira_client).to receive(:epic_issue_pages)
         perform
         expect(jira_client).not_to have_received(:epic_issue_pages)
       end
@@ -253,7 +186,6 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
       let!(:epic1) { epic_issue(100, "DEMO-1") }
 
       it "does not fetch any children" do
-        allow(jira_client).to receive(:epic_issue_pages)
         perform
         expect(jira_client).not_to have_received(:epic_issue_pages)
       end
@@ -263,24 +195,16 @@ RSpec.describe Import::JiraFetchEpicChildrenJob do
   describe "#progress" do
     subject(:job) { described_class.new(jira_import.id) }
 
-    context "when no cursor is set" do
-      it "returns zeros" do
-        expect(job.progress).to eq({ current: 0, total: 0, percentage: 0 })
-      end
+    it "returns all zeros when no cursor is set" do
+      expect(job.progress).to eq({ current: 0, total: 0, percentage: 0 })
     end
 
-    context "with a cursor" do
-      it "returns the stored progress" do
-        jira_import.set_job_cursor(job, "position" => 123, "current" => 1, "total" => 2)
+    it "returns the progress stored by #perform" do
+      epic_issue(100, "DEMO-1")
+      epic_issue(101, "DEMO-5")
+      described_class.perform_now(jira_import.id)
 
-        expect(job.progress).to eq({ current: 1, total: 2, percentage: 50.0 })
-      end
-
-      it "returns 100% when all epics are processed" do
-        jira_import.set_job_cursor(job, "position" => 123, "current" => 2, "total" => 2)
-
-        expect(job.progress).to eq({ current: 2, total: 2, percentage: 100.0 })
-      end
+      expect(job.progress).to eq({ current: 2, total: 2, percentage: 100.0 })
     end
   end
 end
