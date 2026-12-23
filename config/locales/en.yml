@@ -2100,8 +2100,8 @@ en:
               title: "Create relations"
             "11":
               rest_line_text:
-                one: "Create work package migration journals for %{projects_number} more project"
-                other: "Create work package migration journals for %{projects_number} more projects"
+                one: "Creating work package migration journals for %{count} more project"
+                other: "Creating work package migration journals for %{count} more projects"
               title: "Create work package migration journals"
             "12":
               rest_line_text:
