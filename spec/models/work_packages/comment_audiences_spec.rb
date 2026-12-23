@@ -56,6 +56,13 @@ RSpec.describe WorkPackages::CommentAudiences do
         .to raise_error(ArgumentError, /internal/)
       expect(described_class.find("internal")).to be_a(WorkPackages::CommentAudiences::Internal)
     end
+
+    it "accepts the same audience again, as it is registered twice when code is reloaded" do
+      again = WorkPackages::CommentAudiences::Internal.new
+
+      expect { described_class.register(again) }.not_to raise_error
+      expect(described_class.find("internal")).to be(again)
+    end
   end
 
   describe ".find" do

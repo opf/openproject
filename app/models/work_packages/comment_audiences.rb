@@ -32,7 +32,10 @@ module WorkPackages
     class << self
       def register(audience)
         key = audience.key.to_s
-        raise ArgumentError, "The comment audience #{key} is already registered" if registry.key?(key)
+        # Reloading runs to_prepare blocks twice, so the same audience can be registered again.
+        if registry.key?(key) && !registry[key].instance_of?(audience.class)
+          raise ArgumentError, "The comment audience #{key} is already registered"
+        end
 
         registry[key] = audience
       end
