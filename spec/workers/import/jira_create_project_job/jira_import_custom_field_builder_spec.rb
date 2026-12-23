@@ -211,8 +211,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       end
     end
 
-    context "with a multicheckboxes field WITHOUT option_value" do
-      # Without option_value the builder falls through to the schema mapping (list).
+    context "with a multicheckboxes field" do
       let(:jira_field) do
         jira_field_for(name: "CF Booleans",
                        schema: { "type" => "array",
@@ -221,23 +220,8 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "customId" => 10260 })
       end
 
-      it "returns 'list' (schema-based fallback, not bool)" do
+      it "returns 'list'" do
         expect(subject).to eq("list")
-      end
-    end
-
-    context "with a multicheckboxes field WITH option_value" do
-      let(:jira_field) do
-        jira_field_for(name: "CF Booleans",
-                       schema: { "type" => "array",
-                                 "items" => "option",
-                                 "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes",
-                                 "customId" => 10260 })
-      end
-
-      it "returns 'bool'" do
-        builder = described_class.new(jira_field, option_value: "Check 1")
-        expect(builder.format).to eq("bool")
       end
     end
   end
@@ -277,21 +261,6 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       it "appends the project keys to the name" do
         name, = described_class.new(jira_field, context_group:).custom_field_settings
         expect(name).to eq("CF List")
-      end
-    end
-
-    context "with a multicheckboxes field and option_value" do
-      let(:jira_field) do
-        jira_field_for(name: "CF Booleans",
-                       schema: { "type" => "array",
-                                 "items" => "option",
-                                 "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes" })
-      end
-
-      it "uses the base field name with option suffix and not the project key suffix" do
-        name, fmt = described_class.new(jira_field, context_group:, option_value: "Check 1").custom_field_settings
-        expect(name).to eq("CF Booleans - Check 1")
-        expect(fmt).to eq("bool")
       end
     end
   end
@@ -401,20 +370,6 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       it "is multi_value" do
         params = described_class.new(jira_field).custom_field_parameters
         expect(params[:multi_value]).to be true
-      end
-    end
-
-    context "with a multicheckboxes bool field" do
-      let(:jira_field) do
-        jira_field_for(name: "CF Booleans",
-                       schema: { "type" => "array",
-                                 "items" => "option",
-                                 "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes" })
-      end
-
-      it "returns an empty hash (bool CFs need no extra params)" do
-        params = described_class.new(jira_field, option_value: "Check 1").custom_field_parameters
-        expect(params).to eq({})
       end
     end
 
@@ -570,51 +525,6 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
         raw = ["Label A", "Gone"]
         result = builder.convert_value(raw, custom_field)
         expect(result).to eq([label_a_option])
-      end
-    end
-
-    context "with a multicheckboxes field converted to bool (single option, option_value set)" do
-      let(:jira_field) do
-        jira_field_for(name: "CF Booleans",
-                       schema: { "type" => "array",
-                                 "items" => "option",
-                                 "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes" })
-      end
-
-      context "for builder 'Check 1'" do
-        let(:builder) { described_class.new(jira_field, option_value: "Check 1") }
-
-        it "returns true when 'Check 1' is in the selected array" do
-          raw = [{ "value" => "Check 1" }, { "value" => "Check 2" }]
-          expect(builder.convert_value(raw, custom_field)).to be true
-        end
-
-        it "returns false when 'Check 1' is not in the selected array" do
-          raw = [{ "value" => "Check 2" }]
-          expect(builder.convert_value(raw, custom_field)).to be false
-        end
-
-        it "returns false for an empty selection" do
-          expect(builder.convert_value([], custom_field)).to be false
-        end
-
-        it "returns false for a non-array value" do
-          expect(builder.convert_value("unexpected", custom_field)).to be false
-        end
-      end
-
-      context "for builder 'Check 2'" do
-        let(:builder) { described_class.new(jira_field, option_value: "Check 2") }
-
-        it "returns true only for its own option" do
-          raw = [{ "value" => "Check 2" }]
-          expect(builder.convert_value(raw, custom_field)).to be true
-        end
-
-        it "returns false when only the other option is selected" do
-          raw = [{ "value" => "Check 1" }]
-          expect(builder.convert_value(raw, custom_field)).to be false
-        end
       end
     end
 

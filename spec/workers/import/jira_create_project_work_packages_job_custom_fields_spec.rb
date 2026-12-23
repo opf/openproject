@@ -457,7 +457,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
   end
 
   describe "multicheckboxes field with a single option (com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes)" do
-    # A single checkbox option produces one boolean custom field.
+    # A single checkbox option is imported like several ones.
     let!(:jira_field) do
       create(:jira_field, jira_import:,
                           origin_id: "customfield_10260",
@@ -491,14 +491,15 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
     before { import_project }
 
-    it "creates one boolean custom field named after the Jira field" do
-      cf = WorkPackageCustomField.find_by!(name: "CF Booleans - Check 1")
-      expect(cf.field_format).to eq("bool")
+    it "creates one multi-value list custom field with that option" do
+      cf = WorkPackageCustomField.find_by!(name: "CF Booleans")
+      expect(cf).to have_attributes(field_format: "list", multi_value: true)
+      expect(cf.custom_options.pluck(:value)).to eq(["Check 1"])
     end
 
-    it "sets the value to true when the option is selected" do
+    it "sets the selected option on the work package" do
       # The fixture has 'Check 1' selected
-      expect(cf_value("CF Booleans - Check 1")).to be true
+      expect(cf_value("CF Booleans")).to contain_exactly("Check 1")
     end
   end
 
@@ -558,54 +559,6 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
     it "sets the value using the issue's matching context CF" do
       # The issue is from project DPPP and has 'Alpha' selected
       expect(cf_value("CF Multi-Context Checks (DPPP)")).to contain_exactly("Alpha")
-    end
-  end
-
-  describe "multicheckboxes with multiple context groups each having a different single option" do
-    # Each context group has a different single option -> so one boolean CF per group.
-    let!(:jira_field) do
-      create(:jira_field, jira_import:,
-                          origin_id: "customfield_10287",
-                          payload: {
-                            "id" => "customfield_10287",
-                            "name" => "CF Different-Single Checks",
-                            "schema" => {
-                              "type" => "array",
-                              "items" => "option",
-                              "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes",
-                              "customId" => 10287
-                            },
-                            "contextGroups" => [
-                              {
-                                "projects" => ["DPPP"], "issuetypes" => [],
-                                "allowedValues" => [{ "id" => "10205", "value" => "Yes" }]
-                              },
-                              {
-                                "projects" => ["ZBX"], "issuetypes" => [],
-                                "allowedValues" => [{ "id" => "10206", "value" => "No" }]
-                              }
-                            ]
-                          })
-    end
-    let!(:jira_issue) do
-      create(:jira_issue, jira_import:,
-                          origin_id: "10200",
-                          jira_project:,
-                          payload: issue_payload)
-    end
-
-    before { import_project }
-
-    it "creates one list CF per context group" do
-      cf_dyx = WorkPackageCustomField.find_by!(name: "CF Different-Single Checks - Yes (DPPP)")
-      cf_zbx = WorkPackageCustomField.find_by!(name: "CF Different-Single Checks - No (ZBX)")
-      expect(cf_dyx.field_format).to eq("bool")
-      expect(cf_zbx.field_format).to eq("bool")
-    end
-
-    it "sets the value from the issue's matching context" do
-      # The issue is from project DPPP and has 'Yes' selected
-      expect(cf_value("CF Different-Single Checks - Yes (DPPP)")).to be(true)
     end
   end
 
@@ -988,10 +941,10 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
       before { import_project }
 
-      it "becomes a boolean because the issues only use one option" do
-        cf = WorkPackageCustomField.find_by!(name: "CF Booleans - Check 1")
-        expect(cf.field_format).to eq("bool")
-        expect(cf_value("CF Booleans - Check 1")).to be true
+      it "collects the option from the imported issues and sets the value" do
+        cf = WorkPackageCustomField.find_by!(name: "CF Booleans")
+        expect(cf.field_format).to eq("list")
+        expect(cf_value("CF Booleans")).to contain_exactly("Check 1")
       end
     end
 
@@ -1243,7 +1196,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
           "CF Multi-List" => "list",
           "CF Cascading" => "hierarchy",
           "CF Booleans" => "list",
-          "CF Boolean - Yes" => "bool",
+          "CF Boolean" => "list",
           "CF Radio" => "list"
         }
         formats = WorkPackageCustomField.where(name: expected.keys).index_by(&:name).transform_values(&:field_format)

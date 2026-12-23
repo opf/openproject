@@ -24,7 +24,7 @@ The following Jira custom field types are imported:
 | Single select                | List                   |
 | Radio buttons                | List                   |
 | Multi-select                 | List                   |
-| Checkboxes                   | Boolean or List        |
+| Checkboxes                   | List                   |
 | Text field                   | Text (short)           |
 | Text area                    | Text (long)            |
 | Date picker                  | Date                   |
@@ -54,13 +54,8 @@ If a field is skipped, its values are not imported and no OpenProject custom fie
 
 ### Checkboxes
 
-Jira checkbox fields (`multicheckboxes`) behave differently depending on how many options the field has in the imported data:
-
-- **Single option**: The field becomes an OpenProject **Boolean** (yes/no) custom field named `<FieldName> - <OptionValue>`. It is `true` if the issue had that option checked.
-- **Multiple options**: The field becomes a multi-value **List** custom field containing all checked values.
-
-If a checkbox field has different option sets across projects (via Field Contexts), both rules above apply independently per context group. 
-A single Jira checkbox field can result in multiple OpenProject custom fields.
+Jira checkbox fields (`multicheckboxes`) become a multi-value **List** custom field containing all checked values. 
+This also applies to fields with a single option.
 
 ### Cascading select
 

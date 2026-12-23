@@ -122,18 +122,11 @@ module Import
         return [] if Import::JiraAgileFields::StoryPoints.field?(jira_field)
         return [] unless JiraImportCustomFieldBuilder.supported?(jira_field)
 
-        if multicheckbox_field?(jira_field)
-          build_multicheckbox_registry_entries(jira_field)
-        elsif string_array_field?(jira_field)
+        if string_array_field?(jira_field)
           build_string_array_registry_entries(jira_field)
         else
           [{ jira_field:, contexts: build_contexts_for_field(jira_field) }]
         end
-      end
-
-      def multicheckbox_field?(jira_field)
-        schema = jira_field.payload["schema"] || {}
-        schema["custom"].to_s.end_with?(":multicheckboxes")
       end
 
       def string_array_field?(jira_field)
@@ -155,53 +148,6 @@ module Import
         contexts = [
           build_context_entry(jira_field, { "projects" => [], "issuetypes" => [], "allowedValues" => allowed_values })
         ]
-        [{ jira_field:, contexts: }]
-      end
-
-      def build_multicheckbox_registry_entries(jira_field)
-        groups = augmented_context_groups(jira_field)
-        return [] if groups.blank?
-
-        build_multicheckbox_entries_with_context_groups(jira_field, groups)
-      end
-
-      def build_multicheckbox_entries_with_context_groups(jira_field, groups)
-        boolean_groups, list_groups = partition_multicheckbox_groups_by_value_count(groups)
-
-        build_boolean_registry_entries(jira_field, boolean_groups) + build_list_registry_entries(jira_field, list_groups)
-      end
-
-      def partition_multicheckbox_groups_by_value_count(groups)
-        boolean_groups = []
-        list_groups = []
-
-        groups.each do |group|
-          option_values = option_labels(group["allowedValues"])
-          if option_values.size == 1
-            boolean_groups << { group:, option_value: option_values.first }
-          elsif option_values.size > 1
-            list_groups << group
-          end
-        end
-
-        [boolean_groups, list_groups]
-      end
-
-      def build_boolean_registry_entries(jira_field, boolean_groups)
-        grouped_by_value = boolean_groups.group_by { |bg| bg[:option_value] }
-        needs_disambiguation = grouped_by_value.size > 1
-
-        grouped_by_value.map do |option_value, grouped|
-          contexts = grouped.map { |bg| build_context_entry(jira_field, bg[:group], option_value:, needs_disambiguation:) }
-          { jira_field:, contexts: }
-        end
-      end
-
-      def build_list_registry_entries(jira_field, list_groups)
-        return [] if list_groups.empty?
-
-        needs_disambiguation = list_groups.size > 1
-        contexts = list_groups.map { |group| build_context_entry(jira_field, group, needs_disambiguation:) }
         [{ jira_field:, contexts: }]
       end
 
@@ -279,10 +225,6 @@ module Import
         end || 0
       end
 
-      def option_labels(allowed_values)
-        Array(allowed_values).pluck("value").compact.map { |value| value.to_s.strip }.compact_blank.uniq
-      end
-
       def issue_option_values(jira_field)
         issue_field_values_index[:options].fetch(jira_field.origin_id, [])
       end
@@ -300,11 +242,10 @@ module Import
                                       Import::JiraCustomField::IssueValueIndex.scan(@jira_import)
       end
 
-      def build_context_entry(jira_field, context_group, option_value: nil, needs_disambiguation: false)
+      def build_context_entry(jira_field, context_group, needs_disambiguation: false)
         builder = JiraImportCustomFieldBuilder.new(
           jira_field,
           context_group:,
-          option_value:,
           needs_disambiguation:,
           jira_import: @jira_import
         )

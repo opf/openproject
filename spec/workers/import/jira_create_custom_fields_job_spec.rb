@@ -437,47 +437,4 @@ RSpec.describe Import::JiraCreateCustomFieldsJob do
       expect(WorkPackageCustomField.where(name: "CF List")).to exist
     end
   end
-
-  describe "multicheckbox fields whose shape follows the option count" do
-    let!(:multicheckbox_field) do
-      create(:jira_field, jira_import:,
-                          origin_id: "customfield_10300",
-                          payload: {
-                            "id" => "customfield_10300",
-                            "name" => "CF Checks",
-                            "schema" => {
-                              "type" => "array",
-                              "items" => "option",
-                              "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes",
-                              "customId" => 10300
-                            },
-                            "contextGroups" => [global_context.merge("allowedValues" => [{ "value" => "Only" }])]
-                          })
-    end
-
-    let!(:multicheckbox_issue) do
-      create(:jira_issue, jira_import:,
-                          origin_id: "10300",
-                          jira_project:,
-                          payload: { "key" => "#{jira_project_key}-2",
-                                     "fields" => { "project" => { "id" => jira_project_id, "key" => jira_project_key },
-                                                   "issuetype" => { "id" => "10100" },
-                                                   "customfield_10300" => [{ "value" => "Only" }] } })
-    end
-
-    # One option gained or lost across the round trip flips the format and renames the field, so
-    # the stored index has to reproduce the option set exactly.
-    it "keeps the boolean split and the field name across a store-and-load round trip" do
-      create_custom_fields
-      scanned = WorkPackageCustomField.pluck(:name, :field_format)
-      WorkPackageCustomField.destroy_all
-      Import::JiraField.where(jira_import:).update_all(issue_values: nil)
-      store_index
-
-      create_custom_fields
-
-      expect(WorkPackageCustomField.pluck(:name, :field_format)).to match_array(scanned)
-      expect(WorkPackageCustomField.find_by(name: "CF Checks - Only")).to have_attributes(field_format: "bool")
-    end
-  end
 end

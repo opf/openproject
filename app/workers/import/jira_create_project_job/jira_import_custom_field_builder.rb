@@ -152,10 +152,9 @@ module Import
 
       attr_reader :jira_field, :context_group
 
-      def initialize(jira_field, context_group: nil, option_value: nil, needs_disambiguation: false, jira_import: nil)
+      def initialize(jira_field, context_group: nil, needs_disambiguation: false, jira_import: nil)
         @jira_field = jira_field
         @context_group = context_group
-        @option_value = option_value
         @needs_disambiguation = needs_disambiguation
         @jira_import = jira_import
         @import_name = default_cf_name
@@ -188,7 +187,6 @@ module Import
       # into the value to assign to the OP custom field attribute.
       def convert_value(raw_value, custom_field, markup_converter: JiraWikiMarkupConverter.new)
         case format
-        when "bool" then convert_multicheckbox_bool_value(raw_value)
         when "text" then markup_converter.convert(raw_value.to_s)
         when "list" then convert_list_value(raw_value, custom_field)
         when "user" then convert_user_value(raw_value)
@@ -202,14 +200,13 @@ module Import
       end
 
       def format
-        @format ||= @option_value ? "bool" : jira_to_op_field_format(jira_field)
+        @format ||= jira_to_op_field_format(jira_field)
       end
 
       private
 
       def stable_base_name
-        base_name = jira_field.payload["name"]
-        @option_value ? "#{base_name} - #{@option_value}" : base_name
+        jira_field.payload["name"]
       end
 
       def default_cf_name
@@ -370,12 +367,6 @@ module Import
         else
           JIRA_CUSTOM_SUFFIX_TO_OP_FORMAT[custom_suffix] || JIRA_TYPE_TO_OP_FORMAT.fetch(type, "string")
         end
-      end
-
-      def convert_multicheckbox_bool_value(raw_value)
-        return false unless raw_value.is_a?(Array)
-
-        raw_value.any? { |v| option_label(v["value"]) == @option_value }
       end
 
       def convert_user_value(raw_value)
