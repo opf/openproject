@@ -77,10 +77,10 @@ en:
               locked_by_multiple_active_sprints: "cannot be changed while multiple active sprints are running."
               requires_no_sharing: "can only be enabled when sprint sharing is set to 'Don't share'."
             sprint_sharing:
-              active_or_borrowed_sprint_blocks_receiving: "cannot be set to receive because the project has an active or borrowed sprint. Close or unassign the work packages first."
+              active_or_borrowed_sprint_blocks_receiving: "cannot be set to receive because the workspace has an active or borrowed sprint. Close or unassign the work packages first."
               locked_by_multiple_active_sprints: "cannot be changed while multiple active sprints are enabled."
-              share_all_projects_already_taken: "cannot be set because project \"%{name}\" is already sharing with all projects."
-              share_all_projects_already_taken_anonymous: "cannot be set because another project is already sharing with all projects."
+              share_all_projects_already_taken: "cannot be set because workspace \"%{name}\" is already sharing with all workspaces."
+              share_all_projects_already_taken_anonymous: "cannot be set because another workspace is already sharing with all workspaces."
               work_packages_still_linked_to_shared_sprints: "cannot be changed because work packages are still linked to shared sprints. Unassign them first."
           receiving_sprints: "is receiving shared sprints. Own sprints cannot be created."
         sprint:
@@ -535,7 +535,7 @@ en:
       sprint_report_pro_widgets:
         description: "Add more charts, customize your report and access in-depth data about planning your team’s work."
       sprint_sharing:
-        description: "Share sprints across projects to align teams and coordinate work in scaled agile setups (SAFe)."
+        description: "Share sprints across workspaces to align teams and coordinate work in scaled agile setups (SAFe)."
 
   label_all_sprints: "All sprints"
   label_backlog: "Backlog"
@@ -599,30 +599,30 @@ en:
       backlog_sharing:
         options:
           no_sharing:
-            caption: "Sprints created in this project will only be available and visible to this project. They will also not be visible to subprojects."
+            caption: "Sprints created in this workspace will only be available and visible to this workspace. They will also not be visible to the workspace's children."
             label: "Don't share"
           receive_shared:
-            caption: "This project can only use sprints shared by other projects."
+            caption: "This workspace can only use sprints shared by other workspaces."
             label: "Receive shared sprints"
-            warning: "This project can only use sprints shared by other projects. Unused sprints created in this project in the past, will no longer be visible."
+            warning: "This workspace can only use sprints shared by other workspaces. Unused sprints created in this workspace in the past, will no longer be visible."
           share_all_projects:
-            caption: "Sprints created in this project will be available to all projects in this instance. If you select this option, it will no longer be available to other projects."
-            disabled_caption: "Option not available since project \"%{name}\" is currently sharing with all projects and only one project can do this."
-            disabled_caption_anonymous: "Option not available since another project is currently sharing with all projects and only one project can do this."
-            label: "All projects"
+            caption: "Sprints created in this workspace will be available to all workspaces in this instance. If you select this option, it will no longer be available to other workspaces."
+            disabled_caption: "Option not available since workspace \"%{name}\" is currently sharing with all workspaces and only one workspace can do this."
+            disabled_caption_anonymous: "Option not available since another workspace is currently sharing with all workspaces and only one workspace can do this."
+            label: "Share with all workspaces"
           share_subprojects:
-            caption: "Sprints created in this project will be available to all subprojects of the current project."
-            info: "Sharing a sprint will share the name, status and the start and finish dates in all projects. These cannot be modified in projects that receive and use these sprints."
-            label: "Subprojects"
+            caption: "Sprints created in this workspace will be available to all the children of the current workspace."
+            info: "Sharing a sprint will share the name, status and the start and finish dates in all workspaces. These cannot be modified in workspaces that receive and use these sprints."
+            label: "Share with the children of this workspace"
         sprint_management:
-          description: "Define the level of control projects have over their shared sprints."
+          description: "Define the level of control workspaces have over their shared sprints."
           heading: "Sprint sharing configuration"
           options:
             centrally_managed:
-              caption: "This project sets the start and end times of shared sprints for each project. Sharing a sprint will share the name, status and the start and finish dates."
+              caption: "This workspace sets the start and end times of shared sprints for each workspace. Sharing a sprint will share the name, status and the start and finish dates."
               label: "Centrally managed sprints"
             team_managed:
-              caption: "Sprint sharing includes the planned dates, but each project can start and end the sprints they use. Sharing a sprint will share the name and the planned start and finish dates."
+              caption: "Sprint sharing includes the planned dates, but each workspace can start and end the sprints they use. Sharing a sprint will share the name and the planned start and finish dates."
               label: "Team managed sprints"
         sprint_sharing: "Share sprints"
 
@@ -638,8 +638,8 @@ en:
           not_available_html: Multiple active sprints are not available when <a href=%{sprint_sharing_url}>sprint sharing</a> or receiving is enabled.
         sharing_form_component:
           disabled_due_to_multiple_active_sprints: "Sprint sharing is not available when multiple active sprints are enabled."
-          sharing_description: "This project can either share its own sprints, receive shared sprints or handle sprints independently (no sharing)."
-          sharing_fallback_description: "Lacking a corporate enterprise plan, the sharing options are limited to the project's own sprints. The currently active setting remains active."
+          sharing_description: "This workspace can either share its own sprints, receive shared sprints or handle sprints independently (no sharing)."
+          sharing_fallback_description: "Lacking a corporate enterprise plan, the sharing options are limited to the workspace's own sprints. The currently active setting remains active."
 
   query_fields:
     backlog_inbox: "Backlog inbox"

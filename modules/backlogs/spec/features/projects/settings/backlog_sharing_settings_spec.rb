@@ -66,8 +66,8 @@ RSpec.describe "Backlogs project settings sprint sharing", :js do
 
       # all radio buttons are present with no_sharing checked by default
       expect(page).to have_checked_field("Don't share")
-      expect(page).to have_unchecked_field("All projects")
-      expect(page).to have_unchecked_field("Subprojects")
+      expect(page).to have_unchecked_field("Share with all workspaces")
+      expect(page).to have_unchecked_field("Share with the children of this workspace")
       expect(page).to have_unchecked_field("Receive shared sprints")
 
       # no banners visible by default
@@ -75,7 +75,7 @@ RSpec.describe "Backlogs project settings sprint sharing", :js do
       expect(page).to have_no_text(I18n.t("projects.settings.backlog_sharing.options.receive_shared.warning"))
 
       # selecting share_subprojects shows its info banner
-      choose("Subprojects")
+      choose("Share with the children of this workspace")
       expect(page).to have_text(I18n.t("projects.settings.backlog_sharing.options.share_subprojects.info"))
       expect(page).to have_no_text(I18n.t("projects.settings.backlog_sharing.options.receive_shared.warning"))
 
@@ -118,7 +118,7 @@ RSpec.describe "Backlogs project settings sprint sharing", :js do
       it "disables the all projects option with an explanation" do
         visit project_settings_backlog_sharing_path(project)
 
-        expect(page).to have_field("All projects", disabled: true)
+        expect(page).to have_field("Share with all workspaces", disabled: true)
         expect(page).to have_text(
           I18n.t("projects.settings.backlog_sharing.options.share_all_projects.disabled_caption_anonymous")
         )
@@ -130,7 +130,7 @@ RSpec.describe "Backlogs project settings sprint sharing", :js do
         it "disables the all projects option without revealing the project name" do
           visit project_settings_backlog_sharing_path(project)
 
-          expect(page).to have_field("All projects", disabled: true)
+          expect(page).to have_field("Share with all workspaces", disabled: true)
           expect(page).to have_text(
             I18n.t("projects.settings.backlog_sharing.options.share_all_projects.disabled_caption_anonymous")
           )
@@ -145,11 +145,11 @@ RSpec.describe "Backlogs project settings sprint sharing", :js do
       it "shows an enterprise token teaser" do
         visit project_settings_backlog_sharing_path(project)
 
-        expect(page).to have_text("Share sprints across projects to align teams")
+        expect(page).to have_text("Share sprints across workspaces to align teams")
 
         expect(page).to have_no_field("Don't share")
-        expect(page).to have_no_field("All projects")
-        expect(page).to have_no_field("Subprojects")
+        expect(page).to have_no_field("Share with all workspaces")
+        expect(page).to have_no_field("Share with the children of this workspace")
         expect(page).to have_no_field("Receive shared sprints")
       end
     end
@@ -165,8 +165,8 @@ RSpec.describe "Backlogs project settings sprint sharing", :js do
         # All radio buttons are present with the selected option displayed.
         # But all except the "Don't share" option are disabled.
         expect(page).to have_unchecked_field("Don't share")
-        expect(page).to have_unchecked_field("All projects", disabled: true)
-        expect(page).to have_unchecked_field("Subprojects", disabled: true)
+        expect(page).to have_unchecked_field("Share with all workspaces", disabled: true)
+        expect(page).to have_unchecked_field("Share with the children of this workspace", disabled: true)
         expect(page).to have_checked_field("Receive shared sprints", disabled: true)
 
         choose("Don't share")
@@ -174,11 +174,11 @@ RSpec.describe "Backlogs project settings sprint sharing", :js do
         click_button "Save"
 
         # Now that the `Don't share` option is selected, the large enterprise banner is displayed.
-        expect(page).to have_text("Share sprints across projects to align teams")
+        expect(page).to have_text("Share sprints across workspaces to align teams")
 
         expect(page).to have_no_field("Don't share")
-        expect(page).to have_no_field("All projects")
-        expect(page).to have_no_field("Subprojects")
+        expect(page).to have_no_field("Share with all workspaces")
+        expect(page).to have_no_field("Share with the children of this workspace")
         expect(page).to have_no_field("Receive shared sprints")
       end
     end
