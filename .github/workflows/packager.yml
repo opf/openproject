@@ -5,7 +5,6 @@ on:
       - v*
     branches:
       - packaging/*
-      - release/*
   workflow_dispatch:
   schedule:
     - cron: '0 3 * * *' # Daily at 03:00
@@ -14,7 +13,8 @@ jobs:
   build:
     if: github.repository == 'opf/openproject'
     name: ${{ matrix.target }}
-    runs-on: ubuntu-latest
+    runs-on:
+      labels: "runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache"
     permissions:
       contents: read
     services:
@@ -37,6 +37,7 @@ jobs:
           - el:9
           - sles:15
     steps:
+      - uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2.7.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
