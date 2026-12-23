@@ -619,7 +619,7 @@ uk:
         blocked_domain: не допускається. Укажіть електронну адресу з іншого домену.
         cannot_delete_mapping: "– обов’язкове. Неможливо видалити."
         cant_link_a_work_package_with_a_descendant: Робочий пакет не може бути пов'язаний з одним з підзадач.
-        changed_together_with_type: не можна змінити разом із типом. Спочатку змініть тип, а потім статус.
+        changed_together_with_type: не можна змінити разом із типом. Спочатку змініть тип, а потім — статус.
         circular_dependency: Це співвідношення створить кругову залежність.
         configured_via_env: Конфігурація цього об’єкта визначається за допомогою змінних середовища, і її не можна змінити під час виконання.
         confirmation: не збігається %{attribute}
@@ -708,7 +708,7 @@ uk:
           attributes:
             temperature:
               model_not_offered: не вдалося перевірити, оскільки сервер LLM не пропонує вибрану модель.
-              not_allowed: не можна встановити, оскільки модель не дозволяє власну температуру.
+              not_allowed: неможливо встановити, оскільки модель не дозволяє задавати власну температуру.
               out_of_range: має бути в діапазоні від %{min} до %{max}.
               rejected: не приймається моделлю.
               unchecked: не вдалося перевірити, оскільки %{reason}.
@@ -992,12 +992,12 @@ uk:
           attributes:
             base:
               ai_text_assistant_model_not_offered: Сервер LLM не пропонує цю модель. Оновіть список моделей у налаштуваннях LLM.
-              ai_text_assistant_temperature_negative: Температура за замовчуванням не може бути від’ємною.
-              ai_text_assistant_temperature_not_a_number: Температура за замовчуванням має бути числом.
-              ai_text_assistant_temperature_not_allowed: Модель не дозволяє власну температуру.
-              ai_text_assistant_temperature_out_of_range: Температура за замовчуванням має бути в діапазоні від %{min} до %{max}.
-              ai_text_assistant_temperature_rejected: Модель не приймає цю температуру за замовчуванням.
-              ai_text_assistant_temperature_unchecked: Не вдалося перевірити температуру за замовчуванням, оскільки %{reason}.
+              ai_text_assistant_temperature_negative: Типова температура не може бути від’ємною.
+              ai_text_assistant_temperature_not_a_number: Типова температура має бути числом.
+              ai_text_assistant_temperature_not_allowed: Модель не дозволяє задавати власну температуру.
+              ai_text_assistant_temperature_out_of_range: Типова температура має бути в діапазоні від %{min} до %{max}.
+              ai_text_assistant_temperature_rejected: Модель не приймає цю типову температуру.
+              ai_text_assistant_temperature_unchecked: Не вдалося перевірити типову температуру, оскільки %{reason}.
               ai_text_assistant_thinking_rejected: Модель не приймає це значення міркування.
               ai_text_assistant_thinking_unchecked: Не вдалося перевірити значення міркування, оскільки %{reason}.
               ai_text_assistant_unavailable: Текстовий помічник недоступний.
@@ -1139,7 +1139,7 @@ uk:
             priority_id:
               only_active_priorities_allowed: має бути активним.
             project_id:
-              descendants_would_cross_projects: 'не можна змінити: один або кілька нащадків залишаться в іншому проєкті, ніж їхній батьківський елемент, що не дозволено, поки зв’язки між пакетами робіт різних проєктів вимкнено.'
+              descendants_would_cross_projects: 'не можна змінити: один або кілька нащадків опиняться в різних проєктах зі своїми батьківськими елементами. Це заборонено, поки зв’язки між пакетами робіт різних проєктів вимкнено.'
             remaining_hours:
               cant_exceed_work: не може перевищувати значення атрибута «Робота».
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: має бути пустим, якщо визначено атрибути «Робота» й «% завершення».
@@ -1981,7 +1981,7 @@ uk:
           ssl_error: Не вдалося встановити захищене з’єднання з Jira. Переконайтеся, що сертифікат Jira дійсний і що OpenProject йому довіряє.
           ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira не відповіла вчасно. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
-          unauthorized: Jira відхилила облікові дані. Перевірте, чи вони правильні та чи не закінчився строк їхньої дії.
+          unauthorized: Система Jira відхилила облікові дані. Перевірте, чи вони правильні та чи не сплив строк їхньої дії.
           unexpected_error: OpenProject отримав неочікувану відповідь від Jira. Переконайтеся, що URL веде до Jira.
           unknown_version: OpenProject не вдалося визначити версію Jira. Імпорт може працювати не так, як очікується. Продовжуйте на власний ризик.
           unreachable: Не вдалося з’єднатися з Jira. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
@@ -2697,10 +2697,10 @@ uk:
         label_caption: Ця назва відображатиметься в редакторі.
         result_mode_caption: Виберіть, що користувачі можуть робити зі згенерованим текстом.
         select_types: Вибрати типи
-        temperature_caption: Замінює стандартну температуру для цієї дії.
-        temperature_caption_free_text: Замінює стандартну температуру для цієї дії. Під час збереження її буде перевірено коротким запитом.
-        temperature_muted_by_thinking: Не надсилається, коли міркування ввімкнено, оскільки постачальник моделі не приймає температуру разом із рівнем міркування.
-        temperature_unsupported: Вибрана модель не дає змоги задати власну температуру.
+        temperature_caption: Перевизначає типову температуру для цієї дії.
+        temperature_caption_free_text: Перевизначає типову температуру для цієї дії. Під час зберігання нове значення перевіряється коротким запитом.
+        temperature_muted_by_thinking: Значення температури не надсилається, коли ввімкнено режим міркування, оскільки постачальник моделі не приймає його разом із параметром рівня міркування.
+        temperature_unsupported: Вибрана модель не дозволяє задавати власну температуру.
         types_caption: Додайте типи пакетів робіт, для яких має бути доступна ця дія. Усі доступні варіанти буде включено автоматично.
         usage_scope_caption: 'Можна вибрати, де відображатиметься ця дія: усюди (зокрема в коментарях, вікі та користувацьких полях), для всіх типів пакетів робіт або лише для окремих типів.'
       index:
@@ -3454,6 +3454,8 @@ uk:
       visible_on_user_card:
         all: Якщо встановлено, значення цього поля відображається на інформаційній картці користувача, коли навести вказівник на користувача будь-де в додатку.
     is_enabled_globally: Увімкнено у всьому світі
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: і ще %{count}
     no_results_title_text: Наразі немає спеціальних полів.

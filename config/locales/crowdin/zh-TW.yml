@@ -3068,6 +3068,8 @@ zh-TW:
       visible_on_user_card:
         all: 勾選後，在應用程式中將滑鼠移到使用者上時，此欄位的值會顯示在使用者資訊卡中。
     is_enabled_globally: 已全域啟用
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: and %{count} more
     no_results_title_text: 目前沒有自訂欄位。

@@ -3192,6 +3192,8 @@ fa:
       visible_on_user_card:
         all: در صورت فعال‌بودن، مقدار این فیلد هنگام قرارگرفتن نشانگر روی کاربر در سراسر برنامه، در کارت اطلاعات کاربر نمایش داده می‌شود.
     is_enabled_globally: به‌صورت سراسری فعال است
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: و %{count} مورد دیگر
     no_results_title_text: در حال حاضر هیچ فیلد سفارشی وجود ندارد.

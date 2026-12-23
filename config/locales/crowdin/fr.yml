@@ -3194,6 +3194,8 @@ fr:
       visible_on_user_card:
         all: Lorsque cette case est cochée, la valeur de ce champ s'affiche dans la fiche d'informations de l'utilisateur lorsque vous passez la souris sur un utilisateur, partout dans l'application.
     is_enabled_globally: Est activé globalement
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: et %{count} autres
     no_results_title_text: Il n'y a actuellement aucun champ personnalisé.

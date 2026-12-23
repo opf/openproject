@@ -3066,6 +3066,8 @@ ko:
       visible_on_user_card:
         all: 이 항목을 선택하면, 애플리케이션 전반에서 사용자 위에 마우스를 올렸을 때 사용자 정보 카드에 이 필드의 값이 표시됩니다.
     is_enabled_globally: 는 세계적으로 사용 가능합니다.
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: 외 %{count}개
     no_results_title_text: 사용자 필드가 없습니다.

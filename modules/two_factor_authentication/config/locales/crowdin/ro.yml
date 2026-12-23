@@ -175,7 +175,7 @@ ro:
       label_active_strategies: Strategii 2FA active
       label_enforced: Aplicați 2FA
       label_remember: Rețineți autentificarea 2FA
-      text_configuration: 'Notă: Aceste valori reprezintă configurația curentă la nivelul întregii aplicații. Nu poți dezactiva setările impuse de configurație sau modifica strategiile active curente, deoarece acestea necesită o repornire a serverului.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Pentru mai multe informații, consultați ghidul de configurare.

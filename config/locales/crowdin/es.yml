@@ -570,7 +570,7 @@ es:
         journal_internal: Diario interno
         labels: Etiquetas
         notify: Notificar
-        observed_in_versions: Ovservado en versiones
+        observed_in_versions: Observado en versiones
         origin: Origen
         origin_host: Host de origen
         origin_id: ID de origen
@@ -3192,6 +3192,8 @@ es:
       visible_on_user_card:
         all: Si se marca esta casilla, el valor de este campo aparecerá en la ficha de información del usuario al pasar el cursor por encima de un usuario en cualquier parte de la aplicación.
     is_enabled_globally: Está activado a nivel global
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: y %{count} más
     no_results_title_text: Actualmente no hay campos personalizados.

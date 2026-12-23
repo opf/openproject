@@ -3194,6 +3194,8 @@ ca:
       visible_on_user_card:
         all: Si es marca, el valor d'aquest camp es mostra a la targeta d'informació de l'usuari quan es passa el cursor per sobre d'un usuari en qualsevol lloc de l'aplicació.
     is_enabled_globally: És habilitat globalment
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: i %{count} més
     no_results_title_text: Ara mateix no hi ha cap camp personalitzat.

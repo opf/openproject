@@ -159,11 +159,11 @@ uk:
         edit: Змінити налаштування вихідної пошти
         title: Вихідна пошта
     reply_audience:
-      confirmation_button_text: Reply to recipients
-      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
-      confirmation_title: Email this comment to the recipients?
-      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
-      label: Reply to recipients
+      confirmation_button_text: Відповісти отримувачам
+      confirmation_description: Ваш коментар буде видимий усім, хто має доступ до цього робочого пакета, і надісланий електронною поштою ініціатору запиту та всім отримувачам. Ви впевнені, що хочете продовжити?
+      confirmation_title: Надіслати цей коментар отримувачам електронною поштою?
+      description: Додайте звичайний коментар, який також надійде електронною поштою ініціатору запиту та отримувачам цього пакета робіт.
+      label: Відповісти отримувачам
   label_email_without_subject: "(без теми)"
   label_email_without_text: "(без тексту)"
   label_helpdesk: Служба підтримки

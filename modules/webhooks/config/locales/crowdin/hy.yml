@@ -11,21 +11,23 @@ hy:
         enabled: Միացված
         events: Իրադարձություններ
         projects: Միացված նախագծեր
-        secret: Ստորագրության գաղտնիք
+        secret: Ստորագրության գաղտնի բանալի
         url: Տվյալների URL
     models:
       webhooks/log:
-        one: Webhook log
-        other: Webhook logs
+        one: Վեբհուկի մատյան
+        other: Վեբհուկների մատյաններ
       webhooks/webhook:
-        one: Webhook
-        other: Webhooks
+        one: Վեբհուկ
+        other: Վեբհուկներ
   plugin_openproject_webhooks:
     description: Ապահովում է հավելումների API՝ OpenProject-ի վեբհուկներին աջակցելու համար՝ երրորդ կողմերի հետ ավելի լավ ինտեգրացիայի նպատակով։
     name: OpenProject-ի վեբհուկներ
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Վերջին օրերին այս վեբհուկի համար առաքումներ չեն կատարվել։
         time: Առաքման ժամանակ
         title: Վերջին առաքումներ
@@ -46,6 +48,7 @@ hy:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Միացված իրադարձություններ
         introduction: 'Ուղարկեք POST հարցում ստորև նշված տվյալների URL-ին՝ այն նախագծի ցանկացած իրադարձության համար, որին բաժանորդագրված եք։ Տվյալները կհամապատասխանեն փոփոխվող օբյեկտի APIv3 ներկայացմանը։
 
@@ -64,7 +67,7 @@ hy:
       label_add_new: Ավելացնել նոր վեբհուկ
       label_edit: Խմբագրել վեբհուկը
       label_x_events:
-        one: "%{count} event"
+        one: "%{count} իրադարձություն"
         other: "%{count} իրադարձություն"
         zero: Իրադարձություններ չկան
       no_results_table: Վեբհուկներ դեռ սահմանված չեն։

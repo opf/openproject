@@ -3073,6 +3073,8 @@ zh-CN:
       visible_on_user_card:
         all: 选中后，在应用程序中将鼠标悬停在某个用户上时，此字段的值会显示在用户信息卡中。
     is_enabled_globally: 已全局启用
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: 和其他 %{count} 个
     no_results_title_text: 目前没有自定义字段。

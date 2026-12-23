@@ -26,12 +26,12 @@ hy:
         select: Ընտրել նիշքեր
         select_all: Ընտրել բոլորը
         selection:
-          none: Select files to link
-          one: Link %{count} file
-          other: Link %{count} files
+          none: Ընտրել կապակցվող նիշքերը
+          one: Կապակցել %{count} նիշք
+          other: Կապակցել %{count} նիշք
         success_create:
-          one: Successfully created %{count} file link.
-          other: Successfully created %{count} file links.
+          one: Հաջողությամբ ստեղծվել է %{count} նիշքի հղում։
+          other: Հաջողությամբ ստեղծվել է %{count} նիշքի հղում։
         tooltip:
           not_found: Այս նիշքը չի գտնվել։
           not_logged_in: Այս նիշքին հասանելիություն ստանալու համար խնդրում ենք մտնել պահեստ։
@@ -58,10 +58,10 @@ hy:
 
           '
         already_existing_header: Այս նիշքն արդեն գոյություն ունի
-        cannot_create_folder: Չհաջողվեց ստեղծել պանակը։ Խուսափեք հատուկ նշաններից և սիմվոլներից և համոզվեք, որ պանակն արդեն գոյություն չունի։
+        cannot_create_folder: Չհաջողվեց ստեղծել պանակը։ Մի օգտագործեք հատուկ նիշեր և նշաններ։ Համոզվեք, որ նույն անունով պանակ դեռ չկա։
         directory_not_writeable: Դուք չունեք այս պանակում նիշքեր ավելացնելու թույլտվություն։
-        dragging_folder: "%{storageType}-ում վերբեռնումը չի աջակցում պանակներին։"
-        dragging_many_files: "%{storageType}-ում վերբեռնումը միաժամանակ աջակցում է միայն մեկ նիշքի։"
+        dragging_folder: Հնարավոր չէ պանակներ վերբեռնել %{storageType} պահեստ։
+        dragging_many_files: "%{storageType} պահեստ կարելի է միաժամանակ վերբեռնել միայն մեկ նիշք։"
         empty_folder: Այս պանակը դատարկ է։
         empty_folder_location_hint: Սեղմեք ստորև բերված կոճակը՝ նիշքն այս տեղադրությունում վերբեռնելու համար։
         file_not_selectable_location: Տեղադրություն ընտրելու ընթացքում նիշք ընտրել հնարավոր չէ։
@@ -77,12 +77,12 @@ hy:
         upload_keep_both: Պահել երկուսն էլ
         upload_replace: Փոխարինել
       information:
-        authentication_error: "%{storageType}-ին ուղղված հարցումը չհաջողվեց նույնականացնել, դա սխալ է։"
+        authentication_error: Սխալ․ չհաջողվեց նույնականացնել %{storageType}-ին ուղղված հարցումը։
         connection_error: "%{storageType}-ի որոշ կարգավորումներ չեն աշխատում։ Խնդրում ենք դիմել Ձեր %{storageType} ադմինիստրատորին։\n"
         live_data_error: Նիշքի մանրամասների ստացման սխալ
         live_data_error_description: "%{storageType}-ի որոշ տվյալներ չհաջողվեց ստանալ։ Խնդրում ենք փորձել վերաբեռնել այս էջը կամ դիմել Ձեր %{storageType} ադմինիստրատորին։\n"
         no_file_links: Այս աշխատանքային փաթեթին նիշքեր հղելու համար խնդրում ենք դա անել %{storageType}-ի միջոցով։
-        not_logged_in: 'Այս աշխատանքային փաթեթին առնչվող նիշքեր հղելու, դիտելու կամ վերբեռնելու համար խնդրում ենք մտնել %{storageType}-ում։
+        not_logged_in: 'Հղում ավելացնելու կամ այս աշխատանքային փաթեթին առնչվող նիշքերը դիտելու կամ վերբեռնելու համար մուտք գործեք %{storageType}։
 
           '
         suggest_logout: Կարող եք փորձել դուրս գալ և կրկին մտնել՝ տեսնելու, թե արդյոք դա կլուծի խնդիրը։
@@ -90,7 +90,7 @@ hy:
       link_existing_files: Հղել առկա նիշքերը
       link_files_in_storage: Հղել նիշքեր %{storageType}-ում
       login: Մուտք %{storageType}-ում
-      login_to: Մտնել %{storageType}-ում
+      login_to: Մուտք գործել %{storageType}
       new_folder: Նոր պանակ
       no_connection: "%{storageType}-ի հետ միացում չկա"
       open_storage: Բացել %{storageType}-ը

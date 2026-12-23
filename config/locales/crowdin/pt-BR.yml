@@ -3196,6 +3196,8 @@ pt-BR:
       visible_on_user_card:
         all: Quando marcado, o valor deste campo é exibido no cartão de informações do usuário ao passar o mouse sobre o usuário em toda a aplicação.
     is_enabled_globally: Está habilitado globalmente
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: e mais %{count}
     no_results_title_text: Atualmente, não há campos personalizados.

@@ -3454,6 +3454,8 @@ ru:
       visible_on_user_card:
         all: Если этот флажок установлен, значение данного поля будет отображаться в карточке информации о пользователе при наведении курсора на профиль пользователя в любом месте приложения.
     is_enabled_globally: Разрешено в глобальном масштабе
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: и еще %{count}
     no_results_title_text: There are currently no custom fields.

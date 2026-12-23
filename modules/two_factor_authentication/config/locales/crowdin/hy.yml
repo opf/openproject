@@ -21,17 +21,17 @@ hy:
               error_phone_number_format: պետք է լինի +XX XXXXXXXXX ձևաչափով
     models:
       two_factor_authentication/backup_code:
-        one: Backup code
-        other: Backup codes
+        one: Պահուստային կոդ
+        other: Պահուստային կոդեր
       two_factor_authentication/device:
-        one: 2FA device
-        other: 2FA devices
+        one: 2FA սարք
+        other: 2FA սարքեր
       two_factor_authentication/device/sms:
-        one: Mobile phone
-        other: Mobile phones
+        one: Բջջային հեռախոս
+        other: Բջջային հեռախոսներ
       two_factor_authentication/device/totp:
-        one: Authenticator application
-        other: Authenticator applications
+        one: Նույնականացնող հավելված
+        other: Նույնականացման հավելվածներ
       two_factor_authentication/device/webauthn:
         one: WebAuthn
         other: WebAuthn
@@ -81,7 +81,7 @@ hy:
     channel_unavailable: "%{channel} առաքման ալիքը հասանելի չէ։"
     devices:
       2fa_from_input_html: Խնդրում ենք մուտքագրել կոդը Ձեր <strong>%{device_name}</strong>-ից՝ Ձեր ինքնությունը հաստատելու համար։
-      2fa_from_webauthn_html: Խնդրում ենք տրամադրել <strong>%{device_name}</strong> WebAuthn սարքը։ Եթե այն USB-ի վրա հիմնված է, համոզվեք, որ միացրել եք այն և հպվել եք դրան։ Ապա սեղմեք մուտքի կոճակը։
+      2fa_from_webauthn_html: Պատրաստեք Ձեր <strong>%{device_name}</strong> WebAuthn սարքը։ Եթե այն USB սարք է, միացրեք այն և հպվեք դրան։ Ապա սեղմեք մուտքի կոճակը։
       add_new: Ավելացնել նոր 2FA սարք
       button_complete_registration: Ավարտել 2FA գրանցումը
       cannot_delete_default: Հնարավոր չէ ջնջել կանխադրված սարքը
@@ -135,7 +135,7 @@ hy:
     error_invalid_backup_code: Անվավեր 2FA պահուստային կոդ
     error_is_enforced_not_active: Կազմաձևման սխալ՝ երկգործոն նույնականացումը պարտադրված է, սակայն ակտիվ ռազմավարություններ չկան։
     error_no_device: Այս օգտատիրոջ համար գրանցված 2FA սարք չի գտնվել, չնայած որ այն պարտադիր է այս համակարգում։
-    error_no_matching_strategy: No matching 2FA strategy available for this user. Please contact your administrator.
+    error_no_matching_strategy: Այս օգտատիրոջ համար երկգործոն նույնականացման (2FA) համապատասխան եղանակ չկա։ Դիմեք ձեր ադմինիստրատորին։
     forced_registration:
       required_to_add_device: Ադմինիստրատորը պարտադրել է երկգործոն նույնականացում այս համակարգի համար։ Մուտք գործելու համար խնդրում ենք ավելացնել երկգործոն նույնականացման եղանակ։
     label_2fa_disabled: Երկգործոն նույնականացումն ակտիվ չէ
@@ -156,33 +156,33 @@ hy:
     no_valid_phone_number: Վավեր հեռախոսահամար գոյություն չունի։
     notice_not_writable: 2FA կարգավորումները տրամադրվել են միջավայրի փոփոխականների միջոցով և չեն կարող վերագրվել։
     remember:
-      active_session_notice: 'Ձեր հաշիվն ունի ակտիվ հիշելու cookie, որը վավեր է մինչև %{expires_on}։ Այս cookie-ն թույլ է տալիս Ձեզ մինչև այդ պահը մուտք գործել Ձեր հաշիվ առանց երկրորդ գործոնի։
+      active_session_notice: 'Ձեր հաշվի մուտքը հիշելու cookie-ն ակտիվ է մինչև %{expires_on}։ Մինչև այդ պահը այն թույլ է տալիս մուտք գործել Ձեր հաշիվ առանց նույնականացման երկրորդ գործոնի։
 
         '
       clear_cookie: Հեռացնել բոլոր հիշված 2FA աշխատաշրջանները։
       cookie_removed: Բոլոր հիշված 2FA աշխատաշրջանները հեռացվել են։
       dont_ask_again: Ստեղծել cookie՝ այս հաճախորդում 2FA նույնականացումը %{days} օր հիշելու համար։
       label: Հիշել
-      other_active_session_notice: Ձեր հաշիվն ունի ակտիվ հիշելու cookie մեկ այլ աշխատաշրջանում։
+      other_active_session_notice: Ձեր հաշվի մեկ այլ աշխատաշրջանում ակտիվ է մուտքը հիշելու cookie-ն։
     settings:
       current_configuration: Ընթացիկ կազմաձևում
       failed_to_save_settings: Չհաջողվեց թարմացնել 2FA կարգավորումները՝ %{message}
       label_active_strategies: Ակտիվ 2FA ռազմավարություններ
       label_enforced: Պարտադրել 2FA
       label_remember: Հիշել 2FA մուտքը
-      text_configuration: 'Նշում՝ այս արժեքները ներկայացնում են ամբողջ հավելվածի ընթացիկ կազմաձևումը։ Դուք չեք կարող անջատել կազմաձևման կողմից պարտադրված կարգավորումները կամ փոփոխել ընթացիկ ակտիվ ռազմավարությունները, քանի որ դրանք պահանջում են սերվերի վերագործարկում։
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Լրացուցիչ տեղեկությունների համար ծանոթացեք կազմաձևման ուղեցույցին։
-      text_enforced: Միացրեք այս կարգավորումը՝ բոլոր օգտատերերին հաջորդ մուտքի ժամանակ 2FA սարք գրանցելու պարտադրելու համար։ Կարող է անջատվել միայն այն դեպքում, երբ պարտադրված չէ կազմաձևման կողմից։
+      text_enforced: Միացրեք այս կարգավորումը, որպեսզի հաջորդ մուտքի ժամանակ բոլոր օգտատերերը պարտադիր գրանցեն 2FA սարք։ Կարգավորումը հնարավոր է անջատել միայն այն դեպքում, երբ այն պարտադիր չի սահմանվել կազմաձևման մեջ։
       text_remember: |
-        Սահմանեք սա զրոյից մեծ արժեք՝ օգտատերերին թույլ տալու համար հիշել իրենց 2FA նույնականացումը նշված օրերի ընթացքում։
-        Այդ ժամանակահատվածում նրանցից չի պահանջվի կրկին մուտքագրել այն։ Կարող է սահմանվել միայն այն դեպքում, երբ պարտադրված չէ կազմաձևման կողմից։
+        Սահմանեք զրոյից մեծ արժեք, որպեսզի օգտատերերը կարողանան նշված թվով օրերի համար պահպանել երկգործոն նույնականացման (2FA) արդյունքը։
+        Այդ ընթացքում նրանցից չի պահանջվի կրկին մուտքագրել կոդը։ Այս արժեքը կարելի է սահմանել միայն այն դեպքում, երբ այն նախապես պարտադրված չէ կազմաձևով։
       title: 2FA կարգավորումներ
     sns:
       delivery_failed: SNS առաքումը ձախողվեց՝
     strategies:
-      resdt: SMS Rest API
+      resdt: SMS REST API
       sns: Amazon SNS
       totp: Նույնականացնող հավելված
       webauthn: WebAuthn

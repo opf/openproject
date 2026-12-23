@@ -3450,6 +3450,8 @@ pl:
       visible_on_user_card:
         all: Po zaznaczeniu tej opcji wartość tego pola będzie wyświetlana na karcie informacji o użytkowniku po najechaniu kursorem na użytkownika w dowolnym miejscu aplikacji.
     is_enabled_globally: Jest włączony globalnie
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: i jeszcze %{count}
     no_results_title_text: Nie ma jeszcze żadnych pól użytkownika.

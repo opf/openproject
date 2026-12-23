@@ -147,11 +147,11 @@ da:
         edit: Rediger konfigurationen af udgående e-mail
         title: Udgående e-mail
     reply_audience:
-      confirmation_button_text: Reply to recipients
-      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
-      confirmation_title: Email this comment to the recipients?
-      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
-      label: Reply to recipients
+      confirmation_button_text: Svar til modtagere
+      confirmation_description: Din kommentar bliver synlig for alle, der har adgang til arbejdspakken, og sendes via e-mail til anmoderen og modtagerne. Er du sikker på, at du vil gøre det?
+      confirmation_title: Vil du sende kommentaren til modtagerne via e-mail?
+      description: Tilføj en almindelig kommentar, som også sender en e-mail til anmoderen og modtagerne af arbejdspakken.
+      label: Svar til modtagere
   label_email_without_subject: "(intet emne)"
   label_email_without_text: "(ingen tekst)"
   label_helpdesk: Helpdesk

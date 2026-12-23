@@ -26,6 +26,8 @@ fr:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Aucune livraison n'a été faite pour ce webhook ces derniers jours.
         time: Délai de livraison
         title: Livraisons récentes
@@ -46,6 +48,7 @@ fr:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Événements activés
         introduction: 'Envoyez une demande POST à l''URL de payload ci-dessous pour tout événement dans le projet auquel vous êtes abonné. Payload correspond à la représentation APIv3 de l''objet en cours de modification.
 

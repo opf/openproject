@@ -3196,6 +3196,8 @@ de:
       visible_on_user_card:
         all: Wenn diese Option aktiviert ist, wird der Wert dieses Feldes in der Benutzerinformationskarte angezeigt, wenn Sie über einen Benutzer in der Anwendung bewegen.
     is_enabled_globally: Für alle Projekte aktiviert
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: und %{count} weitere
     no_results_title_text: Es gibt aktuell keine benutzerdefinierten Felder.
