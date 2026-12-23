@@ -231,20 +231,20 @@ ko:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: 스프린트에 예상 시간이 있는 열린 작업 패키지가 포함되면 번다운 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: 스프린트에 스토리 포인트가 추정된 열린 작업 패키지가 포함되면 번다운 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             not_started:
               description: 스프린트가 시작된 후 여기에 번다운 차트가 표시됩니다.
               heading: 표시할 작업 없음
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: 스프린트가 시작된 후 스프린트에 예상 시간이 있는 열린 작업 패키지가 포함되면 번다운 차트가 여기에 표시됩니다.
+              heading: 표시할 작업 없음
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: 스프린트가 시작된 후 스토리 포인트가 추정된 열린 작업 패키지가 포함되면 번다운 차트가 여기에 표시됩니다.
+              heading: 표시할 작업 없음
             too_long:
               description: 스프린트 기간이 번다운 차트 기간 한도인 1년을 초과했습니다.
               heading: 표시할 차트 없음
@@ -260,20 +260,20 @@ ko:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: 스프린트에 예상 시간이 있는 작업 패키지가 포함되면 번업 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: 스프린트에 스토리 포인트가 추정된 작업 패키지가 포함되면 번업 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             not_started:
               description: 스프린트가 시작된 후 여기에 번업 차트가 표시됩니다.
               heading: 표시할 작업 없음
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: 스프린트가 시작된 후 스프린트에 예상 시간이 있는 작업 패키지가 포함되면 번업 차트가 여기에 표시됩니다.
+              heading: 표시할 작업 없음
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: 스프린트가 시작된 후 스토리 포인트가 추정된 작업 패키지가 포함되면 번업 차트가 여기에 표시됩니다.
+              heading: 표시할 작업 없음
             too_long:
               description: 스프린트 기간이 번업 차트 기간 한도인 1년을 초과했습니다.
               heading: 표시할 차트 없음
@@ -371,7 +371,7 @@ ko:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: 스프린트 시작 후 추가된 작업 패키지가 여기에 표시됩니다.
               not_started:
                 description: 스프린트가 시작된 후 추가된 작업 패키지가 여기에 표시됩니다.
             title: 스프린트 시작 후 범위 증가
@@ -387,7 +387,7 @@ ko:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: 스프린트 시작 후 제거된 작업 패키지가 여기에 표시됩니다.
               not_started:
                 description: 스프린트가 시작된 후 제거된 작업 패키지가 여기에 표시됩니다.
             title: 스프린트 시작 후 범위 감소
@@ -525,8 +525,8 @@ ko:
             caption: 카드와 차트에 스토리 포인트가 표시됩니다.
             label: 스토리 포인트
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: 카드와 차트에 예상 시간이 표시됩니다.
+            label: 예상 시간
       backlog_sharing:
         options:
           no_sharing:

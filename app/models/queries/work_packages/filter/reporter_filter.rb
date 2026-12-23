@@ -27,38 +27,22 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module ResourcePlannerViews::UserCardList
-  class UtilizationBarComponent < ApplicationComponent
-    include OpPrimer::ComponentHelpers
+class Queries::WorkPackages::Filter::ReporterFilter < Queries::WorkPackages::Filter::PrincipalBaseFilter
+  def allowed_values
+    @allowed_values ||= me_allowed_value + principal_loader.user_values
+  end
 
-    def initialize(value:)
-      super
+  def type
+    :list_optional
+  end
 
-      @value = value
-    end
+  def self.key
+    :reporter_id
+  end
 
-    def render?
-      !@value.nil?
-    end
+  private
 
-    def label
-      helpers.number_to_percentage(@value, precision: 0)
-    end
-
-    private
-
-    def bar_percentage
-      @value.clamp(0, 100)
-    end
-
-    def bar_color
-      if @value > 100
-        :danger_emphasis
-      elsif @value == 100
-        :success_emphasis
-      else
-        :accent_emphasis
-      end
-    end
+  def autocomplete_principal_types
+    %w[User]
   end
 end

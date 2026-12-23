@@ -53,7 +53,12 @@ module ResourceManagement
       private
 
       def overbooked_principal_ids
-        availabilities_by_principal.select { |_id, availability| availability.overbooked? }.keys.to_set
+        ResourceAllocation.allocated
+                          .where(principal_id: scheduled_principal_ids)
+                          .overbooked
+                          .distinct
+                          .pluck(:principal_id)
+                          .to_set
       end
 
       # Eager-load everything the resource cell reads off each user, so rendering
@@ -64,9 +69,17 @@ module ResourceManagement
           .call
       end
 
+      def utilization
+        return unless visible_range
+
+        @utilization ||= ResourceAllocations::Utilization.new(users:, range: visible_range)
+      end
+
       def render_cell(user, overbooked:, schedule_missing:)
         ResourcePlannerViews::UserTimeline::ResourceCellComponent
           .new(user:, overbooked:, schedule_missing:,
+               scheduled_minutes: utilization&.scheduled_minutes(user),
+               capacity_minutes: utilization&.capacity_minutes(user),
                project: @project, resource_planner: @resource_planner, view: @view)
           .render_in(view_context)
       end

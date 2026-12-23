@@ -1087,6 +1087,7 @@ fr:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: La personne responsable indiquée n'existe pas.
               format: "%{message}"
             category:
               does_not_exist: La catégorie spécifiée n'existe pas.
@@ -1678,7 +1679,6 @@ fr:
           '
         description: Le Jira Migrator est actuellement en version bêta. Nous prenons en charge les versions 8.x, 9.x, 10.x et 11.x de Jira Server/Data Center. Jira 8 nécessite l'authentification de base. Les instances Cloud ne sont pas prises en charge pour le moment.
         title: Version bêta disponible. Essayez-la !
-      basic_auth_password_deleted: Le mot de passe d'authentification de base a été supprimé avec succès.
       blank:
         description: Configurez un hôte Jira pour commencer à importer des éléments de Jira vers cette instance d'OpenProject.
         title: Aucun hôte Jira n'est encore configuré
@@ -1690,7 +1690,7 @@ fr:
         connection_timeout: 'La connexion au serveur Jira a expiré : %{message}'
         parse_error: 'Échec de l''analyse de la réponse de l''API Jira : %{message}'
         ssl_error: 'Erreur SSL lors de la connexion au serveur Jira : %{message}'
-        ssrf_blocked: 'Connexion bloquée : l''hôte Jira se résout en une adresse IP privée. Si votre instance Jira fonctionne sur un réseau interne, autorisez son IP via la variable d''environnement OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: L'API Jira ne comporte aucun point de terminaison à l'adresse %{path} (statut %{status})
       columns:
         added: Ajouté
@@ -1736,7 +1736,7 @@ fr:
           not_jira: Le serveur situé à cette URL n'a pas renvoyé de réponse de type Jira. Vérifiez l'URL.
           personal_access_token_missing: Aucun jeton d'accès personnel n'a été saisi.
           ssl_error: La connexion sécurisée à Jira a échoué. Vérifiez que le certificat de Jira est valide et reconnu par OpenProject.
-          ssrf_blocked: L'hôte Jira se résout en une adresse IP privée, bloquée par OpenProject. Si Jira s'exécute sur un réseau interne, ajoutez son adresse IP à la variable d'environnement OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST et redémarrez OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira n'a pas répondu à temps. Vérifiez l'URL et assurez-vous qu'OpenProject peut joindre le serveur Jira.
           unauthorized: Jira a rejeté les identifiants. Vérifiez qu'ils sont corrects et n'ont pas expiré.
           unexpected_error: Jira a répondu d'une manière qu'OpenProject n'attendait pas. Vérifiez que l'URL pointe vers Jira.
@@ -1778,8 +1778,6 @@ fr:
           administrator: Le compte utilisateur doit disposer des droits d'administration Jira.
           project_member: Le compte utilisateur doit être membre de chaque projet Jira que vous souhaitez migrer.
           title: Prérequis pour le compte utilisateur Jira associé aux identifiants
-        delete_basic_auth_password_confirm: Voulez-vous vraiment supprimer le mot de passe d'authentification de base ? Cela désactivera la connexion à Jira.
-        delete_personal_access_token_confirm: Voulez-vous vraiment supprimer le jeton d'accès personnel (PAT) ? Cela désactivera la connexion à Jira.
         exclude_resolution_fields_caption: Vous pouvez exclure de l'importation les champs de résolution et de date de résolution pour cette configuration.
         fields:
           basic_auth_password: Mot de passe
@@ -1790,7 +1788,6 @@ fr:
           url: URL du Jira Server / Data Center
         label_testing: Test de la configuration...
         personal_access_token_caption: Le jeton doit appartenir à un compte disposant des droits d'administration Jira.
-      personal_access_token_deleted: Le jeton d'accès personnel (PAT) a bien été supprimé.
       run:
         actions:
           button_edit: Modifier l'exécution
@@ -1867,7 +1864,10 @@ fr:
             title: Récupération des métadonnées des projets sélectionnés
           JiraRevertImportJob:
             title: Annulation des modifications de cette exécution d'importation Jira
-        project_identifier_taken: 'Vous essayez d''importer un projet avec un identifiant déjà utilisé : %{taken_identifier}. Veuillez mettre à jour l''identifiant du projet dans Jira, puis cliquez sur Réessayer.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Le type « %{type} » n'autorise pas les variantes spécifiques au projet. Autorisez-les dans les paramètres du type, puis relancez l'importation.
         remove_error: Un cycle d'importation Jira ne peut pas être supprimé pendant son exécution
         side_panel:
@@ -1920,6 +1920,7 @@ fr:
 
               '
             title: Assurez-vous d'avoir une copie de sauvegarde !
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} ticket"
@@ -2054,45 +2055,60 @@ fr:
             info: Seuls les projets dont le titulaire du jeton Jira est membre peuvent être sélectionnés dans le périmètre d'importation.
             title: Sélectionner les projets à importer
           stage_discarded_label: Erreur
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Progression
           stage_job_error: Erreur
           stage_succeeded_label: Terminé
           stages:
             '1':
-              rest_line_text: ''
               title: Récupérer la configuration de Jira
             '10':
-              rest_line_text: Création des relations pour %{projects_number} autres projets
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                other: Creating relations for %{count} more projects
               title: Créer les relations
             '11':
-              rest_line_text: Création des saisies de temps pour %{projects_number} autres projets
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Créer les saisies de temps
             '12':
-              rest_line_text: Téléchargement des pièces jointes pour %{projects_number} autres projets
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Télécharger les pièces jointes
             '2':
-              rest_line_text: Récupération des composants, des tickets, des tableaux et des versions pour %{projects_number} autres projets
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Récupérer les composants, les tickets, les tableaux et les versions des projets
             '3':
-              rest_line_text: ''
               title: Récupérer les utilisateurs, les sprints et les champs personnalisés
             '4':
-              rest_line_text: ''
               title: Créer les utilisateurs, les groupes et les appartenances
             '5':
-              rest_line_text: ''
               title: Créer les rôles, les champs personnalisés, les types, les statuts et les priorités
             '6':
-              rest_line_text: Création de %{projects_number} autres projets
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Créer les projets
             '7':
-              rest_line_text: Création des catégories, des versions, des sprints et des variantes de types pour %{projects_number} autres projets
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Créer les catégories, les versions des projets, les sprints et les variantes de types
             '8':
-              rest_line_text: Création des lots de travaux pour %{projects_number} autres projets
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Créer les lots de travaux
             '9':
-              rest_line_text: Création des relations parent-enfant à partir des sous-tâches pour %{projects_number} autres projets
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: Créer les relations parent-enfant à partir des sous-tâches
       test:
         basic_auth_password_invalid: Mot de passe d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
@@ -3344,6 +3360,7 @@ fr:
       department_created: Le service a été créé.
       user_added: L'utilisateur a été ajouté au service.
       user_removed: L'utilisateur a été supprimé du service.
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: Déplacer l'utilisateur
       description: L'utilisateur %{user} est actuellement membre du service %{from_department}. Si vous le déplacez, il sera retiré de ce service.
@@ -4048,37 +4065,33 @@ fr:
     blocks:
       community: Communauté OpenProject
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: Personnalisez les types avec des flux de travail et des formulaires partagés ou propres au projet.
-              title: Variantes de type
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Utilisez des valeurs spécifiques au projet tout en conservant un contrôle administratif centralisé (offre Premium).
+              title: Champs personnalisés
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Suivez la progression des sprints (édition Community) et obtenez des analyses plus approfondies grâce aux graphiques des éléments créés et résolus et de progression des epics (offre Professional).
-              title: Rapports agiles
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Trouvez des lots de travaux par leur sens, et pas seulement par mots-clés (offre Professional).
+              title: Recherche sémantique
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Relisez, réécrivez et structurez du texte directement dans OpenProject (offre Professional).
-              title: Assistant de texte IA
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualisez les modifications du planning avec Baseline (offre Basic).
+              title: Diagrammes de Gantt
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Organisez et retrouvez plus facilement les lots de travaux associés.
-              title: Étiquettes de lots de travaux
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Modifiez des documents même hors ligne ; ajoutez des formules mathématiques et des blocs de code avec coloration syntaxique.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Planifiez les ressources entre plusieurs projets et avec des utilisateurs fictifs, et gérez les allocations aux lots de travaux ainsi que la planification personnelle des journées (offre Premium).
-              title: Gestion étendue des ressources
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Affinez les réponses générées par l'IA en configurant le modèle, le niveau de réflexion et la température (offre Professional).
+              title: Assistant de texte
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Bénéficiez d'une navigation au clavier améliorée, d'une meilleure prise en charge des lecteurs d'écran et d'une vérification du contraste des couleurs.
-              title: Accessibilité renforcée
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: Connectez des assistants IA externes à OpenProject.
-              title: Serveur MCP désormais disponible dans l'édition Community
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: 'Cette version contient diverses nouveautés et améliorations, notamment :
+              description: Migrez des données supplémentaires, notamment les story points, les rapporteurs et les votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'Cette version contient diverses nouvelles fonctionnalités et améliorations, notamment :
 
             '
         header: Découvrez les nouvelles fonctionnalités et les mises à jour des produits.
@@ -6927,9 +6940,9 @@ fr:
   setting_work_package_multiple_versions: Plusieurs versions cibles
   setting_work_package_properties: Propriétés du lot de travaux
   setting_work_package_startdate_is_adddate: Utiliser la date actuelle comme date de début des nouveaux lots de travaux
-  setting_work_packages_identifier_classic: Séquence numérique à l'échelle de l'instance (par défaut)
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: 'Chaque lot de travaux reçoit un numéro séquentiel commençant à 1 (par exemple, #1234). Les numéros sont uniques au sein de l''instance et restent identiques même si les lots de travaux sont déplacés entre des projets.'
-  setting_work_packages_identifier_semantic: Identifiants sémantiques propres aux projets
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: Chaque projet possède un identifiant de projet unique préfixé à un numéro (par exemple, PROJ-11). La numérotation de chaque projet commence à 1. Si un lot de travaux est déplacé vers un autre projet, un nouvel identifiant est généré, mais l'ancien continuera de fonctionner.
   setting_work_packages_projects_export_limit: Limite d'exportation des lots de travaux/projets
   setting_work_packages_projects_export_limit_text: 'Nombre maximal de lots de travaux ou de projets pouvant être inclus dans une même exportation. Les exportations plus volumineuses sont tronquées à cette limite.
@@ -7478,6 +7491,8 @@ fr:
     help_and_support: Aide et support
   total_progress: Progression totale
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: Aucun élément
   types:
     aspect_descriptions:

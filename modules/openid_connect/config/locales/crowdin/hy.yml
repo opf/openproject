@@ -6,7 +6,7 @@ hy:
         oidc_group_name: OpenID խմբի նույնացուցիչ
       openid_connect/provider:
         acr_values: ACR արժեքներ
-        allow_remapping_of_existing_users: Allow remapping of existing users
+        allow_remapping_of_existing_users: Թույլատրել առկա օգտատերերի վերահամապատասխանեցումը
         authorization_endpoint: Լիազորման վերջնակետ
         claims: Պնդումներ
         client_id: Հաճախորդի ID
@@ -25,10 +25,10 @@ hy:
         post_logout_redirect_uri: Ելքից հետո վերահղման URI
         redirect_url: Վերահղման URL
         scope: Շրջանակ
-        secret: Գաղտնիք
+        secret: Գաղտնի բանալի
         slug: Եզակի նույնացուցիչ
         sync_groups: Համաժամացնել խմբերը
-        tenant: Tenant
+        tenant: Վարձակալ
         token_endpoint: Թոքենի վերջնակետ
         userinfo_endpoint: Օգտատիրոջ տեղեկությունների վերջնակետ
     errors:
@@ -41,17 +41,17 @@ hy:
               response_is_not_successful: " պատասխանում է %{status} կարգավիճակով։"
               response_misses_required_attributes: " չի վերադարձնում պահանջվող հատկանիշները։ Բացակայող հատկանիշներն են՝ %{missing_attributes}։"
           invalid_claims_essential: "%{attribute}-ում բուլյան արժեք սահմանված չէ։"
-          invalid_claims_location: պարունակում են չաջակցվող վայրեր՝ %{invalid}։ Աջակցվող վայրերն են՝ %{supported}։
+          invalid_claims_location: պարունակում են չաջակցվող տեղադրություններ՝ %{invalid}։ Աջակցվող տեղադրություններն են՝ %{supported}։
           invalid_claims_values: "%{attribute}-ում զանգված սահմանված չէ։"
           non_object_attribute: "%{attribute}-ում JSON օբյեկտ սահմանված չէ։"
     models:
       openid_connect/provider:
-        one: OpenID Connect provider
-        other: OpenID Connect providers
+        one: OpenID Connect մատակարար
+        other: OpenID Connect մատակարարներ
       openid_connect/user_token:
-        one: OpenID Connect token
-        other: OpenID Connect tokens
-  logout_warning_link: 'You have been logged out. The contents of any form you submit may be lost. Please [log in](login).
+        one: OpenID Connect թոքեն
+        other: OpenID Connect թոքեններ
+  logout_warning_link: 'Դուք դուրս եք եկել համակարգից։ Ձեր ուղարկած ձևերի բովանդակությունը կարող է կորչել։ Խնդրում ենք [մուտք գործել](login)։
 
     '
   openid_connect:
@@ -72,20 +72,20 @@ hy:
       acr_values: 'Հայցել ոչ էական պնդումներ ավելի հեշտ ձևաչափով։ Լրացուցիչ տեղեկությունների համար դիտեք [acr_values-ի վերաբերյալ մեր փաստաթղթերը](docs_url)։
 
         '
-      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+      allow_remapping_of_existing_users: 'Միացնելու դեպքում այս մատակարարն ապահովում է համընկնող մուտքանուն կամ էլ․ հասցե ունեցող առկա օգտատերերի, ներառյալ ադմինիստրատորների մուտքը։ Միացրեք միայն այն դեպքում, եթե նախատեսում եք առկա օգտատերերին տեղափոխել այս մատակարարի մոտ, քանի որ դա հնարավորություն է տալիս տիրանալ առկա հաշիվներին և կարող է վտանգել անվտանգությունը։
 
         '
       claims: 'Դուք կարող եք հայցել լրացուցիչ պնդումներ userinfo և id token վերջնակետերի համար։ Լրացուցիչ տեղեկությունների համար խնդրում ենք դիտել [OpenID Connect-ի վերաբերյալ մեր փաստաթղթերը](docs_url)։
 
         '
       client_id: Սա հաճախորդի ID-ն է, որը Ձեզ տրամադրել է Ձեր OpenID Connect մատակարարը
-      client_secret: Սա հաճախորդի գաղտնիքն է, որը Ձեզ տրամադրել է Ձեր OpenID Connect մատակարարը
+      client_secret: Սա Ձեր OpenID Connect մատակարարի տրամադրած հաճախորդի գաղտնի բանալին է
       display_name: Մատակարարի անվանումը։ Այն կցուցադրվի որպես մուտքի կոճակ և մատակարարների ցանկում։
       endpoint_url: Վերջնակետի URL-ը, որը Ձեզ տրամադրել է OpenID Connect մատակարարը
       group_regexes: Յուրաքանչյուր տողում՝ մեկ կանոնավոր արտահայտության կաղապար։ Խնդրում ենք կարդալ [փաստաթղթերը](docs_url)՝ դա անելու մասին լրացուցիչ տեղեկությունների համար։
-      group_regexes_detail_html: Optionally define patterns using regular expressions to match group names from the groups claim. For example, entering a pattern like <code>^Level1/Level2/([\w/]+)$</code> will extract the group “Groupname/SubGroup” from a response including “Level1/Level2/GroupName/SubGroup”. If no pattern matches, the group is ignored. Leave empty to synchronize all groups using their full group name.
+      group_regexes_detail_html: Ցանկության դեպքում կանոնավոր արտահայտություններով սահմանեք կաղապարներ՝ «groups» դաշտից խմբերի անուններն ընտրելու համար։ Օրինակ՝ <code>^Level1/Level2/([\w/]+)$</code> կաղապարը «Level1/Level2/GroupName/SubGroup» պարունակող պատասխանից կվերցնի «GroupName/SubGroup» խումբը։ Եթե ոչ մի կաղապար չի համապատասխանում, խումբն անտեսվում է։ Բոլոր խմբերն իրենց ամբողջական անուններով համաժամացնելու համար դաշտը թողեք դատարկ։
       group_regexes_testing: Սեղմեք 'Փորձարկել կաղապարը'՝ Ձեր կանոնավոր արտահայտության կաղապարը նմուշային OIDC userinfo-ի վրա փորձարկելու համար։
-      group_sync: Automatically extract and synchronize group membership information from the identity provider.
+      group_sync: Ինքնաբերաբար ստանալ և համաժամացնել խմբերին անդամակցության տվյալները նույնականացման մատակարարից։
       groups_claim: Նշեք այն պնդման անվանումը, որը պետք է ցույց տա այն խմբերի անվանումները, որոնց անդամ է օգտատերը։
       limit_self_registration: Եթե միացված է, օգտատերերը կարող են այս մատակարարի միջոցով գրանցվել միայն այն դեպքում, երբ մատակարարի կողմում կազմաձևումը դա թույլ է տալիս։
       mapping_admin: 'Տրամադրեք հատուկ համապատասխանեցում userinfo պատասխանում՝ ադմինիստրատորի կարգավիճակի համար։ Ակնկալվում է, որ կվերադարձվի բուլյան հատկանիշ։
@@ -108,7 +108,7 @@ hy:
       oidc_information: Այս արժեքներն անհրաժեշտ են OpenID Connect մատակարարը կազմաձևելու համար։
       post_logout_redirect_uri: URL-ը, որին OpenID Connect մատակարարը պետք է վերահղի ելքի հարցումից հետո։
       scope: Եթե ցանկանում եք հայցել հատուկ շրջանակներ, կարող եք այստեղ ավելացնել շրջանակի մեկ կամ մի քանի արժեք՝ բաժանված բացատներով։ Լրացուցիչ տեղեկությունների համար տեսեք [OpenID Connect-ի փաստաթղթերը](docs_url)։
-      tenant_html: Please replace the default tenant with your own if applicable. See <a href=" https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc#find-your-apps-openid-configuration-document-uri">this</a>.
+      tenant_html: Անհրաժեշտության դեպքում կանխադրված վարձակալը փոխարինեք ձեր սեփականով։ Տե՛ս <a href=" https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc#find-your-apps-openid-configuration-document-uri">այստեղ</a>։
     menu_title: OpenID մատակարարներ
     providers:
       client_details_description: OpenProject-ի՝ որպես OIDC հաճախորդի կազմաձևման մանրամասներ
@@ -138,7 +138,7 @@ hy:
         attribute_mapping: Կազմաձևեք հատկանիշների համապատասխանեցումը OpenProject-ի և OpenID Connect մատակարարի միջև։
         claims: Պահանջեք լրացուցիչ պնդումներ ID թոքենի կամ userinfo պատասխանի համար։
         configuration: OpenID Connect մատակարարի կազմաձևման մանրամասներ
-        configuration_metadata: Տեղեկությունը նախապես լրացվել է տրամադրված հայտնաբերման վերջնակետի միջոցով։ Շատ դեպքերում, դրանք խմբագրման կարիք չունեն։
+        configuration_metadata: Տվյալները նախապես լրացվել են տրամադրված հայտնաբերման վերջնակետի միջոցով։ Դրանք սովորաբար խմբագրման կարիք չունեն։
         display_name: Օգտատերերին տեսանելի ցուցադրվող անվանումը։
         group_mapping: Համապատասխանեցրեք ինքնության մատակարարի տրամադրած խմբերի անվանումները OpenProject-ի խմբերին։
         metadata: Նախապես լրացրեք կազմաձևումը OpenID Connect-ի հայտնաբերման վերջնակետի URL-ի միջոցով
@@ -165,10 +165,10 @@ hy:
     name: OpenProject-ի OpenID Connect
   provider:
     delete_warning:
-      delete_result_1: Մատակարարը կհեռացվի հասանելի մատակարարների ցանկից։
+      delete_result_1: Հեռացնել մատակարարին հասանելի մատակարարների ցանկից։
       delete_result_direct: Այս մատակարարը նշված է որպես ուղիղ մուտքի մատակարար։ Կարգավորումը կհեռացվի, և օգտատերերն այլևս չեն վերահղվի մատակարարին՝ մուտք գործելու համար։
       delete_result_user_count:
-        one: "%{count} user is currently still using this provider. They will need to be re-invited or logging in with another provider."
+        one: Այս մատակարարից դեռ օգտվում է %{count} օգտատեր։ Անհրաժեշտ կլինի կրկին հրավիրել նրանց, կամ նրանք պետք է մուտք գործեն այլ մատակարարի միջոցով։
         other: Ներկայումս %{count} օգտատեր դեռ օգտագործում է այս մատակարարը։ Նրանք պետք է կրկին հրավիրվեն կամ մուտք գործեն այլ մատակարարի միջոցով։
         zero: Ներկայումս ոչ մի օգտատեր չի օգտագործում այս մատակարարը։ Լրացուցիչ գործողություն չի պահանջվում։
       input_delete_confirmation_html: Ջնջումը հաստատելու համար մուտքագրեք մատակարարի անվանումը՝ %{name}։

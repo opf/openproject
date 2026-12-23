@@ -79,8 +79,8 @@ sv:
         time_entry:
           attributes:
             base:
-              cannot_edit_time_entry: You don't have permissions to edit this time entry.
-              cannot_log_for_this_work_package: You don't have permissions to log time for this work package.
+              cannot_edit_time_entry: Du saknar behörighet att redigera den här tidsregistreringen.
+              cannot_log_for_this_work_package: Du saknar behörighet att registrera tid för det här arbetspaketet.
             entity:
               blank: "”Loggad för” får inte vara tomt."
               format: "%{message}"
@@ -98,7 +98,7 @@ sv:
               invalid_time: Ogiltig tid. Tiden måste vara mellan 00:00 och 23:59.
             user_id:
               format: "%{message}"
-              no_access_to_entity: The selected user doesn't have access to this work package.
+              no_access_to_entity: Den valda användaren har inte åtkomst till det här arbetspaketet.
           duplicate_ongoing: En annan timer körs redan. Endast en timer kan vara aktiv åt gången.
         work_package:
           is_not_a_valid_target_for_cost_entries: 'Arbetspaket #%{id} är inte ett giltigt mål för omfördelning av kostnadsposterna.'
@@ -134,7 +134,7 @@ sv:
   api_v3:
     errors:
       validation:
-        start_time_different_date: Datum del av startTime (%{start_time}) måste vara samma som datumet för spentOn (%{spent_on}).
+        start_time_different_date: Datumet i startTime (%{start_time}) måste överensstämma med datumet i spentOn (%{spent_on}).
   attributes:
     comment: Kommentar
     cost_type: Kostnadstyp
@@ -182,13 +182,13 @@ sv:
       cost_types:
         for_all_projects_hint: Den här kostnadstypen är aktiverad i alla projekt.
         heading: Kostnadstyper
-        hint: Select which cost types are displayed in your project when members log their costs.
+        hint: Välj vilka kostnadstyper som ska visas i projektet när medlemmar registrerar kostnader.
         in_use_hint: Den här kostnadstypen kan inte inaktiveras eftersom kostnader redan har registrerats för den i detta projekt.
         none_active: Inga kostnadstyper är för närvarande aktiva i det här projektet.
       time_and_costs: Tid och kostnader
       time_entry_activities:
-        heading: Time tracking
-        hint: Select which time tracking activities are displayed in your project when members log their time.
+        heading: Tidsregistrering
+        hint: Välj vilka aktiviteter för tidsregistrering som ska visas i projektet när medlemmar registrerar tid.
   costs:
     widgets:
       actual_costs:
@@ -251,7 +251,7 @@ sv:
   label_status_finished: Avslutad
   label_time: Tid
   label_time_entry_activity_form_description: Ändringar i denna inmatningsaktivitet kommer att återspeglas i alla projekt där den är aktiverad.
-  label_time_entry_custom_field_plural: Time entry custom fields
+  label_time_entry_custom_field_plural: Anpassade fält för tidsposter
   label_time_entry_restrictions: Gränser
   label_today_capitalized: I dag
   label_units: Kostnadsenheter

@@ -1085,6 +1085,7 @@ zh-TW:
         work_package:
           attributes:
             assigned_to:
+              does_not_exist: The specified assignee does not exist.
               format: "%{message}"
             category:
               does_not_exist: 指定的類別不存在
@@ -1568,7 +1569,6 @@ zh-TW:
           '
         description: Jira Migrator 目前為測試版。我們支援 Jira Server/Data Center 8.x、9.x、10.x 和 11.x 版。Jira 8 需要使用基本驗證。目前不支援雲端實例。
         title: 測試版 - 立即試用！
-      basic_auth_password_deleted: 已成功刪除基本驗證密碼。
       blank:
         description: 設定 Jira 主機，即可開始將項目從 Jira 匯入至此 OpenProject 實例。
         title: 尚未設定任何 Jira 主機
@@ -1580,7 +1580,7 @@ zh-TW:
         connection_timeout: 連線至 Jira 伺服器逾時：%{message}
         parse_error: 無法解析 Jira API 回應：%{message}
         ssl_error: 連線至 Jira 伺服器時發生 SSL 錯誤：%{message}
-        ssrf_blocked: 連線已封鎖：Jira 主機解析為私人 IP 位址。若您的 Jira 實例在內部網路上執行，請透過 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 環境變數允許其 IP。
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jira API 在 %{path} 沒有端點（狀態 %{status}）
       columns:
         added: 新增時間
@@ -1626,7 +1626,7 @@ zh-TW:
           not_jira: 此 URL 上的伺服器回應方式不像 Jira。請檢查 URL。
           personal_access_token_missing: 未輸入個人存取權杖。
           ssl_error: 與 Jira 的安全連線失敗。請確認 Jira 憑證有效且受 OpenProject 信任。
-          ssrf_blocked: Jira 主機解析為私人 IP 位址，OpenProject 會封鎖此類位址。若 Jira 在內部網路上執行，請將其 IP 位址加入 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 環境變數，並重新啟動 OpenProject。
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira 未在時限內回應。請檢查 URL，以及 OpenProject 能否連線至 Jira 伺服器。
           unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira 的回應方式不符合 OpenProject 的預期。請確認 URL 指向 Jira。
@@ -1668,8 +1668,6 @@ zh-TW:
           administrator: 使用者必須是 Jira 管理員。
           project_member: 使用者必須是所有要遷移之 Jira 專案的成員。
           title: 憑證所屬 Jira 使用者的要求
-        delete_basic_auth_password_confirm: 確定要刪除基本驗證密碼嗎？這將停用 Jira 連線。
-        delete_personal_access_token_confirm: 確定要刪除個人存取權杖（PAT）嗎？這將停用 Jira 連線。
         exclude_resolution_fields_caption: 您可以在此設定中，將解決方式與解決日期欄位排除在匯入之外。
         fields:
           basic_auth_password: 密碼
@@ -1680,7 +1678,6 @@ zh-TW:
           url: Jira Server/Data Center URL
         label_testing: 正在測試設定...
         personal_access_token_caption: 權杖必須屬於 Jira 管理員。
-      personal_access_token_deleted: 已成功刪除個人存取權杖（PAT）。
       run:
         actions:
           button_edit: 編輯執行
@@ -1757,7 +1754,9 @@ zh-TW:
             title: 正在擷取所選專案的中繼資料
           JiraRevertImportJob:
             title: 正在還原此 Jira 匯入執行
-        project_identifier_taken: 您嘗試匯入的專案使用了已被使用的識別碼：%{taken_identifier}。請在 Jira 中更新專案識別碼，然後按一下「重試」。
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: 類型「%{type}」不允許專案特定變體。請在類型設定中允許後，再重試匯入。
         remove_error: Jira 匯入執行正在執行時無法移除
         side_panel:
@@ -1810,6 +1809,7 @@ zh-TW:
 
               '
             title: 請確認您已有備份！
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               other: "%{count} 個議題"
@@ -1935,45 +1935,51 @@ zh-TW:
             info: 只有 Jira 權杖擁有者為成員的專案才能選為匯入範圍。
             title: 選擇要匯入的專案
           stage_discarded_label: 錯誤
+          stage_failed_count:
+            other: "%{count} failed"
           stage_in_progress_label: 進度
           stage_job_error: 錯誤
           stage_succeeded_label: 已完成
           stages:
             '1':
-              rest_line_text: ''
               title: 擷取 Jira 設定
             '10':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立關聯
+              rest_line_text:
+                other: Creating relations for %{count} more projects
               title: 建立關聯
             '11':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立工時紀錄
+              rest_line_text:
+                other: Creating time entries for %{count} more projects
               title: 建立工時紀錄
             '12':
-              rest_line_text: 正在為另外 %{projects_number} 個專案下載附件
+              rest_line_text:
+                other: Downloading attachments for %{count} more projects
               title: 下載附件
             '2':
-              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              rest_line_text:
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Fetch project components, issues, boards and versions
             '3':
-              rest_line_text: ''
               title: 擷取使用者、衝刺與自訂欄位
             '4':
-              rest_line_text: ''
               title: 建立使用者、群組與成員資格
             '5':
-              rest_line_text: ''
               title: Create roles, custom fields, types, statuses and priorities
             '6':
-              rest_line_text: 正在建立另外 %{projects_number} 個專案
+              rest_line_text:
+                other: Creating %{count} more projects
               title: 建立專案
             '7':
-              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              rest_line_text:
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Create categories, project versions, sprints and type variants
             '8':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立任務
+              rest_line_text:
+                other: Creating work packages for %{count} more projects
               title: 建立任務
             '9':
-              rest_line_text: 正在為另外 %{projects_number} 個專案從子任務建立父子關聯
+              rest_line_text:
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: 從子任務建立父子關聯
       test:
         basic_auth_password_invalid: 基本驗證密碼無效。請檢查設定中的憑證。
@@ -3198,6 +3204,7 @@ zh-TW:
       department_created: 已成功建立部門。
       user_added: 已成功將使用者加入部門。
       user_removed: 已成功將使用者從部門移除。
+    hierarchy: Organizational hierarchy
     move_user_dialog:
       confirm: 移動使用者
       description: "%{user} 目前是 %{from_department} 的成員。移動後將從該部門移除。"
@@ -3887,37 +3894,33 @@ zh-TW:
     blocks:
       community: OpenProject 社群
       new_features:
-        '18_0':
+        '18_1':
           new_features_list:
             line_0:
-              description: 使用共用或專案特定的工作流程與表單來自訂類型。
-              title: 類型變體
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
+              description: Use project-specific values while maintaining central administrative control (Premium plan).
+              title: Custom fields
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: 追蹤衝刺進度（社群版），並透過「已建立 vs. 已解決」與 Epic 進度圖表獲得更深入的洞察（專業版方案）。
-              title: 敏捷報表
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
+              description: Find work packages by meaning, not just keywords (Professional plan).
+              title: Semantic search
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: 直接在 OpenProject 中校對、改寫和組織文字（專業版方案）。
-              title: AI 文字助理
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
+              description: Visualize schedule changes with Baseline (Basic plan).
+              title: Gantt charts
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 更輕鬆地整理和尋找相關的任務。
-              title: 任務標籤
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
+              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              title: Documents
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: 跨專案及搭配佔位符使用者規劃資源，並管理任務分配與個人每日規劃（Premium 方案）。
-              title: 擴充的資源管理
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
+              title: Text assistant
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: 受益於改進的鍵盤導覽、螢幕閱讀器支援與色彩對比檢查。
-              title: 增強的無障礙功能
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
-            line_6:
-              description: 將外部 AI 助理連接到 OpenProject。
-              title: MCP 伺服器開放社群版使用
-              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
-          new_features_title: '此版本包含多項新功能與改進，例如：
+              description: Migrate additional data, including story points, reporters and votes.
+              title: Jira Migrator
+              url: https://www.openproject.org/docs/release-notes/18-1-0/
+          new_features_title: 'The release contains various new features and improvements, such as:
 
             '
         header: 閱讀關於新功能和產品更新的資訊。
@@ -6728,9 +6731,9 @@ zh-TW:
   setting_work_package_multiple_versions: 多個目標版本
   setting_work_package_properties: 任務屬性
   setting_work_package_startdate_is_adddate: 使用目前日期作為新任務的開始日期
-  setting_work_packages_identifier_classic: 全實例數字序列（預設）
+  setting_work_packages_identifier_classic: Instance-wide numerical sequence
   setting_work_packages_identifier_classic_caption: '每個任務都會取得從 1 開始的序號（例如 #1234）。這些數字在實例內是唯一的，即使任務在專案間移動也維持不變。'
-  setting_work_packages_identifier_semantic: 以專案為基礎的語意識別碼
+  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
   setting_work_packages_identifier_semantic_caption: 每個專案都有唯一的專案識別碼，作為數字的前綴（例如 PROJ-11）。每個專案的編號從 1 開始。若任務移至其他專案，會產生新的識別碼，但舊識別碼仍可繼續使用。
   setting_work_packages_projects_export_limit: 任務/專案匯出數量限制
   setting_work_packages_projects_export_limit_text: '單次匯出可包含的任務或專案數量上限。超過此上限的匯出將被截斷。
@@ -7279,6 +7282,8 @@ zh-TW:
     help_and_support: 説明和支援
   total_progress: 總進度
   tree_view:
+    default_error_text: Something went wrong
+    default_retry_button_label: Retry
     label_empty_sub_tree: 沒有項目
   types:
     aspect_descriptions:

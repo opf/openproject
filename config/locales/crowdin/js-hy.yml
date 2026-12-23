@@ -44,11 +44,11 @@ hy:
       delete_confirmation: 'Համոզվա՞ծ եք, որ ցանկանում եք ջնջել այս նիշքը։ Այս գործողությունն անշրջելի է։
 
         '
-      draggable_hint: 'Քարշ տարեք խմբագրման դաշտի վրա՝ պատկերը տեղադրելու կամ կցորդին հղում կատարելու համար։ Փակ խմբագրման դաշտերը կբացվեն, քանի դեռ շարունակում եք քարշ տալ։
+      draggable_hint: 'Քաշեք խմբագրիչի դաշտի վրա՝ պատկերը տեքստում ներդնելու կամ կցորդի հղում ավելացնելու համար։ Քաշելու ընթացքում խմբագրիչի փակ դաշտերը կբացվեն։
 
         '
-      import_failed_hint: The file could not be imported. It is not available for download.
-      import_prepared_hint: The file is still being imported. It is not available for download yet.
+      import_failed_hint: Չհաջողվեց ներմուծել նիշքը։ Այն հասանելի չէ ներբեռնման համար։
+      import_prepared_hint: Նիշքի ներմուծումը շարունակվում է։ Այն դեռ հասանելի չէ ներբեռնման համար։
       quarantined_hint: Նիշքը մեկուսացված է, քանի որ վիրուս է հայտնաբերվել։ Այն հասանելի չէ ներբեռնման համար։
     autocomplete_ng_select:
       add_tag: Ավելացնել տարր
@@ -63,7 +63,7 @@ hy:
         single: Ընտրել "%{name}"
       remove: Հեռացնել %{name}
     autocompleter:
-      create_label: Create label
+      create_label: Ստեղծել պիտակ
       notFoundText: Տարրեր չեն գտնվել
       placeholder: Մուտքագրեք որոնելու համար
       project:
@@ -97,7 +97,7 @@ hy:
         yesterday: երեկ
       from: Սկսած
       header_description: Ընդգծեք այս ցանկում անցյալի ցանկացած պահից ի վեր կատարված փոփոխությունները։
-      help_description: Ելակետի հղման ժամային գոտին։
+      help_description: Ելակետի համար կիրառվող ժամային գոտին։
       icon_tooltip:
         added: Ավելացվել է տեսքին համեմատության ժամանակահատվածում
         changed: Պահպանվել է փոփոխություններով
@@ -109,7 +109,7 @@ hy:
         maintained_with_changes: Պահպանվել է փոփոխություններով
         no_longer_meets_filter_criteria: Այլևս չի համապատասխանում զտիչի չափանիշներին
         now_meets_filter_criteria: Այժմ համապատասխանում է զտիչի չափանիշներին
-        state_at: State at
+        state_at: Վիճակը տվյալ պահին
       show_changes_since: Ցուցադրել փոփոխությունները սկսած
       time: Ժամ
       time_description: Ձեր տեղական ժամանակով՝ %{datetime}
@@ -131,10 +131,10 @@ hy:
     button_confirm: Հաստատել
     button_continue: Շարունակել
     button_copy: Պատճենել
-    button_copy_link_to_clipboard: Copy link to clipboard
+    button_copy_link_to_clipboard: Պատճենել հղումը փոխանակման բուֆերում
     button_copy_to_clipboard: Պատճենել փոխանակման բուֆերում
     button_copy_to_other_project: Կրկնօրինակել այլ նախագծում
-    button_copy_work_package_id: Copy work package ID
+    button_copy_work_package_id: Պատճենել աշխատանքային փաթեթի ID-ն
     button_create: Ստեղծել
     button_custom-fields: Հատուկ դաշտեր
     button_delete: Ջնջել
@@ -150,7 +150,7 @@ hy:
     button_log_time: Գրանցել ժամանակ
     button_more: Ավելին
     button_more_actions: Այլ գործողություններ
-    button_move_to_position: Move to position
+    button_move_to_position: Տեղափոխել դիրք
     button_open_details: Բացել մանրամասների տեսքը
     button_open_fullscreen: Բացել լիաէկրան տեսքը
     button_quote: Մեջբերել
@@ -166,8 +166,8 @@ hy:
     button_stop_timer: Դադարեցնել ժամաչափը
     button_uncheck_all: Հանել բոլոր նշումները
     button_update: Թարմացնել
-    button_view_markdown: View Markdown
-    caption_rate_history: Դրույքի պատմություն
+    button_view_markdown: Դիտել Markdown-ը
+    caption_rate_history: Դրույքաչափի պատմություն
     card:
       add_new: Ավելացնել նոր քարտ
       highlighting:
@@ -177,9 +177,9 @@ hy:
     chart:
       axis_criteria: Առանցքի չափանիշներ
       description:
-        caption: "%{label}: data"
-        date: Date
-        week: Week of
+        caption: "%{label}․ տվյալներ"
+        date: Ամսաթիվ
+        week: Շաբաթ՝ սկսած
       errors:
         could_not_load: Գծապատկերը ցուցադրելու համար անհրաժեշտ տվյալները չհաջողվեց բեռնել։ Հնարավոր է՝ բացակայում են անհրաժեշտ թույլտվությունները։
       modal_title: Աշխատանքային փաթեթների գծապատկերի կազմաձևում
@@ -192,11 +192,11 @@ hy:
         doughnut: Օղակաձև
         horizontal_bar: Հորիզոնական սյունակային
         line: Գծային
-        pie: Կարկանդակային
+        pie: Շրջանաձև
         polar_area: Բևեռային մակերես
         radar: Ռադարային
     clipboard:
-      browser_error: Ձեր դիտարկիչը չի աջակցում փոխանակման բուֆերում պատճենելը։ Խնդրում ենք ձեռքով պատճենել այն՝ %{content}
+      browser_error: Ձեր դիտարկիչը չի աջակցում փոխանակման բուֆերում պատճենելուն։ Պատճենեք ձեռքով՝ %{content}
       copied_successful: Հաջողությամբ պատճենվել է փոխանակման բուֆերում։
     close_filter_title: Փակել զտիչը
     close_form_title: Փակել ձևը
@@ -211,10 +211,10 @@ hy:
     description_subwork_package: "#%{id} աշխատանքային փաթեթի ենթատարր"
     editor:
       ai_actions:
-        caption: Assistant
-        start_failed: The Assistant could not start. Please try again.
+        caption: Օգնական
+        start_failed: Չհաջողվեց գործարկել օգնականը։ Կրկին փորձեք։
       ckeditor_error: CKEditor-ում սխալ է տեղի ունեցել
-      ckeditor_error_reload: The editor stopped working. Your text is still here, but you cannot change it. Copy any text you want to keep, then reload the page.
+      ckeditor_error_reload: Խմբագրիչը դադարել է աշխատել։ Ձեր տեքստը դեռ այստեղ է, բայց չեք կարող այն փոփոխել։ Պատճենեք այն հատվածները, որոնք ցանկանում եք պահել, ապա վերաբեռնեք էջը։
       error_saving_failed: Փաստաթղթի պահպանումը ձախողվեց հետևյալ սխալով՝ %{error}
       macro:
         attribute_reference:
@@ -288,7 +288,7 @@ hy:
         content: "'%{status_name}' կարգավիճակը կազմաձևված է այնպես, որ բացառվի Աշխատանք, Մնացած աշխատանք և Կատարման % դաշտերի հիերարխիկ ընդհանուր գումարներից։ Ընդհանուր գումարներն այս արժեքը հաշվի չեն առնում։"
         title: Հիերարխիկ ընդհանուր գումարներից բացառված կարգավիճակ
     favorite_projects:
-      no_results: Ձեր ընտրանում նախագծեր չկան
+      no_results: Ձեր ընտրանիում նախագծեր չկան
       no_results_subtext: Ավելացրեք մեկ կամ մի քանի նախագիծ Ձեր ընտրանում՝ դրանց ընդհանուր տեսքի էջից կամ նախագծերի ցանկից։
     field_value_enter_prompt: Մուտքագրեք '%{field}'-ի արժեքը
     filter:
@@ -328,7 +328,7 @@ hy:
         left: Ձախ
         right: Աջ
         title: Պիտակների կազմաձևում
-      quarter_label: Q%{quarter_number}
+      quarter_label: Եռ. %{quarter_number}
       selection_mode:
         notification: Կապ ստեղծելու համար սեղմեք ցանկացած ընդգծված աշխատանքային փաթեթի վրա։ Չեղարկելու համար սեղմեք escape։
       zoom:
@@ -348,7 +348,7 @@ hy:
     general_text_no: ոչ
     general_text_yes: այո
     global_search:
-      all_keywords_must_be_included: All keywords must be included
+      all_keywords_must_be_included: Բոլոր հիմնաբառերը պետք է ներառված լինեն
       all_projects: Բոլոր նախագծերում
       close_search: Փակել որոնումը
       current_project: Այս նախագծում
@@ -373,8 +373,8 @@ hy:
     ical_sharing_modal:
       copy_url_label: Պատճենել URL-ը
       description: Դուք կարող եք օգտագործել URL-ը (iCalendar)՝ արտաքին հաճախորդում այս օրացույցին բաժանորդագրվելու և այնտեղից աշխատանքային փաթեթների արդիական տեղեկությունները դիտելու համար։
-      ical_generation_error_text: An error occurred while generating the calendar URL.
-      inital_setup_error_message: An error occurred while fetching data.
+      ical_generation_error_text: Օրացույցի URL-ը ստեղծելիս սխալ է տեղի ունեցել։
+      inital_setup_error_message: Տվյալները ստանալիս սխալ է տեղի ունեցել։
       success_message: '"%{name}" URL-ը հաջողությամբ պատճենվել է Ձեր փոխանակման բուֆերում։ Տեղադրեք այն Ձեր օրացույցի հաճախորդում՝ բաժանորդագրությունն ավարտելու համար։'
       title: Բաժանորդագրվել օրացույցին
       token_name_description_text: Եթե այս օրացույցին բաժանորդագրվեք մի քանի սարքից, այս անունը կօգնի Ձեզ տարբերել դրանք Ձեր <a href="%{myAccessTokensUrl}" target="_blank">մուտքի թոքենների</a> ցանկում։
@@ -422,8 +422,8 @@ hy:
       invite: Հրավիրել
       placeholder_add_tag: Ստեղծել տեղապահ օգտատեր
     label_activate: Ակտիվացնել
-    label_activity_show_all: Ցուցադրել բոլոր գործունեությունները
-    label_activity_show_only_comments: Ցուցադրել միայն մեկնաբանություններով գործունեությունները
+    label_activity_show_all: Ցուցադրել բոլոր գործողությունները
+    label_activity_show_only_comments: Ցուցադրել միայն մեկնաբանություններով գործողությունները
     label_add_attachments: Կցել նիշքեր
     label_add_column_after: Ավելացնել սյունակ աջից
     label_add_column_before: Ավելացնել սյունակ ձախից
@@ -454,7 +454,7 @@ hy:
     label_board_sticky: Ամրակցված
     label_cancel_comment: Չեղարկել մեկնաբանությունը
     label_change: Փոփոխել
-    label_children_derived_duration: Աշխատանքային փաթեթի ենթատարրերից ածանցյալ տևողություն
+    label_children_derived_duration: Աշխատանքային փաթեթի տևողությունը՝ հաշվարկված ըստ ենթափաթեթների
     label_closed_work_packages: փակ
     label_collapse: Ծալել
     label_collapse_all: Ծալել բոլորը
@@ -509,7 +509,7 @@ hy:
     label_in: հետո
     label_in_less_than: պակաս քան
     label_in_more_than: ավելի քան
-    label_in_progress_work_packages: in progress
+    label_in_progress_work_packages: ընթացքի մեջ
     label_incoming_emails: Մուտքային էլ. նամակներ
     label_infinity: Անվերջություն
     label_information_plural: Տեղեկություններ
@@ -542,10 +542,10 @@ hy:
     label_open_context_menu: Բացել համատեքստային ցանկը
     label_open_menu: Բացել ընտրացանկը
     label_open_work_packages: բաց
-    label_origin: Origin
+    label_origin: Ծագում
     label_origin_id: ID
     label_origin_jira_data_center: Jira Data Center
-    label_origin_source: Source
+    label_origin_source: Աղբյուր
     label_password: Գաղտնաբառ
     label_per_page: Մեկ էջում՝
     label_please_wait: Խնդրում ենք սպասել
@@ -570,8 +570,8 @@ hy:
     label_reset: Վերակայել
     label_resize_project_menu: Փոխել նախագծի ցանկի չափը
     label_save_as: Պահպանել որպես
-    label_scroll_left: Scroll left
-    label_scroll_right: Scroll right
+    label_scroll_left: Ոլորել ձախ
+    label_scroll_right: Ոլորել աջ
     label_search_columns: Որոնել սյունակ
     label_select_watcher: Ընտրեք հետևող...
     label_selected_filter_list: Ընտրված զտիչներ
@@ -579,9 +579,9 @@ hy:
     label_show_in_menu: Ցուցադրել տեսքը ցանկում
     label_sort_by: Դասավորել ըստ
     label_sort_higher: Տեղափոխել վերև
-    label_sort_highest: Move to top
+    label_sort_highest: Տեղափոխել սկիզբ
     label_sort_lower: Տեղափոխել ներքև
-    label_sort_lowest: Move to bottom
+    label_sort_lowest: Տեղափոխել վերջ
     label_sorted_by: դասավորված ըստ՝
     label_sorting: Դասավորում
     label_spent_time: Ծախսված ժամանակ
@@ -592,13 +592,13 @@ hy:
     label_sum_for: Գումարը՝
     label_this_week: այս շաբաթ
     label_time_entry_plural: Ծախսված ժամանակ
-    label_to_do_work_packages: to-do
+    label_to_do_work_packages: անելիք
     label_today: Այսօր
     label_total_amount: Ընդհանուր՝ %{amount}
     label_total_progress: "%{percent}% ընդհանուր առաջընթաց"
     label_total_sum: Ընդհանուր գումար
-    label_unwatch: Չհետևել
-    label_unwatch_work_package: Չհետևել աշխատանքային փաթեթին
+    label_unwatch: Դադարել հետևել
+    label_unwatch_work_package: Դադարել հետևել աշխատանքային փաթեթին
     label_up: Վերև
     label_updated_on: թարմացվել է՝
     label_upload_counter: "%{count} նիշքից %{done}-ն ավարտված է"
@@ -647,8 +647,8 @@ hy:
     notifications:
       center:
         and_more_users:
-          one: and %{count} other
-          other: and %{count} others
+          one: և ևս %{count}-ը
+          other: և ևս %{count}-ը
         empty_state:
           no_notification: Կարծես թե ամեն ինչ արդեն դիտված է։
           no_notification_for_filter: Կարծես թե այս զտիչի համար ամեն ինչ արդեն դիտված է։
@@ -703,7 +703,7 @@ hy:
       steps:
         boards:
           add: Սեղմեք գումարած (+) պատկերակին՝ <b>նոր քարտ ստեղծելու</b> կամ տախտակի ցանկում <b>առկա քարտ ավելացնելու</b> համար։
-          drag: Քարշ տարեք և թողեք Ձեր քարտերը տվյալ ցանկի ներսում՝ դրանք վերադասավորելու կամ մեկ այլ ցանկ տեղափոխելու համար։ <br> Կարող եք սեղմել վերին աջ անկյունում գտնվող տեղեկատվության (i) պատկերակին կամ կրկնակի սեղմել քարտի վրա՝ դրա մանրամասները բացելու համար։
+          drag: Քաշեք և բաց թողեք քարտերը տվյալ ցանկում՝ դրանք վերադասավորելու համար, կամ քաշեք դրանք մեկ այլ ցանկ։ <br> Քարտի մանրամասները բացելու համար սեղմեք վերին աջ անկյունի տեղեկատվական (i) պատկերակին կամ կրկնակի սեղմեք քարտին։
           lists_basic: Այստեղ Դուք կարող եք ստեղծել բազմաթիվ ցանկեր (սյունակներ) Ձեր ճկուն տախտակի ներսում։
           lists_kanban: Այստեղ Դուք կարող եք ստեղծել բազմաթիվ ցանկեր (սյունակներ) Ձեր տախտակի ներսում։ Այս հատկությունը թույլ է տալիս ստեղծել, օրինակ, <b>Kanban տախտակ</b>։
           overview: Ընտրեք <b>տախտակները</b>՝ տեսքը փոխելու և Ձեր նախագիծը ճկուն տախտակների տեսքով կառավարելու համար։
@@ -713,9 +713,9 @@ hy:
         sidebar_arrow: Օգտագործեք վերին ձախ անկյունում գտնվող վերադարձի սլաքը՝ նախագծի <b>գլխավոր ցանկին</b> վերադառնալու համար։
         team_planner:
           add_assignee: Սկսելու համար ավելացրեք պատասխանատուներ թիմային պլանավորիչում։
-          add_existing: Որոնեք առկա աշխատանքային փաթեթներ և քարշ տարեք դրանք թիմային պլանավորիչ՝ ակնթարթորեն թիմի անդամին նշանակելու և սկզբի ու ավարտի ամսաթվերը սահմանելու համար։
+          add_existing: Որոնեք առկա աշխատանքային փաթեթներ և քաշեք դրանք թիմի պլանավորիչի մեջ՝ անմիջապես թիմի անդամին հանձնարարելու և սկզբի ու ավարտի ամսաթվերը սահմանելու համար։
           calendar: Շաբաթական կամ երկշաբաթյա պլանավորման տախտակը ցուցադրում է Ձեր թիմի անդամներին նշանակված բոլոր աշխատանքային փաթեթները։
-          card: Քարշ տարեք աշխատանքային փաթեթները հորիզոնական՝ դրանք ժամանակի մեջ առաջ կամ հետ տեղափոխելու համար, քարշ տարեք եզրերը՝ սկզբի և ավարտի ամսաթվերը փոխելու համար, և նույնիսկ քարշ տարեք դրանք ուղղահայաց՝ այլ տող, մեկ այլ անդամի նշանակելու համար։
+          card: Քաշեք աշխատանքային փաթեթները հորիզոնական ուղղությամբ՝ դրանք ժամանակով առաջ կամ հետ տեղափոխելու համար։ Քաշեք եզրերը՝ մեկնարկի և ավարտի ամսաթվերը փոխելու համար։ Մեկ այլ անդամի նշանակելու համար համապատասխան փաթեթն ուղղահայաց քաշեք մեկ այլ տող։
           overview: Թիմային պլանավորիչը թույլ է տալիս տեսողականորեն նշանակել առաջադրանքներ թիմի անդամներին և ընդհանուր պատկերացում կազմել, թե ով ինչի վրա է աշխատում։
         welcome: Անցեք երեքրոպեանոց ներածական շրջայցը՝ ծանոթանալու <b>ամենակարևոր հատկություններին</b>։ <br> Խորհուրդ ենք տալիս քայլերն ավարտին հասցնել։ Դուք կարող եք ցանկացած պահի վերսկսել շրջայցը։
         wiki: "<b>Վիքիում</b> Դուք կարող եք փաստագրել և Ձեր թիմի հետ միասին կիսվել գիտելիքներով։"
@@ -740,11 +740,11 @@ hy:
         page_number: Էջ %{number}
         show_per_page: Ցուցադրել %{number} մեկ էջում
       pages_skipped: Էջերը բաց թողնված են։
-      per_page_navigation: Մեկ էջում տարրերի ընտրություն
+      per_page_navigation: Մեկ էջում ցուցադրվող տարրերի քանակի ընտրություն
     placeholders:
       default: "-"
       description: Նկարագրություն՝ սեղմեք խմբագրելու համար...
-      description_double_click: 'Description: Double click to edit...'
+      description_double_click: Նկարագրություն․ խմբագրելու համար կրկնակի սեղմեք…
       relation_description: Սեղմեք՝ այս կապի նկարագրությունն ավելացնելու համար
       selection: Ընտրեք
       subject: Մուտքագրեք վերնագիրն այստեղ
@@ -765,7 +765,7 @@ hy:
     relation_buttons:
       abort: Ընդհատել
       add_existing: Ավելացնել առկա
-      add_existing_child: Ավելացնել դուստր տարր
+      add_existing_child: Ավելացնել ենթատարր
       add_existing_relation: Ավելացնել առկա կապ
       add_new_child: Ստեղծել նոր ենթատարր
       add_new_relation: Ստեղծել նոր կապ
@@ -776,12 +776,12 @@ hy:
       create_new: Ստեղծել նոր
       group_by_relation_type: Խմբավորել ըստ կապի տեսակի
       group_by_wp_type: Խմբավորել ըստ աշխատանքային փաթեթի տեսակի
-      hierarchy_change_timed_out: The hierarchy could not be changed because the server did not respond. Please try again.
+      hierarchy_change_timed_out: Չհաջողվեց փոխել հիերարխիան, քանի որ սերվերը չպատասխանեց։ Կրկին փորձեք։
       hierarchy_indent: Իջեցնել հիերարխիայի մակարդակը
       hierarchy_outdent: Բարձրացնել հիերարխիայի մակարդակը
-      hierarchy_refresh_failed: The table could not be refreshed. Indenting and outdenting are unavailable until it has reloaded.
+      hierarchy_refresh_failed: Չհաջողվեց թարմացնել աղյուսակը։ Մինչև աղյուսակի վերաբեռնումն անհնար է մեծացնել կամ փոքրացնել նահանջը։
       remove: Հեռացնել կապը
-      remove_child: Հեռացնել դուստր տարրը
+      remove_child: Հեռացնել ենթատարրը
       remove_parent: Հեռացնել ծնողը
       save: Պահպանել կապը
       set_parent: Սահմանել ծնող
@@ -833,33 +833,33 @@ hy:
       sorting_disabled: դասավորումն անջատված է
     sortable_lists:
       announcements:
-        batch_too_large: Cannot move %{count} items at once. Select no more than %{max}.
+        batch_too_large: Հնարավոր չէ միանգամից տեղափոխել %{count} տարր։ Ընտրեք առավելագույնը %{max}։
         fallback_item_label: Տարր
         fallback_list_name: մեկ այլ ցանկ
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving items.
+        menu_scope_changed: Ընտրացանկում ընտրությունը փոխվել է։ Տարրերը տեղափոխելուց առաջ կրկին բացեք ընտրացանկը։
         move_failed_check_position: Տեղափոխումը ձախողվեց։ Ստուգեք տարրի ընթացիկ դիրքը։
         move_failed_check_positions_batch:
-          other: Move failed. Check the items' current positions.
-        move_failed_rolled_back: Տեղափոխումը ձախողվեց։ %{label} վերադարձավ իր նախորդ դիրքին։
+          other: Տեղափոխումը ձախողվեց։ Ստուգեք տարրերի ընթացիկ դիրքերը։
+        move_failed_rolled_back: Տեղափոխումը ձախողվեց։ «%{label}»-ը վերադարձավ իր նախորդ դիրքին։
         move_failed_rolled_back_batch:
-          other: Move failed. %{count} items returned to their previous positions.
-        moved: "%{label} տեղափոխվեց դիրք %{position} %{total}-ից"
+          other: Տեղափոխումը ձախողվեց։ %{count} տարր վերադարձվեց նախկին դիրքերին։
+        moved: "%{label} տեղափոխվել է %{position} դիրք (ընդամենը՝ %{total})"
         moved_batch:
-          other: "%{count} items moved to positions %{first} through %{last} of %{total}"
+          other: Տեղափոխվել է %{count} տարր՝ %{first}–%{last} դիրքեր (ընդամենը՝ %{total})
         moved_batch_to_list:
-          other: "%{count} items moved to %{list}, positions %{first} through %{last} of %{total}"
-        moved_to_list: "%{label} տեղափոխվեց %{list}, դիրք %{position} %{total}-ից"
+          other: Տեղափոխվել է %{count} տարր «%{list}» ցանկի %{first}–%{last} դիրքեր (ընդամենը՝ %{total})
+        moved_to_list: "%{label} տեղափոխվել է «%{list}» ցանկ՝ %{position} դիրք (ընդամենը՝ %{total})"
       selection:
-        cleared: Selection cleared.
-        not_selectable: Selection unchanged. This item takes no part in this list's ordering.
-        range_blocked: Selection unchanged. That range contains an item that takes no part in this list's ordering.
+        cleared: Ընտրությունը մաքրվեց։
+        not_selectable: Ընտրությունը չի փոխվել։ Այս տարրը չի մասնակցում ցանկի դասավորմանը։
+        range_blocked: Ընտրությունը չի փոխվել։ Այդ միջակայքում կա տարր, որը չի մասնակցում ցանկի դասավորմանը։
         range_restarted:
-          one: Could not extend the range. %{count} item selected.
-          other: Could not extend the range. %{count} items selected.
-        range_unavailable: Selection unchanged. Expand this list to select that range.
+          one: Չհաջողվեց ընդլայնել միջակայքը։ Ընտրված է %{count} տարր։
+          other: Չհաջողվեց ընդլայնել միջակայքը։ Ընտրված է %{count} տարր։
+        range_unavailable: Ընտրությունը չի փոխվել։ Այդ միջակայքն ընտրելու համար ընդարձակեք այս ցանկը։
         selected:
-          one: "%{count} item selected."
-          other: "%{count} items selected."
+          one: Ընտրված է %{count} տարր։
+          other: Ընտրված է %{count} տարր։
     spot:
       drop_modal:
         close: Փակել պատուհանը
@@ -910,35 +910,35 @@ hy:
       projects:
         action_menu:
           menu_label:
-            one: Project actions
-            other: Actions for %{count} selected projects
+            one: Նախագծի գործողություններ
+            other: Գործողություններ ընտրված %{count} նախագծերի համար
         selection:
-          cleared: Selection cleared.
-          not_selectable: Selection unchanged. This project cannot be selected.
-          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          cleared: Ընտրությունը մաքրվեց։
+          not_selectable: Ընտրությունը չի փոխվել։ Այս նախագիծը հնարավոր չէ ընտրել։
+          range_blocked: Ընտրությունը չի փոխվել։ Այդ միջակայքում կա նախագիծ, որը հնարավոր չէ ընտրել։
           range_restarted:
-            one: Could not extend the range. %{count} project selected.
-            other: Could not extend the range. %{count} projects selected.
-          range_unavailable: Selection unchanged. Expand this list to select that range.
+            one: Չհաջողվեց ընդլայնել միջակայքը։ Ընտրված է %{count} նախագիծ։
+            other: Չհաջողվեց ընդլայնել միջակայքը։ Ընտրված է %{count} նախագիծ։
+          range_unavailable: Ընտրությունը չի փոխվել։ Այդ միջակայքն ընտրելու համար ընդարձակեք այս ցանկը։
           selected:
-            one: "%{count} project selected."
-            other: "%{count} projects selected."
+            one: Ընտրված է %{count} նախագիծ։
+            other: Ընտրված է %{count} նախագիծ։
     units:
       child_work_packages:
-        one: "%{count} child work package"
-        other: "%{count} work package children"
+        one: "%{count} անմիջական ենթափաթեթ"
+        other: "%{count} անմիջական ենթափաթեթ"
       day:
-        one: "%{count} day"
+        one: "%{count} օր"
         other: "%{count} օր"
         zero: 0 օր
       hour:
-        one: "%{count} h"
+        one: "%{count} ժ"
         other: "%{count} ժ"
         zero: 0 ժ
       hour_string: "%{hours} ժ"
       word:
-        one: "%{count} word"
-        other: "%{count} words"
+        one: "%{count} բառ"
+        other: "%{count} բառ"
       workPackage:
         one: աշխատանքային փաթեթ
         other: աշխատանքային փաթեթ
@@ -971,8 +971,8 @@ hy:
         addition_label: Ավելացվել է տեսքին համեմատության ժամանակահատվածում
         column_incompatible: Այս սյունակը Ելակետի ռեժիմում փոփոխությունները չի ցուցադրում։
         modification_label: Փոփոխվել է համեմատության ժամանակահատվածում
-        previous_date_tooltip: 'Previous date: %{date}'
-        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
+        previous_date_tooltip: Նախորդ ամսաթիվը՝ %{date}
+        previous_dates_tooltip: Նախորդ ամսաթվերը՝ %{start_date} - %{finish_date}
         removal_label: Հեռացվել է տեսքից համեմատության ժամանակահատվածում
       bulk_actions:
         delete: Զանգվածային ջնջում
@@ -980,7 +980,7 @@ hy:
         edit: Զանգվածային խմբագրում
         move: Նախագծի զանգվածային փոփոխություն
       button_clear: Մաքրել
-      button_edit_subject: Edit subject
+      button_edit_subject: Խմբագրել վերնագիրը
       comment_added: Մեկնաբանությունը հաջողությամբ ավելացվել է։
       comment_send_failed: Սխալ է տեղի ունեցել։ Չհաջողվեց ուղարկել մեկնաբանությունը։
       comment_updated: Մեկնաբանությունը հաջողությամբ թարմացվել է։
@@ -992,10 +992,10 @@ hy:
         header_with_parent: 'Նոր %{type} (%{parent_type} #%{id}-ի դուստր տարր)'
         title: Նոր աշխատանքային փաթեթ
       default_queries:
-        all_open: Բոլոր բացերը
+        all_open: Բոլոր բաց աշխատանքային փաթեթները
         assigned_to_me: Ինձ նշանակված
         created_by_me: Իմ ստեղծած
-        in_progress: In progress
+        in_progress: Ընթացքի մեջ
         latest_activity: Վերջին գործունեություն
         manually_sorted: Նոր ձեռքով դասավորված հարցում
         overdue: Ժամկետանց
@@ -1003,7 +1003,7 @@ hy:
         shared_with_me: Ինձ հետ համօգտագործված
         shared_with_users: Օգտատերերի հետ համօգտագործված
         summary: Ամփոփում
-        to_do: To-do
+        to_do: Անելիք
       description_enter_text: Մուտքագրեք տեքստ
       description_filter: Զտիչ
       description_options_hide: Թաքցնել ընտրանքները
@@ -1012,7 +1012,7 @@ hy:
         title: Կրկնօրինակել աշխատանքային փաթեթը
       edit_attribute: "%{attribute} - Խմբագրել"
       faulty_query:
-        description: Ձեր տեսքը սխալ է և հնարավոր չեղավ մշակել։
+        description: Ձեր տեսքում սխալ կա, ուստի այն չհաջողվեց մշակել։
         title: Աշխատանքային փաթեթները չհաջողվեց բեռնել։
       filters:
         baseline_incompatible: Զտիչի այս հատկանիշը Ելակետի ռեժիմում հաշվի չի առնվում։
@@ -1022,7 +1022,7 @@ hy:
         children_collapsed: Հիերարխիայի մակարդակ %{level}, ծալված։ Սեղմեք՝ զտված ենթատարրերը ցուցադրելու համար
         children_expanded: Հիերարխիայի մակարդակ %{level}, ընդարձակված։ Սեղմեք՝ զտված ենթատարրերը ծալելու համար
         hide: Թաքցնել հիերարխիայի ռեժիմը
-        leaf: Աշխատանքային փաթեթի տերև %{level} մակարդակում։
+        leaf: Առանց ենթափաթեթների աշխատանքային փաթեթ՝ %{level} մակարդակում։
         show: Ցուցադրել հիերարխիայի ռեժիմը
         toggle_button: Սեղմեք՝ հիերարխիայի ռեժիմը փոխարկելու համար։
       inline_create:
@@ -1033,21 +1033,21 @@ hy:
         label_pagination: Սեղմեք այստեղ՝ աշխատանքային փաթեթների աղյուսակը բաց թողնելու և էջերի նավարկմանն անցնելու համար
         pagination: Անցնել աղյուսակի էջերի նավարկմանը
       key_value: "%{key}՝ %{value}"
-      label_collapse_expand_groups: Collapse or expand groups
+      label_collapse_expand_groups: Ծալել կամ ընդարձակել խմբերը
       label_column_multiselect: Համակցված բացվող դաշտ՝ ընտրեք սլաքների ստեղներով, հաստատեք ընտրությունը enter-ով, ջնջեք backspace-ով
       label_disable_multi_select: Անջատել բազմակի ընտրությունը
       label_enable_multi_select: Միացնել բազմակի ընտրությունը
       label_filter_add: Ավելացնել զտիչ
       label_filter_by_text: Զտել ըստ տեքստի
       label_options: Ընտրանքներ
-      label_related_information: Related information
+      label_related_information: Առնչվող տեղեկություններ
       limited_results: Ձեռքով դասավորման ռեժիմում կարող է ցուցադրվել միայն %{count} աշխատանքային փաթեթ։ Խնդրում ենք կրճատել արդյունքները զտման միջոցով կամ անցնել ավտոմատ դասավորման։
       message_error_during_bulk_delete: Աշխատանքային փաթեթները ջնջելու փորձի ժամանակ սխալ առաջացավ։
       message_successful_bulk_delete: Աշխատանքային փաթեթները հաջողությամբ ջնջվել են։
       message_successful_show_in_fullscreen: Սեղմեք այստեղ՝ այս աշխատանքային փաթեթը լիաէկրան տեսքով բացելու համար։
       message_view_spent_time: Ցուցադրել այս աշխատանքային փաթեթի ծախսված ժամանակը
       message_work_package_read_only: Աշխատանքային փաթեթը կողպված է այս կարգավիճակում։ Կարգավիճակից բացի ոչ մի հատկանիշ չի կարող փոփոխվել։
-      message_work_package_status_blocked: Աշխատանքային փաթեթի կարգավիճակը գրելի չէ, քանի որ նշանակված են փակ կարգավիճակ և փակ տարբերակ։
+      message_work_package_status_blocked: Աշխատանքային փաթեթի կարգավիճակը հնարավոր չէ փոխել, քանի որ և՛ փաթեթը, և՛ դրան նշանակված տարբերակը փակ են։
       no_results:
         description: Կամ ոչ մեկը ստեղծված չէ, կամ բոլոր աշխատանքային փաթեթները բացառվել են զտիչներով։
         title: Ցուցադրելու աշխատանքային փաթեթներ չկան։
@@ -1093,7 +1093,7 @@ hy:
         other: Այլ
         people: Անձինք
       query:
-        add_columns: Add columns
+        add_columns: Ավելացնել սյունակներ
         click_to_edit_query_name: Սեղմեք՝ այս տեսքի վերնագիրը խմբագրելու համար։
         column_names: Սյունակներ
         confirm_edit_cancel: Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել այս տեսքի անվան խմբագրումը։ Վերնագիրը կվերադառնա նախորդ արժեքին։
@@ -1103,25 +1103,25 @@ hy:
           not_found: Այդպիսի տեսք գոյություն չունի
           unretrievable_query: Չհաջողվեց ստանալ տեսքը URL-ից
         filters: Զտիչներ
-        group_by: Խմբավորել արդյունքները ըստ
-        group_by_column: Group by %{column}
+        group_by: Խմբավորել արդյունքներն ըստ
+        group_by_column: Խմբավորել ըստ «%{column}» սյունակի
         group_by_disabled_by_hierarchy: Խմբավորումն անջատված է, քանի որ ակտիվ է հիերարխիայի ռեժիմը։
         hierarchy_disabled_by_group_by: Հիերարխիայի ռեժիմն անջատված է, քանի որ արդյունքները խմբավորված են ըստ %{column}-ի։
         move_column_left: Տեղափոխել սյունակը ձախ
         move_column_right: Տեղափոխել սյունակը աջ
-        public_text: 'Հրապարակեք այս տեսքը՝ թույլ տալով այլ օգտատերերին մուտք գործել Ձեր տեսքին։ ''Կառավարել հանրային տեսքերը'' թույլտվություն ունեցող օգտատերերը կարող են փոփոխել կամ հեռացնել հանրային հարցումը։ Սա չի ազդում այդ տեսքում աշխատանքային փաթեթների արդյունքների տեսանելիության վրա, և կախված իրենց թույլտվություններից՝ օգտատերերը կարող են տեսնել տարբեր արդյունքներ։
+        public_text: 'Հրապարակեք այս տեսքը, որպեսզի այն հասանելի լինի այլ օգտատերերի։ «Կառավարել հանրային տեսքերը» թույլտվություն ունեցող օգտատերերը կարող են փոփոխել կամ հեռացնել հանրային հարցումը։ Տեսքը հրապարակելը չի փոխում աշխատանքային փաթեթների տեսանելիությունը։ Կախված իրենց թույլտվություններից՝ օգտատերերը կարող են տարբեր արդյունքներ տեսնել։
 
           '
-        remove_column: Remove column
+        remove_column: Հեռացնել սյունակը
         rename_query_placeholder: Այս տեսքի անվանումը
         sort_ascending: Դասավորել աճման կարգով
         sort_descending: Դասավորել նվազման կարգով
-        star_text: Նշեք այս տեսքը որպես ընտրանի և ավելացրեք ձախ կողմում գտնվող պահպանված տեսքերի կողային վահանակում։
+        star_text: Ավելացրեք այս տեսքն ընտրանիում և ձախ կողմի պահպանված տեսքերի վահանակում։
         text_no_results: Համապատասխան տեսքեր չեն գտնվել։
       reminders:
         button_label: Սահմանել հիշեցում
         presets:
-          custom: Որոշակի ամսաթվի/ժամի
+          custom: Որոշակի ամսաթվին կամ ժամին
           month: Մեկ ամիս անց
           three_days: 3 օր անց
           tomorrow: Վաղը
@@ -1135,24 +1135,29 @@ hy:
         is_switched_from_manual_to_automatic: Այս աշխատանքային փաթեթի ամսաթվերը կարող է անհրաժեշտ լինի վերահաշվարկել ձեռքով պլանավորումից ավտոմատին անցնելուց հետո՝ այլ աշխատանքային փաթեթների հետ ունեցած կապերի պատճառով։
       selection:
         all_selected:
-          one: All %{count} work package on this page selected.
-          other: All %{count} work packages on this page selected.
-        cleared: Selection cleared.
+          one: Ընտրված են այս էջի բոլոր %{count} աշխատանքային փաթեթները։
+          other: Ընտրված են այս էջի բոլոր %{count} աշխատանքային փաթեթները։
+        cleared: Ընտրությունը մաքրվեց։
         selected:
-          one: "%{count} work package selected."
-          other: "%{count} work packages selected."
+          one: Ընտրված է %{count} աշխատանքային փաթեթ։
+          other: Ընտրված է %{count} աշխատանքային փաթեթ։
       sharing:
         show_all_users: Ցուցադրել բոլոր օգտատերերին, որոնց հետ համօգտագործվել է աշխատանքային փաթեթը
         title: Համօգտագործել աշխատանքային փաթեթը
       table:
         configure_button: Կազմաձևել աշխատանքային փաթեթների աղյուսակը
-        grid_actions_header: Actions
-        grid_baseline_header: Comparison status
-        relations_button: Relations in %{column} for %{work_package}
-        sort_criterion_ascending: "%{column} ascending"
-        sort_criterion_descending: "%{column} descending"
-        sorted_by: Sorted by %{criteria}.
-        sorted_manually: Sorted manually.
+        expansion:
+          hierarchy_collapsed: Հիերարխիան ծալված է։
+          hierarchy_expanded: Հիերարխիան ընդարձակված է։
+          relation_collapsed: "«%{column}» սյունակի կապերը ծալված են։"
+          relation_expanded: "«%{column}» սյունակի կապերն ընդարձակված են։"
+        grid_actions_header: Գործողություններ
+        grid_baseline_header: Համեմատության կարգավիճակ
+        relations_button: "«%{column}» սյունակում %{work_package} աշխատանքային փաթեթի կապերը"
+        sort_criterion_ascending: "%{column}՝ աճման կարգով"
+        sort_criterion_descending: "%{column}՝ նվազման կարգով"
+        sorted_by: Դասավորված է ըստ հետևյալ չափանիշների՝ %{criteria}։
+        sorted_manually: Դասավորված է ձեռքով։
       table_configuration:
         button: Կազմաձևել այս աշխատանքային փաթեթների աղյուսակը
         choose_display_mode: Ցուցադրել աշխատանքային փաթեթները որպես

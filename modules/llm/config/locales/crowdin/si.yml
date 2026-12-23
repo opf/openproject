@@ -215,6 +215,10 @@ si:
       toggle_automatic_indexing:
         disabled: Automatic indexing of "%{title}" was disabled.
         enabled: Automatic indexing of "%{title}" was enabled.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: LLM features need to be switched on and connected to an inference provider. Set that up here first.
       form:

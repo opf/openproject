@@ -335,6 +335,32 @@ RSpec.describe MeetingAgendaItems::DropService do
         expect(meeting_agenda_item.reload).to have_attributes(meeting_section: target_section, meeting:)
       end
 
+      context "with an attachment of the template referenced in the notes" do
+        let(:attachment) { create(:attachment, container: template, filename: "test image.png", author: user) }
+
+        before do
+          meeting_agenda_item.update_column(:notes, "![test](/api/v3/attachments/#{attachment.id}/content)")
+        end
+
+        it "copies the attachment to the occurrence and references the copy", :aggregate_failures do
+          expect(service_call).to be_success
+
+          copy = meeting.attachments.sole
+          expect(meeting_agenda_item.reload.notes).to eq("![test](/api/v3/attachments/#{copy.id}/content)")
+        end
+
+        context "when the occurrence already holds the same file" do
+          let!(:existing) { create(:attachment, container: meeting, filename: "test image.png", author: user) }
+
+          it "references the existing attachment instead of copying it again", :aggregate_failures do
+            expect(service_call).to be_success
+
+            expect(meeting.attachments).to contain_exactly(existing)
+            expect(meeting_agenda_item.reload.notes).to eq("![test](/api/v3/attachments/#{existing.id}/content)")
+          end
+        end
+      end
+
       it "journals the meeting the item moved to" do
         service_call
 
@@ -360,6 +386,52 @@ RSpec.describe MeetingAgendaItems::DropService do
       it "moves the item to the template backlog", :aggregate_failures do
         expect(service_call).to be_success
         expect(meeting_agenda_item.reload).to have_attributes(meeting_section: template.backlog, meeting: template)
+      end
+
+      context "with an attachment of the occurrence referenced in the notes" do
+        let(:attachment) { create(:attachment, container: meeting, filename: "test.png", author: user) }
+
+        before do
+          meeting_agenda_item.update_column(:notes, "![test](/api/v3/attachments/#{attachment.id}/content)")
+        end
+
+        it "copies the attachment to the template and references the copy", :aggregate_failures do
+          expect(service_call).to be_success
+
+          copy = template.attachments.sole
+          expect(meeting_agenda_item.reload.notes).to eq("![test](/api/v3/attachments/#{copy.id}/content)")
+          expect(template.journals.last.attachable_journals.pluck(:attachment_id)).to contain_exactly(copy.id)
+          expect(meeting.attachments).to contain_exactly(attachment)
+        end
+
+        context "and in the notes of an outcome" do
+          let!(:outcome) do
+            create(:meeting_outcome, meeting_agenda_item:,
+                                     notes: "![test](/api/v3/attachments/#{attachment.id}/content)")
+          end
+
+          it "references the copy from the outcome as well" do
+            expect(service_call).to be_success
+
+            copy = template.attachments.sole
+            expect(outcome.reload.notes).to eq("![test](/api/v3/attachments/#{copy.id}/content)")
+          end
+        end
+
+        context "and in the notes of an outcome whose work package was deleted" do
+          let!(:outcome) do
+            create(:meeting_outcome, meeting_agenda_item:, kind: :work_package, work_package: create(:work_package, project:),
+                                     notes: "![test](/api/v3/attachments/#{attachment.id}/content)")
+              .tap { it.update_column(:work_package_id, nil) }
+          end
+
+          it "references the copy from the outcome as well" do
+            expect(service_call).to be_success
+
+            copy = template.attachments.sole
+            expect(outcome.reload.notes).to eq("![test](/api/v3/attachments/#{copy.id}/content)")
+          end
+        end
       end
 
       it "journals both the occurrence and the template", :aggregate_failures,

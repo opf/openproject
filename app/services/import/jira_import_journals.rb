@@ -33,6 +33,10 @@ module Import
     # guarantees strictly increasing timestamps.
     TIMESTAMP_STEP = Rational(1, 1_000_000).seconds
 
+    JIRA_TO_OP_FIELD_NAMES = {
+      "Component" => "Category"
+    }.freeze
+
     attr_reader :work_package
 
     def initialize(work_package:, attachment_paths_by_name: {})
@@ -190,14 +194,14 @@ module Import
       return [] if items.blank?
 
       items.map do |item|
-        if item["field"]&.downcase == "description"
-          item.merge(
-            "fromString" => convert_rich_text(item["fromString"]),
-            "toString" => convert_rich_text(item["toString"])
-          )
-        else
-          item
+        field = JIRA_TO_OP_FIELD_NAMES.fetch(item["field"], item["field"])
+        converted = item.merge("field" => field)
+
+        if field&.downcase == "description"
+          converted["fromString"] = convert_rich_text(item["fromString"])
+          converted["toString"] = convert_rich_text(item["toString"])
         end
+        converted
       end
     end
 

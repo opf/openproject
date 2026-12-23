@@ -370,7 +370,7 @@ Read more: [Meetings filters user guide](../../user-guide/meetings/#meetings-fil
 
 Many organizations are moving away from Jira, and a move only works if project data comes along. OpenProject 18.0 makes major progress here: the **Jira Migrator** now officially supports Jira Server and moves nearly all issue data to OpenProject, so teams can continue working with the history and context they are used to. For data from spreadsheets or tools without a dedicated migrator, the new **CSV import** brings work packages into OpenProject as well.
 
-Read more: [Jira migration guide](../../installation-and-operations/jira-migration/), [Jira Migrator overview](https://www.openproject.org/jira-migrator/)
+Read more: [Jira migration guide](../../jira-migration/jira-migrator/), [Jira Migrator overview](https://www.openproject.org/jira-migrator/)
 
 #### Jira Migrator: major progress toward a complete migration
 
@@ -387,7 +387,7 @@ The Jira Migrator now keeps the context your teams rely on: how issues relate to
 
 Each imported work package keeps the original Jira issue key and internal ID, so you can always trace it back to its source. Jira Server is now officially supported. Connecting to Jira has also become more flexible with Basic Auth support, and the connection test now checks that the token belongs to a Jira administrator. Importing Resolution fields changes how statuses are created. See [breaking changes](#jira-migrator-changed-import-of-resolution-fields).
 
-Read more: [Jira migration guide](../../installation-and-operations/jira-migration/), [Jira field mapping guide](../../installation-and-operations/jira-migration/field-mapping/), [Jira Migrator overview](https://www.openproject.org/jira-migrator/)
+Read more: [Jira migration guide](../../jira-migration/jira-migrator/), [Jira field mapping guide](../../jira-migration/jira-migrator/field-mapping/), [Jira Migrator overview](https://www.openproject.org/jira-migrator/)
 
 #### Work package import from CSV
 
@@ -535,7 +535,7 @@ Read more: [Work package statuses system admin guide](../../system-admin-guide/m
 
 The Jira Migrator now maps each combination of Jira status and resolution to its own closed status in OpenProject (for example, "Done - Fixed" and "Done - Rejected"). As a result, imports create more statuses than before. A new administration setting restores the previous behavior.
 
-Read more: [Jira field mapping guide](../../installation-and-operations/jira-migration/field-mapping/)
+Read more: [Jira field mapping guide](../../jira-migration/jira-migrator/field-mapping/)
 
 ### Nextcloud integration: new minimum versions
 

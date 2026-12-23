@@ -73,27 +73,27 @@ hy:
           name: Ստանդարտ գլոբալ դեր
       ai_text_actions:
         item_0:
-          label: Structure
+          label: Կառուցվածք տալ
         item_1:
-          label: Proofread
+          label: Սրբագրել
         item_2:
-          label: Rewrite
+          label: Վերաշարադրել
         item_3:
-          label: Friendly
+          label: Ընկերական ոճ
         item_4:
-          label: Professional
+          label: Պաշտոնական ոճ
         item_5:
-          label: Concise
+          label: Հակիրճ ոճ
         item_6:
-          label: Summarize
+          label: Ամփոփել
         item_7:
-          label: Key points
+          label: Հիմնական կետեր
         item_8:
-          label: List
+          label: Կազմել ցանկ
         item_9:
-          label: Table
+          label: Աղյուսակ
         item_10:
-          label: Suggest subject
+          label: Առաջարկել վերնագիր
     standard:
       project_phases:
         item_0:
@@ -133,15 +133,15 @@ hy:
           name: Որակի ապահովում
       labels:
         item_0:
-          name: Website
+          name: Կայք
         item_1:
-          name: Marketing
+          name: Մարքեթինգ
         item_2:
-          name: Speakers
+          name: Բանախոսներ
         item_3:
-          name: Security
+          name: Անվտանգություն
         item_4:
-          name: UX
+          name: Օգտատիրոջ փորձառություն (UX)
       projects:
         demo-project:
           name: Ցուցադրական նախագիծ
@@ -149,7 +149,7 @@ hy:
           description: Սա այս ցուցադրական նախագծի նպատակների համառոտ ամփոփումն է։
           news:
             item_0:
-              title: Բարի գալուստ Ձեր դեմո նախագիծ
+              title: Բարի գալուստ Ձեր ցուցադրական նախագիծ
               summary: |
                 Ուրախ ենք, որ միացել եք։
                 Այս մոդուլում կարող եք Ձեր թիմի անդամներին հաղորդել նախագծի նորությունները։
@@ -180,7 +180,7 @@ hy:
                 item_3:
                   name: Երբեք
             parent_child:
-              name: Աշխատանքների կազմալուծման կառուցվածք
+              name: Աշխատանքների տրոհման կառուցվածք
           project-overview:
             widgets:
               item_0:
@@ -190,21 +190,21 @@ hy:
                 options:
                   name: Ինչպես սկսել
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Ուրախ ենք, որ միացել եք մեզ։ OpenProject-ում աշխատանքը սկսելու համար առաջարկում ենք փորձել մի քանի գործողություն։
 
-                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
+                    Ծանոթացեք հիմնական հնարավորություններին մեր [ուղեցույցի]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true) օգնությամբ։
 
-                    _Try the following steps:_
+                    _Փորձեք հետևյալ քայլերը․_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
-                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
-                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
-                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
-                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
-                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Հրավիրեք նոր անդամների ձեր նախագիծ*․ &rightarrow; Նախագծի ընտրացանկում բացեք [Անդամներ]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) բաժինը։
+                    2. *Դիտեք ձեր նախագծի աշխատանքները*․ &rightarrow; Նախագծի ընտրացանկում բացեք [Աշխատանքային փաթեթներ]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) բաժինը։
+                    3. *Ստեղծեք նոր աշխատանքային փաթեթ*․ &rightarrow; Բացեք [Աշխատանքային փաթեթներ &rightarrow; Ստեղծել]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new) բաժինը։
+                    4. *Կազմեք և թարմացրեք նախագծի պլանը*․ &rightarrow; Նախագծի ընտրացանկում բացեք [Նախագծի պլան]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) բաժինը։
+                    5. *Ակտիվացրեք լրացուցիչ մոդուլներ*․ &rightarrow; Բացեք [Նախագծի կարգավորումներ &rightarrow; Մոդուլներ]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules) բաժինը։
+                    6. *Ավարտեք նախագծում ձեր առաջադրանքները*․ &rightarrow; Բացեք [Աշխատանքային փաթեթներ &rightarrow; Առաջադրանքներ]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks) բաժինը։
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    Այստեղ կգտնեք մեր [օգտատերերի ուղեցույցները](https://www.openproject.org/docs/user-guide/)։
+                    Եթե հարցեր ունեք կամ աջակցության կարիք ունեք, գրեք մեզ՝ [support[at]openproject.com](mailto:support@openproject.com)։
               item_5:
                 options:
                   name: Աշխատանքային փաթեթներ
@@ -231,7 +231,7 @@ hy:
                 item_2:
                   subject: Ստեղծել կոնֆերանսի կայքը
             item_2:
-              subject: Փորձարկել և որակի ստուգում անցկացնել կոնֆերանսի կայքի համար
+              subject: Փորձարկել կոնֆերանսի կայքը և ստուգել դրա որակը
             item_3:
               subject: Կոնֆերանս
             item_4:
@@ -276,25 +276,25 @@ hy:
           versions:
             item_0:
               wiki:
-                title: Release 1.0
+                title: Թողարկում 1.0
                 content: |
-                  ### Release 1.0
+                  ### Թողարկում 1.0
 
-                  _Please document here what this release contains._
+                  _Այստեղ նկարագրեք, թե ինչ է ներառում այս թողարկումը։_
 
-                  * The work packages of this release are the ones with the target version 1.0.
-                  * The release date is the date of the *Release v1.0* milestone.
-                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
-                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
+                  * Այս թողարկումը ներառում է այն աշխատանքային փաթեթները, որոնց նպատակային տարբերակը 1.0-ն է։
+                  * Թողարկման ամսաթիվը *Թողարկում v1.0* հանգրվանի ամսաթիվն է։
+                  * Բոլոր տարբերակների առաջընթացին հետևելու համար բացեք [Ճանապարհային քարտեզը]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap)։
+                  * Տարբերակին վիքիի մեկ այլ էջ կապակցելու համար բացեք [Նախագծի կարգավորումներ &rightarrow; Տարբերակներ]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) բաժինը։
           categories:
             item_0: Կատեգորիա 1 (ենթակա է փոփոխման նախագծի կարգավորումներում)
           queries:
             item_0:
               name: Նախագծի պլան
             item_1:
-              name: Version 1.1
+              name: Տարբերակ 1.1
             item_2:
-              name: Version 1.0
+              name: Տարբերակ 1.0
             item_3:
               name: Առաջադրանքներ
           boards:
@@ -320,21 +320,21 @@ hy:
                 options:
                   name: Ինչպես սկսել
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Ուրախ ենք, որ միացել եք մեզ։ OpenProject-ում աշխատանքը սկսելու համար առաջարկում ենք փորձել մի քանի գործողություն։
 
-                    _Try the following steps:_
+                    _Փորձեք հետևյալ քայլերը․_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
-                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
-                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
-                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
-                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
-                    6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
-                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
+                    1. *Հրավիրեք նոր անդամների ձեր նախագիծ*․ &rightarrow; Նախագծի ընտրացանկում բացեք [Անդամներ]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) բաժինը։
+                    2. *Դիտեք պրոդուկտի և սպրինտների բեքլոգները*․ &rightarrow; Նախագծի ընտրացանկում բացեք [Բեքլոգներ]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) բաժինը։
+                    3. *Ստեղծեք սպրինտ*․ &rightarrow; Բացեք [Բեքլոգներ]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) բաժինը և սեղմեք «+ Սպրինտ»՝ նոր սպրինտ ստեղծելու համար։ Աշխատանքները պլանավորելու համար աշխատանքային փաթեթները բեքլոգից տեղափոխեք սպրինտ։ Երբ պատրաստ լինեք, սեղմեք «Մեկնարկել սպրինտը»։
+                    4. *Դիտեք սպրինտի տախտակը*․ &rightarrow; Բացեք [Տախտակներ]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) բաժինը &rightarrow; Սեղմեք սպրինտի անվան վրա՝ դրա տախտակը բացելու համար։
+                    5. *Ստեղծեք նոր աշխատանքային փաթեթ*․ &rightarrow; Բացեք [Աշխատանքային փաթեթներ &rightarrow; Ստեղծել]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new) բաժինը։
+                    6. *Կազմեք և թարմացրեք նախագծի պլանը*․ &rightarrow; Նախագծի ընտրացանկում բացեք [Նախագծի պլան](##query:scrum_project__query__project_plan) բաժինը։
+                    7. *Ակտիվացրեք լրացուցիչ մոդուլներ*․ &rightarrow; Բացեք [Նախագծի կարգավորումներ &rightarrow; Մոդուլներ]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules) բաժինը։
 
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    Այստեղ կգտնեք մեր [օգտատերերի ուղեցույցները](https://www.openproject.org/docs/user-guide/)։
+                    Եթե հարցեր ունեք կամ աջակցության կարիք ունեք, գրեք մեզ՝ [support[at]openproject.com](mailto:support@openproject.com)։
               item_5:
                 options:
                   name: Աշխատանքային փաթեթներ
@@ -345,7 +345,7 @@ hy:
             item_0:
               subject: Մուտքի նոր էկրան
             item_1:
-              subject: Գաղտնաբառի վերականգնումը էլ. նամակ չի ուղարկում
+              subject: Գաղտնաբառը վերականգնելիս էլ․ նամակ չի ուղարկվում
             item_2:
               subject: Նոր կայք
               children:
@@ -354,17 +354,17 @@ hy:
                 item_1:
                   subject: Իրականացնել արտադրանքի շրջայցը
                 item_2:
-                  subject: Նոր վայրէջքի էջ
+                  subject: Նոր նպատակային էջ
                   children:
                     item_0:
-                      subject: Ստեղծել կարկասային ուրվագծեր նոր վայրէջքի էջի համար
+                      subject: Ստեղծել նոր նպատակային էջի կառուցվածքային ուրվագծերը
             item_3:
               subject: Հետադարձ կապի ձև
             item_4:
               subject: Հատկությունների կարուսել
               children:
                 item_0:
-                  subject: Պատրաստել էկրանահանումներ հատկությունների շրջայցի համար
+                  subject: Ստեղծել էկրանի պատկերներ՝ գործառույթները ներկայացնելու համար
             item_5:
               subject: Սխալ գույն մկնիկը վրայով անցնելիս
             item_6:
@@ -393,51 +393,51 @@ hy:
             item_16:
               subject: Թողարկել v2.0
           wiki: |
-            ### Sprint planning meeting
+            ### Սպրինտի պլանավորման հանդիպում
 
-            _Please document here topics to the Sprint planning meeting_
+            _Այստեղ գրանցեք սպրինտի պլանավորման հանդիպման թեմաները_
 
-            * Time boxed (8 h)
-            * Input: Product Backlog
-            * Output: Sprint Backlog
+            * Հատկացված ժամանակը՝ 8 ժամ
+            * Մուտքում՝ պրոդուկտի բեքլոգ
+            * Արդյունքում՝ սպրինտի բեքլոգ
 
-            * Divided into two additional time boxes of 4 h:
+            * Հանդիպումը բաժանվում է երկու 4-ժամյա մասի․
 
-                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
-                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
-
-
-            ### Daily Scrum meeting
-
-            _Please document here topics to the Daily Scrum meeting_
-
-            * Short, daily status meeting of the team.
-            * Time boxed (max. 15 min).
-            * Stand-up meeting to discuss the following topics from the Task board.
-                * What do I plan to do until the next Daily Scrum?
-                * What has blocked my work (Impediments)?
-            * Scrum Master moderates and notes down Sprint Impediments.
-            * Product Owner may participate may participate in order to stay informed.
-
-            ### Sprint Review meeting
-
-            _Please document here topics to the Sprint Review meeting_
-
-            * Time boxed (4 h).
-            * A maximum of one hour of preparation time per person.
-            * The team shows the product owner and other interested persons what has been achieved in this sprint.
-            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
-            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
-            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
+                * Պրոդուկտի սեփականատերը թիմին ներկայացնում է [պրոդուկտի բեքլոգը]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) և առաջնահերթությունները, ապա բացատրում է սպրինտի նպատակը, որին թիմը պետք է համաձայնություն տա։ Նրանք միասին առաջնահերթություն են տալիս պրոդուկտի բեքլոգի այն թեմաներին, որոնցով թիմը կզբաղվի հաջորդ սպրինտում։ Թիմը պարտավորվում է ապահովել համաձայնեցված արդյունքը։
+                * Թիմն ինքնուրույն (առանց պրոդուկտի սեփականատիրոջ) մանրամասն պլանավորում է աշխատանքը և քննարկված պահանջները բաժանում առանձին առաջադրանքների՝ [սպրինտի բեքլոգը]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) կազմելու համար։
 
 
-            ### Sprint Retrospective
+            ### Scrum-ի ամենօրյա հանդիպում
 
-            _Please document here topics to the Sprint Retrospective meeting_
+            _Այստեղ գրանցեք Scrum-ի ամենօրյա հանդիպման թեմաները_
 
-            * Time boxed (3 h).
-            * After Sprint Review, will be moderated by Scrum Master.
-            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
+            * Թիմի ամենօրյա կարճ հանդիպում՝ աշխատանքի ընթացքը քննարկելու համար։
+            * Հատկացված ժամանակը՝ առավելագույնը 15 րոպե։
+            * Հանդիպումն անցկացվում է կանգնած։ Քննարկվում են առաջադրանքների տախտակին առնչվող հետևյալ հարցերը․
+                * Ի՞նչ եմ նախատեսում անել մինչև Scrum-ի հաջորդ ամենօրյա հանդիպումը։
+                * Ի՞նչն է խանգարել իմ աշխատանքին (խոչընդոտներ)։
+            * Scrum վարպետը վարում է հանդիպումը և գրանցում սպրինտի խոչընդոտները։
+            * Պրոդուկտի սեփականատերը կարող է մասնակցել՝ ընթացքին տեղյակ լինելու համար։
+
+            ### Սպրինտի արդյունքների վերանայման հանդիպում
+
+            _Այստեղ գրանցեք սպրինտի արդյունքների վերանայման հանդիպման թեմաները_
+
+            * Հատկացված ժամանակը՝ 4 ժամ։
+            * Յուրաքանչյուր մասնակցի պատրաստվելու համար տրվում է առավելագույնը մեկ ժամ։
+            * Թիմը պրոդուկտի սեփականատիրոջը և մյուս շահագրգիռ անձանց ցույց է տալիս այս սպրինտի ընթացքում ձեռք բերված արդյունքները։
+            * Կարևոր է․ մի՛ օգտագործեք մակետներ կամ PowerPoint։ Ցուցադրեք միայն պրոդուկտի պատրաստ գործառույթները (հավելաճերը)։
+            * Ցանկալի է պրոդուկտի սեփականատիրոջից, շահագրգիռ կողմերից և այլ մասնակիցներից ստանալ արձագանքներ, որոնք հաշվի կառնվեն հետագա աշխատանքում։
+            * Ցուցադրված գործառույթների հիման վրա պրոդուկտի սեփականատերը որոշում է՝ գործարկե՞լ այս հավելաճը, թե՞ շարունակել մշակումը։ Սա հնարավորություն է տալիս ավելի շուտ ստանալ ներդրումների հատույցը։
+
+
+            ### Սպրինտի հետահայաց քննարկում
+
+            _Այստեղ գրանցեք սպրինտի հետահայաց քննարկման թեմաները_
+
+            * Հատկացված ժամանակը՝ 3 ժամ։
+            * Անցկացվում է սպրինտի արդյունքների վերանայումից հետո։ Հանդիպումը վարում է Scrum վարպետը։
+            * Թիմը քննարկում է սպրինտը․ ի՞նչն է լավ ստացվել, և ի՞նչը պետք է բարելավել, որպեսզի հաջորդ սպրինտում աշխատանքն ավելի արդյունավետ կամ նույնիսկ ավելի հաճելի լինի։
       statuses:
         item_0:
           name: Նոր
@@ -497,7 +497,7 @@ hy:
           name: Վրիպակ
       global_queries:
         item_0:
-          name: Էպիկի դուստր տարրեր՝ օգտատիրոջ պատմություններ և վրիպակներ
+          name: Էպիկի ենթատարրեր՝ օգտատիրոջ պատմություններ և վրիպակներ
         item_1:
           name: Օգտատիրոջ պատմության դուստր տարրեր՝ առաջադրանքներ
       type_configuration:
@@ -510,7 +510,7 @@ hy:
             item_0:
               group_name: Առաջադրանքներ
       welcome:
-        title: Բարի գալուստ OpenProject
+        title: Բարի գալուստ OpenProject։
         text: |
           OpenProject-ը նախագծերի կառավարման առաջատար բաց ելակետային կոդով ծրագրաշար է։ Այն աջակցում է դասական, ճկուն, ինչպես նաև հիբրիդային նախագծերի կառավարմանը և Ձեզ տալիս է Ձեր տվյալների լիարժեք վերահսկողություն։
 

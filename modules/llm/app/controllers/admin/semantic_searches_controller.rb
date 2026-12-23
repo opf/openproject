@@ -34,10 +34,10 @@ module Admin
 
     before_action :require_feature
     before_action :require_admin
-    before_action :require_available
 
     def show
       @feature = OpenProject::Llm::Features[:semantic_search]
+      @llm_available = LlmConnection.available?
     end
 
     private
@@ -45,13 +45,6 @@ module Admin
     def require_feature
       render_404 unless OpenProject::FeatureDecisions.llm_connection_active? &&
                         OpenProject::FeatureDecisions.semantic_search_active?
-    end
-
-    def require_available
-      return if LlmConnection.available?
-
-      flash[:notice] = t("admin.llm_connections.disabled_notice")
-      redirect_to llm_connection_path, status: :see_other
     end
   end
 end

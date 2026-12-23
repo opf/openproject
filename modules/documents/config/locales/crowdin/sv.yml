@@ -48,68 +48,68 @@ sv:
   documents:
     active_editors: Aktiva redigerare
     active_editors_count:
-      one: "%{count} active editor"
-      other: "%{count} active editors"
+      one: "%{count} aktiv redigerare"
+      other: "%{count} aktiva redigerare"
     admin:
       collaboration_settings:
         banner:
           none_writable: Dessa värden är konfigurerade via miljövariabler och kan inte redigeras här.
           some_unwritable: Vissa värden är konfigurerade via miljövariabler och kan inte redigeras här.
-        hocuspocus_server: Hokuspokus-server
+        hocuspocus_server: Hocuspocus-server
         hocuspocus_server_secret:
-          caption: Klistra in hemligheten som tillhandahålls av Hocuspocus server.
+          caption: Klistra in hemligheten från Hocuspocus-servern.
           label: Klienthemlighet
         hocuspocus_server_url:
           caption: WebSocket-adressen till en fungerande Hocuspocus-server.
           invalid_scheme: Måste använda ett WebSocket-protokoll (ws:// eller wss://).
-          label: Hocuspocus server URL
+          label: URL till Hocuspocus-server
         page_header:
           description_html: |-
-            När realtidssamarbete är aktiverat kan flera användare redigera ett dokument samtidigt.
+            När samarbete i realtid är aktiverat kan flera användare redigera ett dokument samtidigt.
             Det kräver en fungerande [Hocuspocus-server](hocuspocus_server_link).
       disable_text_collaboration_dialog:
-        confirmation_checkbox_message: Jag förstår att jag kan permanent förlora data
+        confirmation_checkbox_message: Jag förstår att jag kan förlora data permanent
         confirmation_message: |-
-          Alla befintliga dokument kan bli otillgängliga. Gör bara detta om du är säker på att du vill inaktivera
-          realtidssamarbete och BlockNote-redigeraren i denna instans.
+          Alla befintliga dokument kan bli otillgängliga. Inaktivera bara funktionen om du är säker på att du vill stänga av
+          samarbete i realtid och BlockNote-redigeraren i den här instansen.
         heading: Inaktivera samarbete i realtid?
         success: Samarbetet i realtid har inaktiverats.
         title: Inaktivera samarbete i realtid
       enable_text_collaboration:
         description: |-
-          När detta är aktiverat kommer flera användare att kunna arbeta tillsammans på ett dokument samtidigt.
-          Alla nya dokument kommer att baseras på en ny redigerare (BlockNote) och kommer att kräva en fungerande anslutning till en
-          Hocuspocus server.
-        heading: Realtidssamarbete är inte aktiverat
+          När funktionen är aktiverad kan flera användare arbeta i samma dokument samtidigt.
+          Alla nya dokument använder den nya redigeraren (BlockNote) och kräver en fungerande anslutning till en
+          Hocuspocus-server.
+        heading: Samarbete i realtid är inte aktiverat
         primary_action: Aktivera samarbete i realtid
         success: Samarbetet i realtid har aktiverats.
     button_add_type: Typ
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: Samarbete i realtid är inte aktiverat.
+        collaboration_token_not_allowed: En begäran som autentiseras med en token för samarbete kan inte begära fler sådana token.
+        invalid_previous_token: Den tidigare tokenen för samarbete är ogiltig, har redan återkallats eller tillhör inte det här dokumentet och den här användaren.
+        not_collaborative: Dokumentet stöder inte samarbete i realtid.
     delete_dialog:
-      confirmation_message_html: Detta kommer att ta bort detta dokument permanent och alla bifogade filer. Är du säker på att du vill göra detta?
-      heading: Radera detta dokument?
-      title: Radera dokument
+      confirmation_message_html: Dokumentet och alla bifogade filer tas bort permanent. Är du säker på att du vill fortsätta?
+      heading: Ta bort dokumentet?
+      title: Ta bort dokument
     delete_document_type_dialog:
       at_least_one_type_required:
         heading: Kan inte ta bort den sista dokumenttypen
-        message: Det måste alltid finnas minst en dokumenttyp konfigurerad. Skapa en till först om du vill ta bort den här.
+        message: Det måste finnas minst en dokumenttyp. Skapa en till innan du tar bort den här.
         title: Kan inte ta bort dokumenttyp
-      confirmation_message: Typen "%{type_name}" är för närvarande oanvänd. Borttagning av denna typ kommer inte att ha någon effekt på befintliga dokument.
+      confirmation_message: Ingen använder dokumenttypen "%{type_name}" just nu. Du kan ta bort den utan att påverka några befintliga dokument.
       heading: Ta bort den här dokumenttypen?
       reassign_message:
-        one: Typen "%{type_name}" används för närvarande i %{document_count} dokument. Välj vilken typ du vill tilldela dem till.
-        other: Typen "%{type_name}" används för närvarande i %{document_count} dokument. Välj vilken typ du vill tilldela dem till.
-      select_reassign_to_label: Omfördela dokument till
+        one: Det finns %{document_count} dokument av typen "%{type_name}" just nu. Välj vilken typ du vill tilldela dokumenten.
+        other: Det finns %{document_count} dokument av typen "%{type_name}" just nu. Välj vilken typ du vill tilldela dokumenten.
+      select_reassign_to_label: Tilldela dokument till en annan typ
       title: Ta bort dokumenttyp
     document_categories_deprecation_notice:
       description: |-
-        Dina befintliga filkategorier har konverterats till dokumenttyper med introduktionen av den nya dokumentmodulen.
-        Alla befintliga dokument har också flyttats till dessa nya typer.
+        När den nya dokumentmodulen infördes omvandlades dina befintliga filkategorier till dokumenttyper.
+        Alla befintliga dokument flyttades också över till de nya typerna.
       heading: Filkategorier kallas nu för 'Dokumenttyper'
       primary_action: Konfigurera dokumenttyper
       secondary_action: Läs mer om dokumentmodulen
@@ -127,13 +127,13 @@ sv:
       currently_offline: Du är för närvarande offline.
     label_attachment_author: Författare för bilaga
     label_categories: Kategorier
-    last_updated_at_html: Senast sparad %{time}.
+    last_updated_at_html: Senast sparat %{time}.
     menu:
       all: Alla dokument
       collaboration_settings: Samarbete i realtid
-      types: Typer
+      types: Dokumenttyper
     new_category: Ny kategori
-    new_type: Ny typ
+    new_type: Ny dokumenttyp
     page_header:
       action_menu:
         document_actions: Dokumentåtgärder
@@ -142,19 +142,21 @@ sv:
     show_edit_view:
       connection_error_notice:
         action: Försök igen
-        description_server_unavailable: Det går inte att öppna dokumentet eftersom servern för textsamarbete i realtid inte kan nås.\nKontakta administratören om problemet kvarstår.
+        description_server_unavailable: |-
+          Det går inte att öppna dokumentet eftersom servern för samarbete i realtid inte kan nås.
+          Kontakta administratören om problemet kvarstår.
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: Logga in
+        description: Din session har löpt ut. Logga in igen för att fortsätta redigera. Ändringar som ännu inte hunnit sparas finns kvar i den här webbläsaren.
       tabs: Dokumentflikar
     subheader:
       filter:
         label: Filter för dokumentnamn
-        placeholder: Skriv här för att söka dokumentnamn
+        placeholder: Skriv här för att söka efter dokumentnamn
     text_collaboration_disabled_notice:
       description: |-
-        Det går inte att öppna dokumentet eftersom textsamarbete i realtid är inaktiverat.
-        Kontakta din administratör för att aktivera textsamarbete i realtid om du vill komma åt detta dokument.
+        Det går inte att öppna dokumentet eftersom samarbete i realtid är inaktiverat.
+        Kontakta administratören för att aktivera funktionen och ge dig åtkomst till dokumentet.
   enumeration_doc_categories: Dokumentkategorier
   label_document_added: Dokumentet tillagt
   label_document_category: Kategori
@@ -167,6 +169,6 @@ sv:
   permission_manage_documents: Hantera dokument
   permission_view_documents: Visa dokument
   plugin_openproject_documents:
-    description: Ett OpenProject-plugin som gör det möjligt att skapa dokument i projekt.
-    name: OpenProject-dokument
+    description: En insticksmodul för OpenProject som gör det möjligt att skapa dokument i projekt.
+    name: Dokument i OpenProject
   project_module_documents: Dokument

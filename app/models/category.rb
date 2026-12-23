@@ -41,7 +41,8 @@ class Category < ApplicationRecord
             length: { maximum: 255 }
 
   # validates that assignee is member of the issue category's project
-  validates_each :assigned_to_id do |record, attr, value|
+  # Skipped during import context as imported users may be locked (not visible in principals)
+  validates_each :assigned_to_id, on: %i[create update] do |record, attr, value|
     if value && !(record.project.principals.map(&:id).include? value) # allow nil
       record.errors.add(attr, I18n.t(:error_must_be_project_member))
     end

@@ -3,13 +3,13 @@ hy:
   activerecord:
     models:
       boards/grid:
-        one: Board
-        other: Boards
+        one: Տախտակ
+        other: Տախտակներ
   boards:
     board_type_attributes:
       assignee: Պատասխանատու
       basic: Հիմնական
-      status: Kanban
+      status: Կանբան
       subproject: Ենթանախագիծ
       subtasks: Ծնող-ենթատարր
       version: Տարբերակ

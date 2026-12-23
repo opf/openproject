@@ -261,7 +261,7 @@ The OpenProject Jira Migrator is a guided wizard that supports organizations in 
 
 **More information on migration from Jira to OpenProject**
 
-- [Watch a short video and learn more about the Jira Migrator in our documentation](../installation-and-operations/jira-migration/).
+- [Watch a short video and learn more about the Jira Migrator in our documentation](../jira-migration/jira-migrator/).
 - [Learn more about switching from Jira to OpenProject](https://www.openproject.org/project-management-software-alternatives/best-jira-alternative/).
 
 ## L
@@ -293,7 +293,7 @@ OpenProject offers a Meetings [module](#module) that allows project members to o
 
 Migration refers to the process of transferring data, projects, or entire systems from one software or environment to another. In OpenProject, this can include moving from other project management tools, switching between installations, or transitioning between hosting environments.
 
-A common use case is migrating from proprietary tools such as Jira to OpenProject. To support this, OpenProject provides tools such as the [Jira migrator](../installation-and-operations/jira-migration/).
+A common use case is migrating from proprietary tools such as Jira to OpenProject. To support this, OpenProject provides tools such as the [Jira migrator](../jira-migration/jira-migrator/).
 
 - [See our blog articles on migrations](https://www.openproject.org/blog/tags/migrations/)
 

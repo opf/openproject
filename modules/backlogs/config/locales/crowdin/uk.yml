@@ -252,20 +252,20 @@ uk:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: Діаграма згоряння з’явиться тут, щойно у спринті будуть відкриті пакети робіт з приблизним часом.
               heading: Немає робіт для відображення
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: Діаграма згоряння з’явиться тут, коли спринт міститиме відкриті пакети робіт, оцінені в сторі-пойнтах.
               heading: Немає робіт для відображення
             not_started:
               description: Діаграма залишку робіт з’явиться тут після початку спринту.
               heading: Немає робіт для відображення
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: Діаграма згоряння з’явиться тут після початку спринту, щойно в ньому будуть відкриті пакети робіт з приблизним часом.
+              heading: Немає робіт для відображення
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: Діаграма згоряння з’явиться тут після початку спринту, коли він міститиме відкриті пакети робіт, оцінені в сторі-пойнтах.
+              heading: Немає робіт для відображення
             too_long:
               description: 'Тривалість спринту перевищила максимальний період, який охоплює діаграма залишку робіт: 1 рік.'
               heading: Діаграма недоступна
@@ -281,20 +281,20 @@ uk:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: Діаграма виконання з’явиться тут, щойно у спринті будуть пакети робіт з приблизним часом.
               heading: Немає робіт для відображення
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: Діаграма виконання з’явиться тут, коли спринт міститиме пакети робіт, оцінені в сторі-пойнтах.
               heading: Немає робіт для відображення
             not_started:
               description: Діаграма виконаного й загального обсягу робіт з’явиться тут після початку спринту.
               heading: Немає робіт для відображення
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: Діаграма виконання з’явиться тут після початку спринту, щойно в ньому будуть пакети робіт з приблизним часом.
+              heading: Немає робіт для відображення
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: Діаграма виконання з’явиться тут після початку спринту, коли він міститиме пакети робіт, оцінені в сторі-пойнтах.
+              heading: Немає робіт для відображення
             too_long:
               description: Діаграма виконаного й загального обсягу робіт охоплює період до 1 року, а цей спринт тривав довше.
               heading: Діаграма недоступна
@@ -422,7 +422,7 @@ uk:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: Тут з’являться пакети робіт, додані після початку спринту.
               not_started:
                 description: Додані пакети робіт з’являться тут після початку спринту.
             title: Збільшення обсягу робіт після початку спринту
@@ -438,7 +438,7 @@ uk:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: Тут з’являться пакети робіт, вилучені після початку спринту.
               not_started:
                 description: Вилучені пакети робіт з’являться тут після початку спринту.
             title: Зменшення обсягу робіт після початку спринту
@@ -587,8 +587,8 @@ uk:
             caption: На картках і діаграмах відображатимуться сторі-поінти.
             label: Сторі-поінти
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: На картках і діаграмах відображатиметься приблизний час.
+            label: Приблизний час
       backlog_sharing:
         options:
           no_sharing:

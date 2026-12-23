@@ -215,6 +215,10 @@ de:
       toggle_automatic_indexing:
         disabled: Die automatische Indizierung von „%{title}“ wurde deaktiviert.
         enabled: Die automatische Indizierung von „%{title}“ wurde aktiviert.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: Die LLM-Funktionen müssen aktiviert und mit einem Inferenzanbieter verbunden sein. Richten Sie dies zuerst hier ein.
       form:
