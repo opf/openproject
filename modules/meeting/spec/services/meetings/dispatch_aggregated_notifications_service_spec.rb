@@ -56,7 +56,7 @@ RSpec.describe Meetings::DispatchAggregatedNotificationsService do
     allow(since_participant_journals).to receive(:where).with(invited: true).and_return(since_participant_journals)
     allow(latest_participant_journals).to receive(:where).with(invited: true).and_return(latest_participant_journals)
 
-    allow(Journal::NotificationConfiguration).to receive(:active?).and_return(true)
+    allow(Journal::NotificationConfiguration).to receive(:enabled?).and_return(true)
     allow(MeetingMailer).to receive_messages(
       invited: mail_delivery,
       cancelled: mail_delivery,
@@ -342,7 +342,7 @@ RSpec.describe Meetings::DispatchAggregatedNotificationsService do
 
   context "when Journal::NotificationConfiguration is inactive" do
     before do
-      allow(Journal::NotificationConfiguration).to receive(:active?).and_return(false)
+      allow(Journal::NotificationConfiguration).to receive(:enabled?).and_return(false)
     end
 
     it "sends no emails" do

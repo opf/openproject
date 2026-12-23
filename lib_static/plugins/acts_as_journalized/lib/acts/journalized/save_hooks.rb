@@ -57,7 +57,7 @@ module Acts::Journalized
     end
 
     def save_journals
-      return true if silent_update_snapshots
+      return true if update_snapshots_silently
 
       with_ensured_journal_attributes do
         create_journal_and_notify
@@ -78,7 +78,7 @@ module Acts::Journalized
 
     private
 
-    def silent_update_snapshots
+    def update_snapshots_silently
       snapshot_ids = case Journal::SilentUpdateConfiguration.value
                      when :all_snapshots
                        journals.pluck(:data_id)

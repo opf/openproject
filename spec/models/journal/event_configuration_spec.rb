@@ -31,12 +31,12 @@ require "spec_helper"
 
 RSpec.describe Journal::EventConfiguration do
   describe ".with" do
-    let!(:trigger_callbacks_before) { described_class.active? }
+    let!(:trigger_callbacks_before) { described_class.enabled? }
     let!(:proc_called_counter) { Struct.new(:called, :trigger_callbacks).new(false, trigger_callbacks_before) }
     let(:proc) do
       Proc.new do
         proc_called_counter.called = true
-        proc_called_counter.trigger_callbacks = described_class.active?
+        proc_called_counter.trigger_callbacks = described_class.enabled?
       end
     end
 
@@ -57,14 +57,14 @@ RSpec.describe Journal::EventConfiguration do
     it "resets the trigger_callbacks to the value before" do
       described_class.with !trigger_callbacks_before, &proc
 
-      expect(described_class.active?)
+      expect(described_class.enabled?)
         .to eql trigger_callbacks_before
     end
 
     context "when called with nil" do
       it "defaults to true for trigger_callbacks" do
         described_class.with nil, &proc
-        expect(described_class.active?)
+        expect(described_class.enabled?)
           .to be(true)
       end
     end
@@ -153,11 +153,11 @@ RSpec.describe Journal::EventConfiguration do
         described_class.with true do
           inner = Thread.new do
             described_class.with false do
-              described_class.active?
+              described_class.enabled?
             end
           end
 
-          [described_class.active?, inner.value]
+          [described_class.enabled?, inner.value]
         end
       end
 
@@ -170,7 +170,7 @@ RSpec.describe Journal::EventConfiguration do
         expect { described_class.with(!trigger_callbacks_before) { raise ArgumentError } }
           .to raise_error ArgumentError
 
-        expect(described_class.active?)
+        expect(described_class.enabled?)
           .to eql trigger_callbacks_before
       end
     end
