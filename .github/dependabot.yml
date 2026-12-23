@@ -14,7 +14,7 @@ updates:
       default-days: 7
       semver-major-days: 30
       semver-minor-days: 14
-      semver-patch-days: 5
+      semver-patch-days: 5 # zizmor: ignore[dependabot-cooldown] Patch releases often contain bug fixes. We accept them after 5 days.
     groups:
       angular:
         patterns:
@@ -82,9 +82,6 @@ updates:
           - 'vitest'
           - '@vitest/*'
     ignore:
-      # Pinned to 22.1.9 until angular/angular-cli#34312 (ng serve EMFILE with
-      # preserveSymlinks) and #34231 (NG8001 in ng test) ship in a release.
-      - dependency-name: "@angular/build"
       - dependency-name: "@angular/*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@angular-builders/*"
@@ -109,7 +106,7 @@ updates:
       default-days: 7
       semver-major-days: 30
       semver-minor-days: 14
-      semver-patch-days: 5
+      semver-patch-days: 5 # zizmor: ignore[dependabot-cooldown] Patch releases often contain bug fixes. We accept them after 5 days.
     groups:
       aws-gems:
         patterns:

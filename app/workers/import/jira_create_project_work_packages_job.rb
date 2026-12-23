@@ -96,6 +96,7 @@ module Import
               raise "Create a priority. OpenProject work package requires a priority!" if priority.blank?
 
               attachment_ids, attachment_paths_by_name = prepare_attachments(jira_issue, @project)
+              markup_converter = Import::JiraWikiMarkupConverter.new(attachment_paths_by_name:, users_by_username:)
               create_work_package(jira_issue:,
                                   project: @project,
                                   type:,
@@ -103,7 +104,7 @@ module Import
                                   priority:,
                                   custom_field_registry: @custom_field_registry,
                                   attachment_ids:,
-                                  attachment_paths_by_name:)
+                                  markup_converter:)
               # Jira attachments cannot be replaced, so both timestamps take the date the file was attached
               # in Jira rather than the date the import created the attachment. This has to follow the
               # work package's creation, which touched their updated_at when claiming them.
@@ -196,20 +197,20 @@ module Import
       end.to_h
     end
 
-    def system_field_cf_attrs(jira_issue, attachment_paths_by_name:)
+    def system_field_cf_attrs(jira_issue, markup_converter:)
       @system_field_cfs.each_with_object({}) do |(field, custom_field), attrs|
         raw = system_field_value(jira_issue, field)
         next if raw.blank?
 
         attrs[custom_field.attribute_getter] =
-          convert_system_field_value(field, raw, attachment_paths_by_name:)
+          convert_system_field_value(field, raw, markup_converter:)
       end
     end
 
-    def convert_system_field_value(field, raw, attachment_paths_by_name:)
+    def convert_system_field_value(field, raw, markup_converter:)
       case SYSTEM_FIELD_CUSTOM_FIELDS.dig(field, :field_format)
       when "datetime" then Time.zone.parse(raw).iso8601
-      when "text" then Import::JiraWikiMarkupConverter.new(raw.to_s, attachment_paths_by_name:).convert
+      when "text" then markup_converter.convert(raw.to_s)
       else raw
       end
     end
@@ -273,14 +274,14 @@ module Import
                             priority:,
                             custom_field_registry:,
                             attachment_ids:,
-                            attachment_paths_by_name:)
+                            markup_converter:)
       Rails.logger.debug "Creating work package"
 
       due_date = jira_issue.payload.dig("fields", "duedate")&.to_date
       author, reporter, assigned_to = resolve_users(jira_issue:)
       create_members(project, [author, reporter, assigned_to])
-      custom_field_attrs = collect_custom_field_attributes(custom_field_registry, jira_issue, attachment_paths_by_name:)
-                             .merge(system_field_cf_attrs(jira_issue, attachment_paths_by_name:))
+      custom_field_attrs = collect_custom_field_attributes(custom_field_registry, jira_issue, markup_converter:)
+                             .merge(system_field_cf_attrs(jira_issue, markup_converter:))
 
       original_estimate_seconds = jira_issue.payload.dig("fields", "timetracking", "originalEstimateSeconds")
       remaining_estimate_seconds = jira_issue.payload.dig("fields", "timetracking", "remainingEstimateSeconds")
@@ -313,8 +314,7 @@ module Import
           .call(
             project:,
             subject: jira_issue.payload["fields"]["summary"],
-            description: Import::JiraWikiMarkupConverter.new(jira_issue.payload["fields"]["description"] || "",
-                                                             attachment_paths_by_name:).convert,
+            description: markup_converter.convert(jira_issue.payload["fields"]["description"] || ""),
             attachment_ids:,
             type:,
             priority:,
@@ -327,8 +327,7 @@ module Import
             story_points: @story_points_field.value(jira_issue),
             start_date: nil,
             due_date:,
-            # Otherwise SetAttributesService moves the due date to the next working day.
-            ignore_non_working_days: due_on_non_working_day?(due_date),
+            ignore_non_working_days: true,
             estimated_hours: (original_estimate_seconds / 3600.0 if original_estimate_seconds),
             remaining_hours: (remaining_estimate_seconds / 3600.0 if remaining_estimate_seconds),
             skip_semantic_id_allocation: true,
@@ -369,7 +368,7 @@ module Import
                                                unique_by: :identifier)
 
       create_reference!(op_leg: work_package, jira_leg: jira_issue, jira_import: @jira_import, uses_existing: false)
-      create_work_package_history(work_package, jira_issue, project, attachment_paths_by_name)
+      create_work_package_history(work_package, jira_issue, project, markup_converter)
       create_watchers(work_package, jira_issue, project)
       work_package
     end
@@ -382,6 +381,13 @@ module Import
       assignee_key = jira_issue.payload.dig("fields", "assignee", "key")
       assigned_to = find_user(assignee_key)
       [author, reporter, assigned_to]
+    end
+
+    def users_by_username
+      @users_by_username ||= Hash.new do |cache, username|
+        jira_user_key = Import::JiraUser.where(jira_import: @jira_import).with_username(username).pick(:origin_id)
+        cache[username] = find_imported_user(jira_user_key)
+      end
     end
 
     def sprint_for(jira_issue)
@@ -403,14 +409,6 @@ module Import
             .where(jira_import: @jira_import, origin_id: origin_ids)
             .filter_map { |jc| @jira_import.find_op_leg(jc)&.id }
         end || []
-    end
-
-    def due_on_non_working_day?(due_date)
-      due_date.present? && working_days.non_working?(due_date)
-    end
-
-    def working_days
-      @working_days ||= WorkPackages::Shared::WorkingDays.new
     end
 
     def prepare_attachments(jira_issue, project)
@@ -476,8 +474,8 @@ module Import
     end
 
     # rubocop:disable-next Metrics/AbcSize
-    def create_work_package_history(work_package, jira_issue, project, attachment_paths_by_name)
-      journal_service = Import::JiraImportJournals.new(work_package:, attachment_paths_by_name:)
+    def create_work_package_history(work_package, jira_issue, project, markup_converter)
+      journal_service = Import::JiraImportJournals.new(work_package:, markup_converter:)
 
       jira_created_at = jira_issue.payload.dig("fields", "created")
       jira_updated_at = jira_issue.payload.dig("fields", "updated")

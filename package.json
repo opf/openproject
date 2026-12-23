@@ -14,10 +14,10 @@
     "npm": "^11.12.0"
   },
   "devDependencies": {
-    "@eslint/json": "^2.1.1",
-    "@herb-tools/linter": "^0.11.2",
-    "@redocly/cli": "^2.78.0",
-    "eslint": "^10.11.0"
+    "@eslint/json": "^2.1.2",
+    "@herb-tools/linter": "^0.11.3",
+    "@redocly/cli": "^2.87.0",
+    "eslint": "^10.16.0"
   },
   "dependencies": {
     "@xeokit/xeokit-gltf-to-xkt": "^1.3.1"

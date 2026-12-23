@@ -1,6 +1,6 @@
 export const CHIP_STYLES = {
   bg: 'var(--op-chip-bg)',
-  radius: 'var(--bn-border-radius)',
+  radius: 'var(--blocknote-node-radius)',
   gap: '6px',
   padding: {
     xxs: '2.5px 6px',
@@ -10,11 +10,13 @@ export const CHIP_STYLES = {
 
   fontSize: '12px',
 
-  focusShadow: '0 0 0 4px var(--blocknote-focus-color)',
+  focusShadow: 'inset 0 0 0 4px var(--blocknote-selection-color)',
+  // A gradient, so the fill sits on top of a block's own background color.
+  focusFill: 'linear-gradient(var(--blocknote-selection-fill), var(--blocknote-selection-fill))',
   // Inline chips draw the selection ring mostly inward (so it doesn't cover adjacent characters and
   // the chip stays flush at line starts) plus a thin 1px outward band so it reads like a slightly
   // smaller version of the block card ring. Keeping it mostly inset is what removes the need for a
   // horizontal margin that would otherwise indent the chip at line starts.
   inlineFocusShadow:
-    'inset 0 0 0 2px var(--blocknote-focus-color), 0 0 0 1px var(--blocknote-focus-color)',
+    'inset 0 0 0 2px var(--blocknote-selection-color), 0 0 0 1px var(--blocknote-selection-color)',
 } as const;

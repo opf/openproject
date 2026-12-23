@@ -57,6 +57,7 @@ module API
               end
             end
 
+            route_setting :oauth_scopes, [::OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE]
             get do
               ::API::V3::Documents::DocumentRepresenter.new(document,
                                                             current_user:,
@@ -68,6 +69,7 @@ module API
               optional :description, type: String
               optional :content_binary, type: String
             end
+            route_setting :oauth_scopes, [::OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE]
             patch do
               doc = document
               attributes = declared(params, include_missing: false)

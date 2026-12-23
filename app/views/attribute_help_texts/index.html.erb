@@ -42,21 +42,23 @@ See COPYRIGHT and LICENSE files for more details.
      }
    ] %>
 
-<%= render AttributeHelpTexts::IndexPageHeaderComponent.new(tabs: tabs) %>
+<% content_for :content_header do %>
+  <%= render AttributeHelpTexts::IndexPageHeaderComponent.new(tabs: tabs) %>
 
-<%=
-  render(Primer::OpenProject::SubHeader.new) do |subheader|
-    subheader.with_action_button(
-      scheme: :primary,
-      leading_icon: :plus,
-      label: t(:"attribute_help_texts.add_new"),
-      tag: :a,
-      href: new_attribute_help_text_path(name: selected_tab(tabs)[:name]),
-      test_selector: "attribute-help-texts--create-button"
-    ) do
-      AttributeHelpText.model_name.human
+  <%=
+    render(Primer::OpenProject::SubHeader.new) do |subheader|
+      subheader.with_action_button(
+        scheme: :primary,
+        leading_icon: :plus,
+        label: t(:"attribute_help_texts.add_new"),
+        tag: :a,
+        href: new_attribute_help_text_path(name: selected_tab(tabs)[:name]),
+        test_selector: "attribute-help-texts--create-button"
+      ) do
+        AttributeHelpText.model_name.human
+      end
     end
-  end
-%>
+  %>
+<% end %>
 
 <%= render_tabs tabs %>

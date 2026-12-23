@@ -39,9 +39,9 @@ module Import
 
     attr_reader :work_package
 
-    def initialize(work_package:, attachment_paths_by_name: {})
+    def initialize(work_package:, markup_converter:)
       @work_package = work_package
-      @attachment_paths_by_name = attachment_paths_by_name
+      @markup_converter = markup_converter
       @pending_entries = []
     end
 
@@ -151,7 +151,7 @@ module Import
       return false unless current
 
       same_minute?(current["created"], entry["created"]) &&
-        current["author"]["displayName"] == entry.dig("author", "displayName") &&
+        current["author"]["key"] == entry.dig("author", "key") &&
         !(current[:has_description] && entry_has_description?(entry))
     end
 
@@ -163,7 +163,7 @@ module Import
     def new_group_from(entry)
       items = entry["items"] || []
       { "created" => entry["created"],
-        "author" => { "displayName" => entry.dig("author", "displayName") },
+        "author" => { "displayName" => entry.dig("author", "displayName"), "key" => entry.dig("author", "key") },
         "items" => items.dup,
         has_description: entry_has_description?(entry) }
     end
@@ -208,7 +208,7 @@ module Import
     def convert_rich_text(description)
       return "" if description.blank?
 
-      Import::JiraWikiMarkupConverter.new(description, attachment_paths_by_name: @attachment_paths_by_name).convert
+      @markup_converter.convert(description)
     end
   end
 end

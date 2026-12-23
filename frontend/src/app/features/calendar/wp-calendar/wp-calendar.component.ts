@@ -405,7 +405,7 @@ export class WorkPackagesCalendarComponent extends UntilDestroyedMixin implement
     const changeset = this.workPackagesCalendar.updateDates(info, dragged);
 
     try {
-      const result = await this.halEditing.save(changeset);
+      const result = await this.halEditing.save(changeset, { loadForm: false });
       this.halNotification.showSave(result.resource, result.wasNew);
       this.reloadOnRefreshRequest();
     } catch (e) {

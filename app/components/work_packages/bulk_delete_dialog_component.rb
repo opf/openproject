@@ -71,7 +71,7 @@ module WorkPackages
     end
 
     def total_count
-      @total_count ||= work_package_ids.size + deleted_descendants.size
+      @total_count ||= work_package_ids.size + deletion_plan.deleted_descendants.size
     end
 
     def form_action
