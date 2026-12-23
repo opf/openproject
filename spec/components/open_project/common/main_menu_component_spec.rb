@@ -66,7 +66,10 @@ RSpec.describe OpenProject::Common::MainMenuComponent, type: :component do
   end
 
   def panel(caption, visible: true)
-    labeled_list(caption, visible:)
+    have_element(:section, visible:) do |section|
+      heading = section.find(:element, :h2, id: section["aria-labelledby"], visible: :all)
+      heading.text(:all).strip == caption
+    end
   end
 
   context "with a parent whose children are visible" do

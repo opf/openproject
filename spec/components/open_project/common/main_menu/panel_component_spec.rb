@@ -116,8 +116,9 @@ RSpec.describe OpenProject::Common::MainMenu::PanelComponent, type: :component d
     end
   end
 
-  it "renders link children in a group named by a visually hidden parent caption heading" do
-    expect(rendered_component).to have_selector(:role, "group", accessible_name: "Gantt charts", class: "op-sidebar-nav-list")
+  it "renders link children in a group without repeating the parent caption" do
+    expect(rendered_component).to have_selector(:role, "group", accessible_name: "Submenu", class: "op-sidebar-nav-list")
+    expect(rendered_component).to have_heading("Gantt charts", count: 1)
     expect(rendered_component).to have_no_element(:nav, visible: :all)
     expect(rendered_component).to have_no_css("section[aria-label], div[aria-label]", visible: :all)
     expect(rendered_component).to have_link("List child", href: "/list")
