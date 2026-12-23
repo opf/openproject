@@ -237,7 +237,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       }
     end
 
-    context "with a non-list field (no context_group)" do
+    context "with a non-list field" do
       let(:jira_field) do
         jira_field_for(name: "CF String",
                        schema: { "type" => "string",
@@ -251,17 +251,40 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       end
     end
 
-    context "with a list field and a context_group with projects" do
+    context "with a list field whose context group is limited to projects" do
       let(:jira_field) do
         jira_field_for(name: "CF List",
                        schema: { "type" => "option",
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:select" })
       end
 
-      it "appends the project keys to the name" do
-        name, = described_class.new(jira_field, context_group:).custom_field_settings
+      it "does not append the project keys to the name" do
+        name, = described_class.new(jira_field, allowed_values: context_group["allowedValues"]).custom_field_settings
         expect(name).to eq("CF List")
       end
+    end
+  end
+
+  describe "with an issue type name" do
+    let(:jira_field) do
+      jira_field_for(name: "Severity",
+                     schema: { "type" => "option",
+                               "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:select" })
+    end
+
+    it "appends it to the name" do
+      builder = described_class.new(jira_field, issuetype_name: "Bug")
+
+      expect(builder.custom_field_settings.first).to eq("Severity (Bug)")
+    end
+
+    it "only reuses a custom field for the same issue type" do
+      create(:list_wp_custom_field, name: "Severity", possible_values: %w[Low])
+      create(:list_wp_custom_field, name: "Severity (Story)", possible_values: %w[Low])
+      existing = create(:list_wp_custom_field, name: "Severity (Bug)", possible_values: %w[Low])
+      builder = described_class.new(jira_field, allowed_values: [{ "value" => "Low" }], issuetype_name: "Bug")
+
+      expect(builder.find_existing_custom_field).to eq(existing)
     end
   end
 
@@ -283,7 +306,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:select" })
       end
 
-      subject(:params) { described_class.new(jira_field, context_group:).custom_field_parameters }
+      subject(:params) { described_class.new(jira_field, allowed_values: context_group["allowedValues"]).custom_field_parameters }
 
       it "is not multi_value for a single-select field" do
         expect(params[:multi_value]).to be false
@@ -311,7 +334,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:radiobuttons" })
       end
 
-      subject(:params) { described_class.new(jira_field, context_group:).custom_field_parameters }
+      subject(:params) { described_class.new(jira_field, allowed_values: context_group["allowedValues"]).custom_field_parameters }
 
       it "is not multi_value (single-select)" do
         expect(params[:multi_value]).to be false
@@ -340,7 +363,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multiselect" })
       end
 
-      subject(:params) { described_class.new(jira_field, context_group:).custom_field_parameters }
+      subject(:params) { described_class.new(jira_field, allowed_values: context_group["allowedValues"]).custom_field_parameters }
 
       it { expect(params[:multi_value]).to be true }
       it { expect(params[:possible_values]).to eq(%w[Mouse Turtle]) }
@@ -393,7 +416,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect" })
       end
 
-      subject(:params) { described_class.new(jira_field, context_group:).custom_field_parameters }
+      subject(:params) { described_class.new(jira_field, allowed_values: context_group["allowedValues"]).custom_field_parameters }
 
       it "is multi_value" do
         expect(params[:multi_value]).to be true
@@ -450,19 +473,25 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:select" })
       end
       let(:builder) { described_class.new(jira_field) }
-      let(:cat_option) { instance_double(CustomOption, id: 1) }
-
-      before do
-        allow(custom_field).to receive(:value_of).with("Cat").and_return(cat_option)
-      end
+      let(:custom_field) { create(:list_wp_custom_field, possible_values: %w[Cat Dog]) }
+      let(:cat_option) { custom_field.custom_options.find_by!(value: "Cat") }
 
       it "looks up the option by value and returns it" do
         result = builder.convert_value({ "id" => "10141", "value" => "Cat" }, custom_field)
-        expect(result).to eq(cat_option)
+        expect(result).to eq(cat_option.id)
+      end
+
+      it "ignores the case of the option" do
+        expect(builder.convert_value({ "value" => "CAT" }, custom_field)).to eq(cat_option.id)
+      end
+
+      it "ignores options a project added for itself" do
+        create(:custom_option, custom_field:, value: "Bird", project: create(:project))
+
+        expect(builder.convert_value({ "value" => "Bird" }, custom_field)).to be_nil
       end
 
       it "returns nil when the option value is not found in the custom field" do
-        allow(custom_field).to receive(:value_of).with("Unknown").and_return(nil)
         result = builder.convert_value({ "value" => "Unknown" }, custom_field)
         expect(result).to be_nil
       end
@@ -476,25 +505,21 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multiselect" })
       end
       let(:builder) { described_class.new(jira_field) }
-      let(:mouse_option) { instance_double(CustomOption, id: 2) }
-      let(:turtle_option) { instance_double(CustomOption, id: 3) }
-
-      before do
-        allow(custom_field).to receive(:value_of).with("Mouse").and_return(mouse_option)
-        allow(custom_field).to receive(:value_of).with("Turtle").and_return(turtle_option)
-      end
+      let(:custom_field) { create(:list_wp_custom_field, multi_value: true, possible_values: %w[Mouse Turtle]) }
+      let(:mouse_option) { custom_field.custom_options.find_by!(value: "Mouse") }
+      let(:turtle_option) { custom_field.custom_options.find_by!(value: "Turtle") }
 
       it "looks up each option and returns an array" do
         raw = [{ "id" => "10145", "value" => "Mouse" }, { "id" => "10146", "value" => "Turtle" }]
         result = builder.convert_value(raw, custom_field)
-        expect(result).to eq([mouse_option, turtle_option])
+        expect(result).to eq([mouse_option.id, turtle_option.id])
       end
 
       it "filters out nil when an option value is not found" do
         allow(custom_field).to receive(:value_of).with("Gone").and_return(nil)
         raw = [{ "value" => "Mouse" }, { "value" => "Gone" }]
         result = builder.convert_value(raw, custom_field)
-        expect(result).to eq([mouse_option])
+        expect(result).to eq([mouse_option.id])
       end
     end
 
@@ -506,25 +531,21 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:labels" })
       end
       let(:builder) { described_class.new(jira_field) }
-      let(:label_a_option) { instance_double(CustomOption, id: 10) }
-      let(:label_b_option) { instance_double(CustomOption, id: 11) }
-
-      before do
-        allow(custom_field).to receive(:value_of).with("Label A").and_return(label_a_option)
-        allow(custom_field).to receive(:value_of).with("Label B").and_return(label_b_option)
-      end
+      let(:custom_field) { create(:list_wp_custom_field, multi_value: true, possible_values: ["Label A", "Label B"]) }
+      let(:label_a_option) { custom_field.custom_options.find_by!(value: "Label A") }
+      let(:label_b_option) { custom_field.custom_options.find_by!(value: "Label B") }
 
       it "looks up each plain string as a list option" do
         raw = ["Label A", "Label B"]
         result = builder.convert_value(raw, custom_field)
-        expect(result).to eq([label_a_option, label_b_option])
+        expect(result).to eq([label_a_option.id, label_b_option.id])
       end
 
       it "filters out plain strings not present as options" do
         allow(custom_field).to receive(:value_of).with("Gone").and_return(nil)
         raw = ["Label A", "Gone"]
         result = builder.convert_value(raw, custom_field)
-        expect(result).to eq([label_a_option])
+        expect(result).to eq([label_a_option.id])
       end
     end
 
@@ -595,7 +616,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                        ])
       end
       let(:context_group) { jira_field.payload["contextGroups"].first }
-      let(:builder) { described_class.new(jira_field, context_group:) }
+      let(:builder) { described_class.new(jira_field, allowed_values: context_group["allowedValues"]) }
       let(:hierarchy_cf) { create(:custom_field, :hierarchy, field_format: "hierarchy") }
 
       before do
@@ -679,24 +700,21 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect" })
       end
       let(:builder) { described_class.new(jira_field) }
-      let(:critical_option)          { instance_double(CustomOption, id: 1) }
-      let(:critical_security_option) { instance_double(CustomOption, id: 2) }
-      let(:major_option)             { instance_double(CustomOption, id: 3) }
-
-      before do
-        allow(custom_field).to receive(:value_of).with("Critical").and_return(critical_option)
-        allow(custom_field).to receive(:value_of).with("Critical / Security").and_return(critical_security_option)
-        allow(custom_field).to receive(:value_of).with("Major").and_return(major_option)
+      let(:custom_field) do
+        create(:list_wp_custom_field, multi_value: true, possible_values: ["Critical", "Critical / Security", "Major"])
       end
+      let(:critical_option) { custom_field.custom_options.find_by!(value: "Critical") }
+      let(:critical_security_option) { custom_field.custom_options.find_by!(value: "Critical / Security") }
+      let(:major_option) { custom_field.custom_options.find_by!(value: "Major") }
 
       it "extracts the parent + child chain as path-based list values" do
         raw = { "id" => "10150", "value" => "Critical", "child" => { "id" => "10151", "value" => "Security" } }
-        expect(builder.convert_value(raw, custom_field)).to eq([critical_option, critical_security_option])
+        expect(builder.convert_value(raw, custom_field)).to eq([critical_option.id, critical_security_option.id])
       end
 
       it "extracts a parent-only selection as a single-element array" do
         raw = { "id" => "10153", "value" => "Major" }
-        expect(builder.convert_value(raw, custom_field)).to eq([major_option])
+        expect(builder.convert_value(raw, custom_field)).to eq([major_option.id])
       end
     end
   end
@@ -719,7 +737,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect" },
                      context_groups: [context_group])
     end
-    let(:builder) { described_class.new(jira_field, context_group:) }
+    let(:builder) { described_class.new(jira_field, allowed_values: context_group["allowedValues"]) }
     let!(:hierarchy_cf) { create(:custom_field, :hierarchy) }
 
     before { builder.custom_field_post_processing(hierarchy_cf) }
@@ -749,18 +767,15 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
     let(:jira) { create(:jira) }
     let(:jira_import) { create(:jira_import, jira:, author: create(:user)) }
 
-    def list_builder(name: "Severity", values: %w[Low High], projects: [], needs_disambiguation: false,
-                     multi_value: false)
+    def list_builder(name: "Severity", values: %w[Low High], multi_value: false)
       schema = if multi_value
                  { "type" => "array", "items" => "option",
                    "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multiselect" }
                else
                  { "type" => "option", "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:select" }
                end
-      context_group = { "projects" => projects, "issuetypes" => [],
-                        "allowedValues" => values.map { |value| { "value" => value } } }
-      described_class.new(jira_field_for(name:, schema:, context_groups: [context_group]),
-                          context_group:, needs_disambiguation:, jira_import:)
+      allowed_values = values.map { |value| { "value" => value } }
+      described_class.new(jira_field_for(name:, schema:), allowed_values:, jira_import:)
     end
 
     def with_mode(mode)
@@ -780,15 +795,14 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
         expect(list_builder.find_existing_custom_field).to eq(existing)
       end
 
-      it "looks past a project-key disambiguation suffix on either side" do
-        existing = create(:list_wp_custom_field, name: "Severity (DYX)", possible_values: %w[Low High])
-        builder = list_builder(projects: %w[ABC], needs_disambiguation: true)
+      it "ignores the case of the options" do
+        existing = create(:list_wp_custom_field, name: "Severity", possible_values: %w[low HIGH])
 
-        expect(builder.find_existing_custom_field).to eq(existing)
+        expect(list_builder.find_existing_custom_field).to eq(existing)
       end
 
-      it "does not reuse the only candidate when its values are incompatible" do
-        create(:list_wp_custom_field, name: "Severity", possible_values: %w[Blocker])
+      it "does not reuse a candidate with another suffix" do
+        create(:list_wp_custom_field, name: "Severity (Bug)", possible_values: %w[Low High])
 
         expect(list_builder.find_existing_custom_field).to be_nil
       end
@@ -796,6 +810,12 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       it "does not reuse a candidate where another project added one of the needed options for itself" do
         existing = create(:list_wp_custom_field, name: "Severity", possible_values: %w[Low])
         create(:custom_option, custom_field: existing, value: "High", project: create(:project))
+
+        expect(list_builder.find_existing_custom_field).to be_nil
+      end
+
+      it "does not reuse the only candidate when its values are incompatible" do
+        create(:list_wp_custom_field, name: "Severity", possible_values: %w[Blocker])
 
         expect(list_builder.find_existing_custom_field).to be_nil
       end
@@ -820,9 +840,9 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
         expect(list_builder(multi_value: false).find_existing_custom_field).to be_nil
       end
 
-      it "picks the split that covers the needed values" do
+      it "picks the candidate that covers the needed values" do
         create(:list_wp_custom_field, name: "Severity", possible_values: %w[Red Green])
-        matching = create(:list_wp_custom_field, name: "Severity (DYX)", possible_values: %w[Low High Critical])
+        matching = create(:list_wp_custom_field, name: "Severity (2)", possible_values: %w[Low High Critical])
 
         expect(list_builder.find_existing_custom_field).to eq(matching)
       end
@@ -877,17 +897,17 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       end
     end
 
-    context "with two context groups of the same run" do
-      let!(:sibling) { create(:list_wp_custom_field, name: "Severity (DYX)", possible_values: %w[Low High]) }
+    context "with a custom field of another Jira field of the same run" do
+      let!(:sibling) { create(:list_wp_custom_field, name: "Severity", possible_values: %w[Low High]) }
 
       it "shares one custom field when their option sets are identical" do
-        builder = list_builder(values: %w[Low High], projects: %w[ABC], needs_disambiguation: true)
+        builder = list_builder(values: %w[Low High])
 
         expect(builder.find_existing_custom_field(run_custom_field_ids: [sibling.id])).to eq(sibling)
       end
 
-      it "keeps the split when the second group only needs a subset" do
-        builder = list_builder(values: %w[Low], projects: %w[ABC], needs_disambiguation: true)
+      it "does not share it when only a subset is needed" do
+        builder = list_builder(values: %w[Low])
 
         expect(builder.find_existing_custom_field(run_custom_field_ids: [sibling.id])).to be_nil
       end
@@ -948,9 +968,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       def hierarchy_builder(allowed_values)
         schema = { "type" => "option-with-child",
                    "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect" }
-        context_group = { "projects" => [], "issuetypes" => [], "allowedValues" => allowed_values }
-        described_class.new(jira_field_for(name: "Impact", schema:, context_groups: [context_group]),
-                            context_group:, jira_import:)
+        described_class.new(jira_field_for(name: "Impact", schema:), allowed_values:, jira_import:)
       end
 
       def hierarchy_cf_with(allowed_values)

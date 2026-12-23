@@ -72,37 +72,44 @@ module Import
       end
 
       def collect_custom_field_attributes(custom_field_registry, jira_issue, markup_converter:)
-        custom_field_registry.each_with_object({}) do |entry, attrs|
-          field_key = entry[:jira_field].origin_id
-          raw_value = jira_issue.payload["fields"][field_key]
-          next if raw_value.blank?
+        entries_for_issue(custom_field_registry, jira_issue).to_h do |entry|
+          raw_value = jira_issue.payload["fields"][entry[:jira_field].origin_id]
+          custom_field = entry[:custom_field]
 
-          context = find_context_for_issue(entry, jira_issue)
-          next unless context
-
-          custom_field = context[:custom_field]
-          attrs[custom_field.attribute_getter] =
-            context[:builder].convert_value(raw_value, custom_field, markup_converter:)
+          [custom_field.attribute_getter, entry[:builder].convert_value(raw_value, custom_field, markup_converter:)]
         end
       end
 
       def custom_fields_for_issue(custom_field_registry, jira_issue)
-        custom_field_registry.filter_map do |entry|
-          raw_value = jira_issue.payload["fields"][entry[:jira_field].origin_id]
-          next if raw_value.blank?
+        entries_for_issue(custom_field_registry, jira_issue).pluck(:custom_field).uniq
+      end
 
-          find_context_for_issue(entry, jira_issue)&.dig(:custom_field)
-        end.uniq
+      def entries_for_issue(custom_field_registry, jira_issue)
+        issuetype_id = jira_issue.payload.dig("fields", "issuetype", "id")
+
+        custom_field_registry.select do |entry|
+          jira_issue.payload["fields"][entry[:jira_field].origin_id].present? && entry[:option_set].for_issuetype?(issuetype_id)
+        end
       end
 
       def custom_fields_for_project(custom_field_registry, jira_project)
-        custom_field_registry.flat_map do |entry|
-          issue_scopes(entry[:jira_field]).filter_map do |project_key, jira_project_id, issuetype_id|
-            next unless jira_project_id == jira_project.id
+        custom_field_registry
+          .select { |entry| entry[:option_set].allowed_values_by_project.key?(jira_project.id) }
+          .pluck(:custom_field)
+          .uniq
+      end
 
-            find_context(entry, project_key, issuetype_id)&.dig(:custom_field)
-          end
-        end.uniq
+      # The values each list custom field has to offer in the project, as
+      # { custom_field => [value_id, ...] }. Several Jira fields can share one custom field, so their values add up.
+      def project_specific_value_ids(custom_field_registry, jira_project)
+        custom_field_registry.each_with_object({}) do |entry, value_ids|
+          custom_field = entry[:custom_field]
+          allowed_values = entry[:option_set].allowed_values_by_project[jira_project.id]
+          next if allowed_values.nil? || custom_field.project_specific_value_restriction.nil?
+
+          value_ids[custom_field] = value_ids.fetch(custom_field, []) |
+                                    entry[:builder].value_ids(custom_field, allowed_values)
+        end
       end
 
       def build_custom_field_registry
@@ -111,22 +118,43 @@ module Import
 
         Import::JiraField
           .where(jira_import_id: @jira_import.id, origin_id: jira_field_ids)
-          .flat_map { |jira_field| build_registry_entries_for_field(jira_field) }
+          .flat_map { |jira_field| build_registry_entries(jira_field) }
       end
 
       def collect_used_jira_field_ids
         issue_field_values_index[:used_keys].to_a
       end
 
-      def build_registry_entries_for_field(jira_field)
+      # A Jira field becomes one custom field, or several if its options differ by issue type (see OptionSets).
+      def build_registry_entries(jira_field)
         return [] if Import::JiraAgileFields::StoryPoints.field?(jira_field)
         return [] unless JiraImportCustomFieldBuilder.supported?(jira_field)
 
-        if string_array_field?(jira_field)
-          build_string_array_registry_entries(jira_field)
-        else
-          [{ jira_field:, contexts: build_contexts_for_field(jira_field) }]
-        end
+        option_sets(jira_field).map { |option_set| build_registry_entry(jira_field, option_set) }
+      end
+
+      def build_registry_entry(jira_field, option_set)
+        builder = JiraImportCustomFieldBuilder.new(
+          jira_field,
+          allowed_values: option_set.allowed_values,
+          issuetype_name: issuetype_names[option_set.exception_issuetype_id],
+          jira_import: @jira_import
+        )
+
+        { jira_field:, option_set:, builder:, custom_field: custom_field_for(jira_field, option_set, builder) }
+      end
+
+      def option_sets(jira_field)
+        JiraCustomField::OptionSets.new(
+          context_groups: string_array_field?(jira_field) ? [string_array_group(jira_field)] : context_groups(jira_field),
+          used_options: option_field?(jira_field) ? issue_option_values(jira_field) : [],
+          scopes: issue_scopes(jira_field)
+        ).to_a
+      end
+
+      def issuetype_names
+        @issuetype_names ||= Import::JiraIssueType.where(jira_import_id: @jira_import.id)
+                                                  .to_h { |issue_type| [issue_type.origin_id, issue_type.payload["name"]] }
       end
 
       def string_array_field?(jira_field)
@@ -140,89 +168,17 @@ module Import
           (schema["type"] == "array" && schema["items"] == "option")
       end
 
-      def build_string_array_registry_entries(jira_field)
-        allowed_values = Array(jira_field.payload["contextGroups"]).flat_map { |group| Array(group["allowedValues"]) }
-        allowed_values = issue_string_values(jira_field).reduce(allowed_values) do |values, string_value|
-          merge_allowed_value(values, { "value" => string_value })
-        end
-        contexts = [
-          build_context_entry(jira_field, { "projects" => [], "issuetypes" => [], "allowedValues" => allowed_values })
-        ]
-        [{ jira_field:, contexts: }]
+      def string_array_group(jira_field)
+        allowed_values = context_groups(jira_field).flat_map { |group| group["allowedValues"] }
+        allowed_values += issue_string_values(jira_field).map { { "value" => it } }
+
+        { "projects" => [], "issuetypes" => [], "allowedValues" => allowed_values }
       end
 
-      def build_contexts_for_field(jira_field)
-        groups = augmented_context_groups(jira_field)
-        if groups.present?
-          needs_disambiguation = groups.size > 1
-          groups.map { |group| build_context_entry(jira_field, group, needs_disambiguation:) }
-        else
-          [build_context_entry(jira_field, nil)]
-        end
-      end
-
-      def augmented_context_groups(jira_field)
-        groups = dup_context_groups(jira_field)
-        return groups unless option_field?(jira_field)
-
-        issue_options = issue_option_values(jira_field)
-        return groups if issue_options.empty?
-
-        groups << global_context_group if groups.empty?
-        issue_options.each { |option, scopes| add_option_to_context_groups(groups, option, scopes) }
-        groups
-      end
-
-      def dup_context_groups(jira_field)
+      def context_groups(jira_field)
         Array(jira_field.payload["contextGroups"]).map do |group|
           group.merge("allowedValues" => Array(group["allowedValues"]))
         end
-      end
-
-      def global_context_group
-        { "projects" => [], "issuetypes" => [], "allowedValues" => [] }
-      end
-
-      def add_option_to_context_groups(groups, option, scopes)
-        context_group_indexes(groups, scopes).each do |index|
-          group = groups[index]
-          group["allowedValues"] = merge_allowed_value(group["allowedValues"], option)
-        end
-      end
-
-      def context_group_indexes(groups, scopes)
-        scopes.map do |project_key, _jira_project_id, issuetype_id|
-          matching_context_group_index(groups, project_key, issuetype_id)
-        end.uniq
-      end
-
-      def merge_allowed_value(allowed_values, option)
-        label = option["value"].to_s.strip
-        return allowed_values if label.blank?
-
-        existing = allowed_values.find { |av| av["value"].to_s.strip == label }
-        return allowed_values + [build_allowed_value(label, option["child"])] if existing.nil?
-
-        merge_allowed_child(allowed_values, existing, option["child"])
-      end
-
-      def merge_allowed_child(allowed_values, existing, child)
-        return allowed_values if child.blank?
-
-        merged = existing.merge("children" => merge_allowed_value(Array(existing["children"]), child))
-        allowed_values.map { |av| av.equal?(existing) ? merged : av }
-      end
-
-      def build_allowed_value(label, child)
-        entry = { "value" => label }
-        entry["children"] = merge_allowed_value([], child) if child.present?
-        entry
-      end
-
-      def matching_context_group_index(groups, project_key, issuetype_id)
-        groups.index do |group|
-          scope_applies?(group["projects"], project_key) && scope_applies?(group["issuetypes"], issuetype_id)
-        end || 0
       end
 
       def issue_option_values(jira_field)
@@ -242,27 +198,15 @@ module Import
                                       Import::JiraCustomField::IssueValueIndex.scan(@jira_import)
       end
 
-      def build_context_entry(jira_field, context_group, needs_disambiguation: false)
-        builder = JiraImportCustomFieldBuilder.new(
-          jira_field,
-          context_group:,
-          needs_disambiguation:,
-          jira_import: @jira_import
-        )
-
-        custom_field = mapped_custom_field(jira_field, context_group) ||
-                       locked_find_or_create_custom_field(jira_field, builder)
-        record_custom_field_mapping(jira_field, context_group, custom_field)
-        {
-          projects: Array(context_group&.dig("projects")),
-          issuetypes: Array(context_group&.dig("issuetypes")),
-          custom_field:,
-          builder:
-        }
+      def custom_field_for(jira_field, option_set, builder)
+        key = [JiraCustomField::ContextSignature.key(option_set.allowed_values), *option_set.issuetype_ids].join(":")
+        custom_field = mapped_custom_field(jira_field, key) || locked_find_or_create_custom_field(jira_field, builder)
+        custom_field_mapping[jira_field.origin_id][key] = custom_field.id
+        custom_field
       end
 
-      def mapped_custom_field(jira_field, context_group)
-        id = stored_custom_field_mapping(jira_field)[context_signature_key(context_group)]
+      def mapped_custom_field(jira_field, key)
+        id = stored_custom_field_mapping(jira_field)[key]
         return if id.blank?
 
         custom_field = WorkPackageCustomField.find_by(id:)
@@ -285,16 +229,8 @@ module Import
         (jira_field.issue_values || {})["custom_fields"] || {}
       end
 
-      def context_signature_key(context_group)
-        JiraCustomField::ContextSignature.key(Array(context_group&.dig("allowedValues")))
-      end
-
-      def record_custom_field_mapping(jira_field, context_group, custom_field)
-        custom_field_mapping[jira_field.origin_id][context_signature_key(context_group)] = custom_field.id
-      end
-
       def custom_field_mapping
-        @custom_field_mapping ||= Hash.new { |hash, key| hash[key] = {} }
+        @custom_field_mapping ||= Hash.new { |hash, origin_id| hash[origin_id] = {} }
       end
 
       def store_custom_field_mapping
@@ -329,9 +265,21 @@ module Import
       def reuse_custom_field(custom_field, jira_field)
         with_log_context(jira_object_type: "customField", jira_object_id_or_name: custom_field.name) do
           Rails.logger.debug "Reusing custom field"
+          enable_project_specific_values(custom_field)
         end
         create_reference!(op_leg: custom_field, jira_leg: jira_field, jira_import: @jira_import, uses_existing: true)
         custom_field
+      end
+
+      # The block filter keeps all values available in the projects that already use the custom field.
+      def enable_project_specific_values(custom_field)
+        return unless custom_field.project_specific_values_supported?
+        return if custom_field.project_specific_value_restriction.present?
+
+        service_call = CustomFields::UpdateService
+                         .new(user: User.system, model: custom_field, contract_class: EmptyContract)
+                         .call(project_specific_value_restriction: "block")
+        raise service_call.message if service_call.failure?
       end
 
       def create_custom_field(jira_field, builder)
@@ -350,8 +298,9 @@ module Import
       def create_work_package_custom_field(error_name:, **params)
         with_log_context(jira_object_type: "customField", jira_object_id_or_name: params[:name]) do
           Rails.logger.debug "Creating custom field"
+          # EmptyContract is used to import the same data on every plan
           service_call = CustomFields::CreateService
-            .new(user: @system_user)
+            .new(user: @system_user, contract_class: EmptyContract)
             .call(type: "WorkPackageCustomField", is_required: false, is_for_all: false, **params)
           return service_call.result if service_call.success?
 
@@ -376,32 +325,6 @@ module Import
         )
         create_reference!(op_leg: custom_field, jira_leg: nil, jira_import: @jira_import, uses_existing: false)
         custom_field
-      end
-
-      def find_context_for_issue(entry, jira_issue)
-        find_context(entry,
-                     jira_issue.payload.dig("fields", "project", "key"),
-                     jira_issue.payload.dig("fields", "issuetype", "id"))
-      end
-
-      def find_context(entry, project_key, issuetype_id)
-        entry[:contexts].find do |ctx|
-          context_applies_to_project?(ctx, project_key) && context_applies_to_issuetype?(ctx, issuetype_id)
-        end || entry[:contexts].first
-      end
-
-      def context_applies_to_project?(context, project_key)
-        scope_applies?(context[:projects], project_key)
-      end
-
-      def context_applies_to_issuetype?(context, issuetype_id)
-        scope_applies?(context[:issuetypes], issuetype_id)
-      end
-
-      # An empty scope means "applies to all projects" / "applies to all issue types".
-      def scope_applies?(scope, value)
-        scope = Array(scope)
-        scope.empty? || scope.include?(value)
       end
 
       def lock_key

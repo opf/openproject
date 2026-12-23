@@ -111,6 +111,9 @@ module Import
               Import::JiraCreateProjectTypeVariantsJob
                 .set(good_job_labels: ["stage_7"])
                 .perform_later(jira_import.id, jira_project.id)
+              Import::JiraSetProjectCustomFieldValuesJob
+                .set(good_job_labels: ["stage_7"])
+                .perform_later(jira_import.id, jira_project.id)
             end
             Import::JiraCreateSprintsJob.set(good_job_labels: ["stage_7"]).perform_later(jira_import.id)
           end

@@ -503,65 +503,6 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
     end
   end
 
-  describe "multicheckboxes with multiple context groups and different multi-option sets per context" do
-    # Two context groups each have 2+ options (different sets) -> one list CF per context group.
-    let!(:jira_field) do
-      create(:jira_field, jira_import:,
-                          origin_id: "customfield_10285",
-                          payload: {
-                            "id" => "customfield_10285",
-                            "name" => "CF Multi-Context Checks",
-                            "schema" => {
-                              "type" => "array",
-                              "items" => "option",
-                              "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes",
-                              "customId" => 10285
-                            },
-                            "contextGroups" => [
-                              {
-                                "projects" => ["DPPP"], "issuetypes" => [],
-                                "allowedValues" => [{ "id" => "10200", "value" => "Alpha" },
-                                                    { "id" => "10201", "value" => "Beta" }]
-                              },
-                              {
-                                "projects" => ["ZBX"], "issuetypes" => [],
-                                "allowedValues" => [{ "id" => "10202", "value" => "Gamma" },
-                                                    { "id" => "10203", "value" => "Delta" }]
-                              }
-                            ]
-                          })
-    end
-    let!(:jira_issue) do
-      create(:jira_issue, jira_import:,
-                          origin_id: "10200",
-                          jira_project:,
-                          payload: issue_payload)
-    end
-
-    before { import_project }
-
-    it "creates one multi-value list CF per context group" do
-      cf_dyx = WorkPackageCustomField.find_by!(name: "CF Multi-Context Checks (DPPP)")
-      cf_zbx = WorkPackageCustomField.find_by!(name: "CF Multi-Context Checks (ZBX)")
-      expect(cf_dyx.field_format).to eq("list")
-      expect(cf_zbx.field_format).to eq("list")
-      expect(cf_dyx.multi_value).to be true
-      expect(cf_zbx.multi_value).to be true
-    end
-
-    it "populates each CF with its own set of options" do
-      cf_dyx = WorkPackageCustomField.find_by!(name: "CF Multi-Context Checks (DPPP)")
-      cf_zbx = WorkPackageCustomField.find_by!(name: "CF Multi-Context Checks (ZBX)")
-      expect(cf_dyx.custom_options.pluck(:value)).to contain_exactly("Alpha", "Beta")
-      expect(cf_zbx.custom_options.pluck(:value)).to contain_exactly("Gamma", "Delta")
-    end
-
-    it "sets the value using the issue's matching context CF" do
-      # The issue is from project DPPP and has 'Alpha' selected
-      expect(cf_value("CF Multi-Context Checks (DPPP)")).to contain_exactly("Alpha")
-    end
-  end
-
   describe "radiobuttons field (com.atlassian.jira.plugin.system.customfieldtypes:radiobuttons)" do
     # Jira value: single option object -> stored as a single-select (non-multi) list value.
     let!(:jira_field) do
@@ -614,64 +555,6 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
       type_variant = imported_wp.type_variant
       expect(type_variant.custom_fields.pluck(:name)).to include("CF Radio")
       expect(type.default_variant.custom_fields.pluck(:name)).not_to include("CF Radio")
-    end
-  end
-
-  describe "radiobuttons with multiple context groups (com.atlassian.jira.plugin.system.customfieldtypes:radiobuttons)" do
-    # Two context groups have different option sets -> one single-select list CF per context group.
-    let!(:jira_field) do
-      create(:jira_field, jira_import:,
-                          origin_id: "customfield_10291",
-                          payload: {
-                            "id" => "customfield_10291",
-                            "name" => "CF Radio Multi-Context",
-                            "schema" => {
-                              "type" => "option",
-                              "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:radiobuttons",
-                              "customId" => 10291
-                            },
-                            "contextGroups" => [
-                              {
-                                "projects" => ["DPPP"], "issuetypes" => [],
-                                "allowedValues" => [{ "id" => "10300", "value" => "North" },
-                                                    { "id" => "10301", "value" => "South" }]
-                              },
-                              {
-                                "projects" => ["ZBX"], "issuetypes" => [],
-                                "allowedValues" => [{ "id" => "10302", "value" => "East" },
-                                                    { "id" => "10303", "value" => "West" }]
-                              }
-                            ]
-                          })
-    end
-    let!(:jira_issue) do
-      create(:jira_issue, jira_import:,
-                          origin_id: "10200",
-                          jira_project:,
-                          payload: issue_payload)
-    end
-
-    before { import_project }
-
-    it "creates one single-select list CF per context group" do
-      cf_dyx = WorkPackageCustomField.find_by!(name: "CF Radio Multi-Context (DPPP)")
-      cf_zbx = WorkPackageCustomField.find_by!(name: "CF Radio Multi-Context (ZBX)")
-      expect(cf_dyx.field_format).to eq("list")
-      expect(cf_zbx.field_format).to eq("list")
-      expect(cf_dyx.multi_value).to be false
-      expect(cf_zbx.multi_value).to be false
-    end
-
-    it "populates each CF with its own set of options" do
-      cf_dyx = WorkPackageCustomField.find_by!(name: "CF Radio Multi-Context (DPPP)")
-      cf_zbx = WorkPackageCustomField.find_by!(name: "CF Radio Multi-Context (ZBX)")
-      expect(cf_dyx.custom_options.pluck(:value)).to contain_exactly("North", "South")
-      expect(cf_zbx.custom_options.pluck(:value)).to contain_exactly("East", "West")
-    end
-
-    it "sets the value using the issue's matching context CF" do
-      # The issue is from project DPPP and has 'North' selected
-      expect(cf_value("CF Radio Multi-Context (DPPP)")).to eq("North")
     end
   end
 
@@ -993,8 +876,8 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
     context "when no context group covers the issue's project key" do
       # The issue fixture reports project key DYX while the imported project's key is DPPP, so the
-      # issue falls back to the first context. The resolved custom field still has to be activated
-      # in the project or the work package would silently discard its value.
+      # context does not apply to the issue. The custom field still has to offer the issue's option and be
+      # activated in the project or the work package would silently discard its value.
       let!(:jira_field) do
         jira_list_field(id: "customfield_10264", name: "CF List",
                         schema: { "type" => "option",
@@ -1005,7 +888,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
       before { import_project }
 
-      it "puts the fallback custom field on the project's type variant and keeps the value" do
+      it "puts the custom field on the project's type variant and keeps the value" do
         cf = WorkPackageCustomField.find_by!(name: "CF List")
         expect(imported_wp.type_variant.custom_fields).to include(cf)
         expect(cf_value("CF List")).to eq("Cat")
@@ -1299,6 +1182,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
       set_up_project_for_work_packages
       Import::JiraCreateProjectJob.perform_now(jira_import.id, second_jira_project.id)
       Import::JiraCreateProjectTypeVariantsJob.perform_now(jira_import.id, second_jira_project.id)
+      Import::JiraSetProjectCustomFieldValuesJob.perform_now(jira_import.id, second_jira_project.id)
     end
 
     def import_both_projects

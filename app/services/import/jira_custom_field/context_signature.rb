@@ -35,8 +35,9 @@ module Import
 
       def of(allowed_values)
         Array(allowed_values).map do |allowed_value|
-          children = Array(allowed_value["children"]).pluck("value").compact.sort
-          children.any? ? "#{allowed_value['value']}:#{children.join(',')}" : allowed_value["value"]
+          label = OptionLabel.key(allowed_value["value"])
+          children = Array(allowed_value["children"]).pluck("value").compact.map { OptionLabel.key(it) }.sort
+          children.any? ? "#{label}:#{children.join(',')}" : label
         end.sort
       end
 

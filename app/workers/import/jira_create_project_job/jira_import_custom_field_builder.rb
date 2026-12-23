@@ -29,8 +29,8 @@
 
 module Import
   class JiraCreateProjectJob
-    # Builds OpenProject custom field definition(s) from a Jira custom field
-    # and an optional Jira "field context" group.
+    # Builds the OpenProject custom field definition from a Jira custom field and the options it
+    # allows in its Jira "field contexts".
     class JiraImportCustomFieldBuilder
       JIRA_SUPPORTED_FIELDS = [
         {
@@ -136,9 +136,8 @@ module Import
         "user" => "user"
       }.freeze
 
-      # Picks how a same-name candidate is matched when Jira Field Contexts have split one
-      # Jira field into several OP custom fields: `:subset` (needed values already covered) or
-      # `:exact` (identical option set).
+      # Picks how a same-name candidate is matched by its values: `:subset` (needed values already
+      # covered) or `:exact` (identical option set).
       VALUE_MATCH_MODE = :subset
 
       def self.supported?(jira_field)
@@ -150,12 +149,12 @@ module Import
         end
       end
 
-      attr_reader :jira_field, :context_group
+      attr_reader :jira_field, :allowed_values
 
-      def initialize(jira_field, context_group: nil, needs_disambiguation: false, jira_import: nil)
+      def initialize(jira_field, allowed_values: [], issuetype_name: nil, jira_import: nil)
         @jira_field = jira_field
-        @context_group = context_group
-        @needs_disambiguation = needs_disambiguation
+        @allowed_values = allowed_values
+        @issuetype_name = issuetype_name
         @jira_import = jira_import
         @import_name = default_cf_name
       end
@@ -175,12 +174,20 @@ module Import
       def custom_field_parameters
         case format
         when "list"
-          list_field_parameters
+          list_field_parameters.merge(project_specific_value_restriction: "allow")
+        when "hierarchy"
+          { project_specific_value_restriction: "allow" }
         when "user"
           { multi_value: jira_field_multi_value? }
         else
           {}
         end
+      end
+
+      # The ids of the custom field's values (list options or hierarchy items) that represent the given
+      # Jira allowed values. Hierarchy items are matched by their full path, which includes their ancestors.
+      def value_ids(custom_field, allowed_values)
+        value_ids_by_key(custom_field).values_at(*value_keys(allowed_values)).compact
       end
 
       # Converts a single raw Jira field value (as found in `issue.payload["fields"][field_key]`)
@@ -205,40 +212,12 @@ module Import
 
       private
 
-      def stable_base_name
-        jira_field.payload["name"]
-      end
-
       def default_cf_name
-        base_name = stable_base_name
-        project_keys = context_group_projects
-        return base_name if project_keys.empty? || !@needs_disambiguation
-
-        "#{base_name} (#{project_keys.join(', ')})"
-      end
-
-      def context_group_projects
-        Array(@context_group&.dig("projects"))
-      end
-
-      def context_group_allowed_values
-        Array(@context_group&.dig("allowedValues"))
+        name = jira_field.payload["name"]
+        @issuetype_name ? "#{name} (#{@issuetype_name})" : name
       end
 
       def list_field_parameters
-        # In Jira DC, a single custom field can be bound to different allowed-values sets via
-        # per-project and per-issuetype Field Contexts. Each distinct option set becomes its
-        # own OP custom field, so one `JiraField` can produce several OP CFs. A context group
-        # is a hash of the shape:
-        #
-        #     {
-        #       "projects"      => ["DYX", "ABC"],   # Jira project keys sharing this option set
-        #       "issuetypes"    => ["10100"],        # Jira issue type ids sharing this option set
-        #       "allowedValues" => [{ "value" => "Low" }, ...]
-        #     }
-        #
-        # An empty `projects` / `issuetypes` array means the context applies to all projects /
-        # all issue types (used for non-list fields too, where no context discrimination exists).
         params = { multi_value: jira_field_multi_value? }
         options = list_field_option_values
         params[:possible_values] = options if options.any?
@@ -252,8 +231,7 @@ module Import
         schema["type"] == "array" && JIRA_ARRAY_ITEMS_TO_OP_FORMAT.key?(schema["items"])
       end
 
-      def list_field_option_values
-        allowed = context_group_allowed_values
+      def list_field_option_values(allowed = allowed_values)
         if cascading_select_as_list?
           flatten_cascading_allowed_values(allowed)
         else
@@ -284,7 +262,7 @@ module Import
       end
 
       def candidate_custom_fields
-        CustomFieldNames.candidates(stable_base_name)
+        CustomFieldNames.candidates(@import_name).select { |cf| CustomFieldNames.same_field?(cf.name, @import_name) }
       end
 
       def compatible_candidates
@@ -300,11 +278,7 @@ module Import
       def best_matching_candidate(candidates, run_custom_field_ids)
         return best_value_bearing_candidate(candidates, run_custom_field_ids) if value_bearing_format?
 
-        CustomFieldNames.best_match(candidates, import_names)
-      end
-
-      def import_names
-        [@import_name, stable_base_name].uniq
+        CustomFieldNames.best_match(candidates, @import_name)
       end
 
       def value_bearing_format?
@@ -312,7 +286,7 @@ module Import
       end
 
       def best_value_bearing_candidate(candidates, run_custom_field_ids)
-        needed = needed_value_labels.to_set
+        needed = value_keys(allowed_values).to_set
         return nil if needed.empty?
 
         same_run, other_runs = candidates.partition { |cf| run_custom_field_ids.include?(cf.id) }
@@ -322,34 +296,42 @@ module Import
       def match_by_mode(candidates, needed)
         case VALUE_MATCH_MODE
         when :exact then exact_match(candidates, needed)
-        else candidates.find { |cf| needed.subset?(existing_value_labels(cf).to_set) }
+        else candidates.find { |cf| needed.subset?(existing_value_keys(cf)) }
         end
       end
 
       def exact_match(candidates, needed)
-        candidates.find { |cf| existing_value_labels(cf).to_set == needed }
+        candidates.find { |cf| existing_value_keys(cf) == needed }
       end
 
-      def needed_value_labels
-        format == "hierarchy" ? flatten_cascading_allowed_values(context_group_allowed_values) : list_field_option_values
+      def value_keys(allowed_values)
+        labels = if format == "hierarchy"
+                   flatten_cascading_allowed_values(allowed_values)
+                 else
+                   list_field_option_values(allowed_values)
+                 end
+        labels.map { option_key(it) }.uniq
+      end
+
+      def existing_value_keys(custom_field)
+        value_ids_by_key(custom_field).keys.compact_blank.to_set
       end
 
       # Leaves out values a project added for itself, as they are not available in the imported projects.
-      def existing_value_labels(custom_field)
-        labels = if format == "hierarchy"
-                   hierarchy_labels(custom_field)
-                 else
-                   custom_field.custom_options.where(project_id: nil).pluck(:value)
-                 end
-        labels.map { |label| option_label(label) }.compact_blank
+      def value_ids_by_key(custom_field)
+        return hierarchy_item_ids_by_key(custom_field) if format == "hierarchy"
+
+        custom_field.custom_options.where(project_id: nil).pluck(:value, :id).to_h { |value, id| [option_key(value), id] }
       end
 
-      def hierarchy_labels(custom_field)
+      def hierarchy_item_ids_by_key(custom_field)
         root = custom_field.hierarchy_root
-        return [] if root.nil?
+        return {} if root.nil?
 
-        root.descendants_preordered.where(project_id: nil).map(&:ancestry_path)
+        root.descendants_preordered.where(project_id: nil).to_h { |item| [option_key(item.ancestry_path), item.id] }
       end
+
+      def option_key(label) = JiraCustomField::OptionLabel.key(label)
 
       def unique_custom_field_name
         CustomFieldNames.unique_name(@import_name)
@@ -388,19 +370,22 @@ module Import
       end
 
       def convert_cascading_list_value(raw_value, custom_field)
-        extract_cascading_chain(raw_value).filter_map { |label| custom_field.value_of(label) }
+        extract_cascading_chain(raw_value).filter_map { |label| list_option_id(label, custom_field) }
       end
 
       def convert_array_list_value(raw_value, custom_field)
         raw_value.filter_map do |c_value|
-          label = extract_list_label(c_value)
-          custom_field.value_of(label)
+          list_option_id(extract_list_label(c_value), custom_field)
         end
       end
 
       def convert_single_list_value(raw_value, custom_field)
-        label = extract_list_label(raw_value)
-        custom_field.value_of(label)
+        list_option_id(extract_list_label(raw_value), custom_field)
+      end
+
+      def list_option_id(label, custom_field)
+        @list_option_ids ||= value_ids_by_key(custom_field)
+        @list_option_ids[option_key(label)]
       end
 
       def extract_list_label(value)
@@ -423,7 +408,7 @@ module Import
         root = custom_field.hierarchy_root
         return unless root
 
-        context_group_allowed_values.each do |parent_option|
+        allowed_values.each do |parent_option|
           insert_hierarchy_option(root, parent_option)
         end
       end
@@ -462,7 +447,7 @@ module Import
         root = custom_field.hierarchy_root
         return unless root
 
-        parent_item = root.children.find_by(label: option_label(raw_value["value"]))
+        parent_item = find_hierarchy_child(root, raw_value)
         return unless parent_item
 
         find_hierarchy_child(parent_item, raw_value["child"])&.id || parent_item.id
@@ -471,7 +456,7 @@ module Import
       def find_hierarchy_child(parent_item, child_data)
         return unless child_data.is_a?(Hash) && child_data["value"].present?
 
-        parent_item.children.find_by(label: option_label(child_data["value"]))
+        parent_item.children.with_label_ignoring_case(option_label(child_data["value"])).first
       end
 
       def find_field_user(jira_user_key)

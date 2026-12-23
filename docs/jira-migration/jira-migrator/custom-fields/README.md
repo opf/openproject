@@ -119,31 +119,36 @@ Users are only imported if they are referenced elsewhere on an imported issue (a
 In Jira Data Center, a single custom field can have different allowed values in different projects or for different issue types, via **Field Contexts**. 
 The migrator handles this as follows:
 
-- Each distinct set of allowed values becomes a **separate OpenProject custom field**.
-- If multiple context groups are detected for one Jira field, each resulting custom field is named `<FieldName> (<ProjectKeys>)` to disambiguate, e.g. `Severity (ABC, DEF)` if a context covers several projects.
-- If all contexts share the same allowed values, a single custom field is created without a project suffix.
-- Context names are not available via the API.
-  The migrator uses project keys as suffixes to disambiguate contexts, but the original context names are not preserved.
+- The field becomes a **single OpenProject custom field** that holds the options of all contexts, and each imported project only offers the 
+  options it has in Jira. The migrator uses [project-specific values](../../../system-admin-guide/manage-work-packages/work-package-custom-fields/#project-specific-values-enterprise-add-on) for this, on every plan. Changing them after the migration requires the Enterprise add-on.
+- New custom fields use the **Allow filter**, so projects that start using them later have no options until you activate them there.
+- **Options that differ by issue type within a project:** The options most issue types have in common are imported into a custom field with the 
+  original name. Each issue type with other options gets its own custom field named `<FieldName> (<IssueType>)`, e.g. `Severity` and 
+  `Severity (Bug)`. Each type only shows its own custom field. This applies to all projects of the import run.
+- Options that differ only in upper and lower case (e.g. `Low` and `low`) are treated as the same option. The first spelling found is used.
+- Context names are not available via the API, so the original context names are not preserved.
 
-During issue import, each issue is matched to the context whose projects and issue types fit. 
-If no context matches, the first available context is used as a fallback so no data is silently lost. 
-The custom field an issue resolves to is added to that issue's type (in the "Jira import" group of the type's form), whether it was matched or used as a fallback. This also applies to existing OpenProject types that the import reuses.
+If an issue holds an option that its context does not offer, the option is made available in the issue's project, so no data is silently lost. 
+The custom field is added to the type of each issue that has a value for it (in the "Jira import" group of the type's form). This also applies to existing OpenProject types that the import reuses.
 
 ### Deduplication with existing custom fields
 
 If an OpenProject custom field with the same name and format already exists (from a previous import run or created manually), 
 the migrator reuses it instead of creating a duplicate. The existing custom field is linked to the import and its values are preserved.
+If it is a **List** or **Hierarchy** field that offers all values in all projects, the migrator switches it to the **Block filter** 
+and blocks the values the imported projects do not have in Jira. Nothing changes for other projects.
 
 If a name collision exists but the formats differ, the migrator appends a numeric suffix to the new field name (e.g., `My Field (2)`).
 Such a numeric suffix is disregarded when the migrator looks for a field to reuse, so a later run reuses `My Field (2)`
-instead of creating `My Field (3)`. Only a numeric suffix is treated this way - the project-key suffixes described under
+instead of creating `My Field (3)`. Only a numeric suffix is treated this way - the issue type suffixes described under
 [Field contexts](#field-contexts) stay part of the name.
 
 For **Hierarchy** and **List** fields, deduplication is attempted but not guaranteed because option lists may differ. 
-A new custom field with a numeric suffix may be created for these types.
+A new custom field with a numeric suffix may be created for these types. In particular, an existing field that lacks 
+an option needed by the import is not extended.
 
 This is a separate mechanism from the option merging described under [Field contexts](#field-contexts) above, which only
-combines identical option sets *within a single import run*. Deduplication decides whether to reuse a field that already
+works *within a single import run*. Deduplication decides whether to reuse a field that already
 exists before that run starts; it does not retroactively affect how contexts were grouped during the run itself.
 
 ## Custom fields you see in OpenProject but not on the Jira issue

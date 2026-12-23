@@ -271,11 +271,12 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
                               payload: { "id" => "10012", "key" => "DPPP", "name" => "Demo project" })
       end
 
-      it "enqueues one create versions and one create type variants job per selected project and one create sprints job" do
+      it "enqueues the project setup jobs once per selected project and one create sprints job" do
         run_callback
 
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectVersionsJob").count).to eq(1)
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectTypeVariantsJob").count).to eq(1)
+        expect(GoodJob::Job.where(job_class: "Import::JiraSetProjectCustomFieldValuesJob").count).to eq(1)
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateSprintsJob").count).to eq(1)
       end
 
@@ -284,6 +285,7 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
 
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectVersionsJob").last.labels).to include("stage_7")
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectTypeVariantsJob").last.labels).to include("stage_7")
+        expect(GoodJob::Job.where(job_class: "Import::JiraSetProjectCustomFieldValuesJob").last.labels).to include("stage_7")
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateSprintsJob").last.labels).to include("stage_7")
       end
     end
