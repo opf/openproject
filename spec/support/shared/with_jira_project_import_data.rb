@@ -54,6 +54,15 @@ RSpec.shared_context "with jira project import data" do
            payload: jira_project_payload)
   end
 
+  # Adds statuses to the Jira workflow of the project's issue type, given as { name => status category }.
+  def add_workflow_statuses(issue_type_id, categories_by_name)
+    ids = categories_by_name.map do |name, category|
+      payload = { "name" => name, "statusCategory" => { "key" => category } }
+      create(:jira_status, jira_import:, origin_id: (20000 + Import::JiraStatus.count).to_s, payload:).origin_id
+    end
+    jira_import.update!(selected: { "workflow_status_ids" => { jira_project_id => { issue_type_id => ids } } })
+  end
+
   def create_project_role
     Import::JiraCreateProjectRoleJob.perform_now(jira_import.id)
   end
@@ -150,7 +159,7 @@ RSpec.shared_context "with a jira demo issue" do
     create(:jira_status,
            jira_import:,
            origin_id: "3",
-           payload: { "id" => "3", "name" => "In Progress" })
+           payload: { "id" => "3", "name" => "In Progress", "statusCategory" => { "key" => "indeterminate" } })
   end
 
   let!(:jira_priority) do

@@ -58,34 +58,37 @@ module Import
       issues_count = 0
       status_ids = []
       issue_type_ids = []
+      workflow_status_ids = {}
 
       projects.each do |project|
-        project_issues_count, project_status_ids, project_issue_type_ids =
+        project_issues_count, project_workflow_status_ids =
           collect_project_metadata(client, project["id"], project["key"])
 
-        issue_type_ids = issue_type_ids.concat(project_issue_type_ids).uniq
-        status_ids = status_ids.concat(project_status_ids).uniq
+        issue_type_ids |= project_workflow_status_ids.keys
+        status_ids |= project_workflow_status_ids.values.flatten
+        workflow_status_ids[project["id"]] = project_workflow_status_ids
         issues_count += project_issues_count
       end
 
       {
         "issues_count" => issues_count,
         "status_ids" => status_ids,
-        "issue_type_ids" => issue_type_ids
+        "issue_type_ids" => issue_type_ids,
+        "workflow_status_ids" => workflow_status_ids
       }
     end
 
     def collect_project_metadata(client, project_id, project_key)
       with_log_context(jira_object_type: "project", jira_object_id_or_name: project_key) do
         Rails.logger.debug "Fetching meta data for project"
-        project_statuses = client.project_statuses(project_id)
-        project_issue_type_ids = project_statuses.pluck("id")
-        project_status_ids = project_statuses.flat_map { |type| type["statuses"].map { |status| status["id"] } }
+        project_workflow_status_ids = client.project_statuses(project_id).to_h do |type|
+          [type["id"], type["statuses"].pluck("id")]
+        end
 
         result = client.issues(jql: "project = '#{project_id}'", max_results: 0)
         project_issues_count = result["total"]
 
-        [project_issues_count, project_status_ids, project_issue_type_ids]
+        [project_issues_count, project_workflow_status_ids]
       end
     end
 

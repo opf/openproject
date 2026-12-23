@@ -50,6 +50,23 @@ RSpec.describe Import::JiraCreateStatusesJob do
         .to not_change(Status, :count).and(not_change { references.pluck(:uses_existing) })
     end
 
+    it "also creates the statuses of the issue type's Jira workflow that no issue has" do
+      add_workflow_statuses("10004", "To Do" => "new", "Done" => "done")
+
+      described_class.perform_now(jira_import.id)
+
+      expect(references.map { [it.op_leg.name, it.op_leg.category] })
+        .to contain_exactly(["In Progress", "in_progress"], ["To Do", "to_do"], ["Done", "closed"])
+    end
+
+    it "leaves out the statuses of issue types without issues" do
+      add_workflow_statuses("10005", "Backlog" => "new")
+
+      described_class.perform_now(jira_import.id)
+
+      expect(references.map { it.op_leg.name }).to eq(["In Progress"])
+    end
+
     context "when a status with the same name already exists in a different case" do
       let!(:existing_status) { create(:status, name: "IN PROGRESS") }
 
@@ -79,9 +96,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
     end
 
     context "when Jira status category is 'new'" do
-      let(:jira_issue_payload) do
-        super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "new" }
-      end
+      before { jira_status.update!(payload: jira_status.payload.merge("statusCategory" => { "key" => "new" })) }
 
       it "creates status with to_do category" do
         described_class.perform_now(jira_import.id)
@@ -91,9 +106,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
     end
 
     context "when Jira status category is 'done'" do
-      let(:jira_issue_payload) do
-        super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "done" }
-      end
+      before { jira_status.update!(payload: jira_status.payload.merge("statusCategory" => { "key" => "done" })) }
 
       it "creates status with closed category" do
         described_class.perform_now(jira_import.id)
@@ -104,9 +117,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
     end
 
     context "when Jira status category is 'undefined'" do
-      let(:jira_issue_payload) do
-        super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "undefined" }
-      end
+      before { jira_status.update!(payload: jira_status.payload.merge("statusCategory" => { "key" => "undefined" })) }
 
       it "creates status with nil category" do
         described_class.perform_now(jira_import.id)
@@ -124,6 +135,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
       end
 
       before do
+        jira_status.update!(payload: { "id" => "3", "name" => "Done", "statusCategory" => { "key" => "done" } })
         payload = jira_issue_payload.deep_dup.tap do |p|
           p["id"] = "10406"
           p["key"] = "DPPP-7"
@@ -137,6 +149,14 @@ RSpec.describe Import::JiraCreateStatusesJob do
 
         expect(references.map { [it.op_leg.name, it.jira_leg] })
           .to contain_exactly(["Done - Fixed", jira_status], ["Done - Won't Fix", jira_status])
+      end
+
+      it "also creates the status of the Jira workflow without a resolution" do
+        jira_import.update!(selected: { "workflow_status_ids" => { jira_project_id => { "10004" => ["3"] } } })
+
+        described_class.perform_now(jira_import.id)
+
+        expect(references.map { it.op_leg.name }).to contain_exactly("Done", "Done - Fixed", "Done - Won't Fix")
       end
 
       context "when the import is configured to exclude resolution fields" do

@@ -42,6 +42,7 @@ module Import
       @jira_import = Import::JiraImport.find(jira_import_id)
       jira_project = Import::JiraProject.find(jira_project_id)
       @project = @jira_import.find_op_leg!(jira_project)
+      @type_statuses = Import::JiraTypeStatuses.new(@jira_import, jira_project:)
       @variants_service = Import::JiraTypeVariants::ApplyService.new(user: User.system, jira_import: @jira_import)
 
       used_types(jira_project_id).each do |type|
@@ -64,27 +65,43 @@ module Import
       service_call = @variants_service.call(type:, project: @project)
       raise service_call.message if service_call.failure?
 
-      allow_all_status_transitions(service_call.result)
+      set_up_workflow(type, service_call.result.workflow_id)
     end
 
-    # Loads its own role and workflow because BulkUpdateService leaves every transition it builds on the ones it's given.
-    # For more context, see https://community.openproject.org/wp/JIM-366.
-    def allow_all_status_transitions(variant)
-      role = Role.find_by!(name: "JiraMember")
-      workflow = Workflow.find(variant.workflow_id)
+    def set_up_workflow(type, workflow_id)
+      workflow = Workflow.find(workflow_id)
+      set_default_status(workflow, @type_statuses.default_for_type(type.name))
+      allow_transitions(workflow_id, @type_statuses.for_type(type.name) | [workflow.default_status])
+    end
 
-      service_call = Workflows::BulkUpdateService
-                       .new(role:, workflow:, tab: "always")
-                       .call(all_status_transitions)
+    # Without a status that can be the default, the workflow keeps the one copied from the type.
+    def set_default_status(workflow, default_status)
+      return unless default_status
+
+      service_call = Workflows::UpdateService
+                       .new(user: User.system, model: workflow)
+                       .call(default_status_id: default_status.id)
 
       raise service_call.message if service_call.failure?
     end
 
-    def all_status_transitions
-      status_ids = Status.pluck(:id)
-      to_every_status = status_ids.index_with { ["always"] }
+    # Loads its own role and workflow because BulkUpdateService leaves every transition it builds on the ones it's given.
+    # For more context, see https://community.openproject.org/wp/JIM-366.
+    def allow_transitions(workflow_id, statuses)
+      role = Role.find_by!(name: "JiraMember")
+      workflow = Workflow.find(workflow_id)
 
-      status_ids.index_with { to_every_status }
+      service_call = Workflows::BulkUpdateService
+                       .new(role:, workflow:, tab: "always")
+                       .call(transitions_between(statuses))
+
+      raise service_call.message if service_call.failure?
+    end
+
+    def transitions_between(statuses)
+      to_every_status = statuses.map(&:id).index_with { ["always"] }
+
+      to_every_status.transform_values { to_every_status }
     end
   end
 end

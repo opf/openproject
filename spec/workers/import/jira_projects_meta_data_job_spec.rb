@@ -34,6 +34,21 @@ RSpec.describe Import::JiraProjectsMetaDataJob do
 
   let(:jira_import) { create(:jira_import, jira: create(:jira), author:, projects: [{ "id" => "10000", "key" => "DPPP" }]) }
 
+  it "stores the counts and the workflow statuses of each project's issue types" do
+    client = instance_double(Import::JiraClient, issues: { "total" => 7 })
+    allow(client).to receive(:project_statuses).with("10000").and_return(
+      [{ "id" => "10001", "statuses" => [{ "id" => "1" }, { "id" => "3" }] },
+       { "id" => "10002", "statuses" => [{ "id" => "3" }] }]
+    )
+
+    expect(described_class.new.collect_metadata(client, jira_import.projects)).to eq(
+      "issues_count" => 7,
+      "status_ids" => %w[1 3],
+      "issue_type_ids" => %w[10001 10002],
+      "workflow_status_ids" => { "10000" => { "10001" => %w[1 3], "10002" => %w[3] } }
+    )
+  end
+
   context "when Jira cannot be reached" do
     let(:jira_client) { instance_double(Import::JiraClient) }
 

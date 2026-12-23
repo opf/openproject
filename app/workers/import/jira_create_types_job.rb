@@ -39,6 +39,7 @@ module Import
 
     def perform(jira_import_id)
       @jira_import = Import::JiraImport.find(jira_import_id)
+      @type_statuses = Import::JiraTypeStatuses.new(@jira_import)
 
       used_issue_types.each do |origin_id, name|
         with_log_context(jira_object_id_or_name: name) do
@@ -67,23 +68,17 @@ module Import
     end
 
     def create_type(name)
-      raise no_default_status_error(name) unless default_status_id
+      default_status = @type_statuses.default_for_type(name)
+      raise no_default_status_error(name) unless default_status
 
-      service_call = WorkPackageTypes::CreateService.new(user: User.system).call(name:, default_status_id:)
+      service_call = WorkPackageTypes::CreateService.new(user: User.system).call(name:, default_status_id: default_status.id)
       raise service_call.message unless service_call.success?
 
       service_call.result
     end
 
-    def default_status_id
-      @default_status_id ||= begin
-        imported = @jira_import.op_legs(Status).where(is_readonly: false)
-        (imported.to_do.first || imported.first)&.id
-      end
-    end
-
     def no_default_status_error(type)
-      statuses = @jira_import.op_legs(Status).order(:position).map { "\"#{it.name}\"" }.join(", ")
+      statuses = @type_statuses.for_type(type).map { "\"#{it.name}\"" }.join(", ")
       I18n.t("admin.jira.run.readonly_statuses_only", type:, statuses:)
     end
 
