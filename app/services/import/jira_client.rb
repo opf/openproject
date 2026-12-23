@@ -389,12 +389,8 @@ module Import
       get("/rest/api/2/project/#{project_id_or_key}/statuses")
     end
 
-    def project(project_id_or_key, expand:, properties:)
-      get("/rest/api/2/project/#{project_id_or_key}", params:
-        {
-          expand:,
-          properties:
-        })
+    def project(project_id_or_key)
+      get("/rest/api/2/project/#{project_id_or_key}")
     end
 
     def boards(project_id_or_key:, start_at: 0, max_results: AGILE_PAGE_SIZE)

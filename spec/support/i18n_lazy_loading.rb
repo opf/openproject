@@ -37,7 +37,6 @@ return if ENV["CI"]
 # instead of loading them for all locales.
 require "i18n/backend/lazy_loadable"
 
-# Need to make LocaleExtractor recognize our js-<locale>.yaml file format
 class I18n::Backend::LocaleExtractor
   def self.locale_from_path(path)
     name = File.basename(path, ".*")
@@ -45,7 +44,10 @@ class I18n::Backend::LocaleExtractor
 
     return if locale.nil?
 
-    locale.delete_prefix("js-").delete_suffix(".seeders").to_sym
+    locale
+      .delete_prefix("js-")
+      .delete_prefix("okcomputer.") # okcomputer provides its own okcomputer.en.yml translation file
+      .delete_suffix(".seeders").to_sym
   end
 end
 
