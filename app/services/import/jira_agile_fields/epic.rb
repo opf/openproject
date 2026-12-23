@@ -33,9 +33,17 @@ module Import
       EPIC_NAME_SCHEMA = "com.pyxis.greenhopper.jira:gh-epic-label"
 
       def self.from_client(jira_client)
-        new(jira_client.fields
+        keys = jira_client.fields
               .select { |field| field.dig("schema", "custom") == EPIC_NAME_SCHEMA }
-              .pluck("id"))
+              .pluck("id")
+        new(keys)
+      end
+
+      def self.from_staged_fields(jira_import)
+        keys = Import::JiraField.where(jira_import:)
+            .where("payload #>> '{schema,custom}' = ?", EPIC_NAME_SCHEMA)
+            .pluck(:origin_id)
+        new(keys)
       end
 
       def initialize(keys)

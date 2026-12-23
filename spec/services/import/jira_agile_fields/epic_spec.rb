@@ -58,6 +58,40 @@ RSpec.describe Import::JiraAgileFields::Epic do
     end
   end
 
+  describe ".from_staged_fields" do
+    shared_let(:author) { create(:user) }
+    let(:jira_import) { create(:jira_import, jira:, author:) }
+    let(:other_jira_import) { create(:jira_import, jira:, author:) }
+    let(:service) { described_class.from_staged_fields(jira_import) }
+
+    subject(:keys) { service.instance_variable_get(:@keys) }
+
+    it "returns a service instance with the keys of the staged import's epic name fields" do
+      create(:jira_field, jira_import:, origin_id: "cf1", payload: {
+               "id" => "cf1", "name" => "Epic Name",
+               "schema" => { "type" => "string", "custom" => "com.pyxis.greenhopper.jira:gh-epic-label" }
+             })
+      create(:jira_field, jira_import:, origin_id: "cf2", payload: {
+               "id" => "cf2", "name" => "エピック名",
+               "schema" => { "type" => "string", "custom" => "com.pyxis.greenhopper.jira:gh-epic-label" }
+             })
+      create(:jira_field, jira_import:, origin_id: "cf3", payload: {
+               "id" => "cf3", "name" => "Epic Name",
+               "schema" => { "type" => "string" }
+             })
+      create(:jira_field, jira_import: other_jira_import, origin_id: "cf4", payload: {
+               "id" => "cf4", "name" => "Epic Name",
+               "schema" => { "type" => "string", "custom" => "com.pyxis.greenhopper.jira:gh-epic-label" }
+             })
+      create(:jira_field, jira_import:, origin_id: "cf5", payload: {
+               "id" => "cf5", "name" => "Epic Name",
+               "schema" => { "type" => "string", "custom" => "gh-epic-label" }
+             })
+      expect(service).to be_a(described_class)
+      expect(keys).to contain_exactly("cf1", "cf2")
+    end
+  end
+
   describe "#epic_issues" do
     shared_let(:jira_import) { create(:jira_import, jira:, author: create(:user)) }
     shared_let(:jira_project) { create(:jira_project, jira_import:) }
