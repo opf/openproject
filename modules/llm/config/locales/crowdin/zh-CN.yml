@@ -211,6 +211,10 @@ zh-CN:
       toggle_automatic_indexing:
         disabled: 已禁用“%{title}”的自动索引。
         enabled: 已启用“%{title}”的自动索引。
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: 需要开启 LLM 功能并将其连接到推理提供商。请先在此处设置。
       form:

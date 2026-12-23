@@ -570,7 +570,7 @@ es:
         journal_internal: Diario interno
         labels: Etiquetas
         notify: Notificar
-        observed_in_versions: Ovservado en versiones
+        observed_in_versions: Observado en versiones
         origin: Origen
         origin_host: Host de origen
         origin_id: ID de origen
@@ -1679,7 +1679,6 @@ es:
           '
         description: El Migrador de Jira está actualmente en fase beta. Se admiten las versiones 8.x, 9.x, 10.x y 11.x de Jira Server/Data Center. Jira 8 requiere autenticación básica. Las instancias en la nube no son compatibles en este momento.
         title: Beta - ¡Pruébelo!
-      basic_auth_password_deleted: La contraseña de autenticación básica se ha eliminado correctamente.
       blank:
         description: Configure un host de Jira para comenzar a importar elementos desde Jira a esta instancia de OpenProject.
         title: Aún no se han configurado los hosts de Jira
@@ -1691,7 +1690,7 @@ es:
         connection_timeout: 'La conexión con el servidor de Jira ha expirado: %{message}'
         parse_error: 'Error al analizar la respuesta de la API de Jira: %{message}'
         ssl_error: 'Error SSL al conectarse al servidor de Jira: %{message}'
-        ssrf_blocked: 'Conexión bloqueada: el servidor de Jira corresponde a una dirección IP privada. Si tu instancia de Jira se ejecuta en una red interna, permite su IP mediante la variable de entorno OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: La API de Jira no tiene ningún punto de conexión en %{path} (estado %{status})
       columns:
         added: Añadido
@@ -1737,7 +1736,7 @@ es:
           not_jira: El servidor en esta URL no respondió como Jira. Compruebe la URL.
           personal_access_token_missing: No se ha introducido ningún token de acceso personal.
           ssl_error: Error en la conexión segura con Jira. Compruebe que el certificado de Jira sea válido y de confianza para OpenProject.
-          ssrf_blocked: El host de Jira se resuelve en una dirección IP privada, que OpenProject bloquea. Si Jira se ejecuta en una red interna, añada su dirección IP a la variable de entorno OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST y reinicie OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira no respondió a tiempo. Compruebe la URL y que OpenProject pueda conectarse con el servidor de Jira.
           unauthorized: Jira ha rechazado las credenciales. Comprueba que sean correctas y que no hayan caducado.
           unexpected_error: Jira respondió de una forma imprevista para OpenProject. Compruebe que la URL apunte a Jira.
@@ -1779,8 +1778,6 @@ es:
           administrator: La persona usuaria debe ser administradora de Jira.
           project_member: La persona usuaria debe ser miembro de cada proyecto de Jira que desee migrar.
           title: Requisitos para la persona usuaria de Jira tras las credenciales
-        delete_basic_auth_password_confirm: "¿Confirma que desea eliminar la contraseña de autenticación básica? Esto desactivará la conexión con Jira."
-        delete_personal_access_token_confirm: "¿Confirma que desea eliminar el token de acceso personal (PAT)? Esto desactivará la conexión con Jira."
         exclude_resolution_fields_caption: Puede excluir los campos de resolución y fecha de resolución de la importación para esta configuración.
         fields:
           basic_auth_password: Contraseña
@@ -1791,7 +1788,6 @@ es:
           url: URL del servidor/Jira Data Center
         label_testing: Probando la configuración...
         personal_access_token_caption: El token debe pertenecer a un administrador de Jira.
-      personal_access_token_deleted: El token de acceso personal (PAT) se ha eliminado correctamente.
       run:
         actions:
           button_edit: Editar ejecución
@@ -1868,7 +1864,10 @@ es:
             title: Obteniendo metadatos sobre los proyectos seleccionados
           JiraRevertImportJob:
             title: Revirtiendo esta ejecución de importación de Jira
-        project_identifier_taken: 'Estás intentando importar un proyecto con un identificador que ya está en uso: %{taken_identifier}. Actualiza el identificador del proyecto en Jira y, a continuación, haz clic en «Reintentar».'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: El tipo «%{type}» no permite variantes específicas del proyecto. Permítelas en la configuración del tipo y vuelve a intentar la importación.
         remove_error: No se puede eliminar una importación de Jira mientras se está ejecutando
         side_panel:
@@ -1921,6 +1920,7 @@ es:
 
               '
             title: "¡Asegúrese de tener una copia de seguridad!"
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} incidencia"
@@ -2055,45 +2055,60 @@ es:
             info: Solo se pueden seleccionar como ámbito de importación aquellos proyectos de los que el titular del token de Jira sea miembro.
             title: Seleccionar proyectos para importar
           stage_discarded_label: Error
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Progreso
           stage_job_error: Error
           stage_succeeded_label: Completado
           stages:
             '1':
-              rest_line_text: ''
               title: Obtener configuración de Jira
             '10':
-              rest_line_text: Creando relaciones para %{projects_number} proyectos más
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                other: Creating relations for %{count} more projects
               title: Crear relaciones
             '11':
-              rest_line_text: Creando registros de tiempo para %{projects_number} proyectos más
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Crear registros de tiempo
             '12':
-              rest_line_text: Descargando archivos adjuntos para %{projects_number} proyectos más
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Descargar archivos adjuntos
             '2':
-              rest_line_text: Obteniendo componentes, incidencias, tableros y versiones para %{projects_number} proyectos más
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Obtener componentes, incidencias, tableros y versiones de proyectos
             '3':
-              rest_line_text: ''
               title: Obtener usuarios, sprints y campos personalizados
             '4':
-              rest_line_text: ''
               title: Crear usuarios, grupos y pertenencias
             '5':
-              rest_line_text: ''
               title: Crear roles, campos personalizados, tipos, estados y prioridades
             '6':
-              rest_line_text: Creando %{projects_number} proyectos más
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Crear proyectos
             '7':
-              rest_line_text: Creando categorías, versiones, sprints y variantes de tipo para %{projects_number} proyectos más
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Crear categorías, versiones de proyecto, sprints y variantes de tipo
             '8':
-              rest_line_text: Creando paquetes de trabajo para %{projects_number} proyectos más
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Crear paquetes de trabajo
             '9':
-              rest_line_text: Creando relaciones principal-secundaria a partir de subtareas para %{projects_number} proyectos más
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: Crear relaciones principal-secundaria a partir de subtareas
       test:
         basic_auth_password_invalid: Contraseña de autenticación básica no válida. Compruebe sus credenciales en la configuración.

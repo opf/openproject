@@ -1677,7 +1677,6 @@ fa:
           '
         description: ابزار مهاجرت از Jira در حال حاضر در مرحله بتاست. از نسخه‌های 8.x، 9.x، 10.x و 11.x نرم‌افزار Jira Server/Data Center پشتیبانی می‌کنیم. برای Jira 8 باید از احراز هویت پایه استفاده کنید. در حال حاضر از نمونه‌های ابری پشتیبانی نمی‌شود.
         title: Beta - امتحانش کنید!
-      basic_auth_password_deleted: گذرواژه احراز هویت پایه با موفقیت حذف شد.
       blank:
         description: برای شروع واردکردن موارد از Jira به این نمونه OpenProject، یک میزبان Jira پیکربندی کنید.
         title: هنوز هیچ میزبان Jira پیکربندی نشده است
@@ -1689,7 +1688,7 @@ fa:
         connection_timeout: 'مهلت اتصال به سرور Jira تمام شد: %{message}'
         parse_error: 'تجزیه پاسخ Jira API ناموفق بود: %{message}'
         ssl_error: 'خطای SSL هنگام اتصال به سرور Jira: %{message}'
-        ssrf_blocked: 'اتصال مسدود شد: میزبان Jira به یک نشانی IP خصوصی Resolve می‌شود. اگر نمونه Jira شما روی شبکه داخلی اجرا می‌شود، IP آن را از طریق متغیر محیطی OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST مجاز کنید.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: API جیرا در مسیر %{path} هیچ endpointی ندارد (وضعیت %{status})
       columns:
         added: افزوده‌شده
@@ -1735,7 +1734,7 @@ fa:
           not_jira: پاسخ سرور در این نشانی با پاسخ مورد انتظار از Jira مطابقت ندارد. نشانی وب را بررسی کنید.
           personal_access_token_missing: توکن دسترسی شخصی وارد نشده است.
           ssl_error: برقراری اتصال امن به Jira ناموفق بود. مطمئن شوید گواهی Jira معتبر است و OpenProject به آن اعتماد دارد.
-          ssrf_blocked: نام میزبان Jira به یک نشانی IP خصوصی تبدیل می‌شود که OpenProject آن را مسدود می‌کند. اگر Jira در شبکه داخلی اجرا می‌شود، نشانی IP آن را به متغیر محیطی OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST اضافه و OpenProject را دوباره راه‌اندازی کنید.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: سرور Jira به‌موقع پاسخ نداد. نشانی وب را بررسی کنید و مطمئن شوید OpenProject به سرور Jira دسترسی دارد.
           unauthorized: سامانه Jira اطلاعات احراز هویت را رد کرد. مطمئن شوید این اطلاعات درست هستند و اعتبارشان منقضی نشده است.
           unexpected_error: پاسخ Jira برای OpenProject غیرمنتظره بود. مطمئن شوید نشانی وب به Jira اشاره می‌کند.
@@ -1777,8 +1776,6 @@ fa:
           administrator: کاربر باید مدیر Jira باشد.
           project_member: کاربر باید عضو تمام پروژه‌های Jira باشد که می‌خواهید منتقل کنید.
           title: الزامات کاربری که اطلاعات احراز هویت Jira متعلق به اوست
-        delete_basic_auth_password_confirm: آیا مطمئنید می‌خواهید گذرواژه احراز هویت پایه را حذف کنید؟ این کار اتصال Jira را غیرفعال می‌کند.
-        delete_personal_access_token_confirm: آیا مطمئنید می‌خواهید توکن دسترسی شخصی (PAT) را حذف کنید؟ این کار اتصال Jira را غیرفعال می‌کند.
         exclude_resolution_fields_caption: می‌توانید فیلدهای وضعیت حل مسئله و تاریخ حل مسئله را از واردسازی این پیکربندی مستثنا کنید.
         fields:
           basic_auth_password: گذرواژه
@@ -1789,7 +1786,6 @@ fa:
           url: نشانی Jira Server/Data Center
         label_testing: در حال آزمایش پیکربندی...
         personal_access_token_caption: توکن باید متعلق به یک مدیر Jira باشد.
-      personal_access_token_deleted: توکن دسترسی شخصی (PAT) با موفقیت حذف شد.
       run:
         actions:
           button_edit: ویرایش اجرا
@@ -1866,7 +1862,10 @@ fa:
             title: دریافت فراداده پروژه‌های انتخاب‌شده
           JiraRevertImportJob:
             title: بازگرداندن تغییرات این اجرای واردسازی از Jira
-        project_identifier_taken: 'در حال واردکردن پروژه‌ای با شناسه از قبل استفاده‌شده هستید: %{taken_identifier}. لطفاً شناسه پروژه را در Jira به‌روزرسانی کرده و سپس روی تلاش مجدد کلیک کنید.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: نوع «%{type}» اجازه ایجاد گونه‌های ویژه پروژه را نمی‌دهد. این قابلیت را در تنظیمات نوع فعال کنید و واردسازی را دوباره انجام دهید.
         remove_error: اجرای Import از Jira در حال اجرا قابل حذف نیست
         side_panel:
@@ -1919,6 +1918,7 @@ fa:
 
               '
             title: لطفاً مطمئن شوید نسخه پشتیبان دارید!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} مسئله"
@@ -2053,45 +2053,60 @@ fa:
             info: فقط پروژه‌هایی که مالک توکن Jira عضو آن‌هاست قابل انتخاب به‌عنوان دامنه Import هستند.
             title: انتخاب پروژه‌ها برای Import
           stage_discarded_label: خطا
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: پیشرفت
           stage_job_error: خطا
           stage_succeeded_label: تکمیل‌شده
           stages:
             '1':
-              rest_line_text: ''
               title: دریافت پیکربندی Jira
             '10':
-              rest_line_text: در حال ایجاد روابط برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                other: Creating relations for %{count} more projects
               title: ایجاد روابط
             '11':
-              rest_line_text: در حال ایجاد ورودی‌های ثبت زمان برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: ایجاد ورودی‌های ثبت زمان
             '12':
-              rest_line_text: در حال دریافت پیوست‌های %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: دریافت پیوست‌ها
             '2':
-              rest_line_text: در حال دریافت مؤلفه‌ها، مسائل، تابلوها و نسخه‌های %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: دریافت مؤلفه‌ها، مسائل، تابلوها و نسخه‌های پروژه‌ها
             '3':
-              rest_line_text: ''
               title: دریافت کاربران، اسپرینت‌ها و فیلدهای سفارشی
             '4':
-              rest_line_text: ''
               title: ایجاد کاربران، گروه‌ها و عضویت‌ها
             '5':
-              rest_line_text: ''
               title: ایجاد نقش‌ها، فیلدهای سفارشی، انواع بسته کاری، وضعیت‌ها و اولویت‌ها
             '6':
-              rest_line_text: در حال ایجاد %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: ایجاد پروژه‌ها
             '7':
-              rest_line_text: در حال ایجاد دسته‌بندی‌ها، نسخه‌ها، اسپرینت‌ها و گونه‌های نوع بسته کاری برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: ایجاد دسته‌بندی‌ها، نسخه‌های پروژه، اسپرینت‌ها و گونه‌های نوع بسته کاری
             '8':
-              rest_line_text: در حال ایجاد بسته‌های کاری برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: ایجاد بسته‌های کاری
             '9':
-              rest_line_text: در حال ایجاد روابط والد و فرزند از زیرکارها برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: ایجاد روابط والد و فرزند از زیرکارها
       test:
         basic_auth_password_invalid: گذرواژه احراز هویت پایه نامعتبر است. اطلاعات ورود در پیکربندی را بررسی کنید.

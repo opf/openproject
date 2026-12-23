@@ -1789,7 +1789,6 @@ he:
           '
         description: The Jira Migrator is currently in beta. We support Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira 8 requires basic auth. Cloud instances are not supported at this time.
         title: Beta - Try it out!
-      basic_auth_password_deleted: Basic auth password was successfully deleted.
       blank:
         description: Configure a Jira host to start importing items from Jira to this OpenProject instance.
         title: No Jira hosts configured yet
@@ -1801,7 +1800,7 @@ he:
         connection_timeout: 'Connection to Jira server timed out: %{message}'
         parse_error: 'Failed to parse Jira API response: %{message}'
         ssl_error: 'SSL error connecting to Jira server: %{message}'
-        ssrf_blocked: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jira API has no endpoint at %{path} (status %{status})
       columns:
         added: Added
@@ -1847,7 +1846,7 @@ he:
           not_jira: The server at this URL did not answer like Jira. Check the URL.
           personal_access_token_missing: No personal access token is entered.
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
-          ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
           unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
@@ -1889,8 +1888,6 @@ he:
           administrator: The user must be a Jira administrator.
           project_member: The user must be a member of every Jira project you want to migrate.
           title: Requirements for the Jira user behind the credentials
-        delete_basic_auth_password_confirm: Are you sure you want to delete the basic auth password? This will disable the Jira connection.
-        delete_personal_access_token_confirm: Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection.
         exclude_resolution_fields_caption: You can exclude the resolution and resolution date fields from the import for this configuration.
         fields:
           basic_auth_password: Password
@@ -1901,7 +1898,6 @@ he:
           url: Jira Server/Data Center URL
         label_testing: Testing configuration...
         personal_access_token_caption: The token must belong to a Jira administrator.
-      personal_access_token_deleted: Personal access token (PAT) was successfully deleted.
       run:
         actions:
           button_edit: Edit run
@@ -1978,7 +1974,11 @@ he:
             title: Fetching meta data about selected projects
           JiraRevertImportJob:
             title: Reverting this Jira import run
-        project_identifier_taken: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          two: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: A Jira import run cannot be removed while it is running
         side_panel:
@@ -2031,6 +2031,7 @@ he:
 
               '
             title: Please make sure you have a backup!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} issue"
@@ -2174,45 +2175,69 @@ he:
             info: Only projects where the Jira token owner is member are selectable as import scope.
             title: Select projects to import
           stage_discarded_label: Error
+          stage_failed_count:
+            one: "%{count} failed"
+            two: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Progress
           stage_job_error: Error
           stage_succeeded_label: Completed
           stages:
             '1':
-              rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                two: Creating relations for %{count} more projects
+                other: Creating relations for %{count} more projects
               title: Create relations
             '11':
-              rest_line_text: Creating time entries for %{projects_number} more projects
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                two: Creating time entries for %{count} more projects
+                other: Creating time entries for %{count} more projects
               title: Create time entries
             '12':
-              rest_line_text: Downloading attachments for %{projects_number} more projects
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                two: Downloading attachments for %{count} more projects
+                other: Downloading attachments for %{count} more projects
               title: Download attachments
             '2':
-              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                two: Fetching components, issues, boards and versions for %{count} more projects
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Fetch project components, issues, boards and versions
             '3':
-              rest_line_text: ''
               title: Fetch users, sprints and custom fields
             '4':
-              rest_line_text: ''
               title: Create users, groups and memberships
             '5':
-              rest_line_text: ''
               title: Create roles, custom fields, types, statuses and priorities
             '6':
-              rest_line_text: Creating %{projects_number} more projects
+              rest_line_text:
+                one: Creating %{count} more project
+                two: Creating %{count} more projects
+                other: Creating %{count} more projects
               title: Create projects
             '7':
-              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                two: Creating categories, versions, sprints and type variants for %{count} more projects
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Create categories, project versions, sprints and type variants
             '8':
-              rest_line_text: Creating work packages for %{projects_number} more projects
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                two: Creating work packages for %{count} more projects
+                other: Creating work packages for %{count} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                two: Creating parent-child relations from subtasks for %{count} more projects
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: Create parent-child relations from subtasks
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.

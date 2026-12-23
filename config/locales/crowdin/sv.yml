@@ -1679,7 +1679,6 @@ sv:
           '
         description: Jira-migreringsverktyget är för närvarande i betaversion. Vi stöder Jira Server/Data Center version 8.x, 9.x, 10.x och 11.x. Jira 8 kräver grundläggande autentisering. Molninstanser stöds inte för närvarande.
         title: Beta – Prova!
-      basic_auth_password_deleted: Lösenordet för grundläggande autentisering har tagits bort.
       blank:
         description: Konfigurera en Jira-värd för att börja importera objekt från Jira till den här OpenProject-instansen.
         title: Inga Jira-värdar har konfigurerats ännu
@@ -1691,7 +1690,7 @@ sv:
         connection_timeout: 'Tidsgränsen för anslutningen till Jira-servern överskreds: %{message}'
         parse_error: 'Det gick inte att tolka svaret från Jira-API:t: %{message}'
         ssl_error: 'SSL-fel vid anslutning till Jira-servern: %{message}'
-        ssrf_blocked: 'Anslutningen blockerades: Jira-värden matchar en privat IP-adress. Om Jira-instansen körs i ett internt nätverk tillåter du dess IP-adress via miljövariabeln OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jira-API:et saknar slutpunkt på %{path} (status %{status})
       columns:
         added: Tillagd
@@ -1737,7 +1736,7 @@ sv:
           not_jira: Servern på adressen svarade inte som Jira. Kontrollera adressen.
           personal_access_token_missing: Ingen personlig åtkomsttoken har angetts.
           ssl_error: Den säkra anslutningen till Jira misslyckades. Kontrollera att Jira-certifikatet är giltigt och betrott av OpenProject.
-          ssrf_blocked: Jira-värdnamnet pekar på en privat IP-adress, vilket OpenProject blockerar. Om Jira körs i ett internt nätverk lägger du till dess IP-adress i miljövariabeln OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST och startar om OpenProject.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira svarade inte i tid. Kontrollera adressen och att OpenProject kan nå Jira-servern.
           unauthorized: Jira avvisade autentiseringsuppgifterna. Kontrollera att de stämmer och inte har gått ut.
           unexpected_error: Jira svarade på ett oväntat sätt. Kontrollera att adressen leder till Jira.
@@ -1779,8 +1778,6 @@ sv:
           administrator: Användaren måste vara Jira-administratör.
           project_member: Användaren måste vara medlem i alla Jira-projekt som du vill migrera.
           title: Krav på Jira-kontot som autentiseringsuppgifterna tillhör
-        delete_basic_auth_password_confirm: Vill du ta bort lösenordet för grundläggande autentisering? Då inaktiveras Jira-anslutningen.
-        delete_personal_access_token_confirm: Vill du ta bort den personliga åtkomsttokenen (PAT)? Då inaktiveras Jira-anslutningen.
         exclude_resolution_fields_caption: Du kan utesluta fälten för lösning och lösningsdatum från importen för den här konfigurationen.
         fields:
           basic_auth_password: Lösenord
@@ -1791,7 +1788,6 @@ sv:
           url: URL till Jira Server/Data Center
         label_testing: Testar konfigurationen...
         personal_access_token_caption: Åtkomsttokenen måste tillhöra en Jira-administratör.
-      personal_access_token_deleted: Den personliga åtkomsttokenen (PAT) har tagits bort.
       run:
         actions:
           button_edit: Redigera körning
@@ -1868,7 +1864,10 @@ sv:
             title: Hämtar metadata om de valda projekten
           JiraRevertImportJob:
             title: Återställer den här importen från Jira
-        project_identifier_taken: 'Du försöker importera ett projekt med en identifierare som redan används: %{taken_identifier}. Uppdatera projektidentifieraren i Jira och klicka sedan på Försök igen.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Typen ”%{type}” tillåter inte projektspecifika varianter. Tillåt dem i typens inställningar och försök sedan importera igen.
         remove_error: En Jira-importkörning kan inte tas bort medan den körs
         side_panel:
@@ -1921,6 +1920,7 @@ sv:
 
               '
             title: Se till att du har en säkerhetskopia!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               one: "%{count} ärende"
@@ -2055,45 +2055,60 @@ sv:
             info: Endast projekt där ägaren till Jira-token är medlem kan väljas som importomfattning.
             title: Välj projekt att importera
           stage_discarded_label: Fel
+          stage_failed_count:
+            one: "%{count} failed"
+            other: "%{count} failed"
           stage_in_progress_label: Pågår
           stage_job_error: Fel
           stage_succeeded_label: Klart
           stages:
             '1':
-              rest_line_text: ''
               title: Hämta konfiguration från Jira
             '10':
-              rest_line_text: Skapar relationer i ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating relations for %{count} more project
+                other: Creating relations for %{count} more projects
               title: Skapa relationer
             '11':
-              rest_line_text: Registrerar tid för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Skapa tidsregistreringar
             '12':
-              rest_line_text: Hämtar bilagor för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Hämta bilagor
             '2':
-              rest_line_text: Hämtar komponenter, ärenden, tavlor och versioner för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Hämta projektkomponenter, ärenden, tavlor och versioner
             '3':
-              rest_line_text: ''
               title: Hämta användare, sprintar och anpassade fält
             '4':
-              rest_line_text: ''
               title: Skapa användare, grupper och medlemskap
             '5':
-              rest_line_text: ''
               title: Skapa roller, anpassade fält, typer, statusar och prioriteter
             '6':
-              rest_line_text: Skapar ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Skapa projekt
             '7':
-              rest_line_text: Skapar kategorier, versioner, sprintar och typvarianter för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Skapa kategorier, projektversioner, sprintar och typvarianter
             '8':
-              rest_line_text: Skapar arbetspaket för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Skapa arbetspaket
             '9':
-              rest_line_text: Skapar relationer mellan överordnade och underordnade arbetspaket utifrån deluppgifter i ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating parent-child relations from subtasks for %{count} more project
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: Skapa relationer mellan överordnade och underordnade arbetspaket utifrån deluppgifter
       test:
         basic_auth_password_invalid: Ogiltigt lösenord för grundläggande autentisering. Kontrollera dina inloggningsuppgifter i konfigurationen.

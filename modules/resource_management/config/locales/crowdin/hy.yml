@@ -23,16 +23,16 @@ hy:
   activerecord:
     attributes:
       placeholder_user:
-        resource_allocations: Resource allocations
-        user_filter: Filter criteria
+        resource_allocations: Ռեսուրսների հատկացումներ
+        user_filter: Զտման չափանիշներ
       resource_allocation:
         allocated_hours: Ժամեր
         allocated_time: Հատկացված ժամանակ
         date_range: Ամսաթվեր
         end_date: Ավարտի ամսաթիվ
         entity: Էություն
-        placeholder_or_user: Assignee
-        placeholder_user: Placeholder user
+        placeholder_or_user: Պատասխանատու
+        placeholder_user: Տեղապահ օգտատեր
         principal: Պատասխանատու
         start_date: Սկզբի ամսաթիվ
         state: Վիճակ
@@ -45,18 +45,18 @@ hy:
         public: Հանրային
         start_date: Սկզբի ամսաթիվ
       work_package:
-        allocated_principals: Allocated resources
-        allocated_time: Allocated
+        allocated_principals: Հատկացված ռեսուրսներ
+        allocated_time: Հատկացված
     errors:
       models:
         placeholder_user:
-          used_in_resource_allocations: This placeholder user is still used in resource allocations. Reassign or remove these allocations before deleting it.
+          used_in_resource_allocations: Այս տեղապահ օգտատերը դեռ օգտագործվում է ռեսուրսների հատկացումներում։ Նախքան նրան ջնջելը փոխեք այդ հատկացումների հասցեատիրոջը կամ հեռացրեք դրանք։
         resource_allocation:
           attributes:
             end_date:
               greater_than_start_date: պետք է լինի սկզբի ամսաթվից հետո։
             principal:
-              not_a_member: is not a member of the work package's project.
+              not_a_member: աշխատանքային փաթեթի նախագծի անդամ չէ։
         resource_planner:
           attributes:
             end_date:
@@ -70,45 +70,45 @@ hy:
               must_be_work_package_query: պետք է լինի աշխատանքային փաթեթների հարցում։
     models:
       resource_allocation:
-        one: Resource Allocation
-        other: Resource Allocations
+        one: Ռեսուրսի հատկացում
+        other: Ռեսուրսների հատկացումներ
       resource_planner:
-        one: Resource Planner
-        other: Resource Planners
+        one: Ռեսուրսների պլանավորիչ
+        other: Ռեսուրսների պլանավորիչներ
       resource_user_card:
-        one: User card
-        other: User cards
+        one: Օգտատիրոջ քարտ
+        other: Օգտատերերի քարտեր
       resource_user_timeline:
-        one: User timeline
-        other: User timelines
+        one: Օգտատիրոջ ժամանակագիծ
+        other: Օգտատերերի ժամանակագծեր
       resource_work_package_list:
-        one: Work packages list
-        other: Work packages lists
+        one: Աշխատանքային փաթեթների ցուցակ
+        other: Աշխատանքային փաթեթների ցուցակներ
       resource_work_package_timeline:
-        one: Work packages timeline
-        other: Work packages timelines
+        one: Աշխատանքային փաթեթների ժամանակագիծ
+        other: Աշխատանքային փաթեթների ժամանակագծեր
   api_v3:
     undisclosed:
-      allocatedPrincipal: Undisclosed - The allocated user is invisible because of lacking permissions.
+      allocatedPrincipal: Թաքցված է․ նշանակված օգտատերը չի երևում համապատասխան թույլտվությունների բացակայության պատճառով։
   button_next: Հաջորդ
   ee:
     features:
       resource_management: Ռեսուրսների կառավարում
     upsell:
       resource_management:
-        description: Պլանավորեք և հավասարակշռեք Ձեր թիմի ծանրաբեռնվածությունը ռեսուրսների պլանավորիչների միջոցով։ Հատկացրեք մարդկանց աշխատանքային փաթեթներին, հետևեք հզորությանը ժամանակի ընթացքում և մեկ հայացքով նկատեք գերհատկացումն ու թերհատկացումը։
+        description: Ռեսուրսների պլանավորիչների միջոցով պլանավորեք և հավասարակշռեք Ձեր թիմի ծանրաբեռնվածությունը։ Աշխատակիցներին ներգրավեք աշխատանքային փաթեթներում, հետևեք նրանց հասանելի աշխատանքային ժամանակի փոփոխություններին և միանգամից տեսեք, թե ով է չափազանց շատ կամ քիչ ծանրաբեռնված։
         title: Ռեսուրսների կառավարում
   label_resource_management: Ռեսուրսների կառավարում
   permission_allocate_user_resources: Հատկացնել օգտատերերի ռեսուրսները
-  permission_allocate_user_resources_explanation: Allows users to create, update, and delete resource allocations within a resource planner. This includes allocating users or placeholder users to work packages and adjusting the allocated time and date range.
-  permission_assign_users_to_generic_allocations: Assign users to placeholder user allocations
-  permission_assign_users_to_generic_allocations_explanation: Allows users to use the Staffing view to assign users to resource allocations that were made for a placeholder user. It does not allow creating or editing allocations.
-  permission_manage_public_global_resource_planners: Manage public global resource planners
-  permission_manage_public_global_resource_planners_explanation: Allows users to publish their own global resource planners and to manage global resource planners that other users have shared publicly. It does not allow users to view global resource planners that are not shared publicly.
+  permission_allocate_user_resources_explanation: Թույլ է տալիս օգտատերերին ռեսուրսների պլանավորիչում ստեղծել, թարմացնել և ջնջել ռեսուրսների հատկացումները։ Կարելի է աշխատանքային փաթեթներին նշանակել օգտատերեր կամ տեղապահ օգտատերեր և փոփոխել հատկացված ժամանակն ու ամսաթվերի միջակայքը։
+  permission_assign_users_to_generic_allocations: Օգտատերեր նշանակել տեղապահ օգտատերերի փոխարեն
+  permission_assign_users_to_generic_allocations_explanation: Թույլ է տալիս օգտատերերին «Կադրերի համալրում» տեսքում տեղապահ օգտատիրոջ համար կատարված ռեսուրսների հատկացումներին նշանակել օգտատերեր։ Թույլ չի տալիս ստեղծել կամ խմբագրել հատկացումներ։
+  permission_manage_public_global_resource_planners: Կառավարել ռեսուրսների հանրային համընդհանուր պլանավորիչները
+  permission_manage_public_global_resource_planners_explanation: Թույլ է տալիս օգտատերերին հրապարակել ռեսուրսների իրենց համընդհանուր պլանավորիչները և կառավարել այլ օգտատերերի հրապարակած համընդհանուր պլանավորիչները։ Թույլ չի տալիս դիտել ռեսուրսների չհրապարակված համընդհանուր պլանավորիչները։
   permission_manage_public_resource_planners: Կառավարել հանրային ռեսուրսների պլանավորիչները
   permission_manage_public_resource_planners_explanation: Թույլ է տալիս օգտատերերին ստեղծել և կառավարել հանրային ռեսուրսների պլանավորիչներ։ Այն թույլ է տալիս նրանց դիտել, ստեղծել, կառավարել և հրապարակել իրենց սեփական ռեսուրսների պլանավորիչները։ Այն թույլ չի տալիս օգտատերերին դիտել այլ օգտատերերի ստեղծած ռեսուրսների պլանավորիչները, որոնք հանրորեն համօգտագործված չեն։
-  permission_view_global_resource_planners: View global resource planners
-  permission_view_global_resource_planners_explanation: Allows users to access the global resource planner section, where resources and allocations from several projects can be planned together. It allows them to create and manage their own global resource planners and view public ones. Users only ever see the projects, resources and allocations they are permitted to view.
+  permission_view_global_resource_planners: Դիտել ռեսուրսների համընդհանուր պլանավորիչները
+  permission_view_global_resource_planners_explanation: Թույլ է տալիս օգտատերերին մուտք գործել ռեսուրսների համընդհանուր պլանավորիչների բաժին, որտեղ կարելի է միասին պլանավորել մի քանի նախագծերի ռեսուրսներն ու հատկացումները։ Օգտատերերը կարող են ստեղծել և կառավարել ռեսուրսների իրենց համընդհանուր պլանավորիչներն ու դիտել հանրայինները։ Նրանք տեսնում են միայն այն նախագծերը, ռեսուրսներն ու հատկացումները, որոնք դիտելու թույլտվություն ունեն։
   permission_view_resource_planners: Դիտել ռեսուրսների պլանավորիչները
   permission_view_resource_planners_explanation: Թույլ է տալիս օգտատերերին հասանելիություն ունենալ ռեսուրսների պլանավորիչներին։ Այն թույլ է տալիս նրանց ստեղծել և կառավարել իրենց սեփական ռեսուրսների պլանավորիչները և դիտել հանրային ռեսուրսների պլանավորիչները։ Այն թույլ չի տալիս օգտատերերին դիտել այլ օգտատերերի ստեղծած ռեսուրսների պլանավորիչները, որոնք հանրորեն համօգտագործված չեն։
   plugin_openproject_resource_management:
@@ -122,27 +122,27 @@ hy:
       favorite: Ավելացնել ընտրյալներում
       make_private: Դարձնել մասնավոր
       make_public: Դարձնել հրապարակային
-      unfavorite: Հեռացնել ընտրյալներից
+      unfavorite: Հեռացնել ընտրանիից
     allocate_resource_dialog:
       criteria:
-        empty: No criteria set.
-        label: Criteria
-      deleted_assignee: The user assigned to this allocation has been deleted. You can keep the allocation as it is or pick someone else.
+        empty: Չափանիշներ սահմանված չեն։
+        label: Չափանիշներ
+      deleted_assignee: Այս հատկացման համար նշանակված օգտատերը ջնջվել է։ Կարող եք հատկացումը թողնել անփոփոխ կամ ընտրել մեկ ուրիշին։
       missing_working_hours:
-        none: The selected user has no working hours configured for these dates, so they are counted as having no capacity.
-        partial: The selected user has no working hours configured for %{dates}, so those days are counted as having no capacity.
+        none: Ընտրված օգտատիրոջ համար այս օրերին աշխատանքային ժամեր սահմանված չեն, ուստի նրա հասանելի աշխատաժամանակը համարվում է զրո։
+        partial: Ընտրված օգտատիրոջ համար հետևյալ օրերին աշխատանքային ժամեր սահմանված չեն՝ %{dates}։ Այդ օրերին նրա հասանելի աշխատաժամանակը համարվում է զրո։
       outside_dates:
         description: Ընտրված ռեսուրսի ամսաթվերը՝ %{resource_dates}, դուրս են աշխատանքային փաթեթի ամսաթվերից՝ %{work_package_dates}։
       overbooking:
-        description: Ընտրված օգտատիրոջ՝ %{user}-ի հատկացումն այս ժամանակահատվածում կգերազանցի նրա աշխատանքային ժամերը։
-        overtime_summary_html: This allocation adds %{hours} between %{start_date} and %{end_date}, <strong>causing %{overtime} of overtime between %{overtime_start_date} and %{overtime_end_date}</strong>.
+        description: Այս ժամանակահատվածում նախատեսված ծանրաբեռնվածությունը կգերազանցի ընտրված %{user} օգտատիրոջ աշխատաժամանակը։
+        overtime_summary_html: Այս հատկացմամբ %{start_date}–%{end_date} ժամանակահատվածում ավելանում է %{hours}, <strong>ինչի հետևանքով %{overtime_start_date}–%{overtime_end_date} ժամանակահատվածում առաջանում է %{overtime} արտաժամյա աշխատանք</strong>։
         schedule_availability: "%{schedule} (%{factor}% հասանելի է նախագծային աշխատանքի համար)"
         schedule_change: մինչև %{date}, ապա %{schedule}
         schedule_note: Այս օգտատերն աշխատում է %{schedule}։
         submit: Հատկացնել արտաժամյա աշխատանք
         title: Ցանկանո՞ւմ եք օգտատիրոջը հատկացնել արտաժամյա աշխատանք։
-        unplannable: "%{user} has no working day between %{start_date} and %{end_date}, so this allocation cannot be planned."
-      staffed_from: Staffed from placeholder user %{placeholder}
+        unplannable: "%{user} օգտատերը %{start_date}–%{end_date} ժամանակահատվածում աշխատանքային օր չունի, ուստի այս հատկացումը հնարավոր չէ պլանավորել։"
+      staffed_from: Նշանակվել է %{placeholder} տեղապահ օգտատիրոջ փոխարեն
       submit: Հատկացնել
       success_message: Ռեսուրսը հատկացվել է։
       title: Հատկացնել ռեսուրս
@@ -153,11 +153,11 @@ hy:
     assignment_dialog:
       available: "%{hours} հասանելի"
       confirm_overtime: Այնուամենայնիվ նշանակել
-      filter_criteria: Criteria
+      filter_criteria: Չափանիշներ
       no_candidates:
-        description: No project member matches the criteria of this placeholder user.
+        description: Նախագծի անդամներից ոչ մեկը չի համապատասխանում այս տեղապահ օգտատիրոջ չափանիշներին։
         title: Համապատասխան անդամներ չկան
-      no_schedule: Այս օգտատերը սահմանված աշխատանքային ժամանակացույց չունի, ուստի հնարավոր չէ որոշել՝ արդյոք այս հատկացումը տեղավորվում է։
+      no_schedule: Այս օգտատիրոջ համար աշխատանքային ժամանակացույց սահմանված չէ, ուստի հնարավոր չէ որոշել՝ արդյոք այս հատկացումը տեղավորվում է նրա աշխատաժամանակում։
       overbooked_detail: Այս օգտատերն այս ժամանակահատվածում ունի %{available} հասանելի ժամանակ, իսկ աշխատանքային փաթեթը պահանջում է %{requested}։
       requested_for: Հայցված է՝
       select_user: Խնդրում ենք ընտրել նշանակվող օգտատիրոջը։
@@ -165,7 +165,7 @@ hy:
       title: Նշանակել %{filter_name}
     blankslate:
       desc: Ստեղծեք ռեսուրսների պլանավորիչ՝ այս նախագծի հզորությունների պլանավորումը սկսելու համար։
-      global_desc: Create a resource planner to start planning capacity across projects.
+      global_desc: Ստեղծեք ռեսուրսների պլանավորիչ՝ մի քանի նախագծերի համար միասին պլանավորելու հասանելի աշխատաժամանակը։
       title: Դեռ ռեսուրսների պլանավորիչներ չկան
     configure_view_dialog:
       delete_confirmation: Համոզվա՞ծ եք, որ ցանկանում եք ջնջել այս տեսքը։ Սա անշրջելի է։
@@ -179,22 +179,22 @@ hy:
           label: Ձեռքով ընտրված
       title: Կազմաձևել տեսքը
     create_placeholder_user_dialog:
-      submit: Create
-      title: Create placeholder user
+      submit: Ստեղծել
+      title: Ստեղծել տեղապահ օգտատեր
     edit_allocation_dialog:
       submit: Պահպանել
       success_message: Ռեսուրսի հատկացումը թարմացվել է։
       title: Խմբագրել հատկացումը
     favorite_caption: Ավելացրեք այս տեսքն ընտրանիում՝ այն կողային ցանկի վերին բաժնում ցուցադրելու համար։
     filters:
-      resource_management_enabled: Resource management enabled
-    global_public_caption: Make this view public to everyone permitted to see global resource planners. This does not affect the visibility of work packages which still depends on each user permission.
+      resource_management_enabled: Ռեսուրսների կառավարումը միացված է
+    global_public_caption: Այս տեսքը հասանելի դարձնել բոլոր նրանց, ովքեր ռեսուրսների համընդհանուր պլանավորիչները դիտելու թույլտվություն ունեն։ Սա չի ազդում աշխատանքային փաթեթների տեսանելիության վրա, որը շարունակում է կախված լինել յուրաքանչյուր օգտատիրոջ թույլտվություններից։
     label_edit_resource_planner: Խմբագրել ռեսուրսների պլանավորիչը
     label_new_resource_planner: Նոր ռեսուրսների պլանավորիչ
     label_resource_planner: Ռեսուրսների պլանավորիչ
     label_resource_planner_plural: Ռեսուրսների պլանավորիչներ
     my_time_management:
-      hidden_work_package: Work package not visible to you
+      hidden_work_package: Աշխատանքային փաթեթը Ձեզ տեսանելի չէ
     new_view_dialog:
       title: Ավելացնել տեսք
     public_caption: Դարձրեք այս տեսքը հանրային նախագծի բոլոր անդամների համար։ Սա չի ազդում աշխատանքային փաթեթների տեսանելիության վրա, որը շարունակում է կախված լինել յուրաքանչյուր օգտատիրոջ թույլտվությունից։
@@ -206,7 +206,7 @@ hy:
     staffing:
       assign: Նշանակել օգտատեր
       blank:
-        description: All placeholder user allocations in this project have a user assigned.
+        description: Այս նախագծի տեղապահ օգտատերերի բոլոր հատկացումների համար օգտատերեր են նշանակված։
         title: Համալրելու ոչինչ չկա
       columns:
         dates: Ամսաթվեր
@@ -236,13 +236,13 @@ hy:
         allocate: Հատկացնել
         settings: Կազմաձևել տեսքը
       undisclosed:
-        tooltip: You don't have permissions to see this allocated resource
-        work_package: Work package not visible to you
+        tooltip: Դուք այս հատկացված ռեսուրսը դիտելու թույլտվություն չունեք
+        work_package: Աշխատանքային փաթեթը Ձեզ տեսանելի չէ
     user_allocations_dialog:
       allocate_work_package: Հատկացնել աշխատանքային փաթեթ
       blank: Այս օգտատերը հատկացված աշխատանքային փաթեթներ չունի։
-      blank_in_timeframe: This user has no allocated work packages in the selected time frame.
-      hidden_work_package: Work package not visible to you
+      blank_in_timeframe: Ընտրված ժամանակահատվածում այս օգտատիրոջը աշխատանքային փաթեթներ չեն հատկացվել։
+      hidden_work_package: Աշխատանքային փաթեթը Ձեզ տեսանելի չէ
       title: Բեռնվածություն
     user_card_list:
       add_user_dialog:
@@ -275,14 +275,14 @@ hy:
         add_user: Ավելացնել օգտատեր
         configure_view: Կազմաձևել տեսքը
         description: Այս տեսքի զտիչներին համապատասխանող օգտատերեր դեռ չկան։
-        manual_description: Ավելացրեք օգտատերեր այս տեսքին՝ ժամանակի ընթացքում նրանց հատկացումը տեսնելու համար։
+        manual_description: Ավելացրեք օգտատերեր այս տեսքին՝ տեսնելու համար, թե ինչպես է նրանց ծանրաբեռնվածությունը բաշխված ժամանակի ընթացքում։
         title: Ցուցադրելու օգտատերեր չկան
       no_work_schedule: Այս օգտատիրոջ համար աշխատանքային ժամանակացույց պլանավորված չէ
-      no_working_time: No working time in this period
+      no_working_time: Այս ժամանակահատվածում աշխատաժամանակ չկա
       overbooked: Այս օգտատերն ընտրված ժամանակահատվածում գերբեռնված է։
       overbooked_tooltip:
-        dates: Beyond working hours on %{dates}
-        unplannable: This user has no working day in this period.
+        dates: Աշխատանքային ժամերից դուրս՝ %{dates}
+        unplannable: Այս օգտատերն այս ժամանակահատվածում աշխատանքային օր չունի։
       subheader:
         add_user: Ավելացնել օգտատեր
     view_types:
@@ -307,7 +307,7 @@ hy:
       delete_confirmation: Համոզվա՞ծ եք, որ ցանկանում եք ջնջել այս հատկացումը։ Դա անշրջելի է։
       delete_success: Ռեսուրսի հատկացումը ջնջվել է։
       hidden_user: Թաքնված օգտատեր
-      overbooked: Այս ժամանակահատվածում օգտատերը հատկացված է իր աշխատանքային ժամերից ավելի։
+      overbooked: Այս ժամանակահատվածում օգտատիրոջ համար նախատեսված ծանրաբեռնվածությունը գերազանցում է նրա աշխատաժամանակը։
       title: Հատկացում
     work_package_list:
       add_work_package_dialog:
@@ -349,13 +349,13 @@ hy:
     work_package_timeline:
       allocation_bar:
         matching_members_description:
-          one: "%{count} member of this project matches the criteria of the placeholder user."
-          other: "%{count} members of this project match the criteria of the placeholder user."
+          one: Այս նախագծի %{count} անդամ համապատասխանում է տեղապահ օգտատիրոջ չափանիշներին։
+          other: Այս նախագծի %{count} անդամ համապատասխանում է տեղապահ օգտատիրոջ չափանիշներին։
       blank:
         add_work_package: Ավելացնել աշխատանքային փաթեթ
         configure_view: Կազմաձևել տեսքը
         description: Այս տեսքի զտիչներին համապատասխանող աշխատանքային փաթեթներ դեռ չկան։
-        manual_description: Ավելացրեք աշխատանքային փաթեթներ այս տեսքին՝ ժամանակի ընթացքում դրանց հատկացումը պլանավորելու համար։
+        manual_description: Ավելացրեք աշխատանքային փաթեթներ այս տեսքին՝ ժամանակի ընթացքում դրանց բաշխումը պլանավորելու համար։
         title: Ցուցադրելու աշխատանքային փաթեթներ չկան
       query_name: Ռեսուրսների կառավարման աշխատանքային փաթեթների ժամանակագիծ՝ %{name}
       subheader:

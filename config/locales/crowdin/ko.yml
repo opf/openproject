@@ -1569,7 +1569,6 @@ ko:
           '
         description: Jira Migrator는 현재 베타 버전입니다. Jira Server/Data Center 버전 8.x, 9.x, 10.x 및 11.x가 지원됩니다. Jira 8을 사용하려면 기본 인증이 필요합니다. 현재는 클라우드 인스턴스가 지원되지 않습니다.
         title: 베타 - 사용해 보세요!
-      basic_auth_password_deleted: 기본 인증 비밀번호가 삭제되었습니다.
       blank:
         description: Jira에서 이 OpenProject 인스턴스로 항목 가져오기를 시작하려면 Jira 호스트를 구성합니다.
         title: 아직 구성된 Jira 호스트 없음
@@ -1581,7 +1580,7 @@ ko:
         connection_timeout: 'Jira 서버에 연결이 시간 초과되었습니다: %{message}'
         parse_error: 'Jira API 응답을 구문 분석하지 못했습니다: %{message}'
         ssl_error: 'Jira 서버에 연결하는 동안 SSL 오류가 발생했습니다: %{message}'
-        ssrf_blocked: '연결 차단됨: Jira 호스트가 사설 IP 주소로 확인됩니다. Jira 인스턴스가 내부 네트워크에서 실행되는 경우 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 환경 변수를 통해 해당 IP를 허용하세요.'
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: 'Jira API에는 %{path}에 엔드포인트가 없습니다(상태: %{status})'
       columns:
         added: 추가됨
@@ -1627,7 +1626,7 @@ ko:
           not_jira: 이 URL의 서버가 Jira처럼 응답하지 않았습니다. URL을 확인하세요.
           personal_access_token_missing: 개인 액세스 토큰이 입력되지 않았습니다.
           ssl_error: Jira에 대한 보안 연결에 실패했습니다. Jira 인증서가 유효하고 OpenProject에서 신뢰할 수 있는지 확인하세요.
-          ssrf_blocked: Jira 호스트가 사설 IP 주소로 확인되어, OpenProject에서 차단합니다. Jira가 내부 네트워크에서 실행되는 경우 해당 IP 주소를 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 환경 변수에 추가하고 OpenProject를 다시 시작하세요.
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira가 제때 응답하지 않았습니다. URL을 확인하고 OpenProject가 Jira 서버에 연결할 수 있는지 확인하세요.
           unauthorized: Jira에서 자격 증명을 거부했습니다. 자격 증명이 올바르고 만료되지 않았는지 확인하세요.
           unexpected_error: Jira가 OpenProject에서 예상하지 못한 방식으로 응답했습니다. URL이 Jira를 가리키는지 확인하세요.
@@ -1669,8 +1668,6 @@ ko:
           administrator: 해당 사용자는 Jira 관리자여야 합니다.
           project_member: 해당 사용자는 마이그레이션하려는 모든 Jira 프로젝트의 멤버여야 합니다.
           title: 자격 증명에 연결된 Jira 사용자에 대한 요구 사항
-        delete_basic_auth_password_confirm: 기본 인증 비밀번호를 삭제하시겠습니까? 이렇게 하면 Jira 연결이 비활성화됩니다.
-        delete_personal_access_token_confirm: 개인 액세스 토큰(PAT)을 삭제하시겠습니까? 이렇게 하면 Jira 연결이 비활성화됩니다.
         exclude_resolution_fields_caption: 이 구성에 대한 가져오기에서 해결 및 해결 날짜 필드를 제외할 수 있습니다.
         fields:
           basic_auth_password: 암호
@@ -1681,7 +1678,6 @@ ko:
           url: Jira 서버/데이터 센터 URL
         label_testing: 구성 테스트 중...
         personal_access_token_caption: 토큰은 Jira 관리자의 소유여야 합니다.
-      personal_access_token_deleted: 개인 액세스 토큰(PAT)이 삭제되었습니다.
       run:
         actions:
           button_edit: 실행 편집
@@ -1758,7 +1754,9 @@ ko:
             title: 선택한 프로젝트에 대한 메타데이터를 가져오는 중
           JiraRevertImportJob:
             title: 이 Jira 가져오기 실행을 되돌리는 중
-        project_identifier_taken: '이미 사용된 식별자가 있는 프로젝트를 가져오려고 합니다: %{taken_identifier}. Jira에서 프로젝트 식별자를 업데이트한 후에 ''다시 시도''를 클릭하세요.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: "'%{type}' 유형은 프로젝트별 변형을 허용하지 않습니다. 유형 설정에서 변형을 허용한 후 가져오기를 다시 시도하세요."
         remove_error: 실행되는 동안에는 Jira 가져오기 실행을 제거할 수 없습니다
         side_panel:
@@ -1811,6 +1809,7 @@ ko:
 
               '
             title: 백업이 있는지 확인하세요!
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               other: "%{count}개 이슈"
@@ -1936,45 +1935,51 @@ ko:
             info: Jira 토큰 소유자가 멤버인 프로젝트만 가져오기 범위로 선택할 수 있습니다.
             title: 가져올 프로젝트 선택
           stage_discarded_label: 오류
+          stage_failed_count:
+            other: "%{count} failed"
           stage_in_progress_label: 진행률
           stage_job_error: 오류
           stage_succeeded_label: 완료됨
           stages:
             '1':
-              rest_line_text: ''
               title: Jira 구성 가져오기
             '10':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 관계 생성
+              rest_line_text:
+                other: Creating relations for %{count} more projects
               title: 관계 생성
             '11':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 시간 항목 생성
+              rest_line_text:
+                other: Creating time entries for %{count} more projects
               title: 시간 항목 생성
             '12':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 첨부 파일 다운로드
+              rest_line_text:
+                other: Downloading attachments for %{count} more projects
               title: 첨부 파일 다운로드
             '2':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 컴포넌트, 이슈, 보드 및 버전 가져오기
+              rest_line_text:
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: 프로젝트 컴포넌트, 이슈, 보드 및 버전 가져오기
             '3':
-              rest_line_text: ''
               title: 사용자, 스프린트 및 사용자 정의 필드 가져오기
             '4':
-              rest_line_text: ''
               title: 사용자, 그룹 및 멤버십 생성
             '5':
-              rest_line_text: ''
               title: 역할, 사용자 정의 필드, 유형, 상태 및 우선순위 생성
             '6':
-              rest_line_text: 추가 %{projects_number}개 프로젝트 생성
+              rest_line_text:
+                other: Creating %{count} more projects
               title: 프로젝트 만들기
             '7':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 카테고리, 버전, 스프린트 및 유형 변형 생성
+              rest_line_text:
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: 카테고리, 프로젝트 버전, 스프린트 및 유형 변형 생성
             '8':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 작업 패키지 생성
+              rest_line_text:
+                other: Creating work packages for %{count} more projects
               title: 작업 패키지 생성
             '9':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 하위 태스크에서 상위-하위 관계 생성
+              rest_line_text:
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: 하위 태스크에서 상위-하위 관계 생성
       test:
         basic_auth_password_invalid: 기본 인증 비밀번호가 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.

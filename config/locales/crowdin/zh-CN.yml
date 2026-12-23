@@ -1569,7 +1569,6 @@ zh-CN:
           '
         description: Jira Migrator 目前处于测试阶段。我们支持 Jira Server/Data Center 版本 8.x、9.x、10.x 和 11.x。Jira 8 需要基本身份验证。目前不支持云实例。
         title: 测试版 - 试试吧！
-      basic_auth_password_deleted: 已成功删除基本身份验证密码。
       blank:
         description: 配置 Jira 主机，以开始将 Jira 中的条目导入此 OpenProject 实例。
         title: 尚未配置 Jira 主机
@@ -1581,7 +1580,7 @@ zh-CN:
         connection_timeout: 与 Jira 服务器的连接超时：%{message}
         parse_error: 无法解析 Jira API 响应：%{message}
         ssl_error: 连接到 Jira 服务器时发生 SSL 错误：%{message}
-        ssrf_blocked: 连接被阻止：Jira 主机解析到一个私有 IP 地址。如果 Jira 实例在内部网络上运行，请通过 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 环境变量允许其 IP。
+        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
         unsupported_endpoint: Jira API 在 %{path} 处没有端点（状态 %{status}）
       columns:
         added: 已添加
@@ -1627,7 +1626,7 @@ zh-CN:
           not_jira: 此 URL 对应的服务器未按 Jira 的方式响应。请检查 URL。
           personal_access_token_missing: 未输入个人访问令牌。
           ssl_error: 与 Jira 的安全连接失败。请检查 Jira 证书是否有效且受 OpenProject 信任。
-          ssrf_blocked: Jira 主机解析为私有 IP 地址，OpenProject 会阻止该地址。如果 Jira 在内部网络中运行，请将其 IP 地址添加到 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 环境变量中，然后重启 OpenProject。
+          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
           timeout: Jira 未及时响应。请检查 URL 并确认 OpenProject 可以访问 Jira 服务器。
           unauthorized: Jira 拒绝了凭据。请检查凭据是否正确且未过期。
           unexpected_error: Jira 的响应方式不符合 OpenProject 的预期。请检查 URL 是否指向 Jira。
@@ -1669,8 +1668,6 @@ zh-CN:
           administrator: 该用户必须是 Jira 管理员。
           project_member: 该用户必须是您想要迁移的每个 Jira 项目的成员。
           title: 凭据所属 Jira 用户的要求
-        delete_basic_auth_password_confirm: 确定要删除基本身份验证密码吗？此操作将禁用 Jira 连接。
-        delete_personal_access_token_confirm: 确定要删除个人访问令牌 (PAT) 吗？此操作将禁用 Jira 连接。
         exclude_resolution_fields_caption: 您可以针对此配置从导入中排除解决结果和解决日期字段。
         fields:
           basic_auth_password: 密码
@@ -1681,7 +1678,6 @@ zh-CN:
           url: Jira 服务器/数据中心 URL
         label_testing: 正在测试配置…
         personal_access_token_caption: 该令牌必须属于 Jira 管理员。
-      personal_access_token_deleted: 已成功删除个人访问令牌 (PAT)。
       run:
         actions:
           button_edit: 编辑运行
@@ -1758,7 +1754,9 @@ zh-CN:
             title: 正在获取有关所选项目的元数据
           JiraRevertImportJob:
             title: 正在撤消此次 Jira 导入运行
-        project_identifier_taken: 您尝试导入的项目所使用的标识符 %{taken_identifier} 已经用过。请在 Jira 中更新项目标识符，然后点击“重试”。
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: 类型"%{type}"不允许项目特定变体。请在该类型的设置中允许变体，然后重试导入。
         remove_error: 无法移除正在运行的 Jira 导入运行
         side_panel:
@@ -1811,6 +1809,7 @@ zh-CN:
 
               '
             title: 请确保您有备份！
+          job_stopped: "(Stopped at %{current}/%{total})"
           parts:
             issues:
               other: "%{count} 个问题"
@@ -1936,45 +1935,51 @@ zh-CN:
             info: 只有 Jira 令牌所有者为成员的项目才能被选作导入范围。
             title: 选择要导入的项目
           stage_discarded_label: 错误
+          stage_failed_count:
+            other: "%{count} failed"
           stage_in_progress_label: 进度
           stage_job_error: 错误
           stage_succeeded_label: 已完成
           stages:
             '1':
-              rest_line_text: ''
               title: 获取 Jira 配置
             '10':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建关系
+              rest_line_text:
+                other: Creating relations for %{count} more projects
               title: 创建关系
             '11':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建时间条目
+              rest_line_text:
+                other: Creating time entries for %{count} more projects
               title: 创建时间条目
             '12':
-              rest_line_text: 正在为其他 %{projects_number} 个项目下载附件
+              rest_line_text:
+                other: Downloading attachments for %{count} more projects
               title: 下载附件
             '2':
-              rest_line_text: 正在为其他 %{projects_number} 个项目获取组件、问题、面板和版本
+              rest_line_text:
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: 获取项目组件、问题、面板和版本
             '3':
-              rest_line_text: ''
               title: 获取用户、冲刺和自定义字段
             '4':
-              rest_line_text: ''
               title: 创建用户、群组和成员资格
             '5':
-              rest_line_text: ''
               title: 创建角色、自定义字段、类型、状态和优先级
             '6':
-              rest_line_text: 正在创建其他 %{projects_number} 个项目
+              rest_line_text:
+                other: Creating %{count} more projects
               title: 创建项目
             '7':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建类别、版本、冲刺和类型变体
+              rest_line_text:
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: 创建类别、项目版本、冲刺和类型变体
             '8':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建工作包
+              rest_line_text:
+                other: Creating work packages for %{count} more projects
               title: 创建工作包
             '9':
-              rest_line_text: 正在为其他 %{projects_number} 个项目基于子任务创建父子关系
+              rest_line_text:
+                other: Creating parent-child relations from subtasks for %{count} more projects
               title: 基于子任务创建父子关系
       test:
         basic_auth_password_invalid: 基本身份验证密码无效。请检查配置中的凭据。

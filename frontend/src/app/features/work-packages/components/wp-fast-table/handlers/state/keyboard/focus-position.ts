@@ -37,7 +37,8 @@ export interface NavigableRow {
   key:RowKey;
   kind:RowKind;
   hidden:boolean;
-  cellCount:number;
+  /** One entry per navigable cell, false where arrow keys pass over it. */
+  stops:readonly boolean[];
   expanded:boolean|null;
   groupIdentifier?:string;
 }
@@ -71,8 +72,18 @@ function positionOn(row:NavigableRow, cell:number|null, desiredColumn:number|nul
   return row.groupIdentifier === undefined ? position : { ...position, groupIdentifier: row.groupIdentifier };
 }
 
+function nearestStop(stops:readonly boolean[], column:number):number {
+  const before = stops.lastIndexOf(true, column);
+  const after = stops.indexOf(true, column);
+  if (before === -1 || after === -1) {
+    return Math.max(before, after);
+  }
+
+  return after - column < column - before ? after : before;
+}
+
 function visibleIndexes(rows:readonly NavigableRow[], requireCells:boolean):number[] {
-  return rows.flatMap((row, index) => (row.hidden || (requireCells && row.cellCount === 0) ? [] : [index]));
+  return rows.flatMap((row, index) => (row.hidden || (requireCells && !row.stops.includes(true)) ? [] : [index]));
 }
 
 function landOn(row:NavigableRow, cellFocus:boolean, desiredColumn:number|null):FocusPosition {
@@ -81,7 +92,7 @@ function landOn(row:NavigableRow, cellFocus:boolean, desiredColumn:number|null):
   }
 
   const column = desiredColumn ?? 0;
-  return positionOn(row, Math.min(column, row.cellCount - 1), column);
+  return positionOn(row, nearestStop(row.stops, column), column);
 }
 
 function sameLanding(a:FocusPosition, b:FocusPosition):boolean {
@@ -100,12 +111,15 @@ function moveRows(
 ):NavResult {
   const cellFocus = position.cell !== null;
   const visible = visibleIndexes(rows, cellFocus);
-  const at = visible.indexOf(currentIndex);
-  const target = visible[Math.min(Math.max(at + delta, 0), visible.length - 1)];
+  const ahead = delta > 0
+    ? visible.filter((index) => index > currentIndex)
+    : visible.filter((index) => index < currentIndex).reverse();
 
-  if (at === -1 || target === currentIndex) {
+  if (ahead.length === 0) {
     return NONE;
   }
+
+  const target = ahead[Math.min(Math.abs(delta), ahead.length) - 1];
 
   return toResult(landOn(rows[target], cellFocus, position.desiredColumn), position);
 }
@@ -128,7 +142,7 @@ function moveToEdge(
     return toResult(landOn(target, cellFocus, position.desiredColumn), position);
   }
 
-  const cell = edge === 'first' ? 0 : target.cellCount - 1;
+  const cell = edge === 'first' ? target.stops.indexOf(true) : target.stops.lastIndexOf(true);
   return toResult(positionOn(target, cell, cell), position);
 }
 
@@ -166,17 +180,16 @@ const CELL_FOCUS = {
 
 function navigateHorizontally(row:NavigableRow, position:FocusPosition, to:Extract<Movement, { type:'cell' }>['to']):NavResult {
   const cell = position.cell ?? 0;
-  const last = row.cellCount - 1;
+  const { stops } = row;
   const landing = {
-    first: 0, last, previous: cell - 1, next: cell + 1,
+    first: stops.indexOf(true),
+    last: stops.lastIndexOf(true),
+    previous: stops.slice(0, cell).lastIndexOf(true),
+    next: stops.indexOf(true, cell + 1),
   }[to];
 
-  if (landing < 0) {
-    return toResult(positionOn(row, null, position.desiredColumn), position);
-  }
-
-  if (landing > last) {
-    return NONE;
+  if (landing === -1) {
+    return to === 'previous' ? toResult(positionOn(row, null, position.desiredColumn), position) : NONE;
   }
 
   return toResult(positionOn(row, landing, landing), position);
@@ -191,10 +204,7 @@ function move(rows:readonly NavigableRow[], row:NavigableRow, position:FocusPosi
     case 'cell':
       return navigateHorizontally(row, position, movement.to);
     case 'expand':
-      if (row.expanded === false) {
-        return { type: 'expand', row };
-      }
-      return row.cellCount > 0 ? { type: 'move', position: positionOn(row, 0, 0) } : NONE;
+      return row.expanded === false ? { type: 'expand', row } : navigateHorizontally(row, position, 'first');
     case 'collapse':
       return row.expanded === true ? { type: 'collapse', row } : NONE;
   }
@@ -252,6 +262,15 @@ export function nearestPosition(rows:readonly NavigableRow[], index:number):Focu
   return nearest === null ? null : positionOn(rows[nearest], null, null);
 }
 
+function retainedCell(row:NavigableRow, cell:number|null):number|null {
+  if (cell === null || cell < row.stops.length) {
+    return cell;
+  }
+
+  const last = row.stops.lastIndexOf(true);
+  return last === -1 ? null : last;
+}
+
 /** Keeps focus on the same row after a re-render, on the row that hides it when it is hidden, else on the nearest visible row. */
 export function reconcilePosition(
   rows:readonly NavigableRow[],
@@ -262,8 +281,7 @@ export function reconcilePosition(
   const kept = rows[index];
 
   if (kept && !kept.hidden) {
-    const cell = previous.cell === null || kept.cellCount === 0 ? null : Math.min(previous.cell, kept.cellCount - 1);
-    return positionOn(kept, cell, previous.desiredColumn);
+    return positionOn(kept, retainedCell(kept, previous.cell), previous.desiredColumn);
   }
 
   const owner = kept && rows.slice(0, index).reverse().find((row) => !row.hidden);

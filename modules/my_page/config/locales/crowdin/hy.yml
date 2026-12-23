@@ -3,7 +3,7 @@ hy:
   activerecord:
     models:
       grids/my_page:
-        one: My page
-        other: My pages
+        one: Իմ էջը
+        other: Իմ էջերը
   my_page:
     label: Իմ էջը

@@ -215,6 +215,10 @@ sv:
       toggle_automatic_indexing:
         disabled: Automatisk indexering av ”%{title}” stängdes av.
         enabled: Automatisk indexering av ”%{title}” aktiverades.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: Språkmodellfunktionerna måste vara aktiverade och anslutna till en inferensleverantör. Konfigurera detta här först.
       form:

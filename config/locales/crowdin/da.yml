@@ -1679,7 +1679,6 @@ da:
           '
         description: Jira-migreringen er i beta. Vi understøtter Jira Server/Data Center version 8.x, 9.x, 10.x og 11.x. Jira 8 kræver basic auth. Cloud-installationer understøttes ikke endnu.
         title: Beta – prøv det!
-      basic_auth_password_deleted: Adgangskoden til basic auth er slettet.
       blank:
         description: Konfigurer en Jira-vært for at begynde at importere elementer fra Jira til denne OpenProject-installation.
         title: Der er endnu ikke konfigureret nogen Jira-værter
@@ -1691,7 +1690,7 @@ da:
         connection_timeout: 'Tidsgrænsen for forbindelsen til Jira-serveren blev overskredet: %{message}'
         parse_error: 'Svaret fra Jiras API kunne ikke fortolkes: %{message}'
         ssl_error: 'SSL-fejl ved forbindelse til Jira-serveren: %{message}'
-        ssrf_blocked: 'Forbindelsen er blokeret: Jira-værten peger på en privat IP-adresse. Hvis din Jira-installation kører på et internt netværk, kan du tillade dens IP-adresse med miljøvariablen OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
+        ssrf_filtered: 'Forbindelsen er blokeret: Jira-værten peger på en privat IP-adresse. Hvis din Jira-installation kører på et internt netværk, så tillad dens IP-adresse via miljøvariablen %{env_name}.'
         unsupported_endpoint: Jiras API har intet slutpunkt på %{path} (status %{status})
       columns:
         added: Tilføjet
@@ -1737,7 +1736,7 @@ da:
           not_jira: Serveren på denne URL svarede ikke som Jira. Kontrollér URL'en.
           personal_access_token_missing: Der er ikke angivet noget personligt adgangstoken.
           ssl_error: Den sikre forbindelse til Jira mislykkedes. Kontrollér, at Jiras certifikat er gyldigt, og at OpenProject har tillid til det.
-          ssrf_blocked: Jira-værten peger på en privat IP-adresse, som OpenProject blokerer. Hvis Jira kører på et internt netværk, så føj dens IP-adresse til miljøvariablen OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST, og genstart OpenProject.
+          ssrf_filtered: Jira-værten peger på en privat IP-adresse, som OpenProject blokerer. Hvis Jira kører på et internt netværk, så føj dens IP-adresse til miljøvariablen %{env_name}, og genstart OpenProject.
           timeout: Jira svarede ikke i tide. Kontrollér URL'en, og at OpenProject kan nå Jira-serveren.
           unauthorized: Jira afviste loginoplysningerne. Tjek, at de er korrekte og ikke er udløbet.
           unexpected_error: Jira svarede på en måde, som OpenProject ikke forventede. Kontrollér, at URL'en peger på Jira.
@@ -1779,8 +1778,6 @@ da:
           administrator: Brugeren skal være Jira-administrator.
           project_member: Brugeren skal være medlem af alle de Jira-projekter, du vil migrere.
           title: Krav til Jira-brugeren bag loginoplysningerne
-        delete_basic_auth_password_confirm: Er du sikker på, at du vil slette adgangskoden til basic auth? Forbindelsen til Jira bliver slået fra.
-        delete_personal_access_token_confirm: Er du sikker på, at du vil slette det personlige adgangstoken (PAT)? Forbindelsen til Jira bliver slået fra.
         exclude_resolution_fields_caption: Du kan udelade felterne for løsning og løsningsdato fra importen for denne konfiguration.
         fields:
           basic_auth_password: Adgangskode
@@ -1791,7 +1788,6 @@ da:
           url: URL til Jira Server/Data Center
         label_testing: Tester konfigurationen …
         personal_access_token_caption: Tokenet skal tilhøre en Jira-administrator.
-      personal_access_token_deleted: Det personlige adgangstoken (PAT) er slettet.
       run:
         actions:
           button_edit: Rediger importkørsel
@@ -1868,7 +1864,10 @@ da:
             title: Henter metadata om de valgte projekter
           JiraRevertImportJob:
             title: Tilbagefører denne importkørsel fra Jira
-        project_identifier_taken: 'Du forsøger at importere et projekt med et id, der allerede er i brug: %{taken_identifier}. Ret projektets id i Jira, og klik så på Prøv igen.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Typen "%{type}" tillader ikke projektspecifikke varianter. Tillad dem i typens indstillinger, og prøv importen igen.
         remove_error: En importkørsel fra Jira kan ikke fjernes, mens den kører
         side_panel:
@@ -1921,6 +1920,7 @@ da:
 
               '
             title: Sørg for, at du har en sikkerhedskopi!
+          job_stopped: "(Stoppet ved %{current}/%{total})"
           parts:
             issues:
               one: "%{count} sag"
@@ -2055,45 +2055,60 @@ da:
             info: Kun projekter, som ejeren af Jira-tokenet er medlem af, kan vælges som omfang for importen.
             title: Vælg projekter, der skal importeres
           stage_discarded_label: Fejl
+          stage_failed_count:
+            one: "%{count} mislykkedes"
+            other: "%{count} mislykkedes"
           stage_in_progress_label: Status
           stage_job_error: Fejl
           stage_succeeded_label: Fuldført
           stages:
             '1':
-              rest_line_text: ''
               title: Hent Jira-konfiguration
             '10':
-              rest_line_text: Opretter relationer for %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter relationer for %{count} projekt mere
+                other: Opretter relationer for %{count} projekter mere
               title: Opret relationer
             '11':
-              rest_line_text: Opretter tidsregistreringer for %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter tidsregistreringer for %{count} projekt mere
+                other: Opretter tidsregistreringer for %{count} projekter mere
               title: Opret tidsregistreringer
             '12':
-              rest_line_text: Henter vedhæftede filer for %{projects_number} projekter mere
+              rest_line_text:
+                one: Henter vedhæftede filer for %{count} projekt mere
+                other: Henter vedhæftede filer for %{count} projekter mere
               title: Hent vedhæftede filer
             '2':
-              rest_line_text: Henter komponenter, sager, tavler og versioner for %{projects_number} projekter mere
+              rest_line_text:
+                one: Henter komponenter, sager, tavler og versioner for %{count} projekt mere
+                other: Henter komponenter, sager, tavler og versioner for %{count} projekter mere
               title: Hent projekternes komponenter, sager, tavler og versioner
             '3':
-              rest_line_text: ''
               title: Hent brugere, sprints og brugerdefinerede felter
             '4':
-              rest_line_text: ''
               title: Opret brugere, grupper og medlemskaber
             '5':
-              rest_line_text: ''
               title: Opret roller, brugerdefinerede felter, typer, statusser og prioriteter
             '6':
-              rest_line_text: Opretter %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter %{count} projekt mere
+                other: Opretter %{count} projekter mere
               title: Opret projekter
             '7':
-              rest_line_text: Opretter kategorier, versioner, sprints og typevarianter for %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter kategorier, versioner, sprints og typevarianter for %{count} projekt mere
+                other: Opretter kategorier, versioner, sprints og typevarianter for %{count} projekter mere
               title: Opret kategorier, projektversioner, sprints og typevarianter
             '8':
-              rest_line_text: Opretter arbejdspakker for %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter arbejdspakker for %{count} projekt mere
+                other: Opretter arbejdspakker for %{count} projekter mere
               title: Opret arbejdspakker
             '9':
-              rest_line_text: Opretter overordnet-underordnet-relationer ud fra underopgaver for %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter relationer mellem overordnede og underordnede ud fra underopgaver for %{count} projekt mere
+                other: Opretter relationer mellem overordnede og underordnede ud fra underopgaver for %{count} projekter mere
               title: Opret overordnet-underordnet-relationer ud fra underopgaver
       test:
         basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér loginoplysningerne i konfigurationen.

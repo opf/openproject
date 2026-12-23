@@ -96,10 +96,17 @@ module Import
 
       if (error = service_call.errors.find { |e| e.attribute == :identifier && e.type == :taken }) && error.present?
         taken_identifier = error.options[:value]
-        raise I18n.t(:"admin.jira.run.project_identifier_taken", taken_identifier:)
+        raise I18n.t(:"admin.jira.run.project_identifier_taken_by_project",
+                     taken_identifier:,
+                     project_name: conflicting_project_name(taken_identifier))
       end
 
       raise service_call.message
+    end
+
+    def conflicting_project_name(identifier)
+      project_id = Project.ids_by_identifier([identifier])[identifier]
+      Project.where(id: project_id).pick(:name)
     end
   end
 end
