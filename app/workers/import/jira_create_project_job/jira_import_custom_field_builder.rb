@@ -337,8 +337,13 @@ module Import
         format == "hierarchy" ? flatten_cascading_allowed_values(context_group_allowed_values) : list_field_option_values
       end
 
+      # Leaves out values a project added for itself, as they are not available in the imported projects.
       def existing_value_labels(custom_field)
-        labels = format == "hierarchy" ? hierarchy_labels(custom_field) : custom_field.custom_options.pluck(:value)
+        labels = if format == "hierarchy"
+                   hierarchy_labels(custom_field)
+                 else
+                   custom_field.custom_options.where(project_id: nil).pluck(:value)
+                 end
         labels.map { |label| option_label(label) }.compact_blank
       end
 
@@ -346,7 +351,7 @@ module Import
         root = custom_field.hierarchy_root
         return [] if root.nil?
 
-        root.descendants_preordered.map(&:ancestry_path)
+        root.descendants_preordered.where(project_id: nil).map(&:ancestry_path)
       end
 
       def unique_custom_field_name

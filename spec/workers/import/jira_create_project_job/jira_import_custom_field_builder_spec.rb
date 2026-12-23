@@ -883,6 +883,13 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
         expect(list_builder.find_existing_custom_field).to be_nil
       end
 
+      it "does not reuse a candidate where another project added one of the needed options for itself" do
+        existing = create(:list_wp_custom_field, name: "Severity", possible_values: %w[Low])
+        create(:custom_option, custom_field: existing, value: "High", project: create(:project))
+
+        expect(list_builder.find_existing_custom_field).to be_nil
+      end
+
       it "creates a free name for itself when it does not reuse a candidate" do
         create(:list_wp_custom_field, name: "Severity", possible_values: %w[Red Green])
         builder = list_builder
@@ -1051,6 +1058,13 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
 
       it "does not reuse a field missing one of the needed paths" do
         hierarchy_cf_with([{ "value" => "Critical" }])
+
+        expect(hierarchy_builder([{ "value" => "Minor" }]).find_existing_custom_field).to be_nil
+      end
+
+      it "does not reuse a field where another project added one of the needed items for itself" do
+        existing = hierarchy_cf_with([{ "value" => "Critical" }])
+        create(:hierarchy_item, parent: existing.hierarchy_root, label: "Minor", project: create(:project))
 
         expect(hierarchy_builder([{ "value" => "Minor" }]).find_existing_custom_field).to be_nil
       end
