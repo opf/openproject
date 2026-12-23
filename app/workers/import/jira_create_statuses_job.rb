@@ -55,19 +55,12 @@ module Import
     private
 
     def used_statuses
-      jira_statuses_with_resolutions.map do |origin_id, name, resolution_name|
-        [origin_id, @jira_import.status_name(name, resolution_name)]
-      end.uniq
-    end
-
-    def jira_statuses_with_resolutions
-      Import::JiraIssue
-        .where(jira_import_id: @jira_import.id)
-        .distinct
-        .pluck(Arel.sql("payload #>> '{fields,status,id}'"),
-               Arel.sql("payload #>> '{fields,status,name}'"),
-               Arel.sql("payload #>> '{fields,resolution,name}'"))
-        .sort_by { |origin_id, _name, resolution_name| [origin_id.to_i, resolution_name.to_s] }
+      Import::JiraTypeStatuses
+        .new(@jira_import)
+        .entries
+        .map { [it.origin_id, it.name] }
+        .uniq
+        .sort_by { |origin_id, name| [origin_id.to_i, name] }
     end
 
     def find_or_create_status(origin_id, name)

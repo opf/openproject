@@ -118,6 +118,11 @@ module Import
       "#{jira_status_name} - #{jira_resolution_name}"
     end
 
+    # The statuses of the workflow an issue type has in a Jira project, by their Jira ids.
+    def workflow_status_ids(jira_project_id, jira_issue_type_id)
+      selected.dig("workflow_status_ids", jira_project_id, jira_issue_type_id) || []
+    end
+
     def find_jira_leg(op_leg)
       Import::JiraOpenProjectReference
         .where(op_entity_class: op_leg.class.to_s,

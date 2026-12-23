@@ -34,48 +34,67 @@ RSpec.describe Import::JiraCreateTypesJob do
 
   let(:references) { Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Type") }
 
-  def import_status(name, category)
-    jira_leg = create(:jira_status, jira_import:, origin_id: name.hash.abs.to_s, payload: { "name" => name })
-    jira_import.find_or_create_op_leg_by_name(Status, name, jira_leg:) { create(:status, name:, category:) }
-  end
-
   def created_default_status = Type.find_by!(name: "Bug").default_variant.workflow.default_status
 
-  describe "#perform" do
-    before { import_status("Doing", :in_progress) }
-
-    it "gives the type's workflow the first imported status of Jira's To Do category" do
-      import_status("Backlog", :to_do)
+  describe "the default status of a new type" do
+    it "gives the type's workflow the first status of Jira's To Do category as default" do
+      add_workflow_statuses("10004", "Backlog" => "new", "Done" => "done")
+      create_statuses
 
       described_class.perform_now(jira_import.id)
 
       expect(created_default_status).to have_attributes(name: "Backlog")
     end
 
-    it "falls back to the first imported status without one of Jira's To Do category" do
-      import_status("Done", :closed)
+    it "falls back to another status of the type without one of Jira's To Do category" do
+      create_statuses
 
       described_class.perform_now(jira_import.id)
 
-      expect(created_default_status).to have_attributes(name: "Doing")
+      expect(created_default_status).to have_attributes(name: "In Progress")
     end
 
-    it "skips an existing read-only status the import matched by name", with_ee: %i[readonly_work_packages] do
-      create(:status, name: "Backlog", category: :to_do, is_readonly: true)
-      import_status("Backlog", :to_do)
+    context "when a reopened issue in Jira's To Do status still has a resolution" do
+      let(:jira_issue_payload) do
+        super().tap { it["fields"].merge!("status" => jira_status_payload, "resolution" => { "name" => "Fixed" }) }
+      end
+      let(:jira_status_payload) { { "id" => "3", "name" => "To Do", "statusCategory" => { "key" => "new" } } }
 
-      described_class.perform_now(jira_import.id)
+      it "uses the status without the resolution" do
+        jira_status.update!(payload: jira_status_payload)
+        jira_import.update!(selected: { "workflow_status_ids" => { jira_project_id => { "10004" => ["3"] } } })
+        create_statuses
 
-      expect(created_default_status).to have_attributes(name: "Doing")
+        described_class.perform_now(jira_import.id)
+
+        expect(created_default_status).to have_attributes(name: "To Do")
+      end
     end
 
-    it "raises an error when all statuses are read-only", with_ee: %i[readonly_work_packages] do
-      Status.where(name: "Doing").update_all(is_readonly: true)
+    context "when the only status the issues use is read-only in OpenProject", with_ee: %i[readonly_work_packages] do
+      before { create(:status, name: "In Progress", is_readonly: true) }
 
-      expect { described_class.perform_now(jira_import.id) }.to raise_error(
-        a_string_starting_with('Cannot create the type "Bug": every status the import uses ("Doing") is read-only')
-      )
+      it "uses a status of the Jira workflow that no issue has" do
+        add_workflow_statuses("10004", "Done" => "done")
+        create_statuses
+
+        described_class.perform_now(jira_import.id)
+
+        expect(created_default_status).to have_attributes(name: "Done")
+      end
+
+      it "raises an error when the workflow has no other status" do
+        create_statuses
+
+        expect { described_class.perform_now(jira_import.id) }.to raise_error(
+          a_string_starting_with('Cannot create the type "Bug": every status of its Jira workflow ("In Progress") is read-only')
+        )
+      end
     end
+  end
+
+  describe "#perform" do
+    before { create_statuses }
 
     it "creates a type per jira issue type the issues use and references it with its jira issue type" do
       expect { described_class.perform_now(jira_import.id) }.to change(Type, :count).by(1)

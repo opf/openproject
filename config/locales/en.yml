@@ -1919,7 +1919,7 @@ en:
             title: "Reverting this Jira import run"
         project_identifier_taken: "You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry."
         project_variants_not_allowed: "The type \"%{type}\" does not allow project-specific variants. Allow them in the type's settings, then retry the import."
-        readonly_statuses_only: "Cannot create the type \"%{type}\": every status the import uses (%{statuses}) is read-only, but a type's workflow needs a default status that is not read-only."
+        readonly_statuses_only: "Cannot create the type \"%{type}\": every status of its Jira workflow (%{statuses}) is read-only in OpenProject, but a type's workflow needs a default status that is not read-only."
         remove_error: "A Jira import run cannot be removed while it is running"
         side_panel:
           open_history: "Open the run history"
