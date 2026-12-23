@@ -40,7 +40,7 @@ module Projects::Copy
     def perform
       copy_restrictions
 
-      ServiceResult.success(result: copy_options.merge(copy_items))
+      ServiceResult.success(result: copy_items)
     rescue ActiveRecord::RecordInvalid => e
       ServiceResult.failure(errors: e.record.errors)
     end
@@ -51,25 +51,10 @@ module Projects::Copy
 
     def copy_restrictions
       rows = source.custom_field_value_restrictions.map do |restriction|
-        restriction.slice(:custom_field_id, :restriction, :custom_option_id, :hierarchy_item_id).merge(project_id: target.id)
+        restriction.slice(:custom_field_id, :restriction, :hierarchy_item_id).merge(project_id: target.id)
       end
 
       CustomField::ProjectSpecificValueRestriction.insert_all(rows) if rows.any?
-    end
-
-    def copy_options
-      CustomOption.where(project: source).order(:custom_field_id, :position).each_with_object({}) do |option, lookup|
-        copy = copy_option(option)
-
-        lookup[option.custom_field_id] ||= {}
-        lookup[option.custom_field_id][option.id.to_s] = copy.id.to_s
-      end
-    end
-
-    def copy_option(option)
-      next_position = CustomOption.where(custom_field_id: option.custom_field_id).maximum(:position).to_i + 1
-
-      CustomOption.create!(custom_field_id: option.custom_field_id, value: option.value, project: target, position: next_position)
     end
 
     def copy_items

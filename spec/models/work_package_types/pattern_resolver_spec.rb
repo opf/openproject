@@ -103,7 +103,7 @@ RSpec.describe WorkPackageTypes::PatternResolver do
     let(:work_package) do
       create(:work_package, type:, project:,
                             custom_values: { custom_field.id => "Important Information",
-                                             multi_value_field.id => multi_value_field.possible_values.take(2) })
+                                             multi_value_field.id => multi_value_field.top_level_items.take(2).map(&:id) })
     end
 
     before do
@@ -137,15 +137,15 @@ RSpec.describe WorkPackageTypes::PatternResolver do
       create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A B], multi_value:)
     end
     let(:multi_value) { false }
-    let(:option_a) { list_field.custom_options.find_by!(value: "A") }
-    let(:option_b) { list_field.custom_options.find_by!(value: "B") }
+    let(:option_a) { list_field.top_level_items.find_by!(label: "A") }
+    let(:option_b) { list_field.top_level_items.find_by!(label: "B") }
     let(:type) { create(:type).tap { |t| t.default_variant.update!(custom_fields: [list_field]) } }
     let(:project) { create(:project, types: [type]) }
     let(:subject_pattern) { "Value: {{custom_field_#{list_field.id}}}" }
     let(:work_package) { create(:work_package, type:, project:, custom_values: { list_field.id => stored_values }) }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: option_a)
+      create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
     end
 
     context "with a value usable in the project" do

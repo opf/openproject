@@ -30,7 +30,7 @@
 module Queries
   module Filters
     module Strategies
-      class Hierarchy < BaseStrategy
+      class Hierarchy < List
         self.supported_operators = %w[= ! eq_with_descendants]
         self.default_operator = "="
 

@@ -95,7 +95,7 @@ RSpec.describe WorkPackageTypes::Patterns::TokenPropertyMapper do
     create(:multi_list_wp_custom_field).tap do |custom_field|
       work_package.type.default_variant.custom_field_ids |= [custom_field.id]
 
-      work_package.send(:"custom_field_#{custom_field.id}=", custom_field.possible_values.take(2))
+      work_package.send(:"custom_field_#{custom_field.id}=", custom_field.top_level_items.take(2).map(&:id))
       work_package.save!
     end
   end

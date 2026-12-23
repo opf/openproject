@@ -43,9 +43,9 @@ RSpec.describe "API v3 work packages with project-specific custom field values",
            types: [type], possible_values: %w[A B C], multi_value:)
   end
   let(:multi_value) { false }
-  let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-  let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-  let(:option_c) { custom_field.custom_options.find_by!(value: "C") }
+  let(:item_a) { custom_field.top_level_items.find_by!(label: "A") }
+  let(:item_b) { custom_field.top_level_items.find_by!(label: "B") }
+  let(:item_c) { custom_field.top_level_items.find_by!(label: "C") }
   let(:work_package) do
     create(:work_package, project:, type:, custom_values: { custom_field.id => stored_values }).reload
   end
@@ -54,12 +54,12 @@ RSpec.describe "API v3 work packages with project-specific custom field values",
   let(:value_after_patch) { work_package.reload.public_send(custom_field.attribute_getter) }
 
   before do
-    create(:project_specific_value_restriction, project:, custom_option: option_a)
-    create(:project_specific_value_restriction, project:, custom_option: option_c)
+    create(:project_specific_value_restriction, project:, hierarchy_item: item_a)
+    create(:project_specific_value_restriction, project:, hierarchy_item: item_c)
   end
 
   context "with a stored value that is no longer available" do
-    let(:stored_values) { option_b.id.to_s }
+    let(:stored_values) { item_b.id.to_s }
 
     describe "GET" do
       subject(:response) { get path }
@@ -82,16 +82,16 @@ RSpec.describe "API v3 work packages with project-specific custom field values",
 
         it "keeps the value" do
           expect(response).to have_http_status(:ok)
-          expect(value_after_patch).to eq("B")
+          expect(value_after_patch).to eq(item_b)
         end
       end
 
-      context "with an available option" do
-        let(:links) { { href: api_v3_paths.custom_option(option_a.id) } }
+      context "with an available item" do
+        let(:links) { { href: api_v3_paths.custom_field_item(item_a.id) } }
 
         it "replaces the value" do
           expect(response).to have_http_status(:ok)
-          expect(value_after_patch).to eq("A")
+          expect(value_after_patch).to eq(item_a)
         end
       end
     end
@@ -99,16 +99,16 @@ RSpec.describe "API v3 work packages with project-specific custom field values",
 
   context "when the stored value is disabled after the work package was rendered",
           with_ee: %i[project_specific_list_values] do
-    let(:stored_values) { option_a.id.to_s }
+    let(:stored_values) { item_a.id.to_s }
 
     it "renders the value as undisclosed instead of serving the cached representation" do
       get path
       expect(last_response.body)
-        .to be_json_eql(api_v3_paths.custom_option(option_a.id).to_json).at_path("_links/#{link_name}/href")
+        .to be_json_eql(api_v3_paths.custom_field_item(item_a.id).to_json).at_path("_links/#{link_name}/href")
 
       CustomFields::ProjectSpecificValues::SetService
         .new(user: current_user, model: custom_field)
-        .call(project:, value: option_a, enabled: false)
+        .call(project:, value: item_a, enabled: false)
 
       get path
       expect(last_response.body).to be_json_eql(API::V3::URN_UNDISCLOSED.to_json).at_path("_links/#{link_name}/href")
@@ -118,7 +118,7 @@ RSpec.describe "API v3 work packages with project-specific custom field values",
   # Restrictions configured while the plan included the feature keep being enforced, so that no
   # value becomes visible in projects that must not see it.
   context "when the enterprise plan no longer includes project-specific values", with_ee: false do
-    let(:stored_values) { option_b.id.to_s }
+    let(:stored_values) { item_b.id.to_s }
 
     it "still renders the value that is no longer available as undisclosed" do
       get path
@@ -129,35 +129,39 @@ RSpec.describe "API v3 work packages with project-specific custom field values",
     it "still only allows the values enabled in the project" do
       post api_v3_paths.work_package_form(work_package.id), { lockVersion: work_package.lock_version }.to_json
 
-      field_schema = JSON.parse(last_response.body).dig("_embedded", "schema", link_name)
-      expect(field_schema.dig("_links", "allowedValues").pluck("href"))
-        .to contain_exactly(api_v3_paths.custom_option(option_a.id), api_v3_paths.custom_option(option_c.id))
+      allowed_values_href = JSON.parse(last_response.body)
+                                .dig("_embedded", "schema", link_name, "_links", "allowedValues", "href")
+      expect(allowed_values_href).to eq(api_v3_paths.custom_field_items(custom_field.id, project: project.id))
+
+      get allowed_values_href
+      expect(JSON.parse(last_response.body).dig("_embedded", "elements").pluck("id"))
+        .to contain_exactly(custom_field.hierarchy_root.id, item_a.id, item_c.id)
     end
   end
 
   context "for a multi-select field with stored values of which one is no longer available" do
     let(:multi_value) { true }
-    let(:stored_values) { [option_a.id.to_s, option_b.id.to_s] }
+    let(:stored_values) { [item_a.id.to_s, item_b.id.to_s] }
 
     subject(:response) do
       patch path, { lockVersion: work_package.lock_version, _links: { link_name => links } }.to_json
     end
 
-    context "when sending the undisclosed link with another option" do
-      let(:links) { [{ href: API::V3::URN_UNDISCLOSED }, { href: api_v3_paths.custom_option(option_c.id) }] }
+    context "when sending the undisclosed link with another item" do
+      let(:links) { [{ href: API::V3::URN_UNDISCLOSED }, { href: api_v3_paths.custom_field_item(item_c.id) }] }
 
-      it "keeps the undisclosed value next to the other option" do
+      it "keeps the undisclosed value next to the other item" do
         expect(response).to have_http_status(:ok)
-        expect(value_after_patch).to contain_exactly("B", "C")
+        expect(value_after_patch).to contain_exactly(item_b, item_c)
       end
     end
 
-    context "when sending only another option" do
-      let(:links) { [{ href: api_v3_paths.custom_option(option_c.id) }] }
+    context "when sending only another item" do
+      let(:links) { [{ href: api_v3_paths.custom_field_item(item_c.id) }] }
 
       it "removes the undisclosed value" do
         expect(response).to have_http_status(:ok)
-        expect(value_after_patch).to contain_exactly("C")
+        expect(value_after_patch).to contain_exactly(item_c)
       end
     end
   end

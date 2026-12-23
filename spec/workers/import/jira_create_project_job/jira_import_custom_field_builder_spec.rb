@@ -700,14 +700,14 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       it "returns the child item ID when parent + child are selected" do
         raw = { "id" => "10150", "value" => "Critical", "child" => { "id" => "10151", "value" => "Security" } }
         result = builder.convert_value(raw, hierarchy_cf)
-        child = hierarchy_cf.hierarchy_root.children.find_by(label: "Critical").children.find_by(label: "Security")
+        child = hierarchy_cf.top_level_items.find_by(label: "Critical").children.find_by(label: "Security")
         expect(result).to eq(child.id)
       end
 
       it "returns the parent item ID when only parent is selected (no child)" do
         raw = { "id" => "10153", "value" => "Major" }
         result = builder.convert_value(raw, hierarchy_cf)
-        parent = hierarchy_cf.hierarchy_root.children.find_by(label: "Major")
+        parent = hierarchy_cf.top_level_items.find_by(label: "Major")
         expect(result).to eq(parent.id)
       end
 
@@ -719,7 +719,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       it "falls back to parent when child label is not found" do
         raw = { "value" => "Critical", "child" => { "value" => "Gone" } }
         result = builder.convert_value(raw, hierarchy_cf)
-        parent = hierarchy_cf.hierarchy_root.children.find_by(label: "Critical")
+        parent = hierarchy_cf.top_level_items.find_by(label: "Critical")
         expect(result).to eq(parent.id)
       end
 
@@ -820,17 +820,17 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
     end
 
     it "creates child items under their parent" do
-      critical = hierarchy_cf.hierarchy_root.children.find_by(label: "Critical")
+      critical = hierarchy_cf.top_level_items.find_by(label: "Critical")
       expect(critical.children.pluck(:label)).to contain_exactly("Security", "Performance")
     end
 
     it "creates child items for all parents with children" do
-      major = hierarchy_cf.hierarchy_root.children.find_by(label: "Major")
+      major = hierarchy_cf.top_level_items.find_by(label: "Major")
       expect(major.children.pluck(:label)).to contain_exactly("Data Loss")
     end
 
     it "handles parents without children" do
-      minor = hierarchy_cf.hierarchy_root.children.find_by(label: "Minor")
+      minor = hierarchy_cf.top_level_items.find_by(label: "Minor")
       expect(minor.children).to be_empty
     end
   end

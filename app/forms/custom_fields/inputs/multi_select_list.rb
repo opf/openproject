@@ -63,43 +63,20 @@ class CustomFields::Inputs::MultiSelectList < CustomFields::Inputs::Base::Autoco
   end
 
   def available_list_items
-    case @custom_field.field_format
-    when "hierarchy", "weighted_item_list"
-      hierarchy_item_list_items
-    else
-      custom_option_list_items
-    end
-  end
-
-  def hierarchy_item_list_items
-    hierarchical_list_items.select { usable_value?(it) }.map do |item|
+    @custom_field.hierarchy_root.descendants_preordered.select { usable_value?(it) }.map do |item|
       {
         label: item.ancestry_path(include_shorts_and_weights: true),
         value: item.id,
-        selected: custom_values.pluck(:value).map(&:to_i).include?(item.id)
+        selected: selected_ids.include?(item.id.to_s)
       }
     end
   end
 
-  def custom_option_list_items
-    @custom_field.custom_options.select { usable_value?(it) }.map do |custom_option|
-      {
-        label: custom_option.value,
-        value: custom_option.id,
-        selected: selected?(custom_option)
-      }
-    end
-  end
-
-  def hierarchical_list_items
-    @custom_field.hierarchy_root.descendants_preordered
-  end
-
-  def selected?(custom_option)
-    if custom_values.any?
-      custom_values.pluck(:value).map { |value| value&.to_i }.include?(custom_option.id)
-    else
-      custom_option.default_value?
-    end
+  def selected_ids
+    @selected_ids ||= if custom_values.any?
+                        custom_values.pluck(:value)
+                      else
+                        @custom_field.default_item_ids
+                      end
   end
 end

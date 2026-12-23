@@ -53,13 +53,14 @@ RSpec.describe CostQuery::Filter::CustomFieldEntries, "with project-specific val
   let(:engine_filter) { filter_class_name_string(custom_field).constantize }
 
   before do
-    create(:project_specific_value_restriction, project:, custom_option: custom_field.custom_options.find_by!(value: "Alpha"))
+    create(:project_specific_value_restriction, project:,
+                                                hierarchy_item: custom_field.top_level_items.find_by!(label: "Alpha"))
     create(:project_specific_value_restriction, project: subproject,
-                                                custom_option: custom_field.custom_options.find_by!(value: "Beta"))
+                                                hierarchy_item: custom_field.top_level_items.find_by!(label: "Beta"))
     create(:project_specific_value_restriction, project: other_project,
-                                                custom_option: custom_field.custom_options.find_by!(value: "Gamma"))
+                                                hierarchy_item: custom_field.top_level_items.find_by!(label: "Gamma"))
     create(:project_specific_value_restriction, project: invisible_project,
-                                                custom_option: custom_field.custom_options.find_by!(value: "Delta"))
+                                                hierarchy_item: custom_field.top_level_items.find_by!(label: "Delta"))
 
     CostQuery::Cache.reset!
     CostQuery::Filter.all

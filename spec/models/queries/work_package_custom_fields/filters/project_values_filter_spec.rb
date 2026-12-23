@@ -43,22 +43,23 @@ RSpec.describe Queries::WorkPackageCustomFields::Filters::ProjectValuesFilter,
   end
   shared_let(:with_own_option) do
     create(:list_wp_custom_field, possible_values: %w[A]).tap do |field|
-      field.custom_options.create!(value: "Own", project:)
+      create(:hierarchy_item, parent: field.hierarchy_root, label: "Own", project:)
     end
   end
   shared_let(:with_foreign_option) do
     create(:list_wp_custom_field, possible_values: %w[A]).tap do |field|
-      field.custom_options.create!(value: "Foreign", project: other_project)
+      create(:hierarchy_item, parent: field.hierarchy_root, label: "Foreign", project: other_project)
     end
   end
   shared_let(:with_restriction) do
     create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A]).tap do |field|
-      create(:project_specific_value_restriction, project:, custom_option: field.custom_options.first)
+      create(:project_specific_value_restriction, project:, hierarchy_item: field.top_level_items.first)
     end
   end
   shared_let(:with_stale_restriction) do
     create(:list_wp_custom_field, :project_specific_blocklist, possible_values: %w[A]).tap do |field|
-      create(:project_specific_value_restriction, project:, custom_option: field.custom_options.first, restriction: "allow")
+      create(:project_specific_value_restriction, project:, hierarchy_item: field.top_level_items.first,
+                                                  restriction: "allow")
     end
   end
 

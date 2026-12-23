@@ -110,12 +110,12 @@ RSpec.describe WorkPackage, "with project-specific custom field values" do
     let(:custom_field) do
       create(:list_wp_custom_field, :project_specific_allowlist, types: [type], possible_values: %w[A B C])
     end
-    let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-    let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-    let(:option_c) { custom_field.custom_options.find_by!(value: "C") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+    let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+    let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: option_a)
+      create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
     end
 
     context "when creating a work package with an allowed option" do
@@ -191,7 +191,7 @@ RSpec.describe WorkPackage, "with project-specific custom field values" do
         end
 
         it "applies the default option" do
-          expect(work_package.public_send(custom_field.attribute_getter)).to eq("A")
+          expect(work_package.public_send(custom_field.attribute_getter)).to eq(option_a)
         end
       end
 
@@ -213,7 +213,7 @@ RSpec.describe WorkPackage, "with project-specific custom field values" do
         end
 
         it "only applies the allowed default options" do
-          expect(work_package.public_send(custom_field.attribute_getter)).to eq(%w[A])
+          expect(work_package.public_send(custom_field.attribute_getter)).to eq([option_a])
         end
       end
     end

@@ -187,27 +187,29 @@ module Redmine
           end
 
           def build_custom_field_condition(custom_field_ids)
+            list_field_ids = CustomField.where(id: custom_field_ids, field_format: "list").pluck(:id)
+
             CustomValue.select("1")
               .joins(<<~SQL.squish)
-                LEFT JOIN custom_options
-                ON custom_options.custom_field_id = custom_values.custom_field_id
-                AND custom_options.id::VARCHAR = custom_values.value
-                AND #{usable_custom_option_condition(custom_field_ids)}
+                LEFT JOIN hierarchical_items
+                ON #{sanitize_sql_array(['custom_values.custom_field_id IN (?)', list_field_ids])}
+                AND hierarchical_items.id::VARCHAR = custom_values.value
+                AND #{usable_item_condition(custom_field_ids)}
               SQL
               .where(customized_type: name, custom_field_id: custom_field_ids)
               .where("customized_id=#{table_name}.id")
-              .where("(custom_values.value ILIKE ?) OR (custom_options.value ILIKE ?)")
+              .where("(custom_values.value ILIKE ?) OR (hierarchical_items.label ILIKE ?)")
           end
 
-          # Options that are not usable in the project of the customized object must not be found by their text.
-          def usable_custom_option_condition(custom_field_ids)
+          # Items that are not usable in the project of the customized object must not be found by their text.
+          def usable_item_condition(custom_field_ids)
             restricted_fields = CustomField.where(id: custom_field_ids).where.not(project_specific_value_restriction: nil)
             return "TRUE" if restricted_fields.empty?
 
             project_sql = "SELECT project_id AS id FROM #{quoted_table_name} WHERE id = custom_values.customized_id"
             usable_conditions = restricted_fields.map do |custom_field|
               "(custom_values.custom_field_id = #{custom_field.id} AND " \
-                "#{custom_field.usable_value_condition('custom_options.id', project_sql)})"
+                "#{custom_field.usable_value_condition('hierarchical_items.id', project_sql)})"
             end
 
             "(custom_values.custom_field_id NOT IN (#{restricted_fields.map(&:id).join(', ')}) " \

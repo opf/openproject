@@ -58,51 +58,16 @@ class CustomFields::Inputs::SingleSelectList < CustomFields::Inputs::Base::Autoc
   end
 
   def available_list_items
-    case @custom_field.field_format
-    when "hierarchy", "weighted_item_list"
-      hierarchy_item_list_items
-    else
-      custom_option_list_items
-    end
-  end
-
-  def hierarchy_item_list_items
-    hierarchical_list_items.select { usable_value?(it) }.map do |item|
+    @custom_field.hierarchy_root.descendants_preordered.select { usable_value?(it) }.map do |item|
       {
         label: item.ancestry_path(include_shorts_and_weights: true),
         value: item.id,
-        selected: item.id == @custom_value.value&.to_i
+        selected: item.id.to_s == selected_id
       }
     end
   end
 
-  def custom_option_list_items
-    @custom_field.custom_options.select { usable_value?(it) }.map do |custom_option|
-      {
-        label: custom_option.value,
-        value: custom_option.id,
-        selected: selected?(custom_option)
-      }
-    end
-  end
-
-  def hierarchical_list_items
-    @custom_field.hierarchy_root.descendants_preordered
-  end
-
-  def selected?(custom_option)
-    custom_option.id == selected_id
-  end
-
-  ##
-  # Returns the ID of the selected CustomOption,
-  # the default option ID if none is selected, or
-  # nil if there is no default.
   def selected_id
-    if @custom_value.value.present?
-      @custom_value.value.to_i
-    else
-      @custom_field.default_value&.to_i
-    end
+    @custom_value.value.presence || @custom_field.default_item_ids.first
   end
 end

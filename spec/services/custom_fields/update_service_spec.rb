@@ -72,8 +72,9 @@ RSpec.describe CustomFields::UpdateService, type: :model do
       let(:project) { create(:project) }
 
       before do
-        create(:project_specific_value_restriction, project:, custom_option: custom_field.custom_options.first)
-        create(:project_specific_value_restriction, project:, custom_option: other_custom_field.custom_options.first)
+        create(:project_specific_value_restriction, project:, hierarchy_item: custom_field.top_level_items.first)
+        create(:project_specific_value_restriction, project:,
+                                                    hierarchy_item: other_custom_field.top_level_items.first)
       end
 
       context "when switching to blocking values" do

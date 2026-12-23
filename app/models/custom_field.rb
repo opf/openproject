@@ -40,21 +40,13 @@ class CustomField < ApplicationRecord
   normalizes :name, with: OpenProject::RemoveInvisibleCharacters
 
   has_many :custom_values, dependent: :delete_all
-  # WARNING: the inverse_of option is also required in order
-  # for the 'touch: true' option on the custom_field association in CustomOption
-  # to work as desired.
-  # Without it, the after_commit callbacks of acts_as_list will prevent the touch to happen.
-  # https://github.com/rails/rails/issues/26726
-  has_many :custom_options,
-           -> { order(position: :asc) },
-           dependent: :delete_all,
-           inverse_of: "custom_field"
-  accepts_nested_attributes_for :custom_options
 
   has_one :hierarchy_root,
           class_name: "CustomField::Hierarchy::Item",
           dependent: :destroy,
           inverse_of: "custom_field"
+  # closure_tree's unqualified sort_order is ambiguous once the root is joined in.
+  has_many :top_level_items, -> { reorder(:sort_order) }, through: :hierarchy_root, source: :children
 
   attr_readonly :field_format
 
@@ -126,24 +118,10 @@ class CustomField < ApplicationRecord
     true
   end
 
-  def default_value # rubocop:disable Metrics/AbcSize,Metrics/PerceivedComplexity
-    if list?
-      # Use loaded association data when available to avoid N+1 queries.
-      # .where().pluck() always hits the database, bypassing eager-loaded data.
-      ids = if custom_options.loaded?
-              custom_options.select(&:default_value).map { |o| o.id.to_s }
-            else
-              custom_options.where(default_value: true).pluck(:id).map(&:to_s)
-            end
+  def default_value
+    return cast_value(super) unless list?
 
-      if multi_value?
-        ids
-      else
-        ids.first
-      end
-    else
-      cast_value super
-    end
+    multi_value? ? default_item_ids : default_item_ids.first
   end
 
   def validate_field_format_inclusion
@@ -217,16 +195,25 @@ class CustomField < ApplicationRecord
       possible_user_values_options(obj)
     when "version"
       possible_version_values_options(obj, options:)
-    when "list"
-      possible_list_values_options
     else
       possible_values
     end
   end
 
+  def resolve_legacy_option_ids(values)
+    return values if hierarchy_root.nil?
+
+    item_ids = hierarchy_root.descendants
+                             .where(legacy_option_id: values)
+                             .pluck(:legacy_option_id, :id)
+                             .to_h { |legacy_option_id, id| [legacy_option_id.to_s, id.to_s] }
+
+    values.map { |value| item_ids.fetch(value.to_s, value) }
+  end
+
   def value_of(value)
     if list?
-      custom_options.where(value:).pick(:id)
+      hierarchy_root.descendants.find_by(label: value)&.id
     else
       CustomValue.new(custom_field: self, value:).valid? && value
     end
@@ -243,38 +230,21 @@ class CustomField < ApplicationRecord
       possible_users(obj).pluck(:id).map(&:to_s)
     when "version"
       possible_versions(obj).pluck(:id).map(&:to_s)
-    when "list"
-      custom_options
-    when "hierarchy", "weighted_item_list"
+    when "list", "weighted_item_list"
       custom_field_hierarchy_items
     else
       read_attribute(:possible_values)
     end
   end
 
-  # Makes possible_values accept a multiline string
-  def possible_values=(arg)
-    values = possible_values_from_arg arg
-
-    max_position = custom_options.size
-    values.zip(custom_options).each_with_index do |(value, custom_option), i|
-      if custom_option
-        custom_option.value = value
-      else
-        custom_options.build position: i + 1, value:
-      end
-
-      max_position = i + 1
-    end
-
-    custom_options.where("position > ?", max_position).destroy_all
-  end
-
   def custom_field_hierarchy_items
     return [] if hierarchy_root.nil?
 
-    hierarchy_root.descendants_preordered.map do |item|
-      [item.ancestry_path(include_shorts_and_weights: true), item.id]
+    paths = {}
+    descendants = hierarchy_root.subtree_items.reject { it.id == hierarchy_root.id }
+    descendants.sort_by(&:position_cache).map do |item|
+      path = paths[item.id] = [paths[item.parent_id], item.label].compact.join(" / ")
+      [item.suffix.empty? ? path : "#{path} #{item.suffix}", item.id]
     end
   end
 
@@ -282,7 +252,7 @@ class CustomField < ApplicationRecord
     return if value.blank?
 
     case field_format
-    when "string", "text", "list", "link"
+    when "string", "text", "link"
       value
     when "date"
       begin
@@ -306,7 +276,7 @@ class CustomField < ApplicationRecord
       Principal.find_by(id: value.to_i)
     when "version"
       Version.find_by(id: value.to_i)
-    when "hierarchy", "weighted_item_list"
+    when "list", "weighted_item_list"
       CustomField::Hierarchy::Item.find_by(id: value.to_i)
     end
   end
@@ -421,10 +391,6 @@ class CustomField < ApplicationRecord
     field_format == "bool"
   end
 
-  def field_format_hierarchy?
-    field_format == "hierarchy"
-  end
-
   def field_format_weighted_item_list?
     field_format == "weighted_item_list"
   end
@@ -436,7 +402,7 @@ class CustomField < ApplicationRecord
   def calculated_value? = field_format_calculated_value?
 
   def hierarchical_list?
-    field_format_hierarchy? || field_format_weighted_item_list?
+    list? || field_format_weighted_item_list?
   end
 
   def multi_value_possible?
@@ -492,6 +458,12 @@ class CustomField < ApplicationRecord
     comments.find { it.customized == customized }
   end
 
+  def default_item_ids
+    return [] if hierarchy_root.nil?
+
+    hierarchy_root.descendants.where(default_value: true).reorder(:position_cache).pluck(:id).map(&:to_s)
+  end
+
   private
 
   def possible_versions(obj, options: {})
@@ -515,18 +487,6 @@ class CustomField < ApplicationRecord
     possible_users(obj).select(*user_format_columns, "id", "type")
                        .sort
                        .map { |u| [u.name, u.id.to_s] }
-  end
-
-  def possible_list_values_options
-    possible_values.map { |option| [option.value, option.id.to_s] }
-  end
-
-  def possible_values_from_arg(arg)
-    if arg.is_a?(Array)
-      arg.compact.map(&:strip).compact_blank
-    else
-      arg.to_s.split(/[\n\r]+/).map(&:strip).compact_blank
-    end
   end
 
   def deduce_project(candidate)
