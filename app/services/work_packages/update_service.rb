@@ -62,6 +62,11 @@ class WorkPackages::UpdateService < BaseServices::Update
   end
 
   def after_perform(service_call)
+    # Captured before the body runs: UpdateAncestorsService re-saves this work
+    # package to persist derived values, which replaces saved_changes.
+    automation_changes = service_call.result.saved_changes
+    automation_comment = service_call.result.journal_notes
+
     # TODO: code smell here: saving the automatically generated subject depends
     # on running the UpdateAncestorsService right after. The subject gets saved
     # only thanks to this. If the UpdateAncestorsService is not run, the subject
@@ -69,6 +74,13 @@ class WorkPackages::UpdateService < BaseServices::Update
     apply_patterns(service_call.result, save: false)
     update_related_work_packages(service_call)
     cleanup(service_call.result)
+
+    # TODO(AUTOWORK-451): match + conditions run synchronously in this transaction, so a
+    # raising condition would fail the user's save. Fine for the PoC (the built-in has no
+    # conditions); decide on isolation/rescue before user-authored automations arrive.
+    Automations::EventDispatchService
+      .new(work_package: service_call.result, changes: automation_changes, user:, comment: automation_comment)
+      .call
 
     service_call
   end

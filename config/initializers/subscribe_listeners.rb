@@ -34,9 +34,6 @@ Rails.application.config.after_initialize do
     journal = payload[:journal]
     send_notifications = payload[:send_notification]
 
-    # A job is scheduled immediately that handles additional workflows on work packages
-    WorkPackages::WorkflowJob.perform_later(journal, payload[:changes]) if journal.journable_type == "WorkPackage"
-
     # A job is scheduled immediately that creates notifications (in-app if
     # supported) right away and schedules jobs to be run for mail and digest
     # mails.

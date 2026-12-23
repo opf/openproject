@@ -65,6 +65,16 @@ class Automation < ApplicationRecord
     joins(:triggers).where(automation_triggers: { type: "Automations::Triggers::Button" }).distinct
   }
 
+  scope :with_trigger_types, ->(types) {
+    joins(:triggers).where(automation_triggers: { type: types }).distinct
+  }
+
+  # Built-in automations are seeded by OpenProject and identified by a stable
+  # identifier; user-created ones leave it blank.
+  def builtin?
+    identifier.present?
+  end
+
   def button_trigger
     triggers.find { |trigger| trigger.is_a?(Automations::Triggers::Button) }
   end
@@ -83,7 +93,7 @@ class Automation < ApplicationRecord
   end
 
   def available_triggers
-    ::Automations::Register.triggers
+    ::Automations::Register.user_configurable_triggers
   end
 
   def all_actions

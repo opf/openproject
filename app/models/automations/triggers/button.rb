@@ -33,6 +33,10 @@ module Automations
       store_attribute :options, :button_label, :string
 
       validates :button_label, presence: true, length: { maximum: 255 }
+
+      def self.configurable_in_form?
+        true
+      end
     end
   end
 end

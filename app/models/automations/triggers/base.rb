@@ -44,7 +44,31 @@ module Automations
         I18n.t("automations.triggers.#{key}.label", default: name.demodulize)
       end
 
-      delegate :key, :human_name, to: :class
+      # Attribute keys (symbols) whose change wakes this trigger; empty means it
+      # does not react to work package changes (e.g. a manual button).
+      # NOTE: a future schedule trigger will also watch nothing, so this must not
+      # become the sole discriminator between reactive and scheduled triggers;
+      # add an explicit trigger kind when the schedule family lands.
+      def self.watches
+        []
+      end
+
+      # Whether the automations form can render and configure this trigger.
+      def self.configurable_in_form?
+        false
+      end
+
+      delegate :key, :human_name, :watches, to: :class
+
+      def matched_by?(_context)
+        false
+      end
+
+      # The work packages this trigger presents for conditions to filter. Event
+      # triggers yield the changed work package(s); schedule triggers a query set.
+      def candidate_work_packages(context)
+        matched_by?(context) ? context.work_packages : []
+      end
     end
   end
 end
