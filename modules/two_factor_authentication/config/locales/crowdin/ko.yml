@@ -163,7 +163,7 @@ ko:
       label_active_strategies: 활성 2FA 전략
       label_enforced: 2FA 강제 적용
       label_remember: 2FA 로그인 유지
-      text_configuration: '참고: 해당 값은 현재 애플리케이션 차원 구성을 나타냅니다. 서버 다시 시작이 필요하기 때문에, 구성에 의해 강제 적용되는 설정을 비활성화하거나 현재 활성 전략을 변경할 수 없습니다.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: 자세한 내용은 구성 가이드를 확인하세요.

@@ -112,30 +112,26 @@ ko:
         empty_title: 아직 추론 공급자가 없습니다
         new: 새 공급자
         title: 추론 공급자
-      delete_api_key:
-        description: OpenProject에서 더 이상 이 서버에 API 키를 전송하지 않습니다. 서버에서 인증을 요구하지 않는 경우에만 기능이 계속 작동합니다. 언제든지 새 키를 입력할 수 있습니다.
-        heading: 저장된 API 키를 제거하시겠습니까?
-        menu_label: API 키 제거
-        success: API 키가 제거되었습니다.
-        title: API 키 제거
       destroy:
         description: API 키를 포함하여 저장된 설정과 모델 목록이 제거됩니다. 이 작업은 실행 취소할 수 없습니다.
         heading: "'%{title}' 공급자를 삭제하시겠습니까?"
         title: 추론 공급자 삭제
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: "'%{title}' 편집"
-        new_title: 새 추론 공급자
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: 서버가 지원하는 API입니다. 대부분의 게이트웨이 및 자체 호스팅 서버에는 OpenAI를 선택하세요.
         api_format_caption_stored: 서버에서 사용하는 API입니다. 변경한 후에는 모델 탭에서 모델 목록을 새로 고치세요.
         api_key_caption: OpenProject가 인증에 사용하는 키입니다. 서버에 인증이 필요하지 않은 경우 비워 두세요.
         api_key_caption_discarded: 입력한 키가 저장되지 않았으며 다시 표시되지 않습니다. 저장하려면 한 번 더 입력하세요.
-        api_key_remove: 키 제거
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: '서버의 기본 URL입니다(예: https://example.com/v1).'
         base_url_caption_locked: 다른 서버를 사용하려면 새 제공자를 생성하세요.
+        save_anyway: Save anyway
         server_description: AI 기능에서 사용할 수 있도록, %{api_format} API를 지원하는 서버에 OpenProject를 연결합니다. 아래 호스트 URL에 따라 연결할 서버가 결정됩니다.
         title_caption: 서버의 기본값을 사용하려면 비워 두세요.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: 상태
         checking_models: 모델 확인 중…
@@ -150,6 +146,9 @@ ko:
         delete: 삭제
         results: 결과
         run_health_check: 상태 검사 실행
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: 시맨틱 검색에서 즉시 <b>%{title}</b>을(를) 사용합니다.
@@ -211,10 +210,6 @@ ko:
       toggle_automatic_indexing:
         disabled: "'%{title}' 자동 색인 생성이 비활성화되었습니다."
         enabled: "'%{title}' 자동 색인 생성이 활성화되었습니다."
-    semantic_searches:
-      show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: LLM 기능을 켜고 추론 제공자에 연결해야 합니다. 먼저 여기에서 설정하세요.
       form:

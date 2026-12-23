@@ -170,7 +170,7 @@ fa:
       label_active_strategies: راهبردهای فعال 2FA
       label_enforced: اجباری‌کردن 2FA
       label_remember: به‌خاطر سپردن ورود 2FA
-      text_configuration: 'توجه: این مقادیر پیکربندی فعلی در سطح کل برنامه را نشان می‌دهند. نمی‌توانید تنظیماتی را که توسط پیکربندی اجباری شده‌اند غیرفعال کنید یا راهبردهای فعال فعلی را تغییر دهید، زیرا به راه‌اندازی مجدد سرور نیاز دارند.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: برای اطلاعات بیشتر، راهنمای پیکربندی را بررسی کنید.

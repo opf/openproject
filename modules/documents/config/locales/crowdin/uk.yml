@@ -90,7 +90,6 @@ uk:
     collaboration_token:
       errors:
         collaboration_disabled: Спільну роботу в реальному часі не ввімкнено.
-        collaboration_token_not_allowed: Запити, автентифіковані за допомогою маркера спільної роботи, не можуть запитувати маркери спільної роботи.
         invalid_previous_token: Попередній маркер спільної роботи недійсний, його вже відкликано або він не належить цьому документу й обліковому запису.
         not_collaborative: Документ не підтримує спільну роботу в реальному часі.
     delete_dialog:
@@ -171,6 +170,10 @@ uk:
   label_document_title: Назва
   label_document_type: Тип
   label_documents: Документи
+  oauth:
+    scopes:
+      op:resource:documents:read: Читання документів
+      op:resource:documents:write: Запис документів
   permission_manage_documents: Керування документами
   permission_view_documents: Перегляд документів
   plugin_openproject_documents:

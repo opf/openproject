@@ -946,6 +946,7 @@ it:
               forbidden: 'Le marche orarie contengono valori proibiti: %{values}'
               format: "%{message}"
               invalid: 'Le marche orarie contengono valori non validi: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: La query può essere modificata solo dal suo proprietario.
           filters:
             custom_fields:
@@ -1497,6 +1498,7 @@ it:
           description: Il tuo commento sarà visibile a chiunque possa accedere a questa macro-attività. Vuoi continuare?
           heading: Rendere pubblico questo commento?
           title: Rendere pubblico questo commento?
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: Nascondi gli aggiornamenti delle riunioni
         label_activity_show_all: Mostra tutto
         label_activity_show_only_changes: Mostra solo le modifiche
@@ -1509,6 +1511,8 @@ it:
         label_who: Chi?
         no_results_description_text: Scegli "Mostra tutto" per mostrare tutte le attività e i commenti
         no_results_title_text: Nessuna attività da visualizzare
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Vuoi davvero annullare il commento? Il contenuto che hai scritto andrà perso.
   activity:
     filter:
@@ -1557,6 +1561,19 @@ it:
       removed_date: data cancellata %{date}
       status_changed: stato della fase passato da %{from} a %{to}
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Inspect 1 recent login error
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: Questi valori sono configurati tramite variabili ambiente e non possono essere modificati qui.
     custom_fields:
@@ -1806,8 +1823,8 @@ it:
             title: Crea campi personalizzati
           JiraCreateLabelsJob:
             title: Crea etichette
-          JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Crea relazioni tra macro-attività padre e figlie per “%{jira_project_name}”
+          JiraCreateParentChildRelationsJob:
+            title: Crea relazioni gerarchiche per "%{jira_project_name}"
           JiraCreatePrioritiesJob:
             title: Crea priorità
           JiraCreateProjectCategoriesJob:
@@ -1825,7 +1842,7 @@ it:
           JiraCreateProjectWorkPackagesJob:
             title: Crea macro-attività per “%{jira_project_name}”
           JiraCreateRelationsJob:
-            title: Crea relazioni per "%{jira_project_name}"
+            title: Crea altre relazioni per "%{jira_project_name}"
           JiraCreateSprintsJob:
             title: Crea gli sprint
           JiraCreateStatusesJob:
@@ -1838,6 +1855,8 @@ it:
             title: Scarica gli allegati delle macro-attività per “%{jira_project_name}”
           JiraFetchCustomFieldJob:
             title: Recupera i campi personalizzati
+          JiraFetchEpicChildrenJob:
+            title: Recupera gli elementi figli delle epic
           JiraFetchIssueTypesJob:
             title: Recupera i tipi di elementi di lavoro
           JiraFetchPrioritiesJob:
@@ -1864,10 +1883,7 @@ it:
             title: Recupero dei metadati dei progetti selezionati
           JiraRevertImportJob:
             title: Annullamento di questa importazione da Jira
-        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
-        project_keys_taken:
-          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
-          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
+        project_identifier_taken: 'Stai tentando di importare un progetto con un identificatore già utilizzato: %{taken_identifier}. Aggiorna l''identificatore del progetto in Jira e poi fai clic su Riprova.'
         project_variants_not_allowed: Il tipo "%{type}" non consente varianti specifiche del progetto. Consentile nelle impostazioni del tipo, poi riprova l'importazione.
         remove_error: Un'importazione di Jira non può essere rimossa mentre è in esecuzione
         side_panel:
@@ -2063,53 +2079,41 @@ it:
           stage_succeeded_label: Completate
           stages:
             '1':
+              rest_line_text: ''
               title: Recupera la configurazione di Jira
             '10':
-              rest_line_text:
-                one: Creating relations for %{count} more project
-                other: Creating relations for %{count} more projects
-              title: Crea relazioni
+              rest_line_text: Creazione di altre relazioni per altri %{projects_number} progetti
+              title: Crea altre relazioni
             '11':
-              rest_line_text:
-                one: Creating time entries for %{count} more project
-                other: Creating time entries for %{count} more projects
+              rest_line_text: Creazione di registrazioni del tempo per altri %{projects_number} progetti
               title: Crea registrazioni del tempo
             '12':
-              rest_line_text:
-                one: Downloading attachments for %{count} more project
-                other: Downloading attachments for %{count} more projects
+              rest_line_text: Download degli allegati per altri %{projects_number} progetti
               title: Scarica gli allegati
             '2':
-              rest_line_text:
-                one: Fetching components, issues, boards and versions for %{count} more project
-                other: Fetching components, issues, boards and versions for %{count} more projects
+              rest_line_text: Recupero di componenti, elementi di lavoro, bacheche e versioni per altri %{projects_number} progetti
               title: Recupera componenti, elementi di lavoro, bacheche e versioni dei progetti
             '3':
+              rest_line_text: ''
               title: Recupera account utente, sprint e campi personalizzati
             '4':
+              rest_line_text: ''
               title: Crea account utente, gruppi e appartenenze
             '5':
+              rest_line_text: ''
               title: Crea ruoli, campi personalizzati, tipi, stati e priorità
             '6':
-              rest_line_text:
-                one: Creating %{count} more project
-                other: Creating %{count} more projects
+              rest_line_text: Creazione di altri %{projects_number} progetti
               title: Crea progetti
             '7':
-              rest_line_text:
-                one: Creating categories, versions, sprints and type variants for %{count} more project
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+              rest_line_text: Creazione di categorie, versioni, sprint e varianti di tipo per altri %{projects_number} progetti
               title: Crea categorie, versioni dei progetti, sprint e varianti di tipo
             '8':
-              rest_line_text:
-                one: Creating work packages for %{count} more project
-                other: Creating work packages for %{count} more projects
+              rest_line_text: Creazione di macro-attività per altri %{projects_number} progetti
               title: Crea macro-attività
             '9':
-              rest_line_text:
-                one: Creating parent-child relations from subtasks for %{count} more project
-                other: Creating parent-child relations from subtasks for %{count} more projects
-              title: Crea relazioni gerarchiche tra macro-attività a partire dalle sottoattività
+              rest_line_text: Creazione di relazioni gerarchiche per altri %{projects_number} progetti
+              title: Crea relazioni gerarchiche
       test:
         basic_auth_password_invalid: Password per l'autenticazione di base non valida. Verifica le credenziali nella configurazione.
         basic_auth_username_invalid: Nome utente per l'autenticazione di base non valido. Verifica le credenziali nella configurazione.
@@ -2322,12 +2326,44 @@ it:
           button_more_information: Ulteriori informazioni
           message: Sono previste importanti modifiche alle versioni e alle categorie. Esamina attentamente le seguenti impostazioni.
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: Categorie
           planned_changes:
             heading: Modifiche previste in una versione futura
             renamed: Il campo "Categoria" verrà rinominato "Categorie".
-            single_value: Questo campo attualmente accetta un solo valore. Verrà inoltre convertito per consentire più valori.
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: Potrai scegliere di abilitare più valori prima che avvenga questa conversione automatica.
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: Sono consapevole che questa azione non è reversibile
           confirm_button: Abilita
@@ -2335,6 +2371,11 @@ it:
           heading: Abilitare più versioni di destinazione?
           irreversible_notice: Una volta abilitate, non sarà possibile tornare ai valori singoli.
           title: Abilita più versioni di destinazione
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: Abilita più valori
@@ -2580,6 +2621,8 @@ it:
         date: AAAA-MM-GG (solo date ISO 8601)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (qualsiasi formato data e ora compatibile con ISO 8601)
         duration: Durata ISO 8601
+      insufficient_scope: Il token di accesso usato per questa richiesta non consente l'accesso a questa risorsa. Concede solo gli ambiti %{granted}, ma questa richiesta richiede l'ambito "%{required}".
+      insufficient_scope_any: Il token di accesso usato per questa richiesta non consente l'accesso a questa risorsa. Concede solo gli ambiti %{granted}, ma questa richiesta richiede uno degli ambiti %{accepted}.
       invalid_content_type: Il CONTENT-TYPE avrebbe dovuto essere '%{content_type}', ma si è ottenuto '%{actual}'.
       invalid_format: 'Formato non valido per la proprietà ''%{property}'': previsto un formato del tipo ''%{expected_format}'', rispetto al tipo attuale ''%{actual}''.'
       invalid_json: La richiesta non può essere analizzata come JSON.
@@ -2839,15 +2882,18 @@ it:
   button_create_and_continue: Crea e continua
   button_decline: Rifiuto
   button_delete: Cancella
+  button_delete_item: Delete %{item}
   button_delete_menu_entry: Elimina voce di menu
   button_delete_permanently: Elimina definitivamente
   button_delete_watcher: Eliminare osservatore %{name}
   button_disable: Disabilita
   button_download: Scarica
+  button_download_item: Download %{item}
   button_duplicate: Duplica
   button_duplicate_and_follow: Duplica e segui
   button_edit: Modifica
   button_edit_associated_wikipage: 'Modifica pagina wiki associata: %{page_title}'
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: Modifica assenze
   button_enable: Abilita
   button_expand_all: Espandi tutto
@@ -3150,6 +3196,8 @@ it:
       visible_on_user_card:
         all: Se selezionata, il valore di questo campo viene mostrato nella scheda informazioni dell'utente quando si passa il puntatore su un utente nell'intera applicazione.
     is_enabled_globally: Abilitato a livello globale
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: e altri %{count}
     no_results_title_text: Al momento non esistono campi personalizzati.
@@ -3634,7 +3682,7 @@ it:
   error_enterprise_activation_user_limit: Il tuo account potrebbe non essere attivo (raggiunto il limite utente). Si prega di contattare l'amministratore per ottenere l'accesso.
   error_enterprise_plan_needed: Hai bisogno del piano aziendale %{plan} per eseguire questa azione.
   error_enterprise_token_invalid_domain: L'Enterprise edition non è attiva. Il dominio del token Enterprise (%{actual}) non corrisponde al nome host del sistema (%{expected}).
-  error_external_authentication_failed_message: 'Si è verificato un errore durante l''autenticazione esterna: %{message}'
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Cancellazione voce non riuscita.
   error_in_dependent: 'Errore nel tentativo di modificare l''oggetto dipendente: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Errore nel tentativo di creare un oggetto dipendente: %{dependent_class} - %{related_subject}: %{error}'
@@ -4049,6 +4097,10 @@ it:
         passed: Superato
         skipped: Saltato
         warning: Avviso
+    summary_component:
+      last_check: 'Ultima verifica: %{datetime}'
+      open_report: Apri il report completo sullo stato
+      run_checks: Esegui i controlli ora
   help_texts:
     views:
       favoured: Segna questa vista come preferita e aggiungila alla barra laterale delle viste salvate a sinistra.
@@ -4129,6 +4181,9 @@ it:
   journals:
     cause_descriptions:
       budget_deleted: Il budget è stato cancellato
+      category_deleted:
+        one: "%{category_names} was deleted"
+        other: "%{category_names} were deleted"
       forum_message_deleted: "(eliminata)"
       import:
         changed_with_diff: "%{field} modificato (%{link})"
@@ -4185,6 +4240,9 @@ it:
           working: "%{day} ora è lavorativo"
     caused_changes:
       budget_deleted: Il budget è stato cancellato
+      category_deleted:
+        one: 'Category removed:'
+        other: 'Categories removed:'
       comment_retracted: Commento ritirato
       dates_changed: Date cambiate
       default_attribute_written: Attributi di sola lettura scritti
@@ -4232,6 +4290,7 @@ it:
   label_add_columns: Aggiungi colonne selezionate
   label_add_edit_translations: Aggiungi e modifica traduzioni
   label_add_note: Aggiungi nota
+  label_add_project: Add project
   label_add_projects: Aggiungi progetti
   label_add_related_work_packages: Aggiungi macro-attività correlate
   label_add_subtask: Aggiungi sotto-attività
@@ -5997,6 +6056,7 @@ it:
   permission_export_work_packages: Esportare macro-attività
   permission_header_for_project_module_work_package_tracking: Macro-attività e diagrammi di Gantt
   permission_import_work_packages: Importa macro-attività
+  permission_introspection: Leggi la versione core di OpenProject e crea SHA
   permission_invite_members_by_email: Invita i membri via email
   permission_invite_members_by_email_explanation: 'Consente agli utenti di invitare nuovi membri tramite email. Gli utenti invitati riceveranno un''email con un link per impostare la password e attivare il proprio account. Dipende dall''autorizzazione a gestire i membri
 
@@ -6936,6 +6996,7 @@ it:
   setting_work_package_done_ratio_status_caption_html: Ogni stato ha un valore di <i>% completamento</i> associato a esso. Cambiando lo stato cambierà la <i>% completamento</i>.
   setting_work_package_list_default_highlighted_attributes: Attributi evidenziati in linea predefiniti
   setting_work_package_list_default_highlighting_mode: Modalità evidenziazione predefinita
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: Più versioni di destinazione
   setting_work_package_properties: Proprietà della macro-attività
   setting_work_package_startdate_is_adddate: Usa la data corrente come data di inizio per le nuove macro-attività

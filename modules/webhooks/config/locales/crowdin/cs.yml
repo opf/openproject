@@ -34,6 +34,8 @@ cs:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Pro tento webhook nebyly provedeny žádné dodávky.
         time: Dodací lhůta
         title: Nedávné dodávky
@@ -54,6 +56,7 @@ cs:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Povolené události
         introduction: 'Pošlete POST požadavek na URL adresu payload pro jakoukoliv událost v projektu, ke kterému jste přihlášeni. Užitečné zatížení bude odpovídat reprezentaci modifikovaného objektu APIv3.
 

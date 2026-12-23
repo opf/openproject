@@ -63,6 +63,10 @@ ca:
               tls_failed: No s'ha pogut establir una connexió segura amb el servidor de correu. Comproveu-ne el certificat.
               unreachable: No s'ha pogut connectar amb el servidor de correu.
               work_package_not_created: No s'ha pogut crear cap paquet de treball a partir d'un correu electrònic, per exemple, a causa d'un camp personalitzat obligatori sense valor per defecte. El correu es queda a la bústia i es tornarà a intentar. Consulteu els registres del worker d'OpenProject per a més detalls.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: The host must be a valid hostname or IP address.
     models:
       itsm/email_message:
         one: Missatge de correu electrònic
@@ -97,9 +101,7 @@ ca:
       server_configuration_form:
         encryption: Xifratge
         imap:
-          instruction: 'Configureu el servidor IMAP per convertir els correus electrònics entrants en paquets de treball. Tingueu en compte que OpenProject no té cap mecanisme per impedir la falsificació de correus electrònics (spoofing); assegureu-vos que el servidor de correu configurat fa les comprovacions SPF, DKIM i DMARC i posa en quarantena els correus que no les superen.
-
-            '
+          instruction: Configureu el servidor IMAP per convertir els correus electrònics entrants en paquets de treball. Tingueu en compte que OpenProject no té cap mecanisme per impedir la falsificació de correus electrònics (spoofing); assegureu-vos que el servidor de correu configurat fa les comprovacions SPF, DKIM i DMARC i posa en quarantena els correus que no les superen.
           title: Configuració del servidor IMAP
         name: Nom del servidor
         port: Port del servidor
@@ -125,26 +127,16 @@ ca:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'L''adreça de correu electrònic d''aquesta bústia s''utilitzarà per establir la capçalera `reply_to` dels correus electrònics sortints.
-
-            '
+          email_caption: L'adreça de correu electrònic d'aquesta bústia s'utilitzarà per establir la capçalera `reply_to` dels correus electrònics sortints.
           incoming_email: Correu entrant
-          incoming_email_description: 'Configureu una bústia IMAP com a correu entrant. Tingueu en compte que OpenProject deixa a la safata d''entrada els correus electrònics que no es poden processar i que els administradors del projecte són els responsables de processar els que hi quedin.
-
-            '
+          incoming_email_description: Configureu una bústia IMAP com a correu entrant. Tingueu en compte que OpenProject deixa a la safata d'entrada els correus electrònics que no es poden processar i que els administradors del projecte són els responsables de processar els que hi quedin.
         outgoing_mail_configuration_form_component:
           outgoing_email: Correu sortint
           outgoing_email_description: Configureu les dades d'un servidor SMTP per al correu sortint.
-          sender_email_caption: 'L''adreça de correu electrònic d''aquesta bústia es mostrarà com a adreça del remitent dels correus electrònics sortints.
-
-            '
+          sender_email_caption: L'adreça de correu electrònic d'aquesta bústia es mostrarà com a adreça del remitent dels correus electrònics sortints.
       helpdesk_component:
-        helpdesk_disabled: 'La funcionalitat de servei d''assistència està desactivada per a tota la instància. Poseu-vos en contacte amb l''administrador del sistema.
-
-          '
-        mail_server_configuration_missing: 'La configuració dels servidors de correu IMAP i SMTP és incompleta o no existeix. Poseu-vos en contacte amb l''administrador del sistema.
-
-          '
+        helpdesk_disabled: La funcionalitat de servei d'assistència està desactivada per a tota la instància. Poseu-vos en contacte amb l'administrador del sistema.
+        mail_server_configuration_missing: La configuració dels servidors de correu IMAP i SMTP és incompleta o no existeix. Poseu-vos en contacte amb l'administrador del sistema.
         mailbox_configuration: Configuració de la bústia
       incoming_mail_configuration_component:
         description: Configureu una bústia IMAP per als correus electrònics entrants.
@@ -154,6 +146,12 @@ ca:
         description: Configureu una bústia SMTP per als correus electrònics sortints.
         edit: Edita la configuració del correu sortint
         title: Correu sortint
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(sense assumpte)"
   label_email_without_text: "(sense text)"
   label_helpdesk: Servei d'assistència

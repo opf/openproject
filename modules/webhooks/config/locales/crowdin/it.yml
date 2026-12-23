@@ -26,6 +26,8 @@ it:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Non sono state effettuate consegne per questo webhook nei giorni scorsi.
         time: Tempo di consegna
         title: Consegne recenti
@@ -46,6 +48,7 @@ it:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Eventi abilitati
         introduction: 'Invia una richiesta POST all''URL di payload qui sotto per ogni evento nel progetto che hai sottoscritto. Il payload corrisponde alla rappresentazione APIv3 dell''oggetto in fase di modifica.
 

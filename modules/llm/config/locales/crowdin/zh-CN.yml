@@ -112,30 +112,26 @@ zh-CN:
         empty_title: 尚无推理提供商
         new: 新建提供商
         title: 推理提供商
-      delete_api_key:
-        description: OpenProject 将停止向此服务器发送 API 密钥。仅当服务器不需要身份验证时，功能才能继续正常使用。您可以随时输入新密钥。
-        heading: 确定要移除已存储的 API 密钥吗？
-        menu_label: 移除 API 密钥
-        success: API 密钥已移除。
-        title: 移除 API 密钥
       destroy:
         description: 将移除其已存储的设置（包括 API 密钥）及模型列表。此操作无法撤消。
         heading: 确定要删除 %{title} 吗？
         title: 删除推理提供商
         use: "%{use}（%{model}）"
-      dialog:
-        edit_title: 编辑“%{title}”
-        new_title: 新建推理提供商
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: 服务器使用的 API。对于大多数网关和自托管服务器，请选择 OpenAI。
         api_format_caption_stored: 服务器使用的 API。更改后，请在“模型”选项卡上刷新模型列表。
         api_key_caption: OpenProject 用于身份验证的密钥。如果服务器不需要身份验证，请留空。
         api_key_caption_discarded: 输入的密钥未保存，且不会再次显示。请重新输入以保存。
-        api_key_remove: 移除密钥
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: 服务器的基础 URL，例如 https://example.com/v1。
         base_url_caption_locked: 如需使用其他服务器，请创建新的提供商。
+        save_anyway: Save anyway
         server_description: 将 OpenProject 连接到使用 %{api_format} API 的服务器，以便 AI 功能可以使用它。下方的主机 URL 决定使用哪个服务器。
         title_caption: 留空则使用服务器的默认值。
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: 健康状况
         checking_models: 正在检查模型……
@@ -150,6 +146,9 @@ zh-CN:
         delete: 删除
         results: 结果
         run_health_check: 运行健康检查
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: 语义搜索将立即使用 <b>%{title}</b>。
@@ -211,10 +210,6 @@ zh-CN:
       toggle_automatic_indexing:
         disabled: 已禁用“%{title}”的自动索引。
         enabled: 已启用“%{title}”的自动索引。
-    semantic_searches:
-      show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: 需要开启 LLM 功能并将其连接到推理提供商。请先在此处设置。
       form:

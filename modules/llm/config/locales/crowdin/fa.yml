@@ -113,30 +113,26 @@ fa:
         empty_title: هنوز ارائه‌دهنده‌ای برای خدمات استنتاج اضافه نشده است
         new: ارائه‌دهنده جدید
         title: ارائه‌دهندگان خدمات استنتاج
-      delete_api_key:
-        description: پس از این تغییر، OpenProject دیگر کلید API را به این سرور نمی‌فرستد. قابلیت‌ها فقط در صورتی به کار خود ادامه می‌دهند که سرور به احراز هویت نیاز نداشته باشد. هر زمان بخواهید می‌توانید کلید جدیدی وارد کنید.
-        heading: کلید API ذخیره‌شده حذف شود؟
-        menu_label: حذف کلید API
-        success: کلید API حذف شد.
-        title: حذف کلید API
       destroy:
         description: تنظیمات ذخیره‌شده این ارائه‌دهنده، از جمله کلید API و فهرست مدل‌های آن، حذف می‌شوند. این کار بازگشت‌پذیر نیست.
         heading: "«%{title}» حذف شود؟"
         title: حذف ارائه‌دهنده خدمات استنتاج
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: ویرایش «%{title}»
-        new_title: ارائه‌دهنده جدید خدمات استنتاج
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: نوع API مورد پشتیبانی سرور را انتخاب کنید. برای بیشتر درگاه‌ها و سرورهایی که خودتان میزبانی می‌کنید، OpenAI را انتخاب کنید.
         api_format_caption_stored: نوع API مورد پشتیبانی سرور را انتخاب کنید. پس از تغییر آن، فهرست مدل‌ها را در زبانه «مدل‌ها» به‌روز کنید.
         api_key_caption: کلیدی که OpenProject با آن احراز هویت می‌کند. اگر سرور به احراز هویت نیاز ندارد، خالی بگذارید.
         api_key_caption_discarded: کلیدی که وارد کردید ذخیره نشد و دوباره نمایش داده نمی‌شود. برای ذخیره کلید، آن را دوباره وارد کنید.
-        api_key_remove: حذف کلید
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: نشانی پایه سرور، برای مثال https://example.com/v1.
         base_url_caption_locked: برای استفاده از سروری دیگر، ارائه‌دهنده جدیدی ایجاد کنید.
+        save_anyway: Save anyway
         server_description: برای استفاده از قابلیت‌های هوش مصنوعی، OpenProject را به سروری متصل کنید که از API با قالب %{api_format} پشتیبانی می‌کند. نشانی میزبان در زیر مشخص می‌کند که اتصال به کدام سرور برقرار شود.
         title_caption: برای استفاده از مقدار پیش‌فرض سرور، این فیلد را خالی بگذارید.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: وضعیت سلامت
         checking_models: در حال بررسی مدل‌ها…
@@ -153,6 +149,9 @@ fa:
         delete: حذف
         results: نتایج
         run_health_check: اجرای بررسی سلامت
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: جستجوی معنایی بلافاصله از <b>%{title}</b> استفاده خواهد کرد.
@@ -215,10 +214,6 @@ fa:
       toggle_automatic_indexing:
         disabled: نمایه‌سازی خودکار «%{title}» غیرفعال شد.
         enabled: نمایه‌سازی خودکار «%{title}» فعال شد.
-    semantic_searches:
-      show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: ابتدا در همین بخش قابلیت‌های LLM را فعال و به یک ارائه‌دهنده خدمات استنتاج متصل کنید.
       form:

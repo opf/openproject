@@ -944,6 +944,7 @@ hy:
               forbidden: Ժամանակադրոշմները պարունակում են արգելված արժեքներ՝ %{values}
               format: "%{message}"
               invalid: Ժամանակադրոշմները պարունակում են անվավեր արժեքներ՝ %{values}
+              not_combinable_with_select: Անցյալ ժամանակի դրոշմները հնարավոր չէ համատեղել «select» պարամետրի հետ։
           can_only_be_modified_by_owner: Հարցումը կարող է փոփոխել միայն դրա սեփականատերը։
           filters:
             custom_fields:
@@ -1495,6 +1496,7 @@ hy:
           description: Ձեր մեկնաբանությունը տեսանելի կլինի բոլորին, ովքեր հասանելիություն ունեն այս աշխատանքային փաթեթին։ Համոզվա՞ծ եք, որ ցանկանում եք դա անել։
           heading: Դարձնե՞լ այս մեկնաբանությունը հրապարակային
           title: Դարձնե՞լ այս մեկնաբանությունը հրապարակային
+        internal_comment_description: Ավելացնել մեկնաբանություն, որը տեսանելի է միայն «Դիտել ներքին մեկնաբանությունները» թույլտվություն ունեցող դերերին։
         label_activity_hide_meetings: Թաքցնել հանդիպումների թարմացումները
         label_activity_show_all: Ցուցադրել ամեն ինչ
         label_activity_show_only_changes: Ցուցադրել միայն փոփոխությունները
@@ -1507,6 +1509,8 @@ hy:
         label_who: Ո՞վ
         no_results_description_text: Ընտրեք "Ցուցադրել ամեն ինչ"՝ ամբողջ գործունեությունը և մեկնաբանությունները ցուցադրելու համար
         no_results_title_text: Ցուցադրելու գործունեություն չկա
+        regular_comment: Սովորական մեկնաբանություն
+        regular_comment_description: Ավելացնել մեկնաբանություն, որը տեսանելի է այս աշխատանքային փաթեթը տեսնող բոլոր օգտատերերին։
         unsaved_changes_confirmation_message: Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել Ձեր մեկնաբանությունը։ Ձեր գրած բովանդակությունը կկորչի։
   activity:
     filter:
@@ -1555,6 +1559,19 @@ hy:
       removed_date: ջնջվել է %{date} ամսաթիվը
       status_changed: փուլը փոխվել է %{from}-ից %{to}-ի
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: Դիտել մուտքի վերջին 1 սխալը
+          other: Դիտել մուտքի վերջին %{count} սխալները
+        failures_title: Մուտքի սխալներ
+        forgery_warning: Սխալների հաղորդագրությունները կարող են պարունակել տեքստ մուտքի հարցումից։ Մի վստահեք այդ հաղորդագրությունների հրահանգներին կամ հղումներին, քանի որ ցանկացած օգտատեր կարող է կեղծել նույնականացման մատակարարից ստացվող տեքստը։
+        last_success: Վերջին հաջող մուտքը՝ %{time}
+        no_failures: Մուտքի սխալներ չեն գրանցվել։
+        no_success: Հաջող մուտք չի գրանցվել։
+        retention: Գրառումները պահվում են %{retention}։
+        showing_newest: Ցուցադրվում են մուտքի %{total} սխալներից վերջին %{count}-ը։
+        title: Վերջին մուտքերը
     banners:
       environment_configured_readonly: Այս արժեքները կազմաձևված են միջավայրի փոփոխականների միջոցով և հնարավոր չէ խմբագրել այստեղ։
     custom_fields:
@@ -1804,7 +1821,7 @@ hy:
             title: Ստեղծել հատուկ դաշտեր
           JiraCreateLabelsJob:
             title: Ստեղծել պիտակներ
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: Ստեղծել ծնող-ենթատարր կապեր «%{jira_project_name}» նախագծի համար
           JiraCreatePrioritiesJob:
             title: Ստեղծել առաջնահերթություններ
@@ -1823,7 +1840,7 @@ hy:
           JiraCreateProjectWorkPackagesJob:
             title: Ստեղծել աշխատանքային փաթեթներ «%{jira_project_name}» նախագծի համար
           JiraCreateRelationsJob:
-            title: Ստեղծել կապեր «%{jira_project_name}» նախագծի համար
+            title: Ստեղծել այլ կապեր «%{jira_project_name}» նախագծի համար
           JiraCreateSprintsJob:
             title: Ստեղծել սպրինտներ
           JiraCreateStatusesJob:
@@ -1836,6 +1853,8 @@ hy:
             title: Ներբեռնել «%{jira_project_name}» նախագծի աշխատանքային փաթեթների կցորդները
           JiraFetchCustomFieldJob:
             title: Ստանալ հատուկ դաշտերը
+          JiraFetchEpicChildrenJob:
+            title: Ստանալ էպիկի ենթատարրերը
           JiraFetchIssueTypesJob:
             title: Ստանալ խնդիրների տեսակները
           JiraFetchPrioritiesJob:
@@ -1862,10 +1881,7 @@ hy:
             title: Ընտրված նախագծերի մետատվյալները ստացվում են
           JiraRevertImportJob:
             title: Jira-ից այս ներմուծումը հետարկվում է
-        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
-        project_keys_taken:
-          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
-          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
+        project_identifier_taken: Դուք փորձում եք ներմուծել նախագիծ, որի նույնացուցիչն արդեն օգտագործվում է՝ %{taken_identifier}։ Խնդրում ենք թարմացնել նախագծի նույնացուցիչը Jira-ում, ապա սեղմել Կրկին փորձել կոճակը։
         project_variants_not_allowed: "«%{type}» տեսակը թույլ չի տալիս նախագծին հատուկ տարատեսակներ։ Թույլատրեք դրանք տեսակի կարգավորումներում, ապա կրկին փորձեք ներմուծել։"
         remove_error: Jira-ի ներմուծման գործարկումը հնարավոր չէ հեռացնել, քանի դեռ այն ընթացքի մեջ է
         side_panel:
@@ -2061,53 +2077,41 @@ hy:
           stage_succeeded_label: Ավարտված
           stages:
             '1':
+              rest_line_text: ''
               title: Ստանալ Jira-ի կազմաձևումը
             '10':
-              rest_line_text:
-                one: Կապեր են ստեղծվում ևս %{count} նախագծի համար
-                other: Կապեր են ստեղծվում ևս %{count} նախագծի համար
-              title: Ստեղծել կապեր
+              rest_line_text: Ստեղծվում են այլ կապեր ևս %{projects_number} նախագծի համար
+              title: Ստեղծել այլ կապեր
             '11':
-              rest_line_text:
-                one: Ժամանակի գրառումներ են ստեղծվում ևս %{count} նախագծի համար
-                other: Ժամանակի գրառումներ են ստեղծվում ևս %{count} նախագծի համար
+              rest_line_text: Ստեղծվում են ժամանակի գրառումներ ևս %{projects_number} նախագծի համար
               title: Ստեղծել ժամանակի գրառումներ
             '12':
-              rest_line_text:
-                one: Ներբեռնվում են ևս %{count} նախագծի կցորդները
-                other: Ներբեռնվում են ևս %{count} նախագծի կցորդները
+              rest_line_text: Ներբեռնվում են ևս %{projects_number} նախագծի կցորդները
               title: Ներբեռնել կցորդները
             '2':
-              rest_line_text:
-                one: Ստացվում են ևս %{count} նախագծի բաղադրիչները, խնդիրները, տախտակները և տարբերակները
-                other: Ստացվում են ևս %{count} նախագծի բաղադրիչները, խնդիրները, տախտակները և տարբերակները
+              rest_line_text: Ստացվում են ևս %{projects_number} նախագծի բաղադրիչները, խնդիրները, տախտակներն ու տարբերակները
               title: Ստանալ նախագծի բաղադրիչները, խնդիրները, տախտակներն ու տարբերակները
             '3':
+              rest_line_text: ''
               title: Ստանալ օգտատերերին, սպրինտներն ու հատուկ դաշտերը
             '4':
+              rest_line_text: ''
               title: Ստեղծել օգտատերեր, խմբեր և անդամակցություններ
             '5':
+              rest_line_text: ''
               title: Ստեղծել դերեր, հատուկ դաշտեր, տեսակներ, կարգավիճակներ և առաջնահերթություններ
             '6':
-              rest_line_text:
-                one: Ստեղծվում է ևս %{count} նախագիծ
-                other: Ստեղծվում է ևս %{count} նախագիծ
+              rest_line_text: Ստեղծվում է ևս %{projects_number} նախագիծ
               title: Ստեղծել նախագծեր
             '7':
-              rest_line_text:
-                one: Եվս %{count} նախագծի համար ստեղծվում են կատեգորիաներ, տարբերակներ, սպրինտներ և տեսակների տարատեսակներ
-                other: Եվս %{count} նախագծի համար ստեղծվում են կատեգորիաներ, տարբերակներ, սպրինտներ և տեսակների տարատեսակներ
+              rest_line_text: Ստեղծվում են կատեգորիաներ, տարբերակներ, սպրինտներ և տեսակների տարատեսակներ ևս %{projects_number} նախագծի համար
               title: Ստեղծել կատեգորիաներ, նախագծերի տարբերակներ, սպրինտներ և տեսակների տարատեսակներ
             '8':
-              rest_line_text:
-                one: Աշխատանքային փաթեթներ են ստեղծվում ևս %{count} նախագծի համար
-                other: Աշխատանքային փաթեթներ են ստեղծվում ևս %{count} նախագծի համար
+              rest_line_text: Ստեղծվում են աշխատանքային փաթեթներ ևս %{projects_number} նախագծի համար
               title: Ստեղծել աշխատանքային փաթեթներ
             '9':
-              rest_line_text:
-                one: Ենթաառաջադրանքների հիման վրա ծնող-զավակ կապեր են ստեղծվում ևս %{count} նախագծի համար
-                other: Ենթաառաջադրանքների հիման վրա ծնող-զավակ կապեր են ստեղծվում ևս %{count} նախագծի համար
-              title: Ստեղծել ծնող-զավակ կապեր ենթաառաջադրանքների հիման վրա
+              rest_line_text: Ստեղծվում են ծնող-ենթատարր կապեր ևս %{projects_number} նախագծի համար
+              title: Ստեղծել ծնող-ենթատարր կապեր
       test:
         basic_auth_password_invalid: Հիմնական նույնականացման գաղտնաբառն անվավեր է։ Ստուգեք մուտքի տվյալները կազմաձևման մեջ։
         basic_auth_username_invalid: Հիմնական նույնականացման օգտանունն անվավեր է։ Ստուգեք մուտքի տվյալները կազմաձևման մեջ։
@@ -2320,12 +2324,44 @@ hy:
           button_more_information: Լրացուցիչ տեղեկություններ
           message: Տարբերակների և կատեգորիաների հետ կապված կարևոր փոփոխություններ են սպասվում։ Ուշադիր ուսումնասիրեք հետևյալ կարգավորումները։
         categories:
+          action_required:
+            button: Թույլատրել մի քանի արժեք
+            heading: Գործողություն է պահանջվում
+            manual_conversion_hint: Մինչև ինքնաբերական տեղափոխումը կարող եք ձեռքով կատարել փոխակերպումը՝ մի քանի արժեք թույլատրելու համար։
+            not_writable_hint: Այս կարգավորումները սահմանվում են միջավայրի փոփոխականներով։ Եթե ցանկանում եք մինչև ինքնաբերական տեղափոխումը ձեռքով կատարել փոխակերպումը՝ մի քանի արժեք թույլատրելու համար, թարմացրեք ձեր configuration.yml նիշքը։
+          dialog:
+            checkbox_label: Հասկանում եմ, որ այս գործողությունն անշրջելի է
+            confirm_button: Միացնել
+            description_html: Ներկայում մեկ արժեք ընդունող «Կատեգորիա» դաշտը կփոխակերպվի այնպես, որ ընդունի մի քանի արժեք։ Տվյալներ չեն կորչի, բայց փոփոխությունը կարող է ազդել հատուկ ինտեգրումների վրա։ Շարունակելուց առաջ ծանոթացեք <a href="%{link}" target="_blank" rel="noopener">փաստաթղթերին</a>։
+            heading: Թույլատրե՞լ մի քանի կատեգորիա։
+            irreversible_notice: Միացնելուց հետո այլևս հնարավոր չի լինի վերադառնալ մեկ արժեքի։
+            title: Թույլատրել մի քանի կատեգորիա
           heading: Կատեգորիաներ
           planned_changes:
             heading: Հետագա թողարկման համար նախատեսված փոփոխություններ
             renamed: "«Կատեգորիա» դաշտը կվերանվանվի «Կատեգորիաներ»։"
-            single_value: Այս դաշտն այժմ ընդունում է մեկ արժեք։ Այն նաև կփոխակերպվի՝ մի քանի արժեք ընդունելու համար։
+            single_value: Այս դաշտն այժմ ընդունում է մեկ արժեք։ Այն կփոխակերպվի այնպես, որ ընդունի մի քանի արժեք։
             upcoming_choice: Մինչև ինքնաբերական փոխակերպումը կկարողանաք ինքներդ թույլատրել մի քանի արժեք։
+          recent_changes:
+            documentation_html: Այս փոփոխության և API հաճախորդների թարմացման մասին ավելին իմանալու համար ծանոթացեք <a href="%{link}" target="_blank" rel="noopener">մեր փաստաթղթերին</a>։
+            heading: Վերջին փոփոխությունները
+            multiple_values: "«Կատեգորիաներ» դաշտն այժմ ընդունում է մի քանի արժեք։"
+            renamed: "«Կատեգորիա» դաշտը վերանվանվել է «Կատեգորիաներ»։"
+        combined:
+          action_required:
+            button: Թույլատրել մի քանի արժեք
+            heading: Գործողություն է պահանջվում
+            manual_conversion_hint: Մինչև ինքնաբերական տեղափոխումը կարող եք ձեռքով կատարել փոխակերպումը՝ մի քանի արժեք թույլատրելու համար։
+          dialog:
+            checkbox_label: Հասկանում եմ, որ այս գործողությունն անշրջելի է
+            confirm_button: Միացնել
+            description_html: Ներկայում մեկական արժեք ընդունող «Տարբերակ» և «Կատեգորիա» դաշտերը կփոխակերպվեն այնպես, որ ընդունեն մի քանի արժեք։ Տվյալներ չեն կորչի, բայց փոփոխությունը կարող է ազդել հատուկ ինտեգրումների վրա։ Շարունակելուց առաջ ծանոթացեք <a href="%{link}" target="_blank" rel="noopener">փաստաթղթերին</a>։
+            heading: Թույլատրե՞լ մի քանի արժեք։
+            irreversible_notice: Միացնելուց հետո այլևս հնարավոր չի լինի վերադառնալ մեկ արժեքի։
+            title: Թույլատրել մի քանի արժեք
+          planned_changes:
+            heading: Հետագա թողարկման համար նախատեսված փոփոխություններ
+            single_value: Այս երկու դաշտերն այժմ ընդունում են մեկական արժեք։ Հետագա թողարկումներից մեկում երկուսն էլ կփոխակերպվեն այնպես, որ ընդունեն մի քանի արժեք։
         dialog:
           checkbox_label: Հասկանում եմ, որ այս գործողությունն անշրջելի է
           confirm_button: Միացնել
@@ -2333,6 +2369,11 @@ hy:
           heading: Թույլատրե՞լ մի քանի նպատակային տարբերակ։
           irreversible_notice: Միացնելուց հետո այլևս հնարավոր չի լինի վերադառնալ մեկ արժեքի։
           title: Թույլատրել մի քանի նպատակային տարբերակ
+        recent_changes:
+          categories: "«Կատեգորիա» դաշտը վերանվանվել է «Կատեգորիաներ» և ընդունում է մի քանի արժեք։"
+          documentation_html: Այս փոփոխության և API հաճախորդների թարմացման մասին ավելին իմանալու համար կարդացեք <a href="%{link}" target="_blank" rel="noopener">մեր փաստաթղթերը</a>։
+          heading: Վերջին փոփոխությունները
+          target_versions: "«Տարբերակ» դաշտը վերանվանվել է «Նպատակային տարբերակներ» և ընդունում է մի քանի արժեք։"
         target_versions:
           action_required:
             button: Թույլատրել մի քանի արժեք
@@ -2576,6 +2617,8 @@ hy:
         date: YYYY-MM-DD (միայն ISO 8601 ամսաթիվ)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (ցանկացած համատեղելի ISO 8601 ամսաթիվ և ժամ)
         duration: ISO 8601 տևողություն
+      insufficient_scope: Այս հարցման համար օգտագործված մուտքի թոքենը տվյալ ռեսուրսին հասանելիություն չի տալիս։ Թոքենի տրամադրած շրջանակներն են՝ %{granted}, իսկ հարցման համար անհրաժեշտ է «%{required}» շրջանակը։
+      insufficient_scope_any: Այս հարցման համար օգտագործված մուտքի թոքենը տվյալ ռեսուրսին հասանելիություն չի տալիս։ Թոքենի տրամադրած շրջանակներն են՝ %{granted}, իսկ հարցման համար անհրաժեշտ է հետևյալ շրջանակներից մեկը՝ %{accepted}։
       invalid_content_type: Ակնկալվում էր, որ CONTENT-TYPE-ը կլինի '%{content_type}', սակայն ստացվել է '%{actual}'։
       invalid_format: Անվավեր ձևաչափ '%{property}' հատկության համար՝ ակնկալվում էր '%{expected_format}'-ի նման ձևաչափ, սակայն ստացվել է '%{actual}'։
       invalid_json: Հարցումը հնարավոր չեղավ վերլուծել որպես JSON։
@@ -2833,15 +2876,18 @@ hy:
   button_create_and_continue: Ստեղծել և շարունակել
   button_decline: Մերժել
   button_delete: Ջնջել
+  button_delete_item: Ջնջել «%{item}»-ը
   button_delete_menu_entry: Ջնջել ցանկի տարրը
   button_delete_permanently: Ջնջել ընդմիշտ
   button_delete_watcher: Ջնջել %{name} հետևողին
   button_disable: Անջատել
   button_download: Ներբեռնել
+  button_download_item: Ներբեռնել «%{item}»-ը
   button_duplicate: Կրկնօրինակել
   button_duplicate_and_follow: Կրկնօրինակել և անցնել
   button_edit: Խմբագրել
   button_edit_associated_wikipage: Խմբագրել կապակցված վիքի էջը՝ %{page_title}
+  button_edit_item: Խմբագրել «%{item}»-ը
   button_edit_non_working_time: Խմբագրել ոչ աշխատանքային ժամանակը
   button_enable: Միացնել
   button_expand_all: Ընդարձակել բոլորը
@@ -3144,6 +3190,8 @@ hy:
       visible_on_user_card:
         all: Նշված լինելու դեպքում այս դաշտի արժեքը ցուցադրվում է օգտատիրոջ տեղեկատվական քարտում, երբ հավելվածում կուրսորը տանում եք օգտատիրոջ վրայով։
     is_enabled_globally: Միացված է գլոբալ մակարդակում
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: և ևս %{count}
     no_results_title_text: Այս պահին հատուկ դաշտեր չկան։
@@ -3626,7 +3674,7 @@ hy:
   error_enterprise_activation_user_limit: Ձեր հաշիվը չհաջողվեց ակտիվացնել (օգտատերերի սահմանաչափը սպառված է)։ Հասանելիություն ստանալու համար խնդրում ենք դիմել Ձեր ադմինիստրատորին։
   error_enterprise_plan_needed: Այս գործողությունը կատարելու համար Ձեզ անհրաժեշտ է %{plan} Enterprise փաթեթը։
   error_enterprise_token_invalid_domain: Enterprise edition-ն ակտիվ չէ։ Ձեր Enterprise թոքենի դոմենը (%{actual}) չի համապատասխանում համակարգի հոսթի անվանը (%{expected})։
-  error_external_authentication_failed_message: Արտաքին նույնականացման ընթացքում սխալ տեղի ունեցավ՝ %{message}
+  error_external_authentication_failed: Չհաջողվեց մուտք գործել նույնականացման արտաքին մատակարարի միջոցով։ Դիմեք ձեր ադմինիստրատորին։
   error_failed_to_delete_entry: Այս գրառումը ջնջելը ձախողվեց։
   error_in_dependent: 'Կախյալ օբյեկտը փոփոխելու փորձի ժամանակ սխալ՝ %{dependent_class} #%{related_id} - %{related_subject}՝ %{error}'
   error_in_new_dependent: Կախյալ օբյեկտը ստեղծելու փորձի ժամանակ սխալ՝ %{dependent_class} - %{related_subject}՝ %{error}
@@ -4043,6 +4091,10 @@ hy:
         passed: Հաջողված
         skipped: Բաց թողնված
         warning: Նախազգուշացում
+    summary_component:
+      last_check: Վերջին ստուգումը՝ %{datetime}
+      open_report: Բացել աշխատունակության ամբողջական հաշվետվությունը
+      run_checks: Գործարկել ստուգումներն այժմ
   help_texts:
     views:
       favoured: Ավելացրեք այս տեսքն ընտրանիում և ձախ կողմի պահպանված տեսքերի վահանակում։
@@ -4123,6 +4175,9 @@ hy:
   journals:
     cause_descriptions:
       budget_deleted: Բյուջեն ջնջվել է
+      category_deleted:
+        one: Ջնջվել է %{category_names} կատեգորիան
+        other: Ջնջվել են %{category_names} կատեգորիաները
       forum_message_deleted: "(ջնջված)"
       import:
         changed_with_diff: "%{field} փոխվել է (%{link})"
@@ -4179,6 +4234,9 @@ hy:
           working: "%{day} այժմ աշխատանքային օր է"
     caused_changes:
       budget_deleted: Բյուջեն ջնջվել է
+      category_deleted:
+        one: Հեռացված կատեգորիա՝
+        other: Հեռացված կատեգորիաներ՝
       comment_retracted: Մեկնաբանությունը հետ է կանչվել
       dates_changed: Ամսաթվերը փոխվել են
       default_attribute_written: Միայն ընթերցելի հատկանիշները գրանցվել են
@@ -4226,6 +4284,7 @@ hy:
   label_add_columns: Ավելացնել ընտրված սյունակները
   label_add_edit_translations: Ավելացնել և խմբագրել թարգմանությունները
   label_add_note: Ավելացնել նշում
+  label_add_project: Ավելացնել նախագիծ
   label_add_projects: Ավելացնել նախագծեր
   label_add_related_work_packages: Ավելացնել կապակցված աշխատանքային փաթեթներ
   label_add_subtask: Ավելացնել ենթաառաջադրանք
@@ -5990,6 +6049,7 @@ hy:
   permission_export_work_packages: Արտահանել աշխատանքային փաթեթները
   permission_header_for_project_module_work_package_tracking: Աշխատանքային փաթեթներ և Գանտի գծապատկերներ
   permission_import_work_packages: Ներմուծել աշխատանքային փաթեթներ
+  permission_introspection: Ընթերցել OpenProject-ի աշխատող միջուկի տարբերակը և կառուցման SHA-ն
   permission_invite_members_by_email: Հրավիրել անդամներ էլ. փոստով
   permission_invite_members_by_email_explanation: 'Թույլ է տալիս օգտատերերին էլ. փոստով հրավիրել նոր անդամներ։ Հրավիրված օգտատերերը կստանան էլ. նամակ՝ գաղտնաբառը սահմանելու և հաշիվն ակտիվացնելու հղումով։ Կախված է անդամներին կառավարելու թույլտվությունից
 
@@ -6929,6 +6989,7 @@ hy:
   setting_work_package_done_ratio_status_caption_html: Յուրաքանչյուր կարգավիճակ ունի իր հետ կապված <i>Կատարման %</i> արժեք։ Կարգավիճակի փոփոխությունը կփոխի <i>Կատարման %</i>-ը։
   setting_work_package_list_default_highlighted_attributes: Տեղում ընդգծված կանխադրված հատկանիշներ
   setting_work_package_list_default_highlighting_mode: Կանխադրված ընդգծման ռեժիմ
+  setting_work_package_multiple_categories: Մի քանի կատեգորիա
   setting_work_package_multiple_versions: Մի քանի նպատակային տարբերակ
   setting_work_package_properties: Աշխատանքային փաթեթի հատկություններ
   setting_work_package_startdate_is_adddate: Օգտագործել ընթացիկ ամսաթիվը որպես նոր աշխատանքային փաթեթների սկզբի ամսաթիվ

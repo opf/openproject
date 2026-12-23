@@ -403,7 +403,6 @@ ru:
       label_pending: В ожидании
       no_report: Нет доступных отчетов
       no_report_description: Запуск проверок для полного отчёта о состоянии этого файлового хранилища.
-      open_report: Открыть полный отчёт о состоянии
       project_folders:
         subtitle: Автоматически управляемые папки проекта
       since: с %{datetime}
@@ -538,6 +537,7 @@ ru:
       project_settings:
         edit: Редактировать хранилище файлов для этого проекта
         members_connection_status: Статус подключения участников
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Добавить хранилище файлов в этот проект
       project_storage_members:
         subtitle_html: Проверить статус подключения для хранилища %{storage_name_link} всех участников проекта.

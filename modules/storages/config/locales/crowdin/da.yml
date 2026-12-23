@@ -391,7 +391,6 @@ da:
       label_pending: Afventer
       no_report: Der er ingen rapport
       no_report_description: Kør kontrollerne nu for at få en fuld driftsstatusrapport for fillageret.
-      open_report: Åbn hele driftsstatusrapporten
       project_folders:
         subtitle: Automatisk administrerede projektmapper
       since: siden %{datetime}
@@ -528,6 +527,7 @@ da:
       project_settings:
         edit: Rediger fillageret i dette projekt
         members_connection_status: Medlemmernes forbindelsesstatus
+        members_connection_status_for_storage: 'Medlemmernes forbindelsesstatus: %{storage}'
         new: Tilføj et fillager til dette projekt
       project_storage_members:
         subtitle_html: Tjek alle projektmedlemmers forbindelsesstatus til lageret %{storage_name_link}.

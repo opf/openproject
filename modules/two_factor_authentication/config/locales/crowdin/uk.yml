@@ -180,7 +180,7 @@ uk:
       label_active_strategies: Активні стратегії 2FA
       label_enforced: Здійснюйте 2FA
       label_remember: Запам'ятайте логін 2FA
-      text_configuration: 'Примітка: Ці значення являють собою поточну конфігурацію в цілому. Ви не можете вимкнути налаштування, застосовані конфігурацією, або змінити поточні активні стратегії, оскільки вони вимагають перезавантаження сервера.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Додаткову інформацію див. У посібнику з налаштування.

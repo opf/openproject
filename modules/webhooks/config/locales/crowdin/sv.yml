@@ -26,6 +26,8 @@ sv:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Inga leveranser har gjorts för denna webhook under de senaste dagarna.
         time: Leveranstid
         title: Senaste leveranserna
@@ -46,6 +48,7 @@ sv:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Aktiverade händelser
         introduction: 'Skicka en POST-begäran till nyttolastens URL nedan för varje händelse i projektet du prenumererar på. Nyttolasten motsvarar hur det ändrade objektet representeras i APIv3.
 

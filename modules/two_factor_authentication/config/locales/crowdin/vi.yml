@@ -165,7 +165,7 @@ vi:
       label_active_strategies: Chiến lược 2FA đang dùng
       label_enforced: Bắt buộc sử dụng 2FA
       label_remember: Nhớ Đăng nhập của Tôi
-      text_configuration: 'Lưu ý: Các giá trị này đại diện cho cấu hình phạm vi ứng dụng hiện tại. Bạn không thể tắt được thi hành bởi cấu hình cài đặt hoặc thay đổi chiến lược hoạt động hiện nay, kể từ khi họ yêu cầu khởi động lại máy chủ.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Để biết thêm chi tiết, hãy kiểm tra hướng dẫn cấu hình.

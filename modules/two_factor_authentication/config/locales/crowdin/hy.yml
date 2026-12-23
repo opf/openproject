@@ -170,7 +170,7 @@ hy:
       label_active_strategies: Ակտիվ 2FA ռազմավարություններ
       label_enforced: Պարտադրել 2FA
       label_remember: Հիշել 2FA մուտքը
-      text_configuration: 'Նշում՝ այս արժեքները ներկայացնում են ամբողջ հավելվածի ընթացիկ կազմաձևումը։ Դուք չեք կարող անջատել կազմաձևման կողմից պարտադրված կարգավորումները կամ փոփոխել ընթացիկ ակտիվ ռազմավարությունները, քանի որ դրանք պահանջում են սերվերի վերագործարկում։
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Լրացուցիչ տեղեկությունների համար ծանոթացեք կազմաձևման ուղեցույցին։
