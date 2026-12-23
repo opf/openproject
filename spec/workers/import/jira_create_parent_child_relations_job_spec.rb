@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateParentChildRelationsJob,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateParentChildRelationsJob do
   include_context "with a jira demo issue"
 
   let(:subtask_issue_payload) { JSON.parse(Rails.root.join("spec/fixtures/import/jira/subtask_issue.json").read) }
@@ -142,12 +141,23 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
                origin_id: "10000",
                payload: { "id" => "10000", "name" => "Epic", "subtask" => false })
       end
+      let!(:jira_epic_name_field) do
+        create(:jira_field,
+               jira_import:,
+               origin_id: "customfield_10105",
+               payload: {
+                 "id" => "customfield_10105",
+                 "name" => "Epic Name",
+                 "schema" => { "custom" => "com.pyxis.greenhopper.jira:gh-epic-label" }
+               })
+      end
 
       let(:epic_issue_payload) do
         {
           "id" => "10500",
           "key" => "DPPP-10",
           "fields" => {
+            "customfield_10105" => "Epic Issue",
             "summary" => "Epic Issue",
             "issuetype" => { "id" => "10000", "name" => "Epic" },
             "status" => { "id" => "3", "name" => "In Progress" },
@@ -215,6 +225,23 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
           parent_wp = WorkPackage.find("DPPP-6")
 
           expect(child_wp.parent_id).to eq(parent_wp.id)
+        end
+
+        context "when the epic issue type has another name" do
+          let(:epic_issue_payload) do
+            super().deep_merge("fields" => { "issuetype" => {
+                                 "name" => "エピック"
+                               } })
+          end
+
+          it "finds the epic of this import without looking it up by identifier" do
+            allow(WorkPackage).to receive(:find_by_display_id).and_call_original
+
+            create_parent_child_relations
+
+            expect(WorkPackage).not_to have_received(:find_by_display_id)
+            expect(WorkPackage.find("DPPP-6").parent_id).to eq(WorkPackage.find("DPPP-10").id)
+          end
         end
       end
 
