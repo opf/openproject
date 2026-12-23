@@ -47,16 +47,16 @@ module Import
     def perform(jira_import_id)
       @jira_import = Import::JiraImport.find(jira_import_id)
 
-      used_statuses.each do |origin_id, name, category_key|
-        with_log_context(jira_object_id_or_name: name) { find_or_create_status(origin_id, name, category_key) }
+      used_statuses.each do |origin_id, name|
+        with_log_context(jira_object_id_or_name: name) { find_or_create_status(origin_id, name) }
       end
     end
 
     private
 
     def used_statuses
-      jira_statuses_with_resolutions.map do |origin_id, name, category_key, resolution_name|
-        [origin_id, @jira_import.status_name(name, resolution_name), category_key]
+      jira_statuses_with_resolutions.map do |origin_id, name, resolution_name|
+        [origin_id, @jira_import.status_name(name, resolution_name)]
       end.uniq
     end
 
@@ -66,16 +66,15 @@ module Import
         .distinct
         .pluck(Arel.sql("payload #>> '{fields,status,id}'"),
                Arel.sql("payload #>> '{fields,status,name}'"),
-               Arel.sql("payload #>> '{fields,status,statusCategory,key}'"),
                Arel.sql("payload #>> '{fields,resolution,name}'"))
-        .sort_by { |origin_id, _name, _category_key, resolution_name| [origin_id.to_i, resolution_name.to_s] }
+        .sort_by { |origin_id, _name, resolution_name| [origin_id.to_i, resolution_name.to_s] }
     end
 
-    def find_or_create_status(origin_id, name, category_key)
+    def find_or_create_status(origin_id, name)
       jira_leg = Import::JiraStatus.find_by!(origin_id:, jira_import_id: @jira_import.id)
 
       @jira_import.find_or_create_op_leg_by_name(Status, name, jira_leg:) do
-        Status.create!(name:, category: CATEGORY_MAPPING[category_key])
+        Status.create!(name:, category: CATEGORY_MAPPING[jira_leg.payload.dig("statusCategory", "key")])
       end
     end
   end

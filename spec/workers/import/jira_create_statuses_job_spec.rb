@@ -79,9 +79,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
     end
 
     context "when Jira status category is 'new'" do
-      let(:jira_issue_payload) do
-        super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "new" }
-      end
+      before { jira_status.update!(payload: jira_status.payload.merge("statusCategory" => { "key" => "new" })) }
 
       it "creates status with to_do category" do
         described_class.perform_now(jira_import.id)
@@ -91,9 +89,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
     end
 
     context "when Jira status category is 'done'" do
-      let(:jira_issue_payload) do
-        super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "done" }
-      end
+      before { jira_status.update!(payload: jira_status.payload.merge("statusCategory" => { "key" => "done" })) }
 
       it "creates status with closed category" do
         described_class.perform_now(jira_import.id)
@@ -104,9 +100,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
     end
 
     context "when Jira status category is 'undefined'" do
-      let(:jira_issue_payload) do
-        super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "undefined" }
-      end
+      before { jira_status.update!(payload: jira_status.payload.merge("statusCategory" => { "key" => "undefined" })) }
 
       it "creates status with nil category" do
         described_class.perform_now(jira_import.id)

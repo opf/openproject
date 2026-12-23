@@ -150,7 +150,7 @@ RSpec.shared_context "with a jira demo issue" do
     create(:jira_status,
            jira_import:,
            origin_id: "3",
-           payload: { "id" => "3", "name" => "In Progress" })
+           payload: { "id" => "3", "name" => "In Progress", "statusCategory" => { "key" => "indeterminate" } })
   end
 
   let!(:jira_priority) do
