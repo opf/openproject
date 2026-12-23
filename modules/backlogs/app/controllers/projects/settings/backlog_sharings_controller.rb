@@ -49,6 +49,14 @@ class Projects::Settings::BacklogSharingsController < Projects::SettingsControll
   private
 
   def backlog_settings_params
-    params.expect(project: %i[sprint_sharing])
+    params.expect(project: permitted_backlog_settings)
+  end
+
+  def permitted_backlog_settings
+    if OpenProject::FeatureDecisions.team_managed_sprints_active?
+      %i[sprint_sharing sprint_management]
+    else
+      %i[sprint_sharing]
+    end
   end
 end

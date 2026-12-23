@@ -66,6 +66,27 @@ RSpec.describe Projects::Settings::BacklogSharingsController do
       end
     end
 
+    context "with the team_managed_sprints feature flag active", with_flag: { team_managed_sprints: true } do
+      let(:project_params) { { sprint_sharing: "share_subprojects", sprint_management: "team_managed" } }
+
+      it "updates sprint sharing and sprint management" do
+        expect(update_service).to have_received(:call).with(
+          ActionController::Parameters.new("sprint_sharing" => "share_subprojects",
+                                           "sprint_management" => "team_managed").permit!
+        )
+      end
+    end
+
+    context "with the team_managed_sprints feature flag inactive", with_flag: { team_managed_sprints: false } do
+      let(:project_params) { { sprint_sharing: "share_subprojects", sprint_management: "team_managed" } }
+
+      it "ignores sprint management" do
+        expect(update_service).to have_received(:call).with(
+          ActionController::Parameters.new("sprint_sharing" => "share_subprojects").permit!
+        )
+      end
+    end
+
     context "when service call fails" do
       let(:service_result) { ServiceResult.failure(result: project, message: "invalid setting") }
       let(:project_params) { { sprint_sharing: "invalid_option" } }

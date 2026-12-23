@@ -49,6 +49,15 @@ RSpec.describe Projects::Settings::Backlogs::SharingFormComponent, type: :compon
       expect(rendered_component).to have_unchecked_field("Team managed sprints")
     end
 
+    context "when team managed sprints are stored" do
+      let(:project) { create(:project, sprint_sharing:, sprint_management: "team_managed") }
+
+      it "renders team managed sprints checked" do
+        expect(rendered_component).to have_checked_field("Team managed sprints")
+        expect(rendered_component).to have_unchecked_field("Centrally managed sprints")
+      end
+    end
+
     it "does not render the subprojects info banner" do
       expect(rendered_component).to have_no_text(:all, subprojects_info)
     end
