@@ -199,6 +199,7 @@ RSpec.describe Sprint do
     it { is_expected.to have_many(:work_packages).inverse_of(:sprint).dependent(:nullify) }
     it { is_expected.to have_many(:task_boards).dependent(:nullify) }
     it { is_expected.to have_many(:goals).class_name("SprintGoal").inverse_of(:sprint).dependent(:delete_all) }
+    it { is_expected.to have_many(:executions).class_name("SprintExecution").inverse_of(:sprint).dependent(:delete_all) }
     it { is_expected.to belong_to(:project) }
   end
 
