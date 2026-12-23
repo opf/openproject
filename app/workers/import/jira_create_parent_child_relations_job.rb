@@ -138,7 +138,9 @@ module Import
 
       return @jira_import.find_op_leg(epic_jira_issue) if epic_jira_issue
 
-      WorkPackage.find_by_display_id(epic_key)
+      WorkPackage
+        .where(origin_source: "jira_data_center", origin_host: @jira_base_url)
+        .find_by_display_id(epic_key)
     end
 
     def link_epic_children(jira_issue)

@@ -195,14 +195,14 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob do
 
       context "when epic child is from a previous import in another project" do
         let(:other_project) { create(:project, identifier: "OTHERPROJ", name: "Other Project") }
+        let(:origin_host) { jira.url }
         let!(:existing_wp) do
           create(:work_package,
-                 subject: "Previously imported work package",
                  project: other_project,
                  origin_source: "jira_data_center",
                  origin_id: "10700",
-                 origin_host: jira.url,
-                 origin_url: "#{jira.url}/browse/PREV-1")
+                 origin_host:,
+                 origin_url: "#{origin_host}/browse/PREV-1")
         end
 
         it "links the existing work package to the epic when cross-project relations are enabled",
@@ -219,6 +219,42 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob do
           expect(existing_wp.reload.parent_id).to be_nil
           expect(Rails.logger).to have_received(:warn)
             .with(/Skipping cross-project parent-child relation.*cross_project_work_package_relations is disabled/)
+        end
+
+        context "when the issue is from another Jira instance" do
+          let(:origin_host) { "https://other-jira.example.com" }
+
+          it "does not link anything", with_settings: { cross_project_work_package_relations: true } do
+            create_parent_child_relations
+            expect(existing_wp.reload.parent_id).to be_nil
+          end
+        end
+      end
+
+      context "when the epic is from a previous import of another project",
+              with_settings: { cross_project_work_package_relations: true } do
+        let(:existing_epic) do
+          create(:work_package,
+                 origin_source: "jira_data_center",
+                 origin_id: "10900",
+                 origin_host:,
+                 origin_url: "#{origin_host}/browse/something")
+        end
+        let(:jira_issue_payload) { super().deep_merge("fields" => { "customfield_10100" => existing_epic.identifier }) }
+        let(:origin_host) { jira.url }
+
+        it "links the issue to the existing epic" do
+          create_parent_child_relations
+          expect(WorkPackage.find("DPPP-6").parent_id).to eq(existing_epic.id)
+        end
+
+        context "when the epic is from another Jira instance" do
+          let(:origin_host) { "https://other-jira.example.com" }
+
+          it "does not link anything" do
+            create_parent_child_relations
+            expect(WorkPackage.find("DPPP-6").parent_id).to be_nil
+          end
         end
       end
     end
