@@ -44,6 +44,10 @@ module Queries::Filters::Shared::ProjectIds
     ids_by_value.fetch(value, value)
   end
 
+  def where
+    operator_strategy.sql_for_field(project_ids, self.class.model.table_name, key)
+  end
+
   private
 
   def project_values = values
