@@ -63,6 +63,20 @@ RSpec.describe OpenProject::SCM::LocalPathValidator do
       it { is_expected.to eq("/srv/openproject/git/myproject.git") }
     end
 
+    context "with a percent-encoded file:// URL" do
+      let(:value) { "file:///srv/openproject%2fgit/%2e%2e/git/myproject.git" }
+
+      it { is_expected.to eq("/srv/openproject/git/myproject.git") }
+    end
+
+    context "with a percent-encoded bare path" do
+      let(:value) { "/srv/openproject%2fgit/myproject.git" }
+
+      it "keeps the encoding, as Git opens the path literally" do
+        expect(subject).to eq("/srv/openproject%2fgit/myproject.git")
+      end
+    end
+
     context "with triple-slash bare path (///path)" do
       let(:value) { "///srv/openproject/git/myproject.git" }
 
@@ -187,6 +201,18 @@ RSpec.describe OpenProject::SCM::LocalPathValidator do
 
     context "with standard file:// URL inside managed root" do
       let(:value) { "file://#{managed_git_root}/other-project.git" }
+
+      it_behaves_like "flagged as forbidden"
+    end
+
+    context "with file:// URL with a percent-encoded separator inside managed root" do
+      let(:value) { "file://#{managed_git_root.sub(%r{/git\z}, '%2fgit')}/other-project.git" }
+
+      it_behaves_like "flagged as forbidden"
+    end
+
+    context "with file:// URL with percent-encoded dot segments resolving into managed root" do
+      let(:value) { "file:///external/%2e%2e#{managed_git_root}/other-project.git" }
 
       it_behaves_like "flagged as forbidden"
     end

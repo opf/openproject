@@ -35,7 +35,7 @@ FactoryBot.define do
   end
 
   factory :repository_git, class: "Repository::Git" do
-    url { "file://tmp/git_test_repo" }
+    url { "file:///tmp/git_test_repo" }
     scm_type { "local" }
     path_encoding { "UTF-8" }
     project
