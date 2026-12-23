@@ -40,6 +40,8 @@ interface OpenOptions {
 export class DocumentCache {
   private static previousClose:Promise<void> = Promise.resolve();
 
+  private static readonly detached = new WeakSet<IndexeddbPersistence>();
+
   static async open(
     documentName:string,
     doc:Y.Doc,
@@ -102,6 +104,10 @@ export class DocumentCache {
     private readonly name:string,
     private readonly persistence:IndexeddbPersistence,
   ) {}
+
+  get isSaving():boolean {
+    return !DocumentCache.detached.has(this.persistence);
+  }
 
   // Firefox rejects a write on a connection opened while the previous connection to the same
   // database is still committing, so the next open waits for those commits.
@@ -220,6 +226,7 @@ export class DocumentCache {
   }
 
   private static async detach(persistence:IndexeddbPersistence):Promise<void> {
+    DocumentCache.detached.add(persistence);
     try {
       await persistence.destroy();
     } catch {
