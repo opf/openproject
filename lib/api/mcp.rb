@@ -61,12 +61,26 @@ module API
 
       server.resources_read_handler { |params| McpResources.read_resource(params[:uri]) }
 
-      status 200
+      # Must be stateless, because OpenProject runs puma so sessions would not survive a worker switch. If we ever want
+      # server-side notifications to just re-use the MCP gem, that'll need to be changed.
+      #
+      # n.b.: (timfel) dns_rebinding_protection is off, because this endpoint only accepts OAuth bearer tokens, which
+      # browsers do not attach on their own. If we ever want cookie auth we should turn it on with `allowed_hosts:` on
+      # the instance configuration.
+      transport = MCP::Server::Transports::StreamableHTTPTransport.new(
+        server,
+        stateless: true,
+        serve_subscriptions_listen: false,
+        dns_rebinding_protection: false
+      )
 
-      response = server.handle_json(request.body.read)
+      response_status, response_headers, response_body = transport.call(env)
 
-      # HACK: Grape is JSON-serializing whatever we return here, but handle_json already returns serialized JSON
-      response && JSON.parse(response)
+      status response_status
+      response_headers.each { |name, value| header name, value }
+      # 'binary' format stops Grape from JSON-serializing the transport's already-serialized body
+      env["api.format"] = :binary
+      Array(response_body).join
     end
   end
 end
