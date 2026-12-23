@@ -84,6 +84,23 @@ RSpec.describe Queries::Principals::Filters::InvitableToMeetingInProjectFilter d
         end
       end
 
+      context "with project identifiers" do
+        let(:operator) { "=" }
+
+        it_behaves_like "filter by project identifiers" do
+          let(:project_records) { [user, user_with_view_meetings] }
+          let(:other_project_records) { [user, user_in_other_project] }
+        end
+
+        context "with the identifier of a project the user cannot see" do
+          let(:values) { [create(:project).identifier] }
+
+          it "is invalid" do
+            expect(instance).not_to be_valid
+          end
+        end
+      end
+
       context "with a ! operator" do
         let(:operator) { "!" }
 

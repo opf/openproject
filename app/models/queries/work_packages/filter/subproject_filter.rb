@@ -29,6 +29,8 @@
 
 class Queries::WorkPackages::Filter::SubprojectFilter <
   Queries::WorkPackages::Filter::WorkPackageFilter
+  include Queries::Filters::Shared::ProjectIds
+
   def allowed_values
     @allowed_values ||= visible_subproject_array.map { |id, name| [name, id.to_s] }
   end
@@ -62,7 +64,7 @@ class Queries::WorkPackages::Filter::SubprojectFilter <
   def value_objects
     available_subprojects = visible_subprojects.index_by(&:id)
 
-    values
+    project_ids
       .filter_map { |subproject_id| available_subprojects[subproject_id.to_i] }
   end
 
@@ -111,6 +113,10 @@ class Queries::WorkPackages::Filter::SubprojectFilter <
   end
 
   def value_ints
-    values.map(&:to_i)
+    project_ids.map(&:to_i)
+  end
+
+  def type_strategy
+    @type_strategy ||= ::Queries::Filters::Strategies::StrictProjectListOptional.new(self)
   end
 end

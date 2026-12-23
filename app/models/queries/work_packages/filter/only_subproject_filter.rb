@@ -46,4 +46,8 @@ class Queries::WorkPackages::Filter::OnlySubprojectFilter <
   def ids_for_where
     ids_for_where_subproject
   end
+
+  def type_strategy
+    @type_strategy ||= ::Queries::Filters::Strategies::ProjectList.new(self)
+  end
 end
