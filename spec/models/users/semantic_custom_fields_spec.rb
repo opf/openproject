@@ -76,8 +76,8 @@ RSpec.describe Users::SemanticCustomFields do
       end
 
       it "joins the values" do
-        field.custom_options.each do |option|
-          member.custom_values.create!(custom_field: field, value: option.id)
+        field.top_level_items.each do |item|
+          member.custom_values.create!(custom_field: field, value: item.id)
         end
 
         expect(member.job_title).to eq("Backend, Frontend")

@@ -41,6 +41,7 @@ class MigrateListCustomOptionsToHierarchyItems < ActiveRecord::Migration[8.1]
     add_closure_rows
     count_children
     rewrite_values
+    rewrite_automation_actions
     move_value_restrictions
     rebuild_position_caches
     merge_hierarchy_fields_into_lists
@@ -148,6 +149,24 @@ class MigrateListCustomOptionsToHierarchyItems < ActiveRecord::Migration[8.1]
           AND v.value = item.legacy_option_id::text
       SQL
     end
+  end
+
+  def rewrite_automation_actions
+    execute <<~SQL.squish
+      UPDATE automation_actions a
+      SET options = jsonb_set(a.options, '{values}', (
+        SELECT COALESCE(jsonb_agg(COALESCE(to_jsonb(item.id), v.value) ORDER BY v.position), '[]'::jsonb)
+        FROM jsonb_array_elements(a.options -> 'values') WITH ORDINALITY AS v(value, position)
+        LEFT JOIN hierarchical_items root
+          ON root.custom_field_id = a.custom_field_id AND root.parent_id IS NULL
+        LEFT JOIN hierarchical_items item
+          ON item.parent_id = root.id AND item.legacy_option_id::text = v.value #>> '{}'
+      ))
+      FROM custom_fields cf
+      WHERE cf.id = a.custom_field_id
+        AND cf.field_format = 'list'
+        AND jsonb_typeof(a.options -> 'values') = 'array'
+    SQL
   end
 
   def move_value_restrictions

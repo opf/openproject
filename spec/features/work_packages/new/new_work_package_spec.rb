@@ -188,8 +188,7 @@ RSpec.describe "new work package", :js do
       end
       let(:custom_field2) do
         create(
-          :work_package_custom_field,
-          field_format: "list",
+          :list_wp_custom_field,
           possible_values: %w(foo bar xyz),
           is_required: false,
           is_for_all: true

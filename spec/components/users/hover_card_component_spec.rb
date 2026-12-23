@@ -227,7 +227,9 @@ RSpec.describe Users::HoverCardComponent, type: :component do
       let(:user) do
         create(:user,
                member_with_permissions: { project => [:view_project] },
-               custom_values: multi_cf.possible_values.map { |opt| build(:custom_value, custom_field: multi_cf, value: opt) })
+               custom_values: multi_cf.top_level_items.map do |item|
+                 build(:custom_value, custom_field: multi_cf, value: item.id)
+               end)
       end
 
       it "shows the first 3 values as labels and a count of the rest" do

@@ -129,6 +129,23 @@ RSpec.describe MigrateListCustomOptionsToHierarchyItems, type: :model do
     expect(journal.reload.value).to eq(item_for.(high).id.to_s)
   end
 
+  it "points automation actions of list fields at the items" do
+    automation = create(:automation, :with_button_trigger)
+    action_ids = Automations::Actions::Base.insert_all!(
+      [
+        { automation_id: automation.id, custom_field_id: list_field.id,
+          type: "Automations::Actions::CustomField::ForAssociated", options: { "values" => [high.id, 9999] } },
+        { automation_id: automation.id, custom_field_id: hierarchy_field.id,
+          type: "Automations::Actions::CustomField::ForAssociated", options: { "values" => [low.id] } }
+      ]
+    ).pluck("id")
+
+    migrate_up
+
+    expect(Automations::Actions::Base.where(id: action_ids).order(:id).pluck(:options))
+      .to eq([{ "values" => [item_for.(high).id, 9999] }, { "values" => [low.id] }])
+  end
+
   it "leaves values of other fields alone, even when they equal an option id" do
     custom_value = create(:custom_value, custom_field: hierarchy_field, customized: project)
     custom_value.update_column(:value, low.id.to_s)

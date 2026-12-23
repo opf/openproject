@@ -91,5 +91,25 @@ RSpec.describe CostQuery::CustomFieldMixin, :reporting_query_helper do
 
       expect(query.result.count).to eq(2)
     end
+
+    context "with a value pointing to an item of another field" do
+      let(:other_field) { create(:hierarchy_wp_custom_field) }
+      let(:foreign_berlin) do
+        create(:hierarchy_item, parent: create(:hierarchy_item, parent: other_field.hierarchy_root, label: "Germany"),
+                                label: "Berlin")
+      end
+
+      before do
+        work_package = create(:work_package, project:, type:, custom_values: { custom_field.id => berlin.id.to_s })
+        create(:cost_entry, entity: work_package, project:, user:)
+        CustomValue.where(customized: work_package, custom_field:).update_all(value: foreign_berlin.id.to_s)
+      end
+
+      it "does not match it" do
+        query.filter custom_field.column_name, operator: "=", value: "Germany / Berlin"
+
+        expect(query.result.count).to eq(2)
+      end
+    end
   end
 end

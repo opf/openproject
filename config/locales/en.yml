@@ -3143,7 +3143,7 @@ en:
             description: "Start by adding values to the custom field of type hierarchy. Each value can be used to create a hierarchy below it. To navigate and create sub-values inside a hierarchy click on the created value."
             title: "Your list of values is empty"
         delete_dialog:
-          description: "This action will irreversibly remove the value and all its sub-values. Any assigned values will be permanently deleted. If this field is required, removing values may cause existing work packages to become invalid."
+          description: "This action will irreversibly remove the value and all its sub-values. Any assigned values will be permanently deleted. If this field is required, removing values may leave everything using this field with an invalid value."
           heading: "Delete custom field value?"
           title: "Delete custom field value"
         placeholder:
