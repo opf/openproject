@@ -616,6 +616,53 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
   end
 
+  describe "changing the status with date alerts present" do
+    shared_let(:closed_status) { create(:closed_status) }
+    shared_let(:recipient) { create(:user) }
+
+    let!(:due_date_alert) do
+      create(:notification, resource: work_package, recipient:, reason: :date_alert_due_date)
+    end
+    let!(:start_date_alert) do
+      create(:notification, resource: work_package, recipient:, reason: :date_alert_start_date)
+    end
+    let!(:other_notification) do
+      create(:notification, resource: work_package, recipient:, reason: :assigned)
+    end
+    let!(:other_work_package_date_alert) do
+      create(:notification, recipient:, reason: :date_alert_due_date)
+    end
+
+    before do
+      create(:workflow, type:, role:, old_status: default_status, new_status: closed_status)
+      create(:workflow, type:, role:, old_status: default_status, new_status: non_default_status)
+    end
+
+    context "when closing the work package" do
+      let(:attributes) { { status: closed_status } }
+
+      it "marks only the date alerts of the work package as read" do
+        expect(subject).to be_success
+
+        expect(due_date_alert.reload).to be_read_ian
+        expect(start_date_alert.reload).to be_read_ian
+        expect(other_notification.reload).not_to be_read_ian
+        expect(other_work_package_date_alert.reload).not_to be_read_ian
+      end
+    end
+
+    context "when changing to another open status" do
+      let(:attributes) { { status: non_default_status } }
+
+      it "keeps the date alerts unread" do
+        expect(subject).to be_success
+
+        expect(due_date_alert.reload).not_to be_read_ian
+        expect(start_date_alert.reload).not_to be_read_ian
+      end
+    end
+  end
+
   describe "changing the type when the project resolves it to a variant" do
     shared_let(:family_root) { create(:type, name: "Family root") }
     shared_let(:variant) { create(:type_variant, type: family_root, variant_name: "Variant") }
