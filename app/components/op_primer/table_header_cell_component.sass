@@ -3,6 +3,9 @@
   --table-header-cell-padding-inline-start: 6px
   --table-header-cell-content-max-inline-size: 300px
 
+.table-header-cell
+  max-inline-size: var(--table-header-cell-content-max-inline-size)
+
 .table-header-cell--content,
 .table-header-cell--action
   block-size: var(--table-header-cell-block-size)
@@ -34,15 +37,16 @@
   min-inline-size: 40px
   white-space: nowrap
 
-.table-header-cell--content > *,
+  > action-menu
+    min-inline-size: 0
+
 .table-header-cell--caption,
+.table-header-cell--action,
+.table-header-cell--action .Button-content,
 .table-header-cell--action .Button-label
   @include text-shortener
 
-  max-inline-size: var(--table-header-cell-content-max-inline-size)
-
-.table-header-cell--caption,
-.table-header-cell--action .Button-label
+  max-inline-size: 100%
   min-inline-size: 0
 
 .table-header-cell--sort-indicator

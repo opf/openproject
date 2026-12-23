@@ -91,8 +91,23 @@
   svg
     align-self: center
 
-.table-header-cell--action.Button
-  inline-size: 100%
+.table-header-cell--action
+  // Icon buttons in the table headers, like the configure-view button, should take
+  // up the whole header width like all the other header content
+  &.Button
+    inline-size: 100%
+
+  // This makes sure the buttons in headers are not rendered just a few characters wide
+  // when there is too much content to fit cleanly on one row.
+  &.generic-table--action-menu-button
+    inline-size: max-content
+
+  // Without this, the down-arrow at the end of a dropdown button gets cut off.
+  // If the Button component is updated to handle its own width & overflow, this
+  // could be removed
+  .Button-label
+    display: flex
+    align-items: center
 
 // The StatusButtonComponent overrides the icon color when it’s an IconButton.
 // This makes sure the icon takes the color we set when we use it in the
@@ -117,12 +132,6 @@
     border-radius: 0px 0px var(--borderRadius-medium) var(--borderRadius-medium)
   .op-ckeditor--wrapper
     margin-bottom: 0px
-
-// When our generic table uses the quick action menu, column headers are cut off and no longer fully readable.
-// This fix ensures that column headers are always displayed. An example for such a table is the project list.
-.generic-table
-  .generic-table--action-menu-button
-    min-width: max-content !important
 
 .FormControl-label:has(.op-attribute-help-text)
   @extend .op-attribute-label
