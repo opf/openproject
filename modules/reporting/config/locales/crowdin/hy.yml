@@ -25,14 +25,14 @@ hy:
     errors:
       models:
         cost_report:
-          pivot_axes_do_not_match_group_bys: The rows and columns must together cover exactly the grouping criteria of the query.
+          pivot_axes_do_not_match_group_bys: Տողերն ու սյունակները միասին պետք է ճշգրտորեն համապատասխանեն հարցման խմբավորման չափանիշներին։
     models:
       cost_query:
-        one: Cost report
-        other: Cost reports
+        one: Ծախսերի հաշվետվություն
+        other: Ծախսերի հաշվետվություններ
       cost_report:
-        one: Cost report
-        other: Cost reports
+        one: Ծախսերի հաշվետվություն
+        other: Ծախսերի հաշվետվություններ
   button_save_report_as: Պահպանել հաշվետվությունը որպես...
   comments: Մեկնաբանություն
   cost_reports_title: Ժամանակ և ծախսեր
@@ -45,7 +45,7 @@ hy:
       end_time: Ավարտի ժամ
       start_time: Սկզբի ժամ
       title: Ձեր ծախսերի հաշվետվությունների XLS արտահանում
-    invalid_filters: 'The export could not be generated: %{errors}'
+    invalid_filters: Չհաջողվեց ստեղծել արտահանման նիշքը․ %{errors}
     timesheet:
       button: Արտահանել աշխատաժամանակի տեղեկագիրը PDF-ով
       overview_per_user_day: Ընդհանուր տեսք՝ ժամերն ըստ օգտատիրոջ և օրվա
@@ -54,11 +54,11 @@ hy:
       time: Ժամ
       timesheet: Աշխատաժամանակի տեղեկագիր
       title: Ձեր աշխատաժամանակի տեղեկագրի PDF արտահանում
-  filter_error_invalid_date: "%{filter}: %{value} is not a valid date."
-  filter_error_invalid_integer: "%{filter}: %{value} is not a valid integer."
+  filter_error_invalid_date: "%{filter}․ %{value}-ը վավեր ամսաթիվ չէ։"
+  filter_error_invalid_integer: "%{filter}․ %{value}-ը վավեր ամբողջ թիվ չէ։"
   filter_error_missing_values:
-    one: "%{filter} requires a value."
-    other: "%{filter} requires %{count} values."
+    one: "%{filter} զտիչի համար անհրաժեշտ է նշել արժեք։"
+    other: "%{filter} զտիչի համար անհրաժեշտ է նշել %{count} արժեք։"
   information_restricted_depending_on_permission: Կախված Ձեր թույլտվություններից՝ այս էջը կարող է պարունակել սահմանափակ հասանելիությամբ տեղեկություն։
   label_click_to_edit: Սեղմեք խմբագրելու համար։
   label_closed: փակ
@@ -106,7 +106,7 @@ hy:
   label_work_package_attributes: Աշխատանքային փաթեթի հատկանիշներ
   label_year_reporting: Տարի (ծախսված)
   label_yes: Այո
-  load_query_question: Հաշվետվությունը կունենա %{size} աղյուսակի բջիջ և դրա ցուցադրումը կարող է որոշ ժամանակ պահանջել։ Այնուամենայնիվ ցանկանո՞ւմ եք փորձել ցուցադրել այն։
+  load_query_question: Հաշվետվության աղյուսակը կունենա %{size} բջիջ, և այն ցուցադրելը կարող է որոշ ժամանակ պահանջել։ Այնուամենայնիվ, ցանկանո՞ւմ եք փորձել ցուցադրել այն։
   permission_save_cost_reports: Պահպանել հանրային ծախսերի հաշվետվությունները
   permission_save_private_cost_reports: Պահպանել մասնավոր ծախսերի հաշվետվությունները
   plugin_openproject_reporting:

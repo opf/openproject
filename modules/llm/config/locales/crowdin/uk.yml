@@ -223,6 +223,10 @@ uk:
       toggle_automatic_indexing:
         disabled: Автоматичне індексування «%{title}» вимкнено.
         enabled: Автоматичне індексування «%{title}» увімкнено.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
       disabled_notice: Функції LLM потрібно ввімкнути й підключити до постачальника інференсу. Спершу налаштуйте це тут.
       form:

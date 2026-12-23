@@ -1754,7 +1754,9 @@ zh-TW:
             title: 正在擷取所選專案的中繼資料
           JiraRevertImportJob:
             title: 正在還原此 Jira 匯入執行
-        project_identifier_taken: 您嘗試匯入的專案使用了已被使用的識別碼：%{taken_identifier}。請在 Jira 中更新專案識別碼，然後按一下「重試」。
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: 類型「%{type}」不允許專案特定變體。請在類型設定中允許後，再重試匯入。
         remove_error: Jira 匯入執行正在執行時無法移除
         side_panel:
