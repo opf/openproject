@@ -36,13 +36,7 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob do
     issue_payload(id: "11400", key: "DPPP-7", type_id: "10003", type_name: "Sub-task",
                   "parent" => { "id" => "10405", "key" => "DPPP-6" })
   end
-  let!(:jira_subtask_issue_type) do
-    create(:jira_issue_type, jira_import:, origin_id: "10003",
-                             payload: { "id" => "10003", "name" => "Sub-task", "subtask" => true })
-  end
-  let!(:jira_subtask_issue) do
-    create(:jira_issue, jira_import:, origin_id: "11400", jira_project:, payload: subtask_issue_payload)
-  end
+  let!(:jira_subtask_issue) { stage_issue(subtask_issue_payload) }
 
   def issue_payload(id:, key:, type_id:, type_name:, **fields)
     {
@@ -60,7 +54,20 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob do
     }
   end
 
+  def stage_issue(payload)
+    create(:jira_issue, jira_import:, jira_project:, origin_id: payload["id"], payload:)
+  end
+
+  def stage_issue_type(id, name, subtask: false)
+    create(:jira_issue_type, jira_import:, origin_id: id, payload: { "id" => id, "name" => name, "subtask" => subtask })
+  end
+
+  def stage_field(id, schema)
+    create(:jira_field, jira_import:, origin_id: id, payload: { "id" => id, "schema" => { "custom" => schema } })
+  end
+
   before do
+    stage_issue_type("10003", "Sub-task", subtask: true)
     set_up_project_for_work_packages
     create_work_packages
   end
@@ -108,46 +115,19 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob do
     end
 
     context "with epic link relationships" do
-      let!(:jira_epic_issue_type) do
-        create(:jira_issue_type, jira_import:, origin_id: "10000",
-                                 payload: { "id" => "10000", "name" => "Epic", "subtask" => false })
-      end
-      let!(:jira_epic_name_field) do
-        create(:jira_field,
-               jira_import:,
-               origin_id: "customfield_10105",
-               payload: {
-                 "id" => "customfield_10105",
-                 "name" => "Epic Name",
-                 "schema" => { "custom" => "com.pyxis.greenhopper.jira:gh-epic-label" }
-               })
-      end
-      let!(:jira_epic_link_field) do
-        create(:jira_field,
-               jira_import:,
-               origin_id: "customfield_10100",
-               payload: {
-                 "id" => "customfield_10100",
-                 "name" => "Epic Link",
-                 "schema" => { "custom" => "com.pyxis.greenhopper.jira:gh-epic-link" }
-               })
-      end
+      let(:jira_issue_payload) { super().deep_merge("fields" => { "customfield_10100" => "DPPP-10", "parent" => nil }) }
+      let(:subtask_issue_payload) { super().deep_merge("fields" => { "parent" => nil }) }
       let(:epic_issue_payload) do
         issue_payload(id: "10500", key: "DPPP-10", type_id: "10000", type_name: "Epic", "customfield_10105" => "Epic Issue")
       end
-
-      let(:jira_issue_payload) { super().deep_merge("fields" => { "customfield_10100" => "DPPP-10", "parent" => nil }) }
-      let(:subtask_issue_payload) { super().deep_merge("fields" => { "parent" => nil }) }
       let(:child_issue_payload) { issue_payload(id: "10600", key: "DPPP-11", type_id: "10004", type_name: "Bug") }
-      let!(:jira_epic_issue) do
-        create(:jira_issue, jira_import:, origin_id: "10500", jira_project:,
-                            payload: epic_issue_payload.merge("epicChildIds" => %w[10600 10700]))
-      end
-      let!(:jira_child_issue) do
-        create(:jira_issue, jira_import:, origin_id: "10600", jira_project:, payload: child_issue_payload)
-      end
 
       before do
+        stage_issue_type("10000", "Epic")
+        stage_field("customfield_10105", "com.pyxis.greenhopper.jira:gh-epic-label")
+        stage_field("customfield_10100", "com.pyxis.greenhopper.jira:gh-epic-link")
+        stage_issue(epic_issue_payload.merge("epicChildIds" => %w[10600 10700]))
+        stage_issue(child_issue_payload)
         create_types
         create_project_type_variants
         create_work_packages
@@ -261,7 +241,7 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob do
     context "when there are issues" do
       let(:payload) { issue_payload(id: "11401", key: "DPPP-8", type_id: "10003", type_name: "Sub-task") }
 
-      before { create(:jira_issue, jira_import:, origin_id: "11401", jira_project:, payload:) }
+      before { stage_issue(payload) }
 
       it "calculates progress based on cursor position" do
         jira_import.set_job_cursor(job, jira_subtask_issue.id)
