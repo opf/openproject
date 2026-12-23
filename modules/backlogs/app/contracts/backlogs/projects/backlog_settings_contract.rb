@@ -30,6 +30,7 @@
 module Backlogs::Projects
   class BacklogSettingsContract < ::ModelContract
     stored_attribute :sprint_sharing, store: :settings
+    stored_attribute :sprint_management, store: :settings
     stored_attribute :allow_multiple_active_sprints, store: :settings
     stored_attribute :estimation_unit, store: :settings
 
@@ -38,6 +39,8 @@ module Backlogs::Projects
     validates :sprint_sharing, presence: true
     validates :sprint_sharing, inclusion: { in: Project::SPRINT_SHARING_MODES }, allow_blank: true
     validate :validate_sprint_sharing_in_ee_token, if: :sprint_sharing_changed?
+
+    validates :sprint_management, inclusion: { in: Project::SPRINT_MANAGEMENT_MODES }
 
     validate :validate_multiple_active_sprints_locked_when_active, if: :allow_multiple_active_sprints_changed?
 

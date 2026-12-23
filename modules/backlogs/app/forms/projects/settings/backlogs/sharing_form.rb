@@ -32,7 +32,6 @@ module Projects
     module Backlogs
       class SharingForm < ApplicationForm
         SHARING_MODES_WITH_MANAGEMENT = [Project::SHARE_ALL_PROJECTS, Project::SHARE_SUBPROJECTS].freeze
-        SPRINT_MANAGEMENT_OPTIONS = %w[centrally_managed team_managed].freeze
 
         form do |sharing_form|
           # TODO: Remove this hidden field, once the `radio_button_group` supports rendering
@@ -126,11 +125,11 @@ module Projects
           group.radio_button_group(name: :sprint_management,
                                    label: sprint_management_text(:heading),
                                    visually_hide_label: true) do |radios|
-            SPRINT_MANAGEMENT_OPTIONS.each do |option|
+            Project::SPRINT_MANAGEMENT_MODES.each do |option|
               radios.radio_button(value: option,
                                   label: sprint_management_text(:"options.#{option}.label"),
                                   caption: sprint_management_text(:"options.#{option}.caption"),
-                                  checked: option == "centrally_managed",
+                                  checked: option == model.sprint_management,
                                   disabled: only_fallback_allowed)
             end
           end

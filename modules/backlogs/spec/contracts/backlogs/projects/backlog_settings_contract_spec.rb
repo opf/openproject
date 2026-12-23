@@ -188,6 +188,19 @@ RSpec.describe Backlogs::Projects::BacklogSettingsContract, type: :model, with_e
       end
     end
 
+    describe "#sprint_management", with_flag: { team_managed_sprints: true } do
+      it do
+        expect(subject)
+          .to validate_inclusion_of(:sprint_management).in_array(Project::SPRINT_MANAGEMENT_MODES)
+      end
+
+      context "when team managed sprints are selected while not sharing sprints" do
+        let(:project) { build_stubbed(:project, sprint_sharing: "no_sharing", sprint_management: "team_managed") }
+
+        it_behaves_like "contract is valid"
+      end
+    end
+
     describe "#allow_multiple_active_sprints" do
       context "when the `multiple_active_sprints` EE feature is not available", with_ee: [] do
         context "when enabling the setting" do

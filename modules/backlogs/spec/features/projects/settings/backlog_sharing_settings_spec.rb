@@ -112,6 +112,47 @@ RSpec.describe "Backlogs project settings sprint sharing", :js do
       expect(page).to have_no_text(I18n.t("projects.settings.backlog_sharing.options.receive_shared.warning"))
     end
 
+    context "with the team_managed_sprints feature flag active", with_flag: { team_managed_sprints: true } do
+      it "shows the sprint sharing configuration only for sharing modes and stores it" do
+        visit project_settings_backlog_sharing_path(project)
+
+        expect(page).to have_checked_field("Don't share")
+        expect(page).to have_no_field("Team managed sprints")
+
+        choose("Share with the children of this workspace")
+        expect(page).to have_checked_field("Centrally managed sprints")
+        expect(page).to have_unchecked_field("Team managed sprints")
+
+        choose("Receive shared sprints")
+        expect(page).to have_no_field("Team managed sprints")
+
+        choose("Share with all workspaces")
+        choose("Team managed sprints")
+        click_button "Save"
+
+        expect_and_dismiss_flash(type: :success, message: I18n.t(:notice_successful_update))
+        expect(page).to have_checked_field("Team managed sprints")
+        expect(project.reload.sprint_management).to eq("team_managed")
+      end
+
+      it "stores the hidden sprint sharing configuration when not sharing sprints" do
+        visit project_settings_backlog_sharing_path(project)
+
+        choose("Share with the children of this workspace")
+        choose("Team managed sprints")
+        choose("Don't share")
+        expect(page).to have_no_field("Team managed sprints")
+
+        click_button "Save"
+
+        expect_and_dismiss_flash(type: :success, message: I18n.t(:notice_successful_update))
+        expect(project.reload).to have_attributes(sprint_sharing: "no_sharing", sprint_management: "team_managed")
+
+        choose("Share with the children of this workspace")
+        expect(page).to have_checked_field("Team managed sprints")
+      end
+    end
+
     context "when another project already shares with all projects" do
       let!(:other_project) { create(:project, name: "Sharer Project", sprint_sharing: "share_all_projects") }
 
