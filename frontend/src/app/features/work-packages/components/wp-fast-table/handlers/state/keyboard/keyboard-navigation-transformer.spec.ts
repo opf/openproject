@@ -919,6 +919,47 @@ describe('KeyboardNavigationTransformer', () => {
     expect(scrollContainer.scrollTop).toBe(0);
   });
 
+  describe('with the table scrolled down below its sticky header', () => {
+    const mountScrolled = async () => {
+      const table = await mount({
+        workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })),
+        configuration: { columnMenuEnabled: true },
+      });
+      const { scrollContainer } = table.table;
+      scrollContainer.style.height = '60px';
+      scrollContainer.style.overflow = 'auto';
+      const thead = table.headerRow().parentElement!;
+      thead.style.position = 'sticky';
+      thead.style.top = '0';
+      table.headerCells()[1].focus();
+      scrollContainer.scrollTop = 40;
+      expect(scrollContainer.scrollTop).toBe(40);
+      return table;
+    };
+
+    it.each(['ArrowLeft', 'ArrowRight', 'Home', 'End'])('%s between header cells keeps the scroll position', async (key) => {
+      const table = await mountScrolled();
+      const origin = document.activeElement;
+
+      pressActive(key);
+
+      expect(document.activeElement).not.toBe(origin);
+      expect(table.headerRow()).toContainElement(document.activeElement as HTMLElement);
+      expect(table.table.scrollContainer.scrollTop).toBe(40);
+    });
+
+    it('returning focus from a column menu keeps the scroll position', async () => {
+      const table = await mountScrolled();
+      const header = table.headerCells()[1];
+      header.querySelector('button')!.focus({ preventScroll: true });
+
+      navigation(table).returnFocusFromMenu({ key: headerRowKey, cell: 1, desiredColumn: 1 });
+
+      expect(header).toHaveFocus();
+      expect(table.table.scrollContainer.scrollTop).toBe(40);
+    });
+  });
+
   it('PageDown with every group collapsed moves one group header', async () => {
     const table = await mount(grouped);
     const collapsedGroups = table.injector.get(WorkPackageViewCollapsedGroupsService);
