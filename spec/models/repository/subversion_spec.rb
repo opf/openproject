@@ -168,6 +168,15 @@ RSpec.describe Repository::Subversion, with_config: { scm: { subversion: { allow
       end
     end
 
+    context "with a file URL whose percent-encoded dot segments resolve into the managed directory" do
+      let(:instance) { build(:repository_subversion, url: "file:///external/%2e%2e#{managed_svn_root}/sample-project") }
+
+      it "is invalid" do
+        expect(instance).not_to be_valid
+        expect(instance.errors.full_messages).to include("URL must not point to an OpenProject-managed repository directory.")
+      end
+    end
+
     context "root_url points to OpenProject-managed directory" do
       let(:instance) { build(:repository_subversion, url: "https://example.org/svn/repo") }
 
@@ -246,6 +255,15 @@ RSpec.describe Repository::Subversion, with_config: { scm: { subversion: { allow
       it "is invalid" do
         expect(instance).not_to be_valid
         expect(instance.errors.details[:url]).to include(error: :ssrf_filtered)
+      end
+    end
+
+    context "with an empty host in front of an internal address" do
+      let(:instance) { build(:repository_subversion, url: "http:///127.0.0.1/svn") }
+
+      it "is invalid" do
+        expect(instance).not_to be_valid
+        expect(instance.errors.details[:url]).to include(error: :invalid_url)
       end
     end
 
