@@ -30,6 +30,7 @@ export interface AttributeTexts {
   loadFailed:string;
   notAvailable:string;
   menuAriaLabel:string;
+  openAriaLabel:string;
   removeAriaLabel:string;
   selectedDescription:string;
   selectedValueDescription:string;
@@ -55,6 +56,7 @@ export interface AttributeSource<Resource extends AttributeResource = AttributeR
   formatId:(displayId:string) => string;
   spokenId:(t:TFunction, displayId:string) => string;
   titleOf:(resource:Resource) => string;
+  linkTo:(displayId:string) => string;
 
   Picker:ComponentType<ResourcePickerProps<Resource>>;
   /** Shows the value of a ready attribute; a source may show some attributes in their own way. */

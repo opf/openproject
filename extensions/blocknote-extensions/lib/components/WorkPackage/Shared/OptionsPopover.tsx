@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { WorkPackage } from '../../../openProjectTypes';
+import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 import { formatWorkPackageId } from '../../../utils/id';
 import { OptionsPopover, type SizeGroup } from '../../Shared/OptionsMenu';
 import type { BlockWpSize, InlineWpSize } from './types';
@@ -38,6 +39,7 @@ export const WpOptionsPopover = ({
 
   const isBlock = currentSize === undefined;
   const openId = wp?.displayId ?? displayId;
+  const id = openId ? formatWorkPackageId(openId) : undefined;
   const activeSize = isBlock ? (currentBlockSize ?? 'm') : currentSize;
 
   const sizeOption = (size:InlineWpSize | BlockWpSize, pick:() => void) => ({
@@ -63,8 +65,12 @@ export const WpOptionsPopover = ({
   return (
     <OptionsPopover
       {...popoverProps}
-      ariaLabel={openId ? t('options.menuAriaLabel', { id: formatWorkPackageId(openId) }) : undefined}
-      openId={openId}
+      ariaLabel={id ? t('options.menuAriaLabel', { id }) : undefined}
+      link={openId ? {
+        href: linkToWorkPackage(openId),
+        label: t('options.openWorkPackage', { id }),
+        ariaLabel: t('options.openAriaLabel', { id }),
+      } : undefined}
       activeSize={activeSize}
       sizeLabel={t(`sizes.${activeSize}.label`)}
       sizeGroups={sizeGroups}

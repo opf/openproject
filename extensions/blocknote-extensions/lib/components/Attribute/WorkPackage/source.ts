@@ -1,5 +1,6 @@
 import { useWorkPackage } from '../../../hooks/useWorkPackage';
 import type { WorkPackage } from '../../../openProjectTypes';
+import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 import { cachedWorkPackageSchema } from '../../../services/workPackageLoader';
 import { formatWorkPackageId, spokenWorkPackageId } from '../../../utils/id';
 import { BLOCK_WP_ATTRIBUTE_TYPE, INLINE_WP_ATTRIBUTE_TYPE } from '../../../utils/nodeTypes';
@@ -55,6 +56,7 @@ export const workPackageAttributes:AttributeSource<WorkPackage> = {
     loadFailed: 'workPackageAttribute.dialog.loadFailed',
     notAvailable: 'workPackageAttribute.dialog.notAvailable',
     menuAriaLabel: 'workPackageAttribute.options.menuAriaLabel',
+    openAriaLabel: 'options.openAriaLabel',
     removeAriaLabel: 'workPackageAttribute.options.removeAriaLabel',
     selectedDescription: 'workPackageAttribute.options.selectedDescription',
     selectedValueDescription: 'workPackageAttribute.options.selectedValueDescription',
@@ -69,6 +71,7 @@ export const workPackageAttributes:AttributeSource<WorkPackage> = {
   formatId: formatWorkPackageId,
   spokenId: spokenWorkPackageId,
   titleOf: (workPackage) => `${formatWorkPackageId(workPackage.displayId)} · ${workPackage.subject}`,
+  linkTo: linkToWorkPackage,
 
   Picker: WorkPackagePicker,
   Value: WorkPackageAttributeValue,
