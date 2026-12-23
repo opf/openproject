@@ -41,6 +41,7 @@ module Backlogs::Projects
     validate :validate_sprint_sharing_in_ee_token, if: :sprint_sharing_changed?
 
     validates :sprint_management, inclusion: { in: Project::SPRINT_MANAGEMENT_MODES }
+    validate :validate_sprint_management_in_ee_token, if: :sprint_management_changed?
 
     validate :validate_multiple_active_sprints_locked_when_active, if: :allow_multiple_active_sprints_changed?
 
@@ -68,6 +69,7 @@ module Backlogs::Projects
     delegate :allow_multiple_active_sprints?,
              :allow_multiple_active_sprints_changed?,
              :sprint_sharing_changed?,
+             :sprint_management_changed?,
              to: :model
 
     def validate_permissions
@@ -94,6 +96,15 @@ module Backlogs::Projects
       return if EnterpriseToken.allows_to?(:sprint_sharing)
 
       errors.add :sprint_sharing,
+                 :enterprise_plan_required,
+                 plan_name: I18n.t("ee.upsell.plan_name", plan: OpenProject::Token.lowest_plan_for(:sprint_sharing))
+    end
+
+    def validate_sprint_management_in_ee_token
+      return if model.centrally_managed_sprints?
+      return if EnterpriseToken.allows_to?(:sprint_sharing)
+
+      errors.add :sprint_management,
                  :enterprise_plan_required,
                  plan_name: I18n.t("ee.upsell.plan_name", plan: OpenProject::Token.lowest_plan_for(:sprint_sharing))
     end
