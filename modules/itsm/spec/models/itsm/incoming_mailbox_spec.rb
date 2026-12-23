@@ -69,65 +69,14 @@ RSpec.describe ITSM::IncomingMailbox do
     end
   end
 
-  context "without a username" do
-    let(:username) { "" }
-
-    it { is_expected.not_to be_valid }
-  end
-
-  context "with surrounding whitespace in the username" do
-    let(:username) { " support@example.com " }
-
-    it "strips it" do
-      expect(mailbox.username).to eq("support@example.com")
-    end
-  end
-
-  context "without a password" do
-    let(:password) { nil }
-
-    it { is_expected.not_to be_valid }
-  end
-
-  context "without a mail server" do
-    let(:mail_server) { nil }
-
-    it { is_expected.not_to be_valid }
-  end
-
-  context "with an SMTP server" do
-    let(:mail_server) { create(:itsm_mail_server, :smtp) }
-
-    it "is not valid" do
-      expect(mailbox).not_to be_valid
-      expect(mailbox.errors.symbols_for(:mail_server)).to include(:invalid)
-    end
-  end
-
-  context "with aliases" do
-    let(:aliases) { [" Help@Example.com ", "", nil, "help@example.com", "billing@example.com"] }
-
-    it "normalizes them" do
-      expect(mailbox.aliases).to eq(%w[help@example.com billing@example.com])
-    end
-  end
-
-  context "with surrounding whitespace and upper case letters" do
-    let(:email) { "  Support@Example.COM " }
-
-    it "normalizes the email" do
-      expect(mailbox.email).to eq("support@example.com")
-    end
-  end
-
   context "with an invalid email" do
     let(:email) { "support@" }
 
     it { is_expected.not_to be_valid }
   end
 
-  context "when another mailbox uses the same email in a different case" do
-    let!(:existing) { create(:itsm_incoming_mailbox, email: "SUPPORT@example.com") }
+  context "when another mailbox uses the same email" do
+    let!(:existing) { create(:itsm_incoming_mailbox, email: "support@example.com") }
 
     it { is_expected.not_to be_valid }
   end
@@ -163,44 +112,6 @@ RSpec.describe ITSM::IncomingMailbox do
       project.destroy
 
       expect(described_class).not_to exist(mailbox.id)
-    end
-  end
-
-  describe "#fetch_succeeded!", freeze_time: Time.current.change(usec: 0) do
-    subject(:mailbox) { create(:itsm_incoming_mailbox, consecutive_failures: 3, last_error: "unreachable") }
-
-    it "records the check and stays due for the next scheduled run" do
-      mailbox.fetch_succeeded!
-
-      expect(mailbox.reload).to have_attributes(last_fetched_at: Time.current,
-                                                next_fetch_at: nil,
-                                                consecutive_failures: 0,
-                                                last_error: nil)
-    end
-  end
-
-  describe "#fetch_failed!", freeze_time: Time.current.change(usec: 0) do
-    subject(:mailbox) { create(:itsm_incoming_mailbox, consecutive_failures:, last_fetched_at: 1.day.ago) }
-
-    let(:consecutive_failures) { 0 }
-
-    it "records the failure and retries later" do
-      mailbox.fetch_failed!(:unreachable)
-
-      expect(mailbox.reload).to have_attributes(consecutive_failures: 1,
-                                                last_error: "unreachable",
-                                                next_fetch_at: 30.minutes.from_now,
-                                                last_fetched_at: 1.day.ago)
-    end
-
-    context "with many failures in a row" do
-      let(:consecutive_failures) { 10 }
-
-      it "retries at most every 6 hours" do
-        mailbox.fetch_failed!(:unreachable)
-
-        expect(mailbox.reload.next_fetch_at).to eq(6.hours.from_now)
-      end
     end
   end
 

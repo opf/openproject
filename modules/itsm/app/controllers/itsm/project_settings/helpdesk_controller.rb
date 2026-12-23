@@ -42,32 +42,38 @@ module ITSM
         @wizard_step = active_wizard_step
       end
 
-      def create_incoming_mailbox
-        mailbox = IncomingMailbox.find_or_initialize_by(
-          project: @project,
-          mail_server: MailServer.imap.first
-        )
+      def create_incoming_mailbox # rubocop:disable Metrics/AbcSize
+        mailbox = IncomingMailbox.find_by(project: @project)
+        service_call = if mailbox.nil?
+                         IncomingMailboxes::CreateService.new(user: User.current)
+                                                         .call(project: @project, **incoming_mailbox_params)
+                       else
+                         IncomingMailboxes::UpdateService.new(user: User.current, model: mailbox)
+                                                         .call(**incoming_mailbox_params)
+                       end
 
-        success = mailbox.update(**incoming_mailbox_params)
-        if success
+        if service_call.success?
           redirect_to action: :show
         else
-          render_error_flash_message_via_turbo_stream(message: mailbox.errors.full_messages.join("\n"))
+          render_error_flash_message_via_turbo_stream(message: service_call.result.errors.full_messages.join("\n"))
           respond_with_turbo_streams
         end
       end
 
-      def create_outgoing_mailbox
-        mailbox = OutgoingMailbox.find_or_initialize_by(
-          project: @project,
-          mail_server: MailServer.smtp.first
-        )
+      def create_outgoing_mailbox # rubocop:disable Metrics/AbcSize
+        mailbox = OutgoingMailbox.find_by(project: @project)
+        service_call = if mailbox.nil?
+                         OutgoingMailboxes::CreateService.new(user: User.current)
+                                                         .call(project: @project, **outgoing_mailbox_params)
+                       else
+                         OutgoingMailboxes::UpdateService.new(user: User.current, model: mailbox)
+                                                         .call(**outgoing_mailbox_params)
+                       end
 
-        success = mailbox.update(**outgoing_mailbox_params)
-        if success
+        if service_call.success?
           redirect_to action: :show
         else
-          render_error_flash_message_via_turbo_stream(message: mailbox.errors.full_messages.join("\n"))
+          render_error_flash_message_via_turbo_stream(message: service_call.result.errors.full_messages.join("\n"))
           respond_with_turbo_streams
         end
       end
