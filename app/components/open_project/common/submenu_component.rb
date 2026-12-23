@@ -49,7 +49,7 @@ module OpenProject
 
         nested_sidebar_menu_items.each do |group|
           @nav_list.with_item(label: group.header, expanded: true, truncate_label: :truncate,
-                              test_selector: "op-submenu--title") do |parent|
+                              size: SidebarNavList::ITEM_SIZE, test_selector: "op-submenu--title") do |parent|
             group.children.each { add_menu_item(parent, it, counter_scheme: :secondary) }
           end
         end
