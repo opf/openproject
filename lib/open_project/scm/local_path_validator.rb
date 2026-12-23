@@ -63,8 +63,9 @@ module OpenProject
           when "http", "https", "git", "svn", /\Asvn\+/
             nil
           else
-            # file:////path gives parsed.path = "//path"; we normalise below.
-            parsed.path
+            # file:////path gives parsed.path = "//path"; we normalize below.
+            # Git and Subversion percent-decode file URLs once before opening them.
+            URI.decode_uri_component(parsed.path)
           end
         rescue URI::Error
           # Malformed URI – treat as a raw string rather than silently ignoring
