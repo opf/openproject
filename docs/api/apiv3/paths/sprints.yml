@@ -7,7 +7,7 @@ get:
         Accepts the same format as returned by the [queries](https://www.openproject.org/docs/api/endpoints/queries/) endpoint.
         Currently supported filters are:
 
-        + definingWorkspace: filters sprints based on the project they are defined in. This is opposed to the projects they are shared with.
+        + definingWorkspace: filters sprints based on the project they are defined in. This is opposed to the projects they are shared with. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
 
       example: '[{ "definingWorkspace": { "operator": "=", "values": ["1"] } }]'
       in: query
