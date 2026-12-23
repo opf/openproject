@@ -400,13 +400,14 @@ RSpec.describe Import::JiraFetchCustomFieldJob do
                                                      "customfield_10264" => { "value" => "Red" } } })
       end
 
-      it "merges an option set shared by both projects into one context group" do
+      # The second project has no issues of type 10200, so a group for both projects must not list that type.
+      it "only combines projects with the same issue types for a shared option set" do
         allow(jira_client).to receive(:custom_field_options).and_return([option(10200, "Red")])
 
         fetch_custom_fields
 
-        expect(context_groups.size).to eq(1)
-        expect(context_groups.first["projects"]).to contain_exactly(jira_project_key, second_project_key)
+        expect(context_groups.map { |group| [group["projects"], group["issuetypes"]] })
+          .to contain_exactly([[jira_project_key], %w[10100 10200]], [[second_project_key], %w[10100]])
       end
 
       it "keeps a per-project option set in its own context group" do

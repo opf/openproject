@@ -217,13 +217,8 @@ module Import
 
     def record_context(field_groups, allowed_values, project_key, issuetype_id)
       signature = context_signature(allowed_values)
-      bucket = field_groups[signature] ||= {
-        "projects" => Set.new,
-        "issuetypes" => Set.new,
-        "allowedValues" => allowed_values
-      }
-      bucket["projects"] << project_key if project_key
-      bucket["issuetypes"] << issuetype_id if issuetype_id
+      bucket = field_groups[signature] ||= { scopes: Set.new, allowed_values: }
+      bucket[:scopes] << [project_key, issuetype_id]
     end
 
     def context_signature(allowed_values)
@@ -233,14 +228,18 @@ module Import
     def persist_context_groups(groups_by_field, option_based_fields_by_jira_id)
       groups_by_field.each do |jira_field_id, groups|
         jira_field = option_based_fields_by_jira_id[jira_field_id]
-        context_groups = groups.values.map do |g|
-          {
-            "projects" => g["projects"].to_a.sort,
-            "issuetypes" => g["issuetypes"].to_a.sort,
-            "allowedValues" => g["allowedValues"]
-          }
-        end
+        context_groups = groups.values.flat_map { |group| context_groups_for(**group) }
         jira_field.update!(payload: jira_field.payload.merge("contextGroups" => context_groups))
+      end
+    end
+
+    # Combines only projects that share the same issue types, so that a context group applies to every combination of its
+    # projects and issue types.
+    def context_groups_for(scopes:, allowed_values:)
+      issuetypes_by_project = scopes.group_by(&:first).transform_values { |pairs| pairs.filter_map(&:last).sort }
+
+      issuetypes_by_project.group_by(&:last).map do |issuetypes, projects|
+        { "projects" => projects.filter_map(&:first).sort, "issuetypes" => issuetypes, "allowedValues" => allowed_values }
       end
     end
 
