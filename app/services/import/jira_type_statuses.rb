@@ -33,8 +33,9 @@ module Import
   class JiraTypeStatuses
     Entry = Data.define(:type_name, :origin_id, :name)
 
-    def initialize(jira_import)
+    def initialize(jira_import, jira_project: nil)
       @jira_import = jira_import
+      @jira_project = jira_project
     end
 
     def entries
@@ -75,7 +76,7 @@ module Import
 
     def issue_rows
       @issue_rows ||= Import::JiraIssue
-        .where(jira_import_id: @jira_import.id)
+        .where({ jira_import_id: @jira_import.id, jira_project: @jira_project }.compact)
         .joins(:jira_project)
         .distinct
         .pluck("jira_projects.origin_id",
