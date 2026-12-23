@@ -62,12 +62,14 @@ class Repository < ApplicationRecord
   # The SCM binaries resolve the host again on every invocation, so this only
   # guards the configured URL and cannot prevent DNS rebinding.
   def validate_remote_host
-    scheme_and_authority = url.to_s[%r{\A[^/]*//[^/]*}]
-    uri = URI.parse(scheme_and_authority.to_s)
-    return if uri.scheme == "file" || uri.hostname.blank?
-    return if OpenProject::SsrfProtection.safe_ip?(uri.hostname)
+    uri = remote_uri
+    return if uri.nil?
 
-    errors.add(:url, :ssrf_filtered)
+    if uri.hostname.blank?
+      errors.add(:url, :invalid_url)
+    elsif !OpenProject::SsrfProtection.safe_ip?(uri.hostname)
+      errors.add(:url, :ssrf_filtered)
+    end
   rescue URI::InvalidURIError
     errors.add(:url, :invalid_url)
   end
@@ -80,12 +82,12 @@ class Repository < ApplicationRecord
 
   # Removes leading and trailing whitespace
   def url=(arg)
-    write_attribute(:url, arg ? arg.to_s.strip : nil)
+    write_attribute(:url, arg&.to_s&.strip)
   end
 
   # Removes leading and trailing whitespace
   def root_url=(arg)
-    write_attribute(:root_url, arg ? arg.to_s.strip : nil)
+    write_attribute(:root_url, arg&.to_s&.strip)
   end
 
   def password
@@ -109,7 +111,7 @@ class Repository < ApplicationRecord
 
     # override the adapter's root url with the full url
     # if none other was set.
-    unless @scm.root_url.present?
+    if @scm.root_url.blank?
       @scm.root_url = root_url.presence || url
     end
 
@@ -139,9 +141,7 @@ class Repository < ApplicationRecord
     Array(scm_config[:allowed_local_paths])
   end
 
-  def vendor
-    self.class.vendor
-  end
+  delegate :vendor, to: :class
 
   delegate :supports_cat?, to: :scm
 
@@ -246,7 +246,7 @@ class Repository < ApplicationRecord
         .limit(limit)
     else
       changesets.includes(changeset: :user)
-        .where(["path = ?", path.with_leading_slash])
+        .where(path: path.with_leading_slash)
         .order("#{Changeset.table_name}.committed_on DESC, #{Changeset.table_name}.id DESC")
         .limit(limit)
         .map(&:changeset)
@@ -291,7 +291,7 @@ class Repository < ApplicationRecord
 
       user = nil
       c = changesets.includes(:user).references(:users).find_by(committer:)
-      if c && c.user
+      if c&.user
         user = c.user
       elsif committer.strip =~ /\A([^<]+)(<(.*)>)?\z/
         username = $1.strip
@@ -422,8 +422,8 @@ class Repository < ApplicationRecord
 
   # Strips url and root_url
   def sanitize_urls
-    url.strip! if url.present?
-    root_url.strip! if root_url.present?
+    url.presence&.strip!
+    root_url.presence&.strip!
     true
   end
 
@@ -463,5 +463,12 @@ class Repository < ApplicationRecord
       errors.add(:base, service.localized_rejected_reason)
       raise ActiveRecord::Rollback
     end
+  end
+
+  private
+
+  def remote_uri
+    uri = URI.parse(url.to_s[%r{\A[^/]*//[^/]*}].to_s)
+    uri unless uri.scheme.nil? || uri.scheme == "file"
   end
 end
