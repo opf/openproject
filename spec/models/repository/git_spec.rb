@@ -206,6 +206,24 @@ RSpec.describe Repository::Git do
       end
     end
 
+    context "with an http URL without a host" do
+      let(:url) { "http:///192.168.1.1:8000/foo.git" }
+
+      it "is invalid" do
+        expect(instance).not_to be_valid
+        expect(instance.errors.details[:url]).to include(error: :invalid_url)
+      end
+    end
+
+    context "with a file URL with an authority" do
+      let(:url) { "file://localhost/foo/bar" }
+
+      it "is invalid" do
+        expect(instance).not_to be_valid
+        expect(instance.errors.details[:url]).to include(error: :invalid, value: url)
+      end
+    end
+
     context "SSH URLs" do
       let(:url) { "ssh://-oProxyCommand=echo/wat" }
 

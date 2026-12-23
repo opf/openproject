@@ -315,7 +315,8 @@ default:
   #    See the example below for available types.
   #
   #   Available types for git:
-  #     - :local (Local repositories, registered using a local path)
+  #     - :local (Existing git repositories by path or URL - local using a path or file:/// or remote
+  #               using one of the supported URL schemes (e.g., https://, git:// )
   #     - :managed (Managed repositories, available IF :manages path is set below)
   #   Available types for subversion:
   #     - :existing (Existing subversion repositories by URL - local using file:/// or remote

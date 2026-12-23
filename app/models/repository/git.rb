@@ -32,7 +32,7 @@ require "open_project/scm/adapters/git"
 
 class Repository::Git < Repository
   validates :url, presence: true
-  validates :url, format: { with: %r{\A((file|https?|git)://.+|/.+)\z}i }, if: :url_changed?
+  validates :url, format: { with: %r{\A((https?|git)://.+|file:///.+|/.+)\z}i }, if: :url_changed?
   validate :validity_of_local_url
 
   def self.scm_adapter_class
@@ -146,26 +146,24 @@ class Repository::Git < Repository
     revisions.reject! { |r| recent_revisions.include?(r.scmid) }
 
     # Save the remaining ones to the database
-    unless revisions.nil?
-      revisions.each do |rev|
-        transaction do
-          changeset = Changeset.new(
-            repository: self,
-            revision: rev.identifier,
-            scmid: rev.scmid,
-            committer: rev.author,
-            committed_on: rev.time,
-            comments: rev.message
-          )
+    revisions&.each do |rev|
+      transaction do
+        changeset = Changeset.new(
+          repository: self,
+          revision: rev.identifier,
+          scmid: rev.scmid,
+          committer: rev.author,
+          committed_on: rev.time,
+          comments: rev.message
+        )
 
-          if changeset.save
-            rev.paths.each do |file|
-              Change.create(
-                changeset:,
-                action: file[:action],
-                path: file[:path]
-              )
-            end
+        if changeset.save
+          rev.paths.each do |file|
+            Change.create(
+              changeset:,
+              action: file[:action],
+              path: file[:path]
+            )
           end
         end
       end
@@ -174,9 +172,9 @@ class Repository::Git < Repository
 
   def latest_changesets(path, rev, limit = 10)
     revisions = scm.revisions(path, nil, rev, limit:, all: false)
-    return [] if revisions.nil? || revisions.empty?
+    return [] if revisions.blank?
 
-    changesets.where(["scmid IN (?)", revisions.map!(&:scmid)])
+    changesets.where(scmid: revisions.map!(&:scmid))
       .order(Arel.sql("committed_on DESC"))
   end
 

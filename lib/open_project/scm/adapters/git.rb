@@ -98,10 +98,6 @@ module OpenProject
           capture_git(%w[init --bare --shared], no_chdir: true)
         end
 
-        def git_dir
-          @git_dir ||= URI.parse(checkout_uri).path
-        end
-
         ##
         # Checks the status of this repository and throws unless it can be accessed
         # correctly by the adapter.
@@ -583,7 +579,7 @@ module OpenProject
           args.unshift(*UNTRUSTED_CONFIG_OVERRIDES)
 
           # make sure to use bare repository path to initialize a managed repository
-          args.unshift("--git-dir", git_dir) unless checkout? && !opts[:no_chdir]
+          args.unshift("--git-dir", checkout_uri) unless checkout? && !opts[:no_chdir]
           args
         end
 

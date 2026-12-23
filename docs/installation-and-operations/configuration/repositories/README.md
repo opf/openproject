@@ -23,7 +23,7 @@ When a repository URL points to a remote host (e.g., `https://`, `svn://`, `svn+
 
 This check runs only when the repository URL is set, that is, when a repository is linked or its URL is changed. Repositories linked before this check was introduced are not re-validated until their URL is edited.
 
-The `svn` and `git` clients resolve the host themselves every time OpenProject accesses the repository. OpenProject therefore cannot guarantee that later requests reach the IP address that was checked, e.g., when the DNS record of the host changes after the repository was linked. If you do not need remote repositories, disable them for Subversion using `disabled_types: [:existing]` (see below).
+The `svn` and `git` clients resolve the host themselves every time OpenProject accesses the repository. OpenProject therefore cannot guarantee that later requests reach the IP address that was checked, e.g., when the DNS record of the host changes after the repository was linked. In addition, `git` follows HTTP redirects, so a remote host can redirect a clone or fetch to another host, including an internal one. If you do not need remote repositories, disable them using `disabled_types` (see below): `[:existing]` for Subversion and `[:local]` for Git. For Git, this also disables repositories registered using a local path, as both use the `:local` type. Only managed repositories remain available.
 
 This functionality is extended with managed repositories, whose life spans are actively controlled by OpenProject. You can explicitly create local repositories for a project and configure repository access using permission the existing access-control functionality on a per-project level.
 
@@ -63,7 +63,8 @@ The following is an excerpt of the configuration and contains all required infor
 #   See the example below for available types
 #
 #   Available types for git:
-#     - :local (Local repositories, registered using a local path)
+#     - :local (Existing git repositories by path or URL - local using a path or file:/// or remote
+#               using one of the supported URL schemes (e.g., https://, git:// )
 #     - :managed (Managed repositories, available IF :manages path is set below)
 #   Available types for subversion:
 #     - :existing (Existing subversion repositories by URL - local using file:/// or remote
