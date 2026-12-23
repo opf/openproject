@@ -101,6 +101,16 @@ en:
         Enables the functionality to create work packages by sending emails using an IMAP server and reply to those
         using an SMTP server.
       enable_helpdesk: Enable help desk in this instance
+      health_status:
+        show:
+          actions:
+            download_report: Download
+            rerun_checks: Re-run all checks
+            run_checks: Run checks now
+          last_check: 'Last check: %{datetime}'
+          no_health_report: No report available
+          no_health_report_description: Run the checks now for a full health status report for this mail server.
+          title: "%{protocol} health report"
       helpdesk_not_enabled: "The help desk could not be turned on, because its role or user could not be created: %{reason}"
       helpdesk_set_by_environment: The help desk feature is set by an environment variable and not changeable here.
       imap_server_configuration_component:
@@ -109,6 +119,9 @@ en:
         title: IMAP server configuration
       mail_servers: Mail servers
       port: Port
+      side_panel:
+        health_status_component:
+          title: "%{protocol} health status"
       server_configuration_form:
         encryption: Encryption
         imap:
@@ -126,6 +139,38 @@ en:
         description: Configure the SMTP server to reply emails directly from the work packages activity.
         edit: Edit SMTP server configuration
         title: SMTP server configuration
+    health_checks:
+      errors:
+        address_not_allowed: >-
+          The server name resolves to the address %{address}, which OpenProject is not allowed to connect to. Use a
+          public address or add it to the SSRF protection allowlist.
+        connection_failed: The connection to port %{port} was refused or the server could not be reached.
+        connection_timeout: The server did not accept a connection on port %{port} in time.
+        name_not_resolved: The server name %{host} could not be resolved.
+        oauth_only: >-
+          The server only allows logging in with OAuth, which is not supported in this version. Use a server that
+          allows logging in with username and password.
+        password_login_not_offered: The server does not allow logging in with username and password.
+        server_error: "The server rejected a request: %{message}"
+        starttls_not_offered: >-
+          The server does not offer STARTTLS. Check the port and encryption, or use TLS if the server supports it.
+        timeout: The server did not respond in time.
+        tls_failed: "The encrypted connection could not be established: %{message}"
+        unreachable: "The connection to the server was interrupted: %{message}"
+      imap_server:
+        address_allowed: Address allowed
+        header: IMAP server
+        name_resolved: Server name resolved
+        password_login_offered: Login with username and password supported
+        port_reachable: Port reachable
+        tls_established: Encrypted connection and certificate
+      smtp_server:
+        address_allowed: Address allowed
+        header: SMTP server
+        name_resolved: Server name resolved
+        password_login_offered: Login with username and password supported
+        port_reachable: Port reachable
+        tls_established: Encrypted connection and certificate
     helpdesk_mailer:
       confirmation:
         greeting: Hello %{name},

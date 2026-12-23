@@ -59,6 +59,7 @@ module ITSM
 
         server = result.result
         if result.success?
+          update_via_turbo_stream(component: SidePanelComponent.new)
           render_success_flash_message_via_turbo_stream(message: I18n.t(:notice_successful_update))
           close_server_configuration_form(protocol: server.protocol)
         else
@@ -74,7 +75,7 @@ module ITSM
           .on_success { Setting.helpdesk_enabled = enabled }
           .on_failure { helpdesk_not_enabled(it) }
 
-        update_via_turbo_stream(component: HelpdeskSettingsComponent.new(enabled: Setting.helpdesk_enabled?, wizard:))
+        update_settings_and_side_panel
         respond_with_turbo_streams
       end
 
@@ -107,6 +108,11 @@ module ITSM
       end
 
       private
+
+      def update_settings_and_side_panel
+        update_via_turbo_stream(component: HelpdeskSettingsComponent.new(enabled: Setting.helpdesk_enabled?, wizard:))
+        update_via_turbo_stream(component: SidePanelComponent.new)
+      end
 
       def helpdesk_not_enabled(result)
         update_via_turbo_stream(component: HelpdeskToggleComponent.new)
