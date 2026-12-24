@@ -51,9 +51,19 @@ module Backlogs
     def total
       @total ||= begin
         count = buckets.sum { |bucket| work_packages_for(bucket).count }
-        count += work_packages_for_inbox.count if backlog_filters.show_inbox?
+        count += inbox_count if backlog_filters.show_inbox?
         count
       end
+    end
+
+    def inbox_count
+      backlog_filters.virtual_inbox? ? work_packages_for_inbox.total_entries : work_packages_for_inbox.count
+    end
+
+    def inbox_toggle_path
+      options = backlog_filter_params.except(:virtual_inbox)
+      options[:virtual_inbox] = "1" unless backlog_filters.virtual_inbox?
+      project_backlogs_backlog_path(project, options)
     end
 
     def work_packages_for_inbox

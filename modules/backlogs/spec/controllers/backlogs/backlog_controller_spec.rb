@@ -43,6 +43,48 @@ RSpec.describe Backlogs::BacklogController do
 
   current_user { user }
 
+  describe "GET #inbox" do
+    render_views
+
+    it "paginates the filtered inbox without including buckets, sprints or other projects" do
+      stub_const("OpPrimer::VirtualListComponent::PAGE_SIZE", 1)
+      first = create(:work_package, project:, status:, subject: "Needle one", position: 1)
+      second = create(:work_package, project:, status:, subject: "Needle two", position: 2)
+      create(:work_package, project:, status:, backlog_bucket:, subject: "Needle bucket")
+      create(:work_package, project:, status:, sprint:, subject: "Needle sprint")
+      create(:work_package, status:, subject: "Needle elsewhere")
+
+      get :inbox, params: { project_id: project.id, offset: 1, filters: 'subject ~ "Needle"' }
+
+      expect(response).to be_successful
+      expect(response.body).to include(second.subject, 'data-index="1"', 'aria-setsize="2"')
+      expect(response.body).not_to include(first.subject)
+      expect(response.body).not_to include("sortable-lists--item")
+    end
+
+    it "rejects an invalid offset" do
+      get :inbox, params: { project_id: project.id, offset: -1 }
+
+      expect(response).to have_http_status(:bad_request)
+    end
+
+    it "signals that a page no longer exists" do
+      get :inbox, params: { project_id: project.id, offset: OpPrimer::VirtualListComponent::PAGE_SIZE }
+
+      expect(response).to have_http_status(:no_content)
+    end
+
+    context "without permission to view sprints" do
+      current_user { create(:user, member_with_permissions: { project => %i[view_work_packages show_board_views] }) }
+
+      it "forbids access to the cards" do
+        get :inbox, params: { project_id: project.id, offset: 0 }
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+  end
+
   describe "GET #show" do
     let(:params) { {} }
 
@@ -93,6 +135,27 @@ RSpec.describe Backlogs::BacklogController do
         expect(assigns(:work_packages_by_sprint_id)).to eq({ sprint.id => [sprint_work_package] })
         expect(assigns(:work_packages_by_backlog_id)).to eq({ nil => [inbox_work_package],
                                                               backlog_bucket.id => [bucket_work_package] })
+      end
+
+      context "with a virtual inbox" do
+        render_views
+
+        let(:params) { { virtual_inbox: "1" } }
+
+        before do
+          stub_const("OpPrimer::VirtualListComponent::PAGE_SIZE", 1)
+          create(:work_package, project:, status:)
+        end
+
+        it "loads the first page while keeping the full count and the ordinary bucket" do
+          subject
+
+          expect(response).to be_successful
+          expect(assigns(:work_packages_by_backlog_id)[backlog_bucket.id]).to eq([bucket_work_package])
+          expect(assigns(:work_packages_by_backlog_id)[nil].to_a.size).to eq(1)
+          expect(response.body).to include('data-virtual-list-count-value="2"')
+          expect(response.body).to include('aria-setsize="2"')
+        end
       end
 
       context "when filtering" do

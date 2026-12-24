@@ -85,11 +85,19 @@ See COPYRIGHT and LICENSE files for more details.
 <% end %>
 
 <% if backlog_filters.show_inbox? %>
-  <%=
-    render Backlogs::InboxComponent.new(
-      work_packages: work_packages_for_inbox,
-      project:,
-      current_user:
-    )
-  %>
+  <div>
+    <%= render(
+          Primer::Beta::Button.new(
+            tag: :a,
+            size: :small,
+            href: inbox_toggle_path,
+            data: { turbo_frame: "backlogs_container", turbo_action: :advance }
+          )
+        ) { backlog_filters.virtual_inbox? ? t(".interactive_inbox") : t(".virtual_inbox") } %>
+  </div>
+  <% if backlog_filters.virtual_inbox? %>
+    <%= render Backlogs::VirtualInboxComponent.new(project:, page: work_packages_for_inbox) %>
+  <% else %>
+    <%= render Backlogs::InboxComponent.new(work_packages: work_packages_for_inbox, project:, current_user:) %>
+  <% end %>
 <% end %>

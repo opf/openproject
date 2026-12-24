@@ -140,7 +140,7 @@ module OpPrimer
     ].freeze
 
     CARD_COUNT = 10_000
-    PAGE_SIZE = 32
+    PAGE_SIZE = OpPrimer::VirtualListComponent::PAGE_SIZE
 
     # Scroll or jump through 10,000 read-only sample cards. Rails renders 32 cards at a time.
     # TanStack Virtual measures the cards and keeps only the visible rows and a small buffer mounted.
@@ -148,7 +148,7 @@ module OpPrimer
     def virtualized_list(offset: 0)
       start = offset.to_i.clamp(0, CARD_COUNT - 1)
       render_with_template(template: "op_primer/work_package_card_component_preview/virtualized_list",
-                           locals: { cards: sample_cards(start), count: CARD_COUNT, page_size: PAGE_SIZE })
+                           locals: { cards: sample_cards(start), count: CARD_COUNT, offset: start })
     end
 
     private

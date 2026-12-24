@@ -26,6 +26,7 @@
 //++
 
 import { Controller } from '@hotwired/stimulus';
+import type { FrameElement } from '@hotwired/turbo';
 import {
   elementScroll,
   observeElementOffset,
@@ -36,13 +37,14 @@ import {
 
 export default class VirtualListController extends Controller {
   static targets = ['viewport', 'list', 'stats', 'error', 'placeholder'];
-  static values = { count: Number, pageSize: Number };
+  static values = { count: Number, pageSize: Number, src: String };
 
   declare readonly viewportTarget:HTMLElement;
   declare readonly listTarget:HTMLUListElement;
   declare readonly statsTarget:HTMLElement;
   declare readonly errorTarget:HTMLElement;
   declare readonly placeholderTarget:HTMLTemplateElement;
+  declare readonly srcValue:string;
   declare readonly countValue:number;
   declare readonly pageSizeValue:number;
 
@@ -55,7 +57,8 @@ export default class VirtualListController extends Controller {
 
   connect() {
     const initial = this.rows().filter((row) => !row.ariaHidden);
-    if (initial.length === this.pageSizeValue && initial[0].dataset.index === '0') {
+    const pageLength = Math.min(this.countValue, this.pageSizeValue);
+    if (initial.length === pageLength && initial[0]?.dataset.index === '0') {
       this.cachePage(0, initial);
     }
 
@@ -86,6 +89,11 @@ export default class VirtualListController extends Controller {
     this.requests.clear();
     this.pages.clear();
     this.failed.clear();
+  }
+
+  refresh() {
+    this.disconnect();
+    this.connect();
   }
 
   jump({ params }:{ params:{ index:number } }) {
@@ -120,8 +128,8 @@ export default class VirtualListController extends Controller {
     const loading = count < items.length && !this.failed.size;
     this.errorTarget.hidden = !this.failed.size;
     this.viewportTarget.setAttribute('aria-busy', String(loading));
-    this.statsTarget.textContent = `Rows ${range.startIndex + 1}–${range.endIndex + 1} · ${count} cards in DOM`
-      + (loading ? ' · Loading…' : '');
+    this.statsTarget.textContent = `${range.startIndex + 1}–${range.endIndex + 1} · ${count} ${this.statsTarget.dataset.unit}`
+      + (loading ? ` · ${this.statsTarget.dataset.loading}` : '');
   }
 
   private mountRows(items:VirtualItem[]):number {
@@ -134,6 +142,7 @@ export default class VirtualListController extends Controller {
     for (const row of this.rows()) {
       const index = Number(row.dataset.index);
       if (index < first || index > last || (row.ariaHidden && this.pages.has(this.pageStart(index)))) {
+        if (row.contains(document.activeElement)) viewport.focus({ preventScroll: true });
         row.remove();
       } else {
         mounted.set(index, row);
@@ -209,7 +218,7 @@ export default class VirtualListController extends Controller {
   }
 
   private async fetchPage(offset:number, signal:AbortSignal) {
-    const url = new URL(window.location.href);
+    const url = new URL(this.srcValue || window.location.href, window.location.origin);
     url.searchParams.set('offset', String(offset));
     try {
       const response = await fetch(url, { signal });
@@ -217,13 +226,24 @@ export default class VirtualListController extends Controller {
 
       const template = document.createElement('template');
       template.innerHTML = await response.text();
-      const rows = Array.from(template.content.querySelectorAll<HTMLLIElement>('li[data-index]'));
+      if (signal.aborted) return;
+
+      const rows = Array.from(template.content.querySelectorAll<HTMLLIElement>(
+        '[data-virtual-list-target="list"] > li[data-index]',
+      ));
+      const frame = this.element.closest<FrameElement>('turbo-frame[src]');
+      const changed = rows.length > 0 && Number(rows[0].getAttribute('aria-setsize')) !== this.countValue;
+      if (frame && (response.status === 204 || changed)) {
+        this.failed.add(offset);
+        if (!frame.hasAttribute('busy')) await frame.reload();
+        return;
+      }
       if (rows.length !== Math.min(this.pageSizeValue, this.countValue - offset)
         || rows.some((row, i) => Number(row.dataset.index) !== offset + i)) {
         throw new Error('Unexpected card range');
       }
 
-      if (!signal.aborted) this.cachePage(offset, rows);
+      this.cachePage(offset, rows);
     } catch {
       if (!signal.aborted) this.failed.add(offset);
     } finally {

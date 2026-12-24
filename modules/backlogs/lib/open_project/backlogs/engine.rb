@@ -54,7 +54,7 @@ module OpenProject::Backlogs
         enabled_by_default!
 
         permission :view_sprints,
-                   { "backlogs/backlog": %i[show details],
+                   { "backlogs/backlog": %i[show details inbox],
                      "backlogs/filters": :show,
                      "backlogs/work_packages": %i[index show menu],
                      "backlogs/inbox": :menu,
