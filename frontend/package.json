@@ -131,6 +131,7 @@
     "@rails/request.js": "^0.0.13",
     "@stimulus-components/auto-submit": "^6.0.0",
     "@stimulus-components/reveal": "^5.0.0",
+    "@tanstack/virtual-core": "^3.22.2",
     "@tiptap/extensions": "^3.26.1",
     "@w11k/ngx-componentdestroyed": "^5.0.2",
     "@xeokit/xeokit-bim-viewer": "2.7.1",

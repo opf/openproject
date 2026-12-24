@@ -1,0 +1,90 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+<section
+  style="max-width: 44rem; margin-inline: auto"
+  data-controller="lookbook--virtual-list"
+  data-lookbook--virtual-list-count-value="<%= count %>"
+  data-lookbook--virtual-list-page-size-value="<%= page_size %>">
+  <div class="d-flex flex-wrap flex-items-center flex-justify-between mb-2" style="gap: 0.5rem">
+    <div>
+      <%= render(Primer::Beta::Heading.new(tag: :h2, font_size: 4)) { "#{number_with_delimiter(count)} work packages" } %>
+      <span class="color-fg-muted text-small" data-lookbook--virtual-list-target="stats">
+        <%= cards.size %> cards rendered on the server
+      </span>
+    </div>
+    <div class="d-flex" style="gap: 0.25rem">
+      <% { "First" => 0, "Middle" => count / 2, "Last" => count - 1 }.each do |button_label, index| %>
+        <%= render(
+              Primer::Beta::Button.new(
+                size: :small,
+                data: { action: "lookbook--virtual-list#jump", lookbook__virtual_list_index_param: index }
+              )
+            ) { button_label } %>
+      <% end %>
+    </div>
+  </div>
+  <div data-lookbook--virtual-list-target="error" role="alert" hidden>
+    Could not load cards.
+    <%= render(Primer::Beta::Button.new(size: :small, data: { action: "lookbook--virtual-list#retry" })) { "Retry" } %>
+  </div>
+  <template data-lookbook--virtual-list-target="placeholder">
+    <li aria-hidden="true" class="Box-row">
+      <%= render(Primer::Alpha::SkeletonBox.new(width: "30%", height: "1rem", mb: 2)) %>
+      <%= render(Primer::Alpha::SkeletonBox.new(width: "75%", height: "1rem")) %>
+    </li>
+  </template>
+  <%= render(
+        Primer::Beta::BorderBox.new(
+          padding: :condensed,
+          role: :region,
+          aria: { label: "Sample work packages" },
+          tabindex: 0,
+          style: "height: min(75vh, 48rem); overflow-y: auto; overflow-anchor: none; scrollbar-gutter: stable",
+          data: { lookbook__virtual_list_target: "viewport" },
+          list_arguments: { role: :list, data: { lookbook__virtual_list_target: "list" } }
+        )
+      ) do |box| %>
+    <% remove_sample_links = Loofah::Scrubber.new { |node| node.remove_attribute("href") if node.name == "a" } %>
+    <% cards.each do |work_package| %>
+      <% box.with_row(
+           data: { index: work_package.id - 1 },
+           aria: { posinset: work_package.id, setsize: count }
+         ) do %>
+        <% card_html = render(OpPrimer::WorkPackageCardComponent.new(work_package:, link_subject: false)) do |card| %>
+          <% card.with_metric { [1, 2, 3, 5, 8][work_package.id % 5].to_s } %>
+          <% if work_package.id.even? %>
+            <% card.with_additional_details do %>
+              <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { "Release planning · Sprint #{1 + ((work_package.id - 1) / 50)}" } %>
+            <% end %>
+          <% end %>
+        <% end %>
+        <%= sanitize(card_html, scrubber: remove_sample_links) %>
+      <% end %>
+    <% end %>
+  <% end %>
+</section>

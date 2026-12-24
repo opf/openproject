@@ -129,7 +129,43 @@ module OpPrimer
                            locals: { work_package: })
     end
 
+    SUBJECTS = [
+      "Publish the release notes",
+      "Keep the selected date range when switching between the team planner and the project calendar",
+      "Update the onboarding checklist",
+      "Allow project administrators to choose which custom fields appear on the overview page for new projects",
+      "Review the keyboard shortcuts",
+      "Fix missing attachments in PDF exports",
+      "Show a warning before removing a project member who still owns open work packages in another team"
+    ].freeze
+
+    CARD_COUNT = 10_000
+    PAGE_SIZE = 32
+
+    # Scroll or jump through 10,000 read-only sample cards. Rails renders 32 cards at a time.
+    # TanStack Virtual measures the cards and keeps only the visible rows and a small buffer mounted.
+    # Resize the preview to see long subjects wrap and the list adjust.
+    def virtualized_list(offset: 0)
+      start = offset.to_i.clamp(0, CARD_COUNT - 1)
+      render_with_template(template: "op_primer/work_package_card_component_preview/virtualized_list",
+                           locals: { cards: sample_cards(start), count: CARD_COUNT, page_size: PAGE_SIZE })
+    end
+
     private
+
+    def sample_options(model, limit, fallback)
+      model.order(:position).limit(limit).to_a.presence || [model.new(name: fallback)]
+    end
+
+    def sample_cards(start)
+      types = sample_options(Type, 4, "Task")
+      statuses = sample_options(Status, 5, "New")
+
+      (start...[start + PAGE_SIZE, CARD_COUNT].min).map do |index|
+        WorkPackage.new(id: index + 1, subject: SUBJECTS[index % SUBJECTS.size],
+                        type: types[index % types.size], status: statuses[index % statuses.size])
+      end
+    end
 
     def preview_message(text)
       render(Primer::Beta::Blankslate.new) do |b|
