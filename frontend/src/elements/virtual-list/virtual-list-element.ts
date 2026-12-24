@@ -28,18 +28,25 @@
 import type { FrameElement } from '@hotwired/turbo';
 import { VirtualizerController, type VirtualItem } from '@tanstack/lit-virtual';
 import { ReactiveElement, type PropertyValues } from 'lit';
+import { customElement, property, query } from 'lit/decorators.js';
 import { PageLoaderController } from './page-loader-controller';
 
+@customElement('op-virtual-list')
 export class VirtualListElement extends ReactiveElement {
-  static override properties = {
-    count: { type: Number },
-    pageSize: { type: Number, attribute: 'page-size' },
-    src: { type: String },
-  };
+  @property({ type: Number })
+  count = 0;
 
-  declare count:number;
-  declare pageSize:number;
-  declare src:string;
+  @property({ type: Number, attribute: 'page-size' })
+  pageSize = 32;
+
+  @property()
+  src = '';
+
+  @query(':scope > [data-virtual-viewport]')
+  private declare readonly viewport:HTMLElement|null;
+
+  @query(':scope > [data-virtual-viewport] > [data-virtual-rows]')
+  private declare readonly list:HTMLElement|null;
 
   private readonly pages = new PageLoaderController(this);
   private readonly controller = new VirtualizerController<HTMLElement, HTMLElement>(this, {
@@ -51,10 +58,6 @@ export class VirtualListElement extends ReactiveElement {
 
   private readonly virtualizer = this.controller.getVirtualizer();
   private resetPending = true;
-
-  private get viewport() {
-    return this.querySelector<HTMLElement>(':scope > [data-virtual-viewport]');
-  }
 
   protected override createRenderRoot() {
     return this;
@@ -102,7 +105,7 @@ export class VirtualListElement extends ReactiveElement {
   protected override willUpdate(changed:PropertyValues<this>) {
     if (!this.isConnected || (!this.resetPending && !changed.size)) return;
 
-    const list = this.viewport?.querySelector<HTMLElement>(':scope > [data-virtual-rows]');
+    const { list } = this;
     if (!list) return;
 
     this.pages.reset();
@@ -122,8 +125,7 @@ export class VirtualListElement extends ReactiveElement {
   protected override updated() {
     if (!this.isConnected) return;
 
-    const viewport = this.viewport;
-    const list = viewport?.querySelector<HTMLElement>(':scope > [data-virtual-rows]');
+    const { viewport, list } = this;
     if (!viewport || !list) return;
 
     const items = this.virtualizer.getVirtualItems();
@@ -195,8 +197,4 @@ export class VirtualListElement extends ReactiveElement {
     row.dataset.index = String(index);
     return list.insertBefore(row, next);
   }
-}
-
-if (!customElements.get('op-virtual-list')) {
-  customElements.define('op-virtual-list', VirtualListElement);
 }
