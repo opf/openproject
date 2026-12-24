@@ -30,11 +30,15 @@ import { VirtualListElement } from './virtual-list-element';
 import { PageLoaderController } from './page-loader-controller';
 
 function page(offset:number, label = 'Item') {
-  const rows = Array.from({ length: Math.min(32, 10000 - offset) }, (_, i) => (
-    `<li data-index="${offset + i}" aria-setsize="10000" style="height:88px">${label} ${offset + i}</li>`
-  ));
-  return `<div data-virtual-viewport style="height:176px;overflow:auto">
-    <ul data-virtual-rows>${rows.join('')}</ul>
+  const rows = Array.from({ length: Math.min(32, 10000 - offset) }, (_, i) => {
+    const index = offset + i;
+    const details = index % 2 === 0 ? 'Review the release notes and update the project plan before the next sprint.' : '';
+    return `<li data-index="${index}" aria-setsize="10000">
+      <article style="padding:12px">${label} ${index} ${details}</article>
+    </li>`;
+  });
+  return `<div data-virtual-viewport style="height:176px;overflow:auto;overflow-anchor:none">
+    <ul data-virtual-rows style="margin:0;padding:0;list-style:none;font:16px/20px monospace">${rows.join('')}</ul>
   </div>`;
 }
 
@@ -66,6 +70,47 @@ describe('op-virtual-list', () => {
   afterEach(() => {
     host.remove();
     vi.unstubAllGlobals();
+  });
+
+  it('remeasures wrapping cards while scrolled and keeps the last card reachable', async () => {
+    vi.stubGlobal('fetch', vi.fn((url:URL) => {
+      const offset = Number(url.searchParams.get('offset'));
+      return Promise.resolve(new Response(page(offset)));
+    }));
+    const viewport = host.querySelector<HTMLElement>('[data-virtual-viewport]')!;
+
+    function checkWindow(index:number) {
+      expect(viewport).toHaveAttribute('aria-busy', 'false');
+      const rows = Array.from(viewport.querySelectorAll('li'));
+      expect(rows.length).toBeLessThan(host.pageSize);
+      const bounds = rows.map((row) => row.getBoundingClientRect());
+      expect(new Set(bounds.map((rect) => rect.height)).size).toBeGreaterThan(1);
+      for (let i = 1; i < bounds.length; i++) {
+        expect(bounds[i].top).toBeCloseTo(bounds[i - 1].bottom, 0);
+      }
+
+      const card = viewport.querySelector(`[data-index="${index}"] article`);
+      expect(card).toHaveTextContent(`Item ${index}`);
+      const rect = card!.getBoundingClientRect();
+      const visible = viewport.getBoundingClientRect();
+      expect(rect.bottom).toBeGreaterThan(visible.top);
+      expect(rect.top).toBeLessThan(visible.bottom);
+      return rect;
+    }
+
+    viewport.style.width = '480px';
+    host.scrollToIndex(5000);
+    const wide = await vi.waitFor(() => checkWindow(5000));
+    viewport.style.width = '200px';
+    await vi.waitFor(() => expect(checkWindow(5000).height).toBeGreaterThan(wide.height));
+
+    host.scrollToIndex(9999);
+    await vi.waitFor(() => {
+      const last = checkWindow(9999);
+      const visible = viewport.getBoundingClientRect();
+      expect(last.top).toBeGreaterThanOrEqual(visible.top);
+      expect(last.bottom).toBeLessThanOrEqual(visible.bottom);
+    });
   });
 
   it('adopts the original rows and scopes jump controls to their nearest list', async () => {
