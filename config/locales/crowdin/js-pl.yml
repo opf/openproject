@@ -348,7 +348,7 @@ pl:
     general_text_no: nie
     general_text_yes: tak
     global_search:
-      all_keywords_must_be_included: Wszystkie słowa kluczowe muszą występować
+      all_keywords_must_be_included: Należy uwzględnić wszystkie słowa kluczowe
       all_projects: We wszystkich projektach
       close_search: Zakończ wyszukiwanie
       current_project: W tym projekcie
@@ -990,7 +990,7 @@ pl:
         column_incompatible: Ta kolumna nie pokazuje zmian w trybie Linia odniesienia.
         modification_label: Zmodyfikowano w okresie objętym porównaniem
         previous_date_tooltip: 'Poprzednia data: %{date}'
-        previous_dates_tooltip: 'Poprzednie daty: %{start_date} - %{finish_date}'
+        previous_dates_tooltip: 'Poprzednie daty: %{start_date}–%{finish_date}'
         removal_label: Usunięto z wyświetlania w okresie objętym porównaniem
       bulk_actions:
         delete: Masowe usuwanie

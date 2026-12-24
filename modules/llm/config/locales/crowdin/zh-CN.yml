@@ -36,7 +36,7 @@ zh-CN:
         raw_metadata: 元数据
         external: 模型名称
       semantic_index:
-        automatic_updates: 自动更新
+        automatic_updates: Enable automatic indexing
         batch_size: 批处理大小
         context_token_length: 上下文长度
         description: 描述
@@ -108,9 +108,10 @@ zh-CN:
         none: 无
         stored: 已存储
       box:
-        empty_description: 添加推理提供商，将 OpenProject 连接到 LLM 服务器。
-        empty_title: 尚无推理提供商
-        new: 新建提供商
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: 推理提供商
       destroy:
         description: 将移除其已存储的设置（包括 API 密钥）及模型列表。此操作无法撤消。
@@ -210,17 +211,29 @@ zh-CN:
       toggle_automatic_indexing:
         disabled: 已禁用“%{title}”的自动索引。
         enabled: 已启用“%{title}”的自动索引。
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: 需要开启 LLM 功能并将其连接到推理提供商。请先在此处设置。
       form:
         env_applied: 环境变量已于 %{time} 应用。下次数据库种子填充时将再次应用。
         env_changed: 自 %{time} 应用以来，环境变量已更改。新值将在下次数据库种子填充时生效。
         env_pending: 环境变量配置了推理提供商，但尚未应用。下次数据库种子填充时将应用这些变量。
         label_connecting: 正在联系 LLM 服务器…
-        llm_features_enabled_caption: 关闭后，所有基于 LLM 的 AI 功能都将停止使用。推理提供商将保留。
         llm_features_enabled_caption_env: 由环境设置此开关时，此开关将保持锁定。
-        server_group: 服务器
       header_description: 将 OpenProject 连接到 LLM 服务器并查看其提供的模型。
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: 推理提供商
         models: 模型
@@ -334,6 +347,7 @@ zh-CN:
       new:
         description: 指定此服务器可以使用但未公布的模型名称，并描述其功能。
         title: 添加模型
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: 无法刷新模型列表。请检查 LLM 服务器是否仍可访问。
         success: 模型列表已刷新。

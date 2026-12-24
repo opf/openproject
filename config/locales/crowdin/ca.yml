@@ -1883,7 +1883,10 @@ ca:
             title: S'estan obtenint les metadades dels projectes seleccionats
           JiraRevertImportJob:
             title: S'està revertint aquesta execució de la importació de Jira
-        project_identifier_taken: 'Esteu intentant importar un projecte amb un identificador que ja s''utilitza: %{taken_identifier}. Actualitzeu l''identificador del projecte a Jira i feu clic a «Torna-ho a provar».'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: El tipus «%{type}» no permet variants específiques del projecte. Permeteu-les a la configuració del tipus i torneu a provar la importació.
         remove_error: No es pot eliminar una execució d'importació de Jira mentre s'està executant
         side_panel:
@@ -2079,40 +2082,52 @@ ca:
           stage_succeeded_label: Completat
           stages:
             '1':
-              rest_line_text: ''
               title: Obtén la configuració de Jira
             '10':
-              rest_line_text: Creating other relations for %{projects_number} more projects
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Create other relations
             '11':
-              rest_line_text: S'estan creant registres de temps per a %{projects_number} projectes més
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Crea els registres de temps
             '12':
-              rest_line_text: S'estan baixant fitxers adjunts per a %{projects_number} projectes més
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Baixa els fitxers adjunts
             '2':
-              rest_line_text: S'estan obtenint components, incidències, taulers i versions per a %{projects_number} projectes més
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Obtén els components, les incidències, els taulers i les versions dels projectes
             '3':
-              rest_line_text: ''
               title: Obtén els usuaris, els sprints i els camps personalitzats
             '4':
-              rest_line_text: ''
               title: Crea usuaris, grups i pertinences
             '5':
-              rest_line_text: ''
               title: Crea rols, camps personalitzats, tipus, estats i prioritats
             '6':
-              rest_line_text: S'estan creant %{projects_number} projectes més
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Crea projectes
             '7':
-              rest_line_text: S'estan creant categories, versions, sprints i variants de tipus per a %{projects_number} projectes més
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Crea categories, versions de projecte, sprints i variants de tipus
             '8':
-              rest_line_text: S'estan creant paquets de treball per a %{projects_number} projectes més
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Crea paquets de treball
             '9':
-              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Create parent-child relations
       test:
         basic_auth_password_invalid: La contrasenya d'autenticació bàsica no és vàlida. Comproveu les credencials a la configuració.

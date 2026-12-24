@@ -4,7 +4,7 @@ pl:
     attributes:
       inference_provider:
         api_format: Format interfejsu API
-        api_key: Klucz API
+        api_key: Klucz interfejsu API
         base_url: Adres URL hosta
         custom_headers: Niestandardowe nagłówki
         title: Nazwa wyświetlana
@@ -36,8 +36,8 @@ pl:
         raw_metadata: Metadane
         external: Nazwa modelu
       semantic_index:
-        automatic_updates: Automatyczne aktualizacje
-        batch_size: Rozmiar partii
+        automatic_updates: Enable automatic indexing
+        batch_size: Rozmiar wsadu
         context_token_length: Długość kontekstu
         description: Opis
         embedding_vector_dimensions: Wymiary
@@ -68,24 +68,24 @@ pl:
           attributes:
             default_chat_model_id:
               cannot_chat: jest według serwera LLM modelem osadzania i nie można go używać do czatu.
-              not_available: nie jest oferowany przez żadnego dostawcę inferencji.
+              not_available: nie jest oferowany przez żadnego dostawcę usług wnioskowania.
             default_embedding_model_id:
               cannot_embed: według serwera LLM nie tworzy osadzeń.
-              not_available: nie jest oferowany przez żadnego dostawcę inferencji.
+              not_available: nie jest oferowany przez żadnego dostawcę usług wnioskowania.
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: nie należy do żadnej znanej funkcji SI.
             llm_model_id:
-              not_available: nie jest oferowany przez żadnego dostawcę inferencji.
+              not_available: nie jest oferowany przez żadnego dostawcę usług wnioskowania.
             semantic_index:
               not_for_chat_feature: ma zastosowanie jedynie do funkcji, które tworzą osadzenia.
         llm_model:
           attributes:
             base:
-              configured_from_env: Ten model jest ustawiony jako domyślny w konfiguracji środowiska, więc nie można go tutaj usunąć ani zmienić jego nazwy.
-              discovered: Można usuwać tylko modele wprowadzone ręcznie. Modelami udostępnianymi przez serwer LLM zarządza ten serwer.
-              in_use: 'Nie można usunąć modelu %{model}, ponieważ jest używany: %{uses}.'
+              configured_from_env: Środowisko konfiguruje ten model jako domyślny, więc nie można go usunąć ani zmienić jego nazwy tutaj.
+              discovered: Można usuwać jedynie modele wprowadzone ręcznie. Serwer LLM zarządza modelami, które zgłasza.
+              in_use: 'Nie można usunąć modelu %{model}, gdy jest używany: %{uses}.'
             external_id:
               conflicting_capabilities: ma zapisane w nim deklaracje możliwości, które są sprzeczne z deklaracjami tego modelu.
         semantic_index:
@@ -95,30 +95,31 @@ pl:
               locked_while_indexing: nie można go zmienić w trakcie jego indeksowania.
             llm_model_id:
               custom_dimensions_unknown: nie można sprawdzić obsługi wymiarów niestandardowych. Ustaw ją w ustawieniach modelu.
-              dimensions_too_large: ma stałe wektory o liczbie wymiarów %{size}, która przekracza maksymalną możliwą do zapisania liczbę %{maximum}.
+              dimensions_too_large: ma stałe wektory o %{size} wymiarach, co przekracza maksymalną możliwą do zapisania liczbę %{maximum}.
               dimensions_unknown: ma stałe wymiary, które są nieznane. Ustaw je w ustawieniach modelu.
-              locked_while_indexing: nie może zostać zmieniony w trakcie indeksowania indeksu semantycznego.
-              not_offered: nie jest modelem osadzania oferowanym przez żadnego dostawcę inferencji.
+              locked_while_indexing: nie można zmienić w trakcie indeksowania indeksu semantycznego.
+              not_offered: nie jest modelem osadzania oferowanym przez jakiegokolwiek dostawcę usług wnioskowania.
     models:
       inference_provider:
-        one: Dostawca inferencji
-        few: Dostawcy inferencji
-        many: Dostawcy inferencji
-        other: Dostawcy inferencji
+        one: Dostawca usług wnioskowania
+        few: Dostawcy usług wnioskowania
+        many: Dostawcy usług wnioskowania
+        other: Dostawcy usług wnioskowania
   admin:
     inference_providers:
       api_key:
         none: Brak
         stored: Zapisany
       box:
-        empty_description: Dodaj dostawcę inferencji, aby połączyć OpenProject z serwerem LLM.
-        empty_title: Nie dodano jeszcze dostawcy inferencji
-        new: Nowy dostawca
-        title: Dostawcy inferencji
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
+        title: Dostawcy usług wnioskowania
       destroy:
-        description: Jego zapisane ustawienia, w tym klucz interfejsu API, oraz lista modeli zostaną usunięte. Tej operacji nie można cofnąć.
-        heading: Usunąć dostawcę %{title}?
-        title: Usuń dostawcę inferencji
+        description: Jego zapisane ustawienia, w tym klucz interfejsu API oraz lista modeli, zostaną usunięte. Tej operacji nie można cofnąć.
+        heading: Usunąć %{title}?
+        title: Usuń dostawcę usług wnioskowania
         use: "%{use} (%{model})"
       edit:
         description: Change the display name, API format or key. To use another server, create a new provider.
@@ -132,7 +133,7 @@ pl:
         base_url_caption_locked: Aby użyć innego serwera, utwórz nowego dostawcę.
         save_anyway: Save anyway
         server_description: Połącz OpenProject z serwerem obsługującym interfejs API %{api_format}, aby funkcje SI mogły z niego korzystać. Poniższy adres URL hosta określa, z którym serwerem nawiązać połączenie.
-        title_caption: Pozostaw puste, aby użyć wartości domyślnej dla serwera.
+        title_caption: Pozostaw puste, aby użyć wartości domyślnej serwera.
         unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
         validate_and_save: Validate and save
       health:
@@ -143,7 +144,7 @@ pl:
           few: "%{count} niepowodzenia"
           many: "%{count} niepowodzeń"
           other: "%{count} niepowodzenia"
-        healthy: Zdrowe
+        healthy: Sprawny
         never: Jeszcze nie sprawdzono
         running_checks: Trwa sprawdzanie…
         warnings:
@@ -185,8 +186,8 @@ pl:
         limit_reached: Maksymalna liczba indeksów semantycznych to %{count}. Usuń jeden z nich, aby utworzyć kolejny.
         new_title: Nowy indeks semantyczny
       form:
-        automatic_updates_caption: Po włączeniu indeks będzie automatycznie aktualizowany w tle bez konieczności działania ze strony użytkownika.
-        batch_size_caption: Liczba pakietów roboczych wysyłanych do API osadzania w jednym żądaniu.
+        automatic_updates_caption: Po włączeniu tej funkcji indeks będzie automatycznie aktualizowany w tle bez konieczności podejmowania działań przez użytkownika.
+        batch_size_caption: Liczba pakietów roboczych wysyłanych do interfejsu API osadzania w jednym żądaniu.
         context_token_length_caption: Maksymalna liczba osadzanych tokenów na jeden pakiet roboczy.
         dimensions_custom_caption: Ten model obsługuje wymiary niestandardowe.
         dimensions_fixed_caption: Określone przez model, który nie obsługuje wymiarów niestandardowych.
@@ -204,8 +205,8 @@ pl:
           many: Indeksowanie nie powiodło się dla %{count} pakietów roboczych.
           other: Indeksowanie nie powiodło się dla %{count} pakietu roboczego.
         not_ready:
-          model_missing: Model %{model} nie jest już oferowany przez swojego dostawcę wnioskowania.
-          no_connection: Funkcje LLM są wyłączone lub nie skonfigurowano żadnego dostawcy wnioskowania.
+          model_missing: Model %{model} nie jest już oferowany przez swojego dostawcę usług wnioskowania.
+          no_connection: Funkcje LLM są wyłączone lub nie skonfigurowano żadnego dostawcy usług wnioskowania.
           pgvector_missing: Rozszerzenie pgvector nie jest zainstalowane. Zainstaluj je i uruchom ponownie migracje, aby rozpocząć indeksowanie.
         progress: Ukończono %{percentage}%
         run_failed: 'Indeksowanie nie powiodło się: %{error}'
@@ -222,19 +223,31 @@ pl:
       toggle_automatic_indexing:
         disabled: Wyłączono automatyczne indeksowanie „%{title}”.
         enabled: Włączono automatyczne indeksowanie „%{title}”.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: Funkcje LLM muszą być włączone i połączone z dostawcą wnioskowania. Najpierw skonfiguruj to tutaj.
       form:
         env_applied: Zmienne środowiskowe zastosowano %{time}. Następne zainicjowanie bazy danych zastosuje je ponownie.
         env_changed: Zmienne środowiskowe zmieniły się od ich ostatniego zastosowania (%{time}). Nowe wartości zaczną obowiązywać przy następnym zainicjowaniu bazy danych.
         env_pending: Zmienne środowiskowe konfigurują dostawcę wnioskowania, ale nie zostały jeszcze zastosowane. Zostaną zastosowane przy następnym zainicjowaniu bazy danych.
         label_connecting: Nawiązywanie połączenia z serwerem LLM…
-        llm_features_enabled_caption: Po wyłączeniu wszystkie funkcje SI korzystające z modeli LLM przestaną działać. Dostawcy wnioskowania zostaną zachowani.
         llm_features_enabled_caption_env: Ten przełącznik pozostaje zablokowany, dopóki jest ustawiany przez środowisko.
-        server_group: Serwer
-      header_description: Połącz OpenProject z serwerem LLM i sprawdź, jakie modele udostępnia.
+      header_description: Połącz OpenProject z serwerem LLM i sprawdź oferowane przezeń modele.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
-        connection: Dostawcy wnioskowania
+        connection: Dostawcy usług wnioskowania
         models: Modele
       update:
         disabled: Zapisano. Funkcje LLM są wyłączone w tym wystąpieniu.
@@ -243,23 +256,23 @@ pl:
       dangling: Serwer LLM nie oferuje już modelu %{model}. Ta funkcja nie będzie działać do czasu wybrania innego modelu.
       form:
         temperature:
-          caption: Wyższe wartości dają bardziej zróżnicowane odpowiedzi. Każda akcja może nadpisać tę wartość.
-          caption_free_text: Wyższe wartości dają bardziej zróżnicowane odpowiedzi. Każda akcja może nadpisać tę wartość. Podczas zapisywania wartość jest testowana krótkim żądaniem.
-          muted_by_thinking: Nie jest wysyłana, gdy myślenie jest włączone, ponieważ dostawca modelu nie akceptuje temperatury razem z intensywnością myślenia.
-          unavailable: Zapisz model oferowany przez serwer LLM, aby ustawić domyślną temperaturę.
-          unsupported: Wybrany model nie pozwala na niestandardową temperaturę.
+          caption: Wyższe wartości zapewniają bardziej zróżnicowane odpowiedzi. Każde działanie może zastąpić tę wartość.
+          caption_free_text: Wyższe wartości zapewniają bardziej zróżnicowane odpowiedzi. Każde działanie może zastąpić tę wartość. Podczas zapisywania wartość jest testowana krótkim żądaniem.
+          muted_by_thinking: Nie jest wysyłana, gdy rozumowanie jest włączone, ponieważ dostawca modelu nie akceptuje temperatury wraz z poziomem rozumowania.
+          unavailable: Zapisz model oferowany przez serwer LLM, aby ustawić temperaturę domyślną.
+          unsupported: Wybrany model nie pozwala na ustawienie temperatury niestandardowej.
         thinking:
           caption: Zrównoważ jakość odpowiedzi z szybkością i kosztem.
-          caption_free_text: Wartość oczekiwana przez Twój model, np. „low” lub „none”, aby wyłączyć. Pozostaw puste, aby nic nie wysyłać. Podczas zapisywania wartość jest testowana krótkim żądaniem.
-          unavailable: Zapisz model oferowany przez serwer LLM, aby ustawić intensywność myślenia.
-          unsupported: Wybrany model nie pozwala na niestandardową intensywność myślenia.
+          caption_free_text: Wartość oczekiwana przez Twój model, np. „low” lub „none”, aby wyłączyć. Pozostaw pustą, aby niczego nie wysyłać. Podczas zapisywania wartość jest testowana krótkim żądaniem.
+          unavailable: Zapisz model oferowany przez serwer LLM, aby ustawić poziom rozumowania.
+          unsupported: Wybrany model nie zezwala na niestandardowy poziom rozumowania.
         thinking_levels:
           high: Wysoki
           low: Niski
           max: Maksymalny
           medium: Średni
           minimal: Minimalny
-          model_default: Domyślne ustawienie modelu
+          model_default: Ustawienie domyślne modelu
           'off': Wył.
           'on': Wł.
           xhigh: Bardzo wysoki
@@ -278,7 +291,7 @@ pl:
         blankslate_heading: Nie sprawdzono jeszcze tego dostawcy
         download: Pobierz raport
         last_check: Ostatnio sprawdzono %{datetime}.
-        provider: 'Dostawca wnioskowania: %{title}.'
+        provider: 'Dostawca usług wnioskowania: %{title}.'
         run_checks: Uruchom sprawdzanie
         running: Trwa sprawdzanie...
         summary: "%{passed} zakończono pomyślnie, %{warnings} z ostrzeżeniami, %{failures} zakończyło się niepowodzeniem."
@@ -301,7 +314,7 @@ pl:
       destroy:
         description: Model nie będzie już oferowany funkcjom SI.
         heading: Usunąć %{model}?
-        in_use: 'Nie można usunąć modelu %{model}, ponieważ jest używany: %{uses}.'
+        in_use: 'Nie można usunąć modelu %{model}, gdy jest używany: %{uses}.'
         in_use_heading: Model jest używany
         success: Usunięto model %{model}.
         title: Usuń model
@@ -334,7 +347,7 @@ pl:
         filter_label: Filtruj modele
         identifier: Model
         kind: Rodzaj
-        provider_label: Dostawca wnioskowania
+        provider_label: Dostawca usług wnioskowania
         refresh: Odśwież modele
         source: Źródło
         source_discovered: Serwer
@@ -346,6 +359,7 @@ pl:
       new:
         description: Podaj nazwę modelu obsługiwanego przez ten serwer, ale którego nie wymienia on na liście i opisz jego możliwości.
         title: Dodaj model
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: Nie udało się odświeżyć listy modeli. Sprawdź, czy serwer LLM jest nadal osiągalny.
         success: Odświeżono listę modeli.
@@ -361,7 +375,7 @@ pl:
       semantic_search: Wyszukiwanie semantyczne
     upsell:
       semantic_search:
-        description: Wyszukuj pakiety robocze według znaczenia, a nie tylko słów kluczowych. Opisz własnymi słowami, czego szukasz.
+        description: Znajduj pakiety robocze według znaczenia, a nie tylko słów kluczowych. Opisz własnymi słowami, czego szukasz.
         title: Wyszukiwanie semantyczne
   label_search_by_meaning: Wyszukaj według znaczenia
   label_search_hybrid: Wyszukaj według tekstu i znaczenia
@@ -436,17 +450,17 @@ pl:
         semantic_index_model_missing: Aktywny indeks semantyczny „%{title}” utworzono za pomocą modelu %{model}, którego serwer już nie oferuje. Aktywuj inny indeks semantyczny, aby nadal móc wyszukiwać według znaczenia.
         server_error: Serwer odpowiedział kodem stanu %{status}.
         ssrf_filtered: System końcowy jest rozpoznawany jako zablokowany adres.
-        text_assistant_settings_unfit: 'Te ustawienia asystenta tekstu nie pasują do modelu %{model}, dlatego żądania je dostosowują lub pomijają: %{settings}. Zmień je na stronie „Asystent tekstu”.'
-        text_assistant_temperature_unused: 'Dostawca modelu %{model} nie akceptuje temperatury razem z poziomem rozumowania, dlatego żądania pomijają te ustawienia: %{settings}. Wyłącz rozumowanie na stronie „Asystent tekstu” lub wyczyść te ustawienia.'
+        text_assistant_settings_unfit: 'Te ustawienia asystenta tekstowego nie pasują do modelu %{model}, dlatego żądania je dostosowują lub pomijają: %{settings}. Zmień je na stronie Asystent tekstowy.'
+        text_assistant_temperature_unused: 'Dostawca modelu %{model} nie akceptuje temperatury razem z poziomem rozumowania, dlatego żądania pomijają te ustawienia: %{settings}. Wyłącz rozumowanie na stronie Asystent tekstowy lub wyczyść te ustawienia.'
         unsupported_api_format: "%{api_format} wymaga poświadczeń, których OpenProject nie może przechowywać."
       features:
         active_semantic_index_intact: Aktywny indeks semantyczny nadal ma swój model
         bindings_resolvable: Każda funkcja ma model, z którego może korzystać
         header: Funkcje SI
-        text_assistant_settings: Ustawienia asystenta tekstu pasują do jego modelu
+        text_assistant_settings: Ustawienia asystenta tekstowego pasują do jego modelu
       inference:
         chat_round_trip: Serwer odpowiada na żądanie
-        embedding_round_trip: Serwer odpowiada na żądanie osadzania
+        embedding_round_trip: Serwer odpowiada na żądanie osadzenia
         header: Wnioskowanie
       models:
         catalogue_fresh: Lista modeli jest aktualna

@@ -1881,7 +1881,10 @@ hy:
             title: Ընտրված նախագծերի մետատվյալները ստացվում են
           JiraRevertImportJob:
             title: Jira-ից այս ներմուծումը հետարկվում է
-        project_identifier_taken: Դուք փորձում եք ներմուծել նախագիծ, որի նույնացուցիչն արդեն օգտագործվում է՝ %{taken_identifier}։ Խնդրում ենք թարմացնել նախագծի նույնացուցիչը Jira-ում, ապա սեղմել Կրկին փորձել կոճակը։
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: "«%{type}» տեսակը թույլ չի տալիս նախագծին հատուկ տարատեսակներ։ Թույլատրեք դրանք տեսակի կարգավորումներում, ապա կրկին փորձեք ներմուծել։"
         remove_error: Jira-ի ներմուծման գործարկումը հնարավոր չէ հեռացնել, քանի դեռ այն ընթացքի մեջ է
         side_panel:
@@ -2077,40 +2080,52 @@ hy:
           stage_succeeded_label: Ավարտված
           stages:
             '1':
-              rest_line_text: ''
               title: Ստանալ Jira-ի կազմաձևումը
             '10':
-              rest_line_text: Ստեղծվում են այլ կապեր ևս %{projects_number} նախագծի համար
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Ստեղծել այլ կապեր
             '11':
-              rest_line_text: Ստեղծվում են ժամանակի գրառումներ ևս %{projects_number} նախագծի համար
+              rest_line_text:
+                one: Ժամանակի գրառումներ են ստեղծվում ևս %{count} նախագծի համար
+                other: Ժամանակի գրառումներ են ստեղծվում ևս %{count} նախագծի համար
               title: Ստեղծել ժամանակի գրառումներ
             '12':
-              rest_line_text: Ներբեռնվում են ևս %{projects_number} նախագծի կցորդները
+              rest_line_text:
+                one: Ներբեռնվում են ևս %{count} նախագծի կցորդները
+                other: Ներբեռնվում են ևս %{count} նախագծի կցորդները
               title: Ներբեռնել կցորդները
             '2':
-              rest_line_text: Ստացվում են ևս %{projects_number} նախագծի բաղադրիչները, խնդիրները, տախտակներն ու տարբերակները
+              rest_line_text:
+                one: Ստացվում են ևս %{count} նախագծի բաղադրիչները, խնդիրները, տախտակները և տարբերակները
+                other: Ստացվում են ևս %{count} նախագծի բաղադրիչները, խնդիրները, տախտակները և տարբերակները
               title: Ստանալ նախագծի բաղադրիչները, խնդիրները, տախտակներն ու տարբերակները
             '3':
-              rest_line_text: ''
               title: Ստանալ օգտատերերին, սպրինտներն ու հատուկ դաշտերը
             '4':
-              rest_line_text: ''
               title: Ստեղծել օգտատերեր, խմբեր և անդամակցություններ
             '5':
-              rest_line_text: ''
               title: Ստեղծել դերեր, հատուկ դաշտեր, տեսակներ, կարգավիճակներ և առաջնահերթություններ
             '6':
-              rest_line_text: Ստեղծվում է ևս %{projects_number} նախագիծ
+              rest_line_text:
+                one: Ստեղծվում է ևս %{count} նախագիծ
+                other: Ստեղծվում է ևս %{count} նախագիծ
               title: Ստեղծել նախագծեր
             '7':
-              rest_line_text: Ստեղծվում են կատեգորիաներ, տարբերակներ, սպրինտներ և տեսակների տարատեսակներ ևս %{projects_number} նախագծի համար
+              rest_line_text:
+                one: Եվս %{count} նախագծի համար ստեղծվում են կատեգորիաներ, տարբերակներ, սպրինտներ և տեսակների տարատեսակներ
+                other: Եվս %{count} նախագծի համար ստեղծվում են կատեգորիաներ, տարբերակներ, սպրինտներ և տեսակների տարատեսակներ
               title: Ստեղծել կատեգորիաներ, նախագծերի տարբերակներ, սպրինտներ և տեսակների տարատեսակներ
             '8':
-              rest_line_text: Ստեղծվում են աշխատանքային փաթեթներ ևս %{projects_number} նախագծի համար
+              rest_line_text:
+                one: Աշխատանքային փաթեթներ են ստեղծվում ևս %{count} նախագծի համար
+                other: Աշխատանքային փաթեթներ են ստեղծվում ևս %{count} նախագծի համար
               title: Ստեղծել աշխատանքային փաթեթներ
             '9':
-              rest_line_text: Ստեղծվում են ծնող-ենթատարր կապեր ևս %{projects_number} նախագծի համար
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Ստեղծել ծնող-ենթատարր կապեր
       test:
         basic_auth_password_invalid: Հիմնական նույնականացման գաղտնաբառն անվավեր է։ Ստուգեք մուտքի տվյալները կազմաձևման մեջ։

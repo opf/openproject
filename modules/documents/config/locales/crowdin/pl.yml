@@ -90,7 +90,7 @@ pl:
     collaboration_token:
       errors:
         collaboration_disabled: Współpraca w czasie rzeczywistym nie jest włączona.
-        invalid_previous_token: Poprzedni token współpracy jest nieprawidłowy, został już unieważniony lub nie jest przypisany do tej pary dokumentu i konta użytkownika.
+        invalid_previous_token: Poprzedni token współpracy jest nieprawidłowy, został już unieważniony lub nie jest przypisany do tej pary dokument-użytkownik.
         not_collaborative: Dokument nie obsługuje współpracy w czasie rzeczywistym.
     delete_dialog:
       confirmation_message_html: Spowoduje to trwałe usunięcie tego dokumentu i wszystkich załączników. Czy na pewno tego chcesz?
@@ -151,7 +151,7 @@ pl:
           Jeśli problem nie ustępuje, skontaktuj się z administratorem.
       session_ended_notice:
         action: Zaloguj się
-        description: Twoja sesja wygasła. Zaloguj się ponownie, aby kontynuować edycję. Niezapisane zmiany są przechowywane w tej przeglądarce.
+        description: Sesja wygasła. Zaloguj się ponownie, aby kontynuować edycję. Niezapisane zmiany są przechowywane w tej przeglądarce.
       tabs: Karty dokumentów
     subheader:
       filter:

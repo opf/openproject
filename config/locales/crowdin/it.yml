@@ -1883,7 +1883,10 @@ it:
             title: Recupero dei metadati dei progetti selezionati
           JiraRevertImportJob:
             title: Annullamento di questa importazione da Jira
-        project_identifier_taken: 'Stai tentando di importare un progetto con un identificatore già utilizzato: %{taken_identifier}. Aggiorna l''identificatore del progetto in Jira e poi fai clic su Riprova.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Il tipo "%{type}" non consente varianti specifiche del progetto. Consentile nelle impostazioni del tipo, poi riprova l'importazione.
         remove_error: Un'importazione di Jira non può essere rimossa mentre è in esecuzione
         side_panel:
@@ -2079,40 +2082,52 @@ it:
           stage_succeeded_label: Completate
           stages:
             '1':
-              rest_line_text: ''
               title: Recupera la configurazione di Jira
             '10':
-              rest_line_text: Creazione di altre relazioni per altri %{projects_number} progetti
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Crea altre relazioni
             '11':
-              rest_line_text: Creazione di registrazioni del tempo per altri %{projects_number} progetti
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Crea registrazioni del tempo
             '12':
-              rest_line_text: Download degli allegati per altri %{projects_number} progetti
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Scarica gli allegati
             '2':
-              rest_line_text: Recupero di componenti, elementi di lavoro, bacheche e versioni per altri %{projects_number} progetti
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Recupera componenti, elementi di lavoro, bacheche e versioni dei progetti
             '3':
-              rest_line_text: ''
               title: Recupera account utente, sprint e campi personalizzati
             '4':
-              rest_line_text: ''
               title: Crea account utente, gruppi e appartenenze
             '5':
-              rest_line_text: ''
               title: Crea ruoli, campi personalizzati, tipi, stati e priorità
             '6':
-              rest_line_text: Creazione di altri %{projects_number} progetti
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Crea progetti
             '7':
-              rest_line_text: Creazione di categorie, versioni, sprint e varianti di tipo per altri %{projects_number} progetti
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Crea categorie, versioni dei progetti, sprint e varianti di tipo
             '8':
-              rest_line_text: Creazione di macro-attività per altri %{projects_number} progetti
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Crea macro-attività
             '9':
-              rest_line_text: Creazione di relazioni gerarchiche per altri %{projects_number} progetti
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Crea relazioni gerarchiche
       test:
         basic_auth_password_invalid: Password per l'autenticazione di base non valida. Verifica le credenziali nella configurazione.

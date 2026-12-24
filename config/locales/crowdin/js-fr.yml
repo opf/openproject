@@ -971,8 +971,8 @@ fr:
         addition_label: Ajouté à la vue dans la période de temps de comparaison
         column_incompatible: Cette colonne n'affiche pas les changements en mode Référence.
         modification_label: Modifié dans la période de temps de comparaison
-        previous_date_tooltip: 'Date précédente : %{date}'
-        previous_dates_tooltip: 'Dates précédentes : %{start_date} - %{finish_date}'
+        previous_date_tooltip: 'Date précédente : %{date}'
+        previous_dates_tooltip: 'Dates précédentes : %{start_date} - %{finish_date}'
         removal_label: Retiré de la vue pendant la période de temps de comparaison
       bulk_actions:
         delete: Supprimer en bloc
@@ -1149,8 +1149,8 @@ fr:
         expansion:
           hierarchy_collapsed: Hiérarchie réduite.
           hierarchy_expanded: Hiérarchie développée.
-          relation_collapsed: Relations %{column} réduites.
-          relation_expanded: Relations %{column} développées.
+          relation_collapsed: 'Relations réduites : %{column}.'
+          relation_expanded: 'Relations développées : %{column}.'
         grid_actions_header: Actions
         grid_baseline_header: Statut de comparaison
         relations_button: Relations dans %{column} pour %{work_package}

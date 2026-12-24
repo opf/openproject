@@ -1883,7 +1883,10 @@ sv:
             title: Hämtar metadata om de valda projekten
           JiraRevertImportJob:
             title: Återställer den här importen från Jira
-        project_identifier_taken: 'Du försöker importera ett projekt med en identifierare som redan används: %{taken_identifier}. Uppdatera projektidentifieraren i Jira och klicka sedan på Försök igen.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Typen ”%{type}” tillåter inte projektspecifika varianter. Tillåt dem i typens inställningar och försök sedan importera igen.
         remove_error: En Jira-importkörning kan inte tas bort medan den körs
         side_panel:
@@ -2079,40 +2082,52 @@ sv:
           stage_succeeded_label: Klart
           stages:
             '1':
-              rest_line_text: ''
               title: Hämta konfiguration från Jira
             '10':
-              rest_line_text: Skapar övriga relationer för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Skapa övriga relationer
             '11':
-              rest_line_text: Registrerar tid för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Skapa tidsregistreringar
             '12':
-              rest_line_text: Hämtar bilagor för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Hämta bilagor
             '2':
-              rest_line_text: Hämtar komponenter, ärenden, tavlor och versioner för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Hämta projektkomponenter, ärenden, tavlor och versioner
             '3':
-              rest_line_text: ''
               title: Hämta användare, sprintar och anpassade fält
             '4':
-              rest_line_text: ''
               title: Skapa användare, grupper och medlemskap
             '5':
-              rest_line_text: ''
               title: Skapa roller, anpassade fält, typer, statusar och prioriteter
             '6':
-              rest_line_text: Skapar ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Skapa projekt
             '7':
-              rest_line_text: Skapar kategorier, versioner, sprintar och typvarianter för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Skapa kategorier, projektversioner, sprintar och typvarianter
             '8':
-              rest_line_text: Skapar arbetspaket för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Skapa arbetspaket
             '9':
-              rest_line_text: Skapar relationer mellan överordnade och underordnade för ytterligare %{projects_number} projekt
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Skapa relationer mellan överordnade och underordnade
       test:
         basic_auth_password_invalid: Ogiltigt lösenord för grundläggande autentisering. Kontrollera dina inloggningsuppgifter i konfigurationen.

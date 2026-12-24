@@ -1883,7 +1883,10 @@ ne:
             title: Fetching meta data about selected projects
           JiraRevertImportJob:
             title: Reverting this Jira import run
-        project_identifier_taken: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: A Jira import run cannot be removed while it is running
         side_panel:
@@ -2079,40 +2082,52 @@ ne:
           stage_succeeded_label: Completed
           stages:
             '1':
-              rest_line_text: ''
               title: Fetch Jira configuration
             '10':
-              rest_line_text: Creating other relations for %{projects_number} more projects
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Create other relations
             '11':
-              rest_line_text: Creating time entries for %{projects_number} more projects
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Create time entries
             '12':
-              rest_line_text: Downloading attachments for %{projects_number} more projects
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Download attachments
             '2':
-              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Fetch project components, issues, boards and versions
             '3':
-              rest_line_text: ''
               title: Fetch users, sprints and custom fields
             '4':
-              rest_line_text: ''
               title: Create users, groups and memberships
             '5':
-              rest_line_text: ''
               title: Create roles, custom fields, types, statuses and priorities
             '6':
-              rest_line_text: Creating %{projects_number} more projects
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Create projects
             '7':
-              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Create categories, project versions, sprints and type variants
             '8':
-              rest_line_text: Creating work packages for %{projects_number} more projects
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Create work packages
             '9':
-              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Create parent-child relations
       test:
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.

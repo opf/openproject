@@ -36,7 +36,7 @@ ca:
         raw_metadata: Metadades
         external: Nom del model
       semantic_index:
-        automatic_updates: Actualitzacions automàtiques
+        automatic_updates: Enable automatic indexing
         batch_size: Mida del lot
         context_token_length: Longitud del context
         description: Descripció
@@ -109,9 +109,10 @@ ca:
         none: Cap
         stored: Desada
       box:
-        empty_description: Afegiu un proveïdor d'inferència per connectar OpenProject a un servidor LLM.
-        empty_title: Encara no hi ha cap proveïdor d'inferència
-        new: Proveïdor nou
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: Proveïdors d'inferència
       destroy:
         description: Se n'eliminaran la configuració desada, inclosa la clau d'API, i la llista de models. Aquesta acció no es pot desfer.
@@ -214,17 +215,29 @@ ca:
       toggle_automatic_indexing:
         disabled: S'ha desactivat la indexació automàtica de «%{title}».
         enabled: S'ha activat la indexació automàtica de «%{title}».
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: Cal activar les funcionalitats LLM i connectar-les a un proveïdor d'inferència. Primer configureu-ho aquí.
       form:
         env_applied: Les variables d'entorn es van aplicar el %{time}. La propera càrrega inicial de dades de la base de dades les tornarà a aplicar.
         env_changed: Les variables d'entorn han canviat des que es van aplicar el %{time}. Els valors nous tindran efecte la propera vegada que es faci la càrrega inicial de dades de la base de dades.
         env_pending: Hi ha variables d'entorn que configuren un proveïdor d'inferència, però encara no s'han aplicat. La propera càrrega inicial de dades de la base de dades les aplicarà.
         label_connecting: S'està contactant amb el servidor LLM…
-        llm_features_enabled_caption: Si es desactiva, totes les funcionalitats d'IA basades en LLM deixen de funcionar. Els proveïdors d'inferència es conserven.
         llm_features_enabled_caption_env: Aquest interruptor queda bloquejat mentre l'entorn el defineixi.
-        server_group: Servidor
       header_description: Connecteu OpenProject a un servidor LLM i reviseu els models que ofereix.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: Proveïdors d'inferència
         models: Models
@@ -338,6 +351,7 @@ ca:
       new:
         description: Indiqueu el nom d'un model que aquest servidor pot fer servir però que no anuncia, i descriviu què pot fer.
         title: Afegeix un model
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: No s'ha pogut actualitzar la llista de models. Comproveu que el servidor LLM encara és accessible.
         success: S'ha actualitzat la llista de models.

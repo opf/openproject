@@ -1772,7 +1772,9 @@ ko:
             title: 선택한 프로젝트에 대한 메타데이터를 가져오는 중
           JiraRevertImportJob:
             title: 이 Jira 가져오기 실행을 되돌리는 중
-        project_identifier_taken: '이미 사용된 식별자가 있는 프로젝트를 가져오려고 합니다: %{taken_identifier}. Jira에서 프로젝트 식별자를 업데이트한 후에 ''다시 시도''를 클릭하세요.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: "'%{type}' 유형은 프로젝트별 변형을 허용하지 않습니다. 유형 설정에서 변형을 허용한 후 가져오기를 다시 시도하세요."
         remove_error: 실행되는 동안에는 Jira 가져오기 실행을 제거할 수 없습니다
         side_panel:
@@ -1958,40 +1960,44 @@ ko:
           stage_succeeded_label: 완료됨
           stages:
             '1':
-              rest_line_text: ''
               title: Jira 구성 가져오기
             '10':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 기타 관계 생성
+              rest_line_text:
+                other: Creating other relations for %{count} more projects
               title: 기타 관계 생성
             '11':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 시간 항목 생성
+              rest_line_text:
+                other: Creating time entries for %{count} more projects
               title: 시간 항목 생성
             '12':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 첨부 파일 다운로드
+              rest_line_text:
+                other: Downloading attachments for %{count} more projects
               title: 첨부 파일 다운로드
             '2':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 컴포넌트, 이슈, 보드 및 버전 가져오기
+              rest_line_text:
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: 프로젝트 컴포넌트, 이슈, 보드 및 버전 가져오기
             '3':
-              rest_line_text: ''
               title: 사용자, 스프린트 및 사용자 정의 필드 가져오기
             '4':
-              rest_line_text: ''
               title: 사용자, 그룹 및 멤버십 생성
             '5':
-              rest_line_text: ''
               title: 역할, 사용자 정의 필드, 유형, 상태 및 우선순위 생성
             '6':
-              rest_line_text: 추가 %{projects_number}개 프로젝트 생성
+              rest_line_text:
+                other: Creating %{count} more projects
               title: 프로젝트 만들기
             '7':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 카테고리, 버전, 스프린트 및 유형 변형 생성
+              rest_line_text:
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: 카테고리, 프로젝트 버전, 스프린트 및 유형 변형 생성
             '8':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 작업 패키지 생성
+              rest_line_text:
+                other: Creating work packages for %{count} more projects
               title: 작업 패키지 생성
             '9':
-              rest_line_text: 추가 %{projects_number}개 프로젝트의 상위-하위 관계 생성
+              rest_line_text:
+                other: Creating parent-child relations for %{count} more projects
               title: 상위-하위 관계 생성
       test:
         basic_auth_password_invalid: 기본 인증 비밀번호가 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.

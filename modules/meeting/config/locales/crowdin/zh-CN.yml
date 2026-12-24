@@ -592,7 +592,7 @@ zh-CN:
     day_of_month_skipping_info: 将跳过天数少于 %{monthly_day} 天的月份
     delete_dialog:
       confirmation_message_html:
-        one: '删除 <strong>%{title}</strong> 也会删除此系列中的 %{count} 次会议。此操作不可撤销。请谨慎操作。
+        one: '删除 <strong>%{title}</strong> 也会删除此系列中的 %{count} 次会议事件。此操作不可撤消。请谨慎操作。
 
           '
         other: '删除 <strong>%{title}</strong> 将删除此系列中的全部 %{count} 个事件。此操作不可逆转。请谨慎操作。

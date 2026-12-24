@@ -1883,7 +1883,10 @@ de:
             title: Meta-Daten der ausgewählten Projekte abrufen
           JiraRevertImportJob:
             title: Import wird rückgängig gemacht
-        project_identifier_taken: 'Sie versuchen ein Projekt mit einem bereits verwendeten Identifikator zu importieren: %{taken_identifier}. Bitte aktualisieren Sie die Projektkennung in Jira und klicken Sie dann auf Wiederholen.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: Der Typ „%{type}“ lässt keine projektspezifischen Varianten zu. Aktivieren Sie diese in den Einstellungen des Typs und versuchen Sie den Import anschließend erneut.
         remove_error: Ein Jira-Import kann nicht entfernt werden während er läuft
         side_panel:
@@ -2079,40 +2082,52 @@ de:
           stage_succeeded_label: Abgeschlossen
           stages:
             '1':
-              rest_line_text: ''
               title: Jira-Konfiguration abrufen
             '10':
-              rest_line_text: Andere Beziehungen für %{projects_number} weitere Projekte erstellen
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Andere Beziehungen erstellen
             '11':
-              rest_line_text: Zeiteinträge für %{projects_number} weitere Projekte erstellen
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Zeiteinträge erstellen
             '12':
-              rest_line_text: Anhänge für %{projects_number} weitere Projekte herunterladen
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Anhänge herunterladen
             '2':
-              rest_line_text: Issues, Boards und Versionen für %{projects_number} weitere Projekte abrufen
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Komponenten, Vorgänge, Boards und Versionen abrufen
             '3':
-              rest_line_text: ''
               title: Benutzer, Sprints und benutzerdefinierte Felder abrufen
             '4':
-              rest_line_text: ''
               title: Benutzer, Gruppen und Mitgliedschaften erstellen
             '5':
-              rest_line_text: ''
               title: Rollen, benutzerdefinierte Felder, Typen, Status und Prioritäten erstellen
             '6':
-              rest_line_text: "%{projects_number} weitere Projekte erstellen"
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Projekte erstellen
             '7':
-              rest_line_text: Erstellen von Kategorien, Versionen, Sprints und Varianten für %{projects_number} weitere Projekte
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Kategorien, Projektversionen, Sprints und Varianten erstellen
             '8':
-              rest_line_text: Arbeitspaketen für %{projects_number} weitere Projekte erstellen
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Arbeitspakete erstellen
             '9':
-              rest_line_text: Eltern-Kind Beziehungen für %{projects_number} weitere Projekte erstellen
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Eltern-Kind-Beziehungen erstellen
       test:
         basic_auth_password_invalid: Ungültiges Passwort für die Basic-Authentifizierung. Bitte überprüfen Sie Ihre Anmeldedaten in der Konfiguration.

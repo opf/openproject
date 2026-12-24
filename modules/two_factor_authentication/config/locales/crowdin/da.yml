@@ -170,7 +170,7 @@ da:
       label_active_strategies: Aktive 2FA-strategier
       label_enforced: Gør 2FA obligatorisk
       label_remember: Husk 2FA-login
-      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
+      text_configuration: 'Værdierne viser den nuværende konfiguration for hele programmet. Du kan ikke deaktivere indstillinger, som konfigurationen gennemtvinger, eller ændre de aktive strategier, fordi det kræver en genstart af serveren.
 
         '
       text_configuration_guide: Se konfigurationsvejledningen for flere oplysninger.

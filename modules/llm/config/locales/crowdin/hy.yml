@@ -36,7 +36,7 @@ hy:
         raw_metadata: Մետատվյալներ
         external: Մոդելի անվանում
       semantic_index:
-        automatic_updates: Ինքնաշխատ թարմացումներ
+        automatic_updates: Enable automatic indexing
         batch_size: Խմբաքանակի չափ
         context_token_length: Համատեքստի երկարություն
         description: Նկարագրություն
@@ -109,9 +109,10 @@ hy:
         none: Ոչ մեկը
         stored: Պահպանված է
       box:
-        empty_description: Ավելացրեք եզրահանգման ծառայության մատակարար՝ OpenProject-ը LLM սերվերին միացնելու համար։
-        empty_title: Եզրահանգման ծառայության մատակարար դեռ չկա
-        new: Նոր մատակարար
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: Եզրահանգման ծառայության մատակարարներ
       destroy:
         description: Կհեռացվեն մատակարարի պահպանված կարգավորումները, այդ թվում՝ API բանալին, ինչպես նաև մոդելների ցուցակը։ Այս գործողությունն անդառնալի է։
@@ -214,17 +215,29 @@ hy:
       toggle_automatic_indexing:
         disabled: "«%{title}»-ի ինքնաշխատ ինդեքսավորումն անջատվեց։"
         enabled: "«%{title}»-ի ինքնաշխատ ինդեքսավորումը միացվեց։"
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: LLM գործառույթները պետք է միացված լինեն և կապակցված լինեն եզրահանգման ծառայության մատակարարի հետ։ Նախ կարգավորեք դա այստեղ։
       form:
         env_applied: Միջավայրի փոփոխականները կիրառվել են %{time}։ Դրանք կրկին կկիրառվեն տվյալների բազան սկզբնական տվյալներով հաջորդ անգամ լրացնելիս։
         env_changed: Միջավայրի փոփոխականները փոխվել են %{time} կիրառվելուց հետո։ Նոր արժեքները կգործեն տվյալների բազան սկզբնական տվյալներով հաջորդ անգամ լրացնելիս։
         env_pending: Միջավայրի փոփոխականները սահմանում են եզրահանգման ծառայության մատակարար, սակայն դեռ չեն կիրառվել։ Դրանք կկիրառվեն տվյալների բազան սկզբնական տվյալներով հաջորդ անգամ լրացնելիս։
         label_connecting: Կապ է հաստատվում LLM սերվերի հետ…
-        llm_features_enabled_caption: Անջատելու դեպքում LLM-ով աշխատող ԱԲ բոլոր գործառույթները կդադարեն գործել։ Եզրահանգման ծառայության մատակարարները կպահպանվեն։
         llm_features_enabled_caption_env: Այս անջատիչը կողպված է, քանի դեռ դրա արժեքը սահմանվում է միջավայրից։
-        server_group: Սերվեր
       header_description: Միացրեք OpenProject-ը LLM սերվերին և ծանոթացեք դրա առաջարկած մոդելներին։
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: Եզրահանգման ծառայության մատակարարներ
         models: Մոդելներ
@@ -338,6 +351,7 @@ hy:
       new:
         description: Նշեք այն մոդելի անունը, որը սերվերը կարող է օգտագործել, սակայն չի ներառում իր ցուցակում, և նկարագրեք մոդելի հնարավորությունները։
         title: Ավելացնել մոդել
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: Չհաջողվեց թարմացնել մոդելների ցուցակը։ Ստուգեք՝ արդյոք LLM սերվերը դեռ հասանելի է։
         success: Մոդելների ցուցակը թարմացվել է։

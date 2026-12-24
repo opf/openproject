@@ -1772,7 +1772,9 @@ zh-TW:
             title: 正在擷取所選專案的中繼資料
           JiraRevertImportJob:
             title: 正在還原此 Jira 匯入執行
-        project_identifier_taken: 您嘗試匯入的專案使用了已被使用的識別碼：%{taken_identifier}。請在 Jira 中更新專案識別碼，然後按一下「重試」。
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: 類型「%{type}」不允許專案特定變體。請在類型設定中允許後，再重試匯入。
         remove_error: Jira 匯入執行正在執行時無法移除
         side_panel:
@@ -1958,40 +1960,44 @@ zh-TW:
           stage_succeeded_label: 已完成
           stages:
             '1':
-              rest_line_text: ''
               title: 擷取 Jira 設定
             '10':
-              rest_line_text: Creating other relations for %{projects_number} more projects
+              rest_line_text:
+                other: Creating other relations for %{count} more projects
               title: Create other relations
             '11':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立工時紀錄
+              rest_line_text:
+                other: Creating time entries for %{count} more projects
               title: 建立工時紀錄
             '12':
-              rest_line_text: 正在為另外 %{projects_number} 個專案下載附件
+              rest_line_text:
+                other: Downloading attachments for %{count} more projects
               title: 下載附件
             '2':
-              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              rest_line_text:
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Fetch project components, issues, boards and versions
             '3':
-              rest_line_text: ''
               title: 擷取使用者、衝刺與自訂欄位
             '4':
-              rest_line_text: ''
               title: 建立使用者、群組與成員資格
             '5':
-              rest_line_text: ''
               title: Create roles, custom fields, types, statuses and priorities
             '6':
-              rest_line_text: 正在建立另外 %{projects_number} 個專案
+              rest_line_text:
+                other: Creating %{count} more projects
               title: 建立專案
             '7':
-              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              rest_line_text:
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Create categories, project versions, sprints and type variants
             '8':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立任務
+              rest_line_text:
+                other: Creating work packages for %{count} more projects
               title: 建立任務
             '9':
-              rest_line_text: Creating parent-child relations for %{projects_number} more projects
+              rest_line_text:
+                other: Creating parent-child relations for %{count} more projects
               title: Create parent-child relations
       test:
         basic_auth_password_invalid: 基本驗證密碼無效。請檢查設定中的憑證。

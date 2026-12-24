@@ -1881,7 +1881,10 @@ fa:
             title: دریافت فراداده پروژه‌های انتخاب‌شده
           JiraRevertImportJob:
             title: بازگرداندن تغییرات این اجرای واردسازی از Jira
-        project_identifier_taken: 'در حال واردکردن پروژه‌ای با شناسه از قبل استفاده‌شده هستید: %{taken_identifier}. لطفاً شناسه پروژه را در Jira به‌روزرسانی کرده و سپس روی تلاش مجدد کلیک کنید.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: نوع «%{type}» اجازه ایجاد گونه‌های ویژه پروژه را نمی‌دهد. این قابلیت را در تنظیمات نوع فعال کنید و واردسازی را دوباره انجام دهید.
         remove_error: اجرای Import از Jira در حال اجرا قابل حذف نیست
         side_panel:
@@ -2077,40 +2080,52 @@ fa:
           stage_succeeded_label: تکمیل‌شده
           stages:
             '1':
-              rest_line_text: ''
               title: دریافت پیکربندی Jira
             '10':
-              rest_line_text: در حال ایجاد سایر روابط برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: ایجاد سایر روابط
             '11':
-              rest_line_text: در حال ایجاد ورودی‌های ثبت زمان برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: ایجاد ورودی‌های ثبت زمان
             '12':
-              rest_line_text: در حال دریافت پیوست‌های %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: دریافت پیوست‌ها
             '2':
-              rest_line_text: در حال دریافت مؤلفه‌ها، مسائل، تابلوها و نسخه‌های %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: دریافت مؤلفه‌ها، مسائل، تابلوها و نسخه‌های پروژه‌ها
             '3':
-              rest_line_text: ''
               title: دریافت کاربران، اسپرینت‌ها و فیلدهای سفارشی
             '4':
-              rest_line_text: ''
               title: ایجاد کاربران، گروه‌ها و عضویت‌ها
             '5':
-              rest_line_text: ''
               title: ایجاد نقش‌ها، فیلدهای سفارشی، انواع بسته کاری، وضعیت‌ها و اولویت‌ها
             '6':
-              rest_line_text: در حال ایجاد %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: ایجاد پروژه‌ها
             '7':
-              rest_line_text: در حال ایجاد دسته‌بندی‌ها، نسخه‌ها، اسپرینت‌ها و گونه‌های نوع بسته کاری برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: ایجاد دسته‌بندی‌ها، نسخه‌های پروژه، اسپرینت‌ها و گونه‌های نوع بسته کاری
             '8':
-              rest_line_text: در حال ایجاد بسته‌های کاری برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: ایجاد بسته‌های کاری
             '9':
-              rest_line_text: در حال ایجاد روابط والد و فرزند برای %{projects_number} پروژه دیگر
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: ایجاد روابط والد و فرزند
       test:
         basic_auth_password_invalid: گذرواژه احراز هویت پایه نامعتبر است. اطلاعات ورود در پیکربندی را بررسی کنید.

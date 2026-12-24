@@ -1883,7 +1883,10 @@ pt-PT:
             title: A obter metadados dos projetos selecionados
           JiraRevertImportJob:
             title: A reverter esta execução de importação do Jira
-        project_identifier_taken: 'Está a tentar importar um projeto com um identificador já utilizado: %{taken_identifier}. Atualize o identificador do projeto no Jira e clique em Tentar novamente.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: O tipo "%{type}" não permite variantes específicas do projeto. Permita-as nas definições do tipo e tente importar novamente.
         remove_error: Uma execução de importação do Jira não pode ser eliminada enquanto estiver em execução
         side_panel:
@@ -2079,40 +2082,52 @@ pt-PT:
           stage_succeeded_label: Concluído
           stages:
             '1':
-              rest_line_text: ''
               title: Obter configuração do Jira
             '10':
-              rest_line_text: A criar outras relações para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Criar outras relações
             '11':
-              rest_line_text: A criar registos de tempo para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Criar registos de tempo
             '12':
-              rest_line_text: A transferir anexos para mais %{projects_number} projetos
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Transferir anexos
             '2':
-              rest_line_text: A obter componentes, ocorrências, quadros e versões para mais %{projects_number} projetos
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Obter componentes, ocorrências, quadros e versões do projeto
             '3':
-              rest_line_text: ''
               title: Obter utilizadores, sprints e campos personalizados
             '4':
-              rest_line_text: ''
               title: Criar utilizadores, grupos e participações
             '5':
-              rest_line_text: ''
               title: Criar cargos, campos personalizados, tipos, estados e prioridades
             '6':
-              rest_line_text: A criar mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Criar projetos
             '7':
-              rest_line_text: A criar categorias, versões, sprints e variantes de tipo para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Criar categorias, versões do projeto, sprints e variantes de tipo
             '8':
-              rest_line_text: A criar pacotes de trabalho para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Criar pacotes de trabalho
             '9':
-              rest_line_text: A criar relações pai-filho para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Criar relações pai-filho
       test:
         basic_auth_password_invalid: Palavra-passe de autenticação básica inválida. Verifique as suas credenciais na configuração.

@@ -3,8 +3,8 @@ ms:
   activerecord:
     attributes:
       saml/provider:
-        allow_remapping_of_existing_users: Allow remapping of existing users
-        allowed_clock_drift: Allowed clock drift
+        allow_remapping_of_existing_users: Benarkan pemetaan semula dengan pengguna sedia ada
+        allowed_clock_drift: Drift jam yang dibenarkan
         assertion_consumer_service_url: URL ACS (Perkhidmatan pengguna Penegasan).
         authn_requests_signed: Tandatangan SAML AuthnRequests
         certificate: Sijil yang digunakan oleh OpenProject untuk permintaan SAML
@@ -14,8 +14,8 @@ ms:
         icon: Ikon tersuai
         identifier: Pengenalan
         idp_cert: Sijil awam pemberi identiti
-        idp_cert_fingerprint: Identity provider certificate fingerprint
-        idp_entity_id: Identity provider entity ID
+        idp_cert_fingerprint: Cap capari sijil penyedia identiti
+        idp_entity_id: ID entiti penyedia identiti
         idp_slo_service_url: Titik akhir logout pembekal identiti
         idp_sso_service_url: Titik akhir log masuk pembekal identiti
         limit_self_registration: Hadkan pendaftaran diri
@@ -37,9 +37,9 @@ ms:
           unmatched_private_key: tidak tergolong dalam sijil yang diberikan
     models:
       saml/provider:
-        other: SAML providers
+        other: Penyedia SAML
   saml:
-    delete_heading: Delete this SAML provider?
+    delete_heading: Padam penyedia SAML ini?
     delete_title: Padam Penyedia SAML
     info:
       description: 'Gunakan parameter ini untuk mengkonfigurasi sambungan pembekal identiti anda kepada OpenProject.

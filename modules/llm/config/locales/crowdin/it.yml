@@ -36,7 +36,7 @@ it:
         raw_metadata: Metadati
         external: Nome del modello
       semantic_index:
-        automatic_updates: Aggiornamenti automatici
+        automatic_updates: Enable automatic indexing
         batch_size: Dimensione del batch
         context_token_length: Lunghezza del contesto
         description: Descrizione
@@ -109,9 +109,10 @@ it:
         none: Nessuna
         stored: Memorizzata
       box:
-        empty_description: Aggiungi un provider di inferenza per connettere OpenProject a un server LLM.
-        empty_title: Ancora nessun provider di inferenza
-        new: Nuovo provider
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: Provider di inferenza
       destroy:
         description: Le impostazioni memorizzate, inclusa la chiave API, e l'elenco dei modelli verranno rimossi. Questa operazione non può essere annullata.
@@ -214,17 +215,29 @@ it:
       toggle_automatic_indexing:
         disabled: L'indicizzazione automatica di "%{title}" è stata disattivata.
         enabled: L'indicizzazione automatica di "%{title}" è stata attivata.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: Le funzionalità LLM devono essere attivate e collegate a un provider di inferenza. Configurale prima qui.
       form:
         env_applied: Le variabili d'ambiente sono state applicate in data %{time}. Il prossimo caricamento dei dati iniziali del database le applicherà di nuovo.
         env_changed: Le variabili d'ambiente sono cambiate dopo l'applicazione in data %{time}. I nuovi valori avranno effetto al prossimo caricamento dei dati iniziali del database.
         env_pending: Un provider di inferenza è configurato tramite variabili d'ambiente che non sono ancora state applicate. Il prossimo caricamento dei dati iniziali del database le applicherà.
         label_connecting: Connessione al server LLM in corso…
-        llm_features_enabled_caption: Se disattivi questa opzione, tutte le funzionalità di IA basate su LLM smettono di funzionare. I provider di inferenza vengono mantenuti.
         llm_features_enabled_caption_env: Questa opzione rimane bloccata finché è impostata tramite l'ambiente.
-        server_group: Server
       header_description: Collega OpenProject a un server LLM e consulta i modelli che offre.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: Provider di inferenza
         models: Modelli
@@ -338,6 +351,7 @@ it:
       new:
         description: Inserisci il nome di un modello che il server può usare ma non include nell'elenco e indicane le capacità.
         title: Aggiungi un modello
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: Impossibile aggiornare l'elenco dei modelli. Verifica che il server LLM sia ancora raggiungibile.
         success: L'elenco dei modelli è stato aggiornato.

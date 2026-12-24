@@ -36,7 +36,7 @@ sv:
         raw_metadata: Metadata
         external: Modellnamn
       semantic_index:
-        automatic_updates: Automatiska uppdateringar
+        automatic_updates: Enable automatic indexing
         batch_size: Batchstorlek
         context_token_length: Kontextlängd
         description: Beskrivning
@@ -109,9 +109,10 @@ sv:
         none: Ingen
         stored: Lagrat
       box:
-        empty_description: Lägg till en inferensleverantör för att ansluta OpenProject till en språkmodellsserver.
-        empty_title: Ingen inferensleverantör ännu
-        new: Ny leverantör
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: Inferensleverantörer
       destroy:
         description: Leverantörens sparade inställningar, inklusive API-nyckeln, och modellista tas bort. Det går inte att ångra.
@@ -214,17 +215,29 @@ sv:
       toggle_automatic_indexing:
         disabled: Automatisk indexering av ”%{title}” stängdes av.
         enabled: Automatisk indexering av ”%{title}” aktiverades.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: Språkmodellfunktionerna måste vara aktiverade och anslutna till en inferensleverantör. Konfigurera detta här först.
       form:
         env_applied: Miljövariablerna tillämpades %{time}. De tillämpas igen nästa gång databasen fylls med startdata.
         env_changed: Miljövariablerna har ändrats sedan de tillämpades %{time}. De nya värdena börjar gälla nästa gång databasen fylls med startdata.
         env_pending: Miljövariablerna konfigurerar en inferensleverantör men har ännu inte tillämpats. De tillämpas nästa gång databasen fylls med startdata.
         label_connecting: Kontaktar språkmodellsservern …
-        llm_features_enabled_caption: När detta är avstängt slutar alla AI-funktioner som använder språkmodeller att fungera. Inferensleverantörerna behålls.
         llm_features_enabled_caption_env: Reglaget förblir låst så länge miljön styr inställningen.
-        server_group: Server
       header_description: Anslut OpenProject till en LLM-server och granska vilka modeller den erbjuder.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: Inferensleverantörer
         models: Modeller
@@ -338,6 +351,7 @@ sv:
       new:
         description: Ange namnet på en modell som servern kan använda men inte annonserar och beskriv vad den kan göra.
         title: Lägg till en modell
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: Det gick inte att uppdatera modellistan. Kontrollera att språkmodellsservern fortfarande kan nås.
         success: Modellistan har uppdaterats.

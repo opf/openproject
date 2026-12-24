@@ -160,8 +160,8 @@ zh-CN:
   label_documents: 文档
   oauth:
     scopes:
-      op:resource:documents:read: 读取文档
-      op:resource:documents:write: 写入文档
+      op:resource:documents:read: 阅读文档
+      op:resource:documents:write: 编写文档
   permission_manage_documents: 管理文档
   permission_view_documents: 查看文档
   plugin_openproject_documents:

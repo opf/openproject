@@ -59,7 +59,7 @@ pl:
       messages:
         cannot_start_while_receiving_shared_sprints: nie można uruchomić, dopóki projekt otrzymuje udostępnione sprinty.
         dates_required: Daty rozpoczęcia i zakończenia są wymagane do rozpoczęcia sprintu.
-        finish_date_in_past: nie może się rozpocząć, dopóki planowana data zakończenia jest w przeszłości.
+        finish_date_in_past: nie można rozpocząć, dopóki planowana data zakończenia jest w przeszłości.
         must_be_in_planning: musi być w planowaniu, aby rozpocząć.
         only_one_active_sprint_allowed: dozwolony jest tylko jeden aktywny sprint na projekt.
       models:
@@ -222,7 +222,7 @@ pl:
       label_complete_sprint: Ukończ sprint
       label_start_sprint: Rozpocznij sprint
       start_sprint_disabled_reason_active_sprint: Inny sprint jest już aktywny.
-      start_sprint_disabled_reason_finish_date_in_past: Planowana data zakończenia jest w przeszłości. Najpierw popraw daty sprintu.
+      start_sprint_disabled_reason_finish_date_in_past: Planowana data zakończenia przypada w przeszłości. Najpierw popraw daty sprintu.
       start_sprint_disabled_reason_missing_dates: Daty rozpoczęcia i zakończenia są wymagane do rozpoczęcia sprintu.
       start_sprint_disabled_reason_receiving_shared_sprints: Nie można uruchamiać własnych sprintów tego projektu, dopóki otrzymuje on udostępnione sprinty.
       start_sprint_disabled_reason_shared_sprint: Ten sprint pochodzi z innego projektu, który nie obsługuje wielu aktywnych sprintów.
@@ -256,16 +256,16 @@ pl:
               description: Wykres spalania pojawi się tutaj, gdy sprint będzie zawierał otwarte pakiety robocze z szacowanym czasem.
               heading: Brak pracy do wyświetlenia
             no_story_points:
-              description: Wykres spalania pojawi się tutaj, gdy sprint będzie zawierał otwarte pakiety robocze z oszacowanymi punktami historyjek.
+              description: Wykres spalania pojawi się tutaj, gdy sprint będzie zawierał otwarte pakiety robocze z oszacowanymi punktami historii.
               heading: Brak pracy do wyświetlenia
             not_started:
               description: Wykres spalania pojawi się tutaj po rozpoczęciu sprintu.
               heading: Brak pracy do wyświetlenia
             not_started_without_estimated_hours:
-              description: Wykres spalania pojawi się tutaj po rozpoczęciu sprintu, gdy będzie on zawierał otwarte pakiety robocze z szacowanym czasem.
+              description: Wykres spalania pojawi się tutaj po rozpoczęciu sprintu, gdy sprint będzie zawierał otwarte pakiety robocze z szacowanym czasem.
               heading: Brak pracy do wyświetlenia
             not_started_without_story_points:
-              description: Wykres spalania pojawi się tutaj po rozpoczęciu sprintu, gdy sprint będzie zawierał otwarte pakiety robocze z oszacowanymi punktami historyjek.
+              description: Wykres spalania pojawi się tutaj po rozpoczęciu sprintu, gdy sprint będzie zawierał otwarte pakiety robocze z oszacowanymi punktami historii.
               heading: Brak pracy do wyświetlenia
             too_long:
               description: Czas trwania sprintu przekroczył maksymalny okres 1 roku obsługiwany przez wykres spalania.
@@ -282,19 +282,19 @@ pl:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: Wykres postępu (burnup) pojawi się tutaj, gdy sprint będzie zawierał pakiety robocze z szacowanym czasem.
+              description: Wykres postępu pojawi się tutaj, gdy sprint będzie zawierał pakiety robocze z szacowanym czasem.
               heading: Brak pracy do wyświetlenia
             no_story_points:
-              description: Wykres postępu pojawi się tutaj, gdy sprint będzie zawierał pakiety robocze z oszacowanymi punktami historyjek.
+              description: Wykres postępu pojawi się tutaj, gdy sprint będzie zawierał pakiety robocze z oszacowanymi punktami historii.
               heading: Brak pracy do wyświetlenia
             not_started:
               description: Wykres postępu pojawi się tutaj po rozpoczęciu sprintu.
               heading: Brak pracy do wyświetlenia
             not_started_without_estimated_hours:
-              description: Wykres postępu (burnup) pojawi się tutaj po rozpoczęciu sprintu, gdy będzie on zawierał pakiety robocze z szacowanym czasem.
+              description: Wykres postępu pojawi się tutaj po rozpoczęciu sprintu, gdy sprint będzie zawierał pakiety robocze z szacowanym czasem.
               heading: Brak pracy do wyświetlenia
             not_started_without_story_points:
-              description: Wykres postępu pojawi się tutaj po rozpoczęciu sprintu, gdy sprint będzie zawierał pakiety robocze z oszacowanymi punktami historyjek.
+              description: Wykres postępu pojawi się tutaj po rozpoczęciu sprintu, gdy sprint będzie zawierał pakiety robocze z oszacowanymi punktami historii.
               heading: Brak pracy do wyświetlenia
             too_long:
               description: Czas trwania sprintu przekroczył maksymalny okres 1 roku obsługiwany przez wykres postępu.
@@ -313,7 +313,7 @@ pl:
             too_long:
               description: Czas trwania sprintu przekroczył maksymalny okres 1 roku obsługiwany przez wykres utworzonych i rozpoznanych pakietów roboczych.
               heading: Brak wykresu do wyświetlenia
-          title: Porównanie utworzonych i rozwiązanych pakietów roboczych
+          title: Utworzone/zrealizowane pakiety robocze
         epic_progress:
           blankslate:
             no_epics:
@@ -335,9 +335,9 @@ pl:
             progress_label:
               story_points:
                 one: "%{epic}: ukończono %{resolved} z %{count} punktu historii"
-                few: "%{epic}: ukończono %{resolved} z %{count} punktów historyjek"
-                many: "%{epic}: ukończono %{resolved} z %{count} punktów historyjek"
-                other: "%{epic}: ukończono %{resolved} z %{count} punktu historyjek"
+                few: "%{epic}: ukończono %{resolved} z %{count} punktów historii"
+                many: "%{epic}: ukończono %{resolved} z %{count} punktów historii"
+                other: "%{epic}: ukończono %{resolved} z %{count} punktu historii"
               time: "%{epic}: ukończono %{resolved} z %{count}"
               work_packages:
                 one: "%{epic}: ukończono %{resolved} z %{count} pakietu roboczego"
@@ -358,8 +358,8 @@ pl:
           story_points: "%{value} PH"
           summary:
             story_points:
-              one: Wykres słupkowy zaplanowanych i zrealizowanych punktów historyjek z ostatniego sprintu.
-              few: Wykres słupkowy zaplanowanych i zrealizowanych punktów historyjek z ostatnich %{count} sprintów.
+              one: Wykres słupkowy zaplanowanych i zrealizowanych punktów historii z ostatniego sprintu.
+              few: Wykres słupkowy zaplanowanych i zrealizowanych punktów historii z ostatnich %{count} sprintów.
               many: Wykres słupkowy zaplanowanych i zrealizowanych punktów historii z ostatnich %{count} sprintów.
               other: Wykres słupkowy zaplanowanych i zrealizowanych punktów historii z ostatnich %{count} sprintu.
             time:
@@ -392,7 +392,7 @@ pl:
             changed_after_start:
               change_html: "+%{added} %{divider} -%{removed}"
               heading: Zmiana zakresu
-              story_points_change_html: "+%{added} %{divider} -%{removed} pkt historyjek"
+              story_points_change_html: "+%{added} %{divider} -%{removed} pkt historii"
             completed:
               heading: Ukończone
             initially_planned:
@@ -404,8 +404,8 @@ pl:
               show_all: Wyświetl wszystkie
               show_all_label: 'Wyświetl wszystkie: %{heading}'
           closed_work_packages: Zamknięte pakiety robocze
-          completed_estimated_time: Szacowany czas ukończonych pakietów roboczych
-          completed_story_points: Punkty historyjek ukończonych pakietów roboczych
+          completed_estimated_time: Szacowany czas ukończenia
+          completed_story_points: Ukończone punkty historii
           progress_summary:
             story_points:
               one: "%{percentage} (%{resolved} z %{count} punktu historii)"

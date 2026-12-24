@@ -1772,7 +1772,9 @@ zh-CN:
             title: 正在获取有关所选项目的元数据
           JiraRevertImportJob:
             title: 正在撤消此次 Jira 导入运行
-        project_identifier_taken: 您尝试导入的项目所使用的标识符 %{taken_identifier} 已经用过。请在 Jira 中更新项目标识符，然后点击“重试”。
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: 类型"%{type}"不允许项目特定变体。请在该类型的设置中允许变体，然后重试导入。
         remove_error: 无法移除正在运行的 Jira 导入运行
         side_panel:
@@ -1958,40 +1960,44 @@ zh-CN:
           stage_succeeded_label: 已完成
           stages:
             '1':
-              rest_line_text: ''
               title: 获取 Jira 配置
             '10':
-              rest_line_text: 正在为其余 %{projects_number} 个项目创建其他关系
+              rest_line_text:
+                other: Creating other relations for %{count} more projects
               title: 创建其他关系
             '11':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建时间条目
+              rest_line_text:
+                other: Creating time entries for %{count} more projects
               title: 创建时间条目
             '12':
-              rest_line_text: 正在为其他 %{projects_number} 个项目下载附件
+              rest_line_text:
+                other: Downloading attachments for %{count} more projects
               title: 下载附件
             '2':
-              rest_line_text: 正在为其他 %{projects_number} 个项目获取组件、问题、面板和版本
+              rest_line_text:
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: 获取项目组件、问题、面板和版本
             '3':
-              rest_line_text: ''
               title: 获取用户、冲刺和自定义字段
             '4':
-              rest_line_text: ''
               title: 创建用户、群组和成员资格
             '5':
-              rest_line_text: ''
               title: 创建角色、自定义字段、类型、状态和优先级
             '6':
-              rest_line_text: 正在创建其他 %{projects_number} 个项目
+              rest_line_text:
+                other: Creating %{count} more projects
               title: 创建项目
             '7':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建类别、版本、冲刺和类型变体
+              rest_line_text:
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: 创建类别、项目版本、冲刺和类型变体
             '8':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建工作包
+              rest_line_text:
+                other: Creating work packages for %{count} more projects
               title: 创建工作包
             '9':
-              rest_line_text: 正在为其余 %{projects_number} 个项目创建父子关系
+              rest_line_text:
+                other: Creating parent-child relations for %{count} more projects
               title: 创建父子关系
       test:
         basic_auth_password_invalid: 基本身份验证密码无效。请检查配置中的凭据。

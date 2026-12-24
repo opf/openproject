@@ -235,7 +235,7 @@ zh-CN:
               description: 冲刺中有包含估计时间的未完成工作包后，燃尽图将显示在此处。
               heading: 没有可显示的工作
             no_story_points:
-              description: 冲刺包含已估算故事点的未完成工作包后，燃尽图将显示在此处。
+              description: 一旦冲刺包含已估算故事点的未完成工作包，燃尽图将显示在此处。
               heading: 没有可显示的工作
             not_started:
               description: 冲刺开始后，燃尽图将显示在此处。
@@ -244,7 +244,7 @@ zh-CN:
               description: 冲刺开始后，且冲刺中有包含估计时间的未完成工作包时，燃尽图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_story_points:
-              description: 冲刺开始后，且冲刺包含已估算故事点的未完成工作包时，燃尽图将显示在此处。
+              description: 一旦冲刺包含已估算故事点的未完成工作包，冲刺开始后，燃尽图将显示在此处。
               heading: 没有可显示的工作
             too_long:
               description: 冲刺持续时间超过了燃尽图 1 年的时间跨度限制。
@@ -264,7 +264,7 @@ zh-CN:
               description: 冲刺中有包含估计时间的工作包后，燃起图将显示在此处。
               heading: 没有可显示的工作
             no_story_points:
-              description: 冲刺包含已估算故事点的工作包后，燃起图将显示在此处。
+              description: 一旦冲刺包含已估算故事点的工作包，燃起图将显示在此处。
               heading: 没有可显示的工作
             not_started:
               description: 冲刺开始后，燃起图将显示在此处。
@@ -273,7 +273,7 @@ zh-CN:
               description: 冲刺开始后，且冲刺中有包含估计时间的工作包时，燃起图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_story_points:
-              description: 冲刺开始后，且冲刺包含已估算故事点的工作包时，燃起图将显示在此处。
+              description: 一旦冲刺包含已估算故事点的工作包，冲刺开始后，燃起图将显示在此处。
               heading: 没有可显示的工作
             too_long:
               description: 冲刺持续时间超过了燃起图 1 年的时间跨度限制。
@@ -372,7 +372,7 @@ zh-CN:
           added:
             blankslate:
               empty:
-                description: 冲刺开始后添加的工作包将显示在此处。
+                description: 在冲刺开始后添加的工作包将显示在此处。
               not_started:
                 description: 冲刺开始后，添加的工作包将显示在此处。
             title: 冲刺开始后范围增大
@@ -388,7 +388,7 @@ zh-CN:
           removed:
             blankslate:
               empty:
-                description: 冲刺开始后移除的工作包将显示在此处。
+                description: 在冲刺开始后移除的工作包将显示在此处。
               not_started:
                 description: 在冲刺开始后移除的工作包将显示在此处。
             title: 冲刺开始后范围缩小

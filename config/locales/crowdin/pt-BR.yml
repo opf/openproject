@@ -491,7 +491,7 @@ pt-BR:
         force_light_theme_contrast_caption: Usa a versão de alto contraste do modo Claro quando o modo de cor automático está selecionado.
         header_alerts: Alertas
         header_look_and_feel: Aparência e comportamento
-        header_search: Pesquisa
+        header_search: Pesquisar
         impaired: Modo de acessibilidade
         increase_contrast: Aumentar contraste
         increase_contrast_caption: Ativa o modo de alto contraste para o modo de cor escolhido.
@@ -500,7 +500,7 @@ pt-BR:
         require_double_click_for_inline_edit: Exigir clique duplo para editar campos
         require_double_click_for_inline_edit_caption: Quando ativado, um único clique não abre mais um campo para edição. Isso facilita a seleção e a cópia de texto, por exemplo, na descrição de um pacote de trabalho.
         search_mode: Modo de pesquisa padrão
-        search_mode_caption: A pesquisa híbrida adiciona pacotes de trabalho com significado semelhante às correspondências por palavra-chave. Você ainda pode alternar o modo de uma pesquisa específica nos filtros avançados.
+        search_mode_caption: A pesquisa híbrida inclui pacotes de trabalho com significado semelhante ao dos resultados encontrados por correspondência de palavras-chave. Você ainda pode alterar o modo de pesquisa de uma busca específica nos filtros avançados.
         search_modes:
           hybrid: Híbrida
           keyword: Palavra-chave
@@ -619,7 +619,7 @@ pt-BR:
         blocked_domain: não é permitido. Use um endereço de e-mail de outro domínio.
         cannot_delete_mapping: é obrigatório. Não pode ser excluído.
         cant_link_a_work_package_with_a_descendant: Um pacote de trabalho não pode ser vinculado a uma das suas subtarefas.
-        changed_together_with_type: não pode ser alterado junto com o tipo. Altere primeiro o tipo e depois o estado.
+        changed_together_with_type: não pode ser alterado junto com o tipo. Altere primeiro o tipo e, em seguida, o status.
         circular_dependency: Esta relação vai criar uma dependência circular.
         configured_via_env: A configuração deste objeto é gerenciada por variáveis de ambiente e não pode ser alterada em tempo de execução.
         confirmation: não coincide com %{attribute}.
@@ -705,8 +705,8 @@ pt-BR:
         ai/text_action:
           attributes:
             temperature:
-              model_not_offered: não pôde ser testada porque o servidor LLM não oferece o modelo selecionado.
-              not_allowed: não pode ser definida porque o modelo não permite uma temperatura personalizada.
+              model_not_offered: não foi possível testar porque o servidor LLM não oferece o modelo selecionado.
+              not_allowed: não pode ser definido porque o modelo não permite configurar uma temperatura personalizada.
               out_of_range: deve estar entre %{min} e %{max}.
               rejected: não é aceita pelo modelo.
               unchecked: não pôde ser testada porque %{reason}.
@@ -1131,7 +1131,7 @@ pt-BR:
             priority_id:
               only_active_priorities_allowed: precisa ser ativo.
             project_id:
-              descendants_would_cross_projects: 'não pode ser alterado: um ou mais descendentes ficariam em um projeto diferente do projeto do pai, o que não é permitido enquanto as relações entre pacotes de trabalho de projetos diferentes estiverem desativadas.'
+              descendants_would_cross_projects: 'não pode ser alterado: um ou mais descendentes permaneceriam em um projeto diferente do projeto do item pai, o que não é permitido enquanto as relações entre pacotes de trabalho de projetos diferentes estiverem desabilitadas.'
             remaining_hours:
               cant_exceed_work: não pode ser maior que o Trabalho.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: deve ficar vazio quando o Trabalho estiver vazio e % de conclusão for 100%.
@@ -1742,12 +1742,12 @@ pt-BR:
           basic_auth_password_missing: Nenhuma senha foi informada para a autenticação básica.
           basic_auth_required: O Migrador do Jira requer autenticação básica para o Jira %{version}. Selecione a autenticação básica e informe o nome de usuário e a senha de um administrador do Jira.
           basic_auth_username_missing: Nenhum nome de usuário foi informado para a autenticação básica.
-          captcha_challenge: O Jira está pedindo que este usuário resolva um CAPTCHA após tentativas de login malsucedidas. Entre no Jira em um navegador como este usuário e tente novamente.
-          forbidden: O Jira não permite este usuário ou método de autenticação. Se a autenticação básica estiver desativada no Jira, use um token de acesso pessoal.
+          captcha_challenge: O Jira solicita que este usuário resolva um CAPTCHA após tentativas de login malsucedidas. Acesse o Jira em um navegador como este usuário e tente novamente.
+          forbidden: O Jira não permite este usuário ou método de autenticação. Se a autenticação básica estiver desabilitada no Jira, use um token de acesso pessoal.
           invalid_response: O servidor neste URL não respondeu com JSON. Verifique o URL.
           invalid_url: Informe um URL válido que comece com http:// ou https://.
           jira_cloud: O Jira Cloud ainda não é compatível. A importação pode não funcionar como esperado. Prossiga por sua conta e risco.
-          no_application_access: O usuário do Jira destas credenciais não tem acesso ao aplicativo. Use as credenciais de um administrador do Jira que tenha acesso ao aplicativo.
+          no_application_access: O usuário do Jira associado a estas credenciais não tem acesso ao aplicativo. Use as credenciais de um administrador do Jira que tenha acesso ao aplicativo.
           not_administrator: O usuário do Jira destas credenciais não é um administrador do Jira. Use as credenciais de um administrador do Jira.
           not_found: O servidor neste URL não tem a API do Jira. Verifique o URL.
           not_jira: O servidor neste URL não respondeu como o Jira. Verifique o URL.
@@ -1846,7 +1846,7 @@ pt-BR:
           JiraCreateSprintsJob:
             title: Criar sprints
           JiraCreateStatusesJob:
-            title: Criar estados
+            title: Criar status
           JiraCreateTypesJob:
             title: Criar tipos
           JiraCreateUsersJob:
@@ -1856,7 +1856,7 @@ pt-BR:
           JiraFetchCustomFieldJob:
             title: Obter campos personalizados
           JiraFetchEpicChildrenJob:
-            title: Buscar filhos de épicos
+            title: Buscar itens filhos dos épicos
           JiraFetchIssueTypesJob:
             title: Obter tipos de issues
           JiraFetchPrioritiesJob:
@@ -1864,7 +1864,7 @@ pt-BR:
           JiraFetchProjectBoardsJob:
             title: Obter quadros do projeto "%{jira_project_name}"
           JiraFetchProjectComponentsJob:
-            title: Obter componentes do projeto "%{jira_project_name}"
+            title: Buscar componentes do projeto "%{jira_project_name}"
           JiraFetchProjectIssuesJob:
             title: Obter issues do projeto "%{jira_project_name}"
           JiraFetchProjectVersionsJob:
@@ -1883,7 +1883,10 @@ pt-BR:
             title: Obter metadados sobre os projetos selecionados
           JiraRevertImportJob:
             title: Revertendo esta execução de importação do Jira
-        project_identifier_taken: 'Você está tentando importar um projeto com um identificador já em uso: %{taken_identifier}. Atualize o identificador do projeto no Jira e clique em Tentar novamente.'
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
         project_variants_not_allowed: O tipo "%{type}" não permite variantes específicas de projeto. Permita-as nas configurações do tipo e tente importar novamente.
         remove_error: Uma importação do Jira não pode ser removida enquanto estiver em execução
         side_panel:
@@ -2079,40 +2082,52 @@ pt-BR:
           stage_succeeded_label: Concluída
           stages:
             '1':
-              rest_line_text: ''
               title: Obter configuração do Jira
             '10':
-              rest_line_text: Criando outras relações para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Criar outras relações
             '11':
-              rest_line_text: Criando entradas de tempo para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Criar entradas de tempo
             '12':
-              rest_line_text: Baixando anexos para mais %{projects_number} projetos
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Baixar anexos
             '2':
-              rest_line_text: Buscando componentes, issues, quadros e versões para mais %{projects_number} projetos
-              title: Buscar componentes, issues, quadros e versões do projeto
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
+              title: Buscar componentes, itens de trabalho, quadros e versões do projeto
             '3':
-              rest_line_text: ''
               title: Buscar usuários, sprints e campos personalizados
             '4':
-              rest_line_text: ''
               title: Criar usuários, grupos e associações
             '5':
-              rest_line_text: ''
-              title: Criar funções, campos personalizados, tipos, estados e prioridades
+              title: Criar funções, campos personalizados, tipos, status e prioridades
             '6':
-              rest_line_text: Criando mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Criar projetos
             '7':
-              rest_line_text: Criando categorias, versões, sprints e variantes de tipo para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
               title: Criar categorias, versões do projeto, sprints e variantes de tipo
             '8':
-              rest_line_text: Criando pacotes de trabalho para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Criar pacotes de trabalho
             '9':
-              rest_line_text: Criando relações de pai e filho para mais %{projects_number} projetos
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Criar relações de pai e filho
       test:
         basic_auth_password_invalid: Senha da autenticação básica inválida. Verifique suas credenciais na configuração.
@@ -2443,10 +2458,10 @@ pt-BR:
         label_caption: Este é o nome que ficará visível para os usuários no editor.
         result_mode_caption: Escolha o que os usuários podem fazer com o texto gerado.
         select_types: Selecionar tipos
-        temperature_caption: Substitui a temperatura padrão para esta ação.
-        temperature_caption_free_text: Substitui a temperatura padrão para esta ação. Ao salvar, ela é testada com uma solicitação curta.
-        temperature_muted_by_thinking: Não é enviada enquanto o raciocínio estiver ativado, pois o provedor do modelo não aceita uma temperatura junto com um nível de raciocínio.
-        temperature_unsupported: O modelo selecionado não permite uma temperatura personalizada.
+        temperature_caption: Substitui a temperatura padrão desta ação.
+        temperature_caption_free_text: Substitui a temperatura padrão desta ação. Ao salvar, testa essa configuração com uma solicitação curta.
+        temperature_muted_by_thinking: Não enviado porque o modo de raciocínio está ativado e o provedor do modelo não aceita o envio simultâneo de uma temperatura e de um nível de esforço de raciocínio.
+        temperature_unsupported: O modelo selecionado não permite configurar uma temperatura personalizada.
         types_caption: Adicione tipos de pacote de trabalho para os quais esta ação deve estar disponível. Todas as variantes disponíveis serão incluídas automaticamente.
         usage_scope_caption: 'Você pode limitar onde esta ação fica visível: em todos os lugares (incluindo comentários, wikis e campos personalizados), para todos os tipos de pacote de trabalho ou para determinados tipos de pacote de trabalho.'
       index:
@@ -2454,8 +2469,8 @@ pt-BR:
         description: O assistente de texto oferece aos usuários ações baseadas em LLM para ajudar a escrever, organizar e revisar o texto da descrição do pacote de trabalho. Aqui, você pode criar novas ações usando seus próprios prompts e instruções.
         label_add_action: Ação
         label_aria_add_action: Adicionar ação
-        llm_disabled_button: Ir para as configurações de LLM
-        llm_disabled_warning: As [configurações de LLM](llm_settings_url) estão desativadas. Ative os LLMs para esta instância para garantir que o assistente de texto funcione.
+        llm_disabled_button: Acessar as configurações de LLM
+        llm_disabled_warning: As [configurações de LLM](llm_settings_url) estão desabilitadas. Habilite os LLMs para esta instância para garantir que o assistente de texto funcione corretamente.
         section_title: Ações
       index_component:
         blank_slate:
@@ -2469,10 +2484,10 @@ pt-BR:
         title: Nova ação de texto
       result_modes:
         copy:
-          caption: Os usuários podem copiar o texto gerado, mas ele não substitui o texto deles.
+          caption: Os usuários podem copiar o texto gerado, mas ele não substitui o texto existente.
           label: Somente copiar
         replace:
-          caption: O texto gerado substitui o texto selecionado ou o texto inteiro, se nada estiver selecionado. Os usuários também podem copiá-lo.
+          caption: O texto gerado substitui o texto selecionado ou todo o texto, caso nada esteja selecionado. Os usuários também podem copiá-lo.
           label: Substituir texto
       row_component:
         label_actions: Menu de ações
@@ -2563,7 +2578,7 @@ pt-BR:
         failed_title: Falha na geração
         generating: Gerando…
         mentions_converted: Novas menções na sugestão da IA foram convertidas em texto simples para evitar que alguém seja notificado sem querer. Depois de clicar em Substituir, você poderá mencioná-las novamente no editor.
-        mentions_converted_copy_only: Novas menções na sugestão da IA foram convertidas em texto simples para evitar que alguém seja notificado sem querer.
+        mentions_converted_copy_only: Novas menções na sugestão da IA foram convertidas em texto simples para evitar o envio de notificações não intencionais.
         replace: Substituir
         request_failed: A solicitação falhou. Feche o resultado e tente novamente.
         selection_gone: O texto selecionado não está mais lá, então não pode ser substituído. Você ainda pode copiá-lo.
@@ -2572,7 +2587,7 @@ pt-BR:
         title: Resultado da IA
         try_again: Tentar novamente
   announcements:
-    caption: Isso também ficará visível para todos os usuários, incluindo quem não está conectado.
+    caption: Isso também ficará visível para todos os usuários, inclusive aqueles que não estiverem conectados.
     content: Conteúdo
     is_active: atualmente exibido
     is_inactive: não exibido atualmente
@@ -2621,8 +2636,8 @@ pt-BR:
         date: AAAA-MM-DD (somente data no formato ISO 8601)
         datetime: AAAA-MM-DDThh:mm:ss[.lll][+hh:mm] (qualquer data e hora compatível com a ISO 8601)
         duration: Duração ISO 8601
-      insufficient_scope: O token de acesso usado nesta solicitação não concede acesso a este recurso. Os escopos concedidos são apenas %{granted}, mas esta solicitação requer o escopo "%{required}".
-      insufficient_scope_any: O token de acesso usado nesta solicitação não concede acesso a este recurso. Os escopos concedidos são apenas %{granted}, mas esta solicitação requer um dos escopos %{accepted}.
+      insufficient_scope: O token de acesso usado nesta solicitação não concede acesso a este recurso. Ele concede apenas o(s) escopo(s) %{granted}, mas esta solicitação exige o escopo "%{required}".
+      insufficient_scope_any: 'O token de acesso usado nesta solicitação não concede acesso a este recurso. Ele concede apenas o(s) escopo(s) %{granted}, mas esta solicitação exige um dos seguintes escopos: %{accepted}.'
       invalid_content_type: CONTENT-TYPE esperado '%{content_type}' mas '%{actual}' encontrado.
       invalid_format: 'Formato inválido para a propriedade ''%{property}'': Formato esperado como ''%{expected_format}'', mas tem ''%{actual}''.'
       invalid_json: A solicitação não pôde ser analisada como JSON.

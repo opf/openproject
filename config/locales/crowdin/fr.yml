@@ -84,14 +84,14 @@ fr:
   activerecord:
     attributes:
       ai/text_action:
-        active: Actif
-        injects_type_template: Insérer un modèle de type de lot de travaux
+        active: Active
+        injects_type_template: Insérer le modèle du type de lot de travaux
         label: Libellé
         prompt: Invite
         result_mode: Résultat
         temperature: Température
-        types: Types de lot de travaux
-        usage_scope: Portée
+        types: Types de lots de travaux
+        usage_scope: Périmètre
       ai/text_transform_run:
         action: Action
         cancel_requested: Annulation demandée
@@ -491,7 +491,7 @@ fr:
         force_light_theme_contrast_caption: Utilise la version à contraste élevé du mode clair lorsque le mode de couleur automatique est sélectionné.
         header_alerts: Alertes
         header_look_and_feel: Apparence et ergonomie
-        header_search: Rechercher
+        header_search: Recherche
         impaired: Mode d'accessibilité
         increase_contrast: Augmenter le contraste
         increase_contrast_caption: Active le mode de contraste élevé pour le mode des couleurs choisi.
@@ -500,10 +500,10 @@ fr:
         require_double_click_for_inline_edit: Exiger un double-clic pour modifier les champs
         require_double_click_for_inline_edit_caption: Lorsque cette option est activée, un simple clic n'ouvre plus le champ en mode édition. Cela facilite la sélection et la copie de texte, par exemple dans la description d'un lot de travaux.
         search_mode: Mode de recherche par défaut
-        search_mode_caption: La recherche hybride ajoute aux correspondances par mot clé des lots de travaux de sens similaire. Vous pouvez toujours changer de mode pour une recherche donnée dans les filtres avancés.
+        search_mode_caption: En plus des correspondances par mot-clé, la recherche hybride propose des lots de travaux de sens proche. Vous pouvez toujours changer de mode pour une recherche donnée dans les filtres avancés.
         search_modes:
           hybrid: Hybride
-          keyword: Mot clé
+          keyword: Mot-clé
         theme: Mode de couleur
         time_format: Format d'heure
         time_zone: Fuseau horaire
@@ -706,7 +706,7 @@ fr:
           attributes:
             temperature:
               model_not_offered: n'a pas pu être testée, car le serveur LLM ne propose pas le modèle sélectionné.
-              not_allowed: ne peut pas être spécifiée, car le modèle n'autorise pas de température personnalisée.
+              not_allowed: ne peut pas être définie, car le modèle n'autorise pas de température personnalisée.
               out_of_range: doit être comprise entre %{min} et %{max}.
               rejected: n'est pas acceptée par le modèle.
               unchecked: n'a pas pu être testée, car %{reason}.
@@ -879,7 +879,7 @@ fr:
           attributes:
             base:
               archive_permission_missing_on_subprojects: Vous n'avez pas les permissions requises pour archiver tous les sous-projets. Veuillez contacter un administrateur.
-              project_initiation_request_disabled: La demande d'initiation de projet est désactivée. Elle doit être activée pour créer le lot de travaux d'artefact.
+              project_initiation_request_disabled: La demande de lancement de projet est désactivée. Elle doit être activée pour créer le lot de travaux de l'artefact.
             enabled_modules:
               dependency_missing: Le module « %{dependency} » doit également être activé car le module « %{module} » en dépend.
               format: "%{message}"
@@ -893,7 +893,7 @@ fr:
               switch_target_blank: Choisissez un type ou une variante que le projet peut utiliser.
               switch_target_identical: Le projet utilise déjà ce type ou cette variante.
               switch_target_not_in_family: Vous ne pouvez passer qu'à un autre type appartenant à la même famille
-          cannot_be_assigned_to_artefact_work_package: L'utilisateur choisi ne peut pas être affecté à des lots de travaux.
+          cannot_be_assigned_to_artefact_work_package: L'utilisateur choisi ne peut pas être assigné à des lots de travaux.
           foreign_wps_reference_version: Les lots de travaux dans les projets non-descendants font référence aux versions du projet ou de ses descendants.
         project/phase:
           attributes:
@@ -992,8 +992,8 @@ fr:
               ai_text_assistant_temperature_out_of_range: La température par défaut doit être comprise entre %{min} et %{max}.
               ai_text_assistant_temperature_rejected: Le modèle n'accepte pas cette température par défaut.
               ai_text_assistant_temperature_unchecked: La température par défaut n'a pas pu être testée, car %{reason}.
-              ai_text_assistant_thinking_rejected: Le modèle n'accepte pas cette valeur de réflexion.
-              ai_text_assistant_thinking_unchecked: La valeur de réflexion n'a pas pu être testée, car %{reason}.
+              ai_text_assistant_thinking_rejected: Le modèle n'accepte pas ce niveau de réflexion.
+              ai_text_assistant_thinking_unchecked: Le niveau de réflexion n'a pas pu être testé, car %{reason}.
               ai_text_assistant_unavailable: L'assistant de texte n'est pas disponible.
               durations_are_not_positive_numbers: Les durées doivent être des nombres positifs.
               hours_per_day_are_missing: Le nombre d'heures par jour doit être défini.
@@ -1088,7 +1088,7 @@ fr:
         work_package:
           attributes:
             assigned_to:
-              does_not_exist: La personne responsable indiquée n'existe pas.
+              does_not_exist: La personne assignée que vous avez indiquée n'existe pas.
               format: "%{message}"
             category:
               does_not_exist: La catégorie spécifiée n'existe pas.
@@ -1131,7 +1131,7 @@ fr:
             priority_id:
               only_active_priorities_allowed: doit être active.
             project_id:
-              descendants_would_cross_projects: 'ne peut pas être modifié : un ou plusieurs descendants resteraient dans un projet différent de celui de leur parent, ce qui n''est pas autorisé tant que les relations entre lots de travaux de projets différents sont désactivées.'
+              descendants_would_cross_projects: 'ne peut pas être modifié : un ou plusieurs descendants resteraient dans un projet différent de celui de leur parent, ce qui n''est pas autorisé tant que les relations entre lots de travaux de projets différents sont désactivées.'
             remaining_hours:
               cant_exceed_work: ne peut être supérieur au Travail.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: doit être vide lorsque le Travail est vide et que le % réalisé est de 100 %.
@@ -1742,12 +1742,12 @@ fr:
           basic_auth_password_missing: Aucun mot de passe n'a été saisi pour l'authentification de base.
           basic_auth_required: Le Jira Migrator nécessite l'authentification de base pour Jira %{version}. Sélectionnez l'authentification de base et saisissez le nom d'utilisateur et le mot de passe d'un compte d'administration Jira.
           basic_auth_username_missing: Aucun nom d'utilisateur n'a été saisi pour l'authentification de base.
-          captcha_challenge: Jira demande à cet utilisateur de résoudre un CAPTCHA après des tentatives de connexion infructueuses. Connectez-vous à Jira dans un navigateur avec cet utilisateur, puis réessayez.
-          forbidden: Jira n'autorise pas cet utilisateur ou cette méthode d'authentification. Si l'authentification basique est désactivée dans Jira, utilisez plutôt un jeton d'accès personnel.
+          captcha_challenge: À la suite de tentatives de connexion infructueuses, Jira demande à cet utilisateur de résoudre un CAPTCHA. Connectez-vous à Jira avec ce compte dans un navigateur, puis réessayez.
+          forbidden: Jira n'autorise pas cet utilisateur ou cette méthode d'authentification. Si l'authentification de base est désactivée dans Jira, utilisez plutôt un jeton d'accès personnel.
           invalid_response: Le serveur situé à cette URL n'a pas renvoyé de réponse au format JSON. Vérifiez l'URL.
           invalid_url: Saisissez une URL valide commençant par http:// ou https://.
           jira_cloud: Jira Cloud n'est pas encore pris en charge. L'importation risque de ne pas fonctionner comme prévu. Poursuivez à vos risques et périls.
-          no_application_access: Le compte Jira associé à ces identifiants n'a pas d'accès à l'application. Utilisez les identifiants d'un compte d'administration Jira disposant d'un accès à l'application.
+          no_application_access: L'utilisateur Jira associé à ces identifiants n'a pas accès à l'application. Utilisez les identifiants d'un administrateur Jira disposant d'un accès à l'application.
           not_administrator: Le compte Jira associé à ces identifiants n'est pas un compte d'administration Jira. Utilisez les identifiants d'un compte d'administration Jira.
           not_found: Le serveur situé à cette URL ne dispose pas d'API Jira. Vérifiez l'URL.
           not_jira: Le serveur situé à cette URL n'a pas renvoyé de réponse de type Jira. Vérifiez l'URL.
@@ -1828,7 +1828,7 @@ fr:
           JiraCreatePrioritiesJob:
             title: Créer les priorités
           JiraCreateProjectCategoriesJob:
-            title: Créer les catégories pour « %{jira_project_name} »
+            title: Créer les catégories pour « %{jira_project_name} »
           JiraCreateProjectJob:
             title: Créer le projet « %{jira_project_name} »
           JiraCreateProjectRoleJob:
@@ -1836,7 +1836,7 @@ fr:
           JiraCreateProjectTimeEntriesJob:
             title: Créer les saisies de temps pour « %{jira_project_name} »
           JiraCreateProjectTypeVariantsJob:
-            title: Créer les variantes de types pour « %{jira_project_name} »
+            title: Créer les variantes de type pour « %{jira_project_name} »
           JiraCreateProjectVersionsJob:
             title: Créer les versions pour « %{jira_project_name} »
           JiraCreateProjectWorkPackagesJob:
@@ -1864,7 +1864,7 @@ fr:
           JiraFetchProjectBoardsJob:
             title: Récupérer les tableaux du projet « %{jira_project_name} »
           JiraFetchProjectComponentsJob:
-            title: Récupérer les composants du projet « %{jira_project_name} »
+            title: Récupérer les composants du projet « %{jira_project_name} »
           JiraFetchProjectIssuesJob:
             title: Récupérer les tickets du projet « %{jira_project_name} »
           JiraFetchProjectVersionsJob:
@@ -1883,8 +1883,11 @@ fr:
             title: Récupération des métadonnées des projets sélectionnés
           JiraRevertImportJob:
             title: Annulation des modifications de cette exécution d'importation Jira
-        project_identifier_taken: 'Vous essayez d''importer un projet avec un identifiant déjà utilisé : %{taken_identifier}. Veuillez mettre à jour l''identifiant du projet dans Jira, puis cliquez sur Réessayer.'
-        project_variants_not_allowed: Le type « %{type} » n'autorise pas les variantes spécifiques au projet. Autorisez-les dans les paramètres du type, puis relancez l'importation.
+        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_keys_taken:
+          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
+          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
+        project_variants_not_allowed: Le type « %{type} » n'autorise pas les variantes propres au projet. Autorisez-les dans les paramètres du type, puis relancez l'importation.
         remove_error: Un cycle d'importation Jira ne peut pas être supprimé pendant son exécution
         side_panel:
           open_history: Ouvrir l'historique des exécutions
@@ -1948,8 +1951,8 @@ fr:
               one: "%{count} projet"
               other: "%{count} projets"
             resolutions:
-              one: "%{count} résolution"
-              other: "%{count} résolutions"
+              one: "%{count} résolution"
+              other: "%{count} résolutions"
             statuses:
               one: "%{count} statut"
               other: "%{count} statuts"
@@ -1979,7 +1982,7 @@ fr:
               label_available_data: Données à importer
               label_import_data: Importation en cours
               label_progress: Importation en cours...
-              label_resolution_statuses_explanation: Statuts supplémentaires combinant statut et résolution (par ex. « Terminé - Corrigé »)
+              label_resolution_statuses_explanation: Statuts supplémentaires combinant statut et résolution (p. ex. « Terminé - Corrigé »)
               label_sprint_explanation: Sprints contenant au moins un ticket
               label_users_import_explanation: Utilisateurs impliqués dans les projets sélectionnés (y compris les membres de groupes)
               title: Importation des données
@@ -2044,9 +2047,9 @@ fr:
                 issues: Tickets
                 logged_time: Temps consigné
                 permissions: Permissions
-                plugin_migration: Migration des extensions
+                plugin_migration: Migration des plug-ins
                 project_details: Identifiants des projets, description et versions
-                project_specific_custom_fields: Champs personnalisés spécifiques aux projets
+                project_specific_custom_fields: Champs personnalisés propres au projet
                 projects: Projets
                 relations: Relations entre les tickets
                 schemes: Schémas
@@ -2079,40 +2082,52 @@ fr:
           stage_succeeded_label: Terminé
           stages:
             '1':
-              rest_line_text: ''
               title: Récupérer la configuration de Jira
             '10':
-              rest_line_text: Création des autres relations pour %{projects_number} projets supplémentaires
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Créer les autres relations
             '11':
-              rest_line_text: Création des saisies de temps pour %{projects_number} autres projets
+              rest_line_text:
+                one: Creating time entries for %{count} more project
+                other: Creating time entries for %{count} more projects
               title: Créer les saisies de temps
             '12':
-              rest_line_text: Téléchargement des pièces jointes pour %{projects_number} autres projets
+              rest_line_text:
+                one: Downloading attachments for %{count} more project
+                other: Downloading attachments for %{count} more projects
               title: Télécharger les pièces jointes
             '2':
-              rest_line_text: Récupération des composants, des tickets, des tableaux et des versions pour %{projects_number} autres projets
+              rest_line_text:
+                one: Fetching components, issues, boards and versions for %{count} more project
+                other: Fetching components, issues, boards and versions for %{count} more projects
               title: Récupérer les composants, les tickets, les tableaux et les versions des projets
             '3':
-              rest_line_text: ''
               title: Récupérer les utilisateurs, les sprints et les champs personnalisés
             '4':
-              rest_line_text: ''
               title: Créer les utilisateurs, les groupes et les appartenances
             '5':
-              rest_line_text: ''
               title: Créer les rôles, les champs personnalisés, les types, les statuts et les priorités
             '6':
-              rest_line_text: Création de %{projects_number} autres projets
+              rest_line_text:
+                one: Creating %{count} more project
+                other: Creating %{count} more projects
               title: Créer les projets
             '7':
-              rest_line_text: Création des catégories, des versions, des sprints et des variantes de types pour %{projects_number} autres projets
-              title: Créer les catégories, les versions des projets, les sprints et les variantes de types
+              rest_line_text:
+                one: Creating categories, versions, sprints and type variants for %{count} more project
+                other: Creating categories, versions, sprints and type variants for %{count} more projects
+              title: Créer les catégories, les versions des projets, les sprints et les variantes de type
             '8':
-              rest_line_text: Création des lots de travaux pour %{projects_number} autres projets
+              rest_line_text:
+                one: Creating work packages for %{count} more project
+                other: Creating work packages for %{count} more projects
               title: Créer les lots de travaux
             '9':
-              rest_line_text: Création des relations parent-enfant pour %{projects_number} autres projets
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Créer les relations parent-enfant
       test:
         basic_auth_password_invalid: Mot de passe d'authentification de base non valide. Veuillez vérifier vos identifiants dans la configuration.
@@ -2435,64 +2450,64 @@ fr:
         success_banner: Le format de l'identifiant du lot de travaux a été mis à jour.
     text_actions:
       delete_dialog_component:
-        description: Il ne sera plus possible d'exécuter cette action dans l'éditeur de texte enrichi.
+        description: Les utilisateurs ne pourront plus exécuter cette action dans l'éditeur de texte enrichi.
         heading: Voulez-vous vraiment supprimer l'action « %{label} » ?
         title: Supprimer l'action
       form:
-        injects_type_template_caption: Si cette case est cochée, le modèle de description du type de lot de travaux est automatiquement ajouté au prompt. Le prompt doit contenir des instructions sur la manière d'utiliser le modèle.
-        label_caption: Il s'agit du nom qui sera visible dans l'éditeur.
+        injects_type_template_caption: Si cette case est cochée, le modèle de description du type de lot de travaux est automatiquement ajouté à l'invite. L'invite doit contenir des instructions indiquant comment utiliser ce modèle.
+        label_caption: Il s'agit du nom qui apparaîtra aux utilisateurs dans l'éditeur.
         result_mode_caption: Choisissez ce que les utilisateurs peuvent faire avec le texte généré.
-        select_types: Sélectionner des types
+        select_types: Sélectionner les types
         temperature_caption: Remplace la température par défaut pour cette action.
-        temperature_caption_free_text: Remplace la température par défaut pour cette action. L'enregistrement la teste avec une requête courte.
-        temperature_muted_by_thinking: Non envoyée lorsque la réflexion est activée, car le fournisseur du modèle refuse une température combinée à un niveau de réflexion.
-        temperature_unsupported: Le modèle sélectionné ne permet pas de définir une température personnalisée.
-        types_caption: Ajoutez les types de lot de travaux pour lesquels cette action doit être disponible. Toutes les variantes disponibles seront automatiquement incluses.
-        usage_scope_caption: 'Vous pouvez limiter l''endroit où cette action est visible : partout (y compris dans les commentaires, les wikis et les champs personnalisés), pour tous les types de lot de travaux ou pour certains types de lot de travaux.'
+        temperature_caption_free_text: Remplace la température par défaut pour cette action. Lors de l'enregistrement, la valeur est testée à l'aide d'une courte requête.
+        temperature_muted_by_thinking: La température n'est pas envoyée lorsque la réflexion est activée, car le fournisseur du modèle ne permet pas de la combiner avec un niveau de réflexion.
+        temperature_unsupported: Le modèle sélectionné n'autorise pas de température personnalisée.
+        types_caption: Ajoutez les types de lots de travaux pour lesquels cette action doit être disponible. Toutes les variantes disponibles seront automatiquement incluses.
+        usage_scope_caption: 'Vous pouvez limiter la visibilité de cette action : partout (y compris dans les commentaires, les wikis et les champs personnalisés), pour tous les types de lots de travaux ou pour certains types de lots de travaux.'
       index:
         assistant_details_title: Détails de l'assistant
-        description: L'assistant de texte propose des actions basées sur un LLM pour aider à rédiger, organiser et relire le texte de description des lots de travaux. Vous pouvez ici créer de nouvelles actions avec vos propres prompts et instructions.
+        description: L'assistant de texte propose aux utilisateurs des actions reposant sur un LLM pour les aider à rédiger, à organiser et à relire la description de leurs lots de travaux. Vous pouvez créer ici de nouvelles actions à partir de vos propres invites et instructions.
         label_add_action: Action
         label_aria_add_action: Ajouter une action
         llm_disabled_button: Accéder aux paramètres LLM
-        llm_disabled_warning: Les [paramètres LLM](llm_settings_url) sont désactivés. Veuillez activer les LLM pour cette instance afin de garantir le bon fonctionnement de l'assistant de texte.
+        llm_disabled_warning: Les [paramètres LLM](llm_settings_url) sont désactivés. Veuillez activer les LLM pour cette instance afin que l'assistant de texte fonctionne.
         section_title: Actions
       index_component:
         blank_slate:
           description: Ajoutez une action pour la voir ici
-          title: Aucune action configurée pour l'instant
-        disabled_warning: Toutes les actions de texte sont désactivées. L'éditeur de texte n'affichera aucune option d'action de texte.
-        label_disable_all: Tout désactiver
-        label_enable_all: Tout activer
+          title: Aucune action configurée pour le moment
+        disabled_warning: Toutes les actions de texte sont désactivées. L'éditeur de texte n'en proposera aucune.
+        label_disable_all: Désactiver tout
+        label_enable_all: Activer tout
         title: Action
       new:
         title: Nouvelle action de texte
       result_modes:
         copy:
           caption: Les utilisateurs peuvent copier le texte généré, mais celui-ci ne remplace pas leur texte.
-          label: Copie uniquement
+          label: Copier uniquement
         replace:
           caption: Le texte généré remplace le texte sélectionné, ou l'intégralité du texte si rien n'est sélectionné. Les utilisateurs peuvent également le copier.
           label: Remplacer le texte
       row_component:
-        label_actions: Menu d'actions
-        label_toggle: Basculer %{label}
+        label_actions: Menu des actions
+        label_toggle: Activer ou désactiver %{label}
         scope_specific_work_package_types:
-          one: "%{count} type de lot de travaux"
-          other: "%{count} types de lot de travaux"
+          one: "%{count} type de lot de travaux"
+          other: "%{count} types de lots de travaux"
       unchecked_reasons:
-        connection_error: le serveur LLM est injoignable
+        connection_error: il est impossible de joindre le serveur LLM
         default: le serveur LLM n'a pas donné de réponse claire
         http_404: le serveur LLM ne propose pas le modèle sélectionné
         http_408: le serveur LLM n'a pas répondu à temps
-        http_429: le serveur LLM limite les requêtes, réessayez plus tard
+        http_429: 'le serveur LLM limite le nombre de requêtes : réessayez plus tard'
         not_configured: aucun modèle n'est disponible pour l'assistant de texte
         timeout_error: le serveur LLM n'a pas répondu à temps
         unauthorized: le serveur LLM a rejeté la clé API
       usage_scopes:
-        all_work_package_types: Tous les types de lot de travaux
+        all_work_package_types: Tous les types de lots de travaux
         everywhere: Partout
-        specific_work_package_types: Types de lot de travaux spécifiques
+        specific_work_package_types: Certains types de lots de travaux
     workflows:
       blankslate:
         description: Ajoutez des statuts pour commencer à configurer les flux de travail pour ce rôle
@@ -2563,7 +2578,7 @@ fr:
         failed_title: Échec de la génération
         generating: Génération en cours...
         mentions_converted: Les nouvelles mentions de la suggestion de l'IA ont été converties en texte brut afin que personne ne reçoive de notification par erreur. Après avoir cliqué sur Remplacer, vous pourrez de nouveau mentionner ces personnes dans l'éditeur.
-        mentions_converted_copy_only: Les nouvelles mentions de la suggestion de l'IA ont été converties en texte brut afin que personne ne reçoive de notification par erreur.
+        mentions_converted_copy_only: Les nouvelles mentions figurant dans la suggestion de l'IA ont été converties en texte brut afin que personne ne reçoive de notification par erreur.
         replace: Remplacer
         request_failed: La requête a échoué. Fermez le résultat et réessayez.
         selection_gone: Le texte sélectionné n'est plus présent, il ne peut donc pas être remplacé. Vous pouvez toujours le copier.
@@ -2572,7 +2587,7 @@ fr:
         title: Résultat de l'IA
         try_again: Réessayer
   announcements:
-    caption: Ceci sera également visible par tous les utilisateurs, y compris ceux qui ne sont pas connectés.
+    caption: Cette annonce sera également visible par tous les utilisateurs, y compris ceux qui ne sont pas connectés.
     content: Contenu
     is_active: actuellement affiché
     is_inactive: actuellement non affiché
@@ -2600,8 +2615,8 @@ fr:
         emoji_reactions_activity_type_not_supported: Ce type d'activité ne prend pas en charge les réactions via émojis.
         invalid_link: Le lien sous la clé '%{key}' n'est pas valide.
         links_not_an_object: _links doit être un objet JSON.
-        pdf_export_no_template_enabled: Aucun modèle d'export PDF n'est activé pour le type de ce lot de travaux.
-        pdf_export_template_not_enabled: Le modèle d'export PDF « %{template} » n'est pas activé pour le type de ce lot de travaux.
+        pdf_export_no_template_enabled: Aucun modèle d'exportation PDF n'est activé pour le type de ce lot de travaux.
+        pdf_export_template_not_enabled: Le modèle d'exportation PDF « %{template} » n'est pas activé pour le type de ce lot de travaux.
       code_400: 'Mauvaise requête : %{message}'
       code_401: Vous devez être authentifié pour accéder à cette ressource.
       code_401_wrong_credentials: Vous n'avez pas fourni les informations d'identification correctes.
@@ -2621,7 +2636,7 @@ fr:
         date: AAAA-MM-JJ (date ISO 8601 uniquement)
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (n'importe quelle date heure compatible ISO 8601)
         duration: durée ISO 8601
-      insufficient_scope: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite la portée « %{required} ».
+      insufficient_scope: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite la portée « %{required} ».
       insufficient_scope_any: Le jeton d'accès utilisé pour cette requête ne donne pas accès à cette ressource. Il n'accorde que la ou les portées %{granted}, mais cette requête nécessite l'une des portées %{accepted}.
       invalid_content_type: CONTENT-TYPE attendu «%{content_type} » , mais est à «%{actual} ».
       invalid_format: 'Format invalide pour la propriété "%{property}" : un format de type "%{expected_format}" est requis, mais la valeur invalide "%{actual}" a été reçue.'
@@ -2959,19 +2974,19 @@ fr:
   colors:
     contrast:
       background: Arrière-plan
-      caption: Basé sur le ratio de contraste minimal WCAG AA de 4,5:1 pour le texte normal.
+      caption: Selon le ratio de contraste minimal de 4,5:1 fixé par les WCAG (niveau AA) pour le texte normal.
       dark: Mode sombre
-      description: Ces couleurs mettent en évidence des informations telles que les types et les statuts de lots de travaux dans les tableaux et les backlogs. Les aperçus montrent le rendu de votre couleur lorsqu'elle est utilisée comme texte ou comme arrière-plan dans les thèmes clair et sombre standard.
-      fail: Échec
+      description: Ces couleurs mettent en évidence des informations telles que les types et les statuts des lots de travaux dans les tableaux et les backlogs. Les aperçus montrent le rendu de votre couleur appliquée au texte ou à l'arrière-plan, dans les thèmes clair et sombre standard.
+      fail: Non conforme
       foreground: Premier plan
       light: Mode clair
-      pass: Réussi
+      pass: Conforme
       ratio: Ratio de contraste
       sample: Exemple de texte
       text: Texte
       title: Aperçu du contraste
-      used_as_background: Utilisé comme arrière-plan
-      used_as_foreground: Utilisé comme premier plan
+      used_as_background: Utilisée en arrière-plan
+      used_as_foreground: Utilisée au premier plan
       wcag_rule: WCAG 1.4.3
     edit:
       label_edit_color: Modifier la couleur
@@ -3567,7 +3582,7 @@ fr:
       capture_external_links:
         description: Prévenez les attaques d'ingénierie sociale en capturant les liens externes et en avertissant les utilisateurs avant qu'ils ne les consultent.
       custom_actions:
-        description: Les automatisations sont des raccourcis en un clic vers un ensemble d'actions prédéfinies que vous pouvez rendre disponibles sur certains lots de travaux en fonction du statut, du rôle, du type ou du projet.
+        description: Les automatisations sont des raccourcis qui lancent en un clic un ensemble d'actions prédéfinies. Vous pouvez rendre ces raccourcis disponibles pour certains lots de travaux en fonction du statut, du rôle, du type ou du projet.
         title: Automatisations
       custom_field_hierarchies:
         description: Les champs personnalisés de type hiérarchie permettent d'organiser des structures hiérarchiques dans les lots de travaux et les projets en utilisant des listes de sélection à plusieurs niveaux.
@@ -3757,7 +3772,7 @@ fr:
       heading: PDF de démo
     dialog:
       columns:
-        input_caption_gantt: Sélectionnez jusqu'à %{count} colonnes à afficher dans le diagramme. Les champs de texte long ne sont pas disponibles.
+        input_caption_gantt: Sélectionnez jusqu'à %{count} colonnes à afficher dans le diagramme. Les champs de texte long ne sont pas disponibles.
         input_caption_report: Par défaut, tous les attributs ajoutés en tant que colonnes dans la liste des lots de travaux sont sélectionnés. Les champs de texte long ne sont pas disponibles dans le tableau des attributs, mais peuvent être affichés en dessous.
         input_caption_required: Il n'est pas possible d'exporter la vue sans aucune colonne. Veuillez ajouter au moins une colonne.
         input_caption_table: Par défaut, tous les attributs ajoutés en tant que colonnes dans la liste des lots de travaux sont sélectionnés. Les champs de texte long ne sont pas disponibles dans les exportations sous forme de tableau.
@@ -3794,10 +3809,10 @@ fr:
               caption: Exporter la liste des lots de travaux dans un tableau avec les colonnes souhaitées.
               label: Tableau
         gantt_include_without_dates:
-          caption: Les lots de travaux sans date de début ni de fin sont listés avec des cellules vides dans le diagramme.
-          label: Inclure les lots de travaux sans dates
+          caption: Les lots de travaux sans date de début ni date de fin apparaissent avec des cellules vides dans le diagramme.
+          label: Inclure les lots de travaux sans date
         gantt_repeat_id:
-          caption: Les diagrammes s'étendant sur plusieurs pages affichent l'ID du lot de travaux sur chaque page.
+          caption: Lorsqu'un diagramme s'étend sur plusieurs pages, l'ID du lot de travaux figure sur chacune d'elles.
           label: Répéter l'ID du lot de travaux sur chaque page
         gantt_zoom_levels:
           caption: Sélectionnez le niveau de zoom pour les dates affichées dans le graphique.
@@ -4120,19 +4135,19 @@ fr:
         '18_1':
           new_features_list:
             line_0:
-              description: Utilisez des valeurs spécifiques au projet tout en conservant un contrôle administratif centralisé (offre Premium).
+              description: Utilisez des valeurs propres au projet tout en conservant un contrôle administratif centralisé (offre Premium).
               title: Champs personnalisés
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Trouvez des lots de travaux par leur sens, et pas seulement par mots-clés (offre Professional).
+              description: Recherchez des lots de travaux par le sens, et pas seulement par mots-clés (offre Professional).
               title: Recherche sémantique
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Visualisez les modifications du planning avec Baseline (offre Basic).
+              description: Visualisez les modifications du planning grâce à la comparaison avec la base de référence (offre Basic).
               title: Diagrammes de Gantt
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Modifiez des documents même hors ligne ; ajoutez des formules mathématiques et des blocs de code avec coloration syntaxique.
+              description: Modifiez vos documents, même hors ligne, et ajoutez-y des formules mathématiques et des blocs de code avec coloration syntaxique.
               title: Documents
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
@@ -4143,7 +4158,7 @@ fr:
               description: Migrez des données supplémentaires, notamment les story points, les rapporteurs et les votes.
               title: Jira Migrator
               url: https://www.openproject.org/docs/release-notes/18-1-0/
-          new_features_title: 'Cette version contient diverses nouvelles fonctionnalités et améliorations, notamment :
+          new_features_title: 'Cette version contient diverses nouveautés et améliorations, notamment :
 
             '
         header: Découvrez les nouvelles fonctionnalités et les mises à jour des produits.
@@ -4221,7 +4236,7 @@ fr:
         totals_removed_from_childless_work_packages: Les totaux de travail et de progression sont automatiquement supprimés pour les lots de travaux non parents avec <a href="%{href}" target="_blank">la mise à jour de la version</a>. Il s'agit d'une tâche de maintenance qui peut être ignorée.
       total_percent_complete_mode_changed_to_simple_average: Les valeurs de travail des lots de travaux enfants sont ignorées.
       total_percent_complete_mode_changed_to_work_weighted_average: Les lots de travaux enfants sans travail sont ignorés.
-      type_changed: vers le statut par défaut du type %{type}
+      type_changed: avec passage au statut par défaut du type %{type}
       unaccessable_work_package_changed: par changement vers un lot de travaux connexe
       work_package_children_changed_times: par changement vers l'enfant %{link}
       work_package_children_changed_values: en modifiant des valeurs dans le lot de travaux enfant %{link}
@@ -4246,7 +4261,7 @@ fr:
       comment_retracted: Commentaire retiré
       dates_changed: Dates modifiées
       default_attribute_written: Attributs en lecture seule écrits
-      email_html: "<strong>Par e-mail</strong> de la part de %{sender}"
+      email_html: "<strong>Par e-mail</strong> (expéditeur : %{sender})"
       forum_message_html: "<strong>Créé à partir d'un message de forum</strong> %{message_information}"
       import: Importé
       label_deleted: 'Étiquette retirée :'
@@ -5997,7 +6012,7 @@ fr:
         visibility_warning: L'ajout d'une page wiki rend son contenu visible par toutes les personnes pouvant exporter cet artefact, même si elles n'ont pas accès à la page wiki elle-même.
     page_nr_footer: Page %{page} sur %{total}
     template_artefact:
-      caption: Détails du lot de travaux rendus sous forme d'artefact PMflex.
+      caption: Détails du lot de travaux présentés sous la forme d'un artefact PMflex.
       label: Artefact PMflex
     template_attributes:
       caption: Tous les attributs présents dans le formulaire actuel, selon le modèle par défaut.
@@ -6024,7 +6039,7 @@ fr:
   permission_comment_news: Commenter les actualités
   permission_commit_access: Accès au dépôt en lecture/écriture (« commit »)
   permission_copy_projects: Dupliquer les projets
-  permission_copy_projects_explanation: Permet de copier toutes les données du projet, y compris le contenu et les pièces jointes que la personne concernée ne peut pas consulter dans le projet source. Selon le rôle dans le nouveau projet, ce rôle peut en pratique donner accès à toutes les données copiées. Il permet également de créer des projets à partir de modèles.
+  permission_copy_projects_explanation: Permet de copier toutes les données du projet, y compris le contenu et les pièces jointes que l'utilisateur ne peut pas consulter dans le projet source. En pratique, un rôle qui dispose de cette autorisation peut donner accès à toutes les données copiées, selon le rôle détenu dans le nouveau projet. Cette autorisation permet également de créer des projets à partir de modèles.
   permission_copy_work_packages: Dupliquer les lots de travaux
   permission_create_backup: Créer des sauvegardes
   permission_create_user: Créer des utilisateurs
@@ -6293,9 +6308,9 @@ fr:
       shared: Listes de projets partagées
     phase_status:
       description:
-        completed: Cela marquera également toutes les phases précédentes comme terminées.
-        in_progress: Cela terminera toutes les phases précédentes et marquera les phases futures comme non démarrées.
-        open: Cela marquera toutes les phases futures comme non démarrées.
+        completed: Toutes les phases précédentes seront également marquées comme terminées.
+        in_progress: Toutes les phases précédentes seront marquées comme terminées, et les phases futures comme non démarrées.
+        open: Toutes les phases futures seront marquées comme non démarrées.
       title:
         completed: Terminée
         in_progress: En cours
@@ -6326,10 +6341,10 @@ fr:
           no_work_package_type: La demande d'initiation de projet n'a pas pu être activée, car elle nécessite au moins un type de lot de travaux actif et ce projet n'en a pas. Veuillez ajouter au moins un type de lot de travaux à ce projet.
         export:
           description_attachment_export: L'artefact généré sera enregistré en tant que pièce jointe PDF du lot de travaux de l'artefact.
-          description_file_link_export: Le lot de travaux de l'artefact comportera un lien vers un fichier PDF stocké dans un stockage de fichiers externe. Cela nécessite un stockage de fichiers fonctionnel avec des dossiers de projet gérés automatiquement pour ce projet. Pour le moment, seuls les stockages de fichiers Nextcloud sont pris en charge.
+          description_file_link_export: Le lot de travaux de l'artefact comportera un lien vers un fichier PDF enregistré dans un espace de stockage de fichiers externe. Ce projet doit disposer d'un espace de stockage de fichiers opérationnel, avec des dossiers de projet gérés automatiquement. Pour le moment, seuls les espaces de stockage de fichiers Nextcloud sont pris en charge.
           description_file_storage_selection: Sélectionnez les espaces de stockage de fichiers externes configurés qui doivent être utilisés.
           external_file_storage: Espace de stockage de fichiers externe
-          label_artefact_export: Export de l'artefact
+          label_artefact_export: Exportation de l'artefact
           label_attachment_export: Enregistrer en tant que pièce jointe au lot de travaux
           label_file_link_export: Importer le fichier vers un espace de stockage externe et ajouter un lien vers le lot de travaux
           pdf_file_storage: Stockage de fichiers PDF
@@ -6494,14 +6509,14 @@ fr:
     status:
       button_edit: Modifier le statut
     wizard:
-      create_artefact_storage_error: Échec du stockage de l'artefact dans le stockage de fichiers
+      create_artefact_storage_error: Échec de l'enregistrement de l'artefact dans l'espace de stockage de fichiers
       create_artefact_work_package_error: Échec de la création du lot de travaux de l'artefact
       no_custom_fields_html: Ce projet n'a aucun attribut de projet activé pour l'assistant. Activez-en au moins un dans les <a href="%{link}">paramètres du projet</a>.
       no_help_text: Cet attribut n'a pas de texte d'aide défini.
       progress_label: "%{current} sur %{total}"
       sections: Sections
       sidebar_content_title: Contenu
-      success: Attributs du projet enregistrés et lot de travaux de l'artefact créé avec succès.
+      success: Les attributs de projet ont été enregistrés et le lot de travaux de l'artefact a été créé.
       title: Demande de lancement du projet
   pwa:
     offline:
@@ -6549,17 +6564,17 @@ fr:
     filter_summary:
       between: "%{field} %{operator} %{lower} et %{upper}"
       current_work_package: lot de travaux actuel
-      from: "%{field} est le %{date} ou après"
+      from: "%{field} : le %{date} ou après"
       relative:
-        ago: "%{field} : il y a %{duration}"
-        in: "%{field} : dans %{duration}"
-        in_less_than: "%{field} : dans moins de %{duration}"
-        in_more_than: "%{field} : dans plus de %{duration}"
-        less_than_ago: "%{field} : il y a moins de %{duration}"
-        more_than_ago: "%{field} : il y a plus de %{duration}"
+        ago: "%{field} : il y a %{duration}"
+        in: "%{field} : dans %{duration}"
+        in_less_than: "%{field} : dans moins de %{duration}"
+        in_more_than: "%{field} : dans plus de %{duration}"
+        less_than_ago: "%{field} : il y a moins de %{duration}"
+        more_than_ago: "%{field} : il y a plus de %{duration}"
       unavailable_filter: Filtre indisponible
       unavailable_value: Valeur indisponible
-      until: "%{field} est le %{date} ou avant"
+      until: "%{field} : le %{date} ou avant"
       with_values: "%{field} %{operator} %{values}"
       without_values: "%{field} %{operator}"
   query:
@@ -7125,7 +7140,7 @@ fr:
         confirmation_message: L'assistant de demande de lancement ne sera plus disponible pour les nouveaux projets basés sur ce modèle. Les chefs de projet et les propriétaires de projet devront configurer et remplir manuellement les informations pertinentes dans la vue d'ensemble du projet.
         heading: Désactiver cette demande de lancement de projet ?
         title: Désactiver la demande de lancement de projet
-      header_description: 'OpenProject peut générer un assistant pas à pas pour aider à remplir une demande d''initiation de projet. Vous pouvez choisir les attributs du projet à inclure et créer un artefact PDF en résultat.
+      header_description: 'OpenProject peut générer un assistant pas à pas pour aider les chefs de projet à remplir une demande de lancement de projet. Vous pouvez choisir les attributs de projet à inclure et créer ainsi un artefact PDF.
 
         '
       name:
@@ -7150,8 +7165,8 @@ fr:
           Vous avez envoyé une demande de lancement de projet pour **%{project_name}**. Elle est actuellement en attente d'examen.
           Cliquez sur le lien ci-dessous pour accéder au lot de travaux contenant votre demande.
         confirmation_email_text: Texte de l'e-mail de confirmation
-        description: Lorsqu'une personne soumet une demande d'initiation de projet, un nouveau lot de travaux est créé avec l'artefact de la demande joint sous forme de fichier PDF. Les paramètres ci-dessous définissent le type, le statut et le responsable de ce nouveau lot de travaux.
-        description_template: "**Ce lot de travaux a été créé automatiquement à l'issue du flux de travail %{wizard_name}.** Un artefact PDF contenant toutes les informations soumises a été généré et joint à ce lot de travaux à des fins de référence et d'audit. Si vous devez mettre à jour ou relancer les étapes d'initiation, vous pouvez rouvrir l'assistant à tout moment en utilisant le lien ci-dessous :\n"
+        description: Lorsqu'un utilisateur soumet une demande de lancement de projet, un nouveau lot de travaux est créé, auquel est joint l'artefact de la demande sous forme de fichier PDF. Les paramètres ci-dessous définissent le type et le statut de ce nouveau lot de travaux, ainsi que la personne qui y est assignée.
+        description_template: "**Ce lot de travaux a été créé automatiquement à l'issue du flux de travail %{wizard_name}.** Un artefact PDF contenant toutes les informations saisies a été généré et joint à ce lot de travaux à des fins de référence et d'audit. Si vous devez mettre à jour ou refaire les étapes de lancement, vous pouvez rouvrir l'assistant à tout moment à l'aide du lien ci-dessous :\n"
         send_confirmation_email: Envoyer un e-mail de confirmation à l'utilisateur qui a soumis la demande de lancement du projet
         status_when_submitted: Statut lors de l'envoi
         status_when_submitted_caption: Le statut que le lot de travaux généré prendra une fois la demande envoyée.
@@ -7159,7 +7174,7 @@ fr:
         work_package_comment_caption: Le responsable sélectionné ci-dessus sera automatiquement @mentionné dans le commentaire.
         work_package_comment_default: Une demande de lancement de projet pour **%{project_name}** a été envoyée et est en attente d'examen.
         work_package_type: Type de lot de travaux
-        work_package_type_caption: Le type de lot de travaux à utiliser pour stocker l'artefact terminé.
+        work_package_type_caption: Type de lot de travaux à utiliser pour stocker l'artefact terminé.
       wizard_status_button:
         project_creation_wizard: Ouvrir l'assistant de création de projet
         project_initiation_request: Ouvrir la demande de lancement du projet
@@ -7200,9 +7215,9 @@ fr:
         label_built_in_attribute_actions: Actions d'attributs intégrés
       custom_field_row_component:
         label_user_custom_field_actions: Actions des attributs de l'utilisateur
-      label_open_move_to_section_dialog: Déplacer vers la section…
+      label_open_move_to_section_dialog: Déplacer vers la section...
       move_to_section_dialog_component:
-        description_html: Déplacer <strong>%{name}</strong> de <strong>%{section}</strong> vers une autre section.
+        description_html: Déplacez <strong>%{name}</strong> de la section <strong>%{section}</strong> vers une autre section.
         title: Déplacer vers la section
       show_component:
         label_add_attribute: Ajouter un attribut d'utilisateur
@@ -7333,8 +7348,8 @@ fr:
         <br>
         <strong>Remarque</strong> : les valeurs héritées (par exemple, des enfants ou des relations) s'appliquent toujours.
       used_by_workflows:
-        one: Ce statut est utilisé par %{count} flux de travail.
-        other: Ce statut est utilisé par %{count} flux de travail.
+        one: Ce statut est utilisé par %{count} flux de travail.
+        other: Ce statut est utilisé par %{count} flux de travail.
       view_workflows_button: Afficher les flux de travail
     index:
       could_not_be_moved: Impossible de déplacer le statut.
@@ -7346,8 +7361,8 @@ fr:
       no_results_title_text: Aucun statut de lots de travaux pour le moment.
       status_actions: Actions sur le statut
       workflows_count:
-        one: "%{count} flux de travail"
-        other: "%{count} flux de travail"
+        one: "%{count} flux de travail"
+        other: "%{count} flux de travail"
   support:
     array:
       sentence_connector: et
@@ -7568,8 +7583,8 @@ fr:
           type: Voici les champs que les membres du projet voient lors de la création ou de la modification d'un lot de travaux de ce type. Vous pouvez désactiver les champs que vous souhaitez masquer.
           variant: Voici les champs que les membres du projet voient lors de la création ou de la modification d'un lot de travaux de cette variante. Vous pouvez désactiver les champs que vous souhaitez masquer.
         new:
-          type: Voici les champs que voient les membres du projet lorsqu'ils créent ou modifient un lot de travaux de ce type. Vous pouvez choisir de désactiver les champs que vous souhaitez masquer.
-          variant: Voici les champs que voient les membres du projet lorsqu'ils créent ou modifient un lot de travaux de cette variante. Vous pouvez choisir de désactiver les champs que vous souhaitez masquer.
+          type: Voici les champs que voient les membres du projet lorsqu'ils créent ou modifient un lot de travaux de ce type. Vous pouvez désactiver ceux que vous souhaitez masquer.
+          variant: Voici les champs que voient les membres du projet lorsqu'ils créent ou modifient un lot de travaux de cette variante. Vous pouvez désactiver ceux que vous souhaitez masquer.
       pdf: Choisissez les modèles PDF disponibles lors de la génération du PDF des lots de travaux qui utilisent ces paramètres. Chaque modèle définit la mise en page et les attributs qui apparaissent dans le PDF. Le premier modèle de la liste est le modèle par défaut.
       project_attributes: Choisissez les attributs de projet qui apparaissent dans les lots de travaux. Les membres du projet disposant de l'autorisation nécessaire peuvent les consulter et les modifier dans l'onglet Attributs du projet du lot de travaux.
       projects:
@@ -7703,13 +7718,13 @@ fr:
           file_link:
             caption: Le PDF généré est chargé dans l'espace de stockage Nextcloud du projet, géré automatiquement, puis un lien vers ce fichier est ajouté au lot de travaux. Les lots de travaux des projets dépourvus d'un tel espace de stockage sont ignorés.
             label: Importer le fichier dans un espace de stockage externe et ajouter au lot de travaux un lien vers ce fichier
-          intro: Générer automatiquement un artefact PDF d'un lot de travaux de ce type chaque fois que son statut change.
-          invalid_mode: Mode d'export d'artefact non valide.
-          label: Export automatique d'artefacts
+          intro: Générez automatiquement un artefact PDF chaque fois qu'un lot de travaux de ce type change de statut.
+          invalid_mode: Mode d'exportation d'artefact non valide.
+          label: Exportation automatique des artefacts
           off_mode:
             caption: Aucun fichier PDF n'est généré automatiquement.
             label: Désactivé
-          section_title: Export automatique d'artefacts
+          section_title: Exportation automatique des artefacts
           unavailable: indisponible, aucun espace de stockage Nextcloud géré automatiquement n'est configuré
         pdf_export_templates:
           actions:
@@ -7757,8 +7772,8 @@ fr:
         query_group_label: Tableau des lots de travaux associés
         query_summary:
           baseline:
-            between: Modifications entre %{from} et %{to}
-            since: Modifications depuis %{time}
+            between: 'Modifications entre : %{from} et %{to}'
+            since: 'Modifications depuis : %{time}'
           unavailable: Configuration indisponible
         remove_attribute: Retirer de la section
         rename_group: Renommer la section
@@ -8401,7 +8416,7 @@ fr:
         other: Vous ne pouvez pas supprimer %{count} descendants, car vous ne disposez pas des autorisations nécessaires dans %{projects}. Ils seront conservés, mais toutes les relations hiérarchiques correspondantes seront retirées.
     bulk_move_dialog:
       descendants_choice:
-        heading: Les lots de travaux sélectionnés ont des descendants. Voulez-vous également les déplacer ?
+        heading: Les lots de travaux sélectionnés ont des descendants. Voulez-vous également les déplacer ?
         self_only_label: Déplacer uniquement les lots de travaux sélectionnés
     datepicker_modal:
       banner:
@@ -8618,16 +8633,16 @@ fr:
       unsupported_for_multiple_projects: La fonction de déplacement/copie en bloc n'est pas prise en charge pour les lots de travaux provenant de plusieurs projets
     move_dialog:
       descendants_choice:
-        heading: Ce lot de travaux a des descendants. Voulez-vous également les déplacer ?
+        heading: Ce lot de travaux a des descendants. Voulez-vous également les déplacer ?
         self_only_label: Déplacer uniquement ce lot de travaux
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Les lots de travaux enfants resteront dans leur projet actuel, mais conserveront celui-ci comme parent.
-        title: Déplacer également tous les descendants ?
+        self_only_caption: Les lots de travaux enfants resteront dans leur projet actuel, mais ce lot de travaux restera leur parent.
+        title: Déplacer également tous les descendants ?
         with_descendants_caption: Les lots de travaux enfants seront également déplacés vers le nouveau projet.
         with_descendants_label: Inclure tous les descendants
       permission_banner: Seuls les lots de travaux que vous avez l'autorisation de modifier seront déplacés. Les autres resteront dans le projet actuel.
-      same_project_required_notice: 'Les relations entre lots de travaux de projets différents sont désactivées : tous les descendants seront donc déplacés également. Le déplacement échouera si vous n''avez pas l''autorisation de tous les déplacer.'
+      same_project_required_notice: Les relations entre lots de travaux de projets différents étant désactivées, tous les descendants seront également déplacés. L'opération échouera si vous n'avez pas l'autorisation de tous les déplacer.
     sharing:
       missing_workflow_warning:
         link_message: Configurez les flux de travail dans l'administration.

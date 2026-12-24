@@ -351,7 +351,7 @@ pl:
   meeting:
     agenda_sorting:
       change: Zmień tryb sortowania
-      current_mode: 'Bieżący tryb: %{mode}.'
+      current_mode: Obecnie w trybie %{mode}.
       invalid_reaction: Na punkty planu spotkania można głosować tylko za albo przeciw.
       manual: Ręczny
       manual_description: Możesz ręcznie ustawić punkty planu spotkania w dowolnej żądanej kolejności, przeciągając je w górę lub w dół i upuszczając w wybranym miejscu.

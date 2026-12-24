@@ -1883,7 +1883,10 @@ da:
             title: Henter metadata om de valgte projekter
           JiraRevertImportJob:
             title: Tilbagefører denne importkørsel fra Jira
-        project_identifier_taken: 'Du forsøger at importere et projekt med et id, der allerede er i brug: %{taken_identifier}. Ret projektets id i Jira, og klik så på Prøv igen.'
+        project_identifier_taken_by_project: 'Du forsøger at importere et projekt med et id, der allerede er i brug: %{taken_identifier}. Slet projektet "%{project_name}", og klik så på Prøv igen.'
+        project_keys_taken:
+          one: 'Nøglen til dette Jira-projekt bruges allerede som projekt-id i OpenProject: %{projects}. Ret nøglen i Jira, slet det OpenProject-projekt, der har id''et, eller fravælg projektet, og klik så på Prøv igen.'
+          other: 'Nøglerne til disse Jira-projekter bruges allerede som projekt-id''er i OpenProject: %{projects}. Ret nøglerne i Jira, slet de OpenProject-projekter, der har id''erne, eller fravælg projekterne, og klik så på Prøv igen.'
         project_variants_not_allowed: Typen "%{type}" tillader ikke projektspecifikke varianter. Tillad dem i typens indstillinger, og prøv importen igen.
         remove_error: En importkørsel fra Jira kan ikke fjernes, mens den kører
         side_panel:
@@ -2079,40 +2082,52 @@ da:
           stage_succeeded_label: Fuldført
           stages:
             '1':
-              rest_line_text: ''
               title: Hent Jira-konfiguration
             '10':
-              rest_line_text: Opretter andre relationer for %{projects_number} projekter mere
+              rest_line_text:
+                one: Creating other relations for %{count} more project
+                other: Creating other relations for %{count} more projects
               title: Opret andre relationer
             '11':
-              rest_line_text: Opretter tidsregistreringer for %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter tidsregistreringer for %{count} projekt mere
+                other: Opretter tidsregistreringer for %{count} projekter mere
               title: Opret tidsregistreringer
             '12':
-              rest_line_text: Henter vedhæftede filer for %{projects_number} projekter mere
+              rest_line_text:
+                one: Henter vedhæftede filer for %{count} projekt mere
+                other: Henter vedhæftede filer for %{count} projekter mere
               title: Hent vedhæftede filer
             '2':
-              rest_line_text: Henter komponenter, sager, tavler og versioner for %{projects_number} projekter mere
+              rest_line_text:
+                one: Henter komponenter, sager, tavler og versioner for %{count} projekt mere
+                other: Henter komponenter, sager, tavler og versioner for %{count} projekter mere
               title: Hent projekternes komponenter, sager, tavler og versioner
             '3':
-              rest_line_text: ''
               title: Hent brugere, sprints og brugerdefinerede felter
             '4':
-              rest_line_text: ''
               title: Opret brugere, grupper og medlemskaber
             '5':
-              rest_line_text: ''
               title: Opret roller, brugerdefinerede felter, typer, statusser og prioriteter
             '6':
-              rest_line_text: Opretter %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter %{count} projekt mere
+                other: Opretter %{count} projekter mere
               title: Opret projekter
             '7':
-              rest_line_text: Opretter kategorier, versioner, sprints og typevarianter for %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter kategorier, versioner, sprints og typevarianter for %{count} projekt mere
+                other: Opretter kategorier, versioner, sprints og typevarianter for %{count} projekter mere
               title: Opret kategorier, projektversioner, sprints og typevarianter
             '8':
-              rest_line_text: Opretter arbejdspakker for %{projects_number} projekter mere
+              rest_line_text:
+                one: Opretter arbejdspakker for %{count} projekt mere
+                other: Opretter arbejdspakker for %{count} projekter mere
               title: Opret arbejdspakker
             '9':
-              rest_line_text: Opretter relationer mellem overordnede og underordnede for %{projects_number} projekter mere
+              rest_line_text:
+                one: Creating parent-child relations for %{count} more project
+                other: Creating parent-child relations for %{count} more projects
               title: Opret relationer mellem overordnede og underordnede
       test:
         basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér loginoplysningerne i konfigurationen.
@@ -3196,8 +3211,8 @@ da:
       visible_on_user_card:
         all: Når feltet er markeret, vises værdien på brugerens informationskort, når man holder musen over en bruger i programmet.
     is_enabled_globally: Er aktiveret globalt
-    is_optional: This field is optional
-    is_required: This field is required
+    is_optional: Feltet er valgfrit
+    is_required: Feltet er obligatorisk
     multi_value_more:
       other: og %{count} mere
     no_results_title_text: Der er i øjeblikket ingen brugerdefinerede felter.

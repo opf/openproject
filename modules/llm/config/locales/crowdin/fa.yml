@@ -36,7 +36,7 @@ fa:
         raw_metadata: فراداده
         external: نام مدل
       semantic_index:
-        automatic_updates: به‌روزرسانی خودکار
+        automatic_updates: Enable automatic indexing
         batch_size: اندازه دسته
         context_token_length: طول زمینه
         description: توضیحات
@@ -109,9 +109,10 @@ fa:
         none: هیچ‌کدام
         stored: ذخیره‌شده
       box:
-        empty_description: برای اتصال OpenProject به یک سرور LLM، یک ارائه‌دهنده خدمات استنتاج اضافه کنید.
-        empty_title: هنوز ارائه‌دهنده‌ای برای خدمات استنتاج اضافه نشده است
-        new: ارائه‌دهنده جدید
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: ارائه‌دهندگان خدمات استنتاج
       destroy:
         description: تنظیمات ذخیره‌شده این ارائه‌دهنده، از جمله کلید API و فهرست مدل‌های آن، حذف می‌شوند. این کار بازگشت‌پذیر نیست.
@@ -214,17 +215,29 @@ fa:
       toggle_automatic_indexing:
         disabled: نمایه‌سازی خودکار «%{title}» غیرفعال شد.
         enabled: نمایه‌سازی خودکار «%{title}» فعال شد.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: ابتدا در همین بخش قابلیت‌های LLM را فعال و به یک ارائه‌دهنده خدمات استنتاج متصل کنید.
       form:
         env_applied: متغیرهای محیطی در %{time} اعمال شدند. در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده، دوباره اعمال می‌شوند.
         env_changed: متغیرهای محیطی از زمان اعمال آن‌ها در %{time} تغییر کرده‌اند. مقادیر جدید در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده اعمال می‌شوند.
         env_pending: یک ارائه‌دهنده خدمات استنتاج در متغیرهای محیطی تعریف شده است، اما این متغیرها هنوز اعمال نشده‌اند. در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده اعمال می‌شوند.
         label_connecting: در حال برقراری ارتباط با سرور LLM…
-        llm_features_enabled_caption: با خاموش کردن این گزینه، همه قابلیت‌های هوش مصنوعی مبتنی بر LLM از کار می‌افتند. تنظیمات ارائه‌دهندگان خدمات استنتاج حفظ می‌شوند.
         llm_features_enabled_caption_env: تا زمانی که این گزینه از طریق متغیرهای محیطی تنظیم می‌شود، تغییر آن در اینجا امکان‌پذیر نیست.
-        server_group: سرور
       header_description: OpenProject را به سرور LLM متصل کنید و مدل‌های ارائه‌شده آن را بررسی کنید.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: ارائه‌دهندگان خدمات استنتاج
         models: مدل‌ها
@@ -338,6 +351,7 @@ fa:
       new:
         description: نام مدلی را که این سرور می‌تواند استفاده کند ولی در فهرستش اعلام نمی‌کند وارد کنید و قابلیت‌های آن را مشخص کنید.
         title: افزودن مدل
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: فهرست مدل‌ها تازه‌سازی نشد. بررسی کنید که سرور LLM همچنان در دسترس باشد.
         success: فهرست مدل‌ها تازه‌سازی شد.

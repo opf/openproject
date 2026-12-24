@@ -36,7 +36,7 @@ zh-TW:
         raw_metadata: 中繼資料
         external: 模型名稱
       semantic_index:
-        automatic_updates: Automatic updates
+        automatic_updates: Enable automatic indexing
         batch_size: Batch size
         context_token_length: 上下文長度
         description: 描述
@@ -108,9 +108,10 @@ zh-TW:
         none: 無
         stored: 已儲存
       box:
-        empty_description: 新增推論提供者，將 OpenProject 連接到 LLM 伺服器。
-        empty_title: 尚無推論提供者
-        new: 新增提供者
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: 推論提供者
       destroy:
         description: 其已儲存的設定（包括 API 金鑰）及模型清單將被移除。此動作無法復原。
@@ -210,17 +211,29 @@ zh-TW:
       toggle_automatic_indexing:
         disabled: Automatic indexing of "%{title}" was disabled.
         enabled: Automatic indexing of "%{title}" was enabled.
+    semantic_searches:
+      show:
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: LLM 功能需要先開啟並連接到推論提供者。請先在此完成設定。
       form:
         env_applied: 環境變數已於 %{time} 套用。下次資料庫種子初始化時會再次套用。
         env_changed: 環境變數自 %{time} 套用後已有變更。新值將在下次資料庫種子初始化時生效。
         env_pending: 環境變數已設定推論提供者，但尚未套用。下次資料庫種子初始化時會套用。
         label_connecting: 正在連線至 LLM 伺服器…
-        llm_features_enabled_caption: 關閉後，所有由 LLM 驅動的 AI 功能都將停止運作。推論提供者會保留。
         llm_features_enabled_caption_env: 由環境設定時，此開關將保持鎖定。
-        server_group: 伺服器
       header_description: 將 OpenProject 連接到 LLM 伺服器，並檢視它提供的模型。
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: 推論提供者
         models: 模型
@@ -334,6 +347,7 @@ zh-TW:
       new:
         description: 為此伺服器可使用但未公告的模型命名，並描述它的能力。
         title: 新增模型
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: 無法重新整理模型清單。請檢查 LLM 伺服器是否仍可連線。
         success: 已重新整理模型清單。
