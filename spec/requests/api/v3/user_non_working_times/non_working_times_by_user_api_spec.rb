@@ -37,7 +37,7 @@ RSpec.describe API::V3::UserNonWorkingTimes::NonWorkingTimesByUserAPI do
   let(:headers) { { "CONTENT_TYPE" => "application/json" } }
 
   let!(:non_working_time_last_year) { create(:user_non_working_time, user: target_user, start_date: 1.year.ago.to_date) }
-  let!(:non_working_time) { create(:user_non_working_time, user: target_user, start_date: Date.tomorrow) }
+  let!(:non_working_time) { create(:user_non_working_time, user: target_user, start_date: Date.current) }
 
   describe "GET /api/v3/users/:user_id/non_working_times" do
     let(:path) { api_v3_paths.user_non_working_times(target_user.id) }
@@ -60,7 +60,7 @@ RSpec.describe API::V3::UserNonWorkingTimes::NonWorkingTimesByUserAPI do
     context "with own user" do
       let(:own_user) { create(:user) }
       let!(:own_time_last_year) { create(:user_non_working_time, user: own_user, start_date: 1.year.ago.to_date) }
-      let!(:own_time) { create(:user_non_working_time, user: own_user, start_date: Date.tomorrow + 1.week) }
+      let!(:own_time) { create(:user_non_working_time, user: own_user, start_date: Date.current) }
 
       current_user { own_user }
 
@@ -78,7 +78,7 @@ RSpec.describe API::V3::UserNonWorkingTimes::NonWorkingTimesByUserAPI do
     context "with 'me' as the user ID" do
       let(:own_user) { create(:user) }
       let!(:own_time_last_year) { create(:user_non_working_time, user: own_user, start_date: 1.year.ago.to_date) }
-      let!(:own_time) { create(:user_non_working_time, user: own_user, start_date: Date.tomorrow + 1.week) }
+      let!(:own_time) { create(:user_non_working_time, user: own_user, start_date: Date.current) }
 
       current_user { own_user }
 
