@@ -46,7 +46,7 @@ RSpec.describe "Moving a meeting agenda item to a section", :skip_csrf, type: :r
   current_user { user }
 
   it "moves a series backlog item into the occurrence, streaming its attachments", :aggregate_failures do
-    post move_to_section_project_meeting_agenda_item_path(project, template, backlog_item),
+    post move_to_section_project_meeting_agenda_item_path(project, occurrence, backlog_item),
          params: { meeting_agenda_item: { meeting_section_id: occurrence_section.id } },
          headers: { "Accept" => "text/vnd.turbo-stream.html" }
 

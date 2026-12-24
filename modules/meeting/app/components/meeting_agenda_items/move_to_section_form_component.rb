@@ -33,12 +33,13 @@ module MeetingAgendaItems
     include OpTurbo::Streamable
     include OpPrimer::ComponentHelpers
 
-    def initialize(meeting:, agenda_item:, collapsed:)
+    def initialize(meeting:, agenda_item:, collapsed:, base_errors: nil)
       super
 
       @meeting = meeting
       @agenda_item = agenda_item
       @collapsed = collapsed
+      @base_errors = base_errors
     end
   end
 end
