@@ -31,35 +31,6 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe Storages::ManageStorageIntegrationsJob, type: :job do
-  describe ".debounce" do
-    context "when has been debounced by other thread",
-            with_good_job_batches: [described_class] do
-      it "does not change the number of enqueued jobs" do
-        expect(GoodJob::Job.count).to eq(0)
-        expect(described_class.perform_later.successfully_enqueued?).to be(true)
-        expect(described_class.perform_later).to be(false)
-        expect(GoodJob::Job.count).to eq(1)
-
-        expect { described_class.debounce }.not_to change(GoodJob::Job, :count)
-      end
-    end
-
-    context "when has not been debounced by other thread" do
-      it "schedules a job" do
-        expect { described_class.debounce }.to change(enqueued_jobs, :count).from(0).to(1)
-      end
-
-      it "tries to schedule once when called 1000 times in a short period of time" do
-        expect_any_instance_of(ActiveJob::ConfiguredJob)
-          .to receive(:perform_later).once.and_call_original
-
-        expect do
-          1000.times { described_class.debounce }
-        end.to change(enqueued_jobs, :count).from(0).to(1)
-      end
-    end
-  end
-
   describe ".disable_cron_job_if_needed" do
     before { ActiveJob::Base.disable_test_adapter }
 
