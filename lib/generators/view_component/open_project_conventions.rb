@@ -43,6 +43,22 @@ module ViewComponent
       [*class_path, destination_file_name].map { |name| autoloaded_constant(name) }
     end
 
+    # The component generator calls this before it writes any files.
+    def class_collisions(*)
+      super
+      reject_registered_identifier if stimulus? && behavior == :invoke
+    end
+
+    # The dynamic loader skips identifiers that are already registered, so the
+    # markup would connect to the existing controller instead of the new one.
+    def reject_registered_identifier
+      return unless Rails.root.join("frontend/src/stimulus/setup.ts").read.match?(/preregister\(\s*'#{stimulus_controller}'/)
+
+      raise ::Rails::Generators::Error,
+            "The Stimulus identifier '#{stimulus_controller}' is already registered in setup.ts. " \
+            "Choose another name or generate the component without --stimulus."
+    end
+
     # The gem checks this name for collisions with existing classes.
     def component_class_name
       component_constants.join("::")

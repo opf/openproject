@@ -190,21 +190,25 @@ RSpec.describe ViewComponent::Generators::ComponentGenerator do
         .to include('<div data-controller="generator-examples--status-badge">')
     end
 
-    it "warns if the identifier is already registered" do
-      expect { described_class.start(%w[pattern_input --stimulus], destination_root: destination.to_s) }
-        .to output(/warning.*pattern-input is already registered in setup\.ts/).to_stdout
+    it "rejects an identifier that is already registered" do
+      expect { described_class.start(%w[pattern_input --stimulus], destination_root: destination.to_s, debug: true) }
+        .to raise_error(Rails::Generators::Error, /'pattern-input' is already registered in setup\.ts/)
+      expect(generated_files).to be_empty
     end
 
-    it "warns if the Stimulus generator runs on its own" do
+    it "rejects a registered identifier if the Stimulus generator runs on its own" do
       require "generators/view_component/stimulus/stimulus_generator"
 
-      expect { ViewComponent::Generators::StimulusGenerator.start(%w[pattern_input], destination_root: destination.to_s) }
-        .to output(/warning.*pattern-input is already registered in setup\.ts/).to_stdout
+      expect do
+        ViewComponent::Generators::StimulusGenerator.start(%w[pattern_input], destination_root: destination.to_s, debug: true)
+      end.to raise_error(Rails::Generators::Error, /'pattern-input' is already registered in setup\.ts/)
+      expect(generated_files).to be_empty
     end
 
-    it "does not warn if the identifier is available" do
-      expect { described_class.start(%w[generator_example --stimulus], destination_root: destination.to_s) }
-        .not_to output(/already registered/).to_stdout
+    it "allows a registered identifier without a controller" do
+      run_generator("pattern_input")
+
+      expect(generated_files).to include("app/components/pattern_input_component.rb")
     end
 
     it "keeps the controller when the component is destroyed" do

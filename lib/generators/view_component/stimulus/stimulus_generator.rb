@@ -46,19 +46,11 @@ module ViewComponent
         # whether it already belonged to another part of the application.
         return say_status(:keep, controller_path, :yellow) if behavior == :revoke
 
+        reject_registered_identifier
         template "component.controller.ts", controller_path
-        warn_about_registered_identifier
       end
 
       private
-
-      # The dynamic loader skips identifiers that are already registered.
-      def warn_about_registered_identifier
-        return unless Rails.root.join("frontend/src/stimulus/setup.ts").read.match?(/preregister\(\s*'#{stimulus_controller}'/)
-
-        say_status(:warning, "#{stimulus_controller} is already registered in setup.ts, so this controller never loads. " \
-                             "Rename the controller and its data-controller value.", :red)
-      end
 
       def controller_path
         File.join(CONTROLLERS_PATH, *class_path.map(&:dasherize), "#{file_name.dasherize}.controller.ts")
