@@ -32,8 +32,8 @@ See COPYRIGHT and LICENSE files for more details.
        aria: { label: @label },
        tabindex: 0,
        style: "max-height: min(75vh, 48rem); overflow-y: auto; overflow-anchor: none; scrollbar-gutter: stable",
-       data: { virtual_list_target: "viewport" },
-       list_arguments: { role: :list, data: { virtual_list_target: "list" } }
+       data: { virtual_viewport: true },
+       list_arguments: { role: :list, data: { virtual_rows: true } }
      )
    ) do |box| %>
   <% items.each_with_index do |item, i| %>
@@ -46,16 +46,15 @@ See COPYRIGHT and LICENSE files for more details.
 <% if @fragment %>
   <%= rows %>
 <% else %>
-  <section
-    data-controller="virtual-list"
-    data-action="turbo:morph-element->virtual-list#refresh:self"
-    data-virtual-list-src-value="<%= @src %>"
-    data-virtual-list-count-value="<%= @count %>"
-    data-virtual-list-page-size-value="<%= OpPrimer::VirtualListComponent::PAGE_SIZE %>">
-    <div class="d-flex flex-wrap flex-items-center flex-justify-between mb-2" style="gap: 0.5rem">
+  <op-virtual-list
+    class="d-block"
+    src="<%= @src %>"
+    count="<%= @count %>"
+    page-size="<%= OpPrimer::VirtualListComponent::PAGE_SIZE %>">
+    <div data-virtual-controls class="d-flex flex-wrap flex-items-center flex-justify-between mb-2" style="gap: 0.5rem">
       <div>
         <%= render(Primer::Beta::Heading.new(tag: @heading_tag, font_size: 4)) { @label } %>
-        <span class="color-fg-muted text-small" data-virtual-list-target="stats" data-unit="<%= t(".unit") %>" data-loading="<%= t(:label_loading) %>">
+        <span class="color-fg-muted text-small" data-virtual-stats data-unit="<%= t(".unit") %>" data-loading="<%= t(:label_loading) %>">
           <%= t(".initial", size: items.size) %>
         </span>
       </div>
@@ -64,22 +63,22 @@ See COPYRIGHT and LICENSE files for more details.
           <%= render(
                 Primer::Beta::Button.new(
                   size: :small,
-                  data: { action: "virtual-list#jump", virtual_list_index_param: index }
+                  data: { virtual_jump: index }
                 )
               ) { button_label } %>
         <% end %>
       </div>
     </div>
-    <div data-virtual-list-target="error" role="alert" hidden>
+    <div data-virtual-error role="alert" hidden>
       <%= t(".error") %>
-      <%= render(Primer::Beta::Button.new(size: :small, data: { action: "virtual-list#retry" })) { t(".retry") } %>
+      <%= render(Primer::Beta::Button.new(size: :small, data: { virtual_retry: true })) { t(".retry") } %>
     </div>
-    <template data-virtual-list-target="placeholder">
+    <template data-virtual-placeholder>
       <li aria-hidden="true" class="Box-row">
         <%= render(Primer::Alpha::SkeletonBox.new(width: "30%", height: "1rem", mb: 2)) %>
         <%= render(Primer::Alpha::SkeletonBox.new(width: "75%", height: "1rem")) %>
       </li>
     </template>
     <%= rows %>
-  </section>
+  </op-virtual-list>
 <% end %>

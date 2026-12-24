@@ -153,7 +153,7 @@ RSpec.describe Backlogs::BacklogController do
           expect(response).to be_successful
           expect(assigns(:work_packages_by_backlog_id)[backlog_bucket.id]).to eq([bucket_work_package])
           expect(assigns(:work_packages_by_backlog_id)[nil].to_a.size).to eq(1)
-          expect(response.body).to include('data-virtual-list-count-value="2"')
+          expect(response.body).to have_css('op-virtual-list[count="2"][page-size="1"][src]')
           expect(response.body).to include('aria-setsize="2"')
         end
       end
