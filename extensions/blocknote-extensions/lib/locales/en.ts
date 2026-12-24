@@ -128,6 +128,8 @@ export const en = {
       },
       'options': {
         'menuAriaLabel': 'Options for {{attribute}} of work package {{id}}',
+        'changeDisplay': 'Change what is shown',
+        'changeDisplayAriaLabel': 'Change what is shown: {{display}}',
         'removeAriaLabel': 'Remove work package attribute',
         'selectedDescription': '{{attribute}} of work package {{id}}',
         'selectedValueDescription': '{{attribute}} of work package {{id}}: {{value}}'

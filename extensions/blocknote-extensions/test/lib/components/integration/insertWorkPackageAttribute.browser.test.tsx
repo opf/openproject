@@ -455,7 +455,7 @@ describe('Insert work package attribute', () => {
     await userEvent.click(insertAttributeButton());
 
     await userEvent.click(page.getByRole('button', { name: 'In progress' }));
-    await userEvent.click(page.getByRole('menuitem', { name: 'Change size: Value' }));
+    await userEvent.click(page.getByRole('menuitem', { name: 'Change what is shown: Value' }));
     await expect.element(page.getByRole('menuitemradio', { name: 'Value', exact: true })).toHaveAttribute('aria-checked', 'true');
     await userEvent.click(page.getByRole('menuitemradio', { name: 'Label', exact: true }));
 
@@ -835,7 +835,7 @@ describe('Insert work package attribute', () => {
       await userEvent.click(insertAttributeButton());
 
       await userEvent.click(page.getByText('Kick-off'));
-      await userEvent.click(page.getByRole('menuitem', { name: /^Change size/ }));
+      await userEvent.click(page.getByRole('menuitem', { name: /^Change what is shown/ }));
       await userEvent.click(page.getByRole('menuitemradio', { name: 'Label + value' }));
 
       await expect.element(page.getByText('Description', { exact: true })).toBeVisible();

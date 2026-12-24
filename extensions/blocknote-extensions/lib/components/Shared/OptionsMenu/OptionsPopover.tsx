@@ -25,6 +25,8 @@ export interface OptionsPopoverProps {
   link?:OpenLink;
   activeSize:string;
   sizeLabel:string;
+  changeSizeLabel:string;
+  changeSizeAriaLabel:string;
   sizeGroups:SizeGroup[];
   removeAriaLabel:string;
   anchorEl?:HTMLElement | null;
@@ -98,6 +100,8 @@ export const OptionsPopover = ({
   link,
   activeSize,
   sizeLabel,
+  changeSizeLabel,
+  changeSizeAriaLabel,
   sizeGroups,
   removeAriaLabel,
   anchorEl,
@@ -208,8 +212,8 @@ export const OptionsPopover = ({
           ref={setSizeButtonEl}
           role="menuitem"
           tabIndex={-1}
-          title={t('options.changeSize')}
-          aria-label={t('options.changeSizeAriaLabel', { size: sizeLabel })}
+          title={changeSizeLabel}
+          aria-label={changeSizeAriaLabel}
           aria-haspopup="menu"
           aria-expanded={showSizes}
           aria-controls={showSizes ? sizeMenuId : undefined}
@@ -227,7 +231,7 @@ export const OptionsPopover = ({
         {showSizes && (
           <SizeMenu
             id={sizeMenuId}
-            label={t('options.changeSize')}
+            label={changeSizeLabel}
             anchorEl={sizeButtonEl}
             autoFocus={sizesTakeFocus}
             onDismiss={closeSizes}
