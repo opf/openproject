@@ -27,7 +27,7 @@ This creates the component, an ERB template beside it, a component spec, and a L
 
 - `--stimulus` adds a [dynamically loaded Stimulus controller](../concepts/stimulus/#dynamically-loaded-controllers) in TypeScript and connects it to the template.
 - `--call` generates a `call` method instead of a template. Only use it for components that render a single simple element.
-- `--parent=RowComponent` inherits from another component. List only the attributes your component adds; all other arguments are passed on to the parent. Add the arguments the parent requires to the generated spec and preview.
+- `--parent=RowComponent` inherits from another component. Use the full name of the parent, including its namespace. List only the attributes your component adds; all other arguments are passed on to the parent. Add the arguments the parent requires to the generated spec and preview.
 
 The generator does not support components inside `modules/` yet.
 

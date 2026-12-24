@@ -103,6 +103,13 @@ RSpec.describe ViewComponent::Generators::ComponentGenerator do
       .to all(include("module OpPrimer\n  class BorderBoxListComponent\n"))
   end
 
+  it "previews the component from the root namespace" do
+    run_generator("queries/generator_example")
+
+    expect(read("lookbook/previews/queries/generator_example_component_preview.rb"))
+      .to include("render(::Queries::GeneratorExampleComponent.new)")
+  end
+
   it "uses the constant names that the autoloader expects" do
     run_generator("work_packages/exports/pdf/generator_example")
 
@@ -111,7 +118,7 @@ RSpec.describe ViewComponent::Generators::ComponentGenerator do
       .to all(include("    module PDF\n"))
     expect(read("lookbook/previews/#{path}_preview.rb"))
       .to include("@logical_path OpenProject/WorkPackages/Exports/PDF\n",
-                  "render(WorkPackages::Exports::PDF::GeneratorExampleComponent.new)")
+                  "render(::WorkPackages::Exports::PDF::GeneratorExampleComponent.new)")
     expect(read("spec/components/#{path}_spec.rb"))
       .to include("RSpec.describe WorkPackages::Exports::PDF::GeneratorExampleComponent,")
   end
@@ -127,7 +134,7 @@ RSpec.describe ViewComponent::Generators::ComponentGenerator do
       run_generator("generator_examples/rss", "--skip-suffix")
 
       expect(read("lookbook/previews/generator_examples/rss_preview.rb"))
-        .to include("class RssPreview <", "render(GeneratorExamples::RSS.new)")
+        .to include("class RssPreview <", "render(::GeneratorExamples::RSS.new)")
     end
   end
 
@@ -144,6 +151,21 @@ RSpec.describe ViewComponent::Generators::ComponentGenerator do
           end
         end
       RUBY
+    end
+
+    it "inherits from the top-level parent if the component is namespaced" do
+      run_generator("generator_examples/badge", "--parent=RowComponent")
+
+      expect(read("app/components/generator_examples/badge_component.rb")).to include("class BadgeComponent < ::RowComponent\n")
+    end
+
+    it "accepts a parent that is already prefixed" do
+      run_generator("generator_examples/badge", "--parent=::RowComponent")
+      run_generator("generator_example", "title", "--parent=::ApplicationComponent")
+
+      expect(read("app/components/generator_examples/badge_component.rb")).to include("class BadgeComponent < ::RowComponent\n")
+      expect(read("app/components/generator_example_component.rb"))
+        .to include("class GeneratorExampleComponent < ApplicationComponent\n  def initialize(title:)\n")
     end
   end
 

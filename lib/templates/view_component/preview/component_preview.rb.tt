@@ -33,7 +33,7 @@
 # @label <%= file_name.humanize %>
 class <%= Rails.autoloaders.main.inflector.camelize("#{destination_file_name}_preview", destination_root) %> < ViewComponent::Preview
   def default
-    render(<%= constants.join("::") %>.new<%= "(#{render_signature})" if render_signature %>)
+    render(<%= "::" if class_path.any? %><%= constants.join("::") %>.new<%= "(#{render_signature})" if render_signature %>)
   end
 end
 <%- end -%>

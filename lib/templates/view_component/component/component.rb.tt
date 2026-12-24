@@ -28,9 +28,11 @@
 #++
 
 <%- constants = [*class_path, destination_file_name].map { |name| Rails.autoloaders.main.inflector.camelize(name, destination_root) } -%>
-<%- custom_parent = parent_class.to_s != "ApplicationComponent" -%>
+<%- parent = parent_class.to_s.delete_prefix("::") -%>
+<%- custom_parent = parent != "ApplicationComponent" -%>
+<%- parent = "::#{parent}" if custom_parent && class_path.any? -%>
 <%- body = capture do -%>
-class <%= constants.last %> < <%= parent_class %>
+class <%= constants.last %> < <%= parent %>
 <%- if inline_template? -%>
   erb_template <<~ERB
     <div<%= " data-controller=\"#{[*class_path, file_name].join('--').dasherize}\"" if stimulus? %>>Add <%= file_name.humanize %> content here</div>
