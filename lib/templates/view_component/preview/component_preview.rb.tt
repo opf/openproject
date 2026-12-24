@@ -32,7 +32,7 @@
 # @label <%= file_name.humanize %>
 class <%= autoloaded_constant("#{destination_file_name}_preview") %> < ViewComponent::Preview
   def default
-    render(<%= "::" if class_path.any? %><%= component_constants.join("::") %>.new<%= "(#{render_signature})" if render_signature %>)
+    render(<%= "::" if class_path.any? %><%= component_class_name %>.new<%= "(#{render_signature})" if render_signature %>)
   end
 end
 <%- end -%>

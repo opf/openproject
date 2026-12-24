@@ -136,6 +136,12 @@ RSpec.describe ViewComponent::Generators::ComponentGenerator do
       expect(read("lookbook/previews/generator_examples/rss_preview.rb"))
         .to include("class RssPreview <", "render(::GeneratorExamples::RSS.new)")
     end
+
+    it "rejects a constant that exists under the name that the autoloader expects" do
+      expect { described_class.start(%w[token/rss --skip-suffix], destination_root: destination.to_s, debug: true) }
+        .to raise_error(Rails::Generators::Error, /'Token::RSS' is either already used/)
+      expect(generated_files).to be_empty
+    end
   end
 
   context "with --parent" do

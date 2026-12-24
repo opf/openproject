@@ -43,6 +43,11 @@ module ViewComponent
       [*class_path, destination_file_name].map { |name| autoloaded_constant(name) }
     end
 
+    # The gem checks this name for collisions with existing classes.
+    def component_class_name
+      component_constants.join("::")
+    end
+
     def autoloaded_constant(name)
       Rails.autoloaders.main.inflector.camelize(name, destination_root)
     end

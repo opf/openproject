@@ -30,7 +30,7 @@
 <%- render_arguments = self.args.map { |arg| arg[/\A[^:]+/] }.map { |name| "#{name}: \"#{name}\"" }.join(", ") -%>
 require "rails_helper"
 
-RSpec.describe <%= component_constants.join("::") %>, type: :component do
+RSpec.describe <%= component_class_name %>, type: :component do
   def render_component(**, &)
     render_inline(described_class.new(**), &)
   end
