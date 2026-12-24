@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, inject } from '@angular/core';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -50,6 +50,7 @@ import SpotDropAlignmentOption from 'core-app/spot/drop-alignment-options';
   standalone: false,
 })
 export class OpAttachmentListItemComponent extends UntilDestroyedMixin implements OnInit, AfterViewInit {
+  private readonly cdRef = inject(ChangeDetectorRef);
   private readonly I18n = inject(I18nService);
   private readonly pathHelper = inject(PathHelperService);
   private readonly timezoneService = inject(TimezoneService);
@@ -70,6 +71,8 @@ export class OpAttachmentListItemComponent extends UntilDestroyedMixin implement
   @ViewChild('avatar') avatar:ElementRef<HTMLDivElement>;
 
   static imageFileExtensions:string[] = ['jpeg', 'jpg', 'gif', 'bmp', 'png'];
+
+  static thumbnailContentTypes:string[] = ['image/gif', 'image/jpeg', 'image/png', 'image/apng', 'image/bmp', 'image/webp'];
 
   public text = {
     quarantinedHint: this.I18n.t('js.attachments.quarantined_hint'),
@@ -97,6 +100,12 @@ export class OpAttachmentListItemComponent extends UntilDestroyedMixin implement
 
   public timestampText:string;
 
+  public timestampTitle:string;
+
+  public authorName = '';
+
+  public thumbnailUrl:string|null = null;
+
   public fileIcon:IFileIcon;
 
   public tooltipAlignment:SpotDropAlignmentOption = SpotDropAlignmentOption.TopLeft;
@@ -113,13 +122,18 @@ export class OpAttachmentListItemComponent extends UntilDestroyedMixin implement
     const href = this.attachment._links.author.href;
     this.author$ = this.principalsResourceService.requireEntity(href);
 
-    this.timestampText = this.timezoneService.parseDatetime(this.attachment.createdAt).fromNow();
+    this.timestampText = this.timezoneService.formattedDatetime(this.attachment.createdAt);
+    this.timestampTitle = this.timezoneService.formattedRelativeDateTime(this.attachment.createdAt);
+    this.thumbnailUrl = this.hasThumbnail ? this.attachment._links.staticDownloadLocation.href : null;
 
     combineLatest([
       this.author$,
       this.viewInitialized$.pipe(distinctUntilChanged()),
     ]).pipe(this.untilDestroyed())
       .subscribe(([user, initialized]) => {
+        this.authorName = user.name;
+        this.cdRef.markForCheck();
+
         if (!initialized) {
           return;
         }
@@ -171,6 +185,12 @@ export class OpAttachmentListItemComponent extends UntilDestroyedMixin implement
 
   private get downloadPath():string {
     return this.pathHelper.attachmentDownloadPath(String(this.attachment.id), this.attachment.fileName);
+  }
+
+  private get hasThumbnail():boolean {
+    return this.attachment.status !== 'quarantined'
+      && !this.incompleteImport
+      && OpAttachmentListItemComponent.thumbnailContentTypes.includes(this.attachment.contentType);
   }
 
   private get isImage():boolean {
