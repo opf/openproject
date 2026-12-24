@@ -175,7 +175,11 @@ RSpec.describe ViewComponent::Generators::ComponentGenerator do
 
       controller = "frontend/src/stimulus/controllers/dynamic/generator-examples/status-badge.controller.ts"
       expect(generated_files.grep(/controller/)).to contain_exactly(controller)
-      expect(read(controller)).to include("class GeneratorExamplesStatusBadgeController extends Controller<HTMLElement>")
+      expect(read(controller)).to end_with(<<~TYPESCRIPT)
+        export default class GeneratorExamplesStatusBadgeController extends Controller<HTMLElement> {
+          // Add Status badge behavior here
+        }
+      TYPESCRIPT
       expect(read("app/components/generator_examples/status_badge_component.html.erb"))
         .to include('<div data-controller="generator-examples--status-badge">')
     end

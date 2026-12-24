@@ -28,4 +28,5 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class <%= [*class_path, file_name].map(&:camelize).join %>Controller extends Controller<HTMLElement> {
+  // Add <%= file_name.humanize %> behavior here
 }
