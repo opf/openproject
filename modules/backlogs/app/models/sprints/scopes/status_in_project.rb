@@ -32,31 +32,27 @@ module Sprints::Scopes::StatusInProject
 
   class_methods do
     def in_planning_in(project)
-      status_in(central: "sprints.started_at IS NULL",
-                team: "NOT EXISTS (#{execution_of(project)})")
+      status_in(central: where(started_at: nil),
+                team: where(execution_of(project).arel.exists.not))
     end
 
     def active_in(project)
-      status_in(central: "sprints.started_at IS NOT NULL AND sprints.completed_at IS NULL",
-                team: "EXISTS (#{execution_of(project)} AND executions.completed_at IS NULL)")
+      status_in(central: where.not(started_at: nil).where(completed_at: nil),
+                team: where(execution_of(project).where(executions: { completed_at: nil }).arel.exists))
     end
 
     def completed_in(project)
-      status_in(central: "sprints.completed_at IS NOT NULL",
-                team: "EXISTS (#{execution_of(project)} AND executions.completed_at IS NOT NULL)")
+      status_in(central: where.not(completed_at: nil),
+                team: where(execution_of(project).where.not(executions: { completed_at: nil }).arel.exists))
     end
 
     private
 
     def status_in(central:, team:)
-      return where(central) unless OpenProject::FeatureDecisions.team_managed_sprints_active?
+      return central unless OpenProject::FeatureDecisions.team_managed_sprints_active?
 
-      where(<<~SQL.squish)
-        CASE WHEN EXISTS (#{team_managed_owner})
-          THEN #{team}
-          ELSE #{central}
-        END
-      SQL
+      owner_manages_per_team = team_managed_owner.arel.exists
+      team.where(owner_manages_per_team).or(central.where(owner_manages_per_team.not))
     end
 
     def execution_of(project)
@@ -65,7 +61,6 @@ module Sprints::Scopes::StatusInProject
         .where("executions.sprint_id = sprints.id")
         .where(executions: { project_id: project.id })
         .select(1)
-        .to_sql
     end
 
     def team_managed_owner
@@ -76,7 +71,6 @@ module Sprints::Scopes::StatusInProject
                [Projects::SprintSettings::SHARE_ALL_PROJECTS, Projects::SprintSettings::SHARE_SUBPROJECTS])
         .where("owners.settings->>'sprint_management' = ?", Projects::SprintSettings::TEAM_MANAGED)
         .select(1)
-        .to_sql
     end
   end
 end
