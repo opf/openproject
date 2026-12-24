@@ -36,7 +36,7 @@ nl:
         raw_metadata: Metadata
         external: Model name
       semantic_index:
-        automatic_updates: Automatic updates
+        automatic_updates: Enable automatic indexing
         batch_size: Batch size
         context_token_length: Context length
         description: Description

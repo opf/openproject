@@ -36,7 +36,7 @@ da:
         raw_metadata: Metadata
         external: Modelnavn
       semantic_index:
-        automatic_updates: Automatiske opdateringer
+        automatic_updates: Enable automatic indexing
         batch_size: Batchstørrelse
         context_token_length: Kontekstlængde
         description: Beskrivelse
@@ -217,8 +217,8 @@ da:
         enabled: Automatisk indeksering af "%{title}" er aktiveret.
     semantic_searches:
       show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
+        llm_disabled_button: Gå til LLM-indstillinger
+        llm_disabled_warning: "[LLM-indstillingerne](llm_settings_url) er slået fra. Slå LLM'er til for denne installation, så semantisk søgning virker."
     llm_connections:
       disabled_notice: LLM-funktioner skal være slået til og forbundet med en inferensudbyder. Konfigurer det her først.
       form:

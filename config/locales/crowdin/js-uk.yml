@@ -990,7 +990,7 @@ uk:
         column_incompatible: Цей стовпець не відображає зміни в режимі перегляду вихідного рівня.
         modification_label: Змінено в межах періоду для порівняння
         previous_date_tooltip: 'Попередня дата: %{date}'
-        previous_dates_tooltip: 'Попередні дати: %{start_date} - %{finish_date}'
+        previous_dates_tooltip: 'Попередні дати: %{start_date} — %{finish_date}'
         removal_label: Вилучено з подання з періодом для порівняння
       bulk_actions:
         delete: Масове видалення

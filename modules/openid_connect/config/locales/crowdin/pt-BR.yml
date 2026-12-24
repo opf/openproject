@@ -72,7 +72,7 @@ pt-BR:
       acr_values: 'Solicite reivindicações não essenciais em um formato mais simples. Consulte [nossa documentação sobre acr_values](docs_url) para obter mais informações.
 
         '
-      allow_remapping_of_existing_users: 'Se ativado, este provedor fará o login de usuários existentes cujo nome de usuário ou e-mail corresponda, incluindo administradores. Ative esta opção somente se você planeja migrar usuários existentes para este provedor, pois ela permite assumir o controle de contas existentes, o que pode representar um risco de segurança.
+      allow_remapping_of_existing_users: 'Se habilitado, este provedor autentica usuários existentes cujos nomes de usuário ou endereços de e-mail correspondam, incluindo administradores. Habilite esta opção somente se você pretende migrar usuários existentes para este provedor, pois ela permite assumir o controle de contas existentes, o que pode representar um risco à segurança.
 
         '
       claims: 'Você pode solicitar reivindicações adicionais para os endpoints userinfo e id token. Consulte [nossa documentação sobre OpenID Connect](docs_url) para obter mais informações.

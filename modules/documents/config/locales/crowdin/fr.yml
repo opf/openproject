@@ -84,8 +84,8 @@ fr:
     collaboration_token:
       errors:
         collaboration_disabled: La collaboration en temps réel n'est pas activée.
-        collaboration_token_not_allowed: Les requêtes authentifiées avec un jeton de collaboration ne peuvent pas demander de jetons de collaboration.
-        invalid_previous_token: Le jeton de collaboration précédent est invalide, a déjà été révoqué ou n'appartient pas à ce document et à cet utilisateur.
+        collaboration_token_not_allowed: Une requête authentifiée par un jeton de collaboration ne permet pas d'en demander un autre.
+        invalid_previous_token: Le jeton de collaboration précédent n'est pas valide, a déjà été révoqué ou n'est pas associé à ce document et à cet utilisateur.
         not_collaborative: Le document ne prend pas en charge la collaboration en temps réel.
     delete_dialog:
       confirmation_message_html: Cette opération supprimera définitivement ce document et toutes les pièces jointes. Voulez-vous vraiment continuer ?
@@ -144,7 +144,7 @@ fr:
           Veuillez contacter l'administrateur si le problème persiste.
       session_ended_notice:
         action: Se connecter
-        description: Votre session a expiré. Reconnectez-vous pour continuer la modification. Les modifications qui n'ont pas encore été enregistrées sont conservées dans ce navigateur.
+        description: Votre session a expiré. Reconnectez-vous pour poursuivre l'édition. Les modifications qui n'ont pas encore été enregistrées sont conservées dans ce navigateur.
       tabs: Onglets du document
     subheader:
       filter:

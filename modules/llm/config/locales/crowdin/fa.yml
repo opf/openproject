@@ -36,7 +36,7 @@ fa:
         raw_metadata: فراداده
         external: نام مدل
       semantic_index:
-        automatic_updates: به‌روزرسانی خودکار
+        automatic_updates: Enable automatic indexing
         batch_size: اندازه دسته
         context_token_length: طول زمینه
         description: توضیحات

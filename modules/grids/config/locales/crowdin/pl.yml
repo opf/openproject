@@ -13,7 +13,7 @@ pl:
         grids/grid:
           end_before_start: wartość końcowa musi być większa niż wartość początkowa.
           invalid_query: odwołują się do zapytania, które nie należy do Ciebie ani do projektu.
-          query_unchangeable: nie mogą mieć zastąpionego zapytania po jego ustawieniu.
+          query_unchangeable: "— nie można w nich zastąpić ustawionego zapytania."
           outside: jest poza siatką.
           overlaps: nałożenie.
     models:

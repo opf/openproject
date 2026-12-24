@@ -36,7 +36,7 @@ hy:
         raw_metadata: Մետատվյալներ
         external: Մոդելի անվանում
       semantic_index:
-        automatic_updates: Ինքնաշխատ թարմացումներ
+        automatic_updates: Enable automatic indexing
         batch_size: Խմբաքանակի չափ
         context_token_length: Համատեքստի երկարություն
         description: Նկարագրություն

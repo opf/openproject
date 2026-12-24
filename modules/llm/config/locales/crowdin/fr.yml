@@ -36,7 +36,7 @@ fr:
         raw_metadata: Métadonnées
         external: Nom du modèle
       semantic_index:
-        automatic_updates: Mises à jour automatiques
+        automatic_updates: Enable automatic indexing
         batch_size: Taille de lot
         context_token_length: Longueur du contexte
         description: Description
@@ -54,16 +54,16 @@ fr:
             api_key:
               invalid_api_key: a été rejetée par le serveur LLM.
             base:
-              in_use: 'Ce fournisseur ne peut pas être supprimé tant que ses modèles sont utilisés. Supprimez ou déplacez ces index et choisissez d''autres modèles pour le reste : %{uses}'
+              in_use: 'Ce fournisseur ne peut pas être supprimé tant que ses modèles sont utilisés. Parmi les éléments suivants, supprimez ou déplacez les index et choisissez d''autres modèles pour le reste : %{uses}'
             base_url:
               cannot_be_connected_to: n'a pas pu être atteinte. Veuillez vous assurer que le serveur LLM fonctionne et qu'il est accessible depuis OpenProject.
-              models_endpoint_missing: 'ne fournit aucune liste de modèles à cette adresse : la clé API n''a donc pas pu être vérifiée non plus. Veuillez vérifier l''URL, en particulier qu''elle inclut le segment de version de l''API (par exemple https://example.com/v1).'
+              models_endpoint_missing: 'ne fournit aucune liste de modèles à cette adresse : la clé API n''a donc pas pu être vérifiée non plus. Veuillez vérifier l''URL, en particulier la présence du segment de version de l''API (par exemple https://example.com/v1).'
               not_openai_compatible: n'a pas renvoyé de liste de modèles valide. Veuillez vous assurer que l'URL pointe vers un point de terminaison compatible avec l'API OpenAI et qu'elle inclut le segment de version de l'API (par exemple https://example.com/v1).
               request_timed_out: n'a pas répondu à temps. Veuillez vous assurer que le serveur LLM est accessible et qu'il n'est pas surchargé.
               ssl_error: n'a pas pu être atteinte par une connexion sécurisée. Veuillez vérifier le certificat TLS du serveur LLM ou utiliser une URL http:// si le serveur ne prend pas en charge TLS.
               ssrf_filtered: se résout en une adresse bloquée. Si le serveur LLM fonctionne sur un réseau interne, autorisez son IP via la variable d'environnement %{env_name}.
             custom_headers:
-              invalid: doit associer les noms des en-têtes à des valeurs en texte brut.
+              invalid: doivent associer les noms des en-têtes à des valeurs en texte brut.
         llm_connection:
           attributes:
             default_chat_model_id:
@@ -83,22 +83,22 @@ fr:
         llm_model:
           attributes:
             base:
-              configured_from_env: L'environnement configure ce modèle par défaut ; il ne peut donc pas être supprimé ni renommé ici.
-              discovered: Seuls les modèles saisis manuellement peuvent être supprimés. Le serveur LLM gère les modèles qu'il signale.
-              in_use: "%{model} ne peut pas être supprimé tant qu'il est utilisé : %{uses}."
+              configured_from_env: 'Ce modèle est défini comme modèle par défaut par une variable d''environnement : il ne peut donc pas être retiré ni renommé ici.'
+              discovered: Seuls les modèles saisis manuellement peuvent être retirés. Le serveur LLM gère les modèles qu'il indique.
+              in_use: "%{model} ne peut pas être retiré tant qu'il est utilisé : %{uses}."
             external_id:
               conflicting_capabilities: est associé à des assertions de capacités enregistrées qui entrent en conflit avec celles de ce modèle.
         semantic_index:
           attributes:
             base:
-              limit_reached: Il ne peut exister que %{count} index sémantiques au maximum. Supprimez-en un pour en créer un autre.
+              limit_reached: Le nombre d'index sémantiques est limité à %{count}. Supprimez-en un pour en créer un autre.
               locked_while_indexing: ne peut pas être modifié pendant son indexation.
             llm_model_id:
-              custom_dimensions_unknown: n'a pas pu être vérifié pour la prise en charge des dimensions personnalisées. Spécifiez-la dans les paramètres du modèle.
-              dimensions_too_large: a des vecteurs fixes de %{size} dimensions, soit plus que les %{maximum} pouvant être stockées.
-              dimensions_unknown: a des dimensions fixes inconnues. Spécifiez-les dans les paramètres du modèle.
-              locked_while_indexing: ne peut pas être modifié pendant l'indexation de l'index sémantique.
-              not_offered: n'est un modèle d'embedding proposé par aucun fournisseur d'inférence.
+              custom_dimensions_unknown: n'a pas permis de vérifier la prise en charge des dimensions personnalisées. Définissez-la dans les paramètres du modèle.
+              dimensions_too_large: utilise des vecteurs de taille fixe (%{size} dimensions), alors que le stockage est limité à %{maximum} dimensions.
+              dimensions_unknown: a des dimensions fixes, mais inconnues. Définissez-les dans les paramètres du modèle.
+              locked_while_indexing: ne peut pas être modifié pendant l'indexation.
+              not_offered: ne fait pas partie des modèles d'embedding proposés par les fournisseurs d'inférence.
     models:
       inference_provider:
         one: Fournisseur d'inférence
@@ -115,44 +115,44 @@ fr:
         title: Fournisseurs d'inférence
       delete_api_key:
         description: OpenProject cessera d'envoyer une clé API à ce serveur. Les fonctionnalités ne resteront opérationnelles que si le serveur ne nécessite aucune authentification. Vous pouvez saisir une nouvelle clé à tout moment.
-        heading: Supprimer la clé API enregistrée ?
+        heading: Supprimer la clé API enregistrée ?
         menu_label: Supprimer la clé API
         success: La clé API a été supprimée.
         title: Supprimer la clé API
       destroy:
-        description: Ses paramètres enregistrés, y compris la clé API, ainsi que sa liste de modèles seront supprimés. Cette action est irréversible.
-        heading: Supprimer %{title} ?
+        description: Ses paramètres enregistrés, y compris la clé API, et sa liste de modèles seront supprimés. Cette action est irréversible.
+        heading: Supprimer %{title} ?
         title: Supprimer le fournisseur d'inférence
         use: "%{use} (%{model})"
       dialog:
-        edit_title: Modifier « %{title} »
+        edit_title: Modifier « %{title} »
         new_title: Nouveau fournisseur d'inférence
       form:
-        api_format_caption: L'API utilisée par le serveur. Choisissez OpenAI pour la plupart des passerelles et des serveurs auto-hébergés.
+        api_format_caption: L'API utilisée par le serveur. Choisissez OpenAI pour la plupart des passerelles et des serveurs autohébergés.
         api_format_caption_stored: L'API utilisée par le serveur. Après l'avoir modifiée, actualisez la liste des modèles dans l'onglet Modèles.
-        api_key_caption: La clé avec laquelle OpenProject s'authentifie. Laissez ce champ vide si le serveur ne requiert aucune authentification.
+        api_key_caption: La clé avec laquelle OpenProject s'authentifie. Laissez ce champ vide si le serveur ne nécessite aucune authentification.
         api_key_caption_discarded: La clé que vous avez saisie n'a pas été enregistrée et n'est plus affichée. Saisissez-la à nouveau pour l'enregistrer.
         api_key_remove: Supprimer la clé
         base_url_caption: L'URL de base du serveur, par exemple https://example.com/v1.
         base_url_caption_locked: Pour utiliser un autre serveur, créez un nouveau fournisseur.
         server_description: Connectez OpenProject à un serveur prenant en charge l'API %{api_format}, afin que les fonctionnalités d'IA puissent l'utiliser. L'URL de l'hôte ci-dessous détermine de quel serveur il s'agit.
-        title_caption: Laissez ce champ vide pour utiliser une valeur par défaut pour le serveur.
+        title_caption: Laissez ce champ vide pour attribuer un nom par défaut à ce serveur.
       health:
         caption: État de santé
-        checking_models: Vérification des modèles…
+        checking_models: Vérification des modèles en cours...
         failures:
-          one: 1 échec
-          other: "%{count} échecs"
-        healthy: Sain
-        never: Aucune vérification effectuée pour l'instant
-        running_checks: Exécution des vérifications…
+          one: 1 échec
+          other: "%{count} échecs"
+        healthy: Aucun problème
+        never: Aucune vérification pour le moment
+        running_checks: Vérifications en cours...
         warnings:
-          one: 1 avertissement
-          other: "%{count} avertissements"
+          one: 1 avertissement
+          other: "%{count} avertissements"
       menu:
         delete: Supprimer
         results: Résultats
-        run_health_check: Lancer une vérification de l'état de santé
+        run_health_check: Vérifier l'état de santé
     semantic_indexes:
       activate:
         body_html: La recherche sémantique utilisera immédiatement <b>%{title}</b>.
@@ -177,7 +177,7 @@ fr:
         title: Supprimer l'index sémantique
       dialog:
         edit_title: Modifier « %{title} »
-        limit_reached: Il ne peut exister que %{count} index sémantiques au maximum. Supprimez-en un pour en créer un autre.
+        limit_reached: Le nombre d'index sémantiques est limité à %{count}. Supprimez-en un pour en créer un autre.
         new_title: Nouvel index sémantique
       form:
         automatic_updates_caption: Lorsque cette option est activée, l'index est automatiquement mis à jour en arrière-plan, sans intervention de l'utilisateur.
@@ -185,23 +185,23 @@ fr:
         context_token_length_caption: Nombre maximal de jetons convertis en embeddings par lot de travaux.
         dimensions_custom_caption: Ce modèle prend en charge les dimensions personnalisées.
         dimensions_fixed_caption: Définies par le modèle, qui ne prend pas en charge les dimensions personnalisées.
-        dimensions_unknown_caption: La prise en charge des dimensions personnalisées n'a pas pu être vérifiée. Spécifiez-la dans les paramètres du modèle.
+        dimensions_unknown_caption: La prise en charge des dimensions personnalisées n'a pas pu être vérifiée. Définissez-la dans les paramètres du modèle.
         embedding_vector_dimensions_caption: Doit correspondre au modèle sélectionné.
         fixed_parameters: La longueur du contexte et les dimensions ne peuvent pas être modifiées après la création. Utilisez uniquement un modèle compatible avec ces paramètres.
-        locked_while_indexing: Le modèle, la longueur du contexte et les dimensions ne peuvent pas être modifiés pendant l'indexation de l'index sémantique.
+        locked_while_indexing: Le modèle, la longueur du contexte et les dimensions ne peuvent pas être modifiés pendant l'indexation.
         model_caption: Seuls les modèles connus pour créer des embeddings sont proposés.
         option_too_large: "%{model} (vecteurs trop grands)"
         option_unqualified: "%{model} (n'est plus éligible)"
       indexing:
         failed_work_packages:
-          one: L'indexation a échoué pour 1 lot de travaux.
-          other: L'indexation a échoué pour %{count} lots de travaux.
+          one: L'indexation a échoué pour 1 lot de travaux.
+          other: L'indexation a échoué pour %{count} lots de travaux.
         not_ready:
           model_missing: Le modèle %{model} n'est plus proposé par son fournisseur d'inférence.
           no_connection: Les fonctionnalités LLM sont désactivées ou aucun fournisseur d'inférence n'est configuré.
           pgvector_missing: L'extension pgvector n'est pas installée. Installez-la et exécutez à nouveau les migrations pour démarrer l'indexation.
         progress: "%{percentage} % terminé"
-        run_failed: 'Échec de l''indexation : %{error}'
+        run_failed: 'Échec de l''indexation : %{error}'
       menu:
         delete: Supprimer
         disable_automatic_indexing: Désactiver l'indexation automatique
@@ -213,43 +213,43 @@ fr:
         not_indexed: Non indexé
         ready: Prêt
       toggle_automatic_indexing:
-        disabled: L'indexation automatique de « %{title} » a été désactivée.
-        enabled: L'indexation automatique de « %{title} » a été activée.
+        disabled: L'indexation automatique de « %{title} » a été désactivée.
+        enabled: L'indexation automatique de « %{title} » a été activée.
     semantic_searches:
       show:
         llm_disabled_button: Go to LLM settings
         llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
-      disabled_notice: Les fonctionnalités LLM doivent être activées et connectées à un fournisseur d'inférence. Configurez-les d'abord ici.
+      disabled_notice: Les fonctionnalités LLM doivent être activées et connectées à un fournisseur d'inférence. Commencez par les configurer ici.
       form:
         env_applied: Les variables d'environnement ont été appliquées le %{time}. La prochaine initialisation de la base de données les appliquera à nouveau.
         env_changed: Les variables d'environnement ont changé depuis leur application le %{time}. Les nouvelles valeurs prendront effet lors de la prochaine initialisation de la base de données.
         env_pending: Des variables d'environnement configurent un fournisseur d'inférence, mais n'ont pas encore été appliquées. La prochaine initialisation de la base de données les appliquera.
         label_connecting: Connexion au serveur LLM en cours...
         llm_features_enabled_caption: Lorsque cette option est désactivée, toutes les fonctionnalités d'IA reposant sur un LLM cessent de fonctionner. Les fournisseurs d'inférence sont conservés.
-        llm_features_enabled_caption_env: Cet interrupteur reste verrouillé tant qu'il est défini par l'environnement.
+        llm_features_enabled_caption_env: Ce commutateur reste verrouillé tant que sa valeur est définie par une variable d'environnement.
         server_group: Serveur
-      header_description: Connectez OpenProject à un serveur LLM et examinez les modèles qu'il propose.
+      header_description: Connectez OpenProject à un serveur LLM et consultez les modèles qu'il propose.
       tabs:
         connection: Fournisseurs d'inférence
         models: Modèles
       update:
         disabled: Enregistré. Les fonctionnalités LLM sont désactivées pour cette instance.
-        success: Enregistré. Les fonctionnalités LLM sont activées pour cette instance.
+        success: Paramètres enregistrés. Les fonctionnalités LLM sont activées pour cette instance.
     llm_feature_bindings:
       dangling: Le modèle %{model} n'est plus proposé par le serveur LLM. Cette fonctionnalité ne s'exécutera pas tant qu'un autre modèle n'aura pas été sélectionné.
       form:
         temperature:
-          caption: Des valeurs plus élevées produisent des réponses plus variées. Chaque action peut la remplacer.
-          caption_free_text: Des valeurs plus élevées produisent des réponses plus variées. Chaque action peut la remplacer. L'enregistrement la teste à l'aide d'une courte requête.
-          muted_by_thinking: Non envoyée lorsque la réflexion est activée, car le fournisseur du modèle refuse une température combinée à un niveau de réflexion.
-          unavailable: Enregistrez un modèle proposé par le serveur LLM pour spécifier la température par défaut.
-          unsupported: Le modèle sélectionné ne permet pas de personnaliser la température.
+          caption: Plus la valeur est élevée, plus les réponses sont variées. Chaque action peut définir sa propre valeur.
+          caption_free_text: Plus la valeur est élevée, plus les réponses sont variées. Chaque action peut définir sa propre valeur. Lors de l'enregistrement, la valeur est testée à l'aide d'une courte requête.
+          muted_by_thinking: La température n'est pas envoyée lorsque la réflexion est activée, car le fournisseur du modèle ne permet pas de la combiner avec un niveau de réflexion.
+          unavailable: Enregistrez un modèle proposé par le serveur LLM pour pouvoir définir la température par défaut.
+          unsupported: Le modèle sélectionné n'autorise pas de température personnalisée.
         thinking:
           caption: Trouvez le bon équilibre entre la qualité des réponses, la rapidité et le coût.
-          caption_free_text: La valeur attendue par votre modèle, par ex. "low", ou "none" pour désactiver. Laissez vide pour ne rien envoyer. L'enregistrement la teste au moyen d'une courte requête.
-          unavailable: Enregistrez un modèle proposé par le serveur LLM pour spécifier l'effort de réflexion.
-          unsupported: Le modèle sélectionné ne permet pas de personnaliser l'effort de réflexion.
+          caption_free_text: La valeur attendue par votre modèle, p. ex. « low », ou « none » pour désactiver la réflexion. Laissez ce champ vide pour ne rien envoyer. Lors de l'enregistrement, la valeur est testée à l'aide d'une courte requête.
+          unavailable: Enregistrez un modèle proposé par le serveur LLM pour pouvoir définir le niveau de réflexion.
+          unsupported: Le modèle sélectionné n'autorise pas de niveau de réflexion personnalisé.
         thinking_levels:
           high: Élevé
           low: Faible
@@ -261,7 +261,7 @@ fr:
           'on': Activé
           xhigh: Très élevé
       inherit_with_default: Modèle par défaut (%{model})
-      inherit_without_default: Modèle par défaut (aucun spécifié)
+      inherit_without_default: Modèle par défaut (non défini)
       option_unqualified: "%{model} (n'est plus éligible pour cette fonctionnalité)"
       update:
         success_text_assistant: Les paramètres de l'assistant de texte ont été enregistrés.
@@ -275,7 +275,7 @@ fr:
         blankslate_heading: Ce fournisseur n'a pas encore été vérifié
         download: Télécharger le rapport
         last_check: 'Dernière vérification : %{datetime}.'
-        provider: 'Fournisseur d''inférence : %{title}.'
+        provider: 'Fournisseur d''inférence : %{title}.'
         run_checks: Lancer les vérifications
         running: Exécution des vérifications...
         summary: "%{passed} réussie(s), %{warnings} avertissement(s), %{failures} échouée(s)."
@@ -286,7 +286,7 @@ fr:
         success: Le modèle %{model} a été ajouté.
       defaults:
         chat_caption: Les modèles d'embedding ne sont pas proposés.
-        chat_caption_with_text_assistant: Les modèles d'embedding ne sont pas proposés. Le modèle de l'[assistant de texte](text_assistant_url) est spécifié sur sa page.
+        chat_caption_with_text_assistant: Les modèles d'embedding ne sont pas proposés. Le modèle de l'[assistant de texte](text_assistant_url) se définit sur sa propre page.
         chat_provider: Fournisseur du modèle de chat
         description: Utilisés par les fonctionnalités d'IA qui ne choisissent pas elles-mêmes de modèle.
         embedding_caption: Seuls les modèles connus pour créer des embeddings sont proposés. [En savoir plus](docs_url) sur les types de modèles.
@@ -298,7 +298,7 @@ fr:
       destroy:
         description: Le modèle ne sera plus proposé aux fonctionnalités d'IA.
         heading: Retirer %{model} ?
-        in_use: "%{model} ne peut pas être supprimé tant qu'il est utilisé : %{uses}."
+        in_use: "%{model} ne peut pas être retiré tant qu'il est utilisé : %{uses}."
         in_use_heading: Modèle en cours d'utilisation
         success: Le modèle %{model} a été retiré.
         title: Retirer le modèle
@@ -308,9 +308,9 @@ fr:
         context_window: Fenêtre de contexte
         context_window_caption: Nombre de jetons acceptés par ce modèle. Laissez ce champ vide si vous ne le connaissez pas.
         context_window_known: Laissez ce champ vide pour utiliser %{value}, %{source}.
-        custom_dimensions_caption: Indique si les fonctionnalités peuvent demander des vecteurs avec des dimensions personnalisées.
+        custom_dimensions_caption: Indique si les fonctionnalités peuvent demander des vecteurs aux dimensions personnalisées.
         dimensions_caption: Nombre de valeurs contenues dans chaque vecteur. Laissez ce champ vide si vous ne le connaissez pas.
-        dimensions_known: Laissez ce champ vide pour utiliser %{value}, valeur mesurée lors de la vérification des capacités du modèle.
+        dimensions_known: Laissez ce champ vide pour utiliser la valeur %{value}, mesurée lors de la vérification des capacités du modèle.
         display_name_caption: Un nom convivial facultatif affiché à la place de l'identifiant du modèle.
         external_id_caption: Le nom du modèle exactement tel que le serveur l'attend.
         model_type: Type de modèle
@@ -324,7 +324,7 @@ fr:
       index:
         add_model: Modèle
         blank_description: Le serveur n'a indiqué aucun modèle. Actualisez la liste une fois le serveur joignable ou ajoutez-en un manuellement.
-        blank_description_unfetched: Ce fournisseur n'a pas encore de liste de modèles. Elle est récupérée en arrière-plan après l'ajout d'un fournisseur. Si elle n'apparaît pas, utilisez « Actualiser les modèles ».
+        blank_description_unfetched: Ce fournisseur n'a pas encore de liste de modèles. Elle est récupérée en arrière-plan après l'ajout d'un fournisseur. Si elle n'apparaît pas, utilisez « Actualiser les modèles ».
         blank_title: Aucun modèle disponible
         context_window: Fenêtre de contexte
         dimensions: Dimensions
@@ -349,7 +349,7 @@ fr:
       update:
         success: Le modèle %{model} a été mis à jour.
       uses:
-        semantic_index: Index sémantique « %{title} »
+        semantic_index: Index sémantique « %{title} »
   attributes:
     hybrid_score: Pertinence
     semantic_similarity: Similarité
@@ -358,10 +358,10 @@ fr:
       semantic_search: Recherche sémantique
     upsell:
       semantic_search:
-        description: Trouvez des lots de travaux par leur sens, et pas seulement par mots-clés. Décrivez ce que vous recherchez avec vos propres mots.
+        description: Recherchez des lots de travaux par le sens, et pas seulement par mots-clés. Décrivez avec vos propres mots ce que vous cherchez.
         title: Recherche sémantique
   label_search_by_meaning: Rechercher par signification
-  label_search_hybrid: Rechercher par texte et par signification
+  label_search_hybrid: Rechercher par le texte et par le sens
   llm:
     api_formats:
       anthropic: Anthropic
@@ -413,10 +413,10 @@ fr:
         catalogue_never_fetched: La liste des modèles n'a jamais été récupérée depuis le serveur.
         catalogue_stale: La liste des modèles a été récupérée pour la dernière fois le %{fetched_at} et peut ne plus correspondre à l'offre actuelle du serveur.
         chat_failed: Le serveur a refusé une requête pour %{model} avec le statut %{status}.
-        connection_disabled: Le fournisseur est configuré, mais les fonctionnalités LLM sont désactivées. Aucune fonctionnalité ne l'utilisera donc.
+        connection_disabled: Le fournisseur est configuré, mais aucune fonctionnalité ne l'utilisera, car les fonctionnalités LLM sont désactivées.
         connection_error: Impossible de joindre le serveur. Veuillez vous assurer qu'il fonctionne et qu'il est accessible depuis OpenProject.
         default_model_missing: Le modèle %{model} n'est plus proposé par le serveur.
-        embedding_failed: Le serveur a refusé une requête d'embedding pour %{model} avec le statut %{status}.
+        embedding_failed: Le serveur a refusé une requête d'embedding pour %{model} en renvoyant le statut %{status}.
         empty_completion: Le modèle %{model} a répondu par un message vide.
         feature_flag_off: L'indicateur de fonctionnalité LLM est désactivé. Ce fournisseur n'est donc pas encore utilisé.
         features_incapable: 'Impossible d''exécuter %{features}, car le modèle choisi ne fournit pas : %{capabilities}.'
@@ -433,8 +433,8 @@ fr:
         semantic_index_model_missing: L'index sémantique actif « %{title} » a été créé avec %{model}, que le serveur ne propose plus. Activez un autre index sémantique pour que la recherche par signification continue de fonctionner.
         server_error: Le serveur a répondu avec le statut %{status}.
         ssrf_filtered: Le point de terminaison se résout en une adresse bloquée.
-        text_assistant_settings_unfit: 'Ces paramètres de l''assistant de texte ne conviennent pas à %{model}, les requêtes les ajustent donc ou les ignorent : %{settings}. Modifiez-les sur la page Assistant de texte.'
-        text_assistant_temperature_unused: 'Le fournisseur de %{model} refuse une température combinée à un niveau de réflexion, les requêtes ignorent donc ces paramètres : %{settings}. Désactivez la réflexion sur la page Assistant de texte ou effacez-les.'
+        text_assistant_settings_unfit: 'Les paramètres suivants de l''assistant de texte ne conviennent pas au modèle %{model} : %{settings}. Ils sont donc ajustés ou omis dans les requêtes. Modifiez-les sur la page Assistant de texte.'
+        text_assistant_temperature_unused: 'Le fournisseur du modèle %{model} ne permet pas de combiner une température avec un niveau de réflexion. Les paramètres suivants sont donc omis dans les requêtes : %{settings}. Désactivez la réflexion sur la page Assistant de texte ou effacez ces paramètres.'
         unsupported_api_format: Le format d'API %{api_format} nécessite des identifiants qu'OpenProject ne peut pas stocker.
       features:
         active_semantic_index_intact: L'index sémantique actif dispose toujours de son modèle

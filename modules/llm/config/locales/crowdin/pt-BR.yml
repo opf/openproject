@@ -36,7 +36,7 @@ pt-BR:
         raw_metadata: Metadados
         external: Nome do modelo
       semantic_index:
-        automatic_updates: Atualizações automáticas
+        automatic_updates: Enable automatic indexing
         batch_size: Tamanho do lote
         context_token_length: Comprimento do contexto
         description: Descrição

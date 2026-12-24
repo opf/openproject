@@ -241,17 +241,17 @@ pt-BR:
               description: O gráfico de burndown aparecerá aqui assim que o sprint contiver pacotes de trabalho abertos com tempo estimado.
               heading: Nenhum trabalho para exibir
             no_story_points:
-              description: O gráfico de burndown aparecerá aqui assim que o sprint contiver pacotes de trabalho abertos com pontos de história estimados.
+              description: O gráfico de burndown será exibido aqui assim que a sprint contiver pacotes de trabalho em aberto com pontos de história estimados.
               heading: Nenhum trabalho para exibir
             not_started:
               description: O gráfico de burndown será exibido aqui após o início da sprint.
               heading: Nenhum trabalho para exibir
             not_started_without_estimated_hours:
               description: O gráfico de burndown aparecerá aqui após o início do sprint, assim que o sprint contiver pacotes de trabalho abertos com tempo estimado.
-              heading: Nenhum trabalho para exibir
+              heading: Nenhum trabalho a ser exibido
             not_started_without_story_points:
-              description: O gráfico de burndown aparecerá aqui após o início do sprint, assim que ele contiver pacotes de trabalho abertos com pontos de história estimados.
-              heading: Nenhum trabalho para exibir
+              description: O gráfico de burndown será exibido aqui após o início da sprint, assim que ela contiver pacotes de trabalho em aberto com pontos de história estimados.
+              heading: Nenhum trabalho a ser exibido
             too_long:
               description: A duração da sprint excedeu o limite de 1 ano do intervalo de tempo do gráfico de burndown.
               heading: Nenhum gráfico para exibir
@@ -270,17 +270,17 @@ pt-BR:
               description: O gráfico de burnup aparecerá aqui assim que o sprint contiver pacotes de trabalho com tempo estimado.
               heading: Nenhum trabalho para exibir
             no_story_points:
-              description: O gráfico de burnup aparecerá aqui assim que o sprint contiver pacotes de trabalho com pontos de história estimados.
+              description: O gráfico de burnup será exibido aqui assim que a sprint contiver pacotes de trabalho com pontos de história estimados.
               heading: Nenhum trabalho para exibir
             not_started:
               description: O gráfico de burnup será exibido aqui após o início da sprint.
               heading: Nenhum trabalho para exibir
             not_started_without_estimated_hours:
               description: O gráfico de burnup aparecerá aqui após o início do sprint, assim que o sprint contiver pacotes de trabalho com tempo estimado.
-              heading: Nenhum trabalho para exibir
+              heading: Nenhum trabalho a ser exibido
             not_started_without_story_points:
-              description: O gráfico de burnup aparecerá aqui após o início do sprint, assim que ele contiver pacotes de trabalho com pontos de história estimados.
-              heading: Nenhum trabalho para exibir
+              description: O gráfico de burnup será exibido aqui após o início da sprint, assim que ela contiver pacotes de trabalho com pontos de história estimados.
+              heading: Nenhum trabalho a ser exibido
             too_long:
               description: A duração da sprint ultrapassou o limite de 1 ano do período do gráfico de burnup.
               heading: Nenhum gráfico para exibir
@@ -388,7 +388,7 @@ pt-BR:
           added:
             blankslate:
               empty:
-                description: Os pacotes de trabalho adicionados após o início do sprint serão exibidos aqui.
+                description: Os pacotes de trabalho adicionados após o início da sprint serão exibidos aqui.
               not_started:
                 description: Os pacotes de trabalho adicionados serão exibidos aqui após o início da sprint.
             title: Aumento do escopo após o início da sprint
@@ -404,7 +404,7 @@ pt-BR:
           removed:
             blankslate:
               empty:
-                description: Os pacotes de trabalho removidos após o início do sprint serão exibidos aqui.
+                description: Os pacotes de trabalho removidos após o início da sprint serão exibidos aqui.
               not_started:
                 description: Os pacotes de trabalho removidos serão exibidos aqui após o início da sprint.
             title: Redução do escopo após o início da sprint

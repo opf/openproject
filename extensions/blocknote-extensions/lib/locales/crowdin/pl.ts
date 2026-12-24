@@ -1,7 +1,7 @@
 export const en = {
   translation: {
     'slashMenu': {
-      'title': "Wstaw link do istniejącego pakietu roboczego",
+      'title': "Powiąż linkiem istniejący pakiet roboczy",
       'subtext': "Dodaj dynamiczny link do jednego pakietu roboczego",
       'create': {
         'title': "Utwórz nowy pakiet roboczy",
@@ -55,7 +55,7 @@ export const en = {
       'createInOpenProject': "Utwórz go w OpenProject"
     },
     'search': {
-      'label': "Wstaw link do istniejącego pakietu roboczego",
+      'label': "Powiąż linkiem istniejący pakiet roboczy",
       'placeholder': "Wyszukaj według identyfikatora pakietu roboczego lub tematu",
       'dropdownAriaLabel': "Wyniki wyszukiwania pakietów roboczych",
       'noResults': "Brak wyników",

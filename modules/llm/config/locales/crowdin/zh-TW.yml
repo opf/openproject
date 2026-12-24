@@ -36,7 +36,7 @@ zh-TW:
         raw_metadata: 中繼資料
         external: 模型名稱
       semantic_index:
-        automatic_updates: Automatic updates
+        automatic_updates: Enable automatic indexing
         batch_size: Batch size
         context_token_length: 上下文長度
         description: 描述

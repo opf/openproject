@@ -36,7 +36,7 @@ ko:
         raw_metadata: 메타데이터
         external: 모델 이름
       semantic_index:
-        automatic_updates: 자동 업데이트
+        automatic_updates: Enable automatic indexing
         batch_size: 배치 크기
         context_token_length: 컨텍스트 길이
         description: 설명

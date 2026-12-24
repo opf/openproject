@@ -36,7 +36,7 @@ zh-CN:
         raw_metadata: 元数据
         external: 模型名称
       semantic_index:
-        automatic_updates: 自动更新
+        automatic_updates: Enable automatic indexing
         batch_size: 批处理大小
         context_token_length: 上下文长度
         description: 描述

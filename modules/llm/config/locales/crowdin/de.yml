@@ -36,7 +36,7 @@ de:
         raw_metadata: Metadaten
         external: Modellname
       semantic_index:
-        automatic_updates: Automatische Aktualisierungen
+        automatic_updates: Enable automatic indexing
         batch_size: Batchgröße
         context_token_length: Kontextlänge
         description: Beschreibung
@@ -217,8 +217,8 @@ de:
         enabled: Die automatische Indizierung von „%{title}“ wurde aktiviert.
     semantic_searches:
       show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
+        llm_disabled_button: Zu den LLM-Einstellungen
+        llm_disabled_warning: Die [LLM-Einstellungen](llm_settings_url) sind deaktiviert. Bitte aktivieren Sie die LLMs für diese Instanz, damit die semantische Suche funktioniert.
     llm_connections:
       disabled_notice: Die LLM-Funktionen müssen aktiviert und mit einem Inferenzanbieter verbunden sein. Richten Sie dies zuerst hier ein.
       form:

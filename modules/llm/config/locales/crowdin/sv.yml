@@ -36,7 +36,7 @@ sv:
         raw_metadata: Metadata
         external: Modellnamn
       semantic_index:
-        automatic_updates: Automatiska uppdateringar
+        automatic_updates: Enable automatic indexing
         batch_size: Batchstorlek
         context_token_length: Kontextlängd
         description: Beskrivning

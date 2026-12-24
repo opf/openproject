@@ -142,7 +142,7 @@ pt-BR:
           Se o problema persistir, entre em contato com o administrador.
       session_ended_notice:
         action: Entrar
-        description: Sua sessão terminou. Entre novamente para continuar editando. As alterações ainda não salvas são mantidas neste navegador.
+        description: Sua sessão foi encerrada. Faça login novamente para continuar editando. As alterações que ainda não haviam sido salvas estão mantidas neste navegador.
       tabs: Abas de documento
     subheader:
       filter:

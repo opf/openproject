@@ -36,7 +36,7 @@ ca:
         raw_metadata: Metadades
         external: Nom del model
       semantic_index:
-        automatic_updates: Actualitzacions automàtiques
+        automatic_updates: Enable automatic indexing
         batch_size: Mida del lot
         context_token_length: Longitud del context
         description: Descripció

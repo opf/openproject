@@ -79,7 +79,7 @@ pl:
       value_with_unit:
         story_points:
           one: "%{value} punkt historyjki"
-          few: "%{value} punkty historyjek"
+          few: "%{value} punkty historii"
           many: "%{value} punktów historii"
           other: "%{value} punktu historii"
       y_axis_title:
