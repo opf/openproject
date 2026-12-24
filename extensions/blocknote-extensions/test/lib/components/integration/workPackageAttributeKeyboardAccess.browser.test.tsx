@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
+import { liveRegion } from '../../../helpers/editorHelpers';
 import { selectBlockNode } from '../../../../lib/utils/selection';
 import type { AnyEditor } from '../../../../lib/editorTypes';
 
@@ -20,7 +21,6 @@ const optionsMenu = (attribute:string) => page.getByRole('menu', { name: `Option
 const openItem = () => page.getByRole('menuitem', { name: 'Open work package PROJ-321 in new tab' });
 const displayItem = () => page.getByRole('menuitem', { name: /^Change what is shown/ });
 const removeItem = () => page.getByRole('menuitem', { name: 'Remove work package attribute' });
-const liveRegion = () => document.querySelector('.op-bn-live-region');
 
 interface InlineNode { type:string, text?:string, props?:Record<string, unknown> }
 

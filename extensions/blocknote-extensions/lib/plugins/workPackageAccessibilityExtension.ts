@@ -4,9 +4,8 @@ import type { AnyEditor } from '../editorTypes';
 import { selectedNodeDom } from '../utils/selection';
 import { openOptionsWithin } from '../utils/optionsHost';
 import { selectInlineNodeAt } from '../utils/inlineActions';
-import { INLINE_WP_ATTRIBUTE_TYPE, INLINE_WP_TYPE } from '../utils/nodeTypes';
-
-const INLINE_NODE_TYPES = [INLINE_WP_TYPE, INLINE_WP_ATTRIBUTE_TYPE];
+import { INLINE_NODE_TYPES } from '../utils/nodeTypes';
+import { isPendingNode } from '../utils/pendingInline';
 
 // Kept out of the tab order, a work package is operated through the editor
 // itself: the arrow keys select it and Enter or Space opens its options. A
@@ -29,13 +28,14 @@ function createLiveRegion(ownerDocument:Document):HTMLElement {
 
 // BlockNote makes inline content without content unselectable, so the caret
 // would otherwise step over an inline WP or attribute without ever selecting it.
+// A pending one is invisible to collaborators, who would type over it unawares.
 function selectInlineNodeBeside(editor:AnyEditor, side:'before' | 'after'):boolean {
   const { selection } = editor.prosemirrorState;
   if (!(selection instanceof TextSelection) || !selection.$cursor) return false;
 
   const { $cursor } = selection;
   const node = side === 'before' ? $cursor.nodeBefore : $cursor.nodeAfter;
-  if (!node || !INLINE_NODE_TYPES.includes(node.type.name)) return false;
+  if (!node || !INLINE_NODE_TYPES.includes(node.type.name) || isPendingNode(node)) return false;
 
   selectInlineNodeAt(editor, side === 'before' ? $cursor.pos - node.nodeSize : $cursor.pos, node.type.name);
   return true;
