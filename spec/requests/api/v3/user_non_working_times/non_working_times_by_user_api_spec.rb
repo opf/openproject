@@ -32,6 +32,10 @@ require "spec_helper"
 RSpec.describe API::V3::UserNonWorkingTimes::NonWorkingTimesByUserAPI do
   include API::V3::Utilities::PathHelper
 
+  # The index defaults to the current year, so the relative dates below must
+  # not cross a year boundary.
+  around { |example| travel_to(Time.zone.local(2026, 6, 15)) { example.run } }
+
   let(:admin_user) { create(:admin) }
   let(:target_user) { create(:user) }
   let(:headers) { { "CONTENT_TYPE" => "application/json" } }
