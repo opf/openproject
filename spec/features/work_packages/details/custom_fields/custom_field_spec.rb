@@ -86,6 +86,28 @@ RSpec.describe "custom field inplace editor", :js do
       field.expect_inactive!
     end
 
+    it "can insert a table" do
+      field.activate!
+
+      field.ckeditor.in_editor do |container, editable|
+        # the narrow split view moves the button into the toolbar's overflow menu
+        container.all(".ck-toolbar__grouped-dropdown > .ck-button", visible: :all).first&.click
+        container.find(".ck-button", visible: :all, text: "Insert table").click
+        # 2x2
+        container.find(".ck-insert-table-dropdown-grid-box:nth-of-type(12)").click
+
+        cells = editable.all(".op-uc-table .op-uc-table--cell")
+        expect(cells.length).to eq(4)
+        cells.first.click
+        field.ckeditor.type_slowly "cell value"
+      end
+
+      field.submit_by_click
+      wp_page.expect_toast(message: "Successful update.")
+
+      expect(page).to have_css(".inline-edit--display-field.#{property_name} table td", text: "cell value")
+    end
+
     it_behaves_like "a workpackage autocomplete field"
     it_behaves_like "not a principal autocomplete field"
   end

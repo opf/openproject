@@ -67,6 +67,7 @@ export class FormattableEditFieldComponent extends EditFieldComponent implements
     options: { rtl: this.schema.options?.rtl },
     type: 'constrained',
     ...(this.resource.getEditorContext(this.field.name) as Partial<ICKEditorContext>),
+    ...(this.field.name.startsWith('customField') && { additionalToolbarItems: ['|', 'insertTable'] }),
   } as ICKEditorContext;
 
   private aiActions = inject(AiActionsService);
