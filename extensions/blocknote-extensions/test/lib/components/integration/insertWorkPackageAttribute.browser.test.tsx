@@ -693,9 +693,7 @@ describe('Insert work package attribute', () => {
   });
 
   describe('long text', () => {
-    function blocks() {
-      return editor.document.map((block) => ({ type: (block as { type:string }).type, props: (block as { props?:unknown }).props }));
-    }
+    const blocks = () => editor.document.map(({ type, props }) => ({ type, props }));
 
     it('previews the long text as a block', async () => {
       await openWorkPackageAttributeDialog();

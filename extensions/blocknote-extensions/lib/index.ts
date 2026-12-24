@@ -5,6 +5,7 @@ export {
   openProjectWorkPackageAttributeInlineSpec,
   openProjectWorkPackageAttributeBlockSpec,
   openProjectProjectAttributeInlineSpec,
+  openProjectProjectAttributeBlockSpec,
   getOpenProjectSlashMenuItems,
   OpenProjectFormattingToolbar,
   useCreateWorkPackageFromSelection,
