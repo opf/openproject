@@ -185,6 +185,13 @@ RSpec.describe ViewComponent::Generators::ComponentGenerator do
         .to output(/warning.*pattern-input is already registered in setup\.ts/).to_stdout
     end
 
+    it "warns if the Stimulus generator runs on its own" do
+      require "generators/view_component/stimulus/stimulus_generator"
+
+      expect { ViewComponent::Generators::StimulusGenerator.start(%w[pattern_input], destination_root: destination.to_s) }
+        .to output(/warning.*pattern-input is already registered in setup\.ts/).to_stdout
+    end
+
     it "does not warn if the identifier is available" do
       expect { described_class.start(%w[generator_example --stimulus], destination_root: destination.to_s) }
         .not_to output(/already registered/).to_stdout

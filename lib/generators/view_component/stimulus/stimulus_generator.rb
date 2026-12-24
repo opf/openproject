@@ -54,14 +54,10 @@ module ViewComponent
 
       # The dynamic loader skips identifiers that are already registered.
       def warn_about_registered_identifier
-        return unless Rails.root.join("frontend/src/stimulus/setup.ts").read.match?(/preregister\(\s*'#{identifier}'/)
+        return unless Rails.root.join("frontend/src/stimulus/setup.ts").read.match?(/preregister\(\s*'#{stimulus_controller}'/)
 
-        say_status(:warning, "#{identifier} is already registered in setup.ts, so this controller never loads. " \
+        say_status(:warning, "#{stimulus_controller} is already registered in setup.ts, so this controller never loads. " \
                              "Rename the controller and its data-controller value.", :red)
-      end
-
-      def identifier
-        [*class_path, file_name].join("--").dasherize
       end
 
       def controller_path

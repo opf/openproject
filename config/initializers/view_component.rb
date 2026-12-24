@@ -36,3 +36,10 @@ Rails.application.configure do
   # Enable instrumentation (e.g., for AppSignal)
   config.view_component.instrumentation_enabled = true
 end
+
+Rails.application.generators do
+  require "generators/view_component/abstract_generator"
+  require "generators/view_component/open_project_conventions"
+
+  ViewComponent::AbstractGenerator.prepend(ViewComponent::OpenProjectConventions)
+end

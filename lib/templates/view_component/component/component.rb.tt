@@ -27,15 +27,14 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-<%- constants = [*class_path, destination_file_name].map { |name| Rails.autoloaders.main.inflector.camelize(name, destination_root) } -%>
 <%- parent = parent_class.to_s.delete_prefix("::") -%>
 <%- custom_parent = parent != "ApplicationComponent" -%>
 <%- parent = "::#{parent}" if custom_parent && class_path.any? -%>
 <%- body = capture do -%>
-class <%= constants.last %> < <%= parent %>
+class <%= component_constants.last %> < <%= parent %>
 <%- if inline_template? -%>
   erb_template <<~ERB
-    <div<%= " data-controller=\"#{[*class_path, file_name].join('--').dasherize}\"" if stimulus? %>>Add <%= file_name.humanize %> content here</div>
+    <div<%= " data-controller=\"#{stimulus_controller}\"" if stimulus? %>>Add <%= file_name.humanize %> content here</div>
   ERB
 <%- end -%>
 <%- if inline_template? && initialize_signature? -%>
@@ -55,13 +54,9 @@ class <%= constants.last %> < <%= parent %>
 <%- end -%>
 <%- if initialize_call_method_for_inline? -%>
   def call
-    tag.div("Add <%= file_name.humanize %> content here"<%= ", data: { controller: \"#{[*class_path, file_name].join('--').dasherize}\" }" if stimulus? %>)
+    tag.div("Add <%= file_name.humanize %> content here"<%= ", data: { controller: \"#{stimulus_controller}\" }" if stimulus? %>)
   end
 <%- end -%>
 end
 <%- end -%>
-<%- namespaces = constants[..-2].each_index.map { |index| constants[..index].join("::") } -%>
-<%= namespaces.reverse.inject(body) do |code, namespace|
-      keyword = namespace.safe_constantize.is_a?(Class) ? "class" : "module"
-      "#{keyword} #{namespace.demodulize}\n#{code.indent(2)}end\n"
-    end -%>
+<%= wrap_in_namespaces(body) -%>

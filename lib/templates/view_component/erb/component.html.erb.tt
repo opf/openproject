@@ -25,4 +25,4 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
-<div<%= " data-controller=\"#{[*class_path, file_name].join('--').dasherize}\"" if stimulus? %>>Add <%= file_name.humanize %> content here</div>
+<div<%= " data-controller=\"#{stimulus_controller}\"" if stimulus? %>>Add <%= file_name.humanize %> content here</div>

@@ -27,11 +27,10 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-<%- constants = [*class_path, destination_file_name].map { |name| Rails.autoloaders.main.inflector.camelize(name, destination_root) } -%>
 <%- render_arguments = self.args.map { |arg| arg[/\A[^:]+/] }.map { |name| "#{name}: \"#{name}\"" }.join(", ") -%>
 require "rails_helper"
 
-RSpec.describe <%= constants.join("::") %>, type: :component do
+RSpec.describe <%= component_constants.join("::") %>, type: :component do
   def render_component(**, &)
     render_inline(described_class.new(**), &)
   end
