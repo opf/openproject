@@ -10,6 +10,31 @@
     list-style: none
   &--task-checkbox
     margin-left: -1.5rem
+    appearance: none
+    -webkit-appearance: none
+    position: relative
+    display: inline-block
+    box-sizing: border-box
+    width: 16px
+    height: 16px
+    vertical-align: middle
+    border: 1px solid var(--fgColor-muted, #333)
+    border-radius: 2px
+    background: transparent
+    opacity: 1
+    &:checked
+      background: #26ab33
+      border-color: #26ab33
+      &::after
+        content: ""
+        position: absolute
+        left: 4px
+        top: 1px
+        width: 4px
+        height: 8px
+        border: solid #fff
+        border-width: 0 2px 2px 0
+        transform: rotate(45deg)
 
   &--item
     @at-root .op-uc-container_editing #{&} input[type="checkbox"]
