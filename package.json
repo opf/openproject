@@ -16,7 +16,7 @@
   "devDependencies": {
     "@eslint/json": "^2.1.2",
     "@herb-tools/linter": "^0.11.3",
-    "@redocly/cli": "^2.87.0",
+    "@redocly/cli": "^2.90.0",
     "eslint": "^10.16.0"
   },
   "dependencies": {
