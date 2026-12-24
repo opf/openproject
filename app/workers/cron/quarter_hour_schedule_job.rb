@@ -40,7 +40,7 @@ module Cron::QuarterHourScheduleJob
     good_job_concurrency_rule(
       enqueue_limit: 1,
       perform_limit: 1,
-      label: -> { self.class.name },
+      label: name,
       apply_label: true
     )
 
