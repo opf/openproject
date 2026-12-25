@@ -204,6 +204,15 @@ RSpec.describe Repository::Git, with_config: { scm: { git: { allowed_local_paths
           expect(instance.errors.details[:url]).to include(error: :not_in_allowed_local_paths)
         end
       end
+
+      context "and a file URL that encodes the path into the authority" do
+        let(:url) { "file://%2fsrv%2fgit%2frepo.git" }
+
+        it "is invalid" do
+          expect(instance).not_to be_valid
+          expect(instance.errors.details[:url]).to include(error: :not_in_allowed_local_paths)
+        end
+      end
     end
 
     context "with allowed local paths" do
