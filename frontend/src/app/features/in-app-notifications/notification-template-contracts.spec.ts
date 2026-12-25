@@ -51,6 +51,7 @@ import { InAppNotificationCenterComponent } from './center/in-app-notification-c
 import { InAppNotificationEntryComponent } from './entry/in-app-notification-entry.component';
 import { InAppNotificationStatusComponent } from './entry/status/in-app-notification-status.component';
 import { InAppNotificationActorsLineComponent } from './entry/actors-line/in-app-notification-actors-line.component';
+import { InAppNotificationRelativeTimeComponent } from './entry/relative-time/in-app-notification-relative-time.component';
 import { InAppNotificationDateAlertComponent } from './entry/date-alert/in-app-notification-date-alert.component';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import { InAppNotificationReminderAlertComponent } from './entry/reminder-alert/in-app-notification-reminder-alert.component';
@@ -78,7 +79,7 @@ describe('Notification template contracts', () => {
       imports: [CommonModule, PrimerCounterComponent, ContentLoaderModule, OpTooltipDirective,
         NoResultsComponent, NoResultsActionDirective],
       declarations: [OpContentLoaderComponent, InAppNotificationCenterComponent, InAppNotificationEntryComponent, InAppNotificationStatusComponent,
-        InAppNotificationActorsLineComponent, InAppNotificationDateAlertComponent, InAppNotificationReminderAlertComponent],
+        InAppNotificationActorsLineComponent, InAppNotificationRelativeTimeComponent, InAppNotificationDateAlertComponent, InAppNotificationReminderAlertComponent],
       providers: [
         provideHttpClient(), provideHttpClientTesting(),
         { provide: I18nService, useValue: { t: (key:string, options?:{ url?:string }) => (
@@ -86,7 +87,10 @@ describe('Notification template contracts', () => {
             ? `<a target="_blank" href="${options?.url}">Change notification settings</a>`
             : messages[key] ?? key
         ), locale: 'en' } },
-        { provide: TimezoneService, useValue: {} },
+        { provide: TimezoneService, useValue: {
+          formattedDatetime: () => '12:30',
+          formattedRelativeDateTime: () => 'a minute ago',
+        } },
         { provide: PathHelperService, useValue: {
           myNotificationsSettingsPath: () => '/my/notifications', projectPath: (id:string) => `/projects/${id}`,
           workPackagePath: (id:string) => `/work_packages/${id}`,
@@ -211,11 +215,31 @@ describe('Notification template contracts', () => {
     expect(markAsRead).not.toHaveBeenCalled();
   });
 
-  async function scrollToLastGroup() {
+  it('renders relative time on the first pass and keeps it up to date', () => {
+    setup();
+    const fixture = TestBed.createComponent(InAppNotificationRelativeTimeComponent);
+    fixture.componentRef.setInput('notification', notification);
+    fixture.componentRef.setInput('hasActorByLine', false);
+    const time = vi.spyOn(TestBed.inject(TimezoneService), 'formattedRelativeDateTime');
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    try {
+      fixture.detectChanges();
+      expect(fixture.nativeElement).toHaveTextContent('a minute ago.');
+      time.mockReturnValue('two minutes ago');
+      vi.advanceTimersByTime(10000);
+      fixture.detectChanges();
+      expect(fixture.nativeElement).toHaveTextContent('two minutes ago.');
+    } finally {
+      fixture.destroy();
+      vi.useRealTimers();
+    }
+  });
+
+  async function renderScrollableCenter(height = 400) {
     const state = setup();
     const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
     const host = fixture.nativeElement as HTMLElement;
-    host.style.height = '400px';
+    host.style.height = `${height}px`;
     const groups = Array.from({ length: 100 }, (_, id) => [{
       ...notification, id, _links: { ...notification._links, resource: { ...link, href: `/api/v3/work_packages/${id + 1}` } },
     }]);
@@ -226,10 +250,50 @@ describe('Notification template contracts', () => {
     const viewport = host.querySelector<HTMLElement>('.op-ian-center--viewport')!;
     const item = (id:number) => host.querySelector(`[data-test-selector="op-ian-notification-item-${id}"]`);
     await waitFor(() => expect(item(0)).toBeInTheDocument());
-    viewport.scrollTop = viewport.scrollHeight;
-    await waitFor(() => expect(item(99)).toBeInTheDocument());
-    return { ...state, fixture, viewport, groups, item };
+    const mounted = () => Array.from(viewport.querySelectorAll('.op-ian-item'));
+    const scroll = async (offset:number) => {
+      viewport.scrollTop = offset;
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    };
+    return { ...state, fixture, viewport, groups, item, mounted, scroll };
   }
+
+  async function scrollToLastGroup() {
+    const state = await renderScrollableCenter();
+    state.viewport.scrollTop = state.viewport.scrollHeight;
+    await waitFor(() => expect(state.item(99)).toBeInTheDocument());
+    return state;
+  }
+
+  it('refills two buffer rows only when scrolling reaches the edge of the rendered range', async () => {
+    const { mounted, scroll } = await renderScrollableCenter();
+    const initial = mounted();
+    expect(initial).toHaveLength(6);
+    await scroll(100);
+    expect(mounted()).toEqual(initial);
+    await scroll(200);
+    const next = mounted();
+    expect(next).toHaveLength(7);
+    expect(next[0]).toBe(initial[1]);
+    await scroll(300);
+    expect(mounted()).toEqual(next);
+    await scroll(100);
+    expect(mounted()).toHaveLength(6);
+    expect(mounted()[1]).toBe(initial[1]);
+  });
+
+  it('keeps the buffer when a partially visible row leaves the viewport', async () => {
+    const { mounted, scroll } = await renderScrollableCenter(350);
+    await scroll(360);
+    const rows = mounted();
+    expect(rows).toHaveLength(8);
+    await scroll(400);
+    expect(mounted()).toEqual(rows);
+    await scroll(500);
+    expect(mounted()).toEqual(rows);
+    await scroll(499);
+    expect(mounted()).toEqual(rows);
+  });
 
   it('windows notification groups and updates the visible entries after the last group is removed', async () => {
     const { fixture, viewport, notifications, groups, item, markAsRead } = await scrollToLastGroup();

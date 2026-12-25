@@ -27,7 +27,7 @@
 
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { injectVirtualizer } from '@tanstack/angular-virtual';
+import { injectVirtualizer, type Range } from '@tanstack/angular-virtual';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { filter, map } from 'rxjs/operators';
 import { IanCenterService } from 'core-app/features/in-app-notifications/center/state/ian-center.service';
@@ -44,6 +44,30 @@ import idFromLink from 'core-app/features/hal/helpers/id-from-link';
 import {
   ColorsService,
 } from 'core-app/shared/components/colors/colors.service';
+
+function bufferedRangeExtractor() {
+  const minBuffer = 1;
+  const maxBuffer = 2;
+  let indexes:number[] = [];
+
+  return ({ startIndex, endIndex, count }:Range):number[] => {
+    const first = indexes[0] ?? 0;
+    const last = indexes.at(-1) ?? -1;
+    const above = startIndex - first;
+    const below = last - endIndex;
+    const refillAbove = first > 0 && above < minBuffer;
+    const refillBelow = last < count - 1 && below < minBuffer;
+
+    if (!refillAbove && !refillBelow && above + below <= 2 * maxBuffer) {
+      return indexes;
+    }
+
+    const start = Math.max(0, startIndex - (refillAbove ? maxBuffer : minBuffer));
+    const end = Math.min(count - 1, endIndex + (refillAbove ? minBuffer : maxBuffer));
+    indexes = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+    return indexes;
+  };
+}
 
 @Component({
   templateUrl: './in-app-notification-center.component.html',
@@ -74,7 +98,7 @@ export class InAppNotificationCenterComponent implements OnInit {
       scrollElement: this.viewport(),
       count: groups.length,
       estimateSize: () => 100,
-      overscan: 3,
+      rangeExtractor: bufferedRangeExtractor(),
       getItemKey: (index) => groups[index].map((record) => `${record.id}@${record.updatedAt}`).join(','),
       useApplicationRefTick: false,
     };
