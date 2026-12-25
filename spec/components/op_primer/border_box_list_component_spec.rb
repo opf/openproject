@@ -487,7 +487,7 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
       expect(rendered).to have_css(".Counter:not([hidden])", text: "0")
     end
 
-    it "sets a default aria-label on the counter" do
+    it "sets a default title on the counter" do
       rendered = render_inline(
         described_class.new(container: "hdr-default-aria")
       ) do |list|
@@ -496,10 +496,11 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
       end
 
       expect(rendered).to have_css(
-        ".Counter",
+        ".Counter[title='#{I18n.t(:label_x_items, count: 5)}']",
         text: "5",
-        aria: { label: I18n.t(:label_x_items, count: 5), live: nil }
+        aria: { live: nil }
       )
+      expect(rendered).to have_css(".Counter .sr-only", text: I18n.t(:label_x_items, count: 5))
     end
 
     it "adds aria-live to the counter when the list is interactive" do
@@ -511,9 +512,9 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
       end
 
       expect(rendered).to have_css(
-        ".Counter",
+        ".Counter[title='#{I18n.t(:label_x_items, count: 5)}']",
         text: "5",
-        aria: { label: I18n.t(:label_x_items, count: 5), live: "polite" }
+        aria: { live: "polite" }
       )
     end
 
@@ -530,17 +531,13 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
       end
 
       expect(rendered).to have_css(
-        ".Counter",
+        ".Counter[title='#{I18n.t(:label_x_items, count: 5)}']",
         text: "5",
-        aria: {
-          label: I18n.t(:label_x_items, count: 5),
-          describedby: "counter-help",
-          live: "assertive"
-        }
+        aria: { describedby: "counter-help", live: "assertive" }
       )
     end
 
-    it "uses the default aria-label when count is inferred" do
+    it "uses the default title when count is inferred" do
       rendered = render_inline(
         described_class.new(container: "hdr-inferred-aria")
       ) do |list|
@@ -549,14 +546,10 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
         list.with_item { "two" }
       end
 
-      expect(rendered).to have_css(
-        ".Counter",
-        text: "2",
-        aria: { label: I18n.t(:label_x_items, count: 2) }
-      )
+      expect(rendered).to have_css(".Counter[title='#{I18n.t(:label_x_items, count: 2)}']", text: "2")
     end
 
-    it "allows count_label to override the default aria-label" do
+    it "allows count_label to override the default title" do
       rendered = render_inline(
         described_class.new(container: "hdr-custom-label")
       ) do |list|
@@ -564,11 +557,8 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
         list.with_item { "row" }
       end
 
-      expect(rendered).to have_css(
-        ".Counter",
-        text: "3",
-        aria: { label: "3 work packages" }
-      )
+      expect(rendered).to have_css(".Counter[title='3 work packages']", text: "3")
+      expect(rendered).to have_css(".Counter .sr-only", text: "3 work packages")
     end
 
     it "allows the title tag to be customized" do

@@ -157,8 +157,8 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
 
     it "announces dynamic counter updates" do
       expect(rendered_component).to have_css(
-        ".Counter",
-        aria: { label: I18n.t(:label_x_work_packages, count: 0), live: "polite" },
+        ".Counter[title='#{I18n.t(:label_x_work_packages, count: 0)}']",
+        aria: { live: "polite" },
         visible: :all
       )
     end
@@ -176,9 +176,8 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
 
       it "infers the count from the rendered work packages" do
         expect(rendered_component).to have_css(
-          ".Counter",
-          text: "2",
-          aria: { label: I18n.t(:label_x_work_packages, count: 2) }
+          ".Counter[title='#{I18n.t(:label_x_work_packages, count: 2)}']",
+          text: "2"
         )
       end
     end
@@ -202,12 +201,12 @@ RSpec.describe Backlogs::WorkPackageCardListComponent, type: :component do
         { title: "Sprint 1", count: 7, count_label: "7 backlog stories" }
       end
 
-      it "renders the provided count and accessible label" do
+      it "renders the provided count and title" do
         expect(rendered_component).to have_css(
-          ".Counter.Counter--secondary",
-          text: "7",
-          aria: { label: "7 backlog stories" }
+          ".Counter.Counter--secondary[title='7 backlog stories']",
+          text: "7"
         )
+        expect(rendered_component).to have_css(".Counter .sr-only", text: "7 backlog stories")
       end
     end
 

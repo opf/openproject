@@ -267,8 +267,8 @@ module OpPrimer
 
       # @return [Hash] merged arguments forwarded to `Primer::Beta::Counter`.
       def counter_arguments
-        merged = DEFAULT_COUNT_ARGUMENTS.merge(count_arguments).merge(count:)
-        default_aria = { label: count_label }
+        merged = DEFAULT_COUNT_ARGUMENTS.merge(title: count_label).merge(count_arguments).merge(count:)
+        default_aria = {}
         default_aria[:live] = "polite" if interactive
         merged[:aria] = merge_aria(
           { aria: default_aria },

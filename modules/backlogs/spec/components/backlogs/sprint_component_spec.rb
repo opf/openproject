@@ -122,10 +122,11 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
       it "renders the inferred work-package count in the header" do
         expect(rendered_component).to have_css(
-          ".Counter",
+          ".Counter[title='#{I18n.t(:label_x_work_packages, count: 2)}']",
           text: "2",
-          aria: { label: I18n.t(:label_x_work_packages, count: 2), live: "polite" }
+          aria: { live: "polite" }
         )
+        expect(rendered_component).to have_css(".Counter .sr-only", text: I18n.t(:label_x_work_packages, count: 2))
       end
 
       it "renders story points on each work package card" do
