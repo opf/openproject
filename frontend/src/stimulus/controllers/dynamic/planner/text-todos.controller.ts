@@ -33,7 +33,9 @@ import { debounce, uniqBy } from 'lodash-es';
 import { debugLog } from 'core-app/shared/helpers/debug_output';
 import { performTurboStreamRequest, withProgressBar } from 'core-stimulus/helpers/request-helpers';
 import { showErrorToast } from 'core-stimulus/helpers/toast-helpers';
+import type { ICKEditorInstance } from 'core-app/shared/components/editor/components/ckeditor/ckeditor.types';
 import { TextAnchor, TextIndex } from './text-anchor';
+import { DRAFT, TextEditing } from './text-editing';
 
 interface TextTodo extends TextAnchor {
   id:number;
@@ -50,6 +52,7 @@ interface AnnotatedText {
   workPackageId:string;
   place:TextTodo['place'];
   journalId:number|null;
+  editor?:ICKEditorInstance;
 }
 
 interface Draft {
@@ -57,19 +60,28 @@ interface Draft {
   anchor:TextAnchor;
   range:Range;
   pin:HTMLElement;
+  editing?:TextEditing;
 }
 
 const HIGHLIGHT = 'planner-text-todo';
 const FRAME_ID = 'planner-text-todo';
 const CHANGED_EVENT = 'op-dispatched:planner-text-todos-changed';
-const DESCRIPTION = '.inline-edit--container.description .read-value--html';
+const DESCRIPTION = '.inline-edit--container.description';
+const DESCRIPTION_TEXT = '.read-value--html';
 const COMMENT = '[data-anchor-comment-id]';
 const COMMENT_TEXT = '.work-packages-activities-tab-journals-item-component--journal-notes-body .op-uc-container:not(.ck-content)';
+const EDITED_TEXT = '.ck-editor__editable_inline';
+const CANCEL_EDITING = '.inplace-edit--control--cancel, a[href*="/cancel_edit"]';
+
+const keyOf = ({ workPackageId, place, journalId }:AnnotatedText) => [workPackageId, place, journalId].join(':');
+const samePassage = (a:Range, b:Range) => (
+  a.compareBoundaryPoints(Range.START_TO_START, b) === 0 && a.compareBoundaryPoints(Range.END_TO_END, b) === 0
+);
 
 /**
  * Marks the passages of descriptions and comments that the user has to-dos for, and offers to create a
- * to-do from selected text. Highlights are painted by the browser and the markers contain no text, so
- * neither ends up in the text itself.
+ * to-do from selected text, also while the text is edited. Highlights are painted by the browser and the
+ * markers contain no text, so neither ends up in the text itself.
  */
 export default class TextTodosController extends Controller<HTMLElement> {
   static targets = ['avatar', 'composer'];
@@ -89,6 +101,8 @@ export default class TextTodosController extends Controller<HTMLElement> {
   // Null for work packages that can't have to-dos, such as to-dos themselves.
   private readonly todos = new Map<string, TextTodo[]|null>();
   private readonly loading = new Set<string>();
+  private readonly displayed = new Map<string, HTMLElement>();
+  private readonly editings = new Map<string, TextEditing>();
   private generation = 0;
   private requestedTodo = new URLSearchParams(window.location.search).get('planner_todo');
   private abortController:AbortController;
@@ -118,6 +132,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
       this.hidePreview();
     }, { signal, capture: true, passive: true });
     document.addEventListener(CHANGED_EVENT, () => this.reload(), { signal });
+    document.addEventListener('click', (event) => this.confirmCancelling(event), { signal, capture: true });
 
     this.observer = new MutationObserver(this.scheduleMarking);
     this.observe();
@@ -144,6 +159,10 @@ export default class TextTodosController extends Controller<HTMLElement> {
     this.panel.hidePopover();
   }
 
+  closeOnSuccess(event:CustomEvent<{ success:boolean }>):void {
+    if (event.detail.success) { this.closePanel(); }
+  }
+
   saveOnEnter(event:KeyboardEvent):void {
     if (event.isComposing) { return; }
 
@@ -155,28 +174,19 @@ export default class TextTodosController extends Controller<HTMLElement> {
     event.preventDefault();
     if (!this.draft || this.composerTarget.ariaBusy === 'true') { return; }
 
-    const { text, anchor } = this.draft;
-    const body = new FormData(this.composerTarget);
-    body.append('task[work_package_id]', text.workPackageId);
-    body.append('from_work_package', text.workPackageId);
-    Object.entries({ ...anchor, place: text.place, journal_id: text.journalId ?? '' })
-      .forEach(([name, value]) => body.append(`task[text_anchor][${name}]`, String(value)));
+    const { text, editing } = this.draft;
+    const anchor = editing?.anchorOf(DRAFT) ?? this.draft.anchor;
+    const todo = new FormData(this.composerTarget);
+
+    if (editing && !editing.before?.contains(anchor.quote)) {
+      editing.keepUntilSaved(todo, this.buildDraftPin(I18n.t('js.planner.unsaved_todo')));
+      this.closeComposer();
+      return;
+    }
 
     this.composerTarget.ariaBusy = 'true';
-    try {
-      const response = await withProgressBar(performTurboStreamRequest(
-        new FetchRequest('post', this.composerTarget.action, { body, responseKind: 'turbo-stream' }),
-      ));
-      if (response.ok) {
-        this.composerTarget.reset();
-        this.composerTarget.hidePopover();
-      }
-    } catch (error) {
-      debugLog('Failed to create the to-do', error);
-      showErrorToast();
-    } finally {
-      this.composerTarget.ariaBusy = null;
-    }
+    if (await this.createTodo(todo, text, anchor)) { this.closeComposer(); }
+    this.composerTarget.ariaBusy = null;
   }
 
   /** What was typed is kept for the next time, as a click elsewhere closes the composer. */
@@ -185,9 +195,40 @@ export default class TextTodosController extends Controller<HTMLElement> {
 
     this.stopPositioning?.();
     this.stopPositioning = null;
+    this.draft.editing?.remove(DRAFT);
     this.draft.pin.remove();
     this.draft = null;
     this.markTexts();
+  }
+
+  private closeComposer():void {
+    this.composerTarget.reset();
+    this.composerTarget.hidePopover();
+  }
+
+  private createTodo(todo:FormData, text:AnnotatedText, anchor:TextAnchor):Promise<boolean> {
+    todo.append('task[work_package_id]', text.workPackageId);
+    todo.append('from_work_package', text.workPackageId);
+    this.appendAnchor(todo, { ...anchor, place: text.place, journal_id: text.journalId ?? '' });
+
+    return this.submit('post', this.composerTarget.action, todo);
+  }
+
+  private appendAnchor(body:FormData, anchor:object):void {
+    Object.entries(anchor).forEach(([name, value]) => body.append(`task[text_anchor][${name}]`, String(value)));
+  }
+
+  private async submit(method:'post'|'patch', url:string, body:FormData):Promise<boolean> {
+    try {
+      const request = new FetchRequest(method, url, { body, responseKind: 'turbo-stream' });
+      const response = await withProgressBar(performTurboStreamRequest(request));
+
+      return response.ok;
+    } catch (error) {
+      debugLog('Failed to save the to-do', error);
+      showErrorToast();
+      return false;
+    }
   }
 
   private observe():void {
@@ -206,19 +247,27 @@ export default class TextTodosController extends Controller<HTMLElement> {
       const workPackageId = root.dataset.workPackageId!;
       if (!/^\d+$/.test(workPackageId)) { return []; }
 
-      const descriptions = Array.from(root.querySelectorAll<HTMLElement>(DESCRIPTION))
-        .map((element) => ({ element, workPackageId, place: 'description' as const, journalId: null }));
-      const comments = Array.from(root.querySelectorAll<HTMLElement>(COMMENT)).flatMap((comment) => {
-        const element = comment.querySelector<HTMLElement>(COMMENT_TEXT);
-        const journalId = Number(comment.dataset.anchorCommentId);
-
-        return element ? [{ element, workPackageId, place: 'comment' as const, journalId }] : [];
-      });
+      const descriptions = Array.from(root.querySelectorAll<HTMLElement>(DESCRIPTION)).flatMap((description) => (
+        this.textWithin(description, DESCRIPTION_TEXT)
+          .map((text) => ({ ...text, workPackageId, place: 'description' as const, journalId: null }))
+      ));
+      const comments = Array.from(root.querySelectorAll<HTMLElement>(COMMENT)).flatMap((comment) => (
+        this.textWithin(comment, COMMENT_TEXT)
+          .map((text) => ({ ...text, workPackageId, place: 'comment' as const, journalId: Number(comment.dataset.anchorCommentId) }))
+      ));
 
       return [...descriptions, ...comments];
     });
 
     return uniqBy(texts, 'element');
+  }
+
+  private textWithin(container:HTMLElement, displayedText:string):Pick<AnnotatedText, 'element'|'editor'>[] {
+    const edited = container.querySelector<HTMLElement>(EDITED_TEXT);
+    if (edited) { return edited.ckeditorInstance ? [{ element: edited, editor: edited.ckeditorInstance }] : []; }
+
+    const element = container.querySelector<HTMLElement>(displayedText);
+    return element ? [{ element }] : [];
   }
 
   private markTexts():void {
@@ -227,9 +276,9 @@ export default class TextTodosController extends Controller<HTMLElement> {
 
     // The markers would otherwise be reported as changes to the texts.
     this.observer.disconnect();
-    const ranges = texts.flatMap((text) => this.markText(text));
+    const ranges = texts.flatMap((text) => (text.editor ? this.markEditedText(text, text.editor) : this.markText(text)));
     this.observe();
-    if (this.draft) { ranges.push(this.draft.range); }
+    if (this.draft && !this.draft.editing) { ranges.push(this.draft.range); }
 
     if (ranges.length > 0) {
       CSS.highlights?.set(HIGHLIGHT, new Highlight(...ranges));
@@ -239,17 +288,122 @@ export default class TextTodosController extends Controller<HTMLElement> {
   }
 
   private markText(text:AnnotatedText):Range[] {
-    const loaded = this.todos.get(text.workPackageId);
-    if (loaded === undefined) { return []; }
+    if (!this.isLoaded(text)) { return []; }
 
-    const todos = (loaded ?? []).filter(({ place, journalId }) => place === text.place && journalId === text.journalId);
+    this.finishEditing(text);
+    const todos = this.shownTodos(text);
     this.removeOutdatedMarkers(text.element, todos);
     if (todos.length === 0) { return []; }
 
     todos.forEach((todo) => this.placeMarker(text.element, todo));
 
     const index = new TextIndex(text.element);
-    return todos.filter(({ done }) => !done).flatMap((todo) => index.find(todo) ?? []);
+    return todos.flatMap((todo) => index.find(todo) ?? []);
+  }
+
+  private markEditedText(text:AnnotatedText, editor:ICKEditorInstance):Range[] {
+    if (!this.isLoaded(text)) { return []; }
+
+    const editing = this.editingOf(text, editor);
+    const todos = this.shownTodos(text);
+    const ids = [...todos.map(({ id }) => String(id)), ...editing.unsaved.keys(), DRAFT];
+    editing.ids.filter((id) => !ids.includes(id)).forEach((id) => editing.remove(id));
+
+    const ranges = todos.map((todo) => {
+      const id = String(todo.id);
+      const range = editing.mark(id, todo, () => this.buildMarker(todo));
+      this.updateMarker(editing.pinOf(id)!, todo);
+      return range;
+    });
+    const newRanges = [...editing.unsaved.keys(), DRAFT].map((id) => {
+      const anchor = editing.anchorOf(id);
+      return anchor ? editing.mark(id, anchor, () => this.buildDraftPin()) : null;
+    });
+
+    return [...ranges, ...newRanges].filter((range) => range !== null);
+  }
+
+  private editingOf(text:AnnotatedText, editor:ICKEditorInstance):TextEditing {
+    const key = keyOf(text);
+    let editing = this.editings.get(key);
+
+    if (editing?.editor !== editor) {
+      editing = new TextEditing(editor, text.element, this.displayed.get(key), this.contextLengthValue, this.scheduleMarking);
+      this.editings.set(key, editing);
+    }
+
+    return editing;
+  }
+
+  /** The text is displayed again. Only once it differs from before have the edits been saved. */
+  private finishEditing(text:AnnotatedText):void {
+    const key = keyOf(text);
+    const editing = this.editings.get(key);
+    this.displayed.set(key, text.element);
+    if (!editing) { return; }
+
+    const index = new TextIndex(text.element);
+    if (!editing.cancelled && editing.before?.equals(index)) { return; }
+
+    this.editings.delete(key);
+    if (!editing.cancelled) { this.followEdits(text, editing, index); }
+  }
+
+  private followEdits(text:AnnotatedText, editing:TextEditing, index:TextIndex):void {
+    const savedAnchor = (id:string) => {
+      const edited = editing.anchorOf(id);
+      const range = edited && index.contains(edited.quote) ? index.find(edited) : null;
+      const anchor = range && index.anchorFor(range, this.contextLengthValue);
+
+      return anchor && { range, anchor };
+    };
+
+    this.shownTodos(text).forEach((todo) => {
+      const saved = savedAnchor(String(todo.id));
+      if (!saved) { return; }
+
+      const found = index.find(todo);
+      if (found && samePassage(found, saved.range) && todo.quote === saved.anchor.quote) { return; }
+
+      Object.assign(todo, saved.anchor);
+      const body = new FormData();
+      this.appendAnchor(body, saved.anchor);
+      void this.submit('patch', todo.url, body);
+    });
+
+    editing.unsaved.forEach((todo, id) => {
+      const saved = savedAnchor(id);
+      if (saved) { void this.createTodo(todo, text, saved.anchor); }
+    });
+  }
+
+  private confirmCancelling(event:MouseEvent):void {
+    const control = (event.target as Element).closest?.(CANCEL_EDITING);
+    const container = control?.closest(`${DESCRIPTION}, ${COMMENT}`);
+    if (!container) { return; }
+
+    const editing = Array.from(this.editings.values()).find(({ element }) => container.contains(element));
+    if (!editing) { return; }
+
+    if (editing.unsaved.size > 0 && !window.confirm(I18n.t('js.planner.discard_unsaved_todos'))) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+
+    editing.cancelled = true;
+  }
+
+  private isLoaded({ workPackageId }:AnnotatedText):boolean {
+    return this.todos.has(workPackageId);
+  }
+
+  /** Done to-dos only show up in the text when they are looked at from somewhere else. */
+  private shownTodos(text:AnnotatedText):TextTodo[] {
+    return (this.todos.get(text.workPackageId) ?? []).filter(({ id, done, place, journalId }) => (
+      place === text.place && journalId === text.journalId
+        && (!done || id === this.openTodo || String(id) === this.requestedTodo)
+    ));
   }
 
   private removeOutdatedMarkers(element:HTMLElement, todos:TextTodo[]):void {
@@ -300,6 +454,11 @@ export default class TextTodosController extends Controller<HTMLElement> {
     marker.className = 'planner-text-todo-marker';
     marker.dataset.todoId = String(todo.id);
     marker.dataset.testSelector = 'planner-text-todo-marker';
+    // The editor would otherwise move the cursor.
+    marker.addEventListener('mousedown', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
     marker.addEventListener('click', (event) => {
       // A click on the description starts editing it.
       event.preventDefault();
@@ -385,23 +544,39 @@ export default class TextTodosController extends Controller<HTMLElement> {
     const selected = this.selectedText();
     if (!selected) { return; }
 
-    const { text } = selected;
-    const range = selected.range.cloneRange();
-    const anchor = new TextIndex(text.element).anchorFor(range, this.contextLengthValue);
-    if (!anchor) { return; }
+    const draft = this.buildDraft(selected.text, selected.range.cloneRange());
+    if (!draft) { return; }
 
+    this.draft = draft;
     this.createButton.hidden = true;
-    window.getSelection()?.removeAllRanges();
-
-    const pin = document.createElement('span');
-    pin.className = 'planner-text-todo-draft';
-    this.insertBehind(range.cloneRange(), pin);
-    this.draft = { text, anchor, range, pin };
     this.markTexts();
 
     this.composerTarget.showPopover();
     this.composerTarget.querySelector('textarea')!.focus();
-    this.position(this.composerTarget, pin, 'right-start');
+    this.position(this.composerTarget, draft.pin, 'right-start');
+  }
+
+  private buildDraft(text:AnnotatedText, range:Range):Draft|null {
+    const anchor = new TextIndex(text.element).anchorFor(range, this.contextLengthValue);
+    if (!anchor) { return null; }
+
+    const pin = this.buildDraftPin();
+    if (text.editor) {
+      const editing = this.editingOf(text, text.editor);
+      return editing.markSelection(DRAFT, pin) && { text, anchor, range, pin, editing };
+    }
+
+    window.getSelection()?.removeAllRanges();
+    this.insertBehind(range.cloneRange(), pin);
+    return { text, anchor, range, pin };
+  }
+
+  private buildDraftPin(title = ''):HTMLElement {
+    const pin = document.createElement('span');
+    pin.className = 'planner-text-todo-draft';
+    pin.title = title;
+
+    return pin;
   }
 
   private showPreview(id:number, marker:HTMLElement):void {
@@ -486,6 +661,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
         this.stopPositioning = null;
         this.showAsOpen(null);
         panel.replaceChildren();
+        this.scheduleMarking();
       }
     });
 

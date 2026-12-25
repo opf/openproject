@@ -99,6 +99,13 @@ describe('TextIndex', () => {
     expect(found('<p>All dates are set.</p>', anchor)).toBeNull();
   });
 
+  it('ignores the filler the editor puts next to elements', () => {
+    const anchor = anchorOf('<p>The launch date is missing.</p>', 'launch date');
+
+    expect(found('<p>The launch\u2060\u2060 date is missing.</p>', anchor)?.toString()).toContain('date');
+    expect(new TextIndex(root).contains('launch date')).toBe(true);
+  });
+
   it('ignores a selection without text', () => {
     root.innerHTML = '<p>One</p> <p>Two</p>';
     const range = document.createRange();

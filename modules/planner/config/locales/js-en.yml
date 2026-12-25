@@ -32,4 +32,6 @@ en:
     planner:
       add_to_planner: "Add to planner"
       create_todo: "Create to-do"
+      discard_unsaved_todos: "To-dos on text that has not been saved will be discarded. Cancel editing anyway?"
       todo: "To-do: %{subject}"
+      unsaved_todo: "This to-do is created when you save the text."

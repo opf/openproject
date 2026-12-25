@@ -62,14 +62,14 @@ RSpec.describe "To-dos from selected text", :skip_csrf, type: :rails_request do
       expect(response.body).to include("op-dispatched:planner-text-todos-changed").and include("planner-quote")
     end
 
-    it "names the to-do after its text, up to 80 characters, and starts with the message", :aggregate_failures do
-      quote = "The launch date is missing, and nobody knows whether the press team has been told about it yet"
-      create_todo(text_anchor: text_anchor.merge(quote:), message: "Ask **Maya**")
+    it "names the to-do after its first message, as plain text of up to 80 characters", :aggregate_failures do
+      message = "Ask **Maya** when the launch is, and whether the press team has been told about the new date yet"
+      create_todo(message:)
 
-      expect(todo.subject).to eq("The launch date is missing, and nobody knows whether the press team has been...")
+      expect(todo.subject).to eq("Ask Maya when the launch is, and whether the press team has been told about...")
       expect(todo.subject.length).to be <= 80
-      expect(Planner::TextAnchor.last.quote).to eq(quote)
-      expect(todo.journals.last).to have_attributes(user: owner, notes: "Ask **Maya**")
+      expect(Planner::TextAnchor.last.quote).to eq("launch date")
+      expect(todo.journals.last).to have_attributes(user: owner, notes: message)
     end
 
     it "refuses text that cannot be attached" do
@@ -131,6 +131,28 @@ RSpec.describe "To-dos from selected text", :skip_csrf, type: :rails_request do
         patch(planner_text_todo_path(todo), params: { task: { date: "2026-12-30", day_part: "evening" } }, headers:)
         expect(todo.due_date).to eq(Date.new(2026, 12, 30))
         expect(Planner::DayPartField.find.day_part_of(todo)).to eq(:evening)
+      end
+
+      it "offers to undo checking it off", :aggregate_failures do
+        patch(planner_text_todo_path(todo, done: true), headers:)
+        expect(response.body).to include("To-do done").and include(planner_text_todo_path(todo, done: false))
+
+        patch(planner_text_todo_path(todo, done: false), headers:)
+        expect(todo).not_to be_closed
+        expect(response.body).not_to include("To-do done")
+      end
+
+      it "follows its text when that is edited", :aggregate_failures do
+        work_package.update_column(:description, "The new launch day is missing.")
+        moved = { quote: "launch day", prefix: "Thenew", suffix: "ismissing.", position: 6, place: "comment" }
+        patch(planner_text_todo_path(todo), params: { task: { text_anchor: moved } }, headers:)
+
+        expect(Planner::TextAnchor.last)
+          .to have_attributes(quote: "launch day", prefix: "Thenew", position: 6, place: "description", changed_since?: false)
+
+        patch(planner_text_todo_path(todo), params: { task: { text_anchor: moved.merge(quote: "") } }, headers:)
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(Planner::TextAnchor.last.quote).to eq("launch day")
       end
 
       it "quotes its text in My planner, noting when that has changed", :aggregate_failures do

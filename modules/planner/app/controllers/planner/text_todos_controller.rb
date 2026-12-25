@@ -35,6 +35,7 @@ module Planner
     include Planner::RequestContext
 
     CHANGED_EVENT = "op-dispatched:planner-text-todos-changed"
+    UNDO_KEY = "planner-text-todo-undo"
 
     # Looked up on every work package, which is no reason to create the user's space.
     skip_before_action :require_planner_project, :authorize_in_planner, only: :index
@@ -58,7 +59,7 @@ module Planner
     end
 
     def update
-      call = params.key?(:done) ? complete : plan
+      call = update_todo
       call.success? ? refresh_after_update : render_error_flash_message_via_turbo_stream(message: call.message)
 
       respond_with_turbo_streams(status: call)
@@ -86,6 +87,19 @@ module Planner
       render_404 unless @link && WorkPackage.visible(current_user).exists?(@link.work_package_id)
     end
 
+    def update_todo
+      return complete if params.key?(:done)
+
+      params.dig(:task, :text_anchor) ? follow_text : plan
+    end
+
+    def follow_text
+      attributes = params.expect(task: [{ text_anchor: %i[quote prefix suffix position] }])[:text_anchor]
+      followed = @link.text_anchor.follow(attributes)
+
+      ServiceResult.new(success: followed, result: @link.task, message: (t("planner.errors.text_not_found") unless followed))
+    end
+
     def complete
       CompleteTaskService
         .new(user: current_user, work_package: @link.task)
@@ -105,9 +119,24 @@ module Planner
 
     def refresh_after_update
       @link.reload
+      update_undo_flash if params.key?(:done)
       replace_via_turbo_stream(component: TextTodoDetailsComponent.new(link: @link))
       replace_via_turbo_stream(component: PrivateTodosComponent.new(work_package: @link.work_package, user: current_user))
       dispatch_event_via_turbo_stream(CHANGED_EVENT)
+    end
+
+    def update_undo_flash
+      turbo_streams << turbo_stream.remove_all("[data-unique-key='#{UNDO_KEY}']")
+      return unless @link.task.closed?
+
+      turbo_streams << undo_flash.render_as_turbo_stream(view_context:, action: :flash)
+    end
+
+    def undo_flash
+      flash = OpPrimer::FlashComponent.new(scheme: :success, unique_key: UNDO_KEY).with_content(t("planner.text_todo.done"))
+      flash.with_action_button(tag: :a, href: planner_text_todo_path(@link.task, done: false),
+                               data: { turbo_method: :patch, turbo_stream: true }) { t("planner.text_todo.undo") }
+      flash
     end
 
     def todos_json(work_package)

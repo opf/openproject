@@ -42,22 +42,27 @@
   padding: 3px
   border: 0
   border-radius: 50% 50% 50% 0
-  background: var(--bgColor-emphasis)
-  color: var(--fgColor-onEmphasis)
-  box-shadow: var(--shadow-resting-medium)
+  background: var(--overlay-bgColor)
+  color: var(--fgColor-default)
+  box-shadow: var(--shadow-floating-small)
   vertical-align: middle
 
 .planner-text-todo-draft
   background: var(--bgColor-accent-emphasis)
 
+// Pins in the editor belong to a marker with two ends, of which only the last shows the pin
+.planner-text-todo-pin:empty
+  display: none
+
 .planner-text-todo-marker
   cursor: pointer
 
   &:hover
-    box-shadow: var(--shadow-floating-small)
+    box-shadow: var(--shadow-floating-medium)
 
   &[data-done="true"]
     background: var(--bgColor-success-emphasis)
+    color: var(--fgColor-onEmphasis)
 
   &[data-open]
     outline: 2px solid var(--borderColor-accent-emphasis)
@@ -76,8 +81,8 @@
   padding: 10px 14px 10px 10px
   border: 0
   border-radius: 14px 14px 14px 0
-  background: var(--bgColor-emphasis)
-  color: var(--fgColor-onEmphasis)
+  background: var(--overlay-bgColor)
+  color: var(--fgColor-default)
   font-size: var(--text-body-size-small)
   box-shadow: var(--shadow-floating-medium)
   // A click goes to the marker underneath
@@ -95,7 +100,7 @@
     min-width: 0
 
   &--muted
-    opacity: 0.75
+    color: var(--fgColor-muted)
 
   &--text
     display: -webkit-box

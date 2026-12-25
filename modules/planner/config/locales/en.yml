@@ -108,8 +108,9 @@ en:
       work_package: "Work package"
       work_package_caption: "Optional. Only you can see that your to-do is about it."
     text_todo:
-      add: "Add a message"
+      add: "Add a to-do"
       changed: "Text has changed"
+      done: "To-do done"
       message: "Write a message"
       messages:
         one: "1 message"
@@ -118,7 +119,7 @@ en:
       private: "Only you can see this."
       quote: "“%{text}”"
       send: "Send"
-      show: "Show in text"
+      undo: "Undo"
     time_range:
       afternoon: "%{afternoon} to %{evening}"
       evening: "After %{evening}"

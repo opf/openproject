@@ -41,6 +41,8 @@ interface Passage {
 const BLOCKS = 'p, li, td, th, pre, blockquote, div, h1, h2, h3, h4, h5, h6';
 const IGNORED = 'button, script, style';
 const MIN_CONTEXT = 8;
+// The editor puts it next to elements to have a place for the cursor.
+const CURSOR_FILLER = '\u2060';
 
 const withoutSpaces = (text:string) => text.replace(/\s+/g, '');
 
@@ -90,6 +92,14 @@ export class TextIndex {
     };
   }
 
+  equals(other:TextIndex):boolean {
+    return this.text === other.text;
+  }
+
+  contains(quote:string):boolean {
+    return this.text.includes(withoutSpaces(quote));
+  }
+
   /** The passage's current place, or null when neither it nor its surroundings are left. */
   find(anchor:TextAnchor):Range|null {
     const passage = this.findQuote(anchor) ?? this.findBetweenContext(anchor);
@@ -108,6 +118,8 @@ export class TextIndex {
     let spaced = startsBlock;
 
     Array.from({ length: node.data.length }, (_, offset) => node.data[offset]).forEach((character, offset) => {
+      if (character === CURSOR_FILLER) { return; }
+
       if (/\s/.test(character)) {
         spaced = true;
         return;

@@ -29,6 +29,7 @@
 #++
 
 require "spec_helper"
+require "support/edit_fields/text_editor_field"
 
 RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
   let!(:status) { create(:default_status) }
@@ -37,7 +38,8 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
   let(:team_project) { create(:project) }
   let(:user) do
     create(:user, member_with_permissions: {
-             team_project => %i[view_work_packages edit_work_packages add_work_package_comments]
+             team_project => %i[view_work_packages edit_work_packages add_work_package_comments
+                                edit_own_work_package_comments]
            })
   end
   let!(:work_package) do
@@ -75,7 +77,7 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
     page.find_test_selector("planner-create-text-todo").click
     within_test_selector("planner-text-todo-composer") do
       expect(page).to have_no_select
-      fill_in "Add a message", with: message
+      fill_in "Add a to-do", with: message
       expect(page).to have_select
       page.find_test_selector("planner-text-todo-save").click
     end
@@ -92,13 +94,13 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
     create_todo("Ask Maya")
 
     marker = page.find("#{description} .planner-text-todo-marker")
-    expect(marker["aria-label"]).to eq("To-do: launch date is missing")
+    expect(marker["aria-label"]).to eq("To-do: Ask Maya")
     expect(marker).to have_css("img.op-avatar")
     expect(highlighted_texts).to eq(["launch date is missing"])
 
     marker.hover
     within_test_selector("planner-text-todo-preview") do
-      expect(page).to have_text("launch date is missing").and have_text("Ask Maya")
+      expect(page).to have_text("Ask Maya", count: 1)
     end
 
     marker.click
@@ -111,10 +113,15 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
       expect(page).to have_css(".op-uc-container", text: "She is away until Monday")
 
       page.find_test_selector("planner-text-todo-toggle").click
-      expect(page).to have_css("s", text: "launch date is missing")
     end
-    expect(page).to have_css("#{description} .planner-text-todo-marker[data-done='true'] > svg")
+    expect(page).to have_no_test_selector("planner-text-todo-panel")
+    expect(page).to have_no_css(".planner-text-todo-marker")
     expect(highlighted_texts).to be_empty
+
+    click_on "Undo"
+    expect(page).to have_css("#{description} .planner-text-todo-marker")
+    expect(page).to have_no_text("To-do done")
+    expect(highlighted_texts).to eq(["launch date is missing"])
     expect(page).to have_no_css(".inline-edit--container.description.-active")
     expect(work_package.reload.description).to eq("We need a plan.\n\nThe **launch date** is missing, ask around.")
   end
@@ -130,7 +137,7 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
 
     journal.update_column(:notes, "Hello everyone! Please check the budget before Friday.")
     visit planner_path
-    click_on "Show in text"
+    click_on "“the budget”"
 
     expect(page).to have_test_selector("planner-text-todo-panel", text: "Ask finance", wait: 20)
     expect(highlighted_texts).to eq(["the budget"])
@@ -141,5 +148,107 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
     end
     expect(page).to have_no_test_selector("planner-text-todo-panel")
     expect(page).to have_no_css(".planner-text-todo-marker")
+  end
+
+  describe "while editing the description" do
+    let(:field) { TextEditorField.new(page, "description") }
+    let(:editable) { ".inline-edit--container.description .ck-editor__editable_inline" }
+
+    def type_at_start(text)
+      page.find(editable).click
+      page.find(editable).send_keys(%i[control home], text)
+    end
+
+    def edit_description
+      visit project_work_package_path(team_project, work_package, "activity")
+      expect(page).to have_css(description, text: "launch date", wait: 20)
+      yield if block_given?
+      field.activate!
+    end
+
+    it "keeps to-dos at their text, and saves where it went" do
+      edit_description do
+        select_text(description, "launch date is missing")
+        create_todo("Ask Maya")
+        expect(page).to have_css("#{description} .planner-text-todo-marker")
+      end
+      expect(page).to have_css("#{editable} .planner-text-todo-marker")
+      type_at_start("Hello! ")
+      expect(highlighted_texts).to eq(["launch date is missing"])
+
+      page.find("#{editable} .planner-text-todo-marker").click
+      within_test_selector("planner-text-todo-panel") { expect(page).to have_text("Ask Maya") }
+      page.send_keys(:escape)
+
+      select_text(editable, "date")
+      page.find(editable).send_keys("day")
+      expect(page).to have_css(editable, text: "launch day is missing")
+      field.save!
+
+      expect(page).to have_css("#{description} .planner-text-todo-marker", wait: 20)
+      expect(highlighted_texts).to eq(["launch day is missing"])
+      wait_for { Planner::TextAnchor.last.quote }.to eq("launch day is missing")
+      expect(work_package.reload.description).to include("Hello! We need a plan.").and include("launch day")
+      expect(work_package.description).not_to include("planner")
+    end
+
+    it "creates a to-do on saved text at once, and one on new text together with it", :aggregate_failures do
+      edit_description
+      select_text(editable, "ask around")
+      create_todo("Who knows more?")
+      expect(page).to have_css("#{editable} .planner-text-todo-marker")
+      expect(Planner::TextAnchor.pluck(:quote)).to eq(["ask around"])
+
+      type_at_start("Book the venue. ")
+      select_text(editable, "the venue")
+      create_todo("Compare prices")
+      expect(page).to have_css("#{editable} .planner-text-todo-draft")
+      expect(Planner::TextAnchor.count).to eq(1)
+
+      dismiss_confirm { field.cancel_by_click }
+      expect(page).to have_css("#{editable} .planner-text-todo-draft")
+
+      field.save!
+      expect(page).to have_css("#{description} .planner-text-todo-marker", count: 2, wait: 20)
+      expect(Planner::TextAnchor.order(:id).pluck(:quote)).to eq(["ask around", "the venue"])
+      expect(work_package.reload.description).to start_with("Book the venue. We need a plan.")
+    end
+
+    it "discards a to-do on new text when editing is cancelled", :aggregate_failures do
+      edit_description
+      type_at_start("Book the venue. ")
+      select_text(editable, "the venue")
+      create_todo("Compare prices")
+
+      accept_confirm { field.cancel_by_click }
+      expect(page).to have_css(description, text: "launch date")
+      expect(page).to have_no_css(".planner-text-todo-draft")
+      expect(Planner::TextAnchor.count).to eq(0)
+    end
+  end
+
+  it "keeps to-dos at their text while a comment is edited" do
+    journal = work_package.journals.last
+    journal.update_columns(notes: "Please check the budget before Friday.", user_id: user.id)
+    visit project_work_package_path(team_project, work_package, "activity")
+    comment = "[data-anchor-comment-id='#{journal.id}']"
+    select_text("#{comment} .op-uc-container", "the budget before")
+    create_todo("Ask finance")
+    expect(page).to have_css("#{comment} .planner-text-todo-marker")
+
+    page.find_test_selector("op-wp-journal-#{journal.id}-action-menu").click
+    page.find_test_selector("op-wp-journal-#{journal.id}-edit").click
+    editable = "#{comment} .ck-editor__editable_inline"
+    expect(page).to have_css("#{editable} .planner-text-todo-marker", wait: 20)
+    page.find(editable).click
+    page.find(editable).send_keys(%i[control home], "Hello! ")
+    select_text(editable, "budget")
+    page.find(editable).send_keys("costs")
+    page.within(comment) { page.find_test_selector("op-submit-work-package-journal-form").click }
+
+    expect(page).to have_css("#{comment} .op-uc-container:not(.ck-content) .planner-text-todo-marker", wait: 20)
+    expect(highlighted_texts).to eq(["the costs before"])
+    wait_for { Planner::TextAnchor.last.quote }.to eq("the costs before")
+    expect(journal.reload.notes).to eq("Hello! Please check the costs before Friday.")
   end
 end

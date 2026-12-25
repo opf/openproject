@@ -42,13 +42,15 @@ See COPYRIGHT and LICENSE files for more details.
         <% item.with_leading_visual_icon(icon: :trash) %>
       <% end %>
     <% end %>
-    <%= form_with(url: planner_text_todo_path(task), method: :patch, data: { turbo_stream: true }) do %>
+    <%= form_with(url: planner_text_todo_path(task), **toggle_form_arguments) do %>
       <%= hidden_field_tag :done, !task.closed?, id: nil %>
       <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments)) %>
     <% end %>
     <%= render(Primer::Beta::IconButton.new(icon: :x, scheme: :invisible, size: :small, aria: { label: t(:button_close) }, data: { action: "planner--text-todos#closePanel" })) %>
   </header>
-  <div class="planner-text-todo-panel--subject"><%= task.closed? ? tag.s(task.subject) : task.subject %></div>
+  <% if show_subject? %>
+    <div class="planner-text-todo-panel--subject"><%= task.closed? ? tag.s(task.subject) : task.subject %></div>
+  <% end %>
   <% if text_anchor.changed_since? %>
     <%= render(Primer::Beta::Text.new(tag: :div, mt: 2)) do %>
       <%= render(Primer::Beta::Label.new(scheme: :attention)) { t("planner.text_todo.changed") } %>

@@ -15,7 +15,7 @@ module Planner
     attr_reader :task, :messages
 
     def latest_message
-      return if messages.empty?
+      return if messages.empty? || (messages.one? && MessageTitle.names?(task, messages.first))
 
       helpers.strip_tags(helpers.format_text(messages.last, :notes)).squish.truncate(140)
     end
@@ -23,7 +23,7 @@ module Planner
     def summary
       [
         (t("planner.planned_for", date: helpers.format_date(task.due_date)) if task.due_date),
-        (t("planner.text_todo.messages", count: messages.size) if messages.any?)
+        (t("planner.text_todo.messages", count: messages.size) if messages.many?)
       ].compact.join(" · ")
     end
   end

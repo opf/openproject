@@ -132,8 +132,10 @@ module Planner
       Planner::AddWorkPackageService
         .new(user: current_user, project: planner_project)
         .call(date: task_date || current_user.today, day_part: task_params[:day_part],
-              note: task_params[:subject], description: task_params[:description], **)
+              note: todo_title, description: task_params[:description], **)
     end
+
+    def todo_title = task_params[:subject].presence || MessageTitle.for(task_params[:message])
 
     def add_message(task)
       AddWorkPackageNoteService.new(user: current_user, work_package: task).call(task_params[:message].strip)

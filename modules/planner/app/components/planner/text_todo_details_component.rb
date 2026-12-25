@@ -44,6 +44,15 @@ module Planner
 
     delegate :task, :text_anchor, to: :link, private: true
 
+    # A to-do still named after its first message is introduced by that message.
+    def show_subject? = !MessageTitle.names?(task, TextTodoMessagesComponent.messages_of(task).first)
+
+    def toggle_form_arguments
+      action = "turbo:submit-end->planner--text-todos#closeOnSuccess" unless task.closed?
+
+      { method: :patch, data: { turbo_stream: true, action: }.compact }
+    end
+
     def day_part = DayPartField.find.day_part_of(task)
 
     def day_part_options
