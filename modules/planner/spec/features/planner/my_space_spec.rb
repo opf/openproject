@@ -79,7 +79,6 @@ RSpec.describe "My space", :js, with_flag: { planner: true } do
 
   it "adds and checks off a to-do on the work package it is about" do
     visit project_work_package_path(team_project, work_package, "todos")
-    "[data-qa-tab-id='todos'] .Counter, [data-test-selector='tab-count']"
 
     page.find_test_selector("planner-add-work-package-todo", wait: 20).click
     fill_in "To-do", with: "Ask Maya"

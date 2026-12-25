@@ -33,7 +33,7 @@ module Planner
   class SpacesController < ApplicationController
     include Planner::RequestContext
 
-    MODULES = %w[work_packages boards meetings documents wiki].freeze
+    MODULES = %w[boards meetings documents wiki].freeze
 
     authorization_checked! :show
 
@@ -45,7 +45,6 @@ module Planner
 
     def module_path(name)
       case name
-      when "work_packages" then project_work_packages_path(planner_project)
       when "boards" then project_work_package_boards_path(planner_project)
       when "meetings" then project_meetings_path(planner_project)
       when "documents" then project_documents_path(planner_project)

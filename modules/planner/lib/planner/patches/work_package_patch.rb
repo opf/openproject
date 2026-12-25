@@ -32,9 +32,15 @@ module Planner::Patches::WorkPackagePatch
   extend ActiveSupport::Concern
 
   included do
+    has_one :todo_placement, class_name: "Planner::Placement", foreign_key: :task_id, inverse_of: :task
+
+    after_save :add_to_backlog, if: -> { saved_change_to_project_id? && project.personal_workspace? }
+
     prepend SharedTodos
     singleton_class.prepend HiddenFromAdministrators
   end
+
+  def add_to_backlog = Planner::PlaceTaskService.new(work_package: self).call(to: Planner::Placement::BACKLOG)
 
   module SharedTodos
     # Of a shared to-do, only who shared it matters to others.

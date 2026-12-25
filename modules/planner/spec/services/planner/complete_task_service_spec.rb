@@ -36,7 +36,7 @@ RSpec.describe Planner::CompleteTaskService do
   let!(:priority) { create(:default_priority) }
   let(:user) { create(:user) }
   let(:planner_project) { Planner::ProjectService.new(user).call.result }
-  let(:task) { Planner::CreateTaskService.new(user:, project: planner_project).call(subject: "Book train", day_part: :evening).result }
+  let(:task) { Planner::CreateTaskService.new(user:, project: planner_project).call(subject: "Book train").result }
   let(:done) { true }
 
   subject { described_class.new(user:, work_package: task).call(done:) }

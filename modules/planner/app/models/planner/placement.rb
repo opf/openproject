@@ -29,37 +29,47 @@
 #++
 
 module Planner
-  class TodayComponent < BaseComponent
-    def add_todo_defaults = { date: today.date, day_part: today.current_day_part }
+  # Where a to-do is among those of its owner: the bucket and the position in it. Closed to-dos keep theirs,
+  # so that they return to it when they are reopened.
+  class Placement < ApplicationRecord
+    self.table_name = "planner_placements"
+
+    BACKLOG = "backlog"
+    NEXT = "next"
+    BUCKETS = [BACKLOG, NEXT].freeze
+
+    belongs_to :task, class_name: "WorkPackage"
+
+    validates :bucket, inclusion: { in: BUCKETS }
+
+    def self.of(task) = find_or_initialize_by(task_id: task.id)
+
+    def move_to_top_of(bucket)
+      place(bucket) { (it.minimum(:position) || 1) - 1 }
+    end
+
+    def move_to_bottom_of(bucket)
+      place(bucket) { (it.maximum(:position) || 0) + 1 }
+    end
+
+    def move_below(other)
+      place(other.bucket) do |others|
+        position = others.where(task_id: other.task_id).pick(:position) + 1
+        others.where(position: position..).update_all("position = position + 1")
+        position
+      end
+    end
 
     private
 
-    def today = model
+    def place(bucket)
+      transaction do
+        Project.lock.find(task.project_id)
 
-    def section_box_arguments(section)
-      name = t("planner.day_part.#{section.day_part}")
-
-      { padding: :condensed, mb: 4, test_selector: "planner-section-#{section.day_part}",
-        data: sortable_list_data(section.day_part, name) }
-    end
-
-    def section_header(section)
-      SectionHeaderComponent.new(title: t("planner.day_part.#{section.day_part}"),
-                                 subtitle: time_range(section.day_part),
-                                 counts: counts(section))
-    end
-
-    def time_range(day_part)
-      t("planner.time_range.#{day_part}", afternoon: hour(Today::AFTERNOON_FROM), evening: hour(Today::EVENING_FROM))
-    end
-
-    def hour(hour)
-      time = today.date.in_time_zone(user.time_zone).change(hour:)
-      helpers.format_time(time, include_date: false, time_zone: user.time_zone)
-    end
-
-    def todo_input(day_part)
-      TodoInputComponent.new(group: day_part, view:, task_fields: { day_part: })
+        others = self.class.where(bucket:, task_id: WorkPackage.where(project_id: task.project_id).select(:id))
+                   .where.not(task_id:)
+        update!(bucket:, position: yield(others))
+      end
     end
   end
 end

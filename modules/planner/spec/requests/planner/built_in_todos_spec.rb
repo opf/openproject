@@ -42,7 +42,6 @@ RSpec.describe "Built-in to-dos", :skip_csrf, type: :rails_request do
   let(:type) { workspace.enabled_types.first }
   let(:workflow) { type.default_variant.workflow }
   let(:form) { type.default_variant.form_configuration }
-  let(:field) { WorkPackageCustomField.for_semantic_key(:day_part) }
   let(:role) { Member.find_by(project: workspace, principal: owner).roles.first }
 
   current_user { create(:admin) }
@@ -90,8 +89,8 @@ RSpec.describe "Built-in to-dos", :skip_csrf, type: :rails_request do
   describe "the form" do
     def form_keys = form.reload.attribute_groups.flat_map(&:attributes)
 
-    it "only asks for the date and the day part" do
-      expect(form_keys).to eq(["date", field.attribute_name])
+    it "only asks for the date" do
+      expect(form_keys).to eq(["date"])
     end
 
     it "is shortened for to-dos that existed before" do
@@ -100,7 +99,7 @@ RSpec.describe "Built-in to-dos", :skip_csrf, type: :rails_request do
 
       Planner::ProjectService.new(owner).call
 
-      expect(form_keys).to eq(["date", field.attribute_name])
+      expect(form_keys).to eq(["date"])
     end
   end
 
@@ -111,12 +110,10 @@ RSpec.describe "Built-in to-dos", :skip_csrf, type: :rails_request do
     expect(type.default_variant.update(description: "Mine")).to be(false)
     expect(workflow.update(name: "Chores")).to be(false)
     expect(form.update(name: "Chores")).to be(false)
-    expect(field.update(name: "Shift")).to be(false)
-    expect(field.custom_options.first.update(value: "Dawn")).to be(false)
     expect(role.update(name: "Boss")).to be(false)
     expect(transition.save).to be(false)
 
-    [type, field, role].each do |record|
+    [type, role].each do |record|
       expect(record.reload.destroy).to be(false)
       expect(record.class).to exist(record.id)
     end
@@ -124,14 +121,12 @@ RSpec.describe "Built-in to-dos", :skip_csrf, type: :rails_request do
   end
 
   it "is left out of the administration" do
-    %w[/types /workflows /forms /admin/roles /admin/roles/report
-       /admin/settings/work_package_custom_fields].each do |path|
+    %w[/types /workflows /forms /admin/roles /admin/roles/report].each do |path|
       get path
 
       expect(response).to have_http_status(:ok), path
       expect(page).to have_no_text("To-do"), path
       expect(page).to have_no_text("Planner owner"), path
-      expect(page).to have_no_text("Day part"), path
     end
 
     ["/types/#{type.id}/details/edit", "/workflows/#{workflow.id}/edit", "/admin/roles/#{role.id}/edit"].each do |path|

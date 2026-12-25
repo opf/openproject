@@ -44,15 +44,15 @@ module Planner
 
       menu :personal_menu,
            :planner,
-           { controller: "/planner/views", action: "show", view: "today" },
+           { controller: "/planner/views", action: "show", view: "open" },
            after: :my_page,
-           caption: :label_planner,
-           icon: "calendar",
+           caption: :"planner.title",
+           icon: "check-circle",
            if: visible
 
       menu :personal_menu,
            :planner_views,
-           { controller: "/planner/views", action: "show", view: "today" },
+           { controller: "/planner/views", action: "show", view: "open" },
            parent: :planner,
            partial: "planner/menus/menu",
            if: visible
@@ -68,14 +68,13 @@ module Planner
 
       menu :account_menu,
            :planner,
-           { controller: "/planner/views", action: "show", view: "today" },
+           { controller: "/planner/views", action: "show", view: "open" },
            after: :my_page,
-           caption: :label_planner,
-           icon: "calendar",
+           caption: :"planner.title",
+           icon: "check-circle",
            if: visible
 
       {
-        work_packages: "check-circle",
         boards: "op-boards",
         meetings: "comment-discussion",
         documents: "note",
@@ -105,7 +104,7 @@ module Planner
 
     initializer "planner.feature_decisions" do
       OpenProject::FeatureDecisions.add :planner,
-                                        description: "My planner: personal Today, Upcoming, Overdue and Completed views."
+                                        description: "My space: a personal workspace with private to-dos."
     end
 
     initializer "planner.permissions" do
@@ -124,7 +123,7 @@ module Planner
             "planner/tasks/new_dialog",
             "planner/tasks/create",
             "planner/tasks/update",
-            "planner/tasks/plan",
+            "planner/tasks/move",
             "planner/tasks/drop"
           )
 
@@ -137,7 +136,7 @@ module Planner
     end
 
     patches %i[Project User WorkPackage Member Capability ProjectType Role RolePermission]
-    patches %i[Type TypeVariant Workflow WorkPackageCustomField CustomOption]
+    patches %i[Type TypeVariant Workflow]
     patches %i[FormConfiguration FormConfigurationGroup FormConfigurationAttribute]
     patch_with_namespace :Workflows, :StatusTransition
     patch_with_namespace :WorkPackages, :BaseContract

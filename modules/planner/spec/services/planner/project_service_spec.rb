@@ -38,7 +38,6 @@ RSpec.describe Planner::ProjectService do
   end
   let(:user) { create(:user) }
   let(:project) { subject.result }
-  let(:day_part) { WorkPackageCustomField.for_semantic_key(:day_part) }
 
   subject { described_class.new(user).call }
 
@@ -71,40 +70,9 @@ RSpec.describe Planner::ProjectService do
     expect(Boards::Grid.where(project:).map(&:name)).to eq(["My board"])
   end
 
-  it "makes the Day part field available to the project's tasks only" do
-    expect(subject).to be_success
-    expect(day_part.possible_values.map(&:value)).to eq(%w[Morning Afternoon Evening])
-
-    expect(WorkPackage.new(project:, type: project.enabled_types.first).available_custom_fields).to include(day_part)
-    expect(WorkPackage.new(project: create(:project, types: [task]), type: task).available_custom_fields)
-      .not_to include(day_part)
-  end
-
   it "remembers the project in the user's preferences" do
     expect(subject).to be_success
     expect(user.reload.pref.planner_project_id).to eq(project.id)
-  end
-
-  context "when the instance already has a field named Day part" do
-    let!(:own_field) { create(:list_wp_custom_field, name: "Day part") }
-
-    it "creates its own field next to it" do
-      expect(subject).to be_success, -> { subject.errors.full_messages.to_sentence }
-      expect(day_part).not_to eq(own_field)
-      expect(day_part.name).to eq("Day part (Planner)")
-    end
-  end
-
-  context "when the first user speaks another language than the instance", with_settings: { default_language: "en" } do
-    subject { I18n.with_locale(:de) { described_class.new(user).call } }
-
-    before { I18n.backend.store_translations(:de, planner: { day_part: { name: "Tageszeit" } }) }
-    after { I18n.backend.reload! }
-
-    it "names the shared field in the instance's language" do
-      expect(subject).to be_success
-      expect(day_part.name).to eq("Day part")
-    end
   end
 
   context "when called again" do
@@ -162,7 +130,7 @@ RSpec.describe Planner::ProjectService do
     let!(:own_type) { create(:type, name: "to-do") }
 
     it "creates its own next to it" do
-      expect(project.enabled_types.map(&:name)).to eq(["To-do (Planner)"])
+      expect(project.enabled_types.map(&:name)).to eq(["To-do (My space)"])
     end
   end
 
@@ -180,9 +148,9 @@ RSpec.describe Planner::ProjectService do
   context "when another user already has a project" do
     let!(:other_project) { described_class.new(create(:user)).call.result }
 
-    it "shares the field and type but not the project" do
+    it "shares the type but not the project" do
       expect { subject }
-        .not_to change { [WorkPackageCustomField.count, Type.count, Workflow.count, FormConfiguration.count, Role.count] }
+        .not_to change { [Type.count, Workflow.count, FormConfiguration.count, Role.count] }
       expect(project).not_to eq(other_project)
       expect(project.enabled_types).to match_array(other_project.enabled_types)
     end

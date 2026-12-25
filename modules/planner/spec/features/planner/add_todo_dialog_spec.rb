@@ -30,7 +30,7 @@
 
 require "spec_helper"
 
-RSpec.describe "Adding a to-do in My planner", :js, with_flag: { planner: true } do
+RSpec.describe "Adding a to-do through the dialog", :js, with_flag: { planner: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
   let!(:task_type) { create(:type_task) }

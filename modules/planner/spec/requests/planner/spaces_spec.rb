@@ -40,7 +40,7 @@ RSpec.describe "Entering a module of My space", type: :rails_request do
     it "creates the space on first use and leads to each module", :aggregate_failures do
       expect(Project.personal_workspaces).to be_empty
 
-      %w[work_packages boards meetings documents wiki].each do |name|
+      %w[boards meetings documents wiki].each do |name|
         get planner_space_path(name)
 
         expect(response).to redirect_to(%r{/projects/my-space/#{name}})
@@ -52,7 +52,7 @@ RSpec.describe "Entering a module of My space", type: :rails_request do
       get home_path
 
       links = page.all("#op-app-header--user-menu-list a", visible: :all).map { it.text(:all).strip }
-      expect(links.last(8)).to eq(%w[Dashboard Planner Activity To-dos Boards Meetings Documents Wiki])
+      expect(links.last(7)).to eq(%w[Dashboard To-dos Activity Boards Meetings Documents Wiki])
     end
   end
 

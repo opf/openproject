@@ -27,7 +27,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<%= render(Primer::Alpha::Dialog.new(id: DIALOG_ID, title:, position: :right, size: :large, data: { "keep-open-on-submit": true })) do |dialog| %>
+<%= render(Primer::Alpha::Dialog.new(id: DIALOG_ID, title: t("planner.add_todo"), position: :right, size: :large, data: { "keep-open-on-submit": true })) do |dialog| %>
   <% dialog.with_header(variant: :large) %>
   <% dialog.with_body do %>
     <% if work_package %>
@@ -47,7 +47,7 @@ See COPYRIGHT and LICENSE files for more details.
       <% if work_package %>
         <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
       <% end %>
-      <%= render(Planner::TaskForm.new(f, date:, day_part:, planner_project:, work_package:)) %>
+      <%= render(Planner::TaskForm.new(f, planner_project:, work_package:)) %>
     <% end %>
   <% end %>
   <% dialog.with_footer do %>

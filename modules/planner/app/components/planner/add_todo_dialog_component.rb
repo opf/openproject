@@ -36,10 +36,8 @@ module Planner
     DIALOG_ID = "planner-add-todo-dialog"
     FORM_ID = "planner-add-todo-form"
 
-    def initialize(date:, day_part:, view:, planner_project:, work_package: nil)
+    def initialize(view:, planner_project:, work_package: nil)
       super()
-      @date = date
-      @day_part = day_part
       @view = view
       @planner_project = planner_project
       @work_package = work_package
@@ -47,8 +45,6 @@ module Planner
 
     private
 
-    attr_reader :date, :day_part, :view, :planner_project, :work_package
-
-    def title = work_package ? t("planner.add_to_planner") : t("planner.add_todo")
+    attr_reader :view, :planner_project, :work_package
   end
 end

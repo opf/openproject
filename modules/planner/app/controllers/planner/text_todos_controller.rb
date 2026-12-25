@@ -34,9 +34,9 @@ module Planner
     include OpTurbo::ComponentStream
     include Planner::RequestContext
     include WorkPackageTodosStreams
+    include UndoableCompletion
 
     MAX_MENTIONABLES = 8
-    UNDO_KEY = "planner-text-todo-undo"
 
     # Those a to-do is shared with do not need a space of their own, nor does looking at a work package.
     skip_before_action :require_planner_project, :authorize_in_planner
@@ -152,27 +152,15 @@ module Planner
 
     def refresh_after_update
       @link.reload
-      update_undo_flash if params.key?(:done)
+      if params.key?(:done)
+        update_undo_flash_via_turbo_stream(@link.task, undo_path: planner_text_todo_path(@link.task, done: false))
+      end
       refresh_details
     end
 
     def refresh_details
       replace_via_turbo_stream(component: TextTodoDetailsComponent.new(link: @link, user: current_user))
       update_work_package_todos_via_turbo_stream(@link.work_package)
-    end
-
-    def update_undo_flash
-      turbo_streams << turbo_stream.remove_all("[data-unique-key='#{UNDO_KEY}']")
-      return unless @link.task.closed?
-
-      turbo_streams << undo_flash.render_as_turbo_stream(view_context:, action: :flash)
-    end
-
-    def undo_flash
-      flash = OpPrimer::FlashComponent.new(scheme: :success, unique_key: UNDO_KEY).with_content(t("planner.text_todo.done"))
-      flash.with_action_button(tag: :a, href: planner_text_todo_path(@link.task, done: false),
-                               data: { turbo_method: :patch, turbo_stream: true }) { t("planner.text_todo.undo") }
-      flash
     end
 
     def todos_json(work_package)

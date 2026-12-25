@@ -47,28 +47,26 @@ RSpec.describe Planner::CreateTaskService do
   let(:hidden_work_package) { create(:work_package) }
   let(:subject_text) { "Reply to Lena about the demo slot" }
   let(:task) { subject.result }
-  let(:day_part_field) { Planner::DayPartField.find }
   let(:planner_project) { Planner::ProjectService.new(user).call.result }
   let(:service) { described_class.new(user:, project: planner_project) }
 
-  subject { service.call(subject: subject_text, day_part: "afternoon") }
+  subject { service.call(subject: subject_text) }
 
-  it "creates a task in My space, due today, in the given day part" do
+  it "creates an undated to-do on top of the backlog" do
     expect(subject).to be_success, -> { subject.message }
     expect(task.project).to eq(planner_project)
     expect(task.type.name).to eq("To-do")
     expect(task.subject).to eq(subject_text)
-    expect(task.due_date).to eq(user.today)
-    expect(day_part_field.day_part_of(task)).to eq(:afternoon)
+    expect(task.due_date).to be_nil
+    expect(Planner::Placement.of(task).bucket).to eq("backlog")
   end
 
-  context "with a date" do
-    subject { service.call(subject: subject_text, date: user.today + 3) }
+  context "with a bucket" do
+    subject { service.call(subject: subject_text, bucket: "next") }
 
-    it "creates the task due that day, in the morning" do
+    it "creates the to-do there" do
       expect(subject).to be_success, -> { subject.message }
-      expect(task.due_date).to eq(user.today + 3)
-      expect(day_part_field.day_part_of(task)).to eq(:morning)
+      expect(Planner::Placement.of(task).bucket).to eq("next")
     end
   end
 
@@ -78,16 +76,6 @@ RSpec.describe Planner::CreateTaskService do
     it "keeps them as the task's description" do
       expect(subject).to be_success, -> { subject.message }
       expect(task.description).to eq("Ask about **slot 2**")
-    end
-  end
-
-  context "without a date" do
-    subject { service.call(subject: subject_text, date: nil) }
-
-    it "creates an undated task" do
-      expect(subject).to be_success, -> { subject.message }
-      expect(task.due_date).to be_nil
-      expect(task.start_date).to be_nil
     end
   end
 

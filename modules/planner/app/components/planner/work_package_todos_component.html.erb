@@ -57,11 +57,6 @@ See COPYRIGHT and LICENSE files for more details.
             <%= render(Planner::QuoteComponent.new(text_anchor: link.text_anchor, task:)) if link.text_anchor %>
             <%= render(Planner::SharedWithComponent.new(link:, user:)) %>
           <% end %>
-          <% if owned?(link) && task.due_date %>
-            <% row.with_column(ml: 2, flex_shrink: 0) do %>
-              <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.planned_for", date: helpers.format_date(task.due_date)) } %>
-            <% end %>
-          <% end %>
         <% end %>
       <% end %>
     <% end %>

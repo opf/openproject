@@ -30,8 +30,6 @@
 
 module Planner
   class View
-    FILTERS = %w[all todos meetings].freeze
-
     attr_reader :user, :project
 
     def initialize(user:, project:)

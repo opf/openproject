@@ -43,7 +43,7 @@ export class WorkPackageAddToPlannerButtonComponent {
 
   @Input() public workPackage:WorkPackageResource;
 
-  public buttonTitle = this.I18n.t('js.planner.add_to_planner');
+  public buttonTitle = this.I18n.t('js.planner.create_todo');
 
   get dialogPath():string {
     const query = new URLSearchParams({ work_package_id: this.workPackage.id! });

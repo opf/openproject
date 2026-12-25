@@ -29,14 +29,13 @@
 #++
 
 module Planner
-  # The type, form, workflow, day part field and role behind to-dos are defined by OpenProject. They are
+  # The type, form, workflow and role behind to-dos are defined by OpenProject. They are
   # left out of the administration, and nobody can change them.
   module BuiltIn
     class << self
       def type_id = stored("type_id")
       def workflow_id = stored("workflow_id")
       def form_configuration_id = stored("form_configuration_id")
-      def day_part_field_id = stored("day_part_field_id")
       def role_id = stored("role_id")
       def form_revision = stored("form_revision")
 

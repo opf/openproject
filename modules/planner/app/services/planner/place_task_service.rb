@@ -29,23 +29,36 @@
 #++
 
 module Planner
-  # Undated tasks are listed too, so Overdue doubles as the user's backlog.
-  class Overdue < View
-    def work_packages
-      @work_packages ||= scope
-                           .includes(:type, :project, :custom_values)
-                           .order(due_date.asc.nulls_last, id: :desc)
-                           .to_a
+  class PlaceTaskService
+    def initialize(work_package:)
+      @work_package = work_package
     end
 
-    delegate :count, to: :scope
+    # What is next is done in turn, so it queues up there, while the newest is on top of the backlog.
+    def call(to:)
+      place(to) do |placement|
+        to == Placement::NEXT ? placement.move_to_bottom_of(to) : placement.move_to_top_of(to)
+      end
+    end
+
+    def drop(to:, below: nil)
+      place(to) do |placement|
+        above = Placement.find_by(task: below, bucket: to) if below
+        above ? placement.move_below(above) : placement.move_to_top_of(to)
+      end
+    end
 
     private
 
-    def scope = project.work_packages.with_status_open.where(left_over_or_undated)
+    attr_reader :work_package
 
-    def due_date = WorkPackage.arel_table[:due_date]
+    def place(bucket)
+      unless bucket.in?(Placement::BUCKETS)
+        return ServiceResult.failure(result: work_package, message: I18n.t("planner.errors.unknown_target"))
+      end
 
-    def left_over_or_undated = due_date.eq(nil).or(due_date.lt(user.today))
+      yield Placement.of(work_package)
+      ServiceResult.success(result: work_package)
+    end
   end
 end

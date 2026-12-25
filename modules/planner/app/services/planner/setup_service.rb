@@ -66,14 +66,14 @@ module Planner
       manage_wiki
     ].freeze
 
-    FORM_REVISION = 1
+    FORM_REVISION = 2
 
     def self.up_to_date? = BuiltIn.form_revision == FORM_REVISION
 
     def call
       OpenProject::Mutex.with_advisory_lock(TypeVariant, "planner_setup") do
         # Every user's planner shares these, so they are named in the instance's language rather than
-        # in the language of whoever happens to open My planner first.
+        # in the language of whoever happens to open the to-dos first.
         I18n.with_locale(Setting.default_language) do
           BuiltIn.unlock { ServiceResult.success(result: Setup.new(type:, role:)) }
         end
@@ -90,22 +90,17 @@ module Planner
 
     # Everything else a to-do needs, its title and notes, is not part of the configurable form.
     def configure_form(form_configuration)
-      day_part = "custom_field_#{BuiltIn.day_part_field_id}"
-
-      form_configuration.attribute_groups = [[I18n.t("planner.form_group"), ["date", day_part]]]
+      form_configuration.attribute_groups = [[I18n.t("planner.form_group"), ["date"]]]
       form_configuration.save!
       BuiltIn.remember(form_revision: FORM_REVISION)
     end
 
     def create_type
-      field = WorkPackageCustomField.for_semantic_key(:day_part) || create_day_part_field
-
       Type.create!(name: available_name(Type, I18n.t("planner.type_name"))).tap do |type|
         variant = type.default_variant
         BuiltIn.remember(type_id: type.id,
                          workflow_id: variant.workflow_id,
-                         form_configuration_id: variant.form_configuration_id,
-                         day_part_field_id: field.id)
+                         form_configuration_id: variant.form_configuration_id)
       end
     end
 
@@ -121,18 +116,8 @@ module Planner
         .tap { BuiltIn.remember(role_id: it.id) }
     end
 
-    def create_day_part_field
-      WorkPackageCustomField.create!(
-        name: available_name(WorkPackageCustomField, I18n.t("planner.day_part.name")),
-        field_format: "list",
-        possible_values: DayPartField::DAY_PARTS.map { I18n.t("planner.day_part.#{it}") },
-        semantic_key: :day_part
-      )
-    end
-
-    # Names are unique, and the instance may already use ours, such as a "Day part" field of its own.
     def available_name(model, name)
-      model.exists?(["LOWER(name) = LOWER(?)", name]) ? "#{name} (#{I18n.t(:label_planner)})" : name
+      model.exists?(["LOWER(name) = LOWER(?)", name]) ? "#{name} (#{I18n.t('planner.project_name')})" : name
     end
   end
 end

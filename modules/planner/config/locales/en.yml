@@ -28,64 +28,39 @@
 
 ---
 en:
-  label_planner: "Planner"
   planner:
-    add_to_planner: "Add to planner"
     add_todo: "Add to-do"
-    added_to: "Added to %{day_part} in your planner."
-    added_to_date: "Added to %{day_part} on %{date} in your planner."
-    already_planned: "This work package is already planned for that day."
+    added: "Added to your backlog."
+    already_added: "This work package is already in your to-dos."
+    buckets:
+      backlog:
+        title: "Backlog"
+      next:
+        title: "Next"
     completed:
-      description: "Tasks you completed in the last 7 days show up here."
+      description: "To-dos you completed in the last 7 days show up here."
       empty: "Nothing completed in the last 7 days."
       yesterday: "Yesterday"
     create_meeting: "Create meeting"
-    day_part:
-      afternoon: "Afternoon"
-      evening: "Evening"
-      morning: "Morning"
-      name: "Day part"
-    description: "Add your personal tasks as to-dos to your planner. Meetings you take part in are added to the view automatically."
+    description: "Your private to-dos. Collect them in the backlog and pick what to do next."
+    do_next: "Do next"
     errors:
-      built_in: "This is part of the planner and can't be changed."
+      built_in: "This is part of the to-dos and can't be changed."
       cannot_close: "The workflow doesn't allow closing this task."
       cannot_reopen: "The workflow doesn't allow reopening this task."
       text_not_found: "The selected text can't be attached to a to-do."
-      unavailable: "The planner is not available for you."
-      unknown_target: "This task can't be moved there."
+      unavailable: "To-dos are not available for you."
+      unknown_target: "This to-do can't be moved there."
       work_package_not_found: "Pick a work package you can see."
-    filter:
-      all: "All entries"
-      meetings: "Meetings only"
-      todos: "To-dos only"
     form_group: "Planning"
     mark_done: "Mark as done"
     mark_open: "Mark as not done"
-    meeting: "Meeting"
-    meeting_actions: "Meeting actions"
-    meeting_one_time: "One-time meeting"
-    meeting_recurring: "Recurring meeting"
     meeting_with: "Meeting with %{names}"
-    meetings:
-      one: "1 meeting"
-      other: "%{count} meetings"
     message_field:
       emoji: "Insert emoji"
       image: "Insert image"
       mention: "Mention someone"
-    move_to:
-      afternoon: "To Afternoon"
-      evening: "To Evening"
-      morning: "To Morning"
-      remove: "Unschedule"
-      today: "To Today"
-      tomorrow: "To Tomorrow"
-    no_entries: "No entries"
-    open_meeting: "Open meeting"
-    overdue:
-      description: "Tasks left over from earlier days and tasks without a date show up here."
-      empty: "Nothing overdue. Nice."
-    planned_for: "Planned for %{date}"
+    move_to_backlog: "Move to backlog"
     project_name: "My space"
     quick_add:
       label: "New to-do"
@@ -96,11 +71,8 @@ en:
       documents: "Documents"
       meetings: "Meetings"
       wiki: "Wiki"
-      work_packages: "To-dos"
     task_actions: "To-do actions"
     task_form:
-      date: "Date"
-      day_part: "Day time"
       description: "Notes"
       note_caption: "Leave it empty to name the to-do after the work package."
       note_placeholder: "For example: Write Maya about the docs"
@@ -125,23 +97,15 @@ en:
       shared_with: "Shared with %{names}"
       undo: "Undo"
       unshare: "Stop sharing with %{name}"
-    time_range:
-      afternoon: "%{afternoon} to %{evening}"
-      evening: "After %{evening}"
-      morning: "Until %{afternoon}"
+    title: "To-dos"
     today: "Today"
     todos:
       one: "1 to-do"
       other: "%{count} to-dos"
     type_name: "To-do"
-    upcoming:
-      non_working_day: "Non-working day"
-      tomorrow: "Tomorrow"
     views:
       completed: "Completed"
-      overdue: "Overdue"
-      today: "Today"
-      upcoming: "Upcoming"
+      open: "Open"
     work_package_todos:
       description: "Only you and the people a to-do is shared with can see it."
       empty: "No to-dos yet"

@@ -35,15 +35,15 @@ module Planner
       @project = project
     end
 
-    def call(subject:, work_package: nil, text_anchor: nil, day_part: nil, date: user.today, description: nil)
+    def call(subject:, work_package: nil, text_anchor: nil, bucket: nil, description: nil)
       subject, work_package = take_over_reference(subject.to_s.strip) unless work_package
 
       create_task(subject: subject.to_s.strip.presence || default_subject(work_package, text_anchor),
-                  description: description.presence,
-                  start_date: date,
-                  due_date: date,
-                  **DayPartField.find.attributes_for(day_part))
-        .on_success { |call| TaskLink.create!(user:, task: call.result, work_package:, text_anchor:) if work_package }
+                  description: description.presence)
+        .on_success do |call|
+          TaskLink.create!(user:, task: call.result, work_package:, text_anchor:) if work_package
+          PlaceTaskService.new(work_package: call.result).call(to: bucket) if bucket
+        end
     end
 
     private

@@ -29,8 +29,6 @@
 #++
 
 module Planner
-  # The filter is kept in the session, so that it stays while switching views and while the views
-  # refresh themselves.
   module RequestContext
     extend ActiveSupport::Concern
 
@@ -67,12 +65,5 @@ module Planner
     end
 
     def current_view = Views.fetch(params.fetch(:view, nil))
-
-    def planner_filter
-      requested = params.fetch(:filter, nil)
-      session[:planner_filter] = requested if requested.in?(View::FILTERS)
-
-      session[:planner_filter].presence_in(View::FILTERS) || View::FILTERS.first
-    end
   end
 end

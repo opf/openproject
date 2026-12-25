@@ -28,17 +28,25 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Planner::Patches::WorkPackageCustomFieldPatch
-  extend ActiveSupport::Concern
+module Planner
+  module UndoableCompletion
+    UNDO_KEY = "planner-todo-undo"
 
-  included do
-    include Planner::BuiltIn::Locked
+    private
 
-    locked_by :id, :day_part_field_id
-    singleton_class.prepend WithoutBuiltIn
-  end
+    def update_undo_flash_via_turbo_stream(task, undo_path:)
+      turbo_streams << turbo_stream.remove_all("[data-unique-key='#{UNDO_KEY}']")
+      return unless task.closed?
 
-  module WithoutBuiltIn
-    def configurable = without_built_in(super)
+      turbo_streams << undo_flash(undo_path).render_as_turbo_stream(view_context:, action: :flash)
+    end
+
+    def undo_flash(path)
+      flash = OpPrimer::FlashComponent.new(scheme: :success, unique_key: UNDO_KEY).with_content(t("planner.text_todo.done"))
+      flash.with_action_button(tag: :a, href: path, data: { turbo_method: :patch, turbo_stream: true }) do
+        t("planner.text_todo.undo")
+      end
+      flash
+    end
   end
 end

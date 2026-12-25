@@ -32,19 +32,19 @@ module Planner
   class TaskRowComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(work_package:, user:, view:, linked_work_package: nil, text_anchor: nil, day_part: nil)
+    def initialize(work_package:, user:, view:, linked_work_package: nil, text_anchor: nil, bucket: nil)
       super()
       @work_package = work_package
       @linked_work_package = linked_work_package
       @text_anchor = text_anchor
       @user = user
       @view = view
-      @day_part = day_part
+      @bucket = bucket
     end
 
     private
 
-    attr_reader :work_package, :linked_work_package, :text_anchor, :user, :view, :day_part
+    attr_reader :work_package, :linked_work_package, :text_anchor, :user, :view, :bucket
 
     delegate :meeting_command, :closed?, to: :task, private: true
 
@@ -52,35 +52,13 @@ module Planner
       @task ||= Task.new(work_package, user:)
     end
 
-    def overdue? = view.model == Overdue
+    def due_date = linked_work_package&.due_date
 
-    def completed? = view.model == Completed
+    def due_date_color = due_date < user.today ? :severe : :muted
 
-    def move_targets
-      targets = if day_part then DayPartField::DAY_PARTS.map(&:to_s) - [day_part.to_s]
-                elsif overdue? then []
-                else %w[today]
-                end
-      targets << "tomorrow" unless work_package.due_date == user.today + 1
+    def move_path(to) = move_planner_task_path(work_package, to:, view: view.param)
 
-      targets.map { [it, t("planner.move_to.#{it}")] }
-    end
-
-    # Overdue lists the day a task was planned for; elsewhere the linked work package shows its own
-    # finish date.
-    def shown_date
-      overdue? ? work_package.due_date : linked_work_package&.due_date
-    end
-
-    def date_color = overdue? || shown_date < user.today ? :severe : :muted
-
-    def date_title
-      t("planner.planned_for", date: helpers.format_date(shown_date)) if overdue?
-    end
-
-    def plan_path(to) = plan_planner_task_path(work_package, to:, view: view.param)
-
-    def plan_form_arguments = { method: :patch, data: { turbo_stream: true } }
+    def move_form_arguments = { method: :patch, data: { turbo_stream: true } }
 
     def delete_form_arguments = { method: :delete, data: { turbo_stream: true, turbo_confirm: t(:text_are_you_sure) } }
 

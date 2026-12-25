@@ -29,19 +29,26 @@
 #++
 
 module Planner
-  class FilterMenuComponent < ApplicationComponent
-    ICONS = { "all" => :checklist, "todos" => :"check-circle", "meetings" => :"comment-discussion" }.freeze
+  class OpenTodos < View
+    Bucket = Data.define(:name, :work_packages)
 
-    def initialize(view:, filter:)
-      super()
-      @view = view
-      @filter = filter
+    def buckets
+      @buckets ||= begin
+        by_bucket = work_packages.group_by { it.todo_placement&.bucket || Placement::BACKLOG }
+        Placement::BUCKETS.map { |name| Bucket.new(name:, work_packages: by_bucket.fetch(name, [])) }
+      end
     end
 
     private
 
-    attr_reader :view, :filter
-
-    def path(filter) = view.path(filter:)
+    def work_packages
+      @work_packages ||= project
+                           .work_packages
+                           .with_status_open
+                           .eager_load(:todo_placement)
+                           .preload(:status, :type, :project)
+                           .reorder(Placement.arel_table[:position].asc.nulls_first, id: :desc)
+                           .to_a
+    end
   end
 end

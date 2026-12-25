@@ -33,22 +33,6 @@ module Planner
     form do |f|
       f.hidden(name: :work_package_id, value: @work_package.id) if @work_package
 
-      f.single_date_picker(
-        name: :date,
-        label: I18n.t("planner.task_form.date"),
-        value: @date&.iso8601,
-        required: true,
-        leading_visual: { icon: :calendar },
-        datepicker_options: { inDialog: AddTodoDialogComponent::DIALOG_ID }
-      )
-
-      f.segmented_control(
-        name: :day_part,
-        label: I18n.t("planner.task_form.day_part"),
-        value: @day_part.to_s,
-        items: DayPartField::DAY_PARTS.map { { value: it.to_s, label: I18n.t("planner.day_part.#{it}") } }
-      )
-
       f.text_field(
         name: :subject,
         label: I18n.t("planner.task_form.subject"),
@@ -79,10 +63,8 @@ module Planner
       )
     end
 
-    def initialize(date:, day_part:, planner_project:, work_package: nil)
+    def initialize(planner_project:, work_package: nil)
       super()
-      @date = date
-      @day_part = day_part
       @planner_project = planner_project
       @work_package = work_package
     end

@@ -29,7 +29,7 @@
 #++
 
 Rails.application.routes.draw do
-  get "planner", to: "planner/views#show", defaults: { view: "today" }, as: :planner
+  get "planner", to: "planner/views#show", defaults: { view: "open" }, as: :planner
   get "planner/:view",
       to: "planner/views#show",
       constraints: { view: Regexp.union(Planner::Views.names - [Planner::Views.default.name]) },
@@ -37,7 +37,7 @@ Rails.application.routes.draw do
 
   get "planner/space/:module",
       to: "planner/spaces#show",
-      constraints: { module: /work_packages|boards|meetings|documents|wiki/ },
+      constraints: { module: /boards|meetings|documents|wiki/ },
       as: :planner_space
 
   namespace :planner do
@@ -46,7 +46,7 @@ Rails.application.routes.draw do
       get :count, on: :collection
     end
     resources :tasks, only: %i[create update destroy] do
-      patch :plan, on: :member
+      patch :move, on: :member
       put :drop, on: :member
       get :new_dialog, on: :collection
     end

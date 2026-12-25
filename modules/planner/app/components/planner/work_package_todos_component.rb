@@ -48,9 +48,8 @@ module Planner
       @links ||= TaskLink
                    .accessible_to(user)
                    .where(work_package:)
-                   .joins(:task)
                    .includes(:user, :text_anchor, task: :status)
-                   .order(WorkPackage.arel_table[:due_date].asc.nulls_last, :id)
+                   .order(:id)
                    .partition { !it.task.closed? }
                    .flatten
     end

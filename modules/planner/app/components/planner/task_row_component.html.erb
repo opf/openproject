@@ -59,9 +59,9 @@ See COPYRIGHT and LICENSE files for more details.
     <% end %>
   <% end %>
   <% row.with_column(flex: 1) %>
-  <% if shown_date %>
-    <% row.with_column(mr: 2, flex_shrink: 0, title: date_title, test_selector: "planner-task-date") do %>
-      <%= render(Primer::Beta::Octicon.new(:calendar, color: date_color, mr: 1)) %><%= render(Primer::Beta::Text.new(color: date_color, font_size: :small)) { helpers.format_date(shown_date) } %>
+  <% if due_date %>
+    <% row.with_column(mr: 2, flex_shrink: 0, test_selector: "planner-task-date") do %>
+      <%= render(Primer::Beta::Octicon.new(:calendar, color: due_date_color, mr: 1)) %><%= render(Primer::Beta::Text.new(color: due_date_color, font_size: :small)) { helpers.format_date(due_date) } %>
     <% end %>
   <% end %>
   <% if meeting_command %>
@@ -72,26 +72,22 @@ See COPYRIGHT and LICENSE files for more details.
       <% end %>
     <% end %>
   <% end %>
-  <% if overdue? %>
-    <% row.with_column(mr: 2, flex_shrink: 0) do %>
-      <%= form_with(url: plan_path(:today), method: :patch) do %>
-        <%= render(Primer::Beta::Button.new(type: :submit, size: :small, test_selector: "planner-plan-today")) do |button| %>
-          <% button.with_leading_visual_icon(icon: :sun) %>
-          <%= t("planner.today") %>
-        <% end %>
+  <% if bucket == Planner::Placement::BACKLOG %>
+    <% row.with_column(mr: 1, flex_shrink: 0) do %>
+      <%= form_with(url: move_path(Planner::Placement::NEXT), method: :patch) do %>
+        <%= render(Primer::Beta::Button.new(type: :submit, size: :small, test_selector: "planner-do-next")) { t("planner.do_next") } %>
       <% end %>
     <% end %>
   <% end %>
-  <% unless completed? %>
+  <% if bucket %>
     <% row.with_column(flex_shrink: 0) do %>
-      <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end, test_selector: "planner-move-menu")) do |menu| %>
+      <%= render(Primer::Alpha::ActionMenu.new(menu_id: "planner-todo-menu-#{work_package.id}", anchor_align: :end, test_selector: "planner-todo-menu")) do |menu| %>
         <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.task_actions"), scheme: :invisible, size: :small) %>
-        <% move_targets.each do |to, label| %>
-          <% menu.with_item(label:, href: plan_path(to), form_arguments: plan_form_arguments) %>
-        <% end %>
-        <% menu.with_divider %>
-        <% unless overdue? %>
-          <% menu.with_item(label: t("planner.move_to.remove"), href: plan_path(:remove), form_arguments: plan_form_arguments) %>
+        <% if bucket == Planner::Placement::NEXT %>
+          <% menu.with_item(label: t("planner.move_to_backlog"), href: move_path(Planner::Placement::BACKLOG), form_arguments: move_form_arguments) do |item| %>
+            <% item.with_leading_visual_icon(icon: :"arrow-left") %>
+          <% end %>
+          <% menu.with_divider %>
         <% end %>
         <% menu.with_item(label: t(:button_delete), scheme: :danger, href: planner_task_path(work_package, view: view.param), form_arguments: delete_form_arguments, test_selector: "planner-delete-task") do |item| %>
           <% item.with_leading_visual_icon(icon: :trash) %>

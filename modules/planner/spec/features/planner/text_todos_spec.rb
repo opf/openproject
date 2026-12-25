@@ -124,7 +124,7 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
     expect(work_package.reload.description).to eq("We need a plan.\n\nThe **launch date** is missing, ask around.")
   end
 
-  it "finds the text again in a comment, coming from My planner", :aggregate_failures do
+  it "finds the text again in a comment, coming from My to-dos", :aggregate_failures do
     journal = work_package.journals.last
     journal.update_column(:notes, "Please check the budget before Friday.")
     visit project_work_package_path(team_project, work_package, "activity")

@@ -151,7 +151,7 @@ RSpec.describe "To-dos from selected text", :skip_csrf, type: :rails_request do
         expect(Planner::TextAnchor.last.quote).to eq("launch day")
       end
 
-      it "quotes its text in My planner, noting when that has changed", :aggregate_failures do
+      it "quotes its text in My to-dos, noting when that has changed", :aggregate_failures do
         todo.update_columns(start_date: owner.today, due_date: owner.today)
         get planner_path
         expect(page).to have_test_selector("planner-quote", text: "“launch date”")

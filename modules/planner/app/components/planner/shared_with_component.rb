@@ -48,11 +48,9 @@ module Planner
     def label
       return t("planner.text_todo.shared_with", names: names_of(others)) if link.user == user
 
-      owner = link.user.name
       also_with = others - [link.user]
-      return t("planner.text_todo.shared_by", name: owner) if also_with.empty?
-
-      t("planner.text_todo.shared_by_also_with", name: owner, names: names_of(also_with))
+      key = also_with.empty? ? "shared_by" : "shared_by_also_with"
+      t("planner.text_todo.#{key}", name: link.user.name, names: names_of(also_with))
     end
 
     def names_of(users) = users.map(&:name).to_sentence
