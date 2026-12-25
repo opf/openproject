@@ -128,10 +128,10 @@ en:
       title: "Backlog admin settings are evolving"
 
     backlog_component:
-      interactive_inbox: "Switch to interactive inbox"
-      virtual_inbox: "Try virtual inbox (read-only)"
-      virtual_inbox_title: "Inbox · %{total} work packages"
       button_new_backlog_bucket: "New backlog bucket"
+      interactive_inbox: "Switch to standard inbox"
+      virtual_inbox: "Try virtual inbox"
+      virtual_inbox_title: "Inbox · %{total} work packages"
 
     backlog_filter_select_panel_component:
       label_backlog_bucket_filter:

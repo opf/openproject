@@ -37,11 +37,13 @@ module Backlogs
     def initialize(buckets:,
                    work_packages_by_backlog_id:,
                    project:,
+                   inbox_ids: nil,
                    current_user: User.current)
       super()
 
       @work_packages_by_backlog_id = work_packages_by_backlog_id
       @buckets = buckets
+      @inbox_ids = inbox_ids
       @project = project
       @current_user = current_user
     end

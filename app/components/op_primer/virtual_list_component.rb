@@ -31,9 +31,9 @@ module OpPrimer
   class VirtualListComponent < ApplicationComponent
     PAGE_SIZE = 32
 
-    renders_many :items
+    renders_many :items, OpPrimer::BorderBoxListComponent::Item
 
-    def initialize(label:, count:, offset: 0, src: nil, fragment: false, heading_tag: :h2)
+    def initialize(label:, count:, offset: 0, src: nil, fragment: false, heading_tag: :h2, viewport_data: {})
       super()
       @label = label
       @count = count
@@ -41,6 +41,7 @@ module OpPrimer
       @src = src
       @fragment = fragment
       @heading_tag = heading_tag
+      @viewport_data = viewport_data
     end
   end
 end

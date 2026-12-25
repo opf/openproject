@@ -73,7 +73,7 @@ import {
 } from './sortable-lists/list-dom';
 import type { RenderedMenuScope } from './sortable-lists/rendered-menu-scope';
 import { SelectionOrchestrator, type ActionScope, type SelectionHost } from './sortable-lists/selection-orchestrator';
-import { itemElementsByKey, itemIdentity } from './sortable-lists/selection';
+import { indexedListFor, itemElementsByKey, itemIdentity } from './sortable-lists/selection';
 import { relativeUrl } from './sortable-lists/url';
 import { DragSession, type DragSessionHost } from './sortable-lists/drag-session';
 
@@ -86,6 +86,12 @@ interface MoveAnnouncementContext { label:string|null; listName:string|null; cro
 
 export default class SortableListsController extends Controller<HTMLElement> implements SortableListsRoot, SelectionHost, DragSessionHost {
   static outlets = ['sortable-lists--list', 'sortable-lists--item', 'sortable-lists--scrollable', 'sortable-lists--menu-source'];
+
+  static targets = ['selectionCount'];
+
+  declare readonly selectionCountTargets:HTMLElement[];
+
+  private readonly indexedRows = new WeakSet<Element>();
 
   static values = {
     moveUrlTemplate: String,
@@ -250,11 +256,12 @@ export default class SortableListsController extends Controller<HTMLElement> imp
   }
 
   selectForAction(itemElement:HTMLElement):ActionScope {
-    if (this.busy) {
-      return this.actionScopeFor(itemElement);
+    const scope = this.busy ? this.actionScopeFor(itemElement) : this.selection?.selectForAction(itemElement);
+    if (scope?.kind === 'indexed' && this.maxBatchSize > 0 && scope.ids.length > this.maxBatchSize) {
+      this.announceOversizedBatch(scope.ids.length);
+      return { kind: 'blocked', items: [] };
     }
-
-    return this.selection?.selectForAction(itemElement) ?? { kind: 'refused', items: [] };
+    return scope ?? { kind: 'refused', items: [] };
   }
 
   // The move dialogs submit outside this root; the server's moved event
@@ -290,14 +297,16 @@ export default class SortableListsController extends Controller<HTMLElement> imp
     // Told from canDrag, the earliest point a drag can be stopped, so an
     // oversized batch hears before any preview or drop feedback appears.
     if (session.refused) {
-      showErrorToast(
-        I18n.t(`${this.moveAnnouncementScopeValue}.batch_too_large`, { count: session.size, max: this.maxBatchSizeValue }),
-      );
+      if (session.size > 0) this.announceOversizedBatch(session.size);
       return session;
     }
 
     this.dragSession = session;
     return session;
+  }
+
+  private announceOversizedBatch(count:number):void {
+    showErrorToast(I18n.t(`${this.moveAnnouncementScopeValue}.batch_too_large`, { count, max: this.maxBatchSize }));
   }
 
   private endDrag():SelectionItem[]|null {
@@ -312,7 +321,7 @@ export default class SortableListsController extends Controller<HTMLElement> imp
 
   prospectiveMembers(itemElement:HTMLElement):HTMLElement[] {
     const scope = this.selection?.actionScopeFor(itemElement);
-    return scope?.kind === 'batch' ? scope.items : [itemElement];
+    return scope && scope.kind !== 'refused' ? scope.items : [itemElement];
   }
 
   frozenMembers(itemElement:HTMLElement):SelectionItem[]|null {
@@ -396,22 +405,35 @@ export default class SortableListsController extends Controller<HTMLElement> imp
     if (this.element.contains(menuSource.element)) menuSource.disconnectRoot();
   }
 
+  selectionCountChanged(count:number):void {
+    this.selectionCountTargets.forEach((element) => {
+      element.textContent = count ? I18n.t(`${this.announcementScope}.selected`, { count }) : '';
+    });
+  }
+
   sortableListsListOutletConnected(list:RootAwareChild):void {
     list.connectRoot(this);
+    if (list.element.hasAttribute('data-sortable-lists-selection-type')) this.scheduleSelectionReconcile();
   }
 
   sortableListsListOutletDisconnected(list:RootAwareChild):void {
     list.disconnectRoot();
+    if (list.element.hasAttribute('data-sortable-lists-selection-type')) this.scheduleSelectionReconcile();
   }
 
   sortableListsItemOutletConnected(item:RootAwareChild):void {
     item.connectRoot(this);
+    if (item.element instanceof HTMLElement && indexedListFor(item.element)) {
+      this.indexedRows.add(item.element);
+      this.selection?.paintItem(item.element);
+      return;
+    }
     this.scheduleSelectionReconcile();
   }
 
   sortableListsItemOutletDisconnected(item:RootAwareChild):void {
     item.disconnectRoot();
-    this.scheduleSelectionReconcile();
+    if (!this.indexedRows.delete(item.element)) this.scheduleSelectionReconcile();
   }
 
   // Rows can be replaced without a morph — a frame navigation such as the
@@ -460,8 +482,12 @@ export default class SortableListsController extends Controller<HTMLElement> imp
       return null;
     }
 
-    const { items } = this.actionScopeFor(itemElement);
+    const scope = this.actionScopeFor(itemElement);
+    if (scope.kind === 'indexed' || scope.kind === 'blocked') {
+      return { top: false, up: false, down: false, bottom: false };
+    }
 
+    const { items } = scope;
     return items.length > 1
       ? resolveBlockMoveAvailability({ itemElements: items, rowsContainer: list.rowsContainer })
       : resolveMoveAvailability({ itemElement, rowsContainer: list.rowsContainer });
@@ -483,7 +509,10 @@ export default class SortableListsController extends Controller<HTMLElement> imp
       return;
     }
 
-    const { items: scopeItems } = this.actionScopeFor(itemElement);
+    const scope = this.actionScopeFor(itemElement);
+    if (scope.kind === 'indexed' || scope.kind === 'blocked') return;
+
+    const { items: scopeItems } = scope;
     if (renderedScope && !renderedScope.matches(scopeItems)) {
       void announce(I18n.t(`${this.moveAnnouncementScopeValue}.menu_scope_changed`), { politeness: 'assertive' });
       return;

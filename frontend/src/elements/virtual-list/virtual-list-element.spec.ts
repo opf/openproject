@@ -33,7 +33,7 @@ function page(offset:number, label = 'Item') {
   const rows = Array.from({ length: Math.min(32, 10000 - offset) }, (_, i) => {
     const index = offset + i;
     const details = index % 2 === 0 ? 'Review the release notes and update the project plan before the next sprint.' : '';
-    return `<li data-index="${index}" aria-setsize="10000">
+    return `<li data-index="${index}" data-virtual-key="${index}" aria-setsize="10000">
       <article style="padding:12px">${label} ${index} ${details}</article>
     </li>`;
   });
@@ -157,6 +157,31 @@ describe('op-virtual-list', () => {
     document.body.append(host);
 
     await vi.waitFor(() => expect(host.querySelector('[data-index="0"]')).toHaveTextContent('closed 0'));
+  });
+
+  it('reloads instead of displaying a reordered page whose total stayed the same', async () => {
+    const reload = vi.spyOn(host, 'reload');
+    const keys = Array.from({ length: host.count }, (_, index) => String(index));
+    host.innerHTML = content();
+    host.querySelector<HTMLElement>('[data-virtual-viewport]')!.dataset.virtualKeys = JSON.stringify(keys);
+    host.dispatchEvent(new CustomEvent('turbo:morph-element'));
+    await host.updateComplete;
+    vi.stubGlobal('fetch', vi.fn((url:URL) => {
+      const offset = Number(url.searchParams.get('offset'));
+      return Promise.resolve(new Response(page(offset).replace('data-virtual-key="5000"', 'data-virtual-key="42"')));
+    }));
+
+    expect(await host.reveal(5000)).toBeNull();
+    expect(reload).toHaveBeenCalledOnce();
+    expect(host.querySelector('[data-index="5000"] article')).toBeNull();
+  });
+
+  it('abandons a pending reveal when its placeholder is evicted', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => {})));
+    const target = host.reveal(5000);
+    await vi.waitFor(() => expect(host.querySelector('[data-index="5000"][aria-hidden]')).toBeInTheDocument());
+    host.querySelector<HTMLElement>('[data-virtual-viewport]')!.scrollTop = 0;
+    expect(await target).toBeNull();
   });
 
   it('retries a failed page and replaces placeholders with the requested server rows', async () => {

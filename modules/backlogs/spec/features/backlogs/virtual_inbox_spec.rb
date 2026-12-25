@@ -41,9 +41,54 @@ RSpec.describe "Virtual backlog inbox", :js do
 
   current_user { create(:admin) }
 
+  it "keeps unmounted work packages selected and moves the whole batch in Inbox order" do
+    destination = create(:sprint, project:, name: "Destination sprint")
+    first = first_page.first
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+
+    last_position = first_page.size + 1
+    click_button "Last"
+    backlogs_page.toggle_card(matching)
+    expect(page).to have_css(%[li[data-batch-selected][aria-posinset="#{last_position}"]])
+    click_button "First"
+    expect(page).to have_no_css(%[li[aria-posinset="#{last_position}"]], visible: :all)
+    expect(page).to have_css('[data-sortable-lists-target="selectionCount"]', text: "1 work package selected.")
+    backlogs_page.toggle_card(first)
+    expect(page).to have_css('[data-sortable-lists-target="selectionCount"]', text: "2 work packages selected.")
+    click_button "Last"
+    expect(page).to have_no_css('li[aria-posinset="1"]', visible: :all)
+    expect(page).to have_css('li[data-batch-selected] article[aria-describedby~="op-backlogs-batch-selected-description"]',
+                             text: matching.subject)
+
+    backlogs_page.open_destination_dialog(matching, "Move to sprint")
+    backlogs_page.expect_destination_dialog("Move to sprint", work_packages: [first, matching])
+    backlogs_page.submit_destination_dialog("Move to sprint", option: destination.name)
+    backlogs_page.expect_sprint_items_in_order(destination, items: [first, matching])
+    backlogs_page.expect_no_selected_cards
+  end
+
+  it "extends a keyboard range past the mounted window and clears it with Escape" do
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+    first = first_page.first
+    expect(page).to have_css('op-virtual-list [aria-busy="false"]')
+    backlogs_page.focus_work_package_card(first)
+    backlogs_page.work_package_card(first).send_keys(:space)
+    backlogs_page.work_package_card(first).send_keys(%i[shift end])
+
+    expect(page).to have_css("li[data-batch-selected] article:focus", text: matching.subject)
+    expect(page).to have_text("#{first_page.size + 1} work packages selected.")
+    backlogs_page.work_package_card(matching).send_keys(:escape)
+    backlogs_page.expect_no_selected_cards
+    click_button "First"
+    expect(page).to have_css('li[aria-posinset="1"] article')
+    backlogs_page.expect_no_selected_cards
+  end
+
   it "evicts offscreen cards, loads the last page and preserves filtering when switching back" do
     backlogs_page.visit!
-    click_link "Try virtual inbox (read-only)"
+    click_link "Try virtual inbox"
 
     total = first_page.size + 1
     expect(page).to have_heading "Inbox · #{total} work packages"
@@ -58,7 +103,7 @@ RSpec.describe "Virtual backlog inbox", :js do
 
     backlogs_page.apply_subject_filter("prototype")
     expect(page).to have_css('li[aria-setsize="1"]', text: matching.subject)
-    click_link "Switch to interactive inbox"
+    click_link "Switch to standard inbox"
     backlogs_page.expect_inbox_items(items: [matching])
     backlogs_page.expect_inbox_work_package_count(1)
   end

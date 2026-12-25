@@ -38,6 +38,7 @@ export class PageLoaderController implements ReactiveController {
   private readonly pages = new Map<number, string[]>();
   private readonly requests = new Map<number, AbortController>();
   private readonly failed = new Set<number>();
+  private keys?:readonly string[];
 
   constructor(private readonly host:PageHost) {
     host.addController(this);
@@ -47,7 +48,8 @@ export class PageLoaderController implements ReactiveController {
     this.reset();
   }
 
-  reset() {
+  reset(keys?:readonly string[]) {
+    this.keys = keys;
     this.requests.forEach((request) => request.abort());
     this.requests.clear();
     this.pages.clear();
@@ -56,6 +58,10 @@ export class PageLoaderController implements ReactiveController {
 
   get hasError() {
     return this.failed.size > 0;
+  }
+
+  failedAt(index:number) {
+    return this.failed.has(this.pageStart(index));
   }
 
   retry() {
@@ -68,7 +74,13 @@ export class PageLoaderController implements ReactiveController {
   }
 
   seed(rows:HTMLElement[]) {
-    if (this.validPage(0, rows)) this.cache(0, rows);
+    if (!this.matchesKeys(0, rows)) {
+      rows.forEach((row) => row.remove());
+      this.failed.add(0);
+      this.host.reload();
+    } else if (this.validPage(0, rows)) {
+      this.cache(0, rows);
+    }
   }
 
   load(indices:readonly number[]) {
@@ -109,6 +121,11 @@ export class PageLoaderController implements ReactiveController {
     return index - (index % this.host.pageSize);
   }
 
+  private matchesKeys(offset:number, rows:HTMLElement[]) {
+    const { keys } = this;
+    return !keys || (keys.length === this.host.count && rows.every((row, i) => row.dataset.virtualKey === keys[offset + i]));
+  }
+
   private validPage(offset:number, rows:HTMLElement[]) {
     return rows.length === Math.min(this.host.pageSize, this.host.count - offset)
       && rows.every((row, i) => Number(row.dataset.index) === offset + i && !row.ariaHidden);
@@ -132,7 +149,8 @@ export class PageLoaderController implements ReactiveController {
       template.innerHTML = html;
       const list = template.content.querySelector('[data-virtual-viewport] > [data-virtual-rows]');
       const rows = Array.from(list?.querySelectorAll<HTMLElement>(':scope > [data-index]') ?? []);
-      if (response.status === 204 || (rows.length && Number(rows[0].ariaSetSize) !== this.host.count)) {
+      const changed = rows.length > 0 && Number(rows[0].ariaSetSize) !== this.host.count;
+      if (response.status === 204 || changed || !this.matchesKeys(offset, rows)) {
         this.failed.add(offset);
         this.host.reload();
         return;

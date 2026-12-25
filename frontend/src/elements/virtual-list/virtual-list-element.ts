@@ -58,6 +58,7 @@ export class VirtualListElement extends ReactiveElement {
 
   private readonly virtualizer = this.controller.getVirtualizer();
   private resetPending = true;
+  private pendingReveal?:{ index:number; mounted:boolean; resolve:(row:HTMLElement|null) => void };
 
   protected override createRenderRoot() {
     return this;
@@ -71,12 +72,29 @@ export class VirtualListElement extends ReactiveElement {
   }
 
   override disconnectedCallback() {
+    this.finishReveal(null);
     this.removeEventListener('turbo:morph-element', this.onMorph);
     this.removeEventListener('click', this.onClick);
     super.disconnectedCallback();
   }
 
+  reveal(index:number):Promise<HTMLElement|null> {
+    if (!this.isConnected || index < 0 || index >= this.count) return Promise.resolve(null);
+
+    this.scrollToIndex(index);
+    return new Promise((resolve) => {
+      this.pendingReveal = { index, mounted: false, resolve };
+      this.requestUpdate();
+    });
+  }
+
+  private finishReveal(row:HTMLElement|null) {
+    this.pendingReveal?.resolve(row);
+    this.pendingReveal = undefined;
+  }
+
   scrollToIndex(index:number) {
+    this.finishReveal(null);
     this.virtualizer.scrollToIndex(index, { align: 'center' });
   }
 
@@ -108,7 +126,9 @@ export class VirtualListElement extends ReactiveElement {
     const { list } = this;
     if (!list) return;
 
-    this.pages.reset();
+    this.finishReveal(null);
+    const keys = this.viewport?.dataset.virtualKeys;
+    this.pages.reset(keys ? JSON.parse(keys) as string[] : undefined);
     if (!list.hasAttribute('data-windowed')) {
       this.pages.seed(this.rows(list));
     } else {
@@ -138,6 +158,13 @@ export class VirtualListElement extends ReactiveElement {
 
     this.pages.load(items.map(({ index }) => index));
     const count = this.mountRows(items, viewport, list);
+    if (this.pendingReveal) {
+      const { index, mounted } = this.pendingReveal;
+      const row = list.querySelector<HTMLElement>(`:scope > [data-index="${index}"]`);
+      if (row && !row.ariaHidden) this.finishReveal(row);
+      else if ((mounted && !row) || this.pages.failedAt(index)) this.finishReveal(null);
+      else if (row) this.pendingReveal.mounted = true;
+    }
     const loading = count < items.length && !this.pages.hasError;
     viewport.setAttribute('aria-busy', String(loading));
     const error = this.querySelector<HTMLElement>(':scope > [data-virtual-error]');

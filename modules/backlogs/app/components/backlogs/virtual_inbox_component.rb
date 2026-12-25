@@ -31,10 +31,11 @@ module Backlogs
   class VirtualInboxComponent < ApplicationComponent
     include CommonHelper
 
-    def initialize(project:, page:, fragment: false)
+    def initialize(project:, page:, inbox_ids: nil, fragment: false)
       super()
       @project = project
       @page = page
+      @inbox_ids = inbox_ids
       @fragment = fragment
     end
 
@@ -43,14 +44,34 @@ module Backlogs
 
       render(list) do |component|
         @page.each do |work_package|
-          component.with_item do
-            render Backlogs::WorkPackageCardComponent.new(work_package:, project: @project)
-          end
+          row = Backlogs::WorkPackageCardListItemComponent.new(
+            work_package:,
+            project: @project,
+            container: Backlogs::Target::Inbox,
+            params: backlog_filter_params,
+            drag_enabled: false,
+            data: { virtual_key: work_package.id }
+          )
+          component.with_item(**row.row_args) { render row }
         end
       end
     end
 
     private
+
+    def viewport_data
+      return {} if @fragment
+
+      data = {
+        controller: "sortable-lists--list",
+        sortable_lists__list_type_value: Backlogs::Target::InboxId.list_type
+      }
+      if @inbox_ids
+        data[:sortable_lists_selection_type] = "work_package"
+        data[:virtual_keys] = @inbox_ids.map(&:to_s)
+      end
+      data
+    end
 
     def list
       OpPrimer::VirtualListComponent.new(
@@ -59,6 +80,7 @@ module Backlogs
         offset: @page.offset_value,
         src: inbox_project_backlogs_backlog_path(@project, backlog_filter_params),
         heading_tag: :h4,
+        viewport_data:,
         fragment: @fragment
       )
     end

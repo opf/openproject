@@ -59,7 +59,8 @@ RSpec.describe Backlogs::BacklogController do
       expect(response).to be_successful
       expect(response.body).to include(second.subject, 'data-index="1"', 'aria-setsize="2"')
       expect(response.body).not_to include(first.subject)
-      expect(response.body).not_to include("sortable-lists--item")
+      expect(response.body).to include(%(data-sortable-lists--item-id-value="#{second.id}"))
+      expect(response.body).not_to include("data-virtual-keys")
     end
 
     it "rejects an invalid offset" do
@@ -147,6 +148,17 @@ RSpec.describe Backlogs::BacklogController do
           create(:work_package, project:, status:)
         end
 
+        context "without permission to manage sprint items" do
+          current_user { create(:user, member_with_permissions: { project => %i[view_sprints view_work_packages] }) }
+
+          it "omits the selection index and renders fixed cards" do
+            subject
+
+            expect(response.body).to have_css('op-virtual-list [data-sortable-lists--item-mobility-value="fixed"]')
+            expect(response.body).not_to include("data-virtual-keys")
+          end
+        end
+
         it "loads the first page while keeping the full count and the ordinary bucket" do
           subject
 
@@ -154,6 +166,10 @@ RSpec.describe Backlogs::BacklogController do
           expect(assigns(:work_packages_by_backlog_id)[backlog_bucket.id]).to eq([bucket_work_package])
           expect(assigns(:work_packages_by_backlog_id)[nil].to_a.size).to eq(1)
           expect(response.body).to have_css('op-virtual-list[count="2"][page-size="1"][src]')
+          viewport = Nokogiri::HTML.fragment(response.body).at_css("[data-virtual-viewport]")
+          ids = JSON.parse(viewport["data-virtual-keys"])
+          expect(ids).to eq(WorkPackage.where(project:, sprint: nil, backlog_bucket: nil).order(:position, :id).ids.map(&:to_s))
+          expect(viewport.at_css("[data-index]")["data-virtual-key"]).to eq(ids.first)
           expect(response.body).to include('aria-setsize="2"')
         end
       end

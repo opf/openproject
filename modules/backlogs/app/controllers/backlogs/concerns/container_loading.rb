@@ -57,10 +57,15 @@ module Backlogs::Concerns
       show_inbox = backlog_filters.show_inbox? && !virtual_inbox
 
       @work_packages_by_backlog_id = backlog_items(bucket_ids:, show_inbox:).group_by(&:backlog_bucket_id)
-      @work_packages_by_backlog_id[nil] = inbox_page(0) if virtual_inbox
+      load_virtual_inbox if virtual_inbox
     end
 
     private
+
+    def load_virtual_inbox
+      @inbox_ids = inbox_scope.pluck(:id) if batch_selection_allowed?(@project)
+      @work_packages_by_backlog_id[nil] = inbox_page(0)
+    end
 
     def backlog_items(bucket_ids:, show_inbox:)
       backlog_query_builder
@@ -70,7 +75,12 @@ module Backlogs::Concerns
 
     def inbox_page(offset)
       page_size = OpPrimer::VirtualListComponent::PAGE_SIZE
-      backlog_items(bucket_ids: [], show_inbox: true).paginate(page: (offset / page_size) + 1, per_page: page_size)
+      inbox_scope.includes(:type, :status, :assigned_to, :priority, :parent)
+                 .paginate(page: (offset / page_size) + 1, per_page: page_size, total_entries: @inbox_ids&.size)
+    end
+
+    def inbox_scope
+      @inbox_scope ||= backlog_query_builder.build_backlog_work_packages(bucket_ids: [], show_inbox: true)
     end
 
     def backlog_query_builder

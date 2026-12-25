@@ -25,10 +25,17 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { BatchSelection, type SelectionAnchor } from 'core-common/batch-selection';
+import { BatchSelection, selectionKey, type SelectionAnchor } from 'core-common/batch-selection';
 import { resolveItemId, resolveItemType } from './list-dom';
 import {
+  applyItemPresentation,
   applySelectionPresentation,
+  itemIdentity,
+  indexedActionIds,
+  indexedFocusTarget,
+  indexedListFor,
+  indexedLists,
+  listKeyOf,
   listBoundaryItem,
   liveOrderableKeys,
   liveOrderableListItems,
@@ -53,6 +60,7 @@ export interface SelectionHost {
   readonly busy:boolean;
   readonly announcementScope:string;
   readonly descriptionId:string;
+  selectionCountChanged?(count:number):void;
   // The consumer decides which element inside a row holds the tab stop.
   focusItem(itemElement:HTMLElement):void;
   // Must be the container moves use, so ranges and moves agree on what a
@@ -62,6 +70,8 @@ export interface SelectionHost {
 
 export type ActionScope =
   | { kind:'batch'; items:HTMLElement[] }
+  | { kind:'indexed'; ids:string[]; items:[] }
+  | { kind:'blocked'; items:[] }
   | { kind:'refused'; items:[] };
 
 // What resolving an action scope does to the selection: nothing, replace it
@@ -74,6 +84,7 @@ type ScopeMutation = 'none'|'replace-if-unselected'|'replace';
  */
 export class SelectionOrchestrator {
   private readonly selection = new BatchSelection();
+  private navigation = 0;
 
   private readonly announcements = new SelectionAnnouncements(() => this.host.announcementScope);
 
@@ -121,9 +132,20 @@ export class SelectionOrchestrator {
       this.renderSelection('navigation');
     }
 
-    const items = this.selection.has(key)
-      ? orderedSelectedItemElements(this.host.rootElement, this.selection.keys)
-      : [candidate.itemElement];
+    if (!this.selection.has(key)) {
+      return indexedListFor(itemElement)
+        ? { kind: 'indexed', ids: [candidate.id], items: [] }
+        : { kind: 'batch', items: [candidate.itemElement] };
+    }
+
+    const keys = this.selection.keys;
+    const ids = indexedActionIds(this.host.rootElement, keys);
+    if (ids) {
+      return ids.length === keys.size ? { kind: 'indexed', ids, items: [] } : { kind: 'blocked', items: [] };
+    }
+
+    const items = orderedSelectedItemElements(this.host.rootElement, keys);
+    if (items.length !== keys.size || items.some(indexedListFor)) return { kind: 'blocked', items: [] };
 
     return { kind: 'batch', items };
   }
@@ -149,6 +171,7 @@ export class SelectionOrchestrator {
   }
 
   readonly handleClick = (event:MouseEvent):void => {
+    this.navigation += 1;
     // Ctrl-click is the secondary click on Apple platforms whatever else is
     // held, so it opens the contextual menu; Cmd is the multi-select key.
     if (event.ctrlKey && isApplePlatform()) {
@@ -282,10 +305,21 @@ export class SelectionOrchestrator {
     }
   }
 
-  // Consumed even at a list boundary: an unconsumed arrow scrolls the page
-  // while focus stays put.
+  private navigateIndexed(event:KeyboardEvent, candidate:SelectionCandidate, step:1|-1|'first'|'last'):boolean {
+    const target = indexedFocusTarget(this.host.rootElement, candidate, step);
+    if (!target) return false;
+
+    const navigation = ++this.navigation;
+    void target.then((element) => {
+      if (element && navigation === this.navigation) this.focusAndMaybeExtend(event, element);
+    });
+    return true;
+  }
+
   private handleArrow(event:KeyboardEvent, candidate:SelectionCandidate, offset:1|-1):void {
     event.preventDefault();
+
+    if (this.navigateIndexed(event, candidate, offset)) return;
 
     const next = neighborItem(this.host.rootElement, candidate.itemElement, offset);
     if (!next) {
@@ -298,6 +332,8 @@ export class SelectionOrchestrator {
   // Consumed like an arrow, including in both no-op cases below.
   private handleBoundary(event:KeyboardEvent, candidate:SelectionCandidate, edge:'first'|'last'):void {
     event.preventDefault();
+
+    if (this.navigateIndexed(event, candidate, edge)) return;
 
     const target = listBoundaryItem(this.host.rootElement, candidate.itemElement, edge);
     if (!target) {
@@ -365,6 +401,7 @@ export class SelectionOrchestrator {
   // At the document, in the bubble phase: focus routinely sits off the root
   // after a mouse selection, and an overlay's own Escape must run first.
   readonly handleEscape = (event:KeyboardEvent):void => {
+    if (event.key === 'Escape') this.navigation += 1;
     // BatchSelection#toggle re-bases the anchor even on a deselect, so an
     // emptied selection can still leave one behind for Escape to drop.
     clearSelectionOnEscape(
@@ -452,7 +489,13 @@ export class SelectionOrchestrator {
     this.announcements.commit(kind, this.selection.keys, previous);
   }
 
+  paintItem(element:HTMLElement):void {
+    const identity = itemIdentity(element);
+    applyItemPresentation(element, identity !== null && this.selection.has(identity), this.host.descriptionId);
+  }
+
   private syncSelectionPresentation(fullRepair = false):void {
+    this.host.selectionCountChanged?.(this.selection.size);
     const current = this.selection.keys;
     const { baseline } = this.announcements;
     const changedKeys = fullRepair ? undefined : new Set([
@@ -470,7 +513,18 @@ export class SelectionOrchestrator {
   // Repaints whether or not prune dropped anything: a morph can strip or
   // preserve the marker attribute independently of the model.
   reconcile():void {
-    this.selection.prune(liveOrderableKeys(this.host.rootElement));
+    const root = this.host.rootElement;
+    const live = liveOrderableKeys(root);
+    const { anchor } = this.selection;
+    const keys = new Set(this.selection.keys);
+    if (anchor) keys.add(selectionKey(anchor));
+    for (const { list, index } of indexedLists(root)) {
+      for (const key of keys) {
+        if (index.keys.has(key)) live.add(key);
+      }
+      if (anchor && index.keys.has(selectionKey(anchor))) this.selection.rebindAnchor(listKeyOf(list));
+    }
+    this.selection.prune(live);
     this.rebindAnchorList();
     this.renderSelection('selection', true);
   }
@@ -497,10 +551,12 @@ export class SelectionOrchestrator {
   // Presentation only: a restored page brings its markup back under a fresh
   // orchestrator, whose model and render baseline are already empty.
   clearPresentation():void {
+    this.host.selectionCountChanged?.(0);
     applySelectionPresentation(this.host.rootElement, new Set(), this.host.descriptionId);
   }
 
   teardown():void {
+    this.navigation += 1;
     this.selection.clear();
     this.announcements.rebase(new Set());
     this.clearPresentation();

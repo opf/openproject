@@ -85,7 +85,7 @@ See COPYRIGHT and LICENSE files for more details.
 <% end %>
 
 <% if backlog_filters.show_inbox? %>
-  <div>
+  <div class="d-flex flex-wrap flex-items-center" style="gap: 0.5rem">
     <%= render(
           Primer::Beta::Button.new(
             tag: :a,
@@ -94,9 +94,12 @@ See COPYRIGHT and LICENSE files for more details.
             data: { turbo_frame: "backlogs_container", turbo_action: :advance }
           )
         ) { backlog_filters.virtual_inbox? ? t(".interactive_inbox") : t(".virtual_inbox") } %>
+    <% if @inbox_ids %>
+      <span data-sortable-lists-target="selectionCount" class="text-small"></span>
+    <% end %>
   </div>
   <% if backlog_filters.virtual_inbox? %>
-    <%= render Backlogs::VirtualInboxComponent.new(project:, page: work_packages_for_inbox) %>
+    <%= render Backlogs::VirtualInboxComponent.new(project:, page: work_packages_for_inbox, inbox_ids: @inbox_ids) %>
   <% else %>
     <%= render Backlogs::InboxComponent.new(work_packages: work_packages_for_inbox, project:, current_user:) %>
   <% end %>
