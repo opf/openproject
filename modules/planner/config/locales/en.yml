@@ -110,7 +110,7 @@ en:
     text_todo:
       add: "Add a to-do"
       changed: "Text has changed"
-      done: "To-do done"
+      done: "To-do closed"
       message: "Write a message"
       messages:
         one: "1 message"

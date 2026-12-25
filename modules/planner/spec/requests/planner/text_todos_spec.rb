@@ -135,11 +135,11 @@ RSpec.describe "To-dos from selected text", :skip_csrf, type: :rails_request do
 
       it "offers to undo checking it off", :aggregate_failures do
         patch(planner_text_todo_path(todo, done: true), headers:)
-        expect(response.body).to include("To-do done").and include(planner_text_todo_path(todo, done: false))
+        expect(response.body).to include("To-do closed").and include(planner_text_todo_path(todo, done: false))
 
         patch(planner_text_todo_path(todo, done: false), headers:)
         expect(todo).not_to be_closed
-        expect(response.body).not_to include("To-do done")
+        expect(response.body).not_to include("To-do closed")
       end
 
       it "follows its text when that is edited", :aggregate_failures do

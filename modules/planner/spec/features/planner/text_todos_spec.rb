@@ -120,7 +120,7 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
 
     click_on "Undo"
     expect(page).to have_css("#{description} .planner-text-todo-marker")
-    expect(page).to have_no_text("To-do done")
+    expect(page).to have_no_text("To-do closed")
     expect(highlighted_texts).to eq(["launch date is missing"])
     expect(page).to have_no_css(".inline-edit--container.description.-active")
     expect(work_package.reload.description).to eq("We need a plan.\n\nThe **launch date** is missing, ask around.")
