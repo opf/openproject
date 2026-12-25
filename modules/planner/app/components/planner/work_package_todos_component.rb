@@ -29,7 +29,8 @@
 #++
 
 module Planner
-  class PrivateTodosComponent < ApplicationComponent
+  # The to-dos of a user on a work package: their own, and those others shared with them.
+  class WorkPackageTodosComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
 
@@ -39,23 +40,24 @@ module Planner
       @user = user
     end
 
-    def render?
-      OpenProject::FeatureDecisions.planner_active? && user.logged? && !work_package.project.personal_workspace?
-    end
-
     private
 
     attr_reader :work_package, :user
 
-    def tasks
-      @tasks ||= TaskLink
-                   .private_tasks(user:, work_package:)
-                   .includes(:status)
+    def links
+      @links ||= TaskLink
+                   .accessible_to(user)
+                   .where(work_package:)
+                   .joins(:task)
+                   .includes(:user, :text_anchor, task: :status)
                    .order(WorkPackage.arel_table[:due_date].asc.nulls_last, :id)
-                   .to_a
+                   .partition { !it.task.closed? }
+                   .flatten
     end
 
-    def text_anchors = @text_anchors ||= TextAnchor.by_task_id(user:, tasks:)
+    def open_count = links.count { !it.task.closed? }
+
+    def owned?(link) = link.user == user
 
     def toggle_button_arguments(task)
       {

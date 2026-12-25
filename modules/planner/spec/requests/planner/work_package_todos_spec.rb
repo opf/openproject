@@ -30,7 +30,7 @@
 
 require "spec_helper"
 
-RSpec.describe "Private to-dos in the relations tab", :skip_csrf, type: :rails_request do
+RSpec.describe "To-dos tab of a work package", :skip_csrf, type: :rails_request do
   let!(:task_type) { create(:type_task) }
   let!(:status) { create(:default_status) }
   let!(:priority) { create(:default_priority) }
@@ -54,34 +54,69 @@ RSpec.describe "Private to-dos in the relations tab", :skip_csrf, type: :rails_r
 
   current_user { viewer }
 
-  before { get work_package_relations_tab_index_path(work_package) }
+  before { get planner_work_package_todos_path(work_package) }
+
+  def open_count
+    get count_planner_work_package_todos_path(work_package)
+    response.parsed_body["count"]
+  end
 
   shared_examples "shows no trace of the to-do" do
-    it "shows neither the section nor an undisclosed relation" do
+    it "neither lists nor counts it", :aggregate_failures do
       expect(response).to have_http_status(:ok)
-      expect(page).not_to have_test_selector("planner-private-todo-#{task.id}")
+      expect(response.body).not_to include("Ask Maya")
+      expect(open_count).to eq(0)
+
+      get work_package_relations_tab_index_path(work_package)
       expect(page).to have_test_selector("no-relations-blankslate")
       expect(response.body).not_to include("Ask Maya")
     end
   end
 
   context "with the planner flag", with_flag: { planner: true } do
-    it "shows the owner their to-do in its own section" do
+    it "lists the to-dos of the user" do
       expect(response).to have_http_status(:ok)
-      expect(page).to have_test_selector("planner-private-todos", text: "Private to-dos")
-      expect(page).to have_test_selector("planner-private-todo-#{task.id}", text: "Ask Maya")
+      expect(page).to have_test_selector("planner-work-package-todos", text: "To-dos")
+      expect(page).to have_test_selector("planner-work-package-todo-#{task.id}", text: "Ask Maya")
     end
 
-    it "lists them before the relations and offers to add one" do
-      expect(response.body.index("planner-private-todos")).to be < response.body.index("no-relations-blankslate")
-      expect(page.find("[data-test-selector='planner-add-private-todo']")[:href])
+    it "offers to add one" do
+      expect(page.find("[data-test-selector='planner-add-work-package-todo']")[:href])
         .to eq(new_dialog_planner_tasks_path(work_package_id: work_package.id))
     end
 
-    it "is left out for to-dos themselves" do
-      get work_package_relations_tab_index_path(task)
+    it "keeps them out of the relations tab" do
+      get work_package_relations_tab_index_path(work_package)
 
-      expect(page).not_to have_test_selector("planner-private-todos")
+      expect(response.body).not_to include("Ask Maya")
+    end
+
+    it "counts the open ones, and lists closed ones last", :aggregate_failures do
+      closed = User.execute_as(owner) do
+        Planner::CreateTaskService.new(user: owner, project: planner_project).call(subject: "Book a room", work_package:).result
+      end
+      closed.update_columns(status_id: create(:closed_status).id, start_date: 1.week.ago, due_date: 1.week.ago)
+
+      expect(open_count).to eq(1)
+      get planner_work_package_todos_path(work_package)
+      expect(response.body.index("Ask Maya")).to be < response.body.index("Book a room")
+    end
+
+    it "lists to-dos others shared, without letting them be checked off", :aggregate_failures do
+      create(:member, project: planner_project, entity: task, principal: colleague, roles: [create(:comment_work_package_role)])
+      login_as colleague
+
+      expect(open_count).to eq(1)
+      get planner_work_package_todos_path(work_package)
+      expect(page).to have_test_selector("planner-work-package-todo-#{task.id}", text: "Shared by #{owner.name}")
+      expect(page).not_to have_test_selector("planner-toggle")
+    end
+
+    it "is only offered on work packages of other projects", :aggregate_failures do
+      item = Redmine::MenuManager.items(:work_package_split_view, nil).root.children.detect { it.name == :todos }
+
+      expect(item.condition.call(team_project)).to be(true)
+      expect(item.condition.call(planner_project)).to be(false)
     end
 
     it "checks a to-do off in place" do
@@ -89,7 +124,7 @@ RSpec.describe "Private to-dos in the relations tab", :skip_csrf, type: :rails_r
       patch planner_task_path(task), params: { done: true, from_work_package: work_package.id }, as: :turbo_stream
 
       expect(task.reload).to be_closed
-      expect(response.body).to include("planner-private-todo-#{task.id}").and include(I18n.t("planner.mark_open"))
+      expect(response.body).to include("planner-work-package-todo-#{task.id}").and include(I18n.t("planner.mark_open"))
       expect(response.body).not_to include("planner_sidemenu")
     end
 
@@ -98,7 +133,7 @@ RSpec.describe "Private to-dos in the relations tab", :skip_csrf, type: :rails_r
            params: { task: { subject: "Check the docs", work_package_id: work_package.id }, from_work_package: work_package.id },
            as: :turbo_stream
 
-      expect(response.body).to include("planner-private-todos").and include("Check the docs")
+      expect(response.body).to include("planner-work-package-todos").and include("Check the docs")
     end
 
     context "as a colleague" do
@@ -127,6 +162,8 @@ RSpec.describe "Private to-dos in the relations tab", :skip_csrf, type: :rails_r
   end
 
   context "without the planner flag" do
-    it_behaves_like "shows no trace of the to-do"
+    it "is not available" do
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end

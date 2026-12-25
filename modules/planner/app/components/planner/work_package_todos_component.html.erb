@@ -28,32 +28,36 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%= component_wrapper do %>
-  <%= render(OpPrimer::BorderBoxListComponent.new(container: "planner-private-todos", padding: :condensed, mb: 4, test_selector: "planner-private-todos")) do |list| %>
-    <% list.with_header(title: t("planner.private_todos.title"), count: tasks.size, py: 3, title_arguments: { font_size: :normal }) do |header| %>
-      <% header.with_description { t("planner.private_todos.description") } %>
-      <% header.with_action_button(tag: :a, href: new_dialog_planner_tasks_path(work_package_id: work_package.id), data: { controller: "async-dialog" }, test_selector: "planner-add-private-todo") do |button| %>
+  <%= render(OpPrimer::BorderBoxListComponent.new(container: "planner-work-package-todos", padding: :condensed, test_selector: "planner-work-package-todos")) do |list| %>
+    <% list.with_header(title: t("planner.work_package_todos.title"), count: open_count, py: 3, title_arguments: { font_size: :normal }) do |header| %>
+      <% header.with_description { t("planner.work_package_todos.description") } %>
+      <% header.with_action_button(tag: :a, href: new_dialog_planner_tasks_path(work_package_id: work_package.id), data: { controller: "async-dialog" }, test_selector: "planner-add-work-package-todo") do |button| %>
         <% button.with_leading_visual_icon(icon: :plus) %>
         <%= t("planner.type_name") %>
       <% end %>
     <% end %>
-    <% tasks.each do |task| %>
-      <% list.with_item(test_selector: "planner-private-todo-#{task.id}") do %>
+    <% list.with_empty_state(title: t("planner.work_package_todos.empty"), description: t("planner.work_package_todos.empty_description")) if links.empty? %>
+    <% links.each do |link| %>
+      <% task = link.task %>
+      <% list.with_item(test_selector: "planner-work-package-todo-#{task.id}") do %>
         <%= flex_layout(align_items: :center) do |row| %>
           <% row.with_column(mr: 1, flex_shrink: 0) do %>
-            <%= form_with(url: planner_task_path(task), method: :patch) do %>
-              <%= hidden_field_tag :done, !task.closed?, id: nil %>
-              <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
-              <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments(task))) %>
+            <% if owned?(link) %>
+              <%= form_with(url: planner_task_path(task), method: :patch) do %>
+                <%= hidden_field_tag :done, !task.closed?, id: nil %>
+                <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
+                <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments(task))) %>
+              <% end %>
+            <% else %>
+              <%= render(Primer::Box.new(px: 1)) { render(Planner::TextTodoAvatarComponent.new(user: link.user)) } %>
             <% end %>
           <% end %>
           <% row.with_column(flex: 1, classes: "min-width-0") do %>
             <%= render(Primer::Beta::Link.new(href: work_package_path(task), color: :default, underline: false, font_weight: :bold, data: { turbo_frame: "_top" })) { task.closed? ? tag.s(task.subject) : task.subject } %>
-            <% if text_anchors.key?(task.id) %>
-              <%= render(Planner::QuoteComponent.new(text_anchor: text_anchors[task.id], task:)) %>
-              <%= render(Planner::SharedWithComponent.new(link: text_anchors[task.id].task_link, user:)) %>
-            <% end %>
+            <%= render(Planner::QuoteComponent.new(text_anchor: link.text_anchor, task:)) if link.text_anchor %>
+            <%= render(Planner::SharedWithComponent.new(link:, user:)) %>
           <% end %>
-          <% if task.due_date %>
+          <% if owned?(link) && task.due_date %>
             <% row.with_column(ml: 2, flex_shrink: 0) do %>
               <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.planned_for", date: helpers.format_date(task.due_date)) } %>
             <% end %>

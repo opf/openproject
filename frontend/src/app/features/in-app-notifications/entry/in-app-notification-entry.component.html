@@ -28,14 +28,20 @@
         <div
           class="op-ian-item--project"
           >
-          - <a
-          class="op-ian-item--project-link"
-          [class.spot-link_inactive]="isMobile()"
-          [href]="project.showUrl"
-          [textContent]="project.title"
-          (click)="projectClicked($event)"
-          target="_blank"
-        ></a> -
+          -
+          @if (project.showUrl) {
+            <a
+              class="op-ian-item--project-link"
+              [class.spot-link_inactive]="isMobile()"
+              [href]="project.showUrl"
+              [textContent]="project.title"
+              (click)="projectClicked($event)"
+              target="_blank"
+            ></a>
+          } @else {
+            <span [textContent]="project.title"></span>
+          }
+          -
       </div>
     }
     <div class="op-ian-item--reason-wrapper">

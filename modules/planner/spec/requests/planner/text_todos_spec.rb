@@ -123,14 +123,10 @@ RSpec.describe "To-dos from selected text", :skip_csrf, type: :rails_request do
           .not_to change { todo.journals.where.not(notes: [nil, ""]).count }
       end
 
-      it "can be checked off and planned", :aggregate_failures do
+      it "can be checked off", :aggregate_failures do
         patch(planner_text_todo_path(todo), params: { done: true }, headers:)
         expect(todo).to be_closed
         expect(response.body).to include("op-dispatched:planner-text-todos-changed")
-
-        patch(planner_text_todo_path(todo), params: { task: { date: "2026-12-30", day_part: "evening" } }, headers:)
-        expect(todo.due_date).to eq(Date.new(2026, 12, 30))
-        expect(Planner::DayPartField.find.day_part_of(todo)).to eq(:evening)
       end
 
       it "offers to undo checking it off", :aggregate_failures do

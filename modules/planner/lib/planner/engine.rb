@@ -57,6 +57,15 @@ module Planner
            partial: "planner/menus/menu",
            if: visible
 
+      menu :work_package_split_view,
+           :todos,
+           { tab: :todos },
+           skip_permissions_check: true,
+           after: :activity,
+           if: ->(project) { visible.call && !project&.personal_workspace? },
+           badge: ->(work_package:, **) { Planner::TaskLink.open_count(user: User.current, work_package:) },
+           caption: :"js.work_packages.tabs.todos"
+
       menu :account_menu,
            :planner,
            { controller: "/planner/views", action: "show", view: "today" },

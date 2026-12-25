@@ -45,6 +45,18 @@ module Planner
 
     attr_reader :link, :user
 
+    def label
+      return t("planner.text_todo.shared_with", names: names_of(others)) if link.user == user
+
+      owner = link.user.name
+      also_with = others - [link.user]
+      return t("planner.text_todo.shared_by", name: owner) if also_with.empty?
+
+      t("planner.text_todo.shared_by_also_with", name: owner, names: names_of(also_with))
+    end
+
+    def names_of(users) = users.map(&:name).to_sentence
+
     def others = @others ||= Sharing.new(link).participants - [user]
   end
 end

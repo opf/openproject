@@ -42,6 +42,9 @@ Rails.application.routes.draw do
 
   namespace :planner do
     resource :menu, only: :show
+    resources :work_package_todos, only: :index, path: "work_packages/:work_package_id/todos" do
+      get :count, on: :collection
+    end
     resources :tasks, only: %i[create update destroy] do
       patch :plan, on: :member
       put :drop, on: :member

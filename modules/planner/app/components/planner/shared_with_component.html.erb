@@ -32,7 +32,7 @@ See COPYRIGHT and LICENSE files for more details.
     <% others.each do |other| %>
       <%= render(Planner::TextTodoAvatarComponent.new(user: other)) %>
     <% end %>
-    <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.text_todo.shared_with", names: others.map(&:name).to_sentence) } %>
+    <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { label } %>
   </div>
 <% else %>
   <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.text_todo.private") } %>

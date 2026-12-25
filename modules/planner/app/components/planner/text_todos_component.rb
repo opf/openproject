@@ -34,8 +34,6 @@ module Planner
   class TextTodosComponent < ApplicationComponent
     private
 
-    def user = User.current
-
     def composer_data
       {
         "planner--text-todos-target": "composer",
@@ -54,11 +52,6 @@ module Planner
         mentions: Sharing.available?,
         input_data: { action: "keydown.enter->planner--text-todos#saveOnEnter" }
       }
-    end
-
-    def day_part_options
-      options_for_select(DayPartField::DAY_PARTS.map { [t("planner.day_part.#{it}"), it] },
-                         Today.new(user:, project: nil).current_day_part)
     end
   end
 end

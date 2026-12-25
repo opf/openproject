@@ -75,11 +75,17 @@ module Notifications
     end
 
     def project_filters
-      unread_by_project.map do |project, count|
+      unread_by_visible_project.map do |project, count|
         menu_item(title: (project.parent.present? ? "... " : "") + project.name,
                   count:,
                   query_params: query_params("project", project.id))
       end
+    end
+
+    def unread_by_visible_project
+      visible_ids = Project.visible(current_user).where(id: unread_by_project.keys).ids
+
+      unread_by_project.select { |project, _| visible_ids.include?(project.id) }
     end
 
     def base_query

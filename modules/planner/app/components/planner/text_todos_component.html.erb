@@ -31,10 +31,7 @@ See COPYRIGHT and LICENSE files for more details.
      data-planner--text-todos-list-url-value="<%= planner_text_todos_path %>"
      data-planner--text-todos-max-length-value="<%= Planner::TextAnchor::MAX_QUOTE_LENGTH %>"
      data-planner--text-todos-context-length-value="<%= Planner::TextAnchor::CONTEXT_LENGTH %>">
-  <%= form_with(url: planner_tasks_path, scope: :task, class: "planner-text-todo-composer", html: { popover: "auto" }, data: composer_data) do |f| %>
-    <%= render(Planner::MessageFieldComponent.new(**message_field_arguments)) do %>
-      <%= f.date_field :date, value: user.today.iso8601, id: nil, class: "FormControl-input FormControl-small", "aria-label": t("planner.task_form.date") %>
-      <%= f.select :day_part, day_part_options, {}, id: nil, class: "FormControl-select FormControl-small", "aria-label": t("planner.day_part.name") %>
-    <% end %>
+  <%= form_with(url: planner_tasks_path, class: "planner-text-todo-composer", html: { popover: "auto" }, data: composer_data) do %>
+    <%= render(Planner::MessageFieldComponent.new(**message_field_arguments)) %>
   <% end %>
 </div>

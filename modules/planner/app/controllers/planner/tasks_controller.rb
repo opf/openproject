@@ -32,6 +32,7 @@ module Planner
   class TasksController < ApplicationController
     include OpTurbo::ComponentStream
     include Planner::RequestContext
+    include WorkPackageTodosStreams
 
     authorization_checked! :new_dialog, :create, :update, :destroy, :plan, :drop
 
@@ -169,7 +170,7 @@ module Planner
 
     def respond_with_view(call)
       if call.success?
-        params.key?(:from_work_package) ? refresh_private_todos_via_turbo_stream : refresh_view_via_turbo_stream
+        params.key?(:from_work_package) ? refresh_work_package_todos : refresh_view_via_turbo_stream
       else
         render_error_flash_message_via_turbo_stream(message: call.message)
       end
@@ -190,11 +191,10 @@ module Planner
       turbo_streams << turbo_stream.update("planner_sidemenu", submenu.render_in(view_context))
     end
 
-    def refresh_private_todos_via_turbo_stream
+    def refresh_work_package_todos
       work_package = find_visible_work_package(params[:from_work_package])
 
-      replace_via_turbo_stream(component: PrivateTodosComponent.new(work_package:, user: current_user)) if work_package
-      dispatch_event_via_turbo_stream(TextTodosController::CHANGED_EVENT)
+      update_work_package_todos_via_turbo_stream(work_package) if work_package
     end
 
     # The submenu carries the Overdue count, which most changes to the plan affect.

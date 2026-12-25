@@ -128,7 +128,7 @@ RSpec.describe "Sharing to-dos by mentioning people",
         expect(listed_ids).to eq([todo.id])
 
         get planner_text_todo_path(todo)
-        expect(response.body).to include("Shared with #{owner.name}")
+        expect(response.body).to include("Shared by #{owner.name}")
         expect(response.body).not_to include("planner-text-todo-toggle")
         expect(response.body).not_to include("planner-text-todo-delete")
 
@@ -162,6 +162,23 @@ RSpec.describe "Sharing to-dos by mentioning people",
         expect(response).to have_http_status(:not_found).or have_http_status(:forbidden)
         get work_package_path(other_todo)
         expect(response).to have_http_status(:not_found).or have_http_status(:forbidden)
+      end
+
+      it "learns who shared it, but not where it is", :aggregate_failures do
+        perform_enqueued_jobs
+        notification = Notification.find_by!(resource: todo, recipient: colleague)
+
+        get "/api/v3/notifications"
+        expect(response.body)
+          .to be_json_eql({ href: "urn:openproject-org:api:v3:undisclosed", title: "Shared by #{owner.name}" }.to_json)
+          .at_path("_embedded/elements/0/_links/project")
+
+        get notifications_menu_path
+        expect(response.body).not_to include(workspace.name)
+
+        mail = DigestMailer.work_packages(colleague.id, [notification.id])
+        expect(mail.html_part.body.to_s).to include("Shared by #{owner.name}")
+        expect(mail.body.encoded).not_to include(workspace.name)
       end
 
       it "is led to the text", :aggregate_failures do

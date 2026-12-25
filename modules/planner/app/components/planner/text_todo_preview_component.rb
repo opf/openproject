@@ -24,10 +24,7 @@ module Planner
     end
 
     def summary
-      [
-        (t("planner.planned_for", date: helpers.format_date(task.due_date)) if task.due_date),
-        (t("planner.text_todo.messages", count: messages.size) if messages.many?)
-      ].compact.join(" · ")
+      t("planner.text_todo.messages", count: messages.size) if messages.many?
     end
   end
 end

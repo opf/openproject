@@ -153,11 +153,6 @@
     resize: none
     field-sizing: content
 
-  &--options
-    display: flex
-    gap: 8px
-    padding: 6px 10px
-
   &--tools
     display: flex
     gap: 4px
@@ -215,7 +210,6 @@
 
   // Nothing typed or attached yet
   &:has(textarea:placeholder-shown):not(:has(.planner-message-field--image))
-    .planner-message-field--options,
     .planner-message-field--tools
       display: none
 

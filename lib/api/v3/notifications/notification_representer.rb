@@ -85,11 +85,15 @@ module API
         polymorphic_resource :resource
 
         resource :project,
+                 skip_render: ->(*) { represented.resource.undisclosed_project_label(current_user) },
                  getter: ->(*) {
                            ::API::V3::Projects::ProjectRepresenter
                              .create(represented.resource.project, current_user:, embed_links:)
                          },
                  link: ->(*) {
+                         label = represented.resource.undisclosed_project_label(current_user)
+                         next { href: API::V3::URN_UNDISCLOSED, title: label } if label
+
                          {
                            href: api_v3_paths.project(represented.resource.project.id),
                            title: represented.resource.project.name

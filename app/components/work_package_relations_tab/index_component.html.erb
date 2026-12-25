@@ -38,8 +38,6 @@
     end
   %>
 
-  <%= helpers.call_hook(:view_work_package_relations_tab_top, work_package:) %>
-
   <%=
     flex_layout(mb: 3) do |flex|
       if relation_groups.any?

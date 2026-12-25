@@ -78,17 +78,23 @@ RSpec.describe "My space", :js, with_flag: { planner: true } do
   end
 
   it "adds and checks off a to-do on the work package it is about" do
-    visit project_work_package_path(team_project, work_package, "relations")
+    visit project_work_package_path(team_project, work_package, "todos")
+    "[data-qa-tab-id='todos'] .Counter, [data-test-selector='tab-count']"
 
-    page.find_test_selector("planner-add-private-todo", wait: 20).click
+    page.find_test_selector("planner-add-work-package-todo", wait: 20).click
     fill_in "To-do", with: "Ask Maya"
     page.find_test_selector("planner-add-todo-submit").click
 
-    within_test_selector("planner-private-todos") do
+    within_test_selector("planner-work-package-todos") do
       expect(page).to have_link("Ask Maya")
+    end
+    expect(page).to have_css("[data-qa-tab-id='todos']", text: "1")
+
+    within_test_selector("planner-work-package-todos") do
       page.find_test_selector("planner-toggle").click
       expect(page).to have_css("s", text: "Ask Maya")
     end
+    expect(page).to have_no_css("[data-qa-tab-id='todos']", text: "1")
     expect(Planner::TaskLink.find_by(work_package:).task).to be_closed
   end
 

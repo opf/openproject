@@ -32,7 +32,18 @@ module Planner::Patches::WorkPackagePatch
   extend ActiveSupport::Concern
 
   included do
+    prepend SharedTodos
     singleton_class.prepend HiddenFromAdministrators
+  end
+
+  module SharedTodos
+    # Of a shared to-do, only who shared it matters to others.
+    def undisclosed_project_label(user)
+      return super unless project&.personal_workspace?
+
+      owner = Planner::TaskLink.find_by(task_id: id)&.user
+      I18n.t("planner.text_todo.shared_by", name: owner.name) if owner && owner != user
+    end
   end
 
   module HiddenFromAdministrators

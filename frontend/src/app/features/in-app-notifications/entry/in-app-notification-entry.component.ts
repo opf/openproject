@@ -42,6 +42,8 @@ import { UrlParamsService } from 'core-app/core/navigation/url-params.service';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import { Highlighting } from 'core-app/features/work-packages/components/wp-fast-table/builders/highlighting/highlighting.functions';
 
+const UNDISCLOSED_PROJECT = 'urn:openproject-org:api:v3:undisclosed';
+
 @Component({
   selector: 'op-in-app-notification-entry',
   templateUrl: './in-app-notification-entry.component.html',
@@ -79,7 +81,7 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
   // The translated reason, if available
   translatedReasons:Record<string, number>;
 
-  project?:{ href:string, title:string, showUrl:string };
+  project?:{ href:string, title:string, showUrl:string|null };
 
   text = {
     loading: this.I18n.t('js.ajax.loading'),
@@ -202,7 +204,7 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
     if (project) {
       this.project = {
         ...project,
-        showUrl: this.pathHelper.projectPath(idFromLink(project.href)),
+        showUrl: project.href === UNDISCLOSED_PROJECT ? null : this.pathHelper.projectPath(idFromLink(project.href)),
       };
     }
   }

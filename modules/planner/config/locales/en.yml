@@ -86,9 +86,6 @@ en:
       description: "Tasks left over from earlier days and tasks without a date show up here."
       empty: "Nothing overdue. Nice."
     planned_for: "Planned for %{date}"
-    private_todos:
-      description: "Only you can see these, and those you share them with."
-      title: "Private to-dos"
     project_name: "My space"
     quick_add:
       label: "New to-do"
@@ -123,6 +120,8 @@ en:
       private: "Only you can see this."
       quote: "“%{text}”"
       send: "Send"
+      shared_by: "Shared by %{name}"
+      shared_by_also_with: "Shared by %{name}, also with %{names}"
       shared_with: "Shared with %{names}"
       undo: "Undo"
       unshare: "Stop sharing with %{name}"
@@ -143,3 +142,8 @@ en:
       overdue: "Overdue"
       today: "Today"
       upcoming: "Upcoming"
+    work_package_todos:
+      description: "Only you and the people a to-do is shared with can see it."
+      empty: "No to-dos yet"
+      empty_description: "Add one here, or select text in the description or a comment."
+      title: "To-dos"

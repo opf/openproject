@@ -58,12 +58,6 @@ module Planner
       { method: :patch, data: { turbo_stream: true, action: }.compact }
     end
 
-    def day_part = DayPartField.find.day_part_of(task)
-
-    def day_part_options
-      options_for_select(DayPartField::DAY_PARTS.map { [t("planner.day_part.#{it}"), it] }, day_part)
-    end
-
     def delete_form_arguments
       { method: :delete, data: { turbo_stream: true, turbo_confirm: t(:text_are_you_sure) } }
     end

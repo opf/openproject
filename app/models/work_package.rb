@@ -243,6 +243,9 @@ class WorkPackage < ApplicationRecord
 
   def to_s = to_fs
 
+  # Shown in place of the project to users who are not to learn about it.
+  def undisclosed_project_label(_user) = nil
+
   # Human-readable label composed from the work package's type, id and subject.
   #
   # @param style [Symbol]

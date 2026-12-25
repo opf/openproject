@@ -30,9 +30,6 @@ See COPYRIGHT and LICENSE files for more details.
 <%= content_tag(:div, class: "planner-message-field", data: wrapper_data) do %>
   <%= text_area_tag name, nil, id: nil, rows: 1, required: true, autofocus:, placeholder: label, "aria-label": label, data: textarea_data %>
   <div class="planner-message-field--images" data-planner--message-tools-target="images"></div>
-  <% if content? %>
-    <div class="planner-message-field--options"><%= content %></div>
-  <% end %>
   <div class="planner-message-field--tools">
     <%= render(Primer::Beta::IconButton.new(**tool_arguments(:smiley, t("planner.message_field.emoji"), "message-tools#toggleEmojis"))) %>
     <% if mentions? %>

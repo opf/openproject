@@ -76,9 +76,7 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
   def create_todo(message)
     page.find_test_selector("planner-create-text-todo").click
     within_test_selector("planner-text-todo-composer") do
-      expect(page).to have_no_select
       fill_in "Add a to-do", with: message
-      expect(page).to have_select
       page.find_test_selector("planner-text-todo-save").click
     end
     expect(page).to have_no_test_selector("planner-text-todo-composer")
@@ -311,8 +309,10 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
 
       login_as colleague
       visit notifications_center_path
+      expect(page).to have_text("Shared by #{user.name}", wait: 20)
+      expect(page).to have_no_text("My space")
       Pages::Notifications::Center.new.click_item(notification)
-      expect(page).to have_test_selector("planner-text-todo-panel", text: "Shared with #{user.name}", wait: 20)
+      expect(page).to have_test_selector("planner-text-todo-panel", text: "Shared by #{user.name}", wait: 20)
       within_test_selector("planner-text-todo-panel") do
         expect(page).to have_no_test_selector("planner-text-todo-toggle")
         fill_in "Write a message", with: "On Monday"

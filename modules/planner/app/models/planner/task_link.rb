@@ -50,11 +50,8 @@ module Planner
         .where(task_id: WorkPackage.visible(user).where(project_id: Project.personal_workspaces.select(:id)).select(:id))
     end
 
-    # To-dos the user moved out of "My space" are no longer private, so they are left out.
-    def self.private_tasks(user:, work_package:)
-      WorkPackage
-        .visible(user)
-        .where(id: where(user:, work_package:).select(:task_id), project_id: user.pref.planner_project_id)
+    def self.open_count(user:, work_package:)
+      accessible_to(user).where(work_package:, task_id: WorkPackage.with_status_open.select(:id)).count
     end
 
     # The work packages the user can still see, by the id of the to-do attached to them.

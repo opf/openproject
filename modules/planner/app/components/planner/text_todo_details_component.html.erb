@@ -64,16 +64,4 @@ See COPYRIGHT and LICENSE files for more details.
       <%= render(Primer::Beta::Text.new(tag: :blockquote, color: :muted, border: :left, border_color: :default, pl: 2, mt: 1, mb: 0)) { text_anchor.quote.truncate(300) } %>
     <% end %>
   <% end %>
-  <% if owned? %>
-    <%= form_with(url: planner_text_todo_path(task), method: :patch, scope: :task, data: { turbo_stream: true, controller: "auto-submit", action: "change->auto-submit#submit" }) do |f| %>
-      <%= flex_layout(mt: 2) do |fields| %>
-        <% fields.with_column(mr: 2) do %>
-          <%= f.date_field :date, value: task.due_date&.iso8601, id: nil, class: "FormControl-input FormControl-small", "aria-label": t("planner.task_form.date") %>
-        <% end %>
-        <% fields.with_column do %>
-          <%= f.select :day_part, day_part_options, {}, id: nil, class: "FormControl-select FormControl-small", "aria-label": t("planner.day_part.name") %>
-        <% end %>
-      <% end %>
-    <% end %>
-  <% end %>
 <% end %>

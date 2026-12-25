@@ -40,22 +40,22 @@ RSpec.describe Planner::TaskLink do
   let(:work_package) { create(:work_package, project: team_project) }
   let!(:link) { described_class.create!(user:, task:, work_package:) }
 
-  subject(:private_tasks) { described_class.private_tasks(user:, work_package:) }
+  describe ".accessible_to" do
+    before { my_work.update!(personal_workspace: true) }
 
-  before { user.pref.update!(planner_project_id: my_work.id) }
+    it "finds the user's own to-dos" do
+      expect(described_class.accessible_to(user)).to contain_exactly(link)
+    end
 
-  it "lists the user's to-dos attached to the work package" do
-    expect(private_tasks).to contain_exactly(task)
-  end
+    it "finds nothing for an administrator" do
+      expect(described_class.accessible_to(create(:admin))).to be_empty
+    end
 
-  it "lists nothing for an administrator" do
-    expect(described_class.private_tasks(user: create(:admin), work_package:)).to be_empty
-  end
+    it "leaves out to-dos moved to another project" do
+      task.update_column(:project_id, team_project.id)
 
-  it "leaves out to-dos moved to another project" do
-    task.update_column(:project_id, team_project.id)
-
-    expect(private_tasks).to be_empty
+      expect(described_class.accessible_to(user)).to be_empty
+    end
   end
 
   it "attaches a to-do to a single work package" do

@@ -33,8 +33,8 @@ module Planner
   class TextTodosController < ApplicationController
     include OpTurbo::ComponentStream
     include Planner::RequestContext
+    include WorkPackageTodosStreams
 
-    CHANGED_EVENT = "op-dispatched:planner-text-todos-changed"
     MAX_MENTIONABLES = 8
     UNDO_KEY = "planner-text-todo-undo"
 
@@ -85,7 +85,6 @@ module Planner
       if call.success?
         replace_via_turbo_stream(component: TextTodoMessagesComponent.new(link: @link, focus: true))
         refresh_details
-        dispatch_event_via_turbo_stream(CHANGED_EVENT)
       else
         render_error_flash_message_via_turbo_stream(message: call.message)
       end
@@ -97,7 +96,6 @@ module Planner
       share = Sharing.new(@link).shares.find_by!(user_id: params.expect(:user_id))
       Shares::DeleteService.new(user: current_user, model: share, contract_class: EmptyContract).call
       refresh_details
-      dispatch_event_via_turbo_stream(CHANGED_EVENT)
 
       respond_with_turbo_streams
     end
@@ -136,7 +134,7 @@ module Planner
     def update_todo
       return complete if params.key?(:done)
 
-      following_text? ? follow_text : plan
+      follow_text
     end
 
     def follow_text
@@ -152,27 +150,15 @@ module Planner
         .call(done: ActiveModel::Type::Boolean.new.cast(params[:done]))
     end
 
-    def plan
-      attributes = params.expect(task: %i[date day_part])
-      date = attributes[:date].presence
-
-      WorkPackages::UpdateService
-        .new(user: current_user, model: @link.task)
-        .call(start_date: date, due_date: date, **DayPartField.find.attributes_for(attributes[:day_part].presence_in(day_parts)))
-    end
-
-    def day_parts = DayPartField::DAY_PARTS.map(&:to_s)
-
     def refresh_after_update
       @link.reload
       update_undo_flash if params.key?(:done)
       refresh_details
-      dispatch_event_via_turbo_stream(CHANGED_EVENT)
     end
 
     def refresh_details
       replace_via_turbo_stream(component: TextTodoDetailsComponent.new(link: @link, user: current_user))
-      replace_via_turbo_stream(component: PrivateTodosComponent.new(work_package: @link.work_package, user: current_user))
+      update_work_package_todos_via_turbo_stream(@link.work_package)
     end
 
     def update_undo_flash

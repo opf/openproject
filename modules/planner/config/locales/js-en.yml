@@ -36,3 +36,6 @@ en:
       remove_image: "Remove image"
       todo: "To-do: %{subject}"
       unsaved_todo: "This to-do is created when you save the text."
+    work_packages:
+      tabs:
+        todos: "To-dos"
