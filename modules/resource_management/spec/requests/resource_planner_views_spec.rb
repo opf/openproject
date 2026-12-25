@@ -371,31 +371,107 @@ RSpec.describe "ResourcePlannerViews requests",
       end
     end
 
-    describe "PUT reorder_work_package (drag-and-drop drop)" do
-      shared_let(:other_wp) { create(:work_package, project:) }
+    describe "PUT reorder_work_package" do
+      shared_let(:second_wp) { create(:work_package, project:) }
+      shared_let(:third_wp) { create(:work_package, project:) }
+      shared_let(:unlisted_wp) { create(:work_package, project:) }
+
+      let(:list_type) { ResourceWorkPackageList::SORTABLE_LIST_TYPE }
 
       before do
-        manual_view.query.ordered_work_packages.create!(work_package:, position: 1)
-        manual_view.query.ordered_work_packages.create!(work_package: other_wp, position: 2)
+        manual_view.query.ordered_work_packages.create!(work_package:, position: 3)
+        manual_view.query.ordered_work_packages.create!(work_package: second_wp, position: 7)
+        manual_view.query.ordered_work_packages.create!(work_package: third_wp, position: 12)
       end
 
-      it "moves the work package to the dropped 1-based position and re-packs" do
+      def reorder(moved, **params)
         put reorder_work_package_project_resource_planner_view_path(
-          project, resource_planner, manual_view, work_package_id: work_package.id
-        ), params: { position: 2 }, as: :turbo_stream
+          project, resource_planner, manual_view, work_package_id: moved.id
+        ), params: { list_type:, list_id: "" }.merge(params), as: :turbo_stream
+      end
+
+      def ordered
+        manual_view.query.ordered_work_packages.reorder(:position).pluck(:work_package_id, :position)
+      end
+
+      it "moves a work package to the top for a blank anchor and re-packs positions" do
+        reorder(third_wp, prev_id: "")
 
         expect(response).to have_http_status(:ok)
-        expect(manual_view.query.ordered_work_packages.order(:position).pluck(:work_package_id))
-          .to eq([other_wp.id, work_package.id])
+        expect(ordered).to eq([[third_wp.id, 1], [work_package.id, 2], [second_wp.id, 3]])
       end
 
-      it "renders the list inside the drag-and-drop container" do
-        put reorder_work_package_project_resource_planner_view_path(
-          project, resource_planner, manual_view, work_package_id: work_package.id
-        ), params: { position: 1 }, as: :turbo_stream
+      it "moves a work package below its anchor in the middle" do
+        reorder(work_package, prev_id: second_wp.id)
 
-        expect(response.body).to include('data-controller="generic-drag-and-drop"')
-        expect(response.body).to include("data-draggable-type=\"#{ResourcePlannerViews::WorkPackageList::RowComponent::DRAGGABLE_TYPE}\"")
+        expect(ordered).to eq([[second_wp.id, 1], [work_package.id, 2], [third_wp.id, 3]])
+      end
+
+      it "moves a work package to the bottom below the last one" do
+        reorder(work_package, prev_id: third_wp.id)
+
+        expect(ordered).to eq([[second_wp.id, 1], [third_wp.id, 2], [work_package.id, 3]])
+      end
+
+      it "morphs the view content" do
+        reorder(work_package, prev_id: second_wp.id)
+
+        expect(response.body).to have_turbo_stream(action: "update",
+                                                   target: "resource-planner-views-content-component",
+                                                   method: "morph")
+      end
+
+      shared_examples "a rejected reorder" do
+        it "answers 422 without changing any position" do
+          expect { request_reorder }.not_to change { ordered }
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.body).to include(I18n.t(:error_invalid_list_move_anchor))
+        end
+      end
+
+      context "with an anchor outside the view" do
+        subject(:request_reorder) { reorder(work_package, prev_id: unlisted_wp.id) }
+
+        it_behaves_like "a rejected reorder"
+      end
+
+      context "with an unknown anchor" do
+        subject(:request_reorder) { reorder(work_package, prev_id: 0) }
+
+        it_behaves_like "a rejected reorder"
+      end
+
+      context "with a non-canonical anchor" do
+        subject(:request_reorder) { reorder(work_package, prev_id: "#{second_wp.id}junk") }
+
+        it_behaves_like "a rejected reorder"
+      end
+
+      context "with the moved work package as its own anchor" do
+        subject(:request_reorder) { reorder(work_package, prev_id: work_package.id) }
+
+        it_behaves_like "a rejected reorder"
+      end
+
+      context "with a work package outside the view" do
+        subject(:request_reorder) { reorder(unlisted_wp, prev_id: "") }
+
+        it_behaves_like "a rejected reorder"
+      end
+
+      context "without a prev_id" do
+        subject(:request_reorder) { reorder(work_package) }
+
+        it_behaves_like "a rejected reorder"
+      end
+
+      context "with a foreign list type" do
+        let(:list_type) { "status" }
+
+        subject(:request_reorder) { reorder(work_package, prev_id: "") }
+
+        it_behaves_like "a rejected reorder"
       end
     end
 

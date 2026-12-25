@@ -30,23 +30,19 @@
 module ResourcePlannerViews::WorkPackageList
   class RowComponent < ::OpPrimer::BorderBoxRowComponent
     include ResourceManagement::PlannerRoutes
+    include SortableLists::MoveMenu
 
     alias_method :work_package, :model
 
-    # Must match the container's accepted type in ContentComponent so the
-    # drag-and-drop controller only accepts rows from this list.
-    DRAGGABLE_TYPE = "resource-work-package"
-
-    # `row_data` runs while the parent table builds the row, before this
-    # component enters the render pipeline, so `helpers` is unavailable — hence
-    # the direct route-helpers call.
     def row_data
       return {} unless manual?
 
       {
-        draggable_type: DRAGGABLE_TYPE,
-        draggable_id: work_package.id,
-        drop_url: reorder_planner_view_work_package_path(table.resource_planner, table.view, work_package.id)
+        controller: "sortable-lists--item",
+        sortable_lists__item_target: "preview",
+        sortable_lists__item_id_value: work_package.id,
+        sortable_lists__item_type_value: ResourceWorkPackageList::SORTABLE_LIST_TYPE,
+        sortable_lists__item_label_value: work_package.subject
       }
     end
 
@@ -54,13 +50,13 @@ module ResourcePlannerViews::WorkPackageList
       "resource-work-package-row-#{work_package.id}" if manual?
     end
 
-    # Manual lists prepend a drag handle — the drag-and-drop controller only
-    # starts a drag from a `.DragHandle`.
     def subject
       return subject_content unless manual?
 
       flex_layout(align_items: :center) do |row|
-        row.with_column(mr: 2) { render(Primer::OpenProject::DragHandle.new) }
+        row.with_column(mr: 2) do
+          render(Primer::OpenProject::DragHandle.new(data: { sortable_lists__item_target: "handle" }))
+        end
         row.with_column(flex: 1) { subject_content }
       end
     end
@@ -143,7 +139,7 @@ module ResourcePlannerViews::WorkPackageList
         add_user_group_item(menu)
 
         if manual?
-          move_item(menu)
+          with_move_submenu(menu)
           remove_item(menu)
         else
           add_filter_criteria_item(menu)
@@ -187,34 +183,6 @@ module ResourcePlannerViews::WorkPackageList
       end
     end
 
-    # The only row has nowhere to move, so the entry is disabled rather than empty.
-    def move_item(menu)
-      menu.with_sub_menu_item(label: t("resource_management.work_package_list.context_menu.move"),
-                              disabled: first? && last?) do |submenu|
-        submenu.with_leading_visual_icon(icon: :"arrow-right")
-
-        ns = "resource_management.work_package_list.context_menu"
-        unless first?
-          move_action(submenu, direction: "top", label: t("#{ns}.move_to_top"), icon: "move-to-top")
-          move_action(submenu, direction: "up", label: t("#{ns}.move_up"), icon: "chevron-up")
-        end
-        unless last?
-          move_action(submenu, direction: "down", label: t("#{ns}.move_down"), icon: "chevron-down")
-          move_action(submenu, direction: "bottom", label: t("#{ns}.move_to_bottom"), icon: "move-to-bottom")
-        end
-      end
-    end
-
-    def move_action(submenu, direction:, label:, icon:)
-      submenu.with_item(
-        label:,
-        href: move_planner_view_work_package_path(table.resource_planner, table.view, work_package.id, direction:),
-        form_arguments: { method: :put }
-      ) do |item|
-        item.with_leading_visual_icon(icon:)
-      end
-    end
-
     def remove_item(menu)
       menu.with_item(
         label: t("resource_management.work_package_list.context_menu.remove"),
@@ -235,18 +203,6 @@ module ResourcePlannerViews::WorkPackageList
 
     def allowed_to_edit_work?
       User.current.allowed_in_project?(:edit_work_packages, work_package.project)
-    end
-
-    def position_index
-      @position_index ||= table.rows.index { |wp| wp.id == work_package.id }
-    end
-
-    def first?
-      position_index.zero?
-    end
-
-    def last?
-      position_index == table.rows.size - 1
     end
   end
 end

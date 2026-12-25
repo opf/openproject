@@ -32,6 +32,9 @@ module ::ResourceManagement
     include OpTurbo::ComponentStream
     include PlannerViewContent
     include ResourceManagement::PlannerRoutes
+    include SortableLists::DropRequestValidation
+
+    configure_drop_request list_type: ResourceWorkPackageList::SORTABLE_LIST_TYPE, list_id_scoped: false
 
     menu_item :resource_management
 
@@ -151,12 +154,14 @@ module ::ResourceManagement
       respond_with_turbo_streams
     end
 
-    # The drag-and-drop controller posts a 1-based drop index; convert to 0-based.
     def reorder_work_package
-      move_to_index(params[:work_package_id]) { params[:position].to_i - 1 }
-
-      replace_view_content
-      respond_with_turbo_streams
+      if valid_drop_request? && move_after_anchor(params[:work_package_id], drop_params[:prev_id])
+        update_via_turbo_stream(component: work_package_list_content(@view), method: :morph)
+        respond_with_turbo_streams
+      else
+        render_error_flash_message_via_turbo_stream(message: I18n.t(:error_invalid_list_move_anchor))
+        respond_with_turbo_streams(status: :unprocessable_content)
+      end
     end
 
     def new_user
@@ -231,12 +236,42 @@ module ::ResourceManagement
     # Positions are re-packed 1..n afterwards so menu moves and drag-drop stay
     # consistent and sparse positions left by the work-package table are tolerated.
     def move_to_index(work_package_id)
-      ordered = @view.effective_query.ordered_work_packages.order(:position).to_a
-      from = ordered.index { |owp| owp.work_package_id == work_package_id.to_i }
-      return if from.nil?
+      with_locked_order do |ordered|
+        from = ordered.index { |owp| owp.work_package_id == work_package_id.to_i }
+        next if from.nil?
 
-      target = yield(from, ordered.size).clamp(0, ordered.size - 1)
-      reorder_and_repack(ordered, from, target) unless target == from
+        target = yield(from, ordered.size).clamp(0, ordered.size - 1)
+        reorder_and_repack(ordered, from, target) unless target == from
+      end
+    end
+
+    # A blank prev_id moves to the top. An anchor outside the view's ordered set,
+    # or the moved work package itself, fails without touching any position.
+    def move_after_anchor(work_package_id, prev_id)
+      moved_id = Lists::MoveAfterAnchor.canonical_id(work_package_id)
+
+      with_locked_order do |ordered|
+        moved = ordered.find { |owp| owp.work_package_id == moved_id }
+        rest = ordered - [moved]
+        target = moved && index_after_anchor(rest, prev_id)
+        next false if target.nil?
+
+        repack_positions(rest.insert(target, moved))
+        true
+      end
+    end
+
+    def index_after_anchor(ordered, prev_id)
+      return 0 if prev_id.blank?
+
+      anchor_id = Lists::MoveAfterAnchor.canonical_id(prev_id)
+      ordered.index { |owp| owp.work_package_id == anchor_id }&.succ if anchor_id
+    end
+
+    def with_locked_order
+      OrderedWorkPackage.transaction do
+        yield @view.effective_query.ordered_work_packages.lock.order(:position).to_a
+      end
     end
 
     def reorder_and_repack(ordered, from, target)
