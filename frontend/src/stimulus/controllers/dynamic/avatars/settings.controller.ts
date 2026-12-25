@@ -36,11 +36,6 @@ const MARK = /\p{M}/gu;
 const MAX_CODEPOINTS_PER_CHARACTER = 16;
 const MAX_MARKS_PER_CHARACTER = 4;
 
-interface AvatarPreviewElement extends HTMLElement {
-  avatarImageUrl:string;
-  avatarFallbackImageUrl:string;
-}
-
 export default class AvatarSettingsController extends Controller<HTMLElement> {
   static targets = [
     'type', 'panel', 'text', 'color', 'file', 'uploadError', 'submit',
@@ -123,11 +118,11 @@ export default class AvatarSettingsController extends Controller<HTMLElement> {
 
     const fallbackImageUrl = this.fallbackImageUrl(text, color);
     this.previewTargets.forEach((preview) => {
-      const component = preview.querySelector<AvatarPreviewElement>('opce-principal');
+      const component = preview.querySelector('opce-principal');
       if (!component) return;
 
-      component.avatarFallbackImageUrl = fallbackImageUrl;
-      component.avatarImageUrl = source || fallbackImageUrl;
+      component.setAttribute('avatar-fallback-image-url', fallbackImageUrl);
+      component.setAttribute('avatar-image-url', source || fallbackImageUrl);
     });
   }
 
