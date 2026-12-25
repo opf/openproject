@@ -31,7 +31,9 @@ import { CustomActionResource } from 'core-app/features/hal/resources/custom-act
 import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
 import {
   HalResourceEditingService,
+  ResourceChangesetCommit,
 } from 'core-app/shared/components/fields/edit/services/hal-resource-editing.service';
+import { ChangeMap } from 'core-app/shared/components/fields/changeset/changeset';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import { ResourceChangeset } from 'core-app/shared/components/fields/changeset/resource-changeset';
 import {
@@ -42,6 +44,9 @@ import {
   WorkPackagesActivityService,
 } from 'core-app/features/work-packages/components/wp-single-view-tabs/activity-panel/wp-activity.service';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
+
+interface HalSourceLink { href?:string|null }
+type HalLinkValue = HalSourceLink|HalSourceLink[];
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -114,6 +119,7 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
       .post<WorkPackageResource>(`${this.action.href}/execute`, payload)
       .subscribe({
         next: (savedWp:WorkPackageResource) => {
+          const previousWp = this.workPackage;
           this.notificationService.showSave(savedWp, false);
           this.workPackage = savedWp;
           this.wpActivity.clear(this.workPackage.id);
@@ -121,7 +127,11 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
           // project or type.
           void this.apiV3Service.work_packages.cache.updateWorkPackage(savedWp).then(() => {
             this.halEditing.stopEditing(savedWp);
-            this.halEvents.push(savedWp, { eventType: 'updated' });
+            // Custom actions run server-side without a changeset, so boards need an explicit commit (AGILE-178).
+            this.halEvents.push(savedWp, {
+              eventType: 'updated',
+              commit: this.commitFor(previousWp, savedWp),
+            });
             this.change.inFlight = false;
             this.cdRef.detectChanges();
           });
@@ -132,6 +142,51 @@ export class WpCustomActionComponent extends UntilDestroyedMixin implements OnIn
           this.cdRef.detectChanges();
         },
       });
+  }
+
+  private commitFor(previous:WorkPackageResource, saved:WorkPackageResource):ResourceChangesetCommit<WorkPackageResource> {
+    const previousLinks = this.linksOf(previous);
+    const savedLinks = this.linksOf(saved);
+    const changes:ChangeMap = {};
+
+    const attributes = new Set([...Object.keys(previousLinks), ...Object.keys(savedLinks)]);
+
+    attributes.forEach((attribute) => {
+      const from = previousLinks[attribute];
+      const to = savedLinks[attribute];
+
+      if (!this.sameLinks(from, to)) {
+        changes[attribute] = { from, to };
+      }
+    });
+
+    return {
+      id: saved.id!,
+      resource: saved,
+      wasNew: false,
+      changes,
+    };
+  }
+
+  private sameLinks(from:HalLinkValue|undefined, to:HalLinkValue|undefined):boolean {
+    const fromHrefs = this.hrefsOf(from);
+    const toHrefs = this.hrefsOf(to);
+
+    return fromHrefs.length === toHrefs.length
+      && fromHrefs.every((href, index) => href === toHrefs[index]);
+  }
+
+  private hrefsOf(value:HalLinkValue|undefined):(string|null|undefined)[] {
+    if (value === undefined || value === null) {
+      return [];
+    }
+
+    return (Array.isArray(value) ? value : [value]).map((link) => link?.href);
+  }
+
+  private linksOf(workPackage:WorkPackageResource):Record<string, HalLinkValue> {
+    const source = workPackage.$source as { _links?:Record<string, HalLinkValue> };
+    return source._links ?? {};
   }
 
   @HostListener('mouseenter') onMouseEnter():void {
