@@ -96,25 +96,13 @@ Redmine::MenuManager.map :top_menu do |menu|
             icon: "home",
             first: true
 
-  menu.push :my_page,
-            { controller: "/my/page", action: "show" },
-            context: :my,
-            after: :home,
-            icon: "person",
-            caption: I18n.t("my_page.label"),
-            if: ->(*) do
-              User.current.logged?
-            end
-
-  menu.push :my_time,
-            { controller: "/my/time_management", action: "index" },
-            after: :my_page,
-            context: :my,
-            caption: :label_my_time,
-            if: ->(*) do
-              User.current.allowed_in_any_project?(:log_own_time) || User.current.allowed_in_any_project?(:log_time)
-            end,
-            icon: :clock
+  menu.push :administration,
+            { controller: "/admin", action: "index" },
+            context: :footer,
+            icon: :sliders,
+            if: ->(_) {
+              User.current.allowed_globally?({ controller: "/admin", action: "index" })
+            }
 end
 
 Redmine::MenuManager.map :quick_add_menu do |menu|
@@ -197,6 +185,13 @@ Redmine::MenuManager.map :account_menu do |menu|
             caption: I18n.t("my_page.label"),
             icon: :person,
             if: ->(_) { User.current.logged? }
+  menu.push :my_time,
+            { controller: "/my/time_management", action: "index" },
+            caption: :label_my_time,
+            if: ->(*) do
+              User.current.allowed_in_any_project?(:log_own_time) || User.current.allowed_in_any_project?(:log_time)
+            end,
+            icon: :clock
   menu.push :my_profile,
             { controller: "/users", action: "show", id: "me" },
             caption: :label_my_activity,
@@ -204,18 +199,13 @@ Redmine::MenuManager.map :account_menu do |menu|
             if: ->(_) { User.current.logged? }
   menu.push :my_account,
             { controller: "/my", action: "account" },
+            context: :footer,
             icon: :gear,
             if: ->(_) { User.current.logged? }
-  menu.push :administration,
-            { controller: "/admin", action: "index" },
-            icon: :sliders,
-            if: ->(_) {
-              User.current.allowed_globally?({ controller: "/admin", action: "index" })
-            }
   menu.push :logout,
             :signout_path,
             icon: :"sign-out",
-            show_divider_before: true,
+            context: :footer,
             scheme: :danger,
             if: ->(_) { User.current.logged? },
             html: {
@@ -234,26 +224,11 @@ Redmine::MenuManager.map :global_menu do |menu|
             icon: "home",
             first: true
 
-  menu.push :my_page,
-            { controller: "/my/page", action: "show" },
-            after: :home,
-            icon: "person",
-            caption: I18n.t("my_page.label")
-
-  menu.push :my_time,
-            { controller: "/my/time_management", action: "index", date: "today" },
-            after: :my_page,
-            caption: :label_my_time,
-            if: ->(*) do
-              User.current.allowed_in_any_project?(:log_own_time) || User.current.allowed_in_any_project?(:log_time)
-            end,
-            icon: :clock
-
   menu.push :portfolios,
             { controller: "/portfolios", action: "index" },
             caption: I18n.t("label_portfolio_plural"),
             icon: "briefcase",
-            after: :my_time,
+            after: :home,
             if: ->(_) {
               (User.current.logged? || !Setting.login_required?) &&
                 (User.current.allowed_globally?(:add_portfolios) ||
@@ -319,6 +294,22 @@ Redmine::MenuManager.map :global_menu do |menu|
                 User.current.allowed_in_any_project?(:view_news) &&
                 Project.visible.active.has_module(:news).present?
             }
+end
+
+Redmine::MenuManager.map :personal_menu do |menu|
+  menu.push :my_page,
+            { controller: "/my/page", action: "show" },
+            icon: "person",
+            caption: I18n.t("my_page.label")
+
+  menu.push :my_time,
+            { controller: "/my/time_management", action: "index", date: "today" },
+            after: :my_page,
+            caption: :label_my_time,
+            if: ->(*) do
+              User.current.allowed_in_any_project?(:log_own_time) || User.current.allowed_in_any_project?(:log_time)
+            end,
+            icon: :clock
 end
 
 Redmine::MenuManager.map :notifications_menu do |menu|

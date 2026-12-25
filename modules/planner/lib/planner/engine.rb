@@ -42,7 +42,7 @@ module Planner
              settings: { default: { "role_id" => nil } } do
       visible = ->(*) { User.current.logged? && OpenProject::FeatureDecisions.planner_active? }
 
-      menu :global_menu,
+      menu :personal_menu,
            :planner,
            { controller: "/planner/views", action: "show", view: "today" },
            after: :my_page,
@@ -50,17 +50,16 @@ module Planner
            icon: "calendar",
            if: visible
 
-      menu :global_menu,
+      menu :personal_menu,
            :planner_views,
            { controller: "/planner/views", action: "show", view: "today" },
            parent: :planner,
            partial: "planner/menus/menu",
            if: visible
 
-      menu :top_menu,
+      menu :account_menu,
            :planner,
            { controller: "/planner/views", action: "show", view: "today" },
-           context: :my,
            after: :my_page,
            caption: :label_planner,
            icon: "calendar",

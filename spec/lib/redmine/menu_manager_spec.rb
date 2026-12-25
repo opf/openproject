@@ -51,7 +51,25 @@ RSpec.describe Redmine::MenuManager do
     context "for the account_menu" do
       it "includes the expected items" do
         expect(described_class.items(:account_menu).map(&:name))
-          .to include(:administration, :my_account, :my_page, :logout)
+          .to include(:my_page, :my_time, :my_profile, :my_account, :logout)
+      end
+
+      it "leaves out what is shared with others" do
+        expect(described_class.items(:account_menu).map(&:name)).not_to include(:administration)
+      end
+    end
+
+    context "for the personal_menu" do
+      it "includes the expected items" do
+        expect(described_class.items(:personal_menu).map(&:name)).to include(:my_page, :my_time)
+      end
+    end
+
+    %i[top_menu global_menu].each do |menu|
+      context "for personal items in the #{menu}" do
+        it "leaves them to the user's own menu" do
+          expect(described_class.items(menu).map(&:name)).not_to include(:my_page, :my_time, :planner)
+        end
       end
     end
 

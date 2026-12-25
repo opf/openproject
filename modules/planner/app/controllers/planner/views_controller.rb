@@ -36,7 +36,7 @@ module Planner
     authorization_checked! :show
 
     menu_item :planner
-    layout "global"
+    layout "personal"
 
     def show
       @view = current_view

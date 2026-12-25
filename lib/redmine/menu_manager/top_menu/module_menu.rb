@@ -45,20 +45,24 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
           render_waffle_menu_logo_icon
         end
 
-        dialog.with_body do
-          concat call_hook(:module_menu_dialog_content_before)
+        dialog.with_body { render_module_menu_body(item_groups) }
 
-          item_groups.each do |item_group|
-            concat render_dialog_item_group(item_group)
-          end
-
-          concat call_hook(:module_menu_dialog_content_after)
-        end
+        render_menu_dialog_footer(dialog, module_menu_footer_items, id: "op-app-header--modules-menu-footer")
       end
     end
   end
 
   private
+
+  def render_module_menu_body(item_groups)
+    concat call_hook(:module_menu_dialog_content_before)
+
+    item_groups.each do |item_group|
+      concat render_dialog_item_group(item_group)
+    end
+
+    concat call_hook(:module_menu_dialog_content_after)
+  end
 
   def render_dialog_item_group(item_group)
     render Primer::Alpha::ActionList.new(
@@ -94,6 +98,10 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
         menu_item.with_leading_visual_icon(icon: item.icon) if item.icon
       end
     end
+  end
+
+  def module_menu_footer_items
+    split_top_menu_into_main_or_more_menus[:footer]
   end
 
   def upsell_icon
