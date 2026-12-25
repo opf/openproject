@@ -339,7 +339,7 @@ RSpec.describe OpenProject::TextFormatting,
       describe "double hash work_package link" do
         let(:work_package_link) do
           content_tag "opce-macro-wp-quickinfo",
-                      "",
+                      "#1234",
                       data: { id: "1234", display_id: "1234", detailed: "false" }
         end
 
@@ -351,7 +351,7 @@ RSpec.describe OpenProject::TextFormatting,
       describe "triple hash work_package link" do
         let(:work_package_link) do
           content_tag "opce-macro-wp-quickinfo",
-                      "",
+                      "#1234",
                       data: { id: "1234", display_id: "1234", detailed: "true" }
         end
 

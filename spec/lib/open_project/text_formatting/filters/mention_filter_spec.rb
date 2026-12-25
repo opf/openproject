@@ -101,6 +101,7 @@ RSpec.describe OpenProject::TextFormatting::Filters::MentionFilter do
         expect(rendered).to include(%(data-id="#{wp.id}"))
         expect(rendered).to include(%(data-display-id="#{wp.display_id}"))
         expect(rendered).to include(%(data-detailed="false"))
+        expect(Nokogiri::HTML.fragment(rendered).at_css("opce-macro-wp-quickinfo").inner_html).to eq(wp.formatted_id)
       end
     end
 
@@ -134,6 +135,7 @@ RSpec.describe OpenProject::TextFormatting::Filters::MentionFilter do
         expect(rendered).to include(%(data-id="#{work_package.id}"))
         expect(rendered).to include(%(data-display-id="#{work_package.id}"))
         expect(rendered).to include(%(data-detailed="false"))
+        expect(Nokogiri::HTML.fragment(rendered).at_css("opce-macro-wp-quickinfo").inner_html).to eq("##{work_package.id}")
       end
     end
 
