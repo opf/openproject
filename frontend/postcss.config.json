@@ -1,0 +1,7 @@
+{
+  "plugins": {
+    "./esbuild/postcss-rtl.cjs": {
+      "ignore": ["/vendor/ckeditor/", "/@fullcalendar/"]
+    }
+  }
+}

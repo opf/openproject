@@ -341,6 +341,13 @@ module Redmine
       ::I18n.locale
     end
 
+    # The writing direction of the current locale, for use as +dir+ attribute
+    #
+    # @return [String] "rtl" or "ltr"
+    def text_direction
+      OpenProject::Internationalization::TextDirection.for
+    end
+
     # Collects all translations for ActiveRecord attributes
     def all_attribute_translations(locale)
       @cached_attribute_translations ||= {}

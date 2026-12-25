@@ -26,6 +26,7 @@
 //++
 
 import { Controller } from '@hotwired/stimulus';
+import { toInlineDistance } from 'core-common/text-direction';
 
 export default class TabsController extends Controller {
   static targets = [
@@ -44,10 +45,10 @@ export default class TabsController extends Controller {
   }
 
   scrollLeft() {
-    this.underlineNavTarget.scrollBy(-100, 0);
+    this.underlineNavTarget.scrollBy(toInlineDistance(-100), 0);
   }
 
   scrollRight() {
-    this.underlineNavTarget.scrollBy(100, 0);
+    this.underlineNavTarget.scrollBy(toInlineDistance(100), 0);
   }
 }

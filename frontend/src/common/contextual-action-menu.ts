@@ -27,6 +27,7 @@
 
 import type { ActionMenuElement } from '@openproject/primer-view-components/app/components/primer/alpha/action_menu/action_menu_element';
 import type AnchoredPositionElement from '@openproject/primer-view-components/app/components/primer/anchored_position';
+import { isRtl } from 'core-common/text-direction';
 
 export type ActionMenuAlign = 'start'|'end';
 
@@ -227,7 +228,8 @@ export class ContextualActionMenu {
     // has to strip it here. Left in place, the DOM would advertise an anchoring
     // that is no longer in force. `saveOverlayState` captured it for restore.
     overlay.removeAttribute('anchor');
-    overlay.setAttribute('align', CONTEXTUAL_ALIGN);
+    // The offsets are physical, while the alignment is mirrored in right-to-left documents.
+    overlay.setAttribute('align', isRtl(overlay) ? 'end' : CONTEXTUAL_ALIGN);
     overlay.setAttribute('side', CONTEXTUAL_SIDE);
     // The offsets only mean "the pointer" for this one side/align pair. When
     // the menu does not fit, Primer's `getAnchoredPosition` would walk to its
