@@ -25,7 +25,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
-<html>
+<html lang="<%= I18n.locale %>" dir="<%= text_direction %>">
   <head>
     <style>
       :root {
@@ -62,10 +62,10 @@ See COPYRIGHT and LICENSE files for more details.
         border: 0;
       }
       blockquote {
-        border-left: 3px solid #E0E0E0;
+        border-inline-start: 3px solid #E0E0E0;
         font-style: italic;
-        margin-left: 2.4em;
-        padding-left: 0.6em;
+        margin-inline-start: 2.4em;
+        padding-inline-start: 0.6em;
       }
       pre {
         white-space: normal;

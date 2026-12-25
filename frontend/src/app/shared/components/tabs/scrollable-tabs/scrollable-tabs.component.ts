@@ -31,6 +31,7 @@ import { Observable } from 'rxjs';
 import { share } from 'rxjs/operators';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
+import { isRtl, toInlineDistance } from 'core-common/text-direction';
 
 @Component({
   templateUrl: 'scrollable-tabs.component.html',
@@ -179,18 +180,19 @@ export class ScrollableTabsComponent extends UntilDestroyedMixin implements Afte
   }
 
   private determineScrollButtonVisibility() {
-    this.hideLeftButton = (this.pane.scrollLeft <= 0);
-    this.hideRightButton = (this.pane.scrollWidth - this.pane.scrollLeft <= this.container.clientWidth);
+    const scrolled = toInlineDistance(this.pane.scrollLeft, this.pane);
+    this.hideLeftButton = (scrolled <= 0);
+    this.hideRightButton = (this.pane.scrollWidth - scrolled <= this.container.clientWidth);
 
     this.cdRef.detectChanges();
   }
 
   public scrollRight():void {
-    this.pane.scrollLeft += this.container.clientWidth;
+    this.pane.scrollLeft += toInlineDistance(this.container.clientWidth, this.pane);
   }
 
   public scrollLeft():void {
-    this.pane.scrollLeft -= this.container.clientWidth;
+    this.pane.scrollLeft -= toInlineDistance(this.container.clientWidth, this.pane);
   }
 
   public disabledReason(tab:TabDefinition):string|undefined {
@@ -203,22 +205,22 @@ export class ScrollableTabsComponent extends UntilDestroyedMixin implements Afte
       return;
     }
 
-    const position = getPosition(tab);
-    const tabRightBorderAt = position.left + tab.offsetWidth;
+    const tabEndsAt = getInlineEnd(tab);
 
-    if (this.pane.scrollLeft + this.container.clientWidth < tabRightBorderAt) {
-      this.pane.scrollLeft = tabRightBorderAt - this.container.clientWidth + 40; // 40px to not overlap by buttons
+    if (toInlineDistance(this.pane.scrollLeft, this.pane) + this.container.clientWidth < tabEndsAt) {
+      const scrollTo = tabEndsAt - this.container.clientWidth + 40; // 40px to not overlap by buttons
+      this.pane.scrollLeft = toInlineDistance(scrollTo, this.pane);
     }
   }
 }
 
-function getPosition(el:HTMLElement) {
-  const offsetParent = el.offsetParent || document.body;
+function getInlineEnd(el:HTMLElement) {
+  const offsetParent = el.offsetParent ?? document.body;
   const elRect = el.getBoundingClientRect();
   const parentRect = offsetParent.getBoundingClientRect();
+  const { borderLeftWidth, borderRightWidth } = getComputedStyle(offsetParent);
 
-  return {
-    top: elRect.top - parentRect.top - parseFloat(getComputedStyle(offsetParent).borderTopWidth),
-    left: elRect.left - parentRect.left - parseFloat(getComputedStyle(offsetParent).borderLeftWidth)
-  };
+  return isRtl(el)
+    ? parentRect.right - elRect.right - parseFloat(borderRightWidth) + el.offsetWidth
+    : elRect.left - parentRect.left - parseFloat(borderLeftWidth) + el.offsetWidth;
 }

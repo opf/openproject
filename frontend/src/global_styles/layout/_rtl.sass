@@ -1,0 +1,82 @@
+//-- copyright
+// OpenProject is an open source project management software.
+// Copyright (C) the OpenProject GmbH
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License version 3.
+//
+// OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+// Copyright (C) 2006-2013 Jean-Philippe Lang
+// Copyright (C) 2010-2013 the ChiliProject Team
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License
+// as published by the Free Software Foundation; either version 2
+// of the License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+// See COPYRIGHT and LICENSE files for more details.
+//++
+
+
+// Physical CSS is mirrored at build time by esbuild/postcss-rtl.cjs.
+// This file only covers what cannot be derived from the left-to-right styles.
+
+$directional-octicons: arrow-left, arrow-right, arrow-switch, chevron-left, chevron-right, list-unordered, list-ordered, move-to-end, move-to-start, reply, sidebar-collapse, sidebar-expand, sign-in, sign-out, tab, triangle-left, triangle-right
+$directional-icons: arrow-left1, arrow-left2, arrow-left3, arrow-left4, arrow-right2, arrow-right3, arrow-right4, arrow-right5, arrow-right6, arrow-right7, back-up, column-left, column-right, double-arrow-left, double-arrow-right, redo, undo
+
+@each $name in $directional-octicons
+  .octicon-#{$name}:dir(rtl)
+    transform: scaleX(-1)
+
+@each $name in $directional-icons
+  .icon-#{$name}:dir(rtl)::before
+    display: inline-block
+    transform: scaleX(-1)
+
+[dir="rtl"]
+  // The time axis stays left-to-right, so the scroll container is an island on the left of the table
+  .work-packages-tabletimeline--timeline-side
+    border-left: 0
+    border-right: 3px solid var(--borderColor-default)
+
+  // Code and technical input
+  pre, code, kbd, samp,
+  input[type="email"],
+  input[type="url"],
+  input[type="tel"]
+    direction: ltr
+
+  input[type="email"],
+  input[type="url"],
+  input[type="tel"]
+    text-align: right
+
+  code, kbd, samp
+    unicode-bidi: isolate
+
+  .flatpickr-calendar
+    direction: rtl
+
+  .flatpickr-prev-month,
+  .flatpickr-next-month
+    svg
+      transform: scaleX(-1)
+
+  // Its canvas is positioned by script, from the left
+  .enjoyhint
+    direction: ltr
+
+  .enjoy_hint_label
+    direction: rtl
+
+  // Keeps the last letter from joining with the subject next to it
+  .op-wp-single-card--content-type::after
+    content: "\200C"

@@ -34,7 +34,7 @@
                     mr: 1, flex_layout: true,
                     classes: "work-packages-activities-tab-journals-item-component--user-name-container hidden-for-desktop"
                   ) do |user_name_container|
-                    user_name_container.with_row(classes: "work-packages-activities-tab-journals-item-component--user-name ellipsis") do
+                    user_name_container.with_row(classes: "work-packages-activities-tab-journals-item-component--user-name ellipsis", dir: "auto") do
                       truncated_user_name(journal.user)
                     end
                     user_name_container.with_row do
@@ -43,7 +43,8 @@
                   end
                   header_start_container.with_column(
                     mr: 1,
-                    classes: "work-packages-activities-tab-journals-item-component--user-name ellipsis hidden-for-mobile"
+                    classes: "work-packages-activities-tab-journals-item-component--user-name ellipsis hidden-for-mobile",
+                    dir: "auto"
                   ) do
                     truncated_user_name(journal.user, hover_card: true)
                   end

@@ -112,7 +112,8 @@ module WorkPackages
         def render_user_name_for_desktop(container)
           container.with_column(
             mr: 1,
-            classes: "work-packages-activities-tab-journals-item-component-details--user-name ellipsis hidden-for-mobile"
+            classes: "work-packages-activities-tab-journals-item-component-details--user-name ellipsis hidden-for-mobile",
+            dir: "auto"
           ) do
             truncated_user_name(journal.user, hover_card: true)
           end
@@ -147,7 +148,7 @@ module WorkPackages
         end
 
         def render_mobile_user_name(container)
-          container.with_row(classes: "work-packages-activities-tab-journals-item-component-details--user-name ellipsis") do
+          container.with_row(classes: "work-packages-activities-tab-journals-item-component-details--user-name ellipsis", dir: "auto") do
             truncated_user_name(journal.user)
           end
         end
