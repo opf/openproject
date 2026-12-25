@@ -40,9 +40,9 @@ RUN apt-get install -y nodejs
 # Setup java. Needed for https://github.com/NUARIG/ladle which is used in specs to test LDAP related behavior.
 RUN apt-get install -y openjdk-21-jdk
 
-COPY ./docker/dev/backend/scripts/setup /usr/sbin/setup
-COPY ./docker/dev/backend/scripts/setup-bim /usr/sbin/setup-bim
-COPY ./docker/dev/backend/scripts/run-app /usr/sbin/run-app
+COPY ./.devcontainer/docker/backend/scripts/setup /usr/sbin/setup
+COPY ./.devcontainer/docker/backend/scripts/setup-bim /usr/sbin/setup-bim
+COPY ./.devcontainer/docker/backend/scripts/run-app /usr/sbin/run-app
 
 # The following lines are needed to make sure the file permissions are setup correctly after the volumes are mounted
 RUN mkdir -p /home/$USER/openproject/tmp
@@ -70,7 +70,7 @@ RUN apt-get update -qq && \
   DEBIAN_FRONTEND=noninteractive apt-get install -y \
   jq
 
-COPY ./docker/dev/backend/scripts/run-test /usr/bin/run-test
-COPY ./docker/dev/backend/scripts/setup-tests /usr/bin/setup-tests
+COPY ./.devcontainer/docker/backend/scripts/run-test /usr/bin/run-test
+COPY ./.devcontainer/docker/backend/scripts/setup-tests /usr/bin/setup-tests
 
 ENTRYPOINT [ "run-test" ]

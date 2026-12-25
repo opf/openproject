@@ -16,6 +16,9 @@ ${OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST}"
 done
 export OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST="$(echo "${OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST}" | sort | uniq)"
 
+# remember a .env-provided Hocuspocus URL (compose pass-through) — the branch below would overwrite it
+PRESET_HOCUSPOCUS_URL="${OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL:-}"
+
 set +e
 TRAEFIK_HOST=$(getent hosts traefik.${OPENPROJECT_DOCKER_DEV_TLD:-localhost} 2>/dev/null | cut -f 1 -d ' ')
 set -e
@@ -34,6 +37,10 @@ else
   export OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL="wss://hocuspocus.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
   export OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET="${OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET:-secret12345}"
   export OPENPROJECT_HOST__NAME="openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
+fi
+
+if [ -n "${PRESET_HOCUSPOCUS_URL}" ]; then
+  export OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL="${PRESET_HOCUSPOCUS_URL}"
 fi
 
 set +e

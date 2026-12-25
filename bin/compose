@@ -8,7 +8,7 @@ export DOCKER_BUILDKIT=1
 if [ -f .env ]; then
   export `grep -v '^#' .env | xargs`
 else
-  export DEV_UID=$(id -u) DEV_GID=$(id -g) LOCAL_DEV_CHECK=1
+  export DEV_UID=$(id -u) DEV_GID=$(id -g)
 fi
 
 COMPOSE_FILE=docker-compose.yml
@@ -17,26 +17,22 @@ if [ -f docker-compose.override.yml ]; then
   COMPOSE_FILE="$COMPOSE_FILE -f docker-compose.override.yml"
 fi
 
+# the development stack lives behind the "base" profile, the test stack behind "testing"
+PROFILES="--profile base --profile testing"
+
 if [ $# -eq 0 ]; then
   echo "Usage: bin/compose <command> [args*]"
   echo
   echo "Commands:"
-  echo "    setup - Has to be run once initially. Installs backend and frontend dependencies. "
-  echo "    reset - Resets everything by removing all containers and deleting all volumes. You need to run \`setup\` again afterwards. "
-  echo "    start - Starts both backend and frontend in the background. Access via http://localhost:3000/ by default."
+  echo "    setup - Has to be run once initially. Provisions the devcontainer stack (database, dependencies)."
+  echo "    reset - Resets everything by removing all containers and deleting all volumes. You need to run \`setup\` again afterwards."
+  echo "    start - Starts the devcontainer stack and the backend, frontend and worker screens. Access via http://localhost:3000/ by default."
   echo "    run   - Starts the frontend in the background and backend in the foreground. Useful for debugging using pry."
-  echo "    restart [service] - Restarts one or all running services."
+  echo "    restart [service] - Restarts one or all running services. Restarting \`openproject\` also restarts the screens."
   echo "    rspec - Runs rspec inside the \`backend-test\` container which will be started if it's not running yet."
-  echo "    *     - Everything else will be passed straight to \`docker-compose\`."
+  echo "    *     - Everything else will be passed straight to \`docker-compose\`. The legacy service names"
+  echo "            backend, frontend, worker and db are translated to openproject and postgresql."
   echo
-
-  exit 1
-fi
-
-if [ -f config/database.yml ]; then
-  echo
-  printf "\033[0;31mError\033[0m: Found local \`config/database.yml\` - The docker setup will not work with this file present."
-  echo " You could delete it or rename it for the time being."
 
   exit 1
 fi
@@ -48,25 +44,47 @@ else
   DOCKER_COMPOSE="docker compose"
 fi
 
+# the devcontainer runs backend, frontend and worker as screens inside one container;
+# map the legacy service names onto it
+translate_service() {
+  case "$1" in
+    backend|frontend|worker) echo "openproject" ;;
+    db) echo "postgresql" ;;
+    *) echo "$1" ;;
+  esac
+}
+
 if [[ "$@" = "start" ]]; then
-  # backend will be started automatically as a dependency of the frontend
-  $DOCKER_COMPOSE -f $COMPOSE_FILE up -d frontend
+  # postgresql, step and ca-bundle come up as dependencies of openproject
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE up -d openproject
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec openproject .devcontainer/start.sh
 elif [[ "$@" = "run" ]]; then
-  $DOCKER_COMPOSE -f $COMPOSE_FILE up -d frontend
-  $DOCKER_COMPOSE -f $COMPOSE_FILE stop backend
-  $DOCKER_COMPOSE -f $COMPOSE_FILE run --rm backend rm -f tmp/pids/server.pid # delete if necessary so new server can come up
-  $DOCKER_COMPOSE -f $COMPOSE_FILE run --rm -p ${PORT:-3000}:3000 --name rails backend # run backend in TTY so you can debug using pry for instance
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE up -d openproject
+  # free port 3000 from a backend screen started earlier, if any
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec openproject screen -S backend -X quit 2>/dev/null || true
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec openproject rm -f tmp/pids/server.pid # delete if necessary so new server can come up
+  if ! $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec openproject screen -ls 2>/dev/null | grep -q '\.frontend'; then
+    $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec openproject screen -L -Logfile .devcontainer/logs/frontend.log -dmS frontend npm run serve
+  fi
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec openproject bundle exec rails server -u puma -b 0.0.0.0 # run backend in TTY so you can debug using pry for instance
 elif [[ "$1" = "setup" ]]; then
-  $DOCKER_COMPOSE -f $COMPOSE_FILE run --rm backend setup
-  yes no | $DOCKER_COMPOSE -f $COMPOSE_FILE run --rm frontend npm install
-  $DOCKER_COMPOSE -f $COMPOSE_FILE run --rm hocuspocus npm install
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE up -d openproject
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec openproject .devcontainer/update.sh
 elif [[ "$1" = "restart" ]]; then
-  $DOCKER_COMPOSE -f $COMPOSE_FILE restart "${@:2}"
+  restart_args=()
+  for arg in "${@:2}"; do
+    restart_args+=("$(translate_service "$arg")")
+  done
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE restart "${restart_args[@]}"
+  if [ ${#restart_args[@]} -eq 0 ] || [[ " ${restart_args[*]} " == *" openproject "* ]]; then
+    # the container restart kills the screens, bring the application back
+    $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec openproject .devcontainer/start.sh
+  fi
 elif [[ "$1" = "reset" ]]; then
-  $DOCKER_COMPOSE -f $COMPOSE_FILE down && docker volume rm `docker volume ls -q | grep ${PWD##*/}_`
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE down && docker volume rm `docker volume ls -q | grep ${PWD##*/}_`
 elif [[ "$1" = "rspec" ]]; then
   function get-container-name() {
-    name=`$DOCKER_COMPOSE ps backend-test | tail -n1 | cut -d ' ' -f1`
+    name=`$DOCKER_COMPOSE $PROFILES ps backend-test | tail -n1 | cut -d ' ' -f1`
 
     if [ "$name" = 'NAME' ]; then
       return 1;
@@ -78,7 +96,7 @@ elif [[ "$1" = "rspec" ]]; then
   if ! get-container-name > /dev/null; then
     echo "Test backend not running yet. Starting it..."
 
-    $DOCKER_COMPOSE -f $COMPOSE_FILE up -d backend-test
+    $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE up -d backend-test
 
     container=`get-container-name`
 
@@ -90,7 +108,11 @@ elif [[ "$1" = "rspec" ]]; then
     echo "Ready for tests"
   fi
 
-  $DOCKER_COMPOSE -f $COMPOSE_FILE exec backend-test bundle exec rspec "${@:2}"
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE exec backend-test bundle exec rspec "${@:2}"
 else
-  $DOCKER_COMPOSE -f $COMPOSE_FILE "$@"
+  compose_args=()
+  for arg in "$@"; do
+    compose_args+=("$(translate_service "$arg")")
+  done
+  $DOCKER_COMPOSE $PROFILES -f $COMPOSE_FILE "${compose_args[@]}"
 fi
