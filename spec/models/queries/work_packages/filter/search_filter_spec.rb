@@ -106,15 +106,38 @@ RSpec.describe Queries::WorkPackages::Filter::SearchFilter do
     end
   end
 
+  context "with a Cyrillic query (OP-20237)" do
+    let(:value) { "насос" }
+    let(:short_text) { create(:string_wp_custom_field, searchable: true) }
+    let(:long_text) { create(:text_wp_custom_field, searchable: true) }
+    let(:type) { create(:type, custom_fields: [short_text, long_text]) }
+    let(:project) { create(:project, types: [type]) }
+    let(:context) { instance_double(Query, project:) }
+
+    it "finds partial matches in subjects, descriptions, comments and searchable custom fields regardless of case" do
+      by_subject = create(:work_package, project:, type:, subject: "Насосная станция", description: "Монтаж")
+      by_description = create(:work_package, project:, type:, description: "Замена НАСОСА")
+      by_comment = create(:work_package, project:, type:)
+      by_comment.journals.last.update!(notes: "Проверить насос")
+      by_short_text = create(:work_package, project:, type:, custom_values: { short_text.id => "Насос" })
+      by_long_text = create(:work_package, project:, type:, custom_values: { long_text.id => "Ремонт насосов" })
+      create(:attachment, container: create(:work_package, project:, type:))
+
+      expect(WorkPackage.where(instance.where))
+        .to contain_exactly(by_subject, by_description, by_comment, by_short_text, by_long_text)
+    end
+  end
+
   if OpenProject::Database.allows_tsv?
     context "DB allows tsv" do
       context "with EE" do
         it_behaves_like "subject, description, and comment filter"
 
         context "WP with attachment" do
-          let(:text) { "lorem ipsum" }
-          let(:filename) { "plaintext-file.txt" }
+          let(:text) { "lorem ipsum Prüfung Вентиляция Ґрунт проєкт поїзд Σχέδιο مشروع 会议" }
+          let(:filename) { "plaintext-звіт.txt" }
           let(:attachment) { create(:attachment, container: work_package, filename:) }
+          let(:results) { WorkPackage.where(instance.where) }
           let(:plaintext_file_handler) do
             Plaintext::Resolver.file_handlers.find { |h| h.accept? attachment.content_type }.tap do |plaintext_file_handler|
               if plaintext_file_handler.nil?
@@ -125,22 +148,40 @@ RSpec.describe Queries::WorkPackages::Filter::SearchFilter do
 
           before do
             allow(plaintext_file_handler).to receive(:text).and_return(text)
+            perform_enqueued_jobs
+            create(:attachment, container: create(:work_package))
           end
 
-          it "finds in attachment content" do
-            perform_enqueued_jobs
-
-            instance.values = ["ipsum"]
-            expect(WorkPackage.joins(instance.joins).where(instance.where))
-              .to contain_exactly(work_package)
+          %w[ipsum prufung вентиляция ґрунт проєкт поїзд σχέδιο مشروع 会议].each do |term|
+            it "finds '#{term}' in attachment content" do
+              instance.values = [term]
+              expect(results).to contain_exactly(work_package)
+            end
           end
 
           it "finds in attachment file name" do
-            perform_enqueued_jobs
-
             instance.values = [filename]
-            expect(WorkPackage.joins(instance.joins).where(instance.where))
-              .to contain_exactly(work_package)
+            expect(results).to contain_exactly(work_package)
+          end
+
+          it "finds a word in a file name regardless of case" do
+            instance.values = ["ЗВІТ"]
+            expect(results).to contain_exactly(work_package)
+          end
+
+          it "does not match an unrelated attachment for a Cyrillic query (OP-20237)" do
+            instance.values = ["шлакоблокунь"]
+            expect(results).to be_empty
+          end
+
+          it "requires both terms in a mixed-script query" do
+            instance.values = ["تقرير ipsum"]
+            expect(results).to be_empty
+          end
+
+          it "does not match attachments when no terms remain after normalization" do
+            instance.values = ["?!"]
+            expect(results).to be_empty
           end
         end
 
