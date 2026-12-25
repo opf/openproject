@@ -190,6 +190,31 @@ RSpec.describe WorkPackages::CopyService, "integration", type: :model do
             expect(copy.category).to eq category
             expect(copy.categories).to contain_exactly(category)
           end
+
+          context "when the category has a default assignee" do
+            let(:assignee) do
+              create(:user, member_with_permissions: { project => %i[view_work_packages work_package_assigned] })
+            end
+            let(:category) { create(:category, project:, name: "Backend", assigned_to: assignee) }
+
+            it "assigns the default assignee to the copy" do
+              expect(copy.assigned_to).to eq assignee
+            end
+
+            context "when the source has another assignee" do
+              let(:source_assignee) do
+                create(:user, member_with_permissions: { project => %i[view_work_packages work_package_assigned] })
+              end
+
+              before do
+                work_package.update!(assigned_to: source_assignee)
+              end
+
+              it "keeps the assignee of the source" do
+                expect(copy.assigned_to).to eq source_assignee
+              end
+            end
+          end
         end
 
         context "with multiple categories",

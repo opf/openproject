@@ -31,7 +31,9 @@ module API
       class FormRepresenter < ::API::Decorators::Form
         def payload_representer
           WorkPackagePayloadRepresenter
-            .create(represented, current_user:)
+            .create(represented,
+                    current_user:,
+                    meta: API::ParserStruct.new(skip_default_assignee: represented.skip_default_assignee))
         end
 
         def schema_representer

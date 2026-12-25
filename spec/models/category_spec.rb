@@ -41,6 +41,52 @@ RSpec.describe Category do
     it { is_expected.to have_many(:categorized_work_packages).through(:work_package_categories).source(:work_package) }
   end
 
+  describe ".eligible_default_assignees" do
+    let(:assignee) { create(:user, member_with_permissions: { project => %i[view_work_packages work_package_assigned] }) }
+    let(:other_project) { create(:project) }
+    let(:foreign_assignee) do
+      create(:user, member_with_permissions: { project => %i[view_work_packages work_package_assigned],
+                                               other_project => %i[view_work_packages work_package_assigned] })
+    end
+    let(:foreign_category) { create(:category, project: other_project, assigned_to: foreign_assignee) }
+
+    it "ignores categories of other projects" do
+      expect(described_class.eligible_default_assignees([created_category.id, foreign_category.id], project))
+        .to contain_exactly(assignee)
+    end
+  end
+
+  describe ".sole_eligible_default_assignee" do
+    let(:member_permissions) { %i[view_work_packages work_package_assigned] }
+    let!(:alice) { create(:user, member_with_permissions: { project => member_permissions }) }
+    let!(:bob) { create(:user, member_with_permissions: { project => member_permissions }) }
+    let(:categories) { [] }
+
+    subject { described_class.sole_eligible_default_assignee(categories.map(&:id), project) }
+
+    context "with one category with an eligible default assignee" do
+      let(:categories) { [create(:category, project:, assigned_to: alice)] }
+
+      it { is_expected.to eq(alice) }
+    end
+
+    context "with two categories sharing the same default assignee" do
+      let(:categories) { create_list(:category, 2, project:, assigned_to: alice) }
+
+      it { is_expected.to eq(alice) }
+    end
+
+    context "with two categories with different default assignees" do
+      let(:categories) { [create(:category, project:, assigned_to: alice), create(:category, project:, assigned_to: bob)] }
+
+      it { is_expected.to be_nil }
+    end
+
+    context "without categories" do
+      it { is_expected.to be_nil }
+    end
+  end
+
   describe "#create" do
     it "is creatable and takes the attributes" do
       category = described_class.create project:, name: "New category"

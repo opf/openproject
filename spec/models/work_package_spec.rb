@@ -199,7 +199,10 @@ RSpec.describe WorkPackage do
   end
 
   describe "#category" do
-    let(:user2) { create(:user, member_with_permissions: { project => %i[view_work_packages edit_work_packages] }) }
+    let(:user2) do
+      create(:user,
+             member_with_permissions: { project => %i[view_work_packages edit_work_packages work_package_assigned] })
+    end
     let(:category) do
       create(:category,
              project:,
