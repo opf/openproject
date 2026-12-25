@@ -55,7 +55,7 @@ class LdapAuthSourcesController < ApplicationController
       flash[:notice] = I18n.t(:notice_successful_create)
       redirect_to action: "index"
     else
-      render "new"
+      render "new", status: :unprocessable_content
     end
   end
 
@@ -68,7 +68,7 @@ class LdapAuthSourcesController < ApplicationController
       flash[:notice] = I18n.t(:notice_successful_update)
       redirect_to action: "index"
     else
-      render "edit"
+      render "edit", status: :unprocessable_content
     end
   end
 

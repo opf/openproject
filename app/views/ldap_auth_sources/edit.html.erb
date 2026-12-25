@@ -40,9 +40,28 @@ See COPYRIGHT and LICENSE files for more details.
   end
 %>
 
-<%= labelled_tabular_form_for @ldap_auth_source do |f| %>
-  <%= render partial: "form", locals: { f: f } %>
-  <% unless @ldap_auth_source.seeded_from_env? %>
-    <%= styled_button_tag t(:button_save), class: "-primary -with-icon icon-checkmark" %>
-  <% end %>
+<% if @ldap_auth_source.seeded_from_env? %>
+  <%=
+    render(Primer::Alpha::Banner.new(scheme: :warning, icon: :alert, mb: 3)) do
+      safe_join(
+        [
+          t(:label_seeded_from_env_warning),
+          render(Primer::Beta::Link.new(href: ldap_auth_sources_path)) { t("ldap_auth_sources.back_to_index") }
+        ],
+        " "
+      )
+    end
+  %>
 <% end %>
+
+<%=
+  settings_primer_form_with(
+    model: @ldap_auth_source,
+    scope: :ldap_auth_source,
+    url: ldap_auth_source_path(@ldap_auth_source),
+    method: :patch,
+    html: { autocomplete: "off" }
+  ) do |f|
+    render ::LdapAuthSources::Form.new(f)
+  end
+%>

@@ -54,8 +54,8 @@ RSpec.describe "CRUD LDAP connections", :js do
     click_on "Create"
 
     expect_and_dismiss_flash message: "Successful creation."
-    expect(page).to have_css("td.name", text: "My LDAP connection")
-    expect(page).to have_css("td.host", text: "localhost")
+    expect(page).to have_css(".name", text: "My LDAP connection")
+    expect(page).to have_css(".host", text: "localhost")
 
     created_connection = LdapAuthSource.last
     connection = created_connection.dup
@@ -68,8 +68,9 @@ RSpec.describe "CRUD LDAP connections", :js do
     expect(page).to have_text "Admin connection"
 
     page.within("#ldap-auth-source-#{created_connection.id}") do
-      accept_prompt { click_on accessible_name: "Delete My LDAP connection", exact: true }
+      click_on accessible_name: I18n.t(:label_more)
     end
+    accept_confirm { click_on I18n.t(:button_delete) }
 
     expect_and_dismiss_flash message: "Successful deletion."
 
@@ -77,8 +78,11 @@ RSpec.describe "CRUD LDAP connections", :js do
     expect(page).to have_text "Admin connection"
 
     page.within("#ldap-auth-source-#{connection.id}") do
-      expect(page).to have_no_link "Delete"
+      click_on accessible_name: I18n.t(:label_more)
     end
+    expect(page).to have_link I18n.t(:button_test)
+    expect(page).to have_no_link I18n.t(:button_delete)
+    page.send_keys :escape
 
     page.within("#ldap-auth-source-#{connection.id}") do
       click_on "Admin connection"
@@ -89,7 +93,19 @@ RSpec.describe "CRUD LDAP connections", :js do
     click_on "Save"
 
     expect_flash(message: "Successful update.")
-    expect(page).to have_css("td.name", text: "Updated Admin connection")
+    expect(page).to have_css(".name", text: "Updated Admin connection")
+  end
+
+  it "shows validation errors and keeps the entered values" do
+    visit new_ldap_auth_source_path
+
+    fill_in "ldap_auth_source_name", with: "My LDAP connection"
+    choose "STARTTLS"
+    click_on "Create"
+
+    expect(page).to have_text "Host can't be blank"
+    expect(page).to have_field("ldap_auth_source_name", with: "My LDAP connection")
+    expect(page).to have_checked_field("STARTTLS")
   end
 
   context "when providing seed variables",
