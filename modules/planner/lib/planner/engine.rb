@@ -118,6 +118,8 @@ module Planner
     patch_with_namespace :Header, :ProjectsController
     patch_with_namespace :Projects, :UnarchiveContract
     patch_with_namespace :Projects, :DeleteContract
+    patches %i[BoardsHelper]
+    patch_with_namespace :Boards, :BoardsController
     patch_with_namespace :Webhooks, :Webhook
     patch_with_namespace :Overviews, :OverviewsController
     patch_with_namespace :Wikis, :ProjectSettings, :WikiController
