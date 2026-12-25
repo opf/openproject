@@ -83,6 +83,10 @@ module OpenProject::TwoFactorAuthentication
                                                           }) do
         two_factor_authentication_request_path
       end
+
+      OpenProject::Notifications.subscribe(OpenProject::Events::USER_PASSWORD_SESSIONS_REVOKED) do |payload|
+        ::TwoFactorAuthentication::RememberedAuthToken.where(user: payload[:user]).delete_all
+      end
     end
   end
 end

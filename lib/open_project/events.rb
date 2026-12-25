@@ -78,6 +78,8 @@ module OpenProject
     ROLE_UPDATED = "role_updated"
     ROLE_DESTROYED = "role_destroyed"
 
+    USER_PASSWORD_SESSIONS_REVOKED = "user_password_sessions_revoked"
+
     WATCHER_ADDED = "watcher_added"
     WATCHER_DESTROYED = "watcher_destroyed"
 
