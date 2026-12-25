@@ -26,7 +26,6 @@
 //++
 
 import { CommonModule } from '@angular/common';
-import { ScrollingModule } from '@angular/cdk/scrolling';
 import { TestBed } from '@angular/core/testing';
 import { BehaviorSubject, ReplaySubject } from 'rxjs';
 import { fireEvent, waitFor, within } from '@testing-library/dom';
@@ -69,7 +68,6 @@ describe('Notification template contracts', () => {
   function setup(params:Record<string, string> = {}, messages:Record<string, string> = {}) {
     const count = new ReplaySubject<number>(1);
     const loading = new ReplaySubject<boolean>(1);
-    const hasNotifications = new ReplaySubject<boolean>(1);
     const notifications = new ReplaySubject<INotification[][]>(1);
     const selected = new BehaviorSubject<string|null>(null);
     const workPackage = new ReplaySubject<WorkPackageResource>(1);
@@ -77,7 +75,7 @@ describe('Notification template contracts', () => {
     const openSplitScreen = vi.fn();
     const cached = { displayId: 'DEMO-42' };
     TestBed.configureTestingModule({
-      imports: [CommonModule, ScrollingModule, PrimerCounterComponent, ContentLoaderModule, OpTooltipDirective,
+      imports: [CommonModule, PrimerCounterComponent, ContentLoaderModule, OpTooltipDirective,
         NoResultsComponent, NoResultsActionDirective],
       declarations: [OpContentLoaderComponent, InAppNotificationCenterComponent, InAppNotificationEntryComponent, InAppNotificationStatusComponent,
         InAppNotificationActorsLineComponent, InAppNotificationDateAlertComponent, InAppNotificationReminderAlertComponent],
@@ -101,7 +99,7 @@ describe('Notification template contracts', () => {
         } } },
         { provide: IanBellService, useValue: { unread$: count } },
         { provide: IanCenterService, useValue: {
-          loading$: loading, hasNotifications$: hasNotifications, notifications$: notifications,
+          loading$: loading, notifications$: notifications,
           selectedWorkPackage$: selected, hasMoreThanPageSize$: new BehaviorSubject(false), notLoaded$: new BehaviorSubject(0),
           query: { selectLoading: () => loading }, setFacet: vi.fn(), setFilters: vi.fn(), markAsRead, openSplitScreen,
         } },
@@ -111,11 +109,11 @@ describe('Notification template contracts', () => {
       InAppNotificationReminderAlertComponent]) {
       TestBed.overrideComponent(component, { set: { template: '' } });
     }
-    return { count, loading, hasNotifications, notifications, selected, workPackage, markAsRead, openSplitScreen };
+    return { count, loading, notifications, selected, workPackage, markAsRead, openSplitScreen };
   }
 
   it('keeps unresolved and empty counts distinct while loading and filtering', () => {
-    const { count, loading, hasNotifications, markAsRead } = setup();
+    const { count, loading, notifications, markAsRead } = setup();
     const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
     const host = fixture.nativeElement as HTMLElement;
 
@@ -124,7 +122,7 @@ describe('Notification template contracts', () => {
     expect(host.querySelector('[data-test-selector="op-ian-center--loading-indicator"]')).toBeInTheDocument();
 
     loading.next(false);
-    hasNotifications.next(false);
+    notifications.next([]);
     fixture.detectChanges();
 
     expect(host).toHaveTextContent('js.notifications.center.empty_state.no_notification');
@@ -156,22 +154,23 @@ describe('Notification template contracts', () => {
   it('preserves first-group selection by numeric and display identifiers without read side effects', () => {
     const { notifications, selected, markAsRead } = setup();
     const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
-    const values:boolean[] = [];
-    const subscription = fixture.componentInstance.firstNotificationIsSelected$.subscribe((value) => values.push(value));
+    const isSelected = fixture.componentInstance.firstNotificationIsSelected;
 
     notifications.next([]);
+    expect(isSelected()).toBe(false);
     selected.next('42');
+    expect(isSelected()).toBe(false);
     notifications.next([[notification]]);
+    expect(isSelected()).toBe(true);
     selected.next('DEMO-42');
+    expect(isSelected()).toBe(true);
     selected.next('43');
-
-    expect(values).toEqual([false, false, true, true, false]);
+    expect(isSelected()).toBe(false);
     expect(markAsRead).not.toHaveBeenCalled();
-    subscription.unsubscribe();
   });
 
   it('keeps the empty-state status mounted across loading and repeated results without moving focus', () => {
-    const { count, loading, hasNotifications, notifications, markAsRead } = setup();
+    const { count, loading, notifications, markAsRead } = setup();
     const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
     const host = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
@@ -187,7 +186,6 @@ describe('Notification template contracts', () => {
 
     for (let cycle = 0; cycle < 2; cycle += 1) {
       loading.next(false);
-      hasNotifications.next(false);
       notifications.next([]);
       fixture.detectChanges();
 
@@ -202,7 +200,6 @@ describe('Notification template contracts', () => {
       expect(status).toBeEmptyDOMElement();
 
       notifications.next([[notification]]);
-      hasNotifications.next(true);
       loading.next(false);
       fixture.detectChanges();
 
@@ -214,12 +211,68 @@ describe('Notification template contracts', () => {
     expect(markAsRead).not.toHaveBeenCalled();
   });
 
+  async function scrollToLastGroup() {
+    const state = setup();
+    const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
+    const host = fixture.nativeElement as HTMLElement;
+    host.style.height = '400px';
+    const groups = Array.from({ length: 100 }, (_, id) => [{
+      ...notification, id, _links: { ...notification._links, resource: { ...link, href: `/api/v3/work_packages/${id + 1}` } },
+    }]);
+    state.notifications.next(groups);
+    state.loading.next(false);
+    fixture.detectChanges();
+
+    const viewport = host.querySelector<HTMLElement>('.op-ian-center--viewport')!;
+    const item = (id:number) => host.querySelector(`[data-test-selector="op-ian-notification-item-${id}"]`);
+    await waitFor(() => expect(item(0)).toBeInTheDocument());
+    viewport.scrollTop = viewport.scrollHeight;
+    await waitFor(() => expect(item(99)).toBeInTheDocument());
+    return { ...state, fixture, viewport, groups, item };
+  }
+
+  it('windows notification groups and updates the visible entries after the last group is removed', async () => {
+    const { fixture, viewport, notifications, groups, item, markAsRead } = await scrollToLastGroup();
+    expect(viewport.scrollHeight).toBe(10000);
+    expect(item(0)).toBeNull();
+    expect(viewport.querySelectorAll('.op-ian-item').length).toBeLessThan(20);
+    expect(item(99)!.getBoundingClientRect().bottom).toBeCloseTo(viewport.getBoundingClientRect().bottom, 0);
+
+    notifications.next(groups.slice(0, -1));
+    fixture.detectChanges();
+    await waitFor(() => expect(item(99)).toBeNull());
+    expect(item(98)).toBeInTheDocument();
+
+    viewport.scrollTop = 0;
+    await waitFor(() => expect(item(0)).toBeInTheDocument());
+    expect(item(98)).toBeNull();
+    expect(markAsRead).not.toHaveBeenCalled();
+  });
+
+  it('shows the first groups and current selection after replacing a scrolled list with equally many groups', async () => {
+    const { fixture, viewport, loading, notifications, selected, groups, item } = await scrollToLastGroup();
+    loading.next(true);
+    fixture.detectChanges();
+    expect(viewport).not.toBeInTheDocument();
+
+    notifications.next(groups.map(([record]) => [{ ...record, id: record.id + 100 }]));
+    selected.next('2');
+    loading.next(false);
+    fixture.detectChanges();
+
+    await waitFor(() => expect(item(100)).toBeInTheDocument());
+    expect(item(100)).not.toHaveClass('op-ian-item_selected');
+    expect(item(101)).toHaveClass('op-ian-item_selected');
+    expect(item(99)).toBeNull();
+    expect(item(199)).toBeNull();
+  });
+
   it('exposes the project-filter empty-state message as a status', () => {
-    const { count, loading, hasNotifications } = setup({ filter: 'project', name: '7' });
+    const { count, loading, notifications } = setup({ filter: 'project', name: '7' });
     const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
     count.next(3);
     loading.next(false);
-    hasNotifications.next(false);
+    notifications.next([]);
     fixture.detectChanges();
 
     const status = within(fixture.nativeElement as HTMLElement).getByRole('status');
@@ -232,11 +285,11 @@ describe('Notification template contracts', () => {
   });
 
   it('preserves keyboard access to notification settings when there are no notifications', async () => {
-    const { count, loading, hasNotifications } = setup();
+    const { count, loading, notifications } = setup();
     const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
     count.next(0);
     loading.next(false);
-    hasNotifications.next(false);
+    notifications.next([]);
     fixture.detectChanges();
 
     const status = within(fixture.nativeElement as HTMLElement).getByRole('status');
@@ -263,7 +316,7 @@ describe('Notification template contracts', () => {
   });
 
   it.each([1200, 390])('keeps the empty-state content readable and contained at %ipx', async (width) => {
-    const { count, loading, hasNotifications } = setup({}, {
+    const { count, loading, notifications } = setup({}, {
       'js.notifications.center.empty_state.no_notification': 'Looks like you are all caught up.',
       'js.notifications.center.no_results.at_all': 'New notifications will appear here when there is activity that concerns you.',
     });
@@ -273,7 +326,7 @@ describe('Notification template contracts', () => {
     host.style.height = '600px';
     count.next(0);
     loading.next(false);
-    hasNotifications.next(false);
+    notifications.next([]);
     fixture.detectChanges();
     await fixture.whenStable();
 

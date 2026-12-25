@@ -1,30 +1,38 @@
 <div class="op-ian-center">
   @let loading = loading$ | async;
-  @let hasNotifications = hasNotifications$ | async;
+  @let groups = notifications();
+  @let hasNotifications = groups.length > 0;
   @let empty = loading === false && !hasNotifications;
   <div
     class="op-ian-center--content"
     [class.op-ian-center--content_empty]="loading === true || hasNotifications === false"
-    [class.op-ian-center--content_first-selected]="firstNotificationIsSelected$ | async"
+    [class.op-ian-center--content_first-selected]="firstNotificationIsSelected()"
     >
     @if (loading === false) {
       @if (hasNotifications) {
-        <cdk-virtual-scroll-viewport
-          itemSize="100"
-          class="op-ian-center--viewport"
-          >
-          <op-in-app-notification-entry *cdkVirtualFor="let records of notifications$ | async; trackBy: trackNotificationGroups; templateCacheSize: 0"
-            class="op-ian-item"
-            [class.op-ian-item_expanded]="records[0].expanded"
-            [class.op-ian-item_read]="records[0].readIAN === true"
-            [class.op-ian-item_selected]="notificationMatchesSelectedWorkPackage(records[0], selectedWorkPackage$ | async)"
-            [notification]="records[0]"
-            [aggregatedNotifications]="records"
-            attr.data-test-selector="op-ian-notification-item-{{records[0].id}}"
-            [attr.data-qa-ian-read]="records[0].readIAN === true || undefined"
-            [attr.data-qa-ian-selected]="notificationMatchesSelectedWorkPackage(records[0], selectedWorkPackage$ | async)"
-           />
-        </cdk-virtual-scroll-viewport>
+        @let selected = selectedWorkPackage();
+        <div #viewport class="op-ian-center--viewport">
+          <div class="op-ian-center--list" [style.height.px]="virtualizer.getTotalSize()">
+            @for (item of virtualizer.getVirtualItems(); track item.key) {
+              @let records = groups[item.index];
+              @let first = records[0];
+              @let isSelected = notificationMatchesSelectedWorkPackage(first, selected);
+              <op-in-app-notification-entry
+                class="op-ian-item"
+                [style.top.px]="item.start"
+                [style.height.px]="item.size"
+                [class.op-ian-item_expanded]="first.expanded"
+                [class.op-ian-item_read]="first.readIAN === true"
+                [class.op-ian-item_selected]="isSelected"
+                [notification]="first"
+                [aggregatedNotifications]="records"
+                attr.data-test-selector="op-ian-notification-item-{{first.id}}"
+                [attr.data-qa-ian-read]="first.readIAN === true || undefined"
+                [attr.data-qa-ian-selected]="isSelected"
+              />
+            }
+          </div>
+        </div>
       }
     } @else {
       <div class="op-ian-center--loading-indicator">

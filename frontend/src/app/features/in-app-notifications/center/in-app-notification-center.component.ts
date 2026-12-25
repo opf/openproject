@@ -25,9 +25,10 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { injectVirtualizer } from '@tanstack/angular-virtual';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { combineLatest } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { IanCenterService } from 'core-app/features/in-app-notifications/center/state/ian-center.service';
 import {
@@ -51,8 +52,6 @@ import {
   standalone: false,
 })
 export class InAppNotificationCenterComponent implements OnInit {
-  readonly cdRef = inject(ChangeDetectorRef);
-  readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly I18n = inject(I18nService);
   readonly storeService = inject(IanCenterService);
   readonly bellService = inject(IanBellService);
@@ -65,9 +64,21 @@ export class InAppNotificationCenterComponent implements OnInit {
 
   hasMoreThanPageSize$ = this.storeService.hasMoreThanPageSize$;
 
-  hasNotifications$ = this.storeService.hasNotifications$;
+  protected readonly notifications = toSignal(this.storeService.notifications$, { initialValue: [] });
 
-  notifications$ = this.storeService.notifications$;
+  private readonly viewport = viewChild<ElementRef<HTMLElement>>('viewport');
+
+  protected readonly virtualizer = injectVirtualizer(() => {
+    const groups = this.notifications();
+    return {
+      scrollElement: this.viewport(),
+      count: groups.length,
+      estimateSize: () => 100,
+      overscan: 3,
+      getItemKey: (index) => groups[index].map((record) => `${record.id}@${record.updatedAt}`).join(','),
+      useApplicationRefTick: false,
+    };
+  });
 
   loading$ = this.storeService.loading$;
 
@@ -84,17 +95,13 @@ export class InAppNotificationCenterComponent implements OnInit {
       )),
     );
 
-  selectedWorkPackage$ = this.storeService.selectedWorkPackage$;
+  protected readonly selectedWorkPackage = toSignal(this.storeService.selectedWorkPackage$, { initialValue: null });
 
-  firstNotificationIsSelected$ = combineLatest([
-    this.notifications$,
-    this.selectedWorkPackage$,
-  ]).pipe(
-    map(([notifications, selected]) => {
-      if (!notifications?.length || !selected) return false;
-      return this.notificationMatchesSelectedWorkPackage(notifications[0][0], selected);
-    }),
-  );
+  readonly firstNotificationIsSelected = computed(() => {
+    const first = this.notifications()[0]?.[0];
+    const selected = this.selectedWorkPackage();
+    return !!first && !!selected && this.notificationMatchesSelectedWorkPackage(first, selected);
+  });
 
   reasonMenuItems = [
     {
@@ -133,10 +140,6 @@ export class InAppNotificationCenterComponent implements OnInit {
     no_notification: imagePath(`notification-center/empty-state-no-notification_${this.colorsService.colorMode()}.svg`),
     loading: imagePath(`notification-center/notification_loading_${this.colorsService.colorMode()}.gif`),
   };
-
-  trackNotificationGroups = (i:number, item:INotification[]):string => item
-    .map((el) => `${el.id}@${el.updatedAt}`)
-    .join(',');
 
   text = {
     no_notification: this.I18n.t('js.notifications.center.empty_state.no_notification'),

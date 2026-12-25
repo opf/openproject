@@ -131,6 +131,7 @@
     "@rails/request.js": "^0.0.13",
     "@stimulus-components/auto-submit": "^6.0.0",
     "@stimulus-components/reveal": "^5.0.0",
+    "@tanstack/angular-virtual": "^6.2.4",
     "@tanstack/lit-virtual": "^3.16.4",
     "@tiptap/extensions": "^3.26.1",
     "@w11k/ngx-componentdestroyed": "^5.0.2",
