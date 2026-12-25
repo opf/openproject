@@ -42,8 +42,8 @@ RSpec.describe "User menu items", :js do
 
   it "bundles the personal pages and keeps the account settings and sign out at the bottom" do
     within("#op-app-header--user-menu-list") do
-      expect(page).to have_link("My page")
-      expect(page).to have_link("My activity")
+      expect(page).to have_link("Dashboard")
+      expect(page).to have_link("Activity")
       expect(page).to have_no_link("Account settings")
     end
 
@@ -80,10 +80,10 @@ RSpec.describe "User menu items", :js do
     end
 
     it "leads to pages with a personal sidebar" do
-      within("#op-app-header--user-menu-list") { click_on "My page" }
+      within("#op-app-header--user-menu-list") { click_on "Dashboard" }
 
       within("#main-menu") do
-        expect(page).to have_link("My page")
+        expect(page).to have_link("Dashboard")
         expect(page).to have_no_link("Work packages")
       end
     end

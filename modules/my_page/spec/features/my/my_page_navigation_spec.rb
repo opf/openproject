@@ -41,10 +41,10 @@ RSpec.describe "My page navigation" do
   it "navigates from the user menu to my page" do
     visit home_path
 
-    within("#op-app-header--user-menu-list") { click_on "My page" }
+    within("#op-app-header--user-menu-list") { click_on "Dashboard" }
 
     expect(page).to have_current_path "/my/page"
-    expect(page).to have_heading text: "My page"
+    expect(page).to have_heading text: "Dashboard"
     expect(page).to have_css("#main-menu #{test_selector('op-menu--item-action')}.selected")
   end
 end

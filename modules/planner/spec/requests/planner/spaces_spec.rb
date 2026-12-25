@@ -51,8 +51,8 @@ RSpec.describe "Entering a module of My space", type: :rails_request do
     it "lists the modules in the user menu" do
       get home_path
 
-      links = page.all("#planner-my-space-menu a").map { it.text.strip }
-      expect(links).to eq(%w[To-dos Boards Meetings Documents Wiki])
+      links = page.all("#op-app-header--user-menu-list a", visible: :all).map { it.text(:all).strip }
+      expect(links.last(8)).to eq(%w[Dashboard Planner Activity To-dos Boards Meetings Documents Wiki])
     end
   end
 
@@ -61,6 +61,6 @@ RSpec.describe "Entering a module of My space", type: :rails_request do
     expect(response).to have_http_status(:not_found)
 
     get home_path
-    expect(page).to have_no_css("#planner-my-space-menu")
+    expect(page).to have_no_css("#op-app-header--user-menu-list", text: "To-dos", visible: :all)
   end
 end

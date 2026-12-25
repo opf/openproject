@@ -130,7 +130,7 @@ RSpec.describe "Built-in to-dos", :skip_csrf, type: :rails_request do
 
       expect(response).to have_http_status(:ok), path
       expect(page).to have_no_text("To-do"), path
-      expect(page).to have_no_text("My planner owner"), path
+      expect(page).to have_no_text("Planner owner"), path
       expect(page).to have_no_text("Day part"), path
     end
 

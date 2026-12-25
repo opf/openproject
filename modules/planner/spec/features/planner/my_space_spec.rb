@@ -61,7 +61,7 @@ RSpec.describe "My space", :js, with_flag: { planner: true } do
   it "leads to its modules from the user menu" do
     visit home_path
     Components::UserMenu.new.open
-    within("#planner-my-space-menu") { click_on "Boards" }
+    within("#op-app-header--user-menu-list") { click_on "Boards" }
 
     expect(page).to have_current_path(project_work_package_boards_path(workspace))
   end

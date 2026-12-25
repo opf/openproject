@@ -334,7 +334,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
         end
 
         expect(response).to have_http_status(:ok)
-        expect(response.body).to include("Add to My planner")
+        expect(response.body).to include("Add to planner")
         expect(response.body).to include("planner-add-todo-work-package").and include("Contact sponsoring partners")
         expect(response.body).to match(/value="#{work_package.id}"[^>]*type="hidden" name="task\[work_package_id\]"/)
         expect(response.body).to match(/name="task\[day_part\]"[^>]*value="evening"|value="evening"[^>]*name="task\[day_part\]"/)
@@ -355,7 +355,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
                                         description: "Docs for the API")
         expect(Planner::TaskLink.where(user:, task:, work_package:)).to exist
         expect(response.body).to include(%(action="closeDialog" target="#{Planner::AddTodoDialogComponent::DIALOG_ID}"))
-        expect(response.body).to include("Added to Afternoon in My planner.")
+        expect(response.body).to include("Added to Afternoon in your planner.")
         expect(response.body).not_to include("planner_sidemenu")
         expect(response.body).not_to include("planner-today")
       end

@@ -65,7 +65,7 @@ module Redmine::MenuManager::TopMenu::UserMenu
         lateral_user_menu_header(avatar)
       end
 
-      dialog.with_body { render_user_menu_body(items) }
+      dialog.with_body(**(User.current.logged? ? { pt: 0 } : {})) { render_user_menu_body(items) }
 
       render_user_menu_footer(dialog, items)
     end
@@ -132,14 +132,13 @@ module Redmine::MenuManager::TopMenu::UserMenu
 
     render(Primer::OpenProject::FlexLayout.new) do |flex|
       partial_items.each do |item|
-        flex.with_row(mb: 2) do
+        flex.with_row do
           render partial: item.partial
         end
       end
       flex.with_row do
         render_user_menu_link_items(link_items)
       end
-      flex.with_row { call_hook(:user_menu_dialog_content_after) }
     end
   end
 

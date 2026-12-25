@@ -64,6 +64,22 @@ module Planner
            caption: :label_planner,
            icon: "calendar",
            if: visible
+
+      {
+        work_packages: "check-circle",
+        boards: "op-boards",
+        meetings: "comment-discussion",
+        documents: "note",
+        wiki: "book"
+      }.each do |name, icon|
+        menu :account_menu,
+             :"space_#{name}",
+             { controller: "/planner/spaces", action: "show", module: name.to_s },
+             before: :my_account,
+             caption: :"planner.space.#{name}",
+             icon:,
+             if: visible
+      end
     end
 
     initializer "planner.project_menu" do

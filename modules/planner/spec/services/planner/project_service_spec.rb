@@ -46,7 +46,7 @@ RSpec.describe Planner::ProjectService do
     expect(subject).to be_success, -> { subject.errors.full_messages.to_sentence }
     expect(project).not_to be_public
     expect(project.users).to contain_exactly(user)
-    expect(Member.find_by(project:, principal: user).roles.map(&:name)).to eq(["My planner owner"])
+    expect(Member.find_by(project:, principal: user).roles.map(&:name)).to eq(["Planner owner"])
   end
 
   it "lets the user work with their to-dos" do
@@ -91,7 +91,7 @@ RSpec.describe Planner::ProjectService do
     it "creates its own field next to it" do
       expect(subject).to be_success, -> { subject.errors.full_messages.to_sentence }
       expect(day_part).not_to eq(own_field)
-      expect(day_part.name).to eq("Day part (My planner)")
+      expect(day_part.name).to eq("Day part (Planner)")
     end
   end
 
@@ -162,7 +162,7 @@ RSpec.describe Planner::ProjectService do
     let!(:own_type) { create(:type, name: "to-do") }
 
     it "creates its own next to it" do
-      expect(project.enabled_types.map(&:name)).to eq(["To-do (My planner)"])
+      expect(project.enabled_types.map(&:name)).to eq(["To-do (Planner)"])
     end
   end
 

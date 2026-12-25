@@ -194,7 +194,7 @@ Redmine::MenuManager.map :account_menu do |menu|
             icon: :clock
   menu.push :my_profile,
             { controller: "/users", action: "show", id: "me" },
-            caption: :label_my_activity,
+            caption: :label_activity,
             icon: :history,
             if: ->(_) { User.current.logged? }
   menu.push :my_account,

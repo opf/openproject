@@ -28,12 +28,12 @@
 
 ---
 en:
-  label_planner: "My planner"
+  label_planner: "Planner"
   planner:
-    add_to_planner: "Add to My planner"
+    add_to_planner: "Add to planner"
     add_todo: "Add to-do"
-    added_to: "Added to %{day_part} in My planner."
-    added_to_date: "Added to %{day_part} on %{date} in My planner."
+    added_to: "Added to %{day_part} in your planner."
+    added_to_date: "Added to %{day_part} on %{date} in your planner."
     already_planned: "This work package is already planned for that day."
     completed:
       description: "Tasks you completed in the last 7 days show up here."
@@ -47,17 +47,17 @@ en:
       name: "Day part"
     description: "Add your personal tasks as to-dos to your planner. Meetings you take part in are added to the view automatically."
     errors:
-      built_in: "This is part of My planner and can't be changed."
+      built_in: "This is part of the planner and can't be changed."
       cannot_close: "The workflow doesn't allow closing this task."
       cannot_reopen: "The workflow doesn't allow reopening this task."
-      unavailable: "My planner is not available for you."
+      unavailable: "The planner is not available for you."
       unknown_target: "This task can't be moved there."
       work_package_not_found: "Pick a work package you can see."
-    form_group: "Planning"
     filter:
       all: "All entries"
       meetings: "Meetings only"
       todos: "To-dos only"
+    form_group: "Planning"
     mark_done: "Mark as done"
     mark_open: "Mark as not done"
     meeting: "Meeting"
@@ -88,7 +88,13 @@ en:
     quick_add:
       label: "New to-do"
       submit: "Add"
-    role_name: "My planner owner"
+    role_name: "Planner owner"
+    space:
+      boards: "Boards"
+      documents: "Documents"
+      meetings: "Meetings"
+      wiki: "Wiki"
+      work_packages: "To-dos"
     task_actions: "To-do actions"
     task_form:
       date: "Date"
@@ -109,12 +115,6 @@ en:
       one: "1 to-do"
       other: "%{count} to-dos"
     type_name: "To-do"
-    space:
-      boards: "Boards"
-      documents: "Documents"
-      meetings: "Meetings"
-      wiki: "Wiki"
-      work_packages: "To-dos"
     upcoming:
       non_working_day: "Non-working day"
       tomorrow: "Tomorrow"

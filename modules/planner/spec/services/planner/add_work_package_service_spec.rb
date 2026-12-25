@@ -53,7 +53,7 @@ RSpec.describe Planner::AddWorkPackageService do
 
   it "adds a to-do named after it to the current day part" do
     expect(subject).to be_success, -> { subject.message }
-    expect(subject.message).to eq("Added to Afternoon in My planner.")
+    expect(subject.message).to eq("Added to Afternoon in your planner.")
 
     task = subject.result
     expect(task.subject).to eq(work_package.subject)
@@ -66,7 +66,7 @@ RSpec.describe Planner::AddWorkPackageService do
 
     it "plans it there" do
       expect(subject).to be_success, -> { subject.message }
-      expect(subject.message).to eq("Added to Evening on October 09, 2026 in My planner.")
+      expect(subject.message).to eq("Added to Evening on October 09, 2026 in your planner.")
       expect(subject.result.due_date).to eq(Date.new(2026, 10, 9))
       expect(Planner::DayPartField.find.day_part_of(subject.result)).to eq(:evening)
     end
@@ -103,7 +103,7 @@ RSpec.describe Planner::AddWorkPackageService do
         expect { subject }.to change(WorkPackage, :count).by(1)
         expect(subject.result).to have_attributes(subject: "Write Maya about the docs",
                                                   description: "API docs")
-        expect(subject.message).to eq("Added to Afternoon in My planner.")
+        expect(subject.message).to eq("Added to Afternoon in your planner.")
       end
     end
   end
