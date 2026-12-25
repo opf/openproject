@@ -43,7 +43,7 @@ module Roles
     private
 
     def find_role
-      @role = Role.find(params.expect(:role_id))
+      @role = Role.visible.find(params.expect(:role_id))
     end
 
     def authorize_role_inspection

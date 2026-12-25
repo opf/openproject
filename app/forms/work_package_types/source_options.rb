@@ -38,7 +38,7 @@ module WorkPackageTypes
       excluded_ids = unavailable_source_ids
 
       TypeVariant.available_in(variant.project)
-                 .joins(:type).merge(Type.order(:position))
+                 .joins(:type).merge(Type.configurable.order(:position))
                  .in_display_order
                  .reject { |source| excluded_ids.include?(source.id) }
     end

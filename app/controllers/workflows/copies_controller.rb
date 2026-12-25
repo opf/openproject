@@ -50,7 +50,7 @@ class Workflows::CopiesController < ApplicationController
   end
 
   def workflow
-    @workflow ||= standalone? ? Workflow.find(params.expect(:workflow_id)) : @source_variant.workflow
+    @workflow ||= standalone? ? Workflow.configurable.find(params.expect(:workflow_id)) : @source_variant.workflow
   end
 
   def copy_submit_path

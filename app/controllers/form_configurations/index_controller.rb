@@ -62,7 +62,7 @@ module FormConfigurations
     end
 
     def types_dialog
-      record = ::FormConfiguration.find(params.expect(:id))
+      record = ::FormConfiguration.configurable.find(params.expect(:id))
 
       respond_with_dialog(
         WorkPackageTypes::NamedReferences::Index::TypesDialogComponent.new(
@@ -122,7 +122,7 @@ module FormConfigurations
       TypeVariant
         .includes(:type, :projects)
         .joins(:type)
-        .merge(::Type.order(:position))
+        .merge(::Type.configurable.order(:position))
         .in_display_order
     end
 

@@ -171,7 +171,7 @@ module Admin
       end
 
       def custom_field_scope
-        WorkPackageCustomField.includes(type_variants: :type).all
+        WorkPackageCustomField.configurable.includes(type_variants: :type)
       end
 
       def custom_field_page_title

@@ -57,7 +57,7 @@ class Workflows::Copies::FromRolesController < ApplicationController
   # than a 404, so a miss has to arrive here as nil.
   def set_workflow
     @source_variant = addressed_variant unless standalone?
-    @workflow = standalone? ? Workflow.find(params.expect(:workflow_id)) : @source_variant.workflow
+    @workflow = standalone? ? Workflow.configurable.find(params.expect(:workflow_id)) : @source_variant.workflow
   rescue ActiveRecord::RecordNotFound
     @workflow = nil
   end

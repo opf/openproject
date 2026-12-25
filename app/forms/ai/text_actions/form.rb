@@ -158,7 +158,7 @@ module AI
       end
 
       def types_items(panel, selected_type_ids)
-        Type.order(:position, :id).each do |type|
+        Type.configurable.order(:position, :id).each do |type|
           panel.with_item(
             label: type.name,
             active: selected_type_ids.include?(type.id),

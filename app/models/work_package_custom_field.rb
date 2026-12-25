@@ -92,6 +92,9 @@ class WorkPackageCustomField < CustomField
     find_by(semantic_key:)
   end
 
+  # Records administrators can manage, as opposed to those OpenProject defines itself.
+  scope :configurable, -> { all }
+
   scope :usable_as_automation, -> {
     where.not(field_format: %w[hierarchy weighted_item_list])
          .order(:name)

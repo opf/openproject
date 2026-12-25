@@ -107,11 +107,11 @@ module WorkPackageTypes
     protected
 
     def find_type
-      @type = ::Type.find(params.expect(:id))
+      @type = ::Type.configurable.find(params.expect(:id))
     end
 
     def types_for_index
-      scope = ::Type
+      scope = ::Type.configurable
         .includes(:color, :projects,
                   variants: [:workflow, { form_configuration: :custom_fields }])
       scope = scope.with_own_or_variant_name_like(@query) if @query
@@ -204,16 +204,16 @@ module WorkPackageTypes
       if predecessor.nil? || predecessor == ""
         move_to_page_start
       else
-        @type.move_after_anchor(predecessor, scope: ::Type.all)
+        @type.move_after_anchor(predecessor, scope: ::Type.configurable)
       end
     end
 
     def move_to_page_start
-      current_page = ::Type.page(page_param).per_page(per_page_param)
+      current_page = ::Type.configurable.page(page_param).per_page(per_page_param)
       return false if current_page.empty?
 
-      predecessor = ::Type.offset(current_page.offset - 1).pick(:id) if current_page.offset.positive?
-      @type.move_after_anchor(predecessor, scope: ::Type.all)
+      predecessor = ::Type.configurable.offset(current_page.offset - 1).pick(:id) if current_page.offset.positive?
+      @type.move_after_anchor(predecessor, scope: ::Type.configurable)
     end
   end
 end

@@ -111,7 +111,7 @@ RSpec.describe WorkPackageTypes::TypesController do
         let(:params) { { "id" => type.id, "move_to" => "lower" } }
 
         before do
-          allow(Type).to receive(:find).and_return(type)
+          allow(Type).to receive(:configurable).and_return(class_double(Type, find: type))
           allow(type).to receive(:update).and_return false
 
           put :move, params:, format: :turbo_stream

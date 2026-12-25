@@ -38,7 +38,7 @@ module CustomFields
     private
 
     def find_custom_field
-      @custom_field = WorkPackageCustomField.find(params[:custom_field_id])
+      @custom_field = WorkPackageCustomField.configurable.find(params[:custom_field_id])
     end
 
     def show_path

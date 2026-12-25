@@ -34,7 +34,7 @@ module WorkPackageTypes
         def initialize(query:, model_class:)
           super(name: ::Type.model_name.human, query:, filter_key: :type_id, path_args: [model_class])
 
-          ::Type.order(:position).each do |type|
+          ::Type.configurable.order(:position).each do |type|
             with_item(label: type.name, value: type.id)
           end
         end

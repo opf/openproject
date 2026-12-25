@@ -35,8 +35,10 @@ module WorkPackageTypes
       validates :name, presence: true, length: { maximum: 255 }
       validates :description, length: { maximum: 255 }
 
+      scope :configurable, -> { all }
+
       scope :in_display_order, -> {
-        (defaultable? ? order(is_default: :desc) : all).order(Arel.sql("LOWER(name) ASC"))
+        (defaultable? ? configurable.order(is_default: :desc) : configurable).order(Arel.sql("LOWER(name) ASC"))
       }
 
       scope :with_name_like, ->(query) {
