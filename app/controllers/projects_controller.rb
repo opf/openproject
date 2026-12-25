@@ -195,7 +195,7 @@ class ProjectsController < ApplicationController
   end
 
   def find_project_including_archived
-    @project = Project.visible_including_archived.find(params[:id])
+    @project = Project.visible_including_archived.find(params.expect(:id))
   end
 
   def from_template? = @template.present?
