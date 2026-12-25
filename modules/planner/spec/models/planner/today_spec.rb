@@ -31,7 +31,6 @@
 require "spec_helper"
 
 RSpec.describe Planner::Today do
-  let!(:task) { create(:type_task) }
   let!(:role) do
     create(:project_role, permissions: ProjectRole::PERMISSIONS_FOR_PROJECT_CREATOR + %i[view_work_packages])
   end
@@ -54,18 +53,18 @@ RSpec.describe Planner::Today do
 
   describe "tasks" do
     let!(:afternoon_task) do
-      create(:work_package, project:, type: task, subject: "Afternoon", due_date: Date.new(2026, 10, 6),
+      create(:work_package, project:, type: project.enabled_types.first, subject: "Afternoon", due_date: Date.new(2026, 10, 6),
                             custom_field_values: { day_part.id => options[1].id })
     end
     let!(:task_without_part) do
-      create(:work_package, project:, type: task, subject: "No part", due_date: Date.new(2026, 10, 6))
+      create(:work_package, project:, type: project.enabled_types.first, subject: "No part", due_date: Date.new(2026, 10, 6))
     end
     let!(:closed_task) do
-      create(:work_package, project:, type: task, subject: "Done", due_date: Date.new(2026, 10, 6),
+      create(:work_package, project:, type: project.enabled_types.first, subject: "Done", due_date: Date.new(2026, 10, 6),
                             status: create(:closed_status), custom_field_values: { day_part.id => options[2].id })
     end
     let!(:tomorrow_task) do
-      create(:work_package, project:, type: task, subject: "Tomorrow", due_date: Date.new(2026, 10, 7))
+      create(:work_package, project:, type: project.enabled_types.first, subject: "Tomorrow", due_date: Date.new(2026, 10, 7))
     end
     let!(:other_project_task) do
       create(:work_package, subject: "Elsewhere", due_date: Date.new(2026, 10, 6))
@@ -83,7 +82,7 @@ RSpec.describe Planner::Today do
     let(:hidden_work_package) { create(:work_package) }
 
     before do
-      create(:work_package, project:, type: task, due_date: Date.new(2026, 10, 6),
+      create(:work_package, project:, type: project.enabled_types.first, due_date: Date.new(2026, 10, 6),
                             subject: "Work on ##{visible_work_package.id} and ##{hidden_work_package.id}")
     end
 

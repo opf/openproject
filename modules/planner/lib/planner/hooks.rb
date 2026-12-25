@@ -30,6 +30,12 @@
 
 module Planner
   class Hooks < ::OpenProject::Hook::ViewListener
+    # Read by the project selectors, which list this project first.
+    def view_layouts_base_html_meta(_context = {})
+      id = User.current.logged? && Project.personal_workspace_of(User.current)&.id
+      tag.meta(name: "pinned_project", content: id) if id
+    end
+
     def view_work_package_relations_tab_bottom(context = {})
       context[:hook_caller].render(
         PrivateTasksComponent.new(work_package: context[:work_package], user: User.current)

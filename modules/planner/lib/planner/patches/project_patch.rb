@@ -34,15 +34,20 @@ module Planner::Patches::ProjectPatch
   included do
     store_attribute :settings, :personal_workspace, :boolean
 
-    scope :personal_workspaces, -> { where("projects.settings @> ?", { personal_workspace: true }.to_json) }
+    # Without a bind parameter, as the activity queries embed this in raw SQL.
+    scope :personal_workspaces, -> { where(%q(projects.settings @> '{"personal_workspace": true}')) }
 
     prepend FixedCapabilities
     singleton_class.prepend HiddenFromAdministrators
   end
 
   class_methods do
+    def personal_workspace_of(user)
+      active.personal_workspaces.find_by(id: user.pref.planner_project_id)
+    end
+
     def personal_workspaces_closed_to(user)
-      own = Member.where(user_id: user.id, entity_type: nil).where.not(project_id: nil)
+      own = Member.where(member_conditions(user)).where.not(project_id: nil)
 
       unscoped.personal_workspaces.where.not(id: own.select(:project_id))
     end

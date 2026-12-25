@@ -30,8 +30,7 @@
 
 module Planner
   # Maps the "Day part" field's options to day parts by position, so renamed or translated options
-  # keep their meaning. Without the field, as after an administrator deleted it, every task is in
-  # the morning.
+  # keep their meaning. Without the field every task is in the morning.
   class DayPartField
     DAY_PARTS = %i[morning afternoon evening].freeze
 

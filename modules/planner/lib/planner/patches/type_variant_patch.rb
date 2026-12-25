@@ -28,18 +28,12 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Planner
-  # The owners' role in "My work" leaves out "Add work packages" (see SetupService), so the planner
-  # adds their to-dos with the permission to edit them instead.
-  class CreateTaskContract < WorkPackages::CreateContract
-    default_attribute_permission :edit_work_packages
+module Planner::Patches::TypeVariantPatch
+  extend ActiveSupport::Concern
 
-    attribute :status_id, permission: :edit_work_packages
+  included do
+    include Planner::BuiltIn::Locked
 
-    private
-
-    def user_allowed_to_add
-      errors.add(:base, :error_unauthorized) unless @user.allowed_in_project?(:edit_work_packages, model.project)
-    end
+    locked_by :type_id, :type_id
   end
 end

@@ -41,7 +41,7 @@ RSpec.describe Planner::OrphanedProjectService do
 
   subject { Members::DeleteService.new(user: User.system, model: member, contract_class: EmptyContract).call }
 
-  it "schedules the deletion of the user's My work project once they are gone" do
+  it "schedules the deletion of the user's My space project once they are gone" do
     expect { subject }.to have_enqueued_job(Projects::DeleteProjectJob).with(user: User.system, project: planner_project)
     expect(planner_project.reload).to be_archived
   end

@@ -53,10 +53,10 @@ RSpec.describe Planner::CreateTaskService do
 
   subject { service.call(subject: subject_text, day_part: "afternoon") }
 
-  it "creates a task in My work, due today, in the given day part" do
+  it "creates a task in My space, due today, in the given day part" do
     expect(subject).to be_success, -> { subject.message }
     expect(task.project).to eq(planner_project)
-    expect(task.type).to eq(task_type)
+    expect(task.type.name).to eq("To-do")
     expect(task.subject).to eq(subject_text)
     expect(task.due_date).to eq(user.today)
     expect(day_part_field.day_part_of(task)).to eq(:afternoon)
@@ -101,18 +101,6 @@ RSpec.describe Planner::CreateTaskService do
       expect(Planner::TaskLink.pluck(:user_id, :task_id, :work_package_id))
         .to contain_exactly([user.id, task.id, team_work_package.id])
       expect(Relation.count).to eq(0)
-    end
-  end
-
-  context "when the Day part field was deleted" do
-    before do
-      planner_project
-      WorkPackageCustomField.for_semantic_key(:day_part).destroy
-    end
-
-    it "still creates the task, in the morning" do
-      expect(subject).to be_success, -> { subject.message }
-      expect(day_part_field.day_part_of(task)).to eq(:morning)
     end
   end
 

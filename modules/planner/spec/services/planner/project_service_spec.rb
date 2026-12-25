@@ -49,34 +49,33 @@ RSpec.describe Planner::ProjectService do
     expect(Member.find_by(project:, principal: user).roles.map(&:name)).to eq(["My planner owner"])
   end
 
-  it "lets the user work with their to-dos but not add work packages outside My planner" do
+  it "lets the user work with their to-dos" do
     expect(subject).to be_success
     expect(user.allowed_in_project?(:edit_work_packages, project)).to be(true)
     expect(user.allowed_in_project?(:delete_work_packages, project)).to be(true)
-    expect(Project.allowed_to(user, :add_work_packages)).not_to include(project)
-    expect(WorkPackages::CreateService.new(user:).call(project:, type: task, subject: "Sneaked in")).to be_failure
+    expect(Project.allowed_to(user, :add_work_packages)).to include(project)
+    expect(user.allowed_in_project?(:manage_work_package_relations, project)).to be(false)
   end
 
-  it "lets the owners move their to-dos between the statuses project creators may" do
-    create(:status_transition, type: task, role:, old_status: create(:default_status), new_status: create(:closed_status))
-
-    expect(subject).to be_success
-    owner_role = Member.find_by(project:, principal: user).roles.first
-    expect(project.project_types.first.variant.workflows.where(role: owner_role)).to exist
-  end
-
-  it "enables a fixed set of modules and the My work variant of the first non-milestone type" do
-    expect(project.enabled_module_names).to contain_exactly("work_package_tracking", "meetings", "documents")
+  it "enables a fixed set of modules and to-dos as the only type" do
+    expect(project.enabled_module_names).to contain_exactly("work_package_tracking", "board_view", "meetings", "documents")
     expect(project.wiki).to be_enabled
-    expect(project.project_types.map(&:type)).to contain_exactly(task)
-    expect(project.project_types.first.variant).not_to be_default
+    expect(project.enabled_types.map(&:name)).to eq(["To-do"])
+  end
+
+  it "lets the user create boards" do
+    create(:default_status)
+    call = Boards::StatusBoardCreateService.new(user:).call(project:, name: "My board", attribute: "status")
+
+    expect(call).to be_success, -> { call.message }
+    expect(Boards::Grid.where(project:).map(&:name)).to eq(["My board"])
   end
 
   it "makes the Day part field available to the project's tasks only" do
     expect(subject).to be_success
     expect(day_part.possible_values.map(&:value)).to eq(%w[Morning Afternoon Evening])
 
-    expect(WorkPackage.new(project:, type: task).available_custom_fields).to include(day_part)
+    expect(WorkPackage.new(project:, type: project.enabled_types.first).available_custom_fields).to include(day_part)
     expect(WorkPackage.new(project: create(:project, types: [task]), type: task).available_custom_fields)
       .not_to include(day_part)
   end
@@ -124,7 +123,7 @@ RSpec.describe Planner::ProjectService do
     before do
       first_project.update!(enabled_module_names: %w[work_package_tracking])
       first_project.wiki.update!(enabled: false)
-      owner_role.remove_permission!(:view_meetings, :edit_wiki_pages)
+      Planner::BuiltIn.unlock { owner_role.remove_permission!(:view_meetings, :edit_wiki_pages) }
     end
 
     it "adds the missing ones" do
@@ -132,6 +131,38 @@ RSpec.describe Planner::ProjectService do
       expect(project.reload.enabled_module_names).to match_array(described_class::MODULES)
       expect(project.wiki.reload).to be_enabled
       expect(owner_role.reload.permissions).to include(:view_meetings, :edit_wiki_pages)
+    end
+  end
+
+  context "when the project was created before to-dos had their own type" do
+    let!(:first_project) { described_class.new(user).call.result }
+    let!(:to_do) { create(:work_package, project: first_project, type: first_project.enabled_types.first) }
+
+    before do
+      first_project.project_types.update_all(type_id: task.id, variant_id: task.default_variant.id)
+      to_do.update_column(:type_id, task.id)
+    end
+
+    it "turns its work packages into to-dos" do
+      expect(project.reload.enabled_types.map(&:name)).to eq(["To-do"])
+      expect(to_do.reload.type.name).to eq("To-do")
+    end
+  end
+
+  context "when the project still has its former name" do
+    let!(:first_project) { described_class.new(user).call.result.tap { it.update!(name: "My work") } }
+
+    it "renames it" do
+      expect(project).to eq(first_project)
+      expect(project.reload.name).to eq("My space")
+    end
+  end
+
+  context "when the instance already has a type named To-do" do
+    let!(:own_type) { create(:type, name: "to-do") }
+
+    it "creates its own next to it" do
+      expect(project.enabled_types.map(&:name)).to eq(["To-do (My planner)"])
     end
   end
 
@@ -149,11 +180,11 @@ RSpec.describe Planner::ProjectService do
   context "when another user already has a project" do
     let!(:other_project) { described_class.new(create(:user)).call.result }
 
-    it "shares the field and variant but not the project" do
+    it "shares the field and type but not the project" do
       expect { subject }
-        .not_to change { [WorkPackageCustomField.count, TypeVariant.count, FormConfiguration.count, Role.count] }
+        .not_to change { [WorkPackageCustomField.count, Type.count, Workflow.count, FormConfiguration.count, Role.count] }
       expect(project).not_to eq(other_project)
-      expect(project.project_types.first.variant).to eq(other_project.project_types.first.variant)
+      expect(project.enabled_types).to match_array(other_project.enabled_types)
     end
   end
 end

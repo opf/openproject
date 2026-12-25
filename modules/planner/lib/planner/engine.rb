@@ -111,7 +111,12 @@ module Planner
       end
     end
 
-    patches %i[Project User WorkPackage Member Capability]
+    patches %i[Project User WorkPackage Member Capability ProjectType Role RolePermission]
+    patches %i[Type TypeVariant Workflow WorkPackageCustomField CustomOption]
+    patches %i[FormConfiguration FormConfigurationGroup FormConfigurationAttribute]
+    patch_with_namespace :Workflows, :StatusTransition
+    patch_with_namespace :WorkPackages, :BaseContract
+    patch_with_namespace :Header, :ProjectsController
     patch_with_namespace :Projects, :UnarchiveContract
     patch_with_namespace :Projects, :DeleteContract
     patch_with_namespace :Webhooks, :Webhook

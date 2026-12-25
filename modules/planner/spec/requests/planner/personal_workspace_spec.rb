@@ -143,9 +143,9 @@ RSpec.describe "Personal workspace restrictions", :skip_csrf, type: :rails_reque
     it_behaves_like "a workspace that cannot be configured"
     it_behaves_like "a workspace open to its owner"
 
-    it "sees it but cannot create work packages in it outside My planner" do
+    it "sees it and can create work packages in it" do
       expect(Project.visible(viewer)).to include(workspace)
-      expect(Project.allowed_to(viewer, :add_work_packages)).not_to include(workspace)
+      expect(Project.allowed_to(viewer, :add_work_packages)).to include(workspace)
     end
   end
 

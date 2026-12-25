@@ -38,7 +38,7 @@ module Planner
     belongs_to :task, class_name: "WorkPackage"
     belongs_to :work_package
 
-    # To-dos the user moved out of "My work" are no longer private, so they are left out.
+    # To-dos the user moved out of "My space" are no longer private, so they are left out.
     def self.private_tasks(user:, work_package:)
       WorkPackage
         .visible(user)

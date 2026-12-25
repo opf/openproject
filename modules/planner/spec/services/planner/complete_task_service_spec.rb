@@ -31,20 +31,9 @@
 require "spec_helper"
 
 RSpec.describe Planner::CompleteTaskService do
-  let!(:task_type) { create(:type_task) }
   let!(:open_status) { create(:default_status) }
   let!(:closed_status) { create(:closed_status) }
   let!(:priority) { create(:default_priority) }
-  let!(:role) do
-    create(:project_role,
-           permissions: ProjectRole::PERMISSIONS_FOR_PROJECT_CREATOR +
-             %i[view_work_packages add_work_packages edit_work_packages])
-  end
-  let!(:workflows) do
-    [[open_status, closed_status], [closed_status, open_status]].each do |old_status, new_status|
-      create(:status_transition, type: task_type, role:, old_status:, new_status:)
-    end
-  end
   let(:user) { create(:user) }
   let(:planner_project) { Planner::ProjectService.new(user).call.result }
   let(:task) { Planner::CreateTaskService.new(user:, project: planner_project).call(subject: "Book train", day_part: :evening).result }
@@ -68,8 +57,8 @@ RSpec.describe Planner::CompleteTaskService do
     end
   end
 
-  context "when the workflow does not allow closing" do
-    let!(:workflows) { nil }
+  context "when the instance has no closed status" do
+    let!(:closed_status) { nil }
 
     it "fails with a message" do
       expect(subject).to be_failure

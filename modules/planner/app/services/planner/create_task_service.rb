@@ -36,17 +36,8 @@ module Planner
     end
 
     def call(subject:, day_part: nil, date: user.today, description: nil)
-      create_task(subject:, day_part:, date:, description:)
-        .on_success { |call| link_references(call.result) }
-    end
-
-    private
-
-    attr_reader :user, :project
-
-    def create_task(subject:, day_part:, date:, description:)
       WorkPackages::CreateService
-        .new(user:, contract_class: CreateTaskContract)
+        .new(user:)
         .call(project:,
               type: project.project_types.first.type,
               subject: subject.to_s.strip,
@@ -56,10 +47,8 @@ module Planner
               **DayPartField.find.attributes_for(day_part))
     end
 
-    def link_references(task)
-      (References.for(user, [task]).values.uniq - [task]).each do |work_package|
-        TaskLink.create!(user:, task:, work_package:)
-      end
-    end
+    private
+
+    attr_reader :user, :project
   end
 end

@@ -29,17 +29,16 @@
 #++
 
 module Planner
-  # The variant is found through the field, so renaming either in the administration keeps the
-  # Planner working. The owners' role is remembered in the module's settings.
+  # Creates the records behind to-dos once per instance and remembers them in the module's settings.
   class SetupService
-    Setup = Data.define(:variant, :role)
+    Setup = Data.define(:type, :role)
 
-    # Without "Add work packages", core keeps "My work" out of every create and move picker, so to-dos
-    # are only added in My planner (see CreateTaskContract). Without "Manage work package relations", a
-    # to-do cannot be related to a shared work package, which would reveal it there (see TaskLink).
+    # Without "Manage work package relations", a to-do cannot be related to a shared work package, which
+    # would reveal it there (see TaskLink).
     ROLE_PERMISSIONS = %i[
       view_project
       view_work_packages
+      add_work_packages
       edit_work_packages
       change_work_package_status
       delete_work_packages
@@ -48,6 +47,10 @@ module Planner
       add_work_package_attachments
       view_work_package_watchers
       export_work_packages
+      save_queries
+      manage_public_queries
+      show_board_views
+      manage_board_views
       view_meetings
       create_meetings
       edit_meetings
@@ -68,61 +71,40 @@ module Planner
         # Every user's planner shares these, so they are named in the instance's language rather than
         # in the language of whoever happens to open My planner first.
         I18n.with_locale(Setting.default_language) do
-          variant = existing_variant
-          (variant ? ServiceResult.success(result: variant) : create_variant)
-            .map { Setup.new(variant: it, role: role(it)) }
+          BuiltIn.unlock { ServiceResult.success(result: Setup.new(type:, role:)) }
         end
       end
     end
 
     private
 
-    def day_part_field
-      @day_part_field ||= WorkPackageCustomField.for_semantic_key(:day_part) || create_day_part_field
+    def type
+      Type.find_by(id: BuiltIn.type_id) || create_type
     end
 
-    def existing_variant
-      TypeVariant
-        .global
-        .non_default_variants
-        .joins(form_configuration: :custom_fields)
-        .find_by(custom_fields: { id: day_part_field.id })
-    end
+    def create_type
+      field = WorkPackageCustomField.for_semantic_key(:day_part) || create_day_part_field
 
-    def create_variant
-      type = Type.where(is_milestone: false).order(:position).first
-
-      create_form(type).bind do |form|
-        WorkPackageTypes::CreateVariantService
-          .new(user: User.system, type:)
-          .call(variant_name: I18n.t("planner.variant_name"), form_configuration_id: form.id)
+      Type.create!(name: available_name(Type, I18n.t("planner.type_name"))).tap do |type|
+        variant = type.default_variant
+        variant.form_configuration.custom_field_ids = [field.id]
+        BuiltIn.remember(type_id: type.id,
+                         workflow_id: variant.workflow_id,
+                         form_configuration_id: variant.form_configuration_id,
+                         day_part_field_id: field.id)
       end
     end
 
-    def create_form(type)
-      FormConfigurations::CreateService
-        .new(user: User.system)
-        .call(name: I18n.t("planner.form_name"), copy_from_id: type.default_variant.form_configuration_id)
-        .on_success { |call| call.result.custom_field_ids = call.result.custom_field_ids + [day_part_field.id] }
+    def role
+      existing = ProjectRole.find_by(id: BuiltIn.role_id)
+      return create_role unless existing
+
+      existing.tap { it.add_permission!(*(ROLE_PERMISSIONS - it.permissions)) }
     end
 
-    def role(variant)
-      ProjectRole.find_by(id: Setting.plugin_openproject_planner["role_id"]) || create_role(variant)
-    end
-
-    def create_role(variant)
+    def create_role
       ProjectRole.create!(name: available_name(Role, I18n.t("planner.role_name")), permissions: ROLE_PERMISSIONS)
-        .tap do |role|
-          copy_workflow(variant, role)
-          Setting.plugin_openproject_planner = Setting.plugin_openproject_planner.merge("role_id" => role.id)
-        end
-    end
-
-    # Status transitions are per role, so the owners can move their to-dos between the same statuses as
-    # project creators.
-    def copy_workflow(variant, role)
-      source = ProjectRole.in_new_project
-      Workflows::StatusTransition.copy(variant.workflow, source, [variant.workflow], [role]) if source
+        .tap { BuiltIn.remember(role_id: it.id) }
     end
 
     def create_day_part_field

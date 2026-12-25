@@ -33,6 +33,8 @@ module Planner::Patches::WorkPackagePatch
 
   included do
     singleton_class.prepend HiddenFromAdministrators
+
+    after_save :link_referenced_work_packages, if: :saved_change_to_subject?
   end
 
   module HiddenFromAdministrators
@@ -40,6 +42,16 @@ module Planner::Patches::WorkPackagePatch
       return super unless Planner::AdminAccess.restricted?(user)
 
       super.where.not(project_id: Project.personal_workspaces_closed_to(user))
+    end
+  end
+
+  private
+
+  def link_referenced_work_packages
+    return unless project&.personal_workspace? && User.current.logged?
+
+    (Planner::References.for(User.current, [self]).values.uniq - [self]).each do |work_package|
+      Planner::TaskLink.find_or_create_by!(user: User.current, task: self, work_package:)
     end
   end
 end

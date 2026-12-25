@@ -51,7 +51,7 @@ module Planner
       render_error(message: I18n.t("planner.errors.unavailable"), status: 422) unless planner_project
     end
 
-    # Like `authorize`, but in "My work" without making it the page's @project, which would put the
+    # Like `authorize`, but in "My space" without making it the page's @project, which would put the
     # layout into that project's context.
     def authorize_in_planner
       action = { controller: controller_path, action: action_name }

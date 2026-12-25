@@ -60,8 +60,11 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
       expect(page).to have_test_selector("planner-task-evening", text: "Book train to the offsite")
     end
 
-    context "when the user's role in My work cannot edit work packages" do
-      before { Member.find_by(project: planner_project, principal: user).roles.first.remove_permission!(:edit_work_packages) }
+    context "when the user's role in My space cannot edit work packages" do
+      before do
+        role = Member.find_by(project: planner_project, principal: user).roles.first
+        Planner::BuiltIn.unlock { role.remove_permission!(:edit_work_packages) }
+      end
 
       it "is forbidden" do
         expect { subject }.not_to change(WorkPackage, :count)
@@ -104,7 +107,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
                         roles: [create(:project_role, permissions: %i[view_work_packages])])
       end
 
-      it "offers to search open work packages outside My work, below the to-do's text" do
+      it "offers to search open work packages outside My space, below the to-do's text" do
         get(new_dialog_planner_tasks_path(date: "2026-10-20", day_part: :evening), headers:)
 
         expect(response).to have_http_status(:ok)
@@ -215,7 +218,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
       end
     end
 
-    context "for a work package outside My work" do
+    context "for a work package outside My space" do
       let(:task) { create(:work_package) }
 
       it "is not found" do
@@ -326,7 +329,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
       expect(response.body).to include('target="planner-upcoming-component"')
     end
 
-    context "for a work package outside My work" do
+    context "for a work package outside My space" do
       let!(:other) { create(:work_package) }
 
       it "is not found" do

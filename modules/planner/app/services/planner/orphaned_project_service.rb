@@ -29,7 +29,7 @@
 #++
 
 module Planner
-  # Deletes a user's "My work" project once its last member is gone, as when the user is deleted, so
+  # Deletes a user's "My space" project once its last member is gone, as when the user is deleted, so
   # their to-dos are not left behind.
   class OrphanedProjectService
     def initialize(member)

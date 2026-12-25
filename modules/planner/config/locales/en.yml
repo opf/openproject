@@ -47,6 +47,7 @@ en:
       name: "Day part"
     description: "Add your personal tasks as to-dos to your planner. Meetings you take part in are added to the view automatically."
     errors:
+      built_in: "This is part of My planner and can't be changed."
       cannot_close: "The workflow doesn't allow closing this task."
       cannot_reopen: "The workflow doesn't allow reopening this task."
       unavailable: "My planner is not available for you."
@@ -56,7 +57,6 @@ en:
       all: "All entries"
       meetings: "Meetings only"
       todos: "To-dos only"
-    form_name: "My work"
     mark_done: "Mark as done"
     mark_open: "Mark as not done"
     meeting: "Meeting"
@@ -84,7 +84,7 @@ en:
       description: "Only you can see these."
       planned: "Work on this work package"
       title: "Private tasks"
-    project_name: "My work"
+    project_name: "My space"
     quick_add:
       label: "New to-do"
       submit: "Add"
@@ -110,10 +110,10 @@ en:
     todos:
       one: "1 to-do"
       other: "%{count} to-dos"
+    type_name: "To-do"
     upcoming:
       non_working_day: "Non-working day"
       tomorrow: "Tomorrow"
-    variant_name: "My work"
     views:
       completed: "Completed"
       overdue: "Overdue"
