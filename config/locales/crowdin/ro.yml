@@ -3001,11 +3001,9 @@ ro:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Adaugă participant
-  button_add_menu_entry: Adaugă meniu
   button_add_non_working_time: Time off
   button_add_sub_item: Adaugă subelement
   button_add_sub_value: Add sub-value
-  button_add_watcher: Adaugă observator
   button_all_filters: All filters
   button_annotate: Adnotare
   button_apply: Aplică
@@ -3019,12 +3017,10 @@ ro:
   button_change_password: Modificare parolă
   button_check_all: Selectează tot
   button_clear: Șterge
-  button_click_to_reveal: Clic pentru a dezvălui
   button_close: Închide
   button_collapse_all: Restrângere totală
   button_complete: Finalizează
   button_configure: Configurare
-  button_configure_menu_entry: Configurează element meniu
   button_confirm: Confirm
   button_continue: Continuă
   button_copy: Copiază
@@ -3035,9 +3031,7 @@ ro:
   button_decline: Refuză
   button_delete: Șterge
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Șterge element meniu
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Ștergere observator %{name}
   button_disable: Disable
   button_download: Descărcare
   button_download_item: Download %{item}
@@ -3050,10 +3044,7 @@ ro:
   button_enable: Enable
   button_expand_all: Extindere totală
   button_favorite: Adaugă la favorite
-  button_filter: Filtrează
   button_finish_setup: Finish setup
-  button_generate: Generare
-  button_list: Listă
   button_lock: Blocare
   button_login: Autentificare
   button_manage_menu_entry: Configurare meniu
@@ -3063,7 +3054,6 @@ ro:
   button_next: Next
   button_print: Tipărește
   button_publish: Fă public
-  button_quote: Citare
   button_remove: Eliminare
   button_remove_member: Elimină membru
   button_remove_member_and_shares: Elimină membru și partajări
@@ -3081,7 +3071,6 @@ ro:
   button_rollback: Revenire la această versiune
   button_save: Salvează
   button_save_as: Salvează ca
-  button_save_back: Salvează și înapoi
   button_select: Select
   button_set_reminder: Setează memento
   button_show: Afişare
@@ -3097,7 +3086,6 @@ ro:
   button_unwatch: Nu mai urmări
   button_update: Actualizare
   button_upgrade: Actualizare
-  button_upload: Încarcă
   button_view: Vizualizare
   button_view_shared_work_packages: Vezi pachetele de lucru partajate
   button_watch: Monitorizare
@@ -3593,13 +3581,6 @@ ro:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Activ?
-  description_attachment_toggle: Afișare/Ascundere atașamente
-  description_autocomplete: 'Acest câmp utilizează completarea automată. În timp ce tastaţi titlul unui pachet de lucru, va fi afișată lista cu candidaţi posibili. Alegeți unul folosind săgețile şi selectaţi cu tab sau enter. Alternativ, puteți introduce direct numărul pachetului de lucru.
-
-    '
-  description_available_columns: Coloane disponibile
-  description_category_reassign: Alege categoria
   description_choose_project: Proiecte
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3608,24 +3589,9 @@ ro:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Ești aici: '
-  description_date_from: Introdu dată început
-  description_date_to: Introduceţi data de sfârşit
-  description_enter_number: Introduceţi numărul
-  description_enter_text: Introduceţi textul
   description_filter: Filtrează
-  description_filter_toggle: Afișează/ascunde filtre
   description_message_content: Conținutul mesajului
   description_my_project: Sunteţi membru
-  description_notes: Mențiuni
-  description_parent_work_package: Pachetul de lucru părinte
-  description_project_scope: Orizont de căutare
-  description_query_sort_criteria_attribute: Câmp de sortare
-  description_query_sort_criteria_direction: Direcția sortării
-  description_search: Câmp de căutare
-  description_select_work_package: Selectaţi pachetul de lucru
-  description_selected_columns: Coloane selectate
-  description_sub_work_package: Pachetul de lucru fiu
-  description_toc_toggle: Afișare/ascundere cuprins
   description_wiki_subpages_reassign: Alege noua pagină părinte
   direction: ltr
   doorkeeper:
@@ -3829,9 +3795,7 @@ ro:
       title: Enterprise Trial
   enumeration_activities: Activități de urmărire timp activate
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Stare raportată
   enumeration_work_package_priorities: Priorități pentru pachetele de lucru
   error_attribute_not_highlightable: 'Atributul (atributele) nu poate (pot) fi evidențiat(e): %{attributes}'
   error_auth_source_sso_failed: Autentificarea unică (SSO) pentru utilizatorul '%{value}' a eșuat
@@ -3849,28 +3813,19 @@ ro:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Un pachet de lucru atribuit la o versiune închisă nu poate fi redeschis
   error_can_not_unarchive_project: 'Acest proiect nu poate fi dezarhivat: %{errors}'
-  error_check_user_and_role: Alege un utilizator și un rol.
   error_code: Eroare %{code}
-  error_color_could_not_be_saved: Culoarea nu a putut fi salvată
   error_cookie_missing: Cookie-ul OpenProject lipseşte. Vă rugăm să verificați setările referitoare la cookies, această aplicație nu va funcţiona corespunzător fără acestea.
-  error_custom_option_not_found: Opțiunea nu există.
   error_enterprise_activation_user_limit: Contul dvs. nu a putut fi activat (limita utilizatorilor a fost atinsă). Contactați administratorul dvs. pentru a avea acces.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: Ediția Enterprise nu este activă. Domeniul token-ului Enterprise (%{actual}) nu se potrivește cu numele de gazdă al sistemului (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Nu s-a reușit ștergerea acestei intrări.
   error_in_dependent: 'Eroare la încercarea de a modifica un obiect dependent: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Eroare la încercarea de a crea un obiect dependent: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Valoare selectată invalidă.
   error_journal_attribute_not_present: Jurnalul nu conține atributul %{attribute}.
-  error_menu_item_not_created: Meniu nu a putut fi adăugat
-  error_menu_item_not_saved: Meniul nu a putut fi salvat
   error_migrations_are_pending: Instalarea OpenProject are migrări de baze de date în așteptare. Probabil că nu ați reușit să executați migrările la ultima actualizare. Vă rugăm să consultați ghidul de actualizare pentru a vă actualiza corect instalarea.
   error_migrations_visit_upgrade_guides: Vă rugăm să vizitați documentația ghidului nostru de actualizare
   error_must_be_project_member: trebuie să fie membru al proiectului
-  error_no_default_work_package_status: Nu există un status implicit al pachetelor de lucru. Verificați configurația ("Administrare -> Stări pachete de lucru").
-  error_no_type_in_project: Nu există un tip asociat cu proiectul. Verificați setările proiectului.
   error_omniauth_invalid_auth: Informațiile de autentificare returnate de la furnizorul de identitate nu erau valide. Vă rugăm să contactați administratorul dumneavoastră pentru ajutor suplimentar.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Înregistrarea prin intermediul unui furnizor de autentificare extern a expirat. Vă rugăm să încercaţi din nou.
@@ -3892,7 +3847,6 @@ ro:
 
     '
   error_work_package_id_not_found: Pachetul de lucru nu a fost găsit.
-  error_work_package_not_found_in_project: Pachetul de lucru nu a fost găsit sau nu aparține acestui proiect
   error_workflow_copy_source: Selectaţi un tip de sursă sau un rol
   error_workflow_copy_target: Selectați tipurile și rolurile țintă
   errors:
@@ -4209,11 +4163,9 @@ ro:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: ","
   general_csv_encoding: UTF-8
   general_csv_separator: ";"
   general_first_day_of_week: '1'
-  general_pdf_encoding: UTF-8
   general_text_No: Nu
   general_text_Yes: Da
   general_text_false: fals
@@ -4251,8 +4203,6 @@ ro:
       user_count: User count
     users:
       no_results_title_text: În acest moment nu există utilizatori care să facă parte din acest grup.
-  gui_validation_error: o eroare
-  gui_validation_error_plural: "%{count} erori"
   header:
     project_select_component:
       all_projects: Proiecte
@@ -4470,22 +4420,15 @@ ro:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Accesibilitate
   label_account: Cont
   label_actions: Acțiuni
   label_activate_user: Activați utilizatorul
   label_active: Activ
-  label_active_in_new_projects: Activ în proiecte noi
   label_activity: Activitate
-  label_add_another_file: Adaugă alt fișier
   label_add_column: Add columns
-  label_add_columns: Adaugă coloanele selectate
   label_add_edit_translations: Adaugă și editează traduceri
-  label_add_note: Adaugă notă
   label_add_project: Add project
   label_add_projects: Adaugă proiecte
-  label_add_related_work_packages: Adaugă pachet de lucru asociat
-  label_add_subtask: Adaugă sub-sarcină
   label_added: adăugat
   label_added_by: Adăugat de %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4498,36 +4441,21 @@ ro:
   label_ago: zile în urmă
   label_all: toate
   label_all_open_wps: Toate deschise
-  label_all_time: oricând
   label_all_uppercase: All
-  label_all_words: Toate cuvintele
-  label_always_visible: Afișat permanent
-  label_angular: AngularJS
   label_announcement: Anunţ
-  label_api_access_key: Cheie de acces API
-  label_api_access_key_created_on: Cheia de acces creată acum %{value}
   label_api_access_key_type: API
   label_api_doc: Documentație API
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Stare aplicată
-  label_archive_project: Arhivează proiect
   label_ascending: Crescător
-  label_assigned_to_me_work_packages: Pachete de lucru atribuite mie
-  label_associated_revisions: Revizii asociate
   label_attachment_plural: Atașamente
   label_attribute: Atribut
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: Atribute
   label_authentication: Autentificare
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Roluri globale disponibile
   label_available_project_attributes: Atribute proiect disponibile
-  label_available_project_forums: Forumuri disponibile
   label_available_project_repositories: Arhive disponibile
-  label_available_project_versions: Versiuni disponibile
-  label_available_project_work_package_categories: Categorii disponibile pachete de lucru
-  label_available_project_work_package_types: Tipuri disponibile pachete de lucru
   label_available_projects: Proiecte disponibile
   label_backtrace: Backtrace
   label_backup: Backup
@@ -4535,47 +4463,34 @@ ro:
   label_between: între
   label_blocked_by: blocat de
   label_blocks: blochează
-  label_blog: Blog
-  label_board_plural: Panouri
   label_boolean: Valoare logică
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Ramură
-  label_browse: Răsfoire
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Editare în masă a pachetelor de lucru selectate
   label_bundled: "(la pachet)"
   label_calculated_value: Calculated value
   label_calendar: Calendar
-  label_calendar_show: Afișare calendar
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendare și dăți
   label_change_parent: Modifică părinte
   label_change_password: Change password
   label_change_plural: Modificări
   label_change_properties: Modificare proprietăţi
-  label_change_status: Modificare stare
   label_change_status_of_user: 'Schimbă starea lui #{username}'
-  label_change_view_all: Vizualizare modificări
   label_changes_details: Detaliile modificărilor
   label_changeset_id: ID-ul setului de modificări
   label_changeset_plural: Seturi de modificări
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Bifare/debifare toate în coloană
-  label_check_uncheck_all_in_row: Bifare/debifare toate pe rând
   label_checked: bifat
-  label_child_element: Element copil
-  label_choices: Choices
   label_close_versions: Închidere versiuni complete
   label_closed: închis
   label_closed_work_packages: închis
-  label_collapse: Restrângere
   label_collapsed_click_to_show: S-a restrâns. Clic pentru a afișa
   label_color_plural: Culori
   label_columns: Coloane
-  label_comment_add: Adaugă un comentariu
   label_comment_added: Comentariu adăugat
-  label_comment_delete: Ştergere comentarii
   label_comment_plural: Comentarii
   label_commits_per_author: Încărcări pe autor
   label_commits_per_month: Încărcări pe lună
@@ -4583,7 +4498,6 @@ ro:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Finalizat
   label_configuration: configurație
-  label_confirmation: Confirmare
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: conţine
@@ -4592,9 +4506,6 @@ ro:
   label_continues_into_next_year: continuă în anul următor
   label_copied: copiat
   label_copy_project: Copiază proiect
-  label_copy_same_as_target: La fel ca destinația
-  label_copy_source: Sursă
-  label_copy_target: Destinație
   label_copy_workflow_from: Copiază flux de la
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4602,7 +4513,6 @@ ro:
   label_created_by: Creat de %{user}
   label_criteria: Criteria
   label_current_status: Stare actuală
-  label_current_version: Versiune actuală
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4614,35 +4524,25 @@ ro:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Pictogramă personalizată
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Golire tip
   label_custom_field_new: Câmp personalizat nou
   label_custom_field_plural: Câmpuri personalizate
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: Design
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Pictogramă touch personalizată
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Panou de control
   label_database_version: Versiunea PostgreSQL
   label_date: Data
   label_date_and_time: Data
   label_date_and_time_formats: Date and time formats
-  label_date_from: Din
   label_date_from_to: Din %{start} la %{end}
-  label_date_to: La
   label_dates: Date
   label_day: Zi
   label_day_plural: zile
   label_default: Implicit
-  label_defaults: Defaults
-  label_delete: Șterge
-  label_delete_project: Ștergeți proiectul
   label_delete_user: Șterge utilizator
   label_deleted: șters
   label_deleted_category: "(deleted category)"
@@ -4665,12 +4565,6 @@ ro:
   label_digital_accessibility: Accesibilitate digitală (DE)
   label_disabled: dezactivat
   label_disabled_uppercase: Dezactivat
-  label_display: Afișare
-  label_display_per_page: 'Pe pagină: %{value}'
-  label_display_used_statuses_only: Afişează doar stările folosite de acest tip
-  label_download: "%{count} Descărcare"
-  label_download_plural: "%{count} Descărcări"
-  label_downloads_abbr: D/L
   label_duplicate: duplicat
   label_duplicated_by: dublat de
   label_duplicates: dublează
@@ -4678,46 +4572,29 @@ ro:
   label_edit_x: 'Editare: %{x}'
   label_empty_element: "(gol)"
   label_enable_multi_select: Comutare selecție multiplă
-  label_enabled_project_activities: Activități de urmărire timp activate
-  label_enabled_project_custom_fields: Câmpuri personalizate activate
-  label_enabled_project_modules: Module activate
   label_end_date: Finish date
-  label_end_to_end: sfârșit la sfărșit
-  label_end_to_start: sfârșit la început
   label_enterprise: Acţiunile particularizate sunt o caracteristică a Ediţiei Enterprise
   label_enterprise_active_users: "%{current}/%{limit} numărul de utilizatori activi rezervați"
   label_enterprise_edition: Ediția Enterprise
   label_enterprise_support: Enterprise support
   label_enumeration_new: Valoare enumerare nouă
-  label_enumeration_value: Valoare enumerare
-  label_enumerations: Enumerări
-  label_environment: Mediu
   label_equals: este
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimări și progrese
   label_everywhere: Peste tot
   label_example: Exemplu
-  label_expand: Extindere
   label_expanded_click_to_collapse: Extinse. Clic pentru a restrânge
   label_experimental: Experimental
   label_export_plural: Exports
   label_export_to: 'Disponibil și în:'
   label_external_links: External links
-  label_f_hour: "%{value} oră"
   label_f_hour_plural: "%{value} ore"
   label_favorite: Favorit
-  label_feed_plural: Fluxuri
-  label_feeds_access_key: Cheie de acces RSS
-  label_feeds_access_key_created_on: Cheia de acces RSS a fost creată acum %{value}
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Fișiere
-  label_filter: Filtre
   label_filter_add: Adaugă filtru
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Filtre
-  label_filters_toggle: Arată/ascunde filtre
   label_float: Număr real
   label_folder: Dosar
   label_follows: urmează după
@@ -4725,14 +4602,9 @@ ro:
   label_formula: Formulă
   label_forum_new: Forum nou
   label_forum_plural: Forumuri
-  label_forum_sticky: Lipicios
-  label_forums_locked: Blocat
   label_function_plural: Functions
-  label_gantt_chart: Grafic Gantt
   label_gantt_chart_plural: Diagrame Gantt
   label_general: General
-  label_generate_key: Generare cheie
-  label_git_path: Calea catre directorul .git
   label_global: Global
   label_global_modules: Global modules
   label_global_roles: Roluri globale
@@ -4746,22 +4618,12 @@ ro:
   label_group_new: Grupare nouă
   label_group_plural: Grupuri
   label_help: Asistenţă
-  label_here: aici
-  label_hide: Ascunde
   label_hierarchy: Ierarhie
   label_hierarchy_leaf: Frunză de ierarhie
   label_history: Istoric
   label_home: Pagina de start
   label_i_am_member: I am member
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Revocă
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: Importă
   label_in: în
   label_in_less_than: în mai puțin de
@@ -4772,7 +4634,6 @@ ro:
   label_includes: Include
   label_incoming_emails: E-mailuri primite
   label_incomplete: Incomplet
-  label_index_by_date: Indexare după dată
   label_index_by_title: Indexare după titlu
   label_information: Informație
   label_information_plural: Informații
@@ -4785,28 +4646,16 @@ ro:
   label_internal: Intern
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Invitație
   label_invite_user: Invită utilizator
   label_jira_import: Jira Migrator
   label_journal: Jurnal
-  label_journal_diff: Comparare descriere
-  label_jump_to_a_project: Salt la un proiect...
   label_keyword_plural: Cuvinte cheie
   label_label_plural: Labels
-  label_language: Limbă
   label_languages: Languages
-  label_last_activity: Ultima activitate
   label_last_change_on: Ultima modificare
-  label_last_changes: ultimele %{count} modificări
-  label_last_login: Ultima autentificare
-  label_last_month: luna trecută
-  label_last_n_days: ultimele %{count} zile
   label_last_week: săptămâna trecută
-  label_latest_revision: Ultima revizie
-  label_latest_revision_plural: Ultimele revizii
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: Autentificare LDAP
   label_learn_more: Aflați mai multe
   label_less_or_equal: "<="
   label_less_than_ago: acum mai puțin de zile
@@ -4818,7 +4667,6 @@ ro:
   label_locale_based: Use default for user locale
   label_lock_user: Blocați utilizatorul
   label_locked: blocat
-  label_logged_as: Autentificat ca
   label_login: Autentificare
   label_logout: Deconectare
   label_main_menu: Meniu lateral
@@ -4828,16 +4676,12 @@ ro:
   label_managed_repositories_vendor: Gestionare arhive %{vendor}
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Dimensiunea maximă
   label_me: eu
   label_member_all_admin: "(Toate rolurile datorită statutului de administrator)"
-  label_member_new: Membru nou
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Membri
-  label_membership_added: Membru adăugat
   label_membership_plural: Membri
-  label_membership_updated: Membru actualizat
   label_menu: Meniu
   label_menu_badge:
     alpha: alfa
@@ -4847,29 +4691,18 @@ ro:
   label_message: Mesaj
   label_message_last: Ultimul mesaj
   label_message_plural: Mesaje
-  label_message_posted: Mesaj adăugat
   label_minute_plural: minute
-  label_missing_api_access_key: Cheie de acces API lipsă
-  label_missing_feeds_access_key: Cheie de acces RSS lipsă
   label_missing_or_hidden_custom_option: "(valoare lipsă sau lipsă permisiunilor de acces)"
-  label_modification: "%{count} modificare"
   label_modified: modificat
   label_module_plural: Module
-  label_modules: Module
-  label_modules_and_plugins: Module și Plugin-uri
   label_month: Luna
-  label_months_from: luni de la
   label_more: Mai mult
   label_more_information: Mai multe informații
   label_more_than_ago: acum mai mult de zile
   label_move_column_left: Mută coloana la stânga
   label_move_column_right: Mută coloana la dreapta
-  label_move_work_package: Mutare pachet de lucru
   label_my_account: Setări cont
-  label_my_account_data: Datele din contul meu
   label_my_activity: Activitatea mea
-  label_my_avatar: My avatar
-  label_my_queries: Interogările mele
   label_my_security: Security
   label_my_time: My time
   label_name: Nume
@@ -4877,14 +4710,10 @@ ro:
   label_new: Nou
   label_new_features: Caracteristici noi
   label_new_statuses_allowed: Setări noi permise
-  label_news_added: Noutăți adăugate
-  label_news_comment_added: Comentariu adăugat la noutăți
   label_news_edit: Editare noutăți
-  label_news_latest: Ultimele noutăți
   label_news_new: Adaugă noutăți
   label_news_plural: Noutăți
   label_news_singular: Noutăţi
-  label_news_view_all: Afișează toate știrile
   label_next: Înainte
   label_next_day: Ziua următoare
   label_next_month: Luna următoare
@@ -4900,8 +4729,6 @@ ro:
   label_no_time: Nici un timp urmărit
   label_nobody: nimeni
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: niciunul
@@ -4917,7 +4744,6 @@ ro:
   label_open: deschis
   label_open_menu: Deschidere meniu
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: deschise
   label_openproject_website: Site-ul OpenProject
   label_operator_all: nu este gol
   label_operator_equals_all: este (ȘI)
@@ -4925,7 +4751,6 @@ ro:
   label_operator_none: este gol
   label_operator_plural: Operators
   label_operator_shared_with_user_any: oricare
-  label_optional_description: Descriere
   label_options: Opțiuni
   label_other: Altele
   label_overall_activity: Activitate globală
@@ -4944,24 +4769,19 @@ ro:
   label_password_rule_special: Caractere speciale
   label_password_rule_uppercase: Majuscule
   label_past: Past
-  label_path_encoding: Codificare cale
   label_people: Persoane
   label_per_page: 'Per pagină:'
   label_percent_complete: "% finalizat"
   label_permissions: Drepturi
   label_permissions_report: Raport drepturi
-  label_personalize_page: Personalizare pagină
   label_placeholder_user_new: Utilizator placeholder nou
   label_placeholder_user_plural: Utilizatori de tip Placeholder
-  label_planning: Planificare
-  label_please_login: Te rog să te autentifici
   label_plugins: Module
   label_portfolio: Portofoliu
   label_portfolio_new: Portofoliu nou
   label_portfolio_plural: Portofolii
   label_precedes: precede
   label_preferences: Preferinţe
-  label_preview: Previzualizare
   label_preview_not_available: Preview not available
   label_previous: Înapoi
   label_previous_day: Ziua precedentă
@@ -4982,60 +4802,39 @@ ro:
   label_project_attribute_manage_link: Gestionează atribute proiect
   label_project_attribute_plural: Atribute proiect
   label_project_attributes_plural: Atribute proiect
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: Trimitere notificări e-mail în timpul copierii proiectului
-  label_project_count: Număr total de proiecte
-  label_project_custom_field_plural: Atribute proiect
-  label_project_default_type: Tip gol permis
-  label_project_hide_details: Ascunde detaliile proiectului
   label_project_hierarchy: Ierarhie de proiecte
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Ultimele proiecte
   label_project_life_cycle: Ciclul de viață proiect
   label_project_list_plural: Listă proiecte
   label_project_mappings: Proiecte
   label_project_new: Proiect nou
   label_project_plural: Proiecte
   label_project_settings: Setările proiectului
-  label_project_show_details: Arată detaliile proietului
   label_project_storage_plural: Stocuri de fișiere
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Vizualizează toate proiectele
   label_projects_disk_usage_information: "%{count} proiecte care utilizează %{used_disk_space} spațiu pe disc"
   label_projects_menu: Proiecte
-  label_public_projects: Proiecte publice
   label_punctuation: Punctuation
-  label_query_new: Interogare nouă
-  label_query_plural: Interogări personalizate
-  label_read: Citeşte...
   label_read_documentation: Citește documentația
   label_register: Creează cont nou
-  label_register_with_developer: Înregistrare ca programator
-  label_registered_on: Înregistrat pe
   label_related_work_packages: Pachete de lucru asociate
   label_relates: asociat cu
   label_relates_to: asociat cu
   label_relation_actions: Acțiuni relație
   label_relation_delete: Ștergere relație
   label_relation_edit: Edit relation
-  label_relation_new: Relație nouă
   label_release_notes: Note privind lansarea noii versiuni
   label_remaining_work: Muncă rămasă
   label_remove_column: Elimină coloana
-  label_remove_columns: Elimină coloane selectate
   label_renamed: redenumit
   label_reply_plural: Răspunsuri
-  label_report: Raportare
   label_report_bug: Raportare defect
   label_report_plural: Rapoarte
   label_reported_work_packages: Pachete de lucru raportate
-  label_reporting: Raportare
-  label_reporting_plural: Raportări
   label_repository: Repo
   label_repository_plural: Repo-uri
-  label_repository_remove: Remove repository
-  label_repository_root: Rădăcina repo-ului
   label_request_submission: Request submission
   label_required: obligatoriu
   label_required_disk_storage: Spațiu pe disc necesar
@@ -5047,8 +4846,6 @@ ro:
   label_revision_plural: Revizii
   label_roadmap: Planificare
   label_roadmap_due_in: Scadent în %{value}
-  label_roadmap_edit: Editare planificare %{name}
-  label_roadmap_no_work_packages: Nu există pachete de lucru pentru această versiune
   label_roadmap_overdue: "%{value} întârziere"
   label_role_and_permissions: Roluri și permisiuni
   label_role_grantable: Grantable role
@@ -5058,7 +4855,6 @@ ro:
   label_role_search: Atribuirea rolului noilor membri
   label_role_type: Tip
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Derulează la stânga
   label_scroll_right: Derulează la dreapta
   label_search: Căutare
@@ -5087,8 +4883,6 @@ ro:
   label_sorted_by: sortate după %{value}
   label_spent_time: Timp consumat
   label_stack: Stack
-  label_start_to_end: început la sfârșit
-  label_start_to_start: început la început
   label_starts_with: starts with
   label_statistics: Statistici
   label_status: Stare
@@ -5103,23 +4897,17 @@ ro:
   label_subproject: Subproiect
   label_subproject_add: Adaugă subproiect
   label_subproject_plural: Subproiecte
-  label_subtask_plural: Sub-activități
   label_summary: Rezumat
   label_system: Sistem
   label_system_or_language_default: Use system or language based default
   label_system_settings: Setări sistem
-  label_system_storage: Informații privind stocarea
   label_table_of_contents: Cuprins
   label_tag: Etichetă
-  label_team_planner: Planificare echipă
   label_template: Șablon
   label_templates: Templates
   label_text: Text lung
-  label_this_month: luna curentă
   label_this_week: săptămâna curentă
-  label_this_year: anul curent
   label_time: Timp
-  label_time_entry_activity_plural: Activități timp consumat
   label_time_entry_plural: Timp consumat
   label_timer_since: Început la %{time}
   label_title: Titlu
@@ -5129,7 +4917,6 @@ ro:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Azi
-  label_token_version: Token Version
   label_top_menu: Meniul de sus
   label_topic_plural: Subiecte
   label_total: Total
@@ -5138,14 +4925,10 @@ ro:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Tip nou
   label_type_plural: Tipuri
-  label_ui: Interfaţa cu utilizatorul
   label_upcoming: Upcoming
   label_updated_time: Actualizat acum %{value}
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Actualizat de %{author} acum %{age}
   label_upgrade_guides: Ghiduri de actualizare
-  label_used_by: Folosit de
-  label_used_by_types: Folosit/ă/e de tipurile
   label_used_in_projects: Folosit/ă/e în proiectele
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Utilizatori și permisiuni
@@ -5175,47 +4958,29 @@ ro:
   label_view_all_revisions: Cu toate reviziile
   label_view_diff: Afișare diferențe
   label_view_mode_switcher: Schimbă vizualizarea
-  label_view_revisions: Afișare revizii
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Pachete de lucru urmărite
   label_week: Săptămână
   label_weighted_item_list: Weighted list
   label_what_is_this: Discutați cu noi?
   label_widget_new: Widget nou
-  label_wiki_content_added: Pagină wiki adăugată
-  label_wiki_content_updated: Pagină wiki actualizată
   label_wiki_dont_show_menu_item: Pagină wiki ascunsă în navigarea proiectului
-  label_wiki_edit: Editare wiki
   label_wiki_edit_plural: Modificări wiki
-  label_wiki_navigation: Navigare wiki
-  label_wiki_page_attachments: Atașamentele paginilor Wiki
   label_wiki_page_id: ID-ul paginii Wiki
   label_wiki_page_plural: Pagini wiki
   label_wiki_page_versions: Versiuni pagină Wiki
-  label_wiki_show_index_page_link: Afișare submeniu 'Cuprins'
   label_wiki_show_menu_item: Afișare ca meniu în navigarea proiectului
-  label_wiki_show_new_page_link: Afișează submeniu 'Creează pagină copil'
-  label_wiki_start: Pagina de start
   label_wiki_toc: Cuprins
   label_wiki_toc_empty: Cuprinsul este gol, deoarece nu există rubrici.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Muncă
   label_work_package: Pachet de lucru
-  label_work_package_attachments: Anexe la pachetul de lucru
   label_work_package_category_new: Categorie nouă
   label_work_package_category_plural: Categorii pachete de lucru
   label_work_package_comments: Work package comments
-  label_work_package_edit: Editare pachet de lucru %{name}
-  label_work_package_hierarchy: Ierarhia pachetelor de lucru
   label_work_package_new: Pachet de lucru nou
   label_work_package_plural: Pachete de lucru
   label_work_package_status_new: Stare nouă
-  label_work_package_status_plural: Setări pachete de lucru
-  label_work_package_tracking: Urmărire pachete de lucru
   label_work_package_types: Tipuri pachete de lucru
-  label_work_package_view_all: Toate pachetele de lucru
-  label_workflow: Flux de lucru
   label_workflow_copy: Copiază fluxul de lucru
   label_workflow_plural: Fluxuri de lucru
   label_workflow_summary: Workflow summary
@@ -5361,7 +5126,6 @@ ro:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: Eroare la execuția macro-ului %{macro_name}
-  macro_unavailable: Macro-ul %{macro_name} nu poate fi afișat.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5471,12 +5235,10 @@ ro:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Token-ul anterior nu mai este valid.
   mail_body_backup_token_reset_admin_info: Token-ul de backup pentru utilizatorul '%{user}' a fost resetat.
   mail_body_backup_token_reset_user_info: Token-ul backup a fost resetat.
   mail_body_backup_token_warning: Dacă nu ai fost tu, conectează-te la OpenProject imediat și resetează-l din nou.
   mail_body_backup_waiting_period: Noul token va fi activat în %{hours} ore.
-  mail_body_group_reminder: '%{count} pachetul (pachetele) de lucru care sunt atribuite grupului "%{group}" trebuie depuse în următoarele %{days} zile:'
   mail_body_incoming_email_error: E-mailul trimis la OpenProject nu a putut fi procesat.
   mail_body_incoming_email_error_in_reply_to: La %{received_at} %{from_email} a scris
   mail_body_incoming_email_error_logs: Jurnale
@@ -5491,7 +5253,6 @@ ro:
     <br />
     Dacă ai orice întrebări suplimentare, consultă documentația noastră (%{documentation_link}) sau contactează administratorul.
   mail_body_register_user: Dragă %{name},
-  mail_body_reminder: "%{count} pachete de lucru care vă sunt atribuite au scadență în următoarele %{days} zile:"
   mail_body_wiki_page_added: Pagina de wiki '%{id}' a fost adăugată de %{author}.
   mail_body_wiki_page_updated: Pagina wiki '%{id}' a fost actualizată de %{author}.
   mail_member_added_project:
@@ -5847,8 +5608,6 @@ ro:
   noscript_learn_more: Află mai multe
   note: Notă
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Nimic de previzualizat
-  notice_accessibility_mode: Modul accesibilitate poate fi activat în contul tău [settings](url).
   notice_account_activated: Contul a fost activat. Vă puteți autentifica acum.
   notice_account_already_activated: Contul a fost activat deja.
   notice_account_invalid_credentials: Utilizator sau parolă invalide
@@ -5863,7 +5622,6 @@ ro:
   notice_account_pending: Contul dumneavoastră a fost creat și așteaptă aprobarea administratorului.
   notice_account_register_done: Contul a fost creat cu succes. Pentru a-l activa dați clic pe link-ul primit prin e-mail.
   notice_account_registered_and_logged_in: Bun venit, contul a fost activat. Sunteți autentificat.
-  notice_account_unknown_email: Utilizator necunoscut.
   notice_account_update_failed: Setările contului nu au putut fi salvate. Vă rugăm să verificați datele din cont.
   notice_account_updated: Contul a fost actualizat cu succes.
   notice_account_wrong_password: Parolă greşită
@@ -5880,8 +5638,6 @@ ro:
   notice_deletion_scheduled: Ștergerea a fost programată și se efectuează în mod asincron.
   notice_email_error: A apărut o eroare la trimiterea mail-ului (%{value})
   notice_email_sent: A fost trimis un e-mail la %{value}
-  notice_failed_to_save_members: 'Nu au putut fi salvați membrii: %{errors}.'
-  notice_failed_to_save_work_packages: 'Nu au putut fi salvate %{count} pachete de lucru din %{total} selectate: %{ids}.'
   notice_file_not_found: Pagina pe care doriți să o accesați nu există sau a fost ștearsă.
   notice_forced_logout: Ați fost deconectat automat după %{ttl_time} minute fără activitate.
   notice_internal_server_error: A apărut o eroare pe pagina pe care aţi încercat să o accesaţi. Dacă veţi continua să experimentați probleme vă rugăm să contactaţi administratorul %{app_title} pentru asistenţă.
@@ -5893,7 +5649,6 @@ ro:
   notice_locking_conflict_warning: Această pagină a fost actualizată de altcineva. Pentru a nu pierde editările, copiază-le local și reîncarcă pentru a vizualiza versiunea actualizată.
   notice_logged_out: Ați fost deconectat.
   notice_member_added: "%{name} a fost adăugat în proiect."
-  notice_member_deleted: "%{user} a fost eliminat din proiect și șters."
   notice_member_removed: "%{user} a fost eliminat din proiect."
   notice_members_added: A adăugat %{number} utilizatori la proiect.
   notice_no_principals_found: Nu a fost găsit niciun rezultat.
@@ -5907,7 +5662,6 @@ ro:
   notice_principals_found_single: |-
     Există un singur rezultat
      Tab pentru a-l concentra.
-  notice_project_not_deleted: Proiectul nu a fost şters.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6399,7 +6153,6 @@ ro:
       archived: Portofolii arhivate
       favorited: Portofolii preferate
       my: Portofoliile mele
-  present_access_key_value: "%{key_name} tău/ta este: %{value}"
   priorities:
     edit:
       priority_color_text: |
@@ -6976,7 +6729,6 @@ ro:
   scheduling:
     automatic: setează la Automat
     manual: setează la Manual
-  search_input_placeholder: Caută ...
   setting_accessibility_mode_for_anonymous: Activează modul de accesibilitate pentru utilizatorii anonimi
   setting_activity_days_default: Zile afișate în lista de activități a proiectului
   setting_after_first_login_redirect_url: First login redirect
@@ -7582,15 +7334,11 @@ ro:
     array:
       sentence_connector: și
       skip_last_comma: fals
-  text_access_token_hint: Tichetele de acces permit aplicaţiilor externe accesul la resurse din OpenProject.
   text_analyze: 'Continuare analiză: %{subject}'
   text_are_you_sure: Sunteți sigur?
-  text_are_you_sure_continue: Sigur dorești să continui?
-  text_are_you_sure_with_children: Doriți ștergerea pachetului de lucru și a tuturor pachetelor fii?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Ștergerea acestei faze va șterge și utilizarea sa în toate proiectele. Ești sigur că vrei să faci asta?
   text_assign_to_project: Alocare la proiect
-  text_caracters_maximum: maximum %{count} caractere.
   text_caracters_minimum: Trebuie să aibă cel putin %{count} caractere.
   text_comma_separated: Sunt permise valori multiple (separate prin virgulă).
   text_comment_wiki_page: 'Comentează la pagina wiki: %{page}'
@@ -7615,22 +7363,14 @@ ro:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'Această pictogramă este afișată în fereastra/fila browserului lângă titlul site-ului. Aceasta trebuie să aibă dimensiunea de 32px pe 32px, să fie în format PNG și fundalul să fie transparent.
-
-    '
   text_custom_field_hint_activate_per_project: 'Când utilizezi câmpuri personalizate: Reține că fiecare câmp personalizat trebuie activat individual în cadrul fiecărui proiect.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Câmpurile personalizate trebuie să fie activate pentru fiecare pachet de lucru și pentru fiecare proiect.
 
     '
-  text_custom_field_possible_values_info: O linie pentru fiecare valoare
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Baza de date permite TSVector (opțional)
   text_default_administrator_account_changed: Contul de administrator implicit a fost schimbat
-  text_default_encoding: 'Implicit: UTF-8'
   text_destroy: Șterge
   text_destroy_what_to_do: Ce vrei să faci?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7645,19 +7385,14 @@ ro:
   text_form_configuration: 'Puteți personaliza ce câmpuri vor fi afișate în formularele pachetelor de lucru. Puteți grupa în mod liber câmpurile pentru a reflecta nevoile domeniului dumneavoastră.
 
     '
-  text_form_configuration_required_attribute: Atributul este marcat drept necesar, acesta va fi vizibil permanent
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Text simplu
-  text_git_repo_example: un repo gol local (ex /gitrepo, c:\gitrepo)
   text_hint_date_format: Introduceţi o dată sub forma AAAA-LL-ZZ. Alte formate pot fi modificate în valori nedorite.
   text_hint_disable_with_0: 'Atenție: Dezactivare cu valoarea 0'
-  text_hours_between: Între %{min} şi %{max} ore.
-  text_journal_added: "%{label} %{value} adăugat"
   text_journal_attachment_added: "%{label} %{value} adăugat ca atașament"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} actualizat"
   text_journal_changed_plain: "%{label} schimbat din %{old} %{linebreak}în %{new}"
   text_journal_changed_with_diff: "%{label} modificat (%{link})"
   text_journal_deleted: "%{label} șters (%{old})"
@@ -7672,32 +7407,17 @@ ro:
   text_journal_set_to: "%{label} setată la %{value}"
   text_journal_set_with_diff: "%{label} setată (%{link})"
   text_latest_note: 'Ultimul comentariu este: %{note}'
-  text_length_between: Lungime între %{min} şi %{max} de caractere.
   text_line_separated: Sunt permise valori multiple (un rând pentru fiecare valoare).
-  text_load_default_configuration: Încărcare configurația implicită
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Nu există tichete de acces care pot fi configurate.
-  text_no_configuration_data: |-
-    Rolurile, tipurile, stările pachetelor de lucru și fluxul de lucru nu au fost configurate încă.
-    Este recomandat să încărcați configurația implicită. Veți putea să o modificați după ce e încărcată.
   text_no_notes: Nu sunt comentarii disponibile pentru acest pachet de lucru.
   text_no_roles_defined: Nu există roluri definite.
   text_notice_security_badge_displayed_html: 'Notă: dacă este activată, aceasta va afișa o insignă cu starea instalării în fereastra <a href="%{information_panel_path}">%{information_panel_label}</a> panoul de administrare și pe pagina principală. Aceasta este afișată numai pentru administratori. <br/> Insigna va verifica versiunea curentă a OpenProject în raport cu baza de date oficială a versiunilor OpenProject pentru a alerta cu privire la orice actualizări sau vulnerabilități cunoscute. Pentru mai multe informații despre ce oferă verificarea, ce date sunt necesare pentru a furniza actualizările disponibile și cum să dezactivezi această verificare, te rog să vizitezi <a href="%{more_info_url}">documentația de configurare</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Atenție: Afişarea unui număr mai mare de 100 de articole pe pagină poate creşte durata de încărcare.'
-  text_own_membership_delete_confirmation: "Sunteţi cale de a elimina unele sau toate permisiunile şi e posibil să nu mai puteți edita acest proiect după aceea. \nSunteţi sigur că doriţi să continuaţi?"
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Se poate scrie în directorul de resurse pentru module
-  text_powered_by: Propulsat de %{link}
-  text_project_custom_field_html: 'Ediția Enterprise va adăuga aceste add-on-uri suplimentare pentru câmpurile personalizate ale proiectelor: <br> <ul> <li><b>Adăugă câmpuri personalizate pentru proiecte la lista de proiecte pentru a crea o vizualizare a portofoliului de proiecte</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Doar litere mici (a-z), numere, cratime şi linii de subliniere sunt permise, trebuie să înceapă cu o literă mică.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Reatribuire la pachetul de lucru:'
   text_regexp_multiline: 'Formula regex este aplicată într-un mod multilinie - de exemplu: ^---\s+'
@@ -7709,34 +7429,21 @@ ro:
   text_status_changed_by_changeset: Aplicat prin editarea %{value}.
   text_table_difference_description: În acest tabel este prezentat un singur %{entries}. Puteți vizualiza diferența dintre oricare două intrări selectând mai întâi casetele de selectare corespunzătoare din tabel. Când faceți clic pe butonul de sub tabel, se afișează diferențele.
   text_time_logged_by_changeset: Aplicat prin editarea %{value}.
-  text_tip_work_package_begin_day: pachet de lucru care începe în această zi
-  text_tip_work_package_begin_end_day: pachet de lucru care începe sau se termină în această zi
-  text_tip_work_package_end_day: pachet de lucru care se termină în această zi
-  text_type_no_workflow: Nu există flux de lucru definit pentru acest tip
-  text_unallowed_characters: Caractere nepermise
   text_user_invited: Utilizatorul a fost invitat şi este în curs de înregistrare.
   text_user_wrote: "%{value} a scris:"
-  text_warn_on_leaving_unsaved: Pachetul de lucru conține text nesemnat care va fi pierdut dacă părăsiți această pagină.
-  text_wiki_destroy_confirmation: Sunteți sigur că doriți să ștergeți acest wiki şi a întregului conținut?
   text_wiki_page_comment_caption: Aceasta va fi vizibilă doar în istoricul wiki.
   text_wiki_page_comment_placeholder: Ai schimbat ceva? Adaugă un comentariu
   text_wiki_page_destroy_children: Ștergere pagini fii și a tuturor descendenților
   text_wiki_page_destroy_question: Această pagină are %{descendants} pagini fii și descendenți. Ce doriți să faceți?
   text_wiki_page_nullify_children: Păstrare pagini fii ca pagini rădăcină
   text_wiki_page_reassign_children: Reatribuire pagini fii la această pagină părinte
-  text_work_package_added: Pachetul de lucru %{id} a fost adăugat de către %{author}.
   text_work_package_category_destroy_assignments: Eliminare alocare categorii
   text_work_package_category_destroy_question: Există pachete de lucru (%{count}) atribuite acestei categorii. Cum vrei să procedezi?
   text_work_package_category_reassign_to: Reditribuire pachete de lucru la această categorie
-  text_work_package_updated: Pachetul de lucru %{id} a fost actualizat de către %{author}.
   text_work_package_watcher_added: Ați fost adăugat ca observator la pachetul de lucru %{id} de către %{watcher_changer}.
   text_work_package_watcher_removed: Ați fost eliminat de către %{watcher_changer} de la observatorii pachetului de lucru %{id}.
-  text_work_packages_destroy_confirmation: Sunteți sigur că doriți ștergerea pachetelor de lucru selectate?
   text_work_packages_ref_in_commit_messages: Referențiere și rezolvare a pachetelor de lucru în mesajele de încărcare
-  text_workflow_edit: Selectați un rol și un tip pentru a modifica fluxul de lucru
   text_wrote: wrote
-  text_zoom_in: Mărire
-  text_zoom_out: Micșorare
   themes:
     dark: Dark
     light: Luminos
@@ -7757,7 +7464,6 @@ ro:
     show: Afișare interval
     start: de la
   title_enterprise_upgrade: Actualizați pentru a debloca mai mulți utilizatori.
-  title_remove_and_delete_user: Eliminaţi utilizatorul invitat din proiect şi ştergeţi-l.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8423,7 +8129,6 @@ ro:
       no_results_title_text: În acest moment nu există pachete de lucru alocate acestei versiuni.
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: Avertizare
-  warning_attachments_not_saved: Nu au putut fi salvate %{count} fișiere.
   warning_bar:
     hostname_mismatch:
       text_html: 'Aplicația dvs. rulează cu setările pentru numele de gazdă setate la <code>%{set_hostname}</code>, dar cererea este un <code>%{actual_hostname}</code> nume de gazdă. Acest lucru va duce la erori! Accesați <a href="%{setting_path}">System settings (Setări de sistem</a> ) și modificați setarea "Host name" (Nume gazdă) pentru a corecta acest lucru.
@@ -8438,7 +8143,6 @@ ro:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     E-mailul de activare a expirat. Ți-am trimis unul nou la %{email}.
     Vă rugăm să faceți clic pe linkul din interiorul acestuia pentru a vă activa contul.
@@ -8458,7 +8162,6 @@ ro:
     page_not_editable_index: Pagina solicitată nu există (încă). Ați fost redirecționat către indexul tuturor paginilor wiki.
     print_hint: Aceasta va afișa conținutul acestei pagini wiki fără bare de navigare.
   wiki_menu_item_delete_not_permitted: Meniul wiki pentru ultima pagină wiki nu poate fi șters.
-  wiki_menu_item_for: Meniu pentru pagina wiki "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Șterge doar meniul principal wiki. Va trebui să alegi o altă pagină wiki pentru care se va genera meniul principal. Dacă vrei să ștergi wiki-ul, modulul corespunzător poate fi dezactivat de către administratorii de proiect.
 
     '

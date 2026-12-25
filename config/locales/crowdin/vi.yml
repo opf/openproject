@@ -2727,11 +2727,9 @@ vi:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Thêm thành viên
-  button_add_menu_entry: Thêm mục trình đơn
   button_add_non_working_time: Time off
   button_add_sub_item: Thêm mục phụ
   button_add_sub_value: Add sub-value
-  button_add_watcher: Thêm người theo dõi
   button_all_filters: All filters
   button_annotate: Chú giải
   button_apply: Áp dụng
@@ -2745,12 +2743,10 @@ vi:
   button_change_password: Thay đổi mật khẩu
   button_check_all: Đánh dấu tất cả
   button_clear: Xóa
-  button_click_to_reveal: Chọn để xem
   button_close: Đóng
   button_collapse_all: Thu gọn tất cả
   button_complete: Hoàn thành
   button_configure: Thiết lập
-  button_configure_menu_entry: Cấu hình các mục trình đơn
   button_confirm: Xác nhận
   button_continue: Tiếp tục
   button_copy: Sao chép
@@ -2761,9 +2757,7 @@ vi:
   button_decline: Từ chối
   button_delete: Xoá
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Xóa mục trình đơn
   button_delete_permanently: Xóa vĩnh viễn
-  button_delete_watcher: Xóa watcher %{name}
   button_disable: vô hiệu hóa
   button_download: Tải
   button_download_item: Download %{item}
@@ -2776,10 +2770,7 @@ vi:
   button_enable: Kích hoạt
   button_expand_all: Mở rộng tất cả
   button_favorite: Thêm vào mục yêu thích
-  button_filter: bộ lọc
   button_finish_setup: Hoàn tất thiết lập
-  button_generate: Tạo
-  button_list: Danh sách
   button_lock: Khóa
   button_login: Đăng nhập
   button_manage_menu_entry: Cấu hình các mục trình đơn
@@ -2789,7 +2780,6 @@ vi:
   button_next: Next
   button_print: In
   button_publish: Công khai
-  button_quote: Trích dẫn
   button_remove: Xoá
   button_remove_member: Xóa thành viên
   button_remove_member_and_shares: Xóa thành viên và chia sẻ
@@ -2807,7 +2797,6 @@ vi:
   button_rollback: Quay trở lại phiên bản này
   button_save: Lưu
   button_save_as: Lưu dưới dạng
-  button_save_back: Lưu và trở lại
   button_select: chọn
   button_set_reminder: Đặt lời nhắc
   button_show: Hiện
@@ -2823,7 +2812,6 @@ vi:
   button_unwatch: Ngừng theo dõi
   button_update: Cập Nhật
   button_upgrade: Nâng cấp
-  button_upload: Tải lên
   button_view: Khung nhìn
   button_view_shared_work_packages: Xem các gói công việc được chia sẻ
   button_watch: Theo dõi
@@ -3275,13 +3263,6 @@ vi:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Đang hoạt động?
-  description_attachment_toggle: Hiển thị/ẩn các đính kèm
-  description_autocomplete: 'Trường này sử dụng tính năng tự động hoàn thành. Trong khi nhập tiêu đề của gói công việc, bạn sẽ nhận được danh sách các ứng viên tiềm năng. Chọn một bằng cách sử dụng phím mũi tên lên và mũi tên xuống và chọn nó bằng tab hoặc enter. Ngoài ra, bạn có thể nhập trực tiếp số gói công việc.
-
-    '
-  description_available_columns: Cột có sẵn
-  description_category_reassign: Chọn thể loại
   description_choose_project: Các dự án
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3290,24 +3271,9 @@ vi:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Bạn đang ở đây:'
-  description_date_from: Nhập ngày bắt đầu
-  description_date_to: Nhập ngày kết thúc
-  description_enter_number: Nhập số
-  description_enter_text: Nhập văn bản
   description_filter: Bộ lọc
-  description_filter_toggle: Hiển thị/ẩn bộ lọc
   description_message_content: Nội Dung Tin Nhắn
   description_my_project: Bạn là thành viên
-  description_notes: Ghi chú
-  description_parent_work_package: Work package cha hiện tại
-  description_project_scope: Phạm vi tìm kiếm
-  description_query_sort_criteria_attribute: Sắp xếp thuộc tính
-  description_query_sort_criteria_direction: Chiều sắp xếp
-  description_search: Mục tìm kiếm
-  description_select_work_package: Chọn work package
-  description_selected_columns: Các cột được lựa chọn
-  description_sub_work_package: Work package con hiện tại
-  description_toc_toggle: Hiển thị/ẩn mục lục
   description_wiki_subpages_reassign: Chọn trang cha mới
   direction: ltr
   doorkeeper:
@@ -3509,9 +3475,7 @@ vi:
       title: Bản dùng thử doanh nghiệp
   enumeration_activities: Theo dõi hoạt động
   enumeration_caption_order_changed: Đơn hàng đã được thay đổi thành công.
-  enumeration_could_not_be_moved: Việc liệt kê không thể di chuyển được.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Trạng thái được báo cáo
   enumeration_work_package_priorities: Độ ưu tiên của work package
   error_attribute_not_highlightable: "(Các) thuộc tính không thể đánh dấu: %{attributes}"
   error_auth_source_sso_failed: Đăng nhập một lần (SSO) cho người dùng '%{value}' không thành công
@@ -3529,28 +3493,19 @@ vi:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Không thể mở lại cho một work package đã được gán cho một phiên bản đã đóng
   error_can_not_unarchive_project: 'Dự án này không thể lưu trữ: %{errors}'
-  error_check_user_and_role: Hãy chọn người dùng và một vai trò.
   error_code: Lỗi %{code}
-  error_color_could_not_be_saved: Không thể lưu màu
   error_cookie_missing: Cookie OpenProject bị thiếu. Hãy đảm bảo rằng cookie đã được bật vì ứng dụng này sẽ không hoạt động bình thường nếu không có cookie.
-  error_custom_option_not_found: Tùy chọn không tồn tại.
   error_enterprise_activation_user_limit: Không thể kích hoạt tài khoản của bạn (đã đạt đến giới hạn người dùng). Vui lòng liên hệ với quản trị viên của bạn để có quyền truy cập.
   error_enterprise_plan_needed: Bạn cần có gói doanh nghiệp %{plan} để thực hiện hành động này.
-  error_enterprise_token_invalid_domain: Phiên bản Enterprise không hoạt động. Miền mã thông báo Doanh nghiệp của bạn (%{actual}) không khớp với tên máy chủ của hệ thống (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Không xóa được mục này.
   error_in_dependent: 'Lỗi khi cố gắng thay đổi đối tượng phụ thuộc: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Lỗi khi tạo đối tượng phụ thuộc: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Giá trị đã chọn không hợp lệ.
   error_journal_attribute_not_present: Tạp chí không chứa thuộc tính %{attribute}.
-  error_menu_item_not_created: Không thể thêm mục trình đơn
-  error_menu_item_not_saved: Không thể lưu mục trình đơn
   error_migrations_are_pending: Bản cài đặt OpenProject của bạn có quá trình di chuyển cơ sở dữ liệu đang chờ xử lý. Bạn có thể đã bỏ lỡ quá trình di chuyển trong lần nâng cấp gần đây nhất của mình. Vui lòng kiểm tra hướng dẫn nâng cấp để nâng cấp đúng cách cài đặt của bạn.
   error_migrations_visit_upgrade_guides: Vui lòng truy cập tài liệu hướng dẫn nâng cấp của chúng tôi
   error_must_be_project_member: phải là thành viên dự án
-  error_no_default_work_package_status: Không có tình trạng mặc định được định nghĩa cho work package. Vui lòng kiểm tra cấu hình của bạn (đi đến "Quản lý-> các trạng thái của work package").
-  error_no_type_in_project: Không có kiểu được liên kết với dự án này. Hãy kiểm tra lại phần "Thiết Lập Dự Án".
   error_omniauth_invalid_auth: Thông tin xác thực được trả về từ nhà cung cấp danh tính không hợp lệ. Vui lòng liên hệ với quản trị viên của bạn để được trợ giúp thêm.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Đăng ký thông qua một nhà cung cấp bên ngoài xác thực hết thời gian. Xin vui lòng thử lại.
@@ -3572,7 +3527,6 @@ vi:
 
     '
   error_work_package_id_not_found: Gói công việc không được tìm thấy.
-  error_work_package_not_found_in_project: Work package không được tìm thấy hoặc không thuộc về dự án này
   error_workflow_copy_source: Vui lòng chọn loại nguồn hoặc vai trò
   error_workflow_copy_target: Vui lòng chọn loại(s) và vai trò(s) mục tiêu
   errors:
@@ -3869,11 +3823,9 @@ vi:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Không
   general_text_Yes: Có
   general_text_false: 'false'
@@ -3911,8 +3863,6 @@ vi:
       user_count: Số người dùng
     users:
       no_results_title_text: Hiện có không có người sử dụng thuộc nhóm này.
-  gui_validation_error: 1 lỗi
-  gui_validation_error_plural: "%{count} lỗi"
   header:
     project_select_component:
       all_projects: All projects
@@ -4120,22 +4070,15 @@ vi:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Trợ năng
   label_account: tài khoản
   label_actions: hành động
   label_activate_user: Người dùng kích họat
   label_active: Đang hoạt động
-  label_active_in_new_projects: Tích cực trong các dự án mới
   label_activity: hoạt động
-  label_add_another_file: Thêm tập tin khác
   label_add_column: Add columns
-  label_add_columns: Thêm cột đang chọn
   label_add_edit_translations: Thêm và chỉnh sửa bản dịch
-  label_add_note: Thêm ghi chú
   label_add_project: Add project
   label_add_projects: Thêm dự án
-  label_add_related_work_packages: Thêm work package liên quan
-  label_add_subtask: Thêm subtask
   label_added: đã thêm
   label_added_by: Được thêm bởi %{author}
   label_added_by_on: Được thêm bởi %{author} trên %{date}
@@ -4148,36 +4091,21 @@ vi:
   label_ago: vài ngày trước
   label_all: tất cả
   label_all_open_wps: Mở tất cả
-  label_all_time: tất cả thời gian
   label_all_uppercase: All
-  label_all_words: Tất cả các từ
-  label_always_visible: Luôn luôn hiển thị
-  label_angular: AngularJS
   label_announcement: Thông báo
-  label_api_access_key: Khoá truy cập API
-  label_api_access_key_created_on: Khoá truy cập API đựơc tạo cách đây %{value}
   label_api_access_key_type: API
   label_api_doc: Tài liệu API
-  label_app_modules: "%{app_title} các mô-đun"
   label_applied_status: Tình trạng áp dụng
-  label_archive_project: Lưu trữ dự án
   label_ascending: Tăng dần
-  label_assigned_to_me_work_packages: Work package được chỉ định cho tôi
-  label_associated_revisions: Các phiên bản kết hợp
   label_attachment_plural: tệp đính kèm
   label_attribute: Thuộc tính
   label_attribute_expand_text: Toàn bộ văn bản cho '%{attribute}'
-  label_attribute_plural: Thuộc tính
   label_authentication: Xác thực
   label_auto_option: "(tự động)"
   label_available_custom_fields_projects: Các dự án trường tùy chỉnh có sẵn
   label_available_global_roles: Vai trò toàn cầu có sẵn
   label_available_project_attributes: Thuộc tính dự án có sẵn
-  label_available_project_forums: Diễn đàn có sẵn
   label_available_project_repositories: Kho có sẵn
-  label_available_project_versions: Phiên bản sẵn có
-  label_available_project_work_package_categories: Danh mục gói công việc có sẵn
-  label_available_project_work_package_types: Các loại gói công việc có sẵn
   label_available_projects: Dự án có sẵn
   label_backtrace: Backtrace
   label_backup: Sao lưu
@@ -4185,47 +4113,34 @@ vi:
   label_between: giữa
   label_blocked_by: bị chặn bởi
   label_blocks: các khối
-  label_blog: Nhật ký
-  label_board_plural: bảng
   label_boolean: Boolean
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Nhánh
-  label_browse: Duyệt
   label_builtin: Tích hợp sẵn
   label_bulk_edit_selected_work_packages: Chỉnh sửa các work package đã chọn
   label_bundled: "(Tích hợp sẵn)"
   label_calculated_value: Giá trị tính toán
   label_calendar: Lịch
-  label_calendar_show: Hiển thị Lịch
   label_calendar_subscriptions: Đăng ký lịch
   label_calendars_and_dates: Lịch và ngày
   label_change_parent: Thay đổi cha mẹ
   label_change_password: Change password
   label_change_plural: Thay đổi
   label_change_properties: Thay đổi những thuộc tính
-  label_change_status: Đổi trạng thái
   label_change_status_of_user: 'Thay đổi trạng thái cho #{username}'
-  label_change_view_all: Xem mọi thay đổi
   label_changes_details: Các chi tiết của tất cả thay đổi
   label_changeset_id: ID bộ thay đổi
   label_changeset_plural: Nhóm thay đổi
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Chọn/Bỏ chọn tất cả trong cột
-  label_check_uncheck_all_in_row: Chọn/Bỏ chọn tất cả trong hàng
   label_checked: Đã check
-  label_child_element: Phần tử con
-  label_choices: Lựa chọn
   label_close_versions: Đóng các phiên bản đã hoàn thành
   label_closed: đóng cửa
   label_closed_work_packages: đã đóng
-  label_collapse: Thu gọn
   label_collapsed_click_to_show: Thu gọn. Nhấn vào đây để hiển thị
   label_color_plural: Màu sắc
   label_columns: Cột
-  label_comment_add: Thêm bình luận
   label_comment_added: Đã thêm bình luận
-  label_comment_delete: Xóa bình luận
   label_comment_plural: Bình luận
   label_commits_per_author: Cam kết cho mỗi tác giả
   label_commits_per_month: Commits mỗi tháng
@@ -4233,7 +4148,6 @@ vi:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Đã hoàn thành
   label_configuration: cấu hình
-  label_confirmation: xác nhận
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: bao gồm
@@ -4242,9 +4156,6 @@ vi:
   label_continues_into_next_year: continues into next year
   label_copied: đã sao chép
   label_copy_project: Sao chép dự án
-  label_copy_same_as_target: Giống như mục tiêu
-  label_copy_source: Nguồn
-  label_copy_target: Mục tiêu
   label_copy_workflow_from: Sao chép quy trình từ
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Xây dựng cốt lõi
@@ -4252,7 +4163,6 @@ vi:
   label_created_by: Được tạo bởi %{user}
   label_criteria: Criteria
   label_current_status: Tình trạng hiện tại
-  label_current_version: Phiên bản hiện tại
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4264,35 +4174,25 @@ vi:
   label_custom_export_font_regular: chính quy
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Favicon tuỳ chỉnh
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Kiểu rỗng
   label_custom_field_new: Thêm mục tùy biến
   label_custom_field_plural: Trường tùy chỉnh
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Cài đặt xuất PDF tùy chỉnh
   label_custom_style: Thiết kế
   label_custom_style_description: Chọn cách OpenProject hiển thị với bạn bằng các chủ đề, chọn màu mặc định để sử dụng trong ứng dụng và cách xuất sẽ trông như thế nào.
-  label_custom_touch_icon: Tùy chỉnh biểu tượng ICON
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Trang tổng quan
   label_database_version: Phiên bản PostgreSQL
   label_date: ngày
   label_date_and_time: Ngày và giờ
   label_date_and_time_formats: Date and time formats
-  label_date_from: Từ
   label_date_from_to: Từ %{start} tới %{end}
-  label_date_to: Đến
   label_dates: ngày tháng
   label_day: ngày
   label_day_plural: ngày
   label_default: Mặc định
-  label_defaults: mặc định
-  label_delete: xóa
-  label_delete_project: Xóa dự án
   label_delete_user: Xóa người dùng
   label_deleted: đã xóa
   label_deleted_category: "(deleted category)"
@@ -4315,12 +4215,6 @@ vi:
   label_digital_accessibility: Khả năng tiếp cận kỹ thuật số (DE)
   label_disabled: vô hiệu hoá
   label_disabled_uppercase: bị vô hiệu hóa
-  label_display: Hiển thị
-  label_display_per_page: 'Mỗi trang: %{value}'
-  label_display_used_statuses_only: Chỉ hiển thị trạng thái được dùng bởi kiểu này
-  label_download: "%{count} tải về"
-  label_download_plural: "%{count} tải về"
-  label_downloads_abbr: D/L
   label_duplicate: Nhân đôi
   label_duplicated_by: bị trùng bởi
   label_duplicates: Nhân đôi
@@ -4328,46 +4222,29 @@ vi:
   label_edit_x: 'Chỉnh sửa: %{x}'
   label_empty_element: "(trống)"
   label_enable_multi_select: Bật/tắt đa lựa chọn
-  label_enabled_project_activities: Đã bật hoạt động theo dõi thời gian
-  label_enabled_project_custom_fields: Các trường tùy chỉnh đã bật
-  label_enabled_project_modules: Các mô-đun đã bật
   label_end_date: Ngày kết thúc
-  label_end_to_end: kết thúc đến kết thúc
-  label_end_to_start: kết thúc đến bắt đầu
   label_enterprise: Doanh nghiệp
   label_enterprise_active_users: "%{current}/%{limit} đã đăng ký người dùng đang hoạt động"
   label_enterprise_edition: Phiên bản doanh nghiệp
   label_enterprise_support: Hỗ trợ doanh nghiệp
   label_enumeration_new: Giá trị liệt kê mới
-  label_enumeration_value: Giá trị liệt kê
-  label_enumerations: Liệt kê
-  label_environment: Môi trường
   label_equals: là
   label_equals_with_descendants: có ai có con cháu không
   label_estimates_and_progress: Ước tính và tiến độ
   label_everywhere: mọi nơi
   label_example: Ví dụ
-  label_expand: Mở rộng
   label_expanded_click_to_collapse: Mở rộng. Bấm vào để thu gọn
   label_experimental: thực nghiệm
   label_export_plural: Exports
   label_export_to: 'Cũng có sẵn tại:'
   label_external_links: Liên kết ngoài
-  label_f_hour: "%{value} giờ"
   label_f_hour_plural: "%{value} giờ"
   label_favorite: yêu thích
-  label_feed_plural: Nguồn cấp dữ liệu
-  label_feeds_access_key: Khóa truy cập RSS
-  label_feeds_access_key_created_on: Khoá truy cập API đựơc tạo cách đây %{value}
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: tập tin
-  label_filter: Bộ lọc
   label_filter_add: Thêm bộ lọc
   label_filter_any_name_attribute: Thuộc tính tên
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Bộ lọc
-  label_filters_toggle: Hiển thị/ẩn bộ lọc
   label_float: Số thực
   label_folder: Thư mục
   label_follows: theo dõi
@@ -4375,14 +4252,9 @@ vi:
   label_formula: Công thức
   label_forum_new: Diễn đàn mới
   label_forum_plural: diễn đàn
-  label_forum_sticky: dính
-  label_forums_locked: bị khóa
   label_function_plural: Functions
-  label_gantt_chart: Biểu đồ Gantt
   label_gantt_chart_plural: biểu đồ Gantt
   label_general: Tổng quan
-  label_generate_key: Tạo khóa
-  label_git_path: Đường dẫn đến thư mục .git
   label_global: toàn cầu
   label_global_modules: Mô-đun toàn cầu
   label_global_roles: Vai trò toàn cầu
@@ -4396,22 +4268,12 @@ vi:
   label_group_new: Nhóm mới
   label_group_plural: Các Nhóm
   label_help: Trợ giúp
-  label_here: đây
-  label_hide: Ẩn
   label_hierarchy: Hệ thống phân cấp
   label_hierarchy_leaf: Hệ thống phân cấp lá
   label_history: Lịch sử
   label_home: Trang chủ
   label_i_am_member: tôi là thành viên
-  label_ical_access_key_description: Mã thông báo iCalendar "%{token_name}" cho "%{calendar_name}" trong "%{project_name}"
-  label_ical_access_key_generation_hint: Tự động được tạo khi đăng ký lịch.
-  label_ical_access_key_latest: mới nhất
-  label_ical_access_key_not_present: "(Các) mã thông báo iCalendar không xuất hiện."
-  label_ical_access_key_revoke: Thu hồi
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Mô hình Ifc
-  label_ifc_viewer: Trình xem Ifc
   label_import: Nhập
   label_in: trong
   label_in_less_than: ít hơn
@@ -4422,7 +4284,6 @@ vi:
   label_includes: bao gồm
   label_incoming_emails: Các thư đến
   label_incomplete: không đầy đủ
-  label_index_by_date: Chỉ mục theo ngày
   label_index_by_title: Chỉ mục theo tiêu đề
   label_information: thông tin
   label_information_plural: Thông tin
@@ -4435,28 +4296,16 @@ vi:
   label_internal: Nội bộ
   label_introduction_video: Video bắt đầu
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Thư mời
   label_invite_user: Mời người dùng
   label_jira_import: Jira Migrator
   label_journal: nhật ký
-  label_journal_diff: So sánh mô tả
-  label_jump_to_a_project: Chuyển đến một dự án...
   label_keyword_plural: Từ khóa
   label_label_plural: Labels
-  label_language: ngôn ngữ
   label_languages: ngôn ngữ
-  label_last_activity: Hoạt động cuối cùng
   label_last_change_on: Thay đổi cuối trên
-  label_last_changes: "%{count} thay đổi gần đây nhất"
-  label_last_login: Lần đăng nhập cuối cùng
-  label_last_month: tháng trước
-  label_last_n_days: "%{count} ngày qua"
   label_last_week: tuần trước
-  label_latest_revision: Bản sửa đổi mới nhất
-  label_latest_revision_plural: Phiên bản mới nhất
   label_ldap_auth_source_new: Kết nối LDAP mới
   label_ldap_auth_source_plural: Kết nối LDAP
-  label_ldap_authentication: Xác thực LDAP
   label_learn_more: Tìm hiểu thêm
   label_less_or_equal: "<="
   label_less_than_ago: chưa đầy ngày trước
@@ -4468,7 +4317,6 @@ vi:
   label_locale_based: Use default for user locale
   label_lock_user: Khóa người dùng
   label_locked: bị khóa
-  label_logged_as: Đăng nhập như
   label_login: Đăng nhập
   label_logout: Đăng xuất
   label_main_menu: Menu bên
@@ -4478,16 +4326,12 @@ vi:
   label_managed_repositories_vendor: Kho lưu trữ %{vendor} được quản lý
   label_mapping_for: 'Ánh xạ cho: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Kích thước tối đa
   label_me: tôi
   label_member_all_admin: "(Tất cả các vai trò do tư cách quản trị viên)"
-  label_member_new: Thành viên mới
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: thành viên
-  label_membership_added: Đã thêm thành viên
   label_membership_plural: Tư cách thành viên
-  label_membership_updated: Đã cập nhật thành viên
   label_menu: thực đơn
   label_menu_badge:
     alpha: alpha
@@ -4497,29 +4341,18 @@ vi:
   label_message: tin nhắn
   label_message_last: Tin nhắn cuối cùng
   label_message_plural: Tin nhắn
-  label_message_posted: Đã thêm tin nhắn
   label_minute_plural: phút
-  label_missing_api_access_key: Thiếu khóa truy cập API
-  label_missing_feeds_access_key: Thiếu khóa truy cập RSS
   label_missing_or_hidden_custom_option: "(thiếu giá trị hoặc thiếu quyền truy cập)"
-  label_modification: thay đổi %{count}
   label_modified: đã sửa đổi
   label_module_plural: Các Mô-Đun
-  label_modules: mô-đun
-  label_modules_and_plugins: Mô-đun và Plugin
   label_month: tháng
-  label_months_from: tháng từ
   label_more: Xem thêm
   label_more_information: Thêm thông tin
   label_more_than_ago: nhiều hơn mấy ngày trước
   label_move_column_left: Di chuyển cột sang trái
   label_move_column_right: Di chuyển cột sang phải
-  label_move_work_package: Di chuyển work package
   label_my_account: Cài đặt tài khoản
-  label_my_account_data: Dữ liệu tài khoản của tôi
   label_my_activity: Hoạt động của tôi
-  label_my_avatar: Hình đại diện của tôi
-  label_my_queries: Các truy vấn tùy biến của tôi
   label_my_security: Security
   label_my_time: My time
   label_name: tên
@@ -4527,14 +4360,10 @@ vi:
   label_new: Mới
   label_new_features: Tính năng mới
   label_new_statuses_allowed: Trạng thái mới được phép
-  label_news_added: Đã thêm tin
-  label_news_comment_added: Bình luận được thêm vào một tin tức
   label_news_edit: Chỉnh sửa tin
-  label_news_latest: Tin mới
   label_news_new: Thêm tin
   label_news_plural: tin tức
   label_news_singular: Tin tức
-  label_news_view_all: Xem tất cả tin
   label_next: Tiếp
   label_next_day: Ngày hôm sau
   label_next_month: Tháng tiếp theo
@@ -4550,8 +4379,6 @@ vi:
   label_no_time: Không theo dõi thời gian
   label_nobody: không ai
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: không
@@ -4567,7 +4394,6 @@ vi:
   label_open: mở
   label_open_menu: Mở trình đơn
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: mở
   label_openproject_website: Trang web OpenProject
   label_operator_all: không trống
   label_operator_equals_all: là (VÀ)
@@ -4575,7 +4401,6 @@ vi:
   label_operator_none: trống rỗng
   label_operator_plural: Operators
   label_operator_shared_with_user_any: bất kỳ
-  label_optional_description: mô tả
   label_options: Tuỳ chọn
   label_other: khác
   label_overall_activity: Tổng thể hoạt động
@@ -4594,24 +4419,19 @@ vi:
   label_password_rule_special: Ký tự đặc biệt
   label_password_rule_uppercase: Chữ hoa
   label_past: Past
-  label_path_encoding: Mã hóa đường dẫn
   label_people: mọi người
   label_per_page: 'Mỗi trang:'
   label_percent_complete: "% Hoàn thành"
   label_permissions: Phân Quyền
   label_permissions_report: Báo cáo phân quyền
-  label_personalize_page: Cá nhân hoá các trang này
   label_placeholder_user_new: Người dùng giữ chỗ mới
   label_placeholder_user_plural: Người dùng giữ chỗ
-  label_planning: Lập kế hoạch
-  label_please_login: Vui lòng đăng nhập
   label_plugins: Plugins
   label_portfolio: danh mục đầu tư
   label_portfolio_new: Danh mục đầu tư mới
   label_portfolio_plural: danh mục đầu tư
   label_precedes: trước
   label_preferences: Tùy chỉnh
-  label_preview: Xem trước
   label_preview_not_available: Xem trước không có sẵn
   label_previous: Trước đó
   label_previous_day: Ngày hôm trước
@@ -4632,60 +4452,39 @@ vi:
   label_project_attribute_manage_link: Quản lý thuộc tính dự án
   label_project_attribute_plural: Thuộc tính dự án
   label_project_attributes_plural: Thuộc tính dự án
-  label_project_attributes_settings: Cài đặt thuộc tính dự án
   label_project_copy_notifications: Gửi email thông báo trong quá trình sao chép dự án
-  label_project_count: Tổng số dự án
-  label_project_custom_field_plural: Thuộc tính dự án
-  label_project_default_type: Cho phép kiểu rỗng
-  label_project_hide_details: Ẩn chi tiết Dự án
   label_project_hierarchy: Phân cấp dự án
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Dự án mới nhất
   label_project_life_cycle: Vòng đời dự án
   label_project_list_plural: Danh sách dự án
   label_project_mappings: dự án
   label_project_new: Dự án mới
   label_project_plural: dự án
   label_project_settings: Thiết lập dự án
-  label_project_show_details: Hiển thị chi tiết dự án
   label_project_storage_plural: Kho lưu trữ tập tin
   label_project_storage_project_folder: 'Kho lưu trữ tệp: Thư mục dự án'
   label_project_view_all: Xem tất cả các dự án
   label_projects_disk_usage_information: "%{count} dự án sử dụng dung lượng đĩa %{used_disk_space}"
   label_projects_menu: dự án
-  label_public_projects: Các dự án công khai
   label_punctuation: Punctuation
-  label_query_new: Truy vấn mới
-  label_query_plural: Truy vấn tùy chỉnh
-  label_read: Đọc...
   label_read_documentation: Đọc tài liệu
   label_register: Tạo tài khoản mới
-  label_register_with_developer: Đăng ký là nhà phát triển
-  label_registered_on: Ngày tham gia
   label_related_work_packages: Work package liên quan
   label_relates: liên quan đến
   label_relates_to: liên quan đến
   label_relation_actions: Hành động quan hệ
   label_relation_delete: Xóa quan hệ
   label_relation_edit: Chỉnh sửa mối quan hệ
-  label_relation_new: Quan hệ mới
   label_release_notes: Ghi chú phát hành
   label_remaining_work: Công việc còn lại
   label_remove_column: Xóa cột
-  label_remove_columns: Loại bỏ cột được chọn
   label_renamed: đổi tên
   label_reply_plural: Trả lời
-  label_report: Báo cáo
   label_report_bug: Báo lỗi
   label_report_plural: Báo cáo
   label_reported_work_packages: Các gói công việc đã báo cáo
-  label_reporting: Đang báo cáo
-  label_reporting_plural: Đang báo cáo
   label_repository: kho lưu trữ
   label_repository_plural: Kho lưu trữ
-  label_repository_remove: Xóa kho lưu trữ
-  label_repository_root: Kho lưu trữ gốc
   label_request_submission: Yêu cầu gửi
   label_required: bắt buộc
   label_required_disk_storage: Ổ đĩa lưu trữ bắt buộc
@@ -4697,8 +4496,6 @@ vi:
   label_revision_plural: Sửa đổi
   label_roadmap: Lộ trình
   label_roadmap_due_in: Hết hạn trong %{value}
-  label_roadmap_edit: Sửa lộ trình %{name}
-  label_roadmap_no_work_packages: Không có công việc nào cho phiên bản này
   label_roadmap_overdue: "%{value} muộn"
   label_role_and_permissions: Vai trò và Quyền hạn
   label_role_grantable: Vai trò có thể cấp
@@ -4708,7 +4505,6 @@ vi:
   label_role_search: Chỉ định vai trò cho các thành viên mới
   label_role_type: loại
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Cuộn sang trái
   label_scroll_right: Cuộn sang phải
   label_search: Tìm kiếm
@@ -4737,8 +4533,6 @@ vi:
   label_sorted_by: sắp xếp theo %{value}
   label_spent_time: dành thời gian
   label_stack: Stack
-  label_start_to_end: bắt đầu đến kết thúc
-  label_start_to_start: bắt đầu đến bắt đầu
   label_starts_with: starts with
   label_statistics: Số liệu thống kê
   label_status: trạng thái
@@ -4753,23 +4547,17 @@ vi:
   label_subproject: dự án con
   label_subproject_add: Add subproject
   label_subproject_plural: Dự án con
-  label_subtask_plural: Tác vụ con
   label_summary: Tóm tắt
   label_system: Hệ thống
   label_system_or_language_default: Use system or language based default
   label_system_settings: Cài đặt hệ thống
-  label_system_storage: Thông tin lưu trữ
   label_table_of_contents: Mục lục
   label_tag: Từ khóa
-  label_team_planner: Người lập kế hoạch nhóm
   label_template: mẫu
   label_templates: mẫu
   label_text: Văn bản dài
-  label_this_month: tháng này
   label_this_week: tuần này
-  label_this_year: năm này
   label_time: thời gian
-  label_time_entry_activity_plural: Hoạt động dành thời gian
   label_time_entry_plural: dành thời gian
   label_timer_since: Bắt đầu lúc %{time}
   label_title: tiêu đề
@@ -4779,7 +4567,6 @@ vi:
   label_today_as_due_date: Chọn hôm nay làm ngày kết thúc.
   label_today_as_start_date: Chọn hôm nay làm ngày bắt đầu.
   label_today_capitalized: hôm nay
-  label_token_version: Phiên bản mã thông báo
   label_top_menu: Trình đơn trên cùng
   label_topic_plural: Các chủ đề
   label_total: Tổng cộng
@@ -4788,14 +4575,10 @@ vi:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Kiểu mới
   label_type_plural: các loại
-  label_ui: Giao diện người dùng
   label_upcoming: Upcoming
   label_updated_time: Cập nhật cách đây %{value}
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Cập nhật bởi %{author} cách đây %{age}
   label_upgrade_guides: Hướng dẫn nâng cấp
-  label_used_by: Được dùng bởi
-  label_used_by_types: Được sử dụng bởi các loại
   label_used_in_projects: Được sử dụng trong các dự án
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Người dùng và quyền
@@ -4825,47 +4608,29 @@ vi:
   label_view_all_revisions: Xem tất cả các phiên bản
   label_view_diff: Xem sự khác biệt
   label_view_mode_switcher: Thay đổi chế độ xem
-  label_view_revisions: Xem các bản điều chỉnh
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Các công việc đã xem
   label_week: Tuần
   label_weighted_item_list: Weighted list
   label_what_is_this: Đây là gì?
   label_widget_new: Tiện ích mới
-  label_wiki_content_added: Đã thêm trang Wiki
-  label_wiki_content_updated: Trang Wiki đã được cập nhật
   label_wiki_dont_show_menu_item: Không hiển thị wikipage này trong điều hướng dự án
-  label_wiki_edit: Sửa Wiki
   label_wiki_edit_plural: Sửa Wiki
-  label_wiki_navigation: Điều hướng Wiki
-  label_wiki_page_attachments: Tệp đính kèm trang Wiki
   label_wiki_page_id: ID trang Wiki
   label_wiki_page_plural: Trang wiki
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Hiển thị mục menu con 'Mục lục'
   label_wiki_show_menu_item: Hiển thị dưới dạng mục menu trong điều hướng dự án
-  label_wiki_show_new_page_link: Hiển thị mục menu con 'Tạo trang con mới'
-  label_wiki_start: Trang bắt đầu
   label_wiki_toc: Bảng mục lục
   label_wiki_toc_empty: Mục lục trống vì không có tiêu đề nào.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: làm việc
   label_work_package: Work Package
-  label_work_package_attachments: Phần đính kèm công việc
   label_work_package_category_new: Danh mục mới
   label_work_package_category_plural: Các thể loại work package
   label_work_package_comments: Nhận xét gói công việc
-  label_work_package_edit: Chỉnh sửa work package %{name}
-  label_work_package_hierarchy: Phân cấp công việc
   label_work_package_new: Work package mới
   label_work_package_plural: Work Packages
   label_work_package_status_new: Trạng thái mới
-  label_work_package_status_plural: Tình trạng work package
-  label_work_package_tracking: Theo dõi work package
   label_work_package_types: Kiểu công việc
-  label_work_package_view_all: Xem tất cả các work package
-  label_workflow: Quy trình làm việc
   label_workflow_copy: Sao chép quy trình làm việc
   label_workflow_plural: Quy trình làm việc
   label_workflow_summary: Workflow summary
@@ -5003,7 +4768,6 @@ vi:
       failure: 'Không thể lưu danh sách đã sửa đổi: %{errors}'
       success: Danh sách sửa đổi đã được lưu
   macro_execution_error: Lỗi khi thực thi macro %{macro_name}
-  macro_unavailable: Macro %{macro_name} không thể hiển thị.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5111,12 +4875,10 @@ vi:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Token trước đó không còn hiệu lực.
   mail_body_backup_token_reset_admin_info: Mã token sao lưu cho người dùng '%{user}' đã được đặt lại.
   mail_body_backup_token_reset_user_info: Token sao lưu của bạn đã được thiết lập lại.
   mail_body_backup_token_warning: Nếu đây không phải là bạn, hãy đăng nhập vào OpenProject ngay lập tức và thiết lập lại lại.
   mail_body_backup_waiting_period: Mã token sao lưu sẽ được kích hoạt trong %{hours} giờ.
-  mail_body_group_reminder: '%{count}  gói công việc được gán cho nhóm "%{group}" là do %{days} ngày tiếp theo:'
   mail_body_incoming_email_error: Không thể xử lý email bạn gửi tới OpenProject.
   mail_body_incoming_email_error_in_reply_to: Tại %{received_at} %{from_email} đã viết
   mail_body_incoming_email_error_logs: Nhật ký
@@ -5131,7 +4893,6 @@ vi:
     <br />
     Nếu bạn có thêm bất kỳ câu hỏi nào, hãy tham khảo tài liệu của chúng tôi (%{documentation_link}) hoặc liên hệ với quản trị viên của bạn.
   mail_body_register_user: Kính gửi %{name},
-  mail_body_reminder: "%{count} gói công việc được giao cho bạn sẽ đến hạn trong %{days} ngày tới:"
   mail_body_wiki_page_added: Trang wiki '%{id}' đã được thêm bởi %{author}.
   mail_body_wiki_page_updated: Trang wiki '%{id}' đã được cập nhật bởi %{author}.
   mail_member_added_project:
@@ -5481,8 +5242,6 @@ vi:
   noscript_learn_more: Tìm hiểu thêm
   note: Lưu ý
   note_password_login_disabled_link: Password login has been disabled through a [cấu hình setting](cấu hình_url).
-  nothing_to_preview: Không có gì để xem trước
-  notice_accessibility_mode: Chế độ tiếp cận có thể được kích hoạt trong [tài khoản settings](url) của bạn.
   notice_account_activated: Tài khoản của bạn đã được kích hoạt. Bây giờ bạn có thể đăng nhập.
   notice_account_already_activated: Tài khoản đã được kích hoạt.
   notice_account_invalid_credentials: Tài khoản hoặc mật mã không hợp lệ
@@ -5497,7 +5256,6 @@ vi:
   notice_account_pending: Tài khoản của bạn đã được tạo và hiện đang chờ quản trị viên phê duyệt.
   notice_account_register_done: Tài khoản đã được tạo thành công. Để kích hoạt tài khoản của bạn, hãy nhấp vào liên kết được gửi qua email cho bạn.
   notice_account_registered_and_logged_in: Chào mừng, tài khoản của bạn đã được kích hoạt. Bạn đã đăng nhập bây giờ.
-  notice_account_unknown_email: Người dùng không xác định.
   notice_account_update_failed: Không thể lưu thiết đặt tài khoản. Xin vui lòng kiểm tra trong trang tài khoản của bạn.
   notice_account_updated: Tài khoản đã được cập nhật thành công.
   notice_account_wrong_password: Mật khẩu sai
@@ -5514,8 +5272,6 @@ vi:
   notice_deletion_scheduled: Việc xóa đã được lên lịch và được thực hiện không đồng bộ.
   notice_email_error: Đã xảy ra lỗi khi gửi thư (%{value})
   notice_email_sent: Một email đã được gửi tới %{value}
-  notice_failed_to_save_members: 'Không lưu được thành viên: %{errors}.'
-  notice_failed_to_save_work_packages: 'Không lưu được %{count} gói công việc trên %{total} đã chọn: %{ids}.'
   notice_file_not_found: Trang bạn đang cố truy cập không tồn tại hoặc đã bị xóa.
   notice_forced_logout: Bạn đã tự động đăng xuất sau %{ttl_time} phút không hoạt động.
   notice_internal_server_error: Đã xảy ra lỗi trên trang bạn đang cố truy cập. Nếu bạn tiếp tục gặp sự cố, vui lòng liên hệ với quản trị viên %{app_title} của bạn để được hỗ trợ.
@@ -5527,7 +5283,6 @@ vi:
   notice_locking_conflict_warning: Trang này đã được cập nhật bởi người khác. Để không bị mất các chỉnh sửa của bạn, hãy sao chép chúng trên máy và tải lại để xem phiên bản cập nhật.
   notice_logged_out: Bạn đã đăng xuất.
   notice_member_added: Đã thêm %{name} vào dự án.
-  notice_member_deleted: "%{user} đã bị xóa khỏi dự án và bị xóa."
   notice_member_removed: Đã xóa %{user} khỏi dự án.
   notice_members_added: Đã thêm người dùng %{number} vào dự án.
   notice_no_principals_found: Không tìm thấy kết quả nào.
@@ -5537,7 +5292,6 @@ vi:
   notice_password_confirmation_failed: Mật khẩu đã nhập không chính xác.
   notice_principals_found_multiple: "Có %{number} kết quả được tìm thấy. \n Tab để tập trung vào kết quả đầu tiên."
   notice_principals_found_single: "Có một kết quả. \n Tab để tập trung vào nó."
-  notice_project_not_deleted: Dự án không bị xóa.
   notice_project_not_found: Dự án không được tìm thấy.
   notice_requires_enterprise_token: Mã thông báo doanh nghiệp bị thiếu hoặc không cho phép truy cập vào trang này.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6025,7 +5779,6 @@ vi:
       archived: Danh mục lưu trữ
       favorited: Danh mục yêu thích
       my: Danh mục đầu tư của tôi
-  present_access_key_value: "%{key_name} của bạn là: %{value}"
   priorities:
     edit:
       priority_color_text: |
@@ -6572,7 +6325,6 @@ vi:
   scheduling:
     automatic: đặt thành Tự động
     manual: đặt thành Thủ công
-  search_input_placeholder: Tìm kiếm ...
   setting_accessibility_mode_for_anonymous: Bật chế độ trợ năng cho người dùng ẩn danh
   setting_activity_days_default: Ngày hiển thị trên hoạt động dự án
   setting_after_first_login_redirect_url: Chuyển hướng đăng nhập lần đầu
@@ -7174,15 +6926,11 @@ vi:
     array:
       sentence_connector: và
       skip_last_comma: sai
-  text_access_token_hint: Mã thông báo truy cập cho phép bạn cấp cho các ứng dụng bên ngoài quyền truy cập vào tài nguyên trong OpenProject.
   text_analyze: 'Phân tích sâu hơn: %{subject}'
   text_are_you_sure: Bạn có chắc không?
-  text_are_you_sure_continue: Bạn có chắc chắn muốn tiếp tục không?
-  text_are_you_sure_with_children: Xóa gói công việc và tất cả các gói công việc con?
   text_are_you_sure_with_project_custom_fields: Xóa thuộc tính này cũng sẽ xóa các giá trị của nó trong tất cả các dự án. Bạn có chắc chắn muốn làm điều này?
   text_are_you_sure_with_project_life_cycle_step: Xóa giai đoạn này cũng sẽ xóa việc sử dụng nó trong tất cả các dự án. Bạn có chắc chắn muốn làm điều này?
   text_assign_to_project: Giao cho dự án
-  text_caracters_maximum: tối đa %{count} ký tự.
   text_caracters_minimum: Phải dài ít nhất %{count} ký tự.
   text_comma_separated: Cho phép nhiều giá trị (được phân tách bằng dấu phẩy).
   text_comment_wiki_page: 'Bình luận cho trang wiki: %{page}'
@@ -7207,22 +6955,14 @@ vi:
   text_custom_export_logo_instructions: 'Đây là logo xuất hiện trong bản xuất PDF của bạn. Nó cần phải là tệp hình ảnh PNG hoặc JPEG. Nên sử dụng biểu tượng màu đen hoặc màu trên nền trong suốt hoặc trắng.
 
     '
-  text_custom_favicon_instructions: 'Đây là biểu tượng nhỏ xuất hiện trong cửa sổ/tab trình duyệt của bạn bên cạnh tiêu đề trang. Nó phải là tệp hình ảnh PNG bình phương có kích thước 32 x 32 pixel với nền trong suốt.
-
-    '
   text_custom_field_hint_activate_per_project: 'Khi sử dụng trường tùy chỉnh: Hãy nhớ rằng các trường tùy chỉnh cũng cần được kích hoạt cho mỗi dự án.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Các trường tùy chỉnh cần được kích hoạt cho mỗi loại gói công việc và mỗi dự án.
 
     '
-  text_custom_field_possible_values_info: Một dòng cho mỗi giá trị
-  text_custom_touch_icon_instructions: 'Đây là biểu tượng xuất hiện trên điện thoại di động hoặc máy tính bảng của bạn khi bạn đặt dấu trang trên màn hình chính. Nó phải là tệp hình ảnh PNG có kích thước 180 x 180 pixel bình phương. Vui lòng đảm bảo nền của hình ảnh không trong suốt, nếu không nó sẽ trông xấu trên iOS.
-
-    '
   text_database_allows_tsv: Tùy chọn cho phép TSVector của Database
   text_default_administrator_account_changed: Tài khoản quản trị viên mặc định đã thay đổi
-  text_default_encoding: 'Mặc định: UTF-8'
   text_destroy: xóa
   text_destroy_what_to_do: Bạn muốn làm gì?
   text_destroy_with_associated: 'There are additional objects associated with the gói công việc (work package)(s) that are to be deleted. Those objects are of the following types:'
@@ -7237,19 +6977,14 @@ vi:
   text_form_configuration: 'Bạn có thể tùy chỉnh các trường sẽ được hiển thị trong các gói công việc. Bạn có thể tự do nhóm các trường để phản ánh nhu cầu cho tên miền của bạn.
 
     '
-  text_form_configuration_required_attribute: Thuộc tính được đánh dấu là bắt buộc và do đó luôn được hiển thị
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Gạch dưới
     plain: Văn bản thuần
-  text_git_repo_example: một kho lưu trữ trống và cục bộ (trong /git repo, c:\git repo)
   text_hint_date_format: Nhập ngày ở dạng YYYY-MM-DD. Các định dạng khác có thể được thay đổi thành ngày không mong muốn.
   text_hint_disable_with_0: 'Lưu ý: Vô hiệu hóa bằng 0'
-  text_hours_between: Giữa %{min} và %{max} giờ.
-  text_journal_added: "%{label} %{value} đã thêm"
   text_journal_attachment_added: "%{label} %{value} được thêm dưới dạng tệp đính kèm"
   text_journal_attachment_deleted: "%{label} %{old} đã bị xóa dưới dạng tệp đính kèm"
-  text_journal_changed_no_detail: "%{label} đã cập nhật"
   text_journal_changed_plain: "%{label} đã thay đổi từ %{old} %{linebreak}thành %{new}"
   text_journal_changed_with_diff: "%{label} đã thay đổi (%{link})"
   text_journal_deleted: "%{label} đã xóa (%{old})"
@@ -7264,34 +6999,17 @@ vi:
   text_journal_set_to: "%{label} được đặt thành %{value}"
   text_journal_set_with_diff: "%{label} đặt (%{link})"
   text_latest_note: 'Bình luận mới nhất là: %{note}'
-  text_length_between: Độ dài từ %{min} đến %{max} ký tự.
   text_line_separated: Cho phép nhiều giá trị (mỗi giá trị một dòng).
-  text_load_default_configuration: Tải cấu hình mặc định
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Không có mã thông báo truy cập nào có thể được cấu hình.
-  text_no_configuration_data: |-
-    Vai trò, loại, trạng thái gói công việc và quy trình làm việc chưa được định cấu hình.
-    Rất khuyến khích tải cấu hình mặc định. Bạn sẽ có thể sửa đổi nó sau khi tải.
   text_no_notes: Không có bình luận nào cho gói công việc này.
   text_no_roles_defined: Không có vai trò nào được xác định.
   text_notice_security_badge_displayed_html: 'Lưu ý: nếu được kích hoạt, một bảng thông báo về tình trạng của phần mềm sẽ được hiển thị tại trang quản trị <a href="%{information_panel_path}">%{information_panel_label}</a>, và tại trang chủ. Thông tin này chỉ được thấy bởi Quản trị viên. <br/> Bảng thông báo sẽ kiểm tra các thông tin cập nhật từ OpenProject và thông báo về các cập nhật mới hay các lỗi được phát hiện. Để biết thêm chi tiết, vui lòng tham khảo <a href="%{more_info_url}">tài liệu cấu hình</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Lưu ý: Hiển thị hơn 100 mục trên mỗi trang có thể làm tăng thời gian tải trang.'
-  text_own_membership_delete_confirmation: |-
-    Bạn sắp xóa một số hoặc tất cả các quyền của mình và sau đó có thể không chỉnh sửa được dự án này nữa.
-    Bạn có chắc chắn muốn tiếp tục không?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Thư mục nội dung plugin có thể ghi
-  text_powered_by: Được cung cấp bởi %{link}
-  text_project_custom_field_html: 'Phiên bản Enterprise sẽ thêm các phần bổ sung cho các trường tùy chỉnh của dự án: <br> <ul> <li><b>Thêm các trường tùy chỉnh cho dự án vào danh sách Dự án của bạn để tạo cái nhìn tổng quan về danh mục dự án</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all gói công việc (work package) IDs. If the identifier is "PROJ" for example, the gói công việc (work package) identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Chỉ cho phép chữ cái viết thường (a-z), số, dấu gạch ngang và dấu gạch dưới, phải bắt đầu bằng chữ cái viết thường.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Phân công lại cho gói công việc:'
   text_regexp_multiline: 'Biểu thức được áp dụng ở chế độ đa dòng. Ví dụ: ^---\s+'
@@ -7303,34 +7021,21 @@ vi:
   text_status_changed_by_changeset: Được áp dụng trong bộ thay đổi %{value}.
   text_table_difference_description: Trong bảng này, đơn %{entries} được hiển thị. Bạn có thể xem sự khác biệt giữa hai mục bất kỳ bằng cách trước tiên chọn các hộp kiểm tương ứng trong bảng. Khi nhấp vào nút bên dưới bảng, sự khác biệt sẽ được hiển thị.
   text_time_logged_by_changeset: Được áp dụng trong bộ thay đổi %{value}.
-  text_tip_work_package_begin_day: gói công việc bắt đầu từ ngày hôm nay
-  text_tip_work_package_begin_end_day: gói công việc bắt đầu và kết thúc ngày hôm nay
-  text_tip_work_package_end_day: gói công việc kết thúc vào ngày hôm nay
-  text_type_no_workflow: Không có quy trình làm việc nào được xác định cho loại này
-  text_unallowed_characters: Ký tự không được phép
   text_user_invited: Người dùng đã được mời và đang chờ đăng ký.
   text_user_wrote: "%{value} đã viết:"
-  text_warn_on_leaving_unsaved: Gói công việc chứa văn bản chưa được lưu sẽ bị mất nếu bạn rời khỏi trang này.
-  text_wiki_destroy_confirmation: Bạn có chắc chắn muốn xóa wiki này và tất cả nội dung của nó không?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Xóa các trang con và tất cả các trang con của chúng
   text_wiki_page_destroy_question: Trang này có %{descendants} trang con và trang con. Bạn muốn làm gì?
   text_wiki_page_nullify_children: Giữ các trang con làm trang gốc
   text_wiki_page_reassign_children: Gán lại các trang con cho trang mẹ này
-  text_work_package_added: Gói công việc %{id} đã được báo cáo bởi %{author}.
   text_work_package_category_destroy_assignments: Xóa bài tập danh mục
   text_work_package_category_destroy_question: Một số gói công việc (%{count}) được gán cho danh mục này. Bạn muốn làm gì?
   text_work_package_category_reassign_to: Gán lại các gói công việc cho danh mục này
-  text_work_package_updated: Gói công việc %{id} đã được cập nhật bởi %{author}.
   text_work_package_watcher_added: Bạn đã được thêm làm người theo dõi gói Công việc %{id} bởi %{watcher_changer}.
   text_work_package_watcher_removed: Bạn đã bị %{watcher_changer} xóa khỏi danh sách người theo dõi gói Công việc %{id}.
-  text_work_packages_destroy_confirmation: Bạn có chắc chắn muốn xóa (các) gói công việc đã chọn không?
   text_work_packages_ref_in_commit_messages: Tham khảo và sửa các gói công việc trong thông báo cam kết
-  text_workflow_edit: Chọn vai trò và loại để chỉnh sửa quy trình làm việc
   text_wrote: đã viết
-  text_zoom_in: Phóng to
-  text_zoom_out: Thu nhỏ
   themes:
     dark: Tối
     light: ánh sáng
@@ -7351,7 +7056,6 @@ vi:
     show: Hiển thị khung thời gian
     start: từ
   title_enterprise_upgrade: Nâng cấp để mở khóa nhiều người dùng hơn.
-  title_remove_and_delete_user: Xóa người dùng được mời khỏi dự án và xóa anh ấy/cô ấy.
   toggle_switch:
     label_off: Tắt
     label_on: trên
@@ -7999,7 +7703,6 @@ vi:
       no_results_title_text: Hiện tại không có gói công việc nào được gán cho phiên bản này.
       work_packages_in_archived_projects: Phiên bản này được chia sẻ với các dự án đã lưu trữ vẫn có các gói công việc được gán cho phiên bản này. Những nội dung này được tính nhưng sẽ không xuất hiện trong các chế độ xem được liên kết.
   warning: Cảnh báo
-  warning_attachments_not_saved: "%{count} tệp không thể lưu được."
   warning_bar:
     hostname_mismatch:
       text_html: 'Ứng dụng của bạn đang chạy với cài đặt tên máy chủ được đặt thành <code>%{set_hostname}</code>, nhưng yêu cầu là <code>%{actual_hostname}</code> máy chủ  . Điều này sẽ dẫn đến lỗi! Truy cập <a href="%{setting_path}"> Cài đặt hệ thống </a> và thay đổi cài đặt "Tên máy chủ" để sửa lỗi này.
@@ -8014,7 +7717,6 @@ vi:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'Mail kích hoạt đã hết hạn. Sẽ gửi mail mới tới %{email}.
 
     '
@@ -8034,7 +7736,6 @@ vi:
     page_not_editable_index: Trang được yêu cầu không (chưa) tồn tại. Bạn đã được chuyển hướng đến chỉ mục của tất cả các trang wiki.
     print_hint: Thao tác này sẽ in nội dung của trang wiki này mà không có bất kỳ thanh điều hướng nào.
   wiki_menu_item_delete_not_permitted: Không thể xóa mục menu wiki của trang wiki duy nhất.
-  wiki_menu_item_for: Mục menu cho trang wiki "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Bạn đang xóa mục menu wiki chính duy nhất. Bây giờ bạn phải chọn một trang wiki để tạo một mục chính mới. Để xóa wiki, quản trị viên dự án có thể vô hiệu hóa mô-đun wiki.
 
     '

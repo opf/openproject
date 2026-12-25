@@ -2862,11 +2862,9 @@ sv:
   button_add_item_above: Lägg till värde ovanför
   button_add_item_below: Lägg till värde nedanför
   button_add_member: Lägg till medlem
-  button_add_menu_entry: Lägga till menyalternativ
   button_add_non_working_time: Ledighet
   button_add_sub_item: Lägg till underpost
   button_add_sub_value: Lägg till undervärde
-  button_add_watcher: Lägg till bevakare
   button_all_filters: Alla filter
   button_annotate: Kommentera
   button_apply: Tilldela
@@ -2880,12 +2878,10 @@ sv:
   button_change_password: Ändra lösenord
   button_check_all: Markera alla
   button_clear: Rensa
-  button_click_to_reveal: Klicka för att visa
   button_close: Stäng
   button_collapse_all: Fäll ihop alla
   button_complete: Slutför
   button_configure: Konfigurera
-  button_configure_menu_entry: Konfigurera menyalternativ
   button_confirm: Bekräfta
   button_continue: Fortsätt
   button_copy: Kopiera
@@ -2896,9 +2892,7 @@ sv:
   button_decline: Avslå
   button_delete: Ta bort
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Ta bort menyalternativ
   button_delete_permanently: Ta bort permanent
-  button_delete_watcher: Ta bort bevakare %{name}
   button_disable: Inaktivera
   button_download: Ladda ner
   button_download_item: Download %{item}
@@ -2911,10 +2905,7 @@ sv:
   button_enable: Aktivera
   button_expand_all: Expandera alla
   button_favorite: Lägg till i favoriter
-  button_filter: Filter
   button_finish_setup: Slutför konfigurationen
-  button_generate: Generera
-  button_list: Lista
   button_lock: Lås
   button_login: Logga in
   button_manage_menu_entry: Konfigurera menyalternativ
@@ -2924,7 +2915,6 @@ sv:
   button_next: Nästa
   button_print: Skriv ut
   button_publish: Gör offentlig
-  button_quote: Citat
   button_remove: Ta bort
   button_remove_member: Ta bort medlem
   button_remove_member_and_shares: Ta bort medlem och delningar
@@ -2942,7 +2932,6 @@ sv:
   button_rollback: Återgå till denna version
   button_save: Spara
   button_save_as: Spara som
-  button_save_back: Spara och återgå
   button_select: Välj
   button_set_reminder: Ange påminnelse
   button_show: Visa
@@ -2958,7 +2947,6 @@ sv:
   button_unwatch: Sluta bevaka
   button_update: Uppdatera
   button_upgrade: Uppgradera
-  button_upload: Ladda upp
   button_view: Vy
   button_view_shared_work_packages: Visa delade arbetspaket
   button_watch: Bevaka
@@ -3432,13 +3420,6 @@ sv:
       managed_heading: Den här användaren kan inte flyttas
       managed_title: Användaren hanteras av LDAP
       title: Användaren tillhör redan en avdelning
-  description_active: Aktiv?
-  description_attachment_toggle: Visa/Dölj bilagor
-  description_autocomplete: 'Det här fältet använder komplettera automatiskt. Medan du skriver rubriken på ett arbetspaket får du en lista över möjliga alternative. Välj ett med hjälp av piltangenterna och markera den med TAB eller ENTER. Alternativt kan du ange arbetspaketets nummer direkt.
-
-    '
-  description_available_columns: Tillgängliga kolumner
-  description_category_reassign: Välj kategori
   description_choose_project: Projekt
   description_compare_changeset_from: Jämför från ändringsuppsättning
   description_compare_changeset_to: Jämför med ändringsuppsättning
@@ -3447,24 +3428,9 @@ sv:
   description_compare_version_from: Jämför från version
   description_compare_version_to: Jämför med version
   description_current_position: 'Du är här: '
-  description_date_from: Ange startdatum
-  description_date_to: Ange slutdatum
-  description_enter_number: Ange nummer
-  description_enter_text: Ange text
   description_filter: Filter
-  description_filter_toggle: Visa/Dölj filter
   description_message_content: Meddelandets innehåll
   description_my_project: Du är medlem
-  description_notes: Anteckningar
-  description_parent_work_package: Överordnat arbetspaket av nuvarande
-  description_project_scope: Sökningens omfattning
-  description_query_sort_criteria_attribute: Sorteringsattribut
-  description_query_sort_criteria_direction: Sorteringsriktning
-  description_search: Sökfält
-  description_select_work_package: Välj arbetspaket
-  description_selected_columns: Markerade kolumner
-  description_sub_work_package: Arbetspaket som är underarbetspaket av nuvarande
-  description_toc_toggle: Visa/Dölj innehållsförteckning
   description_wiki_subpages_reassign: Välj ny överordnad sida
   direction: Från vänster till höger
   doorkeeper:
@@ -3667,9 +3633,7 @@ sv:
       title: Enterprise-provperiod
   enumeration_activities: Tidsspårningsaktiviteter
   enumeration_caption_order_changed: Ordningen har ändrats.
-  enumeration_could_not_be_moved: Uppräkningsvärdet kunde inte flyttas.
   enumeration_default_value_caption: Om du gör denna %{model} till standard åsidosätts den tidigare standardinställningen för %{model}.
-  enumeration_reported_project_statuses: Rapporterad status
   enumeration_work_package_priorities: Arbetspaketsprioritering
   error_attribute_not_highlightable: 'Attribut(en) kan inte markeras: %{attributes}'
   error_auth_source_sso_failed: Singelinloggning (SSO) för användaren '%{value}' misslyckades
@@ -3687,28 +3651,19 @@ sv:
   error_can_not_remove_type_from_project: Det går inte att ta bort "%{name}" från projektet "%{project}" eftersom det fortfarande används av %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Ett arbetspaket som tilldelats en stängd version kan inte öppnas igen
   error_can_not_unarchive_project: 'Det här projektet kan inte avarkiveras: %{errors}'
-  error_check_user_and_role: Välj en användare och en roll.
   error_code: Fel %{code}
-  error_color_could_not_be_saved: Färg kunde inte sparas
   error_cookie_missing: OpenProject cookie saknas. Vänligen kontrollera att cookies är aktiverade, eftersom detta program inte fungerar korrekt annars.
-  error_custom_option_not_found: Alternativet finns inte.
   error_enterprise_activation_user_limit: Ditt konto kunde inte aktiveras (begränsning för antal användare har uppnåtts). Kontakta administratören för att få tillgång.
   error_enterprise_plan_needed: Du behöver Enterprise-planen %{plan} för att utföra den här åtgärden.
-  error_enterprise_token_invalid_domain: Enterprise utgåvan är inte aktiv. Din Enterprise token domän (%{actual}) matchar inte systemets värdnamn (%{expected}).
   error_external_authentication_failed: Det gick inte att logga in med den externa autentiseringsleverantören. Kontakta din administratör.
   error_failed_to_delete_entry: Det gick inte ta bort denna post.
   error_in_dependent: 'Fel vid försök att ändra beroende objekt: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Ett fel inträffade när ett beroende objekt skulle skapas: %{dependent_class} – %{related_subject}: %{error}'
   error_invalid_list_move_anchor: Posten kan inte flyttas till den begärda positionen. Läs in sidan igen och försök på nytt.
-  error_invalid_selected_value: Ogiltigt valt värde.
   error_journal_attribute_not_present: Loggbok innehåller inte attribut %{attribute}.
-  error_menu_item_not_created: Menyobjektet kunde inte läggas till
-  error_menu_item_not_saved: Menyobjektet kunde inte sparas
   error_migrations_are_pending: Din OpenProject-installation har väntande databasmigreringar. Du har sannolikt missat att köra migreringarna på din senaste uppgradering. Kontrollera uppgraderingsguiden för att uppgradera din installation ordentligt.
   error_migrations_visit_upgrade_guides: Besök dokumentationen för vår uppgraderingsguide
   error_must_be_project_member: måste vara projektmedlem
-  error_no_default_work_package_status: Inget standardvärde för status för arbetspaket har definieras. Vänligen kontrollera din konfiguration (gå till "Administration-> arbetspaket status").
-  error_no_type_in_project: Ingen typ associerad till detta projekt. Kontrollera projektinställningarna.
   error_omniauth_invalid_auth: Autentiseringsinformationen som returnerades från identitetsleverantören var ogiltig. Kontakta administratören för ytterligare hjälp.
   error_omniauth_provider_incomplete: Du kan inte logga in med %{provider} just nu eftersom den här inloggningsmetoden inte är fullständigt konfigurerad. Kontakta administratören.
   error_omniauth_registration_timed_out: Registrering via en extern autentiseringstjänst svarade inte. Försök igen.
@@ -3730,7 +3685,6 @@ sv:
 
     '
   error_work_package_id_not_found: Arbetspaketet hittades inte.
-  error_work_package_not_found_in_project: Arbetspaketet hittades inte eller hör inte till detta projekt
   error_workflow_copy_source: Välj en typ av datakälla eller roll
   error_workflow_copy_target: Välj måltyp(er) och roll(er)
   errors:
@@ -4037,11 +3991,9 @@ sv:
       started_html: Startat %{time}
       view_work_package: Visa %{id}
       with_accepted_solution: Med godkänd lösning
-  general_csv_decimal_separator: ","
   general_csv_encoding: UTF-8
   general_csv_separator: ";"
   general_first_day_of_week: '1'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Nej
   general_text_Yes: Ja
   general_text_false: falsk
@@ -4079,8 +4031,6 @@ sv:
       user_count: Antal användare
     users:
       no_results_title_text: Det finns för närvarande inga användare i denna grupp.
-  gui_validation_error: ett fel
-  gui_validation_error_plural: "%{count} fel"
   header:
     project_select_component:
       all_projects: Alla projekt
@@ -4293,22 +4243,15 @@ sv:
       time_entry_activity: en icke-synlig aktivitet
       version: en icke-synlig version
       work_package: ett icke-synligt arbetspaket
-  label_accessibility: Tillgänglighet
   label_account: Konto
   label_actions: Åtgärder
   label_activate_user: Aktivera användare
   label_active: Aktiv
-  label_active_in_new_projects: Aktiv i nya projekt
   label_activity: Aktivitet
-  label_add_another_file: Lägga till en annan fil
   label_add_column: Lägg till kolumner
-  label_add_columns: Lägga till markerade kolumner
   label_add_edit_translations: Lägg till och editera översättningar
-  label_add_note: Lägga till en anteckning
   label_add_project: Lägg till projekt
   label_add_projects: Lägg till projekt
-  label_add_related_work_packages: Lägg till relaterade arbetspaket
-  label_add_subtask: Lägg till deluppgift
   label_added: lagt till
   label_added_by: Tillagd av %{author}
   label_added_by_on: Tillagd av %{author} den %{date}
@@ -4321,36 +4264,21 @@ sv:
   label_ago: dagar sedan
   label_all: alla
   label_all_open_wps: Alla öppna
-  label_all_time: all tid
   label_all_uppercase: Alla
-  label_all_words: Alla ord
-  label_always_visible: Visas alltid
-  label_angular: AngularJS
   label_announcement: Meddelande
-  label_api_access_key: API åtkomstnyckel
-  label_api_access_key_created_on: API åtkomstnyckel skapade %{value} sedan
   label_api_access_key_type: API
   label_api_doc: API-dokumentation
-  label_app_modules: "%{app_title}-moduler"
   label_applied_status: Tillämpad status
-  label_archive_project: Arkivera projekt
   label_ascending: Stigande
-  label_assigned_to_me_work_packages: Arbetspaket som tilldelats till mig
-  label_associated_revisions: Kopplade revideringar
   label_attachment_plural: Bilagor
   label_attribute: Attributet
   label_attribute_expand_text: Den fullständiga texten för "%{attribute}"
-  label_attribute_plural: Attribut
   label_authentication: Autentisering
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Tillgängliga projekt för anpassade fält
   label_available_global_roles: Tillgängliga globala roller
   label_available_project_attributes: Tillgängliga projektattribut
-  label_available_project_forums: Tillgängliga forum
   label_available_project_repositories: Tillgängliga databaser
-  label_available_project_versions: Tillgängliga versioner
-  label_available_project_work_package_categories: Tillgängliga arbetspaketkategorier
-  label_available_project_work_package_types: Tillgängliga typer för arbetspaket
   label_available_projects: Tillgängliga projekt
   label_backtrace: Stackspårning
   label_backup: Säkerhetskopia
@@ -4358,47 +4286,34 @@ sv:
   label_between: mellan
   label_blocked_by: blockeras av
   label_blocks: blockerar
-  label_blog: Blogg
-  label_board_plural: Tavlor
   label_boolean: Booleskt värde
   label_boolean_false: är nej
   label_boolean_true: är ja
   label_branch: Gren
-  label_browse: Bläddra
   label_builtin: Inbyggd
   label_bulk_edit_selected_work_packages: Redigera markerade arbetspaket i bulk
   label_bundled: "(Bundlad)"
   label_calculated_value: Beräknat värde
   label_calendar: Kalender
-  label_calendar_show: Visa kalendern
   label_calendar_subscriptions: Kalenderprenumerationer
   label_calendars_and_dates: Kalendrar och datum
   label_change_parent: Ändra överordnad
   label_change_password: Ändra lösenord
   label_change_plural: Förändringar
   label_change_properties: Ändra egenskaper
-  label_change_status: Ändra status
   label_change_status_of_user: 'Ändra status för #{username}'
-  label_change_view_all: Visa alla ändringar
   label_changes_details: Uppgifter om alla förändringar
   label_changeset_id: Uppdaterings-ID
   label_changeset_plural: Uppdateringar
   label_changeset_versions: Versioner av ändringsuppsättningar
-  label_check_uncheck_all_in_column: Markera/avmarkera alla i kolumnen
-  label_check_uncheck_all_in_row: Markera/avmarkera allt på raden
   label_checked: vald
-  label_child_element: Underordnat element
-  label_choices: Val
   label_close_versions: Stäng slutförda versioner
   label_closed: stängd
   label_closed_work_packages: stängt
-  label_collapse: Fäll ihop
   label_collapsed_click_to_show: Kollapsade. Klicka för att Visa
   label_color_plural: Färger
   label_columns: Kolumner
-  label_comment_add: Lägg till en kommentar
   label_comment_added: Kommentar tillagd
-  label_comment_delete: Ta bort kommentarer
   label_comment_plural: Kommentarer
   label_commits_per_author: Incheckningar per författare
   label_commits_per_month: Incheckningar per månad
@@ -4406,7 +4321,6 @@ sv:
   label_committed_link: checkade in revision %{revision_identifier}
   label_completed: Slutförd
   label_configuration: konfiguration
-  label_confirmation: Bekräftelse
   label_consent_settings: Inställningar för användarsamtycke
   label_constant_plural: Konstanter
   label_contains: innehåller
@@ -4415,9 +4329,6 @@ sv:
   label_continues_into_next_year: fortsätter in på nästa år
   label_copied: kopierad
   label_copy_project: Kopiera projekt
-  label_copy_same_as_target: Samma som mål
-  label_copy_source: Källa
-  label_copy_target: Mål
   label_copy_workflow_from: Kopiera arbetsflöde från
   label_copy_workflow_from_role: Kopiera till andra roller
   label_core_build: Kärnbygge
@@ -4425,7 +4336,6 @@ sv:
   label_created_by: Skapad av %{user}
   label_criteria: Kriterier
   label_current_status: Nuvarande status
-  label_current_version: Aktuell version
   label_custom_comment: "%{name}-kommentar"
   label_custom_export_cover: Omslagsbakgrund
   label_custom_export_cover_text_color: Textfärg på omslaget
@@ -4437,35 +4347,25 @@ sv:
   label_custom_export_font_regular: Vanlig
   label_custom_export_footer: Sidfotsbild
   label_custom_export_logo: Logotyp
-  label_custom_favicon: Anpassad favicon
   label_custom_field_add_no_form: Lägg till fältet i ett formulär
-  label_custom_field_default_type: Tom typ
   label_custom_field_new: Nytt anpassat fält
   label_custom_field_plural: Anpassade fält
   label_custom_field_values_all: Alla anpassade fält
   label_custom_field_values_customizable: Kan anpassas i det här projektet
   label_custom_field_values_customized: Anpassat i det här projektet
   label_custom_field_values_uniform: Samma värden i alla projekt
-  label_custom_pdf_export_settings: Anpassade inställningar för PDF-export
   label_custom_style: Design
   label_custom_style_description: Välj hur OpenProject ska se ut för dig med teman, vilka standardfärger som ska användas i programmet och hur exporter ska se ut.
-  label_custom_touch_icon: Anpassad touch-ikon
   label_custom_value_no_longer_available: "(Värdet är inte längre tillgängligt)"
-  label_dashboard: Översikt
   label_database_version: PostgreSQL-version
   label_date: Datum
   label_date_and_time: Datum och tid
   label_date_and_time_formats: Datum- och tidsformat
-  label_date_from: Från
   label_date_from_to: Från %{start} till %{end}
-  label_date_to: Till
   label_dates: Datum
   label_day: Dag
   label_day_plural: dagar
   label_default: Standard
-  label_defaults: Standardvärden
-  label_delete: Ta bort
-  label_delete_project: Ta bort projekt
   label_delete_user: Radera användare
   label_deleted: raderad
   label_deleted_category: "(borttagen kategori)"
@@ -4488,12 +4388,6 @@ sv:
   label_digital_accessibility: Digital tillgänglighet (DE)
   label_disabled: inaktiverad
   label_disabled_uppercase: Inaktiverad
-  label_display: Visa
-  label_display_per_page: 'Per sida: %{value}'
-  label_display_used_statuses_only: Visa endast statusalternativ som används av denna typ
-  label_download: "%{count} Nedladdning"
-  label_download_plural: "%{count} Nedladdningar"
-  label_downloads_abbr: D/L
   label_duplicate: dublett
   label_duplicated_by: duplicerad genom
   label_duplicates: dubblett av
@@ -4501,46 +4395,29 @@ sv:
   label_edit_x: 'Redigera: %{x}'
   label_empty_element: "(tom)"
   label_enable_multi_select: Växla multival
-  label_enabled_project_activities: Aktiverade aktiviteter för tidsspårning
-  label_enabled_project_custom_fields: Aktiverade anpassade fält
-  label_enabled_project_modules: Aktiverad Moduler
   label_end_date: Slutdatum
-  label_end_to_end: slut till slut
-  label_end_to_start: slut till start
   label_enterprise: Företag
   label_enterprise_active_users: "%{current}/%{limit} tilldelade aktiva användare"
   label_enterprise_edition: Enterprise utgåva
   label_enterprise_support: Enterprise-support
   label_enumeration_new: Nytt textvärde
-  label_enumeration_value: Uppräkningsvärde
-  label_enumerations: Textvärden
-  label_environment: Miljö
   label_equals: är
   label_equals_with_descendants: är någon med underordnade
   label_estimates_and_progress: Uppskattningar och förlopp
   label_everywhere: överallt
   label_example: Exempel
-  label_expand: Expandera
   label_expanded_click_to_collapse: Expanderat. Klicka för att dölja
   label_experimental: Experimentell
   label_export_plural: Exporter
   label_export_to: 'Finns även som:'
   label_external_links: Externa länkar
-  label_f_hour: "%{value} timme"
   label_f_hour_plural: "%{value} timmar"
   label_favorite: Favorit
-  label_feed_plural: Flöden
-  label_feeds_access_key: RSS access key
-  label_feeds_access_key_created_on: RSS access key skapad %{value} sen
-  label_feeds_access_key_type: RSS
   label_file: Fil
-  label_file_plural: Filer
-  label_filter: Filter
   label_filter_add: Lägg till filter
   label_filter_any_name_attribute: Namn-attribut
   label_filter_by_column: Filtrera efter %{column}
   label_filter_plural: Filter
-  label_filters_toggle: Visa/dölj filter
   label_float: Flyttal
   label_folder: Mapp
   label_follows: följer
@@ -4548,14 +4425,9 @@ sv:
   label_formula: Formel
   label_forum_new: Nytt forum
   label_forum_plural: Forum
-  label_forum_sticky: Klistrad
-  label_forums_locked: Låst
   label_function_plural: Funktioner
-  label_gantt_chart: Gantt-schema
   label_gantt_chart_plural: Gantt-diagram
   label_general: Allmänt
-  label_generate_key: Generera en nyckel
-  label_git_path: Sökväg till .git katalog
   label_global: Global
   label_global_modules: Globala moduler
   label_global_roles: Globala roller
@@ -4569,22 +4441,12 @@ sv:
   label_group_new: Ny grupp
   label_group_plural: Grupper
   label_help: Hjälp
-  label_here: här
-  label_hide: Dölj
   label_hierarchy: Hierarki
   label_hierarchy_leaf: Hierarki-blad
   label_history: Historik
   label_home: Hem
   label_i_am_member: Jag är medlem
-  label_ical_access_key_description: iCalendar-token "%{token_name}" för "%{calendar_name}" i "%{project_name}"
-  label_ical_access_key_generation_hint: Genereras automatiskt när du prenumererar på en kalender.
-  label_ical_access_key_latest: senaste
-  label_ical_access_key_not_present: iCalendar-token saknas.
-  label_ical_access_key_revoke: Återkalla
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifierare
-  label_ifc_model_plural: Ifc-modeller
-  label_ifc_viewer: Ifc-visare
   label_import: Importera
   label_in: i
   label_in_less_than: i mindre än
@@ -4595,7 +4457,6 @@ sv:
   label_includes: inkluderar
   label_incoming_emails: Inkommande E-post
   label_incomplete: Ofullständig
-  label_index_by_date: Index efter datum
   label_index_by_title: Index efter titel
   label_information: Information
   label_information_plural: Information
@@ -4608,28 +4469,16 @@ sv:
   label_internal: Intern
   label_introduction_video: Kom igång-video
   label_invalid_file_type: Den här filtypen stöds inte.
-  label_invitation: Inbjudan
   label_invite_user: Bjud in användare
   label_jira_import: Jira-migrerare
   label_journal: Journal
-  label_journal_diff: Jämför beskrivning
-  label_jump_to_a_project: Hoppa till projekt...
   label_keyword_plural: Nyckelord
   label_label_plural: Etiketter
-  label_language: Språk
   label_languages: Språk
-  label_last_activity: Senaste aktivitet
   label_last_change_on: Senast ändrad
-  label_last_changes: sista %{count} förändringarna
-  label_last_login: Senaste inloggning
-  label_last_month: förra månaden
-  label_last_n_days: sista %{count} dagarna
   label_last_week: förra veckan
-  label_latest_revision: Senaste revisionen
-  label_latest_revision_plural: Senaste revisionerna
   label_ldap_auth_source_new: Ny LDAP-anslutning
   label_ldap_auth_source_plural: LDAP-anslutningar
-  label_ldap_authentication: LDAP autentisering
   label_learn_more: Lär dig mer
   label_less_or_equal: "<="
   label_less_than_ago: mindre än dagar sedan
@@ -4641,7 +4490,6 @@ sv:
   label_locale_based: Använd standardformatet för användarens språkvariant
   label_lock_user: Lås användare
   label_locked: låst
-  label_logged_as: Inloggad som
   label_login: Logga in
   label_logout: Logga ut
   label_main_menu: Sidomenyn
@@ -4651,16 +4499,12 @@ sv:
   label_managed_repositories_vendor: Hanterade %{vendor} databaser
   label_mapping_for: 'Mappning för: %{attribute}'
   label_markdown_version: Markdown-version
-  label_max_size: Maximal storlek
   label_me: mig
   label_member_all_admin: "(Alla roller på grund av admin status)"
-  label_member_new: Ny medlem
   label_member_of_group: Medlem i grupp
   label_member_of_project: Medlem i projekt
   label_member_plural: Medlemmar
-  label_membership_added: Medlem tillagd
   label_membership_plural: Medlemsskap
-  label_membership_updated: Medlem uppdaterad
   label_menu: Meny
   label_menu_badge:
     alpha: alfa
@@ -4670,29 +4514,18 @@ sv:
   label_message: Meddelande
   label_message_last: Senaste meddelandet
   label_message_plural: Meddelanden
-  label_message_posted: Meddelande tillaggt
   label_minute_plural: minuter
-  label_missing_api_access_key: Åtkomstnyckel för API saknas
-  label_missing_feeds_access_key: Åtkomstnyckel för RSS saknas
   label_missing_or_hidden_custom_option: "(värde saknas eller behörighet att komma åt det saknas)"
-  label_modification: "%{count} förändring"
   label_modified: modifierad
   label_module_plural: Moduler
-  label_modules: Moduler
-  label_modules_and_plugins: Moduler och plugins
   label_month: Månad
-  label_months_from: månader från
   label_more: Mer
   label_more_information: Mer information
   label_more_than_ago: mer än dagar sedan
   label_move_column_left: Flytta kolumnen till vänster
   label_move_column_right: Flytta kolumnen till höger
-  label_move_work_package: Flytta arbetspaket
   label_my_account: Kontoinställningar
-  label_my_account_data: Min kontoinformation
   label_my_activity: Min aktivitet
-  label_my_avatar: Min avatar
-  label_my_queries: Min anpassade frågor
   label_my_security: Säkerhet
   label_my_time: Min tid
   label_name: Namn
@@ -4700,14 +4533,10 @@ sv:
   label_new: Ny
   label_new_features: Nya funktioner
   label_new_statuses_allowed: Nya statusar tillåtna
-  label_news_added: Nyheter tillagda
-  label_news_comment_added: Kommentar tillagd till en nyhet
   label_news_edit: Redigera nyheter
-  label_news_latest: Senaste nyheterna
   label_news_new: Lägg till nyheter
   label_news_plural: Nyheter
   label_news_singular: Nyheter
-  label_news_view_all: Visa alla nyheter
   label_next: Nästa
   label_next_day: Nästa dag
   label_next_month: Nästa månad
@@ -4723,8 +4552,6 @@ sv:
   label_no_time: Ingen tid spårad
   label_nobody: ingen
   label_non_working_days: Tillgänglighetskalender
-  label_non_working_days_summary: Sammanfattning
-  label_non_working_days_with_count: Arbetsfria dagar (%{count})
   label_non_working_times_summary: Sammanfattning för %{year}
   label_non_working_times_with_count: Ledighet %{year} (%{count})
   label_none: inga
@@ -4740,7 +4567,6 @@ sv:
   label_open: öppen
   label_open_menu: Öppna meny
   label_open_work_packages: öppna (att göra + pågår)
-  label_open_work_packages_plural: öppen
   label_openproject_website: OpenProject hemsida
   label_operator_all: är inte tom
   label_operator_equals_all: är (OCH)
@@ -4748,7 +4574,6 @@ sv:
   label_operator_none: är tom
   label_operator_plural: Operatorer
   label_operator_shared_with_user_any: någon
-  label_optional_description: Beskrivning
   label_options: Alternativ
   label_other: Andra
   label_overall_activity: Total aktivitet
@@ -4767,24 +4592,19 @@ sv:
   label_password_rule_special: Specialtecken
   label_password_rule_uppercase: Versaler
   label_past: Tidigare
-  label_path_encoding: Sökvägskodning
   label_people: Personer
   label_per_page: 'Per sida:'
   label_percent_complete: "% klart"
   label_permissions: Behörigheter
   label_permissions_report: Rapport över behörigheter
-  label_personalize_page: Anpassa den här sidan
   label_placeholder_user_new: Ny platshållaranvändare
   label_placeholder_user_plural: Platshållaranvändare
-  label_planning: Planering
-  label_please_login: Vänligen logga in
   label_plugins: Insticksprogram
   label_portfolio: Portfölj
   label_portfolio_new: Ny portfölj
   label_portfolio_plural: Portföljer
   label_precedes: föregår
   label_preferences: Inställningar
-  label_preview: Förhandsgranska
   label_preview_not_available: Förhandsgranskning är inte tillgänglig
   label_previous: Föregående
   label_previous_day: Föregående dag
@@ -4805,60 +4625,39 @@ sv:
   label_project_attribute_manage_link: Hantera projektattribut
   label_project_attribute_plural: Projektattribut
   label_project_attributes_plural: Projektattribut
-  label_project_attributes_settings: Inställningar för projektattribut
   label_project_copy_notifications: Skicka e-postaviseringar under projekt kopian
-  label_project_count: Totalt antal projekt
-  label_project_custom_field_plural: Projektattribut
-  label_project_default_type: Tillåta tom typ
-  label_project_hide_details: Dölj projektdetaljer
   label_project_hierarchy: Projekthierarki
-  label_project_identifier: Projektidentifierare
   label_project_initiation_export_pdf: Exportera %{project_creation_name} som PDF
-  label_project_latest: Senaste projekt
   label_project_life_cycle: Projektets livscykel
   label_project_list_plural: Projektlistor
   label_project_mappings: Projekt
   label_project_new: Nytt projekt
   label_project_plural: Projekt
   label_project_settings: Projektinställningar
-  label_project_show_details: Visa projektdetaljer
   label_project_storage_plural: Fillagringar
   label_project_storage_project_folder: 'Fillagring: Projektmappar'
   label_project_view_all: Visa alla projekt
   label_projects_disk_usage_information: "%{count} projekt använder %{used_disk_space} diskutrymme"
   label_projects_menu: Projekt
-  label_public_projects: Offentliga projekt
   label_punctuation: Interpunktion
-  label_query_new: Ny fråga
-  label_query_plural: Anpassade frågor
-  label_read: Läs...
   label_read_documentation: Läs dokumentation
   label_register: Skapa ett nytt konto
-  label_register_with_developer: Registrera dig som utvecklare
-  label_registered_on: Registrerad den
   label_related_work_packages: Relaterat arbetspaket
   label_relates: Relaterad till
   label_relates_to: Relaterad till
   label_relation_actions: Relationsåtgärder
   label_relation_delete: Ta bort relation
   label_relation_edit: Redigera relation
-  label_relation_new: Ny relation
   label_release_notes: Versionsnoteringar
   label_remaining_work: Återstående arbete
   label_remove_column: Ta bort kolumn
-  label_remove_columns: Ta bort markerade kolumner
   label_renamed: ändrat namn
   label_reply_plural: Svar
-  label_report: Rapport
   label_report_bug: Rapportera ett fel
   label_report_plural: Rapporter
   label_reported_work_packages: Rapporterade arbetspaket
-  label_reporting: Rapporterar
-  label_reporting_plural: Rapporter
   label_repository: Versionsarkiv
   label_repository_plural: Versionsarkiv
-  label_repository_remove: Ta bort arkiv
-  label_repository_root: Sökväg till databasen
   label_request_submission: Skicka begäran
   label_required: obligatorisk
   label_required_disk_storage: Erfordrat lagringsutrymme
@@ -4870,8 +4669,6 @@ sv:
   label_revision_plural: Revisioner
   label_roadmap: Färdplan
   label_roadmap_due_in: Klar om %{value}
-  label_roadmap_edit: Redigera färdplan %{name}
-  label_roadmap_no_work_packages: Inga arbetspaket för den här versionen
   label_roadmap_overdue: "%{value} sent"
   label_role_and_permissions: Roller och behörigheter
   label_role_grantable: Tilldelningsbar roll
@@ -4881,7 +4678,6 @@ sv:
   label_role_search: Tilldela rollen till nya medlemmar
   label_role_type: Typ
   label_schedule_and_availability: Schema och tillgänglighet
-  label_scm: SCM
   label_scroll_left: Rulla åt vänster
   label_scroll_right: Rulla åt höger
   label_search: Sök
@@ -4910,8 +4706,6 @@ sv:
   label_sorted_by: sorterade efter %{value}
   label_spent_time: Förbrukad tid
   label_stack: Stapla
-  label_start_to_end: början till slut
-  label_start_to_start: början till början
   label_starts_with: börjar med
   label_statistics: Statistik
   label_status: Status
@@ -4926,23 +4720,17 @@ sv:
   label_subproject: Delprojekt
   label_subproject_add: Lägg till underprojekt
   label_subproject_plural: Delprojekt
-  label_subtask_plural: Underaktiviteter
   label_summary: Sammanfattning
   label_system: System
   label_system_or_language_default: Använd systemets eller språkets standardformat
   label_system_settings: Systeminställningar
-  label_system_storage: Lagringsinformation
   label_table_of_contents: Innehållsförteckning
   label_tag: Etikett
-  label_team_planner: Teamplanerare
   label_template: Mall
   label_templates: Mallar
   label_text: Lång text
-  label_this_month: denna månad
   label_this_week: denna vecka
-  label_this_year: i år
   label_time: Tid
-  label_time_entry_activity_plural: Aktiviteter för använd tid
   label_time_entry_plural: Förbrukad tid
   label_timer_since: Startade på %{time}
   label_title: Titel
@@ -4952,7 +4740,6 @@ sv:
   label_today_as_due_date: Välj dagens datum som slutdatum.
   label_today_as_start_date: Välj dagens datum som startdatum.
   label_today_capitalized: I dag
-  label_token_version: Token-version
   label_top_menu: Huvudmeny
   label_topic_plural: Ämnen
   label_total: Total
@@ -4961,14 +4748,10 @@ sv:
   label_total_user_non_working_times: Personliga arbetsfria dagar
   label_type_new: Ny typ
   label_type_plural: Typer
-  label_ui: Användargränssnitt
   label_upcoming: Kommande
   label_updated_time: Uppdaterad %{value} sen
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Uppdaterad av %{author} %{age} sen
   label_upgrade_guides: Uppgraderingsguider
-  label_used_by: Används av
-  label_used_by_types: Används av typer
   label_used_in_projects: Används i projekt
   label_user_activity_html: Aktivitet för %{value}
   label_user_and_permission: Användare och behörigheter
@@ -4998,47 +4781,29 @@ sv:
   label_view_all_revisions: Visa alla revisioner
   label_view_diff: Visa skillnader
   label_view_mode_switcher: Ändra vy
-  label_view_revisions: Visa revisioner
-  label_view_x: 'Vy: %{x}'
-  label_watched_work_packages: Bevakade arbetspaket
   label_week: Vecka
   label_weighted_item_list: Viktad lista
   label_what_is_this: Vad är detta?
   label_widget_new: Ny widget
-  label_wiki_content_added: Wiki-sidan tillagd
-  label_wiki_content_updated: Wiki-sidan uppdaterad
   label_wiki_dont_show_menu_item: Visa inte denna wiki-sida i projektets meny
-  label_wiki_edit: Wiki redigering
   label_wiki_edit_plural: Wiki redigeringar
-  label_wiki_navigation: Wiki-navigering
-  label_wiki_page_attachments: Bilagor till Wiki-sida
   label_wiki_page_id: Wiki-sidans ID
   label_wiki_page_plural: Wiki-sidor
   label_wiki_page_versions: Wiki-sidversioner
-  label_wiki_show_index_page_link: Visa undermenyn "Innehållsförteckning"
   label_wiki_show_menu_item: Visa som menyobjekt i projektets meny
-  label_wiki_show_new_page_link: Visa undermenyn "Skapa ny underordnad sida"
-  label_wiki_start: Startsida
   label_wiki_toc: Innehållsförteckning
   label_wiki_toc_empty: Innehållsförteckningen är tom eftersom det inte finns några rubriker.
   label_with_criteria: Med kriterier
   label_without_criteria: Utan kriterier
   label_work: Arbete
   label_work_package: Arbetspaket
-  label_work_package_attachments: Bilagor till arbetspaket
   label_work_package_category_new: Ny kategori
   label_work_package_category_plural: Arbetspaketkategorier
   label_work_package_comments: Kommentarer till arbetspaket
-  label_work_package_edit: Redigera arbetspaket %{name}
-  label_work_package_hierarchy: Arbetspaketshierarki
   label_work_package_new: Nytt arbetspaket
   label_work_package_plural: Arbetspaket
   label_work_package_status_new: Ny status
-  label_work_package_status_plural: Arbetspaketstatus
-  label_work_package_tracking: Arbetspaketsspårning
   label_work_package_types: Arbetspaketstyper
-  label_work_package_view_all: Visa alla arbetspaket
-  label_workflow: Arbetsflöde
   label_workflow_copy: Kopiera arbetsflöde
   label_workflow_plural: Arbetsflöden
   label_workflow_summary: Sammanfattning av arbetsflöde
@@ -5179,7 +4944,6 @@ sv:
       failure: 'Den ändrade listan kan inte sparas: %{errors}'
       success: Den ändrade listan har sparats
   macro_execution_error: Fel under körning av makrot %{macro_name}
-  macro_unavailable: Makrot %{macro_name} kan inte visas.
   macro_unknown: Okänt makro eller makro som inte stöds.
   macros:
     create_work_package_link:
@@ -5286,12 +5050,10 @@ sv:
   mail_body_account_information_external: Du kan använda ditt %{value} konto för att logga in.
   mail_body_backup_ready: 'Den säkerhetskopia du begärde är klar. Du kan hämta den här:'
   mail_body_backup_ready_incomplete: "%{file_count} kunde inte läsas och utelämnades från säkerhetskopian. Det hämtade arkivets namn har suffixet ”-incomplete” för att visa att vissa bilagor saknas.\n"
-  mail_body_backup_token_info: Föregående token är inte längre giltig.
   mail_body_backup_token_reset_admin_info: Säkerhetskopieringstoken för användaren "%{user}" har återställts.
   mail_body_backup_token_reset_user_info: Din säkerhetskopieringstoken har återställts.
   mail_body_backup_token_warning: Om det inte var du, logga omedelbart in i OpenProject och återställ den igen.
   mail_body_backup_waiting_period: Den nya token aktiveras om %{hours} timmar.
-  mail_body_group_reminder: '%{count} arbetspaket som är tilldelade till gruppen "%{group}" ska vara klara inom de närmaste %{days} dagarna:'
   mail_body_incoming_email_error: E-postmeddelandet som du skickade till OpenProject kunde inte behandlas.
   mail_body_incoming_email_error_in_reply_to: Den %{received_at} skrev %{from_email}
   mail_body_incoming_email_error_logs: Loggar
@@ -5306,7 +5068,6 @@ sv:
     <br />
     Om du har fler frågor kan du läsa vår dokumentation (%{documentation_link}) eller kontakta administratören.
   mail_body_register_user: 'Hej %{name}, '
-  mail_body_reminder: "%{count} arbetspaket som är tilldelade till dig förfaller de närmaste %{days} dagarna:"
   mail_body_wiki_page_added: Wiki-sidan '%{id}' har lagts till av %{author}.
   mail_body_wiki_page_updated: Wiki-sidan '%{id}' har uppdaterats av %{author}.
   mail_member_added_project:
@@ -5655,8 +5416,6 @@ sv:
   noscript_learn_more: Lär dig mer
   note: Observera
   note_password_login_disabled_link: Lösenordsinloggning har inaktiverats via en [konfigurationsinställning](configuration_url).
-  nothing_to_preview: Ingenting att förhandsgranska
-  notice_accessibility_mode: Hjälpmedelsläget kan aktiveras i dina [kontoinställningar](url).
   notice_account_activated: Ditt konto har aktiverats. Nu kan du logga in.
   notice_account_already_activated: Kontot har redan aktiverats.
   notice_account_invalid_credentials: Ogiltig användare eller lösenord
@@ -5671,7 +5430,6 @@ sv:
   notice_account_pending: Ditt konto har skapats och väntar nu på administratörsgodkännande.
   notice_account_register_done: Kontot har skapats. För att aktivera ditt konto, klicka på länken som skickades till dig via E-post.
   notice_account_registered_and_logged_in: Välkommen, ditt konto har aktiverats. Du är nu inloggad.
-  notice_account_unknown_email: Okänd användare.
   notice_account_update_failed: Kontot kunde inte uppdateras. Gå till din profilsida och kontrollera inställningarna.
   notice_account_updated: Kontot har uppdaterats.
   notice_account_wrong_password: Felaktigt lösenord
@@ -5688,8 +5446,6 @@ sv:
   notice_deletion_scheduled: Borttagningen har schemalagts och utförs asynkront.
   notice_email_error: Ett fel uppstod när E-post skulle skickas (%{value})
   notice_email_sent: Ett E-postmeddelande skickades till %{value}
-  notice_failed_to_save_members: 'Det gick inte att spara medlem(mar): %{errors}.'
-  notice_failed_to_save_work_packages: 'Det gick inte att spara %{count} arbetspaket av %{total} valt: %{ids}.'
   notice_file_not_found: Sidan du försökte komma åt existerar inte eller har tagits bort.
   notice_forced_logout: Du har blivit automatiskt utloggad efter %{ttl_time} minuter av inaktivitet.
   notice_internal_server_error: Det uppstod ett fel på sidan du försökte komma åt. Om du fortsatt har problem kontakta administratören för %{app_title} för att få hjälp.
@@ -5701,7 +5457,6 @@ sv:
   notice_locking_conflict_warning: Denna sida har uppdaterats av någon annan. För att inte förlora dina redigeringar, kopiera dem lokalt och ladda om för att visa den uppdaterade versionen.
   notice_logged_out: Du har loggats ut.
   notice_member_added: Lade till %{name} i projektet.
-  notice_member_deleted: "%{user} har tagits bort från projektet och raderats."
   notice_member_removed: Tog bort %{user} från projektet.
   notice_members_added: Lade till %{number} användare till projektet.
   notice_no_principals_found: Inga resultat hittades.
@@ -5711,7 +5466,6 @@ sv:
   notice_password_confirmation_failed: Det angivna lösenordet är inte korrekt.
   notice_principals_found_multiple: "%{number} resultat hittades. Använd TAB för att fokusera på det första."
   notice_principals_found_single: Ett resultat. Använd TAB för att fokusera på det.
-  notice_project_not_deleted: Projektet raderades ej.
   notice_project_not_found: Projektet hittas inte.
   notice_requires_enterprise_token: Enterprise-token saknas eller ger inte åtkomst till den här sidan.
   notice_smtp_address_unsafe_env_hint: SMTP-adressen %{address} är inte säker. Lägg till den i vitlistan med miljövariabeln %{env_name}.
@@ -6202,7 +5956,6 @@ sv:
       archived: Arkiverade portföljer
       favorited: Favoritportföljer
       my: Mina portföljer
-  present_access_key_value: 'Din %{key_name} är: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6756,7 +6509,6 @@ sv:
   scheduling:
     automatic: inställd på Automatisk
     manual: inställd på Manuell
-  search_input_placeholder: Sök ...
   setting_accessibility_mode_for_anonymous: Aktivera hjälpmedelsläget för anonyma användare
   setting_activity_days_default: Dagar som visas i projektaktivitet
   setting_after_first_login_redirect_url: Omdirigering vid första inloggningen
@@ -7360,15 +7112,11 @@ sv:
     array:
       sentence_connector: och
       skip_last_comma: falsk
-  text_access_token_hint: Åtkomstnycklar gör det möjligt för externa applikationer att komma åt OpenProject-resurser.
   text_analyze: 'Vidare analys: %{subject}'
   text_are_you_sure: Är du säker?
-  text_are_you_sure_continue: Är du säker på att du vill fortsätta?
-  text_are_you_sure_with_children: Ta bort arbetspaket och alla underarbetspaket?
   text_are_you_sure_with_project_custom_fields: Om du tar bort det här attributet tas även dess värden bort i alla projekt. Är du säker på att du vill göra det?
   text_are_you_sure_with_project_life_cycle_step: Om du tar bort den här fasen tas även dess användningar bort i alla projekt. Är du säker på att du vill göra det?
   text_assign_to_project: Tilldela till projektet
-  text_caracters_maximum: maximalt %{count} tecken.
   text_caracters_minimum: Måste vara minst %{count} tecken lång.
   text_comma_separated: Flera värden tillåtna (kommaseparerade).
   text_comment_wiki_page: 'Kommentar på wiki-sida: %{page}'
@@ -7393,22 +7141,14 @@ sv:
   text_custom_export_logo_instructions: 'Det här är loggan som syns i dina PDF-exporter. Det behöver vara en PNG eller JPEG bildfil. En svart eller färglagd logga på en transparent eller vit bakgrund rekommenderas.
 
     '
-  text_custom_favicon_instructions: 'Det här är den lilla ikon som visas i webbläsarfönstret/-fliken bredvid sidans titel. Den måste vara en kvadratisk PNG-bild på 32 × 32 pixlar med transparent bakgrund.
-
-    '
   text_custom_field_hint_activate_per_project: 'När du använder anpassade fält: Kom ihåg att dessa även måste aktiveras för varje projekt.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Anpassade fält behöver aktiveras per arbetspaketstyp och per projekt.
 
     '
-  text_custom_field_possible_values_info: En rad för varje värde
-  text_custom_touch_icon_instructions: 'Det här är ikonen som visas på din mobil eller surfplatta när du lägger till ett bokmärke på startskärmen. Den måste vara en kvadratisk PNG-bild på 180 × 180 pixlar. Se till att bildens bakgrund inte är transparent, annars kan den se dålig ut i iOS.
-
-    '
   text_database_allows_tsv: Databasen tillåter TSVector (tillval)
   text_default_administrator_account_changed: Standardadministratörskontot har ändrats
-  text_default_encoding: 'Standard: UTF-8'
   text_destroy: Ta bort
   text_destroy_what_to_do: Vad vill du göra?
   text_destroy_with_associated: 'Det finns ytterligare objekt kopplade till arbetspaketet/arbetspaketen som ska tas bort. Objekten är av följande typer:'
@@ -7423,19 +7163,14 @@ sv:
   text_form_configuration: 'Du kan anpassa vilka fält som ska visas i formulär för arbetspaket. Du kan fritt gruppera fälten för att återspegla behoven för din domän.
 
     '
-  text_form_configuration_required_attribute: Attributet är markerat som nödvändigt och visas därför alltid
   text_formatting:
     image_link: 'Bild: %{name}'
     markdown: Markdown
     plain: Oformaterad text
-  text_git_repo_example: ett tomt och lokalt versionsarkiv (t.ex. /gitrepo, c:\gitrepo)
   text_hint_date_format: Ange ett datum i formatet åååå-mm-dd. Andra format kan resultera i oönskade datum.
   text_hint_disable_with_0: 'Notera: Inaktivera med 0'
-  text_hours_between: Mellan %{min} och %{max} timmar.
-  text_journal_added: "%{label} %{value} lades till"
   text_journal_attachment_added: "%{label} %{value} lades till som bilaga"
   text_journal_attachment_deleted: "%{label} %{old} togs bort som bilaga"
-  text_journal_changed_no_detail: "%{label} uppdaterades"
   text_journal_changed_plain: "%{label} ändrades från %{old} %{linebreak}till %{new}"
   text_journal_changed_with_diff: "%{label} ändrades (%{link})"
   text_journal_deleted: "%{label} raderad (%{old})"
@@ -7450,30 +7185,17 @@ sv:
   text_journal_set_to: "%{label} ange till %{value}"
   text_journal_set_with_diff: "%{label} anger (%{link})"
   text_latest_note: 'Den senaste kommentaren är: %{note}'
-  text_length_between: Längd mellan %{min} och %{max} tecken.
   text_line_separated: Flera värden tillåtna (en rad för varje värde).
-  text_load_default_configuration: Ladda standardkonfigurationen
   text_markdown_login_required: Logga in eller skicka med ett X-OpenProject-API-Key-huvud för att läsa dokumentet.
-  text_no_access_tokens_configurable: Det finns inga åtkomstnycklar som kan konfigureras.
-  text_no_configuration_data: Roller, typer, status för arbetspaket och arbetsflöden har inte konfigurerats ännu. Det rekommenderas starkt att läsa in standardkonfigurationen. Du kommer att kunna ändra dem när de är initialiserade.
   text_no_notes: Det finns inga kommentarer för detta arbetspaket.
   text_no_roles_defined: Det har inte definierats några roller.
   text_notice_security_badge_displayed_html: 'Obs: om aktiverad, kommer detta att visa ett märke med din installationsstatus i administrationspanelen <a href="%{information_panel_path}">%{information_panel_label}</a> och på startsidan. Det visas endast för administratörer. <br/> Emblemet kommer att kontrollera din nuvarande OpenProject-version mot den officiella OpenProject-utgåvans databas för att varna dig om eventuella uppdateringar eller kända sårbarheter. För mer information om vad kontrollen ger, vilka uppgifter som behövs för att tillhandahålla tillgängliga uppdateringar, och hur du inaktiverar denna kontroll, besök <a href="%{more_info_url}">konfigurationsdokumentationen</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Observera: Att visa mer än 100 poster per sida kan öka sidans laddningstid.'
-  text_own_membership_delete_confirmation: Du håller på att ta bort några eller alla av dina behörigheter och kommer därefter inte längre att kunna redigera detta projekt. Är du säker på att du vill fortsätta?
   text_permanent_delete_confirmation_checkbox_label: Jag förstår att denna borttagning inte kan ångras.
   text_permanent_remove_confirmation_checkbox_label: Jag förstår att detta avlägsnande inte kan ångras.
-  text_plugin_assets_writable: Katalogen "Plugin assets" skrivbar
-  text_powered_by: Drivs av %{link}
-  text_project_custom_field_html: 'Enterprise utgåvan kommer att lägga till dessa ytterligare tillägg för projekt egna fält: <br> <ul> <li><b>Lägg till anpassade fält för projekt i din projektlista för att skapa en projektportfölj visa</b></li> </ul>
-
-    '
   text_project_identifier_description: Projektidentifieraren läggs till före alla arbetspakets-ID:n. Om identifieraren till exempel är "PROJ" blir arbetspaketsidentifieraren "PROJ-12" eller "PROJ-246".
-  text_project_identifier_format: Måste börja med en gemen. Endast gemener (a–z), siffror, bindestreck och understreck är tillåtna.
-  text_project_identifier_handle_format: Måste börja med en bokstav och endast innehålla versaler, siffror och understreck (högst 10 tecken).
-  text_project_identifier_info: Bara gemena bokstäver (a-z), siffror, bindestreck och understreck tillåts och måste dessutom börja med en gemen bokstav.
   text_project_identifier_url_description: Projektidentifieraren ingår i projektets URL.
   text_reassign: 'Tilldela till arbetspaket:'
   text_regexp_multiline: Regex appliceras i flerradsläge. t.ex. ^---\s+
@@ -7483,34 +7205,21 @@ sv:
   text_status_changed_by_changeset: Tillämpad i uppdatering %{value}.
   text_table_difference_description: I den här tabellen visas %{entries}. Genom att markera två poster och sedan klicka på knappen nedanför tabellen kan du jämföra dessa och titta på eventuella skillnader.
   text_time_logged_by_changeset: Tillämpad i uppdatering %{value}.
-  text_tip_work_package_begin_day: arbetspaket som börjar denna dag
-  text_tip_work_package_begin_end_day: arbetspaket som börjar och slutar denna dag
-  text_tip_work_package_end_day: arbetspaket som slutar denna dag
-  text_type_no_workflow: Inget arbetsflöde har definierats för denna typ
-  text_unallowed_characters: Otillåtet tecken
   text_user_invited: Användaren har bjudits in och inväntar nu dennes registrering.
   text_user_wrote: "%{value} skrev:"
-  text_warn_on_leaving_unsaved: Arbetspaketet innehåller osparad text som försvinner om du lämnar sidan.
-  text_wiki_destroy_confirmation: Är du säker du vill ta bort denna wiki och allt dess innehåll?
   text_wiki_page_comment_caption: Detta visas endast i Wiki-historiken.
   text_wiki_page_comment_placeholder: Har du ändrat något? Lägg till en kommentar
   text_wiki_page_destroy_children: Ta bort underordnade sidor och alla deras ättlingar
   text_wiki_page_destroy_question: Denna sida har %{descendants} underordnade sidor och ättlingar. Vad vill du göra?
   text_wiki_page_nullify_children: Behåll underordnade sidor som sidrötter
   text_wiki_page_reassign_children: Tilldela underordnade sidor till denna överordnade sida
-  text_work_package_added: Arbetspaketet %{id} har rapporterats av %{author}.
   text_work_package_category_destroy_assignments: Ta bort kategoritilldelningar
   text_work_package_category_destroy_question: Vissa arbetspaket (%{count}) har tilldelas till denna kategori. Vad vill du göra?
   text_work_package_category_reassign_to: Tilldela arbetspaket till denna kategori
-  text_work_package_updated: Arbetspaketet %{id} har uppdaterats av %{author}.
   text_work_package_watcher_added: Du har lagts till som bevakare i arbetspaket %{id} av %{watcher_changer}.
   text_work_package_watcher_removed: Du har tagits bort från bevakare av arbetspaket %{id} av %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Är du säker du vill ta bort det valda arbetspaket(paketen)?
   text_work_packages_ref_in_commit_messages: Referenser och fixande av arbetspaket i incheckningsmeddelanden
-  text_workflow_edit: Välj en roll och en typ för att redigera arbetsflödet
   text_wrote: skrev
-  text_zoom_in: Zooma in
-  text_zoom_out: Zooma ut
   themes:
     dark: Mörk
     light: Ljust
@@ -7531,7 +7240,6 @@ sv:
     show: Visa tidsram
     start: från
   title_enterprise_upgrade: Uppgradera för att låsa upp fler användare.
-  title_remove_and_delete_user: Ta bort den inbjudna medlemmen från projektet och radera honom/henne.
   toggle_switch:
     label_off: Av
     label_on: På
@@ -8188,7 +7896,6 @@ sv:
       no_results_title_text: Det finns för närvarande inga arbetspaket tilldelade till denna version.
       work_packages_in_archived_projects: Versionen delas med arkiverade projekt som fortfarande har arbetspaket tilldelade till den här versionen. De räknas med men visas inte i de länkade vyerna.
   warning: Varning
-  warning_attachments_not_saved: "%{count} fil(er) kunde inte sparas."
   warning_bar:
     hostname_mismatch:
       text_html: 'Ditt program körs med värdnamnsinställningen <code>%{set_hostname}</code>, men begäran använder värdnamnet <code>%{actual_hostname}</code>. Detta orsakar fel! Gå till <a href="%{setting_path}">Systeminställningar</a> och ändra inställningen "Värdnamn" för att korrigera detta.
@@ -8203,7 +7910,6 @@ sv:
   warning_imminent_user_limit_html: 'Du bjöd in fler användare än vad din nuvarande plan stöder. Inbjudna användare kanske inte kan gå med i din OpenProject-miljö. [Uppgradera din plan](upgrade_url) eller blockera befintliga användare så att inbjudna och registrerade användare kan gå med.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'Aktiveringsmailet har löpt ut. Vi skickade ett nytt till %{email}. Klicka på länken inne i mailet för att aktivera ditt konto.
 
     '
@@ -8223,7 +7929,6 @@ sv:
     page_not_editable_index: Den begärda sidan finns (ännu) inte. Du har omdirigerats till indexet över alla Wiki-sidor.
     print_hint: Detta skriver ut innehållet på den här Wiki-sidan utan navigeringsfält.
   wiki_menu_item_delete_not_permitted: Menyalternativet wiki på den enda wiki-sidan kan inte tas bort.
-  wiki_menu_item_for: Menyobjekt för wiki-sida "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Du tar bort det enda huvudobjektet i wiki menyn. Du måste nu välja en wikisida för vilket ett nytt huvudobjekt kommer att genereras. För att radera wikin inaktiverar projektadministratören wiki-modulen.
 
     '

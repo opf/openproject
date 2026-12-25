@@ -2864,11 +2864,9 @@ fil:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Magdagdag ng miyembro
-  button_add_menu_entry: Magdagdag ng pagpipiliang aytem
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Magdagdag ng manunuod
   button_all_filters: All filters
   button_annotate: Anotasyon
   button_apply: Ilagay
@@ -2882,12 +2880,10 @@ fil:
   button_change_password: Baguhin ang password
   button_check_all: Suriin lahat
   button_clear: Linisin
-  button_click_to_reveal: Click to reveal
   button_close: Isara
   button_collapse_all: Bumagsak lahat
   button_complete: Complete
   button_configure: I-configure
-  button_configure_menu_entry: I-configure ang pagpipiliang aytem
   button_confirm: Confirm
   button_continue: Ipagpatuloy
   button_copy: Kopyahin
@@ -2898,9 +2894,7 @@ fil:
   button_decline: Decline
   button_delete: Burahin
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Burahin ang pagpipiliang aytem
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Burahin ang manunuod %{name}
   button_disable: Disable
   button_download: I-download
   button_download_item: Download %{item}
@@ -2913,10 +2907,7 @@ fil:
   button_enable: Enable
   button_expand_all: Malakihin lahat
   button_favorite: Add to favorites
-  button_filter: Salain
   button_finish_setup: Finish setup
-  button_generate: Bumuo
-  button_list: Listahan
   button_lock: I-kandado
   button_login: Mag-sign in
   button_manage_menu_entry: I-configure ang pagpipiliang aytem
@@ -2926,7 +2917,6 @@ fil:
   button_next: Next
   button_print: I-print
   button_publish: Make public
-  button_quote: Quote
   button_remove: Tanggalin
   button_remove_member: Remove member
   button_remove_member_and_shares: Remove member and shares
@@ -2944,7 +2934,6 @@ fil:
   button_rollback: Pagbabalik ng bersyon ito
   button_save: I-save
   button_save_as: I-save bilang
-  button_save_back: I-save at bumalik
   button_select: Select
   button_set_reminder: Set reminder
   button_show: Ipakita
@@ -2960,7 +2949,6 @@ fil:
   button_unwatch: I-unwatch
   button_update: I-update
   button_upgrade: Upgrade
-  button_upload: I-upload
   button_view: Tingnan
   button_view_shared_work_packages: View shared work packages
   button_watch: Tumingin
@@ -3434,13 +3422,6 @@ fil:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Aktibo?
-  description_attachment_toggle: Ipakita/Itagi ang mga paglalakip
-  description_autocomplete: 'Ang itong patlang ay gumagamit ng autocomplete. Habang nag-type ng pamagat ng work package ay makakatanggap ka ng listahan na mga posibleng kandidato. Pumili ng isa gamit ang arrow up and arrow down at piliin ito sa tab o ipasok. Bilang alternatibo maari mong ipasok ng direkta ang bilang ng work package.
-
-    '
-  description_available_columns: Ang mga hanay na magagamit
-  description_category_reassign: Pumili ng kategorya
   description_choose_project: Mga proyekto
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3449,24 +3430,9 @@ fil:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'You are here: '
-  description_date_from: Ipasok ang petsa ng pasisimula
-  description_date_to: Ipasok ang katapusang petsa
-  description_enter_number: Ipasok ang numero
-  description_enter_text: Ipasok ang teksto
   description_filter: Salain
-  description_filter_toggle: Ipakita/Itago ang salain
   description_message_content: L
   description_my_project: Miyembro ka na
-  description_notes: Ang mga tala
-  description_parent_work_package: Kasulukyang magulang ng work package
-  description_project_scope: Maghanap ng saliksik
-  description_query_sort_criteria_attribute: Ayusin ang katangian
-  description_query_sort_criteria_direction: Ayusin ang direksyon
-  description_search: Searchfield
-  description_select_work_package: Pumili ng work package
-  description_selected_columns: Napiling mga hanay
-  description_sub_work_package: Kasulukuyang sub work package
-  description_toc_toggle: Ipakita/Itago ang talaan ng nilalaman
   description_wiki_subpages_reassign: Pumili ng bagong pahina na magulang
   direction: ltr
   doorkeeper:
@@ -3669,9 +3635,7 @@ fil:
       title: Enterprise Trial
   enumeration_activities: Time tracking activities
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Ang mga prioridad ng work package
   error_attribute_not_highlightable: 'Attribute(s) not highlightable: %{attributes}'
   error_auth_source_sso_failed: Single Sign-On (SSO) para sa gumagamit ng '%{value}' ay nabigo
@@ -3689,28 +3653,19 @@ fil:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Ang work package ay nakatalaga sa isinarang bersyon na hindi pwede buksan muli
   error_can_not_unarchive_project: 'This project cannot be unarchived: %{errors}'
-  error_check_user_and_role: Mangyaring pumili ng gumagamit at tungkulin.
   error_code: Error %{code}
-  error_color_could_not_be_saved: Ang kulay ay hindi dapat naka-save
   error_cookie_missing: Ang OpenProject cookie ay nawawala. Mangyaring siguraduhin na ang mga cookie ay pinagana, bilang aplikasyon na ito ay hindi gumagana ng maayos na hindi kasama ang.
-  error_custom_option_not_found: Ang opsyon ay hindi umiiral.
   error_enterprise_activation_user_limit: Your account could not be activated (user limit reached). Please contact your administrator to gain access.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Nabigong burahin ang entry na ito.
   error_in_dependent: 'Error attempting to alter dependent object: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error attempting to create dependent object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Invalid selected value.
   error_journal_attribute_not_present: Journal does not contain attribute %{attribute}.
-  error_menu_item_not_created: Aytem ng pagpipilian ay hindi pwede idagdag
-  error_menu_item_not_saved: Aytem ng pagpipilian ay hindi pwede i-save
   error_migrations_are_pending: Your OpenProject installation has pending database migrations. You have likely missed running the migrations on your last upgrade. Please check the upgrade guide to properly upgrade your installation.
   error_migrations_visit_upgrade_guides: Please visit our upgrade guide documentation
   error_must_be_project_member: dapat ay miyembro ng proyekto
-  error_no_default_work_package_status: Walang default work package estado ang tinukoy. Mangyaring suriin ang iyong kumpigurasyon ( Pumunta sa "Administration -> Work package statuses").
-  error_no_type_in_project: Walang uri ay nauugnay sa proyektong ito. Mangyaring suriin ang mga setting ng proyekto.
   error_omniauth_invalid_auth: The authentication information returned from the identity provider was invalid. Please contact your administrator for further help.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Ang pagparehistro sa pamamagitan ng external authentication provider ay nagtime-out. Mangyaring subukan ulit.
@@ -3732,7 +3687,6 @@ fil:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: Ang work package ay hindi natagpuan o hindi kabilang sa proyektong ito
   error_workflow_copy_source: Mangyaring piliin ang uri ng pinagmulan at tungkulin
   error_workflow_copy_target: Mangyaring piliin ang uri ng target at tungkulin
   errors:
@@ -4039,11 +3993,9 @@ fil:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Hindi
   general_text_Yes: Oo
   general_text_false: mali
@@ -4081,8 +4033,6 @@ fil:
       user_count: User count
     users:
       no_results_title_text: Sa kasalukuyan ay walang parte ng mga users sa grupong ito.
-  gui_validation_error: Isang mali
-  gui_validation_error_plural: "%{count} mga mali"
   header:
     project_select_component:
       all_projects: All projects
@@ -4295,22 +4245,15 @@ fil:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Aksibilidad
   label_account: Akawnt
   label_actions: Mga Aksyon
   label_activate_user: Aktibong gumagamit
   label_active: Aktibo
-  label_active_in_new_projects: Aktibo sa bagong proyekto
   label_activity: Aktibidad
-  label_add_another_file: Magdagdag ng ibang file
   label_add_column: Add columns
-  label_add_columns: Magdagdag ng napiling hanay
   label_add_edit_translations: Magdagdag at i-edit ang mga pagsasalin
-  label_add_note: Magdagdag ng talaan
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: Magdagdag ng nauugnay na work package
-  label_add_subtask: Magdagdag ng subtask
   label_added: nadagdag
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4323,36 +4266,21 @@ fil:
   label_ago: ang mga araw nakalipas
   label_all: lahat
   label_all_open_wps: All open
-  label_all_time: sa lahat ng oras
   label_all_uppercase: All
-  label_all_words: Lahat ng mga salita
-  label_always_visible: Palaging ipinapakita
-  label_angular: AngularJS
   label_announcement: Anunsyo
-  label_api_access_key: API access key
-  label_api_access_key_created_on: API access key ay nilikha %{value} ng nakalipas
   label_api_access_key_type: API
   label_api_doc: API dokumentasyon
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Estadong nilapat
-  label_archive_project: I-archive ang proyekto
   label_ascending: Pataas
-  label_assigned_to_me_work_packages: Ang work package ay nakatakaga sa akin
-  label_associated_revisions: Nauugnay ng mga rebisyon
   label_attachment_plural: Mga kalakip
   label_attribute: Katangian
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: Mga katangian
   label_authentication: Pagpapatunay
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: Available forums
   label_available_project_repositories: Magagamit na mga respository
-  label_available_project_versions: Ang magagamit na bersyon
-  label_available_project_work_package_categories: Ang mga kategorya ng magagamit na work package
-  label_available_project_work_package_types: Available work package types
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Backup
@@ -4360,47 +4288,34 @@ fil:
   label_between: sa pagitan ng
   label_blocked_by: hinarangan ni
   label_blocks: mga hinarang
-  label_blog: Blog
-  label_board_plural: Boards
   label_boolean: Boolean
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Sangay
-  label_browse: Browse
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Ang bulk edit ng mga napiling work package
   label_bundled: "(Bundled)"
   label_calculated_value: Calculated value
   label_calendar: Kalendaryo
-  label_calendar_show: Ipakita ang kalendaryo
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendars and dates
   label_change_parent: Palitan ng magulang
   label_change_password: Change password
   label_change_plural: Pagbabago
   label_change_properties: Baguhin ang mga properry
-  label_change_status: Baguhin ang estado
   label_change_status_of_user: 'Baguhin ang estado ng #{username}'
-  label_change_view_all: Tanawin lahat ang mga pagbabago
   label_changes_details: Detalye ng lahat na mga pagbabago
   label_changeset_id: ID ng changeset
   label_changeset_plural: Changesets
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: I-check/I-ncheck ang lahat sa hanay
-  label_check_uncheck_all_in_row: I-check/I-uncheck ang lahat sa hilera
   label_checked: sinuri
-  label_child_element: Elementong bata
-  label_choices: Choices
   label_close_versions: Isara ang nakompletong bersyon
   label_closed: isinara
   label_closed_work_packages: isinara
-  label_collapse: Bumagsak
   label_collapsed_click_to_show: Collapsed. Click to show
   label_color_plural: Mga kulay
   label_columns: Mga hanay
-  label_comment_add: Magdagdag ng komento
   label_comment_added: Idinagdag na komento
-  label_comment_delete: Ang mga binurang komento
   label_comment_plural: Mga komento
   label_commits_per_author: Pinangako sa bawat ng may-akda
   label_commits_per_month: Ipinangako sa bawat buwan
@@ -4408,7 +4323,6 @@ fil:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Completed
   label_configuration: kumpigurasyon
-  label_confirmation: Kompirmasyon
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: naglalaman
@@ -4417,9 +4331,6 @@ fil:
   label_continues_into_next_year: continues into next year
   label_copied: kinopya
   label_copy_project: Kopyahin ang proyekto
-  label_copy_same_as_target: Tulad bilang target
-  label_copy_source: Pinagkukunan
-  label_copy_target: Target
   label_copy_workflow_from: Kopyahin ang workflow mula sa
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4427,7 +4338,6 @@ fil:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: Kasulukuyang bersyon
-  label_current_version: Kasukukuyang bersyon
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4439,35 +4349,25 @@ fil:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Custom favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Uri ng walang laman
   label_custom_field_new: Bagong custom field
   label_custom_field_plural: Mga pasadyang patlang
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: Disenyo
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Ang icon ng kustom pindutan
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Dashboard
   label_database_version: PostgreSQL version
   label_date: Petsa
   label_date_and_time: Petsa at oras
   label_date_and_time_formats: Date and time formats
-  label_date_from: Mula sa
   label_date_from_to: Mula sa %{start} hanggang %{end}
-  label_date_to: Sa
   label_dates: Mga petsa
   label_day: Day
   label_day_plural: mga araw
   label_default: Default
-  label_defaults: Defaults
-  label_delete: Burahin
-  label_delete_project: Burahin ang proyekto
   label_delete_user: Burahin ang gumagamit
   label_deleted: binura
   label_deleted_category: "(deleted category)"
@@ -4490,12 +4390,6 @@ fil:
   label_digital_accessibility: Digital accessibility (DE)
   label_disabled: hindi pinagana
   label_disabled_uppercase: Disabled
-  label_display: Ipakita
-  label_display_per_page: 'Bawat pahina: %{value}'
-  label_display_used_statuses_only: Magpakita lamang ng mga estado na ginami sa uri na ito
-  label_download: "%{count} I-download"
-  label_download_plural: "%{count} mga i-download"
-  label_downloads_abbr: D/L
   label_duplicate: gayahin
   label_duplicated_by: ginaya sa pamamagitan ng
   label_duplicates: mga ginaya
@@ -4503,46 +4397,29 @@ fil:
   label_edit_x: 'Edit: %{x}'
   label_empty_element: "(walang laman)"
   label_enable_multi_select: Toggle multi select
-  label_enabled_project_activities: Pinagana ang mga aktibidad ng time tracking
-  label_enabled_project_custom_fields: Pinagana ang mga custom na patlang
-  label_enabled_project_modules: Pinagana ang mga modyul
   label_end_date: Finish date
-  label_end_to_end: katapusan hanggang sa katapusan
-  label_end_to_start: katapusan hanggang simula
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} booked active users"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Enterprise support
   label_enumeration_new: Bagong enumerasyong halaga
-  label_enumeration_value: Pag-enumerate ng halaga
-  label_enumerations: Mga enumerasyon
-  label_environment: Kalikasan
   label_equals: ay
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimates and progress
   label_everywhere: everywhere
   label_example: Halimbawa
-  label_expand: Palawakin
   label_expanded_click_to_collapse: Expanded. Click to collapse
   label_experimental: Experimental
   label_export_plural: Exports
   label_export_to: 'Magagamit rin sa:'
   label_external_links: External links
-  label_f_hour: "%{value} oras"
   label_f_hour_plural: "%{value} mga oras"
   label_favorite: Favorite
-  label_feed_plural: Ang mga feed
-  label_feeds_access_key: RSS access key
-  label_feeds_access_key_created_on: RSS access key na nillikha %{value} nakalipas
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Mga file
-  label_filter: Mga nasala
   label_filter_add: Magdagdag ng filter
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Mga nasala
-  label_filters_toggle: Ipakita/itago ang mga salaan
   label_float: Lumutang
   label_folder: Folder
   label_follows: sundan
@@ -4550,14 +4427,9 @@ fil:
   label_formula: Formula
   label_forum_new: Bagong forum
   label_forum_plural: Mga forum
-  label_forum_sticky: Malagkit
-  label_forums_locked: Naka-lock
   label_function_plural: Functions
-  label_gantt_chart: Gantt tsart
   label_gantt_chart_plural: Gantt charts
   label_general: Pangkalahatan
-  label_generate_key: Bumuo ng susi
-  label_git_path: Landas sa .git direktoryo
   label_global: Global
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -4571,22 +4443,12 @@ fil:
   label_group_new: Bagong grupo
   label_group_plural: Mga grupo
   label_help: Tulong
-  label_here: dito
-  label_hide: Itago
   label_hierarchy: Hierarchy
   label_hierarchy_leaf: Hierarchy leaf
   label_history: Kasaysayan
   label_home: Tahanan
   label_i_am_member: I am member
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Revoke
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: Import
   label_in: sa
   label_in_less_than: mas mababa kaysa
@@ -4597,7 +4459,6 @@ fil:
   label_includes: kasama ang mga
   label_incoming_emails: Papasok na mga email
   label_incomplete: Incomplete
-  label_index_by_date: Index sa petsa
   label_index_by_title: Index sa pamagat
   label_information: Impormasyon
   label_information_plural: Impormasyon
@@ -4610,28 +4471,16 @@ fil:
   label_internal: Panloob
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Imbitasyon
   label_invite_user: Imbitahan ang user
   label_jira_import: Jira Migrator
   label_journal: Talaarawan
-  label_journal_diff: Paglalarawan ng paghahambing
-  label_jump_to_a_project: Tumalon sa isang proyekto...
   label_keyword_plural: Keywords
   label_label_plural: Labels
-  label_language: Linggwahe
   label_languages: Languages
-  label_last_activity: Huling aktibidad
   label_last_change_on: Hindi binago sa
-  label_last_changes: huling %{count} pagbabago
-  label_last_login: Huling nag login
-  label_last_month: huling buwan
-  label_last_n_days: mga huling %{count} araw
   label_last_week: huling semana
-  label_latest_revision: Pinakamabagong rebisyon
-  label_latest_revision_plural: Ang mga pinakamabagong rebisyon
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: LDAP na pagpapatunay
   label_learn_more: Matuto ng higit pa
   label_less_or_equal: "<="
   label_less_than_ago: mas mababa kaysa sa mga araw na lumipas
@@ -4643,7 +4492,6 @@ fil:
   label_locale_based: Use default for user locale
   label_lock_user: I-kandado ang gumagamit
   label_locked: nakakandado
-  label_logged_as: Naka-log in bilang
   label_login: Mag-sign in
   label_logout: Mag-sign out
   label_main_menu: Slide menu
@@ -4653,16 +4501,12 @@ fil:
   label_managed_repositories_vendor: Pamahalain ang mga %{vendor} respository
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Pinakamataas na laki
   label_me: ako
   label_member_all_admin: "(All roles due to admin status)"
-  label_member_new: Bagong miyembro
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Mga miyembro
-  label_membership_added: Member added
   label_membership_plural: Memberships
-  label_membership_updated: Member updated
   label_menu: Menu
   label_menu_badge:
     alpha: alpha
@@ -4672,29 +4516,18 @@ fil:
   label_message: Mensahe
   label_message_last: Huling mensahe
   label_message_plural: Mga mensahe
-  label_message_posted: Idinagdag na mensahe
   label_minute_plural: mga minuto
-  label_missing_api_access_key: Nawawala ang API access key
-  label_missing_feeds_access_key: Nawawala ang RSS access key
   label_missing_or_hidden_custom_option: "(missing value or lacking permissions to access)"
-  label_modification: "%{count} baguhin"
   label_modified: nabago
   label_module_plural: Mga modyul
-  label_modules: Mga modyul
-  label_modules_and_plugins: Modules and Plugins
   label_month: Buwan
-  label_months_from: mga buwan mula sa
   label_more: Iba pa
   label_more_information: Karagdagang impornasyon
   label_more_than_ago: mahigit sa araw nakalipas
   label_move_column_left: Ilipat ang hanay sa kaliwa
   label_move_column_right: Ilipat ang hanay sa kanan
-  label_move_work_package: Ilipat ang work package
   label_my_account: Account settings
-  label_my_account_data: Ang data ng aking akwant
   label_my_activity: My activity
-  label_my_avatar: My avatar
-  label_my_queries: Ang mga aking custom query
   label_my_security: Security
   label_my_time: My time
   label_name: Pangalan
@@ -4702,14 +4535,10 @@ fil:
   label_new: Bago
   label_new_features: New features
   label_new_statuses_allowed: Pinayagang bagong estado
-  label_news_added: Bagong idinagdag
-  label_news_comment_added: Ang komento idinagdag sa mga balita
   label_news_edit: I-edit ang mga balita
-  label_news_latest: Pinakamabagong balita
   label_news_new: Magdagdag ng mga balita
   label_news_plural: Mga balita
   label_news_singular: Mga balita
-  label_news_view_all: Tanawin lahat ang mga balita
   label_next: Susunod
   label_next_day: Next day
   label_next_month: Next month
@@ -4725,8 +4554,6 @@ fil:
   label_no_time: No time tracked
   label_nobody: walang sinuman
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: wala
@@ -4742,7 +4569,6 @@ fil:
   label_open: buksan
   label_open_menu: Buksan ang pagpipilian
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: buksan
   label_openproject_website: OpenProject website
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -4750,7 +4576,6 @@ fil:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: any
-  label_optional_description: Deskripsyon
   label_options: Mga opsyon
   label_other: Iba pa
   label_overall_activity: Pangkalahatang gawain
@@ -4769,24 +4594,19 @@ fil:
   label_password_rule_special: Mga espesyal karakter
   label_password_rule_uppercase: Uppercase
   label_past: Past
-  label_path_encoding: Landas ng page-encode
   label_people: Mga tao
   label_per_page: 'Bawat pahina:'
   label_percent_complete: "% Complete"
   label_permissions: Mga pahintulot
   label_permissions_report: Mga pinahintulutan na ulat
-  label_personalize_page: Personalize ang pahina na ito
   label_placeholder_user_new: New placeholder user
   label_placeholder_user_plural: Placeholder users
-  label_planning: Pagpaplano
-  label_please_login: Mangyaring mag-log in
   label_plugins: Mga plugin
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: precedes
   label_preferences: Mga kagustuhan
-  label_preview: Tanawin ulit
   label_preview_not_available: Preview not available
   label_previous: Nakaraan
   label_previous_day: Previous day
@@ -4807,60 +4627,39 @@ fil:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Project attributes
   label_project_attributes_plural: Project attributes
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: Magpadala ng mga email na abiso habang ang proyekto ay kinopya
-  label_project_count: Kabuuang bilang ng mga proyekto
-  label_project_custom_field_plural: Project attributes
-  label_project_default_type: Payagan ang walang laman uri
-  label_project_hide_details: Itago ang mga detalye ng proyekto
   label_project_hierarchy: Proyektong hierarchy
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Pinakamabagong proyekto
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Project lists
   label_project_mappings: Mga proyekto
   label_project_new: Bagong proyekto
   label_project_plural: Mga proyekto
   label_project_settings: Ang mga setting ng proyekto
-  label_project_show_details: Ipakita ang mga detalye ng proyekto
   label_project_storage_plural: File storages
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Tingnan lahat ang mga proyekto
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: Mga proyekto
-  label_public_projects: Publikong proyekto
   label_punctuation: Punctuation
-  label_query_new: Bagong query
-  label_query_plural: Ang mga custom query
-  label_read: Basahin...
   label_read_documentation: Read documentation
   label_register: Gumawa ng bagong akwant
-  label_register_with_developer: Pagrehistro bilang developer
-  label_registered_on: Nakarehistro sa
   label_related_work_packages: Nauugnay sa mga work package
   label_relates: nauugnay sa
   label_relates_to: nauugnay sa
   label_relation_actions: Relation actions
   label_relation_delete: Burahin ang relasyon
   label_relation_edit: Edit relation
-  label_relation_new: Bagong relasyon
   label_release_notes: Paglabas ng mga talaan
   label_remaining_work: Remaining work
   label_remove_column: Remove column
-  label_remove_columns: Tanggalin ang mga napiling hanay
   label_renamed: binagong pangalan
   label_reply_plural: Mga sagot
-  label_report: Ulat
   label_report_bug: I-report ang bug
   label_report_plural: Mga ulat
   label_reported_work_packages: Iniulat ang mga work package
-  label_reporting: Inuulat
-  label_reporting_plural: Mga inuulat
   label_repository: Repositoryo
   label_repository_plural: Mga repositoryo
-  label_repository_remove: Remove repository
-  label_repository_root: Repository root
   label_request_submission: Request submission
   label_required: kailangan
   label_required_disk_storage: Kinakailangan lalagyan ng disk
@@ -4872,8 +4671,6 @@ fil:
   label_revision_plural: Mga rebisyon
   label_roadmap: Roadmap
   label_roadmap_due_in: Dahil sa %{value}
-  label_roadmap_edit: I-edit ang roadmap %{name}
-  label_roadmap_no_work_packages: Walang mga work package para bersyon ito
   label_roadmap_overdue: "%{value} huli"
   label_role_and_permissions: Ang mga tungkulin at permiso
   label_role_grantable: Grantable role
@@ -4883,7 +4680,6 @@ fil:
   label_role_search: Magtalaga ng tungkulin ss mga bagong miyembro
   label_role_type: Uri
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: Hanapin
@@ -4912,8 +4708,6 @@ fil:
   label_sorted_by: inayos sa %{value}
   label_spent_time: Nauubos na oras
   label_stack: Stack
-  label_start_to_end: simula hanggang katapusan
-  label_start_to_start: simula hanggang simula
   label_starts_with: starts with
   label_statistics: Istatistika
   label_status: Estado
@@ -4928,23 +4722,17 @@ fil:
   label_subproject: Kahaliling proyekto
   label_subproject_add: Add subproject
   label_subproject_plural: Ang mga subproject
-  label_subtask_plural: Ang mga subtask
   label_summary: Buod
   label_system: Sistema
   label_system_or_language_default: Use system or language based default
   label_system_settings: Mga setting ng system
-  label_system_storage: Impormasyon ng storage
   label_table_of_contents: Table of contents
   label_tag: Tag
-  label_team_planner: Team Planner
   label_template: Template
   label_templates: Templates
   label_text: Mahaba na teksto
-  label_this_month: ngayong buwan
   label_this_week: ngayong semana
-  label_this_year: ngayong taon
   label_time: Oras
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: Nauubos na oras
   label_timer_since: Started at %{time}
   label_title: Pamagat
@@ -4954,7 +4742,6 @@ fil:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Today
-  label_token_version: Token Version
   label_top_menu: Itaas na pagpipilian
   label_topic_plural: Mga paksa
   label_total: Kabuuan
@@ -4963,14 +4750,10 @@ fil:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Bagong uri
   label_type_plural: Mga uri
-  label_ui: User Interface
   label_upcoming: Upcoming
   label_updated_time: I-update ang nakalipas na %{value}
-  label_updated_time_at: "%{author}%{age}"
   label_updated_time_by: Naka-update sa %{author}%{age} na nakalipas
   label_upgrade_guides: Upgrade guides
-  label_used_by: Ginamit ni
-  label_used_by_types: Ginamit sa mga uri
   label_used_in_projects: Ginamit sa mga proyekto
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Users and permissions
@@ -5000,47 +4783,29 @@ fil:
   label_view_all_revisions: Tingnan lahat ang mga rebisyon
   label_view_diff: Tingnan ang mga pagka-iba
   label_view_mode_switcher: Change view
-  label_view_revisions: Tingnan ang mga rebisyon
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Pinanuod na mga work package
   label_week: Linggo
   label_weighted_item_list: Weighted list
   label_what_is_this: What is this?
   label_widget_new: New widget
-  label_wiki_content_added: Ang idinagdag na wiking pahina
-  label_wiki_content_updated: Naka-update na wiking pahina
   label_wiki_dont_show_menu_item: Huwag ipakita ang wikipage na ito sa oroject nabigasyon
-  label_wiki_edit: I-edit ang wiki
   label_wiki_edit_plural: I-edit ang mga wiki
-  label_wiki_navigation: Nabigasyong wiki
-  label_wiki_page_attachments: Nakakalakip na wiking pahina
   label_wiki_page_id: ID ng Wiki na pahina
   label_wiki_page_plural: Ang mga pahinang wiki
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Ipakita ang aytem ng submenu 'Talaan ng Nilalaman'
   label_wiki_show_menu_item: Ipakita bilanh aytem na pagpipilian sa proyektong nabigasyon
-  label_wiki_show_new_page_link: Ipakita ang submenu aytem 'Lumikha ng bagong bata na pahina'
-  label_wiki_start: Simulan ang pahina
   label_wiki_toc: Talaan ng Nilalamn
   label_wiki_toc_empty: Table of Contents is empty as no headings are present.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Work
   label_work_package: Work package
-  label_work_package_attachments: Nakakalakip na pahinag trabaho
   label_work_package_category_new: Bagong kategorya
   label_work_package_category_plural: Ang mga katergorya ng work package
   label_work_package_comments: Work package comments
-  label_work_package_edit: I-edit ang work package %{name}
-  label_work_package_hierarchy: Hierarchy ng work package
   label_work_package_new: Bagong work package
   label_work_package_plural: Ang mga work package
   label_work_package_status_new: Bagong estado
-  label_work_package_status_plural: Ang mga estado ng work package
-  label_work_package_tracking: Ang pagtra-track ng work package
   label_work_package_types: Ang mga uri ng work package
-  label_work_package_view_all: Tanawin lahat ang mga package
-  label_workflow: Daloy ng trabaho
   label_workflow_copy: Copy workflow
   label_workflow_plural: Daloy ng trabaho
   label_workflow_summary: Workflow summary
@@ -5181,7 +4946,6 @@ fil:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: May mali habang isinasagawa ang macro %{macro_name}
-  macro_unavailable: Macro %{macro_name} hindi naka-display.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5290,12 +5054,10 @@ fil:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: The previous token is no longer valid.
   mail_body_backup_token_reset_admin_info: The backup token for user '%{user}' has been reset.
   mail_body_backup_token_reset_user_info: Your backup token has been reset.
   mail_body_backup_token_warning: If this wasn't you, login to OpenProject immediately and reset it again.
   mail_body_backup_waiting_period: The new token will be enabled in %{hours} hours.
-  mail_body_group_reminder: '%{count} work package(s) that are assigned to group "%{group}" are due in the next %{days} days:'
   mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
   mail_body_incoming_email_error_in_reply_to: At %{received_at} %{from_email} wrote
   mail_body_incoming_email_error_logs: Logs
@@ -5310,7 +5072,6 @@ fil:
     <br />
     If you have any further questions, consult our documentation (%{documentation_link}) or contact your administrator.
   mail_body_register_user: 'Dear %{name}, '
-  mail_body_reminder: "%{count} work package na nakatakaga sa iyo ay dapat isumite sa mga sumusunod na %{days} araw:"
   mail_body_wiki_page_added: Ang '%{id}' wiking pahina ay naidagdag sa %{author}.
   mail_body_wiki_page_updated: Ang '%{id}' wiking pahina ay na i-update sa %{author}.
   mail_member_added_project:
@@ -5659,8 +5420,6 @@ fil:
   noscript_learn_more: Matuto ng higit pa
   note: Talaan
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Walang mai-preview
-  notice_accessibility_mode: Ang aksesibilidad mode ay maaring paganahin sa iyong [account setting](url).
   notice_account_activated: Ang iyong akwant ay naka-aktibo na. Maari ka ng mag-log in.
   notice_account_already_activated: Ang account na ito ay na-activate na.
   notice_account_invalid_credentials: Hindi balido ang user o password
@@ -5675,7 +5434,6 @@ fil:
   notice_account_pending: Ang iyong akwant ay nilikha at ito ay nakahintay sa pag-aproba ng tagapangasiwa.
   notice_account_register_done: Ang akwant ay matagumpay naka-update. Upang i-aktibo ang iyong akwant, pindutin ang link na nnaka-email sa iyo.
   notice_account_registered_and_logged_in: Maligayang pagdating, ang iyong akwant ay naka-aktibo na. Ikaw ay naka-log in na.
-  notice_account_unknown_email: Hindi makilala ang user.
   notice_account_update_failed: Ang akwant setting ay hindi pwede mai-save. Mangyaring paki-tingnan sa iyong akwant na pahina.
   notice_account_updated: Ang akawnt ay matagumpay naka-update.
   notice_account_wrong_password: Maling ang password
@@ -5692,8 +5450,6 @@ fil:
   notice_deletion_scheduled: The deletion has been scheduled and is performed asynchronously.
   notice_email_error: Isang mali ang naganap habang nagpapadala ng email (%{value})
   notice_email_sent: Isang email ang ipinadala sa %{value}
-  notice_failed_to_save_members: 'Hindi na i-save ang mga miyembro: %{errors}.'
-  notice_failed_to_save_work_packages: 'Hindi nai-save ang %{count} work package sa %{total} na napili: %{ids}.'
   notice_file_not_found: Ang package na iyong sinusibukan i-access ay hindi umiiral o inalis na.
   notice_forced_logout: Ikaw ay automatikong naka-log out pagkatapos ng %{ttl_time} ilang minuto ng hindi aktibidad.
   notice_internal_server_error: Isang error ang naganap sa oahina na gusto mong i-access. Kung nagpatuloy ang mga problema nararansan mo manyaring kontakin ang iyong %{app_title} tagapangasiwa para sa tulong.
@@ -5705,7 +5461,6 @@ fil:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: Ikaw ay naka-log out na.
   notice_member_added: Idinagdag ang %{name} sa proyekto.
-  notice_member_deleted: "%{user} ay inalis na sa proyekto at tinanggal."
   notice_member_removed: Tinanggal ang %{user} mula sa proyekto.
   notice_members_added: Idinagdag %{number} ng mga gumagamit sa proyekto.
   notice_no_principals_found: Walang resulta ang natagpuan.
@@ -5717,7 +5472,6 @@ fil:
     Mayroong %{number} mga resulta ang natagpuan.
      Ang tab ay tumuon sa unang resulta.
   notice_principals_found_single: "Mayroong isang resulta. \n Tab upang ituon ito."
-  notice_project_not_deleted: Ang proyekto ay hindi nabura.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6210,7 +5964,6 @@ fil:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'Ang iyong %{key_name} ay: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6768,7 +6521,6 @@ fil:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: Hanapin ...
   setting_accessibility_mode_for_anonymous: Paganahin ang aksebilidad mode para sa mga gumagamit ng anonymous
   setting_activity_days_default: Ang mga araw na naka-display sa aktibidad ng proyekto
   setting_after_first_login_redirect_url: First login redirect
@@ -7372,15 +7124,11 @@ fil:
     array:
       sentence_connector: at
       skip_last_comma: mali
-  text_access_token_hint: Ang access token ay pinayagan kang pagbigyan ang external applications access sa pinagkukunan sa OpenProject.
   text_analyze: 'Karagdagang pagsusuri: %{subject}'
   text_are_you_sure: Sigurado ka ba?
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: Burahi ang work packaage at lahag ng batang work pckage?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Nakatalaga sa proyekto
-  text_caracters_maximum: "%{count} Pinakamaramig karakter."
   text_caracters_minimum: Dapar ay hindi baba sa mga %{count} karakter blog.
   text_comma_separated: Maramihang halaga ang pinahintulutan (magkahiwalay na comma).
   text_comment_wiki_page: 'Mag-komento sa wiki na pahina: %{page}'
@@ -7405,22 +7153,14 @@ fil:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'Kung gagamit ng mga custom na patlang. Laging isaisip na ang mga custom na patlang ay kailangan dapat aktibo bawat proyekto, din.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Ang mga custom na patlang ay kailangan dapat aktibo sa bawat uri ng work package at bawat proyekto.
 
     '
-  text_custom_field_possible_values_info: Isang linya para sa bawat halaga
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Ang database ay pinapayagan ang TSVector (opsyonal)
   text_default_administrator_account_changed: I-default ang tagapangasiwa ng pagbago ng akwant
-  text_default_encoding: 'I-default: UTF-8'
   text_destroy: Burahin
   text_destroy_what_to_do: Ano gusto mong gawin?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7435,19 +7175,14 @@ fil:
   text_form_configuration: 'Pwede mong i-customize kung saan ang mga patlang ay maipapakita sa mga porma ng pakete ng mga gawain. Pwede kang malayang magpapagrupo sa mga patlang para ito ay sumasalamin sa mga kailangan mo para sa iyong domain.
 
     '
-  text_form_configuration_required_attribute: Katangian ay marka na kinakailangan at kaya laging ipinapakita
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Plain text
-  text_git_repo_example: isang bare at lokal repositoryo (e.g /gitrepo, c:\gitrepo)
   text_hint_date_format: Ilagay ang petsa sa anyo ng YYY-MM-DD. Ang ibang mga format ay maaaring mabago para sa hindi ni-nais na petsa.
   text_hint_disable_with_0: 'Tandaan: Hindi pinagana sa 0'
-  text_hours_between: Sa pagitan ng %{min} at %{max} mga oras.
-  text_journal_added: "%{label}%{value} idinagdag"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} ay naka-update"
   text_journal_changed_plain: "%{label} changed from %{old} %{linebreak}to %{new}"
   text_journal_changed_with_diff: "%{label} binagko (%{link})"
   text_journal_deleted: "%{label} binura (%{old})"
@@ -7462,34 +7197,17 @@ fil:
   text_journal_set_to: "%{label} itinakda sa %{value}"
   text_journal_set_with_diff: "%{label} itinakda (%{link})"
   text_latest_note: 'Ang pinakabagong komento ay: %{note}'
-  text_length_between: Taas pagitan ng %{min} at %{max} na mga karakter.
   text_line_separated: Maramihang halaga ang pinahintulutan (isang linya para sa bawat halaga).
-  text_load_default_configuration: I-load ang kumpigurasyong default
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Walang mga access tokens na pweding ma configure.
-  text_no_configuration_data: |-
-    Ang mga tungkulin, uri, estado ng work package at daloy na trabaho ay hindi pa na configure.
-    Ito ay lubos na inirerekomenda upang i-lpad anh default na kumpigurasyon. Magagawa mong baguhin ito pag naka-load.
   text_no_notes: Walang mga komento na available para sa work package na ito.
   text_no_roles_defined: Walang mga role na niliwanag.
   text_notice_security_badge_displayed_html: 'Note: if enabled, this will display a badge with your installation status in the <a href="%{information_panel_path}">%{information_panel_label}</a> administration panel, and on the home page. It is displayed to administrators only. <br/> The badge will check your current OpenProject version against the official OpenProject release database to alert you of any updates or known vulnerabilities. For more information on what the check provides, what data is needed to provide available updates, and how to disable this check, please visit <a href="%{more_info_url}">the configuration documentation</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Tandaan: Pagpapakita ng mahigit isang daan aytem bawat pahina bay maaring lalaki ang pahina ng load na oras.'
-  text_own_membership_delete_confirmation: |-
-    Kinakailangan mong alisin ang ilan o lahat ng iyong perniso at hindi na maaring magagawa na i-edit ang itong proyekto pagkatapos na iyan.
-    Sigurado ka ba gusto mong magpatuloy?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Plugin asstes directory writable
-  text_powered_by: Pinalatakbo ng %{link}
-  text_project_custom_field_html: 'The Enterprise edition will add these additional add-ons for projects'' custom fields: <br> <ul> <li><b>Add custom fields for projects to your Project list to create a project portfolio view</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Maliit na titik lamang (a-z), mga numero, mga dash at underscore ang pinahintulutan, dapat magsimula sa maliit na titik.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'I-reassign sa work package:'
   text_regexp_multiline: Ang regex ay nakalagay sa multi-line mlde. hal., ^---\s+
@@ -7501,34 +7219,21 @@ fil:
   text_status_changed_by_changeset: Ilapaylt sa changeset %{value}.
   text_table_difference_description: Sa talaan na ito ang solong %{entries} ay ipinapakita. Maari mong tingnan ang kaibahansa pagitan ng kahit anong dalawang entry sa pamamagitan ng unang pagpili ayon sa mga checkbox sa talaan. Kapag nag-pindut sa pindutan ng ibaba sa talaan ang mga pagkakaiba ay ipinapakita.
   text_time_logged_by_changeset: Ilapaylt sa changeset %{value}.
-  text_tip_work_package_begin_day: ang work package ay magsisimula ngayong araw
-  text_tip_work_package_begin_end_day: ang work package ay masisimula at magtatapos ngayong araw
-  text_tip_work_package_end_day: ang work package ay matatapis ngayong araw
-  text_type_no_workflow: Walang workflow ay tinukoy para sa uri na ito
-  text_unallowed_characters: Hindi pinayagang mga karakter
   text_user_invited: Ang user ay inanyayahan at isa rin itong pending na registration.
   text_user_wrote: "%{value} isinulat:"
-  text_warn_on_leaving_unsaved: Ang work package ay naglalaman ng hindi naka-save na mawala ito kapag ikaw ay aalisa sa pahinang ito.
-  text_wiki_destroy_confirmation: Sigurado ka ba na gusto mong burahin ang wiki na ito at lahat ng nilalaman nito?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Burahin ang mga batang oahina at lahat ng mga kanyang inapo
   text_wiki_page_destroy_question: Ang pahina na ito ay mayroon %{descendants} batang pahina at inaapo. Anon gusto mong gawin?
   text_wiki_page_nullify_children: Panatalihin ang mga batang pahina bilang root na pahina
   text_wiki_page_reassign_children: Italaga muli ang batang pahina sa pahina ng magulang na ito
-  text_work_package_added: Ang work package %{id} ay inulat ng %{author}.
   text_work_package_category_destroy_assignments: Alisin ang kategoryang mga gawain
   text_work_package_category_destroy_question: May mga ibang work package (%{count}) ay nakatakaga sa kategoryang ito. Ano gusto mong gawin?
   text_work_package_category_reassign_to: Magtalaga ulit ng mga work package para sa kategoryang ito
-  text_work_package_updated: Ang work package %{id} ay naka-update na sab%{author}.
   text_work_package_watcher_added: You have been added as a watcher to Work package %{id} by %{watcher_changer}.
   text_work_package_watcher_removed: You have been removed from watchers of Work package %{id} by %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Sigurado ka ba na gusto mong burahin ang napiling work package?
   text_work_packages_ref_in_commit_messages: Pagsangguni at pagsaayos ng work package sa mga isinagawang mensahe
-  text_workflow_edit: Pumili ng tungkulin at isang uri upang i-edit ang daloy ng trabaho
   text_wrote: wrote
-  text_zoom_in: Palakihin
-  text_zoom_out: Zoom out
   themes:
     dark: Dark
     light: Light
@@ -7549,7 +7254,6 @@ fil:
     show: Magpakita ng timeframe
     start: mula sa
   title_enterprise_upgrade: Upgrade to unlock more users.
-  title_remove_and_delete_user: Alisin ang inimbitahan na user mula proyekto at tanggalin siya.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8206,7 +7910,6 @@ fil:
       no_results_title_text: Sa kasalukuyan ay walang mga work packages na nakatala sa bersyong ito.
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: Babala
-  warning_attachments_not_saved: "%{count} na(mga) file ay hindi mai-save."
   warning_bar:
     hostname_mismatch:
       text_html: 'Your application is running with its host name setting set to <code>%{set_hostname}</code>, but the request is a <code>%{actual_hostname}</code> hostname. This will result in errors! Go to <a href="%{setting_path}">System settings</a> and change the "Host name" setting to correct this.
@@ -8221,7 +7924,6 @@ fil:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     Ang pagaaktibo ng email ay nag-expire na. Nagpadala kami ng isang bagi sa %{email}.
     Mangyaring pindutin ang link sa loob nito.
@@ -8241,7 +7943,6 @@ fil:
     page_not_editable_index: The requested page does not (yet) exist. You have been redirected to the index of all wiki pages.
     print_hint: This will print the content of this wiki page without any navigation bars.
   wiki_menu_item_delete_not_permitted: Ang wiki na aytem na pagpipilian sa pahinang wiki lamang ay hindi maibura.
-  wiki_menu_item_for: Aytem na pagpipilian sa wikipage na "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Ikay ay nagtatanggal sa tanging pangunahing aytem sa wiki na pagpipilian. Ikaw ay pwede nang makapili ng isang pahinang wiki kung saan ang isang bagong pangunahing aytem ay magiging buo. Para matanggal ang wiki ang modyul na wiki ay hindi aktibo sa pamamagitan ng mga administrador sa proyekto.
 
     '

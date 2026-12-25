@@ -2862,11 +2862,9 @@ ca:
   button_add_item_above: Afegeix un valor a sobre
   button_add_item_below: Afegeix un valor a sota
   button_add_member: Afegir un membre
-  button_add_menu_entry: Afegir l'element de menú
   button_add_non_working_time: Absència
   button_add_sub_item: Afegeix un subelement
   button_add_sub_value: Afegeix un subvalor
-  button_add_watcher: Afegir observador
   button_all_filters: Tots els filtres
   button_annotate: Anotar
   button_apply: Aplicar
@@ -2880,12 +2878,10 @@ ca:
   button_change_password: Canviar contrasenya
   button_check_all: Marcar-ho tot
   button_clear: Netejar
-  button_click_to_reveal: Clica per mostrar
   button_close: Tanca
   button_collapse_all: Replega-ho tot
   button_complete: Completa
   button_configure: Configurar
-  button_configure_menu_entry: Configurar l'element de menú
   button_confirm: Confirma
   button_continue: Continua
   button_copy: Copiar
@@ -2896,9 +2892,7 @@ ca:
   button_decline: Rebutja
   button_delete: Esborrar
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Suprimeix element de menú
   button_delete_permanently: Suprimeix definitivament
-  button_delete_watcher: Suprimir l'observador %{name}
   button_disable: Desactiva
   button_download: Descàrrega
   button_download_item: Download %{item}
@@ -2911,10 +2905,7 @@ ca:
   button_enable: Activa
   button_expand_all: Expandeix tot
   button_favorite: Afegeix als preferits
-  button_filter: Filtre
   button_finish_setup: Finalitza la configuració
-  button_generate: Generar
-  button_list: Llista
   button_lock: Bloquejar
   button_login: Iniciar sessió
   button_manage_menu_entry: Configurar l'element de menú
@@ -2924,7 +2915,6 @@ ca:
   button_next: Següent
   button_print: Imprimir
   button_publish: Fes pública
-  button_quote: Citar
   button_remove: Suprimir
   button_remove_member: Elimina el membre
   button_remove_member_and_shares: Elimina el membre i les comparticions
@@ -2942,7 +2932,6 @@ ca:
   button_rollback: Tornar a aquesta versió
   button_save: Desa
   button_save_as: Desa com a
-  button_save_back: Desar i tornar
   button_select: Selecciona
   button_set_reminder: Defineix un recordatori
   button_show: Mostra
@@ -2958,7 +2947,6 @@ ca:
   button_unwatch: Deixa de Seguir
   button_update: Actualitza
   button_upgrade: Actualitza
-  button_upload: Carrega
   button_view: Mostra
   button_view_shared_work_packages: Mostra els paquets de treball compartits
   button_watch: Observa
@@ -3432,13 +3420,6 @@ ca:
       managed_heading: Aquest usuari no es pot moure
       managed_title: Usuari gestionat per LDAP
       title: L'usuari ja és en un departament
-  description_active: Actiu?
-  description_attachment_toggle: Mostra o amaga els fitxers adjunts
-  description_autocomplete: 'Aquest camp utilitza l''emplenament automàtic. Mentre escrius el títol d''un paquet de treball veuràs una llista dels possibles candidats. Pots escollir-ne un utilitzant les tecles de fletxa cap amunt o cap avall i seleccionar-lo amb tabulador o enter. Alternativament pots introduir el número de paquet de treball directament.
-
-    '
-  description_available_columns: Columnes disponibles
-  description_category_reassign: Triar categoria
   description_choose_project: Projectes
   description_compare_changeset_from: Compara des del conjunt de canvis
   description_compare_changeset_to: Compara amb el conjunt de canvis
@@ -3447,24 +3428,9 @@ ca:
   description_compare_version_from: Compara des de la versió
   description_compare_version_to: Compara amb la versió
   description_current_position: 'Ets aquí:'
-  description_date_from: Introduir data d'inici
-  description_date_to: Introduir data final
-  description_enter_number: Introduïu número
-  description_enter_text: Introduïu text
   description_filter: Filtre
-  description_filter_toggle: Mostra o amaga el filtre
   description_message_content: Contingut del missatge
   description_my_project: Ets membre
-  description_notes: Notes
-  description_parent_work_package: Paquet de treball pare de l'actual
-  description_project_scope: Àmbit de cerca
-  description_query_sort_criteria_attribute: Atribut d'ordenació
-  description_query_sort_criteria_direction: Ordre d'ordenació
-  description_search: Camp de cerca
-  description_select_work_package: Selecciona el paquet de treball
-  description_selected_columns: Columnes seleccionades
-  description_sub_work_package: Paquet de treball subordinat de l'actual
-  description_toc_toggle: Mostra o amaga la taula de continguts
   description_wiki_subpages_reassign: Esculli la nova pagina pare
   direction: dta. a esq.
   doorkeeper:
@@ -3667,9 +3633,7 @@ ca:
       title: Prova d'Enterprise
   enumeration_activities: Activitats de rastrejament del temps
   enumeration_caption_order_changed: S'ha canviat l'ordre correctament.
-  enumeration_could_not_be_moved: No s'ha pogut moure l'enumeració.
   enumeration_default_value_caption: Si establiu aquest valor de %{model} com a valor per defecte, substituirà l'anterior valor per defecte de %{model}.
-  enumeration_reported_project_statuses: Estat informat
   enumeration_work_package_priorities: Prioritats dels paquets de treball
   error_attribute_not_highlightable: 'Atribut(s) no destacables: %{attributes}'
   error_auth_source_sso_failed: Inici de sessió únic (SSO) per usuari "%{value}" fallat
@@ -3687,28 +3651,19 @@ ca:
   error_can_not_remove_type_from_project: No es pot eliminar «%{name}» del projecte «%{project}» perquè encara el fa servir %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Un paquet de treball assignat a una versió tancada no es pot reobrir
   error_can_not_unarchive_project: 'Aquest projecte no es pot desarxivar: %{errors}'
-  error_check_user_and_role: Trieu un usuari i un rol.
   error_code: Error %{code}
-  error_color_could_not_be_saved: No s'ha pogut desar el color
   error_cookie_missing: La cookie d'OpenProject no s'ha trobat. Assegureu-vos que les cookies estan habilitades, ja que aquesta aplicació no pot funcionar correctament sense.
-  error_custom_option_not_found: L'opció no existeix.
   error_enterprise_activation_user_limit: El teu compte no s'ha pogut activar (límit d'usuaris assolit). Si us plau, contacte amb el teu administrador per obtenir accés.
   error_enterprise_plan_needed: Necessiteu el pla Enterprise %{plan} per dur a terme aquesta acció.
-  error_enterprise_token_invalid_domain: L'edició Enterprise no està activa. El domini del token Enterprise (%{actual}) no concorda amb el nom d'allotjament del sistema (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Error a l'eliminar aquesta entrada.
   error_in_dependent: 'Error en intentar alterar objectes dependents: %{dependent_class} #%{related_id} -%{related_subject}: %{error}'
   error_in_new_dependent: 'Error en intentar crear objectes dependents: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: No es pot moure l'element a la posició sol·licitada. Torneu a carregar la pàgina i torneu-ho a provar.
-  error_invalid_selected_value: Valor seleccionat invàlid.
   error_journal_attribute_not_present: El diari no conté l'atribut %{attribute}.
-  error_menu_item_not_created: No es pot afegir l'element de menú
-  error_menu_item_not_saved: No es pot desar l'element de menú
   error_migrations_are_pending: La teva instal·lació d'OpenProject té migracions de base de dades pendents. Probablement no vas fer les migracions en la teva última actualització. Si us plau, comprova la guia d'actualització per actualitzar la teva instal·lació correctament.
   error_migrations_visit_upgrade_guides: Si us plau, visita la nostra guia d'actualització a la nostra documentació
   error_must_be_project_member: ha de ser membre del projecte
-  error_no_default_work_package_status: No hi ha cap estat de paquet de treball definit per defecte. Comprova la configuració ("Administració-> Estats dels paquets de treball").
-  error_no_type_in_project: Aquest projecte no té cap tipus associat. Comproveu els paràmetres del projecte.
   error_omniauth_invalid_auth: La informació d'autentificació rebuda del proveïdor d'identificació és invàlida. Si us plau, contacta amb el teu administrador per més ajuda.
   error_omniauth_provider_incomplete: Ara mateix no podeu iniciar la sessió amb %{provider} perquè aquest mètode d'inici de sessió no està configurat del tot. Poseu-vos en contacte amb l'administrador.
   error_omniauth_registration_timed_out: S'ha esgotat el temps d'espera per a la inscripció mitjançant un proveïdor d'autenticació externa. Torneu-ho a provar.
@@ -3730,7 +3685,6 @@ ca:
 
     '
   error_work_package_id_not_found: No s'ha trobat el paquet de treball.
-  error_work_package_not_found_in_project: El paquet de treball no s'ha trobat o no pertany a aquest projecte
   error_workflow_copy_source: Seleccioneu un tipus de font o rol
   error_workflow_copy_target: Si us plau seleccioni tipus objectiu(s) i rol(s)
   errors:
@@ -4035,11 +3989,9 @@ ca:
       started_html: Iniciat %{time}
       view_work_package: Mostra %{id}
       with_accepted_solution: Amb solució acceptada
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: 'No'
   general_text_Yes: Sí
   general_text_false: fals
@@ -4077,8 +4029,6 @@ ca:
       user_count: Nombre d'usuaris
     users:
       no_results_title_text: Actualment cap usuari forma part d'aquest grup.
-  gui_validation_error: 1 error
-  gui_validation_error_plural: "%{count} errors"
   header:
     project_select_component:
       all_projects: Tots els projectes
@@ -4291,22 +4241,15 @@ ca:
       time_entry_activity: una activitat no visible
       version: una versió no visible
       work_package: un paquet de treball no visible
-  label_accessibility: Accessibilitat
   label_account: Compte
   label_actions: Accions
   label_activate_user: Activa usuari
   label_active: Actiu
-  label_active_in_new_projects: Activa a nous projectes
   label_activity: Activitat
-  label_add_another_file: Afegeix un altre fitxer
   label_add_column: Afegeix columnes
-  label_add_columns: Afegir columnes seleccionades
   label_add_edit_translations: Afegeixi i editi traduccions
-  label_add_note: Afegir una nota
   label_add_project: Add project
   label_add_projects: Afegeix projectes
-  label_add_related_work_packages: Afegir paquets de treball relacionats
-  label_add_subtask: Afegir subtasca
   label_added: afegit
   label_added_by: Afegit per %{author}
   label_added_by_on: Afegit per %{author} el %{date}
@@ -4319,36 +4262,21 @@ ca:
   label_ago: dies abans
   label_all: tot
   label_all_open_wps: Tots els oberts
-  label_all_time: tot el temps
   label_all_uppercase: Tots
-  label_all_words: Totes les paraules
-  label_always_visible: Sempre es mostren
-  label_angular: AngularJS
   label_announcement: Avisos
-  label_api_access_key: Clau d'accés API
-  label_api_access_key_created_on: Clau d'accés API creada fa %{value}
   label_api_access_key_type: API
   label_api_doc: Documentació de l'API
-  label_app_modules: Mòduls de %{app_title}
   label_applied_status: Estat aplicat
-  label_archive_project: Arxiva el projecte
   label_ascending: Ascendent
-  label_assigned_to_me_work_packages: Paquets de treball assignats a mi
-  label_associated_revisions: Revisions associades
   label_attachment_plural: Fitxers adjunts
   label_attribute: Atribut
   label_attribute_expand_text: Text complet de «%{attribute}»
-  label_attribute_plural: Atributs
   label_authentication: Autenticació
   label_auto_option: "(automàtic)"
   label_available_custom_fields_projects: Projectes disponibles per a camps personalitzats
   label_available_global_roles: Rols globals disponibles
   label_available_project_attributes: Atributs del projecte disponibles
-  label_available_project_forums: Fòrums disponibles
   label_available_project_repositories: Repositòris disponibles
-  label_available_project_versions: Versions disponibles
-  label_available_project_work_package_categories: Categories de paquet de treball disponibles
-  label_available_project_work_package_types: Classes de paquet de treball disponibles
   label_available_projects: Projectes disponibles
   label_backtrace: Traça de la pila
   label_backup: Còpia de seguretat
@@ -4356,47 +4284,34 @@ ca:
   label_between: entre
   label_blocked_by: bloquejats per
   label_blocks: blocs
-  label_blog: Blog
-  label_board_plural: Taulers
   label_boolean: Booleà
   label_boolean_false: és no
   label_boolean_true: és sí
   label_branch: Branca
-  label_browse: Navegar
   label_builtin: Integrat
   label_bulk_edit_selected_work_packages: Edició massiva de paquets de treball
   label_bundled: "(Integrat)"
   label_calculated_value: Valor calculat
   label_calendar: Calendari
-  label_calendar_show: Mostreu el calendari
   label_calendar_subscriptions: Subscripcions de calendari
   label_calendars_and_dates: Calendaris i dates
   label_change_parent: Canvia el pare
   label_change_password: Canvia la contrasenya
   label_change_plural: Canvis
   label_change_properties: Canvia les propietats
-  label_change_status: Canvia l'estat
   label_change_status_of_user: 'Canviar l''estat de #{username}'
-  label_change_view_all: Visualitza tots els canvis
   label_changes_details: Detalls de tots els canvis
   label_changeset_id: Conjunt de canvis d'ID
   label_changeset_plural: Conjunt de canvis
   label_changeset_versions: Versions del conjunt de canvis
-  label_check_uncheck_all_in_column: Marca/desmarca tot a la columna
-  label_check_uncheck_all_in_row: Marca/desmarca tot a la fila
   label_checked: comprovat
-  label_child_element: Element fill
-  label_choices: Opcions
   label_close_versions: Tancar versions completades
   label_closed: tancat
   label_closed_work_packages: tancat
-  label_collapse: Replega
   label_collapsed_click_to_show: Col·lapsat. Fes clic per mostrar
   label_color_plural: Colors
   label_columns: Columnes
-  label_comment_add: Afegir un comentari
   label_comment_added: Comentari afegit
-  label_comment_delete: Suprimir comentaris
   label_comment_plural: Moderació dels comentaris
   label_commits_per_author: Publicacions per autor
   label_commits_per_month: Publicacions per mes
@@ -4404,7 +4319,6 @@ ca:
   label_committed_link: ha fet la comissió de la revisió %{revision_identifier}
   label_completed: Completat
   label_configuration: configuració
-  label_confirmation: Confirmació
   label_consent_settings: Consentiment de l'usuari
   label_constant_plural: Constants
   label_contains: conté
@@ -4413,9 +4327,6 @@ ca:
   label_continues_into_next_year: continua l'any següent
   label_copied: copiat
   label_copy_project: Copiar projecte
-  label_copy_same_as_target: El mateix que l'objectiu
-  label_copy_source: Origen
-  label_copy_target: Destí
   label_copy_workflow_from: Copia el flux de treball des de
   label_copy_workflow_from_role: Copia a altres rols
   label_core_build: Compilació del nucli
@@ -4423,7 +4334,6 @@ ca:
   label_created_by: Creat per %{user}
   label_criteria: Criteris
   label_current_status: Estat actual
-  label_current_version: Versió actual
   label_custom_comment: Comentari de %{name}
   label_custom_export_cover: Fons de la portada
   label_custom_export_cover_text_color: Color del text per al fons de la portada
@@ -4435,35 +4345,25 @@ ca:
   label_custom_export_font_regular: Normal
   label_custom_export_footer: Imatge del peu de pàgina
   label_custom_export_logo: Logotip
-  label_custom_favicon: Favicon personalitzat
   label_custom_field_add_no_form: Afegeix aquest camp a un formulari
-  label_custom_field_default_type: Tipus buit
   label_custom_field_new: Nou camp personalitzat
   label_custom_field_plural: Camps personalitzats
   label_custom_field_values_all: Tots els camps personalitzats
   label_custom_field_values_customizable: Personalitzables en aquest projecte
   label_custom_field_values_customized: Personalitzats en aquest projecte
   label_custom_field_values_uniform: Mateixos valors a tots els projectes
-  label_custom_pdf_export_settings: Configuració personalitzada d'exportació a PDF
   label_custom_style: Disseny
   label_custom_style_description: Trieu l'aspecte d'OpenProject amb els temes, seleccioneu els colors per defecte de l'aplicació i definiu l'aspecte de les exportacions.
-  label_custom_touch_icon: Icona "touch" personalitzada
   label_custom_value_no_longer_available: "(El valor ja no està disponible)"
-  label_dashboard: Tauler de control
   label_database_version: Versió PostgreSQL
   label_date: Data
   label_date_and_time: Data i hora
   label_date_and_time_formats: Formats de data i hora
-  label_date_from: De
   label_date_from_to: Des de %{start} a %{end}
-  label_date_to: Fins
   label_dates: Dates
   label_day: Dia
   label_day_plural: dies
   label_default: Per defecte
-  label_defaults: Valors per defecte
-  label_delete: Suprimeix
-  label_delete_project: Eliminar projecte
   label_delete_user: Eliminar usuari
   label_deleted: suprimit
   label_deleted_category: "(categoria suprimida)"
@@ -4486,12 +4386,6 @@ ca:
   label_digital_accessibility: Accessibilitat digital (DE)
   label_disabled: desactivada
   label_disabled_uppercase: Desactivat
-  label_display: Mostrar
-  label_display_per_page: 'Per pàgina: %{value}'
-  label_display_used_statuses_only: Mostra només els estats que utilitza aquest tipus
-  label_download: "%{count} de descàrrega"
-  label_download_plural: "%{count} descàrregues"
-  label_downloads_abbr: D/L
   label_duplicate: duplicats
   label_duplicated_by: duplicat per
   label_duplicates: duplicats
@@ -4499,46 +4393,29 @@ ca:
   label_edit_x: 'Edita: %{x}'
   label_empty_element: "(buit)"
   label_enable_multi_select: Activa/desactiva selecció múltiple
-  label_enabled_project_activities: Activitats de seguiment de temps habilitades
-  label_enabled_project_custom_fields: Habilita camps personalitzats
-  label_enabled_project_modules: Mòduls habilitats
   label_end_date: Data de finalització
-  label_end_to_end: de punta a punta
-  label_end_to_start: de final a principi
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} usuaris actius registrats"
   label_enterprise_edition: Edició Enterprise.
   label_enterprise_support: Suport Enterprise
   label_enumeration_new: Nou valor d'enumeració
-  label_enumeration_value: Valor d'enumeració
-  label_enumerations: Enumeracions
-  label_environment: Entorn
   label_equals: és
   label_equals_with_descendants: és qualsevol amb descendents
   label_estimates_and_progress: Estimacions i progrés
   label_everywhere: a tot arreu
   label_example: Exemple
-  label_expand: Desplega
   label_expanded_click_to_collapse: Desplegat. Fes clic per col·lapsar
   label_experimental: Experimental
   label_export_plural: Exportacions
   label_export_to: 'També disponible en:'
   label_external_links: Enllaços externs
-  label_f_hour: "%{value} hora"
   label_f_hour_plural: "%{value} hores"
   label_favorite: Preferit
-  label_feed_plural: Canals
-  label_feeds_access_key: Clau d'accés RSS
-  label_feeds_access_key_created_on: Clau d'accés RSS creada fa %{value}
-  label_feeds_access_key_type: RSS
   label_file: Fitxer
-  label_file_plural: Arxius
-  label_filter: Filtres
   label_filter_add: Afegir un filtre
   label_filter_any_name_attribute: Atributs de nom
   label_filter_by_column: Filtra per %{column}
   label_filter_plural: Filtres
-  label_filters_toggle: Mostra/amaga filtres
   label_float: Flotant
   label_folder: Carpeta
   label_follows: segueix
@@ -4546,14 +4423,9 @@ ca:
   label_formula: Fórmula
   label_forum_new: Nou fòrum
   label_forum_plural: Fòrums
-  label_forum_sticky: Fixa't
-  label_forums_locked: Bloquejat
   label_function_plural: Funcions
-  label_gantt_chart: Diagrama de Gantt
   label_gantt_chart_plural: Diagrames de Gantt
   label_general: General
-  label_generate_key: Generar una clau
-  label_git_path: Ruta del directori de .git
   label_global: Global
   label_global_modules: Mòduls globals
   label_global_roles: Rols globals
@@ -4567,22 +4439,12 @@ ca:
   label_group_new: Nou grup
   label_group_plural: Grups
   label_help: Ajuda
-  label_here: aquí
-  label_hide: Amagar
   label_hierarchy: Jerarquia
   label_hierarchy_leaf: Branca de jerarquia
   label_history: Història
   label_home: Inici
   label_i_am_member: Soc membre
-  label_ical_access_key_description: iCalendar roken "%{token_name}" per "%{calendar_name}" en "%{project_name}"
-  label_ical_access_key_generation_hint: Generat automàticament en subscriure't a un calendari.
-  label_ical_access_key_latest: úlitma
-  label_ical_access_key_not_present: Token/s iCalendar no present.
-  label_ical_access_key_revoke: Revoca
-  label_ical_access_key_type: iCalendar
   label_identifier: Identificadors
-  label_ifc_model_plural: Models IFC
-  label_ifc_viewer: Visor IFC
   label_import: Importació
   label_in: en
   label_in_less_than: en menys de
@@ -4593,7 +4455,6 @@ ca:
   label_includes: inclou
   label_incoming_emails: Correu electrònics d'entrada
   label_incomplete: Incomplet
-  label_index_by_date: Índex per data
   label_index_by_title: Índex per títol
   label_information: Informació
   label_information_plural: Informació
@@ -4606,28 +4467,16 @@ ca:
   label_internal: Intern
   label_introduction_video: Vídeo d'introducció
   label_invalid_file_type: Aquest tipus de fitxer no és compatible.
-  label_invitation: Invitació
   label_invite_user: Invitar usuari
   label_jira_import: Migrador de Jira
   label_journal: Diari
-  label_journal_diff: Descripció de comparació
-  label_jump_to_a_project: Anar al projecte...
   label_keyword_plural: Paraules clau
   label_label_plural: Etiquetes
-  label_language: Idioma
   label_languages: Idiomes
-  label_last_activity: Darrera activitat
   label_last_change_on: Darrer canvi en
-  label_last_changes: últims %{count} canvis
-  label_last_login: Últim inici de sessió
-  label_last_month: l'últim més
-  label_last_n_days: els últims %{count} dies
   label_last_week: l'última setmana
-  label_latest_revision: Última revisió
-  label_latest_revision_plural: Últimes revisions
   label_ldap_auth_source_new: Nova connexió LDAP
   label_ldap_auth_source_plural: Connexions LDAP
-  label_ldap_authentication: Autenticació LDAP
   label_learn_more: Més informació
   label_less_or_equal: "<="
   label_less_than_ago: fa menys de
@@ -4639,7 +4488,6 @@ ca:
   label_locale_based: Fes servir el valor per defecte de la configuració regional de l'usuari
   label_lock_user: Bloqueja usuari
   label_locked: bloquejat
-  label_logged_as: Connectat com a
   label_login: Iniciar sessió
   label_logout: Tancar sessió
   label_main_menu: Menú lateral
@@ -4649,16 +4497,12 @@ ca:
   label_managed_repositories_vendor: Administrar repositoris de %{vendor}
   label_mapping_for: 'Correspondència per a: %{attribute}'
   label_markdown_version: Versió Markdown
-  label_max_size: Mida màxima
   label_me: jo mateix
   label_member_all_admin: "(Tots els rols a causa de l'estat d'administrador)"
-  label_member_new: Nou membre
   label_member_of_group: Membre del grup
   label_member_of_project: Membre del projecte
   label_member_plural: Membres
-  label_membership_added: Membre afegit
   label_membership_plural: Pertinences
-  label_membership_updated: Membre actualitzat
   label_menu: Menú
   label_menu_badge:
     alpha: alfa
@@ -4668,29 +4512,18 @@ ca:
   label_message: Missatge
   label_message_last: Darrer missatge
   label_message_plural: Missatges
-  label_message_posted: Missatge afegit
   label_minute_plural: minuts
-  label_missing_api_access_key: Manca la clau d'accés API
-  label_missing_feeds_access_key: Manca la clau d'accés RSS
   label_missing_or_hidden_custom_option: "(valor absent o manca de permisos per accedir)"
-  label_modification: Canvi de %{count}
   label_modified: modificat
   label_module_plural: Mòduls
-  label_modules: Mòduls
-  label_modules_and_plugins: Mòduls i Plugins
   label_month: Mes
-  label_months_from: mesos des de
   label_more: Més
   label_more_information: Més informació
   label_more_than_ago: fa més dies
   label_move_column_left: Mou la columna a l'esquerra
   label_move_column_right: Mou la columna a la dreta
-  label_move_work_package: Moure el paquet de treball
   label_my_account: Configuració del compte
-  label_my_account_data: Dades del meu compte
   label_my_activity: La meva activitat
-  label_my_avatar: El meu avatar
-  label_my_queries: Les meves consultes personalitzades
   label_my_security: Seguretat
   label_my_time: El meu temps
   label_name: Nom
@@ -4698,14 +4531,10 @@ ca:
   label_new: Nou
   label_new_features: Noves funcions
   label_new_statuses_allowed: Nous estats permesos
-  label_news_added: Notícies afegides
-  label_news_comment_added: S'ha afegit un comentari a la notícia
   label_news_edit: Editar notícies
-  label_news_latest: Últimes noticies
   label_news_new: Afegir notícies
   label_news_plural: Nous
   label_news_singular: Nous
-  label_news_view_all: Visualitza totes les notícies
   label_next: Següent
   label_next_day: Dia següent
   label_next_month: Mes següent
@@ -4721,8 +4550,6 @@ ca:
   label_no_time: No s'ha registrat temps
   label_nobody: ningú
   label_non_working_days: Calendari de disponibilitat
-  label_non_working_days_summary: Resum
-  label_non_working_days_with_count: Dies no laborables (%{count})
   label_non_working_times_summary: Resum del %{year}
   label_non_working_times_with_count: Absències del %{year} (%{count})
   label_none: cap
@@ -4738,7 +4565,6 @@ ca:
   label_open: obrir
   label_open_menu: Obrir menú
   label_open_work_packages: oberts (pendents + en curs)
-  label_open_work_packages_plural: obrir
   label_openproject_website: Pàgina web d'OpenProject
   label_operator_all: no està buit
   label_operator_equals_all: és (AND)
@@ -4746,7 +4572,6 @@ ca:
   label_operator_none: està buit
   label_operator_plural: Operadors
   label_operator_shared_with_user_any: qualsevol
-  label_optional_description: Descripció
   label_options: Opcions
   label_other: Altres
   label_overall_activity: Activitat global
@@ -4765,24 +4590,19 @@ ca:
   label_password_rule_special: Caràcters especials
   label_password_rule_uppercase: Majúscules
   label_past: Passades
-  label_path_encoding: Codificació de les rutes
   label_people: Persones
   label_per_page: 'Per pàgina:'
   label_percent_complete: "% completat"
   label_permissions: Permisos
   label_permissions_report: Informe de permisos
-  label_personalize_page: Personalitza aquesta pàgina
   label_placeholder_user_new: Nou usuari de marcador de posició
   label_placeholder_user_plural: Usuaris de marcador de posició
-  label_planning: Planificació
-  label_please_login: Si us plau, inicieu sessió
   label_plugins: Complements
   label_portfolio: Cartera
   label_portfolio_new: Cartera nova
   label_portfolio_plural: Carteres
   label_precedes: precedeix
   label_preferences: Preferències
-  label_preview: Previsualitzar
   label_preview_not_available: Previsualització no disponible
   label_previous: Anterior
   label_previous_day: Dia anterior
@@ -4803,60 +4623,39 @@ ca:
   label_project_attribute_manage_link: Gestiona els atributs del projecte
   label_project_attribute_plural: Atributs de projecte
   label_project_attributes_plural: Atributs de projecte
-  label_project_attributes_settings: Configuració dels atributs del projecte
   label_project_copy_notifications: Envia notificacions de correu electrònic durant la còpia del projecte
-  label_project_count: Nombre total de projectes
-  label_project_custom_field_plural: Atributs de projecte
-  label_project_default_type: Permetre tipus buit
-  label_project_hide_details: Amaga detalls del projecte
   label_project_hierarchy: Jerarquia de projectes
-  label_project_identifier: Identificador del projecte
   label_project_initiation_export_pdf: Exporta %{project_creation_name} en PDF
-  label_project_latest: Últims projectes
   label_project_life_cycle: Cicle de vida del projecte
   label_project_list_plural: Llistes de projectes
   label_project_mappings: Projectes
   label_project_new: Nou projecte
   label_project_plural: Projectes
   label_project_settings: Configuració del projecte
-  label_project_show_details: Mostra detalls del projecte
   label_project_storage_plural: Emmagatzematges de fitxers
   label_project_storage_project_folder: 'Emmagatzematges de fitxers: carpetes del projecte'
   label_project_view_all: Veure tots els projectes
   label_projects_disk_usage_information: "%{count} projectes que ocupen %{used_disk_space} d'espai de disc"
   label_projects_menu: Projectes
-  label_public_projects: Projectes públics
   label_punctuation: Puntuació
-  label_query_new: Nova consulta
-  label_query_plural: Consultes personalitzades
-  label_read: Llegir...
   label_read_documentation: Llegeix la documentació
   label_register: Crea un nou compte
-  label_register_with_developer: Registrar com a desenvolupador
-  label_registered_on: Registrat a
   label_related_work_packages: Paquets de treball relacionats
   label_relates: relacionat amb
   label_relates_to: relacionat amb
   label_relation_actions: Accions de la relació
   label_relation_delete: Suprimir relació
   label_relation_edit: Edita la relació
-  label_relation_new: Nova Relació
   label_release_notes: Notes de llançament
   label_remaining_work: Treball restant
   label_remove_column: Elimina la columna
-  label_remove_columns: Treure les columnes seleccionades
   label_renamed: reanomenat
   label_reply_plural: Respostes
-  label_report: Informe
   label_report_bug: Notificar un error
   label_report_plural: Informes
   label_reported_work_packages: Paquets de treball informats
-  label_reporting: Informar
-  label_reporting_plural: Informes
   label_repository: Repositori
   label_repository_plural: Repositoris
-  label_repository_remove: Elimina el repositori
-  label_repository_root: Arrel del repositori
   label_request_submission: Enviament de la sol·licitud
   label_required: requerit
   label_required_disk_storage: Emmagatzematge de disc necessari
@@ -4868,8 +4667,6 @@ ca:
   label_revision_plural: Revisions
   label_roadmap: Full de ruta
   label_roadmap_due_in: Venç el %{value}
-  label_roadmap_edit: Editar el full de ruta %{name}
-  label_roadmap_no_work_packages: No hi ha paquets de treball per a aquesta versió
   label_roadmap_overdue: "%{value} tard"
   label_role_and_permissions: Rols i permisos
   label_role_grantable: Rol atorgable
@@ -4879,7 +4676,6 @@ ca:
   label_role_search: Assignar rols als nous membres
   label_role_type: Classe
   label_schedule_and_availability: Horari i disponibilitat
-  label_scm: SCM
   label_scroll_left: Desplaça a l'esquerra
   label_scroll_right: Desplaça a la dreta
   label_search: Cercar
@@ -4908,8 +4704,6 @@ ca:
   label_sorted_by: ordenats per %{value}
   label_spent_time: Temps invertit
   label_stack: Pila
-  label_start_to_end: de principi a fi
-  label_start_to_start: de principi a principi
   label_starts_with: comença per
   label_statistics: Estadí­stiques
   label_status: Estat
@@ -4924,23 +4718,17 @@ ca:
   label_subproject: Subprojecte
   label_subproject_add: Afegeix un subprojecte
   label_subproject_plural: Subprojectes
-  label_subtask_plural: Subtasques
   label_summary: Resum
   label_system: Sistema
   label_system_or_language_default: Fes servir el valor per defecte del sistema o de l'idioma
   label_system_settings: Configuració del Sistema
-  label_system_storage: Informació d'emmagatzematge
   label_table_of_contents: Taula de continguts
   label_tag: Etiqueta
-  label_team_planner: Planificador d'equip
   label_template: Plantilla
   label_templates: Plantilles
   label_text: Text llarg
-  label_this_month: aquest més
   label_this_week: aquesta setmana
-  label_this_year: aquest any
   label_time: Temps
-  label_time_entry_activity_plural: Activitats de temps invertit
   label_time_entry_plural: Temps utilitzat
   label_timer_since: Iniciat a les %{time}
   label_title: Títol
@@ -4950,7 +4738,6 @@ ca:
   label_today_as_due_date: Selecciona avui com a data de finalització.
   label_today_as_start_date: Selecciona avui com a data d'inici.
   label_today_capitalized: Avui
-  label_token_version: Versió del token
   label_top_menu: Menú superior
   label_topic_plural: Temes
   label_total: Total
@@ -4959,14 +4746,10 @@ ca:
   label_total_user_non_working_times: Dies no laborables personals
   label_type_new: Nou tipus
   label_type_plural: Classes
-  label_ui: Interifície d'usuari
   label_upcoming: Pròximes
   label_updated_time: Actualitzat fa %{value}
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Actualitzat per %{author} fa %{age}
   label_upgrade_guides: Actualitza les guies
-  label_used_by: Utilitzat per
-  label_used_by_types: Utilitxat per classes
   label_used_in_projects: Utilitzats en projectes
   label_user_activity_html: Activitat de %{value}
   label_user_and_permission: Usuaris i permisos
@@ -4996,47 +4779,29 @@ ca:
   label_view_all_revisions: Mostra totes les revisions
   label_view_diff: Visualitza les diferències
   label_view_mode_switcher: Canvia la vista
-  label_view_revisions: Visualitzar revisions
-  label_view_x: 'Vista: %{x}'
-  label_watched_work_packages: Paquets de treball observats
   label_week: Setmana
   label_weighted_item_list: Llista ponderada
   label_what_is_this: Què és això?
   label_widget_new: Giny nou
-  label_wiki_content_added: S'ha afegit la pàgina wiki
-  label_wiki_content_updated: S'ha actualitzat la pàgina wiki
   label_wiki_dont_show_menu_item: No mostris aquest pàgina wiki en la navegació del projecte
-  label_wiki_edit: Edició wiki
   label_wiki_edit_plural: Edicions wiki
-  label_wiki_navigation: Navegació del wiki
-  label_wiki_page_attachments: Fitxers adjunts de la pàgina Wiki
   label_wiki_page_id: ID de la pàgina Wiki
   label_wiki_page_plural: Pàgines wiki
   label_wiki_page_versions: Versions de la pàgina wiki
-  label_wiki_show_index_page_link: Mostra l'element del submenú 'Taula de continguts'
   label_wiki_show_menu_item: Mostrar com a element de menú en la navegació del projecte
-  label_wiki_show_new_page_link: Mostra l'element submenú 'Crea nova pàgina fill'
-  label_wiki_start: Pàgina d'inici
   label_wiki_toc: Taula de continguts
   label_wiki_toc_empty: La taula de continguts està buida, ja que no hi ha cap encapçalament.
   label_with_criteria: Amb criteris
   label_without_criteria: Sense criteris
   label_work: Treball
   label_work_package: Paquet de treball
-  label_work_package_attachments: Fitxers adjunts del paquet de treball
   label_work_package_category_new: Nova categoria
   label_work_package_category_plural: Categories de paquet de treball
   label_work_package_comments: Comentaris del paquet de treball
-  label_work_package_edit: Editar paquet de treball %{name}
-  label_work_package_hierarchy: Jerarquia del paquet de treball
   label_work_package_new: Paquet de treball nou
   label_work_package_plural: Paquets de treball
   label_work_package_status_new: Nou estat
-  label_work_package_status_plural: Estats de paquet de treball
-  label_work_package_tracking: Paquet de treball de seguiment
   label_work_package_types: Tipus de paquets de treball
-  label_work_package_view_all: Veure tots els paquets de treball
-  label_workflow: Flux de treball
   label_workflow_copy: Copia el flux de treball
   label_workflow_plural: Fluxos de treball
   label_workflow_summary: Resum del flux de treball
@@ -5176,7 +4941,6 @@ ca:
       failure: 'No s''ha pogut desar la llista modificada: %{errors}'
       success: S'ha desat la llista modificada
   macro_execution_error: Error en l'execució de la macro %{macro_name}
-  macro_unavailable: No es pot mostrar la macro %{macro_name}.
   macro_unknown: Macro desconeguda o no admesa.
   macros:
     create_work_package_link:
@@ -5283,12 +5047,10 @@ ca:
   mail_body_account_information_external: Pots utilitzar el compte «%{value}» per entrar.
   mail_body_backup_ready: 'La teva còpia de seguretat demanada ja està llesta. Pots descarregar-la aquí:'
   mail_body_backup_ready_incomplete: "%{file_count} no s'han pogut llegir i s'han exclòs d'aquesta còpia de seguretat. L'arxiu baixat té el sufix «-incomplete» al nom per indicar que hi falten alguns fitxers adjunts.\n"
-  mail_body_backup_token_info: El token anterior ja no és vàlid.
   mail_body_backup_token_reset_admin_info: El token de còpia de seguretat per a l'usuari "%{user}" no s'ha reiniciat.
   mail_body_backup_token_reset_user_info: El teu token de còpia de seguretat s'ha reiniciat.
   mail_body_backup_token_warning: Si no has sigut tu, inicia sessió immediatament a OpenProject i reinicia'l de nou.
   mail_body_backup_waiting_period: El nou token s'activarà en %{hours} hores.
-  mail_body_group_reminder: '%{count} paquet(s) de treball que estan assignats al grup "%{group}" arribaran a la seva data final en els pròxims %{days} dies:'
   mail_body_incoming_email_error: El correu electrònic que vas enviar a OpenProject no s'ha pogut processar.
   mail_body_incoming_email_error_in_reply_to: A les %{received_at}%{from_email} ha escrit
   mail_body_incoming_email_error_logs: Registres
@@ -5301,7 +5063,6 @@ ca:
     Obté més informació navegant pel nostre canal de Youtube (%{youtube_link}) on podràs trobar un "webinar" (%{webinar_link}) i vides de "Com començar" (%{get_started_link}) per facilitar el màxim possible els teus primers passos amb OpenProject.
     Si tens qualsevol dubte, consulta la nostra documentació (%{documentation_link}) o contacte el teu administrador.
   mail_body_register_user: Benvolgut/da %{name},
-  mail_body_reminder: "%{count} paquet(s) de treball que tens assignats arribaran a la seva data final en els %{days} dies vinents:"
   mail_body_wiki_page_added: "%{author} ha afegit la pàgina wiki «%{id}»."
   mail_body_wiki_page_updated: "%{author} ha actualitzat la pàgina wiki «%{id}»."
   mail_member_added_project:
@@ -5650,8 +5411,6 @@ ca:
   noscript_learn_more: Saber-ne més
   note: Nota
   note_password_login_disabled_link: L'inici de sessió amb contrasenya s'ha desactivat mitjançant una [opció de configuració](configuration_url).
-  nothing_to_preview: Res per previsualitzar
-  notice_accessibility_mode: El mode d'accessibilitat pot ser activat a la configuració del teu compte [configuració del compte](url).
   notice_account_activated: El teu compte s'ha activat correctament. Ara ja pots entrar.
   notice_account_already_activated: El compte ja ha estat activat.
   notice_account_invalid_credentials: Usuari o contrasenya no vàlids
@@ -5666,7 +5425,6 @@ ca:
   notice_account_pending: S'ha creat el compte i ara està pendent de l'aprovació de l'administrador.
   notice_account_register_done: El compte s'ha creat correctament. Per activar el compte, feu clic a l'enllaç que se us ha enviat per correu electrònic.
   notice_account_registered_and_logged_in: Benvingut, el teu compte s'ha activat. Ara ja estàs connectat.
-  notice_account_unknown_email: Usuari desconegut.
   notice_account_update_failed: No s'ha pogut desar la configuració del compte. Si us plau, revisa la pàgina del compte.
   notice_account_updated: El compte s'ha actualitzat correctament.
   notice_account_wrong_password: Contrasenya errònia
@@ -5683,8 +5441,6 @@ ca:
   notice_deletion_scheduled: S'ha planificat l'eliminació i serà executada de manera asíncrona.
   notice_email_error: S'ha produït un error en enviar el correu (%{value})
   notice_email_sent: S'ha enviat un correu electrònic a %{value}
-  notice_failed_to_save_members: 'No s''han pogut desar els membre(s): %{errors}.'
-  notice_failed_to_save_work_packages: 'No s''han pogut desar %{count} paquet(s) de treball de %{total} seleccionats: %{ids}.'
   notice_file_not_found: La pàgina a la que intentes accedir no existeix o s'ha suprimit.
   notice_forced_logout: S'et ha desconnectant automàticament després %{ttl_time} minuts d'inactivitat.
   notice_internal_server_error: S'ha produït un error a la pàgina a la qual intentes accedir. Si continues tenint problemes contacte amb el vostre administrador %{app_title} per obtenir ajuda.
@@ -5696,7 +5452,6 @@ ca:
   notice_locking_conflict_warning: Algú altre ha actualitzat aquesta pàgina. Per no perdre els vostres canvis, copieu-los localment i torneu a carregar la pàgina per veure'n la versió actualitzada.
   notice_logged_out: S'ha tancat la sessió.
   notice_member_added: "%{name} afegit al projecte."
-  notice_member_deleted: "%{user} s'ha eliminat del projecte i s'ha esborrat."
   notice_member_removed: "%{user} esborrat del projecte."
   notice_members_added: Afegits %{number} d'usuaris al projecte.
   notice_no_principals_found: No s'han trobat resultats.
@@ -5710,7 +5465,6 @@ ca:
   notice_principals_found_single: |-
     S'han trobat un resultat.
     Prem per focalitzar-lo.
-  notice_project_not_deleted: El projecte no s'ha suprimit.
   notice_project_not_found: No s'ha trobat el projecte.
   notice_requires_enterprise_token: Falta el token Enterprise o no permet accedir a aquesta pàgina.
   notice_smtp_address_unsafe_env_hint: L'adreça SMTP %{address} no és segura. Afegiu-la a la llista de permesos amb la variable d'entorn %{env_name}.
@@ -6203,7 +5957,6 @@ ca:
       archived: Carteres arxivades
       favorited: Carteres preferides
       my: Les meves carteres
-  present_access_key_value: 'El teu %{key_name} és: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6755,7 +6508,6 @@ ca:
   scheduling:
     automatic: establert en automàtic
     manual: establert en manual
-  search_input_placeholder: Cerca...
   setting_accessibility_mode_for_anonymous: Activar el mode d'accessibilitat per a usuaris anònims
   setting_activity_days_default: Dies a mostrar a l'activitat del projecte
   setting_after_first_login_redirect_url: Redirecció després del primer inici de sessió
@@ -7359,15 +7111,11 @@ ca:
     array:
       sentence_connector: i
       skip_last_comma: fals
-  text_access_token_hint: Els token d'accés permeten que aplicacions externes accedeixin als recursos d'OpenProject.
   text_analyze: 'Analitzar més en profunditat: %{subject}'
   text_are_you_sure: N'estàs segur?
-  text_are_you_sure_continue: Estàs segur que vols continuar?
-  text_are_you_sure_with_children: Vols suprimir el paquet de treball i tots els paquets de treball fills?
   text_are_you_sure_with_project_custom_fields: Si suprimiu aquest atribut, també se suprimiran els seus valors a tots els projectes. Segur que voleu continuar?
   text_are_you_sure_with_project_life_cycle_step: Si suprimiu aquesta fase, també se suprimiran els seus usos en tots els projectes. Segur que voleu fer-ho?
   text_assign_to_project: Assignar al projecte
-  text_caracters_maximum: "%{count} caràcters com a màxim."
   text_caracters_minimum: Com a mínim ha de tenir %{count} caràcters.
   text_comma_separated: Es permeten valors múltiples (separats per una coma).
   text_comment_wiki_page: 'Comentari a la pàgina wiki: %{page}'
@@ -7392,22 +7140,14 @@ ca:
   text_custom_export_logo_instructions: 'Aquest és logotip que apareix en les teves exportacions PDF. Necessita ser una imatge en format PNG o JPG. Es recomana un logotip negre o de color amb fons transparent o blanc.
 
     '
-  text_custom_favicon_instructions: 'Aquest és la icona petita que apareix a la pantalla del navegador just al costat del títol de la pàgina. Ha de ser un PNG de 32 per 32 píxels amb un fons transparent.
-
-    '
   text_custom_field_hint_activate_per_project: 'Mentre utilitzes camps personalitzats: Tingues en compte que els camps personalitzats s''han d''activar per projecte també.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Els camps personalitzats han d''activar-se per classe de paquet de treball i per projecte.
 
     '
-  text_custom_field_possible_values_info: Una línia per a cada valor
-  text_custom_touch_icon_instructions: 'Aquesta és la icona que apareix en el teu telèfon mòbil o tauleta quan guardes la web com a "bookmark" a la teva pantalla d''inici. Ha de ser un PNG quadrat de 180 per 180 píxels. Si us plau, assegura''t que el fons de la imatge no és transparent per un millor resultat en iOS.
-
-    '
   text_database_allows_tsv: La base de dades permet TSVector (opcional)
   text_default_administrator_account_changed: S'ha canviat el compte d'administrador predeterminat
-  text_default_encoding: 'Per defecte: UTF-8'
   text_destroy: Esborrar
   text_destroy_what_to_do: Què vols fer?
   text_destroy_with_associated: 'Hi ha altres objectes associats als paquets de treball que s''han de suprimir. Aquests objectes són dels tipus següents:'
@@ -7422,19 +7162,14 @@ ca:
   text_form_configuration: 'Pots configurar quins camps seran mostrats en el formulari del paquet de treball. Pots agrupar els camps lliurement per mostrar les necessitats del teu domini.
 
     '
-  text_form_configuration_required_attribute: L'atribut està marcat com a requerit i per tant s'ha de mostrar sempre
   text_formatting:
     image_link: 'Imatge: %{name}'
     markdown: Markdown
     plain: Text sense format
-  text_git_repo_example: un repositori local i buit (p. ex. /gitrepo, c:\gitrepo)
   text_hint_date_format: Introduïu una data en format AAAA-MM-DD. Altres formats es podrien convertir en una data no desitjada.
   text_hint_disable_with_0: 'Nota: Desactivar amb 0'
-  text_hours_between: Entre %{min} i %{max} hores.
-  text_journal_added: S'ha afegit %{label} %{value}
   text_journal_attachment_added: "%{label} %{value} afegit com a fitxer adjunt"
   text_journal_attachment_deleted: "%{label} %{old} eliminat com a fitxer adjunt"
-  text_journal_changed_no_detail: S'ha actualitzat %{label}
   text_journal_changed_plain: "%{label} ha canviat de %{old} %{linebreak}a %{new}"
   text_journal_changed_with_diff: "%{label} canviat (%{link})"
   text_journal_deleted: "%{label} s'ha suprimit (%{old})"
@@ -7449,34 +7184,17 @@ ca:
   text_journal_set_to: "%{label} s'ha establert a %{value}"
   text_journal_set_with_diff: "%{label} canviat (%{link})"
   text_latest_note: 'L''últim comentari és: %{note}'
-  text_length_between: Longitud entre %{min} i %{max} caràcters.
   text_line_separated: Es permeten diversos valors (una línia per cada valor).
-  text_load_default_configuration: Carregar la configuració predeterminada
   text_markdown_login_required: Inicieu la sessió o envieu una capçalera X-OpenProject-API-Key per llegir aquest document.
-  text_no_access_tokens_configurable: No hi ha tokens d'accés que siguin configurables.
-  text_no_configuration_data: |-
-    Encara no s'han configurat els rols, tipus, estats dels paquet de treball i flux de treball.
-    És altament recomanable que carreguis la configuració predeterminada. Podràs modificar-la un cop carregada.
   text_no_notes: No hi ha cap comentari disponible per a aquest paquet de treball.
   text_no_roles_defined: No hi ha rols definits.
   text_notice_security_badge_displayed_html: 'Nota: si està activat, es mostra un indicador amb l''estat de la teva instal·lació <a href="%{information_panel_path}">%{information_panel_label}</a> en el panell d''administració i a la pàgina inicial. Només es mostra als administradors. <br/> L''indicador comprova la teva versió d''OpenProject actual amb la versió oficial i t''avisa si hi ha actualitzacions o qualsevol vulnerabilitat. Per a més informació en quina informació es proveïx, quines dades són necessàries per actualitzacions i com desactivar aquesta funció, si us plau, visita <a href="%{more_info_url}">la documentació de configuració</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Nota: Mostrar més de 100 articles per pàgina pot augmentar el temps de càrrega de la pàgina.'
-  text_own_membership_delete_confirmation: |-
-    Estàs a punt d'eliminar algun o tots els teus permisos i potser no podreu editar més aquest projecte.
-    Estàs segur que vols continuar?
   text_permanent_delete_confirmation_checkbox_label: Entenc que aquesta supressió no es pot revertir.
   text_permanent_remove_confirmation_checkbox_label: Entenc que aquesta eliminació no es pot revertir.
-  text_plugin_assets_writable: Es pot escriure als complements actius
-  text_powered_by: Desenvolupat per %{link}
-  text_project_custom_field_html: 'L''edició Enterprise afegirà extensions addicionals pels camps personalitzats de projectes: <br> <ul> <li><b>Afegeix camps personalitzats pels teus projectes a la teva llista de projectes per crear una vista de cartera de projectes</b></li> </ul>
-
-    '
   text_project_identifier_description: L'identificador del projecte s'afegeix davant de tots els ID dels paquets de treball. Per exemple, si l'identificador és «PROJ», l'identificador del paquet de treball serà «PROJ-12» o «PROJ-246».
-  text_project_identifier_format: Ha de començar per una lletra minúscula. Només es permeten lletres minúscules (a-z), números, guions i guions baixos.
-  text_project_identifier_handle_format: Ha de començar per una lletra i contenir només lletres majúscules, números i guions baixos (màxim 10 caràcters).
-  text_project_identifier_info: Només es permeten lletres minúscules (a-z), números, guions i guions baixos, i ha de començar amb una lletra minúscula.
   text_project_identifier_url_description: L'identificador del projecte s'inclou a l'URL del projecte.
   text_reassign: 'Reassigna al paquet de treball:'
   text_regexp_multiline: S'aplica l'expressió regular en mode de múltilínia. Per exemple, ^---\s+
@@ -7488,34 +7206,21 @@ ca:
   text_status_changed_by_changeset: Aplicat en el conjunt de canvis %{value}.
   text_table_difference_description: En aquesta taula es mostren %{entries} entrades úniques. Pots veure la diferència entre qualsevol de les entrades seleccionant-les a través dels "checkboxes" de la taula. Quan has fet clic en el botó de sota la taula es mostren les diferències.
   text_time_logged_by_changeset: Aplicat en el conjunt de canvis %{value}.
-  text_tip_work_package_begin_day: el paquet de treball comença aquest dia
-  text_tip_work_package_begin_end_day: treball paquet iniciant i acabant aquest dia
-  text_tip_work_package_end_day: paquet de treball finalitza aquest dia
-  text_type_no_workflow: Cap flux de treball definit per a aquest tipus
-  text_unallowed_characters: Caràcters no permesos
   text_user_invited: L'usuari ja ha estat convidat i està pendent de que es registri.
   text_user_wrote: "%{value} va escriure:"
-  text_warn_on_leaving_unsaved: Aquest paquet de treball conté text sense desar que es perdrà si surt de la pàgina.
-  text_wiki_destroy_confirmation: Segur que vols eliminar aquesta wiki i tot el seu contingut?
   text_wiki_page_comment_caption: Només serà visible a l'historial de la wiki.
   text_wiki_page_comment_placeholder: Heu canviat alguna cosa? Afegiu-hi un comentari
   text_wiki_page_destroy_children: Suprimir les pàgines filles i tots els seus descendents
   text_wiki_page_destroy_question: Aquesta pàgina té %{descendants} pàgines fill(es) i descendent(s). Què vols fer?
   text_wiki_page_nullify_children: Deixar les pàgines filles com a pàgines arrel
   text_wiki_page_reassign_children: Reasignar les pàgines filles a aquesta pàgina pare
-  text_work_package_added: El paquet de treball %{id} ha estat informat per %{author}.
   text_work_package_category_destroy_assignments: Suprimir les assignacions de la categoria
   text_work_package_category_destroy_question: Alguns paquets de treball (%{count}) estan assignats a aquesta categoria. Què vols fer?
   text_work_package_category_reassign_to: Tornar a assignar els paquets de treball a aquesta categoria
-  text_work_package_updated: El paquet de treball %{id} ha estat actualitzat per %{author}.
   text_work_package_watcher_added: "%{watcher_changer} t'ha afegit com a observador del paquet de treball %{id}."
   text_work_package_watcher_removed: "%{watcher_changer} t'ha eliminat com a observador del paquet de treball %{id}."
-  text_work_packages_destroy_confirmation: "¿Estàs segur que vols eliminar el(s) paquet(s) de treball seleccionat(s)?"
   text_work_packages_ref_in_commit_messages: Referència i arregla els paquets de treball en els missatges dels commits
-  text_workflow_edit: Seleccioneu un rol i un tipus per editar el flux de treball
   text_wrote: va escriure
-  text_zoom_in: Ampliar
-  text_zoom_out: Allunyar
   themes:
     dark: Fosc
     light: Clar
@@ -7536,7 +7241,6 @@ ca:
     show: Mostra el esquema temporal
     start: de
   title_enterprise_upgrade: Actualitza per desbloquejar més usuaris.
-  title_remove_and_delete_user: Eliminar l'usuari convidat del projecte i suprimir l'usuari.
   toggle_switch:
     label_off: Desactivat
     label_on: Activat
@@ -8193,7 +7897,6 @@ ca:
       no_results_title_text: Actualment no hi ha cap paquet de treball assignat a aquesta versió.
       work_packages_in_archived_projects: La versió es comparteix amb projectes arxivats que encara tenen paquets de treball assignats a aquesta versió. Es comptabilitzen, però no apareixeran a les vistes enllaçades.
   warning: Alerta
-  warning_attachments_not_saved: No s'han pogut desar %{count} fitxer(s).
   warning_bar:
     hostname_mismatch:
       text_html: 'La teva aplicació s''executa amb configuració de nom de host establerta a <code>%{set_hostname}</code>, però la sol·licitud es <code>%{actual_hostname}</code>. Això donarà errors! Ves a <a href="%{setting_path}">Configuracions del sistema</a> i canvia els paràmetres de "Nom de host" per a corregir-ho.
@@ -8208,7 +7911,6 @@ ca:
   warning_imminent_user_limit_html: 'Heu convidat més usuaris dels que admet el vostre pla actual. És possible que els usuaris convidats no es puguin unir al vostre entorn d''OpenProject. [Milloreu el pla](upgrade_url) o bloquegeu usuaris existents perquè els usuaris convidats i registrats s''hi puguin unir.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     El correu electrònic d'activació ha caducat. N'enviarem un de nou a %{email}.
     Si us plau, fes clic a l'enllaç dins del correu per activar el teu compte.
@@ -8228,7 +7930,6 @@ ca:
     page_not_editable_index: La pàgina sol·licitada no existeix (encara). Se t'ha redirigit a la pàgina índex de totes les pàgines wiki.
     print_hint: Aquesta acció imprimirà el contingut de la pàgina wiki sense cap barra de navegació.
   wiki_menu_item_delete_not_permitted: No es pot suprimir l'element de menú de wiki de la única pàgina wiki.
-  wiki_menu_item_for: Element de menú per a la pàgina wiki "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Estas eliminant l''únic element de menú principal wiki. Ara cal triar una pàgina wiki per a la qual es generarà un nou element principal. Per suprimir la wiki, els administradors del projecte poden desactivar el mòdul wiki.
 
     '

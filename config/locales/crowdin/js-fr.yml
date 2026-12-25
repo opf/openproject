@@ -164,7 +164,7 @@ fr:
     button_show_view: Affichage plein écran
     button_start_timer: Démarrer le suivi du temps
     button_stop_timer: Arrêter le suivi du temps
-    button_uncheck_all: Tout désélectionner
+    button_uncheck_all: Tout décocher
     button_update: Mettre à jour
     button_view_markdown: Afficher le Markdown
     caption_rate_history: Historique des tarifs

@@ -2858,11 +2858,9 @@ hy:
   button_add_item_above: Արժեք ավելացնել վերևում
   button_add_item_below: Արժեք ավելացնել ներքևում
   button_add_member: Ավելացնել անդամ
-  button_add_menu_entry: Ավելացնել ցանկի տարր
   button_add_non_working_time: Ոչ աշխատանքային ժամանակ
   button_add_sub_item: Ավելացնել ենթատարր
   button_add_sub_value: Ավելացնել ենթաարժեք
-  button_add_watcher: Ավելացնել հետևող
   button_all_filters: Բոլոր զտիչները
   button_annotate: Ծանոթագրել
   button_apply: Կիրառել
@@ -2876,12 +2874,10 @@ hy:
   button_change_password: Փոփոխել գաղտնաբառը
   button_check_all: Նշել բոլորը
   button_clear: Մաքրել
-  button_click_to_reveal: Սեղմեք ցուցադրելու համար
   button_close: Փակել
   button_collapse_all: Ծալել բոլորը
   button_complete: Ավարտել
   button_configure: Կազմաձևել
-  button_configure_menu_entry: Կազմաձևել ցանկի տարրը
   button_confirm: Հաստատել
   button_continue: Շարունակել
   button_copy: Պատճենել
@@ -2892,9 +2888,7 @@ hy:
   button_decline: Մերժել
   button_delete: Ջնջել
   button_delete_item: Ջնջել «%{item}»-ը
-  button_delete_menu_entry: Ջնջել ցանկի տարրը
   button_delete_permanently: Ջնջել ընդմիշտ
-  button_delete_watcher: Ջնջել %{name} հետևողին
   button_disable: Անջատել
   button_download: Ներբեռնել
   button_download_item: Ներբեռնել «%{item}»-ը
@@ -2907,10 +2901,7 @@ hy:
   button_enable: Միացնել
   button_expand_all: Ընդարձակել բոլորը
   button_favorite: Ավելացնել ընտրյալներում
-  button_filter: Զտիչ
   button_finish_setup: Ավարտել կարգավորումը
-  button_generate: Գեներացնել
-  button_list: Ցուցակ
   button_lock: Կողպել
   button_login: Մտնել
   button_manage_menu_entry: Կազմաձևել ցանկի տարրը
@@ -2920,7 +2911,6 @@ hy:
   button_next: Հաջորդ
   button_print: Տպել
   button_publish: Դարձնել հրապարակային
-  button_quote: Մեջբերել
   button_remove: Հեռացնել
   button_remove_member: Հեռացնել անդամին
   button_remove_member_and_shares: Հեռացնել անդամին և համօգտագործումները
@@ -2938,7 +2928,6 @@ hy:
   button_rollback: Վերականգնել այս տարբերակը
   button_save: Պահպանել
   button_save_as: Պահպանել որպես
-  button_save_back: Պահպանել և վերադառնալ
   button_select: Ընտրել
   button_set_reminder: Սահմանել հիշեցում
   button_show: Ցուցադրել
@@ -2954,7 +2943,6 @@ hy:
   button_unwatch: Դադարել հետևել
   button_update: Թարմացնել
   button_upgrade: Բարձրացնել տարբերակը
-  button_upload: Վերբեռնել
   button_view: Դիտել
   button_view_shared_work_packages: Դիտել համօգտագործված աշխատանքային փաթեթները
   button_watch: Հետևել
@@ -3428,13 +3416,6 @@ hy:
       managed_heading: Այս օգտատերը չի կարող տեղափոխվել
       managed_title: LDAP-ով կառավարվող օգտատեր
       title: Օգտատերն արդեն ստորաբաժանման անդամ է
-  description_active: Ակտի՞վ
-  description_attachment_toggle: Ցուցադրել/Թաքցնել կցորդները
-  description_autocomplete: 'Այս դաշտն օգտագործում է ինքնալրացում։ Աշխատանքային փաթեթի վերնագիրը մուտքագրելիս Դուք կստանաք հնարավոր տարբերակների ցանկ։ Ընտրեք դրանցից մեկը վերև և ներքև սլաքների ստեղներով և հաստատեք tab կամ enter ստեղնով։ Այլապես կարող եք ուղղակիորեն մուտքագրել աշխատանքային փաթեթի համարը։
-
-    '
-  description_available_columns: Հասանելի սյունակներ
-  description_category_reassign: Ընտրեք կատեգորիա
   description_choose_project: Նախագծեր
   description_compare_changeset_from: Համեմատման սկզբնական փոփոխությունների հավաքածու
   description_compare_changeset_to: Համեմատման վերջնական փոփոխությունների հավաքածու
@@ -3443,24 +3424,9 @@ hy:
   description_compare_version_from: Համեմատման սկզբնական տարբերակ
   description_compare_version_to: Համեմատման վերջնական տարբերակ
   description_current_position: 'Դուք այստեղ եք՝ '
-  description_date_from: Մուտքագրեք սկզբի ամսաթիվը
-  description_date_to: Մուտքագրեք ավարտի ամսաթիվը
-  description_enter_number: Մուտքագրեք թիվ
-  description_enter_text: Մուտքագրեք տեքստ
   description_filter: Զտիչ
-  description_filter_toggle: Ցուցադրել/Թաքցնել զտիչը
   description_message_content: Հաղորդագրության բովանդակություն
   description_my_project: Դուք անդամ եք
-  description_notes: Նշումներ
-  description_parent_work_package: Ընթացիկ աշխատանքային փաթեթի ծնող փաթեթ
-  description_project_scope: Որոնման շրջանակ
-  description_query_sort_criteria_attribute: Դասավորման հատկանիշ
-  description_query_sort_criteria_direction: Դասավորման ուղղություն
-  description_search: Որոնման դաշտ
-  description_select_work_package: Ընտրեք աշխատանքային փաթեթ
-  description_selected_columns: Ընտրված սյունակներ
-  description_sub_work_package: Ընթացիկ աշխատանքային փաթեթի ենթափաթեթ
-  description_toc_toggle: Ցուցադրել/Թաքցնել բովանդակության ցանկը
   description_wiki_subpages_reassign: Ընտրեք նոր ծնող էջ
   direction: ltr
   doorkeeper:
@@ -3661,9 +3627,7 @@ hy:
       title: Enterprise փորձաշրջան
   enumeration_activities: Ժամանակի հաշվառման գործողություններ
   enumeration_caption_order_changed: Հերթականությունը հաջողությամբ փոփոխվել է։
-  enumeration_could_not_be_moved: Թվարկումը չհաջողվեց տեղափոխել։
   enumeration_default_value_caption: Այս %{model}-ը կանխադրված դարձնելը կփոխարինի նախորդ կանխադրված %{model}-ին։
-  enumeration_reported_project_statuses: Հաշվետվային կարգավիճակ
   enumeration_work_package_priorities: Աշխատանքային փաթեթների առաջնահերթություններ
   error_attribute_not_highlightable: Հատկանիշ(ներ), որոնք հնարավոր չէ ընդգծել՝ %{attributes}
   error_auth_source_sso_failed: "«%{value}» օգտատիրոջ միասնական մուտքը (SSO) ձախողվեց"
@@ -3681,28 +3645,19 @@ hy:
   error_can_not_remove_type_from_project: Հնարավոր չէ «%{name}»-ը հեռացնել «%{project}» նախագծից, քանի որ այն դեռ օգտագործվում է այստեղ՝ %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Փակ տարբերակին նշանակված աշխատանքային փաթեթը հնարավոր չէ նորից բացել
   error_can_not_unarchive_project: Այս նախագիծը հնարավոր չէ արխիվից վերականգնել՝ %{errors}
-  error_check_user_and_role: Խնդրում ենք ընտրել օգտատեր և դեր։
   error_code: Սխալ %{code}
-  error_color_could_not_be_saved: Գույնը չհաջողվեց պահպանել
   error_cookie_missing: OpenProject-ի cookie-ն բացակայում է։ Խնդրում ենք համոզվել, որ cookie-ները միացված են, քանի որ առանց դրանց այս հավելվածը պատշաճ չի աշխատի։
-  error_custom_option_not_found: Ընտրանքը գոյություն չունի։
   error_enterprise_activation_user_limit: Ձեր հաշիվը չհաջողվեց ակտիվացնել (օգտատերերի սահմանաչափը սպառված է)։ Հասանելիություն ստանալու համար խնդրում ենք դիմել Ձեր ադմինիստրատորին։
   error_enterprise_plan_needed: Այս գործողությունը կատարելու համար Ձեզ անհրաժեշտ է %{plan} Enterprise փաթեթը։
-  error_enterprise_token_invalid_domain: Enterprise edition-ն ակտիվ չէ։ Ձեր Enterprise թոքենի դոմենը (%{actual}) չի համապատասխանում համակարգի հոսթի անվանը (%{expected})։
   error_external_authentication_failed: Չհաջողվեց մուտք գործել նույնականացման արտաքին մատակարարի միջոցով։ Դիմեք ձեր ադմինիստրատորին։
   error_failed_to_delete_entry: Այս գրառումը ջնջելը ձախողվեց։
   error_in_dependent: 'Կախյալ օբյեկտը փոփոխելու փորձի ժամանակ սխալ՝ %{dependent_class} #%{related_id} - %{related_subject}՝ %{error}'
   error_in_new_dependent: Կախյալ օբյեկտը ստեղծելու փորձի ժամանակ սխալ՝ %{dependent_class} - %{related_subject}՝ %{error}
   error_invalid_list_move_anchor: Տարրը հնարավոր չէ տեղափոխել նշված դիրքը։ Վերաբեռնեք էջը և կրկին փորձեք։
-  error_invalid_selected_value: Ընտրված արժեքն անվավեր է։
   error_journal_attribute_not_present: Մատյանը չի պարունակում %{attribute} հատկանիշը։
-  error_menu_item_not_created: Ընտրացանկի տարրը չհաջողվեց ավելացնել
-  error_menu_item_not_saved: Ընտրացանկի տարրը չհաջողվեց պահպանել
   error_migrations_are_pending: Ձեր OpenProject-ի տեղակայումն ունի տվյալների բազայի սպասող միգրացիաներ։ Հավանաբար Դուք բաց եք թողել միգրացիաների գործարկումը վերջին թարմացման ժամանակ։ Խնդրում ենք ստուգել թարմացման ուղեցույցը՝ Ձեր տեղակայումը պատշաճ կերպով թարմացնելու համար։
   error_migrations_visit_upgrade_guides: Խնդրում ենք ծանոթանալ համակարգի թարմացման մեր ուղեցույցին
   error_must_be_project_member: պետք է լինի նախագծի անդամ
-  error_no_default_work_package_status: Աշխատանքային փաթեթի կանխադրված կարգավիճակ սահմանված չէ։ Խնդրում ենք ստուգել Ձեր կազմաձևումը (անցեք "Ադմինիստրավորում -> Աշխատանքային փաթեթների կարգավիճակներ")։
-  error_no_type_in_project: Այս նախագծին որևէ տեսակ կապակցված չէ։ Խնդրում ենք ստուգել նախագծի կարգավորումները։
   error_omniauth_invalid_auth: Ինքնության մատակարարից ստացված նույնականացման տեղեկությունն անվավեր էր։ Լրացուցիչ օգնության համար խնդրում ենք դիմել Ձեր ադմինիստրատորին։
   error_omniauth_provider_incomplete: Այս պահին չեք կարող մուտք գործել %{provider}-ի միջոցով, քանի որ մուտքի այս եղանակը լիովին կարգավորված չէ։ Դիմեք ձեր ադմինիստրատորին։
   error_omniauth_registration_timed_out: Արտաքին նույնականացման մատակարարի միջոցով գրանցման ժամանակը սպառվեց։ Խնդրում ենք կրկին փորձել։
@@ -3724,7 +3679,6 @@ hy:
 
     '
   error_work_package_id_not_found: Աշխատանքային փաթեթը չի գտնվել։
-  error_work_package_not_found_in_project: Աշխատանքային փաթեթը չի գտնվել կամ չի պատկանում այս նախագծին
   error_workflow_copy_source: Խնդրում ենք ընտրել աղբյուրի տեսակ կամ դեր
   error_workflow_copy_target: Խնդրում ենք ընտրել նպատակային տեսակ(ներ) և դեր(եր)
   errors:
@@ -4031,11 +3985,9 @@ hy:
       started_html: Սկսվել է %{time}
       view_work_package: Դիտել %{id}
       with_accepted_solution: Ընդունված լուծմամբ
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Ոչ
   general_text_Yes: Այո
   general_text_false: կեղծ
@@ -4073,8 +4025,6 @@ hy:
       user_count: Օգտատերերի քանակ
     users:
       no_results_title_text: Ներկայումս այս խմբի կազմում օգտատերեր չկան։
-  gui_validation_error: 1 սխալ
-  gui_validation_error_plural: "%{count} սխալ"
   header:
     project_select_component:
       all_projects: Բոլոր նախագծերը
@@ -4287,22 +4237,15 @@ hy:
       time_entry_activity: չերևացող գործունեություն
       version: չերևացող տարբերակ
       work_package: չերևացող աշխատանքային փաթեթ
-  label_accessibility: Մատչելիություն
   label_account: Հաշիվ
   label_actions: Գործողություններ
   label_activate_user: Ակտիվացնել օգտատիրոջը
   label_active: Ակտիվ
-  label_active_in_new_projects: Ակտիվ նոր նախագծերում
   label_activity: Գործունեություն
-  label_add_another_file: Ավելացնել ևս մեկ նիշք
   label_add_column: Ավելացնել սյունակներ
-  label_add_columns: Ավելացնել ընտրված սյունակները
   label_add_edit_translations: Ավելացնել և խմբագրել թարգմանությունները
-  label_add_note: Ավելացնել նշում
   label_add_project: Ավելացնել նախագիծ
   label_add_projects: Ավելացնել նախագծեր
-  label_add_related_work_packages: Ավելացնել կապակցված աշխատանքային փաթեթներ
-  label_add_subtask: Ավելացնել ենթաառաջադրանք
   label_added: ավելացված
   label_added_by: Ավելացվել է %{author}-ի կողմից
   label_added_by_on: Ավելացվել է %{author}-ի կողմից %{date}-ին
@@ -4315,36 +4258,21 @@ hy:
   label_ago: օր առաջ
   label_all: բոլորը
   label_all_open_wps: Բոլոր բաց աշխատանքային փաթեթները
-  label_all_time: ամբողջ ժամանակ
   label_all_uppercase: Բոլորը
-  label_all_words: Բոլոր բառերը
-  label_always_visible: Միշտ ցուցադրվող
-  label_angular: AngularJS
   label_announcement: Հայտարարություն
-  label_api_access_key: API մուտքի բանալի
-  label_api_access_key_created_on: API մուտքի բանալին ստեղծվել է %{value} առաջ
   label_api_access_key_type: API
   label_api_doc: API փաստաթղթեր
-  label_app_modules: "%{app_title}-ի մոդուլներ"
   label_applied_status: Կիրառված կարգավիճակ
-  label_archive_project: Արխիվացնել նախագիծը
   label_ascending: Աճման կարգով
-  label_assigned_to_me_work_packages: Ինձ նշանակված աշխատանքային փաթեթներ
-  label_associated_revisions: Կապակցված ռևիզիաներ
   label_attachment_plural: Կցորդներ
   label_attribute: Հատկանիշ
   label_attribute_expand_text: "'%{attribute}'-ի ամբողջական տեքստը"
-  label_attribute_plural: Հատկանիշներ
   label_authentication: Նույնականացում
   label_auto_option: "(ավտոմատ)"
   label_available_custom_fields_projects: Հատուկ դաշտերի հասանելի նախագծեր
   label_available_global_roles: Հասանելի գլոբալ դերեր
   label_available_project_attributes: Հասանելի նախագծի հատկանիշներ
-  label_available_project_forums: Հասանելի ֆորումներ
   label_available_project_repositories: Հասանելի պահոցներ
-  label_available_project_versions: Հասանելի տարբերակներ
-  label_available_project_work_package_categories: Հասանելի աշխատանքային փաթեթների կատեգորիաներ
-  label_available_project_work_package_types: Հասանելի աշխատանքային փաթեթների տեսակներ
   label_available_projects: Հասանելի նախագծեր
   label_backtrace: Կանչերի հետագիծ
   label_backup: Պահուստավորում
@@ -4352,47 +4280,34 @@ hy:
   label_between: միջև
   label_blocked_by: արգելափակված է
   label_blocks: արգելափակում է
-  label_blog: Բլոգ
-  label_board_plural: Տախտակներ
   label_boolean: Բուլյան
   label_boolean_false: "«ոչ» է"
   label_boolean_true: "«այո» է"
   label_branch: Ճյուղ
-  label_browse: Դիտարկել
   label_builtin: Ներկառուցված
   label_bulk_edit_selected_work_packages: Միանգամից խմբագրել ընտրված աշխատանքային փաթեթները
   label_bundled: "(Ներառված)"
   label_calculated_value: Հաշվարկված արժեք
   label_calendar: Օրացույց
-  label_calendar_show: Ցուցադրել օրացույցը
   label_calendar_subscriptions: Օրացույցի բաժանորդագրություններ
   label_calendars_and_dates: Օրացույցներ և ամսաթվեր
   label_change_parent: Փոխել ծնողը
   label_change_password: Փոփոխել գաղտնաբառը
   label_change_plural: Փոփոխություններ
   label_change_properties: Փոխել հատկությունները
-  label_change_status: Փոխել կարգավիճակը
   label_change_status_of_user: 'Փոխել #{username}-ի կարգավիճակը'
-  label_change_view_all: Դիտել բոլոր փոփոխությունները
   label_changes_details: Բոլոր փոփոխությունների մանրամասները
   label_changeset_id: Փոփոխությունների խմբի ID
   label_changeset_plural: Փոփոխությունների խմբեր
   label_changeset_versions: Փոփոխությունների հավաքածուի տարբերակներ
-  label_check_uncheck_all_in_column: Նշել սյունակի բոլոր վանդակները կամ հանել բոլոր նշումները
-  label_check_uncheck_all_in_row: Նշել տողի բոլոր վանդակները կամ հանել բոլոր նշումները
   label_checked: նշված
-  label_child_element: Ենթատարր
-  label_choices: Ընտրանքներ
   label_close_versions: Փակել ավարտված տարբերակները
   label_closed: փակ
   label_closed_work_packages: փակ
-  label_collapse: Ծալել
   label_collapsed_click_to_show: Ծալված է։ Սեղմեք՝ ցուցադրելու համար
   label_color_plural: Գույներ
   label_columns: Սյունակներ
-  label_comment_add: Ավելացնել մեկնաբանություն
   label_comment_added: Մեկնաբանությունն ավելացվել է
-  label_comment_delete: Ջնջել մեկնաբանությունները
   label_comment_plural: Մեկնաբանություններ
   label_commits_per_author: Կոմիտներ ըստ հեղինակի
   label_commits_per_month: Կոմիտներ ըստ ամսվա
@@ -4400,7 +4315,6 @@ hy:
   label_committed_link: կոմիտ արված ռևիզիա %{revision_identifier}
   label_completed: Ավարտված
   label_configuration: կազմաձևում
-  label_confirmation: Հաստատում
   label_consent_settings: Օգտատիրոջ համաձայնություն
   label_constant_plural: Հաստատուններ
   label_contains: պարունակում է
@@ -4409,9 +4323,6 @@ hy:
   label_continues_into_next_year: շարունակվում է հաջորդ տարի
   label_copied: պատճենված
   label_copy_project: Պատճենել նախագիծը
-  label_copy_same_as_target: Նույնը, ինչ նպատակակետը
-  label_copy_source: Աղբյուր
-  label_copy_target: Նպատակակետ
   label_copy_workflow_from: Պատճենել աշխատանքային հոսքը՝
   label_copy_workflow_from_role: Պատճենել այլ դերերի
   label_core_build: Միջուկի բիլդ
@@ -4419,7 +4330,6 @@ hy:
   label_created_by: Ստեղծվել է %{user}-ի կողմից
   label_criteria: Չափանիշներ
   label_current_status: Ընթացիկ կարգավիճակ
-  label_current_version: Ընթացիկ տարբերակ
   label_custom_comment: "%{name} մեկնաբանություն"
   label_custom_export_cover: Շապիկի ֆոն
   label_custom_export_cover_text_color: Շապիկի ֆոնի վրայի տեքստի գույն
@@ -4431,35 +4341,25 @@ hy:
   label_custom_export_font_regular: Սովորական
   label_custom_export_footer: Էջատակի պատկեր
   label_custom_export_logo: Լոգո
-  label_custom_favicon: Կայքի հատուկ պատկերակ
   label_custom_field_add_no_form: Ավելացնել այս դաշտը ձևաթղթում
-  label_custom_field_default_type: Դատարկ տեսակ
   label_custom_field_new: Նոր հատուկ դաշտ
   label_custom_field_plural: Հատուկ դաշտեր
   label_custom_field_values_all: Բոլոր հատուկ դաշտերը
   label_custom_field_values_customizable: Այս նախագծում հնարավոր է հարմարեցնել
   label_custom_field_values_customized: Հարմարեցված է այս նախագծում
   label_custom_field_values_uniform: Նույն արժեքները բոլոր նախագծերում
-  label_custom_pdf_export_settings: PDF արտահանման հատուկ կարգավորումներ
   label_custom_style: Ձևավորում
   label_custom_style_description: Ընտրեք, թե ինչպիսի տեսք ունենա OpenProject-ը Ձեզ համար՝ թեմաների միջոցով, ընտրեք հավելվածում օգտագործվող Ձեր կանխադրված գույները և արտահանումների տեսքը։
-  label_custom_touch_icon: Գլխավոր էկրանի հատուկ պատկերակ
   label_custom_value_no_longer_available: "(Արժեքն այլևս հասանելի չէ)"
-  label_dashboard: Վահանակ
   label_database_version: PostgreSQL-ի տարբերակ
   label_date: Ամսաթիվ
   label_date_and_time: Ամսաթիվ և ժամ
   label_date_and_time_formats: Ամսաթվի և ժամի ձևաչափեր
-  label_date_from: Սկսած
   label_date_from_to: "%{start}-ից մինչև %{end}"
-  label_date_to: Մինչև
   label_dates: Ամսաթվեր
   label_day: Օր
   label_day_plural: օր
   label_default: Կանխադրված
-  label_defaults: Կանխադրված արժեքներ
-  label_delete: Ջնջել
-  label_delete_project: Ջնջել նախագիծը
   label_delete_user: Ջնջել օգտատիրոջը
   label_deleted: ջնջված
   label_deleted_category: "(ջնջված կատեգորիա)"
@@ -4482,12 +4382,6 @@ hy:
   label_digital_accessibility: Թվային մատչելիություն (DE)
   label_disabled: անջատված
   label_disabled_uppercase: Անջատված
-  label_display: Ցուցադրում
-  label_display_per_page: Մեկ էջում՝ %{value}
-  label_display_used_statuses_only: Ցուցադրել միայն այն կարգավիճակները, որոնք օգտագործվում են այս տեսակի կողմից
-  label_download: "%{count} ներբեռնում"
-  label_download_plural: "%{count} ներբեռնում"
-  label_downloads_abbr: Ներբ.
   label_duplicate: կրկնօրինակ
   label_duplicated_by: կրկնօրինակված է
   label_duplicates: կրկնօրինակում է
@@ -4495,46 +4389,29 @@ hy:
   label_edit_x: Խմբագրել՝ %{x}
   label_empty_element: "(դատարկ)"
   label_enable_multi_select: Փոխարկել բազմակի ընտրությունը
-  label_enabled_project_activities: Միացված ժամանակի հաշվառման գործունեություններ
-  label_enabled_project_custom_fields: Միացված հատուկ դաշտեր
-  label_enabled_project_modules: Միացված մոդուլներ
   label_end_date: Ավարտի ամսաթիվ
-  label_end_to_end: ավարտից մինչև ավարտ
-  label_end_to_start: ավարտից մինչև սկիզբ
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} պատվիրված ակտիվ օգտատեր"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Enterprise աջակցություն
   label_enumeration_new: Նոր թվարկման արժեք
-  label_enumeration_value: Թվարկման արժեք
-  label_enumerations: Թվարկումներ
-  label_environment: Միջավայր
   label_equals: է
   label_equals_with_descendants: ցանկացածն է հետնորդներով
   label_estimates_and_progress: Գնահատականներ և առաջընթաց
   label_everywhere: ամենուր
   label_example: Օրինակ
-  label_expand: Ընդարձակել
   label_expanded_click_to_collapse: Ընդարձակված է։ Սեղմեք՝ ծալելու համար
   label_experimental: Փորձարարական
   label_export_plural: Արտահանումներ
   label_export_to: Հասանելի է նաև՝
   label_external_links: Արտաքին հղումներ
-  label_f_hour: "%{value} ժամ"
   label_f_hour_plural: "%{value} ժամ"
   label_favorite: Ընտրանի
-  label_feed_plural: Հոսքեր
-  label_feeds_access_key: RSS մուտքի բանալի
-  label_feeds_access_key_created_on: RSS մուտքի բանալին ստեղծվել է %{value} առաջ
-  label_feeds_access_key_type: RSS
   label_file: Նիշք
-  label_file_plural: Նիշքեր
-  label_filter: Զտիչներ
   label_filter_add: Ավելացնել զտիչ
   label_filter_any_name_attribute: Անվան հատկանիշներ
   label_filter_by_column: Զտել ըստ «%{column}» սյունակի
   label_filter_plural: Զտիչներ
-  label_filters_toggle: Ցուցադրել/Թաքցնել զտիչները
   label_float: Լողացող ստորակետով թիվ
   label_folder: Պանակ
   label_follows: հետևում է
@@ -4542,14 +4419,9 @@ hy:
   label_formula: Բանաձև
   label_forum_new: Նոր ֆորում
   label_forum_plural: Ֆորումներ
-  label_forum_sticky: Ամրակցված
-  label_forums_locked: Կողպված
   label_function_plural: Ֆունկցիաներ
-  label_gantt_chart: Գանտի գծապատկեր
   label_gantt_chart_plural: Գանտի գծապատկերներ
   label_general: Ընդհանուր
-  label_generate_key: Ստեղծել բանալի
-  label_git_path: Ուղի .git պանակին
   label_global: Գլոբալ
   label_global_modules: Գլոբալ մոդուլներ
   label_global_roles: Գլոբալ դերեր
@@ -4563,22 +4435,12 @@ hy:
   label_group_new: Նոր խումբ
   label_group_plural: Խմբեր
   label_help: Օգնություն
-  label_here: այստեղ
-  label_hide: Թաքցնել
   label_hierarchy: Հիերարխիա
   label_hierarchy_leaf: Հիերարխիայի տերև
   label_history: Պատմություն
   label_home: Գլխավոր
   label_i_am_member: Ես անդամ եմ
-  label_ical_access_key_description: "«%{project_name}» նախագծի «%{calendar_name}» օրացույցի «%{token_name}» iCalendar թոքեն"
-  label_ical_access_key_generation_hint: Ստեղծվում է ավտոմատ կերպով օրացույցին բաժանորդագրվելիս։
-  label_ical_access_key_latest: վերջին
-  label_ical_access_key_not_present: iCalendar թոքեններ չկան։
-  label_ical_access_key_revoke: Հետ կանչել
-  label_ical_access_key_type: iCalendar
   label_identifier: Նույնացուցիչներ
-  label_ifc_model_plural: IFC մոդելներ
-  label_ifc_viewer: IFC դիտիչ
   label_import: Ներմուծել
   label_in: հետո
   label_in_less_than: պակաս քան
@@ -4589,7 +4451,6 @@ hy:
   label_includes: ներառում է
   label_incoming_emails: Մուտքային էլ. նամակներ
   label_incomplete: Ոչ ամբողջական
-  label_index_by_date: Ցուցակ ըստ ամսաթվի
   label_index_by_title: Ցուցակ ըստ վերնագրի
   label_information: Տեղեկություններ
   label_information_plural: Տեղեկություններ
@@ -4602,28 +4463,16 @@ hy:
   label_internal: Ներքին
   label_introduction_video: "«Ինչպես սկսել» տեսանյութ"
   label_invalid_file_type: Նիշքի այս տեսակը չի աջակցվում։
-  label_invitation: Հրավեր
   label_invite_user: Հրավիրել օգտատեր
   label_jira_import: Jira միգրացիոն գործիք
   label_journal: Մատյան
-  label_journal_diff: Նկարագրության համեմատություն
-  label_jump_to_a_project: Անցնել նախագծի...
   label_keyword_plural: Հիմնաբառեր
   label_label_plural: Պիտակներ
-  label_language: Լեզու
   label_languages: Լեզուներ
-  label_last_activity: Վերջին գործունեություն
   label_last_change_on: Վերջին փոփոխության ամսաթիվ
-  label_last_changes: վերջին %{count} փոփոխություն
-  label_last_login: Վերջին մուտք
-  label_last_month: անցյալ ամիս
-  label_last_n_days: վերջին %{count} օր
   label_last_week: անցյալ շաբաթ
-  label_latest_revision: Վերջին ռևիզիա
-  label_latest_revision_plural: Վերջին ռևիզիաներ
   label_ldap_auth_source_new: Նոր LDAP կապ
   label_ldap_auth_source_plural: LDAP կապեր
-  label_ldap_authentication: LDAP նույնականացում
   label_learn_more: Իմանալ ավելին
   label_less_or_equal: "<="
   label_less_than_ago: պակաս քան օր առաջ
@@ -4635,7 +4484,6 @@ hy:
   label_locale_based: Օգտագործել օգտատիրոջ տեղային կարգավորումների կանխադրված արժեքը
   label_lock_user: Արգելափակել օգտատիրոջը
   label_locked: կողպված
-  label_logged_as: Մուտք եք գործել որպես
   label_login: Մտնել
   label_logout: Դուրս գալ
   label_main_menu: Կողային ցանկ
@@ -4645,16 +4493,12 @@ hy:
   label_managed_repositories_vendor: Կառավարվող %{vendor} պահոցներ
   label_mapping_for: Համապատասխանեցում՝ %{attribute}
   label_markdown_version: Markdown տարբերակ
-  label_max_size: Առավելագույն չափ
   label_me: ես
   label_member_all_admin: "(Բոլոր դերերը՝ ադմինիստրատորի կարգավիճակի շնորհիվ)"
-  label_member_new: Նոր անդամ
   label_member_of_group: Խմբի անդամ
   label_member_of_project: Նախագծի անդամ
   label_member_plural: Անդամներ
-  label_membership_added: Անդամն ավելացվել է
   label_membership_plural: Անդամակցություններ
-  label_membership_updated: Անդամը թարմացվել է
   label_menu: Ցանկ
   label_menu_badge:
     alpha: ալֆա
@@ -4664,29 +4508,18 @@ hy:
   label_message: Հաղորդագրություն
   label_message_last: Վերջին հաղորդագրություն
   label_message_plural: Հաղորդագրություններ
-  label_message_posted: Հաղորդագրությունն ավելացվել է
   label_minute_plural: րոպե
-  label_missing_api_access_key: Բացակայում է API մուտքի բանալին
-  label_missing_feeds_access_key: Բացակայում է RSS մուտքի բանալին
   label_missing_or_hidden_custom_option: "(արժեքը բացակայում է կամ մուտքի թույլտվությունները բավարար չեն)"
-  label_modification: "%{count} փոփոխություն"
   label_modified: փոփոխված
   label_module_plural: Մոդուլներ
-  label_modules: Մոդուլներ
-  label_modules_and_plugins: Մոդուլներ և հավելումներ
   label_month: Ամիս
-  label_months_from: ամիս սկսած
   label_more: Ավելին
   label_more_information: Լրացուցիչ տեղեկություններ
   label_more_than_ago: ավելի քան օր առաջ
   label_move_column_left: Տեղափոխել սյունակը ձախ
   label_move_column_right: Տեղափոխել սյունակը աջ
-  label_move_work_package: Տեղափոխել աշխատանքային փաթեթը
   label_my_account: Հաշվի կարգավորումներ
-  label_my_account_data: Իմ հաշվի տվյալները
   label_my_activity: Իմ գործունեությունը
-  label_my_avatar: Իմ ավատարը
-  label_my_queries: Իմ հատուկ հարցումները
   label_my_security: Անվտանգություն
   label_my_time: Իմ ժամանակը
   label_name: Անվանում
@@ -4694,14 +4527,10 @@ hy:
   label_new: Նոր
   label_new_features: Նոր հնարավորություններ
   label_new_statuses_allowed: Թույլատրված նոր կարգավիճակներ
-  label_news_added: Նորությունն ավելացվել է
-  label_news_comment_added: Մեկնաբանություն է ավելացվել նորությանը
   label_news_edit: Խմբագրել նորությունը
-  label_news_latest: Վերջին նորությունները
   label_news_new: Ավելացնել նորություն
   label_news_plural: Նորություններ
   label_news_singular: Նորություններ
-  label_news_view_all: Դիտել բոլոր նորությունները
   label_next: Հաջորդ
   label_next_day: Հաջորդ օր
   label_next_month: Հաջորդ ամիս
@@ -4717,8 +4546,6 @@ hy:
   label_no_time: Ժամանակ չի հաշվառվել
   label_nobody: ոչ ոք
   label_non_working_days: Հասանելիության օրացույց
-  label_non_working_days_summary: Ամփոփում
-  label_non_working_days_with_count: Ոչ աշխատանքային օրեր (%{count})
   label_non_working_times_summary: "%{year}-ի ամփոփում"
   label_non_working_times_with_count: "%{year}-ի ոչ աշխատանքային ժամանակ (%{count})"
   label_none: ոչ մեկը
@@ -4734,7 +4561,6 @@ hy:
   label_open: բաց
   label_open_menu: Բացել ընտրացանկը
   label_open_work_packages: բաց (անելիք + ընթացքի մեջ)
-  label_open_work_packages_plural: բաց
   label_openproject_website: OpenProject-ի կայք
   label_operator_all: դատարկ չէ
   label_operator_equals_all: է (ԵՎ)
@@ -4742,7 +4568,6 @@ hy:
   label_operator_none: դատարկ է
   label_operator_plural: Օպերատորներ
   label_operator_shared_with_user_any: ցանկացած
-  label_optional_description: Նկարագրություն
   label_options: Ընտրանքներ
   label_other: Այլ
   label_overall_activity: Ընդհանուր գործունեություն
@@ -4761,24 +4586,19 @@ hy:
   label_password_rule_special: Հատուկ նշաններ
   label_password_rule_uppercase: Մեծատառեր
   label_past: Անցյալ
-  label_path_encoding: Ուղու կոդավորում
   label_people: Անձինք
   label_per_page: Մեկ էջում՝
   label_percent_complete: Կատարման %
   label_permissions: Թույլտվություններ
   label_permissions_report: Թույլտվությունների հաշվետվություն
-  label_personalize_page: Անհատականացնել այս էջը
   label_placeholder_user_new: Նոր տեղապահ օգտատեր
   label_placeholder_user_plural: Տեղապահ օգտատերեր
-  label_planning: Պլանավորում
-  label_please_login: Խնդրում ենք մտնել համակարգ
   label_plugins: Փլագիններ
   label_portfolio: Պորտֆոլիո
   label_portfolio_new: Նոր պորտֆոլիո
   label_portfolio_plural: Պորտֆոլիոներ
   label_precedes: նախորդում է
   label_preferences: Նախապատվություններ
-  label_preview: Նախադիտել
   label_preview_not_available: Նախադիտումը հասանելի չէ
   label_previous: Նախորդ
   label_previous_day: Նախորդ օր
@@ -4799,60 +4619,39 @@ hy:
   label_project_attribute_manage_link: Կառավարել նախագծի հատկանիշները
   label_project_attribute_plural: Նախագծի հատկանիշներ
   label_project_attributes_plural: Նախագծի հատկանիշներ
-  label_project_attributes_settings: Նախագծի հատկանիշների կարգավորումներ
   label_project_copy_notifications: Ուղարկել էլ. փոստի ծանուցումներ նախագծի պատճենման ընթացքում
-  label_project_count: Նախագծերի ընդհանուր թիվ
-  label_project_custom_field_plural: Նախագծի հատկանիշներ
-  label_project_default_type: Թույլատրել դատարկ տեսակ
-  label_project_hide_details: Թաքցնել նախագծի մանրամասները
   label_project_hierarchy: Նախագծերի հիերարխիա
-  label_project_identifier: Նախագծի նույնացուցիչ
   label_project_initiation_export_pdf: Արտահանել «%{project_creation_name}»-ը PDF ձևաչափով
-  label_project_latest: Վերջին նախագծեր
   label_project_life_cycle: Նախագծի կենսացիկլ
   label_project_list_plural: Նախագծերի ցանկեր
   label_project_mappings: Նախագծեր
   label_project_new: Նոր նախագիծ
   label_project_plural: Նախագծեր
   label_project_settings: Նախագծի կարգավորումներ
-  label_project_show_details: Ցուցադրել նախագծի մանրամասները
   label_project_storage_plural: Նիշքերի պահեստներ
   label_project_storage_project_folder: Նիշքերի պահեստներ՝ նախագծի պանակներ
   label_project_view_all: Դիտել բոլոր նախագծերը
   label_projects_disk_usage_information: "%{count} նախագիծ, որոնք օգտագործում են %{used_disk_space} սկավառակային տարածք"
   label_projects_menu: Նախագծեր
-  label_public_projects: Հանրային նախագծեր
   label_punctuation: Կետադրություն
-  label_query_new: Նոր հարցում
-  label_query_plural: Հատուկ հարցումներ
-  label_read: Կարդալ...
   label_read_documentation: Կարդալ փաստաթղթերը
   label_register: Ստեղծել նոր հաշիվ
-  label_register_with_developer: Գրանցվել որպես մշակող
-  label_registered_on: Գրանցման ամսաթիվ
   label_related_work_packages: Կապակցված աշխատանքային փաթեթներ
   label_relates: կապված է
   label_relates_to: կապված է
   label_relation_actions: Կապի գործողություններ
   label_relation_delete: Ջնջել կապը
   label_relation_edit: Խմբագրել կապը
-  label_relation_new: Նոր կապ
   label_release_notes: Թողարկման նշումներ
   label_remaining_work: Մնացած աշխատանք
   label_remove_column: Հեռացնել սյունակը
-  label_remove_columns: Հեռացնել ընտրված սյունակները
   label_renamed: վերանվանված
   label_reply_plural: Պատասխաններ
-  label_report: Հաշվետվություն
   label_report_bug: Հաղորդել վրիպակի մասին
   label_report_plural: Հաշվետվություններ
   label_reported_work_packages: Հաղորդված աշխատանքային փաթեթներ
-  label_reporting: Հաշվետվություն
-  label_reporting_plural: Հաշվետվություններ
   label_repository: Պահոց
   label_repository_plural: Պահոցներ
-  label_repository_remove: Հեռացնել պահոցը
-  label_repository_root: Պահոցի արմատ
   label_request_submission: Հայտի ներկայացում
   label_required: պարտադիր
   label_required_disk_storage: Պահանջվող սկավառակային տարածք
@@ -4864,8 +4663,6 @@ hy:
   label_revision_plural: Ռևիզիաներ
   label_roadmap: Ճանապարհային քարտեզ
   label_roadmap_due_in: Մնացել է %{value}
-  label_roadmap_edit: Խմբագրել %{name} ճանապարհային քարտեզը
-  label_roadmap_no_work_packages: Այս տարբերակի համար աշխատանքային փաթեթներ չկան
   label_roadmap_overdue: "%{value} ուշացում"
   label_role_and_permissions: Դերեր և թույլտվություններ
   label_role_grantable: Դեր, որը կարելի է նշանակել
@@ -4875,7 +4672,6 @@ hy:
   label_role_search: Նշանակել դեր նոր անդամներին
   label_role_type: Տեսակ
   label_schedule_and_availability: Ժամանակացույց և հասանելիություն
-  label_scm: SCM
   label_scroll_left: Ոլորել ձախ
   label_scroll_right: Ոլորել աջ
   label_search: Որոնում
@@ -4904,8 +4700,6 @@ hy:
   label_sorted_by: դասավորված ըստ %{value}
   label_spent_time: Ծախսված ժամանակ
   label_stack: Կույտ
-  label_start_to_end: սկզբից մինչև ավարտ
-  label_start_to_start: սկզբից մինչև սկիզբ
   label_starts_with: սկսվում է
   label_statistics: Վիճակագրություն
   label_status: Կարգավիճակ
@@ -4920,23 +4714,17 @@ hy:
   label_subproject: Ենթանախագիծ
   label_subproject_add: Ավելացնել ենթանախագիծ
   label_subproject_plural: Ենթանախագծեր
-  label_subtask_plural: Ենթաառաջադրանքներ
   label_summary: Ամփոփում
   label_system: Համակարգ
   label_system_or_language_default: Օգտագործել համակարգի կամ լեզվի կանխադրված արժեքը
   label_system_settings: Համակարգի կարգավորումներ
-  label_system_storage: Պահեստի տեղեկություններ
   label_table_of_contents: Բովանդակության ցանկ
   label_tag: Պիտակ
-  label_team_planner: Թիմային պլանավորիչ
   label_template: Ձևանմուշ
   label_templates: Ձևանմուշներ
   label_text: Երկար տեքստ
-  label_this_month: այս ամիս
   label_this_week: այս շաբաթ
-  label_this_year: այս տարի
   label_time: Ժամ
-  label_time_entry_activity_plural: Ժամանակի հաշվառման գործողություններ
   label_time_entry_plural: Ծախսված ժամանակ
   label_timer_since: Սկսվել է %{time}-ին
   label_title: Վերնագիր
@@ -4946,7 +4734,6 @@ hy:
   label_today_as_due_date: Ընտրեք այսօրը որպես ավարտի ամսաթիվ։
   label_today_as_start_date: Ընտրեք այսօրը որպես սկզբի ամսաթիվ։
   label_today_capitalized: Այսօր
-  label_token_version: Թոքենի տարբերակ
   label_top_menu: Վերին ընտրացանկ
   label_topic_plural: Թեմաներ
   label_total: Ընդհանուր
@@ -4955,14 +4742,10 @@ hy:
   label_total_user_non_working_times: Անձնական ոչ աշխատանքային օրեր
   label_type_new: Նոր տեսակ
   label_type_plural: Տեսակներ
-  label_ui: Օգտատիրոջ ինտերֆեյս
   label_upcoming: Առաջիկա
   label_updated_time: Թարմացվել է %{value} առաջ
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Թարմացվել է %{author}-ի կողմից %{age} առաջ
   label_upgrade_guides: Թարմացման ուղեցույցներ
-  label_used_by: Օգտագործվում է
-  label_used_by_types: Օգտագործվում է տեսակներում
   label_used_in_projects: Օգտագործվում է նախագծերում
   label_user_activity_html: "%{value}-ի գործունեություն"
   label_user_and_permission: Օգտատերեր և թույլտվություններ
@@ -4992,47 +4775,29 @@ hy:
   label_view_all_revisions: Դիտել բոլոր ռևիզիաները
   label_view_diff: Դիտել տարբերությունները
   label_view_mode_switcher: Փոխել տեսքը
-  label_view_revisions: Դիտել ռևիզիաները
-  label_view_x: Տեսք՝ %{x}
-  label_watched_work_packages: Հետևվող աշխատանքային փաթեթներ
   label_week: Շաբաթ
   label_weighted_item_list: Կշռված ցանկ
   label_what_is_this: Ի՞նչ է սա։
   label_widget_new: Նոր վիջեթ
-  label_wiki_content_added: Վիքի էջն ավելացվել է
-  label_wiki_content_updated: Վիքի էջը թարմացվել է
   label_wiki_dont_show_menu_item: Չցուցադրել այս վիքի էջը նախագծի նավիգացիայում
-  label_wiki_edit: Վիքի խմբագրում
   label_wiki_edit_plural: Վիքի խմբագրումներ
-  label_wiki_navigation: Վիքի նավիգացիա
-  label_wiki_page_attachments: Վիքի էջի կցորդներ
   label_wiki_page_id: Վիքի էջի ID
   label_wiki_page_plural: Վիքի էջեր
   label_wiki_page_versions: Վիքի էջի տարբերակներ
-  label_wiki_show_index_page_link: Ցուցադրել 'Բովանդակության ցանկ' ենթակետը
   label_wiki_show_menu_item: Ցուցադրել որպես ընտրացանկի տարր նախագծի նավիգացիայում
-  label_wiki_show_new_page_link: Ցուցադրել 'Ստեղծել նոր ենթաէջ' ենթակետը
-  label_wiki_start: Սկզբնական էջ
   label_wiki_toc: Բովանդակության ցանկ
   label_wiki_toc_empty: Բովանդակության ցանկը դատարկ է, քանի որ վերնագրեր չկան։
   label_with_criteria: Չափանիշներով
   label_without_criteria: Առանց չափանիշների
   label_work: Աշխատանք
   label_work_package: Աշխատանքային փաթեթ
-  label_work_package_attachments: Աշխատանքային փաթեթի կցորդներ
   label_work_package_category_new: Նոր կատեգորիա
   label_work_package_category_plural: Աշխատանքային փաթեթների կատեգորիաներ
   label_work_package_comments: Աշխատանքային փաթեթի մեկնաբանություններ
-  label_work_package_edit: Խմբագրել %{name} աշխատանքային փաթեթը
-  label_work_package_hierarchy: Աշխատանքային փաթեթների հիերարխիա
   label_work_package_new: Նոր աշխատանքային փաթեթ
   label_work_package_plural: Աշխատանքային փաթեթներ
   label_work_package_status_new: Նոր կարգավիճակ
-  label_work_package_status_plural: Աշխատանքային փաթեթների կարգավիճակներ
-  label_work_package_tracking: Աշխատանքային փաթեթների ընթացքի վերահսկում
   label_work_package_types: Աշխատանքային փաթեթների տեսակներ
-  label_work_package_view_all: Դիտել բոլոր աշխատանքային փաթեթները
-  label_workflow: Աշխատանքային հոսք
   label_workflow_copy: Պատճենել աշխատանքային հոսքը
   label_workflow_plural: Աշխատանքային հոսքեր
   label_workflow_summary: Աշխատանքային հոսքի ամփոփում
@@ -5173,7 +4938,6 @@ hy:
       failure: Փոփոխված ցանկը հնարավոր չէ պահպանել՝ %{errors}
       success: Փոփոխված ցանկը պահպանվել է
   macro_execution_error: Սխալ %{macro_name} մակրոն կատարելիս
-  macro_unavailable: "%{macro_name} մակրոն հնարավոր չէ ցուցադրել։"
   macro_unknown: Անհայտ կամ չաջակցվող մակրո։
   macros:
     create_work_package_link:
@@ -5282,12 +5046,10 @@ hy:
   mail_body_backup_ready_incomplete: 'Չհաջողվեց կարդալ %{file_count} նիշք, ուստի դրանք չեն ներառվել այս պահուստային պատճենում։ Ներբեռնված արխիվի անվան վերջում ավելացվել է «-incomplete»՝ նշելու համար, որ որոշ կցորդներ բացակայում են։
 
     '
-  mail_body_backup_token_info: Նախորդ թոքենն այլևս վավեր չէ։
   mail_body_backup_token_reset_admin_info: "'%{user}' օգտատիրոջ պահուստավորման թոքենը վերակայվել է։"
   mail_body_backup_token_reset_user_info: Ձեր պահուստավորման թոքենը վերակայվել է։
   mail_body_backup_token_warning: Եթե դա Դուք չեք եղել, անմիջապես մտեք OpenProject և կրկին վերակայեք այն։
   mail_body_backup_waiting_period: Նոր թոքենը կմիացվի %{hours} ժամ հետո։
-  mail_body_group_reminder: "«%{group}» խմբին նշանակված %{count} աշխատանքային փաթեթի վերջնաժամկետը լրանում է առաջիկա %{days} օրվա ընթացքում՝"
   mail_body_incoming_email_error: OpenProject-ին Ձեր ուղարկած էլ. նամակը հնարավոր չեղավ մշակել։
   mail_body_incoming_email_error_in_reply_to: "%{received_at}-ին %{from_email}-ը գրել է"
   mail_body_incoming_email_error_logs: Մատյաններ
@@ -5302,7 +5064,6 @@ hy:
     <br />
     Լրացուցիչ հարցերի դեպքում ծանոթացեք մեր փաստաթղթերին (%{documentation_link}) կամ դիմեք Ձեր ադմինիստրատորին։
   mail_body_register_user: 'Հարգելի %{name}, '
-  mail_body_reminder: Ձեզ նշանակված %{count} աշխատանքային փաթեթի վերջնաժամկետը լրանում է առաջիկա %{days} օրվա ընթացքում՝
   mail_body_wiki_page_added: "'%{id}' վիքի էջն ավելացվել է %{author}-ի կողմից։"
   mail_body_wiki_page_updated: "'%{id}' վիքի էջը թարմացվել է %{author}-ի կողմից։"
   mail_member_added_project:
@@ -5651,8 +5412,6 @@ hy:
   noscript_learn_more: Իմանալ ավելին
   note: Նշում
   note_password_login_disabled_link: Գաղտնաբառով մուտքն անջատված է [կազմաձևման կարգավորման](configuration_url) միջոցով։
-  nothing_to_preview: Նախադիտելու բան չկա
-  notice_accessibility_mode: Մատչելիության ռեժիմը կարելի է միացնել Ձեր [հաշվի կարգավորումներում](url)։
   notice_account_activated: Ձեր հաշիվն ակտիվացվել է։ Այժմ կարող եք մտնել։
   notice_account_already_activated: Հաշիվն արդեն ակտիվացվել է։
   notice_account_invalid_credentials: Սխալ օգտանուն կամ գաղտնաբառ
@@ -5667,7 +5426,6 @@ hy:
   notice_account_pending: Ձեր հաշիվը ստեղծվել է և այժմ սպասում է ադմինիստրատորի հաստատմանը։
   notice_account_register_done: Հաշիվը հաջողությամբ ստեղծվել է։ Ձեր հաշիվն ակտիվացնելու համար սեղմեք էլ. փոստով Ձեզ ուղարկված հղումը։
   notice_account_registered_and_logged_in: Բարի գալուստ, Ձեր հաշիվն ակտիվացվել է։ Այժմ Դուք մուտք եք գործել։
-  notice_account_unknown_email: Անհայտ օգտատեր։
   notice_account_update_failed: Հաշվի կարգավորումը հնարավոր չէր պահպանել։ Խնդրում ենք ստուգել Ձեր հաշվի էջը։
   notice_account_updated: Հաշիվը հաջողությամբ թարմացվել է։
   notice_account_wrong_password: Սխալ գաղտնաբառ
@@ -5684,8 +5442,6 @@ hy:
   notice_deletion_scheduled: Ջնջումը պլանավորվել է և կատարվում է ասինխրոն կերպով։
   notice_email_error: Նամակն ուղարկելիս սխալ է տեղի ունեցել (%{value})
   notice_email_sent: Էլ. նամակն ուղարկվել է %{value} հասցեին
-  notice_failed_to_save_members: Չհաջողվեց պահպանել անդամներին՝ %{errors}։
-  notice_failed_to_save_work_packages: "%{total} ընտրվածից չհաջողվեց պահպանել %{count} աշխատանքային փաթեթ՝ %{ids}։"
   notice_file_not_found: Էջը, որին փորձում էիք մուտք գործել, գոյություն չունի կամ հեռացվել է։
   notice_forced_logout: Դուք ավտոմատ կերպով դուրս եք բերվել համակարգից %{ttl_time} րոպե անգործությունից հետո։
   notice_internal_server_error: Էջում, որին փորձում էիք մուտք գործել, սխալ է տեղի ունեցել։ Եթե խնդիրները շարունակվեն, օգնության համար խնդրում ենք դիմել Ձեր %{app_title}-ի ադմինիստրատորին։
@@ -5697,7 +5453,6 @@ hy:
   notice_locking_conflict_warning: Մեկ ուրիշը թարմացրել է այս էջը։ Ձեր փոփոխությունները չկորցնելու համար պատճենեք դրանք Ձեր սարքում, ապա վերաբեռնեք էջը՝ թարմացված տարբերակը դիտելու համար։
   notice_logged_out: Դուք դուրս եք եկել համակարգից։
   notice_member_added: "%{name}-ն ավելացվել է նախագծին։"
-  notice_member_deleted: "%{user}-ը հեռացվել է նախագծից և ջնջվել։"
   notice_member_removed: "%{user}-ը հեռացվել է նախագծից։"
   notice_members_added: "%{number} օգտատեր ավելացվել է նախագծին։"
   notice_no_principals_found: Արդյունքներ չեն գտնվել։
@@ -5707,7 +5462,6 @@ hy:
   notice_password_confirmation_failed: Մուտքագրված գաղտնաբառը սխալ է։
   notice_principals_found_multiple: "Գտնվել է %{number} արդյունք։ \n Առաջին արդյունքին անցնելու համար սեղմեք Tab։"
   notice_principals_found_single: "Կա մեկ արդյունք։ \n Դրան անցնելու համար սեղմեք Tab։"
-  notice_project_not_deleted: Նախագիծը չի ջնջվել։
   notice_project_not_found: Նախագիծը չի գտնվել։
   notice_requires_enterprise_token: Enterprise թոքենը բացակայում է կամ թույլ չի տալիս բացել այս էջը։
   notice_smtp_address_unsafe_env_hint: SMTP հասցե %{address}-ը անվտանգ չէ։ Խնդրում ենք այն ավելացնել թույլատրելի ցուցակում %{env_name} միջավայրի փոփոխականի միջոցով։
@@ -6198,7 +5952,6 @@ hy:
       archived: Արխիվացված պորտֆոլիոներ
       favorited: Ընտրյալ պորտֆոլիոներ
       my: Իմ պորտֆոլիոները
-  present_access_key_value: Ձեր %{key_name}՝ %{value}
   priorities:
     edit:
       priority_color_text: |
@@ -6762,7 +6515,6 @@ hy:
   scheduling:
     automatic: սահմանվել է Ավտոմատ
     manual: սահմանվել է Ձեռքով
-  search_input_placeholder: Որոնել ...
   setting_accessibility_mode_for_anonymous: Միացնել մատչելիության ռեժիմն անանուն օգտատերերի համար
   setting_activity_days_default: Նախագծի գործունեության մեջ ցուցադրվող օրեր
   setting_after_first_login_redirect_url: Առաջին մուտքի վերահղում
@@ -7364,15 +7116,11 @@ hy:
     array:
       sentence_connector: և
       skip_last_comma: կեղծ
-  text_access_token_hint: Մուտքի թոքենները թույլ են տալիս Ձեզ արտաքին հավելվածներին տրամադրել OpenProject-ի ռեսուրսների հասանելիությունը։
   text_analyze: Հետագա վերլուծություն՝ %{subject}
   text_are_you_sure: Համոզվա՞ծ եք։
-  text_are_you_sure_continue: Համոզվա՞ծ եք, որ ցանկանում եք շարունակել։
-  text_are_you_sure_with_children: Ջնջե՞լ աշխատանքային փաթեթը և դրա բոլոր ստորադաս աշխատանքային փաթեթները։
   text_are_you_sure_with_project_custom_fields: Այս հատկանիշը ջնջելիս կջնջվեն նաև դրա արժեքները բոլոր նախագծերում։ Համոզվա՞ծ եք, որ ցանկանում եք դա անել։
   text_are_you_sure_with_project_life_cycle_step: Այս փուլը ջնջելիս այն կհեռացվի նաև բոլոր այն նախագծերից, որոնցում օգտագործվում է։ Համոզվա՞ծ եք, որ ցանկանում եք դա անել։
   text_assign_to_project: Նշանակել նախագծին
-  text_caracters_maximum: Առավելագույնը՝ %{count} նիշ։
   text_caracters_minimum: Պետք է լինի առնվազն %{count} նիշ երկարությամբ։
   text_comma_separated: Թույլատրվում են բազմաթիվ արժեքներ (ստորակետերով բաժանված)։
   text_comment_wiki_page: Մեկնաբանություն վիքի էջին՝ %{page}
@@ -7397,22 +7145,14 @@ hy:
   text_custom_export_logo_instructions: 'Սա այն լոգոն է, որը հայտնվում է Ձեր PDF արտահանումներում։ Այն պետք է լինի PNG կամ JPEG պատկերի նիշք։ Խորհուրդ է տրվում սև կամ գունավոր լոգո՝ թափանցիկ կամ սպիտակ ֆոնի վրա։
 
     '
-  text_custom_favicon_instructions: 'Սա այն փոքրիկ պատկերակն է, որը հայտնվում է Ձեր դիտարկիչի պատուհանում/ներդիրում՝ էջի վերնագրի կողքին։ Այն պետք է լինի քառակուսի՝ 32 առ 32 պիքսել չափի PNG պատկերի նիշք՝ թափանցիկ ֆոնով։
-
-    '
   text_custom_field_hint_activate_per_project: 'Հատուկ դաշտեր օգտագործելիս՝ նկատի ունեցեք, որ հատուկ դաշտերը նույնպես պետք է ակտիվացվեն յուրաքանչյուր նախագծի համար։
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Հատուկ դաշտերը պետք է ակտիվացվեն յուրաքանչյուր աշխատանքային փաթեթի տեսակի և յուրաքանչյուր նախագծի համար։
 
     '
-  text_custom_field_possible_values_info: Յուրաքանչյուր արժեքը՝ առանձին տողում
-  text_custom_touch_icon_instructions: 'Սա այն պատկերակն է, որը հայտնվում է Ձեր բջջայինում կամ պլանշետում, երբ էջանիշ եք տեղադրում հիմնական էկրանին։ Այն պետք է լինի քառակուսի՝ 180 առ 180 պիքսել չափի PNG պատկերի նիշք։ Խնդրում ենք համոզվել, որ պատկերի ֆոնը թափանցիկ չէ, հակառակ դեպքում այն վատ տեսք կունենա iOS-ում։
-
-    '
   text_database_allows_tsv: Տվյալների բազան թույլ է տալիս TSVector (ոչ պարտադիր)
   text_default_administrator_account_changed: Կանխադրված ադմինիստրատորի հաշիվը փոփոխված է
-  text_default_encoding: Կանխադրված՝ UTF-8
   text_destroy: Ջնջել
   text_destroy_what_to_do: Ի՞նչ եք ցանկանում անել։
   text_destroy_with_associated: Ջնջվելիք աշխատանքային փաթեթ(ներ)ի հետ կապված կան լրացուցիչ օբյեկտներ։ Այդ օբյեկտները հետևյալ տեսակների են՝
@@ -7427,19 +7167,14 @@ hy:
   text_form_configuration: 'Դուք կարող եք հարմարեցնել, թե որ դաշտերը կցուցադրվեն աշխատանքային փաթեթի ձևերում։ Դուք կարող եք ազատորեն խմբավորել դաշտերը՝ Ձեր բնագավառի կարիքներն արտացոլելու համար։
 
     '
-  text_form_configuration_required_attribute: Հատկանիշը նշված է որպես պարտադիր և այդ պատճառով միշտ ցուցադրվում է
   text_formatting:
     image_link: Պատկեր՝ %{name}
     markdown: Markdown
     plain: Պարզ տեքստ
-  text_git_repo_example: տեղային պահոց՝ առանց աշխատանքային ծառի (օրինակ՝ /gitrepo, c:\gitrepo)
   text_hint_date_format: Մուտքագրեք ամսաթիվը YYYY-MM-DD ձևաչափով։ Այլ ձևաչափերը կարող են փոխարկվել անցանկալի ամսաթվի։
   text_hint_disable_with_0: Նշում՝ անջատելու համար նշեք 0
-  text_hours_between: "%{min}-ից մինչև %{max} ժամ։"
-  text_journal_added: "%{label} %{value} ավելացվել է"
   text_journal_attachment_added: "%{label} %{value} ավելացվել է որպես կցորդ"
   text_journal_attachment_deleted: "%{label} %{old} հեռացվել է որպես կցորդ"
-  text_journal_changed_no_detail: "%{label} թարմացվել է"
   text_journal_changed_plain: "%{label} փոխվել է %{old}-ից %{linebreak}%{new}-ի"
   text_journal_changed_with_diff: "%{label} փոխվել է (%{link})"
   text_journal_deleted: "%{label} ջնջվել է (%{old})"
@@ -7454,34 +7189,17 @@ hy:
   text_journal_set_to: "%{label} սահմանվել է %{value}"
   text_journal_set_with_diff: "%{label} սահմանվել է (%{link})"
   text_latest_note: Վերջին մեկնաբանությունն է՝ %{note}
-  text_length_between: Երկարությունը՝ %{min}-ից մինչև %{max} նիշ։
   text_line_separated: Թույլատրվում են բազմաթիվ արժեքներ (յուրաքանչյուր արժեքը՝ առանձին տողում)։
-  text_load_default_configuration: Բեռնել կանխադրված կազմաձևումը
   text_markdown_login_required: Այս փաստաթուղթն ընթերցելու համար մուտք գործեք կամ ուղարկեք X-OpenProject-API-Key վերնագիրը։
-  text_no_access_tokens_configurable: Կազմաձևման ենթակա մուտքի թոքեններ չկան։
-  text_no_configuration_data: |-
-    Դերերը, տեսակները, աշխատանքային փաթեթների կարգավիճակները և աշխատանքային հոսքը դեռ կազմաձևված չեն։
-    Խիստ խորհուրդ է տրվում բեռնել կանխադրված կազմաձևումը։ Բեռնելուց հետո Դուք կկարողանաք փոփոխել այն։
   text_no_notes: Այս աշխատանքային փաթեթի համար մեկնաբանություններ չկան։
   text_no_roles_defined: Սահմանված դերեր չկան։
   text_notice_security_badge_displayed_html: 'Նշում՝ եթե միացված է, սա կցուցադրի Ձեր տեղակայման կարգավիճակի ազդագիրը <a href="%{information_panel_path}">%{information_panel_label}</a> ադմինիստրավորման վահանակում և գլխավոր էջում։ Այն ցուցադրվում է միայն ադմինիստրատորներին։ <br/> Ազդագիրը կստուգի Ձեր OpenProject-ի ընթացիկ տարբերակը OpenProject-ի թողարկումների պաշտոնական տվյալների բազայի հետ՝ Ձեզ ցանկացած թարմացման կամ հայտնի խոցելիության մասին ազդարարելու համար։ Ստուգման տրամադրած տեղեկությունների, հասանելի թարմացումները ցուցադրելու համար անհրաժեշտ տվյալների և այս ստուգումն անջատելու եղանակի մասին ավելին իմանալու համար խնդրում ենք այցելել <a href="%{more_info_url}">կազմաձևման փաստաթղթերը</a>։
 
     '
   text_notice_too_many_values_are_inperformant: Նշում՝ մեկ էջում ավելի քան 100 տարր ցուցադրելը կարող է մեծացնել էջի բեռնման ժամանակը։
-  text_own_membership_delete_confirmation: |-
-    Դուք պատրաստվում եք հեռացնել Ձեր թույլտվությունների մի մասը կամ բոլորը և դրանից հետո կարող եք այլևս չկարողանալ խմբագրել այս նախագիծը։
-    Համոզվա՞ծ եք, որ ցանկանում եք շարունակել։
   text_permanent_delete_confirmation_checkbox_label: Հասկանում եմ, որ այս ջնջումն անշրջելի է։
   text_permanent_remove_confirmation_checkbox_label: Հասկանում եմ, որ այս հեռացումն անշրջելի է։
-  text_plugin_assets_writable: Հավելումների ռեսուրսների պանակը գրելի է
-  text_powered_by: Աշխատում է %{link}-ի հիմքով
-  text_project_custom_field_html: 'Enterprise edition-ը կավելացնի հետևյալ լրացուցիչ հավելումները նախագծերի հատուկ դաշտերի համար՝ <br> <ul> <li><b>Ավելացրեք նախագծերի հատուկ դաշտերը Ձեր Նախագծերի ցանկում՝ նախագծերի պորտֆոլիոյի տեսք ստեղծելու համար</b></li> </ul>
-
-    '
   text_project_identifier_description: Նախագծի նույնացուցիչը նախադրվում է աշխատանքային փաթեթների բոլոր ID-ներին։ Օրինակ, եթե նույնացուցիչը "PROJ" է, աշխատանքային փաթեթի նույնացուցիչը կլինի "PROJ-12" կամ "PROJ-246"։
-  text_project_identifier_format: Պետք է սկսվի փոքրատառով։ Թույլատրվում են միայն փոքրատառեր (a-z), թվեր, գծիկներ և ընդգծման նշաններ։
-  text_project_identifier_handle_format: Պետք է սկսվի տառով և պարունակի միայն մեծատառեր, թվեր և ընդգծման նշաններ (առավելագույնը 10 նիշ)։
-  text_project_identifier_info: Թույլատրվում են միայն փոքրատառեր (a-z), թվեր, գծիկներ և ընդգծման նշաններ, պետք է սկսվի փոքրատառով։
   text_project_identifier_url_description: Նախագծի նույնացուցիչը ներառված է նախագծի URL-ում։
   text_reassign: Վերանշանակել աշխատանքային փաթեթին՝
   text_regexp_multiline: Կանոնավոր արտահայտությունը կիրառվում է բազմատող ռեժիմում։ Օր.՝ ^---\s+
@@ -7493,34 +7211,21 @@ hy:
   text_status_changed_by_changeset: Կիրառվել է %{value} փոփոխությունների խմբում։
   text_table_difference_description: Այս աղյուսակում ցուցադրված են առանձին %{entries}։ Դուք կարող եք դիտել ցանկացած երկու գրառման միջև տարբերությունը՝ նախ աղյուսակում ընտրելով համապատասխան նշատուփերը։ Աղյուսակի տակ գտնվող կոճակին սեղմելիս ցուցադրվում են տարբերությունները։
   text_time_logged_by_changeset: Կիրառվել է %{value} փոփոխությունների խմբում։
-  text_tip_work_package_begin_day: այս օրը սկսվող աշխատանքային փաթեթ
-  text_tip_work_package_begin_end_day: այս օրը սկսվող և ավարտվող աշխատանքային փաթեթ
-  text_tip_work_package_end_day: այս օրն ավարտվող աշխատանքային փաթեթ
-  text_type_no_workflow: Այս տեսակի համար աշխատանքային հոսք սահմանված չէ
-  text_unallowed_characters: Չթույլատրված նիշեր
   text_user_invited: Օգտատերը հրավիրված է և սպասում է գրանցման։
   text_user_wrote: "%{value}-ը գրել է՝"
-  text_warn_on_leaving_unsaved: Աշխատանքային փաթեթը պարունակում է չպահպանված տեքստ, որը կկորչի, եթե Դուք լքեք այս էջը։
-  text_wiki_destroy_confirmation: Համոզվա՞ծ եք, որ ցանկանում եք ջնջել այս վիքին և դրա ամբողջ բովանդակությունը։
   text_wiki_page_comment_caption: Սա տեսանելի կլինի միայն վիքիի պատմության մեջ։
   text_wiki_page_comment_placeholder: Ինչ-որ բան փոխե՞լ եք։ Ավելացրեք մեկնաբանություն
   text_wiki_page_destroy_children: Ջնջել ենթաէջերը և դրանց բոլոր հետնորդները
   text_wiki_page_destroy_question: Այս էջն ունի ընդհանուր առմամբ %{descendants} ենթաէջ՝ ներառյալ ավելի ցածր մակարդակների էջերը։ Ի՞նչ եք ցանկանում անել։
   text_wiki_page_nullify_children: Պահել ենթաէջերը որպես արմատային էջեր
   text_wiki_page_reassign_children: Վերանշանակել ենթաէջերն այս ծնող էջին
-  text_work_package_added: "%{id} աշխատանքային փաթեթը գրանցվել է %{author}-ի կողմից։"
   text_work_package_category_destroy_assignments: Հեռացնել կատեգորիայի նշանակումները
   text_work_package_category_destroy_question: Որոշ աշխատանքային փաթեթներ (%{count}) նշանակված են այս կատեգորիային։ Ի՞նչ եք ցանկանում անել։
   text_work_package_category_reassign_to: Վերանշանակել աշխատանքային փաթեթներն այս կատեգորիային
-  text_work_package_updated: "%{id} աշխատանքային փաթեթը թարմացվել է %{author}-ի կողմից։"
   text_work_package_watcher_added: Դուք ավելացվել եք որպես %{id} աշխատանքային փաթեթի հետևող %{watcher_changer}-ի կողմից։
   text_work_package_watcher_removed: Դուք հեռացվել եք %{id} աշխատանքային փաթեթի հետևողների ցանկից %{watcher_changer}-ի կողմից։
-  text_work_packages_destroy_confirmation: Համոզվա՞ծ եք, որ ցանկանում եք ջնջել ընտրված աշխատանքային փաթեթ(ներ)ը։
   text_work_packages_ref_in_commit_messages: Աշխատանքային փաթեթներին հղում կատարելը և դրանք շտկելը կոմիտի հաղորդագրություններում
-  text_workflow_edit: Ընտրեք դեր և տեսակ՝ աշխատանքային հոսքը խմբագրելու համար
   text_wrote: գրել է
-  text_zoom_in: Խոշորացնել
-  text_zoom_out: Փոքրացնել
   themes:
     dark: Մուգ
     light: Բաց
@@ -7541,7 +7246,6 @@ hy:
     show: Ցուցադրել ժամանակահատվածը
     start: սկսած
   title_enterprise_upgrade: Անցեք ավելի բարձր սակագնային պլանի՝ ավելի շատ օգտատերեր ավելացնելու համար։
-  title_remove_and_delete_user: Հեռացնել հրավիրված օգտատիրոջը նախագծից և ջնջել նրան։
   toggle_switch:
     label_off: Անջատված
     label_on: Միացված
@@ -8198,7 +7902,6 @@ hy:
       no_results_title_text: Ներկայումս այս տարբերակին նշանակված աշխատանքային փաթեթներ չկան։
       work_packages_in_archived_projects: Տարբերակը համօգտագործվում է արխիվացված նախագծերի հետ, որոնք դեռևս ունեն այս տարբերակին նշանակված աշխատանքային փաթեթներ։ Դրանք հաշվառվում են, սակայն չեն ցուցադրվի կապակցված տեսքերում։
   warning: Նախազգուշացում
-  warning_attachments_not_saved: "%{count} նիշք չհաջողվեց պահպանել։"
   warning_bar:
     hostname_mismatch:
       text_html: 'Ձեր հավելվածն աշխատում է <code>%{set_hostname}</code> հոսթի անվան կարգավորմամբ, սակայն հարցումը կատարվում է <code>%{actual_hostname}</code> հոսթի անունով։ Սա կհանգեցնի սխալների։ Անցեք <a href="%{setting_path}">Համակարգի կարգավորումներ</a> և սա ուղղելու համար փոխեք "Հոսթի անուն" կարգավորումը։
@@ -8213,7 +7916,6 @@ hy:
   warning_imminent_user_limit_html: 'Դուք հրավիրել եք ավելի շատ օգտատերեր, քան աջակցվում է Ձեր ընթացիկ պլանով։ Հրավիրված օգտատերերը կարող են չկարողանալ միանալ Ձեր OpenProject միջավայրին։ Խնդրում ենք [բարելավել Ձեր պլանը](upgrade_url) կամ արգելափակել առկա օգտատերերին՝ հրավիրված և գրանցված օգտատերերին միանալու հնարավորություն տալու համար։
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     Ակտիվացման էլ. նամակի ժամկետը լրացել է։ Մենք Ձեզ նորն ուղարկեցինք %{email} հասցեին։
     Խնդրում ենք սեղմել դրա ներսում գտնվող հղմանը՝ Ձեր հաշիվն ակտիվացնելու համար։
@@ -8233,7 +7935,6 @@ hy:
     page_not_editable_index: Հայցվող էջը (դեռևս) գոյություն չունի։ Դուք վերահղվել եք բոլոր վիքի էջերի ցանկ։
     print_hint: Սա կտպի այս վիքի էջի բովանդակությունը՝ առանց նավիգացիոն գոտիների։
   wiki_menu_item_delete_not_permitted: Միակ վիքի էջի վիքի ցանկի տարրը հնարավոր չէ ջնջել։
-  wiki_menu_item_for: Ցանկի տարր "%{title}" վիքի էջի համար
   wiki_menu_item_new_main_item_explanation: 'Դուք ջնջում եք միակ գլխավոր վիքի ցանկի տարրը։ Այժմ պետք է ընտրեք վիքի էջ, որի համար կստեղծվի նոր գլխավոր տարր։ Վիքին ջնջելու համար նախագծի ադմինիստրատորները կարող են ապաակտիվացնել վիքի մոդուլը։
 
     '

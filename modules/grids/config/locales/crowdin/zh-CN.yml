@@ -13,7 +13,7 @@ zh-CN:
         grids/grid:
           end_before_start: 结束值需要大于起始值。
           invalid_query: 引用了不属于您和该项目的查询。
-          query_unchangeable: 设置查询后无法替换。
+          query_unchangeable: 查询设置后无法替换。
           outside: 不在网格内。
           overlaps: 重叠.
     models:

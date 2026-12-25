@@ -1149,8 +1149,8 @@ it:
         expansion:
           hierarchy_collapsed: Gerarchia compressa.
           hierarchy_expanded: Gerarchia espansa.
-          relation_collapsed: Relazioni %{column} compresse.
-          relation_expanded: Relazioni %{column} espanse.
+          relation_collapsed: Relazioni della colonna %{column} compresse.
+          relation_expanded: Relazioni della colonna %{column} espanse.
         grid_actions_header: Azioni
         grid_baseline_header: Stato del confronto
         relations_button: Relazioni nella colonna %{column} per %{work_package}

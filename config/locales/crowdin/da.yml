@@ -2085,8 +2085,8 @@ da:
               title: Hent Jira-konfiguration
             '10':
               rest_line_text:
-                one: Creating other relations for %{count} more project
-                other: Creating other relations for %{count} more projects
+                one: Opretter andre relationer for %{count} projekt mere
+                other: Opretter andre relationer for %{count} projekter mere
               title: Opret andre relationer
             '11':
               rest_line_text:
@@ -2126,8 +2126,8 @@ da:
               title: Opret arbejdspakker
             '9':
               rest_line_text:
-                one: Creating parent-child relations for %{count} more project
-                other: Creating parent-child relations for %{count} more projects
+                one: Opretter relationer mellem overordnede og underordnede for %{count} projekt mere
+                other: Opretter relationer mellem overordnede og underordnede for %{count} projekter mere
               title: Opret relationer mellem overordnede og underordnede
       test:
         basic_auth_password_invalid: Ugyldig adgangskode til basic auth. Kontrollér loginoplysningerne i konfigurationen.
@@ -2864,11 +2864,9 @@ da:
   button_add_item_above: Tilføj værdi ovenfor
   button_add_item_below: Tilføj værdi nedenfor
   button_add_member: Tilføj medlem
-  button_add_menu_entry: Tilføj menupunkt
   button_add_non_working_time: Fravær
   button_add_sub_item: Tilføj underelement
   button_add_sub_value: Tilføj underværdi
-  button_add_watcher: Tilføj følger
   button_all_filters: Alle filtre
   button_annotate: Anmærke
   button_apply: Benyt
@@ -2882,12 +2880,10 @@ da:
   button_change_password: Skift adgangskode
   button_check_all: Vælg alt
   button_clear: Ryd
-  button_click_to_reveal: Klik for at vise
   button_close: Luk
   button_collapse_all: Fold alle sammen
   button_complete: Fuldfør
   button_configure: Opsæt
-  button_configure_menu_entry: Opsæt menupunkt
   button_confirm: Bekræft
   button_continue: Fortsæt
   button_copy: Kopiér
@@ -2898,9 +2894,7 @@ da:
   button_decline: Afvis
   button_delete: Slet
   button_delete_item: Slet %{item}
-  button_delete_menu_entry: Slet menupunkt
   button_delete_permanently: Slet permanent
-  button_delete_watcher: Slet følger %{name}
   button_disable: Deaktiver
   button_download: Hent
   button_download_item: Hent %{item}
@@ -2913,10 +2907,7 @@ da:
   button_enable: Aktivér
   button_expand_all: Fold alle ud
   button_favorite: Føj til favoritter
-  button_filter: Filter
   button_finish_setup: Afslut opsætning
-  button_generate: Generér
-  button_list: Liste
   button_lock: Lås
   button_login: Log ind
   button_manage_menu_entry: Opsæt menupunkt
@@ -2926,7 +2917,6 @@ da:
   button_next: Næste
   button_print: Udskriv
   button_publish: Gør offentlig
-  button_quote: Citer
   button_remove: Fjern
   button_remove_member: Fjern medlem
   button_remove_member_and_shares: Fjern medlem og delinger
@@ -2944,7 +2934,6 @@ da:
   button_rollback: Vend tilbage til denne version
   button_save: Gem
   button_save_as: Gem som
-  button_save_back: Gem og gå tilbage
   button_select: Vælg
   button_set_reminder: Angiv påmindelse
   button_show: Vis
@@ -2960,7 +2949,6 @@ da:
   button_unwatch: Stands tilsyn
   button_update: Opdater
   button_upgrade: Opgrader
-  button_upload: Overfør
   button_view: Se
   button_view_shared_work_packages: Vis delte arbejdspakker
   button_watch: Før tilsyn
@@ -3434,13 +3422,6 @@ da:
       managed_heading: Brugeren kan ikke flyttes
       managed_title: Bruger styret af LDAP
       title: Brugeren er allerede i en afdeling
-  description_active: Aktiv?
-  description_attachment_toggle: Vis/Skjul vedhæftede
-  description_autocomplete: 'Dette felt anvender autofuldførelse. Når du indtaster titel på en arbejdspakke vil du blive foreslået en række muligheder. Vælg en ved at bruge piletasterne for op og ned, og vælg det med Tab eller Enter. Alternativt kan du taste arbejdspakkens nummer direkte.
-
-    '
-  description_available_columns: Tilgængelige kolonner
-  description_category_reassign: Vælg kategori
   description_choose_project: Projekter
   description_compare_changeset_from: Sammenlign fra ændringssæt
   description_compare_changeset_to: Sammenlign med ændringssæt
@@ -3449,24 +3430,9 @@ da:
   description_compare_version_from: Sammenlign fra version
   description_compare_version_to: Sammenlign med version
   description_current_position: 'Du er her: '
-  description_date_from: Indtast startdato
-  description_date_to: Indtast slutdato
-  description_enter_number: Indtast nummer
-  description_enter_text: Indtast tekst
   description_filter: Filter
-  description_filter_toggle: Vis/Skjul filter
   description_message_content: Meddelelsens indhold
   description_my_project: Du er medlem
-  description_notes: Kommentarer
-  description_parent_work_package: Overordnet arbejdspakke for denne
-  description_project_scope: Bredde af søgning
-  description_query_sort_criteria_attribute: Sorteringsegenskab
-  description_query_sort_criteria_direction: Sorteringsretning
-  description_search: Søgefelt
-  description_select_work_package: Vælg arbejdspakke
-  description_selected_columns: Valgte kolonner
-  description_sub_work_package: Underordnet arbejdspakke til denne
-  description_toc_toggle: Vis/Skjul indholdsfortegnelse
   description_wiki_subpages_reassign: Vælg ny overordnet side
   direction: ltr
   doorkeeper:
@@ -3669,9 +3635,7 @@ da:
       title: Enterprise-prøveperiode
   enumeration_activities: Aktiviteter til tidsregistrering
   enumeration_caption_order_changed: Rækkefølgen er ændret.
-  enumeration_could_not_be_moved: Opremsningen kunne ikke flyttes.
   enumeration_default_value_caption: Hvis denne %{model} gøres til standard, tilsidesættes den tidligere standard-%{model}.
-  enumeration_reported_project_statuses: Rapporteret status
   enumeration_work_package_priorities: Prioritering af arbejdspakker
   error_attribute_not_highlightable: 'Attributter, der ikke kan fremhæves: %{attributes}'
   error_auth_source_sso_failed: Single sign-on (SSO) for brugeren '%{value}' mislykkedes
@@ -3689,28 +3653,19 @@ da:
   error_can_not_remove_type_from_project: '"%{name}" kan ikke fjernes fra projektet "%{project}", fordi den stadig bruges af %{work_packages_link}'
   error_can_not_reopen_work_package_on_closed_version: En arbejdspakke der er knyttet til en lukket version kan ikke åbnes igen
   error_can_not_unarchive_project: 'Dette projekt kan ikke fjernes fra arkivering: %{errors}'
-  error_check_user_and_role: Vælg venligst en bruger og en rolle.
   error_code: Fejl %{code}
-  error_color_could_not_be_saved: Farven kunne ikke gemmes
   error_cookie_missing: OpenProject-cookien mangler. Sørg for, at cookies er slået til, da programmet ikke virker korrekt uden.
-  error_custom_option_not_found: Valgmuligheden findes ikke.
   error_enterprise_activation_user_limit: Din konto kunne ikke aktiveres (grænsen for antal brugere er nået). Kontakt din administrator for at få adgang.
   error_enterprise_plan_needed: Du skal have Enterprise-planen %{plan} for at udføre denne handling.
-  error_enterprise_token_invalid_domain: Enterprise-udgaven er ikke aktiv. Domænet i dit Enterprise-token (%{actual}) svarer ikke til systemets værtsnavn (%{expected}).
   error_external_authentication_failed: Login via den eksterne godkendelsesudbyder mislykkedes. Kontakt din administrator.
   error_failed_to_delete_entry: Posten kunne ikke slettes.
   error_in_dependent: 'Fejl ved ændring af afhængigt objekt: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Fejl ved oprettelse af afhængigt objekt: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: Elementet kan ikke flyttes til den ønskede placering. Genindlæs siden, og prøv igen.
-  error_invalid_selected_value: Ugyldig valgt værdi.
   error_journal_attribute_not_present: Journalen indeholder ikke attributten %{attribute}.
-  error_menu_item_not_created: Menupunktet kunne ikke tilføjes
-  error_menu_item_not_saved: Menupunktet kunne ikke gemmes
   error_migrations_are_pending: Der er databasemigreringer, som endnu ikke er kørt i din OpenProject-installation. Du har sandsynligvis glemt at køre migreringerne ved den seneste opgradering. Se opgraderingsvejledningen for at opgradere installationen korrekt.
   error_migrations_visit_upgrade_guides: Se vores opgraderingsvejledninger
   error_must_be_project_member: skal være et medlem af projektet
-  error_no_default_work_package_status: Der er ikke angivet en status som standard for denne arbejdspakke. Tjek venligst din opsætning (gå til "Administration > Status for arbejdspakker").
-  error_no_type_in_project: Der er ikke tilknyttet en type til dette projekt. Tjek venligst projektindstillingerne.
   error_omniauth_invalid_auth: Godkendelsesoplysningerne fra identitetsudbyderen var ugyldige. Kontakt din administrator for at få hjælp.
   error_omniauth_provider_incomplete: Du kan ikke logge ind med %{provider} lige nu, fordi denne loginmetode ikke er sat helt op. Kontakt din administrator.
   error_omniauth_registration_timed_out: Registrering via en ekstern godkendelsesudbyder er udløbet. Prøv igen.
@@ -3732,7 +3687,6 @@ da:
 
     '
   error_work_package_id_not_found: Arbejdspakken blev ikke fundet.
-  error_work_package_not_found_in_project: Arbejdspakken er ikke fundet, eller den hører ikke til dette projekt
   error_workflow_copy_source: Vælg venlist en type eller rolle for kilden
   error_workflow_copy_target: Vælg venligst type(r) og rolle(r) for mål
   errors:
@@ -4039,11 +3993,9 @@ da:
       started_html: Startet %{time}
       view_work_package: Vis %{id}
       with_accepted_solution: Med accepteret løsning
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '1'
-  general_pdf_encoding: ISO-8859-15
   general_text_No: Nej
   general_text_Yes: Ja
   general_text_false: falsk
@@ -4081,8 +4033,6 @@ da:
       user_count: Antal brugere
     users:
       no_results_title_text: Der er i øjeblikket ingen brugere i denne gruppe.
-  gui_validation_error: 1 fejl
-  gui_validation_error_plural: "%{count} fejl"
   header:
     project_select_component:
       all_projects: Alle projekter
@@ -4295,22 +4245,15 @@ da:
       time_entry_activity: en aktivitet, der ikke er synlig
       version: en version, der ikke er synlig
       work_package: en arbejdspakke, der ikke er synlig
-  label_accessibility: Tilgængelighed
   label_account: Konto
   label_actions: Handlinger
   label_activate_user: Aktivér bruger
   label_active: Aktiv
-  label_active_in_new_projects: Aktiv i nye projekter
   label_activity: Aktivitet
-  label_add_another_file: Tilføj en anden fil
   label_add_column: Tilføj kolonner
-  label_add_columns: Tilføj valgte kolonner
   label_add_edit_translations: Tilføje og redigere oversættelser
-  label_add_note: Tilføj en note
   label_add_project: Tilføj projekt
   label_add_projects: Tilføj projekter
-  label_add_related_work_packages: Tilføj relaterede arbejdspakker
-  label_add_subtask: Tilføj underopgave
   label_added: tilføjet
   label_added_by: Tilføjet af %{author}
   label_added_by_on: Tilføjet af %{author} den %{date}
@@ -4323,36 +4266,21 @@ da:
   label_ago: dage siden
   label_all: alle
   label_all_open_wps: Alle åbne
-  label_all_time: alle tider
   label_all_uppercase: Alle
-  label_all_words: Alle ord
-  label_always_visible: Vises altid
-  label_angular: AngularJS
   label_announcement: Meddelelse
-  label_api_access_key: API adgangsnøgle
-  label_api_access_key_created_on: API adgangsnøgle oprettet for %{value} siden
   label_api_access_key_type: API
   label_api_doc: API-dokumentation
-  label_app_modules: Moduler i %{app_title}
   label_applied_status: Tildelt status
-  label_archive_project: Arkivér projekt
   label_ascending: Stigende
-  label_assigned_to_me_work_packages: Mine tilknyttede arbejdspakker
-  label_associated_revisions: Tilknyttede ændringer
   label_attachment_plural: Vedhæftninger
   label_attribute: Egenskab
   label_attribute_expand_text: Den fulde tekst for '%{attribute}'
-  label_attribute_plural: Egenskaber
   label_authentication: Godkendelse
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Projekter med tilgængelige brugerdefinerede felter
   label_available_global_roles: Tilgængelige globale roller
   label_available_project_attributes: Tilgængelige projektattributter
-  label_available_project_forums: Tilgængelige fora
   label_available_project_repositories: Tilgængelige repositorier
-  label_available_project_versions: Tilgængelige versioner
-  label_available_project_work_package_categories: Tilgængelige arbejdspakkekategorier
-  label_available_project_work_package_types: Tilgængelige arbejdspakketyper
   label_available_projects: Tilgængelige projekter
   label_backtrace: Backtrace
   label_backup: Sikkerhedskopi
@@ -4360,47 +4288,34 @@ da:
   label_between: mellem
   label_blocked_by: blokeret af
   label_blocks: blokerer
-  label_blog: Blog
-  label_board_plural: Tavler
   label_boolean: Boolsk
   label_boolean_false: er nej
   label_boolean_true: er ja
   label_branch: Gren
-  label_browse: Browse
   label_builtin: Indbygget
   label_bulk_edit_selected_work_packages: Rediger valgte arbejdspakker samlet
   label_bundled: "(Medfølger)"
   label_calculated_value: Beregnet værdi
   label_calendar: Kalender
-  label_calendar_show: Vis kalender
   label_calendar_subscriptions: Kalenderabonnementer
   label_calendars_and_dates: Kalendere og datoer
   label_change_parent: Skift overordnet
   label_change_password: Skift adgangskode
   label_change_plural: Ændringer
   label_change_properties: Skift egenskaber
-  label_change_status: Skift status
   label_change_status_of_user: 'Skift status for #{username}'
-  label_change_view_all: Se alle ændringer
   label_changes_details: Detaljer for alle ændringer
   label_changeset_id: Changeset-id
   label_changeset_plural: Ændringssæt
   label_changeset_versions: Changeset-versioner
-  label_check_uncheck_all_in_column: Markér/Afmarkér alle i kolonnen
-  label_check_uncheck_all_in_row: Markér/Afmarkér alle i rækken
   label_checked: valgt
-  label_child_element: Underelement
-  label_choices: Valgmuligheder
   label_close_versions: Luk afsluttede versioner
   label_closed: lukket
   label_closed_work_packages: lukket
-  label_collapse: Fold sammen
   label_collapsed_click_to_show: Foldet sammen. Klik for at vise
   label_color_plural: Farver
   label_columns: Kolonner
-  label_comment_add: Tilføj kommentar
   label_comment_added: Kommentar tilføjet
-  label_comment_delete: Slet kommentarer
   label_comment_plural: Kommentarer
   label_commits_per_author: Bidrag efter forfatter
   label_commits_per_month: Bidrag efter måned
@@ -4408,7 +4323,6 @@ da:
   label_committed_link: committede revision %{revision_identifier}
   label_completed: Fuldført
   label_configuration: opsætning
-  label_confirmation: Bekræftelse
   label_consent_settings: Brugersamtykke
   label_constant_plural: Konstanter
   label_contains: indeholder
@@ -4417,9 +4331,6 @@ da:
   label_continues_into_next_year: fortsætter ind i næste år
   label_copied: kopieret
   label_copy_project: Kopier projekt
-  label_copy_same_as_target: Samme som mål
-  label_copy_source: Kilde
-  label_copy_target: Mål
   label_copy_workflow_from: Kopier arbejdsgang fra
   label_copy_workflow_from_role: Kopiér til andre roller
   label_core_build: Kerne-build
@@ -4427,7 +4338,6 @@ da:
   label_created_by: Oprettet af %{user}
   label_criteria: Kriterier
   label_current_status: Nuværende status
-  label_current_version: Nuværende version
   label_custom_comment: "%{name}-kommentar"
   label_custom_export_cover: Forsidens baggrund
   label_custom_export_cover_text_color: Tekstfarve på forsidens baggrund
@@ -4439,35 +4349,25 @@ da:
   label_custom_export_font_regular: Normal
   label_custom_export_footer: Billede i sidefoden
   label_custom_export_logo: Logo
-  label_custom_favicon: Brugerdefineret favicon
   label_custom_field_add_no_form: Føj feltet til en formular
-  label_custom_field_default_type: Tom typebetegnelse
   label_custom_field_new: Nyt brugerdefineret felt
   label_custom_field_plural: Brugerdefinerede felter
   label_custom_field_values_all: Alle brugerdefinerede felter
   label_custom_field_values_customizable: Kan tilpasses i dette projekt
   label_custom_field_values_customized: Tilpasset i dette projekt
   label_custom_field_values_uniform: Samme værdier i alle projekter
-  label_custom_pdf_export_settings: Brugerdefinerede indstillinger for PDF-eksport
   label_custom_style: Design
   label_custom_style_description: Vælg, hvordan OpenProject skal se ud for dig med temaer, vælg de standardfarver, der skal bruges i programmet, og hvordan eksporter skal se ud.
-  label_custom_touch_icon: Brugerdefineret touch-ikon
   label_custom_value_no_longer_available: "(Værdien er ikke længere tilgængelig)"
-  label_dashboard: Dashboard
   label_database_version: PostgreSQL version
   label_date: Dato
   label_date_and_time: Dato og klokkeslæt
   label_date_and_time_formats: Dato- og tidsformater
-  label_date_from: Fra
   label_date_from_to: Fra %{start} til %{end}
-  label_date_to: Til
   label_dates: Datoer
   label_day: Dag
   label_day_plural: dage
   label_default: Forhåndsvalgt
-  label_defaults: Standardværdier
-  label_delete: Slet
-  label_delete_project: Slet projekt
   label_delete_user: Slet bruger
   label_deleted: slettet
   label_deleted_category: "(slettet kategori)"
@@ -4490,12 +4390,6 @@ da:
   label_digital_accessibility: Digital tilgængelighed (DE)
   label_disabled: deaktiveret
   label_disabled_uppercase: Deaktiveret
-  label_display: Vis
-  label_display_per_page: 'Pr. side: %{value}'
-  label_display_used_statuses_only: Vis kun statuser, der bruges af denne type
-  label_download: "%{count} hentning"
-  label_download_plural: "%{count} hentninger"
-  label_downloads_abbr: D/L
   label_duplicate: dublet
   label_duplicated_by: dubleret af
   label_duplicates: dublerer
@@ -4503,46 +4397,29 @@ da:
   label_edit_x: 'Rediger: %{x}'
   label_empty_element: "(tom)"
   label_enable_multi_select: Slå flervalg til/fra
-  label_enabled_project_activities: Aktiverede aktivitetstidsregistrering
-  label_enabled_project_custom_fields: Aktiverede brugerdefinerede felter
-  label_enabled_project_modules: Aktiverede moduler
   label_end_date: Slutdato
-  label_end_to_end: fra slutning til slutning
-  label_end_to_start: fra slutning til begyndelse
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} købte aktive brugere"
   label_enterprise_edition: Enterprise-udgave
   label_enterprise_support: Enterprise-support
   label_enumeration_new: Ny værdi til opremsning
-  label_enumeration_value: Optællingsværdi
-  label_enumerations: Opremsninger
-  label_environment: Miljø
   label_equals: er
   label_equals_with_descendants: er en hvilken som helst med underordnede
   label_estimates_and_progress: Estimater og fremdrift
   label_everywhere: overalt
   label_example: Eksempel
-  label_expand: Udvid
   label_expanded_click_to_collapse: Foldet ud. Klik for at folde sammen
   label_experimental: Eksperimentelt
   label_export_plural: Eksporter
   label_export_to: 'Også til rådighed i:'
   label_external_links: Eksterne links
-  label_f_hour: "%{value} time"
   label_f_hour_plural: "%{value} timer"
   label_favorite: Favorit
-  label_feed_plural: Indlæg
-  label_feeds_access_key: RSS adgangsnøgle
-  label_feeds_access_key_created_on: RSS adgangsnøgle lavet for %{value} siden
-  label_feeds_access_key_type: RSS
   label_file: Fil
-  label_file_plural: Filer
-  label_filter: Filtre
   label_filter_add: Tilføj filter
   label_filter_any_name_attribute: Navneattributter
   label_filter_by_column: Filtrer efter %{column}
   label_filter_plural: Filtre
-  label_filters_toggle: Vis/skjul filtre
   label_float: Flyd
   label_folder: Mappe
   label_follows: kommer efter
@@ -4550,14 +4427,9 @@ da:
   label_formula: Formel
   label_forum_new: Nyt forum
   label_forum_plural: Fora
-  label_forum_sticky: Fastgjort
-  label_forums_locked: Låst
   label_function_plural: Funktioner
-  label_gantt_chart: Gantt-diagram
   label_gantt_chart_plural: Gantt-diagrammer
   label_general: Generelle
-  label_generate_key: Skab nøgle
-  label_git_path: Sti til .git-mappe
   label_global: Global
   label_global_modules: Globale moduler
   label_global_roles: Globale roller
@@ -4571,22 +4443,12 @@ da:
   label_group_new: Ny gruppe
   label_group_plural: Grupper
   label_help: Hjælp
-  label_here: her
-  label_hide: Skjul
   label_hierarchy: Hierarki
   label_hierarchy_leaf: Hierarkiblad
   label_history: Historik
   label_home: Hjem
   label_i_am_member: Jeg er medlem
-  label_ical_access_key_description: iCalendar-token "%{token_name}" til "%{calendar_name}" i "%{project_name}"
-  label_ical_access_key_generation_hint: Oprettes automatisk, når du abonnerer på en kalender.
-  label_ical_access_key_latest: seneste
-  label_ical_access_key_not_present: Der findes ingen iCalendar-tokens.
-  label_ical_access_key_revoke: Tilbagekald
-  label_ical_access_key_type: iCalendar
   label_identifier: Id'er
-  label_ifc_model_plural: IFC-modeller
-  label_ifc_viewer: IFC-fremviser
   label_import: Importér
   label_in: i
   label_in_less_than: på mindre end
@@ -4597,7 +4459,6 @@ da:
   label_includes: omfatter
   label_incoming_emails: Indkommende e-mails
   label_incomplete: Ufuldstændig
-  label_index_by_date: Indhold efter dato
   label_index_by_title: Indhold efter titel
   label_information: Information
   label_information_plural: Information
@@ -4610,28 +4471,16 @@ da:
   label_internal: Intern
   label_introduction_video: Video om at komme i gang
   label_invalid_file_type: Filtypen understøttes ikke.
-  label_invitation: Invitation
   label_invite_user: Invitér bruger
   label_jira_import: Jira-migrering
   label_journal: Journal
-  label_journal_diff: Sammenligning af beskrivelser
-  label_jump_to_a_project: Gå til et projekt...
   label_keyword_plural: Nøgleord
   label_label_plural: Mærkater
-  label_language: Sprog
   label_languages: Sprog
-  label_last_activity: Seneste aktivitet
   label_last_change_on: Senest ændret den
-  label_last_changes: seneste %{count} ændringer
-  label_last_login: Seneste login
-  label_last_month: seneste måned
-  label_last_n_days: seneste %{count} dage
   label_last_week: seneste uge
-  label_latest_revision: Seneste revidering
-  label_latest_revision_plural: Seneste revideringer
   label_ldap_auth_source_new: Ny LDAP-forbindelse
   label_ldap_auth_source_plural: LDAP-forbindelser
-  label_ldap_authentication: LDAP-godkendelse
   label_learn_more: Få mere at vide
   label_less_or_equal: "<="
   label_less_than_ago: mindre end dage siden
@@ -4643,7 +4492,6 @@ da:
   label_locale_based: Brug standarden for brugerens sprog
   label_lock_user: Lås bruger
   label_locked: låst
-  label_logged_as: Logget ind som
   label_login: Log ind
   label_logout: Log ud
   label_main_menu: Sidemenu
@@ -4653,16 +4501,12 @@ da:
   label_managed_repositories_vendor: Administrerede %{vendor} repositorier
   label_mapping_for: 'Tilknytning for: %{attribute}'
   label_markdown_version: Markdown-version
-  label_max_size: Maksimal størrelse
   label_me: mig
   label_member_all_admin: "(Alle roller på grund af administratorstatus)"
-  label_member_new: Nyt medlem
   label_member_of_group: Medlem af gruppe
   label_member_of_project: Medlem af projekt
   label_member_plural: Medlemmer
-  label_membership_added: Medlem tilføjet
   label_membership_plural: Medlemskaber
-  label_membership_updated: Medlem opdateret
   label_menu: Menu
   label_menu_badge:
     alpha: alfa
@@ -4672,29 +4516,18 @@ da:
   label_message: Besked
   label_message_last: Seneste meddelelse
   label_message_plural: Meddelelser
-  label_message_posted: Meddelelse tilføjet
   label_minute_plural: minutter
-  label_missing_api_access_key: Manglende API-adgangsnøgle
-  label_missing_feeds_access_key: Manglende RSS-adgangsnøgle
   label_missing_or_hidden_custom_option: "(manglende værdi eller manglende adgangsrettigheder)"
-  label_modification: "%{count} ændring"
   label_modified: ændret
   label_module_plural: Moduler
-  label_modules: Moduler
-  label_modules_and_plugins: Moduler og plugins
   label_month: Måned
-  label_months_from: måneder fra
   label_more: mere
   label_more_information: Flere oplysninger
   label_more_than_ago: mere end dage siden
   label_move_column_left: Flyt kolonne til venstre
   label_move_column_right: Flyt kolonne til højre
-  label_move_work_package: Flyt arbejdspakke
   label_my_account: Kontoindstillinger
-  label_my_account_data: Mine kontodata
   label_my_activity: Min aktivitet
-  label_my_avatar: Min avatar
-  label_my_queries: Mine selvvalgte forespørgsler
   label_my_security: Sikkerhed
   label_my_time: Min tid
   label_name: Navn
@@ -4702,14 +4535,10 @@ da:
   label_new: Ny
   label_new_features: Nye funktioner
   label_new_statuses_allowed: Nye statuser tilladt
-  label_news_added: Nyheder tilføjet
-  label_news_comment_added: Kommentar tilføjet til en nyhed
   label_news_edit: Rediger nyhed(er)
-  label_news_latest: Seneste nyhed(er)
   label_news_new: Tilføj nyhed(er)
   label_news_plural: Nyheder
   label_news_singular: Nyheder
-  label_news_view_all: Se alle nyheder
   label_next: Næste
   label_next_day: Næste dag
   label_next_month: Næste måned
@@ -4725,8 +4554,6 @@ da:
   label_no_time: Ingen tid registreret
   label_nobody: ingen
   label_non_working_days: Tilgængelighedskalender
-  label_non_working_days_summary: Oversigt
-  label_non_working_days_with_count: Arbejdsfrie dage (%{count})
   label_non_working_times_summary: Oversigt %{year}
   label_non_working_times_with_count: Fravær %{year} (%{count})
   label_none: ingen
@@ -4742,7 +4569,6 @@ da:
   label_open: åben
   label_open_menu: Åbn menuen
   label_open_work_packages: åbne (ikke startet + i gang)
-  label_open_work_packages_plural: åbne
   label_openproject_website: OpenProjects websted
   label_operator_all: er ikke tom
   label_operator_equals_all: er (OG)
@@ -4750,7 +4576,6 @@ da:
   label_operator_none: er tom
   label_operator_plural: Operatorer
   label_operator_shared_with_user_any: alle
-  label_optional_description: Beskrivelse
   label_options: Muligheder
   label_other: Andet
   label_overall_activity: Samlet aktivitet
@@ -4769,24 +4594,19 @@ da:
   label_password_rule_special: Specialtegn
   label_password_rule_uppercase: Store bogstaver
   label_past: Tidligere
-  label_path_encoding: Indkod sti for arkivering
   label_people: Personer
   label_per_page: 'Pr. side:'
   label_percent_complete: "% færdigt"
   label_permissions: Tilladelser
   label_permissions_report: Oversigt over tilladelser
-  label_personalize_page: Tilpas denne side
   label_placeholder_user_new: Ny pladsholderbruger
   label_placeholder_user_plural: Pladsholder brugere
-  label_planning: Planlæg
-  label_please_login: Log venligst ind
   label_plugins: Tilføjelsesprogrammer
   label_portfolio: Portefølje
   label_portfolio_new: Ny portefølje
   label_portfolio_plural: Porteføljer
   label_precedes: kommer før
   label_preferences: Indstillinger
-  label_preview: Forhåndsvisning
   label_preview_not_available: Forhåndsvisning ikke tilgængelig
   label_previous: Foregående
   label_previous_day: Forrige dag
@@ -4807,60 +4627,39 @@ da:
   label_project_attribute_manage_link: Administrer projektattributter
   label_project_attribute_plural: Projektattributter
   label_project_attributes_plural: Projektattributter
-  label_project_attributes_settings: Indstillinger for projektattributter
   label_project_copy_notifications: Adviser via e-mail under kopiering af projekt
-  label_project_count: Samlet antal projekter
-  label_project_custom_field_plural: Projektattributter
-  label_project_default_type: Tillad tom typebetegnelse
-  label_project_hide_details: Skjul projektdetaljer
   label_project_hierarchy: Projekthierarki
-  label_project_identifier: Projekt-id
   label_project_initiation_export_pdf: Eksportér %{project_creation_name} som PDF
-  label_project_latest: Seneste projekter
   label_project_life_cycle: Projektets livscyklus
   label_project_list_plural: Projektlister
   label_project_mappings: Projekter
   label_project_new: Nyt projekt
   label_project_plural: Projekter
   label_project_settings: Projektindstillinger
-  label_project_show_details: Vis projektdetaljer
   label_project_storage_plural: Fillagre
   label_project_storage_project_folder: 'Fillagre: Projektmapper'
   label_project_view_all: Se alle projekter
   label_projects_disk_usage_information: "%{count} projekter bruger %{used_disk_space} diskplads"
   label_projects_menu: Projekter
-  label_public_projects: Offentlige projekter
   label_punctuation: Tegnsætning
-  label_query_new: Ny forespørgsel
-  label_query_plural: Selvvalgte forespørgsler
-  label_read: Læs...
   label_read_documentation: Læs dokumentationen
   label_register: Opret en ny konto
-  label_register_with_developer: Registrer dig som udvikler
-  label_registered_on: Registreret den
   label_related_work_packages: Relaterede arbejdspakker
   label_relates: relateret til
   label_relates_to: relateret til
   label_relation_actions: Relationshandlinger
   label_relation_delete: Slet relation
   label_relation_edit: Rediger relation
-  label_relation_new: Ny relation
   label_release_notes: Udgivelsesnoter
   label_remaining_work: Resterende arbejde
   label_remove_column: Fjern kolonne
-  label_remove_columns: Fjern valgte kolonner
   label_renamed: omdøbt
   label_reply_plural: Svar
-  label_report: Rapport
   label_report_bug: Rapportér en fejl
   label_report_plural: Rapporter
   label_reported_work_packages: Rapporterede arbejdspakker
-  label_reporting: Rapporterer
-  label_reporting_plural: Rapporter
   label_repository: Projektarkiv
   label_repository_plural: Projektarkiver
-  label_repository_remove: Fjern repository
-  label_repository_root: Repositorie topniveau
   label_request_submission: Indsendelse af anmodning
   label_required: obligatorisk
   label_required_disk_storage: Nødvendig disklagerplads
@@ -4872,8 +4671,6 @@ da:
   label_revision_plural: Revideringer
   label_roadmap: Køreplan
   label_roadmap_due_in: Forfalden om %{value}
-  label_roadmap_edit: Rediger køreplan %{name}
-  label_roadmap_no_work_packages: Ingen arbejdspakker for denne version
   label_roadmap_overdue: "%{value} forsinket"
   label_role_and_permissions: Roller og tilladelser
   label_role_grantable: Rolle, der kan tildeles
@@ -4883,7 +4680,6 @@ da:
   label_role_search: Tildel rolle til nye medlemmer
   label_role_type: Type
   label_schedule_and_availability: Arbejdstid og tilgængelighed
-  label_scm: Versionskontrolsystem
   label_scroll_left: Rul til venstre
   label_scroll_right: Rul til højre
   label_search: Søg
@@ -4912,8 +4708,6 @@ da:
   label_sorted_by: er sorteret efter %{value}
   label_spent_time: Anvendt tid
   label_stack: Stak
-  label_start_to_end: start til slut
-  label_start_to_start: Start til start
   label_starts_with: starter med
   label_statistics: Statistik
   label_status: Status
@@ -4928,23 +4722,17 @@ da:
   label_subproject: Underprojekt
   label_subproject_add: Tilføj underprojekt
   label_subproject_plural: Underprojekter
-  label_subtask_plural: Underopgaver
   label_summary: Opsummering
   label_system: System
   label_system_or_language_default: Brug systemets eller sprogets standard
   label_system_settings: Systemindstillinger
-  label_system_storage: Lagringsoplysninger
   label_table_of_contents: Indholdsfortegnelse
   label_tag: Etiket
-  label_team_planner: Teamplanlægger
   label_template: Skabelon
   label_templates: Skabeloner
   label_text: Lang tekst
-  label_this_month: denne måned
   label_this_week: denne uge
-  label_this_year: dette år
   label_time: Tidspunkt
-  label_time_entry_activity_plural: Aktiviteter for anvendt tid
   label_time_entry_plural: Anvendt tid
   label_timer_since: Startet %{time}
   label_title: Titel
@@ -4954,7 +4742,6 @@ da:
   label_today_as_due_date: Vælg dags dato som slutdato.
   label_today_as_start_date: Vælg dags dato som startdato.
   label_today_capitalized: I dag
-  label_token_version: Tokenversion
   label_top_menu: Topmenu
   label_topic_plural: Emner
   label_total: Total 
@@ -4963,14 +4750,10 @@ da:
   label_total_user_non_working_times: Personlige arbejdsfrie dage
   label_type_new: Ny type
   label_type_plural: Typer
-  label_ui: Brugergrænseflade
   label_upcoming: Kommende
   label_updated_time: Opdateret %{value} siden
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Opdateret af %{author} %{age} siden
   label_upgrade_guides: Opgraderingsvejledninger
-  label_used_by: Anvendes af
-  label_used_by_types: Bruges af typer
   label_used_in_projects: Bruges i projekter
   label_user_activity_html: Aktivitet for %{value}
   label_user_and_permission: Brugere og tilladelser
@@ -5000,47 +4783,29 @@ da:
   label_view_all_revisions: Se alle revisioner
   label_view_diff: Se forskelle
   label_view_mode_switcher: Skift visning
-  label_view_revisions: Se ændringer
-  label_view_x: 'Vis: %{x}'
-  label_watched_work_packages: Arbejdspakker, der er tilset
   label_week: Uge
   label_weighted_item_list: Vægtet liste
   label_what_is_this: Hvad er det?
   label_widget_new: Ny widget
-  label_wiki_content_added: Wiki-side tilføjet
-  label_wiki_content_updated: Wiki-side opdateret
   label_wiki_dont_show_menu_item: Vis ikke denne wikipage i projektnavigationen
-  label_wiki_edit: Wiki-redigering
   label_wiki_edit_plural: Wiki-redigeringer
-  label_wiki_navigation: Wiki-navigering
-  label_wiki_page_attachments: Vedhæftede filer på wiki-siden
   label_wiki_page_id: Wiki-sidens id
   label_wiki_page_plural: Wiki-sider
   label_wiki_page_versions: Wiki-sidens versioner
-  label_wiki_show_index_page_link: Vis undermenupunkt 'Indhold'
   label_wiki_show_menu_item: Vis som menupunkt i projektnavigeringen
-  label_wiki_show_new_page_link: Vis undermenupunktet 'Opret ny underside'
-  label_wiki_start: Startside
   label_wiki_toc: Indholdsfortegnelse
   label_wiki_toc_empty: Indholdsfortegnelsen er tom, fordi der ikke er nogen overskrifter.
   label_with_criteria: Med kriterier
   label_without_criteria: Uden kriterier
   label_work: Arbejde
   label_work_package: Arbejdspakke
-  label_work_package_attachments: Vedhæftede filer på arbejdspakken
   label_work_package_category_new: Ny kategori
   label_work_package_category_plural: Kategorier for arbejdspakker
   label_work_package_comments: Kommentarer til arbejdspakken
-  label_work_package_edit: Rediger arbejdspakke %{name}
-  label_work_package_hierarchy: Arbejdspakkehierarki
   label_work_package_new: Ny arbejdspakke
   label_work_package_plural: Arbejdspakker
   label_work_package_status_new: Ny status
-  label_work_package_status_plural: Statusser for arbejdspakke
-  label_work_package_tracking: Sporing af arbejdspakke
   label_work_package_types: Arbejdspakketyper
-  label_work_package_view_all: Vis alle arbejdspakker
-  label_workflow: Arbejdsgang
   label_workflow_copy: Kopiér arbejdsgang
   label_workflow_plural: Arbejdsgange
   label_workflow_summary: Oversigt over arbejdsgang
@@ -5180,7 +4945,6 @@ da:
       failure: 'Den ændrede liste kan ikke gemmes: %{errors}'
       success: Den ændrede liste er gemt
   macro_execution_error: Fejl ved udførelse af makroen %{macro_name}
-  macro_unavailable: Makro %{macro_name} kan ikke vises.
   macro_unknown: Ukendt makro, eller makroen understøttes ikke.
   macros:
     create_work_package_link:
@@ -5289,12 +5053,10 @@ da:
   mail_body_backup_ready_incomplete: '%{file_count} kunne ikke læses og er udeladt af sikkerhedskopien. Det hentede arkiv har endelsen "-incomplete" i navnet for at vise, at der mangler nogle vedhæftede filer.
 
     '
-  mail_body_backup_token_info: Det tidligere token er ikke længere gyldigt.
   mail_body_backup_token_reset_admin_info: Tokenet til sikkerhedskopiering for brugeren '%{user}' er nulstillet.
   mail_body_backup_token_reset_user_info: Dit token til sikkerhedskopiering er nulstillet.
   mail_body_backup_token_warning: Hvis det ikke var dig, så log straks ind i OpenProject, og nulstil det igen.
   mail_body_backup_waiting_period: Det nye token aktiveres om %{hours} timer.
-  mail_body_group_reminder: '%{count} arbejdspakke(r) som er tildelt "%{group}" har deadline indenfor %{days} dage:'
   mail_body_incoming_email_error: Den e-mail, som du sendte til OpenProject, kunne ikke behandles.
   mail_body_incoming_email_error_in_reply_to: Den %{received_at} skrev %{from_email}
   mail_body_incoming_email_error_logs: Logge
@@ -5309,7 +5071,6 @@ da:
     <br />
     Har du flere spørgsmål, så læs vores dokumentation (%{documentation_link}), eller kontakt din administrator.
   mail_body_register_user: 'Hej %{name} '
-  mail_body_reminder: "%{count} arbejdspakke(r), der er tilknyttet dig, udløber indenfor de næste %{days} dage:"
   mail_body_wiki_page_added: Wiki-siden '%{id}' er blevet tilføjet af %{author}.
   mail_body_wiki_page_updated: Wiki-siden '%{id}' er blevet opdateret af %{author}.
   mail_member_added_project:
@@ -5658,8 +5419,6 @@ da:
   noscript_learn_more: Få mere at vide
   note: Note
   note_password_login_disabled_link: Login med adgangskode er deaktiveret med en [konfigurationsindstilling](configuration_url).
-  nothing_to_preview: Intet at forhåndsvise
-  notice_accessibility_mode: Tilgængelighedstilstanden kan slås til under dine [kontoindstillinger](url).
   notice_account_activated: Din konto er blevet aktiveret. Du kan nu logge ind.
   notice_account_already_activated: Denne konto er allerede blevet aktiveret.
   notice_account_invalid_credentials: Ugyldig bruger eller adgangskode
@@ -5674,7 +5433,6 @@ da:
   notice_account_pending: Kontoen blev oprettet, og venter på at blive godkendt af administratoren.
   notice_account_register_done: Kontoen blev oprettet. For at aktivere din konto, skal du klikke på det link, der blev sendt til dig.
   notice_account_registered_and_logged_in: Velkommen, din konto er aktiveret. Du er nu logget ind.
-  notice_account_unknown_email: Ukendt bruger.
   notice_account_update_failed: Kontoindstillingen kunne ikke gemmes. Se din kontoside.
   notice_account_updated: Opdatering af kontoen er lykkedes.
   notice_account_wrong_password: Forkert adgangskode
@@ -5691,8 +5449,6 @@ da:
   notice_deletion_scheduled: Sletningen er planlagt og udføres asynkront.
   notice_email_error: Der opstod en fejl ved afsendelse af mail (%{value})
   notice_email_sent: Der blev sendt en mail til %{value}
-  notice_failed_to_save_members: 'Det lykkedes ikke at gemme medlem(mer): %{errors}.'
-  notice_failed_to_save_work_packages: 'Det lykkedes ikke at gemme %{count} arbejdspakke(r) i %{total} valgte: %{ids}.'
   notice_file_not_found: Den side du prøvede at gå til eksisterer ikke eller er blevet flyttet.
   notice_forced_logout: Du er blevet automatisk logget ud efter %{ttl_time} minutters inaktivitet.
   notice_internal_server_error: Der opstod en fejl på siden du prøver at gå til. Hvis du fortsat oplever problemer kontakt venligst din %{app_title} administrator for hjælp.
@@ -5704,7 +5460,6 @@ da:
   notice_locking_conflict_warning: En anden har opdateret siden. Kopiér dine ændringer lokalt, så du ikke mister dem, og genindlæs for at se den opdaterede version.
   notice_logged_out: Du er blevet logget ud.
   notice_member_added: Tilføjede %{name} til projektet.
-  notice_member_deleted: "%{user} er blevet fjernet fra projektet og slettet."
   notice_member_removed: Fjernede %{user} fra projektet.
   notice_members_added: "%{number} brugere er tilføjet til projektet."
   notice_no_principals_found: Ingen resultater fundet.
@@ -5714,7 +5469,6 @@ da:
   notice_password_confirmation_failed: Den indtastede adgangskode er forkert.
   notice_principals_found_multiple: "Der blev fundet %{number} resultater. \n Tryk på Tab for at gå til det første resultat."
   notice_principals_found_single: "Der er ét resultat. \n Tryk på Tab for at gå til det."
-  notice_project_not_deleted: Projektet blev ikke slettet.
   notice_project_not_found: Projektet blev ikke fundet.
   notice_requires_enterprise_token: Enterprise-tokenet mangler eller giver ikke adgang til denne side.
   notice_smtp_address_unsafe_env_hint: SMTP-adressen %{address} er ikke sikker. Føj den til listen over tilladte adresser med miljøvariablen %{env_name}.
@@ -6205,7 +5959,6 @@ da:
       archived: Arkiverede porteføljer
       favorited: Favoritporteføljer
       my: Mine porteføljer
-  present_access_key_value: 'Din %{key_name} er: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6763,7 +6516,6 @@ da:
   scheduling:
     automatic: sat til Automatisk
     manual: sat til Manuel
-  search_input_placeholder: Søg ...
   setting_accessibility_mode_for_anonymous: Aktivér tilgængelighedstilstand for anonyme brugere
   setting_activity_days_default: Dage, der vises under projektaktivitet
   setting_after_first_login_redirect_url: Omdirigering efter første login
@@ -7367,15 +7119,11 @@ da:
     array:
       sentence_connector: og
       skip_last_comma: 'false'
-  text_access_token_hint: Adgangstegn tillader dig at tildele eksterne applikationer adgang til ressourcer i OpenProject.
   text_analyze: 'Yderligere gennemgang: %{subject}'
   text_are_you_sure: Er du sikker?
-  text_are_you_sure_continue: Er du sikker på, at du vil fortsætte?
-  text_are_you_sure_with_children: Slet arbejdspakker og alle underordnede pakker?
   text_are_you_sure_with_project_custom_fields: Hvis du sletter denne attribut, slettes dens værdier også i alle projekter. Er du sikker på, at du vil gøre det?
   text_are_you_sure_with_project_life_cycle_step: Hvis du sletter denne fase, slettes dens anvendelser også i alle projekter. Er du sikker på, at du vil gøre det?
   text_assign_to_project: Tilknyt til projektet
-  text_caracters_maximum: "%{count} tegn som maksimum."
   text_caracters_minimum: Skal være mindst %{count} tegn lang.
   text_comma_separated: Flere værdier tilladt (adskilt med komma).
   text_comment_wiki_page: 'Kommentar til wiki-siden: %{page}'
@@ -7400,22 +7148,14 @@ da:
   text_custom_export_logo_instructions: 'Det er det logo, der vises i dine PDF-eksporter. Det skal være en PNG- eller JPEG-billedfil. Et sort eller farvet logo på gennemsigtig eller hvid baggrund anbefales.
 
     '
-  text_custom_favicon_instructions: 'Det er det lille ikon, der vises i browservinduet eller fanen ved siden af sidens titel. Det skal være en kvadratisk PNG-billedfil på 32 × 32 pixel med gennemsigtig baggrund.
-
-    '
   text_custom_field_hint_activate_per_project: 'Når du bruger brugerdefinerede felter: Husk, at brugerdefinerede felter også skal aktiveres pr. projekt.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Brugerdefinerede felter skal aktiveres pr. arbejdspakketype og pr. projekt.
 
     '
-  text_custom_field_possible_values_info: Én linje for hver værdi
-  text_custom_touch_icon_instructions: 'Det er det ikon, der vises på din mobil eller tablet, når du lægger et bogmærke på hjemmeskærmen. Det skal være en kvadratisk PNG-billedfil på 180 × 180 pixel. Sørg for, at billedets baggrund ikke er gennemsigtig, ellers ser det dårligt ud på iOS.
-
-    '
   text_database_allows_tsv: Databasen tillader TSVector (valgfrit)
   text_default_administrator_account_changed: Forhåndsvalgt administratorkonto ændret
-  text_default_encoding: 'Forhåndsvalgt: UTF-8'
   text_destroy: Slet
   text_destroy_what_to_do: Hvad vil du lave?
   text_destroy_with_associated: 'Der er flere objekter knyttet til de arbejdspakker, der skal slettes. Objekterne er af følgende typer:'
@@ -7430,19 +7170,14 @@ da:
   text_form_configuration: 'Du kan tilpasse, hvilke felter der vises i formularer til arbejdspakker. Du kan frit gruppere felterne, så de passer til behovene på dit område.
 
     '
-  text_form_configuration_required_attribute: Attributten er markeret som obligatorisk og vises derfor altid
   text_formatting:
     image_link: 'Billede: %{name}'
     markdown: Markdown
     plain: Almindelig tekst
-  text_git_repo_example: et lokalt projektarkiv (f.eks. /gitrepo, c:\gitrepo)
   text_hint_date_format: Angiv en dato i formatet ÅÅÅÅ-MM-DD. Andre formater kan blive ændret til en uønsket dato.
   text_hint_disable_with_0: Deaktivér med 0
-  text_hours_between: Mellem %{min} og %{max} timer.
-  text_journal_added: "%{label} %{value} tilføjet"
   text_journal_attachment_added: "%{label} %{value} tilføjet som vedhæftet fil"
   text_journal_attachment_deleted: "%{label} %{old} fjernet som vedhæftet fil"
-  text_journal_changed_no_detail: "%{label} opdateret"
   text_journal_changed_plain: "%{label} ændret fra %{old} %{linebreak}til %{new}"
   text_journal_changed_with_diff: "%{label} ændret (%{link})"
   text_journal_deleted: "%{label} slettet (%{old})"
@@ -7457,32 +7192,17 @@ da:
   text_journal_set_to: "%{label} sat til %{value}"
   text_journal_set_with_diff: "%{label} sat (%{link})"
   text_latest_note: 'Den seneste kommentar er: %{note}'
-  text_length_between: Længde mellem %{min} og %{max} tegn.
   text_line_separated: Flere værdier tilladt (én linje for hver værdi).
-  text_load_default_configuration: Hent forhåndsvalgt opsætning
   text_markdown_login_required: Log ind, eller send en X-OpenProject-API-Key-header for at læse dokumentet.
-  text_no_access_tokens_configurable: Der er ingen adgangstegn, som kan konfigureres.
-  text_no_configuration_data: Roller, typer, statusser for arbejdspakker og arbejdsgange er endnu ikke sat op. Det anbefales stærkt at hente forhåndsopsætningen. Du vil kunne ændre den når den er indlæst.
   text_no_notes: Der er ingen kommentarer tilgængelige til denne arbejdspakke.
   text_no_roles_defined: Der er ikke defineret nogle roller.
   text_notice_security_badge_displayed_html: 'Bemærk: Hvis det er slået til, vises et mærke med installationens status i administrationspanelet <a href="%{information_panel_path}">%{information_panel_label}</a> og på startsiden. Det vises kun for administratorer. <br/> Mærket sammenligner din nuværende OpenProject-version med OpenProjects officielle udgivelsesdatabase og gør dig opmærksom på opdateringer eller kendte sårbarheder. Du kan læse mere om, hvad tjekket giver, hvilke data der skal til for at vise tilgængelige opdateringer, og hvordan du slår tjekket fra, i <a href="%{more_info_url}">dokumentationen om konfiguration</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Bemærk: Det kan forøge indlæsningstiden hvis der skal vises mere end 100 tegn pr side.'
-  text_own_membership_delete_confirmation: |-
-    Du er ved at fjerne nogle af, eller alle dine tilladelser og vil muligvis ikke kunne redigere projektet herefter.
-    Er du sikker på, du vil fortsætte?
   text_permanent_delete_confirmation_checkbox_label: Jeg forstår, at sletningen ikke kan fortrydes.
   text_permanent_remove_confirmation_checkbox_label: Jeg forstår, at fjernelsen ikke kan fortrydes.
-  text_plugin_assets_writable: Brug af plugin forudsætter at dette arkiv er skrivbart
-  text_powered_by: Drevet af %{link}
-  text_project_custom_field_html: 'Enterprise-udgaven tilføjer disse ekstra funktioner til projekters brugerdefinerede felter: <br> <ul> <li><b>Tilføj brugerdefinerede felter for projekter til din projektliste for at oprette en porteføljevisning</b></li> </ul>
-
-    '
   text_project_identifier_description: Projekt-id'et sættes foran alle arbejdspakkers id. Er id'et fx "PROJ", bliver arbejdspakkens id "PROJ-12" eller "PROJ-246".
-  text_project_identifier_format: Skal starte med et lille bogstav. Kun små bogstaver (a-z), tal, bindestreger og understregninger er tilladt.
-  text_project_identifier_handle_format: Skal starte med et bogstav og må kun indeholde store bogstaver, tal og understregninger (højst 10 tegn).
-  text_project_identifier_info: Kun små bogstaver (a-z), tal, - og _ er tilladt; først tegn skal være et bogstav.
   text_project_identifier_url_description: Projekt-id'et indgår i projektets URL.
   text_reassign: 'Gentildel til arbejdspakke:'
   text_regexp_multiline: Det regulære udtryk anvendes i flerlinjetilstand, fx ^---\s+
@@ -7494,34 +7214,21 @@ da:
   text_status_changed_by_changeset: Anvendt i ændringssæt %{value}.
   text_table_difference_description: Tabellen viser de enkelte %{entries}. Du kan se forskellen mellem to vilkårlige poster ved først at markere de tilhørende afkrydsningsfelter i tabellen. Når du klikker på knappen under tabellen, vises forskellene.
   text_time_logged_by_changeset: Anvendt i ændringssæt %{value}.
-  text_tip_work_package_begin_day: arbejdspakker, der begynder denne dag
-  text_tip_work_package_begin_end_day: arbejdspakker, der begynder eller slutter denne dag
-  text_tip_work_package_end_day: arbejdspakker, der slutter denne dag
-  text_type_no_workflow: Ingen arbejdsgang er defineret for denne type
-  text_unallowed_characters: Ikke-tilladte tegn
   text_user_invited: Brugeren er blevet inviteret og afventer registrering.
   text_user_wrote: "%{value} skrev:"
-  text_warn_on_leaving_unsaved: Arbejdspakken indeholder tekst, der ikke er gemt, og som går tabt, hvis du forlader siden.
-  text_wiki_destroy_confirmation: Er du sikker på du vil slette denne wiki og hele dens indhold?
   text_wiki_page_comment_caption: Den vises kun i wikiens historik.
   text_wiki_page_comment_placeholder: Har du ændret noget? Tilføj en kommentar
   text_wiki_page_destroy_children: Slet underordnede sider og alle deres afledte
   text_wiki_page_destroy_question: Denne side har %{descendants} underside(r) (og deraf afledte). Hvad vil du gøre?
   text_wiki_page_nullify_children: Behold undersider som nye hovedsider
   text_wiki_page_reassign_children: Tilknyt undersider til denne hovedside
-  text_work_package_added: Arbejdspakke %{id} er blevet anmeldt af %{author}.
   text_work_package_category_destroy_assignments: Fjern tilknytninger til kategori
   text_work_package_category_destroy_question: Nogle arbejdspakker (%{count}) er tilknyttet til denne kategori. Hvad vil du gøre?
   text_work_package_category_reassign_to: Gentilknyt arbejdspakker til denne kategori
-  text_work_package_updated: Arbejdspakke %{id} er blevet opdateret af %{author}.
   text_work_package_watcher_added: "%{watcher_changer} har tilføjet dig som følger af arbejdspakke %{id}."
   text_work_package_watcher_removed: "%{watcher_changer} har fjernet dig som følger af arbejdspakke %{id}."
-  text_work_packages_destroy_confirmation: Er du sikker på, du vil slette de/den valgte arbejdspakke(r)?
   text_work_packages_ref_in_commit_messages: Arbejdspakker håndteres i tilknyttede meddelelser
-  text_workflow_edit: Vælg en rolle og en type til redigering af arbejdsgang
   text_wrote: skrev
-  text_zoom_in: Zoom ind
-  text_zoom_out: Zoom ud
   themes:
     dark: Mørk
     light: Lys
@@ -7542,7 +7249,6 @@ da:
     show: Vis tidsramme
     start: fra
   title_enterprise_upgrade: Opgrader for at få plads til flere brugere.
-  title_remove_and_delete_user: Fjern den inviterede bruger fra projektet, og slet brugeren.
   toggle_switch:
     label_off: Fra
     label_on: Til
@@ -8199,7 +7905,6 @@ da:
       no_results_title_text: Der er i øjeblikket ingen arbejdspakker tildelt versionen.
       work_packages_in_archived_projects: Versionen er delt med arkiverede projekter, der stadig har arbejdspakker tildelt versionen. De tælles med, men vises ikke i de tilknyttede visninger.
   warning: Advarsel
-  warning_attachments_not_saved: "%{count} file(r) kunne ikke gemmes."
   warning_bar:
     hostname_mismatch:
       text_html: 'Programmet kører med værtsnavnet sat til <code>%{set_hostname}</code>, men forespørgslen har værtsnavnet <code>%{actual_hostname}</code>. Det giver fejl! Gå til <a href="%{setting_path}">Systemindstillinger</a>, og ret indstillingen "Værtsnavn".
@@ -8214,7 +7919,6 @@ da:
   warning_imminent_user_limit_html: 'Du har inviteret flere brugere, end din nuværende plan understøtter. Inviterede brugere kan måske ikke komme ind i dit OpenProject-miljø. [Opgrader din plan](upgrade_url), eller bloker eksisterende brugere, så inviterede og registrerede brugere kan komme ind.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     E-mailen med aktiverings-linket er udløbet. Vi har sendt dig en ny til %{email}.
     Klik på linket i den for at aktivere din konto.
@@ -8234,7 +7938,6 @@ da:
     page_not_editable_index: Den ønskede side findes ikke (endnu). Du er sendt videre til oversigten over alle wiki-sider.
     print_hint: Udskriver indholdet af wiki-siden uden navigationslinjer.
   wiki_menu_item_delete_not_permitted: Menupunktet til den eneste wiki-side kan ikke slettes.
-  wiki_menu_item_for: Menupunkt for wikipage "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Du er ved at slette det eneste overordnede punkt på wiki-menuen. Du skal nu vælge en wiki-side, udfra hvilken der kan dannes et nyt hovedpunkt. Hvis du vil slette wikien helt kan wiki-modulet deaktiveres af projektadministratorer.
 
     '

@@ -2904,11 +2904,9 @@ hu:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Tag hozzáadása
-  button_add_menu_entry: Menüpont hozzáadása
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Megfigyelő hozzáadása
   button_all_filters: Minden szűrő
   button_annotate: Jegyzetekkel ellát
   button_apply: Alkalmaz
@@ -2922,12 +2920,10 @@ hu:
   button_change_password: Jelszó változtatás
   button_check_all: Az összes kijelölése
   button_clear: Törlés
-  button_click_to_reveal: Kattints a felfedéshez
   button_close: Bezár
   button_collapse_all: Az összes bezárása
   button_complete: Complete
   button_configure: Beállítások
-  button_configure_menu_entry: Menüpont beállitása
   button_confirm: Confirm
   button_continue: Folytatás
   button_copy: Másol
@@ -2938,9 +2934,7 @@ hu:
   button_decline: Elutasít
   button_delete: Törlés
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Menüpont törlése
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Megfigyelő törlése %{name}
   button_disable: Disable
   button_download: Letöltés
   button_download_item: Download %{item}
@@ -2953,10 +2947,7 @@ hu:
   button_enable: Enable
   button_expand_all: Az összes kibontása
   button_favorite: Add to favorites
-  button_filter: Szűrő
   button_finish_setup: Finish setup
-  button_generate: Generálás
-  button_list: Lista
   button_lock: Tilt
   button_login: Bejelentkezés
   button_manage_menu_entry: Menüpont beállitása
@@ -2966,7 +2957,6 @@ hu:
   button_next: Next
   button_print: Nyomtatás
   button_publish: Make public
-  button_quote: Idéz
   button_remove: Eltávolítás
   button_remove_member: Remove member
   button_remove_member_and_shares: Remove member and shares
@@ -2984,7 +2974,6 @@ hu:
   button_rollback: Visszaállitás erre a verzióra
   button_save: Mentés
   button_save_as: Mentés másként
-  button_save_back: Mentés és vissza
   button_select: Select
   button_set_reminder: Set reminder
   button_show: Mutat
@@ -3000,7 +2989,6 @@ hu:
   button_unwatch: Megfigyelés leállítása
   button_update: Frissítés
   button_upgrade: Frissítés
-  button_upload: Feltöltés
   button_view: Nézet
   button_view_shared_work_packages: View shared work packages
   button_watch: Megfigyelés
@@ -3474,13 +3462,6 @@ hu:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Aktív?
-  description_attachment_toggle: Csatolmányt mutat/elrejt
-  description_autocomplete: 'Ez a mező automatikus kiegészítést használ. gépelés közben a munkacsomag címnek kap egy listát a választhatóak közül. Válasszon egyet a felfelé vagy a lefelé mutató billentyű segítségével, és válasszuk ki a tab, vagy vagy az enter billentyűvel. alternatívaként megadhatja a munkacsomag számát közvetlenül.
-
-    '
-  description_available_columns: Elérhető oszlopok
-  description_category_reassign: Válasszon kategóriát
   description_choose_project: Projektek
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3489,24 +3470,9 @@ hu:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Itt vagy:'
-  description_date_from: Adja meg a kezdő dátumot
-  description_date_to: Írjon befejező dátumot
-  description_enter_number: Írjon számot
-  description_enter_text: Írjon szöveget
   description_filter: Szűrő
-  description_filter_toggle: Szűrő mutatása/elrejtése
   description_message_content: Az üzenet tartalma
   description_my_project: Tag vagy
-  description_notes: Jegyzet
-  description_parent_work_package: A szülő feladatcsoport aktuális
-  description_project_scope: Keresési terjedelem
-  description_query_sort_criteria_attribute: Rendezési attribútum
-  description_query_sort_criteria_direction: Rendezési irány
-  description_search: kereső mező
-  description_select_work_package: Feladatcsoport kiválasztása
-  description_selected_columns: Oszlopok kiválasztása
-  description_sub_work_package: Az al-feladatcsoport aktuális
-  description_toc_toggle: " A tartalomjegyzék mutatása/elrejtése"
   description_wiki_subpages_reassign: Válassz új szülő oldalt
   direction: ltr
   doorkeeper:
@@ -3721,9 +3687,7 @@ hu:
       title: Enterprise Trial
   enumeration_activities: Időnyilvántartási tevékenységek
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Jelentett állapot
   enumeration_work_package_priorities: Feladatcsoport fontosság
   error_attribute_not_highlightable: 'Tulajdonság(ok) nem kiemelhetők: %{attributes}'
   error_auth_source_sso_failed: Single Sign-On (SSO) a '%{value}' felhasználóval sikertelen
@@ -3741,14 +3705,10 @@ hu:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: A feladatcsoport lezárt verzió, nem lehet újra nyitni
   error_can_not_unarchive_project: 'Ezt a projektet nem lehet az archívumból visszavenni: %{errors}'
-  error_check_user_and_role: Légy szíves válassz felhasználót és szerepkört
   error_code: 'Hibakód: %{code}'
-  error_color_could_not_be_saved: A szín nem menthető
   error_cookie_missing: Hiányzó OpenProject cookie. Ellenőrizze, hogy böngészőjében a cookie-k használata engedélyezve van, mert anélkül ez az alkalmazás nem tud megfelelően működni.
-  error_custom_option_not_found: A beállítás nem létezik.
   error_enterprise_activation_user_limit: Fiókját nem lehet aktiválni (elérte a felhasználói korlátot). Kérjük, lépjen kapcsolatba rendszergazdájával a hozzáféréshez.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: Az Enterprise Edition nem aktív. Vállalati jogkivonata domainje (%{actual}) nem egyezik a rendszer gazdagépnevével (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Nem sikerült törölni ezt a bejegyzést.
   error_in_dependent: 'Hiba a függő objektum módosítása során: %{dependent_class} # %{related_id} - %{related_subject}: %{error}
@@ -3758,15 +3718,10 @@ hu:
 
     '
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Kijelölt érték érvénytelen.
   error_journal_attribute_not_present: A lap nem tartalmaz attribútumot %{attribute}.
-  error_menu_item_not_created: Nem adható hozzá menüpont
-  error_menu_item_not_saved: Menüelem nem menthető
   error_migrations_are_pending: Az Openproject adatbázisainak költöztetése függőben van. Valószínűleg elmulasztotta lefuttatni az átvitelt a legutóbbi frissítéskor. Kérjük, a megfelelő frissítéshez kövesse a frissítési útmutatót.
   error_migrations_visit_upgrade_guides: Kérjük, látogassa meg frissítési útmutatónkat
   error_must_be_project_member: projekt tagnak kell lennie
-  error_no_default_work_package_status: Nincs alapértelmezett feladatcsoport állapot meghatározva. Kérjük, ellenőrizze a konfigurációt ("Adminisztráció - feladatcsoport állapotok").
-  error_no_type_in_project: Nincs típus hozzárendelve ehhez a projekthez. Kérjük, ellenőrizze a projekt beállításait.
   error_omniauth_invalid_auth: 'Az azonosító szolgáltatótól visszaadott hitelesítési adatok érvénytelenek. További segítségért lépjen kapcsolatba rendszergazdájával.
 
     '
@@ -3790,7 +3745,6 @@ hu:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: A feladatcsoport nem található, vagy nem tartozik ehhez a projekthez
   error_workflow_copy_source: Kérjük, válassza ki a forrás típusát vagy a szerepkört
   error_workflow_copy_target: Válassza ki a cél típusokat, és szerepköröket
   errors:
@@ -4095,11 +4049,9 @@ hu:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Nem
   general_text_Yes: Igen
   general_text_false: hamis
@@ -4137,8 +4089,6 @@ hu:
       user_count: User count
     users:
       no_results_title_text: Jelenleg egy felhasználó sem tagja a csoportnak.
-  gui_validation_error: 1 hiba
-  gui_validation_error_plural: "%{count} hiba"
   header:
     project_select_component:
       all_projects: Összes projekt
@@ -4351,22 +4301,15 @@ hu:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Kisegítő lehetőségek
   label_account: Felhasználói fiók
   label_actions: Műveletek
   label_activate_user: Felhasználó aktiválása
   label_active: aktív
-  label_active_in_new_projects: Új projektekben aktív
   label_activity: Tevékenység
-  label_add_another_file: Másik file hozzáadása
   label_add_column: Add columns
-  label_add_columns: A kiválasztott oszlopok hozzáadása
   label_add_edit_translations: Fordítások hozzáadása és szerkesztése
-  label_add_note: Jegyzet hozzáadása
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: Kapcsolódó feladatcsoport hozzáadása
-  label_add_subtask: Alfeladat hozzáadása
   label_added: Hozzáadva
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4379,36 +4322,21 @@ hu:
   label_ago: nappal ezelőtt
   label_all: mind
   label_all_open_wps: Nyitottak
-  label_all_time: minden alkalommal
   label_all_uppercase: All
-  label_all_words: Minden szó
-  label_always_visible: Mindig látható
-  label_angular: AngularJS
   label_announcement: Hirdetmény
-  label_api_access_key: API-hozzáférés kulcs
-  label_api_access_key_created_on: 'APIhozzáférési kulcs készítette: %{value} ezelőtt'
   label_api_access_key_type: API
   label_api_doc: API dokumentáció
-  label_app_modules: "%{app_title} modulok"
   label_applied_status: Alkalmazott státusz
-  label_archive_project: Projekt archiválása
   label_ascending: Növekvő
-  label_assigned_to_me_work_packages: Magamhoz rendelt feladatcsoportok
-  label_associated_revisions: Kapcsolódó módosítások
   label_attachment_plural: Csatolmány
   label_attribute: Attribútum
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: Attribútumok
   label_authentication: Hitelesítés
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: Elérhető fórumok
   label_available_project_repositories: Rendelkezésre álló tárolók
-  label_available_project_versions: Rendelkezésre álló verziók
-  label_available_project_work_package_categories: Rendelkezésre álló munkacsomag kategóriák
-  label_available_project_work_package_types: Rendelkezésre álló munkacsomag típusok
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Biztonsági mentés
@@ -4416,47 +4344,34 @@ hu:
   label_between: között
   label_blocked_by: Blokkolta
   label_blocks: blokkolja
-  label_blog: Blog
-  label_board_plural: Táblák
   label_boolean: Logikai
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Branch
-  label_browse: böngész
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: A kiválasztott feladatcsoportok tömeges szerkesztése
   label_bundled: "(Csomagban)"
   label_calculated_value: Calculated value
   label_calendar: Naptár
-  label_calendar_show: Kalendárium mutatása
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendars and dates
   label_change_parent: Szülő módosítása
   label_change_password: Change password
   label_change_plural: Változtat
   label_change_properties: A tulajdonságok megváltoztatása
-  label_change_status: Az állapot megváltoztatása
   label_change_status_of_user: "#{username} állapotának módosítása"
-  label_change_view_all: Az összes változtatás megtekintése
   label_changes_details: Minden változás adatai
   label_changeset_id: Commit ID
   label_changeset_plural: Commit-ok
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Megjelöl/Jelölést töröl minden oszlopban
-  label_check_uncheck_all_in_row: Megjelöl/Jelölést töröl minden sorban
   label_checked: Ellenőrzött
-  label_child_element: Gyermek elem
-  label_choices: Choices
   label_close_versions: Lezárja a befejezett változatokat
   label_closed: lezárt
   label_closed_work_packages: lezárt
-  label_collapse: Collapse
   label_collapsed_click_to_show: Összecsukot. Kattintson a megjelenítéshez
   label_color_plural: Színek
   label_columns: Oszlopok
-  label_comment_add: Vélemény hozzáadása
   label_comment_added: Vélemény hozzáadása
-  label_comment_delete: Vélemény törlése
   label_comment_plural: Vélemény
   label_commits_per_author: Szerzönként vállalja
   label_commits_per_month: Havonként vállalja
@@ -4464,7 +4379,6 @@ hu:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Befejeződött
   label_configuration: Konfiguráció
-  label_confirmation: Új jelszó újra
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: tartalmaznak
@@ -4473,9 +4387,6 @@ hu:
   label_continues_into_next_year: continues into next year
   label_copied: másolva
   label_copy_project: Projekt másolása
-  label_copy_same_as_target: Ugyanaz, mint a cél
-  label_copy_source: Forrás
-  label_copy_target: Cél
   label_copy_workflow_from: Munkafolyamat másolása  -ból
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4483,7 +4394,6 @@ hu:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: Jelenlegi állapot
-  label_current_version: Jelenlegi verzió
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4495,35 +4405,25 @@ hu:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Egyedi favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Üres típus
   label_custom_field_new: Új választható mező
   label_custom_field_plural: Választható mezők
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: Kinézet
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Egyedi "touch-icon"
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Vezérlőpult
   label_database_version: PostgreSQL verzió
   label_date: dátum
   label_date_and_time: Dátum és idő
   label_date_and_time_formats: Date and time formats
-  label_date_from: tól
   label_date_from_to: "%{start}-tól %{end}-ig"
-  label_date_to: címzett
   label_dates: Dátumok
   label_day: Nap
   label_day_plural: nap
   label_default: alapértelmezett
-  label_defaults: Defaults
-  label_delete: Törlés
-  label_delete_project: Projekt törlése
   label_delete_user: Felhasználó törlése
   label_deleted: Törölve
   label_deleted_category: "(deleted category)"
@@ -4546,12 +4446,6 @@ hu:
   label_digital_accessibility: Digitális hozzáférhetőség (DH)
   label_disabled: letiltva
   label_disabled_uppercase: Disabled
-  label_display: Megjelenítés
-  label_display_per_page: 'Oldalanként: %{value}'
-  label_display_used_statuses_only: Csak azok a megjelenítési állapotok, melyeket ez a típusú használt
-  label_download: "%{count} Letöltés"
-  label_download_plural: "%{count} Letöltés"
-  label_downloads_abbr: D/L
   label_duplicate: duplikált
   label_duplicated_by: Ismétlődések szerint
   label_duplicates: Ismétlődések
@@ -4559,46 +4453,29 @@ hu:
   label_edit_x: 'Szerkesztés: %{x}'
   label_empty_element: "(üres)"
   label_enable_multi_select: Multiselect ki-/ bekapcsolása
-  label_enabled_project_activities: Engedélyezett időkövetés tevékenységek
-  label_enabled_project_custom_fields: Egyéni mezők engedélyezve
-  label_enabled_project_modules: Engedélyezett modulok
   label_end_date: Finish date
-  label_end_to_end: végétől a végéig
-  label_end_to_start: végétől az elejéig
   label_enterprise: Vállalati
   label_enterprise_active_users: "%{current}/%{limit} foglalt aktív felhasználók"
   label_enterprise_edition: Vállalati változat
   label_enterprise_support: Enterprise support
   label_enumeration_new: Új felsorolási érték
-  label_enumeration_value: Új felsorolási érték
-  label_enumerations: Elnevezések
-  label_environment: Környezet
   label_equals: van
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimates and progress
   label_everywhere: bárhol
   label_example: Példa
-  label_expand: Kibont
   label_expanded_click_to_collapse: Kinyitva. Kattintson az összecsukáshoz
   label_experimental: Kísérleti
   label_export_plural: Exports
   label_export_to: 'Is elérhető:'
   label_external_links: External links
-  label_f_hour: "%{value} óra"
   label_f_hour_plural: "%{value} óra"
   label_favorite: Favorite
-  label_feed_plural: Hírek
-  label_feeds_access_key: RSS hozzáférési kulcs
-  label_feeds_access_key_created_on: 'RSS-hozzáférési kulcs készítette: %{value} ezelőtt '
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Fájlok
-  label_filter: Szürő
   label_filter_add: Szűrő hozzáadása
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Szűrők
-  label_filters_toggle: Szűrők mutatása/elrejtése
   label_float: Mozgó
   label_folder: Mappa
   label_follows: követi ezt
@@ -4606,14 +4483,9 @@ hu:
   label_formula: Formula
   label_forum_new: Új fórum
   label_forum_plural: Fórumok
-  label_forum_sticky: Kiemelt
-  label_forums_locked: Zárolt
   label_function_plural: Functions
-  label_gantt_chart: Gantt-diagram
   label_gantt_chart_plural: Gantt-diagram
   label_general: Általános
-  label_generate_key: Létrehoz egy kulcsot
-  label_git_path: ".Git könyvtár elérési útja"
   label_global: Globális
   label_global_modules: Global modules
   label_global_roles: Globális szerepek
@@ -4627,22 +4499,12 @@ hu:
   label_group_new: Új csoport
   label_group_plural: Csoportok
   label_help: Segítség
-  label_here: itt
-  label_hide: Elrejt
   label_hierarchy: Hierarchia
   label_hierarchy_leaf: Hierarchia szint
   label_history: Előzmény
   label_home: Home
   label_i_am_member: I am member
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Visszavonás
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: Importálás
   label_in: in
   label_in_less_than: kevesebb, mint
@@ -4653,7 +4515,6 @@ hu:
   label_includes: tartalmazza
   label_incoming_emails: Bejövő e-mailek
   label_incomplete: Incomplete
-  label_index_by_date: Index dátum szerint
   label_index_by_title: Index cím szerint
   label_information: Információk
   label_information_plural: Információk
@@ -4666,28 +4527,16 @@ hu:
   label_internal: Belső
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Meghívó
   label_invite_user: Felhasználó meghívása
   label_jira_import: Jira Migrator
   label_journal: Hírközlés
-  label_journal_diff: Leírás összehasonlítás
-  label_jump_to_a_project: Ugrás a projekthez
   label_keyword_plural: Kulcsszavak
   label_label_plural: Labels
-  label_language: Nyelv
   label_languages: Languages
-  label_last_activity: Utolsó aktivitás
   label_last_change_on: Utolsó módosítás a
-  label_last_changes: utolsó %{count} változások
-  label_last_login: Utolsó bejelentkezés
-  label_last_month: A múlt hónap
-  label_last_n_days: az utolsó %{count} napokban
   label_last_week: múlt héten
-  label_latest_revision: Legutolsó változat
-  label_latest_revision_plural: Legutolsó változatok
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: LDAP-hitelesítés
   label_learn_more: További információ
   label_less_or_equal: "<="
   label_less_than_ago: kevesebb, nappal ezelött
@@ -4699,7 +4548,6 @@ hu:
   label_locale_based: Use default for user locale
   label_lock_user: Felhasználó zárolása
   label_locked: zárolt
-  label_logged_as: Bejelentkezve mint
   label_login: Bejelentkezés
   label_logout: Kijelentkezés
   label_main_menu: Oldalsó menü
@@ -4709,16 +4557,12 @@ hu:
   label_managed_repositories_vendor: Kezelt %{vendor} adattárak
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Maximális mérete
   label_me: Nekem
   label_member_all_admin: "(Összes jogosultság az admin állapot végett)"
-  label_member_new: Új tag
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Tagok
-  label_membership_added: Felhasználó hozzáadva
   label_membership_plural: Memberships
-  label_membership_updated: Felhasználó frissítve
   label_menu: Menu
   label_menu_badge:
     alpha: alfa
@@ -4728,29 +4572,18 @@ hu:
   label_message: Üzenet
   label_message_last: Utolsó üzenet
   label_message_plural: Üzenetek
-  label_message_posted: Üzenet hozzáadva
   label_minute_plural: percek
-  label_missing_api_access_key: Hiányzó access API-kulcs
-  label_missing_feeds_access_key: Hiányzó RSS hozzáférési kulcs
   label_missing_or_hidden_custom_option: "(hiányzó érték vagy a hozzáférési jogosultságok hiánya)\n"
-  label_modification: "%{count} változás"
   label_modified: módosított
   label_module_plural: Modulok
-  label_modules: Modulok
-  label_modules_and_plugins: Modulok és kiegészítők
   label_month: Havi
-  label_months_from: hónaptól
   label_more: További
   label_more_information: További információ
   label_more_than_ago: több, nappal ezelőtt
   label_move_column_left: Oszlop mozgatása balra
   label_move_column_right: Oszlop mozgatása jobbra
-  label_move_work_package: A munkacsomag mozgatása
   label_my_account: Account settings
-  label_my_account_data: Az én fiók adataim
   label_my_activity: My activity
-  label_my_avatar: My avatar
-  label_my_queries: Az én egyéni lekérdezéseim
   label_my_security: Security
   label_my_time: My time
   label_name: Név
@@ -4758,14 +4591,10 @@ hu:
   label_new: Új
   label_new_features: 'Új funkciók:'
   label_new_statuses_allowed: Létrehozás engedélyezett az alábbi státuszokkal
-  label_news_added: Hírek hozzáadva
-  label_news_comment_added: Megjegyzés hozzáadása a hírekhet
   label_news_edit: Hírek szerkesztése
-  label_news_latest: Legfrissebb hírek
   label_news_new: Hír hozzáadása
   label_news_plural: Hírek
   label_news_singular: Hírek
-  label_news_view_all: Az összes hir megtekintése
   label_next: " Következő"
   label_next_day: Holnap
   label_next_month: Következő hónap
@@ -4781,8 +4610,6 @@ hu:
   label_no_time: Nincs naplózott idő
   label_nobody: senki sem
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: Egyik sem
@@ -4798,7 +4625,6 @@ hu:
   label_open: nyitva
   label_open_menu: Menü megnyitása
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: nyitott
   label_openproject_website: OpenProject honlap
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -4806,7 +4632,6 @@ hu:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: bármely
-  label_optional_description: Leírás
   label_options: Beállítások
   label_other: Egyéb
   label_overall_activity: Általános tevékenység
@@ -4825,24 +4650,19 @@ hu:
   label_password_rule_special: Különleges karakterek
   label_password_rule_uppercase: Nagybetű
   label_past: Múlt
-  label_path_encoding: Elérési út kódolás
   label_people: Személyek
   label_per_page: 'Oldalanként:'
   label_percent_complete: "%-ban kész"
   label_permissions: Jogosultságok
   label_permissions_report: Jogosultságok riportálása
-  label_personalize_page: A lap testreszabása
   label_placeholder_user_new: Új teszt felhasználó
   label_placeholder_user_plural: Teszt felhasználók
-  label_planning: Tervezés
-  label_please_login: Kérjük, jelentkezzen be
   label_plugins: Modulok
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: Megelőzi
   label_preferences: Tulajdonságok
-  label_preview: Előnézet
   label_preview_not_available: Preview not available
   label_previous: Korábbi
   label_previous_day: Tegnap
@@ -4863,60 +4683,39 @@ hu:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Projekt attribútumok
   label_project_attributes_plural: Projekt attribútumok
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: E-mail értesítéseket küld a projekt másolás során
-  label_project_count: A projektek teljes száma
-  label_project_custom_field_plural: Projekt attribútumok
-  label_project_default_type: Engedélyezi az üres típust
-  label_project_hide_details: Projekt részleteinek elrejtése
   label_project_hierarchy: Projekt-hierarchia
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Legújabb projektek
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Projekt listák
   label_project_mappings: Projektek
   label_project_new: Új projekt
   label_project_plural: Projektek
   label_project_settings: Projekt beállítások
-  label_project_show_details: Projekt részleteinek megjelenítése
   label_project_storage_plural: Tárterületek
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Minden projekt megtekintése
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: Projektek
-  label_public_projects: Nyilvános projektek
   label_punctuation: Punctuation
-  label_query_new: Új lekérdezés
-  label_query_plural: Egyéni lekérdezések
-  label_read: Olvassa el...
   label_read_documentation: Read documentation
   label_register: Új fiók létrehozása
-  label_register_with_developer: Regisztráljon mint fejlesztő
-  label_registered_on: Regisztrált
   label_related_work_packages: Kapcsolódó munkacsomagok
   label_relates: Kapcsolódó
   label_relates_to: Kapcsolódó
   label_relation_actions: Relation actions
   label_relation_delete: Kapcsolat törlése
   label_relation_edit: Edit relation
-  label_relation_new: Új kapcsolat
   label_release_notes: Kiadási megjegyzések
   label_remaining_work: Fennmaradó órák
   label_remove_column: Oszlop eltávolítása
-  label_remove_columns: Eltávolítja a kijelölt oszlopokat
   label_renamed: átnevez
   label_reply_plural: Válaszok
-  label_report: Jelentés
   label_report_bug: Hiba bejelentése
   label_report_plural: Jelentések
   label_reported_work_packages: A magamhoz rendelt munkacsomagok legutóbbi változásai
-  label_reporting: Jelentés
-  label_reporting_plural: Jelentések
   label_repository: Csomagtároló
   label_repository_plural: Csomagtárolók
-  label_repository_remove: Remove repository
-  label_repository_root: Tároló gyökérkönyvtára
   label_request_submission: Request submission
   label_required: kötelező
   label_required_disk_storage: Szükséges lemezterület
@@ -4928,8 +4727,6 @@ hu:
   label_revision_plural: Felülvizsgálatok
   label_roadmap: Ütemterv
   label_roadmap_due_in: Lejáróban %{value}
-  label_roadmap_edit: Ütemterv %{name} szerkesztése
-  label_roadmap_no_work_packages: Ezen verzióhoz nincsenek feladatcsoportok
   label_roadmap_overdue: "%{value} késésben"
   label_role_and_permissions: Szerepkörök és engedélyek
   label_role_grantable: Grantable role
@@ -4939,7 +4736,6 @@ hu:
   label_role_search: Szerep hozzárendelése az új tagokhoz
   label_role_type: Típus
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: Keresés
@@ -4968,8 +4764,6 @@ hu:
   label_sorted_by: rendezve %{value} szerint
   label_spent_time: Eltöltött idő
   label_stack: Stack
-  label_start_to_end: elejétől a végéig
-  label_start_to_start: elejétől az elejéig
   label_starts_with: starts with
   label_statistics: Statisztika
   label_status: Állapot
@@ -4984,23 +4778,17 @@ hu:
   label_subproject: Alprojekt
   label_subproject_add: Add subproject
   label_subproject_plural: Alprojektek
-  label_subtask_plural: Altevékenységek
   label_summary: Összegzés
   label_system: Rendszer
   label_system_or_language_default: Use system or language based default
   label_system_settings: Rendszerbeállítások
-  label_system_storage: Tároló információ
   label_table_of_contents: Tartalomjegyzék
   label_tag: Cimke
-  label_team_planner: Team Planner
   label_template: Sablon
   label_templates: Templates
   label_text: Hosszú szöveg
-  label_this_month: Ebben a hónapban
   label_this_week: ezen a héten
-  label_this_year: Ebben az évben
   label_time: Idő
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: Eltöltött idő
   label_timer_since: Elkezdődött %{time}-kor
   label_title: Cím
@@ -5010,7 +4798,6 @@ hu:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Ma
-  label_token_version: Token Version
   label_top_menu: Felső menü
   label_topic_plural: Témakörök
   label_total: Össszesen
@@ -5019,14 +4806,10 @@ hu:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Új típus
   label_type_plural: Típus
-  label_ui: Felhasználói felület
   label_upcoming: Közelgő
   label_updated_time: Ezelőtt frissített %{value}
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Frissítve %{author} %{age} ezelőtt
   label_upgrade_guides: Frissítési útmutatók
-  label_used_by: Által használt
-  label_used_by_types: Használt típusok szerint
   label_used_in_projects: Használt projektek szerint
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Felhasználók és jogok
@@ -5056,47 +4839,29 @@ hu:
   label_view_all_revisions: Az összes módosítás megtekintése
   label_view_diff: A különbségek megtekintése
   label_view_mode_switcher: Nézet módosítása
-  label_view_revisions: A változtatások megtekintése
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Megfigyelt munkacsomagok
   label_week: Hét
   label_weighted_item_list: Weighted list
   label_what_is_this: Mi ez?
   label_widget_new: New widget
-  label_wiki_content_added: Wiki oldal hozzáadva
-  label_wiki_content_updated: Wiki oldal frissítve
   label_wiki_dont_show_menu_item: Nem mutasd meg ezt a wikioldalt a projekt navigáció közben
-  label_wiki_edit: Wiki szerkesztés
   label_wiki_edit_plural: Wiki szerkesztések
-  label_wiki_navigation: Wiki navigáció
-  label_wiki_page_attachments: Wiki oldal mellékletek
   label_wiki_page_id: Wiki oldal azonosító
   label_wiki_page_plural: Wiki oldalak
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Megjeleníti az almenüpont feladatainak "Tartalomjegyzékét"
   label_wiki_show_menu_item: Megjeleníti mint menüpont a projekt navigációban
-  label_wiki_show_new_page_link: Almenüpont megjelenítése " új gyermekoldal létrehozása"
-  label_wiki_start: Kezdő oldal
   label_wiki_toc: Tartalomjegyzék
   label_wiki_toc_empty: A tartalomjegyzék üres, mivel nincs címsor.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Munka
   label_work_package: Feladatcsoport
-  label_work_package_attachments: Munkacsomag mellékletek
   label_work_package_category_new: Új kategória
   label_work_package_category_plural: Munkacsomag kategóriák
   label_work_package_comments: Work package comments
-  label_work_package_edit: Munkacsomag %{name} szerkesztése
-  label_work_package_hierarchy: Feladatcsoport hierarchia
   label_work_package_new: Új munkacsomag
   label_work_package_plural: Munkacsomagok
   label_work_package_status_new: Új állapot
-  label_work_package_status_plural: A munkacsomag állapotai
-  label_work_package_tracking: A munkacsomag nyomon követése
   label_work_package_types: Munkacsomag típusok
-  label_work_package_view_all: Minden munkacsomag megtekintése
-  label_workflow: Munkafolyamat
   label_workflow_copy: Copy workflow
   label_workflow_plural: A munkafolyamatok
   label_workflow_summary: Workflow summary
@@ -5237,7 +5002,6 @@ hu:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: Hiba a makro %{macro_name} végrehajtásában
-  macro_unavailable: A %{macro_name} makró nem jeleníthető meg.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5358,7 +5122,6 @@ hu:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Az előző kulcs elavult.
   mail_body_backup_token_reset_admin_info: 'A (z) "%{user}" felhasználó biztonsági mentési kulcsa alaphelyzetbe állítva.
 
     '
@@ -5367,7 +5130,6 @@ hu:
 
     '
   mail_body_backup_waiting_period: A visszaállítási kulcs még %{hours} óráig érvényes.
-  mail_body_group_reminder: 'A "%{group}" csoporthoz rendelt %{count} feladat határidős az elkövetkező %{days} napban:'
   mail_body_incoming_email_error: Az OpenProjectnek küldött e-mailt nem sikerült feldolgozni.
   mail_body_incoming_email_error_in_reply_to: "%{received_at} %{from_email} írta"
   mail_body_incoming_email_error_logs: Naplók
@@ -5384,7 +5146,6 @@ hu:
     <br />
     Ha további kérdései vannak, tekintse meg dokumentációnkat (%{documentation_link}), vagy forduljon rendszergazdájához.
   mail_body_register_user: Kedves %{name},
-  mail_body_reminder: 'Ön rendelt  %{count} munkacsomag(ok) a következő  %{days}  napokon esedékesek:'
   mail_body_wiki_page_added: A '%{id}' wiki oldal hozzáadva %{author} által.
   mail_body_wiki_page_updated: A '%{id}' wiki oldal frissítve %{author} által.
   mail_member_added_project:
@@ -5735,8 +5496,6 @@ hu:
   noscript_learn_more: További információ
   note: Szöveg
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Nincs előnézet
-  notice_accessibility_mode: A kisegítő lehetőségek mód bekapcsolható a [felhasználói fiók beállításaiban](url).
   notice_account_activated: A fiók aktiválva van. Most már bejelentkezhet.
   notice_account_already_activated: A fiók már aktiválva van.
   notice_account_invalid_credentials: Érvénytelen felhasználónév vagy jelszó
@@ -5753,7 +5512,6 @@ hu:
   notice_account_pending: A hozzáférésed létrejött, és most rendszergazdai jóváhagyásra vár.
   notice_account_register_done: Fiók létrehozása sikeresen megtörtént. A fiók aktiválásához kattintson az emilben kapott linkre.
   notice_account_registered_and_logged_in: Üdvözöljük a fiókja aktiválva van. Most bejelentkezhet.
-  notice_account_unknown_email: Ismeretlen felhasználó.
   notice_account_update_failed: A felhasználói beállítások nem menthetők. Kérem, vessen egy pillantást a fiók oldalra.
   notice_account_updated: A hozzáférési adatok sikeresen frissítve.
   notice_account_wrong_password: Hibás jelszó
@@ -5770,8 +5528,6 @@ hu:
   notice_deletion_scheduled: A törlés ütemezett és aszinkron módon történik.
   notice_email_error: Egy hiba az email küldése közben (%{value})
   notice_email_sent: Egy email elküldve %{value}
-  notice_failed_to_save_members: 'Nem sikerült menteni a tag(ok)at: %{errors}.'
-  notice_failed_to_save_work_packages: 'Nem sikerült menteni a %{count} munkacsomag(ok)a %{total} kiválasztott: %{ids}.'
   notice_file_not_found: Az elérni kivánt oldal nem létezik, vagy már eltávolították.
   notice_forced_logout: Automatikusan kijelentkezett %{ttl_time} perc inaktivitás után.
   notice_internal_server_error: Az elérni kivánt oldalon hiba történt. Ha továbbra is problémákat tapasztal, kérem forduljon a %{app_title} rendszergazdához segítségért.
@@ -5783,7 +5539,6 @@ hu:
   notice_locking_conflict_warning: Ezt az oldalt valaki más frissítette. Ha nem szeretnéd elveszíteni a szerkesztéseidet, másold le őket a számítógépedre, majd frissítsd az oldalt a frissített változat megtekintéséhez.
   notice_logged_out: Kijelentkeztél.
   notice_member_added: Hozzáadva %{name} projekthez.
-  notice_member_deleted: "%{user} felhasználó el lett távolítva a projektből és törölve lett."
   notice_member_removed: "%{user} eltávolítva a projektből."
   notice_members_added: "%{number} felhasználó hozzáadva a projekthez."
   notice_no_principals_found: Nincs találat.
@@ -5795,7 +5550,6 @@ hu:
   notice_principals_found_single: |-
     Egyetlen találat van.
     A Tab billentyű megnyomásával ugrik rá a fókusz.
-  notice_project_not_deleted: A projekt nem lett törölve.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: Az %{address} SMTP-cím nem biztonságos. Kérjük, vegye fel a fehérlistára a %{env_name} környezeti változó segítségével.
@@ -6302,7 +6056,6 @@ hu:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'A Te %{key_name} is: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6866,7 +6619,6 @@ hu:
   scheduling:
     automatic: automatára állítás
     manual: manuálisra állítás
-  search_input_placeholder: Keresés ...
   setting_accessibility_mode_for_anonymous: Engedélyezi a kisegítő módot a névtelen felhasználók számára
   setting_activity_days_default: Ennyi nap megjelenítése a projekttevékenységekben
   setting_after_first_login_redirect_url: First login redirect
@@ -7480,15 +7232,11 @@ hu:
     array:
       sentence_connector: és
       skip_last_comma: hamis
-  text_access_token_hint: Hozzáférés tokennel lehetővé teszi, hogy külső alkalmazások hozzáférhessenek az OpenProject forrásaihoz.
   text_analyze: 'További elemzése: %{subject}'
   text_are_you_sure: Biztos vagy benne?
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: Törli a feladatcsoportot és minden hozzá tartozó gyermek feladatcsoportot?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Hozzárendelés projekthez
-  text_caracters_maximum: legfeljebb %{count} hosszúságú karakter lehet.
   text_caracters_minimum: Legalább %{count} karakter hosszúnak kell lennie.
   text_comma_separated: Többszörös érték megengedett (vesszővel elválasztva).
   text_comment_wiki_page: 'Megjegyzés a wiki oldalhoz: %{page}'
@@ -7513,22 +7261,14 @@ hu:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'Egyéni mezők használatakor: tartsa szem előtt, hogy az egyéni mezőket minden projektben külön aktiválni kell.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Az egyéni mezőket feladatcsoport típusonként és projektenként egyenként aktiválni kell.
 
     '
-  text_custom_field_possible_values_info: Az egyes értékek külön sorban
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Az adatbázis lehetővé teszi a TSVector (opcionális)
   text_default_administrator_account_changed: Az alapértelmezett rendszergazdai fiók megváltozott
-  text_default_encoding: 'Alapértelmezett érték: UTF-8'
   text_destroy: Törlés
   text_destroy_what_to_do: Mit szeretne tenni?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7543,19 +7283,14 @@ hu:
   text_form_configuration: 'Testreszabhatja, hogy mely mezők jelenjenek meg a munkacsomag űrlapjánál. A mezőket szabadon csoportosíthatja, hogy kellően tükrözze a problémakör igényeit.
 
     '
-  text_form_configuration_required_attribute: Attribútum megjelölve, így mindig látszik
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Egyszerű szöveg
-  text_git_repo_example: a rövid és a helyi csomag tároló (pl. /gitrepo, c:\gitrepo)
   text_hint_date_format: Adjon meg egy dátumot éééé-hh-nn formájában Más formátumok nem megfelelő dátumot eredményezhetnek.
   text_hint_disable_with_0: 'Megjegyzés: 0-val kikapcsol'
-  text_hours_between: "%{min} és %{max} óra között."
-  text_journal_added: "%{label} %{value} hozzáadva"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} frissítve"
   text_journal_changed_plain: "%{label} megváltozott %{old} %{linebreak}-tól %{new} -ig"
   text_journal_changed_with_diff: "%{label} megváltozott (%{link})"
   text_journal_deleted: "%{label} törölve (%{old})"
@@ -7570,30 +7305,17 @@ hu:
   text_journal_set_to: "%{label} beállított %{value}"
   text_journal_set_with_diff: "%{label} beállított (%{link})"
   text_latest_note: 'Az utolsó megjegyzés: %{note}'
-  text_length_between: "%{min} és %{max} karakter közötti hosszúságú."
   text_line_separated: A többszörös érték adás megengedett (minden érték külön sorban).
-  text_load_default_configuration: Az alapértelmezett konfiguráció betöltése
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Nincs hozzáférési token, amely konfigurálható.
-  text_no_configuration_data: Szerepkörök, típusok, a feladatcsoport állapotok és a munkafolyamatok nincsenek beállítva. Erősen ajánlott, az alapértelmezett konfiguráció betöltése. Akkor képes lesz arra, hogy módosítsa.
   text_no_notes: Ehhez a munkacsomaghoz nincsenek megjegyzések.
   text_no_roles_defined: Nincsenek szerepkörök meghatározva.
   text_notice_security_badge_displayed_html: 'Megjegyzés: ha engedélyezve van, akkor a telepítési állapotot jelző jelvény jelenik meg a <a href="%{information_panel_path}">%{information_panel_label} </a> adminisztrációs panelen és a kezdőlapon. Csak a rendszergazdák számára jelenik meg. <br/> A jelvény ellenőrzi az aktuális OpenProject verziót a hivatalos OpenProject kiadási adatbázishoz képest, hogy figyelmeztesse Önt minden frissítésre vagy ismert biztonsági résre. Ha többet szeretne megtudni arról, hogy mit tartalmaz az ellenőrzés, milyen adatokra van szükség az elérhető frissítésekhez, és hogyan tilthatja le ezt az ellenőrzést, keresse fel a <a href="%{more_info_url}"> konfigurációs dokumentációt </a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Megjegyzés: Az oldalanként több mint 100 elem megjelenítésekor az oldal betöltési ideje  növekedhet.'
-  text_own_membership_delete_confirmation: Értesítem arról, hogy eltávolít néhány vagy az összes jogosultságot, és ezt követően már nem lehet szerkeszteni ezt a projektet. Biztosan folytatni kívánja?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Plugin eszközök könyvtára írható
-  text_powered_by: Készítette %{link}
-  text_project_custom_field_html: 'Az Enterprise kiadás a következő kiegészítőket biztosítja a projektek egyéni mezőihez: <br> <ul> <li><b>Adjon hozzá egyéni mezőket a projektekhez a Projektlistában, hogy létrehozhasson egy projektportfólió-nézetet</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Csak kisbetű (a-z), számok, kötőjelek és aláhúzásjelek van engedélyezve, és kisbetűvel kell kezdődnie.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'A munkacsomag ismételt hozzárendelése:'
   text_regexp_multiline: A reguláris kifejezés többsoros módban legyen alkalmazva. pld. ^---\s+
@@ -7603,34 +7325,21 @@ hu:
   text_status_changed_by_changeset: A %{value} commit-ban hozzáadva.
   text_table_difference_description: Ebben a táblázatban látható az egyszeri %{entries}. Megtekintheti a két bejegyzés közötti különbséget azáltal, hogy először kiválasztja a megfelelő jelölőnégyzeteket a táblázatban. A táblázat alatti gombra kattintva a különbségek jelennek meg.
   text_time_logged_by_changeset: A %{value} commit-ban hozzáadva.
-  text_tip_work_package_begin_day: ezen a napon kezdődik a feladatcsoport
-  text_tip_work_package_begin_end_day: Ezen a napon kezdődik és zárodik a feladatcsoport
-  text_tip_work_package_end_day: ezen a napon zárul a feladatcsoport
-  text_type_no_workflow: Nincs munkafolyamat meghatározva ehhez a típushoz
-  text_unallowed_characters: Nem engedélyezett karakterek
   text_user_invited: A felhasználót meghívták és a regisztráció folyamatban van.
   text_user_wrote: "%{value} írta:"
-  text_warn_on_leaving_unsaved: A  feladatcsoport  nem mentett szöveget tartalmaz, ami elveszik ha elhagyod ezt az oldalt.
-  text_wiki_destroy_confirmation: Biztosan törli ezt a wikit és annak tartalmát?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: A gyermek oldalak és azok aloldalainak törlése
   text_wiki_page_destroy_question: Ez az oldal  %{descendants} gyermek oldalakkal és aloldalakkal rendelkezik. Mit akarsz csinálni?
   text_wiki_page_nullify_children: Megtartani a gyermek oldalakat mint fő oldalakat
   text_wiki_page_reassign_children: Gyermekoldalak ismételt hozzárendelése ehhez a szülő oldalhoz
-  text_work_package_added: feladatcsoport %{id} jelentés %{author} által készítve.
   text_work_package_category_destroy_assignments: Távolítsa el kategória hozzárendeléseket
   text_work_package_category_destroy_question: Egyes feladatcsoportok (%{count}) ehhez a kategóriához vannak társítva. Mit akarsz csinálni?
   text_work_package_category_reassign_to: A feladatcsoport ismételt hozzárendelése ehhez a kategóriához
-  text_work_package_updated: feladatcsoport %{id} jelentés %{author} által készitve.
   text_work_package_watcher_added: Hozzá lett adva megfigyelőként a %{id} munkacsomaghoz %{watcher_changer} által.
   text_work_package_watcher_removed: El lett távolítva a %{id} munkacsomag megfigyelői közül %{watcher_changer} által.
-  text_work_packages_destroy_confirmation: Biztosan törli a kijelölt feladatcsoportot?
   text_work_packages_ref_in_commit_messages: Viszonyítandó és elintézendő feladatcsoportok a véglegesítési üzenetekben
-  text_workflow_edit: Válassza ki a szerepkört, és a típust a munkafolyamat szerkesztéséhez
   text_wrote: wrote
-  text_zoom_in: Nagyítás
-  text_zoom_out: Kicsinyítés
   themes:
     dark: Dark
     light: Világos
@@ -7651,7 +7360,6 @@ hu:
     show: Mutasd az időkeretet
     start: ettől
   title_enterprise_upgrade: Frissítés további felhasználók feloldásához.
-  title_remove_and_delete_user: Távolítsa el a meghívott felhasználót a projektből, és törölje őt.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8318,7 +8026,6 @@ hu:
       no_results_title_text: Jelenleg nincsenek ehhez a verzióhoz hozzárendelt feladatcsoportok.
       work_packages_in_archived_projects: A verzió megosztásra kerül az archivált projektekkel, amelyekhez még mindig vannak ehhez a verzióhoz rendelt munkacsomagok. Ezek számításba kerülnek, de nem jelennek meg a kapcsolódó nézetekben.
   warning: Figyelem
-  warning_attachments_not_saved: "%{count} fájl nem menthető."
   warning_bar:
     hostname_mismatch:
       text_html: 'Az alkalmazás fut a gazdagépnév beállításával <code>%{set_hostname} </code> -ra állítva, de a kérelem <code>%{actual_hostname} </code> gazdagépnév. Ez hibákat eredményez! Lépjen a <a href="%{setting_path}"> Rendszerbeállítások </a> pontra, és javítsa ki a "Gazdagép neve" beállítást.
@@ -8333,7 +8040,6 @@ hu:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     Az aktiváló e-mail lejárt. Új levelet küldtünk Önnek %{email} részére.
     Kérjük, kattintson a belsejében lévő linkre a fiók aktiválásához.
@@ -8355,7 +8061,6 @@ hu:
       '
     print_hint: Ez a wiki oldal tartalmát fogja kinyomtatni navigációs sávok nélkül.
   wiki_menu_item_delete_not_permitted: A wiki menüpontjában egyetlen wiki oldalt nem lehet törölni.
-  wiki_menu_item_for: Wikipage "%{title}" menüeleme
   wiki_menu_item_new_main_item_explanation: 'Csak a fő wiki menüelemet törölted. Most ki kell választani egy wiki oldalt, amelyre egy új fő menüelem jön létre. Ha törli a wiki oldalakat a projekt adminisztrátor tudja letiltani a wiki modult.
 
     '

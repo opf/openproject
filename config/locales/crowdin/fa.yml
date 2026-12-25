@@ -2862,11 +2862,9 @@ fa:
   button_add_item_above: افزودن مقدار در بالا
   button_add_item_below: افزودن مقدار در پایین
   button_add_member: افزودن عضو
-  button_add_menu_entry: افزودن آیتم منو
   button_add_non_working_time: مرخصی
   button_add_sub_item: افزودن زیرمورد
   button_add_sub_value: افزودن زیرمقدار
-  button_add_watcher: افزودن دنبال‌کننده
   button_all_filters: همه فیلترها
   button_annotate: حاشیه‌نویسی
   button_apply: درخواست
@@ -2880,12 +2878,10 @@ fa:
   button_change_password: تغییر رمز عبور
   button_check_all: بررسی همه
   button_clear: پاکسازی
-  button_click_to_reveal: برای نمایش کلیک کنید
   button_close: بستن
   button_collapse_all: بستن همه
   button_complete: تکمیل
   button_configure: ویرایش
-  button_configure_menu_entry: پیکربندی آیتم منو
   button_confirm: تأیید
   button_continue: ادامه
   button_copy: کپی
@@ -2896,9 +2892,7 @@ fa:
   button_decline: ردکردن
   button_delete: حذف
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: حذف آیتم های منو
   button_delete_permanently: حذف دائمی
-  button_delete_watcher: حذف دنبال‌کننده %{name}
   button_disable: غیرفعال‌کردن
   button_download: دریافت
   button_download_item: Download %{item}
@@ -2911,10 +2905,7 @@ fa:
   button_enable: فعال‌کردن
   button_expand_all: باز کردن همه
   button_favorite: افزودن به موارد دلخواه
-  button_filter: فیلتر
   button_finish_setup: پایان راه‌اندازی
-  button_generate: تولید
-  button_list: لیست
   button_lock: قفل کردن
   button_login: ورود
   button_manage_menu_entry: پیکربندی وسایل منو
@@ -2924,7 +2915,6 @@ fa:
   button_next: بعدی
   button_print: چاپ کردن
   button_publish: عمومی‌کردن
-  button_quote: نقل قول
   button_remove: حذف
   button_remove_member: حذف عضو
   button_remove_member_and_shares: حذف عضو و اشتراک‌ها
@@ -2942,7 +2932,6 @@ fa:
   button_rollback: برگرداندن به این نسخه
   button_save: ذخیره
   button_save_as: ذخیره به‌عنوان
-  button_save_back: ذخیره و بازگشت
   button_select: انتخاب
   button_set_reminder: تنظیم یادآوری
   button_show: نمایش
@@ -2958,7 +2947,6 @@ fa:
   button_unwatch: عدم دنبال
   button_update: به روز رسانی
   button_upgrade: ارتقا
-  button_upload: بارگذاری
   button_view: مشاهده
   button_view_shared_work_packages: مشاهده بسته‌های کاری اشتراک‌گذاری‌شده
   button_watch: نگاه کردن
@@ -3430,13 +3418,6 @@ fa:
       managed_heading: این کاربر قابل انتقال نیست
       managed_title: کاربر مدیریت‌شده توسط LDAP
       title: کاربر از قبل عضو یک واحد سازمانی است
-  description_active: فعال؟
-  description_attachment_toggle: نمایش/پنهان‌کردن پیوست‌ها
-  description_autocomplete: 'این فیلد از تکمیل خودکار استفاده می‌کند. هنگام تایپ عنوان بسته کاری، فهرستی از گزینه‌های ممکن نمایش داده می‌شود. با کلیدهای جهت بالا و پایین یکی را انتخاب کنید و با Tab یا Enter تأیید کنید. همچنین می‌توانید شماره بسته کاری را مستقیماً وارد کنید.
-
-    '
-  description_available_columns: ستون‌های موجود
-  description_category_reassign: انتخاب دسته‌بندی
   description_choose_project: پروژه‌ها
   description_compare_changeset_from: مقایسه از مجموعه‌تغییرات
   description_compare_changeset_to: مقایسه تا مجموعه‌تغییرات
@@ -3445,24 +3426,9 @@ fa:
   description_compare_version_from: مقایسه از نسخه
   description_compare_version_to: مقایسه تا نسخه
   description_current_position: 'شما اینجا هستید: '
-  description_date_from: تاریخ شروع را وارد کنید
-  description_date_to: تاریخ پایان را وارد کنید
-  description_enter_number: عدد را وارد کنید
-  description_enter_text: متن را وارد کنید
   description_filter: فیلتر
-  description_filter_toggle: نمایش/پنهان‌کردن فیلتر
   description_message_content: محتوای پیام
   description_my_project: شما عضو هستید
-  description_notes: یادداشت‌ها
-  description_parent_work_package: بسته کاری والدِ مورد فعلی
-  description_project_scope: دامنه جستجو
-  description_query_sort_criteria_attribute: ویژگی مرتب‌سازی
-  description_query_sort_criteria_direction: جهت مرتب‌سازی
-  description_search: فیلد جستجو
-  description_select_work_package: انتخاب بسته کاری
-  description_selected_columns: ستون‌های انتخاب‌شده
-  description_sub_work_package: زیر بسته کاری مورد فعلی
-  description_toc_toggle: نمایش/پنهان‌کردن فهرست مطالب
   description_wiki_subpages_reassign: انتخاب صفحه والد جدید
   direction: rtl
   doorkeeper:
@@ -3665,9 +3631,7 @@ fa:
       title: دوره آزمایشی Enterprise
   enumeration_activities: فعالیت‌های ثبت زمان
   enumeration_caption_order_changed: ترتیب با موفقیت تغییر کرد.
-  enumeration_could_not_be_moved: Enumeration قابل جابه‌جایی نبود.
   enumeration_default_value_caption: پیش‌فرض‌کردن این %{model}، %{model} پیش‌فرض قبلی را بازنویسی می‌کند.
-  enumeration_reported_project_statuses: وضعیت گزارش شده
   enumeration_work_package_priorities: اولویت‌های بسته کاری
   error_attribute_not_highlightable: 'ویژگی(های) غیرقابل برجسته‌سازی: %{attributes}'
   error_auth_source_sso_failed: مشکل در سامانه ورود مرکزی (SSO) برای کاربر '%{value}' به وجود آمد
@@ -3685,28 +3649,19 @@ fa:
   error_can_not_remove_type_from_project: حذف «%{name}» از پروژه «%{project}» ممکن نیست، زیرا هنوز توسط %{work_packages_link} استفاده می‌شود
   error_can_not_reopen_work_package_on_closed_version: بسته کاری تخصیص‌یافته به نسخه بسته را نمی‌توان دوباره باز کرد
   error_can_not_unarchive_project: 'این پروژه قابل خروج از بایگانی نیست: %{errors}'
-  error_check_user_and_role: لطفاً یک کاربر و یک نقش انتخاب کنید.
   error_code: خطای %{code}
-  error_color_could_not_be_saved: رنگ ذخیره نشد
   error_cookie_missing: Cookie مربوط به OpenProject وجود ندارد. لطفاً مطمئن شوید Cookieها فعال هستند، زیرا این برنامه بدون آن‌ها درست کار نمی‌کند.
-  error_custom_option_not_found: گزینه وجود ندارد.
   error_enterprise_activation_user_limit: حساب شما فعال نشد (سقف کاربران پر شده است). برای دریافت دسترسی با مدیر خود تماس بگیرید.
   error_enterprise_plan_needed: برای انجام این اقدام به طرح Enterprise %{plan} نیاز دارید.
-  error_enterprise_token_invalid_domain: نسخه Enterprise فعال نیست. دامنه توکن Enterprise شما (%{actual}) با Hostname سیستم (%{expected}) مطابقت ندارد.
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: حذف این ورودی ناموفق بود.
   error_in_dependent: 'خطا هنگام تغییر شیء وابسته: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'خطا هنگام ایجاد شیء وابسته: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: مورد به موقعیت درخواستی منتقل نشد. لطفاً صفحه را بارگذاری مجدد کرده و دوباره تلاش کنید.
-  error_invalid_selected_value: مقدار انتخاب‌شده نامعتبر است.
   error_journal_attribute_not_present: ژورنال شامل ویژگی %{attribute} نیست.
-  error_menu_item_not_created: آیتم منو اضافه نشد
-  error_menu_item_not_saved: آیتم منو ذخیره نشد
   error_migrations_are_pending: نصب OpenProject شما Migrationهای پایگاه‌داده در انتظار دارد. احتمالاً در آخرین ارتقا اجرای Migrationها را از قلم انداخته‌اید. برای ارتقای صحیح نصب، راهنمای ارتقا را بررسی کنید.
   error_migrations_visit_upgrade_guides: مستندات راهنمای ارتقا را مشاهده کنید
   error_must_be_project_member: باید عضو پروژه باشد
-  error_no_default_work_package_status: هیچ وضعیت پیش‌فرضی برای بسته کاری تعریف نشده است. پیکربندی را بررسی کنید (به «مدیریت -> وضعیت‌های بسته کاری» بروید).
-  error_no_type_in_project: هیچ نوعی به این پروژه مرتبط نیست. لطفاً تنظیمات پروژه را بررسی کنید.
   error_omniauth_invalid_auth: اطلاعات احراز هویت بازگشتی از ارائه‌دهنده هویت نامعتبر بود. برای کمک بیشتر با مدیر تماس بگیرید.
   error_omniauth_provider_incomplete: در حال حاضر نمی‌توانید با %{provider} وارد شوید، زیرا پیکربندی این روش ورود کامل نشده است. لطفاً با مدیر سامانه تماس بگیرید.
   error_omniauth_registration_timed_out: ثبت‌نام از طریق ارائه‌دهنده احراز هویت خارجی Timeout شد. لطفاً دوباره تلاش کنید.
@@ -3728,7 +3683,6 @@ fa:
 
     '
   error_work_package_id_not_found: بسته کاری یافت نشد.
-  error_work_package_not_found_in_project: بسته کاری یافت نشد یا به این پروژه تعلق ندارد
   error_workflow_copy_source: لطفاً نوع منبع یا نقش را انتخاب کنید
   error_workflow_copy_target: لطفاً نوع(های) هدف و نقش(ها) را انتخاب کنید
   errors:
@@ -4035,11 +3989,9 @@ fa:
       started_html: شروع‌شده در %{time}
       view_work_package: مشاهده %{id}
       with_accepted_solution: دارای راه‌حل پذیرفته‌شده
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: خیر
   general_text_Yes: بله
   general_text_false: 'false'
@@ -4077,8 +4029,6 @@ fa:
       user_count: تعداد کاربران
     users:
       no_results_title_text: در حال حاضر هیچ کاربری عضو این گروه نیست.
-  gui_validation_error: ۱ خطا
-  gui_validation_error_plural: "%{count} خطا"
   header:
     project_select_component:
       all_projects: همه پروژه‌ها
@@ -4291,22 +4241,15 @@ fa:
       time_entry_activity: یک فعالیت غیرقابل مشاهده
       version: یک نسخه غیرقابل مشاهده
       work_package: یک بسته کاری غیرقابل مشاهده
-  label_accessibility: دسترس‌پذیری
   label_account: حساب
   label_actions: اقدام‌ها
   label_activate_user: کاربر فعال
   label_active: فعال
-  label_active_in_new_projects: فعال در پروژه های جدید
   label_activity: فعالیت
-  label_add_another_file: افزودن فایل دیگر
   label_add_column: افزودن ستون‌ها
-  label_add_columns: افزودن ستون‌های انتخاب‌شده
   label_add_edit_translations: افزودن و ویرایش ترجمه‌ها
-  label_add_note: افزودن یادداشت
   label_add_project: Add project
   label_add_projects: افزودن پروژه‌ها
-  label_add_related_work_packages: افزودن بسته‌های کاری مرتبط
-  label_add_subtask: افزودن زیرکار
   label_added: اضافه شد
   label_added_by: افزوده‌شده توسط %{author}
   label_added_by_on: افزوده‌شده توسط %{author} در %{date}
@@ -4319,36 +4262,21 @@ fa:
   label_ago: روز پیش
   label_all: همه
   label_all_open_wps: همه موارد باز
-  label_all_time: همه زمان‌ها
   label_all_uppercase: همه
-  label_all_words: همه واژه‌ها
-  label_always_visible: همیشه نمایش داده شود
-  label_angular: AngularJS
   label_announcement: اعلان
-  label_api_access_key: کلید دسترسی API
-  label_api_access_key_created_on: کلید دسترسی API، ایجادشده %{value} پیش
   label_api_access_key_type: API
   label_api_doc: مستندات API
-  label_app_modules: ماژول‌های %{app_title}
   label_applied_status: وضعیت اعمال‌شده
-  label_archive_project: بایگانی پروژه
   label_ascending: صعودی
-  label_assigned_to_me_work_packages: بسته‌های کاری تخصیص‌یافته به من
-  label_associated_revisions: Revisionهای مرتبط
   label_attachment_plural: پیوست‌ها
   label_attribute: ویژگی
   label_attribute_expand_text: متن کامل برای «%{attribute}»
-  label_attribute_plural: ویژگی‌ها
   label_authentication: احراز هویت
   label_auto_option: "(خودکار)"
   label_available_custom_fields_projects: پروژه‌های دارای فیلدهای سفارشی موجود
   label_available_global_roles: نقش‌های سراسری موجود
   label_available_project_attributes: ویژگی‌های پروژه موجود
-  label_available_project_forums: انجمن‌های موجود
   label_available_project_repositories: مخزن‌های موجود
-  label_available_project_versions: نسخه‌های موجود
-  label_available_project_work_package_categories: دسته‌بندی‌های بسته کاری موجود
-  label_available_project_work_package_types: نوع‌های بسته کاری موجود
   label_available_projects: پروژه‌های موجود
   label_backtrace: ردیابی پشته
   label_backup: پشتیبان‌گیری
@@ -4356,47 +4284,34 @@ fa:
   label_between: بین
   label_blocked_by: مسدودشده توسط
   label_blocks: مسدود می‌کند
-  label_blog: وبلاگ
-  label_board_plural: بردها
   label_boolean: بولی
   label_boolean_false: خیر است
   label_boolean_true: بله است
   label_branch: شاخه
-  label_browse: مرور
   label_builtin: داخلی
   label_bulk_edit_selected_work_packages: ویرایش گروهی بسته‌های کاری انتخاب‌شده
   label_bundled: "(همراه بسته)"
   label_calculated_value: مقدار محاسبه‌شده
   label_calendar: تقویم‌ها
-  label_calendar_show: نمایش تقویم
   label_calendar_subscriptions: اشتراک‌های تقویم
   label_calendars_and_dates: تقویم‌ها و تاریخ‌ها
   label_change_parent: تغییر والد
   label_change_password: تغییر گذرواژه
   label_change_plural: تغییرات
   label_change_properties: تغییر ویژگی‌ها
-  label_change_status: تغییر وضعیت
   label_change_status_of_user: 'وضعیت #{username} تغییر کرد'
-  label_change_view_all: مشاهده همه تغییرات
   label_changes_details: جزئیات همه تغییرات
   label_changeset_id: شناسه مجموعه تغییرات
   label_changeset_plural: مجموعه تغییرات
   label_changeset_versions: نسخه‌های مجموعه‌تغییرات
-  label_check_uncheck_all_in_column: انتخاب/لغو انتخاب همه در ستون
-  label_check_uncheck_all_in_row: انتخاب/لغو انتخاب همه در ردیف
   label_checked: انتخاب‌شده
-  label_child_element: عنصر فرزند
-  label_choices: انتخاب‌ها
   label_close_versions: بستن نسخه‌های تکمیل‌شده
   label_closed: بسته
   label_closed_work_packages: بسته
-  label_collapse: فرو ریختن
   label_collapsed_click_to_show: جمع‌شده. برای نمایش کلیک کنید
   label_color_plural: رنگ‌ها
   label_columns: ستون‌ها
-  label_comment_add: افزودن دیدگاه
   label_comment_added: دیدگاه اضافه شد
-  label_comment_delete: حذف دیدگاه‌ها
   label_comment_plural: دیدگاه‌ها
   label_commits_per_author: Commitها به تفکیک نویسنده
   label_commits_per_month: Commitها به تفکیک ماه
@@ -4404,7 +4319,6 @@ fa:
   label_committed_link: Revision %{revision_identifier} Commit شد
   label_completed: تکمیل‌شده
   label_configuration: پیکربندی
-  label_confirmation: تأیید
   label_consent_settings: رضایت کاربر
   label_constant_plural: ثابت‌ها
   label_contains: شامل
@@ -4413,9 +4327,6 @@ fa:
   label_continues_into_next_year: ادامه در سال بعد
   label_copied: کپی‌شده
   label_copy_project: کپی پروژه
-  label_copy_same_as_target: همانند هدف
-  label_copy_source: منبع
-  label_copy_target: هدف
   label_copy_workflow_from: کپی گردش‌کار از
   label_copy_workflow_from_role: کپی به نقش‌های دیگر
   label_core_build: Build هسته
@@ -4423,7 +4334,6 @@ fa:
   label_created_by: ایجادشده توسط %{user}
   label_criteria: معیارها
   label_current_status: وضعیت فعلی
-  label_current_version: نسخه فعلی
   label_custom_comment: دیدگاه %{name}
   label_custom_export_cover: پس‌زمینه جلد
   label_custom_export_cover_text_color: رنگ متن روی پس‌زمینه جلد
@@ -4435,35 +4345,25 @@ fa:
   label_custom_export_font_regular: معمولی
   label_custom_export_footer: تصویر پانوشت
   label_custom_export_logo: لوگو
-  label_custom_favicon: Favicon سفارشی
   label_custom_field_add_no_form: افزودن این فیلد به یک فرم
-  label_custom_field_default_type: نوع خالی
   label_custom_field_new: فیلد سفارشی جدید
   label_custom_field_plural: فیلدهای سفارشی
   label_custom_field_values_all: همه فیلدهای سفارشی
   label_custom_field_values_customizable: قابل سفارشی‌سازی در این پروژه
   label_custom_field_values_customized: سفارشی‌شده در این پروژه
   label_custom_field_values_uniform: مقادیر یکسان در همه پروژه‌ها
-  label_custom_pdf_export_settings: تنظیمات سفارشی خروجی PDF
   label_custom_style: طراحی
   label_custom_style_description: ظاهر OpenProject را با انتخاب پوسته، رنگ‌های پیش‌فرض برنامه و ظاهر خروجی‌ها مطابق سلیقه خود تنظیم کنید.
-  label_custom_touch_icon: Touch Icon سفارشی
   label_custom_value_no_longer_available: "(مقدار دیگر در دسترس نیست)"
-  label_dashboard: داشبورد
   label_database_version: نسخه PostgreSQL
   label_date: تاریخ
   label_date_and_time: تاریخ و زمان
   label_date_and_time_formats: قالب‌های تاریخ و ساعت
-  label_date_from: از
   label_date_from_to: از %{start} تا %{end}
-  label_date_to: تا
   label_dates: تاریخ‌ها
   label_day: روز
   label_day_plural: روز
   label_default: پیش‌فرض
-  label_defaults: پیش‌فرض‌ها
-  label_delete: حذف
-  label_delete_project: حذف پروژه
   label_delete_user: حذف کاربر
   label_deleted: حذف‌شده
   label_deleted_category: "(دسته‌بندی حذف‌شده)"
@@ -4486,12 +4386,6 @@ fa:
   label_digital_accessibility: دسترس‌پذیری دیجیتال (DE)
   label_disabled: غیرفعال
   label_disabled_uppercase: غیرفعال
-  label_display: نمایش
-  label_display_per_page: 'در هر صفحه: %{value}'
-  label_display_used_statuses_only: فقط وضعیت‌هایی را نمایش دهید که توسط این نوع استفاده می‌شوند
-  label_download: "%{count} دانلود"
-  label_download_plural: "%{count} دانلود"
-  label_downloads_abbr: دانلود
   label_duplicate: تکثیر
   label_duplicated_by: تکثیرشده توسط
   label_duplicates: تکثیر می‌کند
@@ -4499,46 +4393,29 @@ fa:
   label_edit_x: 'ویرایش: %{x}'
   label_empty_element: "(خالی)"
   label_enable_multi_select: تغییر حالت چندانتخابی
-  label_enabled_project_activities: فعالیت‌های ثبت زمان فعال
-  label_enabled_project_custom_fields: فیلدهای سفارشی فعال
-  label_enabled_project_modules: ماژول‌های فعال
   label_end_date: تاریخ پایان
-  label_end_to_end: پایان به پایان
-  label_end_to_start: پایان به شروع
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} کاربر فعال رزروشده"
   label_enterprise_edition: نسخه Enterprise
   label_enterprise_support: پشتیبانی Enterprise
   label_enumeration_new: مقدار Enumeration جدید
-  label_enumeration_value: مقدار Enumeration
-  label_enumerations: Enumerationها
-  label_environment: محیط
   label_equals: است
   label_equals_with_descendants: هرکدام همراه فرزندان است
   label_estimates_and_progress: برآوردها و پیشرفت
   label_everywhere: همه‌جا
   label_example: نمونه
-  label_expand: بازکردن
   label_expanded_click_to_collapse: باز شده است. برای جمع‌کردن کلیک کنید
   label_experimental: آزمایشی
   label_export_plural: خروجی‌ها
   label_export_to: 'همچنین در دسترس در:'
   label_external_links: پیوندهای خارجی
-  label_f_hour: "%{value} ساعت"
   label_f_hour_plural: "%{value} ساعت"
   label_favorite: موردعلاقه
-  label_feed_plural: Feedها
-  label_feeds_access_key: کلید دسترسی RSS
-  label_feeds_access_key_created_on: کلید دسترسی RSS، ایجادشده %{value} پیش
-  label_feeds_access_key_type: RSS
   label_file: فایل
-  label_file_plural: فایل‌ها
-  label_filter: فیلترها
   label_filter_add: افزودن فیلتر
   label_filter_any_name_attribute: ویژگی‌های نام
   label_filter_by_column: فیلتر بر اساس %{column}
   label_filter_plural: فیلترها
-  label_filters_toggle: نمایش/پنهان کردن فیلتر
   label_float: عدد اعشاری
   label_folder: پوشه
   label_follows: پس از
@@ -4546,14 +4423,9 @@ fa:
   label_formula: فرمول
   label_forum_new: انجمن جدید
   label_forum_plural: انجمن‌ها
-  label_forum_sticky: سنجاق‌شده
-  label_forums_locked: قفل‌شده
   label_function_plural: توابع
-  label_gantt_chart: نمودار گانت
   label_gantt_chart_plural: نمودارهای گانت
   label_general: عمومی
-  label_generate_key: تولید کلید
-  label_git_path: مسیر دایرکتوری .git
   label_global: عمومی
   label_global_modules: ماژول‌های سراسری
   label_global_roles: نقش‌های سراسری
@@ -4567,22 +4439,12 @@ fa:
   label_group_new: گروه جدید
   label_group_plural: گروه‌ها
   label_help: راهنما
-  label_here: اینجا
-  label_hide: پنهان‌کردن
   label_hierarchy: سلسله‌مراتب
   label_hierarchy_leaf: برگ سلسله‌مراتب
   label_history: تاریخچه
   label_home: خانه
   label_i_am_member: من عضو هستم
-  label_ical_access_key_description: توکن iCalendar «%{token_name}» برای «%{calendar_name}» در «%{project_name}»
-  label_ical_access_key_generation_hint: هنگام اشتراک در تقویم به‌طور خودکار تولید می‌شود.
-  label_ical_access_key_latest: آخرین
-  label_ical_access_key_not_present: توکن(های) iCalendar وجود ندارند.
-  label_ical_access_key_revoke: لغو
-  label_ical_access_key_type: iCalendar
   label_identifier: شناسه‌ها
-  label_ifc_model_plural: مدل‌های IFC
-  label_ifc_viewer: نمایشگر IFC
   label_import: واردکردن
   label_in: در
   label_in_less_than: کمتر از
@@ -4593,7 +4455,6 @@ fa:
   label_includes: شامل
   label_incoming_emails: ایمیل‌های ورودی
   label_incomplete: ناقص
-  label_index_by_date: فهرست بر اساس تاریخ
   label_index_by_title: فهرست بر اساس عنوان
   label_information: اطلاعات
   label_information_plural: اطلاعات
@@ -4606,28 +4467,16 @@ fa:
   label_internal: داخلی
   label_introduction_video: ویدیوی شروع کار
   label_invalid_file_type: این نوع فایل پشتیبانی نمی‌شود.
-  label_invitation: دعوت نامه
   label_invite_user: دعوت کاربر
   label_jira_import: مهاجرت‌دهنده Jira
   label_journal: ژورنال
-  label_journal_diff: مقایسه توضیحات
-  label_jump_to_a_project: رفتن به یک پروژه...
   label_keyword_plural: کلیدواژه‌ها
   label_label_plural: برچسب‌ها
-  label_language: زبان
   label_languages: زبان‌ها
-  label_last_activity: آخرین فعالیت
   label_last_change_on: آخرین تغییر در
-  label_last_changes: آخرین %{count} تغییر
-  label_last_login: آخرین ورود
-  label_last_month: ماه گذشته
-  label_last_n_days: "%{count} روز گذشته"
   label_last_week: هفته گذشته
-  label_latest_revision: آخرین Revision
-  label_latest_revision_plural: آخرین Revisionها
   label_ldap_auth_source_new: اتصال LDAP جدید
   label_ldap_auth_source_plural: اتصال‌های LDAP
-  label_ldap_authentication: احراز هویت LDAP
   label_learn_more: اطلاعات بیشتر
   label_less_or_equal: "<="
   label_less_than_ago: کمتر از چند روز پیش
@@ -4639,7 +4488,6 @@ fa:
   label_locale_based: استفاده از پیش‌فرض زبان کاربر
   label_lock_user: کاربر قفل شده
   label_locked: قفل‌شده
-  label_logged_as: واردشده به‌عنوان
   label_login: ورود
   label_logout: خروج
   label_main_menu: منوی کناری
@@ -4649,16 +4497,12 @@ fa:
   label_managed_repositories_vendor: مخازن %{vendor} مدیریت‌شده
   label_mapping_for: 'نگاشت برای: %{attribute}'
   label_markdown_version: نسخه Markdown
-  label_max_size: حداکثر اندازه
   label_me: من
   label_member_all_admin: "(همه نقش‌ها به‌دلیل وضعیت مدیر)"
-  label_member_new: عضو جدید
   label_member_of_group: عضو گروه
   label_member_of_project: عضو پروژه
   label_member_plural: اعضا
-  label_membership_added: عضو اضافه شد
   label_membership_plural: عضویت‌ها
-  label_membership_updated: عضو به‌روزرسانی شد
   label_menu: منو
   label_menu_badge:
     alpha: آلفا
@@ -4668,29 +4512,18 @@ fa:
   label_message: پیام
   label_message_last: آخرین پیام
   label_message_plural: پیام‌ها
-  label_message_posted: پیام اضافه شد
   label_minute_plural: دقیقه
-  label_missing_api_access_key: کلید دسترسی API وجود ندارد
-  label_missing_feeds_access_key: کلید دسترسی RSS وجود ندارد
   label_missing_or_hidden_custom_option: "(مقدار موجود نیست یا مجوز دسترسی ندارید)"
-  label_modification: "%{count} تغییر"
   label_modified: تغییرکرده
   label_module_plural: ماژول‌ها
-  label_modules: ماژول‌ها
-  label_modules_and_plugins: ماژول‌ها و Pluginها
   label_month: ماه
-  label_months_from: ماه از
   label_more: بیشتر
   label_more_information: اطلاعات بیشتر
   label_more_than_ago: بیش از چند روز پیش
   label_move_column_left: انتقال ستون به چپ
   label_move_column_right: انتقال ستون به راست
-  label_move_work_package: انتقال بسته کاری
   label_my_account: تنظیمات حساب
-  label_my_account_data: داده‌های حساب من
   label_my_activity: فعالیت من
-  label_my_avatar: آواتار من
-  label_my_queries: Queryهای سفارشی من
   label_my_security: امنیت
   label_my_time: زمان من
   label_name: نام
@@ -4698,14 +4531,10 @@ fa:
   label_new: جدید
   label_new_features: قابلیت‌های جدید
   label_new_statuses_allowed: وضعیت‌های جدید مجاز
-  label_news_added: خبر اضافه شد
-  label_news_comment_added: دیدگاه به یک خبر اضافه شد
   label_news_edit: ویرایش خبر
-  label_news_latest: آخرین اخبار
   label_news_new: افزودن خبر
   label_news_plural: اخبار
   label_news_singular: اخبار
-  label_news_view_all: مشاهده همه اخبار
   label_next: بعدی
   label_next_day: روز بعد
   label_next_month: ماه بعد
@@ -4721,8 +4550,6 @@ fa:
   label_no_time: زمانی ثبت نشده است
   label_nobody: هیچ‌کس
   label_non_working_days: تقویم دسترس‌پذیری
-  label_non_working_days_summary: خلاصه
-  label_non_working_days_with_count: روزهای غیرکاری (%{count})
   label_non_working_times_summary: خلاصه %{year}
   label_non_working_times_with_count: مرخصی %{year} (%{count})
   label_none: هیچ‌کدام
@@ -4738,7 +4565,6 @@ fa:
   label_open: باز
   label_open_menu: بازکردن منو
   label_open_work_packages: باز (برای انجام + در حال انجام)
-  label_open_work_packages_plural: باز
   label_openproject_website: وب‌سایت OpenProject
   label_operator_all: خالی نیست
   label_operator_equals_all: است (AND)
@@ -4746,7 +4572,6 @@ fa:
   label_operator_none: خالی است
   label_operator_plural: عملگرها
   label_operator_shared_with_user_any: هرکدام
-  label_optional_description: توضیحات
   label_options: گزینه‌ها
   label_other: سایر
   label_overall_activity: فعالیت کلی
@@ -4765,24 +4590,19 @@ fa:
   label_password_rule_special: نویسه‌های ویژه
   label_password_rule_uppercase: حروف بزرگ
   label_past: گذشته
-  label_path_encoding: Encoding مسیر
   label_people: افراد
   label_per_page: 'در هر صفحه:'
   label_percent_complete: "٪ تکمیل"
   label_permissions: مجوزها
   label_permissions_report: گزارش مجوزها
-  label_personalize_page: شخصی‌سازی این صفحه
   label_placeholder_user_new: کاربر جایگزین جدید
   label_placeholder_user_plural: کاربران جایگزین
-  label_planning: برنامه‌ریزی
-  label_please_login: لطفاً وارد شوید
   label_plugins: Pluginها
   label_portfolio: سبد پروژه
   label_portfolio_new: سبد پروژه جدید
   label_portfolio_plural: سبدهای پروژه
   label_precedes: پیش از
   label_preferences: تنظیمات شخصی
-  label_preview: پیش‌نمایش
   label_preview_not_available: پیش‌نمایش در دسترس نیست
   label_previous: قبلی
   label_previous_day: روز قبل
@@ -4803,60 +4623,39 @@ fa:
   label_project_attribute_manage_link: مدیریت ویژگی‌های پروژه
   label_project_attribute_plural: ویژگی‌های پروژه
   label_project_attributes_plural: ویژگی‌های پروژه
-  label_project_attributes_settings: تنظیمات ویژگی‌های پروژه
   label_project_copy_notifications: ارسال اعلان‌های ایمیلی هنگام کپی پروژه
-  label_project_count: تعداد کل پروژه‌ها
-  label_project_custom_field_plural: ویژگی‌های پروژه
-  label_project_default_type: اجازه نوع خالی
-  label_project_hide_details: پنهان کردن جزئیات پروژه
   label_project_hierarchy: سلسله‌مراتب پروژه
-  label_project_identifier: شناسه پروژه
   label_project_initiation_export_pdf: خروجی %{project_creation_name} به‌صورت PDF
-  label_project_latest: جدیدترین پروژه‌ها
   label_project_life_cycle: چرخه عمر پروژه
   label_project_list_plural: فهرست‌های پروژه
   label_project_mappings: پروژه‌ها
   label_project_new: پروژه جدید
   label_project_plural: پروژه‌ها
   label_project_settings: تنظیمات پروژه
-  label_project_show_details: نمایش جزئیات پروژه
   label_project_storage_plural: فضاهای ذخیره‌سازی فایل
   label_project_storage_project_folder: 'فضاهای ذخیره‌سازی فایل: پوشه‌های پروژه'
   label_project_view_all: مشاهده همه پروژه‌ها
   label_projects_disk_usage_information: "%{count} پروژه با استفاده از %{used_disk_space} فضای دیسک"
   label_projects_menu: پروژه‌ها
-  label_public_projects: پروژه‌های عمومی
   label_punctuation: علائم نگارشی
-  label_query_new: Query جدید
-  label_query_plural: Queryهای سفارشی
-  label_read: خواندن...
   label_read_documentation: خواندن مستندات
   label_register: ایجاد حساب جدید
-  label_register_with_developer: ثبت‌نام به‌عنوان توسعه‌دهنده
-  label_registered_on: ثبت‌نام‌شده در
   label_related_work_packages: بسته‌های کاری مرتبط
   label_relates: مرتبط با
   label_relates_to: مرتبط با
   label_relation_actions: اقدام‌های رابطه
   label_relation_delete: حذف رابطه
   label_relation_edit: ویرایش رابطه
-  label_relation_new: رابطه جدید
   label_release_notes: یادداشت‌های انتشار
   label_remaining_work: کار باقی‌مانده
   label_remove_column: حذف ستون
-  label_remove_columns: حذف ستون‌های انتخاب‌شده
   label_renamed: تغییرنام‌یافته
   label_reply_plural: پاسخ‌ها
-  label_report: گزارش
   label_report_bug: گزارش یک اشکال
   label_report_plural: گزارش‌ها
   label_reported_work_packages: بسته‌های کاری گزارش‌شده
-  label_reporting: گزارش‌دهی
-  label_reporting_plural: گزارش‌دهی‌ها
   label_repository: مخزن
   label_repository_plural: مخزن‌ها
-  label_repository_remove: حذف مخزن
-  label_repository_root: ریشه مخزن
   label_request_submission: ارسال درخواست
   label_required: الزامی
   label_required_disk_storage: فضای ذخیره‌سازی دیسک موردنیاز
@@ -4868,8 +4667,6 @@ fa:
   label_revision_plural: Revisionها
   label_roadmap: نقشه راه
   label_roadmap_due_in: سررسید در %{value}
-  label_roadmap_edit: ویرایش نقشه راه %{name}
-  label_roadmap_no_work_packages: برای این نسخه بسته کاری وجود ندارد
   label_roadmap_overdue: "%{value} تأخیر"
   label_role_and_permissions: نقش‌ها و مجوزها
   label_role_grantable: نقش قابل اعطا
@@ -4879,7 +4676,6 @@ fa:
   label_role_search: تخصیص نقش به اعضای جدید
   label_role_type: نوع
   label_schedule_and_availability: زمان‌بندی و دسترس‌پذیری
-  label_scm: SCM
   label_scroll_left: پیمایش به چپ
   label_scroll_right: پیمایش به راست
   label_search: جستجو
@@ -4908,8 +4704,6 @@ fa:
   label_sorted_by: مرتب‌شده بر اساس %{value}
   label_spent_time: زمان صرف‌شده
   label_stack: پشته
-  label_start_to_end: شروع به پایان
-  label_start_to_start: شروع به شروع
   label_starts_with: شروع می‌شود با
   label_statistics: آمار
   label_status: وضعیت
@@ -4924,23 +4718,17 @@ fa:
   label_subproject: زیرپروژه
   label_subproject_add: افزودن زیرپروژه
   label_subproject_plural: زیرپروژه‌ها
-  label_subtask_plural: زیرکارها
   label_summary: خلاصه
   label_system: سیستم
   label_system_or_language_default: استفاده از پیش‌فرض سامانه یا زبان
   label_system_settings: تنظیمات سیستم
-  label_system_storage: اطلاعات ذخیره‌سازی
   label_table_of_contents: فهرست مطالب
   label_tag: برچسب
-  label_team_planner: برنامه‌ریز تیم
   label_template: الگو
   label_templates: الگوها
   label_text: متن بلند
-  label_this_month: این ماه
   label_this_week: این هفته
-  label_this_year: امسال
   label_time: زمان
-  label_time_entry_activity_plural: فعالیت‌های زمان صرف‌شده
   label_time_entry_plural: زمان صرف‌شده
   label_timer_since: شروع شده از %{time}
   label_title: عنوان
@@ -4950,7 +4738,6 @@ fa:
   label_today_as_due_date: امروز را به‌عنوان تاریخ پایان انتخاب کنید.
   label_today_as_start_date: امروز را به‌عنوان تاریخ شروع انتخاب کنید.
   label_today_capitalized: امروز
-  label_token_version: نسخه توکن
   label_top_menu: منوی بالا
   label_topic_plural: موضوع‌ها
   label_total: کل
@@ -4959,14 +4746,10 @@ fa:
   label_total_user_non_working_times: روزهای غیرکاری شخصی
   label_type_new: نوع جدید
   label_type_plural: انواع
-  label_ui: رابط کاربری
   label_upcoming: پیشِ رو
   label_updated_time: به‌روزرسانی‌شده %{value} پیش
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: به‌روزرسانی‌شده توسط %{author}، %{age} پیش
   label_upgrade_guides: راهنماهای ارتقا
-  label_used_by: استفاده‌شده توسط
-  label_used_by_types: استفاده‌شده توسط نوع‌ها
   label_used_in_projects: استفاده‌شده در پروژه‌ها
   label_user_activity_html: فعالیت %{value}
   label_user_and_permission: کاربران و مجوزها
@@ -4996,47 +4779,29 @@ fa:
   label_view_all_revisions: مشاهده همه Revisionها
   label_view_diff: مشاهده تفاوت‌ها
   label_view_mode_switcher: تغییر نما
-  label_view_revisions: مشاهده Revisionها
-  label_view_x: 'نما: %{x}'
-  label_watched_work_packages: بسته‌های کاری دنبال‌شده
   label_week: هفته
   label_weighted_item_list: فهرست وزن‌دار
   label_what_is_this: این چیست؟
   label_widget_new: Widget جدید
-  label_wiki_content_added: صفحه Wiki اضافه شد
-  label_wiki_content_updated: صفحه Wiki به‌روزرسانی شد
   label_wiki_dont_show_menu_item: این صفحه Wiki را در پیمایش پروژه نمایش نده
-  label_wiki_edit: ویرایش Wiki
   label_wiki_edit_plural: ویرایش‌های Wiki
-  label_wiki_navigation: پیمایش Wiki
-  label_wiki_page_attachments: پیوست صفحه ویکی
   label_wiki_page_id: شناسه صفحه Wiki
   label_wiki_page_plural: صفحه‌های Wiki
   label_wiki_page_versions: نسخه‌های صفحه ویکی
-  label_wiki_show_index_page_link: نمایش زیرآیتم منو «فهرست مطالب»
   label_wiki_show_menu_item: نمایش به‌عنوان آیتم منو در پیمایش پروژه
-  label_wiki_show_new_page_link: نمایش زیرآیتم منو «ایجاد صفحه فرزند جدید»
-  label_wiki_start: صفحه شروع
   label_wiki_toc: فهرست مطالب
   label_wiki_toc_empty: فهرست مطالب خالی است، زیرا هیچ عنوانی وجود ندارد.
   label_with_criteria: دارای معیار
   label_without_criteria: بدون معیار
   label_work: کار
   label_work_package: کاربسته
-  label_work_package_attachments: پیوست بسته کاری
   label_work_package_category_new: دسته‌بندی جدید
   label_work_package_category_plural: دسته‌بندی‌های بسته کاری
   label_work_package_comments: دیدگاه‌های بسته کاری
-  label_work_package_edit: ویرایش بسته کاری %{name}
-  label_work_package_hierarchy: سلسله‌مراتب بسته کاری
   label_work_package_new: بسته کاری جدید
   label_work_package_plural: بسته‌های کاری
   label_work_package_status_new: وضعیت جدید
-  label_work_package_status_plural: وضعیت‌های بسته کاری
-  label_work_package_tracking: ردیابی بسته کاری
   label_work_package_types: نوع‌های بسته کاری
-  label_work_package_view_all: مشاهده همه بسته‌های کاری
-  label_workflow: گردش‌کار
   label_workflow_copy: کپی گردش‌کار
   label_workflow_plural: گردش‌کارها
   label_workflow_summary: خلاصه گردش‌کار
@@ -5176,7 +4941,6 @@ fa:
       failure: 'فهرست تغییرکرده ذخیره نشد: %{errors}'
       success: فهرست تغییرکرده ذخیره شد
   macro_execution_error: خطا در اجرای Macro %{macro_name}
-  macro_unavailable: Macro %{macro_name} قابل نمایش نیست.
   macro_unknown: Macro ناشناخته یا پشتیبانی‌نشده.
   macros:
     create_work_package_link:
@@ -5285,12 +5049,10 @@ fa:
   mail_body_backup_ready_incomplete: 'امکان خواندن %{file_count} فایل وجود نداشت و از این نسخه پشتیبان حذف شدند. آرشیو دانلودشده با پسوند "-incomplete" نام‌گذاری شده است تا مشخص شود برخی پیوست‌ها در آن موجود نیستند.
 
     '
-  mail_body_backup_token_info: توکن قبلی دیگر معتبر نیست.
   mail_body_backup_token_reset_admin_info: پشتیبان گیری توکن برای کاربر %{user} بازنشانی(ریست) شد.
   mail_body_backup_token_reset_user_info: پشتیبان گیری توکن شما بازنشانی شد.
   mail_body_backup_token_warning: اگر این کار توسط شما انجام نشده، فوراً وارد OpenProject شوید و آن را دوباره بازنشانی کنید.
   mail_body_backup_waiting_period: توکن جدید تا %{hours} ساعت دیگر فعال خواهد شد.
-  mail_body_group_reminder: "%{count} بسته کاری که به گروه «%{group}» تخصیص یافته‌اند در %{days} روز آینده سررسید می‌شوند:"
   mail_body_incoming_email_error: ایمیلی که به OpenProject ارسال کردید قابل پردازش نبود.
   mail_body_incoming_email_error_in_reply_to: در %{received_at}، %{from_email} نوشت
   mail_body_incoming_email_error_logs: Logها
@@ -5304,7 +5066,6 @@ fa:
     <br />
     اگر سؤال دیگری دارید، مستندات ما (%{documentation_link}) را ببینید یا با مدیر خود تماس بگیرید.
   mail_body_register_user: "%{name} عزیز،"
-  mail_body_reminder: "%{count} بسته کاری تخصیص‌یافته به شما در %{days} روز آینده سررسید می‌شوند:"
   mail_body_wiki_page_added: صفحه Wiki با شناسه «%{id}» توسط %{author} اضافه شده است.
   mail_body_wiki_page_updated: صفحه Wiki با شناسه «%{id}» توسط %{author} به‌روزرسانی شده است.
   mail_member_added_project:
@@ -5653,8 +5414,6 @@ fa:
   noscript_learn_more: اطلاعات بیشتر
   note: یادداشت
   note_password_login_disabled_link: ورود با گذرواژه از طریق یک [تنظیم پیکربندی](configuration_url) غیرفعال شده است.
-  nothing_to_preview: چیزی برای پیش‌نمایش وجود ندارد
-  notice_accessibility_mode: حالت دسترس‌پذیری را می‌توانید در [تنظیمات حساب](url) خود فعال کنید.
   notice_account_activated: حساب شما فعال شد. اکنون می‌توانید وارد شوید.
   notice_account_already_activated: حساب از قبل فعال شده است.
   notice_account_invalid_credentials: نام کاربری یا گذرواژه نامعتبر است
@@ -5669,7 +5428,6 @@ fa:
   notice_account_pending: حساب شما ایجاد شد و اکنون منتظر تأیید مدیر است.
   notice_account_register_done: حساب با موفقیت ایجاد شد. برای فعال‌سازی حساب روی پیوند ارسال‌شده به ایمیل خود کلیک کنید.
   notice_account_registered_and_logged_in: خوش آمدید، حساب شما فعال شد و اکنون وارد شده‌اید.
-  notice_account_unknown_email: کاربر ناشناخته.
   notice_account_update_failed: تنظیمات حساب ذخیره نشد. لطفاً صفحه حساب خود را بررسی کنید.
   notice_account_updated: حساب با موفقیت به‌روزرسانی شد.
   notice_account_wrong_password: گذرواژه نادرست
@@ -5686,8 +5444,6 @@ fa:
   notice_deletion_scheduled: حذف زمان‌بندی شده و به‌صورت ناهمگام انجام می‌شود.
   notice_email_error: هنگام ارسال ایمیل خطایی رخ داد (%{value})
   notice_email_sent: ایمیلی به %{value} ارسال شد
-  notice_failed_to_save_members: 'ذخیره عضو(ها) ناموفق بود: %{errors}.'
-  notice_failed_to_save_work_packages: 'ذخیره %{count} بسته کاری از %{total} مورد انتخاب‌شده ناموفق بود: %{ids}.'
   notice_file_not_found: صفحه‌ای که تلاش کردید به آن دسترسی پیدا کنید وجود ندارد یا حذف شده است.
   notice_forced_logout: پس از %{ttl_time} دقیقه عدم فعالیت، به‌طور خودکار از سیستم خارج شده‌اید.
   notice_internal_server_error: در صفحه‌ای که تلاش کردید باز کنید خطایی رخ داد. اگر مشکل ادامه داشت برای کمک با مدیر %{app_title} خود تماس بگیرید.
@@ -5699,7 +5455,6 @@ fa:
   notice_locking_conflict_warning: این صفحه توسط شخص دیگری به‌روزرسانی شده است. برای از دست ندادن ویرایش‌ها، آن‌ها را محلی کپی و صفحه را دوباره بارگذاری کنید تا نسخه به‌روزشده را ببینید.
   notice_logged_out: از سیستم خارج شده‌اید.
   notice_member_added: "%{name} به پروژه اضافه شد."
-  notice_member_deleted: "%{user} از پروژه حذف و حسابش حذف شد."
   notice_member_removed: "%{user} از پروژه حذف شد."
   notice_members_added: "%{number} کاربر به پروژه اضافه شدند."
   notice_no_principals_found: نتیجه‌ای یافت نشد.
@@ -5709,7 +5464,6 @@ fa:
   notice_password_confirmation_failed: گذرواژه واردشده صحیح نیست.
   notice_principals_found_multiple: "%{number} نتیجه یافت شد. \n برای تمرکز روی اولین نتیجه Tab را فشار دهید."
   notice_principals_found_single: "یک نتیجه یافت شد. \n برای تمرکز روی آن Tab را فشار دهید."
-  notice_project_not_deleted: پروژه حذف نشد.
   notice_project_not_found: پروژه یافت نشد.
   notice_requires_enterprise_token: توکن Enterprise وجود ندارد یا اجازه دسترسی به این صفحه را نمی‌دهد.
   notice_smtp_address_unsafe_env_hint: نشانی SMTP %{address} امن نیست. لطفاً با استفاده از متغیر محیطی %{env_name} آن را به Allowlist اضافه کنید.
@@ -6202,7 +5956,6 @@ fa:
       archived: سبدهای پروژه بایگانی‌شده
       favorited: سبدهای پروژه موردعلاقه
       my: سبدهای پروژه من
-  present_access_key_value: "%{key_name} شما: %{value}"
   priorities:
     edit:
       priority_color_text: |
@@ -6766,7 +6519,6 @@ fa:
   scheduling:
     automatic: تنظیم روی خودکار
     manual: تنظیم روی دستی
-  search_input_placeholder: جستجو ...
   setting_accessibility_mode_for_anonymous: فعال‌سازی حالت دسترس‌پذیری برای کاربران ناشناس
   setting_activity_days_default: روزهای نمایش‌داده‌شده در فعالیت پروژه
   setting_after_first_login_redirect_url: Redirect اولین ورود
@@ -7370,15 +7122,11 @@ fa:
     array:
       sentence_connector: و
       skip_last_comma: 'false'
-  text_access_token_hint: توکن‌های دسترسی به شما اجازه می‌دهند به برنامه‌های خارجی دسترسی به منابع OpenProject بدهید.
   text_analyze: 'تحلیل بیشتر: %{subject}'
   text_are_you_sure: مطمئنید؟
-  text_are_you_sure_continue: مطمئنید می‌خواهید ادامه دهید؟
-  text_are_you_sure_with_children: بسته کاری و همه بسته‌های کاری فرزند حذف شوند؟
   text_are_you_sure_with_project_custom_fields: حذف این ویژگی، مقادیر آن را در همه پروژه‌ها نیز حذف می‌کند. مطمئنید می‌خواهید این کار را انجام دهید؟
   text_are_you_sure_with_project_life_cycle_step: حذف این مرحله، همه کاربردهای آن را در پروژه‌ها نیز حذف می‌کند. مطمئنید می‌خواهید این کار را انجام دهید؟
   text_assign_to_project: تخصیص به پروژه
-  text_caracters_maximum: حداکثر %{count} نویسه.
   text_caracters_minimum: باید حداقل %{count} نویسه باشد.
   text_comma_separated: چند مقدار مجاز است (جداشده با کاما).
   text_comment_wiki_page: 'دیدگاه برای صفحه Wiki: %{page}'
@@ -7403,22 +7151,14 @@ fa:
   text_custom_export_logo_instructions: 'این لوگو در خروجی‌های PDF ظاهر می‌شود. باید فایل PNG یا JPEG باشد. لوگوی مشکی یا رنگی روی پس‌زمینه شفاف یا سفید توصیه می‌شود.
 
     '
-  text_custom_favicon_instructions: 'این Icon کوچک کنار عنوان صفحه در پنجره/Tab مرورگر ظاهر می‌شود. باید فایل PNG مربعی ۳۲×۳۲ پیکسل با پس‌زمینه شفاف باشد.
-
-    '
   text_custom_field_hint_activate_per_project: 'هنگام استفاده از فیلدهای سفارشی به یاد داشته باشید که باید برای هر پروژه نیز فعال شوند.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'فیلدهای سفارشی باید برای هر نوع بسته کاری و هر پروژه فعال شوند.
 
     '
-  text_custom_field_possible_values_info: برای هر مقدار یک خط
-  text_custom_touch_icon_instructions: 'این Icon هنگام افزودن Bookmark به صفحه اصلی موبایل یا تبلت ظاهر می‌شود. باید فایل PNG مربعی ۱۸۰×۱۸۰ پیکسل باشد. مطمئن شوید پس‌زمینه تصویر شفاف نیست، وگرنه در iOS ظاهر مناسبی نخواهد داشت.
-
-    '
   text_database_allows_tsv: پایگاه‌داده TSVector را پشتیبانی می‌کند (اختیاری)
   text_default_administrator_account_changed: حساب مدیر پیش‌فرض تغییر کرده است
-  text_default_encoding: 'پیش‌فرض: UTF-8'
   text_destroy: حذف
   text_destroy_what_to_do: می‌خواهید چه کاری انجام دهید؟
   text_destroy_with_associated: 'اشیای دیگری نیز به بسته(های) کاری‌ای که قرار است حذف شوند مرتبط‌اند. این اشیا از نوع‌های زیر هستند:'
@@ -7433,19 +7173,14 @@ fa:
   text_form_configuration: 'می‌توانید تعیین کنید چه فیلدهایی در فرم‌های بسته کاری نمایش داده شوند. فیلدها را آزادانه گروه‌بندی کنید تا نیازهای حوزه کاری شما را بازتاب دهند.
 
     '
-  text_form_configuration_required_attribute: ویژگی الزامی علامت‌گذاری شده و بنابراین همیشه نمایش داده می‌شود
   text_formatting:
     image_link: 'تصویر: %{name}'
     markdown: Markdown
     plain: متن ساده
-  text_git_repo_example: یک مخزن Bare و محلی (برای مثال /gitrepo، c:\gitrepo)
   text_hint_date_format: تاریخ را با قالب YYYY-MM-DD وارد کنید. قالب‌های دیگر ممکن است به تاریخ ناخواسته تبدیل شوند.
   text_hint_disable_with_0: 'توجه: برای غیرفعال‌کردن از ۰ استفاده کنید'
-  text_hours_between: بین %{min} و %{max} ساعت.
-  text_journal_added: "%{label} %{value} اضافه شد"
   text_journal_attachment_added: "%{label} %{value} به‌عنوان پیوست اضافه شد"
   text_journal_attachment_deleted: "%{label} %{old} از پیوست‌ها حذف شد"
-  text_journal_changed_no_detail: "%{label} به‌روزرسانی شد"
   text_journal_changed_plain: "%{label} از %{old} %{linebreak}به %{new} تغییر کرد"
   text_journal_changed_with_diff: "%{label} تغییر کرد (%{link})"
   text_journal_deleted: "%{label} حذف شد (%{old})"
@@ -7460,34 +7195,17 @@ fa:
   text_journal_set_to: "%{label} روی %{value} تنظیم شد"
   text_journal_set_with_diff: "%{label} تنظیم شد (%{link})"
   text_latest_note: 'آخرین دیدگاه: %{note}'
-  text_length_between: طول بین %{min} و %{max} نویسه.
   text_line_separated: چند مقدار مجاز است (برای هر مقدار یک خط).
-  text_load_default_configuration: بارگذاری پیکربندی پیش‌فرض
   text_markdown_login_required: برای خواندن این سند وارد شوید یا هدر X-OpenProject-API-Key را ارسال کنید.
-  text_no_access_tokens_configurable: توکن دسترسی قابل پیکربندی وجود ندارد.
-  text_no_configuration_data: |-
-    نقش‌ها، نوع‌ها، وضعیت‌های بسته کاری و گردش‌کار هنوز پیکربندی نشده‌اند.
-    اکیداً توصیه می‌شود پیکربندی پیش‌فرض را بارگذاری کنید. پس از بارگذاری می‌توانید آن را تغییر دهید.
   text_no_notes: برای این بسته کاری هیچ دیدگاهی وجود ندارد.
   text_no_roles_defined: هیچ نقشی تعریف نشده است.
   text_notice_security_badge_displayed_html: 'توجه: در صورت فعال‌بودن، یک Badge با وضعیت نصب شما در پنل مدیریت <a href="%{information_panel_path}">%{information_panel_label}</a> و صفحه خانه نمایش داده می‌شود. این Badge فقط برای مدیران قابل مشاهده است. <br/> Badge نسخه فعلی OpenProject را با پایگاه‌داده رسمی انتشار OpenProject مقایسه می‌کند تا درباره به‌روزرسانی‌ها یا آسیب‌پذیری‌های شناخته‌شده هشدار دهد. برای اطلاعات بیشتر درباره محتوای بررسی، داده‌های لازم برای ارائه به‌روزرسانی‌های موجود و نحوه غیرفعال‌کردن آن، <a href="%{more_info_url}">مستندات پیکربندی</a> را ببینید.
 
     '
   text_notice_too_many_values_are_inperformant: 'توجه: نمایش بیش از ۱۰۰ مورد در هر صفحه می‌تواند زمان بارگذاری صفحه را افزایش دهد.'
-  text_own_membership_delete_confirmation: |-
-    در آستانه حذف بخشی یا همه مجوزهای خود هستید و ممکن است پس از آن دیگر نتوانید این پروژه را ویرایش کنید.
-    مطمئنید می‌خواهید ادامه دهید؟
   text_permanent_delete_confirmation_checkbox_label: می‌دانم که این حذف قابل بازگشت نیست.
   text_permanent_remove_confirmation_checkbox_label: می‌دانم که این حذف قابل بازگشت نیست.
-  text_plugin_assets_writable: دایرکتوری Assetهای Plugin قابل نوشتن است
-  text_powered_by: قدرت‌گرفته از %{link}
-  text_project_custom_field_html: 'نسخه Enterprise این افزونه‌های اضافی را برای فیلدهای سفارشی پروژه ارائه می‌کند: <br> <ul> <li><b>افزودن فیلدهای سفارشی پروژه به فهرست پروژه برای ساخت نمای سبد پروژه</b></li> </ul>
-
-    '
   text_project_identifier_description: شناسه پروژه به ابتدای همه شناسه‌های بسته کاری اضافه می‌شود. برای مثال اگر شناسه «PROJ» باشد، شناسه بسته کاری «PROJ-12» یا «PROJ-246» خواهد بود.
-  text_project_identifier_format: باید با حرف کوچک شروع شود. فقط حروف کوچک (a-z)، اعداد، خط تیره و زیرخط مجاز هستند.
-  text_project_identifier_handle_format: باید با حرف شروع شود و فقط شامل حروف بزرگ، اعداد و زیرخط باشد (حداکثر ۱۰ نویسه).
-  text_project_identifier_info: فقط حروف کوچک (a-z)، اعداد، خط تیره و زیرخط مجاز هستند و باید با حرف کوچک شروع شود.
   text_project_identifier_url_description: شناسه پروژه در URL پروژه قرار می‌گیرد.
   text_reassign: 'تخصیص مجدد به بسته کاری:'
   text_regexp_multiline: Regex در حالت چندخطی اعمال می‌شود. برای مثال ^---\s+
@@ -7499,34 +7217,21 @@ fa:
   text_status_changed_by_changeset: در مجموعه تغییرات %{value} اعمال شد.
   text_table_difference_description: در این جدول ورودی‌های منفرد %{entries} نمایش داده می‌شوند. برای مشاهده تفاوت بین هر دو ورودی، ابتدا Checkboxهای مربوطه را در جدول انتخاب کنید. با کلیک روی دکمه زیر جدول، تفاوت‌ها نمایش داده می‌شوند.
   text_time_logged_by_changeset: در مجموعه تغییرات %{value} اعمال شد.
-  text_tip_work_package_begin_day: بسته کاری شروع‌شونده در این روز
-  text_tip_work_package_begin_end_day: بسته کاری شروع‌شونده و پایان‌یابنده در این روز
-  text_tip_work_package_end_day: بسته کاری پایان‌یابنده در این روز
-  text_type_no_workflow: برای این نوع گردش‌کاری تعریف نشده است
-  text_unallowed_characters: نویسه‌های غیرمجاز
   text_user_invited: کاربر دعوت شده و منتظر ثبت‌نام است.
   text_user_wrote: "%{value} نوشت:"
-  text_warn_on_leaving_unsaved: بسته کاری شامل متن ذخیره‌نشده‌ای است که با ترک این صفحه از دست خواهد رفت.
-  text_wiki_destroy_confirmation: مطمئنید می‌خواهید این Wiki و همه محتوای آن را حذف کنید؟
   text_wiki_page_comment_caption: این مورد فقط در تاریخچه Wiki قابل مشاهده خواهد بود.
   text_wiki_page_comment_placeholder: چیزی را تغییر داده‌اید؟ یک دیدگاه اضافه کنید
   text_wiki_page_destroy_children: حذف صفحه‌های فرزند و همه فرزندان آن‌ها
   text_wiki_page_destroy_question: این صفحه %{descendants} صفحه فرزند و زیرمجموعه دارد. می‌خواهید چه کاری انجام دهید؟
   text_wiki_page_nullify_children: نگه‌داشتن صفحه‌های فرزند به‌عنوان صفحه‌های ریشه
   text_wiki_page_reassign_children: تخصیص مجدد صفحه‌های فرزند به این صفحه والد
-  text_work_package_added: بسته کاری %{id} توسط %{author} گزارش شده است.
   text_work_package_category_destroy_assignments: حذف تخصیص‌های دسته‌بندی
   text_work_package_category_destroy_question: تعدادی بسته کاری (%{count}) به این دسته‌بندی تخصیص یافته‌اند. می‌خواهید چه کاری انجام دهید؟
   text_work_package_category_reassign_to: تخصیص مجدد بسته‌های کاری به این دسته‌بندی
-  text_work_package_updated: بسته کاری %{id} توسط %{author} به‌روزرسانی شده است.
   text_work_package_watcher_added: شما توسط %{watcher_changer} به‌عنوان دنبال‌کننده بسته کاری %{id} اضافه شده‌اید.
   text_work_package_watcher_removed: شما توسط %{watcher_changer} از دنبال‌کنندگان بسته کاری %{id} حذف شده‌اید.
-  text_work_packages_destroy_confirmation: مطمئنید می‌خواهید بسته(های) کاری انتخاب‌شده را حذف کنید؟
   text_work_packages_ref_in_commit_messages: ارجاع و Fix کردن بسته‌های کاری در پیام‌های Commit
-  text_workflow_edit: یک نقش و یک نوع برای ویرایش گردش‌کار انتخاب کنید
   text_wrote: نوشت
-  text_zoom_in: بزرگ‌نمایی
-  text_zoom_out: کوچک‌نمایی
   themes:
     dark: تیره
     light: روشن
@@ -7547,7 +7252,6 @@ fa:
     show: نمایش بازه زمانی
     start: از
   title_enterprise_upgrade: برای بازکردن کاربران بیشتر ارتقا دهید.
-  title_remove_and_delete_user: کاربر دعوت‌شده را از پروژه حذف و حساب او را حذف کنید.
   toggle_switch:
     label_off: خاموش
     label_on: روشن
@@ -8204,7 +7908,6 @@ fa:
       no_results_title_text: در حال حاضر هیچ بسته کاری به این نسخه تخصیص نیافته است.
       work_packages_in_archived_projects: این نسخه با پروژه‌های بایگانی‌شده‌ای به اشتراک گذاشته شده که هنوز بسته کاری به آن تخصیص یافته است. این موارد شمرده می‌شوند، اما در نماهای پیوندشده ظاهر نمی‌شوند.
   warning: هشدار
-  warning_attachments_not_saved: "%{count} فایل ذخیره نشد."
   warning_bar:
     hostname_mismatch:
       text_html: 'برنامه شما با تنظیم Hostname روی <code>%{set_hostname}</code> اجرا می‌شود، اما درخواست برای Hostname <code>%{actual_hostname}</code> است. این باعث خطا می‌شود! به <a href="%{setting_path}">تنظیمات سیستم</a> بروید و تنظیم «نام میزبان» را اصلاح کنید.
@@ -8219,7 +7922,6 @@ fa:
   warning_imminent_user_limit_html: 'تعداد کاربرانی که دعوت کرده‌اید بیشتر از ظرفیت طرح فعلی است. ممکن است کاربران دعوت‌شده نتوانند به محیط OpenProject بپیوندند. لطفاً [طرح خود را ارتقا دهید](upgrade_url) یا برخی کاربران موجود را مسدود کنید تا کاربران دعوت‌شده و ثبت‌نام‌شده بتوانند بپیوندند.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     ایمیل فعال‌سازی منقضی شده است. ایمیل جدیدی به %{email} ارسال کردیم.
     برای فعال‌سازی حساب روی پیوند داخل آن کلیک کنید.
@@ -8239,7 +7941,6 @@ fa:
     page_not_editable_index: صفحه درخواستی (هنوز) وجود ندارد. به فهرست همه صفحه‌های Wiki هدایت شدید.
     print_hint: محتوای این صفحه Wiki بدون نوارهای پیمایش چاپ خواهد شد.
   wiki_menu_item_delete_not_permitted: آیتم منوی Wiki مربوط به تنها صفحه Wiki قابل حذف نیست.
-  wiki_menu_item_for: آیتم منو برای صفحه Wiki «%{title}»
   wiki_menu_item_new_main_item_explanation: 'در حال حذف تنها آیتم اصلی منوی Wiki هستید. اکنون باید صفحه Wiki دیگری انتخاب کنید تا آیتم اصلی جدید برای آن تولید شود. برای حذف Wiki، مدیران پروژه می‌توانند ماژول Wiki را غیرفعال کنند.
 
     '

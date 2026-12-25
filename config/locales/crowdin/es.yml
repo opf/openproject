@@ -2862,11 +2862,9 @@ es:
   button_add_item_above: Añadir valor encima
   button_add_item_below: Añadir valor debajo
   button_add_member: Añadir miembro
-  button_add_menu_entry: Agregar el elemento de menú
   button_add_non_working_time: Ausencias
   button_add_sub_item: Añadir subelemento
   button_add_sub_value: Añadir subvalor
-  button_add_watcher: Añadir observador
   button_all_filters: Todos los filtros
   button_annotate: Anotar
   button_apply: Aplicar
@@ -2880,12 +2878,10 @@ es:
   button_change_password: Cambiar contraseña
   button_check_all: Seleccionar Todos
   button_clear: Eliminar
-  button_click_to_reveal: Haz Click para ver
   button_close: Cerrar
   button_collapse_all: Colapsar todo
   button_complete: Completar
   button_configure: Configurar
-  button_configure_menu_entry: Configurar elemento del menú
   button_confirm: Confirmar
   button_continue: Continuar
   button_copy: Copiar
@@ -2896,9 +2892,7 @@ es:
   button_decline: Declinar
   button_delete: Borrar
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Eliminar el elemento del menú
   button_delete_permanently: Eliminar permanentemente
-  button_delete_watcher: Eliminar observador %{name}
   button_disable: Deshabilitar
   button_download: Descargar
   button_download_item: Download %{item}
@@ -2911,10 +2905,7 @@ es:
   button_enable: Habilitar
   button_expand_all: Expandir todos
   button_favorite: Añadir a favoritos
-  button_filter: Filtro
   button_finish_setup: Finalizar configuración
-  button_generate: Generar
-  button_list: Lista
   button_lock: Bloquear
   button_login: Iniciar sesión
   button_manage_menu_entry: Configurar el menú
@@ -2924,7 +2915,6 @@ es:
   button_next: Siguiente
   button_print: Imprimir
   button_publish: Hacer pública
-  button_quote: Comentario
   button_remove: Eliminar
   button_remove_member: Borrar miembro
   button_remove_member_and_shares: Borrar miembro y elementos compartidos
@@ -2942,7 +2932,6 @@ es:
   button_rollback: Volver a esta versión
   button_save: Guardar
   button_save_as: Guardar como
-  button_save_back: Guardar y volver
   button_select: Seleccionar
   button_set_reminder: Establecer recordatorio
   button_show: Mostrar
@@ -2958,7 +2947,6 @@ es:
   button_unwatch: No controlar más
   button_update: Actualizar
   button_upgrade: Mejorar
-  button_upload: Cargar
   button_view: Ver
   button_view_shared_work_packages: Ver paquetes de trabajo compartidos
   button_watch: Controlar
@@ -3430,13 +3418,6 @@ es:
       managed_heading: No se puede mover a este usuario
       managed_title: Usuario gestionado por LDAP
       title: El usuario ya está en un departamento
-  description_active: Activo?
-  description_attachment_toggle: Mostrar/ocultar archivos adjuntos
-  description_autocomplete: 'Este campo utiliza Autocompletar. Mientras se escribe el título de un paquete de trabajo recibirá una lista de posibles candidatos. Elija uno usando las teclas de  flecha arriba y abajo  y selecciónelo con el tabulador o enter. Alternativamente usted puede ingresar el número del paquete de trabajo directamente.
-
-    '
-  description_available_columns: Columnas disponibles
-  description_category_reassign: Elegir categoría
   description_choose_project: Proyectos
   description_compare_changeset_from: Comparar desde el conjunto de cambios
   description_compare_changeset_to: Comparar hasta el conjunto de cambios
@@ -3445,24 +3426,9 @@ es:
   description_compare_version_from: Comparar desde la versión
   description_compare_version_to: Comparar hasta la versión
   description_current_position: 'Usted está aquí: '
-  description_date_from: Introduzca la fecha de inicio
-  description_date_to: Introduzca la fecha de finalización
-  description_enter_number: Ingrese número
-  description_enter_text: Ingrese texto
   description_filter: Filtro
-  description_filter_toggle: Mostrar/Ocultar filtro
   description_message_content: Contenido del mensaje
   description_my_project: Usted es miembro
-  description_notes: Notas
-  description_parent_work_package: Paquete de trabajo primario actual
-  description_project_scope: Ámbito de búsqueda
-  description_query_sort_criteria_attribute: Ordenar atributos
-  description_query_sort_criteria_direction: Ordenar por dirección
-  description_search: Campo de búsqueda
-  description_select_work_package: Seleccione el paquete de trabajo
-  description_selected_columns: Columnas seleccionadas
-  description_sub_work_package: Subpaquetes de trabajo actuales
-  description_toc_toggle: Mostrar/ocultar tabla de contenidos
   description_wiki_subpages_reassign: Elija nueva página principal
   direction: iad (ltr)
   doorkeeper:
@@ -3663,9 +3629,7 @@ es:
       title: Prueba Enterprise
   enumeration_activities: Actividades de seguimiento del tiempo
   enumeration_caption_order_changed: Orden cambiado con éxito.
-  enumeration_could_not_be_moved: No se ha podido mover la enumeración.
   enumeration_default_value_caption: Al hacer de este %{model} el valor predeterminado va a sobreescribir el %{model} predeterminado anterior.
-  enumeration_reported_project_statuses: Estado notificado
   enumeration_work_package_priorities: Prioridades del paquete de trabajo
   error_attribute_not_highlightable: 'Atributos que no pueden resaltarse: %{attributes}'
   error_auth_source_sso_failed: El intento de inicio de sesión único (SSO) para el usuario “%{value}” falló
@@ -3683,28 +3647,19 @@ es:
   error_can_not_remove_type_from_project: No se puede eliminar «%{name}» del proyecto «%{project}» porque todavía está en uso por parte de %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: No se puede volver a abrir un paquete de trabajo asignado a una versión cerrada
   error_can_not_unarchive_project: 'Este proyecto no se puede recuperar: %{errors}'
-  error_check_user_and_role: Por favor elige un usuario y un rol.
   error_code: Error %{code}
-  error_color_could_not_be_saved: No se pudo guardar el color
   error_cookie_missing: No se encuentra la cookie de OpenProject. Por favor asegúrese de que las cookies están habilitadas, ya que sin ellas esta aplicación no funcionará correctamente.
-  error_custom_option_not_found: Esta opción no existe.
   error_enterprise_activation_user_limit: Su cuenta no puede ser activada (se alcanzó el límite del usuario). Por favor, contacte su administrador para obtener acceso.
   error_enterprise_plan_needed: Necesita el plan Enterprise %{plan} para realizar esta acción.
-  error_enterprise_token_invalid_domain: Enterprise no está activo. Su dominio del token de Enterprise (%{actual}) no coincide con el nombre de host del sistema (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: No se puede eliminar esta entrada.
   error_in_dependent: 'Error al intentar alterar el objeto dependiente: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error al crear el objeto dependiente: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: No es posible mover el elemento a la posición solicitada. Actualice la página e inténtelo de nuevo.
-  error_invalid_selected_value: El valor seleccionado no es válido.
   error_journal_attribute_not_present: El diario no contiene el atributo %{attribute}.
-  error_menu_item_not_created: No se pudo agregar el elemento de menú
-  error_menu_item_not_saved: Elemento de menú no podría ser guardado
   error_migrations_are_pending: Su instalación de OpenProject tiene migraciones de bases de datos pendientes. Es probable que haya pasado por alto la ejecución de las migraciones en la última actualización. Consulte la guía de actualización para actualizar correctamente su instalación.
   error_migrations_visit_upgrade_guides: Visite la documentación de la Guía de actualización
   error_must_be_project_member: debe ser miembro del proyecto
-  error_no_default_work_package_status: Ningún estado del paquete trabajo predeterminado está definido. Por favor, compruebe su configuración (ir a "Administración-> Situación del paquete de trabajo").
-  error_no_type_in_project: Ningún tipo se asocia a este proyecto. Por favor, Compruebe la configuración del proyecto.
   error_omniauth_invalid_auth: La información de autenticación proporcionada por el proveedor de identidades no era válida. Póngase en contacto con el administrador para obtener ayuda.
   error_omniauth_provider_incomplete: No puede iniciar sesión con %{provider} en este momento porque este método de inicio de sesión no está configurado por completo. Póngase en contacto con la administración.
   error_omniauth_registration_timed_out: El registro mediante un proveedor de autenticación externa expiró. Por favor inténtelo nuevamente.
@@ -3726,7 +3681,6 @@ es:
 
     '
   error_work_package_id_not_found: No se ha encontrado el paquete de trabajo.
-  error_work_package_not_found_in_project: El paquete de trabajo no se ha encontrado o no pertenece a este proyecto
   error_workflow_copy_source: Por favor, seleccione un tipo de fuente o rol
   error_workflow_copy_target: Por favor, seleccione tipo(s) de objetivos y role(s)
   errors:
@@ -4031,11 +3985,9 @@ es:
       started_html: Iniciado %{time}
       view_work_package: Ver %{id}
       with_accepted_solution: Con solución aceptada
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: 'No'
   general_text_Yes: Sí
   general_text_false: falso
@@ -4073,8 +4025,6 @@ es:
       user_count: Número de usuarios
     users:
       no_results_title_text: Actualmente no hay usuarios que formen parte de este grupo.
-  gui_validation_error: 1 error
-  gui_validation_error_plural: errores %{count}
   header:
     project_select_component:
       all_projects: Todos los proyectos
@@ -4287,22 +4237,15 @@ es:
       time_entry_activity: una actividad no visible
       version: una versión no visible
       work_package: un paquete de trabajo no visible
-  label_accessibility: Accesibilidad
   label_account: Cuenta
   label_actions: Comportamiento
   label_activate_user: Activar usuario
   label_active: Activo
-  label_active_in_new_projects: Activo en nuevos proyectos
   label_activity: Actividad
-  label_add_another_file: Agregar otro archivo
   label_add_column: Añadir columnas
-  label_add_columns: Agregar columnas seleccionadas
   label_add_edit_translations: Añadir y editar traducciones
-  label_add_note: Añadir una nota
   label_add_project: Add project
   label_add_projects: Añadir proyectos
-  label_add_related_work_packages: Añadir paquetes de trabajo relacionados
-  label_add_subtask: Agregar subtarea
   label_added: agregado
   label_added_by: Añadido por %{author}
   label_added_by_on: Añadido por %{author} el %{date}
@@ -4315,36 +4258,21 @@ es:
   label_ago: días antes
   label_all: todos
   label_all_open_wps: Todo abierto
-  label_all_time: todo el tiempo
   label_all_uppercase: Todos
-  label_all_words: Todas las palabras
-  label_always_visible: Siempre se muestra
-  label_angular: AngularJS
   label_announcement: Aviso
-  label_api_access_key: Código de acceso API
-  label_api_access_key_created_on: Código de acceso API creado  hace %{value}
   label_api_access_key_type: API
   label_api_doc: Documentación de la API
-  label_app_modules: Módulos %{app_title}
   label_applied_status: Estado aplicado
-  label_archive_project: Archivar proyecto
   label_ascending: Ascendente
-  label_assigned_to_me_work_packages: Paquetes de trabajo asignados a mí
-  label_associated_revisions: Revisiones asociadas
   label_attachment_plural: Archivos adjuntos
   label_attribute: Atributo
   label_attribute_expand_text: El texto completo para «%{attribute}»
-  label_attribute_plural: Atributos
   label_authentication: Autentificación
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Proyectos de campos personalizados disponibles
   label_available_global_roles: Roles globales disponibles
   label_available_project_attributes: Atributos del proyecto disponibles
-  label_available_project_forums: Foros disponibles
   label_available_project_repositories: Repositorios disponibles
-  label_available_project_versions: Versiones disponibles
-  label_available_project_work_package_categories: Categorias de paquetes de trabjo disponibles
-  label_available_project_work_package_types: Tipos de paquete de trabajo disponibles
   label_available_projects: Proyectos disponibles
   label_backtrace: Seguimiento de la pila
   label_backup: Copia de seguridad
@@ -4352,47 +4280,34 @@ es:
   label_between: entre
   label_blocked_by: bloqueado por
   label_blocks: bloques
-  label_blog: Blog
-  label_board_plural: Tableros
   label_boolean: Booleano
   label_boolean_false: es no
   label_boolean_true: es sí
   label_branch: Sucursal
-  label_browse: Explorar
   label_builtin: Integrado
   label_bulk_edit_selected_work_packages: Edición masiva de paquetes de trabajo
   label_bundled: "(Agrupado)"
   label_calculated_value: Valor calculado
   label_calendar: Calendario
-  label_calendar_show: Mostrar Calendario
   label_calendar_subscriptions: Suscripciones al calendario
   label_calendars_and_dates: Calendarios y fechas
   label_change_parent: Cambiar principal
   label_change_password: Cambiar contraseña
   label_change_plural: Cambios
   label_change_properties: Cambiar propiedades
-  label_change_status: Cambiar estado
   label_change_status_of_user: 'Cambiar estado de #{username}'
-  label_change_view_all: Ver todos los cambios
   label_changes_details: Detalles de todos los cambios
   label_changeset_id: Identificador del conjunto de cambios
   label_changeset_plural: Conjuntos de cambios
   label_changeset_versions: Versiones del conjunto de cambios
-  label_check_uncheck_all_in_column: Marcar/Desmarcar toda la columna
-  label_check_uncheck_all_in_row: Marcar/Desmarcar toda la fila
   label_checked: verificado
-  label_child_element: Elementos secundarios
-  label_choices: Opciones
   label_close_versions: Cerrar versiones completadas
   label_closed: cerrado
   label_closed_work_packages: cerrado
-  label_collapse: Colapsar
   label_collapsed_click_to_show: Contraído. Haga clic para mostrar
   label_color_plural: Colores
   label_columns: Columnas
-  label_comment_add: Añadir un comentario
   label_comment_added: Comentario añadido
-  label_comment_delete: Eliminar comentarios
   label_comment_plural: Comentarios
   label_commits_per_author: Compromisos por autor
   label_commits_per_month: Compromisos por mes
@@ -4400,7 +4315,6 @@ es:
   label_committed_link: revisión confirmada %{revision_identifier}
   label_completed: Completado
   label_configuration: configuracion
-  label_confirmation: Confirmación
   label_consent_settings: Consentimiento de la persona usuaria
   label_constant_plural: Constantes
   label_contains: contiene
@@ -4409,9 +4323,6 @@ es:
   label_continues_into_next_year: se prolongará hasta el año que viene
   label_copied: copiado
   label_copy_project: Copiar proyecto
-  label_copy_same_as_target: Igual al destino
-  label_copy_source: Fuente
-  label_copy_target: Objetivo
   label_copy_workflow_from: Copiar flujo de trabajo desde
   label_copy_workflow_from_role: Copiar a otros roles
   label_core_build: Núcleo base
@@ -4419,7 +4330,6 @@ es:
   label_created_by: Creado por %{user}
   label_criteria: Criterios
   label_current_status: Estado actual
-  label_current_version: Version actual
   label_custom_comment: Comentario de %{name}
   label_custom_export_cover: Fondo de portada
   label_custom_export_cover_text_color: Color del texto para el fondo de portada
@@ -4431,35 +4341,25 @@ es:
   label_custom_export_font_regular: Normal
   label_custom_export_footer: Imagen del pie de página
   label_custom_export_logo: Logotipo
-  label_custom_favicon: Icono de página personalizado
   label_custom_field_add_no_form: Añadir este campo a un formulario
-  label_custom_field_default_type: Tipo vacío
   label_custom_field_new: Nuevo campo personalizado
   label_custom_field_plural: Campos personalizados
   label_custom_field_values_all: Todos los campos personalizados
   label_custom_field_values_customizable: Personalizable en este proyecto
   label_custom_field_values_customized: Personalizado en este proyecto
   label_custom_field_values_uniform: Mismos valores en todos los proyectos
-  label_custom_pdf_export_settings: Ajustes personalizados de exportación PDF
   label_custom_style: Diseño
   label_custom_style_description: Elija el aspecto que OpenProject le ofrece con los temas, seleccione los colores predeterminados que desea utilizar en la aplicación y el aspecto de las exportaciones.
-  label_custom_touch_icon: Icono táctil personalizado
   label_custom_value_no_longer_available: "(Valor ya no disponible)"
-  label_dashboard: Paneles de control
   label_database_version: Versión de PostgreSQL
   label_date: Fecha
   label_date_and_time: Fecha y hora
   label_date_and_time_formats: Formatos de fecha y hora
-  label_date_from: De
   label_date_from_to: De %{start} al %{end}
-  label_date_to: Para
   label_dates: Fechas
   label_day: Día
   label_day_plural: días
   label_default: Por defecto
-  label_defaults: Por defecto
-  label_delete: Eliminar
-  label_delete_project: Eliminar proyecto
   label_delete_user: Eliminar usuario
   label_deleted: borrado
   label_deleted_category: "(categoría eliminada)"
@@ -4482,12 +4382,6 @@ es:
   label_digital_accessibility: Accesibilidad digital (DE)
   label_disabled: deshabilitado
   label_disabled_uppercase: Deshabilitado
-  label_display: Mostrar
-  label_display_per_page: 'Por página: %{value}'
-  label_display_used_statuses_only: Mostrar sólo los Estados utilizados por este tipo
-  label_download: "%{count} de descarga"
-  label_download_plural: "%{count} de descargas"
-  label_downloads_abbr: D/L
   label_duplicate: duplicar
   label_duplicated_by: duplicado por
   label_duplicates: duplicados
@@ -4495,46 +4389,29 @@ es:
   label_edit_x: 'Editar: %{x}'
   label_empty_element: "(vacío)"
   label_enable_multi_select: Selección multiple
-  label_enabled_project_activities: Habilitar actividades de registro de tiempos
-  label_enabled_project_custom_fields: Habilitar campos personalizados
-  label_enabled_project_modules: Habilitar módulos
   label_end_date: Fecha de finalización
-  label_end_to_end: de punta a punta
-  label_end_to_start: finalizar para comenzar
   label_enterprise: Empresa
   label_enterprise_active_users: "%{current}/%{limit} usuarios activos que han reservado"
   label_enterprise_edition: Enterprise
   label_enterprise_support: Soporte empresarial
   label_enumeration_new: Nuevo valor de enumeración
-  label_enumeration_value: Valor de enumeración
-  label_enumerations: Enumeraciones
-  label_environment: Entorno
   label_equals: es
   label_equals_with_descendants: es cualquiera con descendientes
   label_estimates_and_progress: Estimaciones y progreso
   label_everywhere: todo
   label_example: Ejemplo
-  label_expand: Ampliar
   label_expanded_click_to_collapse: Expandido. Haga clic para contraer
   label_experimental: Experimental
   label_export_plural: Exportaciones
   label_export_to: 'También disponible en:'
   label_external_links: Enlaces externos
-  label_f_hour: "%{value} hora"
   label_f_hour_plural: "%{value} horas"
   label_favorite: Favorito
-  label_feed_plural: Flujos
-  label_feeds_access_key: Código de acceso RSS
-  label_feeds_access_key_created_on: Código de acceso RSS creado hace %{value}
-  label_feeds_access_key_type: RSS
   label_file: Archivo
-  label_file_plural: Archivos
-  label_filter: Filtros
   label_filter_add: Añadir filtro
   label_filter_any_name_attribute: Atributos de nombre
   label_filter_by_column: Filtrar por %{column}
   label_filter_plural: Filtros
-  label_filters_toggle: Mostrar/Ocultar filtros
   label_float: Desprender
   label_folder: Carpeta
   label_follows: sigue
@@ -4542,14 +4419,9 @@ es:
   label_formula: Fórmula
   label_forum_new: Foro nuevo
   label_forum_plural: Foros
-  label_forum_sticky: Fijo
-  label_forums_locked: Bloqueado
   label_function_plural: Funciones
-  label_gantt_chart: Diagrama de Gantt
   label_gantt_chart_plural: Diagramas de Gantt
   label_general: General
-  label_generate_key: Generar una contraseña
-  label_git_path: Ruta al directorio .git
   label_global: Global
   label_global_modules: Módulos globales
   label_global_roles: Roles globales
@@ -4563,22 +4435,12 @@ es:
   label_group_new: Nuevo grupo
   label_group_plural: Grupos
   label_help: Ayuda
-  label_here: aqui
-  label_hide: Ocultar
   label_hierarchy: Jerarquía
   label_hierarchy_leaf: Hoja de jerarquía
   label_history: Historial
   label_home: Inicio
   label_i_am_member: Soy miembro
-  label_ical_access_key_description: Token de iCalendar «%{token_name}» para «%{calendar_name}» en «%{project_name}»
-  label_ical_access_key_generation_hint: Se genera automáticamente al suscribirse a un calendario.
-  label_ical_access_key_latest: último
-  label_ical_access_key_not_present: Token(s) de iCalendar no presente(s).
-  label_ical_access_key_revoke: Revocar
-  label_ical_access_key_type: iCalendar
   label_identifier: Identificadores
-  label_ifc_model_plural: Modelos de Ifc
-  label_ifc_viewer: Visor de Ifc
   label_import: Importar
   label_in: en
   label_in_less_than: en menos de
@@ -4589,7 +4451,6 @@ es:
   label_includes: incluye
   label_incoming_emails: Correos electrónicos entrantes
   label_incomplete: Incompleto
-  label_index_by_date: Índice por fecha
   label_index_by_title: Índice por título
   label_information: Información
   label_information_plural: Información
@@ -4602,28 +4463,16 @@ es:
   label_internal: Interno
   label_introduction_video: Vídeo de primeros pasos
   label_invalid_file_type: Este tipo de archivo no es compatible.
-  label_invitation: Invitación
   label_invite_user: Invitar usuario
   label_jira_import: Migrador Jira
   label_journal: Diario
-  label_journal_diff: Comparación de la descripción
-  label_jump_to_a_project: Saltar a un proyecto...
   label_keyword_plural: Palabras clave
   label_label_plural: Etiquetas
-  label_language: Idioma
   label_languages: Idiomas
-  label_last_activity: Última actividad
   label_last_change_on: Último cambio en
-  label_last_changes: últimos cambios %{count}
-  label_last_login: Ultimó acceso
-  label_last_month: El mes pasado
-  label_last_n_days: últimos %{count} días
   label_last_week: La semana pasada
-  label_latest_revision: Última revisión
-  label_latest_revision_plural: Últimas revisiones
   label_ldap_auth_source_new: Nueva conexión LDAP
   label_ldap_auth_source_plural: Conexiones LDAP
-  label_ldap_authentication: Autenticación LDAP
   label_learn_more: Más información
   label_less_or_equal: "<="
   label_less_than_ago: menos que hace días
@@ -4635,7 +4484,6 @@ es:
   label_locale_based: Usar el valor predeterminado para la configuración regional del usuario
   label_lock_user: Bloquear usuario
   label_locked: bloqueado
-  label_logged_as: Sesión iniciada como
   label_login: Ingresar
   label_logout: Cerrar sesión
   label_main_menu: Menú lateral
@@ -4645,16 +4493,12 @@ es:
   label_managed_repositories_vendor: Repositorios de %{vendor} administrados
   label_mapping_for: 'Asignación para: %{attribute}'
   label_markdown_version: Versión de Markdown
-  label_max_size: Tamaño máximo
   label_me: mi
   label_member_all_admin: "(Todos los roles se deben al estado del administrador)"
-  label_member_new: Nuevo miembro
   label_member_of_group: Miembro del grupo
   label_member_of_project: Miembro del proyecto
   label_member_plural: Miembros
-  label_membership_added: Miembro añadido
   label_membership_plural: Afiliaciones
-  label_membership_updated: Miembro actualizado
   label_menu: Menú
   label_menu_badge:
     alpha: alfa
@@ -4664,29 +4508,18 @@ es:
   label_message: Mensaje
   label_message_last: Último mensaje
   label_message_plural: Mensajes
-  label_message_posted: Mensaje añadido
   label_minute_plural: minutos
-  label_missing_api_access_key: Clave de acceso a la API no encontrada
-  label_missing_feeds_access_key: Clave de acceso a RSS no encontrada
   label_missing_or_hidden_custom_option: "(faltan valores o permisos de acceso)"
-  label_modification: cambio de %{count}
   label_modified: modificado
   label_module_plural: Módulos
-  label_modules: Módulos
-  label_modules_and_plugins: Módulos y Extensiones
   label_month: Mes
-  label_months_from: meses desde
   label_more: Más
   label_more_information: Más información
   label_more_than_ago: más días atrás
   label_move_column_left: Mover columna a la izquierda
   label_move_column_right: Mover columna a la derecha
-  label_move_work_package: Mover el paquete de trabajo
   label_my_account: Ajustes de la cuenta
-  label_my_account_data: Mis datos de cuenta
   label_my_activity: Mi actividad
-  label_my_avatar: Mi avatar
-  label_my_queries: Mis consultas personalizadas
   label_my_security: Seguridad
   label_my_time: Mi tiempo
   label_name: Nombre
@@ -4694,14 +4527,10 @@ es:
   label_new: Nuevo
   label_new_features: Nuevas función
   label_new_statuses_allowed: Nuevos estados permitidos
-  label_news_added: Noticias añadidas
-  label_news_comment_added: Comentario añadido a una noticia
   label_news_edit: Editar noticias
-  label_news_latest: Últimas noticias
   label_news_new: Añadir noticias
   label_news_plural: Noticias
   label_news_singular: Noticias
-  label_news_view_all: Ver todas las noticias
   label_next: Siguiente
   label_next_day: Siguiente día
   label_next_month: Próximo mes
@@ -4717,8 +4546,6 @@ es:
   label_no_time: No hay tiempo seguido
   label_nobody: nadie
   label_non_working_days: Calendario de disponibilidad
-  label_non_working_days_summary: Resumen
-  label_non_working_days_with_count: Días no laborables (%{count})
   label_non_working_times_summary: Resumen de %{year}
   label_non_working_times_with_count: Tiempo libre en %{year} (%{count})
   label_none: ninguno
@@ -4734,7 +4561,6 @@ es:
   label_open: abierto
   label_open_menu: Abrir menú
   label_open_work_packages: abierto (pendiente + en curso)
-  label_open_work_packages_plural: abierto
   label_openproject_website: Sitio web de OpenProject
   label_operator_all: no está vacío
   label_operator_equals_all: es (AND)
@@ -4742,7 +4568,6 @@ es:
   label_operator_none: está vacío
   label_operator_plural: Operadores
   label_operator_shared_with_user_any: cualquiera
-  label_optional_description: Descripción
   label_options: Opciones
   label_other: Otros
   label_overall_activity: Actividad general
@@ -4761,24 +4586,19 @@ es:
   label_password_rule_special: Caracteres especiales
   label_password_rule_uppercase: Mayúscula
   label_past: Pasado
-  label_path_encoding: Ruta de codificación
   label_people: Personas
   label_per_page: 'Por página:'
   label_percent_complete: "% compleado"
   label_permissions: Permisos
   label_permissions_report: Informe de permisos
-  label_personalize_page: Personalizar esta página
   label_placeholder_user_new: Nuevo usuario de marcador de posición
   label_placeholder_user_plural: Usuarios de marcador de posición
-  label_planning: Planificación
-  label_please_login: Por favor, identifíquese
   label_plugins: Extensiones
   label_portfolio: Portafolio
   label_portfolio_new: Nuevo portafolio
   label_portfolio_plural: Carteras
   label_precedes: precede
   label_preferences: Preferencias
-  label_preview: Vista preliminar
   label_preview_not_available: Vista previa no disponible
   label_previous: Anterior
   label_previous_day: Día anterior
@@ -4799,60 +4619,39 @@ es:
   label_project_attribute_manage_link: Administrar atributos del proyecto
   label_project_attribute_plural: Atributos del proyecto
   label_project_attributes_plural: Atributos del proyecto
-  label_project_attributes_settings: Ajustes de los atributos del proyecto
   label_project_copy_notifications: Enviar notificaciones por correo electrónico durante la copia del proyecto
-  label_project_count: Número total de proyectos
-  label_project_custom_field_plural: Atributos del proyecto
-  label_project_default_type: Permitir tipo vacio
-  label_project_hide_details: Ocultar los detalles del proyecto
   label_project_hierarchy: Jerarquía del proyecto
-  label_project_identifier: Identificador del proyecto
   label_project_initiation_export_pdf: Exportar %{project_creation_name} como PDF
-  label_project_latest: Últimos proyectos
   label_project_life_cycle: Ciclo de vida del proyecto
   label_project_list_plural: Listas de proyectos
   label_project_mappings: Proyectos
   label_project_new: Nuevo proyecto
   label_project_plural: Proyectos
   label_project_settings: Configuración del proyecto
-  label_project_show_details: Mostrar los detalles del proyecto
   label_project_storage_plural: Almacenamientos de archivos
   label_project_storage_project_folder: 'Almacenamientos de archivos: Carpetas del proyecto'
   label_project_view_all: Ver todos los proyectos
   label_projects_disk_usage_information: "%{count} proyectos utilizando %{used_disk_space} espacio de disco"
   label_projects_menu: Proyectos
-  label_public_projects: Proyectos públicos
   label_punctuation: Puntuación
-  label_query_new: Nueva consulta
-  label_query_plural: Consultas personalizadas
-  label_read: Leer...
   label_read_documentation: Leer documentación
   label_register: Crear una nueva cuenta
-  label_register_with_developer: Registrarse como desarrollador
-  label_registered_on: Registrado en
   label_related_work_packages: Paquetes de trabajo relacionados
   label_relates: relacionado con
   label_relates_to: relacionado con
   label_relation_actions: Acciones de relación
   label_relation_delete: Eliminar relación
   label_relation_edit: Editar relación
-  label_relation_new: Nueva relación
   label_release_notes: Notas de lanzamiento
   label_remaining_work: Trabajo restante
   label_remove_column: Eliminar columna
-  label_remove_columns: Eliminar columnas seleccionadas
   label_renamed: nombre cambiado
   label_reply_plural: Respuestas
-  label_report: Informe
   label_report_bug: Informa de un fallo
   label_report_plural: Informes
   label_reported_work_packages: Paquetes de trabajo reportados
-  label_reporting: Presentación de informe
-  label_reporting_plural: Presentacion de Informes
   label_repository: Repositorio
   label_repository_plural: Repositorios
-  label_repository_remove: Eliminar el repositorio
-  label_repository_root: Raiz del repositorio
   label_request_submission: Envío de la solicitud
   label_required: requerido
   label_required_disk_storage: Almacenamiento en disco requerido
@@ -4864,8 +4663,6 @@ es:
   label_revision_plural: Revisiones
   label_roadmap: Hoja de ruta
   label_roadmap_due_in: Válido en %{value}
-  label_roadmap_edit: Editar hoja de ruta %{name}
-  label_roadmap_no_work_packages: No hay paquetes de trabajo para esta versión
   label_roadmap_overdue: "%{value} tarde"
   label_role_and_permissions: Roles y permisos
   label_role_grantable: Rol otorgable
@@ -4875,7 +4672,6 @@ es:
   label_role_search: Asignar rol a nuevos miembros
   label_role_type: Tipo
   label_schedule_and_availability: Horario y disponibilidad
-  label_scm: SCM
   label_scroll_left: Desplazar hacia la izquierda
   label_scroll_right: Desplazar hacia la derecha
   label_search: Buscar
@@ -4904,8 +4700,6 @@ es:
   label_sorted_by: ordenados por %{value}
   label_spent_time: Tiempo invertido
   label_stack: Pila
-  label_start_to_end: de principio a fin
-  label_start_to_start: iniciar para iniciar
   label_starts_with: empieza por
   label_statistics: Estadísticas
   label_status: Estado
@@ -4920,23 +4714,17 @@ es:
   label_subproject: Subproyecto
   label_subproject_add: Añadir subproyecto
   label_subproject_plural: Subproyectos
-  label_subtask_plural: Subtareas
   label_summary: Resumen
   label_system: Sistema
   label_system_or_language_default: Usar el valor predeterminado del sistema o según el idioma
   label_system_settings: Ajustes de sistema
-  label_system_storage: Información de almacenamiento
   label_table_of_contents: Índice
   label_tag: Etiqueta
-  label_team_planner: Planificador de equipos
   label_template: Plantilla
   label_templates: Plantillas
   label_text: Texto largo
-  label_this_month: este mes
   label_this_week: esta semana
-  label_this_year: este año
   label_time: Hora
-  label_time_entry_activity_plural: Actividades de tiempo invertido
   label_time_entry_plural: Tiempo invertido
   label_timer_since: Comenzó a las %{time}
   label_title: Título
@@ -4946,7 +4734,6 @@ es:
   label_today_as_due_date: Seleccione hoy como fecha de finalización.
   label_today_as_start_date: Seleccione hoy como fecha de inicio.
   label_today_capitalized: Hoy
-  label_token_version: Versión del token
   label_top_menu: Menú superior
   label_topic_plural: Temas
   label_total: Total
@@ -4955,14 +4742,10 @@ es:
   label_total_user_non_working_times: Días libres por motivos personales
   label_type_new: Nuevo tipo
   label_type_plural: Tipos
-  label_ui: Interfaz de usuario
   label_upcoming: Próximamente
   label_updated_time: "%{value} actualizado hace"
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Actualizado por %{author} hace %{age}
   label_upgrade_guides: Guías de actualización
-  label_used_by: Utilizado por
-  label_used_by_types: Utilizado por tipos
   label_used_in_projects: Utilizado en proyectos
   label_user_activity_html: Actividad de %{value}
   label_user_and_permission: Usuarios y permisos
@@ -4992,47 +4775,29 @@ es:
   label_view_all_revisions: Ver todas las revisiones
   label_view_diff: Ver diferencias
   label_view_mode_switcher: Cambia vista
-  label_view_revisions: Ver revisiones
-  label_view_x: 'Ver: %{x}'
-  label_watched_work_packages: Paquetes de trabajos seguidos
   label_week: Semana
   label_weighted_item_list: Lista ponderada
   label_what_is_this: "¿Qué es esto?"
   label_widget_new: Nuevo widget
-  label_wiki_content_added: Página wiki añadida
-  label_wiki_content_updated: Página wiki actualizada
   label_wiki_dont_show_menu_item: No mostrar esta página wiki en la navegación del proyecto
-  label_wiki_edit: Editar Wiki
   label_wiki_edit_plural: Ediciones Wiki
-  label_wiki_navigation: Navegación wiki
-  label_wiki_page_attachments: Datos adjuntos de página wiki
   label_wiki_page_id: ID de la página de Wiki
   label_wiki_page_plural: Páginas Wiki
   label_wiki_page_versions: Versiones de la página de la wiki
-  label_wiki_show_index_page_link: Mostrar el elemento de submenú 'Tabla de contenidos'
   label_wiki_show_menu_item: Mostrar como elemento de menú de navegación de proyecto
-  label_wiki_show_new_page_link: Mostrar el elemento de submenú 'Crear nueva página hija'
-  label_wiki_start: Página de inicio
   label_wiki_toc: Tabla de contenidos
   label_wiki_toc_empty: El índice está vacío porque no hay ningún encabezado.
   label_with_criteria: Con criterios
   label_without_criteria: Sin criterios
   label_work: Trabajo
   label_work_package: Paquete de trabajo
-  label_work_package_attachments: Datos adjuntos de paquete de trabajo
   label_work_package_category_new: Nueva categoría
   label_work_package_category_plural: Categorías de paquete de trabajo
   label_work_package_comments: Comentarios del paquete de trabajo
-  label_work_package_edit: Editar paquete de trabajo %{name}
-  label_work_package_hierarchy: Jerarquía del paquete de trabajo
   label_work_package_new: Nuevo paquete de trabajo
   label_work_package_plural: Paquetes de trabajo
   label_work_package_status_new: Nuevo estatus
-  label_work_package_status_plural: Estatus del paquete de trabajo
-  label_work_package_tracking: Seguimiento de paquetes de trabajo
   label_work_package_types: Tipos de paquetes de trabajo
-  label_work_package_view_all: Ver todos los paquetes de trabajo
-  label_workflow: Flujo de trabajo
   label_workflow_copy: Copiar flujo de trabajo
   label_workflow_plural: Flujos de trabajo
   label_workflow_summary: Resumen del flujo de trabajo
@@ -5172,7 +4937,6 @@ es:
       failure: 'La lista modificada no se puede guardar: %{errors}'
       success: La lista modificada se ha guardado
   macro_execution_error: Error ejecutando el macro %{macro_name}
-  macro_unavailable: Macro  %{macro_name} no puede ser mostrado.
   macro_unknown: Macro desconocida o no compatible.
   macros:
     create_work_package_link:
@@ -5279,12 +5043,10 @@ es:
   mail_body_account_information_external: Puede usar su %{value} cuenta para ingresar.
   mail_body_backup_ready: 'La copia de seguridad solicitada está preparada. Puede descargarla desde aquí:'
   mail_body_backup_ready_incomplete: "%{file_count} no se han podido leer y se han excluido de esta copia de seguridad. El nombre del archivo descargado tiene el sufijo «-incomplete» para indicar que le faltan algunos datos adjuntos.\n"
-  mail_body_backup_token_info: El token anterior ya no es válido.
   mail_body_backup_token_reset_admin_info: Se ha restablecido el token de copias de seguridad para el usuario «%{user}».
   mail_body_backup_token_reset_user_info: Se ha restablecido su token de copias de seguridad.
   mail_body_backup_token_warning: Si no lo ha solicitado, inicie sesión en OpenProject de inmediato y vuelva a restablecerlo.
   mail_body_backup_waiting_period: El nuevo token se habilitará en %{hours} horas.
-  mail_body_group_reminder: "%{count} paquete(s) de trabajo asignado(s) al grupo “%{group}” vencerán en los próximos %{days} días:"
   mail_body_incoming_email_error: El correo electrónico que enviaste a OpenProject no pudo ser procesado.
   mail_body_incoming_email_error_in_reply_to: El %{received_at} %{from_email} escribió
   mail_body_incoming_email_error_logs: Registros
@@ -5299,7 +5061,6 @@ es:
     <br />
     Si tiene alguna pregunta, consulte la documentación (%{documentation_link}) o póngase en contacto con el administrador.
   mail_body_register_user: Estimado/a %{name},
-  mail_body_reminder: "%{count} paquete(s) de trabajo que le fueron asignados vencen en los próximos %{days}:"
   mail_body_wiki_page_added: La página wiki "%{id}" ha sido añadida por %{author}.
   mail_body_wiki_page_updated: La página wiki "%{id}" ha sido actualizada por %{author}.
   mail_member_added_project:
@@ -5648,8 +5409,6 @@ es:
   noscript_learn_more: Más información
   note: Nota
   note_password_login_disabled_link: El inicio de sesión con contraseña se ha desactivado a través de un [ajuste de configuración](configuration_url).
-  nothing_to_preview: Nada para previsualizar
-  notice_accessibility_mode: El modo de accesibilidad puede ser habilitado a través de tu cuenta [settings](url).
   notice_account_activated: Su cuenta ha sido activada. Ahora puede iniciar sesión.
   notice_account_already_activated: La Cuenta ya había sido activada.
   notice_account_invalid_credentials: Usuario no válido o la contraseña
@@ -5664,7 +5423,6 @@ es:
   notice_account_pending: Su cuenta fue creada y ahora está pendiente de aprobación del administrador.
   notice_account_register_done: Cuenta se ha creado correctamente. Para activar su cuenta, haga clic en el enlace que fue enviado a su email.
   notice_account_registered_and_logged_in: Bienvenido, tu cuenta ha sido activada. Ahora estás logueado.
-  notice_account_unknown_email: Usuario desconocido.
   notice_account_update_failed: No se pudieron salvar los ajustes de la cuenta. Por favor revise en la página de su cuenta.
   notice_account_updated: Cuenta se actualizó correctamente.
   notice_account_wrong_password: Contraseña incorrecta
@@ -5681,8 +5439,6 @@ es:
   notice_deletion_scheduled: La eliminación se ha programado y se ejecutará de forma asincrónica.
   notice_email_error: Un error ha ocurrido mientras se enviaba el correo (%{value})
   notice_email_sent: Se ha enviado un email a %{value}
-  notice_failed_to_save_members: 'Fallo al salvar miembro(s): %{errors}.'
-  notice_failed_to_save_work_packages: 'Fallo al salvar %{count} paquete(s) de trabajo en %{total} seleccionado: %{ids}.'
   notice_file_not_found: La página que estaba intentando acceder no existe o ha sido eliminada.
   notice_forced_logout: Su sesión ha sido cerrada automáticamente después de %{ttl_time} minutos de inactividad.
   notice_internal_server_error: Ha ocurrido un error en la página que usted trato de acceder. Si usted continua teniendo problemas por favor contacte su administrador de %{app_title} para asistencia.
@@ -5694,7 +5450,6 @@ es:
   notice_locking_conflict_warning: Esta página ha sido actualizada por otra persona. Para no perder sus ediciones, cópielas localmente y vuelva a cargarlas para ver la versión actualizada.
   notice_logged_out: Has cerrado la sesion.
   notice_member_added: Se añadio a %{name} al proyecto.
-  notice_member_deleted: El usuario %{user} ha sido borrado del proyecto y eliminado.
   notice_member_removed: Se ha eliminado a %{user} del proyecto.
   notice_members_added: Añadidos %{number} usuarios al proyecto.
   notice_no_principals_found: No se encontraron resultados.
@@ -5704,7 +5459,6 @@ es:
   notice_password_confirmation_failed: La contraseña introducida no es correcta.
   notice_principals_found_multiple: "Hemos encontrado %{number} resultados. \n Pulse TAB para ver el primer resultado."
   notice_principals_found_single: "Se ha encontrado solo un resultado. \n Pulse TAB para verlo."
-  notice_project_not_deleted: El proyecto no fue eliminado.
   notice_project_not_found: Proyecto no encontrado.
   notice_requires_enterprise_token: Falta el token de la empresa o no permite el acceso a esta página.
   notice_smtp_address_unsafe_env_hint: La dirección SMTP %{address} no es segura. Añádela a la lista blanca mediante la variable de entorno %{env_name}.
@@ -6197,7 +5951,6 @@ es:
       archived: Carteras archivadas
       favorited: Carteras favoritas
       my: Mis carteras
-  present_access_key_value: 'Su %{key_name} es: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6755,7 +6508,6 @@ es:
   scheduling:
     automatic: establecer en Automático
     manual: establecer en Manual
-  search_input_placeholder: Buscar...
   setting_accessibility_mode_for_anonymous: Activar el modo de accesibilidad para usuarios anónimos
   setting_activity_days_default: Días mostrados en actividad de proyecto
   setting_after_first_login_redirect_url: Primera redirección de inicio de sesión
@@ -7359,15 +7111,11 @@ es:
     array:
       sentence_connector: "y"
       skip_last_comma: falso
-  text_access_token_hint: Los tokens de acceso te permiten dar permisos de acceso sobre los recursos de OpenProject a aplicaciones externas.
   text_analyze: 'Análisis futuro: %{subject}'
   text_are_you_sure: "¿Estás seguro?"
-  text_are_you_sure_continue: "¿Seguro que quiere continuar?"
-  text_are_you_sure_with_children: "¿Eliminar el paquete de trabajo y todos sus paquetes dependientes?"
   text_are_you_sure_with_project_custom_fields: Al eliminar este atributo también se eliminarán sus valores en todos los proyectos. ¿Seguro que desea hacerlo?
   text_are_you_sure_with_project_life_cycle_step: Si elimina esta fase, también se eliminarán sus usos en todos los proyectos. ¿Seguro que desea hacerlo?
   text_assign_to_project: Asignar al proyecto
-  text_caracters_maximum: máximo de %{count} caracteres.
   text_caracters_minimum: Debe tener al menos %{count} caracteres de largo.
   text_comma_separated: Permitir múltiples valores (separados por comas).
   text_comment_wiki_page: 'Comentar a la página de wiki: %{page}'
@@ -7392,22 +7140,14 @@ es:
   text_custom_export_logo_instructions: 'Este es el logotipo que aparece en sus exportaciones PDF. Tiene que ser un archivo de imagen PNG o JPEG. Se recomienda un logotipo negro o de color sobre fondo transparente o blanco.
 
     '
-  text_custom_favicon_instructions: 'Es el icono diminuto que aparece en la ventana o pestaña del navegador, junto al título de la página. Tiene que ser una imagen PNG cuadrada de 32 × 32 píxeles con un fondo transparente.
-
-    '
   text_custom_field_hint_activate_per_project: 'Si utiliza campos personalizados: tenga en cuenta que los campos personalizados deben activarse también en cada proyecto por separado.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Los campos personalizados se deben activar en cada tipo de paquete de trabajo y en cada proyecto por separado.
 
     '
-  text_custom_field_possible_values_info: Una línea para cada valor
-  text_custom_touch_icon_instructions: 'Es el icono que aparece en un móvil o tableta al colocar un marcador en la pantalla de inicio. Debe ser un archivo de imagen PNG cuadrado de 180 × 180 píxeles. Asegúrese de que el fondo de la imagen no sea transparente, ya que tendrá una apariencia poco adecuada en iOS.
-
-    '
   text_database_allows_tsv: La Base de datos permite TSVector (opcional)
   text_default_administrator_account_changed: Se ha cambiado la cuenta de administrador por defecto
-  text_default_encoding: 'Por defecto: UTF-8'
   text_destroy: Borrar
   text_destroy_what_to_do: "¿Qué quieres hacer?"
   text_destroy_with_associated: 'Hay otros objetos asociados a los paquetes de trabajo que se eliminarán. Esos objetos son de los siguientes tipos:'
@@ -7422,19 +7162,14 @@ es:
   text_form_configuration: 'Puede personalizar los campos que se mostrarán en forma de paquete de trabajo. Puede agrupar libremente los campos para adaptarlos a las necesidades de su dominio.
 
     '
-  text_form_configuration_required_attribute: El atributo está marcado como obligatorio y, por lo tanto, siempre se muestra
   text_formatting:
     image_link: 'Imagen: %{name}'
     markdown: Markdown
     plain: Texto sin formato
-  text_git_repo_example: un repositorio local y vacío (por ejemplo /gitrepo, c:\gitrepo)
   text_hint_date_format: Indique una fecha en el formato AAAA-MM-DD. Otros formatos pueden dar lugar a que se interprete una fecha errónea.
   text_hint_disable_with_0: 'Nota: Desactivar con 0'
-  text_hours_between: Entre %{min} y %{max} horas.
-  text_journal_added: "%{label} %{value} añadido"
   text_journal_attachment_added: "%{label} %{value} añadido como adjunto"
   text_journal_attachment_deleted: "%{label} %{old} eliminado como archivo adjunto"
-  text_journal_changed_no_detail: "%{label} actualizado"
   text_journal_changed_plain: "%{label} se cambió de %{old} %{linebreak}a %{new}"
   text_journal_changed_with_diff: "%{label} modificado (%{link})"
   text_journal_deleted: "%{label} eliminado (%{old})"
@@ -7449,32 +7184,17 @@ es:
   text_journal_set_to: "%{label} establecido al %{value}"
   text_journal_set_with_diff: "%{label} fijado (%{link})"
   text_latest_note: 'El último comentario es: %{note}'
-  text_length_between: Longitud entre %{min} y %{max} caracteres.
   text_line_separated: Múltiples valores permitidos (una línea para cada valor).
-  text_load_default_configuration: Cargar la configuración predeterminada
   text_markdown_login_required: Inicie sesión o envíe un encabezado X-OpenProject-API-Key para leer este documento.
-  text_no_access_tokens_configurable: No hay ningun token de acceso que pueda ser configurado.
-  text_no_configuration_data: Roles, tipos, estado de petición y flujo de trabajo no han sido configurados. Se recomienda cargar la configuración por defecto. Podrá modificarla cuando haya sido cargada.
   text_no_notes: No hay comentarios disponibles para este paquete de trabajo.
   text_no_roles_defined: No hay ningun rol definido.
   text_notice_security_badge_displayed_html: 'Nota: al activarse, se mostrará una insignia con el estado de instalación en el <a href="%{information_panel_path}">%{information_panel_label}</a> panel de administración, y en la página principal. Solamente será visible para administradores. <br/> La insignia comprobará tu versión actual de OpenProject comparada con la base de datos oficial de OpenProject para alertarte de cualquier actualización o vulnerabilidad. Para más información sobre las funciones de la comprobación, los datos necesarios para conseguir actualizaciones disponibles, o para desactivar esta comprobación, por favor visita <a href="%{more_info_url}">la documentación de configuración</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Nota: Si se muestran más de 100 elementos por página puede incrementar el tiempo de carga de la página.'
-  text_own_membership_delete_confirmation: |-
-    Estás a punto de eliminar algunos o todos tus permisos, y podrías no poder volver a editar este proyecto.
-    ¿Estás seguro/a de que quieres continuar?
   text_permanent_delete_confirmation_checkbox_label: Entiendo que esta eliminación no se puede revertir.
   text_permanent_remove_confirmation_checkbox_label: Entiendo que esta eliminación no se puede revertir.
-  text_plugin_assets_writable: Directorio de extensiones activos escribible
-  text_powered_by: Con tecnología de %{link}
-  text_project_custom_field_html: 'Enterprise añadirá estas extensiones para los campos personalizados de los proyectos: <br> <ul> <li><b>Añadir campos personalizados para proyectos a tu lista de proyectos para crear una vista porfolio de proyectos</b></li> </ul>
-
-    '
   text_project_identifier_description: El identificador del proyecto se antepone a todos los identificadores de los paquetes de trabajo. Si el identificador es «PROJ», por ejemplo, el identificador del paquete de trabajo será «PROJ-12» o «PROJ-246».
-  text_project_identifier_format: Debe empezar con una letra minúscula. Solo se permiten letras minúsculas (a-z), números, guiones y guiones bajos.
-  text_project_identifier_handle_format: Debe empezar por una letra y contener solo letras mayúsculas, números y guiones bajos (máximo 10 caracteres).
-  text_project_identifier_info: Se permiten sólo letras minúsculas (a-z), números, guiones y guiones bajos, debe comenzar con una letra minúscula.
   text_project_identifier_url_description: El identificador del proyecto aparece en la URL del proyecto.
   text_reassign: 'Reasignar al paquete de trabajo:'
   text_regexp_multiline: La expresión regular se aplica en modo multilínea. Por ejemplo, ^---\s+
@@ -7484,34 +7204,21 @@ es:
   text_status_changed_by_changeset: Aplicado en el conjunto de cambios %{value}.
   text_table_difference_description: En esta tabla, se muestran %{entries} individuales. Puede ver la diferencia entre dos entradas cualesquiera seleccionando primero los cuadros de verificación adecuados en la tabla. Al hacer clic en el botón bajo la tabla, se muestran las diferencias.
   text_time_logged_by_changeset: Aplicado en el conjunto de cambios %{value}.
-  text_tip_work_package_begin_day: paquete de trabajo comienza este día
-  text_tip_work_package_begin_end_day: paquete de trabajo comienza y termina este día
-  text_tip_work_package_end_day: paquete de trabajo finalizado este día
-  text_type_no_workflow: No hay flujo de trabajo definido para este tipo
-  text_unallowed_characters: Caracteres no permitidos
   text_user_invited: El usuario ha sido invitado y esta a la espera del registro.
   text_user_wrote: "%{value} escribió:"
-  text_warn_on_leaving_unsaved: El paquete de trabajo contiene texto no guardado que se perderá en caso de abandonar esta página.
-  text_wiki_destroy_confirmation: "¿Está seguro que desea eliminar este wiki y todo su contenido?"
   text_wiki_page_comment_caption: Esto solo será visible en el historial de la wiki.
   text_wiki_page_comment_placeholder: "¿Has cambiado algo? Añade un comentario"
   text_wiki_page_destroy_children: Eliminar páginas hijas y todos sus descendientes
   text_wiki_page_destroy_question: Esta página tiene %{descendants} página(s) hijas y descendiente(s). ¿Qué quiere hacer?
   text_wiki_page_nullify_children: Guardar páginas hijas como páginas principales
   text_wiki_page_reassign_children: Reasignar páginas hijas a esta página padre
-  text_work_package_added: Los paquetes de trabajo %{id} han sido actualizados por %{author}.
   text_work_package_category_destroy_assignments: Remover asignaciones de categorias
   text_work_package_category_destroy_question: Algunos paquetes de trabajo (%{count}) están asignados a esta categoría. ¿Que desea hacer?
   text_work_package_category_reassign_to: Resignando paquetes de trabajo a esta categoria
-  text_work_package_updated: Los paquetes de trabajo %{id} han sido actualizados por %{author}.
   text_work_package_watcher_added: "%{watcher_changer} le agregó como observador en el paquete de trabajo %{id}."
   text_work_package_watcher_removed: "%{watcher_changer} le ha quitado como observador del paquete de trabajo %{id}."
-  text_work_packages_destroy_confirmation: "¿Esta usted seguro que desea eliminar paquete(s) de trabajo seleccionado(s)?"
   text_work_packages_ref_in_commit_messages: Referenciando y reparando paquetes de trabajo en mensajes de commit
-  text_workflow_edit: Seleccione un rol y un tipo para modificar el flujo de trabajo
   text_wrote: escribió
-  text_zoom_in: Acercar
-  text_zoom_out: Alejar
   themes:
     dark: Oscuro
     light: Claro
@@ -7532,7 +7239,6 @@ es:
     show: Mostrar marco temporal
     start: de
   title_enterprise_upgrade: Mejora para desbloquear más usuarios.
-  title_remove_and_delete_user: Eliminar al usurio invitado del proyecto y eliminarlo.
   toggle_switch:
     label_off: Apagado
     label_on: Encendido
@@ -8189,7 +7895,6 @@ es:
       no_results_title_text: Actualmente no hay paquetes de trabajo asignados a esta versión.
       work_packages_in_archived_projects: La versión se comparte con proyectos archivados que aún tienen paquetes de trabajo asignados a esta versión. Estos se contabilizan, pero no aparecerán en las vistas vinculadas.
   warning: Alerta
-  warning_attachments_not_saved: "%{count} archivo(s) no podrán ser salvados."
   warning_bar:
     hostname_mismatch:
       text_html: 'La aplicación se ejecuta con el nombre de host <code>%{set_hostname}</code>, pero el nombre de host de la solicitud es <code>%{actual_hostname}</code>. Se producirán errores. Vaya a <a href="%{setting_path}">Ajustes de sistema</a> y cambie la configuración de «Nombre de host» para corregir este problema.
@@ -8204,7 +7909,6 @@ es:
   warning_imminent_user_limit_html: 'Has invitado a más usuarios de los que admite tu plan actual. Es posible que los usuarios invitados no puedan unirse a tu entorno de OpenProject. [Mejora tu plan](upgrade_url) o bloquea a los usuarios existentes para que los usuarios invitados y registrados puedan unirse.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'El e-mail de activación ha expirado. Le enviaremos uno nuevo a %{email}. Por favor haga click en el enlace incluido en el mismo para activar su cuenta.
 
     '
@@ -8224,7 +7928,6 @@ es:
     page_not_editable_index: La página solicitada no existe (todavía). Has sido redirigido al inicio las páginas de la wiki.
     print_hint: Esto imprimirá el contenido de esta página wiki sin ninguna barra de navegación.
   wiki_menu_item_delete_not_permitted: El único elemento de menú de la única página wiki no puede ser eliminado.
-  wiki_menu_item_for: Elemento de menú para wiki '%{title}'
   wiki_menu_item_new_main_item_explanation: 'Usted esta eliminando el único elemento de menú wiki principal. Ahora tiene que elegir un wiki para el cual un nuevo elemento de menú principal será generado. Para eliminar el wiki, éste módulo puede ser desactivado por los administradores del proyecto.
 
     '

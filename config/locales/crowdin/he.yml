@@ -3001,11 +3001,9 @@ he:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Add member
-  button_add_menu_entry: הוסף פריט בתפריט
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: הוספת צופה
   button_all_filters: All filters
   button_annotate: באר
   button_apply: החל
@@ -3019,12 +3017,10 @@ he:
   button_change_password: שינוי סיסמה
   button_check_all: סמן את כולם
   button_clear: נקה
-  button_click_to_reveal: Click to reveal
   button_close: סגירה
   button_collapse_all: סגור הכל
   button_complete: Complete
   button_configure: הגדר
-  button_configure_menu_entry: הגדר פריט בתפריט
   button_confirm: Confirm
   button_continue: Continue
   button_copy: העתק
@@ -3035,9 +3031,7 @@ he:
   button_decline: Decline
   button_delete: מחק
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: מחיקת פריט בתפריט
   button_delete_permanently: Delete permanently
-  button_delete_watcher: מחק את הצופה %{name}
   button_disable: Disable
   button_download: הורד
   button_download_item: Download %{item}
@@ -3050,10 +3044,7 @@ he:
   button_enable: Enable
   button_expand_all: הרחב הכל
   button_favorite: Add to favorites
-  button_filter: סינון
   button_finish_setup: Finish setup
-  button_generate: Generate
-  button_list: רשימה
   button_lock: נעול
   button_login: לוג-אין
   button_manage_menu_entry: הגדר פריט בתפריט
@@ -3063,7 +3054,6 @@ he:
   button_next: Next
   button_print: Print
   button_publish: Make public
-  button_quote: צטט
   button_remove: Remove
   button_remove_member: Remove member
   button_remove_member_and_shares: Remove member and shares
@@ -3081,7 +3071,6 @@ he:
   button_rollback: ביטול שינויים לגרסה זו
   button_save: שמור
   button_save_as: שמירה בשם
-  button_save_back: Save and back
   button_select: Select
   button_set_reminder: Set reminder
   button_show: הצג
@@ -3097,7 +3086,6 @@ he:
   button_unwatch: הספק מעקב
   button_update: עדכון
   button_upgrade: Upgrade
-  button_upload: Upload
   button_view: תצוגה
   button_view_shared_work_packages: View shared work packages
   button_watch: צפה
@@ -3593,13 +3581,6 @@ he:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: פעיל?
-  description_attachment_toggle: הצג/הסתר קבצים מצורפים
-  description_autocomplete: 'שדה זה משתמש בהשלמה אוטומטית. בעת הקלדת הכותרת של חבילת עבודה תקבלו רשימת חבילות אפשריות. בחר אחד באמצעות החץ למעלה והחץ למטה ובחר אותו באמצעות tab או enter. לחלופין באפשרותך להזין את מספר חבילת העבודה ישירות.
-
-    '
-  description_available_columns: עמודות זמינות
-  description_category_reassign: בחר קטגוריה
   description_choose_project: פרויקטים
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3608,24 +3589,9 @@ he:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'You are here: '
-  description_date_from: הזן תאריך התחלה
-  description_date_to: הזן תאריך סיום
-  description_enter_number: הזן מספר
-  description_enter_text: הזן טקסט
   description_filter: סינון
-  description_filter_toggle: הצגה/הסתרה של מסנן
   description_message_content: תוכן ההודעה
   description_my_project: הינך חבר
-  description_notes: הערות
-  description_parent_work_package: חבילת עבודה אב של הנוכחי
-  description_project_scope: טווח החיפוש
-  description_query_sort_criteria_attribute: מיין תכונה
-  description_query_sort_criteria_direction: כיוון מיון
-  description_search: שדה חיפוש
-  description_select_work_package: בחר חבילת עבודה
-  description_selected_columns: עמודות נבחרות
-  description_sub_work_package: תת חבילת עבודה של הנוכחי
-  description_toc_toggle: הצגה/הסתרה של תוכן עניינים
   description_wiki_subpages_reassign: בחר דף אב חדש
   direction: משמאל לימין
   doorkeeper:
@@ -3829,9 +3795,7 @@ he:
       title: Enterprise Trial
   enumeration_activities: Time tracking activities
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: עדיפויות חבילת עבודה
   error_attribute_not_highlightable: 'Attribute(s) not highlightable: %{attributes}'
   error_auth_source_sso_failed: Single Sign-On (SSO) for user '%{value}' failed
@@ -3849,28 +3813,19 @@ he:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: חבילת עבודה השייכת לגרסה שנסגרה אינה יכולה להפתח מחדש
   error_can_not_unarchive_project: 'This project cannot be unarchived: %{errors}'
-  error_check_user_and_role: נא לבחור משתמש ותפקיד.
   error_code: Error %{code}
-  error_color_could_not_be_saved: Color could not be saved
   error_cookie_missing: The OpenProject cookie is missing. Please ensure that cookies are enabled, as this application will not properly function without.
-  error_custom_option_not_found: Option does not exist.
   error_enterprise_activation_user_limit: Your account could not be activated (user limit reached). Please contact your administrator to gain access.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Failed to delete this entry.
   error_in_dependent: 'Error attempting to alter dependent object: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error attempting to create dependent object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Invalid selected value.
   error_journal_attribute_not_present: Journal does not contain attribute %{attribute}.
-  error_menu_item_not_created: לא היתה אפשרות להוסיף את פריט התפריט
-  error_menu_item_not_saved: לא היתה אפשרות לשמור את פריט התפריט
   error_migrations_are_pending: Your OpenProject installation has pending database migrations. You have likely missed running the migrations on your last upgrade. Please check the upgrade guide to properly upgrade your installation.
   error_migrations_visit_upgrade_guides: Please visit our upgrade guide documentation
   error_must_be_project_member: חייב להיות חבר בפרוייקט
-  error_no_default_work_package_status: אין הגדרת סטטוס ברירת מחדל לחבילת עבודה. אנא בדוק את ההגדרות שלך (לך אל ״ניהול -> סטטוסי חבילת עבודה״).
-  error_no_type_in_project: אין סוג המשויך לפרויקט זה. אנא בדוק את הגדרות הפרוייקט.
   error_omniauth_invalid_auth: The authentication information returned from the identity provider was invalid. Please contact your administrator for further help.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: הרישום באמצעותספק אימות חיצוני פג תוקף. אנא נסה שוב.
@@ -3892,7 +3847,6 @@ he:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: חבילת העבודה לא נמצאה או לא שייכת לפרוייקט זה
   error_workflow_copy_source: נא בחר סוג מקור או תפקיד
   error_workflow_copy_target: נא בחר תפקיד(ים) וסיווג(ים)
   errors:
@@ -4209,11 +4163,9 @@ he:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: לא
   general_text_Yes: כן
   general_text_false: 'false'
@@ -4251,8 +4203,6 @@ he:
       user_count: User count
     users:
       no_results_title_text: There are currently no users part of this group.
-  gui_validation_error: שגיאה אחת
-  gui_validation_error_plural: "%{count} שגיאות"
   header:
     project_select_component:
       all_projects: All projects
@@ -4470,22 +4420,15 @@ he:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Accessibility
   label_account: חשבון
   label_actions: Actions
   label_activate_user: Activate user
   label_active: פעיל
-  label_active_in_new_projects: Active in new projects
   label_activity: פעילות
-  label_add_another_file: הוספת קובץ נוסף
   label_add_column: Add columns
-  label_add_columns: הוסף עמודות נבחרות
   label_add_edit_translations: Add and edit translations
-  label_add_note: הוספת הערה
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: הוסף חבילות עבודה קשורות
-  label_add_subtask: הוסף תת משימה
   label_added: התווסף
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4498,36 +4441,21 @@ he:
   label_ago: ימים לפני
   label_all: כל
   label_all_open_wps: All open
-  label_all_time: כל הזמנים
   label_all_uppercase: All
-  label_all_words: כל המילים
-  label_always_visible: Always displayed
-  label_angular: AngularJS
   label_announcement: Announcement
-  label_api_access_key: מפתח גישה API
-  label_api_access_key_created_on: API מקשים שנוצרה לפני %{value}
   label_api_access_key_type: API
   label_api_doc: API documentation
-  label_app_modules: "%{app_title} modules"
   label_applied_status: מצב יישומית
-  label_archive_project: Archive project
   label_ascending: סדר עולה
-  label_assigned_to_me_work_packages: חבילות עבודה שהוקצו לי
-  label_associated_revisions: תיקונים הקשורים
   label_attachment_plural: קבצים מצורפים
   label_attribute: תכונה
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: תכונות
   label_authentication: אימות
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: Available forums
   label_available_project_repositories: Available repositories
-  label_available_project_versions: Available versions
-  label_available_project_work_package_categories: Available work package categories
-  label_available_project_work_package_types: Available work package types
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Backup
@@ -4535,47 +4463,34 @@ he:
   label_between: between
   label_blocked_by: חסום על ידי
   label_blocks: בלוקים
-  label_blog: Blog
-  label_board_plural: לוחות
   label_boolean: בוליאני
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: ענף
-  label_browse: עיון
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: חבילות עבודה עריכה בצובר שנבחרו
   label_bundled: "(Bundled)"
   label_calculated_value: Calculated value
   label_calendar: לוח שנה
-  label_calendar_show: הצג לוח שנה
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendars and dates
   label_change_parent: שנה אב
   label_change_password: Change password
   label_change_plural: שינויים
   label_change_properties: שינוי מאפיינים
-  label_change_status: שנה מצב
   label_change_status_of_user: 'Change status of #{username}'
-  label_change_view_all: הצג את כל השינויים
   label_changes_details: פרטי כל השינויים
   label_changeset_id: Changeset ID
   label_changeset_plural: שינויים
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Check/Uncheck all in column
-  label_check_uncheck_all_in_row: Check/Uncheck all in row
   label_checked: נבדק
-  label_child_element: Child element
-  label_choices: Choices
   label_close_versions: סגור גרסאות שהושלמו
   label_closed: סגור
   label_closed_work_packages: סגור
-  label_collapse: צמצם
   label_collapsed_click_to_show: Collapsed. Click to show
   label_color_plural: צבעים
   label_columns: עמודות
-  label_comment_add: להוסיף הערה
   label_comment_added: תגובה נוספה
-  label_comment_delete: מחק תגובות
   label_comment_plural: הערות
   label_commits_per_author: מבצע לכל מחבר
   label_commits_per_month: מבצע לחודש
@@ -4583,7 +4498,6 @@ he:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Completed
   label_configuration: הגדרות
-  label_confirmation: אימות
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: מכיל
@@ -4592,9 +4506,6 @@ he:
   label_continues_into_next_year: continues into next year
   label_copied: הועתק
   label_copy_project: העתק פרוייקט
-  label_copy_same_as_target: כמו המטרה
-  label_copy_source: מקור
-  label_copy_target: יעד
   label_copy_workflow_from: העתק זרימת עבודה זו מתוך
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4602,7 +4513,6 @@ he:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: המצב הנוכחי
-  label_current_version: גרסה נוכחית
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4614,35 +4524,25 @@ he:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Custom favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: סוג ריק
   label_custom_field_new: שדה מותאם אישית חדש
   label_custom_field_plural: שדות מותאמים אישית
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: עיצוב
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Custom touch icon
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: דאשבורד
   label_database_version: PostgreSQL version
   label_date: תאריך
   label_date_and_time: Date and time
   label_date_and_time_formats: Date and time formats
-  label_date_from: מ
   label_date_from_to: מ- %{start} אל %{end}
-  label_date_to: אל
   label_dates: תאריכים
   label_day: ימים
   label_day_plural: ימים
   label_default: ברירת מחדל
-  label_defaults: Defaults
-  label_delete: מחק
-  label_delete_project: Delete project
   label_delete_user: Delete user
   label_deleted: נמחק
   label_deleted_category: "(deleted category)"
@@ -4665,12 +4565,6 @@ he:
   label_digital_accessibility: Digital accessibility (DE)
   label_disabled: מושבת
   label_disabled_uppercase: Disabled
-  label_display: תצוגה
-  label_display_per_page: "%{value} לעמוד:"
-  label_display_used_statuses_only: רק להציג מצבים בהם נעשה שימוש על-ידי סוג זה
-  label_download: "%{count} להורדה"
-  label_download_plural: "%{count} הורדות"
-  label_downloads_abbr: D/L
   label_duplicate: duplicate
   label_duplicated_by: משוכפל על-ידי
   label_duplicates: פריטים כפולים
@@ -4678,46 +4572,29 @@ he:
   label_edit_x: 'Edit: %{x}'
   label_empty_element: "(empty)"
   label_enable_multi_select: בטל בחירה מרובה
-  label_enabled_project_activities: Enabled time tracking activities
-  label_enabled_project_custom_fields: Enabled custom fields
-  label_enabled_project_modules: Enabled modules
   label_end_date: Finish date
-  label_end_to_end: סוף לסיים
-  label_end_to_start: סיום כדי להתחיל
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} booked active users"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Enterprise support
   label_enumeration_new: New enumeration value
-  label_enumeration_value: Enumeration value
-  label_enumerations: Enumerations
-  label_environment: סביבה
   label_equals: הינו
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimates and progress
   label_everywhere: everywhere
   label_example: דוגמה
-  label_expand: הרחב
   label_expanded_click_to_collapse: Expanded. Click to collapse
   label_experimental: Experimental
   label_export_plural: Exports
   label_export_to: 'Also available in:'
   label_external_links: External links
-  label_f_hour: "%{value} hour"
   label_f_hour_plural: "%{value} hours"
   label_favorite: Favorite
-  label_feed_plural: Feeds
-  label_feeds_access_key: RSS access key
-  label_feeds_access_key_created_on: RSS access key created %{value} ago
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: קבצים
-  label_filter: מסננים
   label_filter_add: Add filter
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: מסננים
-  label_filters_toggle: Show/hide filters
   label_float: Float
   label_folder: Folder
   label_follows: follows
@@ -4725,14 +4602,9 @@ he:
   label_formula: Formula
   label_forum_new: פורום חדש
   label_forum_plural: פורומים
-  label_forum_sticky: נעוץ
-  label_forums_locked: נעול
   label_function_plural: Functions
-  label_gantt_chart: Gantt chart
   label_gantt_chart_plural: Gantt charts
   label_general: כללי
-  label_generate_key: ליצור מפתח
-  label_git_path: Path to .git directory
   label_global: Global
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -4746,22 +4618,12 @@ he:
   label_group_new: קבוצה חדשה
   label_group_plural: קבוצות
   label_help: עזרה
-  label_here: here
-  label_hide: הסתר
   label_hierarchy: Hierarchy
   label_hierarchy_leaf: Hierarchy leaf
   label_history: היסטוריה
   label_home: דף הבית
   label_i_am_member: I am member
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Revoke
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: Import
   label_in: ב
   label_in_less_than: in less than
@@ -4772,7 +4634,6 @@ he:
   label_includes: includes
   label_incoming_emails: הודעות דואר נכנסות
   label_incomplete: Incomplete
-  label_index_by_date: Index by date
   label_index_by_title: Index by title
   label_information: Information
   label_information_plural: Information
@@ -4785,28 +4646,16 @@ he:
   label_internal: פנימי
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Invitation
   label_invite_user: Invite user
   label_jira_import: Jira Migrator
   label_journal: Journal
-  label_journal_diff: Description Comparison
-  label_jump_to_a_project: קפוץ אל פרוייקט...
   label_keyword_plural: Keywords
   label_label_plural: Labels
-  label_language: שפה
   label_languages: Languages
-  label_last_activity: Last activity
   label_last_change_on: Last change on
-  label_last_changes: last %{count} changes
-  label_last_login: כניסה אחרונה
-  label_last_month: חודש שעבר
-  label_last_n_days: last %{count} days
   label_last_week: שבוע שעבר
-  label_latest_revision: מהדורה אחרונה
-  label_latest_revision_plural: מהדורות אחרונות
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: LDAP authentication
   label_learn_more: למידע נוסף
   label_less_or_equal: "<="
   label_less_than_ago: less than days ago
@@ -4818,7 +4667,6 @@ he:
   label_locale_based: Use default for user locale
   label_lock_user: Lock user
   label_locked: locked
-  label_logged_as: מחובר בשם
   label_login: לוג-אין
   label_logout: התנתק
   label_main_menu: תפריט צד
@@ -4828,16 +4676,12 @@ he:
   label_managed_repositories_vendor: Managed %{vendor} repositories
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: גודל מרבי
   label_me: אני
   label_member_all_admin: "(All roles due to admin status)"
-  label_member_new: חבר חדש
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: חברים
-  label_membership_added: Member added
   label_membership_plural: Memberships
-  label_membership_updated: Member updated
   label_menu: Menu
   label_menu_badge:
     alpha: alpha
@@ -4847,29 +4691,18 @@ he:
   label_message: Message
   label_message_last: הודעה אחרונה
   label_message_plural: הודעות
-  label_message_posted: Message added
   label_minute_plural: minutes
-  label_missing_api_access_key: Missing API access key
-  label_missing_feeds_access_key: Missing RSS access key
   label_missing_or_hidden_custom_option: "(missing value or lacking permissions to access)"
-  label_modification: "%{count} change"
   label_modified: modified
   label_module_plural: Modules
-  label_modules: Modules
-  label_modules_and_plugins: Modules and Plugins
   label_month: חודש
-  label_months_from: months from
   label_more: עוד
   label_more_information: More information
   label_more_than_ago: more than days ago
   label_move_column_left: להעביר את העמודה שמאלה
   label_move_column_right: הזזת עמודה ימינה
-  label_move_work_package: Move work package
   label_my_account: Account settings
-  label_my_account_data: My account data
   label_my_activity: My activity
-  label_my_avatar: My avatar
-  label_my_queries: My custom queries
   label_my_security: Security
   label_my_time: My time
   label_name: שם
@@ -4877,14 +4710,10 @@ he:
   label_new: חדש
   label_new_features: New features
   label_new_statuses_allowed: New statuses allowed
-  label_news_added: News added
-  label_news_comment_added: Comment added to a news
   label_news_edit: עריכת חדשות
-  label_news_latest: חדשות אחרונות
   label_news_new: הוספת חדשות
   label_news_plural: חדשות
   label_news_singular: חדשות
-  label_news_view_all: הצג את כל החדשות
   label_next: הבא
   label_next_day: Next day
   label_next_month: Next month
@@ -4900,8 +4729,6 @@ he:
   label_no_time: No time tracked
   label_nobody: nobody
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: none
@@ -4917,7 +4744,6 @@ he:
   label_open: פתוח
   label_open_menu: פתח תפריט
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: פתוח
   label_openproject_website: OpenProject website
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -4925,7 +4751,6 @@ he:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: הכל
-  label_optional_description: תיאור
   label_options: אפשריות
   label_other: אחר
   label_overall_activity: Overall activity
@@ -4944,24 +4769,19 @@ he:
   label_password_rule_special: Special Characters
   label_password_rule_uppercase: Uppercase
   label_past: Past
-  label_path_encoding: Path encoding
   label_people: אנשים
   label_per_page: 'לכל עמוד:'
   label_percent_complete: "% Complete"
   label_permissions: Permissions
   label_permissions_report: Permissions report
-  label_personalize_page: Personalize this page
   label_placeholder_user_new: New placeholder user
   label_placeholder_user_plural: Placeholder users
-  label_planning: תכנון
-  label_please_login: Please log in
   label_plugins: פלאגינים
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: precedes
   label_preferences: Preferences
-  label_preview: תצוגה מקדימה
   label_preview_not_available: Preview not available
   label_previous: Previous
   label_previous_day: Previous day
@@ -4982,60 +4802,39 @@ he:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Project attributes
   label_project_attributes_plural: Project attributes
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: Send email notifications during the project copy
-  label_project_count: Total number of projects
-  label_project_custom_field_plural: Project attributes
-  label_project_default_type: Allow empty type
-  label_project_hide_details: Hide project details
   label_project_hierarchy: Project hierarchy
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Latest projects
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Project lists
   label_project_mappings: פרויקטים
   label_project_new: פרוייקט חדש
   label_project_plural: פרויקטים
   label_project_settings: הגדרות הפרוייקט
-  label_project_show_details: Show project details
   label_project_storage_plural: File storages
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: הצג את כל הפרוייקטים
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: פרויקטים
-  label_public_projects: פרויקטים ציבוריים
   label_punctuation: Punctuation
-  label_query_new: שאילתה חדשה
-  label_query_plural: Custom queries
-  label_read: Read...
   label_read_documentation: Read documentation
   label_register: Create a new account
-  label_register_with_developer: Register as developer
-  label_registered_on: Registered on
   label_related_work_packages: Related work packages
   label_relates: related to
   label_relates_to: related to
   label_relation_actions: Relation actions
   label_relation_delete: Delete relation
   label_relation_edit: Edit relation
-  label_relation_new: New relation
   label_release_notes: Release notes
   label_remaining_work: Remaining work
   label_remove_column: Remove column
-  label_remove_columns: Remove selected columns
   label_renamed: renamed
   label_reply_plural: Replies
-  label_report: דו״ח
   label_report_bug: Report a bug
   label_report_plural: דוחות
   label_reported_work_packages: Reported work packages
-  label_reporting: Reporting
-  label_reporting_plural: Reportings
   label_repository: Repository
   label_repository_plural: Repositories
-  label_repository_remove: Remove repository
-  label_repository_root: Repository root
   label_request_submission: Request submission
   label_required: required
   label_required_disk_storage: Required disk storage
@@ -5047,8 +4846,6 @@ he:
   label_revision_plural: Revisions
   label_roadmap: Roadmap
   label_roadmap_due_in: Due in %{value}
-  label_roadmap_edit: Edit roadmap %{name}
-  label_roadmap_no_work_packages: No work packages for this version
   label_roadmap_overdue: "%{value} late"
   label_role_and_permissions: Roles and permissions
   label_role_grantable: Grantable role
@@ -5058,7 +4855,6 @@ he:
   label_role_search: Assign role to new members
   label_role_type: סוג
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: חיפוש
@@ -5087,8 +4883,6 @@ he:
   label_sorted_by: sorted by %{value}
   label_spent_time: זמן שבוזבז
   label_stack: Stack
-  label_start_to_end: start to end
-  label_start_to_start: start to start
   label_starts_with: starts with
   label_statistics: סטטיסטיקות
   label_status: מצב
@@ -5103,23 +4897,17 @@ he:
   label_subproject: תת פרוייקט
   label_subproject_add: Add subproject
   label_subproject_plural: תת־פרויקטים
-  label_subtask_plural: Subtasks
   label_summary: פירוט
   label_system: מערכת
   label_system_or_language_default: Use system or language based default
   label_system_settings: System settings
-  label_system_storage: Storage information
   label_table_of_contents: Table of contents
   label_tag: Tag
-  label_team_planner: Team Planner
   label_template: Template
   label_templates: Templates
   label_text: Long text
-  label_this_month: החודש
   label_this_week: השבוע
-  label_this_year: this year
   label_time: זמן
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: זמן שבוזבז
   label_timer_since: Started at %{time}
   label_title: כותרת
@@ -5129,7 +4917,6 @@ he:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Today
-  label_token_version: Token Version
   label_top_menu: Top Menu
   label_topic_plural: Topics
   label_total: סה"כ
@@ -5138,14 +4925,10 @@ he:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: סוג חדש
   label_type_plural: סוגים
-  label_ui: ממשק משתמש
   label_upcoming: Upcoming
   label_updated_time: Updated %{value} ago
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Updated by %{author} %{age} ago
   label_upgrade_guides: Upgrade guides
-  label_used_by: Used by
-  label_used_by_types: Used by types
   label_used_in_projects: Used in projects
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Users and permissions
@@ -5175,47 +4958,29 @@ he:
   label_view_all_revisions: View all revisions
   label_view_diff: View differences
   label_view_mode_switcher: Change view
-  label_view_revisions: View revisions
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Watched work packages
   label_week: שבוע
   label_weighted_item_list: Weighted list
   label_what_is_this: What is this?
   label_widget_new: New widget
-  label_wiki_content_added: Wiki page added
-  label_wiki_content_updated: Wiki page updated
   label_wiki_dont_show_menu_item: Do not show this wikipage in project navigation
-  label_wiki_edit: Wiki edit
   label_wiki_edit_plural: Wiki edits
-  label_wiki_navigation: Wiki navigation
-  label_wiki_page_attachments: Wiki page attachments
   label_wiki_page_id: Wiki page ID
   label_wiki_page_plural: Wiki pages
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Show submenu item 'Table of Contents'
   label_wiki_show_menu_item: Show as menu item in project navigation
-  label_wiki_show_new_page_link: Show submenu item 'Create new child page'
-  label_wiki_start: דף פתיחה
   label_wiki_toc: Table of Contents
   label_wiki_toc_empty: Table of Contents is empty as no headings are present.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Work
   label_work_package: חבילת עבודה
-  label_work_package_attachments: Work package attachments
   label_work_package_category_new: קטגוריה חדשה
   label_work_package_category_plural: Work package categories
   label_work_package_comments: Work package comments
-  label_work_package_edit: Edit work package %{name}
-  label_work_package_hierarchy: Work package hierarchy
   label_work_package_new: New work package
   label_work_package_plural: חבילת עבודה
   label_work_package_status_new: New status
-  label_work_package_status_plural: Work package statuses
-  label_work_package_tracking: Work package tracking
   label_work_package_types: Work package types
-  label_work_package_view_all: View all work packages
-  label_workflow: זרימת עבודה
   label_workflow_copy: Copy workflow
   label_workflow_plural: Workflows
   label_workflow_summary: Workflow summary
@@ -5361,7 +5126,6 @@ he:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: Error executing the macro %{macro_name}
-  macro_unavailable: Macro %{macro_name} cannot be displayed.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5471,12 +5235,10 @@ he:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: The previous token is no longer valid.
   mail_body_backup_token_reset_admin_info: The backup token for user '%{user}' has been reset.
   mail_body_backup_token_reset_user_info: Your backup token has been reset.
   mail_body_backup_token_warning: If this wasn't you, login to OpenProject immediately and reset it again.
   mail_body_backup_waiting_period: The new token will be enabled in %{hours} hours.
-  mail_body_group_reminder: '%{count} work package(s) that are assigned to group "%{group}" are due in the next %{days} days:'
   mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
   mail_body_incoming_email_error_in_reply_to: At %{received_at} %{from_email} wrote
   mail_body_incoming_email_error_logs: Logs
@@ -5491,7 +5253,6 @@ he:
     <br />
     If you have any further questions, consult our documentation (%{documentation_link}) or contact your administrator.
   mail_body_register_user: 'Dear %{name}, '
-  mail_body_reminder: "%{count} work package(s) that are assigned to you are due in the next %{days} days:"
   mail_body_wiki_page_added: The '%{id}' wiki page has been added by %{author}.
   mail_body_wiki_page_updated: The '%{id}' wiki page has been updated by %{author}.
   mail_member_added_project:
@@ -5847,8 +5608,6 @@ he:
   noscript_learn_more: למידע נוסף
   note: Note
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Nothing to preview
-  notice_accessibility_mode: The accessibility mode can be enabled in your [account settings](url).
   notice_account_activated: Your account has been activated. You can now log in.
   notice_account_already_activated: The account has already been activated.
   notice_account_invalid_credentials: Invalid user or password
@@ -5863,7 +5622,6 @@ he:
   notice_account_pending: Your account was created and is now pending administrator approval.
   notice_account_register_done: Account was successfully created. To activate your account, click on the link that was emailed to you.
   notice_account_registered_and_logged_in: Welcome, your account has been activated. You are logged in now.
-  notice_account_unknown_email: המשתמש לא ידוע.
   notice_account_update_failed: Account setting could not be saved. Please have a look at your account page.
   notice_account_updated: Account was successfully updated.
   notice_account_wrong_password: סיסמה שגויה
@@ -5880,8 +5638,6 @@ he:
   notice_deletion_scheduled: The deletion has been scheduled and is performed asynchronously.
   notice_email_error: An error occurred while sending mail (%{value})
   notice_email_sent: An email was sent to %{value}
-  notice_failed_to_save_members: 'Failed to save member(s): %{errors}.'
-  notice_failed_to_save_work_packages: 'Failed to save %{count} work package(s) on %{total} selected: %{ids}.'
   notice_file_not_found: The page you were trying to access doesn't exist or has been removed.
   notice_forced_logout: You have been automatically logged out after %{ttl_time} minutes of inactivity.
   notice_internal_server_error: An error occurred on the page you were trying to access. If you continue to experience problems please contact your %{app_title} administrator for assistance.
@@ -5893,7 +5649,6 @@ he:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: You have been logged out.
   notice_member_added: Added %{name} to the project.
-  notice_member_deleted: "%{user} has been removed from the project and deleted."
   notice_member_removed: Removed %{user} from project.
   notice_members_added: Added %{number} users to the project.
   notice_no_principals_found: לא נמצאו תוצאות.
@@ -5903,7 +5658,6 @@ he:
   notice_password_confirmation_failed: The entered password is not correct.
   notice_principals_found_multiple: "There are %{number} results found. \n Tab to focus the first result."
   notice_principals_found_single: "There is one result. \n Tab to focus it."
-  notice_project_not_deleted: The project wasn't deleted.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6399,7 +6153,6 @@ he:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'Your %{key_name} is: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6980,7 +6733,6 @@ he:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: Search ...
   setting_accessibility_mode_for_anonymous: Enable accessibility mode for anonymous users
   setting_activity_days_default: Days displayed on project activity
   setting_after_first_login_redirect_url: First login redirect
@@ -7586,15 +7338,11 @@ he:
     array:
       sentence_connector: and
       skip_last_comma: 'false'
-  text_access_token_hint: Access tokens allow you to grant external applications access to resources in OpenProject.
   text_analyze: 'Further analyze: %{subject}'
   text_are_you_sure: האם הינך בטוח?
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: Delete work package and all child work packages?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Assign to the project
-  text_caracters_maximum: "%{count} characters maximum."
   text_caracters_minimum: Must be at least %{count} characters long.
   text_comma_separated: Multiple values allowed (comma separated).
   text_comment_wiki_page: 'Comment to wiki page: %{page}'
@@ -7619,22 +7367,14 @@ he:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'When using custom fields: Keep in mind that custom fields need to be activated per project, too.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Custom fields need to be activated per work package type and per project.
 
     '
-  text_custom_field_possible_values_info: One line for each value
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Database allows TSVector (optional)
   text_default_administrator_account_changed: Default administrator account changed
-  text_default_encoding: 'ברירת מחדל: UTF-8'
   text_destroy: מחק
   text_destroy_what_to_do: What do you want to do?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7649,19 +7389,14 @@ he:
   text_form_configuration: 'You can customize which fields will be displayed in work package forms. You can freely group the fields to reflect the needs for your domain.
 
     '
-  text_form_configuration_required_attribute: Attribute is marked required and thus always shown
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Plain text
-  text_git_repo_example: a bare and local repository (e.g. /gitrepo, c:\gitrepo)
   text_hint_date_format: Enter a date in the form of YYYY-MM-DD. Other formats may be changed to an unwanted date.
   text_hint_disable_with_0: 'Note: Disable with 0'
-  text_hours_between: Between %{min} and %{max} hours.
-  text_journal_added: "%{label} %{value} added"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} updated"
   text_journal_changed_plain: "%{label} changed from %{old} %{linebreak}to %{new}"
   text_journal_changed_with_diff: "%{label} changed (%{link})"
   text_journal_deleted: "%{label} deleted (%{old})"
@@ -7676,34 +7411,17 @@ he:
   text_journal_set_to: "%{label} set to %{value}"
   text_journal_set_with_diff: "%{label} set (%{link})"
   text_latest_note: 'The latest comment is: %{note}'
-  text_length_between: Length between %{min} and %{max} characters.
   text_line_separated: Multiple values allowed (one line for each value).
-  text_load_default_configuration: Load the default configuration
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: There are no access tokens which can be configured.
-  text_no_configuration_data: |-
-    Roles, types, work package statuses and workflow have not been configured yet.
-    It is highly recommended to load the default configuration. You will be able to modify it once loaded.
   text_no_notes: There are no comments available for this work package.
   text_no_roles_defined: There are no roles defined.
   text_notice_security_badge_displayed_html: 'Note: if enabled, this will display a badge with your installation status in the <a href="%{information_panel_path}">%{information_panel_label}</a> administration panel, and on the home page. It is displayed to administrators only. <br/> The badge will check your current OpenProject version against the official OpenProject release database to alert you of any updates or known vulnerabilities. For more information on what the check provides, what data is needed to provide available updates, and how to disable this check, please visit <a href="%{more_info_url}">the configuration documentation</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Note: Displaying more than 100 items per page can increase the page load time.'
-  text_own_membership_delete_confirmation: |-
-    You are about to remove some or all of your permissions and may no longer be able to edit this project after that.
-    Are you sure you want to continue?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Plugin assets directory writable
-  text_powered_by: Powered by %{link}
-  text_project_custom_field_html: 'The Enterprise edition will add these additional add-ons for projects'' custom fields: <br> <ul> <li><b>Add custom fields for projects to your Project list to create a project portfolio view</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Only lower case letters (a-z), numbers, dashes and underscores are allowed, must start with a lower case letter.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Reassign to work package:'
   text_regexp_multiline: The regex is applied in a multi-line mode. e.g., ^---\s+
@@ -7715,34 +7433,21 @@ he:
   text_status_changed_by_changeset: Applied in changeset %{value}.
   text_table_difference_description: In this table the single %{entries} are shown. You can view the difference between any two entries by first selecting the according checkboxes in the table. When clicking on the button below the table the differences are shown.
   text_time_logged_by_changeset: Applied in changeset %{value}.
-  text_tip_work_package_begin_day: work package beginning this day
-  text_tip_work_package_begin_end_day: work package beginning and ending this day
-  text_tip_work_package_end_day: work package ending this day
-  text_type_no_workflow: No workflow defined for this type
-  text_unallowed_characters: Unallowed characters
   text_user_invited: The user has been invited and is pending registration.
   text_user_wrote: "%{value} wrote:"
-  text_warn_on_leaving_unsaved: The work package contains unsaved text that will be lost if you leave this page.
-  text_wiki_destroy_confirmation: Are you sure you want to delete this wiki and all its content?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Delete child pages and all their descendants
   text_wiki_page_destroy_question: This page has %{descendants} child page(s) and descendant(s). What do you want to do?
   text_wiki_page_nullify_children: Keep child pages as root pages
   text_wiki_page_reassign_children: Reassign child pages to this parent page
-  text_work_package_added: Work package %{id} has been reported by %{author}.
   text_work_package_category_destroy_assignments: Remove category assignments
   text_work_package_category_destroy_question: Some work packages (%{count}) are assigned to this category. What do you want to do?
   text_work_package_category_reassign_to: Reassign work packages to this category
-  text_work_package_updated: Work package %{id} has been updated by %{author}.
   text_work_package_watcher_added: You have been added as a watcher to Work package %{id} by %{watcher_changer}.
   text_work_package_watcher_removed: You have been removed from watchers of Work package %{id} by %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Are you sure you want to delete the selected work package(s)?
   text_work_packages_ref_in_commit_messages: Referencing and fixing work packages in commit messages
-  text_workflow_edit: Select a role and a type to edit the workflow
   text_wrote: wrote
-  text_zoom_in: Zoom in
-  text_zoom_out: Zoom out
   themes:
     dark: Dark
     light: Light
@@ -7763,7 +7468,6 @@ he:
     show: Show timeframe
     start: from
   title_enterprise_upgrade: Upgrade to unlock more users.
-  title_remove_and_delete_user: Remove the invited user from the project and delete him/her.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8429,7 +8133,6 @@ he:
       no_results_title_text: אין כרגע חבילות עבודה שהוקצו עבור גירסה זו.
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: Warning
-  warning_attachments_not_saved: "%{count} file(s) could not be saved."
   warning_bar:
     hostname_mismatch:
       text_html: 'Your application is running with its host name setting set to <code>%{set_hostname}</code>, but the request is a <code>%{actual_hostname}</code> hostname. This will result in errors! Go to <a href="%{setting_path}">System settings</a> and change the "Host name" setting to correct this.
@@ -8444,7 +8147,6 @@ he:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     The activation email has expired. We sent you a new one to %{email}.
     Please click the link inside of it to activate your account.
@@ -8464,7 +8166,6 @@ he:
     page_not_editable_index: The requested page does not (yet) exist. You have been redirected to the index of all wiki pages.
     print_hint: This will print the content of this wiki page without any navigation bars.
   wiki_menu_item_delete_not_permitted: The wiki menu item of the only wiki page cannot be deleted.
-  wiki_menu_item_for: Menu item for wikipage "%{title}"
   wiki_menu_item_new_main_item_explanation: 'You are deleting the only main wiki menu item. You now have to choose a wiki page for which a new main item will be generated. To delete the wiki the wiki module can be deactivated by project administrators.
 
     '

@@ -36,7 +36,7 @@ da:
         raw_metadata: Metadata
         external: Modelnavn
       semantic_index:
-        automatic_updates: Enable automatic indexing
+        automatic_updates: Aktivér automatisk indeksering
         batch_size: Batchstørrelse
         context_token_length: Kontekstlængde
         description: Beskrivelse
@@ -109,10 +109,10 @@ da:
         none: Ingen
         stored: Gemt
       box:
-        empty_description: Please add an inference provider to start using its LLM features.
-        empty_title: No provider setup
-        new: Provider
-        new_label: Add provider
+        empty_description: Tilføj en inferensudbyder for at tage dens LLM-funktioner i brug.
+        empty_title: Der er ikke konfigureret nogen udbyder
+        new: Udbyder
+        new_label: Tilføj udbyder
         title: Inferensudbydere
       destroy:
         description: Udbyderens gemte indstillinger, herunder API-nøglen, og dens modelliste fjernes. Det kan ikke fortrydes.
@@ -221,12 +221,12 @@ da:
         llm_disabled_warning: "[LLM-indstillingerne](llm_settings_url) er slået fra. Slå LLM'er til for denne installation, så semantisk søgning virker."
     llm_connections:
       disable_dialog:
-        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
-        heading: Disable LLMs for this instance?
-        title: Disable LLMs
+        description: Alle AI-funktioner, der bygger på LLM'er, holder op med at virke. Inferensudbyderne, deres modeller og de semantiske indekser bevares og kommer tilbage, når LLM'er slås til igen.
+        heading: Vil du slå LLM'er fra for denne installation?
+        title: Slå LLM'er fra
       disabled:
-        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
-        title: LLMs are disabled for this instance
+        description: Slå LLM'er til for denne installation, så alle AI-funktioner, der bygger på LLM'er, bliver aktiveret. De tidligere forbindelsesindstillinger gendannes.
+        title: LLM'er er slået fra for denne installation
       disabled_notice: LLM-funktioner skal være slået til og forbundet med en inferensudbyder. Konfigurer det her først.
       form:
         env_applied: Miljøvariablerne blev anvendt %{time}. Næste gang startdata indlæses i databasen, anvendes de igen.
@@ -236,8 +236,8 @@ da:
         llm_features_enabled_caption_env: Kontakten forbliver låst, så længe miljøet angiver den.
       header_description: Forbind OpenProject til en LLM-server, og se de modeller, den tilbyder.
       switch:
-        disable: Disable LLMs
-        enable: Enable LLMs
+        disable: Slå LLM'er fra
+        enable: Slå LLM'er til
       tabs:
         connection: Inferensudbydere
         models: Modeller
@@ -351,7 +351,7 @@ da:
       new:
         description: Angiv navnet på en model, som serveren kan bruge, men ikke annoncerer, og beskriv, hvad den kan.
         title: Tilføj en model
-      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
+      no_provider: Modeller hører til en inferensudbyder. Tilføj en udbyder for at se de modeller, den tilbyder.
       refresh:
         failure: Modellisten kunne ikke opdateres. Tjek, at LLM-serveren stadig kan nås.
         success: Modellisten er opdateret.

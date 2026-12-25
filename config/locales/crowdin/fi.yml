@@ -2864,11 +2864,9 @@ fi:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Lisää jäsen
-  button_add_menu_entry: Lisää valikkovaihtoehto
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Lisää seuraaja
   button_all_filters: All filters
   button_annotate: Lisää selitys
   button_apply: Ota käyttöön
@@ -2882,12 +2880,10 @@ fi:
   button_change_password: Vaihda salasana
   button_check_all: Valitse kaikki
   button_clear: Tyhjennä
-  button_click_to_reveal: Click to reveal
   button_close: Sulje
   button_collapse_all: Tiivistä kaikki
   button_complete: Complete
   button_configure: Asetukset
-  button_configure_menu_entry: Muokkaa valikkovaihtoehtoa
   button_confirm: Confirm
   button_continue: Jatka
   button_copy: Kopioi
@@ -2898,9 +2894,7 @@ fi:
   button_decline: Hylkää
   button_delete: Poista
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Poista valikkovaihtoehto
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Poista seuraaja %{name}
   button_disable: Disable
   button_download: Lataa
   button_download_item: Download %{item}
@@ -2913,10 +2907,7 @@ fi:
   button_enable: Enable
   button_expand_all: Laajenna kaikki
   button_favorite: Add to favorites
-  button_filter: Suodata
   button_finish_setup: Finish setup
-  button_generate: Luo
-  button_list: Lista
   button_lock: Lukitse
   button_login: Kirjaudu
   button_manage_menu_entry: Muokkaa valikkovaihtoehtoa
@@ -2926,7 +2917,6 @@ fi:
   button_next: Next
   button_print: Tulosta
   button_publish: Make public
-  button_quote: Siteeraa
   button_remove: Poista
   button_remove_member: Remove member
   button_remove_member_and_shares: Remove member and shares
@@ -2944,7 +2934,6 @@ fi:
   button_rollback: Siirry takaisin tähän versioon
   button_save: Tallenna
   button_save_as: Tallenna nimellä
-  button_save_back: Tallenna ja palaa
   button_select: Select
   button_set_reminder: Set reminder
   button_show: Näytä
@@ -2960,7 +2949,6 @@ fi:
   button_unwatch: Älä seuraa
   button_update: Päivitä
   button_upgrade: Päivitä
-  button_upload: Lähetä
   button_view: Näytä
   button_view_shared_work_packages: View shared work packages
   button_watch: Seuraa
@@ -3434,13 +3422,6 @@ fi:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Aktiivinen?
-  description_attachment_toggle: Näytä tai Piilota liitteet
-  description_autocomplete: 'Tämä kenttä käyttää automaattisen täydennyksen. Kun näppäily otsikon työtä paketin saat listan mahdollisista ehdokkaista. Valitse yksi käyttäen nuoli ylös ja nuoli alas näppäintä ja valitse sarkain tai näppäile näppäintä. Vaihtoehtoisesti voit kirjoittaa työtä paketti numero suoraan.
-
-    '
-  description_available_columns: Käytettävissä olevat sarakkeet
-  description_category_reassign: Valitse luokka
   description_choose_project: Projektit
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3449,24 +3430,9 @@ fi:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'You are here: '
-  description_date_from: Syötä aloituspäivämäärä
-  description_date_to: Syötä päättymispäivä
-  description_enter_number: Syötä numero
-  description_enter_text: Enter text
   description_filter: Suodata
-  description_filter_toggle: Show/Hide filter
   description_message_content: Viestin sisältö
   description_my_project: You are member
-  description_notes: Kommentit
-  description_parent_work_package: Vanhemman työ paketti nykyinen
-  description_project_scope: Haun laajuus
-  description_query_sort_criteria_attribute: Lajittelun perusta
-  description_query_sort_criteria_direction: Lajittelujärjestys
-  description_search: Hakukenttä
-  description_select_work_package: Select work package
-  description_selected_columns: Valitut sarakkeet
-  description_sub_work_package: Osa työstä paketti nykyinen
-  description_toc_toggle: Näytä/piilota sisällysluettelo
   description_wiki_subpages_reassign: Valitse uusi pääsivun
   direction: ltr
   doorkeeper:
@@ -3669,9 +3635,7 @@ fi:
       title: Enterprise Trial
   enumeration_activities: Ajanseurannan tapahtumat
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Work package priorities
   error_attribute_not_highlightable: 'Attribute(s) not highlightable: %{attributes}'
   error_auth_source_sso_failed: Single Sign-On (SSO) for user '%{value}' failed
@@ -3689,28 +3653,19 @@ fi:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Työn paketti määritetty suljettu versio ei voi avata uudelleen
   error_can_not_unarchive_project: 'This project cannot be unarchived: %{errors}'
-  error_check_user_and_role: Please choose a user and a role.
   error_code: Virhe %{code}
-  error_color_could_not_be_saved: Väriä ei voitu tallentaa
   error_cookie_missing: OpenProject evästeen puuttuu. Varmista, että evästeet ovat käytössä, koska tämä sovellus ei toimi oikein ilman evästeitä.
-  error_custom_option_not_found: Vaihtoehtoa ei ole olemassa.
   error_enterprise_activation_user_limit: Your account could not be activated (user limit reached). Please contact your administrator to gain access.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Tämän merkinnän poisto ei onnistunut.
   error_in_dependent: 'Error attempting to alter dependent object: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error attempting to create dependent object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Invalid selected value.
   error_journal_attribute_not_present: Journal does not contain attribute %{attribute}.
-  error_menu_item_not_created: Valikkokohta ei voitu lisätä
-  error_menu_item_not_saved: Valikkokohta ei voitu tallentaa
   error_migrations_are_pending: Your OpenProject installation has pending database migrations. You have likely missed running the migrations on your last upgrade. Please check the upgrade guide to properly upgrade your installation.
   error_migrations_visit_upgrade_guides: Please visit our upgrade guide documentation
   error_must_be_project_member: on oltava projekti jäsen
-  error_no_default_work_package_status: No default work package status is defined. Please check your configuration (Go to "Administration -> Work package statuses").
-  error_no_type_in_project: Ei tyyppi liittyy tähän projekti. Ole hyvä ja tarkista Projekti asetuksista.
   error_omniauth_invalid_auth: The authentication information returned from the identity provider was invalid. Please contact your administrator for further help.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Rekisteröinnin kautta ulkoinen todennus perheenhuoltaja aikakatkaistiin. Ole hyvä ja yritä uudelleen.
@@ -3732,7 +3687,6 @@ fi:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: Toimia paketti ei löydy tai ei kuulu tähän projektiin
   error_workflow_copy_source: Valitse lähdetyyppi tai -rooli
   error_workflow_copy_target: Valitse kohdetyypit ja -roolit
   errors:
@@ -4037,11 +3991,9 @@ fi:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: ISO-8859-15
   general_csv_separator: ","
   general_first_day_of_week: '1'
-  general_pdf_encoding: ISO-8859-15
   general_text_No: Ei
   general_text_Yes: Kyllä
   general_text_false: epätosi
@@ -4079,8 +4031,6 @@ fi:
       user_count: User count
     users:
       no_results_title_text: Tällä hetkellä tähän ryhmään ei kuulu yhtään käyttäjää.
-  gui_validation_error: 1 virhe
-  gui_validation_error_plural: "%{count} virhettä"
   header:
     project_select_component:
       all_projects: All projects
@@ -4293,22 +4243,15 @@ fi:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Helppokäyttötoiminnot
   label_account: Käyttäjätili
   label_actions: Toiminnot
   label_activate_user: Aktivoi käyttäjä
   label_active: Aktiivinen
-  label_active_in_new_projects: Active in new projects
   label_activity: Tapahtumat
-  label_add_another_file: Lisää uusi tiedosto
   label_add_column: Add columns
-  label_add_columns: Lisää valitut sarakkeet
   label_add_edit_translations: Lisää ja muokkaa käännöksiä
-  label_add_note: Lisää kommentti
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: Lisää tehtävän riippuvuudet
-  label_add_subtask: Lisätä alitehtävä
   label_added: lisätty
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4321,36 +4264,21 @@ fi:
   label_ago: päiviä sitten
   label_all: kaikki
   label_all_open_wps: Avoimet tehtävät
-  label_all_time: koko ajalta
   label_all_uppercase: All
-  label_all_words: kaikki sanat
-  label_always_visible: Aina näkyvissä
-  label_angular: AngularJS
   label_announcement: Ilmoitus
-  label_api_access_key: API avain
-  label_api_access_key_created_on: API access key created %{value} ago
   label_api_access_key_type: API
   label_api_doc: API-dokumentaatio
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Käytetty tila
-  label_archive_project: Arkisto projekti
   label_ascending: Nouseva
-  label_assigned_to_me_work_packages: Minulle määritellyt tehtävät
-  label_associated_revisions: Liittyvät versiot
   label_attachment_plural: Liitteet
   label_attribute: Määre
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: Määreet
   label_authentication: Kirjautuminen
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: Available forums
   label_available_project_repositories: Available repositories
-  label_available_project_versions: Saatavana olevat versiot
-  label_available_project_work_package_categories: Olemassa olevat tehtäväluokat
-  label_available_project_work_package_types: Olemassa olevat tehtävätyypit
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Backup
@@ -4358,47 +4286,34 @@ fi:
   label_between: välillä
   label_blocked_by: estänyt
   label_blocks: estää
-  label_blog: Blogi
-  label_board_plural: Taulut
   label_boolean: Totuusarvo
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Haara
-  label_browse: Selaus
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Muokkaa valittuja tehtäviä
   label_bundled: "(Bundled)"
   label_calculated_value: Calculated value
   label_calendar: Kalenteri
-  label_calendar_show: Näytä kalenteri
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendars and dates
   label_change_parent: Vaihda pääkohdetta
   label_change_password: Change password
   label_change_plural: Muutokset
   label_change_properties: Vaihda asetuksia
-  label_change_status: Muuta tila
   label_change_status_of_user: 'Change status of #{username}'
-  label_change_view_all: Näytä kaikki muutokset
   label_changes_details: Kaikkien muutosten yksityiskohdat
   label_changeset_id: Changeset ID
   label_changeset_plural: Muutosryhmät
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Valitse/poista kaikki valinnat sarakkeessa
-  label_check_uncheck_all_in_row: Valitse/poista kaikki valinnat riviltä
   label_checked: tarkistettu
-  label_child_element: Alemman tason elementti
-  label_choices: Choices
   label_close_versions: Sulje valmiit versiot
   label_closed: suljettu
   label_closed_work_packages: suljettu
-  label_collapse: Pienennä
   label_collapsed_click_to_show: Collapsed. Click to show
   label_color_plural: Värit
   label_columns: Sarakkeet
-  label_comment_add: Lisää kommentti
   label_comment_added: Kommentti lisätty
-  label_comment_delete: Poista kommentti
   label_comment_plural: Kommentit
   label_commits_per_author: Tapahtumaa per tekijä
   label_commits_per_month: Tapahtumaa per kuukausi
@@ -4406,7 +4321,6 @@ fi:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Completed
   label_configuration: asetukset
-  label_confirmation: Vahvistus
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: sisältää
@@ -4415,9 +4329,6 @@ fi:
   label_continues_into_next_year: continues into next year
   label_copied: kopioitu
   label_copy_project: Kopioi projekti
-  label_copy_same_as_target: Sama kuin kohde
-  label_copy_source: Lähde
-  label_copy_target: Kohde
   label_copy_workflow_from: Kopioi työnkulku
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4425,7 +4336,6 @@ fi:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: Nykyinen tila
-  label_current_version: Nykyinen versio
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4437,35 +4347,25 @@ fi:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Mukautettu kuvake
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Tyhjä tyyppi
   label_custom_field_new: Uusi räätälöity kenttä
   label_custom_field_plural: Mukautetut kentät
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: Ulkoasu
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Custom touch icon
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Dashboard
   label_database_version: PostgreSQL version
   label_date: Päivämäärä
   label_date_and_time: Päivämäärä ja aika
   label_date_and_time_formats: Date and time formats
-  label_date_from: Alkaen
   label_date_from_to: Välillä %{start} - %{end}
-  label_date_to: Päättyen
   label_dates: Päivämäärät
   label_day: Päivä
   label_day_plural: päivää
   label_default: Oletus
-  label_defaults: Defaults
-  label_delete: Poista
-  label_delete_project: Poista projekti
   label_delete_user: Poista käyttäjä
   label_deleted: poistettu
   label_deleted_category: "(deleted category)"
@@ -4488,12 +4388,6 @@ fi:
   label_digital_accessibility: Digital accessibility (DE)
   label_disabled: poistettu käytöstä
   label_disabled_uppercase: Disabled
-  label_display: Näytä
-  label_display_per_page: 'Per sivu: %{value}'
-  label_display_used_statuses_only: Näytä vain tilat, jotka ovat käytössä tälle tyypille
-  label_download: "%{count} Lataus"
-  label_download_plural: "%{count} Latausta"
-  label_downloads_abbr: D/L
   label_duplicate: kaksoiskappale
   label_duplicated_by: kaksoiskappale
   label_duplicates: kaksoiskappaleet
@@ -4501,46 +4395,29 @@ fi:
   label_edit_x: 'Edit: %{x}'
   label_empty_element: "(tyhjä)"
   label_enable_multi_select: Vaihda monivalinta
-  label_enabled_project_activities: Käytössä olevat työajanseurannan tapahtumat
-  label_enabled_project_custom_fields: Käytössä olevat mukautetut kentät
-  label_enabled_project_modules: Käytössä olevat moduulit
   label_end_date: Finish date
-  label_end_to_end: lopusta loppuun
-  label_end_to_start: lopusta alkuun
   label_enterprise: Yritys
   label_enterprise_active_users: "%{current}/%{limit} booked active users"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Enterprise support
   label_enumeration_new: Uusi arvo
-  label_enumeration_value: Luettelointiarvo
-  label_enumerations: Lista
-  label_environment: Ympäristö
   label_equals: 'on'
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimates and progress
   label_everywhere: kaikkialla
   label_example: Esimerkki
-  label_expand: Laajenna
   label_expanded_click_to_collapse: Expanded. Click to collapse
   label_experimental: Experimental
   label_export_plural: Exports
   label_export_to: Vie
   label_external_links: External links
-  label_f_hour: "%{value} tunti"
   label_f_hour_plural: "%{value} tuntia"
   label_favorite: Favorite
-  label_feed_plural: Syötteet
-  label_feeds_access_key: RSS avain
-  label_feeds_access_key_created_on: RSS avain luotiin %{value} sitten
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Tiedostot
-  label_filter: Suodattimet
   label_filter_add: Lisää suodatin
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Suodattimet
-  label_filters_toggle: Show/hide filters
   label_float: Liukuluku
   label_folder: Kansio
   label_follows: seuraa
@@ -4548,14 +4425,9 @@ fi:
   label_formula: Formula
   label_forum_new: Uusi keskustelupalsta
   label_forum_plural: Keskustelupalstat
-  label_forum_sticky: Pysyvä
-  label_forums_locked: Lukittu
   label_function_plural: Functions
-  label_gantt_chart: Gantt-kaavio
   label_gantt_chart_plural: Gantt charts
   label_general: Yleinen
-  label_generate_key: Luo avain
-  label_git_path: Polku .git hakemistoon
   label_global: Yleinen
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -4569,22 +4441,12 @@ fi:
   label_group_new: Uusi ryhmä
   label_group_plural: Ryhmät
   label_help: Ohjeet
-  label_here: tässä
-  label_hide: Piilota
   label_hierarchy: Hierarkia
   label_hierarchy_leaf: Hierarchy leaf
   label_history: Historia
   label_home: Koti
   label_i_am_member: I am member
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Revoke
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: Tuo
   label_in: tässä
   label_in_less_than: pienempi kuin
@@ -4595,7 +4457,6 @@ fi:
   label_includes: sisältää
   label_incoming_emails: Saapuvat sähköpostiviestit
   label_incomplete: Incomplete
-  label_index_by_date: Hakemisto päivittäin
   label_index_by_title: Hakemisto otsikoittain
   label_information: Tietoja
   label_information_plural: Tieto
@@ -4608,28 +4469,16 @@ fi:
   label_internal: Sisäinen
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Kutsu
   label_invite_user: Kutsu käyttäjä
   label_jira_import: Jira Migrator
   label_journal: Journal
-  label_journal_diff: Kuvauksen vertailu
-  label_jump_to_a_project: Siirry projektiin...
   label_keyword_plural: Keywords
   label_label_plural: Labels
-  label_language: Kieli
   label_languages: Languages
-  label_last_activity: Viimeinen toiminta
   label_last_change_on: Viimeisin muutos
-  label_last_changes: viimeiset %{count} muutokset
-  label_last_login: Edellinen kirjautuminen
-  label_last_month: viime kuussa
-  label_last_n_days: viimeiset %{count} päivää
   label_last_week: viime viikolla
-  label_latest_revision: Viimeisin versio
-  label_latest_revision_plural: Viimeisimmät versiot
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: LDAP tunnistautuminen
   label_learn_more: Learn more
   label_less_or_equal: "<="
   label_less_than_ago: vähemmän kuin päivää sitten
@@ -4641,7 +4490,6 @@ fi:
   label_locale_based: Use default for user locale
   label_lock_user: Lukitse käyttäjä
   label_locked: lukittu
-  label_logged_as: Kirjautuneena
   label_login: Kirjaudu
   label_logout: Kirjaudu ulos
   label_main_menu: Sivuvalikko
@@ -4651,16 +4499,12 @@ fi:
   label_managed_repositories_vendor: Managed %{vendor} repositories
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Suurin koko
   label_me: minä
   label_member_all_admin: "(All roles due to admin status)"
-  label_member_new: Uusi jäsen
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Jäsenet
-  label_membership_added: Member added
   label_membership_plural: Memberships
-  label_membership_updated: Member updated
   label_menu: Menu
   label_menu_badge:
     alpha: alpha
@@ -4670,29 +4514,18 @@ fi:
   label_message: Vesti
   label_message_last: Viimeisin viesti
   label_message_plural: Viestit
-  label_message_posted: Viesti lisätty
   label_minute_plural: minuuttia
-  label_missing_api_access_key: API avain puuttuu
-  label_missing_feeds_access_key: RSS avain puuttuu
   label_missing_or_hidden_custom_option: "(missing value or lacking permissions to access)"
-  label_modification: "%{count} muutos"
   label_modified: muokattu
   label_module_plural: Moduulit
-  label_modules: Moduulit
-  label_modules_and_plugins: Moduulit ja Laajennukset
   label_month: Kuukausi
-  label_months_from: kuukauden päässä
   label_more: Lisää
   label_more_information: Lisätietoja
   label_more_than_ago: enemän kuin päivää sitten
   label_move_column_left: Siirrä saraketta vasemmalle
   label_move_column_right: Siirrä saraketta oikealle
-  label_move_work_package: Siirrä tehtävä
   label_my_account: Account settings
-  label_my_account_data: Tilini tiedot
   label_my_activity: My activity
-  label_my_avatar: My avatar
-  label_my_queries: Omat hakuni
   label_my_security: Security
   label_my_time: My time
   label_name: Nimi
@@ -4700,14 +4533,10 @@ fi:
   label_new: Uusi
   label_new_features: Uudet ominaisuudet
   label_new_statuses_allowed: Uudet tilat sallittu
-  label_news_added: Uutinen lisätty
-  label_news_comment_added: Kommentti lisätty uutiseen
   label_news_edit: Muokkaa uutisia
-  label_news_latest: Viimeisimmät uutiset
   label_news_new: Lisää uutinen
   label_news_plural: Uutiset
   label_news_singular: Uutiset
-  label_news_view_all: Näytä kaikki uutiset
   label_next: Seuraava
   label_next_day: Next day
   label_next_month: Next month
@@ -4723,8 +4552,6 @@ fi:
   label_no_time: No time tracked
   label_nobody: ei kukaan
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: ei mitään
@@ -4740,7 +4567,6 @@ fi:
   label_open: avoin
   label_open_menu: Avaa valikko
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: avoin
   label_openproject_website: OpenProject verkkosivut
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -4748,7 +4574,6 @@ fi:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: kaikki
-  label_optional_description: Kuvaus
   label_options: Valinnat
   label_other: Muut
   label_overall_activity: Kaikki tapahtumat
@@ -4767,24 +4592,19 @@ fi:
   label_password_rule_special: Erikoismerkit
   label_password_rule_uppercase: Suuri kirjainkoko
   label_past: Past
-  label_path_encoding: Polun koodaus
   label_people: Henkilöresurssit
   label_per_page: 'Sivulla:'
   label_percent_complete: "% Complete"
   label_permissions: Oikeudet
   label_permissions_report: Käyttöoikeudet-raportti
-  label_personalize_page: Personoi tämä sivu
   label_placeholder_user_new: New placeholder user
   label_placeholder_user_plural: Placeholder users
-  label_planning: Suunnittelu
-  label_please_login: Kirjaudu sisään
   label_plugins: Laajennukset
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: edeltää
   label_preferences: Asetukset
-  label_preview: Esikatselu
   label_preview_not_available: Preview not available
   label_previous: Edellinen
   label_previous_day: Previous day
@@ -4805,60 +4625,39 @@ fi:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Project attributes
   label_project_attributes_plural: Project attributes
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: Lähetä sähköposti-ilmoituksia projektin kopioinnin aikana
-  label_project_count: Total number of projects
-  label_project_custom_field_plural: Project attributes
-  label_project_default_type: Salli tyhjä tyyppi
-  label_project_hide_details: Hide project details
   label_project_hierarchy: Project hierarchy
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Uusimmat projektit
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Project lists
   label_project_mappings: Projektit
   label_project_new: Uusi projekti
   label_project_plural: Projektit
   label_project_settings: Projektiasetukset
-  label_project_show_details: Show project details
   label_project_storage_plural: File storages
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Kaikki projektit
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: Projektit
-  label_public_projects: Julkiset projektit
   label_punctuation: Punctuation
-  label_query_new: Uusi haku
-  label_query_plural: Räätälöidyt haut
-  label_read: Lue...
   label_read_documentation: Read documentation
   label_register: Rekisteröidy
-  label_register_with_developer: Rekisteröidy kehittäjänä
-  label_registered_on: Rekisteröitynyt
   label_related_work_packages: Tehtävän riippuvuudet
   label_relates: liittyy
   label_relates_to: liittyy
   label_relation_actions: Relation actions
   label_relation_delete: Poista riippuvuus
   label_relation_edit: Edit relation
-  label_relation_new: Uusi riippuvuus
   label_release_notes: Julkaisutiedot
   label_remaining_work: Remaining work
   label_remove_column: Poista sarake
-  label_remove_columns: Poista valitut sarakkeet
   label_renamed: uudelleennimetty
   label_reply_plural: Vastaukset
-  label_report: Raportti
   label_report_bug: Ilmoita virheestä
   label_report_plural: Raportit
   label_reported_work_packages: Ilmoitetut tehtävät
-  label_reporting: Raportoidaan
-  label_reporting_plural: Raportit
   label_repository: Tietovarasto
   label_repository_plural: Tietovarastot
-  label_repository_remove: Remove repository
-  label_repository_root: Repository root
   label_request_submission: Request submission
   label_required: Required
   label_required_disk_storage: Tarvittava levytila
@@ -4870,8 +4669,6 @@ fi:
   label_revision_plural: Revisiot
   label_roadmap: Tiekartta
   label_roadmap_due_in: Määräaika %{value}
-  label_roadmap_edit: Muokkaa tiekarttaa %{name}
-  label_roadmap_no_work_packages: Ei tehtäviä tässä versiossa
   label_roadmap_overdue: "%{value} myöhässä"
   label_role_and_permissions: Roolit ja oikeudet
   label_role_grantable: Grantable role
@@ -4881,7 +4678,6 @@ fi:
   label_role_search: Määritä rooli uusille jäsenille
   label_role_type: Tyyppi
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: Haku
@@ -4910,8 +4706,6 @@ fi:
   label_sorted_by: lajitteluperuste %{value}
   label_spent_time: Käytetty aika
   label_stack: Stack
-  label_start_to_end: alusta loppuun
-  label_start_to_start: start to start
   label_starts_with: starts with
   label_statistics: Tilastot
   label_status: Tila
@@ -4926,23 +4720,17 @@ fi:
   label_subproject: Aliprojekti
   label_subproject_add: Add subproject
   label_subproject_plural: Aliprojektit
-  label_subtask_plural: Alitehtävät
   label_summary: Yhteenveto
   label_system: Järjestelmä
   label_system_or_language_default: Use system or language based default
   label_system_settings: Järjestelmäasetukset
-  label_system_storage: Tallennustila
   label_table_of_contents: Sisällysluettelo
   label_tag: Tunniste
-  label_team_planner: Team Planner
   label_template: Template
   label_templates: Templates
   label_text: Pitkä merkkijono
-  label_this_month: tässä kuussa
   label_this_week: tällä viikolla
-  label_this_year: tänä vuonna
   label_time: Aika
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: Käytetty aika
   label_timer_since: Started at %{time}
   label_title: Otsikko
@@ -4952,7 +4740,6 @@ fi:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Tänään
-  label_token_version: Token Version
   label_top_menu: Päävalikko
   label_topic_plural: Aiheet
   label_total: Yhteensä
@@ -4961,14 +4748,10 @@ fi:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Uusi tyyppi
   label_type_plural: Tehtävätyypit
-  label_ui: Käyttöliittymä
   label_upcoming: Upcoming
   label_updated_time: Päivitetty %{value} sitten
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Päivittänyt %{author} %{age} sitten
   label_upgrade_guides: Upgrade guides
-  label_used_by: Käyttää
-  label_used_by_types: Used by types
   label_used_in_projects: Käytetty projekteissa
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Users and permissions
@@ -4998,47 +4781,29 @@ fi:
   label_view_all_revisions: Katso kaikki versiot
   label_view_diff: Näytä erot
   label_view_mode_switcher: Change view
-  label_view_revisions: Näytä versiot
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Seuratut tehtävät
   label_week: Viikko
   label_weighted_item_list: Weighted list
   label_what_is_this: Mikä tämä on?
   label_widget_new: New widget
-  label_wiki_content_added: Wiki-sivu lisätty
-  label_wiki_content_updated: Wiki-sivu päivitetty
   label_wiki_dont_show_menu_item: Älä näytä tätä Wiki-sivua projektin navigoinnissa
-  label_wiki_edit: Wikin muokkaus
   label_wiki_edit_plural: Wikin muokkaukset
-  label_wiki_navigation: Wiki navigaatio
-  label_wiki_page_attachments: Wiki page attachments
   label_wiki_page_id: Wiki sivun tunnus
   label_wiki_page_plural: Wiki sivut
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Näytä alivalikon vaihtoehto "Sisällysluettelo"
   label_wiki_show_menu_item: Näytä valikon kohta projekti navigaatio
-  label_wiki_show_new_page_link: Show submenu item 'Create new child page'
-  label_wiki_start: Aloitussivu
   label_wiki_toc: Sisällysluettelo
   label_wiki_toc_empty: Sisältötaulukko on tyhjä, koska otsikkoja ei ole.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Work
   label_work_package: Työpaketti
-  label_work_package_attachments: Work package attachments
   label_work_package_category_new: Uusi luokka
   label_work_package_category_plural: Kategoriat
   label_work_package_comments: Work package comments
-  label_work_package_edit: Muokkaa tehtävää %{name}
-  label_work_package_hierarchy: Tehtävähierarkia
   label_work_package_new: Uusi tehtävä
   label_work_package_plural: Tehtävät
   label_work_package_status_new: Uusi tila
-  label_work_package_status_plural: Tehtävien tilat
-  label_work_package_tracking: Tehtävien seuranta
   label_work_package_types: Tehtävätyypit
-  label_work_package_view_all: Näytä kaikki tehtävät
-  label_workflow: Työnkulku
   label_workflow_copy: Copy workflow
   label_workflow_plural: Työnkulut
   label_workflow_summary: Workflow summary
@@ -5179,7 +4944,6 @@ fi:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: Error executing the macro %{macro_name}
-  macro_unavailable: Macro %{macro_name} cannot be displayed.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5288,12 +5052,10 @@ fi:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: The previous token is no longer valid.
   mail_body_backup_token_reset_admin_info: The backup token for user '%{user}' has been reset.
   mail_body_backup_token_reset_user_info: Your backup token has been reset.
   mail_body_backup_token_warning: If this wasn't you, login to OpenProject immediately and reset it again.
   mail_body_backup_waiting_period: The new token will be enabled in %{hours} hours.
-  mail_body_group_reminder: '%{count} work package(s) that are assigned to group "%{group}" are due in the next %{days} days:'
   mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
   mail_body_incoming_email_error_in_reply_to: At %{received_at} %{from_email} wrote
   mail_body_incoming_email_error_logs: Logs
@@ -5308,7 +5070,6 @@ fi:
     <br />
     If you have any further questions, consult our documentation (%{documentation_link}) or contact your administrator.
   mail_body_register_user: Hyvä %{name},
-  mail_body_reminder: "%{count} sinulle nimettyä tapahtuma(a) erääntyy %{days} päivä sisään:"
   mail_body_wiki_page_added: "'%{id}' wiki-sivu on lisätty %{author}."
   mail_body_wiki_page_updated: "'%{id}' wiki-sivu on päivitetty %{author}."
   mail_member_added_project:
@@ -5657,8 +5418,6 @@ fi:
   noscript_learn_more: Learn more
   note: Huomautus
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Ei esikatseltavaa
-  notice_accessibility_mode: Helppokäyttöisyys-tilan voi ottaa käyttöön tilisi asetuksista [tilin settings](url).
   notice_account_activated: Tilisi on aktivoitu. Voit nyt kirjautua sisään.
   notice_account_already_activated: The account has already been activated.
   notice_account_invalid_credentials: Virheellinen käyttäjätunnus tai salasana
@@ -5673,7 +5432,6 @@ fi:
   notice_account_pending: Tilisi on luotu ja odottaa ylläpitäjän hyväksyntää.
   notice_account_register_done: Tilin luonti onnistui. Aktivoidaksesi tilin seuraa linkkiä joka välitettiin sähköpostiisi.
   notice_account_registered_and_logged_in: Tervetuloa, tilisi on aktivoitu. Olet kirjautunut sisään nyt.
-  notice_account_unknown_email: Tuntematon käyttäjä.
   notice_account_update_failed: Tilin asetusten tallentaminen ei onnistunut. Palaa takaisin tilisi sivulle.
   notice_account_updated: Tilin päivitys onnistui.
   notice_account_wrong_password: Väärä salasana
@@ -5690,8 +5448,6 @@ fi:
   notice_deletion_scheduled: The deletion has been scheduled and is performed asynchronously.
   notice_email_error: Sähköpostilähetyksessä tapahtui virhe (%{value})
   notice_email_sent: Sähköposti on lähetty osoitteeseen %{value}
-  notice_failed_to_save_members: 'Jäsentä tai jäseniä ei voitu tallentaa: %{errors}.'
-  notice_failed_to_save_work_packages: 'Failed to save %{count} work package(s) on %{total} selected: %{ids}.'
   notice_file_not_found: Hakemaasi sivua ei löytynyt tai se on poistettu.
   notice_forced_logout: You have been automatically logged out after %{ttl_time} minutes of inactivity.
   notice_internal_server_error: Tapahtui virhe. Jos ongelma jatkuu, ota yhteys %{app_title} ylläpitoon.
@@ -5703,7 +5459,6 @@ fi:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: You have been logged out.
   notice_member_added: Added %{name} to the project.
-  notice_member_deleted: "%{user} has been removed from the project and deleted."
   notice_member_removed: Removed %{user} from project.
   notice_members_added: Lisätty %{number} käyttäjää hankkeeseen.
   notice_no_principals_found: No results found.
@@ -5713,7 +5468,6 @@ fi:
   notice_password_confirmation_failed: The entered password is not correct.
   notice_principals_found_multiple: "There are %{number} results found. \n Tab to focus the first result."
   notice_principals_found_single: "There is one result. \n Tab to focus it."
-  notice_project_not_deleted: The project wasn't deleted.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6206,7 +5960,6 @@ fi:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'Your %{key_name} is: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6770,7 +6523,6 @@ fi:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: Etsi...
   setting_accessibility_mode_for_anonymous: Ota helppokäyttötila anonyymeille käyttäjille
   setting_activity_days_default: Päivien esittäminen projektien historiassa
   setting_after_first_login_redirect_url: First login redirect
@@ -7374,15 +7126,11 @@ fi:
     array:
       sentence_connector: and
       skip_last_comma: epätosi
-  text_access_token_hint: API-salasanojen avulla voit sallia integraatioiden pääsyn OpenProject rajapintoihin.
   text_analyze: 'Further analyze: %{subject}'
   text_are_you_sure: Oletko varma?
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: Delete work package and all child work packages?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Assign to the project
-  text_caracters_maximum: "%{count} merkkiä enintään."
   text_caracters_minimum: Täytyy olla vähintään %{count} merkkiä pitkä.
   text_comma_separated: Useat arvot sallittu (eroteltuna pilkulla).
   text_comment_wiki_page: 'Kommentti wiki-sivulle: %{page}'
@@ -7407,22 +7155,14 @@ fi:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'When using custom fields: Keep in mind that custom fields need to be activated per project, too.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Custom fields need to be activated per work package type and per project.
 
     '
-  text_custom_field_possible_values_info: Yksi rivi kullekin arvolle
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Database allows TSVector (optional)
   text_default_administrator_account_changed: Oletuarvoinen järjestelmävalvoja muutettu
-  text_default_encoding: 'Default: UTF-8'
   text_destroy: Poista
   text_destroy_what_to_do: Mitä sinä haluat tehdä?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7437,19 +7177,14 @@ fi:
   text_form_configuration: 'You can customize which fields will be displayed in work package forms. You can freely group the fields to reflect the needs for your domain.
 
     '
-  text_form_configuration_required_attribute: Attribute is marked required and thus always shown
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Plain text
-  text_git_repo_example: a bare and local repository (e.g. /gitrepo, c:\gitrepo)
   text_hint_date_format: Syötä päivämäärä muodossa YYYY-MM-DD. Muut muodot saattavat aihettaa vääriä päivämääriä.
   text_hint_disable_with_0: 'Huom: Poista käytöstä syöttämällä 0'
-  text_hours_between: "%{min}-%{max} tuntia."
-  text_journal_added: "%{label} %{value} lisätty"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} päivitetty"
   text_journal_changed_plain: "%{label} changed from %{old} %{linebreak}to %{new}"
   text_journal_changed_with_diff: "%{label} muutettu (%{link})"
   text_journal_deleted: "%{label} poistettu (%{old})"
@@ -7464,32 +7199,17 @@ fi:
   text_journal_set_to: "%{label} muutettu %{value}"
   text_journal_set_with_diff: "%{label} set (%{link})"
   text_latest_note: 'Viimeisin kommentti on: %{note}'
-  text_length_between: Pituus välillä %{min} ja %{max} merkkiä.
   text_line_separated: Useat arvot sallittu (yksi rivi kullekin).
-  text_load_default_configuration: Lataa oletusasetukset
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Ei ole olemassa pääsyavaimia joita voisi konfiguroida.
-  text_no_configuration_data: |-
-    Rooleja, tapahtumien tiloja ja työnkulkua ei vielä olla määritelty.
-    On erittäin suotavaa ladata vakioasetukset. Voit muuttaa sitä latauksen jälkeen.
   text_no_notes: Ei kommentteja tässä tehtävässä.
   text_no_roles_defined: Yhtään roolia ei ole määritetty.
   text_notice_security_badge_displayed_html: 'Note: if enabled, this will display a badge with your installation status in the <a href="%{information_panel_path}">%{information_panel_label}</a> administration panel, and on the home page. It is displayed to administrators only. <br/> The badge will check your current OpenProject version against the official OpenProject release database to alert you of any updates or known vulnerabilities. For more information on what the check provides, what data is needed to provide available updates, and how to disable this check, please visit <a href="%{more_info_url}">the configuration documentation</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Huomautus: Näyttää yli 100 kohteita sivulla voi lisätä sivu kuormitus aika.'
-  text_own_membership_delete_confirmation: Olet aikeissa poistaa yhden tai useamman käyttöoikeuden ja et ehkä voi enää muokata tätä projektia sen jälkeen. Haluatko varmasti jatkaa?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Plugin varat hakemisto kirjoitettavissa
-  text_powered_by: Powered by %{link}
-  text_project_custom_field_html: 'The Enterprise edition will add these additional add-ons for projects'' custom fields: <br> <ul> <li><b>Add custom fields for projects to your Project list to create a project portfolio view</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Vain pienet kirjaimet (a-z), numerot, väliviivat ja alaviivat ovat sallittuja. Ensimmäisenä tulee olla pieni kirjain.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Reassign to work package:'
   text_regexp_multiline: The regex is applied in a multi-line mode. e.g., ^---\s+
@@ -7501,34 +7221,21 @@ fi:
   text_status_changed_by_changeset: Päivitetty muutosversioon %{value}.
   text_table_difference_description: In this table the single %{entries} are shown. You can view the difference between any two entries by first selecting the according checkboxes in the table. When clicking on the button below the table the differences are shown.
   text_time_logged_by_changeset: Päivitetty muutosversioon %{value}.
-  text_tip_work_package_begin_day: toimia paketti alusta tähän päivään
-  text_tip_work_package_begin_end_day: toimia paketti alkaa ja päättyy tähän päivään
-  text_tip_work_package_end_day: work package ending this day
-  text_type_no_workflow: Ei työnkulkua määritetty tälle tyypille
-  text_unallowed_characters: Kiellettyjä merkkejä
   text_user_invited: Käyttäjä on kutsuttu ja on vireillä rekisteröinti.
   text_user_wrote: "%{value} kirjoitti:"
-  text_warn_on_leaving_unsaved: The work package contains unsaved text that will be lost if you leave this page.
-  text_wiki_destroy_confirmation: Oletko varma että haluat poistaa tämän wiki:n ja kaikki sen sisältämän tiedon?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Poista alisivut ja kaikki niiden jälkeläiset
   text_wiki_page_destroy_question: Tällä sivulla on %{descendants} alisivua ja jälkeläistä. Mitä haluat tehdä?
   text_wiki_page_nullify_children: Muuta alisivut pääsivuiksi
   text_wiki_page_reassign_children: Linkitä alisivut tähän pääsivuun
-  text_work_package_added: Uusi tehtävä %{id}, ilmoittaja %{author}.
   text_work_package_category_destroy_assignments: Poistaa luokan tehtävät
   text_work_package_category_destroy_question: Some work packages (%{count}) are assigned to this category. What do you want to do?
   text_work_package_category_reassign_to: Reassign work packages to this category
-  text_work_package_updated: Work package %{id} has been updated by %{author}.
   text_work_package_watcher_added: You have been added as a watcher to Work package %{id} by %{watcher_changer}.
   text_work_package_watcher_removed: You have been removed from watchers of Work package %{id} by %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Are you sure you want to delete the selected work package(s)?
   text_work_packages_ref_in_commit_messages: Vertailemalla ja korjaus toimia paketit sitoutua viestejä
-  text_workflow_edit: Valitse rooli ja tapahtuma muokataksesi työnkulkua
   text_wrote: wrote
-  text_zoom_in: Lähennä
-  text_zoom_out: Loitonna
   themes:
     dark: Dark
     light: Light
@@ -7549,7 +7256,6 @@ fi:
     show: Näytä aikataulu
     start: from
   title_enterprise_upgrade: Upgrade to unlock more users.
-  title_remove_and_delete_user: Remove the invited user from the project and delete him/her.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8206,7 +7912,6 @@ fi:
       no_results_title_text: Tähän versioon ei ole liitetty yhtään tehtävää.
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: Varoitus
-  warning_attachments_not_saved: "%{count} tiedostoa ei voitu tallentaa."
   warning_bar:
     hostname_mismatch:
       text_html: 'Your application is running with its host name setting set to <code>%{set_hostname}</code>, but the request is a <code>%{actual_hostname}</code> hostname. This will result in errors! Go to <a href="%{setting_path}">System settings</a> and change the "Host name" setting to correct this.
@@ -8221,7 +7926,6 @@ fi:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     The activation email has expired. We sent you a new one to %{email}.
     Please click the link inside of it to activate your account.
@@ -8241,7 +7945,6 @@ fi:
     page_not_editable_index: The requested page does not (yet) exist. You have been redirected to the index of all wiki pages.
     print_hint: This will print the content of this wiki page without any navigation bars.
   wiki_menu_item_delete_not_permitted: Wiki valikosta vain wiki sivu voi olla Poistetaan.
-  wiki_menu_item_for: Menu item for wikipage "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Sinä olet poistat vain tärkeimmät wiki valikosta. Sinun täytyy nyt valita wiki sivu joista tärkein uusi kohde luodaan. Poistaa wiki wiki moduuli voidaan kytkeä pois päältä hankkeen ylläpitäjät.
 
     '

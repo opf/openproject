@@ -3412,11 +3412,9 @@ ar:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: أضف عضو
-  button_add_menu_entry: إضافة عنصر قائمة
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: إضافة مراقب
   button_all_filters: All filters
   button_annotate: كتابة تعليق
   button_apply: تطبيق
@@ -3430,12 +3428,10 @@ ar:
   button_change_password: تغيير كلمة المرور
   button_check_all: اختر الكل
   button_clear: إزالة
-  button_click_to_reveal: Click to reveal
   button_close: أغلِق
   button_collapse_all: طَيْ الجميع
   button_complete: Complete
   button_configure: تكوين
-  button_configure_menu_entry: تكوين عنصر القائمة
   button_confirm: Confirm
   button_continue: Continue
   button_copy: انسخ
@@ -3446,9 +3442,7 @@ ar:
   button_decline: Decline
   button_delete: احذف
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: حذف عنصر القائمة
   button_delete_permanently: Delete permanently
-  button_delete_watcher: حذف المراقب %{name}
   button_disable: Disable
   button_download: تحميل
   button_download_item: Download %{item}
@@ -3461,10 +3455,7 @@ ar:
   button_enable: Enable
   button_expand_all: توسيع الجميع
   button_favorite: Add to favorites
-  button_filter: فلترة
   button_finish_setup: Finish setup
-  button_generate: أنتج
-  button_list: القائمة
   button_lock: إغلاق
   button_login: تسجيل الدخول
   button_manage_menu_entry: تكوين عنصر القائمة
@@ -3474,7 +3465,6 @@ ar:
   button_next: Next
   button_print: طباعة
   button_publish: Make public
-  button_quote: اقتباس
   button_remove: إزالة
   button_remove_member: Remove member
   button_remove_member_and_shares: Remove member and shares
@@ -3492,7 +3482,6 @@ ar:
   button_rollback: العودة إلى هذا الإصدار
   button_save: حفظ
   button_save_as: احفظ بشكل
-  button_save_back: حفظ والعودة
   button_select: Select
   button_set_reminder: Set reminder
   button_show: إظهار
@@ -3508,7 +3497,6 @@ ar:
   button_unwatch: وقْف المشاهدة
   button_update: التحديث
   button_upgrade: Upgrade
-  button_upload: Upload
   button_view: عرض
   button_view_shared_work_packages: View shared work packages
   button_watch: مشاهدة
@@ -4070,13 +4058,6 @@ ar:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: نشط؟
-  description_attachment_toggle: إظهار/إخفاء المرفقات
-  description_autocomplete: 'يستخدم هذا الحقل "الإكمال التلقائي". أثناء كتابة عنوان مجموعة العمل سوف تتلقى قائمة بالعناوين المحتملة. اختر أحدها باستخدام الاسهم لأعلى وأسفل ثم اضغط المفتاح enter أو tab لانتقائه. بدلاً من ذلك يمكنك إدخال رقم حزمة العمل مباشرة.
-
-    '
-  description_available_columns: الأعمدة المتوفرة
-  description_category_reassign: اختر فئة
   description_choose_project: المشاريع
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -4085,24 +4066,9 @@ ar:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'You are here: '
-  description_date_from: ادخل تاريخ البدء
-  description_date_to: أدخل تاريخ الانتهاء
-  description_enter_number: أدخل رقم
-  description_enter_text: ادخل نصا
   description_filter: فلترة
-  description_filter_toggle: إظهار/إخفاء الفلترة
   description_message_content: محتوى الرسالة
   description_my_project: أنت من الاعضاء
-  description_notes: ملاحظات
-  description_parent_work_package: أصل مجموعة العمل الحالية
-  description_project_scope: مجال البحث
-  description_query_sort_criteria_attribute: رتب وفق الواصفات
-  description_query_sort_criteria_direction: رتب وفق الاتجاه
-  description_search: حقل البحث
-  description_select_work_package: اختر مجموعة عمل
-  description_selected_columns: الاعمدة المحددة
-  description_sub_work_package: مجموعة العمل الفرعية للمجموعة الحالية
-  description_toc_toggle: إظهار/إخفاء جدول المحتويات
   description_wiki_subpages_reassign: اختر صفحة الاصل الجيدة
   direction: ltr
   doorkeeper:
@@ -4309,9 +4275,7 @@ ar:
       title: Enterprise Trial
   enumeration_activities: Time tracking activities
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: أولويات مجموعة العمل
   error_attribute_not_highlightable: 'Attribute(s) not highlightable: %{attributes}'
   error_auth_source_sso_failed: Single Sign-On (SSO) for user '%{value}' failed
@@ -4329,28 +4293,19 @@ ar:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: لا يمكن إعادة فتح مجموعة العمل المسندة الى نسخة مغلقة
   error_can_not_unarchive_project: 'This project cannot be unarchived: %{errors}'
-  error_check_user_and_role: الرجاءاختر مستخدم ودور.
   error_code: Error %{code}
-  error_color_could_not_be_saved: تعذر حفظ الألوان
   error_cookie_missing: ملف تعريف الارتباط "كوكي" لأوبن بروجكت مفقود. من فضلك تأكد من أن يتم تمكين ملفات تعريف الارتباط "كوكيز"، لأن هذا التطبيق لن يعمل بشكل صحيح دون ذلك.
-  error_custom_option_not_found: Option does not exist.
   error_enterprise_activation_user_limit: Your account could not be activated (user limit reached). Please contact your administrator to gain access.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Failed to delete this entry.
   error_in_dependent: 'Error attempting to alter dependent object: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error attempting to create dependent object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Invalid selected value.
   error_journal_attribute_not_present: Journal does not contain attribute %{attribute}.
-  error_menu_item_not_created: لا يمكن إضافة عنصر للقائمة
-  error_menu_item_not_saved: لا يمكن حفظ عنصر القائمة
   error_migrations_are_pending: Your OpenProject installation has pending database migrations. You have likely missed running the migrations on your last upgrade. Please check the upgrade guide to properly upgrade your installation.
   error_migrations_visit_upgrade_guides: Please visit our upgrade guide documentation
   error_must_be_project_member: يجب أن تكون عضو في المشروع
-  error_no_default_work_package_status: لم يتم تعريف حالة افتراضية لمجموعة العمل. رجاء تحقق من اعداداتك ( من "ادارة-->حالات مجموعة العمل").
-  error_no_type_in_project: هذا المشروع غير مرتبط بأي نوع. رجاء تحقق من اعدادات المشروع.
   error_omniauth_invalid_auth: The authentication information returned from the identity provider was invalid. Please contact your administrator for further help.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: انتهاء مهلة التسجيل عبر موفر المصادقة الخارجية. الرجاء المحاولة مرة أخرى.
@@ -4372,7 +4327,6 @@ ar:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: مجموعة العمل غير موجودة, أو أنها لا تخص هذا المشروع
   error_workflow_copy_source: الرجاء تحديد نوع المصدر أو الدور
   error_workflow_copy_target: الرجاء تحديد نوع(انواع) الهدف ودور (أدوار)
   errors:
@@ -4717,11 +4671,9 @@ ar:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: لا
   general_text_Yes: نعم
   general_text_false: خاطئ
@@ -4759,8 +4711,6 @@ ar:
       user_count: User count
     users:
       no_results_title_text: لا يوجد حالياً قسم للمستخدمين في هذه المجموعة.
-  gui_validation_error: خطأ 1
-  gui_validation_error_plural: أخطاء %{count}
   header:
     project_select_component:
       all_projects: All projects
@@ -4993,22 +4943,15 @@ ar:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Accessibility
   label_account: الحساب
   label_actions: Actions
   label_activate_user: Activate user
   label_active: مفعّل
-  label_active_in_new_projects: Active in new projects
   label_activity: النشاط
-  label_add_another_file: اضف ملف آخر
   label_add_column: Add columns
-  label_add_columns: اضف الأعمدة المحددة
   label_add_edit_translations: إضافة وتحرير الترجمات
-  label_add_note: إضف ملاحظة
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: اضف حزم العمل ذات الصلة
-  label_add_subtask: اضف مهمة فرعية
   label_added: تمت الإضافة
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -5021,36 +4964,21 @@ ar:
   label_ago: أيام مضت
   label_all: الكل
   label_all_open_wps: كل المفتوح
-  label_all_time: كل الوقت
   label_all_uppercase: All
-  label_all_words: كافة الكلمات
-  label_always_visible: معروض دائمًا
-  label_angular: AngularJS
   label_announcement: إعلان
-  label_api_access_key: مفتاح الوصول إلى API
-  label_api_access_key_created_on: مفتاح الوصول إلى API تم إنشاؤها %{value} قبل ذلك
   label_api_access_key_type: API
   label_api_doc: توثيق API
-  label_app_modules: "%{app_title} modules"
   label_applied_status: الحالة المطبقة
-  label_archive_project: Archive project
   label_ascending: ترتيب تصاعدي
-  label_assigned_to_me_work_packages: مجموعات العمل الموكلة لي
-  label_associated_revisions: التعديلات المرتبطة بها
   label_attachment_plural: المرفقات
   label_attribute: الواصفة
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: الواصفات
   label_authentication: المصادقة
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: Available forums
   label_available_project_repositories: مستودعات البيانات المتوفرة
-  label_available_project_versions: الإصدارات المتوفرة
-  label_available_project_work_package_categories: فئات مجموعة العمل المتاحة
-  label_available_project_work_package_types: Available work package types
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Backup
@@ -5058,47 +4986,34 @@ ar:
   label_between: بين
   label_blocked_by: محجوب من قبل
   label_blocks: حجوبات
-  label_blog: مدونة
-  label_board_plural: لوحات
   label_boolean: قيمة منطقية
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: فرع
-  label_browse: تصفّح
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: تحرير كل مجموعات العمل المحددة
   label_bundled: "(Bundled)"
   label_calculated_value: Calculated value
   label_calendar: التقويم
-  label_calendar_show: إظهار التقويم
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendars and dates
   label_change_parent: تغيير الوالد
   label_change_password: Change password
   label_change_plural: التغييرات
   label_change_properties: تغيير الخصائص
-  label_change_status: تغيير الحالة
   label_change_status_of_user: 'Change status of #{username}'
-  label_change_view_all: عرض كافة التغييرات
   label_changes_details: تفاصيل جميع التغييرات
   label_changeset_id: الهوية المعرِّفة لمجموعة التغييرات
   label_changeset_plural: مجموعة التغييرات
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: اختيار / إلغاء اختيار كل شيء في العمود
-  label_check_uncheck_all_in_row: اختيار / إلغاء اختيار كل شيء في السطر
   label_checked: تم التحقق
-  label_child_element: العنصر التابع
-  label_choices: Choices
   label_close_versions: إغلاق الإصدارات المنجزة
   label_closed: مغلق
   label_closed_work_packages: مغلق
-  label_collapse: مطوي
   label_collapsed_click_to_show: Collapsed. Click to show
   label_color_plural: الألوان
   label_columns: الأعمدة
-  label_comment_add: أضف تعليق
   label_comment_added: تمت اضافة تعليق
-  label_comment_delete: حذف التعليق
   label_comment_plural: التعليقات
   label_commits_per_author: التزامات منشئ مجموعة العمل
   label_commits_per_month: الالزامات في الشهر
@@ -5106,7 +5021,6 @@ ar:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: اكتمل
   label_configuration: الإعدادات
-  label_confirmation: تأكيد
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: يحتوي على
@@ -5115,9 +5029,6 @@ ar:
   label_continues_into_next_year: continues into next year
   label_copied: تم النسخ
   label_copy_project: نسخ المشروع
-  label_copy_same_as_target: نفس الهدف
-  label_copy_source: المصدر
-  label_copy_target: الهدف
   label_copy_workflow_from: نسخ تدفق العمل من
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -5125,7 +5036,6 @@ ar:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: الحالة الحالية
-  label_current_version: النسخة الحالية
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -5137,35 +5047,25 @@ ar:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Custom favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: نوع فارغ
   label_custom_field_new: حقل مخصص جديد
   label_custom_field_plural: الحقول المخصصة
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: Design
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Custom touch icon
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: " لوحة القيادة"
   label_database_version: PostgreSQL version
   label_date: التاريخ
   label_date_and_time: Date and time
   label_date_and_time_formats: Date and time formats
-  label_date_from: من
   label_date_from_to: من %{start} إلى %{end}
-  label_date_to: إلى
   label_dates: التواريخ
   label_day: اليوم
   label_day_plural: أيام
   label_default: الافتراضي
-  label_defaults: Defaults
-  label_delete: احذف
-  label_delete_project: Delete project
   label_delete_user: Delete user
   label_deleted: محذوف
   label_deleted_category: "(deleted category)"
@@ -5188,12 +5088,6 @@ ar:
   label_digital_accessibility: Digital accessibility (DE)
   label_disabled: غير مُفعّل
   label_disabled_uppercase: Disabled
-  label_display: عرض
-  label_display_per_page: 'في الصفحة الواحدة: %{value}'
-  label_display_used_statuses_only: عرض فقط الحالات التي يستخدمها هذا النوع
-  label_download: "%{count} تنزيل"
-  label_download_plural: "%{count} تنزيلات"
-  label_downloads_abbr: D/L
   label_duplicate: مكرر
   label_duplicated_by: مكرر بواسطة
   label_duplicates: التكرارات
@@ -5201,46 +5095,29 @@ ar:
   label_edit_x: 'Edit: %{x}'
   label_empty_element: "(فارغ)"
   label_enable_multi_select: تبديل متعدد الخيارات
-  label_enabled_project_activities: تمكين وقت تتبع الأنشطة
-  label_enabled_project_custom_fields: تمكين الحقول المخصصة
-  label_enabled_project_modules: تمكين الأنماط
   label_end_date: Finish date
-  label_end_to_end: نهاية إلى نهاية
-  label_end_to_start: نهاية إلى بداية
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} booked active users"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Enterprise support
   label_enumeration_new: قيمة تعداد جديد
-  label_enumeration_value: إحصائيات
-  label_enumerations: تعدادات
-  label_environment: بيئة
   label_equals: يكون
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimates and progress
   label_everywhere: everywhere
   label_example: مثال
-  label_expand: وسّع
   label_expanded_click_to_collapse: Expanded. Click to collapse
   label_experimental: شارة تجريبية
   label_export_plural: Exports
   label_export_to: 'متاح أيضاً في:'
   label_external_links: External links
-  label_f_hour: ساعة%{value}
   label_f_hour_plural: ساعات%{value}
   label_favorite: Favorite
-  label_feed_plural: التدفقات
-  label_feeds_access_key: مفتاح الوصول ل RSS
-  label_feeds_access_key_created_on: مفتاح الوصول إلى RSS التي تم إنشاؤها %{value} من قبل
-  label_feeds_access_key_type: "اختصاراً لِ:\"Rich Site Summary\" \nReally Simple Syndication\" or\""
   label_file: File
-  label_file_plural: الملفّات
-  label_filter: عوامل التصفية
   label_filter_add: إضافة عامل تصفية
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: عوامل التصفية
-  label_filters_toggle: Show/hide filters
   label_float: عدد عشري
   label_folder: مجلد
   label_follows: تتبع
@@ -5248,14 +5125,9 @@ ar:
   label_formula: Formula
   label_forum_new: منتدى جديد
   label_forum_plural: منتديات
-  label_forum_sticky: مثبت
-  label_forums_locked: مقفل
   label_function_plural: Functions
-  label_gantt_chart: Gantt chart
   label_gantt_chart_plural: Gantt charts
   label_general: عام
-  label_generate_key: توليد مفتاح
-  label_git_path: المسار إلى .دليل البوابة
   label_global: عالمي
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -5269,22 +5141,12 @@ ar:
   label_group_new: مجموعة جديدة
   label_group_plural: المجموعات
   label_help: مساعدة
-  label_here: هنا
-  label_hide: إخفاء
   label_hierarchy: Hierarchy
   label_hierarchy_leaf: Hierarchy leaf
   label_history: تاريخ
   label_home: الصفحة الرئيسية
   label_i_am_member: I am member
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Revoke
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: استيراد
   label_in: في
   label_in_less_than: في أقل من
@@ -5295,7 +5157,6 @@ ar:
   label_includes: مشمولة
   label_incoming_emails: رسائل البريد الالكتروني الواردة
   label_incomplete: Incomplete
-  label_index_by_date: فهرسة حسب التاريخ
   label_index_by_title: فهرسة حسب العنوان
   label_information: معلومات
   label_information_plural: معلومات
@@ -5308,28 +5169,16 @@ ar:
   label_internal: داخلي
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: دعوة
   label_invite_user: دعوة مستخدم
   label_jira_import: Jira Migrator
   label_journal: يوميات
-  label_journal_diff: مقارنة التوصيف
-  label_jump_to_a_project: الانتقال بسرعة إلى مشروع...
   label_keyword_plural: Keywords
   label_label_plural: Labels
-  label_language: اللغة
   label_languages: Languages
-  label_last_activity: آخر نشاط
   label_last_change_on: آخر تغيير في
-  label_last_changes: التغييرات%{count} الأخيرة
-  label_last_login: آخر تسجيل دخول
-  label_last_month: الشهر الماضي
-  label_last_n_days: الأيام %{count} الأخيرة
   label_last_week: الأسبوع الماضي
-  label_latest_revision: أحدث مراجعة
-  label_latest_revision_plural: أحدث المراجعات
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: المصادقة LDAP
   label_learn_more: التعرف على المزيد
   label_less_or_equal: "=>"
   label_less_than_ago: أقل من أيام
@@ -5341,7 +5190,6 @@ ar:
   label_locale_based: Use default for user locale
   label_lock_user: Lock user
   label_locked: مقفل
-  label_logged_as: تسجيل الدخول ك
   label_login: تسجيل الدخول
   label_logout: تسجيل الخروج
   label_main_menu: القائمة الثانوية
@@ -5351,16 +5199,12 @@ ar:
   label_managed_repositories_vendor: إدارة %{vendor} مستودعات البيانات
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: الحجم الأقصى
   label_me: لي
   label_member_all_admin: "(All roles due to admin status)"
-  label_member_new: عضو جديد
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: أعضاء
-  label_membership_added: Member added
   label_membership_plural: Memberships
-  label_membership_updated: Member updated
   label_menu: Menu
   label_menu_badge:
     alpha: alpha
@@ -5370,29 +5214,18 @@ ar:
   label_message: رسالة
   label_message_last: الرسالة الأخيرة
   label_message_plural: رسائل
-  label_message_posted: تم إضافة رسالة
   label_minute_plural: دقائق
-  label_missing_api_access_key: مفتاح الوصول ل API مفقود
-  label_missing_feeds_access_key: مفتاح الوصول ل RSS مفقود
   label_missing_or_hidden_custom_option: "(missing value or lacking permissions to access)"
-  label_modification: التغيير %{count}
   label_modified: تم التعديل
   label_module_plural: أنماط
-  label_modules: أنماط
-  label_modules_and_plugins: Modules and Plugins
   label_month: شهر
-  label_months_from: أشهر من
   label_more: المزيد
   label_more_information: More information
   label_more_than_ago: منذ أكثر من أيام
   label_move_column_left: انقل العمود لليسار
   label_move_column_right: انقل العمود لليمين
-  label_move_work_package: نقل مجموعة العمل
   label_my_account: Account settings
-  label_my_account_data: بيانات حسابي
   label_my_activity: My activity
-  label_my_avatar: My avatar
-  label_my_queries: استعلاماتي المخصصة
   label_my_security: Security
   label_my_time: My time
   label_name: الاسم
@@ -5400,14 +5233,10 @@ ar:
   label_new: جديد
   label_new_features: New features
   label_new_statuses_allowed: الحالات الجديدة المسموح بها
-  label_news_added: تم إضافة أحداث
-  label_news_comment_added: تم إضافة تعليق إلى أحداث
   label_news_edit: تعديل الأحداث
-  label_news_latest: آخر الأحداث
   label_news_new: إضافة أحداث
   label_news_plural: الأخبار
   label_news_singular: الأخبار
-  label_news_view_all: عرض جميع الأحداث
   label_next: التالي
   label_next_day: اليوم التالي
   label_next_month: الشهر القادم
@@ -5423,8 +5252,6 @@ ar:
   label_no_time: لا يوجد وقت مسجل
   label_nobody: لا أحد
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: لا شيء
@@ -5440,7 +5267,6 @@ ar:
   label_open: افتح
   label_open_menu: فتح القائمة
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: افتح
   label_openproject_website: OpenProject website
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -5448,7 +5274,6 @@ ar:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: أي
-  label_optional_description: الوصف
   label_options: خيارات
   label_other: اخرى
   label_overall_activity: النشاط الإجمالي
@@ -5467,24 +5292,19 @@ ar:
   label_password_rule_special: أحرف خاصة
   label_password_rule_uppercase: أحرف كبيرة
   label_past: Past
-  label_path_encoding: ترميز المسار
   label_people: الناس
   label_per_page: 'لكل صفحة:'
   label_percent_complete: "% Complete"
   label_permissions: السماحيات
   label_permissions_report: تقرير السماحيات
-  label_personalize_page: تخصيص هذه الصفحة
   label_placeholder_user_new: New placeholder user
   label_placeholder_user_plural: Placeholder users
-  label_planning: تخطيط
-  label_please_login: الرجاء تسجيل الدخول
   label_plugins: الإضافات
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: تقدم
   label_preferences: أفضليات
-  label_preview: معاينة
   label_preview_not_available: Preview not available
   label_previous: السابق
   label_previous_day: Previous day
@@ -5505,60 +5325,39 @@ ar:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Project attributes
   label_project_attributes_plural: Project attributes
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: إرسال إشعارات البريد الالكتروني أثناء نسخ المشروع
-  label_project_count: العدد الإجمالي للمشاريع
-  label_project_custom_field_plural: Project attributes
-  label_project_default_type: السماح بالنوع فارغ
-  label_project_hide_details: Hide project details
   label_project_hierarchy: التسلسل الهرمي للمشروع
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: أحدث المشاريع
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Project lists
   label_project_mappings: المشاريع
   label_project_new: مشروع جديد
   label_project_plural: المشاريع
   label_project_settings: إعدادات المشروع
-  label_project_show_details: Show project details
   label_project_storage_plural: File storages
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: عرض جميع المشاريع
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: المشاريع
-  label_public_projects: المشاريع العامة
   label_punctuation: Punctuation
-  label_query_new: استعلام جديد
-  label_query_plural: استعلامات مخصصة
-  label_read: قراءة...
   label_read_documentation: Read documentation
   label_register: إنشاء حساب جديد
-  label_register_with_developer: التسجيل كمطور
-  label_registered_on: مسجلة في
   label_related_work_packages: مجموعات العمل ذات الصلة
   label_relates: المتعلقة ب
   label_relates_to: المتعلقة ب
   label_relation_actions: Relation actions
   label_relation_delete: حذف علاقة
   label_relation_edit: Edit relation
-  label_relation_new: علاقة جديدة
   label_release_notes: ملاحظات الإصدار
   label_remaining_work: Remaining work
   label_remove_column: Remove column
-  label_remove_columns: إزالة الأعمدة المختارة
   label_renamed: إعادة التسمية
   label_reply_plural: الردود
-  label_report: تقرير
   label_report_bug: الإبلاغ عن خطأ
   label_report_plural: تقارير
   label_reported_work_packages: مجموعات العمل التي تم الإبلاغ عنها
-  label_reporting: تقرير
-  label_reporting_plural: تقارير
   label_repository: مستودع البيانات
   label_repository_plural: مستودعات البيانات
-  label_repository_remove: Remove repository
-  label_repository_root: مستودع الإحصائيات
   label_request_submission: Request submission
   label_required: مطلوب
   label_required_disk_storage: التخزين على القرص المطلوب
@@ -5570,8 +5369,6 @@ ar:
   label_revision_plural: مراجعات
   label_roadmap: خارطة الطريق
   label_roadmap_due_in: راجع ل %{value}
-  label_roadmap_edit: تعديل خارطة الطريق%{name}
-  label_roadmap_no_work_packages: لا يوجد مجموعات عمل لهذا الإصدار
   label_roadmap_overdue: تأخر %{value}
   label_role_and_permissions: الأدوار و السماحيات
   label_role_grantable: Grantable role
@@ -5581,7 +5378,6 @@ ar:
   label_role_search: تعيين دور للأعضاء الجدد
   label_role_type: النّوع
   label_schedule_and_availability: Schedule and availability
-  label_scm: اختصاراً لِ:"Supply Chain Management" إدارة سلسة الإمداد
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: البحث
@@ -5610,8 +5406,6 @@ ar:
   label_sorted_by: مرتبة حسب %{value}
   label_spent_time: الوقت المستهلك
   label_stack: Stack
-  label_start_to_end: البداية إلى النهاية
-  label_start_to_start: البداية إلى البداية
   label_starts_with: starts with
   label_statistics: إحصائيات
   label_status: الحالة
@@ -5626,23 +5420,17 @@ ar:
   label_subproject: مشروع فرعي
   label_subproject_add: Add subproject
   label_subproject_plural: المشاريع الفرعية
-  label_subtask_plural: المهام الفرعية
   label_summary: مُلخّص
   label_system: نظام
   label_system_or_language_default: Use system or language based default
   label_system_settings: إعدادات النظام
-  label_system_storage: معلومات التخزين
   label_table_of_contents: Table of contents
   label_tag: إشارة
-  label_team_planner: Team Planner
   label_template: Template
   label_templates: Templates
   label_text: نص طويل
-  label_this_month: هذا الشهر
   label_this_week: هذا الأسبوع
-  label_this_year: هذه السنة
   label_time: الوقت
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: الوقت المستهلك
   label_timer_since: Started at %{time}
   label_title: العنوان
@@ -5652,7 +5440,6 @@ ar:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: اليوم
-  label_token_version: Token Version
   label_top_menu: القائمة العليا
   label_topic_plural: مواضيع
   label_total: إجمالي
@@ -5661,14 +5448,10 @@ ar:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: نوع جديد
   label_type_plural: الأنواع
-  label_ui: واجهة المستخدم
   label_upcoming: Upcoming
   label_updated_time: قبل%{value} تحديث
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: قبل %{author}%{age} تحديث وفق
   label_upgrade_guides: Upgrade guides
-  label_used_by: مستخدم من قبل
-  label_used_by_types: Used by types
   label_used_in_projects: Used in projects
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Users and permissions
@@ -5698,47 +5481,29 @@ ar:
   label_view_all_revisions: عرض كافة المراجعات
   label_view_diff: عرض الاختلافات
   label_view_mode_switcher: Change view
-  label_view_revisions: عرض المراجعات
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: مجموعات العمل المراقبة
   label_week: أسبوع
   label_weighted_item_list: Weighted list
   label_what_is_this: What is this?
   label_widget_new: New widget
-  label_wiki_content_added: تم إضافة صفحة wiki
-  label_wiki_content_updated: تم تحديث صفحة wiki
   label_wiki_dont_show_menu_item: عدم عرض صفحة الwiki هذه في مشروع التنقل
-  label_wiki_edit: تعديل wiki
   label_wiki_edit_plural: تعديلات wiki
-  label_wiki_navigation: تنقل wiki
-  label_wiki_page_attachments: Wiki page attachments
   label_wiki_page_id: هوية معرِّفة لصفحة ويكيبيديا
   label_wiki_page_plural: صفحات Wiki
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: إظهار عنصر القائمة الفرعية ’جدول المحتويات’
   label_wiki_show_menu_item: إظهار كعنصر قائمة في مشروع الملاحة
-  label_wiki_show_new_page_link: إظهار عنصر القائمة الفرعية 'إنشاء صفحة فرعية جديدة'
-  label_wiki_start: صفحة البداية
   label_wiki_toc: جدول المحتويات
   label_wiki_toc_empty: Table of Contents is empty as no headings are present.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Work
   label_work_package: مجموعة العمل
-  label_work_package_attachments: Work package attachments
   label_work_package_category_new: فئة جديدة
   label_work_package_category_plural: فئات مجموعة العمل
   label_work_package_comments: Work package comments
-  label_work_package_edit: تعديل مجموعة العمل %{name}
-  label_work_package_hierarchy: التسلسل الهرمي لمجموعة العمل
   label_work_package_new: مجموعة عمل جديدة
   label_work_package_plural: مجموعات العمل
   label_work_package_status_new: حالة جديدة
-  label_work_package_status_plural: حالات مجموعة العمل
-  label_work_package_tracking: تتبع مجموعة العمل
   label_work_package_types: أنواع مجموعة العمل
-  label_work_package_view_all: عرض جميع مجموعات العمل
-  label_workflow: سير العمل
   label_workflow_copy: Copy workflow
   label_workflow_plural: تدفقات العمل
   label_workflow_summary: Workflow summary
@@ -5899,7 +5664,6 @@ ar:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: خطأ في تنفيذ %{macro_name} الماكرو
-  macro_unavailable: لا يمكن عرض الماكرو %{macro_name}.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -6012,12 +5776,10 @@ ar:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: The previous token is no longer valid.
   mail_body_backup_token_reset_admin_info: The backup token for user '%{user}' has been reset.
   mail_body_backup_token_reset_user_info: Your backup token has been reset.
   mail_body_backup_token_warning: If this wasn't you, login to OpenProject immediately and reset it again.
   mail_body_backup_waiting_period: The new token will be enabled in %{hours} hours.
-  mail_body_group_reminder: '%{count} work package(s) that are assigned to group "%{group}" are due in the next %{days} days:'
   mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
   mail_body_incoming_email_error_in_reply_to: At %{received_at} %{from_email} wrote
   mail_body_incoming_email_error_logs: Logs
@@ -6032,7 +5794,6 @@ ar:
     <br />
     If you have any further questions, consult our documentation (%{documentation_link}) or contact your administrator.
   mail_body_register_user: 'Dear %{name}, '
-  mail_body_reminder: "%{count} عمل الحزمة (الحزم) التي تم تعيينها لك الواجبة في الأيام المقبلة %{days}:"
   mail_body_wiki_page_added: تم إضافة صفحة wiki '%{id}' من %{author}.
   mail_body_wiki_page_updated: تم تحديث صفحة wiki '%{id}' من %{author}.
   mail_member_added_project:
@@ -6409,8 +6170,6 @@ ar:
   noscript_learn_more: التعرف على المزيد
   note: ملاحظة
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: لا شيء للمعاينة
-  notice_accessibility_mode: من الممكن تمكين وضع إمكانية الوصول في [إعدادات الحساب](url).
   notice_account_activated: وقد تم تنشيط الحساب الخاص بك. يمكنك الآن تسجيل الدخول.
   notice_account_already_activated: تم مسبقاً تنشيط هذا الحساب.
   notice_account_invalid_credentials: المستخدم غير صحيح أو كلمة المرور
@@ -6425,7 +6184,6 @@ ar:
   notice_account_pending: تم إنشاء الحساب الخاص بك وهو الآن في انتظار موافقة المسؤول.
   notice_account_register_done: تم إنشاء حسابك بتجاح, لتفعيله, اضغط على الرابط الذي تم بالبريد الالكتروني إليك.
   notice_account_registered_and_logged_in: مرحبا، وقد تم تنشيط حسابك. تسجيل الدخول الآن.
-  notice_account_unknown_email: مستخدم غير معروف.
   notice_account_update_failed: تعذّر حفظ إعدادات الحساب. من فضلك ألقِ نظرة على صفحة حسابك.
   notice_account_updated: تم تحديث الحساب بنجاح.
   notice_account_wrong_password: كلمة المرور خاطئة
@@ -6442,8 +6200,6 @@ ar:
   notice_deletion_scheduled: The deletion has been scheduled and is performed asynchronously.
   notice_email_error: حدث خطأ أثناء إرسال الرسالة (%{value})
   notice_email_sent: تم إرسال بريد إلكتروني إلى %{value}
-  notice_failed_to_save_members: 'فشل في حفظ العضو (الأعضاء): %{errors}.'
-  notice_failed_to_save_work_packages: 'فشل في حفظ %{count} مجموعات عمل على %{total} مختارة: %{ids}.'
   notice_file_not_found: الصفحة التي تحاول الوصول إليها غير موجودة أو قد أزيلت.
   notice_forced_logout: لقد قمت تلقائياً بتسجيل خروج بعد %{ttl_time} دقائق من الخمول.
   notice_internal_server_error: حدث خطأ في الصفحة التي تحاول الوصول إليها. إذا كنت لا تزال تواجه مشاكل الرجاء الاتصال بالمسؤول %{app_title} للحصول على المساعدة.
@@ -6455,7 +6211,6 @@ ar:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: لقد قمت بتسجيل الخروج.
   notice_member_added: وأضاف %{name} إلى المشروع.
-  notice_member_deleted: وقد أزيلت من المشروع %{user} وحذفها.
   notice_member_removed: "%{user} تمت إزالتها من المشروع."
   notice_members_added: إضافة %{number} مستخدمين للمشروع.
   notice_no_principals_found: لم يتم العثور على نتائج.
@@ -6469,7 +6224,6 @@ ar:
   notice_principals_found_single: |-
     هنالك نتيجة واحدة.
     إضغط لتحديدها.
-  notice_project_not_deleted: لم يتم حذف المشروع.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6972,7 +6726,6 @@ ar:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: "%{key_name} الخاص بك: %{value}"
   priorities:
     edit:
       priority_color_text: |
@@ -7594,7 +7347,6 @@ ar:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: بحث...
   setting_accessibility_mode_for_anonymous: تمكين وضع إمكانية الوصول للمستخدمين المجهولين
   setting_activity_days_default: الأيام المعروضة على نشاط المشروع
   setting_after_first_login_redirect_url: First login redirect
@@ -8206,15 +7958,11 @@ ar:
     array:
       sentence_connector: و
       skip_last_comma: خاطئ
-  text_access_token_hint: رموز الوصول المميزة تسمح لك لمنح الوصول إلى تطبيقات خارجية للموارد في open project.
   text_analyze: 'تحليل أبعد: %{subject}'
   text_are_you_sure: هل أنت متأكد؟
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: حذف مجموعة العمل وكافة حزم عمل الأطفال؟
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: المخصصة للمشروع
-  text_caracters_maximum: "%{count} حرفاً كحد أقصى."
   text_caracters_minimum: يجب أن تكون على الأقل %{count} حرفاً.
   text_comma_separated: متعددة القيم المسموح بها (مفصولة بفاصلة).
   text_comment_wiki_page: 'تعليق على صفحة ويكيبيديا: %{page}'
@@ -8239,22 +7987,14 @@ ar:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'When using custom fields: Keep in mind that custom fields need to be activated per project, too.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Custom fields need to be activated per work package type and per project.
 
     '
-  text_custom_field_possible_values_info: خط واحد لكل قيمة
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Database allows TSVector (optional)
   text_default_administrator_account_changed: تغيير حساب المسؤول الافتراضي
-  text_default_encoding: 'الافتراضي: UTF-8'
   text_destroy: احذف
   text_destroy_what_to_do: ماذا تريد أن تفعل؟
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -8269,19 +8009,14 @@ ar:
   text_form_configuration: 'You can customize which fields will be displayed in work package forms. You can freely group the fields to reflect the needs for your domain.
 
     '
-  text_form_configuration_required_attribute: Attribute is marked required and thus always shown
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Plain text
-  text_git_repo_example: مستودع محلي (على سبيل المثال،/gitrepo، c:\\gitrepo)
   text_hint_date_format: Enter a date in the form of YYYY-MM-DD. Other formats may be changed to an unwanted date.
   text_hint_disable_with_0: 'ملاحظة: تعطيل مع 0'
-  text_hours_between: بين %{min} و %{max} ساعات.
-  text_journal_added: "%{value} %{label} أضيف"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} تم تحديثه"
   text_journal_changed_plain: "%{label} changed from %{old} %{linebreak}to %{new}"
   text_journal_changed_with_diff: "%{label} تغير (%{link})"
   text_journal_deleted: "%{label} تم حذفه (%{old})"
@@ -8296,30 +8031,17 @@ ar:
   text_journal_set_to: "%{label} تعيين إلى %{value}"
   text_journal_set_with_diff: "%{label} تم تعيينه إلى (%{link})"
   text_latest_note: 'التعليق الأخير هو: %{note}'
-  text_length_between: الطول بين %{min} و %{max} محارف.
   text_line_separated: القيم المتعددة المسموح بها (سطر واحد لكل قيمة).
-  text_load_default_configuration: تحميل التكوين الافتراضي
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: لا توجد أية رموز الوصول المميزة التي يمكن تكوينها.
-  text_no_configuration_data: لم يتم تكوين الأدوار, الأنواع, حالات مجموعات العمل وتدفقات العمل حتى الآن. فإنه ينصح بشدة تحميل التكوين الافتراضي. سوف تكون قادراً على تعديله حالما يتم التحميل.
   text_no_notes: لا تتوفر أية تعليقات متاحة لمجموعة العمل هذه.
   text_no_roles_defined: لا توجد مجموعات معرفة.
   text_notice_security_badge_displayed_html: 'Note: if enabled, this will display a badge with your installation status in the <a href="%{information_panel_path}">%{information_panel_label}</a> administration panel, and on the home page. It is displayed to administrators only. <br/> The badge will check your current OpenProject version against the official OpenProject release database to alert you of any updates or known vulnerabilities. For more information on what the check provides, what data is needed to provide available updates, and how to disable this check, please visit <a href="%{more_info_url}">the configuration documentation</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'ملاحظة: عرض أكثر من 100 عنصر في الصفحة الواحدة يمكن أن يزيد وقت تحميل الصفحة.'
-  text_own_membership_delete_confirmation: أنت على وشك إزالة بعض أو كافة الأذونات الخاصة بك، وقد لن تكون قادراً على تحرير هذا المشروع بعد ذلك. هل أنت متأكد من أنك تريد المتابعة؟
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: دليل أصول البرنامج المساعدة القابل للكتابة
-  text_powered_by: بواسطة %{link}
-  text_project_custom_field_html: 'ستضيف النسخة المؤسسية هذه الإضافات الإضافية للحقول المخصصة للمشاريع: <br> <ul> <li><b>إضافة حقول مخصصة للمشاريع إلى قائمة مشروعك لإنشاء عرض محفظة المشاريع</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: يتم السماح فقط رسائل الحالة الأدنى (أ-ي) وأرقام، والشرطات وتسطير، يجب أن تبدأ بحرف حالة الأدنى.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'تعيين أن تعمل الحزمة:'
   text_regexp_multiline: 'يتم تطبيق التعبير الاعتيادي في وضع متعدد الأسطر. على سبيل المثال: ^---\s+'
@@ -8331,34 +8053,21 @@ ar:
   text_status_changed_by_changeset: تطبيق التغييرات %{value}.
   text_table_difference_description: في هذا الجدول يتم إظهار %{entries} الفردية. تستطيع أن تشاهد الفرق بين أي اثنين من المدخلات بواسطة اختيار الخانات المتوافقة في الجدول أولًا. عند الضغط على الزر في أسفل الجدول، سيتم عرض الاختلافات.
   text_time_logged_by_changeset: تطبيق التغييرات %{value}.
-  text_tip_work_package_begin_day: حزم العمل ابتداء من هذا اليوم
-  text_tip_work_package_begin_end_day: بداية مجموعة العمل ونهايتها لهذا اليوم
-  text_tip_work_package_end_day: حزم العمل تنتهي هذا اليوم
-  text_type_no_workflow: و لا اسثمارة محددة لهذا الموقع
-  text_unallowed_characters: حرف(أحرف) غير مسموحه
   text_user_invited: وقد دعي المستخدم وهو انتظار التسجيل.
   text_user_wrote: "%{value} كتب:"
-  text_warn_on_leaving_unsaved: The work package contains unsaved text that will be lost if you leave this page.
-  text_wiki_destroy_confirmation: هل أنت متأكد من أنك تريد حذف هذا wikiوكافة محتوياته؟
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: حذف الصفحات المرتبطة وجميع ذريتهم
   text_wiki_page_destroy_question: تحتوي هذه الصفحة على صفحة /صفحات مرتبطة %{descendants} و descendant(s). ماذا تريد أن تفعل؟
   text_wiki_page_nullify_children: الاحتفاظ بصفحات الفرعية كصفحات الجذر
   text_wiki_page_reassign_children: إعادة تعيين صفحات الطفل إلى هذه الصفحة الأصل
-  text_work_package_added: وقد أبلغت العمل حزمة %{id} %{author}.
   text_work_package_category_destroy_assignments: إزالة تعيينات الفئة
   text_work_package_category_destroy_question: يتم تعيين بعض حزم العمل (%{count}) لهذه الفئة. ماذا تريد أن تفعل؟
   text_work_package_category_reassign_to: إعادة تعيين مجموعات العمل لهذه الفئة
-  text_work_package_updated: تم تحديث %{id} مجموعة العمل بواسطة %{author}.
   text_work_package_watcher_added: You have been added as a watcher to Work package %{id} by %{watcher_changer}.
   text_work_package_watcher_removed: You have been removed from watchers of Work package %{id} by %{watcher_changer}.
-  text_work_packages_destroy_confirmation: هل أنت متأكد من أنك تريد حذف العناصر المحددة؟
   text_work_packages_ref_in_commit_messages: تحديد المراجع وتثبيت مجموعات العمل في رسائل commit
-  text_workflow_edit: تحديد دور ونوع لتحرير سير العمل
   text_wrote: wrote
-  text_zoom_in: تكبير
-  text_zoom_out: تصغير
   themes:
     dark: Dark
     light: Light
@@ -8379,7 +8088,6 @@ ar:
     show: إظهار الإطار الزمني
     start: من
   title_enterprise_upgrade: Upgrade to unlock more users.
-  title_remove_and_delete_user: قم بإزالة المستخدم المدعوين من المشروع وحذفه/حذفها.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -9072,7 +8780,6 @@ ar:
       no_results_title_text: لا يوجد حالياً حزم عمل مخصصة لهذا الإصدار.
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: تحذير
-  warning_attachments_not_saved: تعذر حفظ الملف (الملفات) %{count}.
   warning_bar:
     hostname_mismatch:
       text_html: 'Your application is running with its host name setting set to <code>%{set_hostname}</code>, but the request is a <code>%{actual_hostname}</code> hostname. This will result in errors! Go to <a href="%{setting_path}">System settings</a> and change the "Host name" setting to correct this.
@@ -9089,7 +8796,6 @@ ar:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     The activation email has expired. We sent you a new one to %{email}.
     Please click the link inside of it to activate your account.
@@ -9109,7 +8815,6 @@ ar:
     page_not_editable_index: The requested page does not (yet) exist. You have been redirected to the index of all wiki pages.
     print_hint: This will print the content of this wiki page without any navigation bars.
   wiki_menu_item_delete_not_permitted: لا يمكن حذف عنصر القائمة ويكي لصفحة wiki فقط.
-  wiki_menu_item_for: عنصر القائمة "%{title}"
   wiki_menu_item_new_main_item_explanation: 'يتم حذف عنصر القائمة Wiki الرئيسي فقط. لديك الآن لاختيار صفحة wiki التي سيتم إنشاء عنصر جديد الرئيسي. لحذف صفحة wiki يمكن إلغاء تنشيط الوحدة النمطية Wiki بواسطة المسؤولين عن المشروع.
 
     '

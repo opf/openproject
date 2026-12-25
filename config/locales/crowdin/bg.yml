@@ -2864,11 +2864,9 @@ bg:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Добавяне на член
-  button_add_menu_entry: Добавяне на елемент на меню
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Добавяне на наблюдател
   button_all_filters: All filters
   button_annotate: Добавяне на обяснителни бележки
   button_apply: Приложи
@@ -2882,12 +2880,10 @@ bg:
   button_change_password: Смяна на паролата
   button_check_all: Избери всички
   button_clear: Изчистване
-  button_click_to_reveal: Кликнете, за да разкриете
   button_close: Затворени
   button_collapse_all: Свиване на всички
   button_complete: Complete
   button_configure: Конфигуриране
-  button_configure_menu_entry: Конфигуриране на елемент от меню
   button_confirm: Confirm
   button_continue: Продължаване
   button_copy: Копиране
@@ -2898,9 +2894,7 @@ bg:
   button_decline: Отказване
   button_delete: Изтрий
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Изтриване на елемент от меню
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Изтриване на наблюдател %{name}
   button_disable: Disable
   button_download: Изтегли
   button_download_item: Download %{item}
@@ -2913,10 +2907,7 @@ bg:
   button_enable: Enable
   button_expand_all: Разгъване на всички
   button_favorite: Добавяне към любими
-  button_filter: Филтър
   button_finish_setup: Finish setup
-  button_generate: Генерирай
-  button_list: Списък
   button_lock: Заключи
   button_login: Влизане
   button_manage_menu_entry: Конфигуриране на елемент от меню
@@ -2926,7 +2917,6 @@ bg:
   button_next: Next
   button_print: Отпечатване
   button_publish: Направи публично
-  button_quote: Цитат
   button_remove: Премахване
   button_remove_member: Премахване на член
   button_remove_member_and_shares: Премахване на член и споделяния
@@ -2944,7 +2934,6 @@ bg:
   button_rollback: Връщане към тази версия
   button_save: Запази
   button_save_as: Запиши като
-  button_save_back: Записване и обратно
   button_select: Select
   button_set_reminder: Set reminder
   button_show: Покажи
@@ -2960,7 +2949,6 @@ bg:
   button_unwatch: Спри наблюдение
   button_update: Обнови
   button_upgrade: Надграждане
-  button_upload: Качване
   button_view: Изглед
   button_view_shared_work_packages: Преглед на споделени работни пакети
   button_watch: Наблюдавай
@@ -3434,13 +3422,6 @@ bg:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Активен?
-  description_attachment_toggle: Показване/скриване на прикачени файлове
-  description_autocomplete: 'Това поле използва Автодовършване. Докато пишете заглавието на работен пакет ще получите списък на възможните кандидати. Изберете един използване на стрелка и стрелка надолу ключ и го изберете с tab или въведете. Като алтернатива можете да въведете номера на работния пакет директно.
-
-    '
-  description_available_columns: Достъпни колони
-  description_category_reassign: Изберете категория
   description_choose_project: Проекти
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3449,24 +3430,9 @@ bg:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Вие сте тук:'
-  description_date_from: Въведете начална дата
-  description_date_to: Въведете крайна дата
-  description_enter_number: Въведете номер
-  description_enter_text: Въведи текст
   description_filter: Филтър
-  description_filter_toggle: Покажи/Скрий филтър
   description_message_content: Съдържание на съобщенията
   description_my_project: Вие сте член
-  description_notes: Бележки
-  description_parent_work_package: Главен работен пакет на настоящият
-  description_project_scope: Обхват на търсене
-  description_query_sort_criteria_attribute: Атрибут за сортиране
-  description_query_sort_criteria_direction: Посока на сортиране
-  description_search: Поле за търсене
-  description_select_work_package: Изберете работен пакет
-  description_selected_columns: Избрани колони
-  description_sub_work_package: Подработен пакет на настоящият
-  description_toc_toggle: Покажи/Скрий съдържанието
   description_wiki_subpages_reassign: Изберете нова родителска страница
   direction: отляво надясно
   doorkeeper:
@@ -3669,9 +3635,7 @@ bg:
       title: Enterprise Trial
   enumeration_activities: Дейности за проследяване на времето
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Приоритети на работни пакети
   error_attribute_not_highlightable: 'Attribute(s) not highlightable: %{attributes}'
   error_auth_source_sso_failed: Неуспешно единично влизане (SSO) за потребител '%{value}'
@@ -3689,28 +3653,19 @@ bg:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Работен пакет, присвоен към затворена версия, не може да бъде отворен наново
   error_can_not_unarchive_project: 'This project cannot be unarchived: %{errors}'
-  error_check_user_and_role: Моля, изберете потребител и роля.
   error_code: Error %{code}
-  error_color_could_not_be_saved: Color could not be saved
   error_cookie_missing: '"Бисквитката" на OpenProject липсва. Моля уверете се че cookies са активирани, тъй като това приложение не функционира правилно без тях.'
-  error_custom_option_not_found: Опцията не съществува.
   error_enterprise_activation_user_limit: Your account could not be activated (user limit reached). Please contact your administrator to gain access.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Failed to delete this entry.
   error_in_dependent: 'Error attempting to alter dependent object: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error attempting to create dependent object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Invalid selected value.
   error_journal_attribute_not_present: Journal does not contain attribute %{attribute}.
-  error_menu_item_not_created: Не можа да бъде добавен елемент към менюто
-  error_menu_item_not_saved: Елементът от менюто не може да бъде записан
   error_migrations_are_pending: Your OpenProject installation has pending database migrations. You have likely missed running the migrations on your last upgrade. Please check the upgrade guide to properly upgrade your installation.
   error_migrations_visit_upgrade_guides: Please visit our upgrade guide documentation
   error_must_be_project_member: трябва да бъде член проекта
-  error_no_default_work_package_status: Не е дефиниран работен пакет по подразбиране. Моля проверете конфигурацията ( Отидете на Администрация -> Статуси на работни пакети).
-  error_no_type_in_project: Няма тип свързан към този проект. Моля проверете проектните настройки.
   error_omniauth_invalid_auth: Информацията за удостоверяване, върната от доставчика на идентичност, е невалидна. Моля, свържете се с вашия администратор за допълнителна помощ.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Изтече времето на изчакване за регистриране чрез удостоверяване на външен доставчик. Моля, опитайте отново.
@@ -3732,7 +3687,6 @@ bg:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: Работен пакет не е намерен или не принадлежи на този проект
   error_workflow_copy_source: Моля изберете тип източник или роля
   error_workflow_copy_target: Моля изберете целеви тип(ове) и роля(и)
   errors:
@@ -4037,11 +3991,9 @@ bg:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Не
   general_text_Yes: Да
   general_text_false: 'false'
@@ -4079,8 +4031,6 @@ bg:
       user_count: User count
     users:
       no_results_title_text: Има в момента няма потребители част от тази група.
-  gui_validation_error: 1 грешка
-  gui_validation_error_plural: "%{count} грешки"
   header:
     project_select_component:
       all_projects: All projects
@@ -4293,22 +4243,15 @@ bg:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Достъпност
   label_account: Акаунт
   label_actions: Действия
   label_activate_user: Activate user
   label_active: Активен
-  label_active_in_new_projects: Active in new projects
   label_activity: Активност
-  label_add_another_file: Добавяне на друг файл
   label_add_column: Add columns
-  label_add_columns: Добавяне на избраните колони
   label_add_edit_translations: Добавяне и редактиране на преводи
-  label_add_note: Добавяне на бележка
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: Добави свързани работни пакети
-  label_add_subtask: Добави подзадача
   label_added: добавено
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4321,36 +4264,21 @@ bg:
   label_ago: преди
   label_all: всички
   label_all_open_wps: Всичко отворено
-  label_all_time: всички времена
   label_all_uppercase: All
-  label_all_words: Всички думи
-  label_always_visible: Винаги се показват
-  label_angular: AngularJS
   label_announcement: Известие
-  label_api_access_key: API ключ за достъп
-  label_api_access_key_created_on: API ключ за достъп е създаден преди %{value}
   label_api_access_key_type: API
   label_api_doc: API документация
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Приложен статус
-  label_archive_project: Archive project
   label_ascending: Възходящо
-  label_assigned_to_me_work_packages: Работни пакети, възложени на мен
-  label_associated_revisions: Асоциирани ревизии
   label_attachment_plural: Прикачени файлове
   label_attribute: Атрибут
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: Атрибути
   label_authentication: Оторизация
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: Available forums
   label_available_project_repositories: Достъпни хранилища
-  label_available_project_versions: Налични версии
-  label_available_project_work_package_categories: Налични категории работни пакети
-  label_available_project_work_package_types: Available work package types
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Backup
@@ -4358,47 +4286,34 @@ bg:
   label_between: между
   label_blocked_by: блокирано от
   label_blocks: блокировки
-  label_blog: Блог
-  label_board_plural: Табла
   label_boolean: Булев
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Клон
-  label_browse: Преглед
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Групово редактиране на избраните работни пакети
   label_bundled: "(Bundled)"
   label_calculated_value: Calculated value
   label_calendar: Календар
-  label_calendar_show: Показване на календар
   label_calendar_subscriptions: Абонаменти за календари
   label_calendars_and_dates: Calendars and dates
   label_change_parent: Смяна на главният работен пакет
   label_change_password: Change password
   label_change_plural: Промени
   label_change_properties: Промяна на свойствата
-  label_change_status: Промяна на статуса
   label_change_status_of_user: 'Change status of #{username}'
-  label_change_view_all: Покажи всички промени
   label_changes_details: Подробности за всички промени
   label_changeset_id: Changeset ID
   label_changeset_plural: Набори от промени
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Проверете/махнете отметката на всички в колона
-  label_check_uncheck_all_in_row: Проверете/махнете отметката на всички в реда
   label_checked: проверени
-  label_child_element: Елемент наследник
-  label_choices: Choices
   label_close_versions: Затвори завършени версии
   label_closed: затворен
   label_closed_work_packages: затворен
-  label_collapse: Свий
   label_collapsed_click_to_show: Collapsed. Click to show
   label_color_plural: Цветове
   label_columns: Колони
-  label_comment_add: Добави коментар
   label_comment_added: Добавен коментар
-  label_comment_delete: Изтриване на коментари
   label_comment_plural: Коментари
   label_commits_per_author: Вписвания от автор
   label_commits_per_month: Вписвания за месец
@@ -4406,7 +4321,6 @@ bg:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Completed
   label_configuration: конфигурация
-  label_confirmation: Потвърждение
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: съдържа
@@ -4415,9 +4329,6 @@ bg:
   label_continues_into_next_year: continues into next year
   label_copied: копирани
   label_copy_project: Копирай проекта
-  label_copy_same_as_target: Също като целта
-  label_copy_source: Източник
-  label_copy_target: Цел
   label_copy_workflow_from: Копиране на работен поток от
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4425,7 +4336,6 @@ bg:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: Текущо състояние
-  label_current_version: Настояща версия
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4437,35 +4347,25 @@ bg:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Персонализиран favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Празен тип
   label_custom_field_new: Ново потребителско поле
   label_custom_field_plural: допълнителни полета
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Потребителски настройки за експортиране на PDF
   label_custom_style: Дизайн
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Потребителска икона за докосване
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Табло
   label_database_version: Версия на PostgreSQL
   label_date: Дата
   label_date_and_time: Дата и час
   label_date_and_time_formats: Date and time formats
-  label_date_from: От
   label_date_from_to: От %{start} до %{end}
-  label_date_to: До
   label_dates: Дати
   label_day: Ден
   label_day_plural: дни
   label_default: По подразбиране
-  label_defaults: Defaults
-  label_delete: Изтрий
-  label_delete_project: Изтриване на проект
   label_delete_user: Изтриване на потребител
   label_deleted: изтрит
   label_deleted_category: "(deleted category)"
@@ -4488,12 +4388,6 @@ bg:
   label_digital_accessibility: Digital accessibility (DE)
   label_disabled: забранен
   label_disabled_uppercase: Disabled
-  label_display: Покажи
-  label_display_per_page: 'На страница: %{value}'
-  label_display_used_statuses_only: Показване само на статуси, които се използват от този тип
-  label_download: "%{count} изтегляне"
-  label_download_plural: "%{count} изтегляния"
-  label_downloads_abbr: D/L
   label_duplicate: дубликат
   label_duplicated_by: дублирано от
   label_duplicates: дублирания
@@ -4501,46 +4395,29 @@ bg:
   label_edit_x: 'Редактиране: %{x}'
   label_empty_element: "(празно)"
   label_enable_multi_select: Превключване към множествен избор
-  label_enabled_project_activities: Включеное проследяване за време на активност
-  label_enabled_project_custom_fields: Разрешени потребителски полета
-  label_enabled_project_modules: Разрешени модули
   label_end_date: Finish date
-  label_end_to_end: край до край
-  label_end_to_start: край към начало
   label_enterprise: За големи организации
   label_enterprise_active_users: "%{current}/%{limit} резервирани активни потребители"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Поддръжка за големи предприятия
   label_enumeration_new: Нова списъчна стойност
-  label_enumeration_value: Изброена стойност
-  label_enumerations: Списъци
-  label_environment: Среда
   label_equals: е
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Оценки и напредък
   label_everywhere: навсякъде
   label_example: Пример
-  label_expand: Разтвори
   label_expanded_click_to_collapse: Разширен. Кликнете, за да се сгъне
   label_experimental: Експериментален
   label_export_plural: Exports
   label_export_to: 'Предлага се и в:'
   label_external_links: External links
-  label_f_hour: "%{value} час"
   label_f_hour_plural: "%{value} часа"
   label_favorite: Любим
-  label_feed_plural: Информационни канали
-  label_feeds_access_key: RSS ключ за достъп
-  label_feeds_access_key_created_on: RSS ключ за достъп създаден преди %{value}
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Файлове
-  label_filter: Филтри
   label_filter_add: Добавяне на филтър
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Филтри
-  label_filters_toggle: Покажи/скрий филтрите
   label_float: Плаващ
   label_folder: Папка
   label_follows: следва
@@ -4548,14 +4425,9 @@ bg:
   label_formula: Formula
   label_forum_new: Нов форум
   label_forum_plural: Форуми
-  label_forum_sticky: Лепкава
-  label_forums_locked: Заключен
   label_function_plural: Functions
-  label_gantt_chart: Диаграма на Гант
   label_gantt_chart_plural: Диаграми на Гант
   label_general: Общ
-  label_generate_key: Генериране на ключ
-  label_git_path: Път до .git директория
   label_global: Глобален
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -4569,22 +4441,12 @@ bg:
   label_group_new: Нова група
   label_group_plural: Групи
   label_help: Помощ
-  label_here: тук
-  label_hide: Скрий
   label_hierarchy: Hierarchy
   label_hierarchy_leaf: Йерархично листо
   label_history: История
   label_home: Начална страница
   label_i_am_member: Аз съм член
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Отмени
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Модели на Ifc
-  label_ifc_viewer: Ifc Четец
   label_import: Импортиране
   label_in: в
   label_in_less_than: в по-малко от
@@ -4595,7 +4457,6 @@ bg:
   label_includes: включва
   label_incoming_emails: Входящи имейли
   label_incomplete: Incomplete
-  label_index_by_date: Индекс по дата
   label_index_by_title: Индекс по заглавие
   label_information: Информация
   label_information_plural: Информация
@@ -4608,28 +4469,16 @@ bg:
   label_internal: Вътрешен
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Покана
   label_invite_user: Покани потребител
   label_jira_import: Jira Migrator
   label_journal: Дневник
-  label_journal_diff: Сравнение на описание
-  label_jump_to_a_project: Отиди на проект...
   label_keyword_plural: Ключови думи
   label_label_plural: Labels
-  label_language: Език
   label_languages: Езици
-  label_last_activity: Последна активност
   label_last_change_on: 'Последна промяна на:'
-  label_last_changes: последните %{count} промени
-  label_last_login: Последно влизане
-  label_last_month: миналия месец
-  label_last_n_days: последните %{count} дни
   label_last_week: Миналата седмица
-  label_latest_revision: Последна редакция
-  label_latest_revision_plural: Последни редакции
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: Удостоверяване LDAP
   label_learn_more: Научете повече
   label_less_or_equal: "<="
   label_less_than_ago: по-скоро от няколко дни
@@ -4641,7 +4490,6 @@ bg:
   label_locale_based: Use default for user locale
   label_lock_user: Заключване на потребител
   label_locked: locked
-  label_logged_as: Влезли сте като
   label_login: Влизане
   label_logout: Изход
   label_main_menu: Главното меню
@@ -4651,16 +4499,12 @@ bg:
   label_managed_repositories_vendor: Управлявани %{vendor} хранилища
   label_mapping_for: 'Картографиране за: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Максимален размер
   label_me: мен
   label_member_all_admin: "(Всички роли се дължат на статута на администратор)"
-  label_member_new: Нов потребител
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Потребители
-  label_membership_added: Добавен член
   label_membership_plural: Членства
-  label_membership_updated: Актуализиран член
   label_menu: Меню
   label_menu_badge:
     alpha: алфа
@@ -4670,29 +4514,18 @@ bg:
   label_message: Съобщение
   label_message_last: Последно съобщение
   label_message_plural: Съобщения
-  label_message_posted: Съобщение добавено
   label_minute_plural: минути
-  label_missing_api_access_key: Липсва API ключ за достъп
-  label_missing_feeds_access_key: Липсва RSS ключ за достъп
   label_missing_or_hidden_custom_option: "(missing value or lacking permissions to access)"
-  label_modification: "%{count} промяна"
   label_modified: променени
   label_module_plural: Модули
-  label_modules: Модули
-  label_modules_and_plugins: Modules and Plugins
   label_month: Месец
-  label_months_from: месеца от
   label_more: Повече
   label_more_information: Повече информация
   label_more_than_ago: повече от преди дни
   label_move_column_left: Преместване на колона наляво
   label_move_column_right: Преместете колона надясно
-  label_move_work_package: Премести работен пакет
   label_my_account: Account settings
-  label_my_account_data: Данни за моят акаунт
   label_my_activity: Моята дейност
-  label_my_avatar: Моят аватар
-  label_my_queries: Моите потребителски заявки
   label_my_security: Security
   label_my_time: My time
   label_name: Име
@@ -4700,14 +4533,10 @@ bg:
   label_new: Нов
   label_new_features: Нови функционалности
   label_new_statuses_allowed: Новите статуси за разрешени
-  label_news_added: Добавени новини
-  label_news_comment_added: Коментар, добавен към новини
   label_news_edit: Редактиране на новини
-  label_news_latest: Последни новини
   label_news_new: Добави новина
   label_news_plural: Новини
   label_news_singular: Новини
-  label_news_view_all: Покажи всички новини
   label_next: Следващо
   label_next_day: Next day
   label_next_month: Next month
@@ -4723,8 +4552,6 @@ bg:
   label_no_time: No time tracked
   label_nobody: nobody
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: none
@@ -4740,7 +4567,6 @@ bg:
   label_open: отворен
   label_open_menu: Open menu
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: отворен
   label_openproject_website: OpenProject website
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -4748,7 +4574,6 @@ bg:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: всяко
-  label_optional_description: Описание
   label_options: Опции
   label_other: Други
   label_overall_activity: Overall activity
@@ -4767,24 +4592,19 @@ bg:
   label_password_rule_special: Special Characters
   label_password_rule_uppercase: Uppercase
   label_past: Past
-  label_path_encoding: Path encoding
   label_people: Участници
   label_per_page: 'За страница:'
   label_percent_complete: "% Завършено"
   label_permissions: Права
   label_permissions_report: Доклади за права
-  label_personalize_page: Персонализирай тази страница
   label_placeholder_user_new: Нов потребител на заместител
   label_placeholder_user_plural: Потребители на резервни части
-  label_planning: Планиране
-  label_please_login: Моля влез в профила си
   label_plugins: Плъгини
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: предхожда
   label_preferences: Предпочитания
-  label_preview: Предварителен преглед
   label_preview_not_available: Preview not available
   label_previous: Предишен
   label_previous_day: Previous day
@@ -4805,60 +4625,39 @@ bg:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Атрибути на проекта
   label_project_attributes_plural: Атрибути на проекта
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: Изпраща имейл известия по време на копиране на проект
-  label_project_count: Общ брой на проектите
-  label_project_custom_field_plural: Атрибути на проекта
-  label_project_default_type: Разреши празни типове
-  label_project_hide_details: Hide project details
   label_project_hierarchy: Йерархия на проекта
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Последни проекти
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Project lists
   label_project_mappings: Проекти
   label_project_new: Нов проект
   label_project_plural: Проекти
   label_project_settings: Настройки на проекта
-  label_project_show_details: Show project details
   label_project_storage_plural: File storages
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Покажи всички проекти
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: Проекти
-  label_public_projects: Публични проекти
   label_punctuation: Punctuation
-  label_query_new: Ново търсене
-  label_query_plural: Потребителско търсене
-  label_read: Прочитане...
   label_read_documentation: Read documentation
   label_register: Регистрирайте нов профил
-  label_register_with_developer: Регистрирайте се като разработчик
-  label_registered_on: Регистриран на
   label_related_work_packages: Свързани работени пакети
   label_relates: свързани с
   label_relates_to: свързани с
   label_relation_actions: Relation actions
   label_relation_delete: Изтриване на връзка
   label_relation_edit: Edit relation
-  label_relation_new: Нова връзка
   label_release_notes: Бележки по изданието
   label_remaining_work: Оставаща работа
   label_remove_column: Remove column
-  label_remove_columns: Премахване на избраните колони
   label_renamed: преименуван
   label_reply_plural: Отговори
-  label_report: Отчет
   label_report_bug: Докладвай за бъг
   label_report_plural: Отчети
   label_reported_work_packages: Докладваните работни пакети
-  label_reporting: Докладване
-  label_reporting_plural: Докладване
   label_repository: Хранилище
   label_repository_plural: Хранилища
-  label_repository_remove: Remove repository
-  label_repository_root: Корен на хранилище
   label_request_submission: Request submission
   label_required: required
   label_required_disk_storage: Необходимо дисково пространство
@@ -4870,8 +4669,6 @@ bg:
   label_revision_plural: Ревизии
   label_roadmap: Пътна карта
   label_roadmap_due_in: Излиза след %{value}
-  label_roadmap_edit: Редактиране на пътната карта %{name}
-  label_roadmap_no_work_packages: Няма работни пакети за тази версия
   label_roadmap_overdue: "%{value} закъснение"
   label_role_and_permissions: Роли и права
   label_role_grantable: Grantable role
@@ -4881,7 +4678,6 @@ bg:
   label_role_search: Assign role to new members
   label_role_type: Тип
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: Търсене
@@ -4910,8 +4706,6 @@ bg:
   label_sorted_by: сортирани по %{value}
   label_spent_time: Отработено време
   label_stack: Stack
-  label_start_to_end: start to end
-  label_start_to_start: start to start
   label_starts_with: starts with
   label_statistics: Статистика
   label_status: Състояние
@@ -4926,23 +4720,17 @@ bg:
   label_subproject: Подпроект
   label_subproject_add: Add subproject
   label_subproject_plural: Подпроекти
-  label_subtask_plural: Подзадачи
   label_summary: Обобщение
   label_system: Система
   label_system_or_language_default: Use system or language based default
   label_system_settings: Системни настройки
-  label_system_storage: Информация за хранилището
   label_table_of_contents: Table of contents
   label_tag: Етикет
-  label_team_planner: Team Planner
   label_template: Template
   label_templates: Templates
   label_text: Дълъг текст
-  label_this_month: този месец
   label_this_week: тази седмица
-  label_this_year: тази година
   label_time: Час
-  label_time_entry_activity_plural: Прекарано време
   label_time_entry_plural: Отработено време
   label_timer_since: Started at %{time}
   label_title: Заглавие
@@ -4952,7 +4740,6 @@ bg:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Днес
-  label_token_version: Token Version
   label_top_menu: Главно меню
   label_topic_plural: Tеми
   label_total: Oбщо
@@ -4961,14 +4748,10 @@ bg:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Нов тип
   label_type_plural: Видове
-  label_ui: Потребителски интерфейс
   label_upcoming: Upcoming
   label_updated_time: Актуализиран преди %{value}
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Актуализирана от %{author} преди %{age}
   label_upgrade_guides: Ръководства за надграждане
-  label_used_by: Използван от
-  label_used_by_types: Използва се от типове
   label_used_in_projects: Използвани в проекти
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Потребители и правомощия
@@ -4998,47 +4781,29 @@ bg:
   label_view_all_revisions: Покажи всички ревизии
   label_view_diff: Прегледай различията
   label_view_mode_switcher: Change view
-  label_view_revisions: Изглед ревизии
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Наблюдавани работни пакети
   label_week: Седмица
   label_weighted_item_list: Weighted list
   label_what_is_this: Какво е това?
   label_widget_new: New widget
-  label_wiki_content_added: Wiki страница добавена
-  label_wiki_content_updated: Wiki страница обновена
   label_wiki_dont_show_menu_item: Не показвай този wikipage в проектната навигация
-  label_wiki_edit: Редактиране на Wiki
   label_wiki_edit_plural: Wiki редакции
-  label_wiki_navigation: Wiki навигация
-  label_wiki_page_attachments: Прикачени файлове към страници в Уикипедия
   label_wiki_page_id: Идентификатор на страницата в Уикипедия
   label_wiki_page_plural: Wiki страници
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Показване на елемент от подменюто "Съдържание"
   label_wiki_show_menu_item: Покажи като меню в проектната навигация
-  label_wiki_show_new_page_link: Показване на елемент от подменю "Създай нова подстраница"
-  label_wiki_start: Начална страница
   label_wiki_toc: Таблица на съдържанието
   label_wiki_toc_empty: Съдържанието е празно, тъй като няма заглавия.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Работа
   label_work_package: Работен пакет
-  label_work_package_attachments: Приложения към работния пакет
   label_work_package_category_new: Нова категория
   label_work_package_category_plural: Категории работни пакети
   label_work_package_comments: Work package comments
-  label_work_package_edit: Редактиране на работен пакет %{name}
-  label_work_package_hierarchy: Йерархия на работните пакети
   label_work_package_new: Нов работен пакет
   label_work_package_plural: Работни пакети
   label_work_package_status_new: Ново състояние
-  label_work_package_status_plural: Статуси на работни пакети
-  label_work_package_tracking: Проследяване на работен пакет
   label_work_package_types: Видове работни пакети
-  label_work_package_view_all: Покажи всички работни пакети
-  label_workflow: Работен поток
   label_workflow_copy: Copy workflow
   label_workflow_plural: Работни потоци
   label_workflow_summary: Workflow summary
@@ -5179,7 +4944,6 @@ bg:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: Грешка при изпълнението на макроса %{macro_name}
-  macro_unavailable: Не може да се покаже макрос %{macro_name} .
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5288,12 +5052,10 @@ bg:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: The previous token is no longer valid.
   mail_body_backup_token_reset_admin_info: The backup token for user '%{user}' has been reset.
   mail_body_backup_token_reset_user_info: Your backup token has been reset.
   mail_body_backup_token_warning: If this wasn't you, login to OpenProject immediately and reset it again.
   mail_body_backup_waiting_period: The new token will be enabled in %{hours} hours.
-  mail_body_group_reminder: '%{count} работни пакети, които са възложени на група "%{group}", трябва да бъдат изпълнени през следващите %{days} дни:'
   mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
   mail_body_incoming_email_error_in_reply_to: At %{received_at} %{from_email} wrote
   mail_body_incoming_email_error_logs: Logs
@@ -5308,7 +5070,6 @@ bg:
     <br />
     Ако имате допълнителни въпроси, консултирайте се с нашата документация (%{documentation_link}) или се свържете с вашия администратор.
   mail_body_register_user: Уважаеми %{name},
-  mail_body_reminder: "%{count} работни пакета, които са ви възложени, трябва да бъдат готови през следващите %{days} дни:"
   mail_body_wiki_page_added: Wiki страницата '%{id}' беше обновена от %{author}.
   mail_body_wiki_page_updated: Wiki страницата '%{id}' беше обновена от %{author}.
   mail_member_added_project:
@@ -5657,8 +5418,6 @@ bg:
   noscript_learn_more: Научете повече
   note: Note
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Nothing to preview
-  notice_accessibility_mode: Режим на достъпност може да бъде активиран във вашия профил [settings](url).
   notice_account_activated: Вашият акаунт е активиран. Вече можете да влезете в профила си.
   notice_account_already_activated: Този потребител вече е потвърден.
   notice_account_invalid_credentials: Невалиден потребителски достъп или парола
@@ -5673,7 +5432,6 @@ bg:
   notice_account_pending: Вашият акаунт е създаден. Очаквайте одобрение от администратор.
   notice_account_register_done: Акаунтът е създаден успешно. За да активирате акаунта си, кликнете върху връзката, която е изпратена на вашия имейл.
   notice_account_registered_and_logged_in: Добре дошли вашият акаунт е активиран. Вие сте влезли в момента.
-  notice_account_unknown_email: Неизвестен потребител.
   notice_account_update_failed: Настройка на акаунт не могат да бъдат записани. Моля погледнете страницата на акаунта си.
   notice_account_updated: Акаунтът беше успешно актуализиран.
   notice_account_wrong_password: Грешна парола
@@ -5690,8 +5448,6 @@ bg:
   notice_deletion_scheduled: Изтриването е планирано и се извършва асинхронно.
   notice_email_error: Възникна грешка при изпращане на поща (%{value})
   notice_email_sent: Имейл е изпратен до %{value}
-  notice_failed_to_save_members: 'Неуспешно записване на членовете: %{errors}.'
-  notice_failed_to_save_work_packages: 'Неуспешно записване на %{count} работни пакети от %{total} избрани: %{ids}.'
   notice_file_not_found: Несъществуваща или преместена страница.
   notice_forced_logout: Вие автоматично излязохте след %{ttl_time} минути на неактивност.
   notice_internal_server_error: Възникна грешка в страницата, до която се опитвате да получите достъп. Ако продължавате да имате проблеми свържете %{app_title} администратор за съдействие.
@@ -5703,7 +5459,6 @@ bg:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: Вие излязохте.
   notice_member_added: Добавен %{name} в проекта.
-  notice_member_deleted: "%{user} е отстранен от проекта и изтрит."
   notice_member_removed: Премахнат %{user} от проект.
   notice_members_added: Добавяне са %{number} потребителя към проекта.
   notice_no_principals_found: Не са намерени разултати.
@@ -5713,7 +5468,6 @@ bg:
   notice_password_confirmation_failed: The entered password is not correct.
   notice_principals_found_multiple: "Има намерени %{number} резултата. \n Таб, за да се фокусира първият резултат."
   notice_principals_found_single: "Резултатът е един. \n Таб, за да го фокусирате."
-  notice_project_not_deleted: Проектът не е изтрит.
   notice_project_not_found: Проектът не е намерен.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6204,7 +5958,6 @@ bg:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'Your %{key_name} is: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6766,7 +6519,6 @@ bg:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: Търсене ...
   setting_accessibility_mode_for_anonymous: Разрешаване на достъпен режим за анонимни потребители
   setting_activity_days_default: Days displayed on project activity
   setting_after_first_login_redirect_url: First login redirect
@@ -7370,15 +7122,11 @@ bg:
     array:
       sentence_connector: и
       skip_last_comma: 'false'
-  text_access_token_hint: Access tokens allow you to grant external applications access to resources in OpenProject.
   text_analyze: 'Further analyze: %{subject}'
   text_are_you_sure: Сигурни ли сте?
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: Delete work package and all child work packages?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Assign to the project
-  text_caracters_maximum: "%{count} characters maximum."
   text_caracters_minimum: Must be at least %{count} characters long.
   text_comma_separated: Multiple values allowed (comma separated).
   text_comment_wiki_page: 'Коментар към wiki страница: %{page}'
@@ -7403,22 +7151,14 @@ bg:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'When using custom fields: Keep in mind that custom fields need to be activated per project, too.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Custom fields need to be activated per work package type and per project.
 
     '
-  text_custom_field_possible_values_info: One line for each value
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Database allows TSVector (optional)
   text_default_administrator_account_changed: Default administrator account changed
-  text_default_encoding: 'Default: UTF-8'
   text_destroy: Изтрий
   text_destroy_what_to_do: Какво искате да правите?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7433,19 +7173,14 @@ bg:
   text_form_configuration: 'You can customize which fields will be displayed in work package forms. You can freely group the fields to reflect the needs for your domain.
 
     '
-  text_form_configuration_required_attribute: Attribute is marked required and thus always shown
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Plain text
-  text_git_repo_example: a bare and local repository (e.g. /gitrepo, c:\gitrepo)
   text_hint_date_format: Enter a date in the form of YYYY-MM-DD. Other formats may be changed to an unwanted date.
   text_hint_disable_with_0: 'Note: Disable with 0'
-  text_hours_between: Между %{min} и %{max} часа.
-  text_journal_added: "%{label} %{value} added"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} updated"
   text_journal_changed_plain: "%{label} changed from %{old} %{linebreak}to %{new}"
   text_journal_changed_with_diff: "%{label} changed (%{link})"
   text_journal_deleted: "%{label} deleted (%{old})"
@@ -7460,34 +7195,17 @@ bg:
   text_journal_set_to: "%{label} set to %{value}"
   text_journal_set_with_diff: "%{label} set (%{link})"
   text_latest_note: 'The latest comment is: %{note}'
-  text_length_between: Length between %{min} and %{max} characters.
   text_line_separated: Multiple values allowed (one line for each value).
-  text_load_default_configuration: Load the default configuration
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: There are no access tokens which can be configured.
-  text_no_configuration_data: |-
-    Roles, types, work package statuses and workflow have not been configured yet.
-    It is highly recommended to load the default configuration. You will be able to modify it once loaded.
   text_no_notes: There are no comments available for this work package.
   text_no_roles_defined: Няма определени роли.
   text_notice_security_badge_displayed_html: 'Note: if enabled, this will display a badge with your installation status in the <a href="%{information_panel_path}">%{information_panel_label}</a> administration panel, and on the home page. It is displayed to administrators only. <br/> The badge will check your current OpenProject version against the official OpenProject release database to alert you of any updates or known vulnerabilities. For more information on what the check provides, what data is needed to provide available updates, and how to disable this check, please visit <a href="%{more_info_url}">the configuration documentation</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Note: Displaying more than 100 items per page can increase the page load time.'
-  text_own_membership_delete_confirmation: |-
-    You are about to remove some or all of your permissions and may no longer be able to edit this project after that.
-    Are you sure you want to continue?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Plugin assets directory writable
-  text_powered_by: Powered by %{link}
-  text_project_custom_field_html: 'The Enterprise edition will add these additional add-ons for projects'' custom fields: <br> <ul> <li><b>Add custom fields for projects to your Project list to create a project portfolio view</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Only lower case letters (a-z), numbers, dashes and underscores are allowed, must start with a lower case letter.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Reassign to work package:'
   text_regexp_multiline: Уеднаквяването се прилага в многоредов режим. например ^---\s+
@@ -7499,34 +7217,21 @@ bg:
   text_status_changed_by_changeset: Applied in changeset %{value}.
   text_table_difference_description: In this table the single %{entries} are shown. You can view the difference between any two entries by first selecting the according checkboxes in the table. When clicking on the button below the table the differences are shown.
   text_time_logged_by_changeset: Applied in changeset %{value}.
-  text_tip_work_package_begin_day: work package beginning this day
-  text_tip_work_package_begin_end_day: work package beginning and ending this day
-  text_tip_work_package_end_day: work package ending this day
-  text_type_no_workflow: No workflow defined for this type
-  text_unallowed_characters: Unallowed characters
   text_user_invited: The user has been invited and is pending registration.
   text_user_wrote: "%{value} написа:"
-  text_warn_on_leaving_unsaved: The work package contains unsaved text that will be lost if you leave this page.
-  text_wiki_destroy_confirmation: Are you sure you want to delete this wiki and all its content?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Delete child pages and all their descendants
   text_wiki_page_destroy_question: This page has %{descendants} child page(s) and descendant(s). What do you want to do?
   text_wiki_page_nullify_children: Keep child pages as root pages
   text_wiki_page_reassign_children: Reassign child pages to this parent page
-  text_work_package_added: Work package %{id} has been reported by %{author}.
   text_work_package_category_destroy_assignments: Remove category assignments
   text_work_package_category_destroy_question: Some work packages (%{count}) are assigned to this category. What do you want to do?
   text_work_package_category_reassign_to: Reassign work packages to this category
-  text_work_package_updated: Work package %{id} has been updated by %{author}.
   text_work_package_watcher_added: You have been added as a watcher to Work package %{id} by %{watcher_changer}.
   text_work_package_watcher_removed: You have been removed from watchers of Work package %{id} by %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Are you sure you want to delete the selected work package(s)?
   text_work_packages_ref_in_commit_messages: Referencing and fixing work packages in commit messages
-  text_workflow_edit: Select a role and a type to edit the workflow
   text_wrote: wrote
-  text_zoom_in: Приближаване
-  text_zoom_out: Отдалечаване
   themes:
     dark: Dark
     light: Светъл
@@ -7547,7 +7252,6 @@ bg:
     show: Show timeframe
     start: от
   title_enterprise_upgrade: Upgrade to unlock more users.
-  title_remove_and_delete_user: Remove the invited user from the project and delete him/her.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8204,7 +7908,6 @@ bg:
       no_results_title_text: В момента има няма работни пакети, присвоен на тази версия.
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: Предупреждение
-  warning_attachments_not_saved: "%{count} file(s) could not be saved."
   warning_bar:
     hostname_mismatch:
       text_html: 'Your application is running with its host name setting set to <code>%{set_hostname}</code>, but the request is a <code>%{actual_hostname}</code> hostname. This will result in errors! Go to <a href="%{setting_path}">System settings</a> and change the "Host name" setting to correct this.
@@ -8219,7 +7922,6 @@ bg:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     The activation email has expired. We sent you a new one to %{email}.
     Please click the link inside of it to activate your account.
@@ -8239,7 +7941,6 @@ bg:
     page_not_editable_index: Исканата страница (все още) не съществува. Пренасочени сте към индекса на всички wiki страници.
     print_hint: This will print the content of this wiki page without any navigation bars.
   wiki_menu_item_delete_not_permitted: The wiki menu item of the only wiki page cannot be deleted.
-  wiki_menu_item_for: Menu item for wikipage "%{title}"
   wiki_menu_item_new_main_item_explanation: 'You are deleting the only main wiki menu item. You now have to choose a wiki page for which a new main item will be generated. To delete the wiki the wiki module can be deactivated by project administrators.
 
     '

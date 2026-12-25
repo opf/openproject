@@ -2018,7 +2018,7 @@ uk:
         button_save: Зберегти конфігурацію
         button_test_connection: Перевірити з’єднання
         credential_requirements:
-          administrator: Обліковий запис повинен мати права адміністратора Jira.
+          administrator: Користувач має бути адміністратором Jira.
           project_member: Користувач має бути учасником кожного проєкту Jira, який потрібно перенести.
           title: Вимоги до облікового запису Jira, якому належать облікові дані
         exclude_resolution_fields_caption: Для цієї конфігурації можна не імпортувати поля «Рішення» та «Дата рішення».
@@ -3140,11 +3140,9 @@ uk:
   button_add_item_above: Додати значення вище
   button_add_item_below: Додати значення нижче
   button_add_member: Додати учасника
-  button_add_menu_entry: Додати пункт меню
   button_add_non_working_time: Вільний час
   button_add_sub_item: Додати піделемент
   button_add_sub_value: Додати підпорядковане значення
-  button_add_watcher: Додати спостерігача
   button_all_filters: Усі фільтри
   button_annotate: Коментувати
   button_apply: Застосувати
@@ -3158,12 +3156,10 @@ uk:
   button_change_password: Змінити пароль
   button_check_all: Перевірити все
   button_clear: Очистити
-  button_click_to_reveal: Натисніть, щоб показати
   button_close: Закрити
   button_collapse_all: Згорнути все
   button_complete: Завершити
   button_configure: Настроювання
-  button_configure_menu_entry: Налаштувати пункт меню
   button_confirm: Підтвердити
   button_continue: Продовжити
   button_copy: Копіювати
@@ -3174,9 +3170,7 @@ uk:
   button_decline: Відхилити
   button_delete: Видалити
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Видалити пункт меню
   button_delete_permanently: Видалити назавжди
-  button_delete_watcher: Видалити спостерігача %{name}
   button_disable: Вимкнути
   button_download: Завантажити
   button_download_item: Download %{item}
@@ -3189,10 +3183,7 @@ uk:
   button_enable: Увімкнути
   button_expand_all: Розгорнути все
   button_favorite: Додати в обране
-  button_filter: Фільтр
   button_finish_setup: Завершити налаштування
-  button_generate: Згенерувати
-  button_list: Список
   button_lock: Заблокувати
   button_login: Увійти
   button_manage_menu_entry: Налаштувати пункт меню
@@ -3202,7 +3193,6 @@ uk:
   button_next: Далі
   button_print: Друкувати
   button_publish: Зробити загальнодоступним
-  button_quote: Цитата
   button_remove: Видалити
   button_remove_member: Вилучити учасника
   button_remove_member_and_shares: Вилучити учасника й дозволи на доступ
@@ -3220,7 +3210,6 @@ uk:
   button_rollback: Відкотити до даної версії
   button_save: Зберегти
   button_save_as: Зберегти як
-  button_save_back: Зберегти та повернутися назад
   button_select: Вибрати
   button_set_reminder: Установити нагадування
   button_show: Показати
@@ -3236,7 +3225,6 @@ uk:
   button_unwatch: Перестати відстежувати
   button_update: Оновити
   button_upgrade: Оновити
-  button_upload: Завантажити
   button_view: Перегляд
   button_view_shared_work_packages: Переглянути спільні пакети робіт
   button_watch: Спостерігати
@@ -3254,7 +3242,7 @@ uk:
       background: Тло
       caption: За основу взято мінімальний коефіцієнт контрастності 4.5:1 для звичайного тексту за стандартом WCAG рівня AA.
       dark: Темний режим
-      description: Ці кольори виділяють інформацію в таблицях і беклогах, наприклад типи й статуси пакетів робіт. Попередній перегляд показує, як вибраний колір виглядає як колір тексту або тла в стандартних світлій і темній темах.
+      description: Ці кольори виділяють інформацію в таблицях і беклогах, наприклад типи й статуси пакетів робіт. В області попереднього перегляду показано, як вибраний колір виглядає як колір тексту або тла в стандартних світлій і темній темах.
       fail: Не відповідає вимогам
       foreground: Колір тексту
       light: Світлий режим
@@ -3754,13 +3742,6 @@ uk:
       managed_heading: Цього користувача неможливо перемістити
       managed_title: Користувач синхронізується з LDAP
       title: Користувач уже належить до відділу
-  description_active: Активний?
-  description_attachment_toggle: Показати/приховати вкладення
-  description_autocomplete: 'Це поле використовується автозаповнення. При введенні заголовка пакета роботу ви отримаєте список можливих кандидатів. Виберіть один з допомогою стрілка вгору і Стрілка вниз і виберіть його з Tab або Enter. Крім того ви можете введіть номер робочого пакета напряму.
-
-    '
-  description_available_columns: Доступні стовпці
-  description_category_reassign: Оберіть категорію
   description_choose_project: Проекти
   description_compare_changeset_from: Порівняти з набором змін (вихідним)
   description_compare_changeset_to: Порівняти з набором змін (цільовим)
@@ -3769,24 +3750,9 @@ uk:
   description_compare_version_from: Порівняти з версією (вихідною)
   description_compare_version_to: Порівняти з версією (цільовою)
   description_current_position: 'Ви знаходитесь тут: '
-  description_date_from: Введіть дату початку
-  description_date_to: Введіть кінцеву дату
-  description_enter_number: Введіть номер
-  description_enter_text: Введіть текст
   description_filter: Фільтр
-  description_filter_toggle: Показати/приховати фільтр
   description_message_content: Зміст повідомлення
   description_my_project: Ви учасник
-  description_notes: Примітки
-  description_parent_work_package: Батьківський робочий пакет поточного
-  description_project_scope: Область пошуку
-  description_query_sort_criteria_attribute: Критерій сортування
-  description_query_sort_criteria_direction: Порядок сортування
-  description_search: Поле пошуку
-  description_select_work_package: Виберіть робочий пакет
-  description_selected_columns: Вибрані колонки
-  description_sub_work_package: Частина робочого пакету поточного
-  description_toc_toggle: Показати/приховати зміст
   description_wiki_subpages_reassign: Виберіть батьківську сторінку
   direction: зліва направо
   doorkeeper:
@@ -3991,9 +3957,7 @@ uk:
       title: Пробна версія Enterprise
   enumeration_activities: Дії щодо відстеження часу
   enumeration_caption_order_changed: Порядок змінено.
-  enumeration_could_not_be_moved: Неможливо перенести перелічення.
   enumeration_default_value_caption: Якщо зробити цю %{model} стандартною, вона замінить попередню стандартну %{model}.
-  enumeration_reported_project_statuses: Повідомлений статус
   enumeration_work_package_priorities: Пріоритети робочого пакету
   error_attribute_not_highlightable: 'Атрибут(и) не виділено: %{attributes}'
   error_auth_source_sso_failed: 'Єдиний вхід (SSO) для користувача %{value} не вдалося '
@@ -4011,28 +3975,19 @@ uk:
   error_can_not_remove_type_from_project: 'Не вдається видалити елемент «%{name}» з проєкту «%{project}», оскільки він усе ще використовується тут: %{work_packages_link}'
   error_can_not_reopen_work_package_on_closed_version: Пакет робіт покладених на закритій версії не може бути відкритий
   error_can_not_unarchive_project: 'Цей проєкт не можна розархівувати: %{errors}'
-  error_check_user_and_role: Будь ласка виберіть користувача і роль.
   error_code: Помилка %{code}
-  error_color_could_not_be_saved: Не вдалося зберегти колір
   error_cookie_missing: Файл cookie OpenProject відсутній. Переконайтеся, що файли cookie увімкнено, оскільки ця програма не буде функціонувати належним чином.
-  error_custom_option_not_found: Варіант не існує.
   error_enterprise_activation_user_limit: Ваш обліковий запис не можна активувати (досягнуто обмеження користувача). Щоб отримати доступ, зверніться до свого адміністратора.
   error_enterprise_plan_needed: Щоб виконати цю дію, потрібен корпоративний план %{plan}.
-  error_enterprise_token_invalid_domain: Версія Enterprise не активна. Домен вашого маркера Enterprise (%{actual}) не збігається з іменем хосту системи (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Не вдалося видалити цей запис.
   error_in_dependent: 'Помилка спроби змінити залежний об''єкт: %{dependent_class} %{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Не вдалося створити залежний об’єкт: %{dependent_class} – %{related_subject}: %{error}'
   error_invalid_list_move_anchor: Цей елемент неможливо перемістити у вказане місце. Перезавантажте сторінку й спробуйте ще раз.
-  error_invalid_selected_value: Недійсне вибране значення.
   error_journal_attribute_not_present: Журнал не містить атрибута %{attribute}.
-  error_menu_item_not_created: Не можна додати пункт меню
-  error_menu_item_not_saved: Не вдалося зберегти пункт меню
   error_migrations_are_pending: У вашій установці OpenProject міститься міграція бази даних. Можливо, ви пропустили міграції під час останнього оновлення. Перевірте керівництво з оновлення, щоб належним чином оновити інсталяцію.
   error_migrations_visit_upgrade_guides: Будь ласка, відвідайте нашу документацію з оновлення
   error_must_be_project_member: повинен бути учасником проекту
-  error_no_default_work_package_status: Не визначено статус робочого пакету за промовчанням. Перевірте конфігурацію (перейдіть до розділу "Адміністрування -> Статуси робочих пакетів").
-  error_no_type_in_project: З цим проектом не асоційовано жодного типу. Перевірте налаштування проекту.
   error_omniauth_invalid_auth: Постачальник ідентифікаторів повернув недійсні дані для автентифікації. Зверніться до адміністратора, щоб отримати додаткову допомогу.
   error_omniauth_provider_incomplete: Зараз неможливо ввійти через %{provider}, оскільки цей спосіб входу не налаштовано повністю. Зверніться до адміністрації системи.
   error_omniauth_registration_timed_out: Реєстрація через зовнішнього постачальника аутентифікації закінчилася. Будь ласка спробуйте ще раз.
@@ -4054,7 +4009,6 @@ uk:
 
     '
   error_work_package_id_not_found: Пакет робіт не знайдено.
-  error_work_package_not_found_in_project: Робочий пакет не був знайдений або не належить до цього проекту
   error_workflow_copy_source: Будь ласка виберіть Тип джерела або роль
   error_workflow_copy_target: Виберіть цільові тип(и) та роль(і)
   errors:
@@ -4381,11 +4335,9 @@ uk:
       started_html: Тему створено %{time}
       view_work_package: Переглянути %{id}
       with_accepted_solution: З прийнятим рішенням
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Ні
   general_text_Yes: Так
   general_text_false: хибне значення
@@ -4423,8 +4375,6 @@ uk:
       user_count: Кількість користувачів
     users:
       no_results_title_text: Наразі в цій групі немає користувачів.
-  gui_validation_error: 1 помилка
-  gui_validation_error_plural: "%{count} помилок"
   header:
     project_select_component:
       all_projects: Усі проєкти
@@ -4647,22 +4597,15 @@ uk:
       time_entry_activity: невидима активність
       version: невидима версія
       work_package: невидимий пакет робіт
-  label_accessibility: Розробникам також потрібно оплачувати свої рахунки. З доступністю
   label_account: Обліковий запис
   label_actions: Дії
   label_activate_user: Активні користувачі
   label_active: Активні
-  label_active_in_new_projects: Активна участь в нових проектах
   label_activity: Активність
-  label_add_another_file: Додати ще один файл
   label_add_column: Додати стовпці
-  label_add_columns: Додати вибрані стовпці
   label_add_edit_translations: Додайте та редагуйте переклади
-  label_add_note: Додати зауваження
   label_add_project: Add project
   label_add_projects: Додати проєкти
-  label_add_related_work_packages: Додати відповідні робочі пакети
-  label_add_subtask: Додати підзавдання
   label_added: додано
   label_added_by: 'Автор: %{author}'
   label_added_by_on: Додав(-ла) %{author} %{date}
@@ -4675,36 +4618,21 @@ uk:
   label_ago: днів тому
   label_all: всі
   label_all_open_wps: Всі відкрити
-  label_all_time: весь час
   label_all_uppercase: Усі
-  label_all_words: Всі слова
-  label_always_visible: Завжди відображається
-  label_angular: AngularJS
   label_announcement: Оголошення
-  label_api_access_key: Ключ доступу до API
-  label_api_access_key_created_on: Ключ доступу до API створено %{value} тому
   label_api_access_key_type: API
   label_api_doc: Документація API
-  label_app_modules: Модулі %{app_title}
   label_applied_status: Застосовний статус
-  label_archive_project: Архівний проект
   label_ascending: За зростанням
-  label_assigned_to_me_work_packages: Робочі пакети призначені мені
-  label_associated_revisions: Пов'язані редакції
   label_attachment_plural: Вкладення
   label_attribute: Атрибут
   label_attribute_expand_text: Повний текст для атрибута «%{attribute}»
-  label_attribute_plural: Атрибути
   label_authentication: Автентифікація
   label_auto_option: "(автоматично)"
   label_available_custom_fields_projects: Доступні проєкти з користувацькими полями
   label_available_global_roles: Доступні глобальні ролі
   label_available_project_attributes: Доступні атрибути проєкту
-  label_available_project_forums: Доступні форуми
   label_available_project_repositories: Доступні сховища
-  label_available_project_versions: Доступні версії
-  label_available_project_work_package_categories: Доступні категорії робочих пакетів
-  label_available_project_work_package_types: Доступні типи пакетів робіт
   label_available_projects: Доступні проєкти
   label_backtrace: Слід
   label_backup: Резервна копія
@@ -4712,47 +4640,34 @@ uk:
   label_between: між ними
   label_blocked_by: заблоковано
   label_blocks: блоки
-  label_blog: Блог
-  label_board_plural: Дошки
   label_boolean: Логічний тип
   label_boolean_false: дорівнює «ні»
   label_boolean_true: дорівнює «так»
   label_branch: Гілка
-  label_browse: Огляд
   label_builtin: Вбудовано
   label_bulk_edit_selected_work_packages: Масове редагування вибраних робочих пакетів
   label_bundled: "(В комплекті)"
   label_calculated_value: Розраховане значення
   label_calendar: Календар
-  label_calendar_show: Показати календар
   label_calendar_subscriptions: Підписки на календарі
   label_calendars_and_dates: Календарі й дати
   label_change_parent: Змінити батьківський об’єкт
   label_change_password: Змінити пароль
   label_change_plural: Зміни
   label_change_properties: Змінити властивості
-  label_change_status: Змінити статус
   label_change_status_of_user: 'Змінити статус #{username}'
-  label_change_view_all: Проглянути всі зміни
   label_changes_details: Подробиці по всіх змінах
   label_changeset_id: ID набору змін
   label_changeset_plural: Набір змін
   label_changeset_versions: Версії наборів змін
-  label_check_uncheck_all_in_column: Позначте/зніміть всі прапорці в колонці
-  label_check_uncheck_all_in_row: Позначте/зніміть всі прапорці в рядку
   label_checked: перевірено
-  label_child_element: Дочірній елемент
-  label_choices: Варіанти вибору
   label_close_versions: Закрити завершені версії
   label_closed: зачинено
   label_closed_work_packages: зачинено
-  label_collapse: Згорнути
   label_collapsed_click_to_show: Згорнуто. Натисніть, щоб показати
   label_color_plural: Кольори
   label_columns: Стовпці
-  label_comment_add: Додати коментар
   label_comment_added: Коментар додано
-  label_comment_delete: Видалити коментарі
   label_comment_plural: Коментарі
   label_commits_per_author: Комітів на автора
   label_commits_per_month: Комітів на місяць
@@ -4760,7 +4675,6 @@ uk:
   label_committed_link: зафіксовано редакцію %{revision_identifier}
   label_completed: Завершено
   label_configuration: конфігурація
-  label_confirmation: Підтвердження
   label_consent_settings: Згода користувача
   label_constant_plural: Константи
   label_contains: містить
@@ -4769,9 +4683,6 @@ uk:
   label_continues_into_next_year: продовжується наступного року
   label_copied: скопійовано
   label_copy_project: Копіювати проект
-  label_copy_same_as_target: Те ж, що і для цілі
-  label_copy_source: Джерело
-  label_copy_target: Ціль
   label_copy_workflow_from: Копіювати робочий процес з
   label_copy_workflow_from_role: Копіювати в інші ролі
   label_core_build: Збірка ядра
@@ -4779,7 +4690,6 @@ uk:
   label_created_by: Створено %{user}
   label_criteria: Критерій
   label_current_status: Поточний статус
-  label_current_version: Поточна версія
   label_custom_comment: Коментар до атрибута «%{name}»
   label_custom_export_cover: Тло обкладинки
   label_custom_export_cover_text_color: Колір тексту на тлі обкладинки
@@ -4791,35 +4701,25 @@ uk:
   label_custom_export_font_regular: Звичайний
   label_custom_export_footer: Зображення в нижньому колонтитулі
   label_custom_export_logo: Логотип
-  label_custom_favicon: призначені для користувача іконки
   label_custom_field_add_no_form: Додати це поле до форми
-  label_custom_field_default_type: Порожній тип
   label_custom_field_new: Нове спеціальне поле
   label_custom_field_plural: Індивідуальні поля
   label_custom_field_values_all: Усі користувацькі поля
   label_custom_field_values_customizable: Можна налаштувати в цьому проєкті
   label_custom_field_values_customized: Налаштовано в цьому проєкті
   label_custom_field_values_uniform: Однакові значення в усіх проєктах
-  label_custom_pdf_export_settings: Налаштування експорту PDF
   label_custom_style: Дизайн
   label_custom_style_description: Виберіть, як OpenProject виглядає для вас із темами, виберіть ваші кольори за замовчуванням для використання в застосунку та як виглядатимуть експорти.
-  label_custom_touch_icon: Призначений для користувача значок логотипу
   label_custom_value_no_longer_available: "(Значення вже недоступне)"
-  label_dashboard: Панель керування
   label_database_version: Версія PostgreSQL
   label_date: Дата
   label_date_and_time: Дата і час
   label_date_and_time_formats: Формати дати й часу
-  label_date_from: Від
   label_date_from_to: З %{start} по %{end}
-  label_date_to: 'Кому:'
   label_dates: Дати
   label_day: День
   label_day_plural: днів
   label_default: За замовчуванням
-  label_defaults: Значення за замовчуванням
-  label_delete: Видалити
-  label_delete_project: Видалити проект
   label_delete_user: Видалити користувача
   label_deleted: 'вилучено '
   label_deleted_category: "(видалена категорія)"
@@ -4842,12 +4742,6 @@ uk:
   label_digital_accessibility: Цифрова доступність (ЦД)
   label_disabled: Вимкнено
   label_disabled_uppercase: Вимкнено
-  label_display: Дисплей
-  label_display_per_page: 'На сторінку: %{value}'
-  label_display_used_statuses_only: Відображати тільки ті статуси, які використовуються в цьому трекері
-  label_download: "%{count} Завантажити"
-  label_download_plural: "%{count} Завантажити"
-  label_downloads_abbr: Завантажень
   label_duplicate: Дублювати
   label_duplicated_by: Дублюється
   label_duplicates: Дублікати
@@ -4855,46 +4749,29 @@ uk:
   label_edit_x: 'Редагувати: %{x}'
   label_empty_element: "(пусто)"
   label_enable_multi_select: Перемкнути мультиселекцію
-  label_enabled_project_activities: Увімкнено функцію відстеження часу
-  label_enabled_project_custom_fields: Увімкнено спеціальні поля
-  label_enabled_project_modules: Включені модулі
   label_end_date: Дата закінчення
-  label_end_to_end: кінець в кінець
-  label_end_to_start: до початку
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} зареєстровано активних користувачів"
   label_enterprise_edition: Версія Enterprise
   label_enterprise_support: Корпоративна підтримка
   label_enumeration_new: Нове значення перерахунку
-  label_enumeration_value: Значення перерахування
-  label_enumerations: Перерахування
-  label_environment: Навколишнє середовище
   label_equals: є
   label_equals_with_descendants: "– будь-який із нащадками"
   label_estimates_and_progress: Оцінки й прогрес виконання
   label_everywhere: скрізь
   label_example: Приклад
-  label_expand: Розгорнути
   label_expanded_click_to_collapse: Розширено. Натисніть, щоб згорнути
   label_experimental: Експериментальне
   label_export_plural: Експорти
   label_export_to: 'Також вам доступні:'
   label_external_links: Зовнішні посилання
-  label_f_hour: "%{value} година"
   label_f_hour_plural: "%{value} годин(и)"
   label_favorite: Обрані
-  label_feed_plural: Канали
-  label_feeds_access_key: Клавіша доступу RSS
-  label_feeds_access_key_created_on: Створено ключ доступу RSS %{value} тому
-  label_feeds_access_key_type: RSS
   label_file: Файл
-  label_file_plural: Файли
-  label_filter: Фільтри
   label_filter_add: Додати фільтр
   label_filter_any_name_attribute: Атрибути імені
   label_filter_by_column: Фільтрувати за стовпцем «%{column}»
   label_filter_plural: Фільтри
-  label_filters_toggle: Показати / приховати фільтри
   label_float: З плаваючою крапкою
   label_folder: Папка
   label_follows: слідкувати
@@ -4902,14 +4779,9 @@ uk:
   label_formula: Формула
   label_forum_new: Новий форум
   label_forum_plural: Форуми
-  label_forum_sticky: Приліплена
-  label_forums_locked: Заблоковані
   label_function_plural: Функції
-  label_gantt_chart: Діаграма Ґанта
   label_gantt_chart_plural: Діаграми Ґанта
   label_general: Загальні
-  label_generate_key: Згенерувати ключ
-  label_git_path: Шлях до каталогу .git
   label_global: Глобальний
   label_global_modules: Глобальні модулі
   label_global_roles: Глобальні ролі
@@ -4923,22 +4795,12 @@ uk:
   label_group_new: Нова група
   label_group_plural: Групи
   label_help: Допомога
-  label_here: тут
-  label_hide: Приховати
   label_hierarchy: Ієрархія
   label_hierarchy_leaf: Ієрархічний лист
   label_history: Історія
   label_home: Додому
   label_i_am_member: Я учасник
-  label_ical_access_key_description: Маркер iCalendar «%{token_name}» для календаря «%{calendar_name}» у проєкті «%{project_name}»
-  label_ical_access_key_generation_hint: Автоматично створено під час оформлення підписки на календар.
-  label_ical_access_key_latest: останні
-  label_ical_access_key_not_present: Немає маркерів iCalendar.
-  label_ical_access_key_revoke: Анулювати
-  label_ical_access_key_type: iCalendar
   label_identifier: Ідентифікатори
-  label_ifc_model_plural: Моделі Ifc
-  label_ifc_viewer: Засіб перегляду Ifc
   label_import: Імпортувати
   label_in: в
   label_in_less_than: менш ніж
@@ -4949,7 +4811,6 @@ uk:
   label_includes: Включити
   label_incoming_emails: Вхідні повідомлення
   label_incomplete: Не завершено
-  label_index_by_date: Індекс за датою
   label_index_by_title: Індекс за назвою
   label_information: Інформація
   label_information_plural: Інформація
@@ -4962,28 +4823,16 @@ uk:
   label_internal: Власне
   label_introduction_video: Відео про початок роботи
   label_invalid_file_type: Цей тип файлу не підтримується.
-  label_invitation: Запрошення
   label_invite_user: Запросити користувача
   label_jira_import: Jira Migrator
   label_journal: Журнал
-  label_journal_diff: Опис Порівняння
-  label_jump_to_a_project: Перейти до проекту...
   label_keyword_plural: Ключові слова
   label_label_plural: Мітки
-  label_language: Мова
   label_languages: Мови
-  label_last_activity: Остання активність
   label_last_change_on: Остання зміна
-  label_last_changes: останні %{count} змін
-  label_last_login: Останній вхід
-  label_last_month: останній місяць
-  label_last_n_days: останні %{count} днів
   label_last_week: ост. тиждень
-  label_latest_revision: Остання версія
-  label_latest_revision_plural: Останні версії
   label_ldap_auth_source_new: Нове LDAP-підключення
   label_ldap_auth_source_plural: LDAP-підключення
-  label_ldap_authentication: Авторизація за допомогою LDAP
   label_learn_more: Докладніше
   label_less_or_equal: "<="
   label_less_than_ago: менше, ніж день тому
@@ -4995,7 +4844,6 @@ uk:
   label_locale_based: Використовувати формат за замовчуванням для регіональних налаштувань облікового запису
   label_lock_user: Заблокувати користувача
   label_locked: заблоковано
-  label_logged_as: Ви увійшли як
   label_login: Увійти
   label_logout: Вийти
   label_main_menu: Бокове меню
@@ -5005,16 +4853,12 @@ uk:
   label_managed_repositories_vendor: Керований %{vendor} repositories
   label_mapping_for: 'Зіставлення для: %{attribute}'
   label_markdown_version: Версія Markdown
-  label_max_size: Максимальний розмір
   label_me: мені
   label_member_all_admin: "(Усі ролі через статус адміністратора)"
-  label_member_new: Новий учасник
   label_member_of_group: Учасник групи
   label_member_of_project: Учасник проєкту
   label_member_plural: Учасники
-  label_membership_added: Учасника додано
   label_membership_plural: Членство
-  label_membership_updated: Учасника оновлено
   label_menu: Меню
   label_menu_badge:
     alpha: альфа
@@ -5024,29 +4868,18 @@ uk:
   label_message: Повідомлення
   label_message_last: Останнє повідомлення
   label_message_plural: Повідомлення
-  label_message_posted: Повідомлення додано
   label_minute_plural: хвилини
-  label_missing_api_access_key: Відсутній ключ доступу до API
-  label_missing_feeds_access_key: Відсутній ключ доступу RSS
   label_missing_or_hidden_custom_option: "(відсутнє значення або бракує дозволів для доступу)"
-  label_modification: "%{count} змін"
   label_modified: змінено
   label_module_plural: Модулі
-  label_modules: Модулі
-  label_modules_and_plugins: Модулі та плагіни
   label_month: Місяць
-  label_months_from: місяців(ця) з
   label_more: Більше
   label_more_information: Додаткові відомості
   label_more_than_ago: більш ніж днів(я) назад
   label_move_column_left: Перемістити стовпець ліворуч
   label_move_column_right: Перемістити стовпець праворуч
-  label_move_work_package: Перемістити робочий пакет
   label_my_account: Налаштування облікового запису
-  label_my_account_data: Мої дані облікового запису
   label_my_activity: Мої дії
-  label_my_avatar: Мій аватар
-  label_my_queries: Мої збережені запити
   label_my_security: Безпека
   label_my_time: Мій час
   label_name: Назва
@@ -5054,14 +4887,10 @@ uk:
   label_new: Нові
   label_new_features: Нові можливості
   label_new_statuses_allowed: Дозволені нові статуси
-  label_news_added: Новину додано
-  label_news_comment_added: Добавлено новий коментар до новини
   label_news_edit: Редагувати новини
-  label_news_latest: Останні новини
   label_news_new: Додати новини
   label_news_plural: Новини
   label_news_singular: Новини
-  label_news_view_all: Подивитися всі новини
   label_next: Далі
   label_next_day: Наступний день
   label_next_month: Наступний місяць
@@ -5077,8 +4906,6 @@ uk:
   label_no_time: Час не зафіксовано
   label_nobody: жодні
   label_non_working_days: Календар доступності
-  label_non_working_days_summary: Резюме
-  label_non_working_days_with_count: Неробочі дні (%{count})
   label_non_working_times_summary: Зведення за %{year} р.
   label_non_working_times_with_count: Вільний час за %{year} р. (%{count})
   label_none: нічого
@@ -5094,7 +4921,6 @@ uk:
   label_open: відкрити
   label_open_menu: Відкрити меню
   label_open_work_packages: відкриті (до виконання + у роботі)
-  label_open_work_packages_plural: відкрити
   label_openproject_website: Веб-сайт OpenProject
   label_operator_all: вказано
   label_operator_equals_all: є (І)
@@ -5102,7 +4928,6 @@ uk:
   label_operator_none: не вказано
   label_operator_plural: Оператори
   label_operator_shared_with_user_any: усі
-  label_optional_description: Опис
   label_options: Опції
   label_other: Інше
   label_overall_activity: Загальна активність
@@ -5121,24 +4946,19 @@ uk:
   label_password_rule_special: Спеціальні символи
   label_password_rule_uppercase: Верхній регістр
   label_past: Минулі
-  label_path_encoding: Кодування шляху
   label_people: Люди
   label_per_page: 'К-сть на сторінку:'
   label_percent_complete: "% завершення"
   label_permissions: Дозволи
   label_permissions_report: Звіт про права доступу
-  label_personalize_page: Персоналізуйте цю сторінку
   label_placeholder_user_new: Створити прототип користувача
   label_placeholder_user_plural: Протототипи користувачів
-  label_planning: Планування
-  label_please_login: Увійдіть у систему
   label_plugins: Плагіни
   label_portfolio: Портфель
   label_portfolio_new: Новий портфель
   label_portfolio_plural: Портфелі
   label_precedes: переважати
   label_preferences: Налаштування
-  label_preview: Попередній перегляд
   label_preview_not_available: Попередній перегляд недоступний
   label_previous: Попередній
   label_previous_day: Попередній день
@@ -5159,60 +4979,39 @@ uk:
   label_project_attribute_manage_link: Керувати атрибутами проєкту
   label_project_attribute_plural: Атрибути проєкту
   label_project_attributes_plural: Атрибути проєкту
-  label_project_attributes_settings: Налаштування атрибутів проєкту
   label_project_copy_notifications: Відправлення повідомлень по електронній пошті в ході реалізації проекту копія
-  label_project_count: Загальна кількість проектів
-  label_project_custom_field_plural: Атрибути проєкту
-  label_project_default_type: Дозволити порожній тип
-  label_project_hide_details: Приховати деталі проекту
   label_project_hierarchy: Ієрархія проектів
-  label_project_identifier: Ідентифікатор проєкту
   label_project_initiation_export_pdf: Експортувати «%{project_creation_name}» в PDF
-  label_project_latest: Останні проекти
   label_project_life_cycle: Життєвий цикл проєкту
   label_project_list_plural: Списки проєкту
   label_project_mappings: Проєкти
   label_project_new: Новий проект
   label_project_plural: Проєкти
   label_project_settings: Налаштування проекту
-  label_project_show_details: Показати деталі проекту
   label_project_storage_plural: Файлові сховища
   label_project_storage_project_folder: 'Файлові сховища: папки проєкту'
   label_project_view_all: Переглянути всi проекти
   label_projects_disk_usage_information: 'Проєктів, що використовують %{used_disk_space} місця на диску: %{count}'
   label_projects_menu: Проєкти
-  label_public_projects: Публічні проекти
   label_punctuation: Пунктуація
-  label_query_new: Новий запит
-  label_query_plural: Спеціальні запити
-  label_read: Читання...
   label_read_documentation: Прочитати документацію
   label_register: Створити новий акаунт
-  label_register_with_developer: Зареєструйтеся як розробник
-  label_registered_on: Зареєстровано на
   label_related_work_packages: Пов'язані робочі пакети
   label_relates: зв’язано з
   label_relates_to: пов'язані з
   label_relation_actions: Дії зі зв’язками
   label_relation_delete: Видалити зв'язок
   label_relation_edit: Редагувати зв’язок
-  label_relation_new: Новий зв'язок
   label_release_notes: Примітки до випуску
   label_remaining_work: Залишок роботи
   label_remove_column: Вилучити стовпець
-  label_remove_columns: Видалити вибрані стовпці
   label_renamed: перейменовано
   label_reply_plural: Відповіді
-  label_report: Звіт
   label_report_bug: Повідомити про помилку
   label_report_plural: Звіти
   label_reported_work_packages: Зазначені робочі пакети
-  label_reporting: Звітність
-  label_reporting_plural: Звітність
   label_repository: Репозиторій
   label_repository_plural: Репозиторії
-  label_repository_remove: Вилучити репозиторій
-  label_repository_root: Корень сховища
   label_request_submission: Подання запиту
   label_required: вимагається
   label_required_disk_storage: Необхідне місце на диску
@@ -5224,8 +5023,6 @@ uk:
   label_revision_plural: Ревізії
   label_roadmap: Дорожня карта
   label_roadmap_due_in: Строк %{value}
-  label_roadmap_edit: Редагувати дорожню карту %{name}
-  label_roadmap_no_work_packages: Немає робочих пакетів для цієї версії
   label_roadmap_overdue: "%{value} запізнення"
   label_role_and_permissions: Ролі і права доступу
   label_role_grantable: Роль, що надається
@@ -5235,7 +5032,6 @@ uk:
   label_role_search: Призначити роль для нових членів
   label_role_type: Тип
   label_schedule_and_availability: Розклад і доступність
-  label_scm: Тип сховища
   label_scroll_left: Гортати вліво
   label_scroll_right: Гортати вправо
   label_search: Пошук
@@ -5264,8 +5060,6 @@ uk:
   label_sorted_by: відсортовані за %{value}
   label_spent_time: Витрачений час
   label_stack: Стос
-  label_start_to_end: закінчення
-  label_start_to_start: початок
   label_starts_with: починається з
   label_statistics: Статистика
   label_status: Стан
@@ -5280,23 +5074,17 @@ uk:
   label_subproject: Підпроєкт
   label_subproject_add: Додати підпроєкт
   label_subproject_plural: Підпроекти
-  label_subtask_plural: Підзадачі
   label_summary: Резюме
   label_system: Система
   label_system_or_language_default: Використовувати значення за замовчуванням для системи або мови
   label_system_settings: Параметри системи
-  label_system_storage: Інформація про зберігання
   label_table_of_contents: Зміст
   label_tag: Мітка
-  label_team_planner: Командний планувальник
   label_template: Шаблон
   label_templates: Шаблони
   label_text: Довгий текст
-  label_this_month: цього місяця
   label_this_week: цього тижня
-  label_this_year: цей рік
   label_time: Час
-  label_time_entry_activity_plural: Завдання з обліком часу
   label_time_entry_plural: Витрачений час
   label_timer_since: Почато о %{time}
   label_title: Назва
@@ -5306,7 +5094,6 @@ uk:
   label_today_as_due_date: Виберіть сьогодні як дату завершення.
   label_today_as_start_date: Виберіть сьогодні як дату початку.
   label_today_capitalized: Сьогодні
-  label_token_version: Версія маркера
   label_top_menu: Верхнє меню
   label_topic_plural: Теми
   label_total: Усього
@@ -5315,14 +5102,10 @@ uk:
   label_total_user_non_working_times: Особисті неробочі дні
   label_type_new: Новий тип
   label_type_plural: Типи
-  label_ui: Користувацький інтерфейс
   label_upcoming: Майбутні
   label_updated_time: Оновлений %{value} назад
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Оновлено %{author} %{age} назад
   label_upgrade_guides: Оновлення керівництва
-  label_used_by: Використовується
-  label_used_by_types: Використовується за типами
   label_used_in_projects: Використовується в проектах
   label_user_activity_html: Дії користувача %{value}
   label_user_and_permission: Користувачі й дозволи
@@ -5352,47 +5135,29 @@ uk:
   label_view_all_revisions: Переглянути всі зміни
   label_view_diff: Переглянути відмінності
   label_view_mode_switcher: Змінити подання
-  label_view_revisions: Переглянути зміни
-  label_view_x: 'Переглянути: %{x}'
-  label_watched_work_packages: Спостерігали робочі пакети
   label_week: Тиждень
   label_weighted_item_list: Зважений список
   label_what_is_this: Що це?
   label_widget_new: Новий віджет
-  label_wiki_content_added: Додано сторінку Wiki
-  label_wiki_content_updated: Сторінка Wiki оновлена
   label_wiki_dont_show_menu_item: Не показувати це wikipage в навігації проекту
-  label_wiki_edit: Редагування Wiki
   label_wiki_edit_plural: Редагування Wiki
-  label_wiki_navigation: Навігація Wiki
-  label_wiki_page_attachments: Додавання сторінок Wiki
   label_wiki_page_id: ID вікі-сторінки
   label_wiki_page_plural: Сторінки Wiki
   label_wiki_page_versions: Версії сторінок Wiki
-  label_wiki_show_index_page_link: Показати пункт підменю "Зміст"
   label_wiki_show_menu_item: Показати як пункт меню в навігації по проекту
-  label_wiki_show_new_page_link: Показати елемент підменю "Створити нову початкову сторінку"
-  label_wiki_start: Початкова сторінка
   label_wiki_toc: Зміст
   label_wiki_toc_empty: Зміст пустий, оскільки немає заголовків.
   label_with_criteria: З критеріями
   label_without_criteria: Без критеріїв
   label_work: Робота
   label_work_package: Робочий пакет
-  label_work_package_attachments: Додатки до робочого пакету
   label_work_package_category_new: Нова категорія
   label_work_package_category_plural: Категорії робочих пакетів
   label_work_package_comments: Коментарі до пакета робіт
-  label_work_package_edit: Редагувати робочий пакет %{name}
-  label_work_package_hierarchy: Ієрархія робочих пакетів
   label_work_package_new: Новий пакет робіт
   label_work_package_plural: Пакет робіт
   label_work_package_status_new: Новий статус
-  label_work_package_status_plural: Статуси робочих пакетів
-  label_work_package_tracking: Відстеження робочого пакету
   label_work_package_types: Типи робочих пакетів
-  label_work_package_view_all: Переглянути всі робочі пакети
-  label_workflow: Робочий процес
   label_workflow_copy: Копіювати робочий процес
   label_workflow_plural: Робочі процеси
   label_workflow_summary: Огляд робочого процесу
@@ -5541,7 +5306,6 @@ uk:
       failure: 'Неможливо зберегти змінений список: %{errors}'
       success: Змінений список збережено
   macro_execution_error: Помилка виконання макросу %{macro_name}
-  macro_unavailable: Макрос %{macro_name} не може бути відображений.
   macro_unknown: Невідомий або непідтримуваний макрос.
   macros:
     create_work_package_link:
@@ -5650,12 +5414,10 @@ uk:
   mail_body_account_information_external: Ви можете використовувати ваш %{value} обліковий запис для входу.
   mail_body_backup_ready: 'Запитана вами резервна копія готова. Її можна завантажити тут:'
   mail_body_backup_ready_incomplete: "%{file_count} не вдалося прочитати, тому їх було виключено з цієї резервної копії. Завантажений архів було перейменовано, додавши суфікс «-incomplete», щоб вказати на відсутність деяких вкладень.\n"
-  mail_body_backup_token_info: Попередній маркер більше не дійсний.
   mail_body_backup_token_reset_admin_info: Маркер резервного копіювання для користувача «%{user}» скинуто.
   mail_body_backup_token_reset_user_info: Ваш маркер резервного копіювання скинуто.
   mail_body_backup_token_warning: Якщо це були не ви, негайно ввійдіть в OpenProject і знову скиньте його.
   mail_body_backup_waiting_period: Новий маркер почне діяти через %{hours} год.
-  mail_body_group_reminder: 'Пакети робіт (%{count}), призначені групі «%{group}», потрібно завершити протягом наступних %{days} дн.:'
   mail_body_incoming_email_error: Не вдалось обробити електронний лист, надісланий на адресу OpenProject.
   mail_body_incoming_email_error_in_reply_to: О %{received_at} %{from_email} написав(-ла)
   mail_body_incoming_email_error_logs: Журнали
@@ -5669,7 +5431,6 @@ uk:
     <br />
     Якщо виникнуть запитання, перегляньте нашу документацію (%{documentation_link}) або зверніться до адміністратора.
   mail_body_register_user: Добрий день, %{name}!
-  mail_body_reminder: "%{count} призначених на Вас робочих пакетів на наступні %{days} днів:"
   mail_body_wiki_page_added: "%{author} додав(ла) wiki-сторінку %{id}."
   mail_body_wiki_page_updated: "%{author} оновив(ла) wiki-сторінку %{id}."
   mail_member_added_project:
@@ -6032,8 +5793,6 @@ uk:
   noscript_learn_more: Дізнатися більше
   note: Замітка
   note_password_login_disabled_link: Вхід із використанням пароля було вимкнено за допомогою [налаштування конфігурації](configuration_url).
-  nothing_to_preview: Нічого для перегляду
-  notice_accessibility_mode: Режим доступності можна ввімкнути в [налаштуваннях облікового запису](url).
   notice_account_activated: Ваш обліковий запис активовано. Тепер ви можете увійти в систему.
   notice_account_already_activated: Обліковий запис вже активовано.
   notice_account_invalid_credentials: Неправильне ім’я користувача або пароль
@@ -6048,7 +5807,6 @@ uk:
   notice_account_pending: Ваш обліковий запис створено і тепер очікує схвалення адміністратора.
   notice_account_register_done: Обліковий запис було успішно створено. Для активації облікового запису, перейдіть по посиланню яка була відправлена вам на пошту.
   notice_account_registered_and_logged_in: Ласкаво просимо, ваша обліковий запис активований. Ви зараз увійшли.
-  notice_account_unknown_email: Невідомий користувач.
   notice_account_update_failed: Не вдалося зберегти налаштування облікового запису. Перегляньте сторінку свого облікового запису ще раз.
   notice_account_updated: Обліковий запис було успішно оновлено.
   notice_account_wrong_password: Невірний пароль
@@ -6065,8 +5823,6 @@ uk:
   notice_deletion_scheduled: Видалення заплановано та виконується асинхронно.
   notice_email_error: Під час відправки листа відбулася помилка (%{value})
   notice_email_sent: Відправлено листа %{value}
-  notice_failed_to_save_members: 'Не вдалось зберегти учасника(ів): %{errors}.'
-  notice_failed_to_save_work_packages: 'Не вдалося зберегти %{count} робочих пакетів на %{total} вибрано: %{ids}.'
   notice_file_not_found: Сторінка, на яку ви намагаєтеся зайти, не існує або видалена.
   notice_forced_logout: Ви автоматично вийшли з системи після %{ttl_time} хвилин бездіяльності.
   notice_internal_server_error: Сталася помилка на сторінці, до якої ви намагалися отримати доступ. Якщо ви продовжуєте відчувати проблеми, зверніться до свого адміністратора %{app_title} за допомогою.
@@ -6078,7 +5834,6 @@ uk:
   notice_locking_conflict_warning: Хтось оновив цю сторінку. Щоб не втратити свої зміни, скопіюйте й збережіть їх локально й перезавантажте сторінку, щоб переглянути оновлену версію.
   notice_logged_out: Ви вийшли з системи.
   notice_member_added: Додано %{name} проекту.
-  notice_member_deleted: "%{user} був виключений з проекту і був знищений."
   notice_member_removed: Користувач %{user} видалений з проекту.
   notice_members_added: Додано %{number} користувач(-а,-ів) до проекту.
   notice_no_principals_found: Результатів не знайдено.
@@ -6088,7 +5843,6 @@ uk:
   notice_password_confirmation_failed: Введений пароль неправильний.
   notice_principals_found_multiple: "There are %{number} знайдені результати. \nВкладка для фокусування першого результату."
   notice_principals_found_single: Знайдений один результат. Натисніть <TAB> для переходу до нього.
-  notice_project_not_deleted: Проект не був видалений.
   notice_project_not_found: Проєкт не знайдено.
   notice_requires_enterprise_token: Маркер Enterprise відсутній або не надає доступу до цієї сторінки.
   notice_smtp_address_unsafe_env_hint: SMTP-адреса %{address} не є безпечною. Будь ласка, додайте її в білий список, використовуючи змінну середовища %{env_name}.
@@ -6587,7 +6341,6 @@ uk:
       archived: Архівні портфелі
       favorited: Вибрані портфелі
       my: Мої портфелі
-  present_access_key_value: 'Ваш ключ %{key_name}: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -7185,7 +6938,6 @@ uk:
   scheduling:
     automatic: автоматичне
     manual: ручне
-  search_input_placeholder: Пошук ...
   setting_accessibility_mode_for_anonymous: Увімкніть режим доступності для анонімних користувачів
   setting_activity_days_default: Кількість днів, відображених в Діях
   setting_after_first_login_redirect_url: Переспрямування після першого входу
@@ -7583,7 +7335,7 @@ uk:
           Перейдіть за посиланням нижче, щоб отримати доступ до пакета робіт із Вашим запитом.
         confirmation_email_text: Текст листа з підтвердженням
         description: Коли користувач подає запит на ініціювання проєкту, створюється новий пакет робіт з артефактом запиту, долученим як файл PDF. Наведені нижче налаштування визначають тип, статус і виконавця нового пакета робіт.
-        description_template: "**Цей пакет робіт створено автоматично після завершення робочого процесу «%{wizard_name}».** Артефакт у форматі PDF з усіма поданими відомостями створено й прикріплено до цього пакета робіт для довідки та аудиту. Якщо потрібно оновити дані або повторити кроки ініціювання, ви можете будь-коли знову відкрити майстер за посиланням нижче:\n"
+        description_template: "**Цей пакет робіт створено автоматично після завершення робочого процесу «%{wizard_name}».** Артефакт у форматі PDF з усіма поданими відомостями створено й долучено до цього пакета робіт для довідки та аудиту. Якщо потрібно оновити дані або повторити кроки ініціювання, ви можете будь-коли знову відкрити майстер за посиланням нижче:\n"
         send_confirmation_email: Надіслати лист із підтвердженням користувачу, що подав запит на ініціювання проєкту
         status_when_submitted: Статус на момент подання
         status_when_submitted_caption: Статус, який буде присвоєно створеному пакету робіт після подання запиту.
@@ -7790,15 +7542,11 @@ uk:
     array:
       sentence_connector: і
       skip_last_comma: хибне значення
-  text_access_token_hint: Маркери доступу дозволяють надавати зовнішнім програмам доступ до ресурсів у OpenProject.
   text_analyze: 'Подальший аналіз: %{subject}'
   text_are_you_sure: Ви впевненені?
-  text_are_you_sure_continue: Хочете продовжити?
-  text_are_you_sure_with_children: Видалити робочий пакет і всі дочірні робочі пакети?
   text_are_you_sure_with_project_custom_fields: Видалення цього атрибута також призведе до видалення його значень у всіх проєктах. Ви впевнені?
   text_are_you_sure_with_project_life_cycle_step: Видалення цього етапу також призведе до його видалення в усіх проєктах. Ви впевнені?
   text_assign_to_project: Призначити на проект
-  text_caracters_maximum: "%{count} символів(а) максимум."
   text_caracters_minimum: Повинно мати якнайменше %{count} символів(а) у довжину.
   text_comma_separated: Допустимі декілька значень (розділені комою).
   text_comment_wiki_page: 'Коментарі до сторінки вікі: %{page}'
@@ -7823,22 +7571,14 @@ uk:
   text_custom_export_logo_instructions: 'Це логотип з’являється, що відображається у ваших експортах PDF. Він має бути у форматі файлу зображення PNG або JPEG. Рекомендується чорний або кольоровий логотип на прозорому чи білому фоні.
 
     '
-  text_custom_favicon_instructions: 'Це крихітний значок, який з’являється у вікні / на вкладці вашого браузера біля назви сторінки. Це має бути квадратний файл зображення 32 на 32 пікселі з прозорим фоном у форматі PNG.
-
-    '
   text_custom_field_hint_activate_per_project: 'При використанні спеціальних полів: Майте на увазі, що спеціальні поля повинні бути активовані для кожного проекту.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Користувальницькі поля повинні бути активовані за типом робочого пакета та проекту.
 
     '
-  text_custom_field_possible_values_info: По одному значенню в кожному рядку
-  text_custom_touch_icon_instructions: 'Це значок, який відображається на вашому мобільному пристрої або планшеті, коли ви створюєте закладку на робочому столі. Це має бути квадратний файл зображення 180 на 180 пікселів у форматі PNG. Переконайтеся, що фон зображення не прозорий, інакше воно буде матиме поганий вигляд на iOS.
-
-    '
   text_database_allows_tsv: База даних дозволяє TSVector (необов'язково)
   text_default_administrator_account_changed: Обліковий запис адміністратора за замовчуванням змінений
-  text_default_encoding: 'По замовчуванню: UTF-8'
   text_destroy: Видалити
   text_destroy_what_to_do: Що ти хочеш зробити?
   text_destroy_with_associated: 'Існують додаткові об’єкти, пов’язані з пакетом(-ами) робіт, які потрібно видалити. Це об’єкти таких типів:'
@@ -7853,19 +7593,14 @@ uk:
   text_form_configuration: 'Можна налаштувати, які поля будуть відображатися у формах робочих пакетів. Ви можете вільно групувати поля для відображення потреб вашого домену.
 
     '
-  text_form_configuration_required_attribute: Атрибут позначений необхідним і таким чином завжди показано
   text_formatting:
     image_link: 'Зображення: %{name}'
     markdown: Markdown
     plain: Простий текст
-  text_git_repo_example: пуста локальна тека репозиторію (напр. /gitrepo, c:\gitrepo)
   text_hint_date_format: Введіть дату у вигляді YYYY-MM-DD. Інші формати можуть бути змінені на небажану дату.
   text_hint_disable_with_0: 'Примітка: Вимкнути за допомогою 0'
-  text_hours_between: Між %{min} і %{max} годин
-  text_journal_added: "%{label} %{value} доданий"
   text_journal_attachment_added: "%{label} %{value} додано як вкладення"
   text_journal_attachment_deleted: "%{label} %{old} вилучено як вкладення"
-  text_journal_changed_no_detail: "%{label} оновлено"
   text_journal_changed_plain: "%{label} змінено з %{old} %{linebreak}на %{new}"
   text_journal_changed_with_diff: "%{label} змінено (%{link})"
   text_journal_deleted: "%{label} видалено (%{old})"
@@ -7880,34 +7615,17 @@ uk:
   text_journal_set_to: Параметр %{label} змінився на %{value}
   text_journal_set_with_diff: "%{label} встановлено (%{link})"
   text_latest_note: 'Останній коментар: %{note}'
-  text_length_between: Довжина між %{min} і %{max} символів.
   text_line_separated: Дозволено кілька значень (по одному значенню в рядок).
-  text_load_default_configuration: Завантажити Конфігурацію по замовчуванню
   text_markdown_login_required: Щоб прочитати цей документ, увійдіть або надішліть заголовок X-OpenProject-API-Key.
-  text_no_access_tokens_configurable: Немає маркерів доступу, які можна налаштувати.
-  text_no_configuration_data: |-
-    Роль, типи, пакет робочі статуси і процес ще не налаштований.
-    Настійно рекомендується завантажити налаштування за замовчуванням. Ви зможете змінити його тільки один раз.
   text_no_notes: Для цього робочого пакету немає коментарів.
   text_no_roles_defined: Не визначено жодної ролі.
   text_notice_security_badge_displayed_html: 'Примітка: якщо цей параметр увімкнено, на екрані з''явиться значок із статусом інсталяції <a href="%{information_panel_path}">%{information_panel_label}</a>   панелі адміністрування та на головній сторінці. Він відображається лише адміністраторам.   <br/> Значок перевірить поточну версію OpenProject на основі офіційної бази даних випуску OpenProject, щоб сповістити вас про будь-які оновлення або відомі уразливості. Щоб отримати додаткові відомості про те, що надає перевірка, які дані потрібні для надання доступних оновлень, та про те, як вимкнути цю перевірку, відвідайте сторінку   <a href="%{more_info_url}">конфігураційна документація</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Примітка: Відображення понад 100 елементів на сторінці може збільшити час завантаження сторінки.'
-  text_own_membership_delete_confirmation: |-
-    Ви збираєтесь видалити деякі або всі права, через що можуть зникнути права на редагування цього проекту.
-    Ви впевнені що хочете продовжити?
   text_permanent_delete_confirmation_checkbox_label: Я розумію, що видалення не можна буде скасувати.
   text_permanent_remove_confirmation_checkbox_label: Я розумію, що вилучення не можна буде скасувати.
-  text_plugin_assets_writable: Каталог ресурсів модулів доступний для запису
-  text_powered_by: Працює на %{link}
-  text_project_custom_field_html: 'У версії Enterprise з’являться такі додаткові доповнення для користувацьких полів проєктів: <br> <ul><li><b>Додавати користувацькі поля проєктів у список проєктів для створення режиму перегляду портфеля проєктів</b></li> </ul>
-
-    '
   text_project_identifier_description: Префікс з ідентифікатором проєкту додається до всіх ідентифікаторів пакетів робіт. Наприклад, якщо ідентифікатор проєкту — PROJ, то ідентифікатором пакета робіт може бути PROJ-12 чи PROJ-246.
-  text_project_identifier_format: Має починатися з малої літери й містити лише малі літери (a–z), цифри, тире й символи підкреслення.
-  text_project_identifier_handle_format: Має починатися з літери й містити лише великі літери, цифри й символи підкреслення (усього — щонайбільше 10).
-  text_project_identifier_info: Допускаються тільки рядкові малі букви (a-z), цифри, тире та нижнє підкреслення. Початок має бути з малої літери.
   text_project_identifier_url_description: Ідентифікатор проєкту міститься в URL-адресі проєкту.
   text_reassign: 'Перепризначити робочому пакету:'
   text_regexp_multiline: Реестр застосовується в багаторядковому режимі. наприклад, --- ---
@@ -7919,34 +7637,21 @@ uk:
   text_status_changed_by_changeset: " Застосовується в наборі змін %{value}"
   text_table_difference_description: У цій таблиці наведений єдиний %{entries}. Ви можете переглянути різницю між будь-якими двома записами, спочатку поставивши відповідні прапорці в таблиці. При натисканні на кнопку внизу таблиці будуть показані відмінності.
   text_time_logged_by_changeset: " Застосовується в наборі змін %{value}"
-  text_tip_work_package_begin_day: робочий пакет починається цього дня
-  text_tip_work_package_begin_end_day: початок і закінчення робочого пакету цього дня
-  text_tip_work_package_end_day: робочий пакет закінчується цього дня
-  text_type_no_workflow: Для цього типу не визначено робочий процес
-  text_unallowed_characters: Недозволені символи
   text_user_invited: Користувача запрошено та очікує реєстрації.
   text_user_wrote: "%{value} написав:"
-  text_warn_on_leaving_unsaved: Робочий пакет містить незбережений текст, який буде втрачено, якщо ви залишите цю сторінку.
-  text_wiki_destroy_confirmation: Ви впевнені що хочете видалити цю Вікі і весь її вміст?
   text_wiki_page_comment_caption: Це буде видно лише в історії Wiki.
   text_wiki_page_comment_placeholder: Ви щось змінили? Додайте коментар.
   text_wiki_page_destroy_children: Видалення дочірніх сторінок і всі їх нащадки
   text_wiki_page_destroy_question: На цій сторінці є %{descendants} дочірні сторінки та нащадки. Що ти хочеш робити?
   text_wiki_page_nullify_children: Майте дочірні сторінки як кореневі сторінки
   text_wiki_page_reassign_children: Перепризначити дочірніх сторінок до батьківського сторінці
-  text_work_package_added: Автор %{author} відзвітував по робочому пакету %{id}.
   text_work_package_category_destroy_assignments: Видалити призначення категорії
   text_work_package_category_destroy_question: Деякі робочі пакети (%{count}) були призначені для цієї категорії. Що ви хочете зробити?
   text_work_package_category_reassign_to: Перепризначити робочі пакети до даної категорії
-  text_work_package_updated: "%{author} оновив робочий пакет %{id}."
   text_work_package_watcher_added: Користувач %{watcher_changer} додав вас як відстежувача в пакет робіт %{id}.
   text_work_package_watcher_removed: Користувач %{watcher_changer} вилучив вас зі списку відстежувачів у пакеті робіт %{id}.
-  text_work_packages_destroy_confirmation: Ви впевнені у тому, що хочете видалити вибрані робочі пакети?
   text_work_packages_ref_in_commit_messages: Посилання та фіксація робочих пакетів у повідомленнях комітів
-  text_workflow_edit: Виберіть роль і тип для редагування робочого процесу
   text_wrote: написав(-ла)
-  text_zoom_in: Збільшити масштаб
-  text_zoom_out: Зменшити масштаб
   themes:
     dark: Темна
     light: Світла
@@ -7967,7 +7672,6 @@ uk:
     show: Показувати часові рамки
     start: від
   title_enterprise_upgrade: Оновлення, щоб розблокувати більше користувачів.
-  title_remove_and_delete_user: Вилучіть запрошеного користувача з проекту та видаліть його.
   toggle_switch:
     label_off: Вимкнено
     label_on: Увімкнено
@@ -8642,7 +8346,6 @@ uk:
       no_results_title_text: Наразі для цієї версії не призначено робочих пакетів.
       work_packages_in_archived_projects: Доступ до цієї версії надано в архівних проєктах, які досі містять пакети робіт, призначені цій версії. Їх враховано, але вони не відображаються в пов’язаних поданнях.
   warning: Попередження
-  warning_attachments_not_saved: "%{count}  Не вдалося зберегти файл (файли)."
   warning_bar:
     hostname_mismatch:
       text_html: 'Ваш додаток запущено з іменем хосту <code>%{set_hostname}</code>, але в запиті використовується <code>%{actual_hostname}</code>. Це призведе до помилок! Виберіть <a href="%{setting_path}">Системні налаштування</a> та змініть параметр «Ім’я хосту» на правильний.
@@ -8657,7 +8360,6 @@ uk:
   warning_imminent_user_limit_html: 'Ви запросили більше користувачів, ніж кількість, яку підтримує ваш поточний план. У запрошених користувачів може не бути змоги приєднатися до вашого середовища OpenProject. Будь ласка, [оновіть свій план](upgrade_url) або заблокуйте наявних користувачів, щоб дати змогу приєднатися запрошеним користувачам, які зареєструвалися.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'Термін дії електронної пошти для активації минув. Ми надіслали вам нову %{email}  Натисніть посилання в ньому, щоб активувати свій обліковий запис.
 
     '
@@ -8677,7 +8379,6 @@ uk:
     page_not_editable_index: Запитувана сторінка не існує (поки що). Вас було переспрямовано до індексу всіх вікі-сторінок.
     print_hint: Буде надруковано вміст цієї wiki-сторінки без панелей навігації.
   wiki_menu_item_delete_not_permitted: Пункт меню вікі лише з вікі-сторінки не можна видалити.
-  wiki_menu_item_for: Пункт меню для вікі-сторінки %{title}
   wiki_menu_item_new_main_item_explanation: 'Ви видаляєте лише головний пункт меню вікі. Тепер ви повинні вибрати вікі-сторінку, для якої буде створено новий головний елемент. Щоб видалити вікі, модуль wiki може бути відключений адміністраторами проекту.
 
     '

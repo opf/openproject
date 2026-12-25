@@ -2864,11 +2864,9 @@ et:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Lisa liige
-  button_add_menu_entry: Lisa menüükäsk
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Lisa jälgija
   button_all_filters: Kõik filtrid
   button_annotate: Annoteeri
   button_apply: Rakenda
@@ -2882,12 +2880,10 @@ et:
   button_change_password: Muuda parool
   button_check_all: Märgi kõik
   button_clear: Tühjenda
-  button_click_to_reveal: Näitamiseks kliki
   button_close: Sulge
   button_collapse_all: Koonda kõik
   button_complete: Complete
   button_configure: Seadista
-  button_configure_menu_entry: Muuda menüükäsk
   button_confirm: Confirm
   button_continue: Jätka
   button_copy: Kopeeri
@@ -2898,9 +2894,7 @@ et:
   button_decline: Keeldu
   button_delete: Kustuta
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Kustuta menüükäsk
   button_delete_permanently: Kustuta jäädavalt
-  button_delete_watcher: Kustuta jälgija %{name}
   button_disable: Disable
   button_download: Laadi alla
   button_download_item: Download %{item}
@@ -2913,10 +2907,7 @@ et:
   button_enable: Enable
   button_expand_all: Laienda kõik
   button_favorite: Lisa lemmikutesse
-  button_filter: Filter
   button_finish_setup: Lõpeta seadistamine
-  button_generate: Genereeri
-  button_list: Nimistu
   button_lock: Lukusta
   button_login: Logi sisse
   button_manage_menu_entry: Muuda menüükäsk
@@ -2926,7 +2917,6 @@ et:
   button_next: Next
   button_print: Prindi
   button_publish: Make public
-  button_quote: Tsiteeri
   button_remove: Eemalda
   button_remove_member: Eemalda liige
   button_remove_member_and_shares: Remove member and shares
@@ -2944,7 +2934,6 @@ et:
   button_rollback: Pöördu tagasi sellesse versiooni
   button_save: Salvesta
   button_save_as: Salvesta kui
-  button_save_back: Salvesta ja mine tagasi
   button_select: Select
   button_set_reminder: Määra meeldetuletus
   button_show: Kuva
@@ -2960,7 +2949,6 @@ et:
   button_unwatch: Ära jälgi
   button_update: Uuenda
   button_upgrade: Uuenda
-  button_upload: Laadi üles
   button_view: Kuva
   button_view_shared_work_packages: View shared work packages
   button_watch: Vaata
@@ -3434,13 +3422,6 @@ et:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Aktiivne?
-  description_attachment_toggle: Kuva/peida manused
-  description_autocomplete: 'See väli kasutab väärtuste automaatset pakkumist. Teema pealkirja sisestamise ajal pakutakse võimalike kandidaatide nimekirja. Võid valida ühe pakutavatest kandidaatidest kasutades noolteklahve ja valida saab tabulaatori või reavahetuse klahviga. Alternatiivina saate sisestada kohe teema numbri.
-
-    '
-  description_available_columns: Saadaolevad väljad
-  description_category_reassign: Vali kategooria
   description_choose_project: Projektid
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3449,24 +3430,9 @@ et:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Oled siin: '
-  description_date_from: Sisestage alguskuupäev
-  description_date_to: Sisestage lõpukuupäev
-  description_enter_number: Sisestage number
-  description_enter_text: Sisestage tekst
   description_filter: Filter
-  description_filter_toggle: Kuva/peida filter
   description_message_content: Sõnumi sisu
   description_my_project: Oled liige
-  description_notes: Märkmed
-  description_parent_work_package: Teema sisaldub teises teemas
-  description_project_scope: Otsingu ulatus
-  description_query_sort_criteria_attribute: Sortimise alus
-  description_query_sort_criteria_direction: Sortimissuund
-  description_search: Otsingu väli
-  description_select_work_package: Vali teema
-  description_selected_columns: Valitud väljad
-  description_sub_work_package: Teema sisaldab alamteemasid
-  description_toc_toggle: Kuva/peida sisukord
   description_wiki_subpages_reassign: Vali uus ülemleht
   direction: vasakult paremale
   doorkeeper:
@@ -3669,9 +3635,7 @@ et:
       title: Enterprise Trial
   enumeration_activities: Time tracking activities
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Teemade prioriteedid
   error_attribute_not_highlightable: 'Attribute(s) not highlightable: %{attributes}'
   error_auth_source_sso_failed: Single Sign-On (SSO) for user '%{value}' failed
@@ -3689,28 +3653,19 @@ et:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Suletud versiooni juurde kuulunud teemat ei saa taasavada
   error_can_not_unarchive_project: 'This project cannot be unarchived: %{errors}'
-  error_check_user_and_role: Palun vali kasutaja ja roll.
   error_code: Error %{code}
-  error_color_could_not_be_saved: Värvi ei saa salvestada
   error_cookie_missing: The OpenProject cookie is missing. Please ensure that cookies are enabled, as this application will not properly function without.
-  error_custom_option_not_found: Option does not exist.
   error_enterprise_activation_user_limit: Your account could not be activated (user limit reached). Please contact your administrator to gain access.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Failed to delete this entry.
   error_in_dependent: 'Error attempting to alter dependent object: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error attempting to create dependent object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Invalid selected value.
   error_journal_attribute_not_present: Journal does not contain attribute %{attribute}.
-  error_menu_item_not_created: Menüü üksust ei saanud lisada
-  error_menu_item_not_saved: Menüü üksust ei saanud salvestada
   error_migrations_are_pending: Your OpenProject installation has pending database migrations. You have likely missed running the migrations on your last upgrade. Please check the upgrade guide to properly upgrade your installation.
   error_migrations_visit_upgrade_guides: Please visit our upgrade guide documentation
   error_must_be_project_member: peab olema projekti liige
-  error_no_default_work_package_status: Teema algolek on määramata. Palun vaata seadistused üle ("Seadistused -> Teemade olekud").
-  error_no_type_in_project: Ühtegi tüüpi ei ole seotud selle projektiga. Palun kontrolli projekti seadeid.
   error_omniauth_invalid_auth: The authentication information returned from the identity provider was invalid. Please contact your administrator for further help.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Registreerimine välise autentija kaudu aegus. Palun proovi uuesti.
@@ -3732,7 +3687,6 @@ et:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: Teemat ei leitud või see ei kuulu siia projekti
   error_workflow_copy_source: Palun vali lähtepunkti liik või roll
   error_workflow_copy_target: Palun vali sihtpunkti tüübid ja rollid
   errors:
@@ -4039,11 +3993,9 @@ et:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '1'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Ei
   general_text_Yes: Jah
   general_text_false: väär
@@ -4081,8 +4033,6 @@ et:
       user_count: User count
     users:
       no_results_title_text: There are currently no users part of this group.
-  gui_validation_error: 1 viga
-  gui_validation_error_plural: "%{count} viga"
   header:
     project_select_component:
       all_projects: All projects
@@ -4295,22 +4245,15 @@ et:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Accessibility
   label_account: Konto
   label_actions: Tegevused
   label_activate_user: Activate user
   label_active: Aktiivne
-  label_active_in_new_projects: Active in new projects
   label_activity: Tegevus
-  label_add_another_file: Lisa veel mõni fail
   label_add_column: Add columns
-  label_add_columns: Lisa valitud väljad
   label_add_edit_translations: Add and edit translations
-  label_add_note: Lisa märge
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: Lisa seotud teemasid
-  label_add_subtask: Lisa alamtoiming
   label_added: lisatud
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4323,36 +4266,21 @@ et:
   label_ago: päeva tagasi
   label_all: kõik
   label_all_open_wps: Kõik avatud
-  label_all_time: kogu aeg
   label_all_uppercase: All
-  label_all_words: Kõik sõnad
-  label_always_visible: Näidatakse alati
-  label_angular: AngularJS
   label_announcement: Teadaanne
-  label_api_access_key: API ligipääsutunnus
-  label_api_access_key_created_on: API ligipääsutunnus on loodud %{value} tagasi
   label_api_access_key_type: API
   label_api_doc: API documentation
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Rakendatud olek
-  label_archive_project: Arhiveeri projekt
   label_ascending: Kasvav
-  label_assigned_to_me_work_packages: Minu teemad
-  label_associated_revisions: Seotud muudatused
   label_attachment_plural: Manused
   label_attribute: Atribuut
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: Atribuudid
   label_authentication: Autentimine
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: Available forums
   label_available_project_repositories: Available repositories
-  label_available_project_versions: Available versions
-  label_available_project_work_package_categories: Available work package categories
-  label_available_project_work_package_types: Available work package types
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Varukoopia
@@ -4360,47 +4288,34 @@ et:
   label_between: between
   label_blocked_by: blokeeritud
   label_blocks: blokeerib
-  label_blog: Blogi
-  label_board_plural: Boards
   label_boolean: Tõeväärtus
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Haru
-  label_browse: Sirvi
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Muuda valitud teemasid korraga
   label_bundled: "(Bundled)"
   label_calculated_value: Calculated value
   label_calendar: Kalender
-  label_calendar_show: Kuva kalender
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendars and dates
   label_change_parent: Change parent
   label_change_password: Change password
   label_change_plural: Muutused
   label_change_properties: Muuda andmeid
-  label_change_status: Muuda olekut
   label_change_status_of_user: 'Change status of #{username}'
-  label_change_view_all: Vaata kõiki muutusi
   label_changes_details: Kõigi muutuste üksikasjad
   label_changeset_id: Changeset ID
   label_changeset_plural: Toimikud
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Check/Uncheck all in column
-  label_check_uncheck_all_in_row: Check/Uncheck all in row
   label_checked: märgitud
-  label_child_element: Child element
-  label_choices: Valikud
   label_close_versions: Sule lõpetatud versioonid
   label_closed: suletud
   label_closed_work_packages: suletud
-  label_collapse: Koonda
   label_collapsed_click_to_show: Collapsed. Click to show
   label_color_plural: Värvid
   label_columns: Veerud
-  label_comment_add: Lisa kommentaar
   label_comment_added: Kommentaar lisatud
-  label_comment_delete: Kustuta kommentaarid
   label_comment_plural: Kommentaarid
   label_commits_per_author: Sissekandeid autori kohta
   label_commits_per_month: Sissekandeid kuu kohta
@@ -4408,7 +4323,6 @@ et:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Lõpetatud
   label_configuration: seadistamine
-  label_confirmation: Kinnitus
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: sisaldab
@@ -4417,9 +4331,6 @@ et:
   label_continues_into_next_year: continues into next year
   label_copied: kopeeritud
   label_copy_project: Kopeeri projekt
-  label_copy_same_as_target: Sama mis sihtkoht
-  label_copy_source: Lähtepunkt
-  label_copy_target: Sihtpunkt
   label_copy_workflow_from: Kopeeri töövoog
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Tuuma versioon
@@ -4427,7 +4338,6 @@ et:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: Praegune olek
-  label_current_version: Praegune versioon
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4439,35 +4349,25 @@ et:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Custom favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Määramata tüüp
   label_custom_field_new: Uus lisaväli
   label_custom_field_plural: Lisaväljad
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: Kavandamine
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Custom touch icon
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Töölaud
   label_database_version: PostgreSQL version
   label_date: Kuupäev
   label_date_and_time: Kuupäev ja kellaaeg
   label_date_and_time_formats: Date and time formats
-  label_date_from: Algus
   label_date_from_to: Kuupäevast %{start} kuni %{end}
-  label_date_to: Lõpp
   label_dates: Kuupäevad
   label_day: Päev
   label_day_plural: päeva
   label_default: Vaikimisi
-  label_defaults: Defaults
-  label_delete: Kustuta
-  label_delete_project: Kustuta projekt
   label_delete_user: Kustuta kasutaja
   label_deleted: kustutatud
   label_deleted_category: "(deleted category)"
@@ -4490,12 +4390,6 @@ et:
   label_digital_accessibility: Digital accessibility (DE)
   label_disabled: keelatud
   label_disabled_uppercase: Disabled
-  label_display: Kuva
-  label_display_per_page: 'Lehe kohta: %{value}'
-  label_display_used_statuses_only: Kuva ainult olekud, mis on kasutatud selle tüübi poolt
-  label_download: "%{count} allalaadimine"
-  label_download_plural: "%{count} allalaadimisi"
-  label_downloads_abbr: A/L
   label_duplicate: duplicate
   label_duplicated_by: dubleeris
   label_duplicates: duplikaadid
@@ -4503,46 +4397,29 @@ et:
   label_edit_x: 'Edit: %{x}'
   label_empty_element: "(tühi)"
   label_enable_multi_select: Võimalda mitmene valik
-  label_enabled_project_activities: Enabled time tracking activities
-  label_enabled_project_custom_fields: Enabled custom fields
-  label_enabled_project_modules: Enabled modules
   label_end_date: Finish date
-  label_end_to_end: otsast lõpuni
-  label_end_to_start: lõpust alguseni
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} booked active users"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Enterprise support
   label_enumeration_new: Uus loendatav väärtus
-  label_enumeration_value: Enumeration value
-  label_enumerations: Loendid
-  label_environment: Keskkond
   label_equals: võrdub
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimates and progress
   label_everywhere: everywhere
   label_example: Näide
-  label_expand: Laienda
   label_expanded_click_to_collapse: Expanded. Click to collapse
   label_experimental: Experimental
   label_export_plural: Exports
   label_export_to: 'Saadaval ka:'
   label_external_links: External links
-  label_f_hour: "%{value} tund"
   label_f_hour_plural: "%{value} tundi"
   label_favorite: Lemmik
-  label_feed_plural: Kanalid
-  label_feeds_access_key: RSS kasutuse võti
-  label_feeds_access_key_created_on: RSS kasutuse võti on loodud %{value} tagasi
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Failid
-  label_filter: Filtrid
   label_filter_add: Lisa filter
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Filtrid
-  label_filters_toggle: Show/hide filters
   label_float: Ujuvkomaarv
   label_folder: Kaust
   label_follows: järgneb
@@ -4550,14 +4427,9 @@ et:
   label_formula: Formula
   label_forum_new: Uus foorum
   label_forum_plural: Foorumid
-  label_forum_sticky: Külgejääv
-  label_forums_locked: Lukus
   label_function_plural: Functions
-  label_gantt_chart: Gantt diagrammi
   label_gantt_chart_plural: Gantt diagrammiid
   label_general: Üldine
-  label_generate_key: Genereeri võti
-  label_git_path: Tee .git kataloog
   label_global: Üldine
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -4571,22 +4443,12 @@ et:
   label_group_new: Uus rühm
   label_group_plural: Rühmad
   label_help: Abi
-  label_here: siin
-  label_hide: Peida
   label_hierarchy: Hierarhia
   label_hierarchy_leaf: Hierarchy leaf
   label_history: Ajalugu
   label_home: Avaleht
   label_i_am_member: Olen liige
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: viimased
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Võta tagasi
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: Impordi
   label_in: sisaldub hulgas
   label_in_less_than: on väiksem kui
@@ -4597,7 +4459,6 @@ et:
   label_includes: sisaldab
   label_incoming_emails: Sissetulevad e-postisõnumid
   label_incomplete: Incomplete
-  label_index_by_date: Indeks kuupäeva järgi
   label_index_by_title: Indeks pealkirja järgi
   label_information: Teave
   label_information_plural: Teave
@@ -4610,28 +4471,16 @@ et:
   label_internal: Sisemine
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Kutse
   label_invite_user: Invite user
   label_jira_import: Jira Migrator
   label_journal: Päevik
-  label_journal_diff: Kirjelduse võrdlus
-  label_jump_to_a_project: Mine projekti...
   label_keyword_plural: Märksõnad
   label_label_plural: Labels
-  label_language: Keel
   label_languages: Keeled
-  label_last_activity: Viimane tegevus
   label_last_change_on: Viimati muudetud
-  label_last_changes: "%{count} viimast muudatust"
-  label_last_login: Viimane sisselogimine
-  label_last_month: eelmisel kuul
-  label_last_n_days: viimasel %{count} päeval
   label_last_week: eelmisel nädalal
-  label_latest_revision: Viimane versioon
-  label_latest_revision_plural: Viimased versioonid
   label_ldap_auth_source_new: Uus LDAP ühendus
   label_ldap_auth_source_plural: LDAP ühendused
-  label_ldap_authentication: LDAP autentimine
   label_learn_more: Loe rohkem
   label_less_or_equal: "<="
   label_less_than_ago: vähem kui päev tagasi
@@ -4643,7 +4492,6 @@ et:
   label_locale_based: Use default for user locale
   label_lock_user: Lukusta kasutaja
   label_locked: lukustatud
-  label_logged_as: Logitud sisse kui
   label_login: Logi sisse
   label_logout: Logi välja
   label_main_menu: Ääremenüü
@@ -4653,16 +4501,12 @@ et:
   label_managed_repositories_vendor: Managed %{vendor} repositories
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Maksimaalne suurus
   label_me: mina
   label_member_all_admin: "(All roles due to admin status)"
-  label_member_new: Uus liige
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Liikmed
-  label_membership_added: Liige on lisatud
   label_membership_plural: Liikmelisus
-  label_membership_updated: Liiget on uuendatud
   label_menu: Menu
   label_menu_badge:
     alpha: alpha
@@ -4672,29 +4516,18 @@ et:
   label_message: Message
   label_message_last: Viimane sõnum
   label_message_plural: Sõnumid
-  label_message_posted: Sõnum on lisatud
   label_minute_plural: minutes
-  label_missing_api_access_key: Missing API access key
-  label_missing_feeds_access_key: Missing RSS access key
   label_missing_or_hidden_custom_option: "(missing value or lacking permissions to access)"
-  label_modification: "%{count} muudatust"
   label_modified: muudetud
   label_module_plural: Moodulid
-  label_modules: Moodulid
-  label_modules_and_plugins: Modules and Plugins
   label_month: Kuu
-  label_months_from: kuu kaugusel
   label_more: Rohkem
   label_more_information: Lisainfo
   label_more_than_ago: vanem kui
   label_move_column_left: Liiguta veerg vasakule
   label_move_column_right: Liiguta veerg paremale
-  label_move_work_package: Tõsta teema ümber
   label_my_account: Account settings
-  label_my_account_data: Oma konto andmed
   label_my_activity: My activity
-  label_my_avatar: My avatar
-  label_my_queries: Mu omaloodud päringud
   label_my_security: Security
   label_my_time: My time
   label_name: Nimi
@@ -4702,14 +4535,10 @@ et:
   label_new: Uus
   label_new_features: New features
   label_new_statuses_allowed: Uued olekud lubatud
-  label_news_added: Uudis lisatud
-  label_news_comment_added: Kommentaar lisatud uudisele
   label_news_edit: Muuda uudist
-  label_news_latest: Viimased uudised
   label_news_new: Lisa uudis
   label_news_plural: Uudised
   label_news_singular: Uudised
-  label_news_view_all: Kõik uudised
   label_next: Järgmine
   label_next_day: Next day
   label_next_month: Next month
@@ -4725,8 +4554,6 @@ et:
   label_no_time: No time tracked
   label_nobody: eikeegi
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: pole
@@ -4742,7 +4569,6 @@ et:
   label_open: avatud
   label_open_menu: Ava menüü
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: avatud
   label_openproject_website: OpenProject website
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -4750,7 +4576,6 @@ et:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: any
-  label_optional_description: Teave
   label_options: Valikud
   label_other: Muu
   label_overall_activity: Üldine tegevuste ajalugu
@@ -4769,24 +4594,19 @@ et:
   label_password_rule_special: Erimärgid
   label_password_rule_uppercase: Suurtäheline
   label_past: Past
-  label_path_encoding: Teeraja kodeering
   label_people: Inimesed
   label_per_page: 'Lehekülje kohta:'
   label_percent_complete: "% valmis"
   label_permissions: Õigused
   label_permissions_report: Õiguste aruanne
-  label_personalize_page: Isikupärasta see leht
   label_placeholder_user_new: New placeholder user
   label_placeholder_user_plural: Placeholder users
-  label_planning: Planeerimine
-  label_please_login: Palun logi sisse
   label_plugins: Pluginad
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: eelneb
   label_preferences: Eelistused
-  label_preview: Eelvaade
   label_preview_not_available: Preview not available
   label_previous: Eelmine
   label_previous_day: Previous day
@@ -4807,60 +4627,39 @@ et:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Projekti omadused
   label_project_attributes_plural: Projekti omadused
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: Saada e-postiga teateid projekti kopeerimise ajal
-  label_project_count: Total number of projects
-  label_project_custom_field_plural: Projekti omadused
-  label_project_default_type: Luba määramata tüüp
-  label_project_hide_details: Hide project details
   label_project_hierarchy: Projekti hierarhia
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Viimased projektid
   label_project_life_cycle: Projekti elutsükkel
   label_project_list_plural: Project lists
   label_project_mappings: Projektid
   label_project_new: Uus projekt
   label_project_plural: Projektid
   label_project_settings: Projekti sätted
-  label_project_show_details: Show project details
   label_project_storage_plural: File storages
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Vaata kõiki projekte
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: Projektid
-  label_public_projects: Avalikud projektid
   label_punctuation: Punctuation
-  label_query_new: Uus päring
-  label_query_plural: Kohandatud päringud
-  label_read: Loe...
   label_read_documentation: Read documentation
   label_register: Create a new account
-  label_register_with_developer: Registreeru kui arendaja
-  label_registered_on: Registreeritud
   label_related_work_packages: Seotud teemad
   label_relates: seotud
   label_relates_to: seotud
   label_relation_actions: Relation actions
   label_relation_delete: Kustuta seos
   label_relation_edit: Edit relation
-  label_relation_new: Uus seos
   label_release_notes: Release notes
   label_remaining_work: Remaining work
   label_remove_column: Remove column
-  label_remove_columns: Eemalda valitud väljad
   label_renamed: ümber nimetatud
   label_reply_plural: Vastused
-  label_report: Aruanne
   label_report_bug: Report a bug
   label_report_plural: Aruanded
   label_reported_work_packages: Minu poolt lisatud teemad
-  label_reporting: Aruandlus
-  label_reporting_plural: Aruandlused
   label_repository: Hoidla
   label_repository_plural: Hoidlad
-  label_repository_remove: Remove repository
-  label_repository_root: Repository root
   label_request_submission: Request submission
   label_required: required
   label_required_disk_storage: Required disk storage
@@ -4872,8 +4671,6 @@ et:
   label_revision_plural: Sissekanded
   label_roadmap: Tegevusplaan
   label_roadmap_due_in: Tähtaeg %{value}
-  label_roadmap_edit: Toimeta tegevusplaani %{name}
-  label_roadmap_no_work_packages: Versioonil puuduvad teemad
   label_roadmap_overdue: "%{value} hiljaks jäänud"
   label_role_and_permissions: Rollid ja õigused
   label_role_grantable: Grantable role
@@ -4883,7 +4680,6 @@ et:
   label_role_search: Assign role to new members
   label_role_type: Tüüp
   label_schedule_and_availability: Schedule and availability
-  label_scm: Lähtekoodi haldusvahendid
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: Otsi
@@ -4912,8 +4708,6 @@ et:
   label_sorted_by: Sorteeritud %{value} järgi
   label_spent_time: Kulutatud aeg
   label_stack: Stack
-  label_start_to_end: algusest lõpuni
-  label_start_to_start: algusest alguseni
   label_starts_with: starts with
   label_statistics: Statistika
   label_status: Olek
@@ -4928,23 +4722,17 @@ et:
   label_subproject: Alamprojekt
   label_subproject_add: Add subproject
   label_subproject_plural: Alamprojektid
-  label_subtask_plural: Alamteemad
   label_summary: Kokkuvõte
   label_system: Süsteem
   label_system_or_language_default: Use system or language based default
   label_system_settings: Süsteemiseaded
-  label_system_storage: Storage information
   label_table_of_contents: Sisukord
   label_tag: Silt
-  label_team_planner: Team Planner
   label_template: Template
   label_templates: Templates
   label_text: Pikk tekst
-  label_this_month: sel kuul
   label_this_week: sel nädalal
-  label_this_year: sel aastal
   label_time: Aeg
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: Kulutatud aeg
   label_timer_since: Started at %{time}
   label_title: Pealkiri
@@ -4954,7 +4742,6 @@ et:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Täna
-  label_token_version: Token Version
   label_top_menu: Ülemine menüü
   label_topic_plural: Teemad
   label_total: Kokku
@@ -4963,14 +4750,10 @@ et:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Uus tüüp
   label_type_plural: Tüübid
-  label_ui: Kasutajaliides
   label_upcoming: Upcoming
   label_updated_time: Uuendatud %{value} tagasi
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Uuendatud %{author} poolt %{age} tagasi
   label_upgrade_guides: Upgrade guides
-  label_used_by: Kasutab
-  label_used_by_types: Used by types
   label_used_in_projects: Used in projects
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Users and permissions
@@ -5000,47 +4783,29 @@ et:
   label_view_all_revisions: Kogu ajalugu
   label_view_diff: Vaata erinevusi
   label_view_mode_switcher: Change view
-  label_view_revisions: Haru ajalugu
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Jälgitavad teemad
   label_week: Nädal
   label_weighted_item_list: Weighted list
   label_what_is_this: Mis see on?
   label_widget_new: New widget
-  label_wiki_content_added: Viki leht on lisatud
-  label_wiki_content_updated: Viki leht on uuendatud
   label_wiki_dont_show_menu_item: Ära näita seda vikilehte projektimenüüs
-  label_wiki_edit: Viki muutmine
   label_wiki_edit_plural: Viki muutmised
-  label_wiki_navigation: Viki navigeerimine
-  label_wiki_page_attachments: Wiki page attachments
   label_wiki_page_id: Wiki page ID
   label_wiki_page_plural: Viki lehed
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Kuva alammenüü valik "Sisukord"
   label_wiki_show_menu_item: Näita lehe nime projektimenüüs
-  label_wiki_show_new_page_link: Näita alammenüüs valikut 'Loo uus alamleht'
-  label_wiki_start: Esileht
   label_wiki_toc: Sisukord
   label_wiki_toc_empty: Table of Contents is empty as no headings are present.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Töö
   label_work_package: Teema
-  label_work_package_attachments: Work package attachments
   label_work_package_category_new: Uus kategooria
   label_work_package_category_plural: Teema kategooriad
   label_work_package_comments: Work package comments
-  label_work_package_edit: Muuda teemat %{name}
-  label_work_package_hierarchy: Work package hierarchy
   label_work_package_new: Uus teema
   label_work_package_plural: Teemad
   label_work_package_status_new: Uus olek
-  label_work_package_status_plural: Teemade olekud
-  label_work_package_tracking: Teemasid jälgida
   label_work_package_types: Work package types
-  label_work_package_view_all: Kuva kõiki teemasid
-  label_workflow: Töövoog
   label_workflow_copy: Kopeeri töövoog
   label_workflow_plural: Töövood
   label_workflow_summary: Workflow summary
@@ -5181,7 +4946,6 @@ et:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: Error executing the macro %{macro_name}
-  macro_unavailable: Macro %{macro_name} cannot be displayed.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5290,12 +5054,10 @@ et:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: The previous token is no longer valid.
   mail_body_backup_token_reset_admin_info: The backup token for user '%{user}' has been reset.
   mail_body_backup_token_reset_user_info: Your backup token has been reset.
   mail_body_backup_token_warning: If this wasn't you, login to OpenProject immediately and reset it again.
   mail_body_backup_waiting_period: The new token will be enabled in %{hours} hours.
-  mail_body_group_reminder: '%{count} work package(s) that are assigned to group "%{group}" are due in the next %{days} days:'
   mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
   mail_body_incoming_email_error_in_reply_to: At %{received_at} %{from_email} wrote
   mail_body_incoming_email_error_logs: Logs
@@ -5310,7 +5072,6 @@ et:
     <br />
     If you have any further questions, consult our documentation (%{documentation_link}) or contact your administrator.
   mail_body_register_user: 'Dear %{name}, '
-  mail_body_reminder: "%{count} Sulle määratud teema tähtaeg jõuab kätte järgmise %{days} päeva jooksul:"
   mail_body_wiki_page_added: Kasutaja %{author} lisas uue lehekülje "%{id}" vikisse.
   mail_body_wiki_page_updated: Kasutaja %{author} toimetas lehekülje "%{id}" sisu vikis.
   mail_member_added_project:
@@ -5659,8 +5420,6 @@ et:
   noscript_learn_more: Loe rohkem
   note: Märkus
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Eelvaateks pole midagi näidata
-  notice_accessibility_mode: The accessibility mode can be enabled in your [account settings](url).
   notice_account_activated: Su konto on aktiveeritud. Saad nüüd sisse logida.
   notice_account_already_activated: The account has already been activated.
   notice_account_invalid_credentials: Vale kasutajanimi või parool
@@ -5675,7 +5434,6 @@ et:
   notice_account_pending: Sinu konto on loodud ja ootab nüüd administraatori kinnitust.
   notice_account_register_done: Konto loomine õnnestus. Konto aktiveerimiseks vajuta vastaval lingil Sulle saadetud e-kirjas.
   notice_account_registered_and_logged_in: Tere, teie konto on aktiveeritud. Teid logitakse nüüd sisse.
-  notice_account_unknown_email: Tundmatu kasutaja.
   notice_account_update_failed: Account setting could not be saved. Please have a look at your account page.
   notice_account_updated: Konto on õnnelikult uuendatud.
   notice_account_wrong_password: Vale parool
@@ -5692,8 +5450,6 @@ et:
   notice_deletion_scheduled: The deletion has been scheduled and is performed asynchronously.
   notice_email_error: Kirja saatmisel tekkis viga (%{value})
   notice_email_sent: "%{value}-le saadeti kiri"
-  notice_failed_to_save_members: 'Liiget või liikmeid ei õnnestunud salvestada: %{errors}.'
-  notice_failed_to_save_work_packages: "%{count} teemat %{total}-st ei õnnestunud salvestada: %{ids}."
   notice_file_not_found: Sellist lehte ei leitud.
   notice_forced_logout: Sind logiti automaatselt välja %{ttl_time} tegevuseta minuti järel.
   notice_internal_server_error: Lehel, mida Sa üritasid avada, ilmnes tõrge. Kui probleem on püsiv, siis pöörduge abi saamiseks rakenduse %{app_title} administraatori poole.
@@ -5705,7 +5461,6 @@ et:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: You have been logged out.
   notice_member_added: Added %{name} to the project.
-  notice_member_deleted: "%{user} has been removed from the project and deleted."
   notice_member_removed: Removed %{user} from project.
   notice_members_added: Added %{number} users to the project.
   notice_no_principals_found: Ühtki kasutajat ega gruppi ei leitud.
@@ -5715,7 +5470,6 @@ et:
   notice_password_confirmation_failed: The entered password is not correct.
   notice_principals_found_multiple: "There are %{number} results found. \n Tab to focus the first result."
   notice_principals_found_single: "There is one result. \n Tab to focus it."
-  notice_project_not_deleted: Projekti ei ole kustutatud.
   notice_project_not_found: Projekti ei leitud.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6206,7 +5960,6 @@ et:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'Your %{key_name} is: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6770,7 +6523,6 @@ et:
   scheduling:
     automatic: määra automaatseks
     manual: määra käsitsi
-  search_input_placeholder: Search ...
   setting_accessibility_mode_for_anonymous: Võimalda külalistel kasutada hõlbustus- ja juurdepääsetavusrežiimi
   setting_activity_days_default: Projektide ajalugu näidatakse
   setting_after_first_login_redirect_url: First login redirect
@@ -7374,15 +7126,11 @@ et:
     array:
       sentence_connector: ja
       skip_last_comma: väär
-  text_access_token_hint: Access tokens allow you to grant external applications access to resources in OpenProject.
   text_analyze: 'Analüüsi täiendavalt: %{subject}'
   text_are_you_sure: Kas oled kindel?
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: Oled Sa kindel oma soovis see teema koos selle alamteemadega täielikult kustutada?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Määra projektile
-  text_caracters_maximum: "%{count} märki kõige rohkem."
   text_caracters_minimum: Peab olema vähemalt %{count} märki pikk.
   text_comma_separated: Lubatud erinevad väärtused (komaga eraldatult).
   text_comment_wiki_page: 'Comment to wiki page: %{page}'
@@ -7407,22 +7155,14 @@ et:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'When using custom fields: Keep in mind that custom fields need to be activated per project, too.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Custom fields need to be activated per work package type and per project.
 
     '
-  text_custom_field_possible_values_info: Lubatud erinevad väärtused (igaüks eraldi real).
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Database allows TSVector (optional)
   text_default_administrator_account_changed: Algne administraatori konto on muudetud
-  text_default_encoding: 'Vaikimisi: UTF-8'
   text_destroy: Kustuta
   text_destroy_what_to_do: Mis sa soovid ette võtta?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7437,19 +7177,14 @@ et:
   text_form_configuration: 'You can customize which fields will be displayed in work package forms. You can freely group the fields to reflect the needs for your domain.
 
     '
-  text_form_configuration_required_attribute: Attribute is marked required and thus always shown
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Lihttekst
-  text_git_repo_example: hoidla peab olema paljas (bare) ja kohalik (nt. /gitrepo, c:\gitrepo)
   text_hint_date_format: Enter a date in the form of YYYY-MM-DD. Other formats may be changed to an unwanted date.
   text_hint_disable_with_0: 'Note: Disable with 0'
-  text_hours_between: Between %{min} and %{max} hours.
-  text_journal_added: "%{label} %{value} lisatud"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} uuendatud"
   text_journal_changed_plain: "%{label} changed from %{old} %{linebreak}to %{new}"
   text_journal_changed_with_diff: "%{label} uuendatud (%{link})"
   text_journal_deleted: "%{label} kustutatud (%{old})"
@@ -7464,32 +7199,17 @@ et:
   text_journal_set_to: "%{label} on nüüd %{value}"
   text_journal_set_with_diff: "%{label} määratud (%{link})"
   text_latest_note: 'The latest comment is: %{note}'
-  text_length_between: Pikkus peab olema %{min} kuni %{max} märki.
   text_line_separated: Lubatud erinevad väärtused (igaüks eraldi real).
-  text_load_default_configuration: Laadi vaikeasetused
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: There are no access tokens which can be configured.
-  text_no_configuration_data: Rollid, valdkonnad, olekud ja töövood ei ole veel seadistatud.\nVäga soovitav on laadida vaikeasetused. Peale laadimist saad neid ise muuta.
   text_no_notes: There are no comments available for this work package.
   text_no_roles_defined: There are no roles defined.
   text_notice_security_badge_displayed_html: 'Note: if enabled, this will display a badge with your installation status in the <a href="%{information_panel_path}">%{information_panel_label}</a> administration panel, and on the home page. It is displayed to administrators only. <br/> The badge will check your current OpenProject version against the official OpenProject release database to alert you of any updates or known vulnerabilities. For more information on what the check provides, what data is needed to provide available updates, and how to disable this check, please visit <a href="%{more_info_url}">the configuration documentation</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Note: Displaying more than 100 items per page can increase the page load time.'
-  text_own_membership_delete_confirmation: |-
-    Sa võtad endalt ära osa või kõik õigused ega saa edaspidi seda projekti võib-olla enam muuta.
-    Oled sa jätkamises kindel?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Lisamoodulite abifailide kataloog on kirjutatav
-  text_powered_by: Jooksutab %{link}
-  text_project_custom_field_html: 'The Enterprise edition will add these additional add-ons for projects'' custom fields: <br> <ul> <li><b>Add custom fields for projects to your Project list to create a project portfolio view</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Lubatud on ainult väikesed tähed (a-z), numbrid ja kriipsud. Peab algama väikse tähega.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Reassign to work package:'
   text_regexp_multiline: The regex is applied in a multi-line mode. e.g., ^---\s+
@@ -7499,34 +7219,21 @@ et:
   text_status_changed_by_changeset: Kehtestati toimikus %{value}.
   text_table_difference_description: In this table the single %{entries} are shown. You can view the difference between any two entries by first selecting the according checkboxes in the table. When clicking on the button below the table the differences are shown.
   text_time_logged_by_changeset: Kehtestati toimikus %{value}.
-  text_tip_work_package_begin_day: teema avamise päev
-  text_tip_work_package_begin_end_day: teema avati ja sulgeti samal päeval
-  text_tip_work_package_end_day: teema sulgemise päev on täna
-  text_type_no_workflow: Selle tüübi jaoks ei ole töövooge defineeritud
-  text_unallowed_characters: Lubamatud märgid
   text_user_invited: The user has been invited and is pending registration.
   text_user_wrote: "%{value} kirjutas:"
-  text_warn_on_leaving_unsaved: The work package contains unsaved text that will be lost if you leave this page.
-  text_wiki_destroy_confirmation: Oled Sa kindel oma soovis kustutada see Viki koos kogu sisuga?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Kustuta järglaslehed ja kõik nende järglased
   text_wiki_page_destroy_question: Sellel vikilehel on %{descendants} järglasleht(e) ja järeltulija(t). Mis Sa soovid ette võtta?
   text_wiki_page_nullify_children: Muuda järglaslehed uuteks juurlehtedeks
   text_wiki_page_reassign_children: Määra järglaslehed teise lehe alla
-  text_work_package_added: "%{author} lisas uue teema %{id}."
   text_work_package_category_destroy_assignments: Jäta teemadel kategooria määramata
   text_work_package_category_destroy_question: Kustutatavat kategooriat kasutab %{count} teema(t). Mis Sa soovid nendega ette võtta?
   text_work_package_category_reassign_to: Määra teemad sellesse kategooriasse
-  text_work_package_updated: "%{author} uuendas teemat %{id}."
   text_work_package_watcher_added: You have been added as a watcher to Work package %{id} by %{watcher_changer}.
   text_work_package_watcher_removed: You have been removed from watchers of Work package %{id} by %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Oled Sa kindel oma soovis valitud teema(d) kustutada?
   text_work_packages_ref_in_commit_messages: Teemadele ja parandustele viitamine sissekannete märkustes
-  text_workflow_edit: Töövoo muutmiseks vali roll ja valdkond
   text_wrote: wrote
-  text_zoom_in: Vaata lähemalt
-  text_zoom_out: Vaata kaugemalt
   themes:
     dark: Tume
     light: Hele
@@ -7547,7 +7254,6 @@ et:
     show: Kuva ajakava
     start: alates
   title_enterprise_upgrade: Upgrade to unlock more users.
-  title_remove_and_delete_user: Remove the invited user from the project and delete him/her.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8204,7 +7910,6 @@ et:
       no_results_title_text: There are currently no work packages assigned to this version.
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: Hoiatus
-  warning_attachments_not_saved: "%{count} faili ei saa salvestada."
   warning_bar:
     hostname_mismatch:
       text_html: 'Your application is running with its host name setting set to <code>%{set_hostname}</code>, but the request is a <code>%{actual_hostname}</code> hostname. This will result in errors! Go to <a href="%{setting_path}">System settings</a> and change the "Host name" setting to correct this.
@@ -8219,7 +7924,6 @@ et:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     The activation email has expired. We sent you a new one to %{email}.
     Please click the link inside of it to activate your account.
@@ -8239,7 +7943,6 @@ et:
     page_not_editable_index: The requested page does not (yet) exist. You have been redirected to the index of all wiki pages.
     print_hint: This will print the content of this wiki page without any navigation bars.
   wiki_menu_item_delete_not_permitted: Ainsa vikilehe menüüvalikut ei saa kustutada.
-  wiki_menu_item_for: Menüüvalik vikilehele "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Sa oled kustutamas ainsat viki põhilehele viivat menüüvalikut. Nüüd pead sa valima ühe viki lehtedest, mille jaoks genereeritakse uus peamine menüüvalik. Kui soovid hoopiski vabaneda vikilehtedest, siis palu projekti administraatoril viki moodul välja lülitada.
 
     '

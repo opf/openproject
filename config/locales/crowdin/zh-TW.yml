@@ -2727,11 +2727,9 @@ zh-TW:
   button_add_item_above: 在上方新增值
   button_add_item_below: 在下方新增值
   button_add_member: 新增成員
-  button_add_menu_entry: 新增選單項目
   button_add_non_working_time: 休假
   button_add_sub_item: 新增子項目
   button_add_sub_value: 新增子值
-  button_add_watcher: 新增監看者
   button_all_filters: 所有篩選條件
   button_annotate: 注釋
   button_apply: 套用
@@ -2745,12 +2743,10 @@ zh-TW:
   button_change_password: 變更密碼
   button_check_all: 勾選全部
   button_clear: 清除
-  button_click_to_reveal: 點擊顯示
   button_close: 關閉
   button_collapse_all: 全部收合
   button_complete: 完成
   button_configure: 設定
-  button_configure_menu_entry: 設定選單項目
   button_confirm: 確認
   button_continue: 繼續
   button_copy: 複製
@@ -2761,9 +2757,7 @@ zh-TW:
   button_decline: 拒絕
   button_delete: 刪除
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: 刪除選單項目
   button_delete_permanently: 永久刪除
-  button_delete_watcher: 刪除監看者 %{name}
   button_disable: 停用
   button_download: 下載
   button_download_item: Download %{item}
@@ -2776,10 +2770,7 @@ zh-TW:
   button_enable: 啟用
   button_expand_all: 全部展開
   button_favorite: 收藏
-  button_filter: 篩選條件
   button_finish_setup: 完成設定
-  button_generate: 產生
-  button_list: 清單
   button_lock: 鎖定
   button_login: 登入
   button_manage_menu_entry: 設定選單項目
@@ -2789,7 +2780,6 @@ zh-TW:
   button_next: 下一個
   button_print: 列印
   button_publish: 設為公開
-  button_quote: 引言
   button_remove: 刪除
   button_remove_member: 移除成員
   button_remove_member_and_shares: 移除成員及參與項目
@@ -2807,7 +2797,6 @@ zh-TW:
   button_rollback: 回復到此版本
   button_save: 儲存
   button_save_as: 另存為
-  button_save_back: 儲存並返回
   button_select: 選擇
   button_set_reminder: 設定提醒
   button_show: 顯示
@@ -2823,7 +2812,6 @@ zh-TW:
   button_unwatch: 取消監看
   button_update: 更新
   button_upgrade: 升級
-  button_upload: 上傳
   button_view: 檢視
   button_view_shared_work_packages: 檢視參與的任務
   button_watch: 監看
@@ -3275,13 +3263,6 @@ zh-TW:
       managed_heading: 無法移動此使用者
       managed_title: 由 LDAP 管理的使用者
       title: 使用者已在某個部門中
-  description_active: 啟用？
-  description_attachment_toggle: 顯示/隱藏附件
-  description_autocomplete: '這個欄位使用自動完成的功能。當你在輸入任務的標題的時候，你將會收到可能的候選清單。請使用上下鍵移動游標並且按下 Tab 鍵或 Enter 鍵選擇。或者您可直接輸入任務編號。
-
-    '
-  description_available_columns: 可用欄
-  description_category_reassign: 選擇類別
   description_choose_project: 專案
   description_compare_changeset_from: 比較起始變更集
   description_compare_changeset_to: 比較目標變更集
@@ -3290,24 +3271,9 @@ zh-TW:
   description_compare_version_from: 比較起始版本
   description_compare_version_to: 比較目標版本
   description_current_position: 你在這裡：
-  description_date_from: 輸入開始日期
-  description_date_to: 輸入結束日期
-  description_enter_number: 輸入數字
-  description_enter_text: 輸入文字
   description_filter: 篩選條件
-  description_filter_toggle: 顯示/隱藏篩選條件
   description_message_content: 訊息內容
   description_my_project: 您是專案成員
-  description_notes: 備註
-  description_parent_work_package: 上層任務
-  description_project_scope: 搜尋範圍
-  description_query_sort_criteria_attribute: 排序的屬性
-  description_query_sort_criteria_direction: 排序方向
-  description_search: 搜尋說明
-  description_select_work_package: 選取任務
-  description_selected_columns: 所選的欄
-  description_sub_work_package: 顯示目前的子任務
-  description_toc_toggle: 顯示/隱藏目錄
   description_wiki_subpages_reassign: 選擇一個新的上層頁面
   direction: 由左至右
   doorkeeper:
@@ -3507,9 +3473,7 @@ zh-TW:
       title: 試用企業版
   enumeration_activities: 工時紀錄活動
   enumeration_caption_order_changed: 成功更改排序。
-  enumeration_could_not_be_moved: 無法移動枚舉。
   enumeration_default_value_caption: 將此 %{model} 設為預設會覆寫先前的預設 %{model}。
-  enumeration_reported_project_statuses: 報告狀態
   enumeration_work_package_priorities: 任務優先等級
   error_attribute_not_highlightable: '無法凸顯的屬性: %{attributes}'
   error_auth_source_sso_failed: 單一登入 (SSO) 使用者 '%{value}' 失敗
@@ -3527,28 +3491,19 @@ zh-TW:
   error_can_not_remove_type_from_project: 無法從專案「%{project}」移除「%{name}」，因為 %{work_packages_link} 仍在使用中
   error_can_not_reopen_work_package_on_closed_version: 被指定到已關閉版本的任務將無法重新開啟
   error_can_not_unarchive_project: 這個專案無法解除封存：%{errors}
-  error_check_user_and_role: 請選擇一個使用者與一個角色。
   error_code: 錯誤碼 %{code}
-  error_color_could_not_be_saved: 無法儲存顏色
   error_cookie_missing: OpenProject的Cookie遺失了。請確保瀏覽器的Cookie已經啟用，否則本應用程式將無法正常做用。
-  error_custom_option_not_found: 選項不存在。
   error_enterprise_activation_user_limit: 無法啟動您的帳戶 (已達到使用者限制)。請與管理員聯繫以獲取存取權限。
   error_enterprise_plan_needed: 您需要 %{plan} 企業方案才能執行此操作。
-  error_enterprise_token_invalid_domain: 企業版未啟用。您的企業版令牌(Token)的域名（%{actual}）與系統的主機名（%{expected}）不匹配。
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: 刪除此項目失敗。
   error_in_dependent: '嘗試改變依賴物件時出錯： %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: '嘗試建立依附物件時出錯： %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: 無法將項目移至要求的位置。請重新載入頁面後再試一次。
-  error_invalid_selected_value: 不合法的項目數值。
   error_journal_attribute_not_present: Journal 不含有屬性 %{attribute}。
-  error_menu_item_not_created: 無法建立選單項目
-  error_menu_item_not_saved: 選單項目無法保存
   error_migrations_are_pending: 您的 OpenProject 安裝有待定的資料庫轉移。您可能在上次升級時遺漏了執行遷移。請檢查升級指南以正確升級您的安裝。
   error_migrations_visit_upgrade_guides: 請參閱我們的升級指南文件
   error_must_be_project_member: 必須是專案的成員
-  error_no_default_work_package_status: 沒有定義預設的任務狀態。請檢查您的設定 (前往 "管理 -> 任務狀態")。
-  error_no_type_in_project: 這個專案沒有關聯的類型，請檢查專案設定。
   error_omniauth_invalid_auth: 從身分提供者傳回的驗證資訊無效。請聯絡您的管理員尋求進一步協助。
   error_omniauth_provider_incomplete: 目前無法使用 %{provider} 登入，因為此登入方式尚未完整設定。請聯絡您的管理員。
   error_omniauth_registration_timed_out: 外部身份驗證註冊逾時，請再試一次。
@@ -3570,7 +3525,6 @@ zh-TW:
 
     '
   error_work_package_id_not_found: 無此任務。
-  error_work_package_not_found_in_project: 任務找不到或是不屬於這個專案
   error_workflow_copy_source: 請選擇一個類型或角色來源
   error_workflow_copy_target: 請選擇目標的類型或角色
   errors:
@@ -3867,11 +3821,9 @@ zh-TW:
       started_html: 開始於 %{time}
       view_work_package: 檢視 %{id}
       with_accepted_solution: 含已採納的解答
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: 否
   general_text_Yes: 是
   general_text_false: 否
@@ -3909,8 +3861,6 @@ zh-TW:
       user_count: 使用者數
     users:
       no_results_title_text: 目前沒有使用者在這個群組
-  gui_validation_error: 1 錯誤
-  gui_validation_error_plural: "%{count} 個錯誤"
   header:
     project_select_component:
       all_projects: 所有專案
@@ -4118,22 +4068,15 @@ zh-TW:
       time_entry_activity: 不可見的活動
       version: 不可見的版本
       work_package: 不可見的任務
-  label_accessibility: 輔助功能
   label_account: 帳號
   label_actions: 操作
   label_activate_user: 啟動使用者
   label_active: 啟用
-  label_active_in_new_projects: 在新專案中啟用
   label_activity: 活動
-  label_add_another_file: 新增另一個檔案
   label_add_column: 新增欄
-  label_add_columns: 新增所選欄
   label_add_edit_translations: 加入翻譯
-  label_add_note: 新增註記
   label_add_project: Add project
   label_add_projects: 新增專案
-  label_add_related_work_packages: 新增相關的任務
-  label_add_subtask: 新增子任務
   label_added: 已新增
   label_added_by: 由 %{author} 新增
   label_added_by_on: 由 %{author} 於%{date} 新增
@@ -4146,36 +4089,21 @@ zh-TW:
   label_ago: 天前
   label_all: 所有
   label_all_open_wps: 所有「未關閉」任務
-  label_all_time: 所有的時間
   label_all_uppercase: 全部
-  label_all_words: 所以的詞
-  label_always_visible: 總是顯示
-  label_angular: AngularJS
   label_announcement: 公告
-  label_api_access_key: API金鑰
-  label_api_access_key_created_on: API金鑰在 %{value} 以前被建立
   label_api_access_key_type: API
   label_api_doc: API文件
-  label_app_modules: "%{app_title} 模組"
   label_applied_status: 套用的狀態
-  label_archive_project: 封存專案
   label_ascending: 昇冪
-  label_assigned_to_me_work_packages: 分配給我的任務
-  label_associated_revisions: 關聯的修訂
   label_attachment_plural: 附件
   label_attribute: 屬性
   label_attribute_expand_text: "%{attribute} 的完整文本"
-  label_attribute_plural: 屬性
   label_authentication: 身份驗證
   label_auto_option: "(自動)"
   label_available_custom_fields_projects: 可用的專案自訂欄位
   label_available_global_roles: 可用的角色
   label_available_project_attributes: 可使用的專案屬性
-  label_available_project_forums: 可用的討論區
   label_available_project_repositories: 可用的版本庫
-  label_available_project_versions: 可用的版本
-  label_available_project_work_package_categories: 可用的任務類別
-  label_available_project_work_package_types: 可用的任務類型
   label_available_projects: 可用專案
   label_backtrace: 回溯追蹤
   label_backup: 備份
@@ -4183,47 +4111,34 @@ zh-TW:
   label_between: 介於
   label_blocked_by: 標示禁止者
   label_blocks: 區塊
-  label_blog: 部落格
-  label_board_plural: 看板
   label_boolean: 布林值
   label_boolean_false: is no
   label_boolean_true: 為是
   label_branch: 分支
-  label_browse: 瀏覽
   label_builtin: 內建
   label_bulk_edit_selected_work_packages: 整批編輯選取的任務
   label_bundled: "(已附帶)"
   label_calculated_value: 計算值
   label_calendar: 行事曆
-  label_calendar_show: 顯示行事曆
   label_calendar_subscriptions: 訂閱行事曆
   label_calendars_and_dates: 行事曆與日期
   label_change_parent: 變更父項
   label_change_password: 變更密碼
   label_change_plural: 更改
   label_change_properties: 更改屬性
-  label_change_status: 更改狀態
   label_change_status_of_user: '更改 #{username} 的狀態'
-  label_change_view_all: 檢視所有更改
   label_changes_details: 所有更改的詳細資訊
   label_changeset_id: 變更集 ID
   label_changeset_plural: 變更項目
   label_changeset_versions: 變更集版本
-  label_check_uncheck_all_in_column: 選取/取消選取 全部
-  label_check_uncheck_all_in_row: 選取/取消選取 全部
   label_checked: 已選取
-  label_child_element: 子套件
-  label_choices: 選項
   label_close_versions: 關閉已完成的版本
   label_closed: 已關閉
   label_closed_work_packages: 已關閉
-  label_collapse: 收合
   label_collapsed_click_to_show: 已收合。按一下以顯示
   label_color_plural: 顏色
   label_columns: 欄位
-  label_comment_add: 新增留言
   label_comment_added: 新增留言
-  label_comment_delete: 刪除留言
   label_comment_plural: 留言
   label_commits_per_author: 每個作者的Commit
   label_commits_per_month: 每個月的Commits
@@ -4231,7 +4146,6 @@ zh-TW:
   label_committed_link: 已提交修訂版 %{revision_identifier}
   label_completed: 已完成
   label_configuration: 組態
-  label_confirmation: 確認
   label_consent_settings: 使用者同意
   label_constant_plural: 常數
   label_contains: 包含
@@ -4240,9 +4154,6 @@ zh-TW:
   label_continues_into_next_year: 延續至下一年
   label_copied: 已複製
   label_copy_project: 複製專案
-  label_copy_same_as_target: 與目標相同
-  label_copy_source: 來源
-  label_copy_target: 目標
   label_copy_workflow_from: 工作流程來自於
   label_copy_workflow_from_role: 複製到其他角色
   label_core_build: 核心編譯
@@ -4250,7 +4161,6 @@ zh-TW:
   label_created_by: 由 %{user} 建立
   label_criteria: 條件
   label_current_status: 目前狀態
-  label_current_version: 目前版本
   label_custom_comment: "%{name} 註解"
   label_custom_export_cover: 封面背景
   label_custom_export_cover_text_color: 封面背景的文字顏色
@@ -4262,35 +4172,25 @@ zh-TW:
   label_custom_export_font_regular: 常規
   label_custom_export_footer: 頁尾圖片
   label_custom_export_logo: 標誌
-  label_custom_favicon: 自訂圖示
   label_custom_field_add_no_form: 將此欄位加入表單
-  label_custom_field_default_type: 空類型
   label_custom_field_new: 新增欄位
   label_custom_field_plural: 客製欄位
   label_custom_field_values_all: 所有自訂欄位
   label_custom_field_values_customizable: 可在此專案中自訂
   label_custom_field_values_customized: 已在此專案中自訂
   label_custom_field_values_uniform: 所有專案的值相同
-  label_custom_pdf_export_settings: 匯出PDF設定
   label_custom_style: 設計
   label_custom_style_description: 選擇 OpenProject 的主題外觀、選擇要在應用程式中使用的預設顏色以及匯出的外觀。
-  label_custom_touch_icon: 自訂觸控圖示
   label_custom_value_no_longer_available: "（值已無法使用）"
-  label_dashboard: 儀表板
   label_database_version: PostgreSQL 版本
   label_date: 日期
   label_date_and_time: 日期和時間
   label_date_and_time_formats: 日期與時間格式
-  label_date_from: 寄件者
   label_date_from_to: 從 %{start} 到 %{end}
-  label_date_to: 到
   label_dates: 日期
   label_day: 日
   label_day_plural: 天
   label_default: 預設
-  label_defaults: 預設
-  label_delete: 刪除
-  label_delete_project: 刪除專案
   label_delete_user: 刪除使用者
   label_deleted: 刪除線
   label_deleted_category: "（已刪除的分類）"
@@ -4313,12 +4213,6 @@ zh-TW:
   label_digital_accessibility: 數位無障礙聲明 (德文)
   label_disabled: 已停用
   label_disabled_uppercase: 關閉
-  label_display: 顯示
-  label_display_per_page: '每頁: %{value}'
-  label_display_used_statuses_only: 顯示此類型會用到的狀態
-  label_download: 已下載 %{count}
-  label_download_plural: "%{count} 個下載項目"
-  label_downloads_abbr: 下載
   label_duplicate: 重複
   label_duplicated_by: 標示重複者
   label_duplicates: 重複
@@ -4326,46 +4220,29 @@ zh-TW:
   label_edit_x: 編輯：%{x}
   label_empty_element: "(空)"
   label_enable_multi_select: 取用複選
-  label_enabled_project_activities: 啟用的工時紀錄活動
-  label_enabled_project_custom_fields: 開啟客製欄位
-  label_enabled_project_modules: 啟用的模組
   label_end_date: 完成日期
-  label_end_to_end: 尾端到尾端
-  label_end_to_start: 尾端至開端
   label_enterprise: 企業
   label_enterprise_active_users: "%{current}/%{limit} 已預訂的活動使用者"
   label_enterprise_edition: 企業版
   label_enterprise_support: 企業版支援
   label_enumeration_new: 新增「列舉」
-  label_enumeration_value: 列舉
-  label_enumerations: 列舉
-  label_environment: 環境
   label_equals: 是
   label_equals_with_descendants: 任何子項目
   label_estimates_and_progress: 預估和進度
   label_everywhere: 全部
   label_example: 範例
-  label_expand: 展開
   label_expanded_click_to_collapse: 已展開。按一下可收合
   label_experimental: 實驗性
   label_export_plural: 匯出
   label_export_to: 也可匯出成
   label_external_links: 外部連結
-  label_f_hour: "%{value} 小時"
   label_f_hour_plural: "%{value} 個小時"
   label_favorite: 收藏
-  label_feed_plural: 串流
-  label_feeds_access_key: RSS 金鑰
-  label_feeds_access_key_created_on: RSS 金鑰在 %{value} 前已建立
-  label_feeds_access_key_type: RSS訂閱
   label_file: 檔案
-  label_file_plural: 檔案
-  label_filter: 篩選條件
   label_filter_add: 新增條件
   label_filter_any_name_attribute: 名稱屬性
   label_filter_by_column: 依 %{column} 篩選
   label_filter_plural: 篩選器
-  label_filters_toggle: 顯示/隱藏篩選條件
   label_float: 浮點數
   label_folder: 資料夾
   label_follows: 後續於
@@ -4373,14 +4250,9 @@ zh-TW:
   label_formula: 公式
   label_forum_new: 新增討論區
   label_forum_plural: 討論區
-  label_forum_sticky: 釘選
-  label_forums_locked: 停用
   label_function_plural: 函式
-  label_gantt_chart: 甘特圖
   label_gantt_chart_plural: 甘特圖
   label_general: 一般
-  label_generate_key: 產生一個金鑰
-  label_git_path: ".git 目錄的路徑"
   label_global: 全域設定
   label_global_modules: 全域模組
   label_global_roles: 全域角色
@@ -4394,22 +4266,12 @@ zh-TW:
   label_group_new: 新增群組
   label_group_plural: 群組
   label_help: 説明
-  label_here: 這裡
-  label_hide: 隱藏
   label_hierarchy: 階層
   label_hierarchy_leaf: 頁面結構頁
   label_history: 歷史
   label_home: 首頁
   label_i_am_member: 我是成員
-  label_ical_access_key_description: iCalendar令牌"%{token_name}" 為"%{calendar_name}" 屬於 "%{project_name}"
-  label_ical_access_key_generation_hint: 訂閱日曆時自動生成的。
-  label_ical_access_key_latest: 最新
-  label_ical_access_key_not_present: iCalendar 令牌(Token) 不存在。
-  label_ical_access_key_revoke: 撤銷
-  label_ical_access_key_type: 'iCalendar '
   label_identifier: 識別碼
-  label_ifc_model_plural: Ifc 模型
-  label_ifc_viewer: Ifc 查看器
   label_import: 匯入
   label_in: 在
   label_in_less_than: 少於
@@ -4420,7 +4282,6 @@ zh-TW:
   label_includes: 包括
   label_incoming_emails: 接收到的電子郵件
   label_incomplete: 未完成
-  label_index_by_date: 按日期索引
   label_index_by_title: 按標題索引
   label_information: 資訊
   label_information_plural: 資訊
@@ -4433,28 +4294,16 @@ zh-TW:
   label_internal: 內部
   label_introduction_video: 入門影片
   label_invalid_file_type: 不支援此檔案類型。
-  label_invitation: 邀請
   label_invite_user: 邀請使用者
   label_jira_import: Jira Migrator
   label_journal: 日誌
-  label_journal_diff: 內容對比
-  label_jump_to_a_project: 前往一個專案...
   label_keyword_plural: 關鍵字
   label_label_plural: 標籤
-  label_language: 語言
   label_languages: 語言
-  label_last_activity: 最後的活動
   label_last_change_on: 最後一次更改在
-  label_last_changes: 最近 %{count} 的變更
-  label_last_login: 上次登入時間
-  label_last_month: 上個月
-  label_last_n_days: 最近 %{count} 天
   label_last_week: 上週
-  label_latest_revision: 最新版本
-  label_latest_revision_plural: 最新版本
   label_ldap_auth_source_new: 新增LDAP 連線
   label_ldap_auth_source_plural: LDAP 連線
-  label_ldap_authentication: LDAP 認證
   label_learn_more: 了解更多
   label_less_or_equal: "<="
   label_less_than_ago: 幾天內
@@ -4466,7 +4315,6 @@ zh-TW:
   label_locale_based: 使用使用者語系的預設值
   label_lock_user: 鎖定使用者
   label_locked: 鎖定
-  label_logged_as: 登入為
   label_login: 登入
   label_logout: 登出
   label_main_menu: 側邊選單
@@ -4476,16 +4324,12 @@ zh-TW:
   label_managed_repositories_vendor: 已管理的 %{vendor} 版本庫
   label_mapping_for: 對應為： %{attribute}
   label_markdown_version: Markdown 版本
-  label_max_size: 最大容量
   label_me: 我
   label_member_all_admin: "(所有角色都由管理員狀態決定)"
-  label_member_new: 新成員
   label_member_of_group: 群組成員
   label_member_of_project: 專案成員
   label_member_plural: 成員
-  label_membership_added: 成員已新增
   label_membership_plural: 成員資格
-  label_membership_updated: 成員更新
   label_menu: 選單
   label_menu_badge:
     alpha: 開發版本
@@ -4495,29 +4339,18 @@ zh-TW:
   label_message: 訊息
   label_message_last: 最後訊息
   label_message_plural: 訊息
-  label_message_posted: 訊息已新增
   label_minute_plural: 分鐘
-  label_missing_api_access_key: 遺失 API 金鑰
-  label_missing_feeds_access_key: 遺失 RSS訂閱 金鑰
   label_missing_or_hidden_custom_option: "(缺少值或缺少訪問權限)"
-  label_modification: "%{count} 個變更"
   label_modified: 已修改
   label_module_plural: 模組
-  label_modules: 模組
-  label_modules_and_plugins: 模組與外掛
   label_month: 月
-  label_months_from: 從幾個月
   label_more: 更多
   label_more_information: 更多資訊
   label_more_than_ago: 超過幾天
   label_move_column_left: 欄位左移
   label_move_column_right: 欄位右移
-  label_move_work_package: 移動任務
   label_my_account: 帳號設定
-  label_my_account_data: 我的帳號資料
   label_my_activity: 我的活動紀錄
-  label_my_avatar: 我的大頭貼
-  label_my_queries: 我的自訂查詢
   label_my_security: 安全性
   label_my_time: 我的時間
   label_name: 名稱
@@ -4525,14 +4358,10 @@ zh-TW:
   label_new: 新增
   label_new_features: 新功能
   label_new_statuses_allowed: 允許的新狀態
-  label_news_added: 有最新消息
-  label_news_comment_added: "「最新消息」有新留言"
   label_news_edit: 編輯消息
-  label_news_latest: 最新消息
   label_news_new: 增加消息
   label_news_plural: 最新消息
   label_news_singular: 最新消息
-  label_news_view_all: 檢視所有新聞
   label_next: 下一頁
   label_next_day: 下一天
   label_next_month: 下個月
@@ -4548,8 +4377,6 @@ zh-TW:
   label_no_time: 無時間追蹤
   label_nobody: 沒有人
   label_non_working_days: 可用性行事曆
-  label_non_working_days_summary: 摘要
-  label_non_working_days_with_count: 非工作日（%{count}）
   label_non_working_times_summary: "%{year} 年摘要"
   label_non_working_times_with_count: "%{year} 年休假（%{count}）"
   label_none: 無
@@ -4565,7 +4392,6 @@ zh-TW:
   label_open: 開啟中
   label_open_menu: 開啟選單
   label_open_work_packages: 未結（待辦 + 進行中）
-  label_open_work_packages_plural: 開啟中
   label_openproject_website: OpenProject 網站
   label_operator_all: 全部
   label_operator_equals_all: 包含
@@ -4573,7 +4399,6 @@ zh-TW:
   label_operator_none: 無
   label_operator_plural: 運算子
   label_operator_shared_with_user_any: 任何
-  label_optional_description: 說明
   label_options: 選項
   label_other: 其他
   label_overall_activity: 全部活動
@@ -4592,24 +4417,19 @@ zh-TW:
   label_password_rule_special: 特殊字元
   label_password_rule_uppercase: 大寫
   label_past: 過去
-  label_path_encoding: 路徑編碼
   label_people: 人員
   label_per_page: 每頁：
   label_percent_complete: "(%)完成"
   label_permissions: 權限
   label_permissions_report: 權限列表
-  label_personalize_page: 個人化本頁
   label_placeholder_user_new: 新的佔位符使用者
   label_placeholder_user_plural: 佔位符使用者
-  label_planning: 計劃中
-  label_please_login: 請登入
   label_plugins: 擴充套件
   label_portfolio: 專案組合
   label_portfolio_new: 新投資組合
   label_portfolio_plural: 專案組合
   label_precedes: 之前
   label_preferences: 喜好設定
-  label_preview: 預覽
   label_preview_not_available: 無法提供預覽
   label_previous: 上一個
   label_previous_day: 前一天
@@ -4630,60 +4450,39 @@ zh-TW:
   label_project_attribute_manage_link: 管理專案屬性
   label_project_attribute_plural: 專案屬性
   label_project_attributes_plural: 專案屬性
-  label_project_attributes_settings: 專案屬性設置
   label_project_copy_notifications: 在專案複製期間發送電子郵件通知
-  label_project_count: 專案總數
-  label_project_custom_field_plural: 專案屬性
-  label_project_default_type: 允許空類型
-  label_project_hide_details: 隱藏專案詳細資訊
   label_project_hierarchy: 專案結構
-  label_project_identifier: 專案識別碼
   label_project_initiation_export_pdf: 將 %{project_creation_name} 匯出為 PDF
-  label_project_latest: 最新的專案
   label_project_life_cycle: 專案生命週期
   label_project_list_plural: 專案列表
   label_project_mappings: 專案
   label_project_new: 新增專案
   label_project_plural: 專案
   label_project_settings: 專案設定
-  label_project_show_details: 顯示專案詳細資訊
   label_project_storage_plural: 文件儲存空間
   label_project_storage_project_folder: 文件存儲區：專案文件夾
   label_project_view_all: 檢視所有專案
   label_projects_disk_usage_information: "%{count} 專案，使用 %{used_disk_space} 磁碟空間"
   label_projects_menu: 專案
-  label_public_projects: 公開專案
   label_punctuation: 標點符號
-  label_query_new: 新增查詢
-  label_query_plural: 自訂查詢
-  label_read: 讀取...
   label_read_documentation: 閱讀文件
   label_register: 建立新帳號
-  label_register_with_developer: 註冊成開發者
-  label_registered_on: 註冊在
   label_related_work_packages: 相關的任務
   label_relates: 相關於
   label_relates_to: 相關於
   label_relation_actions: 關聯動作
   label_relation_delete: 刪除關聯
   label_relation_edit: 編輯關聯
-  label_relation_new: 新增關聯
   label_release_notes: 發行說明
   label_remaining_work: 剩餘工作
   label_remove_column: 移除欄位
-  label_remove_columns: 移除所選欄
   label_renamed: 重新命名
   label_reply_plural: 回覆
-  label_report: 報表
   label_report_bug: 回報錯誤
   label_report_plural: 報表
   label_reported_work_packages: 相關的任務
-  label_reporting: 報表
-  label_reporting_plural: 報表
   label_repository: 版本庫
   label_repository_plural: 儲存庫
-  label_repository_remove: 移除儲存庫
-  label_repository_root: 版本庫根目錄
   label_request_submission: 要求提交
   label_required: 必要
   label_required_disk_storage: 所使用的磁碟空間
@@ -4695,8 +4494,6 @@ zh-TW:
   label_revision_plural: 修訂
   label_roadmap: 藍圖
   label_roadmap_due_in: "%{value} 截止"
-  label_roadmap_edit: 編輯藍圖 %{name}
-  label_roadmap_no_work_packages: 此版本沒有任務
   label_roadmap_overdue: "%{value} 逾期"
   label_role_and_permissions: 角色與權限
   label_role_grantable: 可授予的角色
@@ -4706,7 +4503,6 @@ zh-TW:
   label_role_search: 為新成員分配角色
   label_role_type: 類型
   label_schedule_and_availability: 排程與可用性
-  label_scm: SCM
   label_scroll_left: 向左捲動
   label_scroll_right: 向右捲動
   label_search: 搜尋
@@ -4735,8 +4531,6 @@ zh-TW:
   label_sorted_by: 以 %{value} 排序
   label_spent_time: 工時
   label_stack: 堆疊
-  label_start_to_end: 開始到結束
-  label_start_to_start: 開始到開始
   label_starts_with: 開頭為
   label_statistics: 統計
   label_status: 狀態
@@ -4751,23 +4545,17 @@ zh-TW:
   label_subproject: 子專案
   label_subproject_add: 新增子專案
   label_subproject_plural: 子專案
-  label_subtask_plural: 子任務
   label_summary: 總覽
   label_system: 系統
   label_system_or_language_default: 使用系統或依語言的預設值
   label_system_settings: 系統設置
-  label_system_storage: 儲存空間資訊
   label_table_of_contents: 目錄
   label_tag: 標記
-  label_team_planner: 團隊規劃
   label_template: 模板
   label_templates: 範本
   label_text: 長文字
-  label_this_month: 本月
   label_this_week: 本週
-  label_this_year: 今年
   label_time: 時間
-  label_time_entry_activity_plural: 工時活動
   label_time_entry_plural: 工時
   label_timer_since: 從 %{time}開始
   label_title: 標題
@@ -4777,7 +4565,6 @@ zh-TW:
   label_today_as_due_date: 選擇今天為完成日期。
   label_today_as_start_date: 選擇今天為開始日期。
   label_today_capitalized: 今天
-  label_token_version: 令牌(Token)版本
   label_top_menu: 頂層選單
   label_topic_plural: 主題
   label_total: 全部
@@ -4786,14 +4573,10 @@ zh-TW:
   label_total_user_non_working_times: 個人非工作日
   label_type_new: 新類型
   label_type_plural: 類型
-  label_ui: 使用者介面
   label_upcoming: 即將到來
   label_updated_time: "%{value}前更新"
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: 由%{author}於%{age}前更新
   label_upgrade_guides: 升級教學
-  label_used_by: 使用者
-  label_used_by_types: 被類別使用中
   label_used_in_projects: 被專案使用中
   label_user_activity_html: "%{value} 的活動"
   label_user_and_permission: 使用者與權限
@@ -4823,47 +4606,29 @@ zh-TW:
   label_view_all_revisions: 檢視所有修訂
   label_view_diff: 檢視差異
   label_view_mode_switcher: 變更檢視
-  label_view_revisions: 檢視修訂
-  label_view_x: 檢視：%{x}
-  label_watched_work_packages: 監看的任務
   label_week: 週
   label_weighted_item_list: 加權清單
   label_what_is_this: 這是什麼？
   label_widget_new: 新增小工具
-  label_wiki_content_added: 新增維基頁面
-  label_wiki_content_updated: 維基頁面有更新
   label_wiki_dont_show_menu_item: 不要在專案導覽呈現這個 wiki 頁面
-  label_wiki_edit: Wiki 編輯
   label_wiki_edit_plural: Wiki 編輯
-  label_wiki_navigation: Wiki 導覽
-  label_wiki_page_attachments: Wiki 頁面附件
   label_wiki_page_id: Wiki 頁面 ID
   label_wiki_page_plural: 維基頁面
   label_wiki_page_versions: Wiki 頁面版本
-  label_wiki_show_index_page_link: 顯示子功能表 '表格內容'
   label_wiki_show_menu_item: 在專案導覽中以子功能表呈現
-  label_wiki_show_new_page_link: 顯示子功能表 '新增子頁面'
-  label_wiki_start: 開始頁面
   label_wiki_toc: 目錄
   label_wiki_toc_empty: 目錄不存在，因為沒有任何標題。
   label_with_criteria: 符合條件
   label_without_criteria: 不符合條件
   label_work: 工時
   label_work_package: 任務
-  label_work_package_attachments: 任務附件
   label_work_package_category_new: 新增類別
   label_work_package_category_plural: 任務類別
   label_work_package_comments: 任務留言
-  label_work_package_edit: 編輯任務 %{name}
-  label_work_package_hierarchy: 任務層級
   label_work_package_new: 新增任務
   label_work_package_plural: 任務
   label_work_package_status_new: 新狀態
-  label_work_package_status_plural: 任務狀態
-  label_work_package_tracking: 任務追蹤
   label_work_package_types: 任務類型
-  label_work_package_view_all: 檢視所有任務
-  label_workflow: 工作流程
   label_workflow_copy: 複製工作流程
   label_workflow_plural: 工作流程
   label_workflow_summary: 工作流程摘要
@@ -4999,7 +4764,6 @@ zh-TW:
       failure: 無法儲存修改過的清單： %{errors}
       success: 已儲存修改後的清單
   macro_execution_error: 執行巨集 (%{macro_name}) 錯誤
-  macro_unavailable: 巨集 "%{macro_name}" 無法顯示
   macro_unknown: 未知或不支援的巨集。
   macros:
     create_work_package_link:
@@ -5105,12 +4869,10 @@ zh-TW:
   mail_body_account_information_external: 您可以使用您的帳號 %{value} 登錄。
   mail_body_backup_ready: 您請求的備份已就緒。您可以在此處下載：
   mail_body_backup_ready_incomplete: "%{file_count} 無法讀取，已從此備份中排除。下載的封存檔名稱加上了「-incomplete」後綴，表示缺少部分附件。\n"
-  mail_body_backup_token_info: 之前的令牌(Token)不再有效。
   mail_body_backup_token_reset_admin_info: 用戶“%{user}”的備份令牌(Token)已重置。
   mail_body_backup_token_reset_user_info: 您備份用令牌(Token)已重置。
   mail_body_backup_token_warning: 如果不是您在操作，請立即登錄 OpenProject 並重置。
   mail_body_backup_waiting_period: 新令牌(Token)將在 %{hours} 小時後啓用。
-  mail_body_group_reminder: "%{count} 個分配給群組 “%{group}”的工作(包) 將在 %{days} 天後到期："
   mail_body_incoming_email_error: 無法處理您發送給 OpenProject 的電子郵件。
   mail_body_incoming_email_error_in_reply_to: "%{from_email} 在 %{received_at} 撰寫"
   mail_body_incoming_email_error_logs: 日誌
@@ -5125,7 +4887,6 @@ zh-TW:
     <br />
     如果您有任何其他問題，請查閱我們的文件 (%{documentation_link}) 或聯繫您的管理員。
   mail_body_register_user: 親 %{name}，
-  mail_body_reminder: "%{count} 個指派給您的任務將在 %{days} 天後到期："
   mail_body_wiki_page_added: Wiki 頁面 '%{id}' 已經被 %{author} 新增
   mail_body_wiki_page_updated: Wiki 頁面 '%{id}' 已經被 %{author} 更新
   mail_member_added_project:
@@ -5467,8 +5228,6 @@ zh-TW:
   noscript_learn_more: 了解更多
   note: 注意
   note_password_login_disabled_link: 密碼登入已透過[設定](configuration_url)停用。
-  nothing_to_preview: 沒有內容可預覽
-  notice_accessibility_mode: 可以在您的 [帳戶設定](url) 中啟用輔助功能模式。
   notice_account_activated: 您的帳號已被啟用。您現在可以登入。
   notice_account_already_activated: 這個帳號已經被啟用
   notice_account_invalid_credentials: 不正確的使用者或密碼
@@ -5483,7 +5242,6 @@ zh-TW:
   notice_account_pending: 您的帳號已建立，現在正在等待管理員核准。
   notice_account_register_done: 帳號已成功建立。欲啟用您的帳號，請點擊通過電子郵件發送給你的連結。
   notice_account_registered_and_logged_in: 歡迎，您的帳號已被啟用。您現在已經登入了。
-  notice_account_unknown_email: 未知的使用者
   notice_account_update_failed: 無法儲存帳戶設置。請檢查您的帳戶頁面。
   notice_account_updated: 帳號更新成功。
   notice_account_wrong_password: 密碼錯誤
@@ -5500,8 +5258,6 @@ zh-TW:
   notice_deletion_scheduled: 已安排排程進行刪除。
   notice_email_error: 傳送郵件 (%{value}) 的時候發生錯誤
   notice_email_sent: 一封郵件被傳送給 %{value}
-  notice_failed_to_save_members: '無法保存成員: %{errors}。'
-  notice_failed_to_save_work_packages: "%{total} 個選取的任務中的 %{count} 儲存失敗: %{ids}。"
   notice_file_not_found: 您試圖存取的頁面不存在或已被移除。
   notice_forced_logout: 由於超過 %{ttl_time} 分鐘沒有操作，您已被自動登出。
   notice_internal_server_error: 你試圖前往的頁面發生一個錯誤。如果你一直遇到問題，請聯絡你的 %{app_title} 管理員以得到協助！
@@ -5513,7 +5269,6 @@ zh-TW:
   notice_locking_conflict_warning: 本頁面已由他人更新。為了不遺失您的編輯內容，請複製到本機，然後再重新載入以檢視更新的版本。
   notice_logged_out: 您已登出
   notice_member_added: 新增 %{name} 至專案
-  notice_member_deleted: "%{user} 已經從專案移除並刪除了"
   notice_member_removed: "%{user} 已從專案移除"
   notice_members_added: 已加入了 %{number} 個用戶至專案中
   notice_no_principals_found: 沒有找到結果
@@ -5525,7 +5280,6 @@ zh-TW:
     找到 %{number} 條結果。
      Tab鍵以轉到第一條結果。
   notice_principals_found_single: "有一個結果。 \n Tab鍵轉到該結果。"
-  notice_project_not_deleted: 專案沒有被刪除
   notice_project_not_found: 未找到專案。
   notice_requires_enterprise_token: 企業識別碼遺失或不允許存取此頁面。
   notice_smtp_address_unsafe_env_hint: SMTP 位址 %{address} 不安全。請使用 %{env_name} 環境變數將其加入白名單。
@@ -6013,7 +5767,6 @@ zh-TW:
       archived: 已封存的專案組合
       favorited: 最愛的專案組合
       my: 我的專案組合
-  present_access_key_value: 您的 %{key_name} 是 %{value}
   priorities:
     edit:
       priority_color_text: |
@@ -6556,7 +6309,6 @@ zh-TW:
   scheduling:
     automatic: 設定為自動
     manual: 設定為手動
-  search_input_placeholder: 搜尋 ...
   setting_accessibility_mode_for_anonymous: 啟用匿名使用者存取模式
   setting_activity_days_default: 專案活動顯示的天數
   setting_after_first_login_redirect_url: 首次登入重新導向
@@ -7155,15 +6907,11 @@ zh-TW:
     array:
       sentence_connector: 和
       skip_last_comma: 否
-  text_access_token_hint: 存取令牌(Token)讓你能夠允許外部程式存取專案內的資源。
   text_analyze: '進一步分析: %{subject}'
   text_are_you_sure: 是否確定？
-  text_are_you_sure_continue: 你要繼續嗎?
-  text_are_you_sure_with_children: 刪除任務以及所有子任務？
   text_are_you_sure_with_project_custom_fields: 刪除該屬性也會刪除其在所有項目中的值。您確定要這樣做嗎？
   text_are_you_sure_with_project_life_cycle_step: 刪除此階段也會刪除其在所有專案中的使用。您確定要這麼做？
   text_assign_to_project: 分配給專案
-  text_caracters_maximum: 最多 %{count} 個字元。
   text_caracters_minimum: 必須至少 %{count} 個字元長。
   text_comma_separated: 允許多個值 (逗號分隔)。
   text_comment_wiki_page: Wiki 頁面（%{page}）的評論
@@ -7188,22 +6936,14 @@ zh-TW:
   text_custom_export_logo_instructions: '這是出現在 PDF 匯出中的Logo。 它必須是 PNG 或 JPEG 影像檔。 建議在透明或白色背景上使用黑色或彩色標誌。
 
     '
-  text_custom_favicon_instructions: '這是顯示在您的瀏覽器視窗/標籤頁的標題旁邊的小圖示。它必需要是 32px X 32px 大小背景透明的 PNG 圖像檔。
-
-    '
   text_custom_field_hint_activate_per_project: '當使用客製欄位：請留意欄位需要依專案個別啟用。
 
     '
   text_custom_field_hint_activate_per_project_and_type: '客製欄位需要各別被任務類別和專案啟用。
 
     '
-  text_custom_field_possible_values_info: 每個值一行
-  text_custom_touch_icon_instructions: '這個圖示將會顯示在您的手機或平板的主畫面中。它必須是 180px X 180px 大小的 PNG 圖檔。請確保圖片的背景不是透明的，否則在 iOS 上會看起來很醜。
-
-    '
   text_database_allows_tsv: 資料庫允許 TSVector (非必要)
   text_default_administrator_account_changed: 預設管理者帳號已更改
-  text_default_encoding: '預設值: UTF-8'
   text_destroy: 刪除
   text_destroy_what_to_do: 您想要做什麼？
   text_destroy_with_associated: 要刪除的任務還關聯了其他物件。這些物件的類型如下：
@@ -7218,19 +6958,14 @@ zh-TW:
   text_form_configuration: '您可以自訂哪些欄位將會顯示在任務表單中。您可以自由的群組化這些欄位來符合您的需求。
 
     '
-  text_form_configuration_required_attribute: 以標示為必須的屬性將會永遠顯示
   text_formatting:
     image_link: 圖片：%{name}
     markdown: Markdown
     plain: 純文字
-  text_git_repo_example: 部分和本機存放區 (例如 /gitrepo, c:\ gitrepo)
   text_hint_date_format: 輸入格式為 YYYY-MM-DD 的日期。其他格式可能會被更改為無效的日期。
   text_hint_disable_with_0: '注意: 0 表示停用'
-  text_hours_between: 在 %{min} 到 %{max} 小時。
-  text_journal_added: "%{label} %{value} 已增加"
   text_journal_attachment_added: 新增附件「%{label} %{value} 」
   text_journal_attachment_deleted: "%{label} %{old} 已從附件移除"
-  text_journal_changed_no_detail: "%{label} 已更新"
   text_journal_changed_plain: "%{label} 從 %{old} %{linebreak} 改為 %{new}"
   text_journal_changed_with_diff: "%{label} 已改變 (%{link})"
   text_journal_deleted: "%{label}已刪除 (%{old})"
@@ -7245,34 +6980,17 @@ zh-TW:
   text_journal_set_to: "%{label} 設定為 %{value}"
   text_journal_set_with_diff: "%{label} 設定 (%{link})"
   text_latest_note: '最新的留言是: %{note}'
-  text_length_between: 長度須介於 %{min} 至 %{max} 個字元
   text_line_separated: 可多行(每行一個值)。
-  text_load_default_configuration: 載入預設組態
   text_markdown_login_required: 請登入或傳送 X-OpenProject-API-Key 標頭以讀取此文件。
-  text_no_access_tokens_configurable: 沒有存取令牌(Token)可以被設定。
-  text_no_configuration_data: |-
-    角色，類型，任務狀態與工作流程都尚未設定。
-    強烈建議先載入預設值，然後再修改它們。
   text_no_notes: 這個任務沒有留言。
   text_no_roles_defined: 沒有定義的角色
   text_notice_security_badge_displayed_html: '注：如果啓用，這會在 <a href="%{information_panel_path}">%{information_panel_label}</a> 管理面板中和首頁上顯示一個包含您的安裝狀態的徽章。徽章僅向管理員顯示。<br/>徽章將根據官方的 OpenProject 版本數據庫檢查您當前的 OpenProject 版本，提醒您是否存在任何更新或已知漏洞。如需詳細瞭解檢查可以提供哪些信息，需要哪些數據來提供可用更新，以及如何禁用此檢查，請訪問<a href="%{more_info_url}">配置文檔</a>。
 
     '
   text_notice_too_many_values_are_inperformant: '注意: 每頁顯示超過100個項目會增加頁面載入時間。'
-  text_own_membership_delete_confirmation: |-
-    您將要刪除部分或全部權限, 之後可能無法再編輯此專案。
-    是否要繼續？
   text_permanent_delete_confirmation_checkbox_label: 我了解此刪除動作無法復原。
   text_permanent_remove_confirmation_checkbox_label: 我了解此移除動作無法復原。
-  text_plugin_assets_writable: Plugin 資產目錄可寫
-  text_powered_by: 由 %{link} 提供
-  text_project_custom_field_html: '企業版將為項目的自定義字段添加以下其他附加組件：<br> <ul> <li><b>在項目列表中添加項目自定義字段，以創建項目組合視圖</b></li> </ul>
-
-    '
   text_project_identifier_description: 專案識別碼會加在所有任務 ID 之前。例如識別碼為「PROJ」時，任務識別碼將是「PROJ-12」或「PROJ-246」。
-  text_project_identifier_format: 必須以小寫字母開頭。只能使用小寫字母（a-z）、數字、連字號與底線。
-  text_project_identifier_handle_format: 必須以字母開頭，且只能包含大寫字母、數字與底線（最多 10 個字元）。
-  text_project_identifier_info: 僅允許小寫字母(a-z)、數字、破折號(-) 及底線(_)，且必須以小寫字母開頭。
   text_project_identifier_url_description: 專案識別碼會包含在專案的 URL 中。
   text_reassign: 重新指派到任務：
   text_regexp_multiline: 這個正規表達式套用在多行模式。 e.g., ^---\s+
@@ -7284,34 +7002,21 @@ zh-TW:
   text_status_changed_by_changeset: 已套用至變更列表 %{value} 中。
   text_table_difference_description: 此表格展示了單個%{entries}。您可以先選擇複選框，再點擊表格下方的按鈕來比較兩項之間的差異。
   text_time_logged_by_changeset: 已套用至變更列表 %{value} 中。
-  text_tip_work_package_begin_day: 這一天開始的任務
-  text_tip_work_package_begin_end_day: 這一天開始並結束的任務
-  text_tip_work_package_end_day: 這一天結束的任務
-  text_type_no_workflow: 這個類型沒有定義工作流程
-  text_unallowed_characters: 不允許的字元
   text_user_invited: 這個使用者已經被邀請而且正在等待註冊。
   text_user_wrote: "%{value} 寫道："
-  text_warn_on_leaving_unsaved: 若離開當前頁面，將遺失此任務未儲存的內容。
-  text_wiki_destroy_confirmation: 您是否確定要刪除此 wiki 和它所有的內容？
   text_wiki_page_comment_caption: 這只會顯示在 Wiki 歷程中。
   text_wiki_page_comment_placeholder: 有做任何變更嗎？新增註解
   text_wiki_page_destroy_children: 刪除子頁面和所有他們的派生頁面
   text_wiki_page_destroy_question: 此頁有 %{descendants} 子頁面和派生頁面。您想進行何種操作？
   text_wiki_page_nullify_children: 保持子頁面作為根頁面
   text_wiki_page_reassign_children: 將子頁面移到一個父頁面下
-  text_work_package_added: "%{author} 報告了任務 %{id}。"
   text_work_package_category_destroy_assignments: 刪除類別分配
   text_work_package_category_destroy_question: 一些任務(%{count})被分配給此類別。你想要做什麼？
   text_work_package_category_reassign_to: 重新分配任務到這個類別
-  text_work_package_updated: "%{author} 更新了任務 %{id}。"
   text_work_package_watcher_added: 您已被 %{watcher_changer} 加入為任務 %{id} 的關注者。
   text_work_package_watcher_removed: 您已被 %{watcher_changer} 從任務 %{id} 的關注者名單中移除。
-  text_work_packages_destroy_confirmation: 你確定要刪除選定的任務嗎？
   text_work_packages_ref_in_commit_messages: 在提交訊息中參考並修正任務
-  text_workflow_edit: 選擇角色與類型以編輯對應的工作流程
   text_wrote: 寫
-  text_zoom_in: 放大
-  text_zoom_out: 縮小
   themes:
     dark: 深色主題
     light: 白色主題
@@ -7332,7 +7037,6 @@ zh-TW:
     show: 顯示時間
     start: 從
   title_enterprise_upgrade: 升級以增加更多使用者。
-  title_remove_and_delete_user: 從專案移除已被邀請的使用者別且刪除他/她
   toggle_switch:
     label_off: 關閉
     label_on: 開啟
@@ -7980,7 +7684,6 @@ zh-TW:
       no_results_title_text: 目前沒有分配給此版本的任務。
       work_packages_in_archived_projects: 此版本與已封存的專案共享，而這些專案仍有指派至該版本的任務。這些任務會被計算在內，但不會出現在關聯檢視中。
   warning: 警告
-  warning_attachments_not_saved: 無法儲存 %{count} 檔。
   warning_bar:
     hostname_mismatch:
       text_html: '您的應用程序正在運行，並且主機名設置為 <code>%{set_hostname}</code>，但請求是 <code>%{actual_hostname}</code>。這將導致錯誤！轉到<a href="%{setting_path}">系統設置</a>並更改“主機名”設置以糾正。
@@ -7995,7 +7698,6 @@ zh-TW:
   warning_imminent_user_limit_html: '您邀請的使用者超過目前方案支援的數量。受邀的使用者可能無法加入您的 OpenProject 環境。請[升級您的方案](upgrade_url)或封鎖現有使用者，讓受邀及已註冊的使用者能夠加入。
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     帳號啟用 email 已經逾期。我們已經寄了一封新的 email 至您的 %{email}。
     請點擊 email 內的連結來啟用您的帳號。
@@ -8015,7 +7717,6 @@ zh-TW:
     page_not_editable_index: 本頁不存在,重新導至wiki目錄頁。
     print_hint: 這將以不帶任何導航欄的方式列印此維基頁面的內容。
   wiki_menu_item_delete_not_permitted: 無法刪除 wiki 頁面的唯一 wiki 功能表項目。
-  wiki_menu_item_for: Wikipage "%{title}" 的功能表項目
   wiki_menu_item_new_main_item_explanation: '您正在刪除 wiki 唯一的主功能表項目。現在, 您必須選擇一個 wiki 頁面, 該網頁將生成一個新的主專案。要刪除 wiki, 可以由專案管理員停用 wiki 模組。
 
     '

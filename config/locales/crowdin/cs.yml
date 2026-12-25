@@ -3140,11 +3140,9 @@ cs:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Přidat člena
-  button_add_menu_entry: Přidat položku menu
   button_add_non_working_time: Volno
   button_add_sub_item: Přidat podpoložku
   button_add_sub_value: Add sub-value
-  button_add_watcher: Přidat sledující
   button_all_filters: Všechny filtry
   button_annotate: Komentovat
   button_apply: Použít
@@ -3158,12 +3156,10 @@ cs:
   button_change_password: Změnit heslo
   button_check_all: Zaškrtnout vše
   button_clear: Vyčistit
-  button_click_to_reveal: Kliknutím zobrazíte
   button_close: Zavřít
   button_collapse_all: Sbalit vše
   button_complete: Complete
   button_configure: Přizpůsobit
-  button_configure_menu_entry: Konfigurace položky menu
   button_confirm: Confirm
   button_continue: Pokračovat
   button_copy: Kopírovat
@@ -3174,9 +3170,7 @@ cs:
   button_decline: Zamítnout
   button_delete: Odstranit
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Odstranit položku menu
   button_delete_permanently: Trvale odstranit
-  button_delete_watcher: Odstranit sledujícího %{name}
   button_disable: Zakázat
   button_download: Stáhnout
   button_download_item: Download %{item}
@@ -3189,10 +3183,7 @@ cs:
   button_enable: Povolit
   button_expand_all: Rozbalit vše
   button_favorite: Přidat k oblíbeným
-  button_filter: Filtr
   button_finish_setup: Dokončit nastavení
-  button_generate: Generovat
-  button_list: Seznam
   button_lock: Zámek
   button_login: Přihlásit se
   button_manage_menu_entry: Konfigurace položky menu
@@ -3202,7 +3193,6 @@ cs:
   button_next: Next
   button_print: Tisk
   button_publish: Zveřejnit
-  button_quote: Citovat
   button_remove: Odstranit
   button_remove_member: Odebrat člena
   button_remove_member_and_shares: Odstranění člena a sdílení
@@ -3220,7 +3210,6 @@ cs:
   button_rollback: Obnovit tuto verzi
   button_save: Uložit
   button_save_as: Uložit jako
-  button_save_back: Uložit a odejít
   button_select: Vybrat
   button_set_reminder: Nastavit připomenutí
   button_show: Zobrazit
@@ -3236,7 +3225,6 @@ cs:
   button_unwatch: Přestat sledovat
   button_update: Aktualizovat
   button_upgrade: Upgradovat
-  button_upload: Nahrát
   button_view: Zobrazit
   button_view_shared_work_packages: Zobrazit všechny sdílené pracovní balíčky
   button_watch: Sledovat
@@ -3754,13 +3742,6 @@ cs:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: Uživatel je již v oddělení
-  description_active: Aktivní?
-  description_attachment_toggle: Zobrazit/skrýt přílohy
-  description_autocomplete: 'Toto pole používá automatické dokončování. Při psaní názvu pracovního balíčku obdržíte seznam možných kandidátů. Vyberte si jeden pomocí šipky nahoru a šipky dolů a vyberte jej pomocí záložky nebo vstupu. Případně můžete zadat číslo pracovního balíčku přímo.
-
-    '
-  description_available_columns: Dostupné sloupce
-  description_category_reassign: Zvolte kategorii
   description_choose_project: Projekty
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3769,24 +3750,9 @@ cs:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Jste zde: '
-  description_date_from: Zadejte počáteční datum
-  description_date_to: Zadejte datum ukončení
-  description_enter_number: Zadejte číslo
-  description_enter_text: Zadejte text
   description_filter: Filtr
-  description_filter_toggle: Zobrazit/skrýt filtr
   description_message_content: Obsah zprávy
   description_my_project: Jste člen
-  description_notes: Poznámky
-  description_parent_work_package: Nadřazený pracovní balíček aktuálního
-  description_project_scope: Rozsah vyhledávání
-  description_query_sort_criteria_attribute: Atribut třídění
-  description_query_sort_criteria_direction: Směr řazení
-  description_search: Vyhledávání
-  description_select_work_package: Vyberte pracovní balíček
-  description_selected_columns: Vybrané sloupce
-  description_sub_work_package: Dílčí pracovní balíček aktuálního
-  description_toc_toggle: Zobrazit/Skrýt obsah
   description_wiki_subpages_reassign: Vyberte si novou nadřízenou stránku
   direction: zleva doprava
   doorkeeper:
@@ -3991,9 +3957,7 @@ cs:
       title: Enterprise Trial
   enumeration_activities: Sledování času
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Priority pracovního balíčku
   error_attribute_not_highlightable: 'Atribut není zvýrazněn: %{attributes}'
   error_auth_source_sso_failed: Jednotné přihlášení (SSO) pro uživatele '%{value}' selhalo
@@ -4011,28 +3975,19 @@ cs:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Pracovní balíček v uzavřené verzi nemůže být znovu otevřen
   error_can_not_unarchive_project: 'Tento projekt nemůže být odarchivován: %{errors}'
-  error_check_user_and_role: Vyberte uživatele a roli.
   error_code: Chyba %{code}
-  error_color_could_not_be_saved: Barvu nelze uložit
   error_cookie_missing: OpenProject cookie chybí. Ujistěte se, že jsou soubory cookie povoleny, protože aplikace nebude správně fungovat.
-  error_custom_option_not_found: Nastavení neexistuje.
   error_enterprise_activation_user_limit: Váš účet nebyl aktivován (dosažen limit počtu uživatelů). Prosím obraťte se na správce pro získání přístupu.
   error_enterprise_plan_needed: K provedení této akce potřebujete podnikový plán %{plan}.
-  error_enterprise_token_invalid_domain: Enterprise Edice není aktivní. Doména Enterprise tokenu (%{actual}) neodpovídá hostiteli systému (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Nepodařilo se odstranit tento záznam.
   error_in_dependent: 'Chyba při pokusu o změnu závislého objektu: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Chyba při pokusu o vytvoření závislého objektu: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Neplatná vybraná hodnota.
   error_journal_attribute_not_present: Deník neobsahuje atribut %{attribute}.
-  error_menu_item_not_created: Nelze přidat položku menu
-  error_menu_item_not_saved: Menu item could not be saved
   error_migrations_are_pending: Vaše instalace OpenProject čeká na migraci databáze. Pravděpodobně jste při poslední aktualizaci zmeškali migrace. Pro správnou aktualizaci vaší instalace prosím zkontrolujte průvodce aktualizací.
   error_migrations_visit_upgrade_guides: Navštivte prosím naši dokumentaci průvodce aktualizací
   error_must_be_project_member: musí být členem projektu
-  error_no_default_work_package_status: Žádný výchozí stav pracovního balíčku není definovaný. Prosím zkontrolujte konfiguraci (v "Administrace -> Stav pracovního balíčku").
-  error_no_type_in_project: Neexistuje žádný typ provázaný s tímto projektem. Prosím zkontrolujte nastavení projektu.
   error_omniauth_invalid_auth: Ověřovací údaje vrácené od poskytovatele identity byly neplatné. Pro další pomoc kontaktujte svého správce.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Registrace prostřednictvím poskytovatele pro externí autentifikaci vypršela. Prosím zkuste to znova.
@@ -4054,7 +4009,6 @@ cs:
 
     '
   error_work_package_id_not_found: Pracovní balíček nebyl nalezen.
-  error_work_package_not_found_in_project: Pracovný balíček nebyl nalezen, nebo nepatří k tomuto projektu
   error_workflow_copy_source: Prosím, vyberte zdrojový typ nebo roli
   error_workflow_copy_target: Prosím, vyberte cílový(é) typ(y) a roli(e)
   errors:
@@ -4381,11 +4335,9 @@ cs:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: ","
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Ne
   general_text_Yes: Ano
   general_text_false: nepravda
@@ -4423,8 +4375,6 @@ cs:
       user_count: User count
     users:
       no_results_title_text: Momentálně nejsou žádní uživatelé součástí této skupiny.
-  gui_validation_error: 1 chyba
-  gui_validation_error_plural: "%{count} chyb"
   header:
     project_select_component:
       all_projects: Všechny projekty
@@ -4647,22 +4597,15 @@ cs:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Přístupnost
   label_account: Účet
   label_actions: Akce
   label_activate_user: Aktivovat uživatele
   label_active: Aktivní
-  label_active_in_new_projects: Aktivní v nových projektech
   label_activity: Aktivita
-  label_add_another_file: Přidat další soubor
   label_add_column: Add columns
-  label_add_columns: Přidat vybrané sloupce
   label_add_edit_translations: Přidat a upravit překlady
-  label_add_note: Přidat poznámku
   label_add_project: Add project
   label_add_projects: Přidat projekty
-  label_add_related_work_packages: Přidání souvisejících pracovních balíčků
-  label_add_subtask: Přidat podúkol
   label_added: přidáno
   label_added_by: Přidáno %{author}
   label_added_by_on: Přidáno %{author} na %{date}
@@ -4675,36 +4618,21 @@ cs:
   label_ago: dnů před
   label_all: vše
   label_all_open_wps: Všechny otevřené
-  label_all_time: celkový čas
   label_all_uppercase: Vše
-  label_all_words: Všechna slova
-  label_always_visible: Vždy zobrazovat
-  label_angular: AngularJS
   label_announcement: Oznámení
-  label_api_access_key: Přístupový klíč pro API
-  label_api_access_key_created_on: API přístupový klíč vytvořen před %{value}
   label_api_access_key_type: API
   label_api_doc: API dokumentace
-  label_app_modules: Moduly %{app_title}
   label_applied_status: Přiřazený stav
-  label_archive_project: Archivovat projekt
   label_ascending: Vzestupně
-  label_assigned_to_me_work_packages: Pracovní balíčky přidělené mně
-  label_associated_revisions: Související revize
   label_attachment_plural: Přílohy
   label_attribute: Atribut
   label_attribute_expand_text: Úplný text pro '%{attribute}'
-  label_attribute_plural: Atributy
   label_authentication: Ověření
   label_auto_option: "(automaticky)"
   label_available_custom_fields_projects: Dostupné projekty s vlastními polemi
   label_available_global_roles: Dostupné globální role
   label_available_project_attributes: Dostupné atributy projektu
-  label_available_project_forums: Dostupná fóra
   label_available_project_repositories: Dostupné repozitáře
-  label_available_project_versions: Dostupné verze
-  label_available_project_work_package_categories: Dostupné kategorie pracovních balíčků
-  label_available_project_work_package_types: Dostupné kategorie pracovních balíčků
   label_available_projects: Dostupné projekty
   label_backtrace: Backtrace
   label_backup: Záloha
@@ -4712,47 +4640,34 @@ cs:
   label_between: mezi
   label_blocked_by: zablokoval
   label_blocks: bloky
-  label_blog: Blog
-  label_board_plural: Tabule
   label_boolean: Logická hodnota
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Větev
-  label_browse: Procházet
   label_builtin: Vestavěno
   label_bulk_edit_selected_work_packages: Hromadná úprava vybraných pracovních balíčků
   label_bundled: "(vlevo)"
   label_calculated_value: Vypočtená hodnota
   label_calendar: Kalendář
-  label_calendar_show: Zobrazit kalendář
   label_calendar_subscriptions: Odběr kalendáře
   label_calendars_and_dates: Kalendáře a data
   label_change_parent: Změnit nadřazený
   label_change_password: Změnit heslo
   label_change_plural: Změny
   label_change_properties: Změnit vlastnosti
-  label_change_status: Změnit stav
   label_change_status_of_user: 'Změnit stav #{username}'
-  label_change_view_all: Zobrazit všechny změny
   label_changes_details: Detaily všech změn
   label_changeset_id: ID Changeset
   label_changeset_plural: Změny
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Zaškrtnout/Odznačit vše ve sloupci
-  label_check_uncheck_all_in_row: Zaškrtnout/Odznačit vše v řádku
   label_checked: zaškrtnuto
-  label_child_element: Podřazený prvek
-  label_choices: Volby
   label_close_versions: Zavřít dokončené verze
   label_closed: uzavřeno
   label_closed_work_packages: uzavřeno
-  label_collapse: Sbalit
   label_collapsed_click_to_show: Sbaleno. Klepnutím rozbalíte
   label_color_plural: Barvy
   label_columns: Sloupce
-  label_comment_add: Přidat komentář
   label_comment_added: Komentář byl přidán
-  label_comment_delete: Odstranit komentáře
   label_comment_plural: Komentáře
   label_commits_per_author: Commitů na autora
   label_commits_per_month: Commitů za měsíc
@@ -4760,7 +4675,6 @@ cs:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Dokončeno
   label_configuration: konfigurace
-  label_confirmation: Potvrzení
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: obsahuje
@@ -4769,9 +4683,6 @@ cs:
   label_continues_into_next_year: pokračování do dalšího roku
   label_copied: zkopírováno
   label_copy_project: Kopírovat projekt
-  label_copy_same_as_target: Stejný jako cíl
-  label_copy_source: Zdroj
-  label_copy_target: Cíl
   label_copy_workflow_from: Kopírovat pracovní postup z
   label_copy_workflow_from_role: Kopírovat do dalších rolí
   label_core_build: Build jádra
@@ -4779,7 +4690,6 @@ cs:
   label_created_by: Vytvořil %{user}
   label_criteria: Criteria
   label_current_status: Aktuální stav
-  label_current_version: Aktuální verze
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4791,35 +4701,25 @@ cs:
   label_custom_export_font_regular: Běžný
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Vlastní favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Prázdný typ
   label_custom_field_new: Nové vlastní pole
   label_custom_field_plural: Vlastní pole
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Vlastní nastavení exportu PDF
   label_custom_style: Design
   label_custom_style_description: Vyberte si, jak bude OpenProject vypadat pomocí motivů, zvolte si výchozí barvy, které chcete v aplikaci používat, a jak budou vypadat exporty.
-  label_custom_touch_icon: Vlastní ikona dotyku
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Nástěnka
   label_database_version: Verze PostgreSQL
   label_date: Datum
   label_date_and_time: Datum a čas
   label_date_and_time_formats: Date and time formats
-  label_date_from: Od
   label_date_from_to: Od %{start} do %{end}
-  label_date_to: Do
   label_dates: Data
   label_day: Den
   label_day_plural: dnů
   label_default: Výchozí
-  label_defaults: Výchozí
-  label_delete: Smazat
-  label_delete_project: Odstranit projekt
   label_delete_user: Odstranit uživatele
   label_deleted: Smazáno
   label_deleted_category: "(deleted category)"
@@ -4842,12 +4742,6 @@ cs:
   label_digital_accessibility: Digitální dostupnost (DE)
   label_disabled: zakázáno
   label_disabled_uppercase: Zakázáno
-  label_display: Zobrazit
-  label_display_per_page: 'Na stránku: %{value}'
-  label_display_used_statuses_only: Zobrazit pouze stavy, které jsou tímto typem používány
-  label_download: "%{count} stažení"
-  label_download_plural: "%{count} stažení"
-  label_downloads_abbr: D/L
   label_duplicate: duplikovat
   label_duplicated_by: duplikováno
   label_duplicates: duplikovaů
@@ -4855,46 +4749,29 @@ cs:
   label_edit_x: 'Edit: %{x}'
   label_empty_element: "(prázdný)"
   label_enable_multi_select: Přepnout multiselect
-  label_enabled_project_activities: Povolené sledování času
-  label_enabled_project_custom_fields: Povoleno volitelné pole
-  label_enabled_project_modules: Povolené moduly
   label_end_date: Datum ukončení
-  label_end_to_end: konec
-  label_end_to_start: konec do začátku
   label_enterprise: Podniky
   label_enterprise_active_users: "%{current}/%{limit} rezervováno aktivních uživatelů"
   label_enterprise_edition: Enterprise Edice
   label_enterprise_support: Podpora pro Enterprise edici
   label_enumeration_new: Nová hodnota výčtu
-  label_enumeration_value: Hodnota výčtu
-  label_enumerations: Číselníky
-  label_environment: Prostředí
   label_equals: je
   label_equals_with_descendants: je libovolný s potomky
   label_estimates_and_progress: Odhady a posup
   label_everywhere: všude
   label_example: Příklad
-  label_expand: Rozbalit
   label_expanded_click_to_collapse: Rozbaleno. Klepnutím sbalte
   label_experimental: Experimentální
   label_export_plural: Exporty
   label_export_to: 'K dispozici:'
   label_external_links: Externí odkazy
-  label_f_hour: "%{value} hodina"
   label_f_hour_plural: "%{value} hodin"
   label_favorite: Oblíbené
-  label_feed_plural: Informační kanály (feedy)
-  label_feeds_access_key: Přístupový klíč pro RSS
-  label_feeds_access_key_created_on: Přístupový klíč pro RSS byl vytvořen před %{value}
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Soubory
-  label_filter: Filtry
   label_filter_add: Přidat filtr
   label_filter_any_name_attribute: Atributy názvu
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Filtry
-  label_filters_toggle: Zobrazit/skrýt filtry
   label_float: Desetinné číslo
   label_folder: Složka
   label_follows: sleduje
@@ -4902,14 +4779,9 @@ cs:
   label_formula: Vzorec
   label_forum_new: Nové fórum
   label_forum_plural: Fóra
-  label_forum_sticky: Přilepit
-  label_forums_locked: Uzamčeno
   label_function_plural: Functions
-  label_gantt_chart: Ganttův diagram
   label_gantt_chart_plural: Ganttovy diagramy
   label_general: Obecné
-  label_generate_key: Generovat klíč
-  label_git_path: Cesta ke složce .git
   label_global: Globální
   label_global_modules: Globální moduly
   label_global_roles: Globální role
@@ -4923,22 +4795,12 @@ cs:
   label_group_new: Nová skupina
   label_group_plural: Skupiny
   label_help: Nápověda
-  label_here: zde
-  label_hide: Skrýt
   label_hierarchy: Hierarchie
   label_hierarchy_leaf: Úroveň hierarchie
   label_history: Historie
   label_home: Domů
   label_i_am_member: Jsem členem
-  label_ical_access_key_description: token iCalendar "%{token_name}" pro "%{calendar_name}" v "%{project_name}"
-  label_ical_access_key_generation_hint: Automaticky vygenerováno při odebírání kalendáře.
-  label_ical_access_key_latest: poslední
-  label_ical_access_key_not_present: toket iCalendar není přítomen.
-  label_ical_access_key_revoke: Revoke
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifikátory
-  label_ifc_model_plural: Ifc modely
-  label_ifc_viewer: Prohlížeč Ifc
   label_import: Importovat
   label_in: v
   label_in_less_than: za méně než
@@ -4949,7 +4811,6 @@ cs:
   label_includes: zahrnuje
   label_incoming_emails: Příchozí e-maily
   label_incomplete: Nedokončené
-  label_index_by_date: Index dle data
   label_index_by_title: Index dle názvu
   label_information: Informace
   label_information_plural: Informace
@@ -4962,28 +4823,16 @@ cs:
   label_internal: Interní
   label_introduction_video: Úvodní video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Pozvánka
   label_invite_user: Pozvat uživatele
   label_jira_import: Jira Migrátor
   label_journal: Deník
-  label_journal_diff: Popis porovnání
-  label_jump_to_a_project: Přejít na projekt...
   label_keyword_plural: Klíčová slova
   label_label_plural: Labels
-  label_language: Jazyk
   label_languages: Jazyky
-  label_last_activity: Poslední aktivita
   label_last_change_on: Poslední změna
-  label_last_changes: posledních %{count} změn
-  label_last_login: Datum posledního přihlášení
-  label_last_month: minulý měsíc
-  label_last_n_days: posledních %{count} dní
   label_last_week: minulý týden
-  label_latest_revision: Poslední revize
-  label_latest_revision_plural: Poslední revize
   label_ldap_auth_source_new: Nové připojení LDAP
   label_ldap_auth_source_plural: Připojení LDAP
-  label_ldap_authentication: Ověřování LDAP
   label_learn_more: Více informací
   label_less_or_equal: "<="
   label_less_than_ago: před méně jak (dny)
@@ -4995,7 +4844,6 @@ cs:
   label_locale_based: Use default for user locale
   label_lock_user: Uzamknout uživatele
   label_locked: uzamčeno
-  label_logged_as: Přihlášen jako
   label_login: Přihlásit se
   label_logout: Odhlásit se
   label_main_menu: Boční Menu
@@ -5005,16 +4853,12 @@ cs:
   label_managed_repositories_vendor: Spravováno %{vendor} repozitářů
   label_mapping_for: 'Mapování pro: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Maximální velikost
   label_me: já
   label_member_all_admin: "(Všechny role z důvodu stavu správce)"
-  label_member_new: Nový člen
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Členové
-  label_membership_added: Člen přidán
   label_membership_plural: Členství
-  label_membership_updated: Člen aktualizován
   label_menu: Nabídka
   label_menu_badge:
     alpha: Alfa
@@ -5024,29 +4868,18 @@ cs:
   label_message: Zpráva
   label_message_last: Poslední zpráva
   label_message_plural: Zprávy
-  label_message_posted: Zpráva přidána
   label_minute_plural: minuty
-  label_missing_api_access_key: Chybí přístupový klíč API
-  label_missing_feeds_access_key: Chybí RSS přístupový klíč
   label_missing_or_hidden_custom_option: "(chybí hodnota nebo chybí oprávnění k přístupu)"
-  label_modification: "%{count} změna"
   label_modified: změněno
   label_module_plural: Moduly
-  label_modules: Moduly
-  label_modules_and_plugins: Moduly a pluginy
   label_month: Měsíc
-  label_months_from: měsíců od
   label_more: Více
   label_more_information: Více informací
   label_more_than_ago: před více jak (dny)
   label_move_column_left: Přesunout sloupec vlevo
   label_move_column_right: Přesunout sloupec vpravo
-  label_move_work_package: Přesunout pracovní balíček
   label_my_account: Nastavení účtu
-  label_my_account_data: Data mého účtu
   label_my_activity: Moje aktivita
-  label_my_avatar: Můj avatar
-  label_my_queries: Moje vlastní dotazy
   label_my_security: Zabezpečení
   label_my_time: My time
   label_name: Název
@@ -5054,14 +4887,10 @@ cs:
   label_new: Nový
   label_new_features: Nové funkce
   label_new_statuses_allowed: Nové povolené stavy
-  label_news_added: Přidané novinky
-  label_news_comment_added: K novince byl přidán komentář
   label_news_edit: Upravit novinky
-  label_news_latest: Novinky
   label_news_new: Přidat novinky
   label_news_plural: Novinky
   label_news_singular: Novinky
-  label_news_view_all: Zobrazit všechny novinky
   label_next: Další
   label_next_day: Následující den
   label_next_month: Následující měsíc
@@ -5077,8 +4906,6 @@ cs:
   label_no_time: Není zaznamenán žádný čas
   label_nobody: nikdo
   label_non_working_days: Kalendář dostupnosti
-  label_non_working_days_summary: Souhrn
-  label_non_working_days_with_count: Nepracovní dny (%{count})
   label_non_working_times_summary: Souhrn roku %{year}
   label_non_working_times_with_count: Volna v roce %{year} (%{count})
   label_none: žádný
@@ -5094,7 +4921,6 @@ cs:
   label_open: otevřít
   label_open_menu: Otevřít nabídku
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: otevřené
   label_openproject_website: Webové stránky OpenProject
   label_operator_all: není prázdný
   label_operator_equals_all: je (AND)
@@ -5102,7 +4928,6 @@ cs:
   label_operator_none: je prázdný
   label_operator_plural: Operators
   label_operator_shared_with_user_any: jakákoliv
-  label_optional_description: Popis
   label_options: Možnosti
   label_other: Ostatní
   label_overall_activity: Celková aktivita
@@ -5121,24 +4946,19 @@ cs:
   label_password_rule_special: Speciální znaky
   label_password_rule_uppercase: Velká písmena
   label_past: Past
-  label_path_encoding: Kódování trasy
   label_people: Lidé
   label_per_page: 'Počet položek na stránku:'
   label_percent_complete: "% Dokončeno"
   label_permissions: Práva
   label_permissions_report: Přehled oprávnění
-  label_personalize_page: Přizpůsobit tuto stránku
   label_placeholder_user_new: ''
   label_placeholder_user_plural: placeholder uživatelé
-  label_planning: Plánování
-  label_please_login: Přihlaste se prosím
   label_plugins: Pluginy
   label_portfolio: Portfolio
   label_portfolio_new: Nové portfolio
   label_portfolio_plural: Portfolia
   label_precedes: předchází
   label_preferences: Nastavení
-  label_preview: Náhled
   label_preview_not_available: Náhled není k dispozici
   label_previous: Předchozí
   label_previous_day: Předchozí den
@@ -5159,60 +4979,39 @@ cs:
   label_project_attribute_manage_link: Správa atributů produktu
   label_project_attribute_plural: Atributy projektu
   label_project_attributes_plural: Atributy projektu
-  label_project_attributes_settings: ''
   label_project_copy_notifications: Během kopie projektu odeslat oznámení e-mailem
-  label_project_count: Celkový počet projektů
-  label_project_custom_field_plural: Atributy projektu
-  label_project_default_type: Povolit prázdný typ
-  label_project_hide_details: Skrýt detail projektu
   label_project_hierarchy: Hierarchie projektu
-  label_project_identifier: Identifikátor projektu
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Nejnovější projekty
   label_project_life_cycle: Životní cyklus projektu
   label_project_list_plural: Seznamy projektů
   label_project_mappings: Projekty
   label_project_new: Nový projekt
   label_project_plural: Projekty
   label_project_settings: Nastavení projektu
-  label_project_show_details: Zobrazit detail projektu
   label_project_storage_plural: Úložiště souborů
   label_project_storage_project_folder: 'Úložiště souborů: Složky projektů'
   label_project_view_all: Zobrazit všechny projekty - seznam
   label_projects_disk_usage_information: "%{count} projekty využívající diskový prostor %{used_disk_space}"
   label_projects_menu: Projekty
-  label_public_projects: Veřejné projekty
   label_punctuation: Punctuation
-  label_query_new: Nový dotaz
-  label_query_plural: Vlastní dotazy
-  label_read: Číst...
   label_read_documentation: Přečíst dokumentaci
   label_register: Vytvořit nový účet
-  label_register_with_developer: Zaregistrovat se jako vývojář
-  label_registered_on: Registrován
   label_related_work_packages: Související pracovní balíčky
   label_relates: související s
   label_relates_to: související s
   label_relation_actions: akce k Vztahu
   label_relation_delete: Odstranit vztah
   label_relation_edit: Upravit vztah
-  label_relation_new: Nový vztah
   label_release_notes: Poznámky k verzi
   label_remaining_work: Zbývající práce
   label_remove_column: Odstranit sloupec
-  label_remove_columns: Odstranit vybrané sloupce
   label_renamed: přejmenováno
   label_reply_plural: odpovědi
-  label_report: Hlášení
   label_report_bug: Nahlásit chybu
   label_report_plural: Hlášení
   label_reported_work_packages: Hlášené pracovní balíčky
-  label_reporting: Hlášení
-  label_reporting_plural: Hlášení
   label_repository: Repozitář
   label_repository_plural: Repozitáře
-  label_repository_remove: Odstranit repozitář?
-  label_repository_root: Kořen repositáře
   label_request_submission: Podání žádosti
   label_required: vyžadováno
   label_required_disk_storage: Požadované úložiště disku
@@ -5224,8 +5023,6 @@ cs:
   label_revision_plural: Revize
   label_roadmap: Plán
   label_roadmap_due_in: Termín v %{value}
-  label_roadmap_edit: Upravit plán %{name}
-  label_roadmap_no_work_packages: Žádné pracovní balíčky pro tuto verzi
   label_roadmap_overdue: "%{value} pozdě"
   label_role_and_permissions: Role a oprávnění
   label_role_grantable: Udělitelná role
@@ -5235,7 +5032,6 @@ cs:
   label_role_search: Přiřadit roli novým členům
   label_role_type: Typ
   label_schedule_and_availability: Rozvrh a dostupnost
-  label_scm: SCM
   label_scroll_left: Rolovat vlevo
   label_scroll_right: Rolovat vpravo
   label_search: Vyhledávání
@@ -5264,8 +5060,6 @@ cs:
   label_sorted_by: seřazeno dle %{value}
   label_spent_time: Strávený čas
   label_stack: Stack
-  label_start_to_end: od začátku do konce
-  label_start_to_start: od začátku do začátku
   label_starts_with: začíná na
   label_statistics: Statistika
   label_status: Stav
@@ -5280,23 +5074,17 @@ cs:
   label_subproject: Podprojekt
   label_subproject_add: Add subproject
   label_subproject_plural: Podprojekty
-  label_subtask_plural: Podúkoly
   label_summary: Souhrn
   label_system: Systém
   label_system_or_language_default: Use system or language based default
   label_system_settings: Nastavení systému
-  label_system_storage: Informace o úložišti
   label_table_of_contents: Obsah
   label_tag: Štítek
-  label_team_planner: Týmový plánovač
   label_template: Šablona
   label_templates: Šablony
   label_text: Dlouhý text
-  label_this_month: tento měsíc
   label_this_week: tento týden
-  label_this_year: tento rok
   label_time: Čas
-  label_time_entry_activity_plural: Aktivity strávený čas
   label_time_entry_plural: Strávený čas
   label_timer_since: Začalo v %{time}
   label_title: Název
@@ -5306,7 +5094,6 @@ cs:
   label_today_as_due_date: Vyberte dnešek jako datum ukončení.
   label_today_as_start_date: Vyberte dnes jako počáteční datum.
   label_today_capitalized: Dnes
-  label_token_version: Verze tokenu
   label_top_menu: Horní menu
   label_topic_plural: Témata
   label_total: Celkem
@@ -5315,14 +5102,10 @@ cs:
   label_total_user_non_working_times: Osobní nepracovní dny
   label_type_new: Nový typ
   label_type_plural: Typy
-  label_ui: Uživatelské rozhraní
   label_upcoming: Nadcházející
   label_updated_time: Aktualizováno před %{value}
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Aktualizováno uživatelem %{author} před %{age}
   label_upgrade_guides: Průvodce aktualizací
-  label_used_by: Používá
-  label_used_by_types: Používá se podle typů
   label_used_in_projects: Používá se v projektech
   label_user_activity_html: Aktivita uživatele %{value}
   label_user_and_permission: Uživatelé a oprávnění
@@ -5352,47 +5135,29 @@ cs:
   label_view_all_revisions: Zobrazit všechny revize
   label_view_diff: Zobrazit rozdíly
   label_view_mode_switcher: Změnit zobrazení
-  label_view_revisions: Zobrazit revize
-  label_view_x: 'Zobrazení: %{x}'
-  label_watched_work_packages: Sledované pracovní balíčky
   label_week: Týden
   label_weighted_item_list: Weighted list
   label_what_is_this: Co to je?
   label_widget_new: Nový widget
-  label_wiki_content_added: Přidána stránka wiki
-  label_wiki_content_updated: Wiki stránka aktualizována
   label_wiki_dont_show_menu_item: Nezobrazovat tuto wiki stránku v menu projektu
-  label_wiki_edit: Wiki editace
   label_wiki_edit_plural: Wiki editována
-  label_wiki_navigation: Wiki navigace
-  label_wiki_page_attachments: Přílohy wiki stránek
   label_wiki_page_id: ID wiki stránky
   label_wiki_page_plural: Stránky wiki
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Zobrazit položku podnabídky 'Obsah'
   label_wiki_show_menu_item: Zobrazit jako položku nabídky navigaci projektu
-  label_wiki_show_new_page_link: Zobrazit položku menu "Vytvořit novou podřízenou stránku"
-  label_wiki_start: Úvodní stránka
   label_wiki_toc: Obsah
   label_wiki_toc_empty: Obsah je prázdný, protože nejsou k dispozici žádné nadpisy.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Práce
   label_work_package: Pracovní balíček
-  label_work_package_attachments: Přílohy pracovních balíčků
   label_work_package_category_new: Nová kategorie
   label_work_package_category_plural: Kategorie pracovních balíčků
   label_work_package_comments: Komentáře pracovního balíčku
-  label_work_package_edit: Upravit pracovní balíček %{name}
-  label_work_package_hierarchy: Hierarchie pracovních balíčků
   label_work_package_new: Nový pracovní balíček
   label_work_package_plural: Pracovní balíčky
   label_work_package_status_new: Nový stav
-  label_work_package_status_plural: Stav pracovního balíčku
-  label_work_package_tracking: Sledování pracovních balíčků
   label_work_package_types: Typy pracovních balíčků
-  label_work_package_view_all: Zobrazit všechny pracovní balíčky
-  label_workflow: Pracovní postup
   label_workflow_copy: Kopírovat workflow
   label_workflow_plural: Pracovní postupy
   label_workflow_summary: Workflow summary
@@ -5543,7 +5308,6 @@ cs:
       failure: 'Upravený seznam nelze uložit: %{errors}'
       success: Upravený seznam byl uložen
   macro_execution_error: Chyba při provádění makra %{macro_name}
-  macro_unavailable: Makro %{macro_name} nelze zobrazit.
   macro_unknown: Neznámé nebo nepodporované makro.
   macros:
     create_work_package_link:
@@ -5654,12 +5418,10 @@ cs:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Předchozí token již není platný.
   mail_body_backup_token_reset_admin_info: Záložní token pro uživatele '%{user}' byl resetován.
   mail_body_backup_token_reset_user_info: Váš záložní token byl resetován.
   mail_body_backup_token_warning: Pokud jste to nebyl Vy, přihlaste se okamžitě do OpenProject a resetujte jej .
   mail_body_backup_waiting_period: Nový token bude povolen za %{hours} hodin.
-  mail_body_group_reminder: '%{count} pracovních balíčků, které jsou přiřazeny ke skupině "%{group}", má termín splatnosti během následujících %{days} dnů:'
   mail_body_incoming_email_error: E-mail odeslaný na OpenProject nelze zpracovat
   mail_body_incoming_email_error_in_reply_to: V %{received_at} %{from_email} napsal/a
   mail_body_incoming_email_error_logs: Protokoly
@@ -5674,7 +5436,6 @@ cs:
     <br />
     Pokud máte nějaké další dotazy, podívejte se do dokumentace (%{documentation_link}) nebo kontaktujte svého správce.
   mail_body_register_user: Vážený %{name},
-  mail_body_reminder: "%{count} pracovních balíčků, které máte přiřazeny, mají termín během následujících %{days} dnů:"
   mail_body_wiki_page_added: Wiki stránka '%{id}' byla přidána uživatelem %{author}.
   mail_body_wiki_page_updated: Wiki stránka '%{id}' byla aktualizována uživatelem %{author}.
   mail_member_added_project:
@@ -6037,8 +5798,6 @@ cs:
   noscript_learn_more: Více informací
   note: Poznámka
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Nic pro náhled
-  notice_accessibility_mode: Režim usnadnění přístupu může být povolen v [nastavení účtu](url).
   notice_account_activated: Váš účet byl aktivován. Nyní se můžete přihlásit.
   notice_account_already_activated: Účet byl již aktivován.
   notice_account_invalid_credentials: Neplatný uživatel nebo heslo
@@ -6053,7 +5812,6 @@ cs:
   notice_account_pending: Váš účet byl vytvořen a nyní čeká na schválení administrátorem.
   notice_account_register_done: Účet byl úspěšně vytvořen. Chcete-li aktivovat svůj účet, klikněte na odkaz, který vám byl zaslán e-mailem.
   notice_account_registered_and_logged_in: Vítejte, váš účet byl aktivován. Nyní jste přihlášeni.
-  notice_account_unknown_email: Neznámý uživatel.
   notice_account_update_failed: Nastavení účtu nelze uložit. Podívejte se prosím na stránku účtu.
   notice_account_updated: Účet byl úspěšně změněn.
   notice_account_wrong_password: Chybné heslo
@@ -6070,8 +5828,6 @@ cs:
   notice_deletion_scheduled: Odstranění bylo naplánováno a probíhá asynchronně.
   notice_email_error: Při odesílání emailu nastala chyba (%{value})
   notice_email_sent: Email zaslán na %{value}
-  notice_failed_to_save_members: 'Nepodařilo se uložit člena(y): %{errors}.'
-  notice_failed_to_save_work_packages: 'Nepodařilo se uložit %{count} pracovních balíčků z %{total} vybraných: %{ids}.'
   notice_file_not_found: Stránka, kterou se snažíte získat přístup, neexistuje nebo byla odstraněna.
   notice_forced_logout: Byli jste automaticky odhlášeni po %{ttl_time} minutách nečinnosti.
   notice_internal_server_error: Nastala chyba na stránce, ke které se pokoušíte přistoupit. Pokud přetrváváte problémy, obraťte se na správce %{app_title}.
@@ -6083,7 +5839,6 @@ cs:
   notice_locking_conflict_warning: Tuto stránku aktualizoval někdo jiný. Abyste nepřišli o své úpravy, zkopírujte je lokálně a znovu načtěte aktualizovanou verzi.
   notice_logged_out: Byli jste odhlášeni.
   notice_member_added: "%{name} přidán do projektu."
-  notice_member_deleted: "%{user} odebrán z projektu a odstraněn."
   notice_member_removed: "%{user} odebrán z projektu."
   notice_members_added: "%{number} uživatelů přidáno do projektu."
   notice_no_principals_found: Nenalezeny žádné výsledky.
@@ -6093,7 +5848,6 @@ cs:
   notice_password_confirmation_failed: Zadané heslo není správné.
   notice_principals_found_multiple: "Nalezeno %{number} výsledků. \nStiskněte Tab pro přechod na první výsledek."
   notice_principals_found_single: "Existuje jeden výsledek. \n Záložka pro zaměření."
-  notice_project_not_deleted: Projekt nebyl odstraněn.
   notice_project_not_found: Projekt nebyl nalezen.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6592,7 +6346,6 @@ cs:
       archived: Archivovaná portfolia
       favorited: Oblíbená portfolia
       my: Moje portfolia
-  present_access_key_value: 'Váš %{key_name} je: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -7190,7 +6943,6 @@ cs:
   scheduling:
     automatic: nastaveno na Automatické
     manual: nastavit na Ruční
-  search_input_placeholder: Hledat ...
   setting_accessibility_mode_for_anonymous: Povolit režim usnadnění pro anonymní uživatele
   setting_activity_days_default: Dny zobrazené na aktivitě projektu
   setting_after_first_login_redirect_url: First login redirect
@@ -7798,15 +7550,11 @@ cs:
     array:
       sentence_connector: a
       skip_last_comma: nepravda
-  text_access_token_hint: Přístupové tokeny vám umožňují udělit externím aplikacím přístup ke zdrojům v OpenProject.
   text_analyze: 'Další analýza: %{subject}'
   text_are_you_sure: Jste si jisti?
-  text_are_you_sure_continue: Jste si jisti, že chcete pokračovat?
-  text_are_you_sure_with_children: Smazat pracovní balíček a všechny podřízené pracovní balíčky?
   text_are_you_sure_with_project_custom_fields: Smazání tohoto atributu také smaže jeho hodnoty ve všech projektech. Jste si jisti, že to chcete udělat?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Přiřadit k projektu
-  text_caracters_maximum: "%{count} znaků maximum."
   text_caracters_minimum: Musí mít alespoň %{count} znaků.
   text_comma_separated: Povoleno více hodnot (oddělené čárkami).
   text_comment_wiki_page: 'Komentář na wiki stránku: %{page}'
@@ -7831,22 +7579,14 @@ cs:
   text_custom_export_logo_instructions: 'Toto je logo, které se zobrazí ve vašem PDF exportu. Musí se jednat o PNG nebo JPEG obrázek. Doporučuje se černé nebo barevné logo na průhledném nebo bílém pozadí.
 
     '
-  text_custom_favicon_instructions: 'Toto je malá ikona zobrazená v okně/záložce prohlížeče vedle názvu stránky. Musí být čtvercový obrázek velikosti PNG 32 až 32 pixelů s průhledným pozadím.
-
-    '
   text_custom_field_hint_activate_per_project: 'Při používání vlastních polí: Mějte na paměti, že vlastní pole musí být aktivována také pro každý projekt.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Vlastní pole je třeba aktivovat podle typu pracovního balíčku a podle projektu.
 
     '
-  text_custom_field_possible_values_info: Jeden řádek pro každou hodnotu
-  text_custom_touch_icon_instructions: 'Toto je ikona, která se zobrazí v mobilu nebo tabletu, když umístíte záložku na hlavní obrazovku. Musí být čtvercový obrazový soubor velikosti PNG 180 pixelů. Ujistěte se, že pozadí obrázku není transparentní, jinak bude vypadat špatně.
-
-    '
   text_database_allows_tsv: Databáze umožňuje TSVector (volitelné)
   text_default_administrator_account_changed: Výchozí účet správce změněn
-  text_default_encoding: 'Výchozí: UTF-8'
   text_destroy: Odstranit
   text_destroy_what_to_do: Co chcete udělat?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7861,19 +7601,14 @@ cs:
   text_form_configuration: 'Můžete si upravit, která pole budou zobrazena ve formulářích pracovních balíčků. Pole můžete volně seskupit tak, aby odrážela potřeby vaší domény.
 
     '
-  text_form_configuration_required_attribute: Atribut je označen jako povinný údaj, a proto je vždy zobrazen
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Zmenšení
     plain: Obyčejný text
-  text_git_repo_example: holé a místní úložiště (např. /gitrepo, c:\gitrepo)
   text_hint_date_format: Uveďte datum ve formě RRRR-MM-DD. Jiné formáty mohou být změněny na nechtěné datum.
   text_hint_disable_with_0: 'Poznámka: Zakázat s 0'
-  text_hours_between: Mezi %{min} a %{max} hodinami.
-  text_journal_added: "%{label} %{value} přidán"
   text_journal_attachment_added: "%{label} %{value} přidáno jako příloha"
   text_journal_attachment_deleted: "%{label} %{old} odebráno jako příloha"
-  text_journal_changed_no_detail: "%{label} aktualizován"
   text_journal_changed_plain: "%{label} se změnil z %{old} %{linebreak}na %{new}"
   text_journal_changed_with_diff: "%{label} změněn (%{link})"
   text_journal_deleted: "%{label} smazán (%{old})"
@@ -7888,34 +7623,17 @@ cs:
   text_journal_set_to: "%{label} nastaven na %{value}"
   text_journal_set_with_diff: "%{label} nastaven (%{link})"
   text_latest_note: 'Poslední komentář je: %{note}'
-  text_length_between: Délka mezi %{min} a %{max} znaky.
   text_line_separated: Více hodnot povoleno (jeden řádek pro každou hodnotu).
-  text_load_default_configuration: Nahrát výchozí konfiguraci
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Neexistují žádné přístupové tokeny, které by mohly být nakonfigurovány.
-  text_no_configuration_data: |-
-    Role, typy, stavy úkolů ani průběh práce nebyly zatím nakonfigurovány.
-    Je silně doporučeno nahrát výchozí konfiguraci. Poté si můžete vše upravit.
   text_no_notes: Pro tento pracovní balíček nejsou k dispozici žádné komentáře.
   text_no_roles_defined: Nebyly definovány žádné role.
   text_notice_security_badge_displayed_html: 'Poznámka: Pokud je povoleno, bude zobrazen odznak se stavem instalace v <a href="%{information_panel_path}">%{information_panel_label}</a> administrativním panelu, a na domovské stránce. Zobrazuje se pouze administrátorům. <br/> Odznak zkontroluje vaši aktuální verzi OpenProject proti oficiální databázi OpenProject release, aby vás upozornil na jakékoliv aktualizace nebo známá slabá místa. Pro více informací o tom, co kontrola stanoví, jaké údaje jsou potřebné k poskytnutí dostupných aktualizací, a jak tuto kontrolu zakázat, navštivte <a href="%{more_info_url}">konfigurační dokumentaci</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Poznámka: Zobrazení více než 100 položek na stránku může zvýšit dobu načítání stránky.'
-  text_own_membership_delete_confirmation: |-
-    Chystáte se odebrat si některá nebo všechna svá oprávnění, potom již nemusíte být schopni upravit tento projekt.
-    Opravdu chcete pokračovat?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Zapisovatelný adresář aktiv pluginu
-  text_powered_by: Běží na %{link}
-  text_project_custom_field_html: 'Enterprise edice přidá tyto další doplňky do vlastních polí projektů: <br> <ul> <li><b>Přidá vlastní pole pro projekty do seznamu projektů a vytvoří tak projektové portfolio</b></li> </ul>
-
-    '
   text_project_identifier_description: Identifikátor projektu je připojen ke všem ID pracovních balíčků. Např. Pokud je identifikátor "PROJ", bude identifikátor pracovního balíčku "PROJ-12" nebo "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Jsou povolena pouze malá písmena (a-z), číslice, pomlčky a podtržítka. Musí začínat malým písmenem.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Přiřadit k pracovnímu balíčku:'
   text_regexp_multiline: 'regex je použit v režimu více řádků. např.: ^---\s+'
@@ -7927,34 +7645,21 @@ cs:
   text_status_changed_by_changeset: Aplikováno v sadě změn %{value}.
   text_table_difference_description: V této tabulce je zobrazeno jediné %{entries} . Rozdíl mezi dvěma položkami můžete zobrazit prvním výběrem zaškrtávacích polí v tabulce. Při kliknutí na tlačítko níže jsou rozdíly zobrazeny.
   text_time_logged_by_changeset: Aplikováno v sadě změn %{value}.
-  text_tip_work_package_begin_day: pracovní balíčky začínající tento den
-  text_tip_work_package_begin_end_day: pracovní balíčky začínající a končící tento den
-  text_tip_work_package_end_day: pracovní balíčky končící tento den
-  text_type_no_workflow: Pro tento typ není definován žádný průběh práce
-  text_unallowed_characters: Nepovolené znaky
   text_user_invited: Uživatel byl pozván a čeká na registraci.
   text_user_wrote: "%{value} napsal:"
-  text_warn_on_leaving_unsaved: Pracovní balíček obsahuje neuložený text, který bude ztracen, když opustíte stránku.
-  text_wiki_destroy_confirmation: Opravdu si přejete odstranit tuto Wiki a celý její obsah?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Smazat podstránky a všechny jejich potomky
   text_wiki_page_destroy_question: Tato stránka má %{descendants} podstránek a potomků. Co chcete udělat?
   text_wiki_page_nullify_children: Ponechat podstránky jako kořenové stránky
   text_wiki_page_reassign_children: Přiřadit podstránky k nadřazené stránce
-  text_work_package_added: Pracovní balíček %{id} byl nahlášen uživatelem %{author}.
   text_work_package_category_destroy_assignments: Odstranit přiřazení kategorie
   text_work_package_category_destroy_question: Některé pracovní balíčky (%{count}) jsou přiřazeny k této kategorii. Co chcete udělat?
   text_work_package_category_reassign_to: Přiřadit pracovní balíčky k této kategorii
-  text_work_package_updated: Pracovní balíček %{id} byl aktualizován uživatelem %{author}.
   text_work_package_watcher_added: Byli jste přidáni jako sledovatel do pracovního balíčku %{id} uživatelem %{watcher_changer}.
   text_work_package_watcher_removed: Byl jste odstraněn z pozorovatelů pracovního balíčku %{id} uživatelem %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Jste si jisti, že chcete odstranit vybrané pracovní balíčky?
   text_work_packages_ref_in_commit_messages: Odkazování a opravování pracovních balíčků ve zprávách commitu
-  text_workflow_edit: Vyberte roli a typ k editaci průběhu práce
   text_wrote: wrote
-  text_zoom_in: Přiblížit
-  text_zoom_out: Oddálit
   themes:
     dark: Tmavé
     light: Světlý
@@ -7975,7 +7680,6 @@ cs:
     show: Zobrazit časový rámec
     start: od
   title_enterprise_upgrade: Upgradujte pro odemčení více uživatelů.
-  title_remove_and_delete_user: Odstranit pozvaného uživatele z projektu a odstranit ho.
   toggle_switch:
     label_off: Vyp.
     label_on: Zap.
@@ -8650,7 +8354,6 @@ cs:
       no_results_title_text: Momentálně zde nejsou žádné pracovní balíčky přiřazené k této verzi.
       work_packages_in_archived_projects: Verze je sdílena s archivovanými projekty, které mají stále pracovní balíčky přiřazené k této verzi. Ty jsou započítány, ale nebudou se objevovat v odkazovaných zobrazeních.
   warning: Varování
-  warning_attachments_not_saved: "%{count} soubor(ů) nelze uložit."
   warning_bar:
     hostname_mismatch:
       text_html: 'Vaše aplikace běží s nastavením názvu hostitele nastaveným na <code>%{set_hostname}</code>, ale žádost je <code>%{actual_hostname}</code> název hostitele. To bude mít za následek chyby! Přejděte do <a href="%{setting_path}">Nastavení systému</a> a změňte nastavení "Název hostitele" pro opravu.
@@ -8665,7 +8368,6 @@ cs:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'Platnost aktivačního emailu vypršela. Poslali jsme vám nový %{email}. Klikněte prosím na odkaz uvnitř pro aktivaci vašeho účtu.
 
     '
@@ -8685,7 +8387,6 @@ cs:
     page_not_editable_index: Požadovaná stránka ještě neexistuje. Byli jste přesměrováni na index všech wiki stránek.
     print_hint: Toto vytiskne obsah této wiki stránky bez navigačního panelu.
   wiki_menu_item_delete_not_permitted: Položku wiki menu jediné wiki stránky nelze odstranit.
-  wiki_menu_item_for: Položka nabídky pro stránku wiki "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Odstraňujete jedinou hlavní položku nabídky wiki. Nyní musíte vybrat wiki stránku, pro kterou bude vytvořena nová hlavní položka. Pro odstranění wiki může být wiki modul deaktivován administrátorem projektu.
 
     '

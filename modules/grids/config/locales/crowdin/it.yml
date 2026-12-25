@@ -12,8 +12,8 @@ it:
       models:
         grids/grid:
           end_before_start: il valore finale deve essere più grande del valore iniziale.
-          invalid_query: fanno riferimento a una query che non appartiene a te e al progetto.
-          query_unchangeable: non consentono di sostituire la query una volta impostata.
+          invalid_query: fanno riferimento a una query che non appartiene a te o al progetto.
+          query_unchangeable: non consentono di sostituire la query dopo averla impostata.
           outside: è fuori dalla griglia.
           overlaps: sovrapposizione.
     models:

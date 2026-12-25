@@ -2735,11 +2735,9 @@ ms:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Tambah ahli
-  button_add_menu_entry: Tambah item menu
   button_add_non_working_time: Time off
   button_add_sub_item: Tambah sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Tambah pemerhati
   button_all_filters: All filters
   button_annotate: Anotasi
   button_apply: Gunakan
@@ -2753,12 +2751,10 @@ ms:
   button_change_password: Tukar kata laluan
   button_check_all: Tanda semua
   button_clear: Kosongkan
-  button_click_to_reveal: Klik untuk dedahkan
   button_close: Tutup
   button_collapse_all: Sembunyikan semua
   button_complete: Complete
   button_configure: Konfigurasi
-  button_configure_menu_entry: Konfigurasi item menu
   button_confirm: Confirm
   button_continue: Teruskan
   button_copy: Salin
@@ -2769,9 +2765,7 @@ ms:
   button_decline: Tolak
   button_delete: Padamkan
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Padam item menu
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Buang pemerhati %{name}
   button_disable: Disable
   button_download: Muat turun
   button_download_item: Download %{item}
@@ -2784,10 +2778,7 @@ ms:
   button_enable: Enable
   button_expand_all: Kembangkan semua
   button_favorite: Tambah ke kegemaran
-  button_filter: Penyaring
   button_finish_setup: Selesaikan persediaan
-  button_generate: Hasilkan
-  button_list: Senarai
   button_lock: Kunci
   button_login: Daftar masuk
   button_manage_menu_entry: Konfigurasi item menu
@@ -2797,7 +2788,6 @@ ms:
   button_next: Next
   button_print: Cetak
   button_publish: Jadikan umum
-  button_quote: Petikan
   button_remove: Keluarkan
   button_remove_member: Keluarkan ahli
   button_remove_member_and_shares: Keluarkan ahli dan perkongsian
@@ -2815,7 +2805,6 @@ ms:
   button_rollback: Kembalikan kepada versi ini
   button_save: Simpan
   button_save_as: Simpan sebagai
-  button_save_back: Simpan dan kembali
   button_select: Select
   button_set_reminder: Tetapkan peringatan
   button_show: Paparkan
@@ -2831,7 +2820,6 @@ ms:
   button_unwatch: Berhenti memerhatikan
   button_update: Kemas kini
   button_upgrade: Naik taraf
-  button_upload: Muat naik
   button_view: Lihat
   button_view_shared_work_packages: Lihat pakej kerja yang dikongsikan
   button_watch: Perhati
@@ -3283,13 +3271,6 @@ ms:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Aktif?
-  description_attachment_toggle: Paparkan/Sembunyikan lampiran
-  description_autocomplete: 'Ruangan ini menggunakan autolengkap. Semasa menaip tajuk pakej kerja anda akan menerima senarai calon yang boleh jadi. Pilih satu dengan menggunakan anak panah atas dan anak panah bawah, dan memilihnya dengan menggunakan tab atau enter. Secara alternatif, anda boleh masukkan nombor pakej kerja secara langsung.
-
-    '
-  description_available_columns: Kolum Tersedia
-  description_category_reassign: Pilih kategori
   description_choose_project: Projek-projek
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3298,24 +3279,9 @@ ms:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Anda di sini: '
-  description_date_from: Masukkan tarikh mula
-  description_date_to: Masukkan tarikh tamat
-  description_enter_number: Masukkan nombor
-  description_enter_text: Masukkan teks
   description_filter: Penyaring
-  description_filter_toggle: Paparkan/Sembunyikan saringan
   description_message_content: Kandungan mesej
   description_my_project: Anda adalah ahli
-  description_notes: Nota-nota
-  description_parent_work_package: Pakej kerja induk semasa
-  description_project_scope: Skop carian
-  description_query_sort_criteria_attribute: Susun atribut
-  description_query_sort_criteria_direction: Arah susunan
-  description_search: Ruang carian
-  description_select_work_package: Pilih pakej kerja
-  description_selected_columns: Kolum Terpilih
-  description_sub_work_package: Sub pakej kerja semasa
-  description_toc_toggle: Tunjukkan/Sembunyikan jadual kandungan
   description_wiki_subpages_reassign: Pilih laman induk baharu
   direction: ltr
   doorkeeper:
@@ -3517,9 +3483,7 @@ ms:
       title: Enterprise Trial
   enumeration_activities: Aktiviti penjejakan masa
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Keutamaan pakej kerja
   error_attribute_not_highlightable: 'Atribut tidak boleh disorotkan: %{attributes}'
   error_auth_source_sso_failed: Log masuk satu kali (SSO) untuk pengguna '%{value}' gagal
@@ -3537,28 +3501,19 @@ ms:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Pakej kerja yang ditugaskan ke versi tertutup tidak boleh dibuka semula
   error_can_not_unarchive_project: 'Projek ini tidak boleh dinyaharkibkan: %{errors}'
-  error_check_user_and_role: Sila pilih pengguna dan peranan.
   error_code: Ralat %{code}
-  error_color_could_not_be_saved: Warna tidak dapat disimpan
   error_cookie_missing: Kuki OpenProject tidak ditemui. Sila pastikan bahawa kuki telah diaktifkan, kerana aplikasi ini tidak akan berfungsi dengan betul tanpanya.
-  error_custom_option_not_found: Pilihan tidak wujud.
   error_enterprise_activation_user_limit: Akaun anda tidak dapat diaktifkan (had pengguna dicapai). Sila hubungi pentadbir anda  untuk dapatkan akses.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: Edisi Enterprise tidak aktif. Domain token Enterprise anda (%{actual}) tidak sepadan dengan nama hos sistem (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Gagal untuk memadamkan entri ini.
   error_in_dependent: 'Ralat dalam pencubaan untuk mengubah objek yang bergantung: %{dependent_class} #%{related_id} -  %{related_subject}: %{error}'
   error_in_new_dependent: 'Ralat dalam percubaan untuk mencipta objek yang bergantung: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Nilai yang dipilih tidak sah.
   error_journal_attribute_not_present: Jurnal tidak mengandungi atribut %{attribute}.
-  error_menu_item_not_created: Item menu tidak dapat ditambah
-  error_menu_item_not_saved: Item menu tidak dapat disimpan
   error_migrations_are_pending: Pemasangan OpenProject anda mempunyai migrasi pangkalan data yang belum selesai. Anda mungkin telah terlepas menjalankan migrasi semasa naik taraf terakhir anda. Sila semak panduan menaik taraf untuk menaikkan taraf pemasangan anda dengan betul.
   error_migrations_visit_upgrade_guides: Sila kunjungi dokumentasi panduan naik taraf kami
   error_must_be_project_member: perlu menjadi ahli projek
-  error_no_default_work_package_status: Tiada status pakej kerja default telah ditetapkan. Sila semak konfigurasi anda (Pergi ke "Pentadbiran -> Status pakej kerja").
-  error_no_type_in_project: Tiada jenis yang berkaitan dengan projek ini. Sila semak tetapan Projek.
   error_omniauth_invalid_auth: Maklumat pengesahan yang dikembalikan dari penyedia identiti adalah tidak sah. Sila hubungi pentadbir anda untuk bantuan lanjut.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Pendaftaran melalui penyedia pengesahan luaran telah tamat tempoh. Sila cuba lagi.
@@ -3580,7 +3535,6 @@ ms:
 
     '
   error_work_package_id_not_found: Pakej kerja tidak ditemui.
-  error_work_package_not_found_in_project: Pakej kerja tidak ditemui atau tidak tergolong dalam projek ini
   error_workflow_copy_source: Sila pilih jenis sumber atau peranan
   error_workflow_copy_target: Sila pilih jenis sasaran dan peranan
   errors:
@@ -3879,11 +3833,9 @@ ms:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Tidak
   general_text_Yes: Ya
   general_text_false: palsu
@@ -3921,8 +3873,6 @@ ms:
       user_count: User count
     users:
       no_results_title_text: Saat ini tiada pengguna yang menjadi sebahagian daripada kumpulan ini.
-  gui_validation_error: 1 ralat
-  gui_validation_error_plural: "%{count} ralat"
   header:
     project_select_component:
       all_projects: All projects
@@ -4130,22 +4080,15 @@ ms:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Kebolehcapaian
   label_account: Akaun
   label_actions: Tindakan
   label_activate_user: Aktifkan pengguna
   label_active: Aktif
-  label_active_in_new_projects: Aktifkan dalam projek baharu
   label_activity: Aktiviti
-  label_add_another_file: Tambah fail yang lain
   label_add_column: Add columns
-  label_add_columns: Tambah kolum yang dipilih
   label_add_edit_translations: Tambah dan edit terjemahan
-  label_add_note: Tambah nota
   label_add_project: Add project
   label_add_projects: Tambah projek
-  label_add_related_work_packages: Tambah pakej kerja yang berkaitan
-  label_add_subtask: Tambah subtugas
   label_added: ditambah
   label_added_by: Ditambah oleh %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4158,36 +4101,21 @@ ms:
   label_ago: hari yang lalu
   label_all: semua
   label_all_open_wps: Buka semua
-  label_all_time: sepanjang masa
   label_all_uppercase: All
-  label_all_words: Semua perkataan
-  label_always_visible: Selalu dipaparkan
-  label_angular: AngularJS
   label_announcement: Pengumuman
-  label_api_access_key: Kunci akses API
-  label_api_access_key_created_on: Kunci akses API dicipta %{value} yang lalu
   label_api_access_key_type: API
   label_api_doc: Dokumentasi API
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Status yang dilaksanakan
-  label_archive_project: Arkib projek
   label_ascending: Menaik
-  label_assigned_to_me_work_packages: Pakej kerja yang ditugaskan pada saya
-  label_associated_revisions: Semakan yang berhubungan
   label_attachment_plural: Lampiran
   label_attribute: Atribut
   label_attribute_expand_text: Teks yang lengkap untuk '%{attribute}'
-  label_attribute_plural: Atribut
   label_authentication: Pengesahan
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Projek medan tersuai tersedia
   label_available_global_roles: Peranan global yang tersedia
   label_available_project_attributes: Atribut projek yang tersedia
-  label_available_project_forums: Forum yang tersedia
   label_available_project_repositories: Repositori-repositori yang tersedia
-  label_available_project_versions: Versi yang tersedia
-  label_available_project_work_package_categories: Kategori pakej kerja yang tersedia
-  label_available_project_work_package_types: Jenis pakej kerja yang tersedia
   label_available_projects: Projek yang tersedia
   label_backtrace: Backtrace
   label_backup: Sandaran
@@ -4195,47 +4123,34 @@ ms:
   label_between: antara
   label_blocked_by: disekat oleh
   label_blocks: blok
-  label_blog: Blog
-  label_board_plural: Board
   label_boolean: Boolean
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Cabang
-  label_browse: Melayari
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Edit secara pukal pakej kerja yang dipilih
   label_bundled: "(Terkumpul)"
   label_calculated_value: Calculated value
   label_calendar: Kalendar
-  label_calendar_show: Paparkan Kalendar
   label_calendar_subscriptions: Langganan kalendar
   label_calendars_and_dates: Kalendar dan tarikh
   label_change_parent: Ubah induk
   label_change_password: Change password
   label_change_plural: Perubahan
   label_change_properties: Tukar ciri-ciri
-  label_change_status: Tukar status
   label_change_status_of_user: 'Tukar status #{username}'
-  label_change_view_all: Lihat semua perubahan
   label_changes_details: Butiran semua perubahan
   label_changeset_id: ID Set Ubahsuai
   label_changeset_plural: Set ubah suai
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Tanda/Nyahtanda semua dalam kolum
-  label_check_uncheck_all_in_row: Tanda/Nyahtanda semua dalam baris
   label_checked: ditanda
-  label_child_element: Elemen anak
-  label_choices: Pilihan
   label_close_versions: Tutup versi yang telah selesai
   label_closed: ditutup
   label_closed_work_packages: ditutup
-  label_collapse: Sembunyikan
   label_collapsed_click_to_show: Disembunyikan. Klik untuk paparkan
   label_color_plural: Warna
   label_columns: Kolum
-  label_comment_add: Tambah komen
   label_comment_added: Komen ditambah
-  label_comment_delete: Padam komen
   label_comment_plural: Komen
   label_commits_per_author: Komit setiap pengarang
   label_commits_per_month: Komit setiap bulan
@@ -4243,7 +4158,6 @@ ms:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Selesai
   label_configuration: konfigurasi
-  label_confirmation: Pengesahan
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: mengandungi
@@ -4252,9 +4166,6 @@ ms:
   label_continues_into_next_year: continues into next year
   label_copied: disalin
   label_copy_project: Salin projek
-  label_copy_same_as_target: Sama seperti sasaran
-  label_copy_source: Sumber
-  label_copy_target: Sasaran
   label_copy_workflow_from: Salin aliran kerja dari
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Binaan teras
@@ -4262,7 +4173,6 @@ ms:
   label_created_by: Dicipta oleh %{user}
   label_criteria: Criteria
   label_current_status: Status semasa
-  label_current_version: Versi semasa
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4274,35 +4184,25 @@ ms:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Favicon tersuai
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Jenis kosong
   label_custom_field_new: Ruang tersuai baharu
   label_custom_field_plural: Ruangan tersuai
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Tetapan eksport PDF tersuai
   label_custom_style: Reka bentuk
   label_custom_style_description: Pilih cara OpenProject melihat kepada anda dengan tema, pilih warna lalai anda untuk digunakan dalam apl dan rupa eksport.
-  label_custom_touch_icon: Ikon sentuh tersuai
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Papan Pemuka
   label_database_version: Versi PostgreSQL
   label_date: Tarikh
   label_date_and_time: Tarikh dan masa
   label_date_and_time_formats: Date and time formats
-  label_date_from: Dari
   label_date_from_to: Dari %{start} hingga %{end}
-  label_date_to: Ke
   label_dates: Dates
   label_day: Hari
   label_day_plural: hari-hari
   label_default: Default
-  label_defaults: Defaults
-  label_delete: Padamkan
-  label_delete_project: Padam projek
   label_delete_user: Padam pengguna
   label_deleted: dipadam
   label_deleted_category: "(deleted category)"
@@ -4325,12 +4225,6 @@ ms:
   label_digital_accessibility: Kebolehcapaian digital (DE)
   label_disabled: dinyahaktifkan
   label_disabled_uppercase: Dinyahaktifkan
-  label_display: Paparan
-  label_display_per_page: 'Setiap halaman: %{value}'
-  label_display_used_statuses_only: Hanya paparkan status-status yang digunakan dalam jenis ini
-  label_download: "%{count} Muat turun"
-  label_download_plural: "%{count} Muat turun"
-  label_downloads_abbr: D/L
   label_duplicate: duplikasi
   label_duplicated_by: digandakan oleh
   label_duplicates: pendua
@@ -4338,48 +4232,29 @@ ms:
   label_edit_x: 'Edit: %{x}'
   label_empty_element: "(kosong)"
   label_enable_multi_select: Tukar pilihan berganda
-  label_enabled_project_activities: 'Dayakan aktiviti penjejakan masa '
-  label_enabled_project_custom_fields: Ruang tersuai yang diaktifkan
-  label_enabled_project_modules: Modul yang diaktifkan
   label_end_date: Finish date
-  label_end_to_end: hujung ke hujung
-  label_end_to_start: hujung ke mula
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} pengguna aktif yang ditempah"
   label_enterprise_edition: Edisi Enterprise
   label_enterprise_support: sokongan Enterprise
   label_enumeration_new: Nilai perhitungan baharu
-  label_enumeration_value: Nilai perhitungan
-  label_enumerations: Perhitungan
-  label_environment: Persekitaran
   label_equals: adalah
   label_equals_with_descendants: adalah mana-mana dengan keturunan
   label_estimates_and_progress: Anggaran dan perkembangan
   label_everywhere: di mana-mana sahaja
   label_example: Contoh
-  label_expand: Kembang
   label_expanded_click_to_collapse: Dikembangkan. Klik untuk sembunyikan
   label_experimental: Eksperimental
   label_export_plural: Exports
   label_export_to: 'Juga boleh didapati dalam:'
   label_external_links: External links
-  label_f_hour: "%{value} jam"
   label_f_hour_plural: "%{value} jam"
   label_favorite: Kegemaran
-  label_feed_plural: Feed
-  label_feeds_access_key: Kunci akses RSS
-  label_feeds_access_key_created_on: Kunci akses RSS dicipta %{value} yang lalu
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Fail-fail
-  label_filter: Penyaring
   label_filter_add: Tambah penyaring
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Penyaring
-  label_filters_toggle: 'Paparkan/sembunyikan penyaring
-
-    '
   label_float: Terapung
   label_folder: Folder
   label_follows: ikuti
@@ -4387,14 +4262,9 @@ ms:
   label_formula: Formula
   label_forum_new: Forum baharu
   label_forum_plural: Forum-forum
-  label_forum_sticky: Pelekat
-  label_forums_locked: Terkunci
   label_function_plural: Functions
-  label_gantt_chart: Carta Gantt
   label_gantt_chart_plural: Carta Gantt
   label_general: Umum
-  label_generate_key: Jana kunci
-  label_git_path: Laluan ke direktori .git
   label_global: Global
   label_global_modules: Global modules
   label_global_roles: Peranan global
@@ -4408,22 +4278,12 @@ ms:
   label_group_new: Kumpulan baharu
   label_group_plural: Kumpulan
   label_help: Bantuan
-  label_here: di sini
-  label_hide: Sembunyikan
   label_hierarchy: Hierarki
   label_hierarchy_leaf: Daun hierarki
   label_history: Sejarah
   label_home: Utama
   label_i_am_member: Saya adalah ahli
-  label_ical_access_key_description: Token iCalendar "%{token_name}" untuk "%{calendar_name}" dalam "%{project_name}"
-  label_ical_access_key_generation_hint: Dijanakan secara automatik apabila melanggan kalendar.
-  label_ical_access_key_latest: terkini
-  label_ical_access_key_not_present: Token iCalendar tidak ada.
-  label_ical_access_key_revoke: Batalkan
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Model ifc
-  label_ifc_viewer: Pemerhati ifc
   label_import: Import
   label_in: dalam
   label_in_less_than: kurang daripada
@@ -4434,7 +4294,6 @@ ms:
   label_includes: termasuk
   label_incoming_emails: E-mel yang masuk
   label_incomplete: Tidak lengkap
-  label_index_by_date: Indeks mengikut tarikh
   label_index_by_title: Indeks mengikut tajuk
   label_information: Maklumat
   label_information_plural: Maklumat
@@ -4447,28 +4306,16 @@ ms:
   label_internal: Dalaman
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Jemputan
   label_invite_user: Jemput pengguna
   label_jira_import: Jira Migrator
   label_journal: Jurnal
-  label_journal_diff: Perbandingan Deskripsi
-  label_jump_to_a_project: Lompat ke projek...
   label_keyword_plural: Kata kunci
   label_label_plural: Labels
-  label_language: Bahasa
   label_languages: Bahasa-bahasa
-  label_last_activity: Aktiviti terakhir
   label_last_change_on: Perubahan terakhir pada
-  label_last_changes: "%{count} perubahan terakhir"
-  label_last_login: Log masuk kali terakhir
-  label_last_month: bulan lepas
-  label_last_n_days: "%{count} hari yang lalu"
   label_last_week: minggu lepas
-  label_latest_revision: Semakan terkini
-  label_latest_revision_plural: Semakan terkini
   label_ldap_auth_source_new: Sambungan LDAP baharu
   label_ldap_auth_source_plural: Sambungan LDAP
-  label_ldap_authentication: Pengesahan LDAP
   label_learn_more: Ketahui lebih lanjut
   label_less_or_equal: "<="
   label_less_than_ago: kurang dari beberapa hari yang lalu
@@ -4480,7 +4327,6 @@ ms:
   label_locale_based: Use default for user locale
   label_lock_user: Kunci pengguna
   label_locked: dikunci
-  label_logged_as: Log masuk sebagai
   label_login: Daftar masuk
   label_logout: Daftar keluar
   label_main_menu: Menu Sampingan
@@ -4490,16 +4336,12 @@ ms:
   label_managed_repositories_vendor: Repositori %{vendor} yang diuruskan
   label_mapping_for: 'Pemetaan untuk: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Saiz maksimum
   label_me: saya
   label_member_all_admin: "(Semua peranan disebabkan oleh status pentadbir)"
-  label_member_new: Ahli baru
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Ahli-ahli
-  label_membership_added: Ahli ditambah
   label_membership_plural: Keahlian
-  label_membership_updated: Ahli dikemas kini
   label_menu: Menu
   label_menu_badge:
     alpha: alpha
@@ -4509,29 +4351,18 @@ ms:
   label_message: Mesej
   label_message_last: Mesej terakhir
   label_message_plural: Mesej
-  label_message_posted: Mesej ditambah
   label_minute_plural: minit
-  label_missing_api_access_key: Kunci akses API hilang
-  label_missing_feeds_access_key: Kunci akses RSS hilang
   label_missing_or_hidden_custom_option: "(nilai yang hilang atau kurang kebenaran untuk mengakses)"
-  label_modification: "%{count} perubahan"
   label_modified: diubah suai
   label_module_plural: Modul
-  label_modules: Modul
-  label_modules_and_plugins: Modul dan Plugin
   label_month: Month
-  label_months_from: bulan dari
   label_more: Selanjutnya
   label_more_information: Maklumat lanjut
   label_more_than_ago: lebih dari beberapa hari yang lalu
   label_move_column_left: Gerakkan kolum ke kiri
   label_move_column_right: Gerakkan kolum ke kanan
-  label_move_work_package: Alih pakej kerja
   label_my_account: Tetapan akaun
-  label_my_account_data: Data akaun saya
   label_my_activity: Aktiviti saya
-  label_my_avatar: Avatar saya
-  label_my_queries: Pertanyaan tersuai saya
   label_my_security: Security
   label_my_time: My time
   label_name: Nama
@@ -4539,14 +4370,10 @@ ms:
   label_new: Baharu
   label_new_features: Fitur baharu
   label_new_statuses_allowed: Status baharu yang dibenarkan
-  label_news_added: Berita ditambah
-  label_news_comment_added: Komen ditambah ke berita
   label_news_edit: Edit berita
-  label_news_latest: Berita-berita terkini
   label_news_new: Tambah berita
   label_news_plural: Berita
   label_news_singular: Berita
-  label_news_view_all: Lihat semua berita
   label_next: Seterusnya
   label_next_day: Next day
   label_next_month: Next month
@@ -4562,8 +4389,6 @@ ms:
   label_no_time: No time tracked
   label_nobody: tiada siapa
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: tiada
@@ -4579,7 +4404,6 @@ ms:
   label_open: buka
   label_open_menu: Buka menu
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: buka
   label_openproject_website: Laman web OpenProject
   label_operator_all: bukan kosong
   label_operator_equals_all: adalah (DAN)
@@ -4587,7 +4411,6 @@ ms:
   label_operator_none: adalah kosong
   label_operator_plural: Operators
   label_operator_shared_with_user_any: sebarang
-  label_optional_description: Deskripsi
   label_options: Pilihan
   label_other: Lain-lain
   label_overall_activity: Aktiviti keseluruhan
@@ -4606,24 +4429,19 @@ ms:
   label_password_rule_special: Aksara Khas
   label_password_rule_uppercase: Huruf Besar
   label_past: Past
-  label_path_encoding: Laluan pengekodan
   label_people: Orang
   label_per_page: 'Setiap halaman:'
   label_percent_complete: "% Selesai"
   label_permissions: Kebenaran
   label_permissions_report: Laporan kebenaran
-  label_personalize_page: Peribadikan halaman ini
   label_placeholder_user_new: Pengguna placeholder baharu
   label_placeholder_user_plural: Pengguna placeholder
-  label_planning: Perancangan
-  label_please_login: Sila log masuk
   label_plugins: Plugin
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: mendahului
   label_preferences: Keutamaan
-  label_preview: Previu
   label_preview_not_available: Previu tidak tersedia
   label_previous: Sebelumnya
   label_previous_day: Previous day
@@ -4644,60 +4462,39 @@ ms:
   label_project_attribute_manage_link: Urus atribut projek
   label_project_attribute_plural: Atribut projek
   label_project_attributes_plural: Atribut projek
-  label_project_attributes_settings: Tetapan atribut projek
   label_project_copy_notifications: Hantar pemberitahuan e-mel semasa salinan projek
-  label_project_count: Jumlah bilangan projek
-  label_project_custom_field_plural: Atribut projek
-  label_project_default_type: Benarkan jenis kosong
-  label_project_hide_details: Sembunyikan butiran projek
   label_project_hierarchy: Hierarki projek
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Projek terkini
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Senarai projek
   label_project_mappings: Projek-projek
   label_project_new: Projek baharu
   label_project_plural: Projek-projek
   label_project_settings: Tetapan projek
-  label_project_show_details: Paparkan butiran projek
   label_project_storage_plural: Simpanan fail
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Lihat semua projek
   label_projects_disk_usage_information: "%{count} projek menggunakan %{used_disk_space} ruang cakera"
   label_projects_menu: Projek-projek
-  label_public_projects: Projek awam
   label_punctuation: Punctuation
-  label_query_new: Pertanyaan baharu
-  label_query_plural: Pertanyaan tersuai
-  label_read: Baca...
   label_read_documentation: Read documentation
   label_register: Cipta akaun baru
-  label_register_with_developer: Daftar sebagai pembangun
-  label_registered_on: Didaftar pada
   label_related_work_packages: Pakej kerja yang berkaitan
   label_relates: berkaitan dengan
   label_relates_to: berkaitan dengan
   label_relation_actions: Tindakan perhubungan
   label_relation_delete: Hubungan terpadam
   label_relation_edit: Edit relation
-  label_relation_new: Hubungan baharu
   label_release_notes: Nota keluaran
   label_remaining_work: Kerja yang berbaki
   label_remove_column: Keluarkan kolum
-  label_remove_columns: Keluarkan kolum yang dipilih
   label_renamed: namakan semula
   label_reply_plural: Balasan
-  label_report: Laporan
   label_report_bug: Lapor bug
   label_report_plural: Laporan
   label_reported_work_packages: Pakej kerja yang dilaporkan
-  label_reporting: Laporan
-  label_reporting_plural: Laporan
   label_repository: Repositori
   label_repository_plural: Repositori
-  label_repository_remove: Buang repositori
-  label_repository_root: Akar repositori
   label_request_submission: Request submission
   label_required: diperlukan
   label_required_disk_storage: Storan cakera yang diperlukan
@@ -4709,8 +4506,6 @@ ms:
   label_revision_plural: Semakan
   label_roadmap: Roadmap
   label_roadmap_due_in: Masa tamat dalam %{value}
-  label_roadmap_edit: Edit roadmap %{name}
-  label_roadmap_no_work_packages: Tiada pakej kerja untuk versi ini
   label_roadmap_overdue: "%{value} lambat"
   label_role_and_permissions: Peranan dan kebenaran
   label_role_grantable: Grantable role
@@ -4722,7 +4517,6 @@ ms:
   label_role_search: Tetapkan peranan ke ahli baharu
   label_role_type: Jenis
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Skrol kiri
   label_scroll_right: Skrol kanan
   label_search: Cari
@@ -4751,8 +4545,6 @@ ms:
   label_sorted_by: disusun mengikut %{value}
   label_spent_time: Masa yang dihabiskan
   label_stack: Stack
-  label_start_to_end: mula hingga akhir
-  label_start_to_start: mula ke mula
   label_starts_with: starts with
   label_statistics: Statistik
   label_status: Status
@@ -4767,23 +4559,17 @@ ms:
   label_subproject: Subprojek
   label_subproject_add: Add subproject
   label_subproject_plural: Subprojek
-  label_subtask_plural: Subtugas
   label_summary: Ringkasan
   label_system: Sistem
   label_system_or_language_default: Use system or language based default
   label_system_settings: Tetapan sistem
-  label_system_storage: Maklumat storan
   label_table_of_contents: Jadual kandungan
   label_tag: Tag
-  label_team_planner: Perancang Pasukan
   label_template: templat
   label_templates: Templates
   label_text: Teks panjang
-  label_this_month: bulan ini
   label_this_week: minggu ini
-  label_this_year: tahun ini
   label_time: Masa
-  label_time_entry_activity_plural: Aktiviti masa yang diluangkan
   label_time_entry_plural: Masa yang dihabiskan
   label_timer_since: Started at %{time}
   label_title: Tajuk
@@ -4793,7 +4579,6 @@ ms:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Hari ini
-  label_token_version: Token Version
   label_top_menu: Menu Teratas
   label_topic_plural: Topik
   label_total: Jumlah
@@ -4802,14 +4587,10 @@ ms:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Jenis baharu
   label_type_plural: Jenis
-  label_ui: Antara Muka Pengguna
   label_upcoming: Upcoming
   label_updated_time: Dikemas kini %{value} yang lalu
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Dikemas kini oleh %{author} %{age} yang lalu
   label_upgrade_guides: Kemas kini panduan
-  label_used_by: Digunakan oleh
-  label_used_by_types: Digunakan oleh jenis
   label_used_in_projects: Digunakan dalam projek
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Pengguna dan kebenaran
@@ -4839,47 +4620,29 @@ ms:
   label_view_all_revisions: Lihat semua semakan
   label_view_diff: Lihat perbezaan
   label_view_mode_switcher: Change view
-  label_view_revisions: Lihat semakan
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Pakej kerja yang dipantau
   label_week: Minggu
   label_weighted_item_list: Weighted list
   label_what_is_this: Apakah ini?
   label_widget_new: New widget
-  label_wiki_content_added: Halaman wiki ditambah
-  label_wiki_content_updated: Halaman wiki dikemas kini
   label_wiki_dont_show_menu_item: Jangan paparkan halaman wiki ini di navigasi projek.
-  label_wiki_edit: Edit wiki
   label_wiki_edit_plural: Edit wiki
-  label_wiki_navigation: Navigasi wiki
-  label_wiki_page_attachments: Lampiran halaman wiki
   label_wiki_page_id: ID halaman wiki
   label_wiki_page_plural: Halaman wiki
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Paparkan item submenu 'Jadual Kandungan'
   label_wiki_show_menu_item: Paparkan sebagai item menu dalam navigasi projek
-  label_wiki_show_new_page_link: Paparkan item submenu 'Cipta laman anak baharu'
-  label_wiki_start: Halaman mula
   label_wiki_toc: Jadual Kandungan
   label_wiki_toc_empty: Jadual Kandungan kosong kerana tiada pengepala yang tersedia.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Kerja
   label_work_package: Pakej kerja
-  label_work_package_attachments: Lampiran pakej kerja
   label_work_package_category_new: Kategori baharu
   label_work_package_category_plural: Kategori pakej kerja
   label_work_package_comments: Work package comments
-  label_work_package_edit: Edit pakej kerja %{name}
-  label_work_package_hierarchy: Hierarki pakej kerja
   label_work_package_new: Pakej kerja baharu
   label_work_package_plural: Pakej pekerjaan
   label_work_package_status_new: Status baharu
-  label_work_package_status_plural: Status pakej kerja
-  label_work_package_tracking: Penjejakan pakej kerja
   label_work_package_types: 'Jenis pakej kerja '
-  label_work_package_view_all: Lihat semua pakej kerja
-  label_workflow: Aliran kerja
   label_workflow_copy: Salin aliran kerja
   label_workflow_plural: Aliran kerja
   label_workflow_summary: Workflow summary
@@ -5015,7 +4778,6 @@ ms:
       failure: 'Senarai yang diubah suai tidak boleh disimpan: %{errors}'
       success: Senarai yang diubah suai telah disimpan
   macro_execution_error: Ralat melaksanakan makro berikut %{macro_name}
-  macro_unavailable: Makro %{macro_name} tidak dapat dipaparkan.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5123,12 +4885,10 @@ ms:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Token sebelumnya sudah tidak sah.
   mail_body_backup_token_reset_admin_info: Token sandaran untuk pengguna '%{user}' telah ditetapkan semula.
   mail_body_backup_token_reset_user_info: Token sandaran anda telah ditetapkan semula.
   mail_body_backup_token_warning: Jika ini bukan anda, log masuk ke OpenProject dengan serta merta dan tetapkannya semula.
   mail_body_backup_waiting_period: Token baharu akan diaktifkan dalam %{hours} jam.
-  mail_body_group_reminder: '%{count} pakej kerja yang ditugaskan kepada kumpulan "%{group}" akan tamat dalam masa %{days} hari yang akan datang:'
   mail_body_incoming_email_error: E-mel yang anda hantar ke OpenProject tidak boleh diproses.
   mail_body_incoming_email_error_in_reply_to: Di %{received_at} %{from_email} menulis
   mail_body_incoming_email_error_logs: Log
@@ -5143,7 +4903,6 @@ ms:
     <br />
     Jika anda mempunyai sebarang soalan, rujuklah dokumentasi kami (%{documentation_link}) atau hubungi pentadbir anda.
   mail_body_register_user: Kepada %{name},
-  mail_body_reminder: "%{count} pakej kerja yang ditugaskan kepada anda akan tamat dalam masa %{days} hari yang akan datang:"
   mail_body_wiki_page_added: Halaman wiki '%{id}' telah ditambah oleh %{author}.
   mail_body_wiki_page_updated: Halaman wiki '%{id}' telah dikemas kini oleh %{author}.
   mail_member_added_project:
@@ -5485,8 +5244,6 @@ ms:
   noscript_learn_more: Ketahui lebih lanjut
   note: Nota
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Tiada kandungan untuk dipreviu
-  notice_accessibility_mode: Mod kebolehcapaian boleh didayakan dalam [tetapan akaun](url) anda.
   notice_account_activated: Akaun anda telah diaktifkan. Anda kini boleh log masuk.
   notice_account_already_activated: Akaun tersebut sudah diaktifkan.
   notice_account_invalid_credentials: Pengguna atau kata laluan tidak sah
@@ -5501,7 +5258,6 @@ ms:
   notice_account_pending: Akaun anda telah dicipta dan sedang menunggu kelulusan pentadbir.
   notice_account_register_done: Akaun anda berjaya dicipta. Untuk mengaktifkan akaun anda, klik pautan yang telah dihantar melalui e-mel kepada anda.
   notice_account_registered_and_logged_in: Selamat datang, akaun anda telah diaktifkan. Anda kini sudah dilog masuk.
-  notice_account_unknown_email: Pengguna tidak diketahui.
   notice_account_update_failed: Tetapan akaun tidak dapat disimpan. Sila lihat di halaman akaun anda.
   notice_account_updated: Akaun telah berjaya dikemas kini.
   notice_account_wrong_password: Kata laluan salah
@@ -5518,8 +5274,6 @@ ms:
   notice_deletion_scheduled: Pemadaman telah dijadualkan dan dijalankan secara ansuran.
   notice_email_error: Ralat berlaku sewaktu menghantar e-mel (%{value})
   notice_email_sent: E-mel telah dihantar ke %{value}
-  notice_failed_to_save_members: 'Gagal untuk simpan ahli: %{errors}.'
-  notice_failed_to_save_work_packages: 'Gagal untuk menyimpan %{count} pakej kerja pada %{total} yang dipilih: %{ids}.'
   notice_file_not_found: Halaman yang anda cuba untuk akses tidak wujud atau telah dikeluarkan.
   notice_forced_logout: Anda telah dilog keluar secara automatik selepas %{ttl_time} minit tidak aktif.
   notice_internal_server_error: Ralat berlaku pada halaman yang anda sedang cuba untuk mengakses. Jika anda mengalami masalah secara berterusan, sila hubungi pentadbir %{app_title} anda untuk bantuan.
@@ -5531,7 +5285,6 @@ ms:
   notice_locking_conflict_warning: Halaman ini telah dikemas kini oleh orang lain. Untuk tidak kehilangan pengeditan anda, salinnya secara setempat dan muat semula untuk melihat versi yang dikemas kini.
   notice_logged_out: Anda telah dilog keluar.
   notice_member_added: Tambah %{name} ke projek.
-  notice_member_deleted: "%{user} telah dikeluarkan dari projek ini dan dipadam."
   notice_member_removed: Keluarkan %{user} dari projek.
   notice_members_added: Tambah %{number} pengguna ke projek.
   notice_no_principals_found: Tiada hasil ditemui.
@@ -5541,7 +5294,6 @@ ms:
   notice_password_confirmation_failed: The entered password is not correct.
   notice_principals_found_multiple: "Terdapat %{number} hasil ditemui. \n Tab untuk memfokuskan hasil pertama."
   notice_principals_found_single: "Terdapat satu hasil. \n Tab untuk fokuskan."
-  notice_project_not_deleted: Projek tersebut tidak dipadam.
   notice_project_not_found: Projek tidak ditemui.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6031,7 +5783,6 @@ ms:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: "%{key_name} anda ialah: %{value}"
   priorities:
     edit:
       priority_color_text: |
@@ -6576,7 +6327,6 @@ ms:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: Cari ...
   setting_accessibility_mode_for_anonymous: Mengaktifkan mod kebolehcapaian untuk pengguna anonim
   setting_activity_days_default: Hari yang dipaparkan pada aktiviti projek
   setting_after_first_login_redirect_url: First login redirect
@@ -7178,15 +6928,11 @@ ms:
     array:
       sentence_connector: dan
       skip_last_comma: palsu
-  text_access_token_hint: Token akses membenarkan anda untuk memberikan aplikasi luaran akses kepada sumber data OpenProject.
   text_analyze: 'Analisis selanjutnya: %{subject}'
   text_are_you_sure: Adakah anda pasti?
-  text_are_you_sure_continue: Adakah anda pasti anda ingin teruskan?
-  text_are_you_sure_with_children: Padam pakej kerja dan semua pakej kerja anak?
   text_are_you_sure_with_project_custom_fields: Memadam atribut ini akan memadam nilainya dalam semua projek. Adakah anda pasti anda ingin lakukan ini?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Tugaskan ke projek
-  text_caracters_maximum: "%{count} aksara maksimum."
   text_caracters_minimum: Mesti sekurang-kurangnya %{count} bilangan aksara.
   text_comma_separated: 'Beberapa nilai dibenarkan (dipisahkan dengan koma).  '
   text_comment_wiki_page: 'Komen pada halaman wiki: %{page}'
@@ -7211,22 +6957,14 @@ ms:
   text_custom_export_logo_instructions: 'Ini merupakan logo yang akan muncul dalam eksport PDF anda. Ia perlu menjadi fail imej PNG atau JPEG. Logo hitam atau bewarna pada latar belakang telus atau putih disarankan.
 
     '
-  text_custom_favicon_instructions: 'ini ialah ikon kecil yang akan dipaparkan di tetingkap pelayar/tab di sebelah tajuk halaman tersebut. Ia perlulah menggunakan fail imej PNG yang bersaiz 32 kali 32 piksel kuasa dua bersertaan latar belakang telus.
-
-    '
   text_custom_field_hint_activate_per_project: 'Apabila menggunakan ruang tersuai: Ingatlah bahawa ruang tersuai perlu diaktifkan untuk setiap projek juga.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Ruang tersuai perlu diaktifkan untuk setiap jenis pakej kerja dan setiap projek.
 
     '
-  text_custom_field_possible_values_info: Satu baris untuk setiap nilai
-  text_custom_touch_icon_instructions: 'Ini merupakan ikon yang akan muncul dalam telefon bimbit atau tablet anda apabila anda meletakkan penanda pada skrin utama anda. Perlu menjadi fail imej PNG berukuran 180 kali 180 piksel persegi. Sila pastikan latar belakang imej tidak telus, jika tidak, ia akan kelihatan buruk di iOS.
-
-    '
   text_database_allows_tsv: Pangkalan data membenarkan TSVector (pilihan)
   text_default_administrator_account_changed: Akaun default pentadbir diubah
-  text_default_encoding: 'Default: UTF-8'
   text_destroy: Padam
   text_destroy_what_to_do: Apakah yang anda ingin lakukan?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7241,19 +6979,14 @@ ms:
   text_form_configuration: 'Anda boleh mengubah suai ruangan yang akan dipaparkan dalam borang pakej kerja. Anda boleh mengumpulkan ruangan tersebut dengan bebas untuk memantulkan keperluan domain anda.
 
     '
-  text_form_configuration_required_attribute: Atribut ditandakan sebagai diperlukan dan dengan itu sentiasa dipaparkan
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Teks biasa
-  text_git_repo_example: repositori kosong dan lokal (cth. /gitrepo, c:\gitrepo)
   text_hint_date_format: Masukkan tarikh dalam format TTTT-BB-HH. Format lain mungkin akan diubah ke tarikh yang tidak diingini.
   text_hint_disable_with_0: 'Perhatian: Nyahaktifkan dengan 0'
-  text_hours_between: Antara %{min} dan %{max} jam.
-  text_journal_added: "%{label} %{value} ditambah"
   text_journal_attachment_added: "%{label} %{value} ditambah sebagai lampiran"
   text_journal_attachment_deleted: "%{label} %{old} dikeluarkan sebagai lampiran"
-  text_journal_changed_no_detail: "%{label} dikemas kini"
   text_journal_changed_plain: "%{label} ditukar dari %{old} %{linebreak}ke %{new}"
   text_journal_changed_with_diff: "%{label} diubah (%{link})"
   text_journal_deleted: "%{label} dipadam (%{old})"
@@ -7268,32 +7001,17 @@ ms:
   text_journal_set_to: "%{label} ditetapkan kepada %{value}"
   text_journal_set_with_diff: "%{label} ditetapkan (%{link})"
   text_latest_note: 'Komen terkini ialah: %{note}'
-  text_length_between: Panjang aksara antara %{min} dan %{max}.
   text_line_separated: Lebihan nilai dibenarkan (satu baris untuk setiap nilai).
-  text_load_default_configuration: Muatkan konfigurasi default
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Tiada token akses yang boleh dikonfigurasikan.
-  text_no_configuration_data: Peranan, jenis, status pakej kerja dan aliran kerja belum dikonfigurasikan lagi. Sangat disarankan untuk memuatkan konfigurasi default. Anda akan dapat mengubahnya setelah ianya dimuatkan.
   text_no_notes: Tiada komen yang tersedia untuk pakej kerja ini.
   text_no_roles_defined: Tiada peranan ditentukan.
   text_notice_security_badge_displayed_html: 'Perhatian: jika dibenarkan, ini akan paparkan lambang bersertaan status pemasangan di <a href="%{information_panel_path}">%{information_panel_label}</a> panel pentadbiran, dan di halaman utama. Ia hanya akan dipaparkan ke para pentadbir sahaja. <br/> Lambang tersebut akan menyemak versi OpenProject terkini anda terhadap pangkalan data keluaran rasmi OpenProject untuk memaklumkan anda tentang sebarang kemas kini atau kelemahan yang diketahui. Untuk maklumat lanjut bagi penyediaan semakan, data apa yang diperlukan untuk menyediakan kemas kini tersedia, dan bagaimana untuk menyahaktifkan semakan ini, sila kunjungi <a href="%{more_info_url}">dokumentasi konfigurasi</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Perhatian: Memaparkan lebih daripada 100 item setiap halaman akan meningkatkan masa muat halaman.'
-  text_own_membership_delete_confirmation: |-
-    Anda akan mengeluarkan beberapa atau semua kebenaran anda dan mungkin tidak lagi dapat mengedit projek ini selepas itu.
-    Adakah anda pasti anda ingin teruskan?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Aset plugin direktori yang boleh ditulis
-  text_powered_by: Dikuasakan oleh %{link}
-  text_project_custom_field_html: 'Edisi Enterprise akan menambahkan segala jenis tambahan ke ruang tersuai projek: <br> <ul> <li><b> Tambah ruang tersuai ke projek ke senarai Projek anda untuk ciptakan paparan portfolio project </b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Hanya huruf kecil (a-z), nombor, sengkang dan tanda garis bawah adalah dibenarkan, mesti mula dengan huruf kecil.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Tugaskan semula ke pakej kerja:'
   text_regexp_multiline: Regex digunakan dalam mod berbilang baris. cth., ^---\s+
@@ -7303,34 +7021,21 @@ ms:
   text_status_changed_by_changeset: Dilaksanakan dalam set perubahan %{value}.
   text_table_difference_description: Dalam jadual ini, %{entries} yang tunggal dipaparkan. Anda boleh lihat perbezaan antara mana-mana dua entri dengan mula memilih kotak penyemakan dalam jadual. Apabila butang di bawah jadual ditekan, perbezaan akan ditunjukkan.
   text_time_logged_by_changeset: Dilaksanakan dalam set perubahan %{value}.
-  text_tip_work_package_begin_day: pakej kerja bermula pada hari ini
-  text_tip_work_package_begin_end_day: pakej kerja yang bermula dan berakhir pada hari ini
-  text_tip_work_package_end_day: pakej kerja berakhir pada hari ini
-  text_type_no_workflow: Tiada aliran kerja yang ditakrifkan untuk jenis ini
-  text_unallowed_characters: Aksara yang tidak dibenarkan
   text_user_invited: Pengguna telah dijemput dan sedang menunggu pendaftaran.
   text_user_wrote: "%{value} menulis:"
-  text_warn_on_leaving_unsaved: Pakej kerja tersebut mengandungi teks yang belum disimpan yang akan hilang jika anda tinggalkan halaman ini.
-  text_wiki_destroy_confirmation: Adakah anda pasti anda ingin memadam wiki ini dan semua kandungannya?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Padam halaman anak dan semua turunannya
   text_wiki_page_destroy_question: Halaman ini mempunyai %{descendants} halaman anak dan turunannya. Apakah yang anda ingin lakukan?
   text_wiki_page_nullify_children: Kekalkan halaman anak sebagai halaman asas
   text_wiki_page_reassign_children: Tetapkan semula halaman anak kepada halaman induk ini
-  text_work_package_added: Pakej kerja %{id} telah dilaporkan oleh %{author}.
   text_work_package_category_destroy_assignments: Padam kategori tugasan
   text_work_package_category_destroy_question: Beberapa pakej kerja (%{count}) ditugaskan bagi kategori ini. Apakah yang anda ingin lakukan?
   text_work_package_category_reassign_to: Tetapkan semula pakej kerja ke kategori ini
-  text_work_package_updated: Pakej kerja %{id} telah dikemas kini oleh %{author}.
   text_work_package_watcher_added: Anda telah ditambah sebagai pemerhati bagi Pakej kerja %{id} oleh %{watcher_changer}.
   text_work_package_watcher_removed: Anda telah dikeluarkan dari pemerhati Pakej kerja %{id} oleh %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Adakah anda pasti anda ingin memadam pakej kerja yang dipilih tersebut?
   text_work_packages_ref_in_commit_messages: Merujuk dan memperbaiki pakej kerja dalam mesej kommit
-  text_workflow_edit: Pilih satu peranan dan satu jenis untuk edit aliran kerja tersebut
   text_wrote: wrote
-  text_zoom_in: Zum masuk
-  text_zoom_out: Zum keluar
   themes:
     dark: Gelap
     light: Terang
@@ -7351,7 +7056,6 @@ ms:
     show: Paparkan tempoh masa
     start: dari
   title_enterprise_upgrade: Naik taraf untuk membuka lebih ramai pengguna.
-  title_remove_and_delete_user: Keluarkan pengguna yang dijemput dari projek dan padamkan beliau.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -7999,7 +7703,6 @@ ms:
       no_results_title_text: Tiada pakej kerja yang ditugaskan pada versi ini buat masa ini.
       work_packages_in_archived_projects: Versi ini dikongsi dengan projek yang diarkibkan yang masih mempunyai pakej kerja ditugaskan ke versi ini. Ini dikira, tetapi tidak akan muncul dalam paparan yang dipautkan.
   warning: Amaran
-  warning_attachments_not_saved: "%{count} fail tidak dapat disimpan."
   warning_bar:
     hostname_mismatch:
       text_html: 'Aplikasi anda berjalan dengan tetapan nama hos yang ditetapkan ke <code>%{set_hostname}</code>, tetapi permintaan tersebut adalah <code>%{actual_hostname}</code> nama hos. Ini akan mengakibatkan ralat! Pergi ke <a href="%{setting_path}">Tetapan sistem</a> dan ubah tetapan "Nama hos" untuk membetulkannya.
@@ -8014,7 +7717,6 @@ ms:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     Pengaktifan e-mel telah tamat tempoh. Kami telah hantar yang baharu kepada anda di %{email}.
     Sila klik pautan di dalamnya untuk mengaktifkan akaun anda.
@@ -8034,7 +7736,6 @@ ms:
     page_not_editable_index: Halaman yang diminta belum (lagi) wujud. Anda telah diubah hala ke indeks semua halaman wiki.
     print_hint: Ini akan mencetak kandungan halaman wiki ini tanpa sebarang bar navigasi.
   wiki_menu_item_delete_not_permitted: Item menu wiki bagi satu-satunya halaman wiki tidak boleh dipadam.
-  wiki_menu_item_for: Item menu untuk halaman wiki "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Anda sedang memadam satu-satunya item menu utama wiki. Anda kini perlu memilih halaman wiki di mana item menu baharu akan dijanakan. Untuk memadamkan modul wiki tersebut, ianya boleh dinyahaktifkan oleh pentadbir projek.
 
     '

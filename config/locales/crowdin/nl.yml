@@ -2864,11 +2864,9 @@ nl:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Lid toevoegen
-  button_add_menu_entry: Menu-item toevoegen
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Watcher toevoegen
   button_all_filters: Alle filters
   button_annotate: Aantekeningen
   button_apply: Toepassen
@@ -2882,12 +2880,10 @@ nl:
   button_change_password: Wijzig wachtwoord
   button_check_all: Selecteer alles
   button_clear: Wissen
-  button_click_to_reveal: Klik om te onthullen
   button_close: Sluiten
   button_collapse_all: Alles inklappen
   button_complete: Complete
   button_configure: Configureer
-  button_configure_menu_entry: Menu-item configureren
   button_confirm: Confirm
   button_continue: Verdergaan
   button_copy: Kopieer
@@ -2898,9 +2894,7 @@ nl:
   button_decline: Weigeren
   button_delete: Verwijderen
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Menu-item verwijderen
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Verwijderen van watcher %{name}
   button_disable: Disable
   button_download: Downloaden
   button_download_item: Download %{item}
@@ -2913,10 +2907,7 @@ nl:
   button_enable: Enable
   button_expand_all: Alles uitklappen
   button_favorite: Aan favorieten toevoegen
-  button_filter: Filter
   button_finish_setup: Finish setup
-  button_generate: Genereer
-  button_list: Lijst
   button_lock: Vergrendelen
   button_login: Aanmelden
   button_manage_menu_entry: Menu-item configureren
@@ -2926,7 +2917,6 @@ nl:
   button_next: Next
   button_print: Afdrukken
   button_publish: Make public
-  button_quote: Citeer
   button_remove: Verwijder
   button_remove_member: Lid verwijderen
   button_remove_member_and_shares: Verwijder lid en rechten
@@ -2944,7 +2934,6 @@ nl:
   button_rollback: Terugdraaien naar deze versie
   button_save: Opslaan
   button_save_as: Opslaan als
-  button_save_back: Opslaan en terug
   button_select: Select
   button_set_reminder: Set reminder
   button_show: Toon
@@ -2960,7 +2949,6 @@ nl:
   button_unwatch: Niet meer volgen
   button_update: Bijwerken
   button_upgrade: Upgrade
-  button_upload: Upload
   button_view: Toon
   button_view_shared_work_packages: Bekijk gedeelde werkpakketten
   button_watch: Volgen
@@ -3434,13 +3422,6 @@ nl:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Actief?
-  description_attachment_toggle: Bijlagen weergeven/verbergen
-  description_autocomplete: 'Dit veld wordt automatisch aangevuld. Tijdens het typen van de titel van een werkpakket ontvangt u een lijst van mogelijkheden. Kies één door gebruik te maken van de pijlomhoog- en pijlomlaagtoets en selecteer het met tab of enter. Als alternatief kunt u het nummer van het werkpakket rechtstreeks invoeren.
-
-    '
-  description_available_columns: Beschikbare kolommen
-  description_category_reassign: Kies categorie
   description_choose_project: Projecten
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3449,24 +3430,9 @@ nl:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'U bent hier: '
-  description_date_from: Begindatum opgeven
-  description_date_to: Voer de einddatum in
-  description_enter_number: Voer een nummer in
-  description_enter_text: Tekst invoeren
   description_filter: Filter
-  description_filter_toggle: Filter tonen/verbergen
   description_message_content: Bericht inhoud
   description_my_project: U bent lid
-  description_notes: Notities
-  description_parent_work_package: Bovenliggende werkpakket van huidige
-  description_project_scope: Zoekbereik
-  description_query_sort_criteria_attribute: Sorteren op kenmerk
-  description_query_sort_criteria_direction: Sorteerrichting
-  description_search: Zoekveld
-  description_select_work_package: Selecteer werkpakket
-  description_selected_columns: Geselecteerde kolommen
-  description_sub_work_package: Sub werkpakket van huidige
-  description_toc_toggle: De inhoudsopgave weergeven/verbergen
   description_wiki_subpages_reassign: Kies nieuwe bovenliggende pagina
   direction: LTR
   doorkeeper:
@@ -3669,9 +3635,7 @@ nl:
       title: Enterprise Trial
   enumeration_activities: Activiteiten voor het bijhouden van tijd
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Werkpakket prioriteiten
   error_attribute_not_highlightable: 'Attribute(s) niet markeerbaar: %{attributes}'
   error_auth_source_sso_failed: Single Sign-On (SSO) voor gebruiker '%{value}' is mislukt
@@ -3689,28 +3653,19 @@ nl:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Een werkpakket toegewezen aan een gesloten versie kan niet worden heropend
   error_can_not_unarchive_project: 'Dit project kan niet worden gedearchiveerd: %{errors}'
-  error_check_user_and_role: Kies een gebruiker en een rol.
   error_code: Fout %{code}
-  error_color_could_not_be_saved: Kleur kon niet opgeslagen worden
   error_cookie_missing: De cookie voor OpenProject ontbreekt. Zorg ervoor dat cookies zijn ingeschakeld aangezien deze toepassing anders niet goed zal functioneren.
-  error_custom_option_not_found: Optie bestaat niet.
   error_enterprise_activation_user_limit: Uw account kon niet worden geactiveerd (gebruikerslimiet bereikt). Neem contact op met uw beheerder om toegang te krijgen.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Fout bij het verwijderen van deze ingave.
   error_in_dependent: 'Fout bij poging tot wijziging van afhankelijke object: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Fout bij het maken van afhankelijke object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: De geselecteerde waarde is ongeldig.
   error_journal_attribute_not_present: Dagboek bevat geen kenmerk %{attribute}.
-  error_menu_item_not_created: Menu-item kan niet worden toegevoegd
-  error_menu_item_not_saved: Menu-item kan niet worden opgeslagen
   error_migrations_are_pending: Uw OpenProject installatie heeft database migraties in afwachting. U heeft waarschijnlijk de migraties gemist tijdens uw laatste upgrade. Controleer a.u.b. de upgrade gids om uw installatie goed bij te werken.
   error_migrations_visit_upgrade_guides: Bezoek onze upgrade gids a.u.b.
   error_must_be_project_member: moet een project lid zijn
-  error_no_default_work_package_status: Geen standaard werkpakket status is gedefinieerd. Controleer uw configuratie (Ga naar 'Administratie-> werkpakket statussen').
-  error_no_type_in_project: Er is geen type gekoppeld aan dit project. Controleer de projectinstellingen.
   error_omniauth_invalid_auth: De verificatie-informatie van de identiteitsprovider was ongeldig. Neem contact op met uw beheerder voor verdere hulp.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: De registratie via een externe authenticatie-provider is verlopen. Probeer het opnieuw.
@@ -3732,7 +3687,6 @@ nl:
 
     '
   error_work_package_id_not_found: Het werkpakket is niet gevonden.
-  error_work_package_not_found_in_project: Het werkpakket werd niet gevonden of maakt geen deel uit van dit project
   error_workflow_copy_source: Selecteer een type rijbron of rol
   error_workflow_copy_target: Selecteer (de) type(n) en rol(len)
   errors:
@@ -4037,11 +3991,9 @@ nl:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Nee
   general_text_Yes: Ja
   general_text_false: onwaar
@@ -4079,8 +4031,6 @@ nl:
       user_count: User count
     users:
       no_results_title_text: Er zijn momenteel geen gebruikers deel van deze groep.
-  gui_validation_error: 1 fout
-  gui_validation_error_plural: "%{count} fouten"
   header:
     project_select_component:
       all_projects: All projects
@@ -4293,22 +4243,15 @@ nl:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Toegankelijkheid
   label_account: Account
   label_actions: Acties
   label_activate_user: Gebruiker activeren
   label_active: Actief
-  label_active_in_new_projects: Actief in nieuwe projecten
   label_activity: Activiteit
-  label_add_another_file: Toevoegen van een ander bestand
   label_add_column: Add columns
-  label_add_columns: Geselecteerde kolommen toevoegen
   label_add_edit_translations: Toevoegen en bewerken van de vertalingen
-  label_add_note: Een notitie toevoegen
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: Toevoegen van verwante werkpakketten
-  label_add_subtask: Subtaak toevoegen
   label_added: toegevoegd
   label_added_by: Toegevoegd door %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4321,36 +4264,21 @@ nl:
   label_ago: dagen geleden
   label_all: alle
   label_all_open_wps: Alles open
-  label_all_time: aller tijden
   label_all_uppercase: All
-  label_all_words: Alle woorden
-  label_always_visible: Altijd weergegeven
-  label_angular: AngularJS
   label_announcement: Mededeling
-  label_api_access_key: API sleutel
-  label_api_access_key_created_on: API sleutel %{value} geleden gemaakt
   label_api_access_key_type: API
   label_api_doc: API documentatie
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Toegepaste status
-  label_archive_project: Project archiveren
   label_ascending: Oplopend
-  label_assigned_to_me_work_packages: Werkpakketten toegewezen aan mij
-  label_associated_revisions: Bijbehorende revisies
   label_attachment_plural: Bijlagen
   label_attribute: Kenmerk
   label_attribute_expand_text: De volledige tekst voor '%{attribute}'
-  label_attribute_plural: Kenmerken
   label_authentication: Verificatie
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Beschikbare projectattributen
-  label_available_project_forums: Beschikbare forums
   label_available_project_repositories: Beschikbare opslagplaatsen
-  label_available_project_versions: Beschikbare versies
-  label_available_project_work_package_categories: Beschikbare werkpakket categorieën
-  label_available_project_work_package_types: Beschikbare werkpakkettypes
   label_available_projects: Beschikbare projecten
   label_backtrace: Backtrace
   label_backup: Back-up
@@ -4358,47 +4286,34 @@ nl:
   label_between: tussen
   label_blocked_by: vergrendeld door
   label_blocks: vergrendelingen
-  label_blog: Blog
-  label_board_plural: Borden
   label_boolean: Boolean
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Branch
-  label_browse: Bladeren
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Bulk bewerken van geselecteerd werkpakketten
   label_bundled: "(Meegeleverde)"
   label_calculated_value: Calculated value
   label_calendar: Kalender
-  label_calendar_show: Agenda weergeven
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Kalenders en datums
   label_change_parent: Wijzig bovenliggende pagina
   label_change_password: Change password
   label_change_plural: Wijzigingen
   label_change_properties: Eigenschappen wijzigen
-  label_change_status: Status wijzigen
   label_change_status_of_user: 'Status van #{username} wijzigen'
-  label_change_view_all: Alle wijzigingen weergeven
   label_changes_details: Details van alle wijzigingen
   label_changeset_id: Wijzigingenset ID
   label_changeset_plural: Wijzigingensets
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Selecteer/Deselecteer alles in kolom
-  label_check_uncheck_all_in_row: Selecteer/Deselecteer alles in rij
   label_checked: gecontroleerd
-  label_child_element: Onderliggend element
-  label_choices: Choices
   label_close_versions: Voltooide versies sluiten
   label_closed: gesloten
   label_closed_work_packages: gesloten
-  label_collapse: Samenvouwen
   label_collapsed_click_to_show: Samengevouwen. Klik om te tonen
   label_color_plural: Kleuren
   label_columns: Kolommen
-  label_comment_add: Een opmerking toevoegen
   label_comment_added: Opmerking toegevoegd
-  label_comment_delete: Opmerkingen verwijderen
   label_comment_plural: Opmerkingen
   label_commits_per_author: Bijdragen per auteur
   label_commits_per_month: Bijdragen per maand
@@ -4406,7 +4321,6 @@ nl:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Voltooid
   label_configuration: configuratie
-  label_confirmation: Bevestiging
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: bevat
@@ -4415,9 +4329,6 @@ nl:
   label_continues_into_next_year: continues into next year
   label_copied: gekopieerd
   label_copy_project: Project kopiëren
-  label_copy_same_as_target: Zelfde als doel
-  label_copy_source: Bron
-  label_copy_target: Doel
   label_copy_workflow_from: Kopieer workflow van
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4425,7 +4336,6 @@ nl:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: Huidige status
-  label_current_version: Huidige versie
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4437,35 +4347,25 @@ nl:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Aangepaste favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Leeg type
   label_custom_field_new: Nieuw aangepast veld
   label_custom_field_plural: Aangepaste velden
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Aangepaste PDF-exportinstellingen
   label_custom_style: Ontwerp
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Aangepaste touch-pictogram
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Dashboard
   label_database_version: PostgreSQL versie
   label_date: Datum
   label_date_and_time: Datum en tijd
   label_date_and_time_formats: Date and time formats
-  label_date_from: Van
   label_date_from_to: Van %{start} tot %{end}
-  label_date_to: Aan
   label_dates: Datums
   label_day: Dag
   label_day_plural: dagen
   label_default: Standaard
-  label_defaults: Defaults
-  label_delete: Verwijderen
-  label_delete_project: Verwijder project
   label_delete_user: Gebruiker verwijderen
   label_deleted: verwijderd
   label_deleted_category: "(deleted category)"
@@ -4488,12 +4388,6 @@ nl:
   label_digital_accessibility: Digitale toegankelijkheid (DE)
   label_disabled: uitgeschakeld
   label_disabled_uppercase: Disabled
-  label_display: Weergave
-  label_display_per_page: 'Per pagina: %{value}'
-  label_display_used_statuses_only: Enkel statussen die worden gebruikt door dit type weergeven
-  label_download: "%{count} downloaden"
-  label_download_plural: "%{count} Downloads"
-  label_downloads_abbr: D/L
   label_duplicate: dupliceren
   label_duplicated_by: gedupliceerd door
   label_duplicates: duplicaten
@@ -4501,46 +4395,29 @@ nl:
   label_edit_x: 'Bewerken: %{x}'
   label_empty_element: "(leeg)"
   label_enable_multi_select: Omschakelen multiselect
-  label_enabled_project_activities: Ingeschakelde activiteiten voor tijdregistratie
-  label_enabled_project_custom_fields: Ingeschakelde aangepaste velden
-  label_enabled_project_modules: Ingeschakelde modules
   label_end_date: Finish date
-  label_end_to_end: einde tot einde
-  label_end_to_start: einde tot start
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} gereserveerd actieve gebruikers"
   label_enterprise_edition: Enterprise editie
   label_enterprise_support: Ondernemingsondersteuning
   label_enumeration_new: Nieuwe opsommingswaarde
-  label_enumeration_value: Opsommingswaarde
-  label_enumerations: Opsommingen
-  label_environment: Omgeving
   label_equals: is
   label_equals_with_descendants: is elk met afstammelingen
   label_estimates_and_progress: Estimates and progress
   label_everywhere: overal
   label_example: Voorbeeld
-  label_expand: Uitbreiden
   label_expanded_click_to_collapse: Uitgebreid. Klik op samenvouwen
   label_experimental: Experimenteel
   label_export_plural: Exports
   label_export_to: 'Ook verkrijgbaar in:'
   label_external_links: External links
-  label_f_hour: "%{value} uur"
   label_f_hour_plural: "%{value} uren"
   label_favorite: Favoriete
-  label_feed_plural: Feeds
-  label_feeds_access_key: RSS toegangssleutel
-  label_feeds_access_key_created_on: RSS toegangssleutel %{value} geleden gemaakt
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Bestanden
-  label_filter: Filters
   label_filter_add: Filter toevoegen
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Filters
-  label_filters_toggle: Filter tonen/verbergen
   label_float: Zwevend
   label_folder: Map
   label_follows: volgt
@@ -4548,14 +4425,9 @@ nl:
   label_formula: Formula
   label_forum_new: Nieuw forum
   label_forum_plural: Fora
-  label_forum_sticky: Sticky
-  label_forums_locked: Vergrendeld
   label_function_plural: Functions
-  label_gantt_chart: Gantt-grafiek
   label_gantt_chart_plural: Gantt charts
   label_general: Algemeen
-  label_generate_key: Genereren van een sleutel
-  label_git_path: Pad naar .git map
   label_global: Globaal
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -4569,22 +4441,12 @@ nl:
   label_group_new: Nieuwe groep
   label_group_plural: Groepen
   label_help: Help
-  label_here: hier
-  label_hide: Verberg
   label_hierarchy: Hiërarchie
   label_hierarchy_leaf: Hiërarchie blad
   label_history: Geschiedenis
   label_home: Home
   label_i_am_member: Ik ben lid
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatisch gegenereerd bij het abonneren op een kalender.
-  label_ical_access_key_latest: laatste
-  label_ical_access_key_not_present: iCalendar-token(s) niet aanwezig.
-  label_ical_access_key_revoke: Intrekken
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: Importeren
   label_in: in
   label_in_less_than: in minder dan
@@ -4595,7 +4457,6 @@ nl:
   label_includes: bevat
   label_incoming_emails: Inkomende e-mails
   label_incomplete: Onvolledig
-  label_index_by_date: indexeren op datum
   label_index_by_title: indexeren op titel
   label_information: Informatie
   label_information_plural: Informatie
@@ -4608,28 +4469,16 @@ nl:
   label_internal: Intern
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Uitnodiging
   label_invite_user: Gebruiker uitnodigen
   label_jira_import: Jira Migrator
   label_journal: Logboek
-  label_journal_diff: Beschrijving vergelijking
-  label_jump_to_a_project: Ga naar een project...
   label_keyword_plural: Trefwoorden
   label_label_plural: Labels
-  label_language: Taal
   label_languages: Talen
-  label_last_activity: Laatste activiteit
   label_last_change_on: Laatste wijziging op
-  label_last_changes: laatste %{count} veranderingen
-  label_last_login: Laatste log-in
-  label_last_month: vorige maand
-  label_last_n_days: laatste %{count} dagen
   label_last_week: Vorige week
-  label_latest_revision: Meest recente revisie
-  label_latest_revision_plural: Meest recente revisies
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: LDAP-verificatie
   label_learn_more: Meer informatie
   label_less_or_equal: "<="
   label_less_than_ago: minder dan dagen geleden
@@ -4641,7 +4490,6 @@ nl:
   label_locale_based: Use default for user locale
   label_lock_user: Gebruiker vergrendelen
   label_locked: geblokkeerd
-  label_logged_as: Ingelogd als
   label_login: Aanmelden
   label_logout: Afmelden
   label_main_menu: Submenu
@@ -4651,16 +4499,12 @@ nl:
   label_managed_repositories_vendor: Beheerde %{vendor} opslagplaatsen
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Maximale Grootte
   label_me: ik
   label_member_all_admin: "(Alle rollen vanwege de admin status)"
-  label_member_new: Nieuw lid
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Leden
-  label_membership_added: Lid toegevoegd
   label_membership_plural: Memberships
-  label_membership_updated: Lid bijgewerkt
   label_menu: Menu
   label_menu_badge:
     alpha: alfa
@@ -4670,29 +4514,18 @@ nl:
   label_message: Bericht
   label_message_last: Laatste bericht
   label_message_plural: Berichten
-  label_message_posted: Bericht toegevoegd
   label_minute_plural: minuten
-  label_missing_api_access_key: Ontbrekende API toegangssleutel
-  label_missing_feeds_access_key: Ontbrekende RSS toegangssleutel
   label_missing_or_hidden_custom_option: "(ontbrekende waarde of ontbrekende machtigingen voor toegang)"
-  label_modification: "%{count} wijziging"
   label_modified: gewijzigd
   label_module_plural: Modules
-  label_modules: Modules
-  label_modules_and_plugins: Modules en Plugins
   label_month: Maand
-  label_months_from: maanden vanaf
   label_more: Meer
   label_more_information: Meer informatie
   label_more_than_ago: meer dan dagen geleden
   label_move_column_left: Verplaats kolom naar links
   label_move_column_right: Verplaats kolom naar rechts
-  label_move_work_package: Verplaatsen werkpakket
   label_my_account: Account settings
-  label_my_account_data: Mijn accountgegevens
   label_my_activity: Mijn activiteit
-  label_my_avatar: Mijn avatar
-  label_my_queries: Mijn aangepaste query 's
   label_my_security: Security
   label_my_time: My time
   label_name: Naam
@@ -4700,14 +4533,10 @@ nl:
   label_new: Nieuw
   label_new_features: Nieuwe functies
   label_new_statuses_allowed: Nieuwe statussen toegestaan
-  label_news_added: Nieuws toegevoegd
-  label_news_comment_added: Commentaar toegevoegd aan nieuws
   label_news_edit: Bewerken van nieuws
-  label_news_latest: Laatste nieuws
   label_news_new: Voeg nieuws toe
   label_news_plural: Nieuws
   label_news_singular: Nieuws
-  label_news_view_all: Bekijk al het nieuws
   label_next: Volgende
   label_next_day: Volgende dag
   label_next_month: Volgende maand
@@ -4723,8 +4552,6 @@ nl:
   label_no_time: Geen tijd geregistreerd
   label_nobody: niemand
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: geen
@@ -4740,7 +4567,6 @@ nl:
   label_open: open
   label_open_menu: Menu openen
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: Open
   label_openproject_website: OpenProject website
   label_operator_all: is niet leeg
   label_operator_equals_all: is (AND)
@@ -4748,7 +4574,6 @@ nl:
   label_operator_none: is leeg
   label_operator_plural: Operators
   label_operator_shared_with_user_any: elke
-  label_optional_description: Omschrijving
   label_options: Opties
   label_other: Overige
   label_overall_activity: Totale activiteit
@@ -4767,24 +4592,19 @@ nl:
   label_password_rule_special: Speciale tekens
   label_password_rule_uppercase: Hoofdletters
   label_past: Vorige
-  label_path_encoding: Pad codering
   label_people: Mensen
   label_per_page: 'Per pagina:'
   label_percent_complete: "% Voltooid"
   label_permissions: Machtigingen
   label_permissions_report: Machtigingen verslag
-  label_personalize_page: Personaliseer deze pagina
   label_placeholder_user_new: Nieuwe tijdelijke gebruiker
   label_placeholder_user_plural: Tijdelijke gebruikers
-  label_planning: Planning
-  label_please_login: Log in a.u.b.
   label_plugins: Plug-ins
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: voorafgaand aan
   label_preferences: Voorkeuren
-  label_preview: Voorbeeld
   label_preview_not_available: Voorbeeld niet beschikbaar
   label_previous: Vorige
   label_previous_day: Vorige dag
@@ -4805,60 +4625,39 @@ nl:
   label_project_attribute_manage_link: Projectattributen beheren
   label_project_attribute_plural: Projectkenmerken
   label_project_attributes_plural: Projectkenmerken
-  label_project_attributes_settings: Project kenmerken instellingen
   label_project_copy_notifications: Verzenden van e-mailmeldingen tijdens het project kopiëren
-  label_project_count: Totale aantal projecten
-  label_project_custom_field_plural: Projectkenmerken
-  label_project_default_type: Lege type toestaan
-  label_project_hide_details: Verberg project details
   label_project_hierarchy: Projecthiërarchie
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Meest recente projecten
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Projectlijsten
   label_project_mappings: Projecten
   label_project_new: Nieuw project
   label_project_plural: Projecten
   label_project_settings: Project Instellingen
-  label_project_show_details: Toon project details
   label_project_storage_plural: Bestandsopslag
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Bekijk alle projecten
   label_projects_disk_usage_information: "%{count} projecten die %{used_disk_space} schijfruimte gebruiken"
   label_projects_menu: Projecten
-  label_public_projects: Publieke projecten
   label_punctuation: Punctuation
-  label_query_new: Nieuwe query
-  label_query_plural: Aangepaste query 's
-  label_read: Lees...
   label_read_documentation: Read documentation
   label_register: Een nieuw account aanmaken
-  label_register_with_developer: Registreer als ontwikkelaar
-  label_registered_on: Geregistreerd op
   label_related_work_packages: Verwante werkpakketten
   label_relates: Gerelateerd aan
   label_relates_to: Gerelateerd aan
   label_relation_actions: Relation actions
   label_relation_delete: Relatie verwijderen
   label_relation_edit: Edit relation
-  label_relation_new: Nieuwe relatie
   label_release_notes: Release notes
   label_remaining_work: Resterend werk
   label_remove_column: Kolom verwijderen
-  label_remove_columns: Verwijder geselecteerde kolommen
   label_renamed: hernoemd
   label_reply_plural: Reacties
-  label_report: Rapport
   label_report_bug: Meld een bug
   label_report_plural: Rapportages
   label_reported_work_packages: Gerapporteerde werkpakketten
-  label_reporting: Rapporteren
-  label_reporting_plural: Rapporteringen
   label_repository: Repository
   label_repository_plural: Repositories
-  label_repository_remove: Remove repository
-  label_repository_root: Opslagplaats root
   label_request_submission: Request submission
   label_required: vereist
   label_required_disk_storage: Vereiste schijfruimte
@@ -4870,8 +4669,6 @@ nl:
   label_revision_plural: Revisies
   label_roadmap: Routekaart
   label_roadmap_due_in: Vervallen over %{value}
-  label_roadmap_edit: Bewerken routekaart %{name}
-  label_roadmap_no_work_packages: Geen werkpakketten voor deze versie
   label_roadmap_overdue: "%{value} laat"
   label_role_and_permissions: Rollen en machtigingen
   label_role_grantable: Grantable role
@@ -4881,7 +4678,6 @@ nl:
   label_role_search: Rol toewijzen aan nieuwe leden
   label_role_type: Type
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: Zoeken
@@ -4910,8 +4706,6 @@ nl:
   label_sorted_by: gesorteerd op %{value}
   label_spent_time: Bestede tijd
   label_stack: Stack
-  label_start_to_end: begin tot eind
-  label_start_to_start: begin tot begin
   label_starts_with: starts with
   label_statistics: Statistieken
   label_status: Status
@@ -4926,23 +4720,17 @@ nl:
   label_subproject: Subproject
   label_subproject_add: Add subproject
   label_subproject_plural: Subprojecten
-  label_subtask_plural: Subtaken
   label_summary: Samenvatting
   label_system: Systeem
   label_system_or_language_default: Use system or language based default
   label_system_settings: Systeeminstellingen
-  label_system_storage: Opslaginformatie
   label_table_of_contents: Inhoudsopgave
   label_tag: Label
-  label_team_planner: Team Planner
   label_template: Sjabloon
   label_templates: Templates
   label_text: Lange tekst
-  label_this_month: Deze maand
   label_this_week: deze week
-  label_this_year: Dit jaar
   label_time: Tijd
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: Bestede tijd
   label_timer_since: Begonnen op %{time}
   label_title: Titel
@@ -4952,7 +4740,6 @@ nl:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Vandaag
-  label_token_version: Token Version
   label_top_menu: Hoofdmenu
   label_topic_plural: Onderwerpen
   label_total: Totaal
@@ -4961,14 +4748,10 @@ nl:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Nieuw type
   label_type_plural: Typen
-  label_ui: Gebruiksinterface
   label_upcoming: Binnenkort
   label_updated_time: Bijgewerkt %{value} geleden
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: Bijgewerkt door %{author} %{age} geleden
   label_upgrade_guides: Handleidingen bijwerken
-  label_used_by: Gebruikt door
-  label_used_by_types: Wordt gebruikt door types
   label_used_in_projects: Wordt gebruikt in projecten
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Gebruikers en rechten
@@ -4998,47 +4781,29 @@ nl:
   label_view_all_revisions: Alle herzieningen bekijken
   label_view_diff: Bekijk verschillen
   label_view_mode_switcher: Weergave wijzigen
-  label_view_revisions: Bekijk revisies
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Gevolgde werkpakketten
   label_week: Week
   label_weighted_item_list: Weighted list
   label_what_is_this: Wat is dit?
   label_widget_new: New widget
-  label_wiki_content_added: Wiki-pagina toegevoegd
-  label_wiki_content_updated: Wiki-pagina bijgewerkt
   label_wiki_dont_show_menu_item: Deze wiki pagina niet weergeven in projectnavigatie
-  label_wiki_edit: Wiki bewerken
   label_wiki_edit_plural: Wiki bewerkingen
-  label_wiki_navigation: Wiki navigatie
-  label_wiki_page_attachments: Wiki pagina bijlagen
   label_wiki_page_id: Wikipagina ID
   label_wiki_page_plural: Wikipagina
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Toon submenu item 'Inhoudsopgave'
   label_wiki_show_menu_item: Weergeven als menu-item in project navigatie
-  label_wiki_show_new_page_link: Vervolgmenu-item 'Maken nieuwe onderliggende pagina' weergeven
-  label_wiki_start: Startpagina
   label_wiki_toc: Inhoudsopgave
   label_wiki_toc_empty: Inhoudsopgave is leeg omdat er geen koppen aanwezig zijn.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Werk
   label_work_package: Werkpakket
-  label_work_package_attachments: Werkpakket bijlagen
   label_work_package_category_new: Nieuwe categorie
   label_work_package_category_plural: Werkpakket categorieën
   label_work_package_comments: Work package comments
-  label_work_package_edit: Bewerk werkpakket %{name}
-  label_work_package_hierarchy: Werkpakket hiërarchie
   label_work_package_new: Nieuw werkpakket
   label_work_package_plural: Werkpakketten
   label_work_package_status_new: Nieuwe status
-  label_work_package_status_plural: Werkpakket statussen
-  label_work_package_tracking: Werkpakket bijhouden
   label_work_package_types: Werkpakket types
-  label_work_package_view_all: Bekijk alle werkpakketten
-  label_workflow: Werkstroom
   label_workflow_copy: Workflow kopiëren
   label_workflow_plural: Workflows
   label_workflow_summary: Workflow summary
@@ -5177,7 +4942,6 @@ nl:
       failure: 'De gewijzigde lijst kan niet worden opgeslagen: %{errors}'
       success: De gewijzigde lijst is opgeslagen
   macro_execution_error: Fout bij het uitvoeren van de macro %{macro_name}
-  macro_unavailable: Macro %{macro_name} kan niet worden weergegeven.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5286,12 +5050,10 @@ nl:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Het vorige token is niet langer geldig.
   mail_body_backup_token_reset_admin_info: De back-up token voor gebruiker '%{user}' is gereset.
   mail_body_backup_token_reset_user_info: Uw back-up token is gereset.
   mail_body_backup_token_warning: Als u dit niet was, log dan onmiddellijk in op OpenProject en reset het opnieuw.
   mail_body_backup_waiting_period: Het nieuwe token zal ingeschakeld worden in %{hours} uur.
-  mail_body_group_reminder: '%{count} werkpakket(ten) die zijn toegewezen aan groep "%{group}" zullen in de komende %{days} dagen klaar zijn:'
   mail_body_incoming_email_error: De e-mail die u naar OpenProject heeft verzonden kon niet worden verwerkt.
   mail_body_incoming_email_error_in_reply_to: Op %{received_at} %{from_email} geschreven
   mail_body_incoming_email_error_logs: Logboeken
@@ -5306,7 +5068,6 @@ nl:
     <br />
     Als u nog vragen heeft, raadpleeg dan onze documentatie (%{documentation_link}) of neem contact op met uw beheerder.
   mail_body_register_user: Beste %{name},
-  mail_body_reminder: "%{count} werkpakket(ten) die aan u zijn toegewezen bereiken in de volgende %{days} dagen hun uiterste datum:"
   mail_body_wiki_page_added: De '%{id}' wikipagina is toegevoegd door %{author}.
   mail_body_wiki_page_updated: De '%{id}' wikipagina is bijgewerkt door %{author}.
   mail_member_added_project:
@@ -5655,8 +5416,6 @@ nl:
   noscript_learn_more: Meer informatie
   note: Opmerking
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Niets om te bekijken
-  notice_accessibility_mode: De toegankelijkheidsmodus kan worden ingeschakeld in de [settings](url) van uw account.
   notice_account_activated: Uw account is geactiveerd. U kunt nu inloggen.
   notice_account_already_activated: Het account is al geactiveerd.
   notice_account_invalid_credentials: Ongeldige gebruikersnaam of wachtwoord
@@ -5671,7 +5430,6 @@ nl:
   notice_account_pending: Uw account is gemaakt en is nu in afwachting van goedkeuring door de beheerder.
   notice_account_register_done: Account is met succes aangemaakt. Voor het activeren van uw account, klikt u op de link die u is toe gemaild.
   notice_account_registered_and_logged_in: Welkom, uw acount is geactiveerd. U bent nu ingelogd.
-  notice_account_unknown_email: Onbekende gebruiker.
   notice_account_update_failed: Account instelling kan niet worden opgeslagen. Kijk op uw accountpagina.
   notice_account_updated: Account is bijgewerkt.
   notice_account_wrong_password: Verkeerde wachtwoord
@@ -5688,8 +5446,6 @@ nl:
   notice_deletion_scheduled: De verwijdering is gepland en wordt asynchroon uitgevoerd.
   notice_email_error: Er is een fout opgetreden bij het verzenden van mail (%{value})
   notice_email_sent: Een e-mail werd verzonden naar %{value}
-  notice_failed_to_save_members: 'Lid/leden opslaan mislukt: %{errors}.'
-  notice_failed_to_save_work_packages: "%{count} werkpakket(ten) op %{total} geselecteerd opslaan mislukt: %{ids}."
   notice_file_not_found: De pagina die u probeerde te benaderen bestaat niet of is verwijderd.
   notice_forced_logout: U bent automatisch uitgelogd na %{ttl_time} minuten van inactiviteit.
   notice_internal_server_error: Er is een fout opgetreden op de pagina die u probeerde te gebruiken. Als u problemen blijft ervaren, neem dan contact op met uw %{app_title} beheerder voor hulp.
@@ -5701,7 +5457,6 @@ nl:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: U bent uitgelogd.
   notice_member_added: "%{name} is toegevoegd aan het project."
-  notice_member_deleted: "%{user} is verwijderd uit het project en de gebruiker bestaat niet meer."
   notice_member_removed: "%{user} verwijderd uit het project."
   notice_members_added: "%{number} gebruikers zijn toegevoegd aan het project."
   notice_no_principals_found: Geen resultaten gevonden.
@@ -5711,7 +5466,6 @@ nl:
   notice_password_confirmation_failed: The entered password is not correct.
   notice_principals_found_multiple: Er zijn %{number} resultaten gevonden.   Tab om het eerste resultaat te tonen.
   notice_principals_found_single: Er is één resultaat. Tab om te tonen.
-  notice_project_not_deleted: Het project is niet verwijderd.
   notice_project_not_found: Project niet gevonden.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6202,7 +5956,6 @@ nl:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'Uw %{key_name} is: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6758,7 +6511,6 @@ nl:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: Zoeken ...
   setting_accessibility_mode_for_anonymous: Toegankelijkheid modus voor anonieme gebruikers inschakelen
   setting_activity_days_default: Dagen weergegeven op projectactiviteit
   setting_after_first_login_redirect_url: First login redirect
@@ -7362,15 +7114,11 @@ nl:
     array:
       sentence_connector: en
       skip_last_comma: onwaar
-  text_access_token_hint: Toegangstokens kunnen u externe toepassingen toegang verlenen tot bronnen in OpenProject.
   text_analyze: 'Verdere analyse: %{subject}'
   text_are_you_sure: Weet u het zeker?
-  text_are_you_sure_continue: Weet u zeker dat u wilt doorgaan?
-  text_are_you_sure_with_children: Verwijder werk pakket en alle kinderen daarvan?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Wijs aan project toe
-  text_caracters_maximum: maximaal %{count} tekens.
   text_caracters_minimum: Moet ten minste %{count} tekens lang zijn.
   text_comma_separated: Meerdere waarden toegestaan (door komma's gescheiden).
   text_comment_wiki_page: 'Reactie op de wiki-pagina: %{page}'
@@ -7395,22 +7143,14 @@ nl:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'Bij het gebruik van aangepaste velden: Houd er rekening mee dat aangepaste velden moeten worden geactiveerd per project.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Aangepaste velden moeten worden geactiveerd per werkpakket type en per project.
 
     '
-  text_custom_field_possible_values_info: Één regel voor elke waarde
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: De database ondersteund TSVector (optioneel)
   text_default_administrator_account_changed: Standaard beheerdersaccount gewijzigd
-  text_default_encoding: 'Standaardinstelling: UTF-8'
   text_destroy: Verwijderen
   text_destroy_what_to_do: Wat wilt u doen?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7425,19 +7165,14 @@ nl:
   text_form_configuration: 'U kunt aanpassen welke velden worden weergegeven in pakket werkformulieren. U kunt deze velden vrij groeperen om de weergave aan uw eigen behoeften aan te passen.
 
     '
-  text_form_configuration_required_attribute: Kenmerk is gemarkeerd als vereist en wordt dus altijd getoond
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Onopgemaakte tekst
-  text_git_repo_example: een lege en lokale repository (e.d. /gitripo, c:\gitrepo)
   text_hint_date_format: Voer een datum in de vorm van JJJJ-MM-DD. Andere formaten kunnen worden gewijzigd in een ongewenste datum.
   text_hint_disable_with_0: 'Opmerking: Uitschakelen met 0'
-  text_hours_between: Tussen %{min} en %{max} uur.
-  text_journal_added: "%{label} %{value} toegevoegd"
   text_journal_attachment_added: "%{label} %{value} toegevoegd als bijlage"
   text_journal_attachment_deleted: "%{label} %{old} verwijderd als bijlage"
-  text_journal_changed_no_detail: "%{label} bijgewerkt"
   text_journal_changed_plain: "%{label} veranderd van %{old} %{linebreak}naar %{new}"
   text_journal_changed_with_diff: "%{label} gewijzigd (%{link})"
   text_journal_deleted: "%{label} verwijderd (%{old})"
@@ -7452,34 +7187,17 @@ nl:
   text_journal_set_to: "%{label} ingesteld op %{value}"
   text_journal_set_with_diff: "%{label} ingesteld (%{link})"
   text_latest_note: 'De laatste opmerking is: %{note}'
-  text_length_between: Lengte tussen %{min} en %{max} karakters.
   text_line_separated: Meerdere waarden toegestaan (één regel voor elke waarde).
-  text_load_default_configuration: De standaardconfiguratie laden
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Er zijn geen toegangstokens die kunnen worden geconfigureerd.
-  text_no_configuration_data: |-
-    Rollen, types, werkpakket statussen en workflow zijn nog niet geconfigureerd.
-    Het wordt ten zeerste aangeraden om de standaard configuratie te laden. U kunt deze wijzigen zodra het is geladen.
   text_no_notes: Er is geen commentaar beschikbaar voor dit werkpakket.
   text_no_roles_defined: Er zijn geen rollen gedefinieerd.
   text_notice_security_badge_displayed_html: 'Opmerking: indien ingeschakeld zal dit een badge weergeven met uw installatiestatus in de <a href="%{information_panel_path}">%{information_panel_label}</a> administratie paneel, en op de homepage. Deze wordt alleen getoond aan beheerders. <br/> De badge zal uw huidige OpenProject versie controleren tegen de officiële OpenProject-database om u te waarschuwen voor updates of bekende kwetsbaarheden. Voor meer informatie over wat de controle biedt, welke gegevens nodig zijn om beschikbare updates te verstrekken en hoe deze controle kan worden uitgeschakeld, bezoek <a href="%{more_info_url}">de configuratiedocumentatie</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Opmerking: Meer dan 100 items per pagina weergeven kan de laadtijd van de pagina verhogen.'
-  text_own_membership_delete_confirmation: |-
-    U staat op het punt om enkele of alle van uw machtigingen te verwijderen en kan dit project daarna mogelijk niet meer bewerken.
-    Weet u zeker dat u wilt doorgaan?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Plugin directory schrijfbaar
-  text_powered_by: Powered by %{link}
-  text_project_custom_field_html: 'The Enterprise edition will add these additional add-ons for projects'' custom fields: <br> <ul> <li><b>Add custom fields for projects to your Project list to create a project portfolio view</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Alleen kleine letters (a-z), cijfers, streepjes en underscores (_) zijn toegestaan, moet beginnen met een kleine letter.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Opnieuw toewijzen aan werkpakket:'
   text_regexp_multiline: De regex wordt toegepast in een modus met meerdere regels. bijvoorbeeld, ^---\s+
@@ -7489,34 +7207,21 @@ nl:
   text_status_changed_by_changeset: Toegepast in changeset %{value}.
   text_table_difference_description: In deze tabel worden de enkele %{entries} weergegeven. U kunt het verschil tussen twee vermeldingen bekijken door eerst de bijhorende selectievakjes te selecteren in de tabel. Bij het klikken op de knop onder de tabel worden de verschillen weergegeven.
   text_time_logged_by_changeset: Toegepast in changeset %{value}.
-  text_tip_work_package_begin_day: werkpakket om deze dag te beginnen
-  text_tip_work_package_begin_end_day: werkpakket om deze dag te beginnen en te eindigen
-  text_tip_work_package_end_day: werkpakket om deze dag te eindigen
-  text_type_no_workflow: Geen workflow gedefinieerd voor dit type
-  text_unallowed_characters: Ongeldige tekens
   text_user_invited: De gebruiker is uitgenodigd en is in afwachting van de registratie.
   text_user_wrote: "%{value} schreef:"
-  text_warn_on_leaving_unsaved: Het werkpakket bevat niet-opgeslagen tekst die verloren gaat als u deze pagina verlaat.
-  text_wiki_destroy_confirmation: Weet u zeker dat u deze wiki en alle inhoud wilt verwijderen?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Verwijder alle subpagina's en onderliggende pagina's
   text_wiki_page_destroy_question: Deze pagina heeft %{descendants} subpagina's en onderliggende pagina's?. Wat wilt u doen?
   text_wiki_page_nullify_children: Behoud subpagina's als hoofdpagina's
   text_wiki_page_reassign_children: Alle subpagina's toewijzen aan deze hoofdpagina
-  text_work_package_added: Werk pakket %{id} is gerapporteerd door %{author}.
   text_work_package_category_destroy_assignments: Verwijder categorie toewijzingen
   text_work_package_category_destroy_question: Sommige werkpakketten (%{count}) worden toegewezen aan deze categorie. Wat wilt u doen?
   text_work_package_category_reassign_to: Werkpakketten toewijzen aan deze categorie
-  text_work_package_updated: Werkpakket %{id} is bijgewerkt door %{author}.
   text_work_package_watcher_added: Je bent toegevoegd als een toeschouwer aan het Werk pakket %{id} door %{watcher_changer}.
   text_work_package_watcher_removed: U bent verwijderd van de volgers van het Werk pakket %{id} door %{watcher_changer}.
-  text_work_packages_destroy_confirmation: Weet u zeker dat u geselecteerd(e) werkpakket(ten) wilt verwijderen?
   text_work_packages_ref_in_commit_messages: Verwijzen naar en herstellen van de werkpakketten in commit berichten
-  text_workflow_edit: Selecteer een rol en een type om de workflow te wijzigen
   text_wrote: wrote
-  text_zoom_in: Inzoomen
-  text_zoom_out: Uitzoomen
   themes:
     dark: Donker
     light: Licht
@@ -7537,7 +7242,6 @@ nl:
     show: Toon tijdschema
     start: van
   title_enterprise_upgrade: Upgrade om meer gebruikers te ontgrendelen.
-  title_remove_and_delete_user: De uitgenodigde gebruiker uit het project verwijderen en verwijder hem/haar.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8194,7 +7898,6 @@ nl:
       no_results_title_text: Er zijn momenteel geen werkpakketten toegewezen aan deze versie.
       work_packages_in_archived_projects: De versie wordt gedeeld met gearchiveerde projecten waaraan nog werkpakketten zijn toegewezen aan deze versie. Deze worden meegeteld, maar verschijnen niet in de gekoppelde weergaven.
   warning: Waarschuwing
-  warning_attachments_not_saved: "%{count} bestanden kunnen niet worden opgeslagen."
   warning_bar:
     hostname_mismatch:
       text_html: 'Uw aanvraag wordt uitgevoerd met de hostnaam instelling ingesteld op <code>%{set_hostname}</code>, maar het verzoek is een hostnaam van <code>%{actual_hostname}</code> . Dit resulteert in fouten! Ga naar <a href="%{setting_path}">Systeeminstellingen</a> en verander de instelling "Hostnaam" om dit te corrigeren.
@@ -8209,7 +7912,6 @@ nl:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'De activatie e-mail is verlopen. Wij sturen u een nieuwe activatie e-mail naar %{email} gestuurd. Klik op de link in de activatie e-mail om uw account te activeren.
 
     '
@@ -8229,7 +7931,6 @@ nl:
     page_not_editable_index: De opgevraagde pagina bestaat (nog) niet. Je bent doorverwezen naar de index van alle wiki-pagina's.
     print_hint: Hiermee wordt de inhoud van deze wikipagina zonder navigatiebalk afgedrukt.
   wiki_menu_item_delete_not_permitted: De wiki menu-item van de enige wikipagina kan niet worden verwijderd.
-  wiki_menu_item_for: Menu-item voor wiki pagina "%{title}"
   wiki_menu_item_new_main_item_explanation: 'U verwijdert het alleen het hoofd wiki menu-item. Je moet nu kiezen van een wiki-pagina waarvoor een nieuw belangrijkste item zal worden gegenereerd. Als u de wiki wilt verwijderen, kan de wiki module worden gedeactiveerd door project beheerders.
 
     '

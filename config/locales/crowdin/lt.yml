@@ -3138,11 +3138,9 @@ lt:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Pridėti narį
-  button_add_menu_entry: Pridėti meniu punktą
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Pridėti stebėtojų
   button_all_filters: All filters
   button_annotate: Rašyti pastabą
   button_apply: Taikyti
@@ -3156,12 +3154,10 @@ lt:
   button_change_password: Pakeisti slaptažodį
   button_check_all: Žymėti visus
   button_clear: Išvalyti
-  button_click_to_reveal: Spauskite, kad atskleistumėte
   button_close: Uždaryti
   button_collapse_all: Sutraukti visus
   button_complete: Complete
   button_configure: Konfigūruoti
-  button_configure_menu_entry: Konfigūruoti meniu punktą
   button_confirm: Confirm
   button_continue: Tęsti
   button_copy: Kopijuoti
@@ -3172,9 +3168,7 @@ lt:
   button_decline: Atmesti
   button_delete: Ištrinti
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Panaikinti meniu punktą
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Pašalinti stebėtoją vardu %{name}
   button_disable: Disable
   button_download: Atsiųsti
   button_download_item: Download %{item}
@@ -3187,10 +3181,7 @@ lt:
   button_enable: Enable
   button_expand_all: Išskleisti visus
   button_favorite: Pridėti prie mėgstamų
-  button_filter: Filtras
   button_finish_setup: Finish setup
-  button_generate: Generuoti
-  button_list: Sąrašas
   button_lock: Užrakinti
   button_login: Prisijungti
   button_manage_menu_entry: Konfigūruoti meniu punktą
@@ -3200,7 +3191,6 @@ lt:
   button_next: Next
   button_print: Spausdinti
   button_publish: Make public
-  button_quote: Cituoti
   button_remove: Pašalinti
   button_remove_member: Išimti narį
   button_remove_member_and_shares: Išimti narį ir bendrinimus
@@ -3218,7 +3208,6 @@ lt:
   button_rollback: Grąžinti į šią versiją
   button_save: Išsaugoti
   button_save_as: Įrašyti kaip
-  button_save_back: Įrašyti ir grįžti atgal
   button_select: Select
   button_set_reminder: Set reminder
   button_show: Rodyti
@@ -3234,7 +3223,6 @@ lt:
   button_unwatch: Nestebėti
   button_update: Atnaujinti
   button_upgrade: Atnaujinti
-  button_upload: Įkelti
   button_view: Peržiūrėti
   button_view_shared_work_packages: Žiūrėti bendrinamus darbų paketus
   button_watch: Stebėti
@@ -3752,13 +3740,6 @@ lt:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Aktyvus?
-  description_attachment_toggle: Rodyti/slėpti priedus
-  description_autocomplete: 'Šitas laukelis naudoja automatinį užbaigimą. Kai vesite darbų paketo pavadinimą, Jūs gausite galimų kandidatų sąrašą. Pasirinkite vieną naudodami klaviatūros rodykles aukštyn ir žemyn, o pasirinkite su Tab ar Enter klavišais. Alternatyvus būdas būtų iškart įvesti darbų paketo numerį.
-
-    '
-  description_available_columns: Galimi stulpeliai
-  description_category_reassign: Pasirinkite kategoriją
   description_choose_project: Projektai
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3767,24 +3748,9 @@ lt:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Jūs esate čia: '
-  description_date_from: Įveskite pradžios datą
-  description_date_to: Įveskite pabaigos datą
-  description_enter_number: Įveskite numerį
-  description_enter_text: Įveskite tekstą
   description_filter: Filtras
-  description_filter_toggle: Rodyti/slėpti filtrą
   description_message_content: Žinutės turinys
   description_my_project: Jūs esate narys
-  description_notes: Pastabos
-  description_parent_work_package: Esamo paketo tėvinis darbų paketas
-  description_project_scope: Paieškos sritis
-  description_query_sort_criteria_attribute: Rūšiuoti atributą
-  description_query_sort_criteria_direction: Rūšiuoti kryptį
-  description_search: Paieškos laukelis
-  description_select_work_package: Pasirinkite darbų paketą
-  description_selected_columns: Pasirinkti stulpeliai
-  description_sub_work_package: Esamo paketo vidinis darbų paketas
-  description_toc_toggle: Rodyti/slėpti turinį
   description_wiki_subpages_reassign: Pasirinkti naują pagrindinį puslapį
   direction: ltr
   doorkeeper:
@@ -3993,9 +3959,7 @@ lt:
       title: Enterprise Trial
   enumeration_activities: Laiko sekimo veiklos
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Darbų paketo prioritetai
   error_attribute_not_highlightable: 'Atributai, kurių negalima paryškinti: %{attributes}'
   error_auth_source_sso_failed: Bendroji autentifikacija (SSO) vartotojui „%{value}“ nepavyko
@@ -4013,28 +3977,19 @@ lt:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Uždarytai versijai priskirtas darbų paketas negali būti atvertas
   error_can_not_unarchive_project: 'Projekto negalima išarchyvuoti: %{errors}'
-  error_check_user_and_role: Prašome pasirinkti naudotoją ir vaidmenį.
   error_code: Klaida %{code}
-  error_color_could_not_be_saved: Nepavyko įrašyti spalvos
   error_cookie_missing: OpenProject sausainėlis nerastas. Prašome patikrinti, ar sausainėliai yra įgalinti, nes kitaip aplikacija tinkamai neveiks.
-  error_custom_option_not_found: Galimybė neegzistuoja.
   error_enterprise_activation_user_limit: Jūsų paskyra negali būti aktyvuota (pasiektas vartotojų limitas). Prašome kreiptis į savo sistemos administratorių.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: Enterprise versija neaktyvi. Jūsų Enterprise žetono domenas (%{actual}) nesutampa su jūsų sistemos serverio vardu (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Šio įrašo nepavyko panaikinti.
   error_in_dependent: 'Klaida bandant pakeisti priklausomą objektą: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Klaida bandant sukurti priklausomą objektą: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Netinkama parinkta reikšmė.
   error_journal_attribute_not_present: Žurnale nėra atributo %{attribute}.
-  error_menu_item_not_created: Meniu punktas negali būti pridėtas
-  error_menu_item_not_saved: Meniu punktas negali būti išsaugotas
   error_migrations_are_pending: Jūsų OpenProject instaliacijai trūksta duomenų bazės migracijos. Greičiausiai atnaujinimo metu buvo nepaleistas migravimas. Atnaujinimo gide aprašyta kaip tinkamai atnaujinti jūsų instaliaciją.
   error_migrations_visit_upgrade_guides: Prašome perskaityti dokumentaciją atnaujinimo vadove
   error_must_be_project_member: turi būti projekto narys
-  error_no_default_work_package_status: Numatytoji darbų paketo būsena nenustatyta. Prašome patikrinti nustatymus (Eiti į „Administravimas“->„Darbų paketų būsenos“).
-  error_no_type_in_project: Joks tipas nepriskirtas šiam projektui. Prašome patikrinti projekto nustatymus.
   error_omniauth_invalid_auth: Autentifikavimo informacija, atėjusi iš tapatybės tiekėjo, buvo neteisinga. Dėl tolesnės pagalbos prašome kreiptis į savo administratorių.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Registracijos, naudojant išorinį autentifikacijos teikėją, laikas pasibaigė. Bandykite dar kartą.
@@ -4056,7 +4011,6 @@ lt:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: Darbų paketas nerastas arba nepriklauso šiam projektui
   error_workflow_copy_source: Prašome pasirinkti šaltinio tipą arba rolę
   error_workflow_copy_target: Prašome pasirinkti tipą(-us) ir rolę(-es), kuriuos norite nukopijuoti
   errors:
@@ -4383,11 +4337,9 @@ lt:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Ne
   general_text_Yes: Taip
   general_text_false: netiesa
@@ -4425,8 +4377,6 @@ lt:
       user_count: User count
     users:
       no_results_title_text: Nėra šios grupės naudotojų.
-  gui_validation_error: 1 klaida
-  gui_validation_error_plural: "%{count} klaidos (-a, -ų)"
   header:
     project_select_component:
       all_projects: All projects
@@ -4649,22 +4599,15 @@ lt:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Prieinamumas
   label_account: Paskyra
   label_actions: Veiksmai
   label_activate_user: Aktyvus vartotojas
   label_active: Aktyvus
-  label_active_in_new_projects: Aktyvus naujuose projektuose
   label_activity: Veikla
-  label_add_another_file: Pridėti kitą failą
   label_add_column: Add columns
-  label_add_columns: Pridėti pažymėtus stulpelius
   label_add_edit_translations: Pridėti ir redaguoti vertimus
-  label_add_note: Pridėti pastabą
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: Pridėti susijusių darbų paketų
-  label_add_subtask: Pridėti antrinę užduotį
   label_added: pridėtas
   label_added_by: Pridėjo %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4677,36 +4620,21 @@ lt:
   label_ago: dienų prieš
   label_all: visi
   label_all_open_wps: Visi atviri
-  label_all_time: visas laikas
   label_all_uppercase: All
-  label_all_words: Visi žodžiai
-  label_always_visible: Visada rodomas
-  label_angular: AngularJS
   label_announcement: Skelbimas
-  label_api_access_key: API prieigos raktas
-  label_api_access_key_created_on: API prieigos raktas sukurtas prieš %{value}
   label_api_access_key_type: API
   label_api_doc: API dokumentacija
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Taikomoji būsena
-  label_archive_project: Archyvuoti projektą
   label_ascending: Didėjančia tvarka
-  label_assigned_to_me_work_packages: Man priskirti darbų paketai
-  label_associated_revisions: Susijusios revizijos
   label_attachment_plural: Priedai
   label_attribute: Atributas
   label_attribute_expand_text: Pilnas tekstas, skirtas „%{attribute}“
-  label_attribute_plural: Atributai
   label_authentication: Autentifikacija
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Galimi globalūs vaidmenys
   label_available_project_attributes: Galimi projekto atributai
-  label_available_project_forums: Galimi forumai
   label_available_project_repositories: Galimos saugyklos
-  label_available_project_versions: Galimos versijos
-  label_available_project_work_package_categories: Galimos darbų paketo kategorijos
-  label_available_project_work_package_types: Galimi darbo paketų tipai
   label_available_projects: Galimi projektai
   label_backtrace: Backtrace
   label_backup: Atsarginė kopija
@@ -4714,47 +4642,34 @@ lt:
   label_between: tarp
   label_blocked_by: blokuojamas
   label_blocks: blokai
-  label_blog: Blog'as
-  label_board_plural: Lentos
   label_boolean: Būlio loginis
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Šaka
-  label_browse: Naršyti
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Masiškai redaguoti pasirinktus darbų paketus
   label_bundled: "(Įtrauktas)"
   label_calculated_value: Calculated value
   label_calendar: Kalendorius
-  label_calendar_show: Rodyti kalendorių
   label_calendar_subscriptions: Kalendoriaus prenumeratos
   label_calendars_and_dates: Kalendoriai ir datos
   label_change_parent: Keisti pirmtaką
   label_change_password: Change password
   label_change_plural: Pakeitimai
   label_change_properties: Pakeisti nustatymus
-  label_change_status: Pakeisti būseną
   label_change_status_of_user: 'Pakeisti #{username} būseną'
-  label_change_view_all: Peržiūrėti visus pakeitimus
   label_changes_details: Visų pakeitimų detalės
   label_changeset_id: Pakeitimų paketo ID
   label_changeset_plural: Pakeitimų paketai
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Žymėti/atžymėti visus stulpelyje
-  label_check_uncheck_all_in_row: Žymėti/atžymėti visus eilutėje
   label_checked: patikrintas
-  label_child_element: Vaiko elementas
-  label_choices: Pasirinkimai
   label_close_versions: Uždaryti užbaigtas versijas
   label_closed: uždaryta
   label_closed_work_packages: uždarytas
-  label_collapse: Sutraukti
   label_collapsed_click_to_show: Sutraukta. Spauskite parodymui
   label_color_plural: Spalvos
   label_columns: Stulpeliai
-  label_comment_add: Pridėkite komentarą
   label_comment_added: Komentaras pridėtas
-  label_comment_delete: Pašalinti komentarus
   label_comment_plural: Komentarai
   label_commits_per_author: Komentarai pagal autorių
   label_commits_per_month: Komentarai pagal mėnesį
@@ -4762,7 +4677,6 @@ lt:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Baigta
   label_configuration: konfigūracija
-  label_confirmation: Patvirtinimas
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: turi
@@ -4771,9 +4685,6 @@ lt:
   label_continues_into_next_year: continues into next year
   label_copied: nukopijuotas
   label_copy_project: Kopijuoti projektą
-  label_copy_same_as_target: Toks pat kaip tikslas
-  label_copy_source: Šaltinis
-  label_copy_target: Tikslas
   label_copy_workflow_from: Kopijuoti darbų eigą iš
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Branduolio versija
@@ -4781,7 +4692,6 @@ lt:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: Dabartinė būsena
-  label_current_version: Esama versija
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4793,35 +4703,25 @@ lt:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Pasirinktinė piktograma
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Tuščias tipas
   label_custom_field_new: Naujas kliento laukas
   label_custom_field_plural: Pritaikyti laukai
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Savi PDF eksporto nustatymai
   label_custom_style: Išvaizda
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Pasirinktinė prisilietimo piktograma
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Skydelis
   label_database_version: PostgreSQL versija
   label_date: Data
   label_date_and_time: Data ir laikas
   label_date_and_time_formats: Date and time formats
-  label_date_from: Nuo
   label_date_from_to: Nuo %{start} iki %{end}
-  label_date_to: Į
   label_dates: Datos
   label_day: Diena
   label_day_plural: dienas(-ų)
   label_default: Numatytasis
-  label_defaults: Defaults
-  label_delete: Ištrinti
-  label_delete_project: Ištrinti projektą
   label_delete_user: Ištrinti vartotoją
   label_deleted: panaikintas
   label_deleted_category: "(deleted category)"
@@ -4844,12 +4744,6 @@ lt:
   label_digital_accessibility: Skaitmeninis prieinamumas (DE)
   label_disabled: neleidžiama
   label_disabled_uppercase: Išjungta
-  label_display: Rodymas
-  label_display_per_page: "%{value} įrašų puslapyje"
-  label_display_used_statuses_only: Rodyti tik tas būsenas, kurias naudoja šis tipas
-  label_download: "%{count} Atsiųsta"
-  label_download_plural: "%{count} Atsisiuntimų"
-  label_downloads_abbr: D/L
   label_duplicate: dubliuoti
   label_duplicated_by: dubliuojasi su
   label_duplicates: dubliuojasi
@@ -4857,46 +4751,29 @@ lt:
   label_edit_x: 'Redaguoti: %{x}'
   label_empty_element: "(tuščia)"
   label_enable_multi_select: Perjungti daugybinį pažymėjimą
-  label_enabled_project_activities: Įgalintos laiko sekimo veiklos
-  label_enabled_project_custom_fields: Įgalinti papildomi laukai
-  label_enabled_project_modules: Įgalinti moduliai
   label_end_date: Finish date
-  label_end_to_end: pabaiga į pabaigą
-  label_end_to_start: pabaiga į pradžią
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} aktyviai naudojami naudotojai"
   label_enterprise_edition: Enterprise versija
   label_enterprise_support: "„Enterprise“ palaikymas"
   label_enumeration_new: Nauja enumeratoriaus reikšmė
-  label_enumeration_value: Enumeracijos reikšmė
-  label_enumerations: Enumeratoriai
-  label_environment: Aplinka
   label_equals: yra
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Įvertinimai ir eiga
   label_everywhere: visur
   label_example: Pavyzdys
-  label_expand: Išskleisti
   label_expanded_click_to_collapse: Išplėsta. Spauskite, kad sutrauktumėte
   label_experimental: Eksperimentinis
   label_export_plural: Exports
   label_export_to: 'Taip pat galima rasti:'
   label_external_links: External links
-  label_f_hour: "%{value} valanda"
   label_f_hour_plural: "%{value} valandų(-os)"
   label_favorite: Mėgstamas
-  label_feed_plural: Naujienų srautai
-  label_feeds_access_key: RSS prieigos raktas
-  label_feeds_access_key_created_on: RSS prieigos raktas sukurtas prieš %{value}
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Failai
-  label_filter: Filtrai
   label_filter_add: Pridėti filtrą
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Filtrai
-  label_filters_toggle: Rodyti/slėpti filtrus
   label_float: Skaičius su kableliu
   label_folder: Aplankas
   label_follows: seka
@@ -4904,14 +4781,9 @@ lt:
   label_formula: Formula
   label_forum_new: Naujas forumas
   label_forum_plural: Forumai
-  label_forum_sticky: Lipnus
-  label_forums_locked: Užrakinta
   label_function_plural: Functions
-  label_gantt_chart: Ganto grafikas
   label_gantt_chart_plural: Ganto diagramos
   label_general: Bendra
-  label_generate_key: Generuoti raktą
-  label_git_path: Kelias į .git aplanką
   label_global: Globali
   label_global_modules: Global modules
   label_global_roles: Visuotiniai vaidmenys
@@ -4925,22 +4797,12 @@ lt:
   label_group_new: Nauja grupė
   label_group_plural: Grupės
   label_help: Pagalba
-  label_here: čia
-  label_hide: Paslėpti
   label_hierarchy: Hierarchija
   label_hierarchy_leaf: Hierarchijos lapas
   label_history: Istorija
   label_home: Namai
   label_i_am_member: Aš esu narys
-  label_ical_access_key_description: iCalendar žetonas „%{token_name}“ skirtas „%{calendar_name}“ projekte „%{project_name}“
-  label_ical_access_key_generation_hint: Automatiškai sukurta prenumeruojant kalendorių.
-  label_ical_access_key_latest: vėliausias
-  label_ical_access_key_not_present: iCalendar žetono(ų) nėra.
-  label_ical_access_key_revoke: Atšaukti
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc modeliai
-  label_ifc_viewer: Ifc žiūryklė
   label_import: Importuoti
   label_in: " "
   label_in_less_than: mažiau nei
@@ -4951,7 +4813,6 @@ lt:
   label_includes: turi savyje
   label_incoming_emails: Gauti el. laiškai
   label_incomplete: Nebaigtas
-  label_index_by_date: Rūšiuoti pagal datą
   label_index_by_title: Rūšiuoti pagal pavadinimą
   label_information: Informacija
   label_information_plural: Informacija
@@ -4964,28 +4825,16 @@ lt:
   label_internal: Vidinis
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Pakvietimas
   label_invite_user: Pakviesti vartotoją
   label_jira_import: Jira Migrator
   label_journal: Žurnalas
-  label_journal_diff: Aprašymų palyginimas
-  label_jump_to_a_project: Peršokti į projektą...
   label_keyword_plural: Raktažodžiai
   label_label_plural: Labels
-  label_language: Kalba
   label_languages: Kalbos
-  label_last_activity: Paskutinė veikla
   label_last_change_on: Paskutinį kartą pakeista
-  label_last_changes: paskutiniai %{count} pokyčiai(-is, -ių)
-  label_last_login: Paskutinis prisijungimas
-  label_last_month: praeitas mėnuo
-  label_last_n_days: paskutinės %{count} dienos (-a, -ų)
   label_last_week: praeita savaitė
-  label_latest_revision: Paskutinė revizija
-  label_latest_revision_plural: Paskutinės revizijos
   label_ldap_auth_source_new: Nauja LDAP jungtis
   label_ldap_auth_source_plural: LDAP jungtis
-  label_ldap_authentication: LDAP autentifikacija
   label_learn_more: Sužinoti daugiau
   label_less_or_equal: "<="
   label_less_than_ago: mažiau nei prieš dieną
@@ -4997,7 +4846,6 @@ lt:
   label_locale_based: Use default for user locale
   label_lock_user: Užrakinti vartotoją
   label_locked: užrakinti
-  label_logged_as: Prisijungęs kaip
   label_login: Prisijungti
   label_logout: Atsijungti
   label_main_menu: Šoninis meniu
@@ -5007,16 +4855,12 @@ lt:
   label_managed_repositories_vendor: Valdomos %{vendor} saugyklos
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Maksimalus dydis
   label_me: aš
   label_member_all_admin: "(Visi vaidmenys, nes turite administratoriaus statusą)"
-  label_member_new: Naujas narys
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Nariai
-  label_membership_added: Narys pridėtas
   label_membership_plural: Narystės
-  label_membership_updated: Narys atnaujintas
   label_menu: Meniu
   label_menu_badge:
     alpha: alfa
@@ -5026,29 +4870,18 @@ lt:
   label_message: Pranešimas
   label_message_last: Paskutinis pranešimas
   label_message_plural: Pranešimai
-  label_message_posted: Pridėtas pranešimas
   label_minute_plural: minutės
-  label_missing_api_access_key: Trūksta API prieigos rakto
-  label_missing_feeds_access_key: Trūksta RSS prieigos rakto
   label_missing_or_hidden_custom_option: "(trūksta reikšmės arba prieigos teisių)"
-  label_modification: "%{count} pokytis"
   label_modified: pakeistas
   label_module_plural: Moduliai
-  label_modules: Moduliai
-  label_modules_and_plugins: Moduliai ir priedai
   label_month: Mėnuo
-  label_months_from: mėnesiai nuo
   label_more: Daugiau
   label_more_information: Daugiau informacijos
   label_more_than_ago: daugiau nei prieš dieną
   label_move_column_left: Perkelti stulpelį į kairę
   label_move_column_right: Perkelti stulpelį į dešinę
-  label_move_work_package: Perkelti darbų paketą
   label_my_account: Account settings
-  label_my_account_data: Mano paskyros duomenys
   label_my_activity: Mano veikla
-  label_my_avatar: Mano avataras
-  label_my_queries: Mano sukurtos užklausos
   label_my_security: Security
   label_my_time: My time
   label_name: Vardas
@@ -5056,14 +4889,10 @@ lt:
   label_new: Naujas
   label_new_features: Naujos savybės
   label_new_statuses_allowed: Naujos galimos būsenos
-  label_news_added: Pridėta naujiena
-  label_news_comment_added: Prie naujienos pridėtas komentaras
   label_news_edit: Redaguoti naujienas
-  label_news_latest: Paskutinės naujienos
   label_news_new: Pridėti naujienų
   label_news_plural: Naujienos
   label_news_singular: Naujienos
-  label_news_view_all: Peržiūrėti visas naujienas
   label_next: Kitas
   label_next_day: Next day
   label_next_month: Next month
@@ -5079,8 +4908,6 @@ lt:
   label_no_time: No time tracked
   label_nobody: niekas
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: joks
@@ -5096,7 +4923,6 @@ lt:
   label_open: atverti
   label_open_menu: Atidaryti meniu
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: atidarytas
   label_openproject_website: OpenProject svetainė
   label_operator_all: nėra tuščias
   label_operator_equals_all: yra (IR)
@@ -5104,7 +4930,6 @@ lt:
   label_operator_none: yra tuščias
   label_operator_plural: Operators
   label_operator_shared_with_user_any: bet kuris
-  label_optional_description: Aprašymas
   label_options: Nustatymai
   label_other: Kita
   label_overall_activity: Visa veikla
@@ -5123,24 +4948,19 @@ lt:
   label_password_rule_special: Specialūs simboliai
   label_password_rule_uppercase: Didžiosios raidės
   label_past: Past
-  label_path_encoding: Kelio koduotė
   label_people: Žmonės
   label_per_page: 'Puslapyje:'
   label_percent_complete: "% baigta"
   label_permissions: Leidimai
   label_permissions_report: Leidimų ataskaita
-  label_personalize_page: Suasmeninti šį puslapį
   label_placeholder_user_new: Naujas statytinis naudotojas
   label_placeholder_user_plural: Statytiniai naudotojai
-  label_planning: Planavimas
-  label_please_login: Prašome prisijungti
   label_plugins: Papildiniai
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: ankstesnis
   label_preferences: Parinktys
-  label_preview: Peržiūra
   label_preview_not_available: Peržiūra negalima
   label_previous: Ankstesnis
   label_previous_day: Previous day
@@ -5161,60 +4981,39 @@ lt:
   label_project_attribute_manage_link: Valdyti projekto atributus
   label_project_attribute_plural: Projekto atributai
   label_project_attributes_plural: Projekto atributai
-  label_project_attributes_settings: Projekto atributų nustatymai
   label_project_copy_notifications: Vykstant projekto kopijavimui siųsti pranešimus į el. paštą
-  label_project_count: Bendras projektų skaičius
-  label_project_custom_field_plural: Projekto atributai
-  label_project_default_type: Leisti tuščią tipą
-  label_project_hide_details: Slėpti detalią projekto informaciją
   label_project_hierarchy: Projekto hierarchija
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Naujausi projektai
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Projektų sąrašai
   label_project_mappings: Projektai
   label_project_new: Naujas projektas
   label_project_plural: Projektai
   label_project_settings: Projekto nustatymai
-  label_project_show_details: Rodyti detalią projekto informaciją
   label_project_storage_plural: Failų saugyklos
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Peržiūrėti visus projektus
   label_projects_disk_usage_information: "%{count} projektai, naudojantys %{used_disk_space} disko vietos"
   label_projects_menu: Projektai
-  label_public_projects: Vieši projektai
   label_punctuation: Punctuation
-  label_query_new: Nauja užklausa
-  label_query_plural: Naudotojo užklausos
-  label_read: Skaityti...
   label_read_documentation: Read documentation
   label_register: Sukurti naują paskyrą
-  label_register_with_developer: Registruotis kaip kūrėjas
-  label_registered_on: Užregistruota
   label_related_work_packages: Susiję darbų paketai
   label_relates: susieta su
   label_relates_to: susieta su
   label_relation_actions: Relation actions
   label_relation_delete: Pašalinti ryšį
   label_relation_edit: Edit relation
-  label_relation_new: Naujas ryšys
   label_release_notes: Išleidimo informacija
   label_remaining_work: Liko darbo
   label_remove_column: Išimti stulpelį
-  label_remove_columns: Pašalinti pažymėtus stulpelius
   label_renamed: pervadintas
   label_reply_plural: Atsakymai
-  label_report: Ataskaita
   label_report_bug: Pranešti apie triktį
   label_report_plural: Ataskaitos
   label_reported_work_packages: Matomi darbų paketai
-  label_reporting: Atsiskaitymas
-  label_reporting_plural: Atsiskaitymai
   label_repository: Repozitorija
   label_repository_plural: Repozitorijos
-  label_repository_remove: Remove repository
-  label_repository_root: Repozitorijos šaknis
   label_request_submission: Request submission
   label_required: reikalingas
   label_required_disk_storage: Reikalinga vieta diske
@@ -5226,8 +5025,6 @@ lt:
   label_revision_plural: Revizijos
   label_roadmap: Veiklos grafikas
   label_roadmap_due_in: Baigiasi po %{value}
-  label_roadmap_edit: Redaguoti %{name} veiklos grafiką
-  label_roadmap_no_work_packages: Nėra darbų paketų šiai versijai
   label_roadmap_overdue: "%{value} vėluojama"
   label_role_and_permissions: Vaidmenys ir leidimai
   label_role_grantable: Grantable role
@@ -5237,7 +5034,6 @@ lt:
   label_role_search: Priskirti vaidmenį naujiems nariams
   label_role_type: Tipas
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: Paieška
@@ -5266,8 +5062,6 @@ lt:
   label_sorted_by: suršiuota pagal %{value}
   label_spent_time: Praleista laiko
   label_stack: Stack
-  label_start_to_end: nuo pradžios iki pabaigos
-  label_start_to_start: nuo pradžios iki pradžios
   label_starts_with: starts with
   label_statistics: Statistika
   label_status: Būsena
@@ -5282,23 +5076,17 @@ lt:
   label_subproject: Sub-projektas
   label_subproject_add: Add subproject
   label_subproject_plural: Sub-projektai
-  label_subtask_plural: Darbo dalys
   label_summary: Santrauka
   label_system: Sistema
   label_system_or_language_default: Use system or language based default
   label_system_settings: Sistemos nustatymai
-  label_system_storage: Talpyklos informacija
   label_table_of_contents: Turinys
   label_tag: Žymė
-  label_team_planner: Komandos planuotojas
   label_template: Template
   label_templates: Templates
   label_text: Ilgas tekstas
-  label_this_month: šis mėnuo
   label_this_week: ši savaitė
-  label_this_year: šiemet
   label_time: Laikas
-  label_time_entry_activity_plural: Praleisto laiko veiklos
   label_time_entry_plural: Praleista laiko
   label_timer_since: Started at %{time}
   label_title: Pavadinimas
@@ -5308,7 +5096,6 @@ lt:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Šiandien
-  label_token_version: Token Version
   label_top_menu: Viršutinis meniu
   label_topic_plural: Temos
   label_total: Iš viso
@@ -5317,14 +5104,10 @@ lt:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Naujas tipas
   label_type_plural: Tipai
-  label_ui: Vartotojo sąsaja
   label_upcoming: Upcoming
   label_updated_time: Atnaujinta prieš %{value}
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: "%{author} atnaujino prieš %{age}"
   label_upgrade_guides: Atnaujinimo gidai
-  label_used_by: Naudotas
-  label_used_by_types: Naudojama šių tipų
   label_used_in_projects: Naudojama šių projektų
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Naudotojai ir teisės
@@ -5354,47 +5137,29 @@ lt:
   label_view_all_revisions: Peržiūrėti visas revizijas
   label_view_diff: Peržiūrėti skirtumus
   label_view_mode_switcher: Change view
-  label_view_revisions: Peržiūrėti revizijas
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Stebėti darbų paketus
   label_week: Savaitė
   label_weighted_item_list: Weighted list
   label_what_is_this: Kas tai?
   label_widget_new: New widget
-  label_wiki_content_added: Wiki puslapis pridėtas
-  label_wiki_content_updated: Wiki puslapis atnaujintas
   label_wiki_dont_show_menu_item: Nerodyti šio wiki puslapio projekto navigacijoje
-  label_wiki_edit: Wiki redagavimas
   label_wiki_edit_plural: Wiki redagavimai
-  label_wiki_navigation: Wiki navigacija
-  label_wiki_page_attachments: Wiki puslapio prisegti failai
   label_wiki_page_id: Wiki puslapio ID
   label_wiki_page_plural: Wiki puslapiai
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Rodyti submeniu punktą „Turinys“
   label_wiki_show_menu_item: Rodyti kaip meniu punktą projekto navigacijoje
-  label_wiki_show_new_page_link: Rodyti submeniu punktą „Sukurti naują vaiko puslapį“
-  label_wiki_start: Pradžios puslapis
   label_wiki_toc: Turinys
   label_wiki_toc_empty: Turinys tuščias arba nėra jokių antraščių.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Darbas
   label_work_package: Darbų paketas
-  label_work_package_attachments: Darbų paketo prisegti failai
   label_work_package_category_new: Nauja kategorija
   label_work_package_category_plural: Darbų paketo kategorijos
   label_work_package_comments: Work package comments
-  label_work_package_edit: Redaguoti darbų paketą %{name}
-  label_work_package_hierarchy: Darbų paketo hierarchija
   label_work_package_new: Naujas darbų paketas
   label_work_package_plural: Darbų paketai
   label_work_package_status_new: Nauja būsena
-  label_work_package_status_plural: Darbų paketo būsenos
-  label_work_package_tracking: Darbų paketo sekimas
   label_work_package_types: Darbų paketo tipai
-  label_work_package_view_all: Peržiūrėti visus darbų paketus
-  label_workflow: Darbų eiga
   label_workflow_copy: Copy workflow
   label_workflow_plural: Darbų eigos
   label_workflow_summary: Workflow summary
@@ -5544,7 +5309,6 @@ lt:
       failure: 'Nepavyksta įrašyti pakeisto sąrašo: %{errors}'
       success: Pakeistas sąrašas buvo įrašytas
   macro_execution_error: Klaida vykdant makrokomandą %{macro_name}
-  macro_unavailable: Makrokomanda %{macro_name} negali būti rodoma.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5655,12 +5419,10 @@ lt:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Ankstesnis žetonas nebegalioja.
   mail_body_backup_token_reset_admin_info: Atsarginės kopijos žetonas naudotojui „%{user}“ buvo atstatytas.
   mail_body_backup_token_reset_user_info: Jūsų atsarginės kopijos žetonas buvo atstatytas.
   mail_body_backup_token_warning: Jei tai buvote ne jūs, nedelsiant prisijunkite prie OpenProject ir atšaukite jį dar kartą.
   mail_body_backup_waiting_period: Naujas atsarginės kopijos žetonas bus tinkamas po %{hours} valandų.
-  mail_body_group_reminder: "%{count} darbo paketas(ai), kurie priskirti grupei „%{group}“ turi būti baigti per kitas %{days} dienas:"
   mail_body_incoming_email_error: Nepavyksta apdoroti laiško, kurį jūs nusiuntėte OpenProject.
   mail_body_incoming_email_error_in_reply_to: "%{received_at} %{from_email} rašė"
   mail_body_incoming_email_error_logs: Žurnalai
@@ -5675,7 +5437,6 @@ lt:
     <br />
     Jei turėsite papildomų klausimų, pažiūrėkite mūsų dokumentaciją (%{documentation_link}) arba susisiekite su jūsų administratoriumi.
   mail_body_register_user: 'Brangus %{name}, '
-  mail_body_reminder: "%{count} darbų paketai, kurie yra jums priskirti, baigiasi per artimiausias %{days} dienų (-ą, -as):"
   mail_body_wiki_page_added: "%{author} pridėjo '%{id}' wiki puslapį."
   mail_body_wiki_page_updated: "%{author} atnaujino '%{id}' wiki puslapį."
   mail_member_added_project:
@@ -6038,8 +5799,6 @@ lt:
   noscript_learn_more: Sužinoti daugiau
   note: Pastaba
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Nėra ką rodyti
-  notice_accessibility_mode: Pasiekiamumo režimas gali būti įjungtas Jūsų paskyros nustatymuose [account settings](nuoroda).
   notice_account_activated: Jūsų paskyra aktyvuota. Galite prisijungti.
   notice_account_already_activated: Paskyra jau aktyvuota.
   notice_account_invalid_credentials: Neteisingas vartotojas arba slaptažodis
@@ -6054,7 +5813,6 @@ lt:
   notice_account_pending: Jūsų paskyra buvo sukurta ir dabar laukia administratoriaus patvirtinimo.
   notice_account_register_done: Jūsų paskyra sėkmingai sukurta. Norėdami aktyvuoti, paspauskite nuorodą, kuri nusiųsta į Jūsų nurodytą el. pašto dėžutę.
   notice_account_registered_and_logged_in: Sveiki, Jūsų paskyra sėkmingai aktyvuota. Dabar esate prisijungę.
-  notice_account_unknown_email: Nežinomas vartotojas.
   notice_account_update_failed: Vartotojo paskyros nustatymai negali būti išsaugoti. Prašome peržvelgti savo paskyros puslapį.
   notice_account_updated: Paskyra buvo sėkmingai atnaujinta.
   notice_account_wrong_password: Neteisingas slaptažodis
@@ -6071,8 +5829,6 @@ lt:
   notice_deletion_scheduled: Trynimui buvo paskirtas laikas ir tai bus atlikta asinchroniškai.
   notice_email_error: Laiško siuntimo metu įvyko klaida (%{value})
   notice_email_sent: Laiškas išsiųstas į %{value}
-  notice_failed_to_save_members: 'Nepavyko išsaugoti nario(-ių): %{errors}.'
-  notice_failed_to_save_work_packages: 'Nepavyko išsaugoti %{count} darbų paketo(-ų) iš %{total} pažymėto(-ų): %{ids}.'
   notice_file_not_found: Puslapis, į kurį norite patekti, neegzistuoja arba yra pašalintas.
   notice_forced_logout: Jūs buvo automatiškai atjungti po %{ttl_time} minučių (-ės) neveiklumo.
   notice_internal_server_error: Bandant prisijungti prie puslapio įvyko klaida. Jei klaida kartosis, susisiekite su %{app_title} administratoriumi.
@@ -6084,7 +5840,6 @@ lt:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: Jūs sėkmingai atsijungėte.
   notice_member_added: Pridėtas %{name} prie projekto.
-  notice_member_deleted: "%{user} buvo pašalintas iš projekto ir ištrintas."
   notice_member_removed: Pašalintas %{user} iš projekto.
   notice_members_added: Prie projekto pridėti %{number} naudotojai.
   notice_no_principals_found: Rezultatų nerasta.
@@ -6098,7 +5853,6 @@ lt:
   notice_principals_found_single: |-
     Yra vienas rezultatas.
     Paspauskite 'Tab', kad susikoncentruotumėte į jį.
-  notice_project_not_deleted: Projektas nebuvo panaikintas.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6593,7 +6347,6 @@ lt:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'Jūsų %{key_name} yra: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -7185,7 +6938,6 @@ lt:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: Paieška...
   setting_accessibility_mode_for_anonymous: Leisti lengvos prieigos režimą anoniminiams vartotojams
   setting_activity_days_default: Projekto veiklos atvaizduojamų dienų skaičius
   setting_after_first_login_redirect_url: First login redirect
@@ -7793,15 +7545,11 @@ lt:
     array:
       sentence_connector: ir
       skip_last_comma: netiesa
-  text_access_token_hint: Prieigos raktai leidžia išorinėms aplikacijoms pasiekti OpenProject resursus.
   text_analyze: 'Toliau analizuoti: %{subject}'
   text_are_you_sure: Ar esate įsitikinę?
-  text_are_you_sure_continue: Ar tikrai norite tęsti?
-  text_are_you_sure_with_children: Ištrinti darbų paketą ir visus jo vaikų paketus?
   text_are_you_sure_with_project_custom_fields: Ištrynus šį atributą taipogi bus ištrintos ir jo reikšmės visuose projektuose. Ar tikrai norite tai padaryti?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Priskirti projektui
-  text_caracters_maximum: "%{count} simbolių maksimumas."
   text_caracters_minimum: Turi būti mažiausiai %{count} simbolių ilgio.
   text_comma_separated: Leistinos kelios reikšmės (atskirtos kableliu).
   text_comment_wiki_page: 'Komentuoti į wiki puslapį: %{page}'
@@ -7826,22 +7574,14 @@ lt:
   text_custom_export_logo_instructions: 'Tai logotipas, kuris rodomas jūsų PDF eksportuose. Tai turi būti PNG arba JPEG piešinio failas. Rekomenduojamas juodas arba spalvotas logotipas ant permatomo balto fono.
 
     '
-  text_custom_favicon_instructions: 'Šis mažas paveikslėlis atsiranda Jūsų naršyklės lange, kortelėje šalia puslapio pavadinimo. Jis turi būti kvadratinis 32 pikselio ilgio ir pločio PNG paveikslėlis su permatomu fonu.
-
-    '
   text_custom_field_hint_activate_per_project: 'Kai naudojami pritaikyti laukai: Turėkite omenyje, kad pritaikyti laukeliai turi būti aktyvuoti atkirtai kiekviename projekte.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Pritaikyti laukeliai turi būti kiekviename darbų paketų tipe ir kiekviename projekte.
 
     '
-  text_custom_field_possible_values_info: Po vieną eilutę kiekvienai reikšmei
-  text_custom_touch_icon_instructions: 'Šis paveikslėlis atsiranda Jūsų mobiliajame įrenginyje ar planšetėje kaip plytelė, kai prikabinate svetainę prie namų ekrano. Jis turi būti kvadrato formos 180 pikselių ilgo ir pločio PNG paveikslėlis. Prašome įsitikinti, kad fonas nėra permatomas, nes kitaip paveikslėlis atrodys prastai naudojant iOS.
-
-    '
   text_database_allows_tsv: Duomenų bazė leidžia TSVector (pasirinktinai)
   text_default_administrator_account_changed: Administratoriaus numatytoji paskyra pakeista
-  text_default_encoding: 'Numatytasis: UTF-8'
   text_destroy: Ištrinti
   text_destroy_what_to_do: Ką norite daryti?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7856,19 +7596,14 @@ lt:
   text_form_configuration: 'Jūs galite nustatyti, kurie laukeliai bus rodomi darbų paketų formoje. Jūs galite laisvai grupuoti laukelius pagal savo poreikius.
 
     '
-  text_form_configuration_required_attribute: Atributas yra pažymėtas kaip reikalingas, todėl visada rodomas
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Paprastas tekstas
-  text_git_repo_example: tuščia arba vietinė repozitorija (pvz., /gitrepo, c:\gitrepo)
   text_hint_date_format: Įveskite datą formatu YYYY-MM-DD (Metai-mėnuo-diena skaitine forma). Kiti formatai gali būti paversti į netinkamą datą.
   text_hint_disable_with_0: 'Pastaba: Išjunkite įvesdami 0'
-  text_hours_between: Tarp %{min} ir %{max} valandų.
-  text_journal_added: "%{label} %{value} pridėtas"
   text_journal_attachment_added: "%{label} %{value} pridėtas kaip priedas"
   text_journal_attachment_deleted: "%{label} %{old} išimtas kaip priedas"
-  text_journal_changed_no_detail: "%{label} atnaujintas"
   text_journal_changed_plain: "%{label} pakeista iš %{old} %{linebreak}į %{new}"
   text_journal_changed_with_diff: "%{label} pasikeitė (%{link})"
   text_journal_deleted: "%{label} ištrintas (%{old})"
@@ -7883,32 +7618,17 @@ lt:
   text_journal_set_to: "%{label} nustatytas į %{value}"
   text_journal_set_with_diff: "%{label} pasikeitė (%{link})"
   text_latest_note: 'Paskutinis komentaras: %{note}'
-  text_length_between: Ilgis tarp %{min} ir %{max} simbolių.
   text_line_separated: Galimos kelios reikšmės (viena eilutė vienai reikšmei).
-  text_load_default_configuration: Įkelti numatytąją konfigūraciją
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Nėra prieigos raktų, kurie gali būti konfigūruojami.
-  text_no_configuration_data: Vaidmenys, tipai, darbų paketo būsenos ir darbų eiga dar nesukonfigūruoti. Stipriai rekomenduojama įkelti numatytąją konfigūraciją. Jūs ją galėsite redaguoti iškart po įkėlimo.
   text_no_notes: Šis darbų paketas neturi komentarų.
   text_no_roles_defined: Nėra nustatytų vaidmenų.
   text_notice_security_badge_displayed_html: 'Pastaba: įjungus bus rodomas ženkliukas su jūsų diegimo būsena <a href="%{information_panel_path}">%{information_panel_label}</a> administravimo skydelyje. Rodoma tik administratoriams. <br/> Ženkliukas palygins jūsų OpenProject versiją su oficialia OpenProject laidų duomenų baze ir praneš, jei yra atnaujinimų dėl žinomų saugumo problemų. Daugiau informacijos, ką daro šis tikrinimas, kokią reikia pateikti informaciją ir kaip šį tikrinimą išjungti, rasite <a href="%{more_info_url}">konfigūravimo dokumentacijoje</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Pastaba: Rodant daugiau nei 100 įrašų puslapyje gali prailginti puslapio įkėlimo laiką.'
-  text_own_membership_delete_confirmation: |-
-    Jūs ketinate pašalinti keletą ar visus leidimus ir gali būti, kad nebegalėsite redaguoti šio projekto po to.
-    Ar jūs tikrai norite tęsti?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Į papildinių katalogą galima rašyti
-  text_powered_by: Parengta pagal %{link}
-  text_project_custom_field_html: 'Enterprise versija pridės šiuos papildomus priedus projekto saviems laukams: <br> <ul> <li><b>Galimybė pridėti savo laukus į jūsų projekto sąrašą ir kurti projekto projektų portfolio vaizdą</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Leidžiamos tik mažosios raidės (a-z), skaitmenys, paprasti (-) ir žemi brūkšneliai (_). Taip pat privalo prasidėti mažąja raide.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Iš naujo priskirti darbų paketui:'
   text_regexp_multiline: Reguliarioji išraiška yra pritaikoma daug eilučių režime, pvz., ^---\s+
@@ -7920,34 +7640,21 @@ lt:
   text_status_changed_by_changeset: Atlikta pakeitimų pakete %{value}.
   text_table_difference_description: Šioje lentelėje pavieniai %{entries} yra rodomi. Jūs galite palyginti skirtumus tarp bet kutių dviejų įrašų pasirinkdami atitinkamus žymėtinus laukelius lentelėje. Vėliau paspaudus ant mygtuko apačioje parodomi skirtumai.
   text_time_logged_by_changeset: Atlikta pakeitimų pakete %{value}.
-  text_tip_work_package_begin_day: darbų paketas, prasidedantis šiandien
-  text_tip_work_package_begin_end_day: darbų paketas, prasidedantis ir pasibaigiantis šiandien
-  text_tip_work_package_end_day: darbų paketas, pasibaigiantis šiandien
-  text_type_no_workflow: Jokia darbų eiga neparinkta šiam tipui
-  text_unallowed_characters: Neleistini simboliai
   text_user_invited: Vartotojas yra pakviestas ir laukia registracijos.
   text_user_wrote: "%{value} parašė:"
-  text_warn_on_leaving_unsaved: Darbų paketas turi neišsaugoto teksto, kuris bus prarastas, jei išeisite iš šio puslapio.
-  text_wiki_destroy_confirmation: Ar esate įsitikinęs, jog norite pašalinti šį wiki puslapį ir visą jo turinį?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Pašalinti vaikų puslapius ir jų palikuonis
   text_wiki_page_destroy_question: Šis puslapis turi %{descendants} vaikų puslapį (-ių) arba išvestinių puslapių. Ką norite daryti?
   text_wiki_page_nullify_children: Palikti vaikų puslapius kaip pagrindinius puslapius
   text_wiki_page_reassign_children: Priskirkite iš naujo vaikų puslapius šiam pagrindiniam puslapiui
-  text_work_package_added: "%{author} užregistravo darbų paketą %{id}."
   text_work_package_category_destroy_assignments: Pašalinti priskirimus kategorijai
   text_work_package_category_destroy_question: Kai kurie darbų paketai (%{count}) yra paskirti šiai kategorijai. Ką jūs norite daryti?
   text_work_package_category_reassign_to: Iš naujo priskirti darbų paketus šiai kategorijai
-  text_work_package_updated: "%{author} atnaujino darbų paketą %{id}."
   text_work_package_watcher_added: Jūs buvote vartotojo %{watcher_changer} pridėtas kaip stebėtojas į darbų paketą %{id}.
   text_work_package_watcher_removed: "%{watcher_changer} pašalino jus iš darbų paketo %{id} stebėtojų."
-  text_work_packages_destroy_confirmation: Ar tikrai norite ištrinti pasirinktus(-ą) darbų paketus(-ą)?
   text_work_packages_ref_in_commit_messages: Darbų paketų susiejimas ir taisymas pavedimų žinutėse
-  text_workflow_edit: Išrinkite vaidmenį ir tipą, kad redaguotumėte darbų eigą
   text_wrote: wrote
-  text_zoom_in: Priartinti
-  text_zoom_out: Nutolinti
   themes:
     dark: Tamsi
     light: Šviesi
@@ -7968,7 +7675,6 @@ lt:
     show: Rodyti trukmę
     start: nuo
   title_enterprise_upgrade: Atnaujinkite norėdami atrakinti daugiau vartotojų.
-  title_remove_and_delete_user: Pašalinti pakviestą vartotoją iš projekto ir ištrinti jį/ją.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8643,7 +8349,6 @@ lt:
       no_results_title_text: Šiuo metu nėra šiai versijai priskirtų darbų paketų.
       work_packages_in_archived_projects: Versija bendrinama su archyvuotais projektais, kurie vis dar turi darbo paketų, priskirtų šiai versijai. Jie įskaičiuoti, bet nebus rodomi susietuose vaizduose.
   warning: Įspėjimas
-  warning_attachments_not_saved: "%{count} failas (-ai, -ų) negali būti išsaugotas (-i)."
   warning_bar:
     hostname_mismatch:
       text_html: 'Jūsų programa veikia su serverio vardo reikšme <code>%{set_hostname}</code>, tačiau užklausa atėjo į <code>%{actual_hostname}</code>. Tai lems klaidas! Eikite į <a href="%{setting_path}">Sistemos nustatymus</a> ir pakeiskite „Serverio vardas“ nustatymus.
@@ -8658,7 +8363,6 @@ lt:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'Aktyvavimo el. laiško galiojimas pasibaigė. Išsiuntėme jums naują %{email}. Paspauskite laiške duotą nuorodą, kad aktyvuotumėte savo paskyrą.
 
     '
@@ -8678,7 +8382,6 @@ lt:
     page_not_editable_index: Prašomas puslapis (dar) neegzistuoja. Vietoje to jus nukreipėme į visų wiki puslapių sąrašą.
     print_hint: Tai atspausdins šio wiki puslapio turinį be jokių navigacijos juostų.
   wiki_menu_item_delete_not_permitted: Wiki meniu punktas, kuris priklauso vieninteliam wiki puslapiui, negali būti ištrintas.
-  wiki_menu_item_for: Meniu punktas wiki puslapiui „%{title}“
   wiki_menu_item_new_main_item_explanation: 'Jūs ketinate šalinti tik pagrindinį wiki meniu punktą. Jūs dabar turėsite pasirinkti wiki puslapį, kuriam naujas pagrindinis punktas bus sugeneruotas. Jei norite ištrinti wiki, wiki modulį gali išjungti projekto administratoriai.
 
     '

@@ -2729,11 +2729,9 @@ ja:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: メンバーを追加
-  button_add_menu_entry: メニュー項目の追加
   button_add_non_working_time: Time off
   button_add_sub_item: サブアイテムを追加
   button_add_sub_value: Add sub-value
-  button_add_watcher: ウォッチャーを追加
   button_all_filters: All filters
   button_annotate: 注釈を付ける
   button_apply: 適用
@@ -2747,12 +2745,10 @@ ja:
   button_change_password: パスワードの変更
   button_check_all: 全てを選択
   button_clear: クリア
-  button_click_to_reveal: 明らかにするためにクリック
   button_close: 閉じる
   button_collapse_all: 全てを折りたたむ
   button_complete: Complete
   button_configure: 設定
-  button_configure_menu_entry: メニュー項目の設定
   button_confirm: Confirm
   button_continue: 続行
   button_copy: コピー
@@ -2763,9 +2759,7 @@ ja:
   button_decline: 同意しない
   button_delete: 削除
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: メニュー項目の削除
   button_delete_permanently: 完全に削除
-  button_delete_watcher: ウォッチャー「%{name}」を削除
   button_disable: Disable
   button_download: ダウンロード
   button_download_item: Download %{item}
@@ -2778,10 +2772,7 @@ ja:
   button_enable: Enable
   button_expand_all: 全てを展開
   button_favorite: お気に入りに追加
-  button_filter: フィルタ
   button_finish_setup: セットアップを完了
-  button_generate: 生成
-  button_list: リスト
   button_lock: ロック
   button_login: ログイン
   button_manage_menu_entry: メニュー項目の設定
@@ -2791,7 +2782,6 @@ ja:
   button_next: Next
   button_print: 印刷
   button_publish: 公開する
-  button_quote: 引用
   button_remove: 削除
   button_remove_member: メンバーを削除
   button_remove_member_and_shares: メンバーを削除して共有します
@@ -2809,7 +2799,6 @@ ja:
   button_rollback: このバージョンにロールバック
   button_save: 保存
   button_save_as: 名前をつけて保存
-  button_save_back: 保存して戻る
   button_select: Select
   button_set_reminder: リマインダーを設定
   button_show: 表示
@@ -2825,7 +2814,6 @@ ja:
   button_unwatch: ウォッチしない
   button_update: 更新
   button_upgrade: アップグレード
-  button_upload: アップロード
   button_view: 表示
   button_view_shared_work_packages: 共有ワークパッケージの表示
   button_watch: ウォッチする
@@ -3277,13 +3265,6 @@ ja:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: 有効？
-  description_attachment_toggle: 添付ファイルの表示/非表示
-  description_autocomplete: 'このフィールドはオートコンプリートを使用します。ワークパッケージのタイトルを入力中は、可能な候補のリストが表示されます。矢印キーを利用していずれかを選んで、タブキーかエンターキーで選択できます。またはワークパッケージの ID を直接入力することもできます。
-
-    '
-  description_available_columns: 利用できる項目
-  description_category_reassign: 新しいカテゴリを選択してください。
   description_choose_project: プロジェクト
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3292,24 +3273,9 @@ ja:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: '現在の位置: '
-  description_date_from: 開始日
-  description_date_to: 終了日
-  description_enter_number: 番号
-  description_enter_text: テキスト
   description_filter: フィルタ
-  description_filter_toggle: フィルタの表示/非表示
   description_message_content: 内容
   description_my_project: あなたはメンバー
-  description_notes: 注記
-  description_parent_work_package: 親ワークパッケージ
-  description_project_scope: 検索範囲
-  description_query_sort_criteria_attribute: 項目
-  description_query_sort_criteria_direction: 順序
-  description_search: 検索キーワード
-  description_select_work_package: ワークパッケージを選択してください。
-  description_selected_columns: 選択された項目
-  description_sub_work_package: 現在のサブワークパッケージ
-  description_toc_toggle: 目次の表示/非表示
   description_wiki_subpages_reassign: 新しい親ページを選択してください。
   direction: 左から右
   doorkeeper:
@@ -3511,9 +3477,7 @@ ja:
       title:
   enumeration_activities: タイムトラッキングアクティビティ
   enumeration_caption_order_changed: オーダーの変更に成功しました。
-  enumeration_could_not_be_moved: 列挙は移動できなかった。
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: ワークパッケージの優先度
   error_attribute_not_highlightable: '強調表示されない属性: %{attributes}'
   error_auth_source_sso_failed: ユーザー '%{value}' のシングルサインオン (SSO) に失敗しました
@@ -3531,28 +3495,19 @@ ja:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: 終了したバージョンにひも付けられたワークパッケージは再度開くことはできません。
   error_can_not_unarchive_project: 'このプロジェクトはアーカイブを戻すことができません: %{errors}'
-  error_check_user_and_role: ユーザーとロールを選択してください。
   error_code: エラー %{code}
-  error_color_could_not_be_saved: 色を保存できませんでした。
   error_cookie_missing: OpenProject のcookieが見つかりません。cookieが有効であることを確認してください。そうしないとこのアプリケーションは正しく動作しません。
-  error_custom_option_not_found: オプションが存在しません。
   error_enterprise_activation_user_limit: あなたのアカウントを有効にすることができませんでした（ユーザー制限に達しました）。アクセスするには管理者に連絡してください。
   error_enterprise_plan_needed: この操作を実行するには、 %{plan} エンタープライズプランが必要です。
-  error_enterprise_token_invalid_domain: Enterprise Edition がアクティブではありません。Enterprise トークンのドメイン (%{actual}) がシステムのホスト名(%{expected}) と一致しません。
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: このエントリを削除できませんでした。
   error_in_dependent: '依存オブジェクトを変更しようとしてエラーが発生しました: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: '依存オブジェクトの作成エラー: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: 選択された値が無効です。
   error_journal_attribute_not_present: ジャーナルには属性%{attribute}は含まれていません。
-  error_menu_item_not_created: メニュー項目を追加できませんでした。
-  error_menu_item_not_saved: メニュー項目を保存できませんでした。
   error_migrations_are_pending: OpenProject のインストールはデータベースの移行が保留中です。前回のアップグレード時に移行の実行を行っていない可能性があります。アップグレードガイドを確認して、適切にインストールをアップグレードしてください。
   error_migrations_visit_upgrade_guides: アップグレードガイドのドキュメントをご覧ください
   error_must_be_project_member: プロジェクトのメンバーである必要があります。
-  error_no_default_work_package_status: "｀ワークパッケージ目の既定のステータスが定義されていません。 設定をご確認してください（管理→ワークパッケージステータス）。"
-  error_no_type_in_project: このプロジェクトには関連付けられているワークパッケージの種類がありません。プロジェクトの設定をご確認してください。
   error_omniauth_invalid_auth: IDプロバイダーから返された認証情報が無効です。詳細については管理者に連絡してください
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: 外部認証プロバイダーを経由して登録がタイムアウトしました。もう一度やり直してください。
@@ -3574,7 +3529,6 @@ ja:
 
     '
   error_work_package_id_not_found: ワークパッケージが見つかりません。
-  error_work_package_not_found_in_project: ワークパッケージが見つからないか、このプロジェクトに属していません。
   error_workflow_copy_source: コピー元となる型またはロールを選択してください。
   error_workflow_copy_target: コピー先となる型と役割を選択してください。
   errors:
@@ -3871,11 +3825,9 @@ ja:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: いいえ
   general_text_Yes: はい
   general_text_false: 偽
@@ -3913,8 +3865,6 @@ ja:
       user_count: ユーザー数
     users:
       no_results_title_text: 現在、このグループのメンバーはいません。
-  gui_validation_error: 1つエラー
-  gui_validation_error_plural: "%{count}つエラー"
   header:
     project_select_component:
       all_projects: All projects
@@ -4122,22 +4072,15 @@ ja:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: アクセシビリティ
   label_account: アカウント
   label_actions: 操作
   label_activate_user: ユーザーのアクティベート
   label_active: アクティブ
-  label_active_in_new_projects: 新しいプロジェクトでアクティブ
   label_activity: 活動
-  label_add_another_file: 別のファイルを追加
   label_add_column: Add columns
-  label_add_columns: 選択した列を追加
   label_add_edit_translations: 翻訳の追加と編集
-  label_add_note: 注記を追加
   label_add_project: Add project
   label_add_projects: プロジェクトを追加
-  label_add_related_work_packages: 関係するワークパッケージを追加
-  label_add_subtask: 子タスクを追加
   label_added: 追加
   label_added_by: "%{author} によって追加"
   label_added_by_on: "%{author} が %{date} に追加しました"
@@ -4150,36 +4093,21 @@ ja:
   label_ago: "○日前"
   label_all: 全て
   label_all_open_wps: 全ての未完了
-  label_all_time: 全期間
   label_all_uppercase: All
-  label_all_words: 全ての単語
-  label_always_visible: 常に表示
-  label_angular: AngularJS
   label_announcement: お知らせ
-  label_api_access_key: APIアクセスキー
-  label_api_access_key_created_on: APIアクセスキーが%{value}前に作成されました
   label_api_access_key_type: API
   label_api_doc: APIドキュメント
-  label_app_modules: "%{app_title} modules"
   label_applied_status: 適用されるステータス
-  label_archive_project: プロジェクトをアーカイブ
   label_ascending: 昇順
-  label_assigned_to_me_work_packages: 担当しているワークパッケージ
-  label_associated_revisions: 関連するリビジョン
   label_attachment_plural: 添付ファイル
   label_attribute: 属性
   label_attribute_expand_text: "'%{attribute} ' の完全なテキスト"
-  label_attribute_plural: 属性
   label_authentication: 認証
   label_auto_option: "(自動)"
   label_available_custom_fields_projects: 利用可能なカスタムフィールドのプロジェクト
   label_available_global_roles: 利用可能なグローバルロール
   label_available_project_attributes: 利用可能なプロジェクト属性
-  label_available_project_forums: 利用可能なフォーラム
   label_available_project_repositories: 使用できるリポジトリ
-  label_available_project_versions: 利用できるバージョン
-  label_available_project_work_package_categories: 有効なワークパッケージのカテゴリ
-  label_available_project_work_package_types: 利用可能なワークパッケージのタイプ
   label_available_projects: 利用可能なプロジェクト
   label_backtrace: Backtrace
   label_backup: バックアップ
@@ -4187,47 +4115,34 @@ ja:
   label_between: 次の範囲内
   label_blocked_by: ブロックされている
   label_blocks: ブロックしている
-  label_blog: ブログ
-  label_board_plural: ボード
   label_boolean: ブール型
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: 分岐
-  label_browse: 閲覧
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: 選択したワークパッケージを一括編集
   label_bundled: "(バンドル)"
   label_calculated_value: Calculated value
   label_calendar: カレンダー
-  label_calendar_show: カレンダーを表示
   label_calendar_subscriptions: カレンダーのサブスクリプション
   label_calendars_and_dates: カレンダーと日付
   label_change_parent: 親タスクの変更
   label_change_password: Change password
   label_change_plural: 変更
   label_change_properties: プロパティの変更
-  label_change_status: ステータスの変更
   label_change_status_of_user: "#{username} のステータスを変更"
-  label_change_view_all: 全変更を表示
   label_changes_details: 全変更の詳細
   label_changeset_id: 変更セット ID
   label_changeset_plural: 更新履歴
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: すべての欄をチェック/チェックを外す
-  label_check_uncheck_all_in_row: すべての行をチェック/チェックを外す
   label_checked: 選択済み
-  label_child_element: 子要素
-  label_choices: 選択
   label_close_versions: 完了したバージョンを終了にする
   label_closed: 完了
   label_closed_work_packages: 完了
-  label_collapse: 折りたたむ
   label_collapsed_click_to_show: 折りたたまれました。クリックすると表示
   label_color_plural: 色
   label_columns: 列
-  label_comment_add: コメントを追加
   label_comment_added: コメントを追加された。
-  label_comment_delete: コメントを削除
   label_comment_plural: コメント
   label_commits_per_author: 掲載者別のコミット
   label_commits_per_month: 月別のコミット
@@ -4235,7 +4150,6 @@ ja:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: 完了しました
   label_configuration: 設定
-  label_confirmation: 確認のため再入力
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: 含む
@@ -4244,9 +4158,6 @@ ja:
   label_continues_into_next_year: continues into next year
   label_copied: コピー
   label_copy_project: プロジェクトをコピー
-  label_copy_same_as_target: コピー先と同様
-  label_copy_source: コピー元
-  label_copy_target: コピー先
   label_copy_workflow_from: ワークフローをここからコピー
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: コアビルド
@@ -4254,7 +4165,6 @@ ja:
   label_created_by: 作成者： %{user}
   label_criteria: Criteria
   label_current_status: 現在のステータス
-  label_current_version: 最新版
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4266,35 +4176,25 @@ ja:
   label_custom_export_font_regular: 標準
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: カスタムの favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: 空の種類
   label_custom_field_new: 新規カスタムフィールド
   label_custom_field_plural: カスタムフィールド
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: PDF エクスポートの設定
   label_custom_style: デザイン
   label_custom_style_description: OpenProjectがテーマでどのように見えるかを選択し、アプリで使用するデフォルトの色を選択し、エクスポートがどのように見えるかを選択します。
-  label_custom_touch_icon: カスタムのタッチアイコン
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: ダッシュボード
   label_database_version: PostgreSQL バージョン
   label_date: 日付
   label_date_and_time: 日付と時刻
   label_date_and_time_formats: Date and time formats
-  label_date_from: '日付指定: '
   label_date_from_to: "%{start} ～%{end}"
-  label_date_to: から
   label_dates: 日付
   label_day: 日
   label_day_plural: 日
   label_default: 既定の項目
-  label_defaults: デフォルト
-  label_delete: 削除
-  label_delete_project: プロジェクトを削除
   label_delete_user: ユーザーを削除
   label_deleted: 削除された
   label_deleted_category: "(deleted category)"
@@ -4317,12 +4217,6 @@ ja:
   label_digital_accessibility: デジタルアクセシビリティ(DE)
   label_disabled: 無効
   label_disabled_uppercase: 無効
-  label_display: 表示
-  label_display_per_page: 1ページあたり： %{value}
-  label_display_used_statuses_only: この種類で使用されているステータスのみを表示
-  label_download: "%{count}件ダウンロード"
-  label_download_plural: "%{count}件ダウンロード"
-  label_downloads_abbr: D/L
   label_duplicate: 重複
   label_duplicated_by: 次の項目が重複
   label_duplicates: 次と重複
@@ -4330,46 +4224,29 @@ ja:
   label_edit_x: '編集: %{x}'
   label_empty_element: "(空)"
   label_enable_multi_select: 複数選択の切り替え
-  label_enabled_project_activities: 有効な時間追跡活動
-  label_enabled_project_custom_fields: 有効なカスタム フィールド
-  label_enabled_project_modules: 有効なモジュール
   label_end_date: Finish date
-  label_end_to_end: 最後～最後
-  label_end_to_start: 最後～最初
   label_enterprise: エンタープライズ
   label_enterprise_active_users: "%{current}/%{limit} 予約済みのアクティブユーザー"
   label_enterprise_edition: エンタープライズ版
   label_enterprise_support: エンタープライズサポート
   label_enumeration_new: 新しい値
-  label_enumeration_value: 列挙型の値
-  label_enumerations: 列挙型の一覧
-  label_environment: 環境
   label_equals: 等しい
   label_equals_with_descendants: 子孫を持つものであれば
   label_estimates_and_progress: 見積もりと進捗
   label_everywhere: どこにでも
   label_example: 例
-  label_expand: 展開
   label_expanded_click_to_collapse: 拡大しました。クリックすると閉じます
   label_experimental: 実験的
   label_export_plural: Exports
   label_export_to: こちらもアクセス可能：
   label_external_links: External links
-  label_f_hour: "%{value} 時間"
   label_f_hour_plural: "%{value} 時間"
   label_favorite: お気に入り
-  label_feed_plural: フィード
-  label_feeds_access_key: RSSアクセスキー
-  label_feeds_access_key_created_on: RSSアクセスキーが%{value}前に作成されました
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: ファイルを添付する
-  label_filter: フィルタ
   label_filter_add: フィルタを追加
   label_filter_any_name_attribute: 名前属性
   label_filter_by_column: Filter by %{column}
   label_filter_plural: フィルタ
-  label_filters_toggle: フィルターの表示/非表示
   label_float: 小数
   label_folder: フォルダ
   label_follows: 次の項目に後続
@@ -4377,14 +4254,9 @@ ja:
   label_formula: 数式
   label_forum_new: 新しいフォーラム
   label_forum_plural: フォーラム
-  label_forum_sticky: 固定する
-  label_forums_locked: ロックされている
   label_function_plural: Functions
-  label_gantt_chart: ガントチャート
   label_gantt_chart_plural: ガントチャート
   label_general: 概要
-  label_generate_key: キーを生成する
-  label_git_path: ".gitディレクトリへのパス"
   label_global: 全般
   label_global_modules: グローバルモジュール
   label_global_roles: グローバルロール
@@ -4398,22 +4270,12 @@ ja:
   label_group_new: 新規グループ
   label_group_plural: グループ
   label_help: ヘルプ
-  label_here: こちら
-  label_hide: 非表示
   label_hierarchy: 階層
   label_hierarchy_leaf: 階層枚
   label_history: 履歴
   label_home: ホーム
   label_i_am_member: メンバーです
-  label_ical_access_key_description: iCalendar トークン「%{token_name}」は「%{calendar_name}」カレンダーの「%{project_name}」プロジェクト用です。
-  label_ical_access_key_generation_hint: カレンダーを購読するときに自動的に生成されます。
-  label_ical_access_key_latest: 最新
-  label_ical_access_key_not_present: iCalendar トークンが存在しません。
-  label_ical_access_key_revoke: 取り消し
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifcモデル
-  label_ifc_viewer: Ifc ビューアー
   label_import: インポート
   label_in: 今日から○日後
   label_in_less_than: 今日から○日後以前
@@ -4424,7 +4286,6 @@ ja:
   label_includes: インクルード
   label_incoming_emails: 受信メール
   label_incomplete: 未完了
-  label_index_by_date: 索引（日付順）
   label_index_by_title: 索引（名前順）
   label_information: 情報
   label_information_plural: 情報
@@ -4437,28 +4298,16 @@ ja:
   label_internal: 社内
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: 案内
   label_invite_user: ユーザを招待
   label_jira_import: Jira Migrator
   label_journal: 履歴記述
-  label_journal_diff: 説明の比較
-  label_jump_to_a_project: プロジェクトへ移動...
   label_keyword_plural: キーワード
   label_label_plural: Labels
-  label_language: 言語
   label_languages: 言語
-  label_last_activity: 最新の活動
   label_last_change_on: 最終更新
-  label_last_changes: 最新の変更%{count}件
-  label_last_login: 最終ログイン日時
-  label_last_month: 先月
-  label_last_n_days: 直近%{count}日間
   label_last_week: 先週
-  label_latest_revision: 最新のリビジョン
-  label_latest_revision_plural: 最新のリビジョン
   label_ldap_auth_source_new: 新しい LDAP 接続
   label_ldap_auth_source_plural: LDAP 接続
-  label_ldap_authentication: LDAP認証
   label_learn_more: もっと詳しく
   label_less_or_equal: 以下
   label_less_than_ago: 今日より○日前以降
@@ -4470,7 +4319,6 @@ ja:
   label_locale_based: Use default for user locale
   label_lock_user: ユーザーをロック
   label_locked: ロック済み
-  label_logged_as: ログイン中
   label_login: ログイン
   label_logout: ログアウト
   label_main_menu: サイドメニュー
@@ -4480,16 +4328,12 @@ ja:
   label_managed_repositories_vendor: 管理された %{vendor} リポジトリ
   label_mapping_for: 'マッピング: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: 最大サイズ
   label_me: 自分
   label_member_all_admin: "(管理ステータスのすべての役割)"
-  label_member_new: 新規メンバー
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: メンバー
-  label_membership_added: メンバーが追加されました
   label_membership_plural: メンバシップ
-  label_membership_updated: メンバーが更新されました
   label_menu: メニュー
   label_menu_badge:
     alpha: アルファ
@@ -4499,29 +4343,18 @@ ja:
   label_message: メッセージ
   label_message_last: 最新のメッセージ
   label_message_plural: メッセージ
-  label_message_posted: メッセージが追加されました。
   label_minute_plural: 分
-  label_missing_api_access_key: APIアクセスキーが見つかりません
-  label_missing_feeds_access_key: RSSアクセスキーが見つかりません。
   label_missing_or_hidden_custom_option: "（アクセス権限がないか、値がありません）"
-  label_modification: "%{count}件の変更"
   label_modified: 変更
   label_module_plural: モジュール
-  label_modules: モジュール
-  label_modules_and_plugins: モジュールとプラグイン
   label_month: 月
-  label_months_from: ヶ月分
   label_more: 続き
   label_more_information: 詳細情報
   label_more_than_ago: 今日より○日前以前
   label_move_column_left: 列を左に移動
   label_move_column_right: 列を右に移動
-  label_move_work_package: ワークパッケージを移動
   label_my_account: アカウント設定
-  label_my_account_data: アカウントのデータ
   label_my_activity: 私のアクティビティ
-  label_my_avatar: 自分のアバター
-  label_my_queries: 個人のクエリ
   label_my_security: Security
   label_my_time: My time
   label_name: 名称
@@ -4529,14 +4362,10 @@ ja:
   label_new: 新しく作成
   label_new_features: 新機能
   label_new_statuses_allowed: ステータスの移行先
-  label_news_added: ニュースが追加されました。
-  label_news_comment_added: ニュースにコメントが追加されました。
   label_news_edit: ニュースを編集
-  label_news_latest: 最新のニュース
   label_news_new: ニュースを追加
   label_news_plural: ニュース
   label_news_singular: ニュース
-  label_news_view_all: 全てのニュースを表示
   label_next: 次へ
   label_next_day: 翌日
   label_next_month: 来月
@@ -4552,8 +4381,6 @@ ja:
   label_no_time: 記録された作業時間はありません
   label_nobody: 無記名
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: なし
@@ -4569,7 +4396,6 @@ ja:
   label_open: 未完了
   label_open_menu: メニューを開く
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: 未完了
   label_openproject_website: OpenProjectのWebサイト
   label_operator_all: 空ではありません
   label_operator_equals_all: は (AND)
@@ -4577,7 +4403,6 @@ ja:
   label_operator_none: が空です
   label_operator_plural: Operators
   label_operator_shared_with_user_any: 全て
-  label_optional_description: 説明
   label_options: オプション
   label_other: その他
   label_overall_activity: 全ての活動
@@ -4596,24 +4421,19 @@ ja:
   label_password_rule_special: 特殊文字
   label_password_rule_uppercase: 大文字
   label_past: Past
-  label_path_encoding: パスのエンコード
   label_people: 人
   label_per_page: 'ページあたり:'
   label_percent_complete: 進捗度(%)
   label_permissions: 権限
   label_permissions_report: 権限のレポート
-  label_personalize_page: このページを個人用にカスタマイズする
   label_placeholder_user_new: 新しいプレースホルダー ユーザー
   label_placeholder_user_plural: プレースホルダー ユーザー
-  label_planning: 計画
-  label_please_login: ログインしてください。
   label_plugins: プラグイン
   label_portfolio: ポートフォリオ
   label_portfolio_new: 新しいポートフォリオ
   label_portfolio_plural: Portfolios
   label_precedes: 次の項目に先行
   label_preferences: 設定
-  label_preview: プレビュー
   label_preview_not_available: プレビューは利用できません
   label_previous: 前へ
   label_previous_day: 昨日
@@ -4634,60 +4454,39 @@ ja:
   label_project_attribute_manage_link: プロジェクト属性の管理
   label_project_attribute_plural: プロジェクトの属性
   label_project_attributes_plural: プロジェクトの属性
-  label_project_attributes_settings: プロジェクト属性の設定
   label_project_copy_notifications: プロジェクトのコピーの時、コピーした内容をメール通知する
-  label_project_count: プロジェクトの合計数
-  label_project_custom_field_plural: プロジェクトの属性
-  label_project_default_type: 空の種類を許可する
-  label_project_hide_details: プロジェクトの詳細を非表示
   label_project_hierarchy: プロジェクトの階層構造
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: 最新のプロジェクト
   label_project_life_cycle: プロジェクトのライフ サイクル
   label_project_list_plural: プロジェクト一覧
   label_project_mappings: プロジェクト
   label_project_new: 新規プロジェクト
   label_project_plural: プロジェクト
   label_project_settings: プロジェクトの設定
-  label_project_show_details: プロジェクトの詳細を表示
   label_project_storage_plural: ファイルストレージ
   label_project_storage_project_folder: 'ファイルストレージ: プロジェクトフォルダ'
   label_project_view_all: 全プロジェクトを表示
   label_projects_disk_usage_information: "%{count} プロジェクトが %{used_disk_space} のディスク領域を使用しています"
   label_projects_menu: プロジェクト
-  label_public_projects: 公開プロジェクト
   label_punctuation: Punctuation
-  label_query_new: 新しいクエリ
-  label_query_plural: カスタムクエリ
-  label_read: 続いて読む...
   label_read_documentation: ドキュメントを読む
   label_register: 登録する
-  label_register_with_developer: 開発者として登録する
-  label_registered_on: 登録日
   label_related_work_packages: 関係するワークパッケージ
   label_relates: 関係している
   label_relates_to: 関連している
   label_relation_actions: リレーションアクション
   label_relation_delete: 関係の削除
   label_relation_edit: リレーションを編集
-  label_relation_new: 新しい関係
   label_release_notes: リリースノート
   label_remaining_work: 残時間
   label_remove_column: 列を削除
-  label_remove_columns: 選択した列を削除
   label_renamed: 名称変更
   label_reply_plural: 返信
-  label_report: レポート
   label_report_bug: バグを報告する
   label_report_plural: レポート
   label_reported_work_packages: 報告したワークパッケージ
-  label_reporting: レポート作成
-  label_reporting_plural: レポート
   label_repository: リポジトリ
   label_repository_plural: リポジトリ
-  label_repository_remove: リポジトリを削除
-  label_repository_root: リポジトリのルート
   label_request_submission: Request submission
   label_required: 必須
   label_required_disk_storage: 必要なディスク ストレージ
@@ -4699,8 +4498,6 @@ ja:
   label_revision_plural: リビジョン
   label_roadmap: ロードマップ
   label_roadmap_due_in: 期日まで %{value}
-  label_roadmap_edit: ロードマップ%{name}を編集
-  label_roadmap_no_work_packages: このバージョンに関するワークパッケージはありません。
   label_roadmap_overdue: "%{value}遅れ"
   label_role_and_permissions: ロールと権限
   label_role_grantable: 権限のある役割
@@ -4710,7 +4507,6 @@ ja:
   label_role_search: 新しいメンバーに役割を割り当てる
   label_role_type: 種別
   label_schedule_and_availability: Schedule and availability
-  label_scm: バージョン管理システム
   label_scroll_left: 左にスクロール
   label_scroll_right: 右にスクロール
   label_search: 検索
@@ -4739,8 +4535,6 @@ ja:
   label_sorted_by: "%{value}で並べ替えている"
   label_spent_time: 作業時間の記録
   label_stack: Stack
-  label_start_to_end: 最初～最後
-  label_start_to_start: 最初～最初
   label_starts_with: starts with
   label_statistics: 統計情報
   label_status: ステータス
@@ -4755,23 +4549,17 @@ ja:
   label_subproject: 子プロジェクト
   label_subproject_add: Add subproject
   label_subproject_plural: 子プロジェクト
-  label_subtask_plural: 子タスク
   label_summary: サマリー(概要)
   label_system: システム
   label_system_or_language_default: Use system or language based default
   label_system_settings: システム設定
-  label_system_storage: ストレージ情報
   label_table_of_contents: 目次
   label_tag: タグ
-  label_team_planner: チームプランナー
   label_template: テンプレート
   label_templates: Templates
   label_text: 長文
-  label_this_month: 今月
   label_this_week: 今週
-  label_this_year: 今年
   label_time: 時間
-  label_time_entry_activity_plural: 経過した時間のアクティビティ
   label_time_entry_plural: 作業時間の記録
   label_timer_since: "%{time} で開始"
   label_title: タイトル
@@ -4781,7 +4569,6 @@ ja:
   label_today_as_due_date: 今日を終了日として選択してください。
   label_today_as_start_date: 開始日として今日を選択してください。
   label_today_capitalized: 今日
-  label_token_version: トークンのバージョン
   label_top_menu: トップメニュー
   label_topic_plural: トピック
   label_total: 合計
@@ -4790,14 +4577,10 @@ ja:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: 新しいタイプ
   label_type_plural: ワークパッケージのタイプ
-  label_ui: UI（ユーザインターフェイス）
   label_upcoming: Upcoming
   label_updated_time: "%{value}前に更新"
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: "%{author}が%{age}前に更新"
   label_upgrade_guides: アップグレードガイド
-  label_used_by: 使用中
-  label_used_by_types: タイプで使用
   label_used_in_projects: プロジェクトで使用
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: ユーザーと権限
@@ -4827,47 +4610,29 @@ ja:
   label_view_all_revisions: 全てのリビジョンを表示
   label_view_diff: 差分を表示
   label_view_mode_switcher: 表示を変更
-  label_view_revisions: リビジョンを表示
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: ウォッチしているワークパッケージ
   label_week: 週
   label_weighted_item_list: Weighted list
   label_what_is_this: これは何ですか?
   label_widget_new: 新規ウィジェット
-  label_wiki_content_added: Wikiページが追加されました。
-  label_wiki_content_updated: Wikiページが更新されました。
   label_wiki_dont_show_menu_item: プロジェクトのメニューでこのWikiページを非表示
-  label_wiki_edit: Wikiの編集
   label_wiki_edit_plural: Wikiの編集
-  label_wiki_navigation: Wikiのメニュー
-  label_wiki_page_attachments: Wiki ページの添付ファイル
   label_wiki_page_id: WikiページのID
   label_wiki_page_plural: Wikiページ
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: 下位のメニューで「目次」を表示
   label_wiki_show_menu_item: プロジェクトのメニューで項目として表示
-  label_wiki_show_new_page_link: 下位のメニューで「子ページを新規作成」の項目を表示
-  label_wiki_start: 開始ページ
   label_wiki_toc: 目次
   label_wiki_toc_empty: 見出しが存在しないため、目次は空です。
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: 予定時間
   label_work_package: ワーク パッケージ
-  label_work_package_attachments: ワークパッケージの添付ファイル
   label_work_package_category_new: 新規カテゴリ
   label_work_package_category_plural: ワークパッケージのカテゴリ
   label_work_package_comments: ワークパッケージのコメント
-  label_work_package_edit: ワークパッケージ %{name} を編集
-  label_work_package_hierarchy: ワークパッケージの階層
   label_work_package_new: 新しいワークパッケージ
   label_work_package_plural: ワークパッケージ
   label_work_package_status_new: 新規ステータス
-  label_work_package_status_plural: ステータスの種類
-  label_work_package_tracking: ワークパッケージの追跡
   label_work_package_types: ワークパッケージの種類
-  label_work_package_view_all: 全てのワークパッケージを表示
-  label_workflow: ワークフロー
   label_workflow_copy: ワークフローをコピー
   label_workflow_plural: ワークフロー
   label_workflow_summary: Workflow summary
@@ -5003,7 +4768,6 @@ ja:
       failure: '変更されたリストを保存できません: %{errors}'
       success: 変更されたリストが保存されました
   macro_execution_error: マクロ%{macro_name}を実行中にエラーが発生しました。
-  macro_unavailable: マクロ%{macro_name}を表示できません。
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5111,12 +4875,10 @@ ja:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: 以前のトークンは無効になりました。
   mail_body_backup_token_reset_admin_info: ユーザー '%{user}' のバックアップトークンがリセットされました。
   mail_body_backup_token_reset_user_info: バックアップトークンがリセットされました。
   mail_body_backup_token_warning: これがあなたでなかった場合、すぐに OpenProject にログインして、再度リセットしてください。
   mail_body_backup_waiting_period: 新しいトークンは %{hours} 時間後に有効になります。
-  mail_body_group_reminder: グループ "%{group}" に割り当てられた %{count} 件のワークパッケージが %{days} 日内に期限を迎えます
   mail_body_incoming_email_error: OpenProjectに送信したメールを処理できませんでした。
   mail_body_incoming_email_error_in_reply_to: "%{received_at} に %{from_email} が書きました"
   mail_body_incoming_email_error_logs: ログ
@@ -5131,7 +4893,6 @@ ja:
     <br />
     さらに質問がある場合は、ドキュメント（%{documentation_link}）を参照するか、管理者にお問い合わせください。
   mail_body_register_user: "%{name}さん"
-  mail_body_reminder: 担当している %{count}件 のワークパッケージが %{days} 日内に期限を迎えます：
   mail_body_wiki_page_added: "%{author} によってWikiページ' %{id} 'が追加されました。"
   mail_body_wiki_page_updated: "%{author} によってWikiページ' %{id} 'が更新されました。"
   mail_member_added_project:
@@ -5473,8 +5234,6 @@ ja:
   noscript_learn_more: もっと詳しく
   note: 注記
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: プレビューできるものは何もありません。
-  notice_accessibility_mode: アクセシビリティモードを [アカウント設定](url) で有効にすることができます。
   notice_account_activated: アカウントが有効になりました。ログインできます。
   notice_account_already_activated: アカウントは既にアクティブにされています。
   notice_account_invalid_credentials: ユーザ名もしくはパスワードが無効です。
@@ -5489,7 +5248,6 @@ ja:
   notice_account_pending: アカウントを作成しました。システム管理者の承認待ちです。
   notice_account_register_done: アカウントが正常に作成されました。アカウントを有効にするには、送信された電子メール内のリンクをクリックします。
   notice_account_registered_and_logged_in: ようこそ、アカウントが有効になりました。只今ログイン中ます。
-  notice_account_unknown_email: ユーザが存在しません。
   notice_account_update_failed: アカウントの設定は保存できませんでした。個人ページをご確認ください。
   notice_account_updated: アカウントが正常に更新されました。
   notice_account_wrong_password: パスワードが正しくありません。
@@ -5506,8 +5264,6 @@ ja:
   notice_deletion_scheduled: 削除はスケジュールされ、非同期で実行されます。
   notice_email_error: メール送信中にエラーが発生しました（%{value}）。
   notice_email_sent: "%{value}宛にメールを送信しました。"
-  notice_failed_to_save_members: 'メンバーの保存に失敗しました: %{errors}。'
-  notice_failed_to_save_work_packages: '全 %{total} 件中 %{count} 件のワークパッケージが保存できませんでした: %{ids}。'
   notice_file_not_found: アクセスしようとしたページが存在しないか削除されています。
   notice_forced_logout: "%{ttl_time}分間の非活動のために、自動的にログアウトされました。"
   notice_internal_server_error: アクセスしようとしたページでエラーが発生しました。継続して問題が発生している場合、%{app_title}の管理者にお問い合わせください。
@@ -5519,7 +5275,6 @@ ja:
   notice_locking_conflict_warning: このページは他の人によって更新されました。編集内容を失わないようにするには、ローカルにコピーし、更新されたバージョンを表示するために再読み込みしてください。
   notice_logged_out: ログアウトしました。
   notice_member_added: "%{name} をプロジェクトに追加しました。"
-  notice_member_deleted: "%{user} がプロジェクトから削除されたため、削除します。"
   notice_member_removed: "%{user} をプロジェクトから削除しました。"
   notice_members_added: "%{number} ユーザーをプロジェクトに追加しました。"
   notice_no_principals_found: 結果がありません。
@@ -5529,7 +5284,6 @@ ja:
   notice_password_confirmation_failed: The entered password is not correct.
   notice_principals_found_multiple: "%{number} の検索結果があります。 \n タブで最初の結果へフォーカスします。"
   notice_principals_found_single: "1 つの結果があります。 \n タブでフォーカスします。"
-  notice_project_not_deleted: プロジェクトを削除していません。
   notice_project_not_found: プロジェクトが見つかりません。
   notice_requires_enterprise_token: エンタープライズトークンが見つからないか、このページへのアクセスを許可していません。
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6017,7 +5771,6 @@ ja:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: "%{key_name} は: %{value}"
   priorities:
     edit:
       priority_color_text: |
@@ -6562,7 +6315,6 @@ ja:
   scheduling:
     automatic: 自動
     manual: 手動
-  search_input_placeholder: 検索…
   setting_accessibility_mode_for_anonymous: 匿名ユーザ向けにアクセシビリティモードを有効
   setting_activity_days_default: プロジェクトの活動ページに表示される日数
   setting_after_first_login_redirect_url: 最初のログインリダイレクト
@@ -7163,15 +6915,11 @@ ja:
     array:
       sentence_connector: 及び
       skip_last_comma: 偽
-  text_access_token_hint: アクセストークンで、外部アプリケーションが OpenProject のリソースへのアクセスを許可することができます。
   text_analyze: 'さらに分析: %{subject}'
   text_are_you_sure: よろしいですか？
-  text_are_you_sure_continue: 続行してもよろしいですか？
-  text_are_you_sure_with_children: ワークパッケージと子項目を削除してもよろしいですか？
   text_are_you_sure_with_project_custom_fields: この属性を削除すると、すべてのプロジェクトの値も削除されます。よろしいですか？
   text_are_you_sure_with_project_life_cycle_step: このフェーズを削除すると、すべてのプロジェクトでの使用も削除されます。よろしいですか？
   text_assign_to_project: プロジェクト自体に割り当てする
-  text_caracters_maximum: 最大%{count}文字です。
   text_caracters_minimum: 最低%{count}文字の長さが必要です。
   text_comma_separated: "（カンマで区切ることで）複数の値を設定できます。"
   text_comment_wiki_page: 'Wiki ページへのコメント: %{page}'
@@ -7196,22 +6944,14 @@ ja:
   text_custom_export_logo_instructions: 'これは、PDFエクスポートに表示されるロゴです。PNGまたはJPEG画像ファイルである必要があります。 透明または白背景の黒または色のロゴをお勧めします。
 
     '
-  text_custom_favicon_instructions: 'これは、ページのタイトルの横にあるブラウザのウィンドウ/タブに表示される小さなアイコンです。 透明な背景を持つ32×32ピクセルサイズのPNG画像ファイルである必要があります。
-
-    '
   text_custom_field_hint_activate_per_project: 'カスタムフィールドを使用する場合: カスタムフィールドはプロジェクトごとにもアクティブ化する必要があることを覚えておいてください。
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'カスタムフィールドは、ワークパッケージタイプごと、およびプロジェクトごとにアクティブにする必要があります。
 
     '
-  text_custom_field_possible_values_info: 選択肢の値は1行に1個ずつ記述してください。
-  text_custom_touch_icon_instructions: 'ホーム画面にブックマークを置くと、モバイルまたはタブレットに表示されるアイコンです。 180 x 180 ピクセルサイズの PNG イメージファイルである必要があります。 画像の背景が透明でないことを確認してください。そうしないと、iOS では悪く見えません。
-
-    '
   text_database_allows_tsv: データベースはTSVectorが利用可能 (オプション)
   text_default_administrator_account_changed: 管理者アカウントでデフォルト設定が変更済み
-  text_default_encoding: '既定値: UTF-8'
   text_destroy: 削除
   text_destroy_what_to_do: どれかを選択して下さい。
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7226,19 +6966,14 @@ ja:
   text_form_configuration: 'ワークパッケージのフォームに表示されるフィールドをカスタマイズできます。自由にフィールドをグループ化して、あなたのドメインのニーズを反映できます。
 
     '
-  text_form_configuration_required_attribute: 属性が必須とマークされています。 したがって常に示されます
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: プレーンテキスト
-  text_git_repo_example: ローカルのリポジトリ （/gitrepo、c:\gitrepo など）
   text_hint_date_format: YYYY-MM-DD の形式で日付を入力してください。他の形式は、予期しない日付に変更される可能性があります。
   text_hint_disable_with_0: 注：0で無効になる
-  text_hours_between: "%{min} 〜 %{max} 時間。"
-  text_journal_added: "%{label}で%{value}を追加"
   text_journal_attachment_added: "%{label} %{value} が添付ファイルとして追加されました"
   text_journal_attachment_deleted: "%{label} %{old} が添付ファイルとして削除されました"
-  text_journal_changed_no_detail: "%{label}を更新"
   text_journal_changed_plain: "%{label} が %{old} %{linebreak}から %{new} に変更されました"
   text_journal_changed_with_diff: "%{label}を変更（%{link}）"
   text_journal_deleted: "%{label}を削除（%{old}）"
@@ -7253,34 +6988,17 @@ ja:
   text_journal_set_to: "%{label}を%{value}に設定"
   text_journal_set_with_diff: "%{label}を設定（%{link}）"
   text_latest_note: '最新のコメント: %{note}'
-  text_length_between: 長さは%{min}から%{max}文字までです。
   text_line_separated: "(1行ごとに書くことで)複数の値を設定できます。"
-  text_load_default_configuration: デフォルト設定をロード
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: 設定できるアクセストークンがありません。
-  text_no_configuration_data: |-
-    ロール、ワークパッケージのステータスとタイプ、ワークフローが未設定です。
-    デフォルト設定のロードを強くお勧めします。ロードした後、それを修正することができます。
   text_no_notes: このワークパッケージに有効なコメントはありません.
   text_no_roles_defined: 役割が定義されていません。
   text_notice_security_badge_displayed_html: '602/5000 注：有効にすると、<a href="%{information_panel_path}">%{information_panel_label}</a>管理パネルとホームページに、インストールステータスのバッジが表示されます。 管理者のみに表示されます。 <br/>バッジは、最新のOpenProjectバージョンを公式のOpenProjectリリースデータベースと照合して、アップデートや既知の脆弱性について警告します。 チェックの内容、利用可能なアップデートを提供するために必要なデータ、およびこのチェックを無効にする方法の詳細については、<a href="%{more_info_url}">設定ドキュメント</a>をご覧ください。
 
     '
   text_notice_too_many_values_are_inperformant: '注: 1ページあたり100以上の項目を表示すると読み込み時間が増加することがあります。'
-  text_own_membership_delete_confirmation: |-
-    一部またはすべての権限を自分自身から剥奪しようとしているため、このプロジェクトを編集できなくなる可能性があります。
-    本当に続けますか？
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: プラグインの「assets」ディレクトリが書き込み可能
-  text_powered_by: Powered by %{link}
-  text_project_custom_field_html: 'Enterpriseエディションでは、プロジェクトのカスタムフィールド用に以下のアドオンが追加されます:<br> <ul> <li><b>プロジェクトのカスタムフィールドをプロジェクトリストに追加して、プロジェクトポートフォリオビューを作成します。</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: アルファベット小文字(a-z)・数字・ハイフン・アンダースコアが使えます。アルファベット小文字で始まる必要があります。
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'ワークパッケージへの再割り当て:'
   text_regexp_multiline: 正規表現は、複数行モードで適用されます。例えば、^---\s+
@@ -7292,34 +7010,21 @@ ja:
   text_status_changed_by_changeset: 変更履歴%{value}で適用されました。
   text_table_difference_description: この表には、単一の %{entries} が表示されています。 まず、表の対応するチェックボックスを選択して、両者の項目の違いを見ることができます。 表の下のボタンをクリックすると、違いが表示されます。
   text_time_logged_by_changeset: 変更履歴 %{value} で適用されました。
-  text_tip_work_package_begin_day: この日に開始する作業
-  text_tip_work_package_begin_end_day: この日に開始・終了する作業
-  text_tip_work_package_end_day: この日に終了する作業
-  text_type_no_workflow: このワークパッケージの種類に対してワークフローが定義されていません。
-  text_unallowed_characters: 次の文字は使用できません。
   text_user_invited: ユーザは招待されて、登録は保留中です。
   text_user_wrote: "%{value}が書き込みました："
-  text_warn_on_leaving_unsaved: このページから移動すると、保存されてないテキストを含むワークパッケージが失われます。
-  text_wiki_destroy_confirmation: 本当にこのWikiページとその内容のすべてを削除してもよろしいですか？
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: 配下の子孫ページも削除する
   text_wiki_page_destroy_question: この親ページの配下に%{descendants}ページの子孫ページがあります。どれかを選択してください。
   text_wiki_page_nullify_children: 子ページをメインページ配下に移動する
   text_wiki_page_reassign_children: "\"子ページを次の親ページの配下に移動する"
-  text_work_package_added: ワークパッケージ %{id} が %{author} によって報告されました。
   text_work_package_category_destroy_assignments: カテゴリへの割り当てを削除する
   text_work_package_category_destroy_question: "%{count} 件のワークパッケージがこのカテゴリに割り当てられています。よろしいですか？"
   text_work_package_category_reassign_to: ワークパッケージのこのカテゴリへの再割当て
-  text_work_package_updated: ワークパッケージ %{id} が %{author} によって更新されました。
   text_work_package_watcher_added: あなたは %{watcher_changer}によってワークパッケージ%{id} のウォッチャーとして追加されました。
   text_work_package_watcher_removed: あなたは %{watcher_changer}によってワークパッケージ%{id} のウォッチャーとして追加されました。
-  text_work_packages_destroy_confirmation: 選択したワークパッケージを削除してもよろしいですか？
   text_work_packages_ref_in_commit_messages: コミットメッセージ内でのワークパッケージの参照 / 修正
-  text_workflow_edit: ワークフローを編集する役割とワークパッケージの種類を選択してください。
   text_wrote: と書いた。
-  text_zoom_in: 拡大
-  text_zoom_out: 拡大
   themes:
     dark: ダーク
     light: ライト
@@ -7340,7 +7045,6 @@ ja:
     show: 期間を表示
     start: 日付指定
   title_enterprise_upgrade: アップグレードしてより多くのユーザーのロックを解除します。
-  title_remove_and_delete_user: プロジェクトから招待済のユーザを削除し、彼/彼女を削除します。
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -7988,7 +7692,6 @@ ja:
       no_results_title_text: このバージョンに割り当てられているワークパッケージはありません。
       work_packages_in_archived_projects: バージョンは、まだこのバージョンにワークパッケージが割り当てられているアーカイブされたプロジェクトと共有されます。 これらはカウントされますが、リンクされたビューには表示されません。
   warning: 注意
-  warning_attachments_not_saved: "%{count} 件のファイルを保存できませんでした。"
   warning_bar:
     hostname_mismatch:
       text_html: 'アプリケーションはホスト名を<code>%{set_hostname}</code>に設定していますが、リクエストは<code>%{actual_hostname}</code>です。<a href="%{setting_path}">システム設定</a>でホスト名の設定を変更してください。
@@ -8003,7 +7706,6 @@ ja:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'アクティベーションメールの有効期限が切れています。%{email} に新しいメールを送りました。メール内のリンクをクリックして、アカウントを有効にしてください。
 
     '
@@ -8023,7 +7725,6 @@ ja:
     page_not_editable_index: 要求されたページは (まだ) 存在しません。すべてのwikiページの索引にリダイレクトされました。
     print_hint: このwikiページの内容をナビゲーションバーなしで表示します。
   wiki_menu_item_delete_not_permitted: 唯一のＷｉｋｉページにあるＷｉｋｉメニュー項目は削除できません。
-  wiki_menu_item_for: Wikiページ"%{title}"のメニュー項目
   wiki_menu_item_new_main_item_explanation: '唯一の主なＷｉｋｉメニュー項目が削除されます。新しい主要項目が生成するためにＷｉｋｉページを選択する必要があります。Ｗｉｋｉを削除するには、プロジェクト管理者によってＷｉｋｉモジュールを無効にすることができます。
 
     '

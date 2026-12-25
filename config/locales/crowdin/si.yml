@@ -2864,11 +2864,9 @@ si:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: සාමාජිකයෙක් එකතු කරන්න
-  button_add_menu_entry: මෙනු අයිතමය එකතු කරන්න
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: මුරකරු එකතු කරන්න
   button_all_filters: All filters
   button_annotate: ඇනෝටේට්
   button_apply: අයදුම් කරන්න
@@ -2882,12 +2880,10 @@ si:
   button_change_password: මුරපදය වෙනස් කරන්න
   button_check_all: සියල්ල පරීක්ෂා කරන්න
   button_clear: පැහැදිලි
-  button_click_to_reveal: හෙළි කිරීමට ක්ලික් කරන්න
   button_close: වසන්න
   button_collapse_all: සියල්ල කඩා වැටෙන්න
   button_complete: Complete
   button_configure: සකසන්න
-  button_configure_menu_entry: මෙනු අයිතමය සකසන්න
   button_confirm: Confirm
   button_continue: ඉදිරියට යන්න
   button_copy: පිටපත් කරන්න
@@ -2898,9 +2894,7 @@ si:
   button_decline: පරිහානිය
   button_delete: මකන්න
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: මෙනු අයිතමය මකන්න
   button_delete_permanently: Delete permanently
-  button_delete_watcher: මුරකරු මකන්න %{name}
   button_disable: Disable
   button_download: බාගත කරන්න
   button_download_item: Download %{item}
@@ -2913,10 +2907,7 @@ si:
   button_enable: Enable
   button_expand_all: සියල්ල පුළුල්
   button_favorite: Add to favorites
-  button_filter: පෙරහන්
   button_finish_setup: Finish setup
-  button_generate: උත්පාදනය
-  button_list: ලැයිස්තුව
   button_lock: අගුල
   button_login: පුරනය වන්න
   button_manage_menu_entry: මෙනු අයිතමය සකසන්න
@@ -2926,7 +2917,6 @@ si:
   button_next: Next
   button_print: මුද්රණය
   button_publish: Make public
-  button_quote: උපුටා
   button_remove: ඉවත් කරන්න
   button_remove_member: Remove member
   button_remove_member_and_shares: Remove member and shares
@@ -2944,7 +2934,6 @@ si:
   button_rollback: මෙම අනුවාදය වෙත ආපසු යන්න
   button_save: සුරකින්න
   button_save_as: ලෙස සුරකින්න
-  button_save_back: සුරකින්න සහ නැවත
   button_select: Select
   button_set_reminder: Set reminder
   button_show: පෙන්වන්න
@@ -2960,7 +2949,6 @@ si:
   button_unwatch: අසන්න
   button_update: යාවත්කාලීන
   button_upgrade: උත්ශ්රේණි කිරීම
-  button_upload: උඩුගත කරන්න
   button_view: දැක්ම
   button_view_shared_work_packages: View shared work packages
   button_watch: වොච්
@@ -3434,13 +3422,6 @@ si:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: ක්රියාකාරී?
-  description_attachment_toggle: ඇමුණුම් පෙන්වන්න/සඟවන්න
-  description_autocomplete: 'මෙම ක්ෂේත්රය autocomplete භාවිතා කරයි. වැඩ පැකේජයක මාතෘකාව ටයිප් කරන අතරතුර ඔබට හැකි අයදුම්කරුවන්ගේ ලැයිස්තුවක් ලැබෙනු ඇත. ඊතලය භාවිතා කරන එකක් තෝරන්න සහ ඊතල පහළට යතුර සහ ටැබය සමඟ එය තෝරන්න හෝ ඇතුල් කරන්න. විකල්පයක් ලෙස ඔබට කෙලින්ම වැඩ පැකේජ අංකය ඇතුළත් කළ හැකිය.
-
-    '
-  description_available_columns: ලබා ගත හැකි තීරු
-  description_category_reassign: ප්රවර්ගය තෝරන්න
   description_choose_project: ව්‍යාපෘති
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3449,24 +3430,9 @@ si:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'ඔයා මෙහෙයි: '
-  description_date_from: ආරම්භක දිනය ඇතුලත් කරන්න
-  description_date_to: අවසන් දිනය ඇතුලත් කරන්න
-  description_enter_number: අංකය ඇතුලත් කරන්න
-  description_enter_text: පෙළ ඇතුලත් කරන්න
   description_filter: පෙරහන්
-  description_filter_toggle: ප්රදර්ශනය/සඟවන්න පෙරහන්
   description_message_content: පණිවිඩ අන්තර්ගතය
   description_my_project: ඔබ සාමාජිකයෙකි
-  description_notes: සටහන්
-  description_parent_work_package: වත්මන් මාපිය වැඩ පැකේජය
-  description_project_scope: විෂය පථය සොයන්න
-  description_query_sort_criteria_attribute: විශේෂණය වර්ග
-  description_query_sort_criteria_direction: වර්ග දිශාව
-  description_search: සෙවුම් ක්ෂේත්රය
-  description_select_work_package: වැඩ පැකේජය තෝරන්න
-  description_selected_columns: තෝරාගත් තීරු
-  description_sub_work_package: වත්මන් උප වැඩ පැකේජය
-  description_toc_toggle: අන්තර්ගතයේ වගුව පෙන්වන්න/සඟවන්න
   description_wiki_subpages_reassign: නව මව් පිටුව තෝරන්න
   direction: LTR
   doorkeeper:
@@ -3669,9 +3635,7 @@ si:
       title: Enterprise Trial
   enumeration_activities: කාලය සොයා ගැනීමේ ක්රියාකාරකම්
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: වැඩ පැකේජ ප්රමුඛතා
   error_attribute_not_highlightable: 'විශේෂණය (ය) අවධාරණය කළ නොහැකි: %{attributes}'
   error_auth_source_sso_failed: පරිශීලක '%{value}' සඳහා තනි සංඥා (SSO) අසමත් විය
@@ -3689,28 +3653,19 @@ si:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: සංවෘත අනුවාදයකට පවරා ඇති වැඩ පැකේජයක් නැවත විවෘත කළ නොහැක
   error_can_not_unarchive_project: 'මෙම ව්යාපෘතිය සංරක්ෂිත කළ නොහැක: %{errors}'
-  error_check_user_and_role: කරුණාකර පරිශීලකයෙකු සහ භූමිකාවක් තෝරන්න.
   error_code: දෝෂය %{code}
-  error_color_could_not_be_saved: වර්ණය සුරැකිය නොහැකි විය
   error_cookie_missing: OpenProject කුකිය අස්ථානගත වී ඇත. මෙම යෙදුම නොමැතිව නිසි ලෙස ක්රියා නොකරන බැවින් කුකීස් සක්රීය කර ඇති බවට සහතික වන්න.
-  error_custom_option_not_found: විකල්පය නොපවතී.
   error_enterprise_activation_user_limit: ඔබගේ ගිණුම සක්රිය කළ නොහැක (පරිශීලක සීමාව කරා ළඟා විය). ප්රවේශය ලබා ගැනීම සඳහා කරුණාකර ඔබේ පරිපාලක අමතන්න.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: මෙම ප්රවේශය මකා දැමීමට අසමත් විය.
   error_in_dependent: 'යැපෙන වස්තුව වෙනස් කිරීමට උත්සාහ කිරීමේ දෝෂය: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error attempting to create dependent object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: වලංගු නොවන තෝරාගත් අගය.
   error_journal_attribute_not_present: ජර්නලය %{attribute}ගුණාංගය අඩංගු නොවේ.
-  error_menu_item_not_created: මෙනු අයිතමය එකතු කළ නොහැක
-  error_menu_item_not_saved: මෙනු අයිතමය සුරැකිය නොහැකි විය
   error_migrations_are_pending: ඔබගේ OpenProject ස්ථාපනයට දත්ත සමුදායන් ඉරුවාරදය ඇත. ඔබගේ අවසාන උත්ශ්රේණි කිරීම මත ඉරුවාරදය ධාවනය කිරීම ඔබට මග හැරී ඇත. කරුණාකර ඔබගේ ස්ථාපනය නිසි උත්ශ්රේණි කිරීම සඳහා උත්ශ්රේණි කිරීමේ මාර්ගෝපදේශය පරීක්ෂා කරන්න.
   error_migrations_visit_upgrade_guides: කරුණාකර අපගේ උත්ශ්රේණි කිරීමේ මාර්ගෝපදේශ ප්රලේඛනය වෙත පිවිසෙන්න
   error_must_be_project_member: ව්යාපෘති සාමාජිකයෙකු විය යුතුය
-  error_no_default_work_package_status: පෙරනිමි වැඩ පැකේජ තත්ත්වය අර්ථ දක්වා නැත. කරුණාකර ඔබගේ වින්යාසය පරීක්ෂා කරන්න (“පරිපාලන -> වැඩ පැකේජ තත්වයන්” වෙත යන්න).
-  error_no_type_in_project: මෙම ව්යාපෘතියට කිසිදු වර්ගයක් සම්බන්ධ නොවේ. කරුණාකර ව්යාපෘති සැකසුම් පරීක්ෂා කරන්න.
   error_omniauth_invalid_auth: The authentication information returned from the identity provider was invalid. Please contact your administrator for further help.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: බාහිර සත්යාපන සැපයුම්කරුවෙකු හරහා ලියාපදිංචිය කල් දමා ඇත. කරුණාකර නැවත උත්සාහ කරන්න.
@@ -3732,7 +3687,6 @@ si:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: වැඩ පැකේජය සොයාගත නොහැකි හෝ මෙම ව්යාපෘතියට අයත් නොවේ
   error_workflow_copy_source: කරුණාකර ප්රභව වර්ගයක් හෝ භූමිකාවක් තෝරන්න
   error_workflow_copy_target: කරුණාකර ඉලක්ක වර්ගය (ය) සහ භූමිකාව (ය) තෝරන්න
   errors:
@@ -4039,11 +3993,9 @@ si:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: යූටීඑෆ්-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: නැත
   general_text_Yes: ඔව්
   general_text_false: අසත්ය
@@ -4081,8 +4033,6 @@ si:
       user_count: User count
     users:
       no_results_title_text: දැනට මෙම කණ්ඩායමේ පරිශීලකයින් කොටසක් නොමැත.
-  gui_validation_error: 1 දෝෂය
-  gui_validation_error_plural: "%{count} දෝෂ"
   header:
     project_select_component:
       all_projects: All projects
@@ -4295,22 +4245,15 @@ si:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: ප්රවේශ්යතාව
   label_account: ගිණුම
   label_actions: ක්‍රියාමාර්ග
   label_activate_user: පරිශීලකයා සක්රිය කරන්න
   label_active: ක්රියාකාරී
-  label_active_in_new_projects: නව ව්යාපෘතිවල ක්රියාකාරී වේ
   label_activity: ක්‍රියාකාරකම
-  label_add_another_file: තවත් ගොනුවක් එකතු කරන්න
   label_add_column: Add columns
-  label_add_columns: තෝරාගත් තීරු එකතු කරන්න
   label_add_edit_translations: පරිවර්තන එකතු කරන්න සහ සංස්කරණය කරන්න
-  label_add_note: සටහනක් එකතු කරන්න
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: අදාළ වැඩ පැකේජ එකතු කරන්න
-  label_add_subtask: උප කාර්යය එකතු කරන්න
   label_added: එකතු
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4323,36 +4266,21 @@ si:
   label_ago: දින කිහිපයකට පෙර
   label_all: සියලු
   label_all_open_wps: සියල්ල විවෘතයි
-  label_all_time: සියලු කාලය
   label_all_uppercase: All
-  label_all_words: සියලු වචන
-  label_always_visible: සෑම විටම ප්රදර්ශනය
-  label_angular: AngularJS
   label_announcement: නිවේදනය
-  label_api_access_key: API ප්රවේශ යතුර
-  label_api_access_key_created_on: "%{value} පෙර නිර්මාණය කරන ලද API ප්රවේශ යතුර"
   label_api_access_key_type: යෙ.ක්‍ර.මු.
   label_api_doc: API ප්රලේඛනය
-  label_app_modules: "%{app_title} modules"
   label_applied_status: ව්යවහාරික තත්ත්වය
-  label_archive_project: සංරක්ෂිත ව්යාපෘතිය
   label_ascending: නැගීම
-  label_assigned_to_me_work_packages: මට පවරා ඇති වැඩ පැකේජ
-  label_associated_revisions: ආශ්රිත සංශෝධන
   label_attachment_plural: ඇමුණුම්
   label_attribute: ගුණාංගය
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: ගුණාංග
   label_authentication: සත්යාපන
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: පවතින සංසද
   label_available_project_repositories: පවතින ගබඩාවලදී
-  label_available_project_versions: පවතින අනුවාදයන්
-  label_available_project_work_package_categories: ලබාගත හැකි වැඩ පැකේජ කාණ්ඩ
-  label_available_project_work_package_types: ලබා ගත හැකි වැඩ පැකේජය වර්ග
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Backup
@@ -4360,47 +4288,34 @@ si:
   label_between: අතර
   label_blocked_by: විසින් අවහිර
   label_blocks: කුට්ටි
-  label_blog: බ්ලොග්
-  label_board_plural: පුවරු
   label_boolean: බූලියන්
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: ශාඛාව
-  label_browse: පිරික්සන්න
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: තොග සංස්කරණය තෝරාගත් වැඩ පැකේජ
   label_bundled: "(මිටි)"
   label_calculated_value: Calculated value
   label_calendar: දින දර්ශනය
-  label_calendar_show: දින දර්ශනය පෙන්වන්න
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendars and dates
   label_change_parent: මාපිය වෙනස් කරන්න
   label_change_password: Change password
   label_change_plural: වෙනස්කම්
   label_change_properties: ගුණාංග වෙනස් කරන්න
-  label_change_status: තත්ත්වය වෙනස් කරන්න
   label_change_status_of_user: "#{username}හි තත්ත්වය වෙනස් කරන්න"
-  label_change_view_all: සියලු වෙනස්කම් බලන්න
   label_changes_details: සියලු වෙනස්කම් පිළිබඳ විස්තර
   label_changeset_id: හැඳුනුම්පත වෙනස් කරන්න
   label_changeset_plural: වෙනස්කම්
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: තීරුවේ සියලු පරීක්ෂා කරන්න/ඉවත් කරන්න
-  label_check_uncheck_all_in_row: පේළියේ සියලු පරීක්ෂා කරන්න/ඉවත් කරන්න
   label_checked: පරීක්ෂා
-  label_child_element: ළමා අංගයක්
-  label_choices: Choices
   label_close_versions: අවසන් කරන ලද අනුවාද
   label_closed: වසා
   label_closed_work_packages: වසා
-  label_collapse: බිඳවැටීම
   label_collapsed_click_to_show: කඩා වැටී ඇත. පෙන්වීමට ක්ලික් කරන්න
   label_color_plural: වර්ණ
   label_columns: තීරු
-  label_comment_add: අදහස් එක් කරන්න
   label_comment_added: අදහස් එකතු
-  label_comment_delete: අදහස් මකන්න
   label_comment_plural: අදහස්
   label_commits_per_author: කතුවරයෙකු සඳහා අදහස් දක්වයි
   label_commits_per_month: මසකට කැපේ
@@ -4408,7 +4323,6 @@ si:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Completed
   label_configuration: වින්යාසය
-  label_confirmation: තහවුරු කිරීම
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: අඩංගු
@@ -4417,9 +4331,6 @@ si:
   label_continues_into_next_year: continues into next year
   label_copied: පිටපත්
   label_copy_project: ව්යාපෘතිය පිටපත් කරන්න
-  label_copy_same_as_target: ඉලක්කය ලෙස සමාන වේ
-  label_copy_source: මූලාශ්රය
-  label_copy_target: ඉලක්කය
   label_copy_workflow_from: සිට කාර්ය ප්රවාහ පිටපත්
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4427,7 +4338,6 @@ si:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: වත්මන් තත්ත්වය
-  label_current_version: වත්මන් අනුවාදය
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4439,35 +4349,25 @@ si:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: අභිරුචි ප්රියතම
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: හිස් වර්ගය
   label_custom_field_new: නව අභිරුචි ක්ෂේත්රයේ
   label_custom_field_plural: අභිරුචි ක්ෂේත්ර
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: නිර්මාණ
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: අභිරුචි ස්පර්ශ අයිකනය
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Dashboard
   label_database_version: PostgreSQL version
   label_date: දිනය
   label_date_and_time: දිනය සහ වේලාව
   label_date_and_time_formats: Date and time formats
-  label_date_from: සිට
   label_date_from_to: "%{start} සිට %{end}දක්වා"
-  label_date_to: කිරීමට
   label_dates: දිනයන්
   label_day: දවස
   label_day_plural: දින
   label_default: පෙරනිමි
-  label_defaults: Defaults
-  label_delete: මකන්න
-  label_delete_project: ව්යාපෘතිය මකන්න
   label_delete_user: පරිශීලක මකන්න
   label_deleted: මකා දැමූ
   label_deleted_category: "(deleted category)"
@@ -4490,12 +4390,6 @@ si:
   label_digital_accessibility: Digital accessibility (DE)
   label_disabled: ආබාධිත
   label_disabled_uppercase: Disabled
-  label_display: සංදර්ශකය
-  label_display_per_page: 'එක් පිටුවක්: %{value}'
-  label_display_used_statuses_only: මෙම වර්ගයේ භාවිතා කරන දර්ශණ තත්වයන් පමණි
-  label_download: "%{count} බාගත කරන්න"
-  label_download_plural: "%{count} බාගත කිරීම්"
-  label_downloads_abbr: D/L
   label_duplicate: අනුපිටපත්
   label_duplicated_by: විසින් අනුපිටපත්
   label_duplicates: අනුපිටපත්
@@ -4503,46 +4397,29 @@ si:
   label_edit_x: 'Edit: %{x}'
   label_empty_element: "(හිස්)"
   label_enable_multi_select: බහු ටොගල් කරන්න
-  label_enabled_project_activities: සක්රීය කාලය සොයා ගැනීමේ ක්රියාකාරකම්
-  label_enabled_project_custom_fields: සක්රීය අභිරුචි ක්ෂේත්ර
-  label_enabled_project_modules: සක්රීය මොඩියුල
   label_end_date: Finish date
-  label_end_to_end: අවසානය දක්වා
-  label_end_to_start: ආරම්භ කිරීමට අවසන්
   label_enterprise: ව්යවසාය
   label_enterprise_active_users: "%{current}/%{limit} වෙන් කර ඇති සක්රීය පරිශීලකයින්"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Enterprise support
   label_enumeration_new: නව ගණනය කිරීමේ අගය
-  label_enumeration_value: ගණනය කිරීමේ අගය
-  label_enumerations: enumerations
-  label_environment: පරිසරය
   label_equals: වේ
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimates and progress
   label_everywhere: සෑම තැනකම
   label_example: උදාහරණය
-  label_expand: පුළුල්
   label_expanded_click_to_collapse: පුළුල්. කඩා වැටීමට ක්ලික් කරන්න
   label_experimental: Experimental
   label_export_plural: Exports
   label_export_to: 'ද ලබා ගත හැකි:'
   label_external_links: External links
-  label_f_hour: පැය%{value}
   label_f_hour_plural: පැය%{value}
   label_favorite: Favorite
-  label_feed_plural: පෝෂණය
-  label_feeds_access_key: RSS ප්රවේශ යතුර
-  label_feeds_access_key_created_on: "%{value} පෙර නිර්මාණය කරන ලද RSS ප්රවේශ යතුර"
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: ගොනු
-  label_filter: පෙරහන්
   label_filter_add: පෙරහන් එකතු කරන්න
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: පෙරහන්
-  label_filters_toggle: පෙරහන් පෙන්වන්න/සඟවන්න
   label_float: පාවෙන
   label_folder: ෆෝල්ඩරය
   label_follows: පහත සඳහන්
@@ -4550,14 +4427,9 @@ si:
   label_formula: Formula
   label_forum_new: නව සංසදය
   label_forum_plural: සංසද
-  label_forum_sticky: ඇලවෙන
-  label_forums_locked: අගුළු දමා ඇත
   label_function_plural: Functions
-  label_gantt_chart: ගැන්ට් සටහන
   label_gantt_chart_plural: Gantt charts
   label_general: පොදු
-  label_generate_key: යතුරක් ජනනය කරන්න
-  label_git_path: ".git බහලුම වෙත මාර්ගය"
   label_global: Global
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -4571,22 +4443,12 @@ si:
   label_group_new: නව කණ්ඩායම
   label_group_plural: කණ්ඩායම්
   label_help: උදව්
-  label_here: මෙන්න
-  label_hide: සඟවන්න
   label_hierarchy: ධූරාවලිය
   label_hierarchy_leaf: ධූරාවලිය කොළ
   label_history: ඉතිහාසය
   label_home: නිවස
   label_i_am_member: I am member
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: අවලංගු
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: ආනයන
   label_in: තුළ
   label_in_less_than: වඩා අඩු
@@ -4597,7 +4459,6 @@ si:
   label_includes: ඇතුළත් වේ
   label_incoming_emails: ලැබෙන විද්යුත් තැපැල්
   label_incomplete: Incomplete
-  label_index_by_date: දිනය අනුව දර්ශකය
   label_index_by_title: මාතෘකාව අනුව දර්ශකය
   label_information: තොරතුරු
   label_information_plural: තොරතුරු
@@ -4610,28 +4471,16 @@ si:
   label_internal: අභ්යන්තර
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: ඇරයුම
   label_invite_user: පරිශීලකයාට ආරාධනා කරන්න
   label_jira_import: Jira Migrator
   label_journal: ජර්නල්
-  label_journal_diff: විස්තරය සංසන්දනය
-  label_jump_to_a_project: ව්යාපෘතියකට පනින්න...
   label_keyword_plural: මූල පද
   label_label_plural: Labels
-  label_language: " "
   label_languages: Languages
-  label_last_activity: අවසාන ක්රියාකාරකම්
   label_last_change_on: අවසන් වෙනස
-  label_last_changes: අවසන් %{count} වෙනස්කම්
-  label_last_login: අවසාන පිවිසුම
-  label_last_month: පසුගිය මාසයේ
-  label_last_n_days: අවසන් දින %{count}
   label_last_week: පසුගිය සතියේ
-  label_latest_revision: නවතම සංශෝධනය
-  label_latest_revision_plural: නවතම සංශෝධන
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: LDAP සත්යාපන
   label_learn_more: වැඩිදුර ඉගෙන ගන්න
   label_less_or_equal: "<="
   label_less_than_ago: දින ගණනකට පෙර
@@ -4643,7 +4492,6 @@ si:
   label_locale_based: Use default for user locale
   label_lock_user: පරිශීලක අගුළු
   label_locked: අගුළු දමා ඇත
-  label_logged_as: ලෙස ලොගින් වී
   label_login: පුරනය වන්න
   label_logout: ලියාපදිංචි වන්න
   label_main_menu: පැති මෙනුව
@@ -4653,16 +4501,12 @@ si:
   label_managed_repositories_vendor: කළමනාකරණය %{vendor} ගබඩාවලදී
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: උපරිම ප්රමාණය
   label_me: මට
   label_member_all_admin: "(පරිපාලක තත්ත්වය නිසා සියලුම භූමිකාවන්)"
-  label_member_new: නව සාමාජිකයෙක්
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: සාමාජිකයන්
-  label_membership_added: Member added
   label_membership_plural: Memberships
-  label_membership_updated: Member updated
   label_menu: Menu
   label_menu_badge:
     alpha: alpha
@@ -4672,29 +4516,18 @@ si:
   label_message: පණිවුඩය
   label_message_last: අවසාන පණිවිඩය
   label_message_plural: පණිවිඩ
-  label_message_posted: පණිවුඩය එකතු කරන ලදි
   label_minute_plural: විනාඩි
-  label_missing_api_access_key: API ප්රවේශ යතුර නැතිවීම
-  label_missing_feeds_access_key: නැතිවූ RSS ප්රවේශ යතුර
   label_missing_or_hidden_custom_option: "(missing value or lacking permissions to access)"
-  label_modification: "%{count} වෙනස්"
   label_modified: නවීකරණය කරන ලද
   label_module_plural: මොඩියුල
-  label_modules: මොඩියුල
-  label_modules_and_plugins: මොඩියුල සහ ප්ලගින
   label_month: මාසය
-  label_months_from: මාස සිට
   label_more: තවත්
   label_more_information: වැඩි විස්තර
   label_more_than_ago: දින කිහිපයකට පෙර
   label_move_column_left: තීරුව වමට ගෙනයන්න
   label_move_column_right: තීරුව දකුණට ගෙනයන්න
-  label_move_work_package: වැඩ පැකේජය ගෙනයාම
   label_my_account: Account settings
-  label_my_account_data: මගේ ගිණුම් දත්ත
   label_my_activity: My activity
-  label_my_avatar: My avatar
-  label_my_queries: මගේ අභිරුචි විමසුම්
   label_my_security: Security
   label_my_time: My time
   label_name: නම
@@ -4702,14 +4535,10 @@ si:
   label_new: නව
   label_new_features: නව විශේෂාංග
   label_new_statuses_allowed: නව තත්වයන් අවසර දී ඇත
-  label_news_added: පුවත් එකතු
-  label_news_comment_added: අදහස් ප්රවෘත්තියක් එකතු
   label_news_edit: පුවත් සංස්කරණය කරන්න
-  label_news_latest: නවතම පුවත්
   label_news_new: පුවත් එකතු කරන්න
   label_news_plural: පුවත්
   label_news_singular: පුවත්
-  label_news_view_all: සියලු පුවත් බලන්න
   label_next: ඊළඟ
   label_next_day: Next day
   label_next_month: Next month
@@ -4725,8 +4554,6 @@ si:
   label_no_time: No time tracked
   label_nobody: කිසිවෙක් නැත
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: කිසිවක් නැත
@@ -4742,7 +4569,6 @@ si:
   label_open: විවෘත
   label_open_menu: මෙනුව විවෘත කරන්න
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: විවෘත
   label_openproject_website: Openව්යාපෘති වෙබ් අඩවිය
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -4750,7 +4576,6 @@ si:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: ඔනෑම
-  label_optional_description: විස්තරය
   label_options: විකල්ප
   label_other: වෙනත්
   label_overall_activity: සමස්ත ක්රියාකාරකම්
@@ -4769,24 +4594,19 @@ si:
   label_password_rule_special: විශේෂ චරිත
   label_password_rule_uppercase: මහකුරු
   label_past: Past
-  label_path_encoding: මාර්ගය කේතන
   label_people: ජනතාව
   label_per_page: 'එක් පිටුවකට:'
   label_percent_complete: "% Complete"
   label_permissions: අවසර
   label_permissions_report: අවසර වාර්තාව
-  label_personalize_page: මෙම පිටුව පුද්ගලීකරණය කරන්න
   label_placeholder_user_new: New placeholder user
   label_placeholder_user_plural: Placeholder users
-  label_planning: සැලසුම්
-  label_please_login: කරුණාකර ලොග් වන්න
   label_plugins: ප්ලගින
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: පෙර
   label_preferences: මනාප
-  label_preview: පෙරදසුන
   label_preview_not_available: Preview not available
   label_previous: පසුගිය
   label_previous_day: Previous day
@@ -4807,60 +4627,39 @@ si:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Project attributes
   label_project_attributes_plural: Project attributes
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: ව්යාපෘති පිටපත තුළ විද්යුත් තැපැල් දැනුම්දීම් යවන්න
-  label_project_count: මුළු ව්යාපෘති සංඛ්යාව
-  label_project_custom_field_plural: Project attributes
-  label_project_default_type: හිස් වර්ගය ඉඩ
-  label_project_hide_details: ව්යාපෘති විස්තර සඟවන්න
   label_project_hierarchy: ව්යාපෘති ධූරාවලිය
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: නවතම ව්යාපෘති
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Project lists
   label_project_mappings: ව්‍යාපෘති
   label_project_new: නව ව්යාපෘතිය
   label_project_plural: ව්‍යාපෘති
   label_project_settings: ව්යාපෘති සැකසුම්
-  label_project_show_details: ව්යාපෘති විස්තර පෙන්වන්න
   label_project_storage_plural: File storages
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: සියලුම ව්යාපෘති බලන්න
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: ව්‍යාපෘති
-  label_public_projects: පොදු ව්යාපෘති
   label_punctuation: Punctuation
-  label_query_new: නව විමසුම
-  label_query_plural: අභිරුචි විමසුම්
-  label_read: කියවන්න...
   label_read_documentation: Read documentation
   label_register: නව ගිණුමක් සාදන්න
-  label_register_with_developer: සංවර්ධක ලෙස ලියාපදිංචි වන්න
-  label_registered_on: ලියාපදිංචි
   label_related_work_packages: අදාළ වැඩ පැකේජ
   label_relates: සම්බන්ධ
   label_relates_to: සම්බන්ධ
   label_relation_actions: Relation actions
   label_relation_delete: සම්බන්ධතාවය මකන්න
   label_relation_edit: Edit relation
-  label_relation_new: නව සම්බන්ධතාවය
   label_release_notes: සටහන් නිකුත් කිරීම
   label_remaining_work: Remaining work
   label_remove_column: තීරුව ඉවත් කරන්න
-  label_remove_columns: තෝරාගත් තීරු ඉවත් කරන්න
   label_renamed: නම් කරන ලද
   label_reply_plural: පිළිතුරු
-  label_report: වාර්තාව
   label_report_bug: දෝෂයක් වාර්තා කරන්න
   label_report_plural: වාර්තා
   label_reported_work_packages: වාර්තා කරන ලද වැඩ පැකේජ
-  label_reporting: වාර්තාකරණය
-  label_reporting_plural: වාර්තා
   label_repository: ගබඩාව
   label_repository_plural: ගබඩාවලදී
-  label_repository_remove: Remove repository
-  label_repository_root: ගබඩාව මූල
   label_request_submission: Request submission
   label_required: අවශ්ය
   label_required_disk_storage: අවශ්ය තැටි ගබඩා
@@ -4872,8 +4671,6 @@ si:
   label_revision_plural: සංශෝධන
   label_roadmap: මාර්ග සිතියම
   label_roadmap_due_in: "%{value}දී නිසා"
-  label_roadmap_edit: මාර්ග සිතියම සංස්කරණය කරන්න %{name}
-  label_roadmap_no_work_packages: මෙම අනුවාදය සඳහා වැඩ පැකේජ නොමැත
   label_roadmap_overdue: "%{value} ප්රමාද"
   label_role_and_permissions: භූමිකාවන් සහ අවසරයන්
   label_role_grantable: Grantable role
@@ -4883,7 +4680,6 @@ si:
   label_role_search: නව සාමාජිකයින්ට කාර්යභාරය පැවරීම
   label_role_type: වර්ගය
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: සොයන්න
@@ -4912,8 +4708,6 @@ si:
   label_sorted_by: "%{value}විසින් වර්ග කර ඇත"
   label_spent_time: වැය කළ කාලය
   label_stack: Stack
-  label_start_to_end: අවසානය දක්වා ආරම්භ කරන්න
-  label_start_to_start: ආරම්භ කිරීමට පටන් ගන්න
   label_starts_with: starts with
   label_statistics: සංඛ්යා ලේඛන
   label_status: තත්වය
@@ -4928,23 +4722,17 @@ si:
   label_subproject: උප ව්යාපෘතිය
   label_subproject_add: Add subproject
   label_subproject_plural: උප ව්යාපෘති
-  label_subtask_plural: උප කාර්යයන්
   label_summary: සාරාංශය
   label_system: පද්ධතිය
   label_system_or_language_default: Use system or language based default
   label_system_settings: පද්ධති සැකසුම්
-  label_system_storage: ගබඩා තොරතුරු
   label_table_of_contents: අන්තර්ගත වගුව
   label_tag: ටැග
-  label_team_planner: Team Planner
   label_template: Template
   label_templates: Templates
   label_text: දිගු පෙළ
-  label_this_month: මෙම මාසය
   label_this_week: මේ සතියේ
-  label_this_year: මේ වසරේ
   label_time: Time
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: වැය කළ කාලය
   label_timer_since: Started at %{time}
   label_title: මාතෘකාව
@@ -4954,7 +4742,6 @@ si:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Today
-  label_token_version: Token Version
   label_top_menu: ඉහළ මෙනුව
   label_topic_plural: මාතෘකා
   label_total: මුළු
@@ -4963,14 +4750,10 @@ si:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: නව වර්ගය
   label_type_plural: වර්ග
-  label_ui: පරිශීලක අතුරුමුහුණත
   label_upcoming: Upcoming
   label_updated_time: යාවත්කාලීන %{value} පෙර
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: විසින් යාවත්කාලීන කරන ලදි %{author} %{age} පෙර
   label_upgrade_guides: මාර්ගෝපදේශ උත්ශ්රේණි කිරීම
-  label_used_by: විසින් භාවිතා
-  label_used_by_types: වර්ග විසින් භාවිතා
   label_used_in_projects: ව්යාපෘති සඳහා භාවිතා
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Users and permissions
@@ -5000,47 +4783,29 @@ si:
   label_view_all_revisions: සියලු සංශෝධන බලන්න
   label_view_diff: වෙනස්කම් බලන්න
   label_view_mode_switcher: Change view
-  label_view_revisions: සංශෝධන බලන්න
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: වැඩ පැකේජ නැරඹූ
   label_week: සතියේ
   label_weighted_item_list: Weighted list
   label_what_is_this: මොකක්ද මේ?
   label_widget_new: New widget
-  label_wiki_content_added: විකි පිටුව එකතු කරන ලදි
-  label_wiki_content_updated: විකි පිටුව යාවත්කාලීන කරන ලදි
   label_wiki_dont_show_menu_item: ව්යාපෘති සංචලනය තුළ මෙම විකිපිටුව නොපෙන්වන්න
-  label_wiki_edit: විකි සංස්කරණය
   label_wiki_edit_plural: විකි සංස්කරණයන්
-  label_wiki_navigation: විකි සංචලනය
-  label_wiki_page_attachments: විකි පිටු ඇමුණුම්
   label_wiki_page_id: විකි පිටුව හැඳුනුම්පත
   label_wiki_page_plural: විකි පිටු
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: උප මෙනු අයිතමය පෙන්වන්න 'අන්තර්ගත වගුව'
   label_wiki_show_menu_item: ව්යාපෘති සංචලනය තුළ මෙනු අයිතමය ලෙස පෙන්වන්න
-  label_wiki_show_new_page_link: උප මෙනු අයිතමය පෙන්වන්න 'නව ළමා පිටුව සාදන්න'
-  label_wiki_start: ආරම්භක පිටුව
   label_wiki_toc: පටුන වගුව
   label_wiki_toc_empty: කිසිදු ශීර්ෂයක් නොමැති බැවින් පටුන වගුව හිස් වේ.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Work
   label_work_package: වැඩ පැකේජය
-  label_work_package_attachments: වැඩ පැකේජ ඇමුණුම්
   label_work_package_category_new: නව ප්රවර්ගය
   label_work_package_category_plural: වැඩ පැකේජ කාණ්ඩ
   label_work_package_comments: Work package comments
-  label_work_package_edit: වැඩ පැකේජය සංස්කරණය කරන්න %{name}
-  label_work_package_hierarchy: වැඩ පැකේජය ධූරාවලිය
   label_work_package_new: නව වැඩ පැකේජය
   label_work_package_plural: වැඩ පැකේජ
   label_work_package_status_new: නව තත්ත්වය
-  label_work_package_status_plural: වැඩ පැකේජ තත්වයන්
-  label_work_package_tracking: වැඩ පැකේජය ලුහුබැඳීම
   label_work_package_types: වැඩ පැකේජ වර්ග
-  label_work_package_view_all: සියලුම වැඩ පැකේජ බලන්න
-  label_workflow: කාර්ය ප්රවාහ
   label_workflow_copy: Copy workflow
   label_workflow_plural: වැඩ ප්රවාහ
   label_workflow_summary: Workflow summary
@@ -5181,7 +4946,6 @@ si:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: සාර්ව ක්රියාත්මක කිරීමේ දෝෂය %{macro_name}
-  macro_unavailable: සාර්ව %{macro_name} පෙන්විය නොහැක.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5290,12 +5054,10 @@ si:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: The previous token is no longer valid.
   mail_body_backup_token_reset_admin_info: The backup token for user '%{user}' has been reset.
   mail_body_backup_token_reset_user_info: Your backup token has been reset.
   mail_body_backup_token_warning: If this wasn't you, login to OpenProject immediately and reset it again.
   mail_body_backup_waiting_period: The new token will be enabled in %{hours} hours.
-  mail_body_group_reminder: '“%{group}" කාණ්ඩයට පවරා ඇති%{count} වැඩ පැකේජය (න්) ඉදිරි දින %{days} තුළ සිදු වේ:'
   mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
   mail_body_incoming_email_error_in_reply_to: At %{received_at} %{from_email} wrote
   mail_body_incoming_email_error_logs: Logs
@@ -5310,7 +5072,6 @@ si:
     <br />
     If you have any further questions, consult our documentation (%{documentation_link}) or contact your administrator.
   mail_body_register_user: 'Dear %{name}, '
-  mail_body_reminder: 'ඔබට පවරා ඇති%{count} වැඩ පැකේජය (න්) ඉදිරි දින %{days} තුළ නියමිත වේ:'
   mail_body_wiki_page_added: "'%{id}' විකි පිටුව %{author}විසින් එකතු කර ඇත."
   mail_body_wiki_page_updated: "'%{id}' විකි පිටුව %{author}විසින් යාවත්කාලීන කර ඇත."
   mail_member_added_project:
@@ -5659,8 +5420,6 @@ si:
   noscript_learn_more: වැඩිදුර ඉගෙන ගන්න
   note: සටහන
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: පෙරදසුන් කිරීමට කිසිවක් නැත
-  notice_accessibility_mode: ප්රවේශ ප්රකාරය ඔබගේ [ගිණුම් සැකසුම්] (url) තුළ සක්රීය කළ හැකිය.
   notice_account_activated: ඔබගේ ගිණුම සක්රිය කර ඇත. ඔබට දැන් ලොග් විය හැකිය.
   notice_account_already_activated: ගිණුම දැනටමත් සක්රිය කර ඇත.
   notice_account_invalid_credentials: වලංගු නොවන පරිශීලක හෝ මුරපදය
@@ -5675,7 +5434,6 @@ si:
   notice_account_pending: ඔබගේ ගිණුම නිර්මාණය කරන ලද අතර දැන් පරිපාලක අනුමැතිය ලබා ගනී.
   notice_account_register_done: ගිණුම සාර්ථකව නිර්මාණය කරන ලදී. ඔබගේ ගිණුම සක්රිය කිරීම සඳහා, ඔබට ඊමේල් කළ සබැඳිය ක්ලික් කරන්න.
   notice_account_registered_and_logged_in: සාදරයෙන් පිළිගනිමු, ඔබගේ ගිණුම සක්රිය කර ඇත. ඔබ දැන් ලොගින් වී ඇත.
-  notice_account_unknown_email: නොදන්නා පරිශීලකයා.
   notice_account_update_failed: ගිණුම් සැකසුම සුරැකිය නොහැකි විය. කරුණාකර ඔබගේ ගිණුම් පිටුව දෙස බලන්න.
   notice_account_updated: ගිණුම සාර්ථකව යාවත්කාලීන කරන ලදී.
   notice_account_wrong_password: වැරදි මුරපදයක්
@@ -5692,8 +5450,6 @@ si:
   notice_deletion_scheduled: The deletion has been scheduled and is performed asynchronously.
   notice_email_error: තැපැල් යැවීමේදී දෝෂයක් සිදුවී ඇත (%{value})
   notice_email_sent: "%{value}වෙත විද්යුත් තැපෑලක් යවන ලදි"
-  notice_failed_to_save_members: 'සාමාජිකයා බේරා ගැනීමට අපොහොසත් විය: %{errors}.'
-  notice_failed_to_save_work_packages: 'තෝරාගත් %{total} මත %{count} වැඩ පැකේජය (න්) සුරැකීමට අසමත් විය: %{ids}.'
   notice_file_not_found: ඔබ ප්රවේශ වීමට උත්සාහ කළ පිටුව නොපවතී හෝ ඉවත් කර ඇත.
   notice_forced_logout: ඔබ ස්වයංක්රීයව අක්රිය විනාඩි %{ttl_time} පසු ලොගින් වී ඇත.
   notice_internal_server_error: ඔබ ප්රවේශ වීමට උත්සාහ කරන පිටුවේ දෝෂයක් සිදුවිය. ඔබ දිගින් දිගටම ගැටළු අත්විඳින්නේ නම් කරුණාකර ඔබගේ %{app_title} පරිපාලක අමතන්න.
@@ -5705,7 +5461,6 @@ si:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: ඔබ ලොගින් වී ඇත.
   notice_member_added: ව්යාපෘතියට %{name} එකතු කරන ලදි.
-  notice_member_deleted: "%{user} ව්යාපෘතියෙන් ඉවත් කර මකා දමා ඇත."
   notice_member_removed: ව්යාපෘතියෙන් %{user} ඉවත් කර ඇත.
   notice_members_added: ව්යාපෘතියට %{number} පරිශීලකයින් එකතු කරන ලදී.
   notice_no_principals_found: ප්රතිඵල සොයාගත නොහැකි විය.
@@ -5715,7 +5470,6 @@ si:
   notice_password_confirmation_failed: The entered password is not correct.
   notice_principals_found_multiple: "සොයාගෙන ඇත %{number} ප්රතිඵල. \n පළමු ප්රතිඵලය අවධානය යොමු කිරීමට ටැබ්."
   notice_principals_found_single: "එක් ප්රති result ලයක් තිබේ. \n එය අවධානය යොමු කිරීමට ටැබ්."
-  notice_project_not_deleted: ව්යාපෘතිය මකා දැමුවේ නැත.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6208,7 +5962,6 @@ si:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'ඔබගේ %{key_name} වේ: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6772,7 +6525,6 @@ si:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: සොයන්න...
   setting_accessibility_mode_for_anonymous: නිර්නාමික පරිශීලකයින් සඳහා ප්රවේශ්යතා ප්රකාරය සක්රීය කරන්න
   setting_activity_days_default: ව්යාපෘති ක්රියාකාරකම් මත ප්රදර්ශනය කරන දින
   setting_after_first_login_redirect_url: First login redirect
@@ -7376,15 +7128,11 @@ si:
     array:
       sentence_connector: සහ
       skip_last_comma: අසත්ය
-  text_access_token_hint: ප්රවේශ ටෝකන ඔබට OpenProject හි සම්පත් සඳහා බාහිර යෙදුම් ප්රවේශය ලබා දීමට ඉඩ සලසයි.
   text_analyze: 'තවදුරටත් විශ්ලේෂණය: %{subject}'
   text_are_you_sure: ඔබට විශ්වාසද?
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: වැඩ පැකේජය සහ සියලුම ළමා වැඩ පැකේජ මකන්න?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: ව්යාපෘතියට පැවරීම
-  text_caracters_maximum: "%{count} අක්ෂර උපරිම."
   text_caracters_minimum: අවම වශයෙන් අක්ෂර %{count} ක් දිගු විය යුතුය.
   text_comma_separated: බහු අගයන් ඉඩ දී ඇත (කොමාව වෙන් කර ඇත).
   text_comment_wiki_page: 'විකි පිටුවට අදහස් දක්වන්න: %{page}'
@@ -7409,22 +7157,14 @@ si:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'අභිරුචි ක්ෂේත්ර භාවිතා කරන විට: ව්යාපෘතියකට අනුව අභිරුචි ක්ෂේත්ර සක්රිය කළ යුතු බව මතක තබා ගන්න.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'වැඩ පැකේජ වර්ගය අනුව සහ ව්යාපෘතිය අනුව අභිරුචි ක්ෂේත්ර සක්රිය කළ යුතුය.
 
     '
-  text_custom_field_possible_values_info: එක් එක් අගය සඳහා එක් පේළියක්
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: දත්ත සමුදාය TsVector ඉඩ (විකල්ප)
   text_default_administrator_account_changed: පෙරනිමි පරිපාලක ගිණුම වෙනස්
-  text_default_encoding: 'පෙරනිමි: UTF-8'
   text_destroy: මකන්න
   text_destroy_what_to_do: ඔබට කුමක් කිරීමට අවශ්යද?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7439,19 +7179,14 @@ si:
   text_form_configuration: 'වැඩ පැකේජ ආකෘතිවල කුමන ක්ෂේත්රයන් පෙන්විය හැකිද යන්න ඔබට රිසිකරණය කළ හැකිය. ඔබ නිදහසේ ඔබේ වසම සඳහා අවශ්යතා පිළිබිඹු කිරීමට ක්ෂේත්ර කණ්ඩායම් හැකි.
 
     '
-  text_form_configuration_required_attribute: ගුණාංගය අවශ්ය සලකුණු කර ඇති අතර එමඟින් සෑම විටම පෙන්වා ඇත
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: මාර්ක්ඩවුන්
     plain: සරල පෙළ
-  text_git_repo_example: 'හිස් සහ දේශීය ගබඩාවක් (උදා: /gitrepo, c:\ gitrepo)'
   text_hint_date_format: YYY-MM-DD ස්වරූපයෙන් දිනයක් ඇතුළත් කරන්න. වෙනත් ආකෘති අනවශ්ය දිනයකට වෙනස් කළ හැකිය.
   text_hint_disable_with_0: 'සටහන: 0 සමඟ අක්රීය කරන්න'
-  text_hours_between: "%{min} සහ %{max} පැය අතර."
-  text_journal_added: "%{label} %{value} එකතු"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} යාවත්කාලීන"
   text_journal_changed_plain: "%{label} changed from %{old} %{linebreak}to %{new}"
   text_journal_changed_with_diff: "%{label} වෙනස් (%{link})"
   text_journal_deleted: "%{label} මකාදැමුවා (%{old})"
@@ -7466,34 +7201,17 @@ si:
   text_journal_set_to: "%{label} %{value}කිරීමට කට්ටලයක්"
   text_journal_set_with_diff: "%{label} කට්ටලයක් (%{link})"
   text_latest_note: 'නවතම අදහස් දැක්වීමෙන්: %{note}'
-  text_length_between: "%{min} සහ %{max} අක්ෂර අතර දිග."
   text_line_separated: බහු අගයන් අවසර දී ඇත (එක් එක් අගය සඳහා එක් රේඛාවක්).
-  text_load_default_configuration: පෙරනිමි වින්යාසය පටවන්න
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: වින්යාසගත කළ හැකි ප්රවේශ ටෝකන නොමැත.
-  text_no_configuration_data: |-
-    භූමිකාවන්, වර්ග, වැඩ පැකේජ තත්වයන් සහ කාර්ය ප්රවාහය තවමත් වින්යාස කර නොමැත.
-    පෙරනිමි වින්යාසය පූරණය කිරීම අතිශයින් රෙකමදාරු කරනු ලැබේ. පටවන ලද පසු එය වෙනස් කිරීමට ඔබට හැකි වනු ඇත.
   text_no_notes: මෙම වැඩ පැකේජය සඳහා කිසිදු අදහස් නොමැත.
   text_no_roles_defined: අර්ථ දක්වා ඇති භූමිකාවන් නොමැත.
   text_notice_security_badge_displayed_html: 'සටහන: සක්රීය කර ඇත්නම්, මෙය <a href="%{information_panel_path}">%{information_panel_label}</a> පරිපාලන පැනලයේ ඔබේ ස්ථාපන තත්ත්වය සහිත ලාංඡනයක් සහ මුල් පිටුවේ පෙන්වනු ඇත. එය පරිපාලකයින්ට පමණක් පෙන්වනු ලැබේ. <br/> මෙම ලාංඡනය මඟින් ඔබගේ වර්තමාන OpenProject අනුවාදය නිල OpenProject නිකුතු දත්ත ගබඩාවට එරෙහිව පරීක්ෂා කරනු ඇත. චෙක්පත සපයන දේ පිළිබඳ වැඩි විස්තර සඳහා, ලබා ගත හැකි යාවත්කාලීන ලබා දීමට අවශ්ය දත්ත මොනවාද, සහ මෙම චෙක්පත අක්රිය කරන්නේ කෙසේද, කරුණාකර <a href="%{more_info_url}">මානකරන ලියකියවිලි</a>වෙත පිවිසෙන්න.
 
     '
   text_notice_too_many_values_are_inperformant: 'සටහන: පිටුවකට අයිතම 100 කට වඩා ප්රදර්ශනය කිරීමෙන් පිටු පැටවීමේ කාලය වැඩි කළ හැකිය.'
-  text_own_membership_delete_confirmation: |-
-    ඔබ ඔබේ අවසර කිහිපයක් හෝ සියල්ල ඉවත් කිරීමට ආසන්නව සිටින අතර ඉන් පසුව මෙම ව්යාපෘතිය සංස්කරණය කිරීමට තවදුරටත් නොහැකි වනු ඇත.
-    ඔබට දිගටම කරගෙන යාමට අවශ්ය බව ඔබට විශ්වාසද?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: ප්ලගිනය වත්කම් නාමාවලිය ලිවිය හැකි
-  text_powered_by: "%{link}විසින් තල්ලු"
-  text_project_custom_field_html: 'The Enterprise edition will add these additional add-ons for projects'' custom fields: <br> <ul> <li><b>Add custom fields for projects to your Project list to create a project portfolio view</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: අඩු සිද්ධි අකුරු (a-z), අංක, ඩෂ් සහ යටි ඉරි වලට පමණක් අවසර ඇත, අඩු සිද්ධි අකුරකින් ආරම්භ කළ යුතුය.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'වැඩ පැකේජයට නැවත පැවරීම:'
   text_regexp_multiline: 'රීජෙක්ස් බහු රේඛා මාදිලියක යොදනු ලැබේ. උදා: ^ —\ s+'
@@ -7505,34 +7223,21 @@ si:
   text_status_changed_by_changeset: "%{value}හි ව්යවහාරික වේ."
   text_table_difference_description: මෙම වගුවේ තනි %{entries} පෙන්වා ඇත. වගුවෙහි ඇති පිරික්සුම් පෙට්ටි මුලින්ම තෝරා ගැනීමෙන් ඔබට ඕනෑම ප්රවේශයන් දෙකක් අතර වෙනස දැක ගත හැකිය. මේසයට පහළින් ඇති බොත්තම ක්ලික් කළ විට වෙනස්කම් පෙන්වයි.
   text_time_logged_by_changeset: "%{value}හි ව්යවහාරික වේ."
-  text_tip_work_package_begin_day: වැඩ පැකේජය මෙදින ආරම්භ වේ
-  text_tip_work_package_begin_end_day: වැඩ පැකේජය අද දින ආරම්භ වන හා අවසන්
-  text_tip_work_package_end_day: මෙදින අවසන් වන වැඩ පැකේජය
-  text_type_no_workflow: මෙම වර්ගය සඳහා කාර්ය ප්රවාහයක් අර්ථ දක්වා නොමැත
-  text_unallowed_characters: අවසර නොලත් චරිත
   text_user_invited: පරිශීලකයාට ආරාධනා කර ඇති අතර ලියාපදිංචි වීමට නියමිතය.
   text_user_wrote: "%{value} ලිවීය:"
-  text_warn_on_leaving_unsaved: වැඩ පැකේජයේ නොගැලවූ පෙළ අඩංගු වන අතර ඔබ මෙම පිටුවෙන් ඉවත් වුවහොත් අහිමි වනු ඇත.
-  text_wiki_destroy_confirmation: ඔබට මෙම විකි සහ එහි සියලුම අන්තර්ගතයන් මකා දැමීමට අවශ්ය බව ඔබට විශ්වාසද?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: ළමා පිටු සහ ඔවුන්ගේ සියලු පැවත එන්නන් මකන්න
   text_wiki_page_destroy_question: මෙම පිටුවට %{descendants} ළමා පිටුව (ය) සහ පැවත එන (ය) ඇත. ඔබට කුමක් කිරීමට අවශ්යද?
   text_wiki_page_nullify_children: ළමා පිටු මූල පිටු ලෙස තබා ගන්න
   text_wiki_page_reassign_children: මෙම මව් පිටුවට ළමා පිටු නැවත පැවරීම
-  text_work_package_added: වැඩ පැකේජය %{id} විසින් වාර්තා කර ඇත %{author}.
   text_work_package_category_destroy_assignments: ප්රවර්ග පැවරුම් ඉවත් කරන්න
   text_work_package_category_destroy_question: සමහර වැඩ පැකේජ (%{count}) මෙම කාණ්ඩයට පවරා ඇත. ඔබට කුමක් කිරීමට අවශ්යද?
   text_work_package_category_reassign_to: මෙම කාණ්ඩයට වැඩ පැකේජ නැවත පැවරීම
-  text_work_package_updated: වැඩ පැකේජය %{id} විසින් යාවත්කාලීන කර ඇත %{author}.
   text_work_package_watcher_added: ඔබ %{id} විසින් %{watcher_changer}වැඩ පැකේජයට මුරකරුවෙකු ලෙස එකතු කර ඇත.
   text_work_package_watcher_removed: ඔබ විසින් වැඩ පැකේජයේ මුරකරුවන්ගෙන් ඉවත් කර ඇත %{id} විසින් %{watcher_changer}.
-  text_work_packages_destroy_confirmation: ඔබ තෝරාගත් වැඩ පැකේජය (න්) මකා දැමීමට අවශ්ය බව ඔබට විශ්වාසද?
   text_work_packages_ref_in_commit_messages: කැපවීමේ පණිවුඩවල වැඩ පැකේජ යොමු කිරීම සහ සවි කිරීම
-  text_workflow_edit: කාර්ය ප්රවාහය සංස්කරණය කිරීම සඳහා භූමිකාවක් සහ වර්ගයක් තෝරන්න
   text_wrote: wrote
-  text_zoom_in: විශාලනය
-  text_zoom_out: විශාලනය
   themes:
     dark: Dark
     light: Light
@@ -7553,7 +7258,6 @@ si:
     show: පෙන්වන්න කාල රාමුව
     start: සිට
   title_enterprise_upgrade: වැඩි පරිශීලකයින් අගුළු ඇරීමට උත්ශ්රේණි කිරීම.
-  title_remove_and_delete_user: ආරාධිත පරිශීලකයා ව්යාපෘතියෙන් ඉවත් කර ඔහු/ඇය මකා දමන්න.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8210,7 +7914,6 @@ si:
       no_results_title_text: මෙම අනුවාදයට පවරා ඇති වැඩ පැකේජ දැනට නොමැත.
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: අවවාදය
-  warning_attachments_not_saved: "%{count} ගොනුව (ය) සුරැකිය නොහැකි විය."
   warning_bar:
     hostname_mismatch:
       text_html: 'ඔබගේ යෙදුම එහි සත්කාරක නාම සැකසුම සමඟ ක්රියාත්මක වේ <code>%{set_hostname}</code>, නමුත් ඉල්ලීම <code>%{actual_hostname}</code> සත්කාරක නාමයකි. මෙය දෝෂ වලට හේතු වනු ඇත! <a href="%{setting_path}">පද්ධති සැකසුම්</a> වෙත ගොස් මෙය නිවැරදි කිරීම සඳහා “සත්කාරක නාමය” සැකසුම වෙනස් කරන්න.
@@ -8225,7 +7928,6 @@ si:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     සක්රිය කිරීමේ විද්යුත් තැපෑල කල් ඉකුත් වී ඇත. අපි ඔබට අලුත් එකක් %{email}වෙත යැව්වා.
     කරුණාකර ඔබගේ ගිණුම සක්රිය කිරීම සඳහා එහි ඇතුළත සබැඳිය ක්ලික් කරන්න.
@@ -8245,7 +7947,6 @@ si:
     page_not_editable_index: The requested page does not (yet) exist. You have been redirected to the index of all wiki pages.
     print_hint: This will print the content of this wiki page without any navigation bars.
   wiki_menu_item_delete_not_permitted: එකම විකි පිටුවේ විකි මෙනු අයිතමය මකා දැමිය නොහැක.
-  wiki_menu_item_for: විකිපිටුව සඳහා මෙනු අයිතමය "%{title}”
   wiki_menu_item_new_main_item_explanation: 'ඔබ එකම ප්රධාන විකි මෙනු අයිතමය මකා දමනවා. දැන් ඔබට නව ප්රධාන අයිතමයක් ජනනය කරනු ලබන විකි පිටුවක් තෝරා ගත යුතුය. විකි මකා දැමීම සඳහා විකි මොඩියුලය ව්යාපෘති පරිපාලකයින් විසින් අක්රිය කළ හැකිය.
 
     '

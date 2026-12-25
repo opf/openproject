@@ -148,7 +148,7 @@ it:
   caption_meeting_template_select: Seleziona un modello per copiare automaticamente i suoi elementi dell'ordine del giorno
   caption_template_project_select: Seleziona il progetto in cui creare questo modello di riunione
   description_attended: ha partecipato
-  error_agenda_item_moved: Questo punto dell'ordine del giorno è stato spostato nel frattempo.
+  error_agenda_item_moved: Nel frattempo, questo punto dell'ordine del giorno è stato spostato.
   error_agenda_item_not_found: Questo punto dell'ordine del giorno non esiste più. Potrebbe essere stato eliminato nel frattempo.
   error_meeting_section_not_found: Questa sezione non esiste più. Potrebbe essere stata eliminata nel frattempo.
   error_notification: Impossibile inviare la notifica.

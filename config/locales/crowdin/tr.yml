@@ -2870,11 +2870,9 @@ tr:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Üye ekle
-  button_add_menu_entry: Menü öğesi ekle
   button_add_non_working_time: Time off
   button_add_sub_item: Alt öğeyi ekle
   button_add_sub_value: Add sub-value
-  button_add_watcher: Takip eden ekle
   button_all_filters: All filters
   button_annotate: Atanan
   button_apply: Uygula
@@ -2888,12 +2886,10 @@ tr:
   button_change_password: Parolayı değiştir
   button_check_all: Tümünü işaretle
   button_clear: Temizle
-  button_click_to_reveal: Ortaya çıkarmak için tıklayın
   button_close: Kapat
   button_collapse_all: Tümünü daralt
   button_complete: Complete
   button_configure: Düzenle
-  button_configure_menu_entry: Menü öğesini düzenle
   button_confirm: Confirm
   button_continue: Devam et
   button_copy: Kopyala
@@ -2904,9 +2900,7 @@ tr:
   button_decline: Reddet
   button_delete: Sil
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Menü öğesini sil
   button_delete_permanently: Kalıcı olarak sil
-  button_delete_watcher: "%{name} isimli takip edeni sil"
   button_disable: Disable
   button_download: İndir
   button_download_item: Download %{item}
@@ -2919,10 +2913,7 @@ tr:
   button_enable: Enable
   button_expand_all: Tümünü genişlet
   button_favorite: Favorilere Ekle
-  button_filter: Filtre
   button_finish_setup: Kurulumu bitir
-  button_generate: Üretmek
-  button_list: Liste
   button_lock: Kilitle
   button_login: Oturum aç
   button_manage_menu_entry: Menü öğesini düzenle
@@ -2932,7 +2923,6 @@ tr:
   button_next: Next
   button_print: Yazdır
   button_publish: Herkese aç
-  button_quote: Alıntı
   button_remove: Kaldır
   button_remove_member: Üyeyi çıkart
   button_remove_member_and_shares: Üye ve paylaşımlarını kaldır
@@ -2950,7 +2940,6 @@ tr:
   button_rollback: Bu sürüme geri al
   button_save: Kaydet
   button_save_as: Farklı kaydet
-  button_save_back: Kaydet ve geri dön
   button_select: Select
   button_set_reminder: Hatırlatma ayarla
   button_show: Göster
@@ -2966,7 +2955,6 @@ tr:
   button_unwatch: Takip etme
   button_update: Güncelle
   button_upgrade: Yükselt
-  button_upload: Yükle
   button_view: Göster
   button_view_shared_work_packages: Baylaşılan iş paketlerinin göster
   button_watch: Takip et
@@ -3440,13 +3428,6 @@ tr:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: Kullanıcı zaten bir departmanda
-  description_active: Aktif?
-  description_attachment_toggle: Ekleri göster/gizle
-  description_autocomplete: 'Bu alan, otomatik tamamla''yı kullanır. Bir iş paket başlığı yazarken olası aday listesini alırsınız. Bir oku kullanarak ve ok tuşu aşağı ve sekmesini seçin seçin veya girin. Ayrıca doğrudan iş paketi numarasını girebilirsiniz.
-
-    '
-  description_available_columns: Kullanılabilir sütunlar
-  description_category_reassign: Kategori seçin
   description_choose_project: Projeler
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3455,24 +3436,9 @@ tr:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Buradasınız:'
-  description_date_from: Başlangıç tarihini girin
-  description_date_to: Bitiş tarihini girin
-  description_enter_number: Numara girin
-  description_enter_text: Metin girin
   description_filter: Filtre
-  description_filter_toggle: Filtreyi göster/gizle
   description_message_content: Mesaj içeriği
   description_my_project: Üyesiniz
-  description_notes: Notlar
-  description_parent_work_package: Mevcut çalışan çalışma paketi
-  description_project_scope: Arama kapsamı
-  description_query_sort_criteria_attribute: Sıralama ölçütü
-  description_query_sort_criteria_direction: Sıralama yönü
-  description_search: Arama alanı
-  description_select_work_package: İş paketi seçin
-  description_selected_columns: Seçili Sütunlar
-  description_sub_work_package: Mevcut alt iş paketi
-  description_toc_toggle: İçeriği göster/gizle
   description_wiki_subpages_reassign: Yeni üst sayfa seç
   direction: soldan sağa
   doorkeeper:
@@ -3675,9 +3641,7 @@ tr:
       title: Enterprise Deneme
   enumeration_activities: Zaman izleme faaliyetleri
   enumeration_caption_order_changed: Sıralama başarıyla değiştirildi.
-  enumeration_could_not_be_moved: Numaralandırma taşınamadı.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Bildirilen durum
   enumeration_work_package_priorities: İş paketi öncelikleri
   error_attribute_not_highlightable: 'Nitelikler vurgulanmıyor: %{attributes}'
   error_auth_source_sso_failed: Çoklu oturum açma (SSO) için kullanıcı '%{value}' başarısız oldu
@@ -3695,28 +3659,19 @@ tr:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Kapalı bir sürüme atanan bir iş paketi yeniden açılamaz
   error_can_not_unarchive_project: 'Bu proje arşivlenemez: %{errors}'
-  error_check_user_and_role: Lütfen bir kullanıcı ve bir rol seçin.
   error_code: Hata  %{code}
-  error_color_could_not_be_saved: Renk kaydedilemedi
   error_cookie_missing: OpenProject çerezi yok. Lütfen uygulamanın düzgün çalışabilmesi için, tarayıcınızda çerezlere izin verildiğine emin olun.
-  error_custom_option_not_found: Seçenek yok.
   error_enterprise_activation_user_limit: Hesabınız etkinleştirilemedi (kullanıcı limitine ulaşıldı). Erişim sağlamak için lütfen yöneticinize başvurun.
   error_enterprise_plan_needed: Bu eylemi gerçekleştirmek için %{plan} kurumsal planına ihtiyacınız vardır.
-  error_enterprise_token_invalid_domain: Enterprise sürümü etkin değil. Enterprise belirtecinizin alanı (%{actual}), sistemin ana bilgisayar adıyla (%{expected}) eşleşmiyor.
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Girdi silinemedi.
   error_in_dependent: 'Bağımlı nesneyi değiştirmeye çalışırken hata: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Bağımlı nesne yaratma girişiminde hata oluştu: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Seçili değeri geçersiz.
   error_journal_attribute_not_present: Günlük  %{attribute} özniteliği içermiyor.
-  error_menu_item_not_created: Menü öğesini eklenemez
-  error_menu_item_not_saved: Menü öğesi kaydedilemez
   error_migrations_are_pending: OpenProject kurulumunuzda bekleyen veritabanı geçişleri var. Son yükseltme işleminizde geçiş işlemlerini gerçekleştirme ihtimalinizi büyük olasılıkla kaçırdınız. Lütfen kurulumunuzu uygun şekilde yükseltmek için yükseltme kılavuzunu kontrol edin.
   error_migrations_visit_upgrade_guides: Lütfen yükseltme kılavuzu belgelerimizi ziyaret edin
   error_must_be_project_member: projesi üyesi olmalıdır
-  error_no_default_work_package_status: Varsayılan iş paketi durumu tanımlanmadı. Lütfen yapılandırmanızı kontrol edin ("Yönetim -> İş paketi durumu " na gidin).
-  error_no_type_in_project: Bu proje ile ilişkili bir tür yok. Lütfen Proje ayarlarını kontrol edin.
   error_omniauth_invalid_auth: Kimlik sağlayıcısından döndürülen kimlik doğrulama bilgileri geçersizdi. Daha fazla yardım için lütfen yöneticinizle iletişime geçin.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Harici bir kimlik doğrulama sağlayıcısı aracılığıyla kayıt zaman aşımına uğradı. Lütfen tekrar deneyin.
@@ -3738,7 +3693,6 @@ tr:
 
     '
   error_work_package_id_not_found: İş paketi bulunamadı.
-  error_work_package_not_found_in_project: Iş paketi bulunamadı veya bu projeye ait değil
   error_workflow_copy_source: Lütfen kaynak türü veya rolü seçin
   error_workflow_copy_target: Lütfen kaynak tür(leri) veya rol(leri) seçin
   errors:
@@ -4045,11 +3999,9 @@ tr:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Hayır
   general_text_Yes: Evet
   general_text_false: yanlış
@@ -4087,8 +4039,6 @@ tr:
       user_count: Kullanıcı sayısı
     users:
       no_results_title_text: Şu anda bu gruba kayıtlı kullanıcı bulunmamakta.
-  gui_validation_error: 1 hata
-  gui_validation_error_plural: "%{count} hata"
   header:
     project_select_component:
       all_projects: All projects
@@ -4301,22 +4251,15 @@ tr:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Erişilebilirlik
   label_account: Hesap
   label_actions: Eylemler
   label_activate_user: Aktif kullanıcı
   label_active: Aktif
-  label_active_in_new_projects: Yeni projelerde etkin
   label_activity: Etkinlik
-  label_add_another_file: Başka bir dosya ekle
   label_add_column: Add columns
-  label_add_columns: Seçilen sütunları ekle
   label_add_edit_translations: Çeviri ekle ve düzenle
-  label_add_note: Not ekle
   label_add_project: Add project
   label_add_projects: Proje ekle
-  label_add_related_work_packages: İlgili çalışma paketleri ekle
-  label_add_subtask: Alt görev ekle
   label_added: eklendi
   label_added_by: "%{author} tarafından eklendi"
   label_added_by_on: "%{author} tarafından %{date} tarihinde eklendi"
@@ -4329,36 +4272,21 @@ tr:
   label_ago: gün önce
   label_all: tüm
   label_all_open_wps: Tüm açık
-  label_all_time: her zaman
   label_all_uppercase: All
-  label_all_words: Bütün kelimeler
-  label_always_visible: Her zaman görüntüle
-  label_angular: AngularJS
   label_announcement: Duyuru
-  label_api_access_key: API erişim anahtarı
-  label_api_access_key_created_on: API erişim anahtarı %{value} önce oluşturuldu
   label_api_access_key_type: API
   label_api_doc: API belgelendirmesi
-  label_app_modules: "%{app_title} modüller"
   label_applied_status: Uygulanan statü
-  label_archive_project: Projeyi arşivle
   label_ascending: Azalan
-  label_assigned_to_me_work_packages: Bana atanan iş paketleri
-  label_associated_revisions: İlişkili sürümler
   label_attachment_plural: Ekler
   label_attribute: Özellik
   label_attribute_expand_text: "'%{attribute}' için tam metin"
-  label_attribute_plural: Özellikler
   label_authentication: Kimlik doğrulaması
   label_auto_option: "(otomatik)"
   label_available_custom_fields_projects: Mevcut özel alan projeleri
   label_available_global_roles: Mevcut genel roller
   label_available_project_attributes: Mevcut proje öznitelikleri
-  label_available_project_forums: Mevcut forumlar
   label_available_project_repositories: Uygun depolar
-  label_available_project_versions: Uygun sürümler
-  label_available_project_work_package_categories: Uygun iş paketi kategorileri
-  label_available_project_work_package_types: Uygun iş paketi tipleri
   label_available_projects: Mevcut projeler
   label_backtrace: Backtrace
   label_backup: Yedekleme
@@ -4366,47 +4294,34 @@ tr:
   label_between: arasında
   label_blocked_by: bağlı
   label_blocks: engeller
-  label_blog: Blog
-  label_board_plural: Panolar
   label_boolean: Mantıksal
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Dal
-  label_browse: Gözat
   label_builtin: Yerleşik
   label_bulk_edit_selected_work_packages: Seçilen çalışma paketlerini toplu halde düzenle
   label_bundled: "(Birlikte) sepetlemek "
   label_calculated_value: Hesaplanan değer
   label_calendar: Takvim
-  label_calendar_show: Takvimi Göster
   label_calendar_subscriptions: Takvim abonelikleri
   label_calendars_and_dates: Takvimler ve tarihler
   label_change_parent: Üstünü değiştir
   label_change_password: Change password
   label_change_plural: Değişiklikler
   label_change_properties: Özellikleri değiştir
-  label_change_status: Durumu değiştir
   label_change_status_of_user: "#{username} durumunu değiştir"
-  label_change_view_all: Tüm değişiklikleri gör
   label_changes_details: Tüm değişikliklerin detayları
   label_changeset_id: Değişiklik kümesi kimliği
   label_changeset_plural: Değişiklik Listeleri
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Sütunundaki tümü işaretle / işaretini kaldır
-  label_check_uncheck_all_in_row: Sıralı tümü işaretle / işaretini kaldır
   label_checked: kontrol
-  label_child_element: Alt eleman
-  label_choices: Seçenekler
   label_close_versions: Tamamlanmış sürümleri kapat
   label_closed: kapalı
   label_closed_work_packages: kapalı
-  label_collapse: Daralt
   label_collapsed_click_to_show: Daraltılmış. Göstermek için tıklayın
   label_color_plural: Renkler
   label_columns: Sütunlar
-  label_comment_add: Yorum ekle
   label_comment_added: Yorum eklendi
-  label_comment_delete: Yorumları sil
   label_comment_plural: Yorumlar
   label_commits_per_author: Kişi başı katkı
   label_commits_per_month: Ay başı katkı
@@ -4414,7 +4329,6 @@ tr:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Tamamlandı
   label_configuration: konfigürasyon
-  label_confirmation: Onay
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: içerir
@@ -4423,9 +4337,6 @@ tr:
   label_continues_into_next_year: continues into next year
   label_copied: kopyalandı
   label_copy_project: Projeyi kopyala
-  label_copy_same_as_target: Hedefle aynı
-  label_copy_source: Kaynak
-  label_copy_target: Hedef
   label_copy_workflow_from: İş akışı kopyala
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Çekirdek yapı
@@ -4433,7 +4344,6 @@ tr:
   label_created_by: "%{user} tarafından oluşturuldu"
   label_criteria: Criteria
   label_current_status: Mevcut durum
-  label_current_version: Mevcut sürüm
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4445,35 +4355,25 @@ tr:
   label_custom_export_font_regular: Normal
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Özel favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Boş tür
   label_custom_field_new: Yeni özel alan
   label_custom_field_plural: Özel alanlar
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Özel PDF dışa aktarma ayarları
   label_custom_style: Tasarım
   label_custom_style_description: Temalarla OpenProject görünümünü belirleyin, uygulamada kullanmak için varsayılan renklerinizi ve dışa aktarımların nasıl görüneceğini seçin.
-  label_custom_touch_icon: Özel dokunma simgesi
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Gösterge paneli
   label_database_version: PostgreSQL sürümü
   label_date: Tarih
   label_date_and_time: Tarih ve zaman
   label_date_and_time_formats: Date and time formats
-  label_date_from: Başlangıç
   label_date_from_to: "%{start} tarihinden %{end} tarihine"
-  label_date_to: Bitiş
   label_dates: Tarih
   label_day: Gün
   label_day_plural: gün
   label_default: Varsayılan
-  label_defaults: Varsayılanlar
-  label_delete: Sil
-  label_delete_project: Projeyi sil
   label_delete_user: Kullanıcıyı sil
   label_deleted: silindi
   label_deleted_category: "(deleted category)"
@@ -4496,12 +4396,6 @@ tr:
   label_digital_accessibility: Dijital erişilebilirlik (DE)
   label_disabled: devre dışı
   label_disabled_uppercase: Kapalı
-  label_display: Göster
-  label_display_per_page: 'Sayfa başına: %{value}'
-  label_display_used_statuses_only: Yalnızca bu tür tarafından kullanılan durumları görüntüle
-  label_download: "%{count} indirme"
-  label_download_plural: "%{count} indirme"
-  label_downloads_abbr: D/L
   label_duplicate: kopya
   label_duplicated_by: kopyalanan
   label_duplicates: kopyalayan
@@ -4509,46 +4403,29 @@ tr:
   label_edit_x: 'Düzenle: %{x}'
   label_empty_element: "(boş)"
   label_enable_multi_select: Çoklu seçimi etkinleştir
-  label_enabled_project_activities: Etkin zaman izleme etkinlikleri
-  label_enabled_project_custom_fields: Etkin özel alanlar
-  label_enabled_project_modules: Aktif modüller
   label_end_date: Finish date
-  label_end_to_end: uçtan uca
-  label_end_to_start: başlamak için bitmek
   label_enterprise: Kurumsal
   label_enterprise_active_users: "%{current}/%{limit} aktif kullanıcı rezervasyonu"
   label_enterprise_edition: Enterprise sürüm
   label_enterprise_support: Kurumsal destek
   label_enumeration_new: Yeni numaralandırma değeri
-  label_enumeration_value: Numaralandırma değeri
-  label_enumerations: Sabit listesi
-  label_environment: Ortam
   label_equals: şuysa
   label_equals_with_descendants: herhangi altı ile
   label_estimates_and_progress: Tahminler ve ilerleme
   label_everywhere: heryer
   label_example: Örnek
-  label_expand: Genişlet
   label_expanded_click_to_collapse: Genişletilmiş. Daraltmak için tıklayın
   label_experimental: Deneysel
   label_export_plural: Exports
   label_export_to: 'Ayrıca şu adreste bulunabilir:'
   label_external_links: Harici Bağlantılar
-  label_f_hour: "%{value} saat"
   label_f_hour_plural: "%{value} saat"
   label_favorite: Sık Kullanılan
-  label_feed_plural: Akışlar
-  label_feeds_access_key: RSS erişim anahtarı
-  label_feeds_access_key_created_on: RSS erişim anahtarı %{value} önce oluşturuldu
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Dosyalar
-  label_filter: Filtreler
   label_filter_add: Filtre ekle
   label_filter_any_name_attribute: Ad özniteliği
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Filtreler
-  label_filters_toggle: Filtreleri göster / gizle
   label_float: Ondalık
   label_folder: Klasör
   label_follows: takip eder
@@ -4556,14 +4433,9 @@ tr:
   label_formula: Formül
   label_forum_new: Yeni forum
   label_forum_plural: Forumlar
-  label_forum_sticky: Sabit
-  label_forums_locked: Kilitlendi
   label_function_plural: Functions
-  label_gantt_chart: Gantt görünümü
   label_gantt_chart_plural: Gantt grafikleri
   label_general: Genel
-  label_generate_key: Anahtar oluştur
-  label_git_path: ".git dizininin yolu"
   label_global: Küresel
   label_global_modules: Global modüller
   label_global_roles: Genel roller
@@ -4577,22 +4449,12 @@ tr:
   label_group_new: Yeni grup
   label_group_plural: Gruplar
   label_help: Yardım
-  label_here: buraya
-  label_hide: Sakla
   label_hierarchy: Hiyerarşi
   label_hierarchy_leaf: Hiyerarşi ağacı
   label_history: Geçmiş
   label_home: Ana sayfa
   label_i_am_member: Ben üyeyim
-  label_ical_access_key_description: '"%{project_name}" projesinde "%{calendar_name}" takvimi için "%{token_name}" ismi ile iCalendar belirteci'
-  label_ical_access_key_generation_hint: Bir takvime abone olunduğunda otomatik olarak oluşturulur.
-  label_ical_access_key_latest: en son
-  label_ical_access_key_not_present: iCalendar anahtar(lar)ı mevcut değil.
-  label_ical_access_key_revoke: İptal et
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Modelleri
-  label_ifc_viewer: Ifc Görüntüleyici
   label_import: İçeri Aktar
   label_in: şurada
   label_in_less_than: daha azdır
@@ -4603,7 +4465,6 @@ tr:
   label_includes: içerir
   label_incoming_emails: Gelen e-postalar
   label_incomplete: Tamamlanmadı
-  label_index_by_date: Tarihe göre diz
   label_index_by_title: Başlığa göre dizin
   label_information: Bilgi
   label_information_plural: Bilgi
@@ -4616,28 +4477,16 @@ tr:
   label_internal: Dahili
   label_introduction_video: Başlarken videosu
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Davet
   label_invite_user: Kullanıcı davet et
   label_jira_import: Jira Migrator
   label_journal: Günlük
-  label_journal_diff: Açıklama Karşılaştırması
-  label_jump_to_a_project: Projeye git...
   label_keyword_plural: Anahtar kelimeler
   label_label_plural: Labels
-  label_language: Dil
   label_languages: Diller
-  label_last_activity: Son Aktivite
   label_last_change_on: Son değişiklik
-  label_last_changes: son %{count} değişiklik
-  label_last_login: Son giriş
-  label_last_month: geçen ay
-  label_last_n_days: son %{count} gün
   label_last_week: geçen hafta
-  label_latest_revision: En son gözden geçirim
-  label_latest_revision_plural: En son gözden geçirimler
   label_ldap_auth_source_new: Yeni LDAP bağlantısı
   label_ldap_auth_source_plural: LDAP bağlantıları
-  label_ldap_authentication: LDAP yetkilendirmesi
   label_learn_more: Daha fazla bilgi edin
   label_less_or_equal: "<="
   label_less_than_ago: bir haftadan kısa bir süre önce
@@ -4649,7 +4498,6 @@ tr:
   label_locale_based: Use default for user locale
   label_lock_user: Kullanıcıyı kilitle
   label_locked: kilitli
-  label_logged_as: Giriş yapılan kullanıcı
   label_login: Oturum aç
   label_logout: Oturumu kapat
   label_main_menu: Yan menü
@@ -4659,16 +4507,12 @@ tr:
   label_managed_repositories_vendor: Yönetilen% {satıcı} depoları %{vendor}
   label_mapping_for: "%{attribute} için eşleme"
   label_markdown_version: Markdown version
-  label_max_size: Maksimum boyut
   label_me: ben
   label_member_all_admin: "(Yönetici durumuna bağlı olarak tüm roller)"
-  label_member_new: Yeni Üye
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Üyeler
-  label_membership_added: Üye eklendi
   label_membership_plural: Üyelikler
-  label_membership_updated: Üye güncellendi
   label_menu: Menü
   label_menu_badge:
     alpha: alfa
@@ -4678,29 +4522,18 @@ tr:
   label_message: İleti
   label_message_last: Son mesaj
   label_message_plural: Mesajlar
-  label_message_posted: Mesaj eklendi
   label_minute_plural: dakika
-  label_missing_api_access_key: Eksik API erişim anahtarı
-  label_missing_feeds_access_key: Eksik RSS erişim anahtarı
   label_missing_or_hidden_custom_option: "(eksik değer veya erişim izinleri eksik)"
-  label_modification: "%{count} değişim"
   label_modified: değiştirildi
   label_module_plural: Modüller
-  label_modules: Modüller
-  label_modules_and_plugins: Modüller ve Eklentiler
   label_month: Ay
-  label_months_from: aydan itibaren
   label_more: Diğer
   label_more_information: Daha fazla bilgi
   label_more_than_ago: günler önce
   label_move_column_left: Sütunu sola taşı
   label_move_column_right: Sütunu sağa taşı
-  label_move_work_package: İş paketini taşı
   label_my_account: Hesap ayarları
-  label_my_account_data: Hesap verilerim
   label_my_activity: Benim faaliyetim
-  label_my_avatar: Avatarım
-  label_my_queries: Özel sorgularım
   label_my_security: Security
   label_my_time: My time
   label_name: İsim
@@ -4708,14 +4541,10 @@ tr:
   label_new: Yeni
   label_new_features: Yeni özellikler
   label_new_statuses_allowed: İzin verilen yeni durumlar
-  label_news_added: Haberler eklendi
-  label_news_comment_added: Yorum bir haberlere eklendi
   label_news_edit: Haber düzenle
-  label_news_latest: En son haberler
   label_news_new: Haber ekle
   label_news_plural: Haberler
   label_news_singular: Haberler
-  label_news_view_all: Tüm haberleri gör
   label_next: Sonraki
   label_next_day: Sonraki gün
   label_next_month: Sonraki ay
@@ -4731,8 +4560,6 @@ tr:
   label_no_time: Zaman takibi yok
   label_nobody: hiçkimse
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: hiçbiri
@@ -4748,7 +4575,6 @@ tr:
   label_open: aç
   label_open_menu: Menüyü Aç
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: açık
   label_openproject_website: OpenProject web sitesi
   label_operator_all: boş değil
   label_operator_equals_all: "(VE) dir"
@@ -4756,7 +4582,6 @@ tr:
   label_operator_none: boş
   label_operator_plural: Operators
   label_operator_shared_with_user_any: herhangi bir
-  label_optional_description: Açıklama
   label_options: Ayarlar
   label_other: Diğer
   label_overall_activity: Genel etkinlik
@@ -4775,24 +4600,19 @@ tr:
   label_password_rule_special: Özel karakterler
   label_password_rule_uppercase: Büyük harf
   label_past: Past
-  label_path_encoding: Yol kodlaması
   label_people: Kişiler
   label_per_page: 'Sayfa başına:'
   label_percent_complete: Tamamlanma yüzdesi
   label_permissions: İzinler
   label_permissions_report: İzin raporu
-  label_personalize_page: Bu sayfayı kişiselleştir
   label_placeholder_user_new: Yeni yer tutucu kullanıcı
   label_placeholder_user_plural: Yer tutucu kullanıcılar
-  label_planning: Planlanıyor
-  label_please_login: Lütfen giriş yapın
   label_plugins: Eklentiler
   label_portfolio: Portföy
   label_portfolio_new: Yeni portföy
   label_portfolio_plural: Portföyler
   label_precedes: iletletir
   label_preferences: Seçenekler
-  label_preview: Ön İzleme
   label_preview_not_available: Önizleme mevcut değil
   label_previous: Önceki
   label_previous_day: Önceki gün
@@ -4813,60 +4633,39 @@ tr:
   label_project_attribute_manage_link: Proje özniteliklerini yönetin
   label_project_attribute_plural: Proje öznitelikleri
   label_project_attributes_plural: Proje öznitelikleri
-  label_project_attributes_settings: Proje öznitelikleri ayarları
   label_project_copy_notifications: Proje kopyalaması esnasında bilgilendirme e-postaları gönder
-  label_project_count: Toplam proje sayısı
-  label_project_custom_field_plural: Proje öznitelikleri
-  label_project_default_type: Boş türe izin ver
-  label_project_hide_details: Proje detaylarını gizle
   label_project_hierarchy: Proje hiyerarşisi
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Son projeler
   label_project_life_cycle: Proje yaşam döngüsü
   label_project_list_plural: Proje listesi
   label_project_mappings: Projeler
   label_project_new: Yeni proje
   label_project_plural: Projeler
   label_project_settings: Proje ayarları
-  label_project_show_details: Proje detaylarını göster
   label_project_storage_plural: Dosya depoları
   label_project_storage_project_folder: 'Dosya depoları: Proje klasörleri'
   label_project_view_all: Tüm projeleri görüntüle
   label_projects_disk_usage_information: "%{count} proje %{used_disk_space} disk alanı kullanıyor"
   label_projects_menu: Projeler
-  label_public_projects: Genel Projeler
   label_punctuation: Punctuation
-  label_query_new: Yeni Sorgu
-  label_query_plural: Özel Sorgular
-  label_read: Oku...
   label_read_documentation: Belgeleri oku
   label_register: Yeni hesap oluştur
-  label_register_with_developer: Geliştirici olarak kayıt ol
-  label_registered_on: Kayıt tarihi
   label_related_work_packages: İlişkili iş paketleri
   label_relates: ile ilişkili
   label_relates_to: ile ilişkili
   label_relation_actions: İlişki eylemleri
   label_relation_delete: İlişkiyi sil
   label_relation_edit: İlişkiyi düzenle
-  label_relation_new: Yeni ilişki
   label_release_notes: Sürüm notları
   label_remaining_work: Kalan çalışma
   label_remove_column: Sütunu kaldır
-  label_remove_columns: Seçili sütunları sil
   label_renamed: yeniden adlandırıldı
   label_reply_plural: Yanıtlar
-  label_report: Rapor (bildiri)
   label_report_bug: Hata bildir
   label_report_plural: Raporlar
   label_reported_work_packages: Raporlanan iş paketleri
-  label_reporting: Raporlama
-  label_reporting_plural: Raporlamalar
   label_repository: Depo
   label_repository_plural: Depolar
-  label_repository_remove: Depoyu kaldır
-  label_repository_root: Depo kökü
   label_request_submission: Talep gönderimi
   label_required: gerekli
   label_required_disk_storage: Gerekli disk alanı
@@ -4878,8 +4677,6 @@ tr:
   label_revision_plural: Düzeltmeler
   label_roadmap: Yol haritası
   label_roadmap_due_in: "%{value} Nedeniyle"
-  label_roadmap_edit: "%{name} yol haritasını düzenle"
-  label_roadmap_no_work_packages: Bu sürüm için iş paketi yok
   label_roadmap_overdue: "%{value} geç"
   label_role_and_permissions: Roller ve izinler
   label_role_grantable: Verilebilir rol
@@ -4889,7 +4686,6 @@ tr:
   label_role_search: Yeni üyelere rol atama
   label_role_type: Tür
   label_schedule_and_availability: Schedule and availability
-  label_scm: YKM
   label_scroll_left: Sola kaydır
   label_scroll_right: Sağa kaydır
   label_search: Ara
@@ -4918,8 +4714,6 @@ tr:
   label_sorted_by: "%{value} göre sıralandı"
   label_spent_time: Harcanan zaman
   label_stack: Stack
-  label_start_to_end: baştan sona
-  label_start_to_start: baştan başa
   label_starts_with: starts with
   label_statistics: İstatistikler
   label_status: Durum
@@ -4934,23 +4728,17 @@ tr:
   label_subproject: Alt proje
   label_subproject_add: Add subproject
   label_subproject_plural: Alt Projeler
-  label_subtask_plural: Alt görevler
   label_summary: Özet
   label_system: Sistem
   label_system_or_language_default: Use system or language based default
   label_system_settings: Sistem ayarları
-  label_system_storage: Depolama bilgisi
   label_table_of_contents: İçindekiler
   label_tag: Etiket
-  label_team_planner: Takım planlayıcısı
   label_template: Şablon
   label_templates: Şablonlar
   label_text: Uzun metin
-  label_this_month: bu ay
   label_this_week: bu hafta
-  label_this_year: bu yıl
   label_time: Zaman
-  label_time_entry_activity_plural: Harcanan zaman etkinlikleri
   label_time_entry_plural: Harcanan zaman
   label_timer_since: "%{time} zamanında başladı"
   label_title: Başlık
@@ -4960,7 +4748,6 @@ tr:
   label_today_as_due_date: Bitiş tarihi olarak bugünü seçin.
   label_today_as_start_date: Başlangıç tarihi olarak bugünü seçin.
   label_today_capitalized: Bugün
-  label_token_version: Anahtar Sürümü
   label_top_menu: Üst Menü
   label_topic_plural: Konular
   label_total: Toplam
@@ -4969,14 +4756,10 @@ tr:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Yeni tür
   label_type_plural: Türler
-  label_ui: Kullanıcı Arayüzü
   label_upcoming: Upcoming
   label_updated_time: "%{value} önce güncellendi"
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: "%{author} tarafından %{age} önce güncellendi"
   label_upgrade_guides: Yükseltme rehberleri
-  label_used_by: Kullanan
-  label_used_by_types: Türleri tarafından kullanılan
   label_used_in_projects: Projede kullanılan
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Kullanıcılar ve izinler
@@ -5006,47 +4789,29 @@ tr:
   label_view_all_revisions: Tüm revizyonları görüntüle
   label_view_diff: Farklılıkları gör
   label_view_mode_switcher: Görünümü değiştir
-  label_view_revisions: Düzeltmeleri izle
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Takip edilen iş paketleri
   label_week: Hafta
   label_weighted_item_list: Weighted list
   label_what_is_this: Bu nedir?
   label_widget_new: Yeni araç
-  label_wiki_content_added: Viki sayfası eklendi
-  label_wiki_content_updated: Wiki sayfası güncellendi
   label_wiki_dont_show_menu_item: Bu wiki sayfasını proje gezinme bölümünde gösterme
-  label_wiki_edit: Wiki Düzenle
   label_wiki_edit_plural: Wiki Düzenle
-  label_wiki_navigation: Wiki'de gezinme
-  label_wiki_page_attachments: Wiki sayfası ekleri
   label_wiki_page_id: Wiki sayfa kimliği
   label_wiki_page_plural: Viki sayfaları
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Alt menü öğesini göster 'İçindekiler tablosu'
   label_wiki_show_menu_item: Proje gezintisinde menü öğesi olarak göster
-  label_wiki_show_new_page_link: Alt menü öğesini göster 'Yeni alt sayfa oluştur'
-  label_wiki_start: Başlangıç sayfası
   label_wiki_toc: İçindekiler Tablosu
   label_wiki_toc_empty: Başlık mevcut olmadığı için İçindekiler boştur.
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Çalışma
   label_work_package: İş paketi
-  label_work_package_attachments: İş paketi ekleri
   label_work_package_category_new: Yeni kategori
   label_work_package_category_plural: İş paketi kategorileri
   label_work_package_comments: İş paketi yorumları
-  label_work_package_edit: "%{name} iş paketini düzenle"
-  label_work_package_hierarchy: İş paketi hiyerarşisi
   label_work_package_new: Yeni iş paketi
   label_work_package_plural: İş paketleri
   label_work_package_status_new: Yeni durum
-  label_work_package_status_plural: İş paketi durumları
-  label_work_package_tracking: İş paketi takibi
   label_work_package_types: İş paketi türleri
-  label_work_package_view_all: Tüm iş paketleri görüntüle
-  label_workflow: İş akışı
   label_workflow_copy: İş akışını kopyala
   label_workflow_plural: İş Akışları
   label_workflow_summary: Workflow summary
@@ -5188,7 +4953,6 @@ tr:
       failure: 'Değiştirilen liste kaydedilemedi: %{errors}'
       success: Değiştirilen liste kaydedildi
   macro_execution_error: Makroyu çalıştırırken hata oluştu %{macro_name}
-  macro_unavailable: Makro %{macro_name} görüntülenemiyor.
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5297,12 +5061,10 @@ tr:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Önceki jeton artık geçerli değil.
   mail_body_backup_token_reset_admin_info: "'%{user}' kullanıcısının yedek simgesi sıfırlandı."
   mail_body_backup_token_reset_user_info: Yedek jetonunuz sıfırlandı.
   mail_body_backup_token_warning: Bu siz değildiyseniz, hemen OpenProject'te oturum açın ve yeniden sıfırlayın.
   mail_body_backup_waiting_period: Yeni jeton %{hours} saat içinde etkinleştirilecek.
-  mail_body_group_reminder: '"%{group}" grubuna atanan %{count} çalışma paketi / paketleri sonraki %{days}  gününden kaynaklanmaktadır:'
   mail_body_incoming_email_error: OpenProject'e gönderdiğiniz e-posta işlenemedi.
   mail_body_incoming_email_error_in_reply_to: "%{received_at} adresinde %{from_email} yazdı"
   mail_body_incoming_email_error_logs: Günlükler
@@ -5316,7 +5078,6 @@ tr:
     <br />
     Başka sorunuz varsa belgelerimize (%{documentation_link}) bakın veya yöneticinizle iletişime geçin.
   mail_body_register_user: Sevgili %{name},
-  mail_body_reminder: 'Size tahsis edilen(ler) %{count} iş paketinin bir sonraki %{days} gün içinde ödemesi gerekiyor:'
   mail_body_wiki_page_added: "' %{id} ' wiki sayfası %{author} tarafından eklendi."
   mail_body_wiki_page_updated: "'%{id}' wiki sayfası, %{author} tarafından güncellendi."
   mail_member_added_project:
@@ -5665,8 +5426,6 @@ tr:
   noscript_learn_more: Daha fazla bilgi edin
   note: Not
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Önizlenecek bir şey yok
-  notice_accessibility_mode: Erişilebilirlik modu, [hesap settings](url). altından etkinleştirilebilir.
   notice_account_activated: Hesabınız etkinleştirildi. Şimdi giriş yapabilirsiniz.
   notice_account_already_activated: Hesap zaten etkinleştirildi.
   notice_account_invalid_credentials: Geçersiz kullanıcı ya da parola
@@ -5681,7 +5440,6 @@ tr:
   notice_account_pending: Hesabınız oluşturuldu ve şimdi yönetici onayını bekliyor.
   notice_account_register_done: Hesap başarıyla oluşturuldu. Hesabınızı etkinleştirmek için size e-postayla gönderilen bağlantıyı tıklayın.
   notice_account_registered_and_logged_in: Hoş geldiniz, hesabınız etkinleştirildi. Şimdi giriş yaptınız.
-  notice_account_unknown_email: Bilinmeyen kullanıcı.
   notice_account_update_failed: Hesabı ayarları kaydedilemedi. Lütfen hesap sayfanızın bir göz atın.
   notice_account_updated: Hesap başarıyla güncellendi.
   notice_account_wrong_password: Hatalı parola
@@ -5698,8 +5456,6 @@ tr:
   notice_deletion_scheduled: Silme planlandı ve eşzamansız olarak yapıldı.
   notice_email_error: Posta gönderilirken bir hata oluştu ( %{value})
   notice_email_sent: "%{value} adresine bir e-posta gönderildi"
-  notice_failed_to_save_members: 'Üye(ler) kaydedilemedi: %{errors}.'
-  notice_failed_to_save_work_packages: 'Seçilen %{total} %{count} iş paketini(ler) kaydettirilemedi: %{ids}.'
   notice_file_not_found: Erişmeye çalıştığınız sayfa mevcut değil veya kaldırıldı.
   notice_forced_logout: "%{ttl_time} dakika hareketsizlikten sonra hesabınızdan otomatik çıkış yapılmıştır."
   notice_internal_server_error: Erişmeye çalıştığınız sayfada bir hata oluştu. Sorun yaşamaya devam ederseniz, lütfen yardım için %{app_title} yöneticinize başvurun.
@@ -5711,7 +5467,6 @@ tr:
   notice_locking_conflict_warning: Bu sayfa başka biri tarafından güncellenmiştir. Düzenlemelerinizi kaybetmemek için yerel olarak kopyalayın ve güncellenmiş sürümü görüntülemek için yeniden yükleyin.
   notice_logged_out: Oturumunuz kapatıldı.
   notice_member_added: "%{name} projeye dahil edildi."
-  notice_member_deleted: "% {user}, projeden kaldırıldı ve silindi. %{user}"
   notice_member_removed: "% {Kullanıcı} adlı projeden kaldırıldı. %{user}"
   notice_members_added: "%{number} kişi projeye dahil edildi."
   notice_no_principals_found: Sonuç bulunamadı.
@@ -5723,7 +5478,6 @@ tr:
     %{number} sonuç bulundu.
     İlk sonuç için TABa basın.
   notice_principals_found_single: "Bir sonuç bulundu. \n Ona gitmek için TABa basın."
-  notice_project_not_deleted: Proje silinemedi.
   notice_project_not_found: Proje bulunamadı.
   notice_requires_enterprise_token: Kurumsal belirteç eksik veya bu sayfaya erişime izin vermiyor.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6214,7 +5968,6 @@ tr:
       archived: Arşivlenmiş portföyler
       favorited: Favori portföyler
       my: Portföyüm
-  present_access_key_value: "% {Key_name}, şu:% {value} %{key_name} %{value}"
   priorities:
     edit:
       priority_color_text: |
@@ -6778,7 +6531,6 @@ tr:
   scheduling:
     automatic: Otomatik ayarla
     manual: Elle ayarla
-  search_input_placeholder: Ara ...
   setting_accessibility_mode_for_anonymous: İsimsiz kullanıcılar için erişilebilirlik modunu etkinleştir
   setting_activity_days_default: Proje faaliyetin de gösterilen gün sayısı istinaden
   setting_after_first_login_redirect_url: İlk giriş yönlendirmesi
@@ -7380,15 +7132,11 @@ tr:
     array:
       sentence_connector: ve
       skip_last_comma: yanlış
-  text_access_token_hint: Erişim belirteçleri, OpenProject içindeki kaynaklara harici uygulamalar erişimi vermenizi sağlar.
   text_analyze: 'Daha fazla analiz: %{subject}'
   text_are_you_sure: Emin misiniz?
-  text_are_you_sure_continue: Devam etmek istediğinize emin misiniz?
-  text_are_you_sure_with_children: Sil iş paketi ve tüm alt çalışma paketlerini?
   text_are_you_sure_with_project_custom_fields: Bu niteliğin silinmesi, tüm projelerdeki değerlerini de silecektir. Bunu yapmak istediğinizden emin misiniz?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Projeye ata
-  text_caracters_maximum: En çok %{count} karakter.
   text_caracters_minimum: En az %{count} karakter uzunluğunda olmalı.
   text_comma_separated: Birden fazla değer kullanılabilir (virgülle ayrılmış).
   text_comment_wiki_page: 'Yorum için wiki sayfası: %{page}'
@@ -7413,22 +7161,14 @@ tr:
   text_custom_export_logo_instructions: 'Bu, PDF dışa aktarımlarınızda görünen logodur. Bir PNG veya JPEG görüntü dosyası olması gerekir. Şeffaf veya beyaz arka plan üzerinde siyah veya renkli bir logo önerilir.
 
     '
-  text_custom_favicon_instructions: 'Bu, tarayıcı pencerenizde/sekmenizde sayfa başlığının yanında görünen küçük simgedir. Şeffaf bir arka plana sahip 32 x 32 piksel boyutunda kare şeklinde bir PNG görüntü dosyası olması gerekir.
-
-    '
   text_custom_field_hint_activate_per_project: 'Özel alanları kullanırken: Özel alanların her proje için aktif yapılması gerektiğini unutmayın.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Özel alanların iş paketi türü ve proje bazında aktive edilmesi gerekiyor.
 
     '
-  text_custom_field_possible_values_info: Her değer için bir satır
-  text_custom_touch_icon_instructions: 'Bu, ana ekranınıza bir yer imi yerleştirdiğinizde cep telefonunuzda veya tabletinizde görünen simgedir. Kare şeklinde 180 x 180 piksel boyutunda bir PNG görüntü dosyası olması gerekir. Lütfen resmin arka planının şeffaf olmadığından emin olun, aksi takdirde iOS''ta kötü görünecektir.
-
-    '
   text_database_allows_tsv: Veritabanı TSVector erişimi  (isteğe bağlı)
   text_default_administrator_account_changed: Varsayılan yönetici hesabı değişti
-  text_default_encoding: 'Varsayılan: UTF-8'
   text_destroy: Sil
   text_destroy_what_to_do: Ne yapmak istiyorsun?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7443,19 +7183,14 @@ tr:
   text_form_configuration: 'İş paketi formunda görüntülenecek alanları özelleştirebilirsiniz. Tüm işlerinizde kullanabileceğiniz şekilde bunları gruplayabilirsiniz.
 
     '
-  text_form_configuration_required_attribute: Öznitelik gerekli olarak işaretlendiği için her zaman gösterilir
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Markdown
     plain: Düz yazı
-  text_git_repo_example: 'çıplak ve yerel bir depo (örneğin / gitrepo, c: \ gitrepo)'
   text_hint_date_format: YYYY-AA-GG şeklinde bir tarih girin. Diğer formatlar istenmeyen bir tarihe değişebilir.
   text_hint_disable_with_0: 'Not: 0 ile devre dışı bırak'
-  text_hours_between: "%{min} ve %{max} saat arasında."
-  text_journal_added: "%{value} %{label} eklendi"
   text_journal_attachment_added: "%{label} %{value} ek olarak eklendi"
   text_journal_attachment_deleted: "%{label} %{old} ek olarak kaldırıldı"
-  text_journal_changed_no_detail: "%{label} güncellendi"
   text_journal_changed_plain: "%{label}, %{old} %{linebreak} iken %{new} olarak değiştirildi"
   text_journal_changed_with_diff: "%{label} değişti (%{link})"
   text_journal_deleted: "%{label}, ( %{old}) silindi"
@@ -7470,30 +7205,17 @@ tr:
   text_journal_set_to: "%{label} %{value} yapıldı"
   text_journal_set_with_diff: "%{label} ayarla ( %{link})"
   text_latest_note: En yeni yorum:% {note} %{note}
-  text_length_between: "%{min} ve %{max} karakter arası uzunluk."
   text_line_separated: Birden fazla değer kullanılabilir (her değer için bir satır).
-  text_load_default_configuration: Varsayılan yapılandırmayı yükle
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Yapılandırılacak erişim belirteçleri yok.
-  text_no_configuration_data: Roller, türleri, çalışma paketi durumu ve iş akışı henüz yapılandırılmadı. Varsayılan yapılandırmayı yüklemeniz kesinlikle önerilir. Yüklendikten sonra onu değiştirebileceksiniz.
   text_no_notes: Bu çalışma paketi için bir yorum bulunmuyor.
   text_no_roles_defined: Hiçbir rol tanımlanmadı.
   text_notice_security_badge_displayed_html: 'Not: Etkinleştirildiğinde, bu, <a href="%{information_panel_path}">%{information_panel_label}</a> yönetim panelinde ve giriş sayfasında yükleme durumunuzla birlikte bir rozet görüntüler. Sadece yöneticilere gösterilir. <br/> Rozet, mevcut OpenProject sürümünüzü resmi OpenProject sürüm veritabanına karşı kontrol eder ve sizi herhangi bir güncelleme veya bilinen güvenlik açığı hakkında uyarır. Çekin sağladığı, mevcut güncellemeleri sağlamak için hangi verilerin gerekli olduğu ve bu kontrolün nasıl devre dışı bırakılacağı hakkında daha fazla bilgi için lütfen <a href="%{more_info_url}">yapılandırma belgelerini</a> ziyaret edin.
 
     '
   text_notice_too_many_values_are_inperformant: 'Not: Her sayfada 100''den fazla öğe gösterildiğinde, sayfa yükleme süresi artabilir.'
-  text_own_membership_delete_confirmation: İzinlerinizden bazılarını veya tümünü kaldırmak üzeresiniz ve bundan sonra bu projeyi düzenleyemeyebilirsiniz. Devam etmek istediğine emin misin?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Plugin assets dizini yazılabilir
-  text_powered_by: "%{link} tarafından destekleniyor"
-  text_project_custom_field_html: 'Enterprise sürümü, projelerin özel alanları için şu ek eklentileri ekleyecektir: <br> <ul> <li><b>Bir proje portföy görünümü oluşturmak için Projeler için özel alanları Proje listenize ekleyin</b></li > </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Yalnızca küçük harfler (a-z), sayılar, tire ve alt tire kullanılabilir ve mutlaka küçük harfle başlamalıdır.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'İş paketine yeniden atama:'
   text_regexp_multiline: Regex (düzenli ifade) birden çok satırlı modda uygulanır. Örneğin, ^---\s+
@@ -7503,34 +7225,21 @@ tr:
   text_status_changed_by_changeset: Uygulanan Değişiklik listesi %{value}.
   text_table_difference_description: Bu tabloda tek %{entries} girdisi gösteriliyor. İki girdi arasındaki farkı görmek için, tablodaki ilgili alanların üzerindeki seçim kutularını işaretlemelisiniz. Seçiminizden sonra tablonun altındakı tuşa tıklayarak farkları görebilirsiniz.
   text_time_logged_by_changeset: Uygulanan Değişiklik listesi %{value}.
-  text_tip_work_package_begin_day: bu gün başlayan iş paketleri
-  text_tip_work_package_begin_end_day: bugün başlayıp biten iş paketleri
-  text_tip_work_package_end_day: bugün biten iş paketleri
-  text_type_no_workflow: Bu tür için tanımlanmış bir iş akışı yok
-  text_unallowed_characters: Yasaklı karakterler
   text_user_invited: Kullanıcı davet edildi ve kayıt bekliyor.
   text_user_wrote: "%{value} demiş ki:"
-  text_warn_on_leaving_unsaved: İş paketi bu sayfadan ayrıldığınızda kaybolabilecek kaydedilmemiş metinler içeriyor.
-  text_wiki_destroy_confirmation: Bu wiki'yi ve içeriğini silmek istediğinizden emin misiniz?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Çocuk sayfalarını ve tüm torunlarını sil
   text_wiki_page_destroy_question: Bu sayfada %{descendants} alt sayfaları özyinelemeli olarak mevcut. Ne yapmak istersiniz?
   text_wiki_page_nullify_children: Çocuk sayfalarını kök sayfalar olarak sakla
   text_wiki_page_reassign_children: Alt sayfaları bu üst sayfaya yeniden ata
-  text_work_package_added: "%{author} tarafından %{id} çalışma paketi bildirildi."
   text_work_package_category_destroy_assignments: Kategori ödevlerini kaldır
   text_work_package_category_destroy_question: Bu kategoriye bazı iş paketleri ( %{count}) atanmıştır. Ne yapmak istiyorsun?
   text_work_package_category_reassign_to: İş paketlerini bu kategoriye yeniden ata
-  text_work_package_updated: "%{id} iş paketi %{author} tarafından güncellendi."
   text_work_package_watcher_added: "%{id} iş paketine %{watcher_changer} tarafından izleyici olarak eklendiniz."
   text_work_package_watcher_removed: "%{id} iş paketinden, %{watcher_changer} tarafından izleyicilikten çıkarıldınız."
-  text_work_packages_destroy_confirmation: Seçilen çalışma paket(ler) ini silmek istediğinizden emin misiniz?
   text_work_packages_ref_in_commit_messages: İş paketlerini taahhüt mesajlarında referans ve sabitleme
-  text_workflow_edit: İş akışını düzenlemek için bir rol ve iş tipi seçin
   text_wrote: yazdı
-  text_zoom_in: Yakınlaştır
-  text_zoom_out: Uzaklaştır
   themes:
     dark: Koyu
     light: Açık
@@ -7551,7 +7260,6 @@ tr:
     show: Zaman aralığını göster
     start: başlangıç
   title_enterprise_upgrade: Daha fazla kullanıcının kilidini açmak için yükseltme.
-  title_remove_and_delete_user: Davet edilen kullanıcıyı projeden çıkarın ve onu silin.
   toggle_switch:
     label_off: Kapalı
     label_on: Açık
@@ -8208,7 +7916,6 @@ tr:
       no_results_title_text: Bu sürüme atanan iş paketi bulunmuyor.
       work_packages_in_archived_projects: Sürüm, hala bu sürüme atanmış iş paketleri olan arşivlenmiş projelerle paylaşılmakta. Bunlar sayılır, ancak bağlantılı görünümlerde gösterilmez.
   warning: Uyarı
-  warning_attachments_not_saved: "%{count} dosya (lar) kaydedilemedi."
   warning_bar:
     hostname_mismatch:
       text_html: 'Uygulamanız, ana makine adı ayarı <code>%{set_hostname}</code> olarak ayarlanmış, ancak istek bir <code>%{actual_hostname}</code> ana bilgisayar adı. Bu hatalarla sonuçlanacaktır! <a href="%{setting_path}"> Sistem ayarları </a> ''na gidin ve bunu düzeltmek için "Ana makine adı" ayarını değiştirin.
@@ -8223,7 +7930,6 @@ tr:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: 'Etkinleştirme e-postası süresi doldu. Sana yeni bir %{email} gönderdik. Hesabınızı etkinleştirmek için linki tıklayınız.
 
     '
@@ -8243,7 +7949,6 @@ tr:
     page_not_editable_index: İstenen sayfa mevcut değil (henüz). Tüm wiki sayfalarının dizinine yönlendirildiniz.
     print_hint: Bu, bu wiki sayfasının içeriğini herhangi bir gezinme çubuğu olmadan yazdıracaktır.
   wiki_menu_item_delete_not_permitted: Yalnızca wiki sayfasının wiki menü öğesi silinemez.
-  wiki_menu_item_for: Wikipage için menü öğesi " %{title} "
   wiki_menu_item_new_main_item_explanation: 'Sadece ana wiki menü öğesini silmektesiniz. Artık yeni bir ana öğenin oluşturulacağı bir wiki sayfası seçmelisiniz. Wiki''yi silmek için, wiki modülü proje yöneticileri tarafından devre dışı bırakılabilir.
 
     '

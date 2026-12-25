@@ -3146,11 +3146,9 @@ sl:
   button_add_item_above: Add value above
   button_add_item_below: Add value below
   button_add_member: Dodaj člana
-  button_add_menu_entry: Dodaj element v meni
   button_add_non_working_time: Time off
   button_add_sub_item: Add sub-item
   button_add_sub_value: Add sub-value
-  button_add_watcher: Dodaj spremljevalca
   button_all_filters: All filters
   button_annotate: Opomba
   button_apply: Potrdi
@@ -3164,12 +3162,10 @@ sl:
   button_change_password: Spremeni geslo
   button_check_all: Označi vse
   button_clear: Počisti
-  button_click_to_reveal: Klikni za razkritje
   button_close: Zapri
   button_collapse_all: Strni vse
   button_complete: Complete
   button_configure: Nastavi
-  button_configure_menu_entry: Konfigurirajte element meni
   button_confirm: Confirm
   button_continue: Nadaljuj
   button_copy: Kopiraj
@@ -3180,9 +3176,7 @@ sl:
   button_decline: Zavrni
   button_delete: Izbriši
   button_delete_item: Delete %{item}
-  button_delete_menu_entry: Izbriši element menija
   button_delete_permanently: Delete permanently
-  button_delete_watcher: Odstrani spremljevalca %{name}
   button_disable: Disable
   button_download: Prenesi
   button_download_item: Download %{item}
@@ -3195,10 +3189,7 @@ sl:
   button_enable: Enable
   button_expand_all: Razširi vse
   button_favorite: Add to favorites
-  button_filter: Filtriraj
   button_finish_setup: Finish setup
-  button_generate: Ustvari
-  button_list: Seznam
   button_lock: Zakleni
   button_login: Prijava
   button_manage_menu_entry: Konfigurirajte element meni
@@ -3208,7 +3199,6 @@ sl:
   button_next: Next
   button_print: Natisni
   button_publish: Make public
-  button_quote: Citiraj
   button_remove: Odstrani
   button_remove_member: Remove member
   button_remove_member_and_shares: Remove member and shares
@@ -3226,7 +3216,6 @@ sl:
   button_rollback: Povrni na to verzijo
   button_save: Shrani
   button_save_as: Shrani kot
-  button_save_back: Shrani in nazaj
   button_select: Select
   button_set_reminder: Set reminder
   button_show: Pokaži
@@ -3242,7 +3231,6 @@ sl:
   button_unwatch: Prenehaj slediti
   button_update: Posodobi
   button_upgrade: Nadgradi
-  button_upload: Naloži
   button_view: Ogled
   button_view_shared_work_packages: View shared work packages
   button_watch: Glej
@@ -3760,13 +3748,6 @@ sl:
       managed_heading: This user cannot be moved
       managed_title: User managed by LDAP
       title: User already in a department
-  description_active: Aktivno?
-  description_attachment_toggle: Prikaži/ skrij priloge
-  description_autocomplete: 'To polje uporablja samodejno dokončanje. Med tipkanjem naslova delovnega paketa boste prejeli seznam možnih kandidatov. Izberite enega s tipko puščice navzgor in puščice navzdol in jo izberite z zavihkom ali vnesite. Lahko pa neposredno vnesete številko delovnega paketa.
-
-    '
-  description_available_columns: Razpoložljivi stolpci
-  description_category_reassign: Izberite kategorijo
   description_choose_project: Projekti
   description_compare_changeset_from: Compare from changeset
   description_compare_changeset_to: Compare to changeset
@@ -3775,24 +3756,9 @@ sl:
   description_compare_version_from: Compare from version
   description_compare_version_to: Compare to version
   description_current_position: 'Vi ste tukaj:'
-  description_date_from: Vpišite datum začetka
-  description_date_to: Vstavi končni datum
-  description_enter_number: Vnesite število
-  description_enter_text: Vnesite besedilo
   description_filter: Filtriraj
-  description_filter_toggle: Prikaži/skrij vrstico filtrov
   description_message_content: Vsebina sporočila
   description_my_project: Ste član
-  description_notes: Opombe
-  description_parent_work_package: Straševski delovni paket
-  description_project_scope: Obseg iskanja
-  description_query_sort_criteria_attribute: Atribut razvrščanja
-  description_query_sort_criteria_direction: Razvrsti smer
-  description_search: Iskalno polje
-  description_select_work_package: Izberite delovni paket
-  description_selected_columns: Izbrani stolpci
-  description_sub_work_package: Pod delovni paket trenutno
-  description_toc_toggle: Prikaži / skrij kazalo
   description_wiki_subpages_reassign: Izberite novo nadrejeno stran
   direction: ltr
   doorkeeper:
@@ -3999,9 +3965,7 @@ sl:
       title: Enterprise Trial
   enumeration_activities: Dejavnosti spremljanja časa
   enumeration_caption_order_changed: Order successfully changed.
-  enumeration_could_not_be_moved: Enumeration could not be moved.
   enumeration_default_value_caption: Making this %{model} the default will override the previous default %{model}.
-  enumeration_reported_project_statuses: Reported status
   enumeration_work_package_priorities: Prednostne naloge delovnega paketa
   error_attribute_not_highlightable: 'Atribut(i) niso označljivi: %{attributes}'
   error_auth_source_sso_failed: Enkratna prijava (SSO) za uporabnika '%{value}' ni uspela
@@ -4019,28 +3983,19 @@ sl:
   error_can_not_remove_type_from_project: Unable to remove "%{name}" from project "%{project}" because it's still in use by %{work_packages_link}
   error_can_not_reopen_work_package_on_closed_version: Delovnega paketa, dodeljenega zaprti različici, ni mogoče ponovno odpreti
   error_can_not_unarchive_project: 'Tega projekta ni mogoče dearhivirati: %{errors}'
-  error_check_user_and_role: Izberite uporabnika in vlogo.
   error_code: Napaka %{code}
-  error_color_could_not_be_saved: Barve ni mogoče shraniti
   error_cookie_missing: Piškotek OpenProject manjka. Prepričajte se, da so piškotki omogočeni, saj ta aplikacija ne bo pravilno delovala brez.
-  error_custom_option_not_found: Možnost ne obstaja.
   error_enterprise_activation_user_limit: Vašega računa ni bilo mogoče aktivirati (dosežena uporabniška omejitev). Če želite dobiti dostop, se obrnite na skrbnika.
   error_enterprise_plan_needed: You need the %{plan} enterprise plan to perform this action.
-  error_enterprise_token_invalid_domain: The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected}).
   error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: Izbris tega vnosa ni bilo mogoče.
   error_in_dependent: 'Napaka pri spremembi odvisnega predmeta: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
   error_in_new_dependent: 'Error attempting to create dependent object: %{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: The item cannot be moved to the requested position. Please reload the page and try again.
-  error_invalid_selected_value: Neveljavna izbrana vrednost.
   error_journal_attribute_not_present: Dnevnik ne vsebuje atributa %{attribute}.
-  error_menu_item_not_created: Elementa v meniju ni bilo mogoče dodati
-  error_menu_item_not_saved: Datoteke ni mogoče shraniti
   error_migrations_are_pending: Vaša namestitev OpenProject ima čakajoče selitve baze podatkov. Verjetno ste zamudili izvajanje migracij ob zadnji nadgradnji. Preverite vodnik za nadgradnjo, da pravilno nadgradite namestitev.
   error_migrations_visit_upgrade_guides: Obiščite našo dokumentacijo z navodili za nadgradnjo
   error_must_be_project_member: mora biti član projekta
-  error_no_default_work_package_status: Ni definirano privzetega stanja delovnega paketa/ zahtevka. Preverite konfiguracijo (pojdite na "Administracija -> Stanje zahtevka/ delovnega paketa").
-  error_no_type_in_project: Noben tip ni povezan s tem projektom. Prosimo preverite nastavitve projekta.
   error_omniauth_invalid_auth: Avtentikacija ni uspela. Za pomoč se obrnite na skrbnika.
   error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
   error_omniauth_registration_timed_out: Registracija preko zunanjega avtentikacijskega ponudnika je potekla. Prosimo poskusite ponovno.
@@ -4064,7 +4019,6 @@ sl:
 
     '
   error_work_package_id_not_found: The work package was not found.
-  error_work_package_not_found_in_project: Delovnega paketa/ zahtevka ni bilo mogoče najti ali ne spada v ta projekt
   error_workflow_copy_source: Prosimo izberite tip ali vlogo izvora
   error_workflow_copy_target: Prosimo izberite ciljne tip(e) in vlog(e)
   errors:
@@ -4391,11 +4345,9 @@ sl:
       started_html: Started %{time}
       view_work_package: View %{id}
       with_accepted_solution: With accepted solution
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: Ne
   general_text_Yes: Da
   general_text_false: Napačno
@@ -4433,8 +4385,6 @@ sl:
       user_count: User count
     users:
       no_results_title_text: V tej skupini trenutno ni uporabnikov.
-  gui_validation_error: 1 napaka
-  gui_validation_error_plural: "%{count} errors"
   header:
     project_select_component:
       all_projects: All projects
@@ -4657,22 +4607,15 @@ sl:
       time_entry_activity: a non-visible activity
       version: a non-visible version
       work_package: a non-visible work package
-  label_accessibility: Dostopnost
   label_account: Račun
   label_actions: Akcije
   label_activate_user: Aktivirajte uporabnika
   label_active: Aktivno
-  label_active_in_new_projects: Aktivno v novih projektih
   label_activity: Aktivnost
-  label_add_another_file: Dodaj še eno datoteko
   label_add_column: Add columns
-  label_add_columns: Dodajte izbrane stolpce
   label_add_edit_translations: Dodajanje novih prevodov
-  label_add_note: Dodaj opombo
   label_add_project: Add project
   label_add_projects: Add projects
-  label_add_related_work_packages: Dodajte povezane delovne pakete
-  label_add_subtask: Dodaj podrejeno nalogo
   label_added: Dodano
   label_added_by: Added by %{author}
   label_added_by_on: Added by %{author} on %{date}
@@ -4685,36 +4628,21 @@ sl:
   label_ago: pred dnevi
   label_all: vsi
   label_all_open_wps: Vse odprto
-  label_all_time: Ves čas
   label_all_uppercase: All
-  label_all_words: Vse besede
-  label_always_visible: Stalno prikazano
-  label_angular: AngularJS
   label_announcement: Objava
-  label_api_access_key: API dostopni ključ
-  label_api_access_key_created_on: Atom dostopni ključ narejen %{value} nazaj
   label_api_access_key_type: API
   label_api_doc: API dokumentacija
-  label_app_modules: "%{app_title} modules"
   label_applied_status: Uveljavljeno stanje
-  label_archive_project: Arhivirani projekti
   label_ascending: Naraščajoče
-  label_assigned_to_me_work_packages: Delovni paketi, ki so mi bili dodeljeni
-  label_associated_revisions: Povezane revizije
   label_attachment_plural: Priponka
   label_attribute: Atribut
   label_attribute_expand_text: The complete text for '%{attribute}'
-  label_attribute_plural: Atributi
   label_authentication: Avtentikacija
   label_auto_option: "(auto)"
   label_available_custom_fields_projects: Available custom fields projects
   label_available_global_roles: Available global roles
   label_available_project_attributes: Available project attributes
-  label_available_project_forums: Razpoložljivi forumi
   label_available_project_repositories: Razpoložljiva odlagališča
-  label_available_project_versions: Razpoložljiva različica
-  label_available_project_work_package_categories: Razpoložljive kategorije delovnih paketov
-  label_available_project_work_package_types: Razpoložljive vrste delovnih paketov
   label_available_projects: Available projects
   label_backtrace: Backtrace
   label_backup: Varnostna kopija
@@ -4722,47 +4650,34 @@ sl:
   label_between: med
   label_blocked_by: blokirano od
   label_blocks: Bloki
-  label_blog: Blog
-  label_board_plural: Table
   label_boolean: Logika
   label_boolean_false: is no
   label_boolean_true: is yes
   label_branch: Podružnica
-  label_browse: Brskanje
   label_builtin: Built-in
   label_bulk_edit_selected_work_packages: Skupno urejanje izbranih delovnih paketov
   label_bundled: "(V paketu)"
   label_calculated_value: Calculated value
   label_calendar: Koledar
-  label_calendar_show: Prikaži koleddar
   label_calendar_subscriptions: Calendar subscriptions
   label_calendars_and_dates: Calendars and dates
   label_change_parent: Zamenjaj nadrejenega
   label_change_password: Change password
   label_change_plural: Spremembe
   label_change_properties: Sprememba lastnosti
-  label_change_status: Spremeni status
   label_change_status_of_user: 'Spremeni status #{username}'
-  label_change_view_all: Poglej vse spremembe
   label_changes_details: Podrobnosti vseh sprememb
   label_changeset_id: Zapis sprememb ID
   label_changeset_plural: Zapisi sprememb
   label_changeset_versions: Changeset versions
-  label_check_uncheck_all_in_column: Označite / počistite vse v stolpcu
-  label_check_uncheck_all_in_row: Potrdite / počistite vse vrstice
   label_checked: Označeno
-  label_child_element: Podrejeni elementi
-  label_choices: Choices
   label_close_versions: Zapri dokončane različice
   label_closed: zaprto
   label_closed_work_packages: Zaprto
-  label_collapse: Strni
   label_collapsed_click_to_show: Strnjeno. Kliknite za prikaz
   label_color_plural: Barve
   label_columns: Stolpci
-  label_comment_add: Dodaj komentar
   label_comment_added: Komentar dodan
-  label_comment_delete: Izbriši komentarje
   label_comment_plural: Komentarji
   label_commits_per_author: Storitve na avtorja
   label_commits_per_month: Storitve na mesec
@@ -4770,7 +4685,6 @@ sl:
   label_committed_link: committed revision %{revision_identifier}
   label_completed: Zaključeno
   label_configuration: konfiguracija
-  label_confirmation: Potrditev
   label_consent_settings: User consent
   label_constant_plural: Constants
   label_contains: vsebuje
@@ -4779,9 +4693,6 @@ sl:
   label_continues_into_next_year: continues into next year
   label_copied: Kopirano
   label_copy_project: Kopiraj projekt
-  label_copy_same_as_target: Enako kot cilj
-  label_copy_source: Vir
-  label_copy_target: Cilj
   label_copy_workflow_from: Kopiraj potek dela iz
   label_copy_workflow_from_role: Copy to other roles
   label_core_build: Core build
@@ -4789,7 +4700,6 @@ sl:
   label_created_by: Created by %{user}
   label_criteria: Criteria
   label_current_status: Trenutno stanje
-  label_current_version: Trenutna različica
   label_custom_comment: "%{name} comment"
   label_custom_export_cover: Cover background
   label_custom_export_cover_text_color: Text color for cover background
@@ -4801,35 +4711,25 @@ sl:
   label_custom_export_font_regular: Regular
   label_custom_export_footer: Footer image
   label_custom_export_logo: Logo
-  label_custom_favicon: Prilagodi favicon
   label_custom_field_add_no_form: Add this field to a form
-  label_custom_field_default_type: Prazen tip
   label_custom_field_new: Novo polje po meri
   label_custom_field_plural: Polja po meri
   label_custom_field_values_all: All custom fields
   label_custom_field_values_customizable: Customizable in this project
   label_custom_field_values_customized: Customized in this project
   label_custom_field_values_uniform: Same values in all projects
-  label_custom_pdf_export_settings: Custom PDF export settings
   label_custom_style: Oblika
   label_custom_style_description: Choose how OpenProject looks to you with themes, select your default colors to use in the app and how exports look like.
-  label_custom_touch_icon: Ikona za dotik po meri
   label_custom_value_no_longer_available: "(Value no longer available)"
-  label_dashboard: Nadzorna plošča
   label_database_version: PostgreSQL verzija
   label_date: Datum
   label_date_and_time: Datum in ura
   label_date_and_time_formats: Date and time formats
-  label_date_from: Od
   label_date_from_to: Od %{start} do %{end}
-  label_date_to: Do/za
   label_dates: Datumi
   label_day: Dan
   label_day_plural: dnevi
   label_default: Privzeto
-  label_defaults: Defaults
-  label_delete: Izbriši
-  label_delete_project: Brisanje projekta
   label_delete_user: Brisanje uporabnika
   label_deleted: Izbrisano
   label_deleted_category: "(deleted category)"
@@ -4852,12 +4752,6 @@ sl:
   label_digital_accessibility: Digital accessibility (DE)
   label_disabled: Onemogočeno
   label_disabled_uppercase: Disabled
-  label_display: Prikaz
-  label_display_per_page: 'Na stran: %{value}'
-  label_display_used_statuses_only: Prikaže samo stanja, ki jih uporablja ta vrsta
-  label_download: "%{count} prenos"
-  label_download_plural: "%{count} prenosov"
-  label_downloads_abbr: D/L
   label_duplicate: Podvoji
   label_duplicated_by: Podvojeno z
   label_duplicates: dvojniki
@@ -4865,46 +4759,29 @@ sl:
   label_edit_x: 'Uredi: %{x}'
   label_empty_element: "(prazno)"
   label_enable_multi_select: Preklopite na več selekcijo
-  label_enabled_project_activities: Omogočene dejavnosti sledenja času
-  label_enabled_project_custom_fields: Omogočena polja po meri
-  label_enabled_project_modules: Omogočeni moduli
   label_end_date: Finish date
-  label_end_to_end: konec koncev
-  label_end_to_start: konec za začetek
   label_enterprise: Podjetje
   label_enterprise_active_users: "%{current} /%{limit} rezervirani aktivni uporabniki"
   label_enterprise_edition: Enterprise edition
   label_enterprise_support: Enterprise support
   label_enumeration_new: Nova naštevalna vrednost
-  label_enumeration_value: Številčna vrednost
-  label_enumerations: Seznami
-  label_environment: Okolje
   label_equals: je
   label_equals_with_descendants: is any with descendants
   label_estimates_and_progress: Estimates and progress
   label_everywhere: Povsod
   label_example: Primer
-  label_expand: Razširi
   label_expanded_click_to_collapse: Razširjeno. Kliknite, če želite strniti
   label_experimental: Experimental
   label_export_plural: Exports
   label_export_to: 'Na razpolago tudi v:'
   label_external_links: External links
-  label_f_hour: "%{value} ura"
   label_f_hour_plural: "%{value} ur"
   label_favorite: Favorite
-  label_feed_plural: Viri
-  label_feeds_access_key: RSS dostopni ključ
-  label_feeds_access_key_created_on: RSS dostopni ključ narejen pred %{value}
-  label_feeds_access_key_type: RSS
   label_file: File
-  label_file_plural: Datoteke
-  label_filter: Filtri
   label_filter_add: Dodaj filter
   label_filter_any_name_attribute: Name attributes
   label_filter_by_column: Filter by %{column}
   label_filter_plural: Filtri
-  label_filters_toggle: Prikaži/skrij filter
   label_float: Lebdeti
   label_folder: Mapa
   label_follows: Sledi
@@ -4912,14 +4789,9 @@ sl:
   label_formula: Formula
   label_forum_new: Nov forum
   label_forum_plural: Forumi
-  label_forum_sticky: Lepljivo
-  label_forums_locked: Zaklenjeno
   label_function_plural: Functions
-  label_gantt_chart: Gantogram
   label_gantt_chart_plural: Gantt charts
   label_general: Splošno
-  label_generate_key: Ustvari ključ
-  label_git_path: Pot do datoteke ali mape
   label_global: Globalno
   label_global_modules: Global modules
   label_global_roles: Global roles
@@ -4933,22 +4805,12 @@ sl:
   label_group_new: Nova skupina
   label_group_plural: Skupine
   label_help: Pomoč
-  label_here: Tukaj
-  label_hide: Skrij
   label_hierarchy: Hierarhija
   label_hierarchy_leaf: Hierarhični list
   label_history: Zgodovina
   label_home: Domov
   label_i_am_member: I am member
-  label_ical_access_key_description: iCalendar token "%{token_name}" for "%{calendar_name}" in "%{project_name}"
-  label_ical_access_key_generation_hint: Automatically generated when subscribing to a calendar.
-  label_ical_access_key_latest: latest
-  label_ical_access_key_not_present: iCalendar token(s) not present.
-  label_ical_access_key_revoke: Prekliči
-  label_ical_access_key_type: iCalendar
   label_identifier: Identifiers
-  label_ifc_model_plural: Ifc Models
-  label_ifc_viewer: Ifc Viewer
   label_import: Uvozi
   label_in: v
   label_in_less_than: v manj kot
@@ -4959,7 +4821,6 @@ sl:
   label_includes: Vsebuje
   label_incoming_emails: Prihajajoča e-pošta
   label_incomplete: Incomplete
-  label_index_by_date: Razvrsti po datumu
   label_index_by_title: Razvrsti po naslovu
   label_information: Informacije
   label_information_plural: Informacije
@@ -4972,28 +4833,16 @@ sl:
   label_internal: Notranji
   label_introduction_video: Getting started video
   label_invalid_file_type: This file type is not supported.
-  label_invitation: Povabilo
   label_invite_user: Povabi uporabnika
   label_jira_import: Jira Migrator
   label_journal: Dnevnik
-  label_journal_diff: Opisna Primerjava
-  label_jump_to_a_project: Skoči na projekt...
   label_keyword_plural: Ključne besede
   label_label_plural: Labels
-  label_language: Jezik
   label_languages: Languages
-  label_last_activity: Zadnja aktivnost
   label_last_change_on: Zadnje spremembe
-  label_last_changes: zadnjih %{count} sprememb
-  label_last_login: Zadnja prijava
-  label_last_month: prejšnji mesec
-  label_last_n_days: zadnjih %{count} dni
   label_last_week: prejšnji teden
-  label_latest_revision: Zadnja revizija
-  label_latest_revision_plural: Zadnje revizije
   label_ldap_auth_source_new: New LDAP connection
   label_ldap_auth_source_plural: LDAP connections
-  label_ldap_authentication: LDAP avtentikacija
   label_learn_more: Več o tem
   label_less_or_equal: "<="
   label_less_than_ago: pred manj kot nekaj dnevi
@@ -5005,7 +4854,6 @@ sl:
   label_locale_based: Use default for user locale
   label_lock_user: Zakleni uporabnika
   label_locked: zaklenjeno
-  label_logged_as: Prijavljen(a) kot
   label_login: Prijava
   label_logout: Odjava
   label_main_menu: Stranski meni
@@ -5015,16 +4863,12 @@ sl:
   label_managed_repositories_vendor: Upravljana %{vendor} skladišča
   label_mapping_for: 'Mapping for: %{attribute}'
   label_markdown_version: Markdown version
-  label_max_size: Največja velikost
   label_me: jaz
   label_member_all_admin: "(Vse vloge zaradi statusa skrbnika)"
-  label_member_new: Nov član
   label_member_of_group: Member of group
   label_member_of_project: Member of project
   label_member_plural: Člani
-  label_membership_added: Član dodan
   label_membership_plural: Memberships
-  label_membership_updated: Član posodobljen
   label_menu: Menu
   label_menu_badge:
     alpha: alpha
@@ -5034,29 +4878,18 @@ sl:
   label_message: Sporočilo
   label_message_last: Zadnje sporočilo
   label_message_plural: Sporočila
-  label_message_posted: Sporočilo izbrisano
   label_minute_plural: minute
-  label_missing_api_access_key: Manjkajoč API dostopni ključ
-  label_missing_feeds_access_key: Manjkajoč RSS dostopni ključ
   label_missing_or_hidden_custom_option: "(missing value or lacking permissions to access)"
-  label_modification: "%{count} spremembe"
   label_modified: Urejeno
   label_module_plural: Moduli
-  label_modules: Moduli
-  label_modules_and_plugins: Moduli in vtičniki
   label_month: Mesec
-  label_months_from: mesecev od
   label_more: več
   label_more_information: Več informacij
   label_more_than_ago: pred več kot nekaj dnevi
   label_move_column_left: Premakni stolpec v levo
   label_move_column_right: Premakni stolpec v desno
-  label_move_work_package: Prestavi delovni paket
   label_my_account: Account settings
-  label_my_account_data: Podatki mojega računa
   label_my_activity: My activity
-  label_my_avatar: My avatar
-  label_my_queries: Moje poizvedbe po meri
   label_my_security: Security
   label_my_time: My time
   label_name: Ime
@@ -5064,14 +4897,10 @@ sl:
   label_new: Novo
   label_new_features: 'Nove funkcije:'
   label_new_statuses_allowed: Dovoljeni so novi statusi
-  label_news_added: Dodane novice
-  label_news_comment_added: Komentar dodan novici
   label_news_edit: Uredi novico
-  label_news_latest: Zadnje novice
   label_news_new: Dodaj novico
   label_news_plural: Novice
   label_news_singular: Novice
-  label_news_view_all: Poglej vse novice
   label_next: Naprej
   label_next_day: Next day
   label_next_month: Next month
@@ -5087,8 +4916,6 @@ sl:
   label_no_time: No time tracked
   label_nobody: nihče
   label_non_working_days: Availability calendar
-  label_non_working_days_summary: Summary
-  label_non_working_days_with_count: Non-working days (%{count})
   label_non_working_times_summary: "%{year} summary"
   label_non_working_times_with_count: "%{year} time off (%{count})"
   label_none: brez
@@ -5104,7 +4931,6 @@ sl:
   label_open: odpri
   label_open_menu: Odpri meni
   label_open_work_packages: open (to-do + in progress)
-  label_open_work_packages_plural: odpri
   label_openproject_website: Spletno mesto OpenProject
   label_operator_all: is not empty
   label_operator_equals_all: is (AND)
@@ -5112,7 +4938,6 @@ sl:
   label_operator_none: is empty
   label_operator_plural: Operators
   label_operator_shared_with_user_any: katerikoli
-  label_optional_description: Opis
   label_options: Možnosti
   label_other: Drugo
   label_overall_activity: Celotna aktivnost
@@ -5131,24 +4956,19 @@ sl:
   label_password_rule_special: Posebni znaki
   label_password_rule_uppercase: Velika črka
   label_past: Past
-  label_path_encoding: Kodiranje poti
   label_people: Ljudje
   label_per_page: 'Na stran:'
   label_percent_complete: "% Complete"
   label_permissions: Dovoljenja
   label_permissions_report: Poročilo o dovoljenjih
-  label_personalize_page: Prilagodite to stran
   label_placeholder_user_new: Nov nadomestni uporabnik
   label_placeholder_user_plural: Nadomestni uporabniki
-  label_planning: Načrtovanje
-  label_please_login: Prosimo, prijavite se
   label_plugins: Vtičniki
   label_portfolio: Portfolio
   label_portfolio_new: New portfolio
   label_portfolio_plural: Portfolios
   label_precedes: predhodniki
   label_preferences: Prednosti
-  label_preview: Predogled
   label_preview_not_available: Preview not available
   label_previous: Predhodnji
   label_previous_day: Previous day
@@ -5169,62 +4989,39 @@ sl:
   label_project_attribute_manage_link: Manage project attributes
   label_project_attribute_plural: Project attributes
   label_project_attributes_plural: Project attributes
-  label_project_attributes_settings: Project attributes settings
   label_project_copy_notifications: Med kopijo projekta pošljite obvestila po e-pošti
-  label_project_count: Skupno število projektov
-  label_project_custom_field_plural: Project attributes
-  label_project_default_type: 'Dovoli prazen tip
-
-    '
-  label_project_hide_details: Skrij podrobnosti projekta
   label_project_hierarchy: Struktura projekta
-  label_project_identifier: Project identifier
   label_project_initiation_export_pdf: Export %{project_creation_name} as PDF
-  label_project_latest: Zadnji projekti
   label_project_life_cycle: Project life cycle
   label_project_list_plural: Project lists
   label_project_mappings: Projekti
   label_project_new: Nov projekt
   label_project_plural: Projekti
   label_project_settings: Nastavitve projekta
-  label_project_show_details: Prikaži podrobnosti projekta
   label_project_storage_plural: File storages
   label_project_storage_project_folder: 'File storages: Project folders'
   label_project_view_all: Prikaži vse projekte
   label_projects_disk_usage_information: "%{count} projects using %{used_disk_space} disk space"
   label_projects_menu: Projekti
-  label_public_projects: Javni projekti
   label_punctuation: Punctuation
-  label_query_new: Nova poizvedba
-  label_query_plural: Poizvedbe po meri
-  label_read: Branje ...
   label_read_documentation: Read documentation
   label_register: Ustvarite nov račun
-  label_register_with_developer: Registrirajte se kot razvijalec
-  label_registered_on: Registriran
   label_related_work_packages: Soroden zahtevek/delovni paket
   label_relates: povezan z
   label_relates_to: povezan z
   label_relation_actions: Relation actions
   label_relation_delete: Izbriši povezavo
   label_relation_edit: Edit relation
-  label_relation_new: Nova povezava
   label_release_notes: Opombe ob izdaji
   label_remaining_work: Remaining work
   label_remove_column: Odstrani stolpec
-  label_remove_columns: Odstranite izbrane stolpce
   label_renamed: Preimenuj
   label_reply_plural: Odgovori
-  label_report: Poročilo
   label_report_bug: Prijavite napako
   label_report_plural: Poročila
   label_reported_work_packages: Prijavljeni delovni paketi/ zahtevki
-  label_reporting: Poročanje
-  label_reporting_plural: Poročanja
   label_repository: Repozitorij
   label_repository_plural: Repozitoriji
-  label_repository_remove: Remove repository
-  label_repository_root: Izvor/koren repozitorija
   label_request_submission: Request submission
   label_required: Zahtevano
   label_required_disk_storage: Potrebna kapaciteta diska
@@ -5236,8 +5033,6 @@ sl:
   label_revision_plural: Revizije
   label_roadmap: Načrt
   label_roadmap_due_in: Do %{value}
-  label_roadmap_edit: Urejanje načrta %{name}
-  label_roadmap_no_work_packages: Za to različico ni delovnih paketov
   label_roadmap_overdue: "%{value} pozen"
   label_role_and_permissions: Vloge in dovoljenja
   label_role_grantable: Grantable role
@@ -5247,7 +5042,6 @@ sl:
   label_role_search: Dodelite vlogo novim članom
   label_role_type: Vrsta
   label_schedule_and_availability: Schedule and availability
-  label_scm: SCM
   label_scroll_left: Scroll left
   label_scroll_right: Scroll right
   label_search: Išči
@@ -5276,8 +5070,6 @@ sl:
   label_sorted_by: Razporejeno po %{value}
   label_spent_time: Porabljen čas
   label_stack: Stack
-  label_start_to_end: od začetka do konca
-  label_start_to_start: od začetka do začetka
   label_starts_with: starts with
   label_statistics: Statistika
   label_status: Stanje
@@ -5292,23 +5084,17 @@ sl:
   label_subproject: Podprojekt
   label_subproject_add: Add subproject
   label_subproject_plural: Podprojekti
-  label_subtask_plural: Podnaloge
   label_summary: Povzetek
   label_system: Sistem
   label_system_or_language_default: Use system or language based default
   label_system_settings: Sistemske nastavitve
-  label_system_storage: Podatki o shranjevanju
   label_table_of_contents: Kazalo vsebine
   label_tag: Oznaka
-  label_team_planner: Team Planner
   label_template: Template
   label_templates: Templates
   label_text: Dolgo besedilo
-  label_this_month: Ta mesec
   label_this_week: ta teden
-  label_this_year: to leto
   label_time: Čas
-  label_time_entry_activity_plural: Spent time activities
   label_time_entry_plural: Porabljen čas
   label_timer_since: Started at %{time}
   label_title: Naslov
@@ -5318,7 +5104,6 @@ sl:
   label_today_as_due_date: Select today as finish date.
   label_today_as_start_date: Select today as start date.
   label_today_capitalized: Danes
-  label_token_version: Token Version
   label_top_menu: Zgornji meni
   label_topic_plural: Teme
   label_total: Skupno
@@ -5327,14 +5112,10 @@ sl:
   label_total_user_non_working_times: Personal non-working days
   label_type_new: Nov tip
   label_type_plural: Tipi
-  label_ui: Uporabniški vmesnik
   label_upcoming: Upcoming
   label_updated_time: Posodobljeno %{value} nazaj
-  label_updated_time_at: "%{author}%{age}"
   label_updated_time_by: Posodobil %{author} %{age} nazaj
   label_upgrade_guides: Nadgradite vodnike
-  label_used_by: Uporabil
-  label_used_by_types: Uporablja se po vrstah
   label_used_in_projects: Uporablja se pri projektih
   label_user_activity_html: "%{value}'s activity"
   label_user_and_permission: Users and permissions
@@ -5364,47 +5145,29 @@ sl:
   label_view_all_revisions: Poglej vse revizije
   label_view_diff: Preglej razlike
   label_view_mode_switcher: Change view
-  label_view_revisions: Poglej revizije
-  label_view_x: 'View: %{x}'
-  label_watched_work_packages: Ogledani delovni paket
   label_week: Teden
   label_weighted_item_list: Weighted list
   label_what_is_this: Kaj je to?
   label_widget_new: New widget
-  label_wiki_content_added: Wiki stran dodana
-  label_wiki_content_updated: Wiki stran posodobljena
   label_wiki_dont_show_menu_item: Ne prikaži te strani wikija v navigaciji po projektu
-  label_wiki_edit: Urejanje Wiki
   label_wiki_edit_plural: Wiki ureditve
-  label_wiki_navigation: Wiki navigacija
-  label_wiki_page_attachments: Priloge na strani Wiki
   label_wiki_page_id: Wiki stran ID
   label_wiki_page_plural: Wiki strani
   label_wiki_page_versions: Wiki page versions
-  label_wiki_show_index_page_link: Pokaži postavko podmenija „Vsebina“
   label_wiki_show_menu_item: Prikaži kot element v meniju navigacija projekta
-  label_wiki_show_new_page_link: Pokaži element v podmeniju »Ustvari novo podrejeno stran«
-  label_wiki_start: Začetna stran
   label_wiki_toc: Kazalo vsebine
   label_wiki_toc_empty: 'Kazalo je prazno, ni naslovov. '
   label_with_criteria: With criteria
   label_without_criteria: Without criteria
   label_work: Work
   label_work_package: Delovni paket
-  label_work_package_attachments: Priloge delovnega paketa
   label_work_package_category_new: Nova kategorija
   label_work_package_category_plural: Kategorije delovnih paketov
   label_work_package_comments: Work package comments
-  label_work_package_edit: Edit work package %{name}
-  label_work_package_hierarchy: Hierarhija delovnega paketa
   label_work_package_new: Nov delovni paket
   label_work_package_plural: Delovni paketi
   label_work_package_status_new: Novo stanje
-  label_work_package_status_plural: Status delovnega paketa
-  label_work_package_tracking: Sledenje delovnega paketa
   label_work_package_types: Vrsta delovnega paketa
-  label_work_package_view_all: Oglejte si vse delovne pakete
-  label_workflow: Potek dela
   label_workflow_copy: Copy workflow
   label_workflow_plural: Potek dela
   label_workflow_summary: Workflow summary
@@ -5556,7 +5319,6 @@ sl:
       failure: 'The modified list cannot be saved: %{errors}'
       success: The modified list has been saved
   macro_execution_error: Napaka pri izvajanju makre %{macro_name}
-  macro_unavailable: Makra %{macro_name} ne more biti prikazana
   macro_unknown: Unknown or unsupported macro.
   macros:
     create_work_package_link:
@@ -5667,12 +5429,10 @@ sl:
   mail_body_backup_ready_incomplete: '%{file_count} could not be read and were excluded from this backup. The downloaded archive is named with an "-incomplete" suffix to indicate it is missing some attachments.
 
     '
-  mail_body_backup_token_info: Prejšnji žeton ni več veljaven.
   mail_body_backup_token_reset_admin_info: Žeton za uporabnika '%{user}' je ponastavljen.
   mail_body_backup_token_reset_user_info: Vaš žeton je ponastavljen.
   mail_body_backup_token_warning: Če to niste bili vi, se takoj prijavite v OpenProject in ponovno ponastavite.
   mail_body_backup_waiting_period: Novi žeton bo omogočen v %{hours} urah.
-  mail_body_group_reminder: '%{count} delovni paketi, ki so dodeljeni skupini "%{group}" bodo zapadli v naslednjih %{days} dneh:'
   mail_body_incoming_email_error: The email you sent to OpenProject could not be processed.
   mail_body_incoming_email_error_in_reply_to: At %{received_at} %{from_email} wrote
   mail_body_incoming_email_error_logs: Logs
@@ -5687,7 +5447,6 @@ sl:
     <br />
     If you have any further questions, consult our documentation (%{documentation_link}) or contact your administrator.
   mail_body_register_user: Dragi %{name},
-  mail_body_reminder: "%{count} delovni paketi, ki so vam dodeljeni bodo zapadli v naslednjih dneh: %{days}"
   mail_body_wiki_page_added: "%{author} je dodal '%{id}' stran wiki."
   mail_body_wiki_page_updated: "%{author} je posodobil '%{id}' stran wiki."
   mail_member_added_project:
@@ -6050,8 +5809,6 @@ sl:
   noscript_learn_more: Več o tem
   note: Opomba
   note_password_login_disabled_link: Password login has been disabled through a [configuration setting](configuration_url).
-  nothing_to_preview: Ničesar za predogled
-  notice_accessibility_mode: Način dostopa lahko omogočite v vašem [account settings](url).
   notice_account_activated: Vaš račun je bil aktiviran. Sedaj se lahko prijavite.
   notice_account_already_activated: Račun je že bil aktiviran.
   notice_account_invalid_credentials: Napačno uporabniško ime ali geslo
@@ -6066,7 +5823,6 @@ sl:
   notice_account_pending: Vaš račun je bil ustvarjen in čaka na potrditev s strani administratorja.
   notice_account_register_done: Račun je bil uspešno ustvarjen. Če želite aktivirati svoj račun, kliknite povezavo, ki vam je bila poslana po e-pošti.
   notice_account_registered_and_logged_in: Dobrodošli, vaš račun je aktiviran. Zdaj ste prijavljeni.
-  notice_account_unknown_email: Neznan uporabnik.
   notice_account_update_failed: Nastavitve računa ni bilo mogoče shraniti. Oglejte si stran vašega računa.
   notice_account_updated: Račun je bil uspešno posodobljen.
   notice_account_wrong_password: Napačno geslo
@@ -6083,8 +5839,6 @@ sl:
   notice_deletion_scheduled: Izbris je načrtovan in izveden asinhrono.
   notice_email_error: Napaka se je pojavila med pošiljanjem e-sporočila (%{value})
   notice_email_sent: E-sporočilo je bilo poslano %{value}
-  notice_failed_to_save_members: 'Shranjevanje uporabnika(ov) ni uspelo: %{errors}.'
-  notice_failed_to_save_work_packages: "%{count} delovnih paketov  ni bilo mogoče shraniti na %{total} izbranih: %{ids}"
   notice_file_not_found: Stran na katero se želite povezati ne obstaja ali pa je bila umaknjena.
   notice_forced_logout: Avtomatično ste bili izpisani po %{ttl_time} neaktivnih minutah.
   notice_internal_server_error: Napaka se je pojavila na strani do katere ste želeli dostopati. Če imate še vedno težave, se za pomoč obrnite na skrbnika %{app_title}
@@ -6096,7 +5850,6 @@ sl:
   notice_locking_conflict_warning: This page has been updated by someone else. To not lose your edits, copy them locally and reload to view the updated version.
   notice_logged_out: Odjavili ste se.
   notice_member_added: Projektu je bil dodan %{name}.
-  notice_member_deleted: "%{user} je bil odstranjen in izbrisan iz projekta."
   notice_member_removed: Iz projekta je bil odstranjen %{user}
   notice_members_added: Projektu je bilo dodano %{number} uporabnikov.
   notice_no_principals_found: Ni najdenih rezultatov.
@@ -6110,7 +5863,6 @@ sl:
   notice_principals_found_single: |-
     Najden je en rezultat.
     Pritisnite tab, da ga prikaže.
-  notice_project_not_deleted: Projekt ni bil izbrisan.
   notice_project_not_found: Project not found.
   notice_requires_enterprise_token: Enterprise token missing or doesn't allow access to this page.
   notice_smtp_address_unsafe_env_hint: SMTP address %{address} is not safe. Please add it to the whitelist using the %{env_name} environment variable.
@@ -6609,7 +6361,6 @@ sl:
       archived: Archived portfolios
       favorited: Favorite portfolios
       my: My portfolios
-  present_access_key_value: 'Vaš %{key_name} je: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -7207,7 +6958,6 @@ sl:
   scheduling:
     automatic: set to Automatic
     manual: set to Manual
-  search_input_placeholder: Iskanje...
   setting_accessibility_mode_for_anonymous: Omogoči način dostopa za anonimne uporabnike
   setting_activity_days_default: Dnevi prikazani na aktivnosti projekta
   setting_after_first_login_redirect_url: First login redirect
@@ -7821,15 +7571,11 @@ sl:
     array:
       sentence_connector: in
       skip_last_comma: Napačno
-  text_access_token_hint: Žetoni dostopa vam omogočajo, da zunanjim aplikacijam omogočite dostop do virov v OpenProjectu.
   text_analyze: 'Nadaljnja analiza: %{subject}'
   text_are_you_sure: Ste prepričani?
-  text_are_you_sure_continue: Are you sure you want to continue?
-  text_are_you_sure_with_children: Izbrišite delovni paket in vse njegove podrejene delovne pakete?
   text_are_you_sure_with_project_custom_fields: Deleting this attribute will also delete its values in all projects. Are you sure you want to do this?
   text_are_you_sure_with_project_life_cycle_step: Deleting this phase will also delete its usages in all projects. Are you sure you want to do this?
   text_assign_to_project: Dodeli projektu
-  text_caracters_maximum: največ %{count} znakov.
   text_caracters_minimum: Mora biti  dolg vsaj %{count} znakov.
   text_comma_separated: Dovoljenih je več vrednosti (ločenih z vejico).
   text_comment_wiki_page: 'Komentar na wiki stran: %{page}'
@@ -7854,22 +7600,14 @@ sl:
   text_custom_export_logo_instructions: 'This is the logo that appears in your PDF exports. It needs to be a PNG or JPEG image file. A black or colored logo on transparent or white background is recommended.
 
     '
-  text_custom_favicon_instructions: 'This is the tiny icon that appears in your browser window/tab next to the page''s title. It needs to be a squared 32 by 32 pixels sized PNG image file with a transparent background.
-
-    '
   text_custom_field_hint_activate_per_project: 'Pri uporabi polj po meri: Upoštevajte, da je treba polja po meri aktivirati tudi za projekt.
 
     '
   text_custom_field_hint_activate_per_project_and_type: 'Polja po meri je treba aktivirati  za vrsto delovnega paketa in za projekt.
 
     '
-  text_custom_field_possible_values_info: Ena vrstica za vsako vrednost
-  text_custom_touch_icon_instructions: 'This is the icon that appears in your mobile or tablet when you place a bookmark on your homescreen. It needs to be a squared 180 by 180 pixels sized PNG image file. Please make sure the image''s background is not transparent otherwise it will look bad on iOS.
-
-    '
   text_database_allows_tsv: Baza podatkov omogoča TSVector (izbirno)
   text_default_administrator_account_changed: Spremenjen privzeti administratorski račun
-  text_default_encoding: 'Privzeto: UTF-8'
   text_destroy: Izbriši
   text_destroy_what_to_do: Kaj želite storiti?
   text_destroy_with_associated: 'There are additional objects associated with the work package(s) that are to be deleted. Those objects are of the following types:'
@@ -7884,19 +7622,14 @@ sl:
   text_form_configuration: 'Lahko ponastavite katera polja se bodo prikazala v obliki delovnega paketa. Svobodno lahko grupirate polja, katera odsevajo potrebe za vašo domeno.
 
     '
-  text_form_configuration_required_attribute: Atribut je označen kot obvezen zato je vedno prikazan.
   text_formatting:
     image_link: 'Image: %{name}'
     markdown: Označba
     plain: Golo besedilo
-  text_git_repo_example: prazno in lokalno odlagališče (npr. /gitrepo, c:\gitrepo)
   text_hint_date_format: Vnesite datum v obliki LLLL-MM-DD. Drugi formati se lahko spremenijo v neželen datum.
   text_hint_disable_with_0: 'Opomba: Onemogoči z 0'
-  text_hours_between: Med %{min} in %{max} ur.
-  text_journal_added: "%{label} %{value} dodan"
   text_journal_attachment_added: "%{label} %{value} added as attachment"
   text_journal_attachment_deleted: "%{label} %{old} removed as attachment"
-  text_journal_changed_no_detail: "%{label} posodobljen"
   text_journal_changed_plain: "%{label} spremenjeno iz %{old} %{linebreak}v %{new}"
   text_journal_changed_with_diff: "%{label} spremenjen (%{link})"
   text_journal_deleted: "%{label} izbrisan (%{old})"
@@ -7911,34 +7644,17 @@ sl:
   text_journal_set_to: "%{label} nastavljeno na %{value}"
   text_journal_set_with_diff: "%{label} nastavljen (%{link})"
   text_latest_note: 'Zadnji komentar je: %{note}'
-  text_length_between: Dolžina med %{min} in %{max} znakov.
   text_line_separated: Dovoljenih več vrednosti (ena vrstica za vsako vrednost).
-  text_load_default_configuration: Naloži privzeto konfiguracijo
   text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
-  text_no_access_tokens_configurable: Dostopnih žetonov ni mogoče konfigurirati.
-  text_no_configuration_data: |-
-    Vloge, vrste, statusi delovnega paketa in potek dela še niso konfigurirani.
-    Zelo priporočljivo je, da naložite privzeto konfiguracijo. Ko ga boste naložili, ga boste lahko spremenili.
   text_no_notes: Za ta delovni paket ni komentarjev.
   text_no_roles_defined: Nobene vloge ni definirane
   text_notice_security_badge_displayed_html: 'Note: if enabled, this will display a badge with your installation status in the <a href="%{information_panel_path}">%{information_panel_label}</a> administration panel, and on the home page. It is displayed to administrators only. <br/> The badge will check your current OpenProject version against the official OpenProject release database to alert you of any updates or known vulnerabilities. For more information on what the check provides, what data is needed to provide available updates, and how to disable this check, please visit <a href="%{more_info_url}">the configuration documentation</a>.
 
     '
   text_notice_too_many_values_are_inperformant: 'Opomba: Prikaz več kot 100 elementov na stran lahko podaljša čas nalaganja strani.'
-  text_own_membership_delete_confirmation: |-
-    Odstranili boste nekaj ali vsa dovoljenja in po tem morda ne boste mogli več urejati tega projekta.
-    Ali ste prepričani, da želite nadaljevati?
   text_permanent_delete_confirmation_checkbox_label: I understand that this deletion cannot be reversed.
   text_permanent_remove_confirmation_checkbox_label: I understand that this removal cannot be reversed.
-  text_plugin_assets_writable: Imenik vtičnikov se lahko zapiše
-  text_powered_by: Powered by %{link}
-  text_project_custom_field_html: 'The Enterprise edition will add these additional add-ons for projects'' custom fields: <br> <ul> <li><b>Add custom fields for projects to your Project list to create a project portfolio view</b></li> </ul>
-
-    '
   text_project_identifier_description: The project identifier is prepended to all work package IDs. If the identifier is "PROJ" for example, the work package identifier will be "PROJ-12" or "PROJ-246".
-  text_project_identifier_format: Must start with a lowercase letter. Only lowercase letters (a-z), numbers, dashes and underscores are allowed.
-  text_project_identifier_handle_format: Must start with a letter and contain only uppercase letters, numbers, and underscores (max 10 characters).
-  text_project_identifier_info: Dovoljene so samo male črke (a-z), številke, črtice in podčrtaji, ki se začnejo z malo začetnico.
   text_project_identifier_url_description: The project identifier is included in the URL of the project.
   text_reassign: 'Ponovno dodelitev delovnemu paketu:'
   text_regexp_multiline: Označba se uporablja v večvrstičnem načinu. npr. ^ --- \ s +
@@ -7950,34 +7666,21 @@ sl:
   text_status_changed_by_changeset: Dodano v zapis sprememb %{value}.
   text_table_difference_description: In this table the single %{entries} are shown. You can view the difference between any two entries by first selecting the according checkboxes in the table. When clicking on the button below the table the differences are shown.
   text_time_logged_by_changeset: Dodano v zapis sprememb %{value}.
-  text_tip_work_package_begin_day: delovni paket, ki se začne z današnjim dnem
-  text_tip_work_package_begin_end_day: delovni paket, ki se začne in konča ta dan
-  text_tip_work_package_end_day: delovni paket, ki se konča ta dan
-  text_type_no_workflow: Potek dela za to vrsto zahtevka ni določen
-  text_unallowed_characters: Nedovoljeni znaki
   text_user_invited: Uporabnik je bil povabljen in čaka na registracijo.
   text_user_wrote: "%{value} je napisal(a):"
-  text_warn_on_leaving_unsaved: Delovni paket vsebuje neshranjeno besedilo, ki bo izgubljeno, če zapustite to stran.
-  text_wiki_destroy_confirmation: Ali ste prepričani da želite izbrisati to wiki stran in vso njeno vsebino?
   text_wiki_page_comment_caption: This will only be visible in the wiki history.
   text_wiki_page_comment_placeholder: Did you change something? Add a comment
   text_wiki_page_destroy_children: Izbriši podstrani in vse njihove naslednike
   text_wiki_page_destroy_question: Ta stran ima %{descendants} podstran(i) in naslednik(ov). Kaj želite storiti?
   text_wiki_page_nullify_children: Obdrži podstrani kot glavne strani
   text_wiki_page_reassign_children: Znova dodeli podstrani tej glavni strani
-  text_work_package_added: Delovni paket %{id} je bil prijavljen od %{author}
   text_work_package_category_destroy_assignments: Odstrani naloge kategorij
   text_work_package_category_destroy_question: Nekateri delovni paketi (%{count}) so dodeljeni tej kategoriji. Kaj želite storiti?
   text_work_package_category_reassign_to: Dodeli delovne pakete tej kategoriji
-  text_work_package_updated: Delovni paket %{id} je bil posodobljen od %{author}
   text_work_package_watcher_added: Dodani ste bili kot opazovalec delovnemu paketu %{id} od %{watcher_changer}
   text_work_package_watcher_removed: Odstranjeni ste bili iz opazovalcev delovnega paketa %{id} od %{watcher_changer}
-  text_work_packages_destroy_confirmation: Ali ste prepričani, da želite izbrisati izbrane delovne pakete?
   text_work_packages_ref_in_commit_messages: Sklicevanje in popravljanje delovnih paketov v sporočilih
-  text_workflow_edit: Izberite vlogo in zahtevek za urejanje poteka dela
   text_wrote: wrote
-  text_zoom_in: Povečaj
-  text_zoom_out: Pomanjšaj
   themes:
     dark: Dark
     light: Light
@@ -7998,7 +7701,6 @@ sl:
     show: Pokaži časovni okvir
     start: od
   title_enterprise_upgrade: Nadgradite, da odklenete več uporabnikov.
-  title_remove_and_delete_user: Povabljenega uporabnika odstranite iz projekta in izbrišite.
   toggle_switch:
     label_off: 'Off'
     label_on: 'On'
@@ -8681,7 +8383,6 @@ sl:
       no_results_title_text: Za to različico trenutno ni opravil
       work_packages_in_archived_projects: The version is shared with archived projects which still have work packages assigned to this version. These are counted, but will not appear in the linked views.
   warning: Opozorilo
-  warning_attachments_not_saved: "%{count} datotek(e) ni bilo mogoče shraniti."
   warning_bar:
     hostname_mismatch:
       text_html: 'Your application is running with its host name setting set to <code>%{set_hostname}</code>, but the request is a <code>%{actual_hostname}</code> hostname. This will result in errors! Go to <a href="%{setting_path}">System settings</a> and change the "Host name" setting to correct this.
@@ -8696,7 +8397,6 @@ sl:
   warning_imminent_user_limit_html: 'You invited more users than are supported by your current plan. Invited users may not be able to join your OpenProject environment. Please [upgrade your plan](upgrade_url) or block existing users in order to allow invited and registered users to join.
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: |
     The activation email has expired. We sent you a new one to %{email}.
     Please click the link inside of it to activate your account.
@@ -8716,7 +8416,6 @@ sl:
     page_not_editable_index: Ta stran (še) ne obstaja. Preusmerjeni ste bili na kazalo vseh wiki strani.
     print_hint: This will print the content of this wiki page without any navigation bars.
   wiki_menu_item_delete_not_permitted: Elementa v meniju wiki na edini strani wikija ni mogoče izbrisati.
-  wiki_menu_item_for: Element menija za wikipage "%{title}"
   wiki_menu_item_new_main_item_explanation: 'Izbrisali boste edini glavni element menija wiki. Zdaj morate izbrati stran wiki, za katero bo ustvarjen nov glavni element. Da bi izbrisali wiki, lahko modul wiki deaktivirajo skrbniki projektov.
 
     '

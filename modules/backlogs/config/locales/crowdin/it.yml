@@ -59,7 +59,7 @@ it:
       messages:
         cannot_start_while_receiving_shared_sprints: non può essere avviato mentre il progetto riceve sprint condivisi.
         dates_required: Per avviare lo sprint sono necessarie le date di inizio e fine.
-        finish_date_in_past: non può essere avviato finché la data di fine pianificata è nel passato.
+        finish_date_in_past: non può essere avviato perché la data di fine pianificata è già trascorsa.
         must_be_in_planning: deve essere in pianificazione per iniziare.
         only_one_active_sprint_allowed: è consentito un solo sprint attivo per progetto.
       models:
@@ -143,8 +143,8 @@ it:
       title: Eliminare il bucket del backlog?
     created_resolved_chart:
       series:
-        created: Creati
-        resolved: Risolti
+        created: Create
+        resolved: Risolte
     estimation_unit: Unità
     excluded_work_package_types_caption: 'Scegli quali tipi di macro-attività nascondere dal backlog. Gli elementi dei tipi selezionati non compariranno automaticamente nel backlog, mantenendolo concentrato sulle attività rilevanti per il tuo team. Ad esempio, tipi come Epic o Traguardo, gestiti a un livello superiore, possono essere nascosti per mantenere il backlog focalizzato sugli elementi operativi.
 
@@ -208,7 +208,7 @@ it:
       label_complete_sprint: Completa lo sprint
       label_start_sprint: Avvia sprint
       start_sprint_disabled_reason_active_sprint: Un altro sprint è già attivo.
-      start_sprint_disabled_reason_finish_date_in_past: La data di fine pianificata è nel passato. Correggi prima le date dello sprint.
+      start_sprint_disabled_reason_finish_date_in_past: La data di fine pianificata è già trascorsa. Correggi prima le date dello sprint.
       start_sprint_disabled_reason_missing_dates: Per avviare lo sprint sono necessarie le date di inizio e fine.
       start_sprint_disabled_reason_receiving_shared_sprints: Non è possibile avviare gli sprint di questo progetto mentre riceve sprint condivisi.
       start_sprint_disabled_reason_shared_sprint: Questo sprint appartiene a un altro progetto che non supporta più sprint attivi.
@@ -221,7 +221,7 @@ it:
     sprint_reports:
       header_infoline_component:
         planned_html: 'Periodo pianificato: %{range}'
-        started_at: 'Ora di avvio:'
+        started_at: 'Ora di inizio:'
       navigation_component:
         next: Successiva
         previous: Precedente
@@ -239,7 +239,7 @@ it:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: Il grafico burndown apparirà qui quando lo sprint conterrà pacchetti di lavoro aperti con tempo stimato.
+              description: Il grafico burndown apparirà qui quando lo sprint conterrà macro-attività aperte con una stima del tempo.
               heading: Nessun lavoro da visualizzare
             no_story_points:
               description: Il grafico burndown apparirà qui quando lo sprint conterrà macro-attività aperte con story point stimati.
@@ -248,10 +248,10 @@ it:
               description: Il grafico burndown apparirà qui dopo l'inizio dello sprint.
               heading: Nessun lavoro da visualizzare
             not_started_without_estimated_hours:
-              description: Il grafico burndown apparirà qui dopo l'inizio dello sprint, quando lo sprint conterrà pacchetti di lavoro aperti con tempo stimato.
+              description: Il grafico burndown apparirà qui dopo l'inizio dello sprint, quando saranno presenti macro-attività aperte con una stima del tempo.
               heading: Nessun lavoro da visualizzare
             not_started_without_story_points:
-              description: Il grafico burndown apparirà qui dopo l'inizio dello sprint, quando lo sprint conterrà macro-attività aperte con story point stimati.
+              description: Il grafico burndown apparirà qui dopo l'inizio dello sprint, quando saranno presenti macro-attività aperte con story point stimati.
               heading: Nessun lavoro da visualizzare
             too_long:
               description: La durata dello sprint ha superato il limite di 1 anno visualizzabile nel grafico burndown.
@@ -268,7 +268,7 @@ it:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: Il grafico burnup apparirà qui quando lo sprint conterrà pacchetti di lavoro con tempo stimato.
+              description: Il grafico burnup apparirà qui quando lo sprint conterrà macro-attività con una stima del tempo.
               heading: Nessun lavoro da visualizzare
             no_story_points:
               description: Il grafico burnup apparirà qui quando lo sprint conterrà macro-attività con story point stimati.
@@ -277,10 +277,10 @@ it:
               description: Il grafico burnup apparirà qui dopo l'inizio dello sprint.
               heading: Nessun lavoro da visualizzare
             not_started_without_estimated_hours:
-              description: Il grafico burnup apparirà qui dopo l'inizio dello sprint, quando lo sprint conterrà pacchetti di lavoro con tempo stimato.
+              description: Il grafico burnup apparirà qui dopo l'inizio dello sprint, quando saranno presenti macro-attività con una stima del tempo.
               heading: Nessun lavoro da visualizzare
             not_started_without_story_points:
-              description: Il grafico burnup apparirà qui dopo l'inizio dello sprint, quando lo sprint conterrà macro-attività con story point stimati.
+              description: Il grafico burnup apparirà qui dopo l'inizio dello sprint, quando saranno presenti macro-attività con story point stimati.
               heading: Nessun lavoro da visualizzare
             too_long:
               description: La durata dello sprint ha superato il limite di 1 anno visualizzabile nel grafico burnup.
@@ -299,11 +299,11 @@ it:
             too_long:
               description: La durata dello sprint ha superato il limite di 1 anno visualizzabile nel grafico di confronto tra macro-attività create e risolte.
               heading: Nessun grafico da visualizzare
-          title: Pacchetti di lavoro creati e risolti a confronto
+          title: Macro-attività create e risolte a confronto
         epic_progress:
           blankslate:
             no_epics:
-              description: Il grafico di avanzamento delle epic apparirà qui quando lo sprint conterrà pacchetti di lavoro collegati a un'epic.
+              description: Il grafico di avanzamento delle epic apparirà qui quando lo sprint conterrà macro-attività collegate a un'epic.
               heading: Nessuna epic da visualizzare
           card:
             progress:
@@ -374,7 +374,7 @@ it:
               show_all: Vedi tutto
               show_all_label: 'Visualizza tutto: %{heading}'
           closed_work_packages: Macro-attività chiuse
-          completed_estimated_time: Tempo stimato dei pacchetti di lavoro completati
+          completed_estimated_time: Tempo stimato per le macro-attività completate
           completed_story_points: Story point completati
           progress_summary:
             story_points:
@@ -384,7 +384,7 @@ it:
             work_packages:
               one: "%{percentage} (%{resolved} su %{count} macro-attività)"
               other: "%{percentage} (%{resolved} su %{count} macro-attività)"
-          title: Pacchetti di lavoro dello sprint
+          title: Macro-attività dello sprint
         work_package_table:
           added:
             blankslate:

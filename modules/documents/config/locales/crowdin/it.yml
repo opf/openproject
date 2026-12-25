@@ -84,7 +84,7 @@ it:
     collaboration_token:
       errors:
         collaboration_disabled: La collaborazione in tempo reale non è abilitata.
-        invalid_previous_token: Il token di collaborazione precedente non è valido, è già stato revocato o non è associato a questo documento e a questo account utente.
+        invalid_previous_token: Il token di collaborazione precedente non è valido, è già stato revocato o non è associato a questo documento e a questo utente.
         not_collaborative: Il documento non supporta la collaborazione in tempo reale.
     delete_dialog:
       confirmation_message_html: Questa operazione eliminerà definitivamente il documento e tutti gli allegati. Vuoi davvero procedere?
@@ -143,7 +143,7 @@ it:
           Se il problema persiste, contatta l'amministratore.
       session_ended_notice:
         action: Accedi
-        description: La sessione è terminata. Accedi di nuovo per continuare a modificare. Le modifiche non ancora salvate vengono conservate in questo browser.
+        description: La sessione è scaduta. Accedi di nuovo per continuare a lavorare. Le modifiche non ancora salvate sono conservate in questo browser.
       tabs: Schede dei documenti
     subheader:
       filter:
@@ -164,8 +164,8 @@ it:
   label_documents: Documenti
   oauth:
     scopes:
-      op:resource:documents:read: Leggere i documenti
-      op:resource:documents:write: Scrivere i documenti
+      op:resource:documents:read: Lettura dei documenti
+      op:resource:documents:write: Scrittura dei documenti
   permission_manage_documents: Gestione documenti
   permission_view_documents: Visualizzare i documenti
   plugin_openproject_documents:
