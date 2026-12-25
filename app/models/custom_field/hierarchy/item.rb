@@ -30,6 +30,8 @@
 class CustomField::Hierarchy::Item < ApplicationRecord
   self.table_name = "hierarchical_items"
 
+  SORTABLE_LIST_TYPE = "custom_field_hierarchy_item"
+
   belongs_to :custom_field
   belongs_to :project, optional: true
   has_closure_tree order: "sort_order", numeric_order: true, dont_order_roots: true, dependent: :destroy

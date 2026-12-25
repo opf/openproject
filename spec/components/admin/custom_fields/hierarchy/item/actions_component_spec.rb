@@ -41,6 +41,27 @@ RSpec.describe Admin::CustomFields::Hierarchy::Item::ActionsComponent, type: :co
   context "for a global item" do
     let(:item) { germany }
 
+    context "with a sibling" do
+      let(:item) do
+        create(:hierarchy_item, parent: root, label: "France")
+        germany
+      end
+
+      it_behaves_like "offers the shared move items" do
+        let(:rendered_component) { page }
+      end
+    end
+
+    context "without siblings" do
+      it_behaves_like "offers no move items" do
+        let(:rendered_component) { page }
+      end
+
+      it "renders no divider for the missing move items" do
+        expect(page).to have_no_css("[data-sortable-lists--item-target='moveDivider']", visible: :all)
+      end
+    end
+
     it "offers to add items next to and below it", :aggregate_failures do
       expect(page).to have_text(I18n.t(:button_add_item_above))
       expect(page).to have_text(I18n.t(:button_add_item_below))

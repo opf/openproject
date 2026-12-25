@@ -243,6 +243,54 @@ RSpec.describe "work package custom fields of type hierarchy", :js do
     end
   end
 
+  context "when reordering items", with_ee: [:custom_field_hierarchies] do
+    let(:custom_field) { create(:hierarchy_wp_custom_field, name: "Hogwarts") }
+    let(:root) { custom_field.hierarchy_root }
+
+    before do
+      %w[Ravenclaw Slytherin Hufflepuff].each { |label| create(:hierarchy_item, parent: root, label:) }
+      visit custom_field_items_path(custom_field)
+      hierarchy_page.expect_items_in_order("Ravenclaw", "Slytherin", "Hufflepuff")
+    end
+
+    # The second drag follows a morph on purpose, which has to keep the rows wired.
+    it "reorders by dragging twice across a morph", :selenium do
+      hierarchy_page.drag_item("Ravenclaw", after: "Slytherin")
+      hierarchy_page.expect_items_in_order("Slytherin", "Ravenclaw", "Hufflepuff")
+
+      hierarchy_page.drag_item("Slytherin", after: "Hufflepuff")
+      hierarchy_page.expect_items_in_order("Ravenclaw", "Hufflepuff", "Slytherin")
+
+      refresh
+      hierarchy_page.expect_items_in_order("Ravenclaw", "Hufflepuff", "Slytherin")
+    end
+
+    it "moves an item to the start when dropping it on the list header", :selenium do
+      hierarchy_page.drag_item_to_list_header("Slytherin")
+      hierarchy_page.expect_items_in_order("Slytherin", "Ravenclaw", "Hufflepuff")
+
+      refresh
+      hierarchy_page.expect_items_in_order("Slytherin", "Ravenclaw", "Hufflepuff")
+    end
+
+    it "reorders through the action menu twice across a morph" do
+      hierarchy_page.open_action_menu_for("Hufflepuff")
+      expect(page).to have_no_selector(:menuitem, "Move down")
+      expect(page).to have_no_selector(:menuitem, "Move to bottom")
+      page.find(:menuitem, "Move to top").click
+      hierarchy_page.expect_items_in_order("Hufflepuff", "Ravenclaw", "Slytherin")
+
+      hierarchy_page.open_action_menu_for("Hufflepuff")
+      expect(page).to have_no_selector(:menuitem, "Move to top")
+      expect(page).to have_no_selector(:menuitem, "Move up")
+      page.find(:menuitem, "Move down").click
+      hierarchy_page.expect_items_in_order("Ravenclaw", "Hufflepuff", "Slytherin")
+
+      refresh
+      hierarchy_page.expect_items_in_order("Ravenclaw", "Hufflepuff", "Slytherin")
+    end
+  end
+
   it_behaves_like "hierarchy custom fields on index page", "Work packages"
 
   context "with enterprise token", with_ee: [:custom_field_hierarchies] do
