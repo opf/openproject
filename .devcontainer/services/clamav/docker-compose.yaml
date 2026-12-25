@@ -1,5 +1,6 @@
 services:
   clamav:
+    container_name: openproject-dev-clamav
     image: clamav/clamav:stable
     restart: unless-stopped
     profiles:

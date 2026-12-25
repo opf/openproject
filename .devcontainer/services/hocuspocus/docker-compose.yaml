@@ -1,5 +1,6 @@
 services:
   hocuspocus:
+    container_name: openproject-dev-hocuspocus
     profiles:
       - hocuspocus
     image: openproject/hocuspocus:latest
