@@ -48,7 +48,9 @@ Rails.application.routes.draw do
       get :new_dialog, on: :collection
     end
     resources :text_todos, only: %i[index show update] do
+      get :mentionables, on: :collection
       post :comment, on: :member
+      delete "shares/:user_id", action: :unshare, on: :member, as: :share
     end
   end
 end

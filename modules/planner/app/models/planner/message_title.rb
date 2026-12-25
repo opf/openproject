@@ -34,9 +34,10 @@ module Planner
     MAX_LENGTH = 80
 
     def self.for(message)
-      html = OpenProject::TextFormatting::Renderer.format_text(message)
+      html = Nokogiri::HTML5.fragment(OpenProject::TextFormatting::Renderer.format_text(message))
+      title = html.text.squish.presence || html.at_css("img")&.attr("alt").to_s
 
-      Nokogiri::HTML5.fragment(html).text.squish.truncate(MAX_LENGTH, separator: " ")
+      title.truncate(MAX_LENGTH, separator: " ")
     end
 
     def self.names?(task, message) = message.present? && self.for(message.notes) == task.subject

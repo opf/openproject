@@ -31,16 +31,10 @@ See COPYRIGHT and LICENSE files for more details.
      data-planner--text-todos-list-url-value="<%= planner_text_todos_path %>"
      data-planner--text-todos-max-length-value="<%= Planner::TextAnchor::MAX_QUOTE_LENGTH %>"
      data-planner--text-todos-context-length-value="<%= Planner::TextAnchor::CONTEXT_LENGTH %>">
-  <template data-planner--text-todos-target="avatar">
-    <%= render(Users::AvatarComponent.new(user:, show_name: false, link: false, size: :mini, hover_card: { active: false })) %>
-  </template>
   <%= form_with(url: planner_tasks_path, scope: :task, class: "planner-text-todo-composer", html: { popover: "auto" }, data: composer_data) do |f| %>
-    <%= f.text_area :message, id: nil, rows: 1, required: true, placeholder: t("planner.text_todo.add"), "aria-label": t("planner.text_todo.add"),
-                              data: { action: "keydown.enter->planner--text-todos#saveOnEnter" } %>
-    <div class="planner-text-todo-composer--options">
+    <%= render(Planner::MessageFieldComponent.new(**message_field_arguments)) do %>
       <%= f.date_field :date, value: user.today.iso8601, id: nil, class: "FormControl-input FormControl-small", "aria-label": t("planner.task_form.date") %>
       <%= f.select :day_part, day_part_options, {}, id: nil, class: "FormControl-select FormControl-small", "aria-label": t("planner.day_part.name") %>
-    </div>
-    <%= render(Primer::Beta::IconButton.new(icon: :"arrow-up", type: :submit, size: :small, scheme: :primary, aria: { label: t("planner.quick_add.submit") }, test_selector: "planner-text-todo-save")) %>
+    <% end %>
   <% end %>
 </div>

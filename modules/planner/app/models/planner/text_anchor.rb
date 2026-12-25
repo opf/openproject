@@ -64,7 +64,25 @@ module Planner
         .index_by { it.task_link.task_id }
     end
 
+    # The to-do with the given id, provided the user can also see the text it is about.
+    def self.link_to_show(task_id, user:)
+      return unless user.logged? && OpenProject::FeatureDecisions.planner_active?
+
+      task = WorkPackage.visible(user).find_by_display_id(task_id.to_s)
+      return unless task&.project&.personal_workspace?
+
+      TaskLink
+        .accessible_to(user)
+        .where.associated(:text_anchor)
+        .find_by(task:, work_package_id: WorkPackage.visible(user).select(:id))
+    end
+
     def self.digest(text) = Digest::SHA256.hexdigest(text.to_s)
+
+    def location
+      { work_package_id: task_link.work_package.display_id, tab: in_comment? ? "activity" : "overview",
+        planner_todo: task_link.task_id }
+    end
 
     # The text was edited, and the passage with it.
     def follow(attributes)

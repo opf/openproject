@@ -122,6 +122,22 @@
   color: var(--fgColor-default)
   box-shadow: var(--shadow-floating-medium)
 
+  &:not(:popover-open)
+    display: none
+
+  .planner-message-field
+    border: 0
+    border-radius: 0
+
+.planner-message-field
+  position: relative
+  border: 1px solid var(--borderColor-default)
+  border-radius: 18px
+  background: var(--overlay-bgColor)
+
+  &:focus-within
+    border-color: var(--borderColor-accent-emphasis)
+
   textarea
     display: block
     width: 100%
@@ -131,6 +147,7 @@
     padding: 7px 42px 7px 14px
     border: 0
     outline: 0
+    box-shadow: none
     background: none
     line-height: 20px
     resize: none
@@ -139,10 +156,56 @@
   &--options
     display: flex
     gap: 8px
-    padding: 6px 42px 6px 10px
+    padding: 6px 10px
+
+  &--tools
+    display: flex
+    gap: 4px
+    padding: 4px 42px 4px 8px
     border-top: 1px solid var(--borderColor-muted)
 
-  .Button
+  &--images
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+    padding: 4px 14px 8px
+
+    &:empty
+      display: none
+
+  &--image
+    position: relative
+
+    img
+      display: block
+      width: 64px
+      height: 64px
+      object-fit: cover
+      border: 1px solid var(--borderColor-muted)
+      border-radius: var(--borderRadius-medium)
+
+    button
+      position: absolute
+      top: -6px
+      right: -6px
+      display: flex
+      padding: 2px
+      border: 1px solid var(--borderColor-default)
+      border-radius: 50%
+      background: var(--overlay-bgColor)
+      color: var(--fgColor-default)
+
+  &--emojis
+    position: fixed
+    inset: auto
+    margin: 0
+    padding: 0
+    border: 0
+    border-radius: 10px
+    background: none
+    box-shadow: var(--shadow-floating-medium)
+
+  &--send
     position: absolute
     right: 4px
     bottom: 4px
@@ -150,38 +213,14 @@
     height: 26px
     border-radius: 50%
 
-  &:not(:popover-open)
-    display: none
-
-  // A single line until something is typed
-  &:has(textarea:placeholder-shown)
-    .planner-text-todo-composer--options
+  // Nothing typed or attached yet
+  &:has(textarea:placeholder-shown):not(:has(.planner-message-field--image))
+    .planner-message-field--options,
+    .planner-message-field--tools
       display: none
 
   &:not(:has(textarea:placeholder-shown)) textarea
     padding-right: 14px
-
-.planner-text-todo-reply
-  position: relative
-
-  textarea
-    display: block
-    width: 100%
-    min-height: 0
-    max-height: 160px
-    line-height: 20px
-    padding: 5px 38px 5px 12px
-    border-radius: 16px
-    resize: none
-    field-sizing: content
-
-  .Button
-    position: absolute
-    right: 3px
-    bottom: 3px
-    width: 26px
-    height: 26px
-    border-radius: 50%
 
 .planner-create-text-todo
   position: fixed
@@ -219,6 +258,33 @@
   &--subject
     font-weight: var(--base-text-weight-semibold)
     overflow-wrap: anywhere
+
+.planner-shared-with
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 4px
+
+.planner-mentions
+  position: fixed
+  inset: auto
+  margin: 0
+  min-width: 180px
+  max-width: min(300px, calc(100vw - 16px))
+  padding: 4px
+  border: 1px solid var(--borderColor-default)
+  border-radius: var(--borderRadius-large)
+  background: var(--overlay-bgColor)
+  color: var(--fgColor-default)
+  box-shadow: var(--shadow-floating-medium)
+
+  [role="option"]
+    padding: 6px 8px
+    border-radius: var(--borderRadius-medium)
+    cursor: pointer
+
+    &[aria-selected="true"]
+      background: var(--control-transparent-bgColor-hover)
 
 .planner-text-todo-message .op-uc-container > :last-child
   margin-bottom: 0

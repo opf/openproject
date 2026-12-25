@@ -62,6 +62,11 @@ module Planner::Patches::ProjectPatch
       scope.where.not(id: unscoped.personal_workspaces)
     end
 
+    # Sharing a to-do does not reveal the workspace it is in.
+    def visible(user = User.current)
+      super.where.not(id: personal_workspaces_closed_to(user))
+    end
+
     def visible_including_archived(user = User.current)
       Planner::AdminAccess.restricted?(user) ? super.where.not(id: personal_workspaces_closed_to(user)) : super
     end

@@ -69,6 +69,10 @@ en:
     meetings:
       one: "1 meeting"
       other: "%{count} meetings"
+    message_field:
+      emoji: "Insert emoji"
+      image: "Insert image"
+      mention: "Mention someone"
     move_to:
       afternoon: "To Afternoon"
       evening: "To Evening"
@@ -83,7 +87,7 @@ en:
       empty: "Nothing overdue. Nice."
     planned_for: "Planned for %{date}"
     private_todos:
-      description: "Only you can see these."
+      description: "Only you can see these, and those you share them with."
       title: "Private to-dos"
     project_name: "My space"
     quick_add:
@@ -119,7 +123,9 @@ en:
       private: "Only you can see this."
       quote: "“%{text}”"
       send: "Send"
+      shared_with: "Shared with %{names}"
       undo: "Undo"
+      unshare: "Stop sharing with %{name}"
     time_range:
       afternoon: "%{afternoon} to %{evening}"
       evening: "After %{evening}"

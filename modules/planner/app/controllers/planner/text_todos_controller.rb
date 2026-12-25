@@ -35,14 +35,16 @@ module Planner
     include Planner::RequestContext
 
     CHANGED_EVENT = "op-dispatched:planner-text-todos-changed"
+    MAX_MENTIONABLES = 8
     UNDO_KEY = "planner-text-todo-undo"
 
-    # Looked up on every work package, which is no reason to create the user's space.
-    skip_before_action :require_planner_project, :authorize_in_planner, only: :index
+    # Those a to-do is shared with do not need a space of their own, nor does looking at a work package.
+    skip_before_action :require_planner_project, :authorize_in_planner
 
-    authorization_checked! :index, :show, :update, :comment
+    authorization_checked! :index, :mentionables, :show, :update, :comment, :unshare
 
-    before_action :find_link, except: :index
+    before_action :find_link, only: %i[show update comment unshare]
+    before_action :require_owner, only: :unshare
 
     def index
       work_package = WorkPackage.visible(current_user).find_by_display_id(params[:work_package_id].to_s)
@@ -54,11 +56,23 @@ module Planner
       end
     end
 
+    # The people a message can mention: of an existing to-do, or of one about to be created.
+    def mentionables
+      users = mentionable_users
+      return if performed?
+
+      people = users.like(params[:query].to_s).ordered_by_name.limit(MAX_MENTIONABLES)
+      render json: people.map { { id: it.id, name: it.name } }
+    end
+
     def show
       render(TextTodoPanelComponent.new(link: @link, user: current_user), layout: false)
     end
 
     def update
+      # Whoever edits the text keeps the to-do at its place, but only the owner changes the to-do itself.
+      return if !following_text? && !require_owner
+
       call = update_todo
       call.success? ? refresh_after_update : render_error_flash_message_via_turbo_stream(message: call.message)
 
@@ -66,10 +80,11 @@ module Planner
     end
 
     def comment
-      call = AddWorkPackageNoteService.new(user: current_user, work_package: @link.task).call(params[:message].to_s.strip)
+      call = PostMessageService.new(user: current_user, link: @link).call(params[:message])
 
       if call.success?
-        replace_via_turbo_stream(component: TextTodoMessagesComponent.new(task: @link.task, focus: true))
+        replace_via_turbo_stream(component: TextTodoMessagesComponent.new(link: @link, focus: true))
+        refresh_details
         dispatch_event_via_turbo_stream(CHANGED_EVENT)
       else
         render_error_flash_message_via_turbo_stream(message: call.message)
@@ -78,19 +93,50 @@ module Planner
       respond_with_turbo_streams(status: call)
     end
 
+    def unshare
+      share = Sharing.new(@link).shares.find_by!(user_id: params.expect(:user_id))
+      Shares::DeleteService.new(user: current_user, model: share, contract_class: EmptyContract).call
+      refresh_details
+      dispatch_event_via_turbo_stream(CHANGED_EVENT)
+
+      respond_with_turbo_streams
+    end
+
     private
 
     def find_link
-      task = planner_project.work_packages.find_by_display_id(params[:id])
-      @link = TaskLink.where(user: current_user).where.associated(:text_anchor).find_by(task:) if task
+      task = WorkPackage.visible(current_user).find_by_display_id(params[:id].to_s)
+      @link = TaskLink.accessible_to(current_user).where.associated(:text_anchor).find_by(task:) if task
+      return @link if @link && WorkPackage.visible(current_user).exists?(@link.work_package_id)
 
-      render_404 unless @link && WorkPackage.visible(current_user).exists?(@link.work_package_id)
+      render_404
     end
+
+    def require_owner
+      return true if @link.user == current_user
+
+      render_403
+      false
+    end
+
+    def mentionable_users
+      return candidates unless params.key?(:id)
+
+      find_link && Sharing.new(@link).mentionable_by(current_user)
+    end
+
+    def candidates
+      work_package = WorkPackage.visible(current_user).find_by_display_id(params[:work_package_id].to_s)
+
+      work_package ? Sharing.candidates(work_package:, user: current_user) : User.none
+    end
+
+    def following_text? = params.dig(:task, :text_anchor).present?
 
     def update_todo
       return complete if params.key?(:done)
 
-      params.dig(:task, :text_anchor) ? follow_text : plan
+      following_text? ? follow_text : plan
     end
 
     def follow_text
@@ -120,9 +166,13 @@ module Planner
     def refresh_after_update
       @link.reload
       update_undo_flash if params.key?(:done)
-      replace_via_turbo_stream(component: TextTodoDetailsComponent.new(link: @link))
-      replace_via_turbo_stream(component: PrivateTodosComponent.new(work_package: @link.work_package, user: current_user))
+      refresh_details
       dispatch_event_via_turbo_stream(CHANGED_EVENT)
+    end
+
+    def refresh_details
+      replace_via_turbo_stream(component: TextTodoDetailsComponent.new(link: @link, user: current_user))
+      replace_via_turbo_stream(component: PrivateTodosComponent.new(work_package: @link.work_package, user: current_user))
     end
 
     def update_undo_flash
@@ -140,23 +190,27 @@ module Planner
     end
 
     def todos_json(work_package)
-      tasks = TaskLink.private_tasks(user: current_user, work_package:).includes(:status, :author).to_a
-      anchors = TextAnchor.by_task_id(user: current_user, tasks:)
-
-      tasks.filter_map { |task| anchors[task.id]&.then { todo_json(task, it) } }
+      TaskLink
+        .accessible_to(current_user)
+        .where(work_package:)
+        .where.associated(:text_anchor)
+        .includes(:user, text_anchor: :journal, task: %i[status author])
+        .order(:id)
+        .map { todo_json(it) }
     end
 
-    def todo_json(task, anchor)
-      messages = TextTodoMessagesComponent.messages_of(task)
+    def todo_json(link)
+      task = link.task
 
       {
         id: task.id,
         subject: task.subject,
         done: task.closed?,
         url: planner_text_todo_path(task),
-        preview: render_to_string(TextTodoPreviewComponent.new(task:, messages:), layout: false),
-        **anchor.slice(:place, :quote, :prefix, :suffix, :position).symbolize_keys,
-        journalId: anchor.journal_id
+        avatar: render_to_string(TextTodoAvatarComponent.new(user: link.user), layout: false),
+        preview: render_to_string(TextTodoPreviewComponent.new(link:), layout: false),
+        **link.text_anchor.slice(:place, :quote, :prefix, :suffix, :position).symbolize_keys,
+        journalId: link.text_anchor.journal_id
       }
     end
   end

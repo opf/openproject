@@ -39,7 +39,15 @@ module Planner::Patches::WorkPackagePatch
     def allowed_to(user, permission)
       return super unless Planner::AdminAccess.restricted?(user)
 
-      super.where.not(project_id: Project.personal_workspaces_closed_to(user))
+      super.where.not(project_id: Project.personal_workspaces_closed_to(user)).or(where(id: shared_with(user, permission)))
+    end
+
+    private
+
+    def shared_with(user, permission)
+      permissions = Authorization.contextual_permissions(permission, :work_package, raise_on_unknown: true)
+
+      Project.unscoped.allowed_to_member_relation(user, permissions, [name]).select("members.entity_id")
     end
   end
 end

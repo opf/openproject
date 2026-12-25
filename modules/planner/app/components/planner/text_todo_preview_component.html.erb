@@ -27,10 +27,10 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<%= render(Users::AvatarComponent.new(user: task.author, show_name: false, link: false, size: :mini, hover_card: { active: false })) %>
+<%= render(Planner::TextTodoAvatarComponent.new(user: link.user)) %>
 <div class="planner-text-todo-preview--content">
   <div>
-    <strong><%= task.author.name %></strong>
+    <strong><%= link.user.name %></strong>
     <span class="planner-text-todo-preview--muted"><%= render(OpPrimer::RelativeTimeComponent.new(datetime: task.created_at, prefix: "")) %></span>
   </div>
   <div class="planner-text-todo-preview--text"><strong><%= task.subject %></strong></div>
@@ -38,4 +38,5 @@ See COPYRIGHT and LICENSE files for more details.
     <div class="planner-text-todo-preview--text planner-text-todo-preview--muted"><%= latest_message %></div>
   <% end %>
   <div class="planner-text-todo-preview--muted"><%= summary %></div>
+  <%= render(Planner::SharedWithComponent.new(link:, user: helpers.current_user)) %>
 </div>

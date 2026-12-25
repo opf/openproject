@@ -44,6 +44,18 @@ module Planner
       }
     end
 
+    def message_field_arguments
+      {
+        name: "task[message]",
+        label: t("planner.text_todo.add"),
+        submit_label: t("planner.quick_add.submit"),
+        submit_selector: "planner-text-todo-save",
+        mentionables_path: mentionables_planner_text_todos_path,
+        mentions: Sharing.available?,
+        input_data: { action: "keydown.enter->planner--text-todos#saveOnEnter" }
+      }
+    end
+
     def day_part_options
       options_for_select(DayPartField::DAY_PARTS.map { [t("planner.day_part.#{it}"), it] },
                          Today.new(user:, project: nil).current_day_part)

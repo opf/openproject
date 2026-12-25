@@ -42,6 +42,7 @@ interface TextTodo extends TextAnchor {
   subject:string;
   done:boolean;
   url:string;
+  avatar:string;
   preview:string;
   place:'description'|'comment';
   journalId:number|null;
@@ -63,6 +64,7 @@ interface Draft {
   editing?:TextEditing;
 }
 
+const REQUESTED_TODO = 'planner_todo';
 const HIGHLIGHT = 'planner-text-todo';
 const FRAME_ID = 'planner-text-todo';
 const CHANGED_EVENT = 'op-dispatched:planner-text-todos-changed';
@@ -84,7 +86,7 @@ const samePassage = (a:Range, b:Range) => (
  * markers contain no text, so neither ends up in the text itself.
  */
 export default class TextTodosController extends Controller<HTMLElement> {
-  static targets = ['avatar', 'composer'];
+  static targets = ['composer'];
 
   static values = {
     listUrl: String,
@@ -92,7 +94,6 @@ export default class TextTodosController extends Controller<HTMLElement> {
     contextLength: Number,
   };
 
-  declare readonly avatarTarget:HTMLTemplateElement;
   declare readonly composerTarget:HTMLFormElement;
   declare readonly listUrlValue:string;
   declare readonly maxLengthValue:number;
@@ -104,7 +105,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
   private readonly displayed = new Map<string, HTMLElement>();
   private readonly editings = new Map<string, TextEditing>();
   private generation = 0;
-  private requestedTodo = new URLSearchParams(window.location.search).get('planner_todo');
+  private requestedTodo:string|null = null;
   private abortController:AbortController;
   private observer:MutationObserver;
   private createButton:HTMLButtonElement;
@@ -132,6 +133,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
       this.hidePreview();
     }, { signal, capture: true, passive: true });
     document.addEventListener(CHANGED_EVENT, () => this.reload(), { signal });
+    document.addEventListener('turbo:frame-load', this.scheduleMarking, { signal });
     document.addEventListener('click', (event) => this.confirmCancelling(event), { signal, capture: true });
 
     this.observer = new MutationObserver(this.scheduleMarking);
@@ -271,6 +273,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
   }
 
   private markTexts():void {
+    this.requestedTodo ??= new URLSearchParams(window.location.search).get(REQUESTED_TODO);
     const texts = this.texts();
     new Set(texts.map(({ workPackageId }) => workPackageId)).forEach((id) => { void this.load(id); });
 
@@ -428,10 +431,18 @@ export default class TextTodosController extends Controller<HTMLElement> {
     if (marker) { this.updateMarker(marker, todo); }
 
     if (this.requestedTodo === String(todo.id)) {
-      this.requestedTodo = null;
+      this.forgetRequestedTodo();
       (marker ?? element).scrollIntoView({ block: 'center' });
       this.openPanel(todo, element);
     }
+  }
+
+  private forgetRequestedTodo():void {
+    this.requestedTodo = null;
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete(REQUESTED_TODO);
+    window.history.replaceState(window.history.state, '', url);
   }
 
   private insertBehind(range:Range, marker:HTMLElement):void {
@@ -472,7 +483,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
     return marker;
   }
 
-  private updateMarker(marker:HTMLElement, { id, done, subject }:TextTodo):void {
+  private updateMarker(marker:HTMLElement, { id, done, subject, avatar }:TextTodo):void {
     marker.toggleAttribute('data-open', id === this.openTodo);
 
     const label = I18n.t('js.planner.todo', { subject });
@@ -480,11 +491,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
 
     marker.dataset.done = String(done);
     marker.ariaLabel = label;
-    if (done) {
-      marker.innerHTML = this.icon(checkIconData);
-    } else {
-      marker.replaceChildren(document.importNode(this.avatarTarget.content, true));
-    }
+    marker.innerHTML = done ? this.icon(checkIconData) : avatar;
   }
 
   private async load(workPackageId:string):Promise<void> {
@@ -551,6 +558,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
     this.createButton.hidden = true;
     this.markTexts();
 
+    this.composerTarget.querySelector<HTMLElement>('[data-controller~="planner--mentions"]')!.dataset.workPackageId = draft.text.workPackageId;
     this.composerTarget.showPopover();
     this.composerTarget.querySelector('textarea')!.focus();
     this.position(this.composerTarget, draft.pin, 'right-start');

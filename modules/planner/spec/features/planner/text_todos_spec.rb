@@ -251,4 +251,75 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
     wait_for { Planner::TextAnchor.last.quote }.to eq("the costs before")
     expect(journal.reload.notes).to eq("Hello! Please check the costs before Friday.")
   end
+
+  describe "sharing it by mentioning somebody", with_ee: %i[work_package_sharing] do
+    let!(:commenter_role) { create(:comment_work_package_role) }
+    let!(:colleague) do
+      create(:user, firstname: "Rosanna", lastname: "Test",
+                    member_with_permissions: { team_project => %i[view_work_packages] })
+    end
+
+    def pick_emoji
+      page.find_test_selector("planner-message-smiley").click
+      expect(page).to have_css("em-emoji-picker")
+      wait_for do
+        page.evaluate_script(<<~JS)
+          (() => {
+            const emoji = document.querySelector("em-emoji-picker").shadowRoot.querySelector("button[aria-label='👍']");
+            emoji?.click();
+            return !!emoji;
+          })()
+        JS
+      end.to be(true)
+    end
+
+    def write_message_with_mention_emoji_and_image
+      field = page.find_field("Add a to-do")
+      field.send_keys("When is it")
+      page.find_test_selector("planner-message-mention").click
+      expect(page).to have_css("[role=option]", text: "Rosanna Test")
+      field.send_keys("ros", :enter)
+      wait_for { field.value }.to eq("When is it @Rosanna Test ")
+      pick_emoji
+      wait_for { field.value }.to eq("When is it @Rosanna Test 👍")
+      page.find_field(type: "file", visible: :all).attach_file(Rails.root.join("spec/fixtures/files/image.png"))
+      expect(page).to have_css(".planner-message-field--image img", wait: 20)
+    end
+
+    it "lets them take part, with emojis and images" do
+      visit project_work_package_path(team_project, work_package, "activity")
+      select_text(description, "launch date is missing")
+      page.find_test_selector("planner-create-text-todo").click
+      within_test_selector("planner-text-todo-composer") do
+        expect(page).to have_no_test_selector("planner-message-smiley")
+        write_message_with_mention_emoji_and_image
+        page.find_test_selector("planner-text-todo-save").click
+      end
+
+      page.find("#{description} .planner-text-todo-marker").click
+      within_test_selector("planner-text-todo-panel") do
+        expect(page).to have_text("Shared with Rosanna Test")
+        expect(page).to have_css(".op-uc-container .user-mention", text: "Rosanna Test")
+        expect(page).to have_css(".op-uc-container img")
+      end
+
+      perform_enqueued_jobs
+      todo = Planner::TaskLink.last.task
+      expect(todo.subject).to eq("When is it Rosanna Test 👍")
+      notification = Notification.find_by!(recipient: colleague, resource: todo)
+      expect(notification.reason).to eq("mentioned")
+
+      login_as colleague
+      visit notifications_center_path
+      Pages::Notifications::Center.new.click_item(notification)
+      expect(page).to have_test_selector("planner-text-todo-panel", text: "Shared with #{user.name}", wait: 20)
+      within_test_selector("planner-text-todo-panel") do
+        expect(page).to have_no_test_selector("planner-text-todo-toggle")
+        fill_in "Write a message", with: "On Monday"
+        page.find_test_selector("planner-text-todo-send").click
+        expect(page).to have_css(".op-uc-container", text: "On Monday")
+      end
+      expect(page).to have_no_current_path(/planner_todo/)
+    end
+  end
 end

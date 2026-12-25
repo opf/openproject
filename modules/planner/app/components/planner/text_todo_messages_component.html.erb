@@ -38,11 +38,10 @@ See COPYRIGHT and LICENSE files for more details.
   <%= form_with(url: comment_planner_text_todo_path(task), data: { turbo_stream: true }) do %>
     <%= flex_layout(mt: 3, align_items: :flex_start) do |row| %>
       <% row.with_column(mr: 2, mt: 1, flex_shrink: 0) do %>
-        <%= render(Users::AvatarComponent.new(user: User.current, show_name: false, link: false, size: :mini, hover_card: { active: false })) %>
+        <%= render(Planner::TextTodoAvatarComponent.new(user: User.current)) %>
       <% end %>
-      <% row.with_column(flex: 1, classes: "planner-text-todo-reply") do %>
-        <%= text_area_tag :message, nil, id: nil, rows: 1, required: true, autofocus: focus, class: "FormControl-textarea", placeholder: t("planner.text_todo.message"), "aria-label": t("planner.text_todo.message") %>
-        <%= render(Primer::Beta::IconButton.new(icon: :"arrow-up", type: :submit, size: :small, scheme: :primary, aria: { label: t("planner.text_todo.send") }, test_selector: "planner-text-todo-send")) %>
+      <% row.with_column(flex: 1, classes: "min-width-0") do %>
+        <%= render(Planner::MessageFieldComponent.new(**message_field_arguments)) %>
       <% end %>
     <% end %>
   <% end %>

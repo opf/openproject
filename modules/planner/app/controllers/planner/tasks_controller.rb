@@ -47,7 +47,6 @@ module Planner
     def create
       call = task_params[:work_package_id].present? ? plan_work_package : create_todo
       if call.success?
-        add_message(call.result) if task_params[:message].present?
         close_dialog_via_turbo_stream(Planner::AddTodoDialogComponent::DIALOG_ID)
         render_success_flash_message_via_turbo_stream(message: call.message) if call.message
       end
@@ -125,7 +124,7 @@ module Planner
       text_anchor = TextAnchor.for(work_package, text_anchor_params) if params[:task].key?(:text_anchor)
       return ServiceResult.failure(message: t("planner.errors.text_not_found")) if text_anchor&.invalid?
 
-      add_work_package(work_package:, text_anchor:)
+      text_anchor ? add_with_message(work_package:, text_anchor:) : add_work_package(work_package:)
     end
 
     def add_work_package(**)
@@ -137,8 +136,22 @@ module Planner
 
     def todo_title = task_params[:subject].presence || MessageTitle.for(task_params[:message])
 
+    # Nothing is created if the message can't be shared with those it mentions.
+    def add_with_message(**)
+      call = nil
+
+      ApplicationRecord.transaction do
+        call = add_work_package(**)
+        message = add_message(call.result) if call.success? && task_params[:message].present?
+        call = message if message&.failure?
+        raise ActiveRecord::Rollback if call.failure?
+      end
+
+      call
+    end
+
     def add_message(task)
-      AddWorkPackageNoteService.new(user: current_user, work_package: task).call(task_params[:message].strip)
+      Planner::PostMessageService.new(user: current_user, link: TaskLink.find_by!(task:)).call(task_params[:message])
     end
 
     # Without a date the task is due today; an empty one leaves it undated.

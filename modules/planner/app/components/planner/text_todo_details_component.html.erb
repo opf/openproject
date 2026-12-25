@@ -31,20 +31,27 @@ See COPYRIGHT and LICENSE files for more details.
   <header class="planner-text-todo-panel--header">
     <div class="planner-text-todo-panel--title">
       <%= render(Primer::Beta::Text.new(font_weight: :bold)) { t("planner.type_name") } %>
-      <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.text_todo.private") } %>
+      <%= render(Planner::SharedWithComponent.new(link:, user:, private_notice: true)) %>
     </div>
-    <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end)) do |menu| %>
-      <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.task_actions"), scheme: :invisible, size: :small) %>
-      <% menu.with_item(label: t("planner.text_todo.open"), href: work_package_path(task), content_arguments: { data: { turbo_frame: "_top" } }) do |item| %>
-        <% item.with_leading_visual_icon(icon: :"link-external") %>
+    <% if owned? %>
+      <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end)) do |menu| %>
+        <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.task_actions"), scheme: :invisible, size: :small) %>
+        <% menu.with_item(label: t("planner.text_todo.open"), href: work_package_path(task), content_arguments: { data: { turbo_frame: "_top" } }) do |item| %>
+          <% item.with_leading_visual_icon(icon: :"link-external") %>
+        <% end %>
+        <% recipients.each do |recipient| %>
+          <% menu.with_item(label: t("planner.text_todo.unshare", name: recipient.name), href: share_planner_text_todo_path(task, user_id: recipient.id), form_arguments: { method: :delete, data: { turbo_stream: true } }, test_selector: "planner-text-todo-unshare") do |item| %>
+            <% item.with_leading_visual_icon(icon: :person) %>
+          <% end %>
+        <% end %>
+        <% menu.with_item(label: t(:button_delete), scheme: :danger, href: planner_task_path(task, from_work_package: link.work_package_id), form_arguments: delete_form_arguments, test_selector: "planner-text-todo-delete") do |item| %>
+          <% item.with_leading_visual_icon(icon: :trash) %>
+        <% end %>
       <% end %>
-      <% menu.with_item(label: t(:button_delete), scheme: :danger, href: planner_task_path(task, from_work_package: link.work_package_id), form_arguments: delete_form_arguments, test_selector: "planner-text-todo-delete") do |item| %>
-        <% item.with_leading_visual_icon(icon: :trash) %>
+      <%= form_with(url: planner_text_todo_path(task), **toggle_form_arguments) do %>
+        <%= hidden_field_tag :done, !task.closed?, id: nil %>
+        <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments)) %>
       <% end %>
-    <% end %>
-    <%= form_with(url: planner_text_todo_path(task), **toggle_form_arguments) do %>
-      <%= hidden_field_tag :done, !task.closed?, id: nil %>
-      <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments)) %>
     <% end %>
     <%= render(Primer::Beta::IconButton.new(icon: :x, scheme: :invisible, size: :small, aria: { label: t(:button_close) }, data: { action: "planner--text-todos#closePanel" })) %>
   </header>
@@ -57,13 +64,15 @@ See COPYRIGHT and LICENSE files for more details.
       <%= render(Primer::Beta::Text.new(tag: :blockquote, color: :muted, border: :left, border_color: :default, pl: 2, mt: 1, mb: 0)) { text_anchor.quote.truncate(300) } %>
     <% end %>
   <% end %>
-  <%= form_with(url: planner_text_todo_path(task), method: :patch, scope: :task, data: { turbo_stream: true, controller: "auto-submit", action: "change->auto-submit#submit" }) do |f| %>
-    <%= flex_layout(mt: 2) do |fields| %>
-      <% fields.with_column(mr: 2) do %>
-        <%= f.date_field :date, value: task.due_date&.iso8601, id: nil, class: "FormControl-input FormControl-small", "aria-label": t("planner.task_form.date") %>
-      <% end %>
-      <% fields.with_column do %>
-        <%= f.select :day_part, day_part_options, {}, id: nil, class: "FormControl-select FormControl-small", "aria-label": t("planner.day_part.name") %>
+  <% if owned? %>
+    <%= form_with(url: planner_text_todo_path(task), method: :patch, scope: :task, data: { turbo_stream: true, controller: "auto-submit", action: "change->auto-submit#submit" }) do |f| %>
+      <%= flex_layout(mt: 2) do |fields| %>
+        <% fields.with_column(mr: 2) do %>
+          <%= f.date_field :date, value: task.due_date&.iso8601, id: nil, class: "FormControl-input FormControl-small", "aria-label": t("planner.task_form.date") %>
+        <% end %>
+        <% fields.with_column do %>
+          <%= f.select :day_part, day_part_options, {}, id: nil, class: "FormControl-select FormControl-small", "aria-label": t("planner.day_part.name") %>
+        <% end %>
       <% end %>
     <% end %>
   <% end %>

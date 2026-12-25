@@ -33,16 +33,21 @@ module Planner
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
 
-    def initialize(link:)
+    def initialize(link:, user:)
       super()
       @link = link
+      @user = user
     end
 
     private
 
-    attr_reader :link
+    attr_reader :link, :user
 
     delegate :task, :text_anchor, to: :link, private: true
+
+    def owned? = link.user == user
+
+    def recipients = Sharing.new(link).recipients
 
     # A to-do still named after its first message is introduced by that message.
     def show_subject? = !MessageTitle.names?(task, TextTodoMessagesComponent.messages_of(task).first)

@@ -4,15 +4,18 @@ module Planner
   class TextTodoPreviewComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(task:, messages:)
+    def initialize(link:)
       super()
-      @task = task
-      @messages = messages
+      @link = link
     end
 
     private
 
-    attr_reader :task, :messages
+    attr_reader :link
+
+    delegate :task, to: :link, private: true
+
+    def messages = @messages ||= TextTodoMessagesComponent.messages_of(task)
 
     def latest_message
       return if messages.empty? || (messages.one? && MessageTitle.names?(task, messages.first))

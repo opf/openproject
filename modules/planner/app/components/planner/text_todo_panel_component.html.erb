@@ -28,6 +28,6 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%= helpers.turbo_frame_tag(FRAME_ID) do %>
-  <%= render(Planner::TextTodoDetailsComponent.new(link:)) %>
-  <%= render(Planner::TextTodoMessagesComponent.new(task: link.task)) %>
+  <%= render(Planner::TextTodoDetailsComponent.new(link:, user:)) %>
+  <%= render(Planner::TextTodoMessagesComponent.new(link:)) %>
 <% end %>

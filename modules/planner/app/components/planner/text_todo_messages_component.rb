@@ -37,15 +37,31 @@ module Planner
       task.journals.internal_visible.where.not(notes: [nil, ""]).includes(:user).reorder(:version).to_a
     end
 
-    def initialize(task:, focus: false)
+    def initialize(link:, focus: false)
       super()
-      @task = task
+      @link = link
       @focus = focus
     end
 
     private
 
-    attr_reader :task, :focus
+    attr_reader :link, :focus
+
+    delegate :task, to: :link, private: true
+
+    def message_field_arguments
+      {
+        name: "message",
+        label: t("planner.text_todo.message"),
+        submit_label: t("planner.text_todo.send"),
+        submit_selector: "planner-text-todo-send",
+        mentionables_path: mentionables_planner_text_todos_path(id: task.id),
+        mentions: mentions?,
+        autofocus: focus
+      }
+    end
+
+    def mentions? = Sharing.available? || Sharing.new(link).recipients.any?
 
     def messages = @messages ||= self.class.messages_of(task)
   end

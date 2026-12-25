@@ -39,6 +39,6 @@ module Planner::Patches::Projects::DeleteContractPatch
 
   # A personal workspace is only deleted along with its user, see Planner::OrphanedProjectService.
   def validate_personal_workspace_abandoned
-    errors.add :base, :error_unauthorized if model.personal_workspace? && Member.exists?(project_id: model.id)
+    errors.add :base, :error_unauthorized if model.personal_workspace? && Member.exists?(project_id: model.id, entity_type: nil)
   end
 end

@@ -106,8 +106,7 @@ module Planner
           .push(
             "planner/views/show",
             "planner/menus/show",
-            "planner/spaces/show",
-            "planner/text_todos/show"
+            "planner/spaces/show"
           )
 
         OpenProject::AccessControl.permission(:edit_work_packages)
@@ -117,9 +116,7 @@ module Planner
             "planner/tasks/create",
             "planner/tasks/update",
             "planner/tasks/plan",
-            "planner/tasks/drop",
-            "planner/text_todos/update",
-            "planner/text_todos/comment"
+            "planner/tasks/drop"
           )
 
         OpenProject::AccessControl.permission(:delete_work_packages)
@@ -138,7 +135,7 @@ module Planner
     patch_with_namespace :Header, :ProjectsController
     patch_with_namespace :Projects, :UnarchiveContract
     patch_with_namespace :Projects, :DeleteContract
-    patches %i[BoardsHelper]
+    patches %i[BoardsHelper NotificationsController WorkPackagesController]
     patch_with_namespace :Boards, :BoardsController
     patch_with_namespace :Webhooks, :Webhook
     patch_with_namespace :Overviews, :OverviewsController
