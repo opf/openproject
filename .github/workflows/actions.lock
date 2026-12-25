@@ -27,8 +27,10 @@ workflows:
     '.github/workflows/codeql-scan-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.6'
-    '.github/workflows/continuous-delivery.yml': []
-    '.github/workflows/core-docker-release.yml': []
+    '.github/workflows/continuous-delivery.yml':
+        - 'actions/create-github-app-token@v3.4.0'
+    '.github/workflows/core-docker-release.yml':
+        - 'actions/create-github-app-token@v3.4.0'
     '.github/workflows/create-merge-from-previous-release-branch-pr.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/create-merge-release-into-dev-pr.yml':
@@ -60,7 +62,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'reviewdog/action-eslint@v1.37.0'
-    '.github/workflows/hocuspocus-docker.yml': []
+    '.github/workflows/hocuspocus-docker.yml':
+        - 'actions/create-github-app-token@v3.4.0'
     '.github/workflows/hocuspocus-test.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
@@ -140,6 +143,11 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/create-github-app-token@v3.4.0':
+        ref: 'v3.4.0'
+        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+        owner_id: 44036562
+        repo_id: 642580244
     'actions/dependency-review-action@v5.0.1':
         ref: 'v5.0.1'
         commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
