@@ -1,0 +1,24 @@
+We use health checks when interacting with external services. They allow users (usually admins) to confirm that the settings
+they have configured in OpenProject and the external service lead to a working integration between the two.
+
+Storage of the results of a health check happens through the `HealthReport` class. In the UI we show reports that have been
+generated previously.
+
+## Showing health reports
+
+### Summary
+
+TODO
+
+<%= embed OpenProject::HealthReports::SummaryComponentPreview, :failure %>
+
+### Details
+
+TODO
+
+## Implementation considerations for the checks
+
+TODO:
+
+* synchronous execution
+* checks can be more detailed than form validations, but still need to finish "timely"
