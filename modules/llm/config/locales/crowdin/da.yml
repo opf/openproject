@@ -36,7 +36,7 @@ da:
         raw_metadata: Metadata
         external: Modelnavn
       semantic_index:
-        automatic_updates: Enable automatic indexing
+        automatic_updates: Aktivér automatisk indeksering
         batch_size: Batchstørrelse
         context_token_length: Kontekstlængde
         description: Beskrivelse

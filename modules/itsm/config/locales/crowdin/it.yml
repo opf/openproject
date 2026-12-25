@@ -42,12 +42,12 @@ it:
         itsm/email_message:
           delivery_failed: Impossibile inviare l'email.
           delivery_rejected: Il server SMTP ha rifiutato l'email.
-          not_delivered: L'email non è stata inviata perché tutti gli indirizzi di destinazione sono bloccati o perché è stato raggiunto il limite di invio delle email.
+          not_delivered: L'email non è stata inviata perché tutti i destinatari sono bloccati o è stato raggiunto il limite di invio delle email.
           unexpected_error: Impossibile inviare l'email a causa di un errore imprevisto.
         itsm/email_thread:
           address_not_allowed: L'indirizzo del server SMTP non è consentito.
           no_outgoing_mailbox: Il progetto non dispone di una casella di posta in uscita.
-          too_many_confirmations: Sono state inviate troppe conferme a chi ha inviato la richiesta di recente.
+          too_many_confirmations: Di recente sono state inviate troppe conferme al richiedente.
           unreachable: Impossibile raggiungere il server SMTP.
         itsm/incoming_mailbox:
           attributes:
@@ -57,10 +57,10 @@ it:
               fetch_in_progress: È già in corso una verifica della casella di posta.
               inactive: La casella di posta è in pausa.
               processing_failed: Impossibile elaborare le email. Le email rimangono nella casella di posta e verrà effettuato un nuovo tentativo di elaborazione. Per maggiori dettagli, consulta i log del worker di OpenProject.
-              reply_not_added: Impossibile aggiungere una risposta alla relativa macro-attività, ad esempio perché l'utente dell'help desk non può commentarla. L'email rimane nella casella di posta e verrà effettuato un nuovo tentativo di elaborazione. Per maggiori dettagli, consulta i log del worker di OpenProject.
+              reply_not_added: Impossibile aggiungere una risposta alla macro-attività associata, ad esempio perché l'utente del servizio di assistenza non ha il permesso di aggiungere commenti. L'email rimane nella casella di posta e verrà effettuato un nuovo tentativo di elaborazione. Per maggiori dettagli, consulta i log del worker di OpenProject.
               server_error: 'Il server di posta ha restituito un errore: %{server_message}'
               timeout: Il server di posta ha smesso di rispondere.
-              tls_failed: Impossibile stabilire una connessione sicura con il server di posta. Verifica il certificato del server.
+              tls_failed: Impossibile stabilire una connessione sicura con il server di posta. Verificane il certificato.
               unreachable: Impossibile raggiungere il server di posta.
               work_package_not_created: Impossibile creare una macro-attività a partire da un'email, ad esempio perché un campo personalizzato obbligatorio è privo di un valore predefinito. L'email rimane nella casella di posta e verrà effettuato un nuovo tentativo di elaborazione. Per maggiori dettagli, consulta i log del worker di OpenProject.
     models:
@@ -84,12 +84,12 @@ it:
         other: Caselle di posta in uscita
   itsm:
     admin:
-      description: Consente di creare pacchetti di lavoro inviando email tramite un server IMAP e di rispondere a tali email tramite un server SMTP.
+      description: Consente di creare macro-attività a partire dalle email ricevute tramite un server IMAP e di rispondere tramite un server SMTP.
       enable_helpdesk: Attiva il servizio di assistenza in questa istanza
-      helpdesk_not_enabled: 'Impossibile attivare il servizio di assistenza perché non è stato possibile creare il ruolo o l''account utente del servizio: %{reason}'
-      helpdesk_set_by_environment: Il servizio di assistenza è configurato tramite una variabile d'ambiente e non può essere modificato qui.
+      helpdesk_not_enabled: 'Impossibile attivare il servizio di assistenza a causa di un errore nella creazione del ruolo o dell''utente associato: %{reason}'
+      helpdesk_set_by_environment: Il servizio di assistenza è configurato tramite una variabile d'ambiente e non può essere modificato da questa pagina.
       imap_server_configuration_component:
-        description: Configura il server IMAP per trasformare le email in arrivo in pacchetti di lavoro.
+        description: Configura il server IMAP per trasformare le email in arrivo in macro-attività.
         edit: Modifica la configurazione del server IMAP
         title: Configurazione del server IMAP
       mail_servers: Server di posta
@@ -97,17 +97,17 @@ it:
       server_configuration_form:
         encryption: Crittografia
         imap:
-          instruction: 'Configura il server IMAP per trasformare le email in arrivo in pacchetti di lavoro. OpenProject non dispone di un meccanismo per impedire la falsificazione del mittente delle email. Assicurati che il server di posta configurato esegua le verifiche SPF, DKIM e DMARC e metta in quarantena le email che non le superano.
+          instruction: 'Configura il server IMAP per trasformare le email in arrivo in macro-attività. OpenProject non dispone di un meccanismo per impedire la falsificazione del mittente delle email. Assicurati che il server di posta configurato esegua i controlli SPF, DKIM e DMARC e metta in quarantena le email che non li superano.
 
             '
           title: Configurazione del server IMAP
         name: Nome del server
         port: Porta del server
         smtp:
-          instruction: Configura il server SMTP per rispondere alle email direttamente dalla sezione Attività dei pacchetti di lavoro.
+          instruction: Configura il server SMTP per rispondere alle email direttamente dalla sezione Attività delle macro-attività.
           title: Configurazione del server SMTP
       smtp_server_configuration_component:
-        description: Configura il server SMTP per rispondere alle email direttamente dalla sezione Attività dei pacchetti di lavoro.
+        description: Configura il server SMTP per rispondere alle email direttamente dalla sezione Attività delle macro-attività.
         edit: Modifica la configurazione del server SMTP
         title: Configurazione del server SMTP
     helpdesk_mailer:
@@ -118,31 +118,31 @@ it:
     inbound_emails:
       not_attached: 'Non allegati: %{files}'
       not_attached_reasons:
-        failed: impossibile salvare
-        file_too_large: più grande di %{size}
+        failed: salvataggio non riuscito
+        file_too_large: dimensioni superiori a %{size}
         not_allowed: allegati non consentiti su questa macro-attività
         not_allowlisted: tipo di file non consentito
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'L''indirizzo email di questa casella di posta verrà usato per impostare l''intestazione `reply_to` delle email in uscita.
+          email_caption: 'L''indirizzo di questa casella di posta verrà utilizzato per impostare l''intestazione reply_to delle email in uscita.
 
             '
           incoming_email: Email in arrivo
-          incoming_email_description: 'Configura una casella di posta IMAP per le email in arrivo. OpenProject lascia nella casella di posta le email che non è in grado di elaborare: spetta a chi amministra il progetto elaborare le email rimanenti.
+          incoming_email_description: 'Configura una casella di posta IMAP per le email in arrivo. OpenProject lascia nella posta in arrivo i messaggi che non riesce a elaborare. Spetta agli amministratori del progetto gestirli.
 
             '
         outgoing_mail_configuration_form_component:
           outgoing_email: Email in uscita
-          outgoing_email_description: Configura i dettagli del server SMTP per le email in uscita.
-          sender_email_caption: 'L''indirizzo email di questa casella di posta sarà visibile come indirizzo del mittente nelle email in uscita.
+          outgoing_email_description: Configura i parametri del server SMTP per le email in uscita.
+          sender_email_caption: 'L''indirizzo di questa casella di posta verrà visualizzato come mittente delle email in uscita.
 
             '
       helpdesk_component:
-        helpdesk_disabled: 'La funzionalità di help desk è disattivata per l''intera istanza. Contatta chi amministra il sistema.
+        helpdesk_disabled: 'Il servizio di assistenza è disattivato per l''intera istanza. Contatta l''amministratore di sistema.
 
           '
-        mail_server_configuration_missing: 'La configurazione dei server di posta IMAP e SMTP è incompleta o mancante. Contatta chi amministra il sistema.
+        mail_server_configuration_missing: 'La configurazione dei server di posta IMAP e SMTP è incompleta o mancante. Contatta l''amministratore di sistema.
 
           '
         mailbox_configuration: Configurazione della casella di posta

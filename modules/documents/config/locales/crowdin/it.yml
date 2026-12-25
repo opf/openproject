@@ -84,8 +84,8 @@ it:
     collaboration_token:
       errors:
         collaboration_disabled: La collaborazione in tempo reale non è abilitata.
-        collaboration_token_not_allowed: Non è possibile richiedere token di collaborazione tramite richieste autenticate con un token di collaborazione.
-        invalid_previous_token: Il token di collaborazione precedente non è valido, è già stato revocato o non è associato a questo documento e a questo account utente.
+        collaboration_token_not_allowed: Non è possibile ottenere altri token di collaborazione tramite richieste autenticate con un token di collaborazione.
+        invalid_previous_token: Il token di collaborazione precedente non è valido, è già stato revocato o non è associato a questo documento e a questo utente.
         not_collaborative: Il documento non supporta la collaborazione in tempo reale.
     delete_dialog:
       confirmation_message_html: Questa operazione eliminerà definitivamente il documento e tutti gli allegati. Vuoi davvero procedere?
@@ -144,7 +144,7 @@ it:
           Se il problema persiste, contatta l'amministratore.
       session_ended_notice:
         action: Accedi
-        description: La sessione è terminata. Accedi di nuovo per continuare a modificare. Le modifiche non ancora salvate vengono conservate in questo browser.
+        description: La sessione è scaduta. Accedi di nuovo per continuare a lavorare. Le modifiche non ancora salvate sono conservate in questo browser.
       tabs: Schede dei documenti
     subheader:
       filter:

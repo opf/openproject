@@ -30,7 +30,7 @@ zh-CN:
         sprint_sharing: 冲刺共享
         statuses_considered_closed: 被视为已关闭的状态
       sprint:
-        duration: 持续时间
+        duration: 时长
         finish_date: 结束日期
         goal: 冲刺目标
         name: 冲刺名称
@@ -231,7 +231,7 @@ zh-CN:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: 冲刺中有包含估计时间的未完成工作包后，燃尽图将显示在此处。
+              description: 一旦冲刺包含已估算时间的未完成工作包，燃尽图将显示在此处。
               heading: 没有可显示的工作
             no_story_points:
               description: 一旦冲刺包含已估算故事点的未完成工作包，燃尽图将显示在此处。
@@ -240,7 +240,7 @@ zh-CN:
               description: 冲刺开始后，燃尽图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_estimated_hours:
-              description: 冲刺开始后，且冲刺中有包含估计时间的未完成工作包时，燃尽图将显示在此处。
+              description: 一旦冲刺包含已估算时间的未完成工作包，冲刺开始后，燃尽图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_story_points:
               description: 一旦冲刺包含已估算故事点的未完成工作包，冲刺开始后，燃尽图将显示在此处。
@@ -260,7 +260,7 @@ zh-CN:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: 冲刺中有包含估计时间的工作包后，燃起图将显示在此处。
+              description: 一旦冲刺包含已估算时间的工作包，燃起图将显示在此处。
               heading: 没有可显示的工作
             no_story_points:
               description: 一旦冲刺包含已估算故事点的工作包，燃起图将显示在此处。
@@ -269,7 +269,7 @@ zh-CN:
               description: 冲刺开始后，燃起图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_estimated_hours:
-              description: 冲刺开始后，且冲刺中有包含估计时间的工作包时，燃起图将显示在此处。
+              description: 一旦冲刺包含已估算时间的工作包，冲刺开始后，燃起图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_story_points:
               description: 一旦冲刺包含已估算故事点的工作包，冲刺开始后，燃起图将显示在此处。
@@ -346,7 +346,7 @@ zh-CN:
             changed_after_start:
               change_html: "+%{added} %{divider} -%{removed}"
               heading: 范围更改
-              story_points_change_html: "+%{added} %{divider} -%{removed} 故事点"
+              story_points_change_html: "+%{added} %{divider} -%{removed} 个故事点"
             completed:
               heading: 已完成
             initially_planned:
@@ -358,7 +358,7 @@ zh-CN:
               show_all: 查看全部
               show_all_label: 查看全部：%{heading}
           closed_work_packages: 已关闭的工作包
-          completed_estimated_time: 已完成的预估时间
+          completed_estimated_time: 已完成的估计时间
           completed_story_points: 已完成的故事点
           progress_summary:
             story_points:

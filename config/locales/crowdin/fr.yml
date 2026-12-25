@@ -2133,7 +2133,7 @@ fr:
         create_title: Créer une étiquette
         rename_label_title: Renommer l'étiquette
       index:
-        description: Tous les utilisateurs habilités à modifier les lots de travaux peuvent librement attribuer à ces derniers des étiquettes existantes ou en créer de nouvelles instantanément. Cela inclut toutes les étiquettes créées par les utilisateurs, tous projets confondus.
+        description: Toute personne autorisée à modifier un lot de travaux peut l'étiqueter librement, avec une étiquette existante ou créée à la volée. Les étiquettes créées par les utilisateurs sont disponibles dans tous les projets.
       row_component:
         used_in_work_packages:
           one: "%{count} lot de travaux"
@@ -2890,7 +2890,7 @@ fr:
   button_submit: Envoyer
   button_test: Tester
   button_unarchive: Désarchiver
-  button_uncheck_all: Tout désélectionner
+  button_uncheck_all: Tout décocher
   button_unfavorite: Supprimer des favoris
   button_unlock: Déverrouiller
   button_unpublish: Passer en privé
@@ -4216,7 +4216,7 @@ fr:
       default: un enregistrement non visible
       issue_priority: une priorité non visible
       project: un projet non visible
-      sprint: une priorité non visible
+      sprint: un sprint non visible
       time_entry_activity: une activité non visible
       version: une version non visible
       work_package: un lot de travaux non visible

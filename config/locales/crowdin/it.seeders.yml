@@ -190,20 +190,20 @@ it:
                 options:
                   name: Per cominciare
                   text: |
-                    Siamo lieti che tu abbia iniziato a usare OpenProject. Ti suggeriamo alcune operazioni per cominciare.
+                    Siamo felici di averti con noi! Ecco alcuni suggerimenti per muovere i primi passi in OpenProject.
 
                     Scopri le funzionalità più importanti con il nostro [tour guidato]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
                     _Prova a seguire questi passaggi:_
 
-                    1. *Invita nuovi membri nel progetto*: &rightarrow; vai a [Membri]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) nella navigazione del progetto.
-                    2. *Visualizza il lavoro nel progetto*: &rightarrow; vai a [Macro-attività]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) nella navigazione del progetto.
+                    1. *Invita nuovi membri nel progetto*: &rightarrow; vai a [Membri]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) nel menu di navigazione del progetto.
+                    2. *Visualizza le attività del progetto*: &rightarrow; vai a [Macro-attività]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) nella navigazione del progetto.
                     3. *Crea una nuova macro-attività*: &rightarrow; vai a [Macro-attività &rightarrow; Crea]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
                     4. *Crea e aggiorna un piano di progetto*: &rightarrow; vai a [Piano di progetto]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) nella navigazione del progetto.
                     5. *Attiva altri moduli*: &rightarrow; vai a [Impostazioni del progetto &rightarrow; Moduli]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
                     6. *Completa le tue attività nel progetto*: &rightarrow; vai a [Macro-attività &rightarrow; Attività]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
-                    Qui trovi le nostre [Guide utente](https://www.openproject.org/docs/user-guide/).
+                    Qui trovi le nostre [guide per gli utenti](https://www.openproject.org/docs/user-guide/).
                     Contattaci se hai domande o hai bisogno di assistenza: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
@@ -319,22 +319,7 @@ it:
               item_1:
                 options:
                   name: Per cominciare
-                  text: |
-                    Siamo lieti che tu abbia iniziato a usare OpenProject. Ti suggeriamo alcune operazioni per cominciare.
-
-                    _Prova a seguire questi passaggi:_
-
-                    1. *Invita nuovi membri nel progetto*: &rightarrow; vai a [Membri]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) nella navigazione del progetto.
-                    2. *Visualizza il Product backlog e gli Sprint backlog*: &rightarrow; vai a [Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) nella navigazione del progetto.
-                    3. *Crea uno sprint*: &rightarrow; vai a [Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) e fai clic su "+ Sprint" per creare un nuovo sprint. Sposta le macro-attività dal backlog allo sprint per pianificare il lavoro da svolgere. Quando hai terminato, fai clic su "Avvia sprint".
-                    4. *Visualizza la bacheca dello sprint*: &rightarrow; vai a [Bacheche]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; apri la bacheca dello sprint facendo clic sul nome dello sprint.
-                    5. *Crea una nuova macro-attività*: &rightarrow; vai a [Macro-attività &rightarrow; Crea]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
-                    6. *Crea e aggiorna un piano di progetto*: &rightarrow; vai a [Piano di progetto](##query:scrum_project__query__project_plan) nella navigazione del progetto.
-                    7. *Attiva altri moduli*: &rightarrow; vai a [Impostazioni del progetto &rightarrow; Moduli]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
-
-
-                    Qui trovi le nostre [Guide utente](https://www.openproject.org/docs/user-guide/).
-                    Contattaci se hai domande o hai bisogno di assistenza: [support[at]openproject.com](mailto:support@openproject.com).
+                  text: "Siamo felici di averti con noi! Ecco alcuni suggerimenti per muovere i primi passi in OpenProject.\n\n_Prova a seguire questi passaggi:_\n\n1. *Invita nuovi membri nel progetto*: &rightarrow; vai a [Membri]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) nel menu di navigazione del progetto.\n2. *\tVisualizza il Product Backlog e gli Sprint Backlog*: &rightarrow; vai a [Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) nella navigazione del progetto.\n3. *Crea uno sprint*: &rightarrow; vai a [Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) e fai clic su \"+ Sprint\" per creare un nuovo sprint. Sposta le macro-attività dal backlog allo sprint per pianificare il lavoro da svolgere. Quando hai terminato, fai clic su \"Avvia sprint\".\n4. *Visualizza la bacheca dello sprint*: &rightarrow; vai a [Bacheche]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; fai clic sul nome dello sprint per aprire la relativa bacheca.\n5. *Crea una nuova macro-attività*: &rightarrow; vai a [Macro-attività &rightarrow; Crea]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).\n6. *Crea e aggiorna un piano di progetto*: &rightarrow; vai a [Piano di progetto](##query:scrum_project__query__project_plan) nella navigazione del progetto.\n7. *Attiva altri moduli*: &rightarrow; vai a [Impostazioni del progetto &rightarrow; Moduli]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).\n\n\nQui trovi le nostre [guide per gli utenti](https://www.openproject.org/docs/user-guide/).\nContattaci se hai domande o hai bisogno di assistenza: [support[at]openproject.com](mailto:support@openproject.com).\n"
               item_5:
                 options:
                   name: Macro-attività
@@ -393,51 +378,51 @@ it:
             item_16:
               subject: Release v2.0
           wiki: |
-            ### Riunione di pianificazione dello sprint (Sprint planning)
+            ### Riunione di pianificazione dello sprint (Sprint Planning)
 
-            _Documenta qui gli argomenti dello Sprint planning meeting_
+            _Documenta qui gli argomenti dello Sprint Planning_
 
-            * Tempo limitato (8 h)
+            * Durata massima: 8 ore
             * Input: Product Backlog
             * Output: Sprint Backlog
 
-            * Suddiviso in due ulteriori intervalli di tempo di 4 h:
+            * La riunione è suddivisa in due sessioni di 4 ore ciascuna:
 
-                * Il Product Owner presenta al team il [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) e le priorità e spiega lo Sprint Goal, che il team deve accettare. Insieme stabiliscono le priorità degli argomenti del Product Backlog di cui il team si occuperà nel prossimo sprint. Il team si impegna a realizzare quanto concordato.
-                * Il team pianifica in dettaglio in modo autonomo (senza il Product Owner) e scompone in attività i requisiti discussi per consolidare uno [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
+                * Il Product Owner presenta al team il [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) e le relative priorità, quindi illustra lo Sprint Goal, che il team deve approvare. Insieme definiscono le priorità degli elementi del Product Backlog di cui il team si occuperà nel prossimo sprint. Il team si impegna a realizzare quanto concordato.
+                * Il team pianifica autonomamente il lavoro nel dettaglio (senza il Product Owner) e scompone i requisiti discussi in singole attività per definire lo [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
             ### Riunione giornaliera Scrum (Daily Scrum)
 
-            _Documenta qui gli argomenti del Daily Scrum meeting_
+            _Documenta qui gli argomenti del Daily Scrum_
 
-            * Breve riunione quotidiana sullo stato del team.
-            * Tempo limitato (max. 15 min).
-            * Riunione in piedi (stand-up) per discutere i seguenti argomenti della bacheca delle attività (Task board).
-                * Cosa intendo fare fino al prossimo Daily Scrum?
-                * Cosa ha bloccato il mio lavoro (impedimenti)?
-            * Lo Scrum Master modera e annota gli impedimenti dello sprint (Sprint Impediments).
-            * Il Product Owner può partecipare per ricevere aggiornamenti.
+            * Breve riunione quotidiana del team per fare il punto sullo stato dei lavori.
+            * Durata massima: 15 minuti.
+            * Riunione in piedi per discutere i seguenti aspetti sulla base della bacheca delle attività.
+                * Cosa intendo fare prima del prossimo Daily Scrum?
+                * Quali ostacoli hanno bloccato il mio lavoro?
+            * Lo Scrum Master modera la riunione e annota gli impedimenti emersi durante lo sprint.
+            * Il Product Owner può partecipare per tenersi aggiornato.
 
             ### Riunione di revisione dello sprint (Sprint Review)
 
-            _Documenta qui gli argomenti dello Sprint Review meeting_
+            _Documenta qui gli argomenti della Sprint Review_
 
-            * Tempo limitato (4 h).
+            * Durata massima: 4 ore.
             * Massimo un'ora di preparazione a persona.
-            * Il team mostra al Product Owner e ad altre persone interessate cosa è stato realizzato in questo sprint.
-            * Importante: niente prototipi fittizi e niente PowerPoint! Devono essere presentate solo funzionalità del prodotto completate (incrementi).
-            * Il feedback del Product Owner, degli stakeholder e di altre persone è gradito e verrà integrato nel lavoro successivo.
-            * In base alle funzionalità presentate, il Product Owner decide se rilasciare questo incremento o svilupparlo ulteriormente. Questa possibilità consente un ROI anticipato.
+            * Il team mostra al Product Owner e alle altre persone interessate quanto realizzato durante lo sprint.
+            * Importante: niente simulazioni né presentazioni PowerPoint! Devono essere mostrate solo le funzionalità completate del prodotto (incrementi).
+            * I riscontri del Product Owner, degli stakeholder e delle altre persone coinvolte sono ben accetti e verranno integrati nel lavoro successivo.
+            * In base alle funzionalità presentate, il Product Owner decide se rilasciare l'incremento o svilupparlo ulteriormente. Questa possibilità consente di anticipare il ritorno sull'investimento (ROI).
 
 
             ### Retrospettiva sullo sprint (Sprint Retrospective)
 
             _Documenta qui gli argomenti della Sprint Retrospective_
 
-            * Tempo limitato (3 h).
+            * Durata massima: 3 ore.
             * Si svolge dopo la Sprint Review ed è moderata dallo Scrum Master.
-            * Il team discute dello sprint: cosa è andato bene e cosa deve essere migliorato per essere più produttivo nel prossimo sprint o anche per divertirsi di più.
+            * Il team riflette sullo sprint appena concluso, esaminando cosa è andato bene e cosa si potrebbe migliorare per aumentare la produttività nel prossimo sprint o anche per rendere il lavoro più piacevole.
       statuses:
         item_0:
           name: Nuovo

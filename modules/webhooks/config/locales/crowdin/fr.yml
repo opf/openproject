@@ -10,8 +10,8 @@ fr:
       webhooks/webhook:
         enabled: Activé
         events: Événements
-        projects: Projets activés
-        secret: Secret de la signature
+        projects: Projets concernés
+        secret: Secret de signature
         url: URL de payload
     models:
       webhooks/log:
@@ -26,15 +26,15 @@ fr:
   webhooks:
     outgoing:
       deliveries:
-        no_results_table: Aucune livraison n'a été faite pour ce webhook ces derniers jours.
-        time: Délai de livraison
-        title: Livraisons récentes
+        no_results_table: Aucun envoi pour ce webhook ces derniers jours.
+        time: Date d'envoi
+        title: Envois récents
       events:
         comment: Commentaire
         created: Créé
         internal_comment: Commentaire interne
         updated: Mis à jour
-      explanation_html: 'Lors de l''occurrence d''un événement comme la création d''un lot de travaux ou une mise à jour de projet, OpenProject envoie une requête POST aux points de terminaison web configurés. Souvent, l''événement est envoyé au terme de la [période d''agrégation configurée](aggregation_path).
+      explanation_html: 'Lorsqu''un événement se produit, comme la création d''un lot de travaux ou une mise à jour de projet, OpenProject envoie une requête POST aux points de terminaison web configurés. Souvent, cet envoi n''a lieu qu''au terme de la [période d''agrégation configurée](aggregation_path).
 
         '
       form:
@@ -42,21 +42,21 @@ fr:
         description:
           placeholder: Description facultative pour le webhook.
         enabled:
-          description: 'En cochant cette option, le webhook déclenchera les événements sélectionnés. Décochez pour désactiver le webhook.
+          description: 'Si cette option est cochée, le webhook sera déclenché par les événements sélectionnés ci-dessous. Décochez-la pour désactiver le webhook.
 
             '
         events:
-          title: Événements activés
-        introduction: 'Envoyez une demande POST à l''URL de payload ci-dessous pour tout événement dans le projet auquel vous êtes abonné. Payload correspond à la représentation APIv3 de l''objet en cours de modification.
+          title: Événements déclencheurs
+        introduction: 'Une requête POST sera envoyée à l''URL de payload ci-dessous pour tout événement survenant dans les projets concernés. Le payload correspondra à la représentation APIv3 de l''objet lié à l''événement.
 
           '
         project_ids:
           all: Tous les projets
           description: Sélectionnez les projets pour lesquels ce webhook doit être exécuté.
           selected: Projets sélectionnés uniquement
-          title: Projets activés
+          title: Projets concernés
         secret:
-          description: 'Si définie, cette valeur secrète est utilisée par OpenProject pour signer le payload du webhook.
+          description: 'Si ce secret est renseigné, OpenProject l''utilisera pour signer le payload du webhook.
 
             '
         selected_project_ids:

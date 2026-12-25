@@ -3,7 +3,7 @@ it:
   activerecord:
     attributes:
       saml/provider:
-        allow_remapping_of_existing_users: Consenti la rimappatura di utenti esistenti
+        allow_remapping_of_existing_users: Consenti la rimappatura degli utenti esistenti
         allowed_clock_drift: Scostamento dell'orologio consentito
         assertion_consumer_service_url: URL ACS (Assertion consumer service)
         authn_requests_signed: Firma le richieste SAML Authn
@@ -48,7 +48,7 @@ it:
         '
       title: Parametri di configurazione del protocollo SAML
     instructions:
-      allow_remapping_of_existing_users: 'Se l''opzione è attiva, questo provider autentica gli utenti esistenti il cui nome utente o indirizzo e-mail corrisponde, inclusi gli amministratori. Attivala solo se prevedi di migrare gli utenti esistenti a questo provider, poiché consente di assumere il controllo di account esistenti e ciò può rappresentare un rischio per la sicurezza.
+      allow_remapping_of_existing_users: 'Se questa opzione è attiva, il provider autentica gli utenti esistenti, inclusi gli amministratori, in base alla corrispondenza del nome utente o dell''indirizzo email. Attivala solo se intendi migrare gli utenti esistenti a questo provider. La possibilità di assumere il controllo degli account esistenti può rappresentare un rischio per la sicurezza.
 
         '
       allowed_clock_drift: 'Tolleranza in secondi applicata durante la convalida dei timestamp della risposta del provider di identità. Sono accettate frazioni di secondo. Usa questa opzione solo se è noto che gli orologi di OpenProject e del provider di identità non sono sincronizzati e mantieni il valore più basso possibile (predefinito: 0).

@@ -61,7 +61,7 @@ zh-CN:
               not_openai_compatible: 未返回有效的模型列表。请确保 URL 指向兼容 OpenAI API 的端点，并包含 API 版本段（例如 https://example.com/v1）。
               request_timed_out: 未及时响应。请确保 LLM 服务器可访问且未过载。
               ssl_error: 无法通过安全连接访问。请检查 LLM 服务器的 TLS 证书，如果服务器不提供 TLS，请使用 http:// URL。
-              ssrf_filtered: 解析为已阻止的地址。如果 LLM 服务器在内部网络上运行，请通过 %{env_name} 环境变量允许其 IP。
+              ssrf_filtered: 解析为已屏蔽的地址。如果 LLM 服务器在内部网络上运行，请通过 %{env_name} 环境变量允许其 IP。
             custom_headers:
               invalid: 必须将标头名称映射为纯文本值。
         llm_connection:
@@ -83,7 +83,7 @@ zh-CN:
         llm_model:
           attributes:
             base:
-              configured_from_env: 环境已将此模型配置为默认模型，因此无法在此处删除或重命名。
+              configured_from_env: 环境已将此模型配置为默认模型，因此无法在此处删除或重命名此模型。
               discovered: 仅可删除手动输入的模型。LLM 服务器会管理其报告的模型。
               in_use: "%{model} 正在使用中，无法移除：%{uses}。"
             external_id:
@@ -91,14 +91,14 @@ zh-CN:
         semantic_index:
           attributes:
             base:
-              limit_reached: 最多只能存在 %{count} 个语义索引。请删除一个后再创建新的索引。
+              limit_reached: 最多可存在 %{count} 个语义索引。请先删除一个，再创建新的索引。
               locked_while_indexing: 正在建立索引时无法更改。
             llm_model_id:
               custom_dimensions_unknown: 无法检查是否支持自定义维度。请在模型设置中设置此项。
-              dimensions_too_large: 具有 %{size} 维的固定向量，超过了可存储的最大值 %{maximum}。
+              dimensions_too_large: 向量维度固定为 %{size}，超过了可存储的最大维度 %{maximum}。
               dimensions_unknown: 具有未知的固定维度。请在模型设置中设置维度。
-              locked_while_indexing: 语义索引正在建立索引时无法更改。
-              not_offered: 不是任何推理提供商提供的嵌入向量模型。
+              locked_while_indexing: 语义索引正在建立时无法更改。
+              not_offered: 不是任何推理提供商提供的嵌入模型。
     models:
       inference_provider:
         other: 推理提供商
@@ -114,38 +114,38 @@ zh-CN:
         title: 推理提供商
       delete_api_key:
         description: OpenProject 将停止向此服务器发送 API 密钥。仅当服务器不需要身份验证时，功能才能继续正常使用。您可以随时输入新密钥。
-        heading: 确定要移除已存储的 API 密钥吗？
+        heading: 是否移除存储的 API 密钥？
         menu_label: 移除 API 密钥
         success: API 密钥已移除。
         title: 移除 API 密钥
       destroy:
-        description: 将移除其已存储的设置（包括 API 密钥）及模型列表。此操作无法撤消。
-        heading: 确定要删除 %{title} 吗？
+        description: 将移除其已存储的设置（包括 API 密钥）及其模型列表。此操作无法撤消。
+        heading: 是否删除 %{title}？
         title: 删除推理提供商
         use: "%{use}（%{model}）"
       dialog:
-        edit_title: 编辑“%{title}”
+        edit_title: 编辑 "%{title}"
         new_title: 新建推理提供商
       form:
         api_format_caption: 服务器使用的 API。对于大多数网关和自托管服务器，请选择 OpenAI。
         api_format_caption_stored: 服务器使用的 API。更改后，请在“模型”选项卡上刷新模型列表。
         api_key_caption: OpenProject 用于身份验证的密钥。如果服务器不需要身份验证，请留空。
-        api_key_caption_discarded: 输入的密钥未保存，且不会再次显示。请重新输入以保存。
+        api_key_caption_discarded: 您输入的密钥未保存，且不会再次显示。请重新输入以进行保存。
         api_key_remove: 移除密钥
         base_url_caption: 服务器的基础 URL，例如 https://example.com/v1。
         base_url_caption_locked: 如需使用其他服务器，请创建新的提供商。
-        server_description: 将 OpenProject 连接到使用 %{api_format} API 的服务器，以便 AI 功能可以使用它。下方的主机 URL 决定使用哪个服务器。
+        server_description: 将 OpenProject 连接到使用 %{api_format} API 的服务器，以便 AI 功能可以使用它。下方的主机 URL 决定使用的服务器。
         title_caption: 留空则使用服务器的默认值。
       health:
         caption: 健康状况
-        checking_models: 正在检查模型……
+        checking_models: 正在检查模型…
         failures:
           other: "%{count} 次失败"
         healthy: 健康
         never: 尚未检查
-        running_checks: 正在运行检查……
+        running_checks: 正在运行检查…
         warnings:
-          other: "%{count} 个警告"
+          other: "%{count} 项警告"
       menu:
         delete: 删除
         results: 结果
@@ -160,7 +160,7 @@ zh-CN:
         title: 是否激活“%{title}”？
       active: 进行中
       automatic_indexing:
-        caption: 自动索引
+        caption: 自动建立索引
         disabled: 已禁用
         enabled: 已启用
       box:
@@ -174,7 +174,7 @@ zh-CN:
         title: 删除语义索引
       dialog:
         edit_title: 编辑“%{title}”
-        limit_reached: 最多只能存在 %{count} 个语义索引。请先删除一个，再创建新的索引。
+        limit_reached: 最多可存在 %{count} 个语义索引。请先删除一个，再创建新的索引。
         new_title: 新建语义索引
       form:
         automatic_updates_caption: 启用后，索引将在后台自动更新，无需用户操作。
@@ -185,23 +185,23 @@ zh-CN:
         dimensions_unknown_caption: 无法检查是否支持自定义维度。请在模型设置中设置此项。
         embedding_vector_dimensions_caption: 必须与所选模型匹配。
         fixed_parameters: 上下文长度和维度在创建后无法更改。请仅使用与这些参数兼容的模型。
-        locked_while_indexing: 语义索引正在编制索引时，无法更改模型、上下文长度和维度。
+        locked_while_indexing: 语义索引正在建立时，无法更改模型、上下文长度和维度。
         model_caption: 仅提供已知可创建嵌入向量的模型。
         option_too_large: "%{model}（向量过大）"
         option_unqualified: "%{model}（不再符合条件）"
       indexing:
         failed_work_packages:
-          other: "%{count} 个工作包索引失败。"
+          other: "%{count} 个工作包索引建立失败。"
         not_ready:
           model_missing: 模型 %{model} 的推理提供商已不再提供该模型。
           no_connection: LLM 功能已关闭，或未配置推理提供商。
           pgvector_missing: 未安装 pgvector 扩展程序。请安装该扩展程序并再次运行迁移，以开始建立索引。
         progress: 已完成 %{percentage}%
-        run_failed: 索引失败：%{error}
+        run_failed: 建立索引失败：%{error}
       menu:
         delete: 删除
-        disable_automatic_indexing: 禁用自动索引
-        enable_automatic_indexing: 启用自动索引
+        disable_automatic_indexing: 禁用自动建立索引
+        enable_automatic_indexing: 启用自动建立索引
         locked_while_indexing: 建立索引时无法删除。
       states:
         failed: 失败
@@ -209,8 +209,8 @@ zh-CN:
         not_indexed: 未建立索引
         ready: 就绪
       toggle_automatic_indexing:
-        disabled: 已禁用“%{title}”的自动索引。
-        enabled: 已启用“%{title}”的自动索引。
+        disabled: 已禁用为“%{title}”自动建立索引。
+        enabled: 已启用为“%{title}”自动建立索引。
     semantic_searches:
       show:
         llm_disabled_button: Go to LLM settings
@@ -222,7 +222,7 @@ zh-CN:
         env_changed: 自 %{time} 应用以来，环境变量已更改。新值将在下次数据库种子填充时生效。
         env_pending: 环境变量配置了推理提供商，但尚未应用。下次数据库种子填充时将应用这些变量。
         label_connecting: 正在联系 LLM 服务器…
-        llm_features_enabled_caption: 关闭后，所有基于 LLM 的 AI 功能都将停止使用。推理提供商将保留。
+        llm_features_enabled_caption: 关闭后，所有基于 LLM 的 AI 功能都将无法使用。推理提供商将保留。
         llm_features_enabled_caption_env: 由环境设置此开关时，此开关将保持锁定。
         server_group: 服务器
       header_description: 将 OpenProject 连接到 LLM 服务器并查看其提供的模型。
@@ -237,22 +237,22 @@ zh-CN:
       form:
         temperature:
           caption: 值越高，回复越多样。每个操作均可覆盖此设置。
-          caption_free_text: 值越高，回复越多样。每个操作均可覆盖此设置。保存时将发送简短请求进行测试。
-          muted_by_thinking: 开启思考时不发送此值，因为模型提供商不接受同时设置温度和思考强度。
+          caption_free_text: 值越高，回复越多样。每个操作均可覆盖此设置。保存时将通过简短请求进行测试。
+          muted_by_thinking: 启用思考时不发送，因为模型提供商不接受同时设置温度和思考强度。
           unavailable: 保存 LLM 服务器提供的模型后，即可设置默认温度。
-          unsupported: 所选模型不允许自定义温度。
+          unsupported: 所选模型不允许使用自定义温度。
         thinking:
-          caption: 在回答质量与速度和成本之间取得平衡。
-          caption_free_text: 模型所需的值，例如“low”，或用“none”表示关闭。留空则不发送任何值。保存时将发送简短请求进行测试。
+          caption: 权衡回答质量、速度和成本。
+          caption_free_text: 模型预期的值，例如“low”，或用“none”表示关闭。留空则不发送任何值。保存时将通过简短请求进行测试。
           unavailable: 保存 LLM 服务器提供的模型后，即可设置思考强度。
-          unsupported: 所选模型不允许自定义思考强度。
+          unsupported: 所选模型不允许使用自定义思考强度。
         thinking_levels:
           high: 高
           low: 低
           max: 最高
-          medium: 中
+          medium: 中等
           minimal: 最低
-          model_default: 模型默认
+          model_default: 模型默认值
           'off': 关闭
           'on': 开启
           xhigh: 超高
@@ -288,7 +288,7 @@ zh-CN:
         embedding_caption: 仅提供已知可创建嵌入向量的模型。[详细了解](docs_url)模型类型。
         embedding_none: 没有已知可创建嵌入向量的模型。如果您知道某个模型可以，请在下方的列表中打开它，并将其类型设置为“嵌入向量模型”。
         embedding_option_unqualified: "%{model}（未知是否可创建嵌入向量）"
-        embedding_provider: 嵌入向量模型提供商
+        embedding_provider: 嵌入模型提供商
         heading: 默认模型
         success: 默认模型已保存。
       destroy:
@@ -304,8 +304,8 @@ zh-CN:
         context_window: 上下文窗口
         context_window_caption: 此模型接受的 token 数量。如果您不知道，请留空。
         context_window_known: 留空将使用 %{value} (%{source})。
-        custom_dimensions_caption: 功能是否可以请求自定义维度的向量。
-        dimensions_caption: 每个向量包含的数值个数。如果不知道，请留空。
+        custom_dimensions_caption: 功能是否可以请求具有自定义维度的向量。
+        dimensions_caption: 每个向量包含的数字个数。如果不确定，请留空。
         dimensions_known: 留空则使用 %{value}（检查模型功能时测得）。
         display_name_caption: 代替模型 ID 显示的可选友好名称。
         external_id_caption: 与服务器预期完全一致的模型名称。
@@ -354,7 +354,7 @@ zh-CN:
       semantic_search: 语义搜索
     upsell:
       semantic_search:
-        description: 按含义查找工作包，而不仅仅是关键词。用您自己的话描述要查找的内容。
+        description: 按含义查找工作包，而不仅仅是按关键字查找。用您自己的话描述要查找的内容。
         title: 语义搜索
   label_search_by_meaning: 按含义搜索
   label_search_hybrid: 按文本和含义搜索

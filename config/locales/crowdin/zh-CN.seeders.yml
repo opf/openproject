@@ -190,21 +190,21 @@ zh-CN:
                 options:
                   name: 入门指南
                   text: |
-                    欢迎您的加入！建议您尝试以下几项操作，开始使用 OpenProject。
+                    欢迎您的加入！建议您尝试以下几个步骤来开始使用 OpenProject。
 
                     通过[导览]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true)探索最重要的功能。
 
-                    _请尝试以下步骤：_
+                    _请按照以下步骤进行操作_：
 
                     1. *邀请新成员加入项目*：&rightarrow; 在项目导航中前往[成员]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members)。
                     2. *查看项目中的工作*：&rightarrow; 在项目导航中前往[工作包]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages)。
                     3. *创建新工作包*：&rightarrow; 前往[工作包 &rightarrow; 创建]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new)。
                     4. *创建和更新项目计划*：&rightarrow; 在项目导航中前往[项目计划]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan)。
-                    5. *激活更多模块*：&rightarrow; 前往[项目设置 &rightarrow; 模块]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules)。
+                    5. *激活其他模块*：&rightarrow; 前往[项目设置 &rightarrow; 模块]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules)。
                     6. *完成项目中的任务*：&rightarrow; 前往[工作包 &rightarrow; 任务]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks)。
 
-                    您可以在此处找到我们的[用户指南](https://www.openproject.org/docs/user-guide/)。
-                    如有任何问题或需要支持，请告诉我们。联系我们：[support[at]openproject.com](mailto:support@openproject.com)。
+                    您可以在这里找到我们的[用户指南](https://www.openproject.org/docs/user-guide/)。
+                    如果您有任何问题或需要支持，请随时与我们联系：[support[at]openproject.com](mailto:support@openproject.com)。
               item_5:
                 options:
                   name: 工作包
@@ -269,7 +269,7 @@ zh-CN:
                   _请在此处记录此版本包含的内容。_
 
                   * 此版本的工作包是目标版本为 1.0 的工作包。
-                  * 发布日期为 *版本 v1.0* 里程碑的日期。
+                  * 发布日期为*版本 v1.0* 里程碑的日期。
                   * 打开[路线图]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap)可跟踪所有版本的进度。
                   * 打开[项目设置 &rightarrow; 版本]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions)可将其他 Wiki 页面关联到某个版本。
           categories:
@@ -305,22 +305,7 @@ zh-CN:
               item_1:
                 options:
                   name: 入门指南
-                  text: |
-                    欢迎您的加入！建议您尝试以下几项操作，开始使用 OpenProject。
-
-                    _请尝试以下步骤：_
-
-                    1. *邀请新成员加入项目*：&rightarrow; 在项目导航中前往[成员]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members)。
-                    2. *查看产品积压工作和冲刺积压工作*：&rightarrow; 在项目导航中前往[积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。
-                    3. *创建冲刺*：&rightarrow; 前往[积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)，点击“+ 冲刺”创建新冲刺。将工作包从积压工作移至冲刺，以规划待完成的工作。准备就绪后，点击“开始冲刺”。
-                    4. *查看冲刺面板*：&rightarrow; 前往[面板]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; 点击冲刺名称，打开该冲刺的面板。
-                    5. *创建新工作包*：&rightarrow; 前往[工作包 &rightarrow; 创建]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new)。
-                    6. *创建和更新项目计划*：&rightarrow; 在项目导航中前往[项目计划](##query:scrum_project__query__project_plan)。
-                    7. *激活更多模块*：&rightarrow; 前往[项目设置 &rightarrow; 模块]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules)。
-
-
-                    您可以在此处找到我们的[用户指南](https://www.openproject.org/docs/user-guide/)。
-                    如有任何问题或需要支持，请告诉我们。联系我们：[support[at]openproject.com](mailto:support@openproject.com)。
+                  text: "欢迎您的加入！建议您尝试以下几个步骤来开始使用 OpenProject。\n\n_请按照以下步骤进行操作_：\n\n1. *邀请新成员加入项目*：&rightarrow; 在项目导航中前往[成员]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members)。\n2. *查看产品积压工作和冲刺积压工作*：&rightarrow; 在项目导航中前往[积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。\n3. *创建冲刺*：&rightarrow; 前往[积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)，并点击“+冲刺”创建新冲刺。将工作包从积压工作移动到冲刺，以规划待完成的工作。准备好后，点击“开始冲刺”。 \n4. *查看冲刺面板*：&rightarrow; 前往[面板]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; 点击冲刺名称打开冲刺的面板。\n5. *创建新的工作包*：&rightarrow; 前往[工作包 &rightarrow; 创建]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new)。\n6. *创建和更新项目计划*：&rightarrow; 在项目导航中前往[项目计划](##query:scrum_project__query__project_plan)。\n7. *激活其他模块*：&rightarrow; 前往[项目设置 &rightarrow; 模块]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules)。\n\n\n您可以在这里找到我们的[用户指南](https://www.openproject.org/docs/user-guide/)。\n如果您有任何问题或需要支持，请随时与我们联系：[support[at]openproject.com](mailto:support@openproject.com)。\n"
               item_5:
                 options:
                   name: 工作包
@@ -383,47 +368,47 @@ zh-CN:
 
             _请在此处记录冲刺计划会议的议题_
 
-            * 时间盒（8 h）
+            * 时限（8 小时）
             * 输入：产品积压工作
             * 输出：冲刺积压工作
 
-            * 分为两个各 4 h 的时间盒：
+            * 分为两个阶段，每阶段限时 4 小时：
 
-                * 产品负责人向团队介绍[产品积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)及其优先级，并说明冲刺目标，团队必须对此达成一致。双方共同确定产品积压工作中团队将在下一个冲刺中处理的议题的优先级。团队承诺完成所讨论的交付内容。
-                * 团队在没有产品负责人参与的情况下自主进行详细规划，并将所讨论的需求拆分为任务，形成[冲刺积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。
+                * 产品负责人向团队介绍[产品积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)及其优先级，并说明冲刺目标，团队必须对此达成一致。双方共同确定团队在下一次冲刺中需要处理的产品积压工作及其优先级。团队承诺完成所讨论的交付内容。
+                * 团队在没有产品负责人参与的情况下自主制定详细规划，并根据所讨论的需求拆分为任务，汇总形成[冲刺积压工作]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。
 
 
             ### 每日 Scrum 会议
 
             _请在此处记录每日 Scrum 会议的议题_
 
-            * 团队每日简短的状态会议。
-            * 时间盒（最长 15 分钟）。
+            * 团队每天召开一次简短的工作进展会议。
+            * 时限（最长 15 分钟）。
             * 站立会议，讨论任务板中的以下议题。
-                * 在下一次每日 Scrum 之前，我计划做什么？
-                * 什么阻碍了我的工作（障碍）？
+                * 在下一次每日 Scrum 之前，我计划完成哪些工作？
+                * 哪些问题阻碍了我的工作（障碍）？
             * Scrum Master 主持会议并记录冲刺障碍。
-            * 产品负责人可以参加，以便及时了解情况。
+            * 产品负责人可以参加，以便及时了解工作进展。
 
             ### 冲刺评审会议
 
             _请在此处记录冲刺评审会议的议题_
 
-            * 时间盒（4 h）。
+            * 时限（4 小时）。
             * 每人最多一小时的准备时间。
             * 团队向产品负责人和其他相关人员展示本次冲刺取得的成果。
-            * 重要：不使用模拟原型，也不使用 PowerPoint！只演示已完成的产品功能（增量）。
+            * 重要说明：不得使用模拟原型或 PowerPoint！只展示已完成的产品功能（增量）。
             * 欢迎产品负责人、利益相关者及其他人员提供反馈，这些反馈将纳入后续工作。
-            * 产品负责人根据所演示的功能，决定是上线此增量还是继续开发。这样可以尽早获得 ROI。
+            * 产品负责人根据所展示的功能，决定将此增量上线还是继续开发。这样可以尽早获得 ROI。
 
 
             ### 冲刺回顾
 
             _请在此处记录冲刺回顾会议的议题_
 
-            * 时间盒（3 h）。
-            * 在冲刺评审之后进行，由 Scrum Master 主持。
-            * 团队讨论本次冲刺：哪些方面进展顺利，哪些方面需要改进，以便在下一个冲刺中更高效，甚至更有乐趣。
+            * 时限（3 小时）。
+            * 在冲刺评审之后召开，由 Scrum Master 主持。
+            * 团队讨论本次冲刺：哪些方面进展顺利，哪些方面需要改进，以便在下一个冲刺中提高工作效率，甚至让工作变得更加愉快。
       statuses:
         item_0:
           name: 新增
