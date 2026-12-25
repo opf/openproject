@@ -48,6 +48,19 @@ module Planner
       add_work_package_attachments
       view_work_package_watchers
       export_work_packages
+      view_meetings
+      create_meetings
+      edit_meetings
+      delete_meetings
+      send_meeting_invites_and_outcomes
+      manage_agendas
+      manage_outcomes
+      view_documents
+      manage_documents
+      view_wiki_pages
+      view_wiki_edits
+      edit_wiki_pages
+      manage_wiki
     ].freeze
 
     def call

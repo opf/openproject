@@ -42,7 +42,7 @@ class Users::ProjectRoleCache
 
   def roles(context)
     # Return all roles if user is admin
-    return all_givable_roles if user.admin?
+    return all_givable_roles if user.admin_in?(context)
 
     # Project is nil if checking global role
     # No roles on archived projects, unless the active state is being changed

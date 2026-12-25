@@ -46,6 +46,32 @@ RSpec.describe Planner::OrphanedProjectService do
     expect(planner_project.reload).to be_archived
   end
 
+  context "when the user is deleted" do
+    let!(:to_do) { create(:work_package, project: planner_project, type: task, author: user) }
+    let!(:wiki_page) { create(:wiki_page, wiki: planner_project.wiki) }
+    let!(:meeting) { create(:meeting, project: planner_project, author: user) }
+    let!(:document) { create(:document, project: planner_project) }
+
+    def delete_user
+      perform_enqueued_jobs { Principals::DeleteJob.perform_now(user) }
+    end
+
+    it "deletes the workspace with everything in it" do
+      delete_user
+
+      [user, planner_project, to_do, wiki_page, meeting, document].each do |record|
+        expect(record.class).not_to exist(record.id), record.class.name
+      end
+    end
+
+    it "also deletes a workspace archived because the user was locked" do
+      user.locked!
+      delete_user
+
+      expect(Project).not_to exist(planner_project.id)
+    end
+  end
+
   context "when someone else is still a member" do
     before { create(:member, project: planner_project, principal: create(:user), roles: [role]) }
 

@@ -67,6 +67,18 @@ module Planner
            if: visible
     end
 
+    initializer "planner.project_menu" do
+      Rails.application.config.after_initialize do
+        ::Redmine::MenuManager.map(:project_menu) do |menu|
+          unless_personal = ->(project) { !project&.personal_workspace? }
+
+          menu.add_condition(:overview, unless_personal)
+          menu.add_condition(:settings, unless_personal)
+          menu.add_condition(:settings_project_wiki, unless_personal)
+        end
+      end
+    end
+
     initializer "planner.feature_decisions" do
       OpenProject::FeatureDecisions.add :planner,
                                         description: "My planner: personal Today, Upcoming, Overdue and Completed views."
@@ -99,8 +111,12 @@ module Planner
       end
     end
 
-    patches %i[Project User]
+    patches %i[Project User WorkPackage Member Capability]
     patch_with_namespace :Projects, :UnarchiveContract
+    patch_with_namespace :Projects, :DeleteContract
+    patch_with_namespace :Webhooks, :Webhook
+    patch_with_namespace :Overviews, :OverviewsController
+    patch_with_namespace :Wikis, :ProjectSettings, :WikiController
     patch_with_namespace :Ldap, :BaseService
 
     config.to_prepare do

@@ -110,7 +110,7 @@ module Authorization
       permissions_filtered_for_project = permissions_by_enabled_project_modules(project, permissions)
 
       return false if permissions_filtered_for_project.empty?
-      return true if admin_and_all_granted_to_admin?(permissions)
+      return true if admin_and_all_granted_to_admin?(permissions) && user.admin_in?(project)
 
       cached_permissions(project).intersect?(permissions_filtered_for_project)
     end

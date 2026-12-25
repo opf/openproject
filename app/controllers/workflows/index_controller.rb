@@ -137,7 +137,7 @@ module Workflows
     def workflow_ids = @workflow_ids ||= workflows.map(&:id)
 
     def candidate_projects
-      scope = ::Project.order(:lft)
+      scope = ::Project.visible_including_archived.order(:lft)
       return scope.to_a if tree_term.blank?
 
       matching = scope.where("LOWER(projects.name) LIKE LOWER(?)", "%#{sanitized_tree_term}%")

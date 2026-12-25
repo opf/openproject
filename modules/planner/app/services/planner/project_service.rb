@@ -32,25 +32,27 @@ module Planner
   # The user's private "My work" project, created on first use. Its id is kept in the user's
   # preferences; a project the user has left or that was archived is replaced by a new one.
   class ProjectService
-    MODULES = %w[work_package_tracking].freeze
+    MODULES = %w[work_package_tracking meetings documents].freeze
 
     def initialize(user)
       @user = user
     end
 
     def call
-      return ServiceResult.success(result: existing_project) if existing_project
+      existing_project ? ServiceResult.success(result: up_to_date(existing_project)) : find_or_create_project
+    end
 
+    private
+
+    attr_reader :user
+
+    def find_or_create_project
       OpenProject::Mutex.with_advisory_lock(User, "planner_project_#{user.id}") do
         # Another request may have created the project while this one waited for the lock.
         user.pref.reload if user.pref.persisted?
         existing_project ? ServiceResult.success(result: existing_project) : create_project
       end
     end
-
-    private
-
-    attr_reader :user
 
     def existing_project
       @existing_project ||= Project
@@ -70,10 +72,33 @@ module Planner
         .new(user: User.system)
         .call(name: I18n.t("planner.project_name"), public: false, workspace_type: "project")
         .on_success do |call|
-          call.result.update!(enabled_module_names: MODULES,
-                              personal_workspace: true,
+          enable_capabilities(call.result)
+          call.result.update!(personal_workspace: true,
                               project_types: [ProjectType.new(type: variant.type, variant:)])
         end
+    end
+
+    # Workspaces created before a capability was added receive it on the next visit.
+    def up_to_date(project)
+      return project if !project.personal_workspace? || capabilities_enabled?(project)
+
+      enable_capabilities(project)
+      SetupService.new.call.on_success { |call| add_missing_permissions(call.result.role) }
+      user.reset_permission_caches
+      project
+    end
+
+    def capabilities_enabled?(project)
+      project.enabled_module_names.to_set == MODULES.to_set && project.wiki&.enabled?
+    end
+
+    def enable_capabilities(project)
+      project.update!(enabled_module_names: MODULES)
+      (project.wiki || project.build_wiki(start_page: "Wiki")).update!(enabled: true)
+    end
+
+    def add_missing_permissions(role)
+      role.add_permission!(*(SetupService::ROLE_PERMISSIONS - role.permissions))
     end
 
     def add_member(project, role)

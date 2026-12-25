@@ -40,9 +40,9 @@ RSpec.describe "Personal workspace restrictions", :skip_csrf, type: :rails_reque
     it "has no project settings" do
       expect(viewer).not_to be_allowed_in_project(:edit_project, workspace)
 
-      %w[general modules work_packages/types versions].each do |page|
+      %w[general modules work_packages/types versions wiki].each do |page|
         get "/projects/#{workspace.identifier}/settings/#{page}"
-        expect(response).to have_http_status(:forbidden), page
+        expect(response).to have_http_status(denied), page
       end
     end
 
@@ -52,7 +52,7 @@ RSpec.describe "Personal workspace restrictions", :skip_csrf, type: :rails_reque
                .call(enabled_modules: %w[work_package_tracking wiki])
 
       expect(call).to be_failure
-      expect(workspace.reload.enabled_module_names).to eq(%w[work_package_tracking])
+      expect(workspace.reload.enabled_module_names).to match_array(Planner::ProjectService::MODULES)
     end
 
     it "cannot be renamed or made public" do
@@ -84,20 +84,141 @@ RSpec.describe "Personal workspace restrictions", :skip_csrf, type: :rails_reque
       expect(Projects::ArchiveService.new(user: viewer, model: workspace).call).to be_failure
       expect(workspace.reload).to be_active
     end
+
+    it "cannot be deleted" do
+      delete project_path(workspace)
+
+      expect(Projects::ScheduleDeletionService.new(user: viewer, model: workspace).call).to be_failure
+      expect(Projects::DeleteService.new(user: viewer, model: workspace).call).to be_failure
+      expect(workspace.reload).to be_active
+    end
+  end
+
+  shared_examples "a workspace open to its owner" do
+    it "opens its work packages instead of a project home" do
+      get project_path(workspace)
+      expect(response).to redirect_to(project_work_packages_path(workspace))
+
+      get "/projects/#{workspace.identifier}/dashboard"
+      expect(response).to redirect_to(project_work_packages_path(workspace))
+    end
+
+    it "offers work packages, meetings, documents and the wiki in its menu" do
+      create(:internal_wiki_provider)
+
+      get project_meetings_path(workspace)
+
+      expect(response).to have_http_status(:ok)
+      menu = page.find_by_id("main-menu")
+      expect(menu).to have_css(".work-packages-menu-item")
+      expect(menu).to have_css(".meetings-menu-item")
+      expect(menu).to have_css(".documents-menu-item")
+      expect(menu).to have_css(".wiki-menu--main-item")
+      expect(menu).to have_no_css(".overview-menu-item")
+      expect(menu).to have_no_css(".settings-menu-item")
+    end
+
+    it "lets them work in all modules" do
+      %i[create_meetings manage_agendas manage_documents edit_wiki_pages manage_wiki].each do |permission|
+        expect(viewer).to be_allowed_in_project(permission, workspace), permission.to_s
+      end
+    end
   end
 
   current_user { viewer }
 
   context "as its owner" do
     let(:viewer) { owner }
+    let(:denied) { :forbidden }
 
     it_behaves_like "a workspace that cannot be configured"
+    it_behaves_like "a workspace open to its owner"
+  end
+
+  context "as its owner who is an administrator" do
+    let(:owner) { create(:admin) }
+    let(:viewer) { owner }
+    let(:denied) { :forbidden }
+
+    it_behaves_like "a workspace that cannot be configured"
+    it_behaves_like "a workspace open to its owner"
+
+    it "sees it but cannot create work packages in it outside My planner" do
+      expect(Project.visible(viewer)).to include(workspace)
+      expect(Project.allowed_to(viewer, :add_work_packages)).not_to include(workspace)
+    end
   end
 
   context "as an administrator" do
     let(:viewer) { create(:admin) }
+    let(:denied) { :not_found }
 
     it_behaves_like "a workspace that cannot be configured"
+
+    context "with content in the workspace" do
+      let!(:task) { create(:work_package, project: workspace, type: task_type, author: owner, subject: "Secret") }
+      let!(:wiki_page) { create(:wiki_page, wiki: workspace.wiki, title: "Diary") }
+      let!(:meeting) { create(:meeting, project: workspace, author: owner) }
+      let!(:document) { create(:document, project: workspace) }
+
+      it "hides all of it" do
+        expect(WorkPackage.visible(viewer)).not_to include(task)
+        expect(task).not_to be_visible(viewer)
+        expect(WikiPage.visible(viewer)).not_to include(wiki_page)
+        expect(Meeting.visible(viewer)).not_to include(meeting)
+        expect(Document.visible(viewer)).not_to include(document)
+
+        [work_package_path(task), project_work_packages_path(workspace), meeting_path(meeting),
+         document_path(document), project_wiki_path(workspace, wiki_page), "/api/v3/work_packages/#{task.id}"].each do |path|
+          get path
+          expect(response).to have_http_status(:not_found).or(have_http_status(:forbidden)), path
+          expect(response.body).not_to include("Secret", "Diary")
+        end
+      end
+
+      it "still shows it to the owner" do
+        expect(WorkPackage.visible(owner)).to include(task)
+        expect(WikiPage.visible(owner)).to include(wiki_page)
+        expect(Meeting.visible(owner)).to include(meeting)
+        expect(Document.visible(owner)).to include(document)
+      end
+    end
+
+    it "does not show up in project lists, the API or the owner's memberships" do
+      expect(workspace).not_to be_visible(viewer)
+      expect(Project.visible(viewer)).not_to include(workspace)
+      expect(ProjectQuery.new.results).not_to include(workspace)
+      expect(Member.visible(viewer).where(project: workspace)).to be_empty
+      expect(Capability.visible(viewer).where(context_id: workspace.id)).to be_empty
+
+      %w[projects workspaces].each do |resource|
+        get "/api/v3/#{resource}/#{workspace.id}"
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    it "stays hidden while archived" do
+      owner.locked!
+
+      expect(workspace.reload).to be_archived
+      expect(ProjectQuery.new.results).not_to include(workspace)
+      expect(Projects::DeleteService.new(user: viewer, model: workspace).call).to be_failure
+    end
+
+    it "is not reported to webhooks for all projects" do
+      webhook = create(:webhook, all_projects: true)
+
+      expect(webhook).not_to be_enabled_for_project(workspace.id)
+      expect(webhook).to be_enabled_for_project(create(:project).id)
+    end
+
+    it "keeps seeing global memberships and other projects, archived ones included" do
+      global_member = create(:global_member, principal: owner, roles: [create(:global_role)])
+      archived = create(:project, active: false)
+
+      expect(Member.visible(viewer)).to include(global_member)
+      expect(ProjectQuery.new.results).to include(archived)
+    end
 
     it "cannot be unarchived by hand while its user is locked" do
       owner.locked!

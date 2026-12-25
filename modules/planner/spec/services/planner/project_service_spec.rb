@@ -65,8 +65,9 @@ RSpec.describe Planner::ProjectService do
     expect(project.project_types.first.variant.workflows.where(role: owner_role)).to exist
   end
 
-  it "enables only work packages and the My work variant of the first non-milestone type" do
-    expect(project.enabled_module_names).to contain_exactly("work_package_tracking")
+  it "enables a fixed set of modules and the My work variant of the first non-milestone type" do
+    expect(project.enabled_module_names).to contain_exactly("work_package_tracking", "meetings", "documents")
+    expect(project.wiki).to be_enabled
     expect(project.project_types.map(&:type)).to contain_exactly(task)
     expect(project.project_types.first.variant).not_to be_default
   end
@@ -113,6 +114,24 @@ RSpec.describe Planner::ProjectService do
     it "returns the same project" do
       expect { subject }.not_to change(Project, :count)
       expect(project).to eq(first_project)
+    end
+  end
+
+  context "when the project was created with fewer capabilities" do
+    let!(:first_project) { described_class.new(user).call.result }
+    let(:owner_role) { Member.find_by(project: first_project, principal: user).roles.first }
+
+    before do
+      first_project.update!(enabled_module_names: %w[work_package_tracking])
+      first_project.wiki.update!(enabled: false)
+      owner_role.remove_permission!(:view_meetings, :edit_wiki_pages)
+    end
+
+    it "adds the missing ones" do
+      expect(project).to eq(first_project)
+      expect(project.reload.enabled_module_names).to match_array(described_class::MODULES)
+      expect(project.wiki.reload).to be_enabled
+      expect(owner_role.reload.permissions).to include(:view_meetings, :edit_wiki_pages)
     end
   end
 

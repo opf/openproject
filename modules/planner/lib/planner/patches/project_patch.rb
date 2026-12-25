@@ -34,16 +34,48 @@ module Planner::Patches::ProjectPatch
   included do
     store_attribute :settings, :personal_workspace, :boolean
 
+    scope :personal_workspaces, -> { where("projects.settings @> ?", { personal_workspace: true }.to_json) }
+
     prepend FixedCapabilities
+    singleton_class.prepend HiddenFromAdministrators
+  end
+
+  class_methods do
+    def personal_workspaces_closed_to(user)
+      own = Member.where(user_id: user.id, entity_type: nil).where.not(project_id: nil)
+
+      unscoped.personal_workspaces.where.not(id: own.select(:project_id))
+    end
+  end
+
+  # Administrators are otherwise granted access to all projects without checking memberships.
+  module HiddenFromAdministrators
+    def allowed_to(user, permission)
+      scope = Planner::AdminAccess.restricted?(user) ? super.where.not(id: personal_workspaces_closed_to(user)) : super
+      return scope if allowed_to_permissions(permission).any? { FixedCapabilities.include_permission?(it.name) }
+
+      scope.where.not(id: unscoped.personal_workspaces)
+    end
+
+    def visible_including_archived(user = User.current)
+      Planner::AdminAccess.restricted?(user) ? super.where.not(id: personal_workspaces_closed_to(user)) : super
+    end
   end
 
   # The permissions a project allows are checked before administrators are granted everything. Leaving out
   # all others here keeps anyone from configuring or archiving a personal workspace, or adding members to it.
   module FixedCapabilities
-    def allowed_permissions
-      return super unless personal_workspace?
+    def self.include_permission?(name)
+      Planner::SetupService::ROLE_PERMISSIONS.include?(name) || OpenProject::AccessControl.permission(name).public?
+    end
 
-      super & (Planner::SetupService::ROLE_PERMISSIONS + OpenProject::AccessControl.public_permissions.map(&:name))
+    def allowed_permissions
+      personal_workspace? ? super.select { FixedCapabilities.include_permission?(it) } : super
+    end
+
+    def open_to_administrator?(user)
+      !personal_workspace? || !Planner::AdminAccess.restricted?(user) ||
+        Member.exists?(project_id: id, user_id: user.id, entity_type: nil)
     end
   end
 end
