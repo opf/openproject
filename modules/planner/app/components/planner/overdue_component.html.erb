@@ -41,7 +41,7 @@ See COPYRIGHT and LICENSE files for more details.
 
     <% overdue.work_packages.each do |work_package| %>
       <% box.with_row(test_selector: "planner-overdue-task") do %>
-        <%= render(Planner::TaskRowComponent.new(work_package:, linked_work_package: linked_work_packages[work_package.id], user:, view:)) %>
+        <%= render(Planner::TaskRowComponent.new(work_package:, linked_work_package: linked_work_packages[work_package.id], text_anchor: text_anchors[work_package.id], user:, view:)) %>
       <% end %>
     <% end %>
 

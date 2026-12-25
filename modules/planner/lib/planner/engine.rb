@@ -106,7 +106,8 @@ module Planner
           .push(
             "planner/views/show",
             "planner/menus/show",
-            "planner/spaces/show"
+            "planner/spaces/show",
+            "planner/text_todos/show"
           )
 
         OpenProject::AccessControl.permission(:edit_work_packages)
@@ -116,7 +117,9 @@ module Planner
             "planner/tasks/create",
             "planner/tasks/update",
             "planner/tasks/plan",
-            "planner/tasks/drop"
+            "planner/tasks/drop",
+            "planner/text_todos/update",
+            "planner/text_todos/comment"
           )
 
         OpenProject::AccessControl.permission(:delete_work_packages)

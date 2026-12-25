@@ -48,6 +48,9 @@ See COPYRIGHT and LICENSE files for more details.
           <% end %>
           <% row.with_column(flex: 1, classes: "min-width-0") do %>
             <%= render(Primer::Beta::Link.new(href: work_package_path(task), color: :default, underline: false, font_weight: :bold, data: { turbo_frame: "_top" })) { task.closed? ? tag.s(task.subject) : task.subject } %>
+            <% if text_anchors.key?(task.id) %>
+              <%= render(Planner::QuoteComponent.new(text_anchor: text_anchors[task.id], task:)) %>
+            <% end %>
           <% end %>
           <% if task.due_date %>
             <% row.with_column(ml: 2, flex_shrink: 0) do %>

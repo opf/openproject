@@ -37,23 +37,23 @@ module Planner
 
     # With a note, the task says what to do about the work package, so it is added even when the
     # work package is already planned for that day.
-    def call(work_package:, date: user.today, day_part: nil, note: nil, description: nil)
-      if note.blank? && planned?(work_package, date)
+    def call(work_package:, date: user.today, day_part: nil, note: nil, description: nil, text_anchor: nil)
+      if note.blank? && text_anchor.nil? && planned?(work_package, date)
         return ServiceResult.success(message: I18n.t("planner.already_planned"))
       end
 
       day_part = day_part.presence || Today.new(user:, project:).current_day_part
-      create_task(work_package:, subject: note, date:, day_part:, description:)
+      create_task(work_package:, subject: note, date:, day_part:, description:, text_anchor:)
     end
 
     private
 
     attr_reader :user, :project
 
-    def create_task(work_package:, subject:, date:, day_part:, description:)
+    def create_task(date:, day_part:, **)
       CreateTaskService
         .new(user:, project:)
-        .call(work_package:, subject:, day_part:, date:, description:)
+        .call(day_part:, date:, **)
         .tap { |call| call.message = added_message(date, day_part) if call.success? }
     end
 

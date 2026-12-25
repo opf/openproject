@@ -38,6 +38,7 @@ module Planner
     belongs_to :user
     belongs_to :task, class_name: "WorkPackage"
     belongs_to :work_package
+    has_one :text_anchor, inverse_of: :task_link, dependent: :delete
 
     validates :task_id, uniqueness: true
 

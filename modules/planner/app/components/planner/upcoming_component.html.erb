@@ -43,7 +43,7 @@ See COPYRIGHT and LICENSE files for more details.
 
       <% shown_work_packages(day).each do |work_package| %>
         <% box.with_row(test_selector: "planner-upcoming-task", data: sortable_item_data(work_package)) do %>
-          <%= render(Planner::TaskRowComponent.new(work_package:, linked_work_package: linked_work_packages[work_package.id], user:, view:)) %>
+          <%= render(Planner::TaskRowComponent.new(work_package:, linked_work_package: linked_work_packages[work_package.id], text_anchor: text_anchors[work_package.id], user:, view:)) %>
         <% end %>
       <% end %>
 

@@ -41,7 +41,9 @@ module Planner
       work_package = find_visible_work_package(params[:work_package_id]) if params.key?(:work_package_id)
       return render_404 if params.key?(:work_package_id) && !work_package
 
-      respond_with_dialog add_todo_dialog(work_package)
+      text_anchor = TextAnchor.for(work_package, text_anchor_params(params)) if params.key?(:text_anchor)
+
+      respond_with_dialog add_todo_dialog(work_package, text_anchor)
     end
 
     def create
@@ -94,14 +96,19 @@ module Planner
       params.expect(task: %i[subject day_part date description work_package_id])
     end
 
+    def text_anchor_params(parent)
+      parent.expect(text_anchor: %i[place journal_id quote prefix suffix position])
+    end
+
     def find_visible_work_package(id) = WorkPackage.visible(current_user).find_by_display_id(id.to_s)
 
-    def add_todo_dialog(work_package)
+    def add_todo_dialog(work_package, text_anchor)
       Planner::AddTodoDialogComponent.new(date: date_param(params[:date]) || current_user.today,
                                           day_part: params[:day_part] || current_day_part,
                                           view: current_view,
                                           planner_project:,
-                                          work_package:)
+                                          work_package:,
+                                          text_anchor:)
     end
 
     def current_day_part = Planner::Today.new(user: current_user, project: planner_project).current_day_part
@@ -114,14 +121,20 @@ module Planner
     end
 
     def plan_work_package
-      attributes = task_params
-      work_package = find_visible_work_package(attributes[:work_package_id])
+      work_package = find_visible_work_package(task_params[:work_package_id])
       return ServiceResult.failure(message: t("planner.errors.work_package_not_found")) unless work_package
 
+      text_anchor = TextAnchor.for(work_package, text_anchor_params(params[:task])) if params[:task].key?(:text_anchor)
+      return ServiceResult.failure(message: t("planner.errors.text_not_found")) if text_anchor&.invalid?
+
+      add_work_package(work_package:, text_anchor:)
+    end
+
+    def add_work_package(**)
       Planner::AddWorkPackageService
         .new(user: current_user, project: planner_project)
-        .call(work_package:, date: task_date || current_user.today, day_part: attributes[:day_part],
-              note: attributes[:subject], description: attributes[:description])
+        .call(date: task_date || current_user.today, day_part: task_params[:day_part],
+              note: task_params[:subject], description: task_params[:description], **)
     end
 
     # Without a date the task is due today; an empty one leaves it undated.
@@ -164,6 +177,7 @@ module Planner
       work_package = find_visible_work_package(params[:from_work_package])
 
       replace_via_turbo_stream(component: PrivateTodosComponent.new(work_package:, user: current_user)) if work_package
+      dispatch_event_via_turbo_stream(TextTodosController::CHANGED_EVENT)
     end
 
     # The submenu carries the Overdue count, which most changes to the plan affect.

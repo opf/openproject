@@ -52,7 +52,7 @@ module Planner
 
     attr_reader :view, :adding
 
-    delegate :user, :linked_work_packages, to: :model, private: true
+    delegate :user, :linked_work_packages, :text_anchors, to: :model, private: true
 
     def todos_shown? = filter != "meetings"
 

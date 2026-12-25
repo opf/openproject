@@ -55,6 +55,8 @@ module Planner
                    .to_a
     end
 
+    def text_anchors = @text_anchors ||= TextAnchor.by_task_id(user:, tasks:)
+
     def toggle_button_arguments(task)
       {
         icon: task.closed? ? :"check-circle-fill" : :circle,

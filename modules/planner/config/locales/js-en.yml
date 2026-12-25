@@ -31,3 +31,5 @@ en:
   js:
     planner:
       add_to_planner: "Add to planner"
+      create_todo: "Create to-do"
+      todo: "To-do: %{subject}"

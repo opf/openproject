@@ -32,10 +32,11 @@ module Planner
   class TaskRowComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(work_package:, user:, view:, linked_work_package: nil, day_part: nil)
+    def initialize(work_package:, user:, view:, linked_work_package: nil, text_anchor: nil, day_part: nil)
       super()
       @work_package = work_package
       @linked_work_package = linked_work_package
+      @text_anchor = text_anchor
       @user = user
       @view = view
       @day_part = day_part
@@ -43,7 +44,7 @@ module Planner
 
     private
 
-    attr_reader :work_package, :linked_work_package, :user, :view, :day_part
+    attr_reader :work_package, :linked_work_package, :text_anchor, :user, :view, :day_part
 
     delegate :meeting_command, :closed?, to: :task, private: true
 

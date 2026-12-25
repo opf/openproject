@@ -1,0 +1,64 @@
+//-- copyright
+// OpenProject is an open source project management software.
+// Copyright (C) the OpenProject GmbH
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License version 3.
+//
+// OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+// Copyright (C) 2006-2013 Jean-Philippe Lang
+// Copyright (C) 2010-2013 the ChiliProject Team
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License
+// as published by the Free Software Foundation; either version 2
+// of the License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+// See COPYRIGHT and LICENSE files for more details.
+//++
+
+::highlight(planner-text-todo)
+  background-color: var(--bgColor-attention-muted)
+
+.planner-text-todo-marker
+  display: inline-flex
+  margin-inline: 2px
+  padding: 0
+  border: 0
+  background: none
+  color: var(--fgColor-attention)
+  vertical-align: text-bottom
+  cursor: pointer
+
+  &[data-done="true"]
+    color: var(--fgColor-success)
+
+.planner-create-text-todo
+  position: fixed
+  z-index: 1000
+  box-shadow: var(--shadow-floating-small)
+
+  &[hidden]
+    display: none
+
+.planner-text-todo-panel
+  position: fixed
+  inset: auto
+  margin: 0
+  width: min(360px, calc(100vw - 16px))
+  max-height: min(480px, calc(100vh - 16px))
+  overflow-y: auto
+  padding: 12px
+  border: 1px solid var(--borderColor-default)
+  border-radius: var(--borderRadius-large)
+  background: var(--overlay-bgColor)
+  color: var(--fgColor-default)
+  box-shadow: var(--shadow-floating-large)

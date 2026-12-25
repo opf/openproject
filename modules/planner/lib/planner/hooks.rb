@@ -36,6 +36,12 @@ module Planner
       tag.meta(name: "pinned_project", content: id) if id
     end
 
+    def view_layouts_base_body_bottom(context = {})
+      return unless User.current.logged? && OpenProject::FeatureDecisions.planner_active?
+
+      context[:hook_caller].render(TextTodosComponent.new)
+    end
+
     def view_work_package_relations_tab_top(context = {})
       context[:hook_caller].render(
         PrivateTodosComponent.new(work_package: context[:work_package], user: User.current)

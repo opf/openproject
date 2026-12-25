@@ -1,0 +1,62 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= component_wrapper do %>
+  <%= flex_layout(align_items: :flex_start) do |row| %>
+    <% row.with_column(mr: 1, flex_shrink: 0) do %>
+      <%= form_with(url: planner_text_todo_path(task), method: :patch, data: { turbo_stream: true }) do %>
+        <%= hidden_field_tag :done, !task.closed?, id: nil %>
+        <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments)) %>
+      <% end %>
+    <% end %>
+    <% row.with_column(flex: 1, mt: 1, classes: "min-width-0") do %>
+      <%= render(Primer::Beta::Link.new(href: work_package_path(task), color: :default, underline: false, font_weight: :bold, data: { turbo_frame: "_top" })) { task.closed? ? tag.s(task.subject) : task.subject } %>
+      <%= render(Primer::Beta::Text.new(tag: :div, color: :muted, font_size: :small)) { t("planner.text_todo.private") } %>
+    <% end %>
+    <% row.with_column(ml: 1, flex_shrink: 0) do %>
+      <%= render(Primer::Beta::IconButton.new(icon: :x, scheme: :invisible, size: :small, aria: { label: t(:button_close) }, data: { action: "planner--text-todos#closePanel" })) %>
+    <% end %>
+  <% end %>
+  <% if text_anchor.changed_since? %>
+    <%= render(Primer::Beta::Text.new(tag: :div, mt: 2)) do %>
+      <%= render(Primer::Beta::Label.new(scheme: :attention)) { t("planner.text_todo.changed") } %>
+      <%= render(Primer::Beta::Text.new(tag: :blockquote, color: :muted, border: :left, border_color: :default, pl: 2, mt: 1, mb: 0)) { text_anchor.quote.truncate(300) } %>
+    <% end %>
+  <% end %>
+  <%= form_with(url: planner_text_todo_path(task), method: :patch, scope: :task, data: { turbo_stream: true, controller: "auto-submit", action: "change->auto-submit#submit" }) do |f| %>
+    <%= flex_layout(mt: 2) do |fields| %>
+      <% fields.with_column(mr: 2) do %>
+        <%= f.date_field :date, value: task.due_date&.iso8601, id: nil, class: "FormControl-input FormControl-small", "aria-label": t("planner.task_form.date") %>
+      <% end %>
+      <% fields.with_column do %>
+        <%= f.select :day_part, day_part_options, {}, id: nil, class: "FormControl-select FormControl-small", "aria-label": t("planner.day_part.name") %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

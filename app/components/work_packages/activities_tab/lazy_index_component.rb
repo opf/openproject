@@ -64,6 +64,7 @@ module WorkPackages
       def wrapper_data_attributes
         {
           test_selector: "op-wp-activity-tab",
+          work_package_id: work_package.id,
           controller: stimulus_controllers
         }
           .merge(stimulus_controller_values)

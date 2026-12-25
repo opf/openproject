@@ -35,20 +35,24 @@ module Planner
       @project = project
     end
 
-    def call(subject:, work_package: nil, day_part: nil, date: user.today, description: nil)
+    def call(subject:, work_package: nil, text_anchor: nil, day_part: nil, date: user.today, description: nil)
       subject, work_package = take_over_reference(subject.to_s.strip) unless work_package
 
-      create_task(subject: subject.to_s.strip.presence || work_package&.subject.to_s,
+      create_task(subject: subject.to_s.strip.presence || default_subject(work_package, text_anchor),
                   description: description.presence,
                   start_date: date,
                   due_date: date,
                   **DayPartField.find.attributes_for(day_part))
-        .on_success { |call| TaskLink.create!(user:, task: call.result, work_package:) if work_package }
+        .on_success { |call| TaskLink.create!(user:, task: call.result, work_package:, text_anchor:) if work_package }
     end
 
     private
 
     attr_reader :user, :project
+
+    def default_subject(work_package, text_anchor)
+      text_anchor ? text_anchor.quote.truncate(100, separator: " ") : work_package&.subject.to_s
+    end
 
     def create_task(**attributes)
       WorkPackages::CreateService
