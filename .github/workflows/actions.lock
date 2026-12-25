@@ -48,7 +48,8 @@ workflows:
     '.github/workflows/docs.yaml':
         - 'actions/checkout@v7.0.1'
         - 'ruby/setup-ruby@v1.349.0'
-    '.github/workflows/downstream-ci.yml': []
+    '.github/workflows/downstream-ci.yml':
+        - 'actions/create-github-app-token@v3.4.0'
     '.github/workflows/email-notification.yml':
         - 'dawidd6/action-send-mail@v24'
     '.github/workflows/erb-lint-core.yml':
@@ -140,6 +141,11 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/create-github-app-token@v3.4.0':
+        ref: 'v3.4.0'
+        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+        owner_id: 44036562
+        repo_id: 642580244
     'actions/dependency-review-action@v5.0.1':
         ref: 'v5.0.1'
         commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'

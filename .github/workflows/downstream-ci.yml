@@ -36,9 +36,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Create SaaS workflow token
+        id: saas-token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ vars.CI_DISPATCH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_DISPATCH_APP_PRIVATE_KEY }}
+          owner: opf
+          repositories: saas-openproject
+          permission-actions: write
       - name: Trigger SaaS Tests
         env:
-          TOKEN: ${{ secrets.OPENPROJECTCI_GH_SAAS_WORKFLOW_PAT }}
+          TOKEN: ${{ steps.saas-token.outputs.token }}
           REPOSITORY: opf/saas-openproject
           WORKFLOW_ID: test-saas.yml
           EVENT_NAME: ${{ github.event_name }}
