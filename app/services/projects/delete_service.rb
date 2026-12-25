@@ -49,6 +49,11 @@ module Projects
 
     private
 
+    # before_perform already deletes members and work packages, so the user has to be authorized before it.
+    def validate_params
+      validate_contract(super)
+    end
+
     def before_perform(*)
       OpenProject::Notifications.send(:project_deletion_imminent, project: @project_to_destroy)
 
