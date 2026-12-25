@@ -32,6 +32,7 @@ See COPYRIGHT and LICENSE files for more details.
     data: {
       controller: "documents--connection-status",
       action: "documents:connection-error@window->documents--connection-status#showOffline " \
+              "documents:unsaved-changes@window->documents--connection-status#updateUnsavedChanges " \
               "documents:connection-recovery@window->documents--connection-status#showRecovered"
     }
   ) do
@@ -46,6 +47,15 @@ See COPYRIGHT and LICENSE files for more details.
 
       flex.with_column(data: { "documents--connection-status-target": "offline" }, hidden: true) do
         render(Primer::OpenProject::InlineMessage.new(scheme: :warning)) { t("documents.info_line.currently_offline") }
+      end
+
+      flex.with_column(data: { "documents--connection-status-target": "unsavedChanges" }, hidden: true) do
+        render(Primer::OpenProject::InlineMessage.new(scheme: :critical)) do
+          # One element, because the message lays out each child in its own grid cell.
+          content_tag(:span) do
+            safe_join([t("documents.info_line.currently_offline"), t("documents.info_line.unsaved_changes"), unsaved_changes_info], " ")
+          end
+        end
       end
 
       flex.with_column(data: { "documents--connection-status-target": "recovered" }, hidden: true) do

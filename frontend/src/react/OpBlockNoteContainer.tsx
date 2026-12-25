@@ -32,6 +32,7 @@ import { DocumentLoadingSkeleton } from './components/DocumentLoadingSkeleton';
 import { OpBlockNoteEditor } from './components/OpBlockNoteEditor';
 import { useCollaboration } from './hooks/useCollaboration';
 import { useConnectionEvents } from './hooks/useConnectionEvents';
+import { useUnsavedChanges } from './hooks/useUnsavedChanges';
 
 export interface OpBlockNoteContainerProps {
   activeUser:User;
@@ -57,7 +58,9 @@ export default function OpBlockNoteContainer({
   const doc:Y.Doc = hocuspocusProvider.document;
   const { isLoading, offlineMode, blockingOffline, sessionEnded } = useCollaboration(hocuspocusProvider);
 
-  useConnectionEvents({ offlineMode, blockingOffline, sessionEnded });
+  const unsavedChanges = useUnsavedChanges(hocuspocusProvider, offlineMode);
+
+  useConnectionEvents({ offlineMode, blockingOffline, sessionEnded, unsavedChanges });
 
   if (isLoading) {
     return <DocumentLoadingSkeleton />;

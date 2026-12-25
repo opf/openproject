@@ -87,6 +87,34 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
         end
       end
 
+      it "shows unsaved changes made while the connection is cut until they are undone" do
+        tracking_websockets do
+          visit document_path(document)
+          expect(page).to have_test_selector("blocknote-document-description")
+          editor.fill_in("Before the outage.")
+          editor.wait_for_autosave { document.reload.description&.include?("Before the outage.") }
+
+          with_capped_timers do
+            while_network_cut do
+              expect(page).to have_test_selector("document-info-line", text: "You are currently offline.", wait: 5)
+              expect(page).to have_no_text("There are unsaved changes", wait: 0)
+
+              editor.fill_in(" During the outage.")
+              expect(page).to have_test_selector("document-info-line",
+                                                 text: "You are currently offline. There are unsaved changes")
+
+              page.find_test_selector("unsaved-changes-info").click
+              expect(page).to have_text("Your unsaved changes to this document will be stored in this browser")
+              page.send_keys(:escape)
+
+              editor.undo
+              expect(page).to have_no_text("There are unsaved changes")
+              expect(page).to have_test_selector("document-info-line", text: "You are currently offline.")
+            end
+          end
+        end
+      end
+
       it "shows a collaborator's cursor on a divider without adding a line" do
         visit document_path(document)
         editor.fill_in("---")

@@ -31,9 +31,10 @@ interface ConnectionEventsState {
   offlineMode:boolean;
   blockingOffline:boolean;
   sessionEnded:boolean;
+  unsavedChanges:boolean;
 }
 
-function useConnectionEvents({ offlineMode, blockingOffline, sessionEnded }:ConnectionEventsState) {
+function useConnectionEvents({ offlineMode, blockingOffline, sessionEnded, unsavedChanges }:ConnectionEventsState) {
   const hadErrorRef = useRef(false);
 
   // Declared before the blocking effect so that the error event precedes the
@@ -46,6 +47,12 @@ function useConnectionEvents({ offlineMode, blockingOffline, sessionEnded }:Conn
       window.dispatchEvent(new CustomEvent('documents:connection-recovery'));
     }
   }, [offlineMode]);
+
+  useEffect(() => {
+    if (offlineMode) {
+      window.dispatchEvent(new CustomEvent('documents:unsaved-changes', { detail: { unsavedChanges } }));
+    }
+  }, [offlineMode, unsavedChanges]);
 
   useEffect(() => {
     if (blockingOffline) {
