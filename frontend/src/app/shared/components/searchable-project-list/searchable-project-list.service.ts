@@ -40,6 +40,7 @@ import { ApiV3Filter } from 'core-app/shared/helpers/api-v3/api-v3-filter-builde
 import { HttpClient } from '@angular/common/http';
 import { ID } from '@datorama/akita';
 import { IProjectData } from './project-data';
+import { pinnedProjectId } from 'core-app/shared/helpers/projects/compare-projects';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { URN_UNDISCLOSED } from 'core-app/core/apiv3/api-v3-urns';
@@ -131,7 +132,7 @@ export class SearchableProjectListService {
         return of([projects, false]);
       }
 
-      return this.pipeConcatProjects(projects, this.preloadProjectIds.concat(favoriteIds))
+      return this.pipeConcatProjects(projects, this.preloadProjectIds.concat(favoriteIds, pinnedProjectId() ?? []))
                  .pipe(map((p) => [p, true]));
     }),
     switchMap(([projects, enhancePreloadedProjects]:[IProject[],boolean]) => {

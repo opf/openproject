@@ -26,6 +26,7 @@
 //++
 
 import { IProjectData } from 'core-app/shared/components/searchable-project-list/project-data';
+import { compareProjects } from 'core-app/shared/helpers/projects/compare-projects';
 
 // Recursively sort project children and their children by name
 export const recursiveSort = (projects:IProjectData[]):IProjectData[] => projects
@@ -33,4 +34,4 @@ export const recursiveSort = (projects:IProjectData[]):IProjectData[] => project
     ...project,
     children: recursiveSort(project.children),
   }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+  .sort(compareProjects);
