@@ -1,0 +1,30 @@
+# frozen_string_literal: true
+
+module Planner
+  class TextTodoPreviewComponent < ApplicationComponent
+    include OpPrimer::ComponentHelpers
+
+    def initialize(task:, messages:)
+      super()
+      @task = task
+      @messages = messages
+    end
+
+    private
+
+    attr_reader :task, :messages
+
+    def latest_message
+      return if messages.empty?
+
+      helpers.strip_tags(helpers.format_text(messages.last, :notes)).squish.truncate(140)
+    end
+
+    def summary
+      [
+        (t("planner.planned_for", date: helpers.format_date(task.due_date)) if task.due_date),
+        (t("planner.text_todo.messages", count: messages.size) if messages.any?)
+      ].compact.join(" · ")
+    end
+  end
+end

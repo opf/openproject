@@ -42,6 +42,13 @@ module Planner
 
     attr_reader :text_anchor, :task
 
+    # The quote would repeat the name of a to-do that is still named after it.
+    def link_text
+      return t("planner.text_todo.show") if text_anchor.title == task.subject
+
+      t("planner.text_todo.quote", text: text_anchor.quote)
+    end
+
     def text_path
       anchor = "comment-#{text_anchor.journal_id}" if text_anchor.journal_id
 

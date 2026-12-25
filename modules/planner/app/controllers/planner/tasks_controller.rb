@@ -41,14 +41,13 @@ module Planner
       work_package = find_visible_work_package(params[:work_package_id]) if params.key?(:work_package_id)
       return render_404 if params.key?(:work_package_id) && !work_package
 
-      text_anchor = TextAnchor.for(work_package, text_anchor_params(params)) if params.key?(:text_anchor)
-
-      respond_with_dialog add_todo_dialog(work_package, text_anchor)
+      respond_with_dialog add_todo_dialog(work_package)
     end
 
     def create
       call = task_params[:work_package_id].present? ? plan_work_package : create_todo
       if call.success?
+        add_message(call.result) if task_params[:message].present?
         close_dialog_via_turbo_stream(Planner::AddTodoDialogComponent::DIALOG_ID)
         render_success_flash_message_via_turbo_stream(message: call.message) if call.message
       end
@@ -93,22 +92,21 @@ module Planner
     end
 
     def task_params
-      params.expect(task: %i[subject day_part date description work_package_id])
+      params.expect(task: %i[subject day_part date description work_package_id message])
     end
 
-    def text_anchor_params(parent)
-      parent.expect(text_anchor: %i[place journal_id quote prefix suffix position])
+    def text_anchor_params
+      params.expect(task: [{ text_anchor: %i[place journal_id quote prefix suffix position] }])[:text_anchor]
     end
 
     def find_visible_work_package(id) = WorkPackage.visible(current_user).find_by_display_id(id.to_s)
 
-    def add_todo_dialog(work_package, text_anchor)
+    def add_todo_dialog(work_package)
       Planner::AddTodoDialogComponent.new(date: date_param(params[:date]) || current_user.today,
                                           day_part: params[:day_part] || current_day_part,
                                           view: current_view,
                                           planner_project:,
-                                          work_package:,
-                                          text_anchor:)
+                                          work_package:)
     end
 
     def current_day_part = Planner::Today.new(user: current_user, project: planner_project).current_day_part
@@ -124,7 +122,7 @@ module Planner
       work_package = find_visible_work_package(task_params[:work_package_id])
       return ServiceResult.failure(message: t("planner.errors.work_package_not_found")) unless work_package
 
-      text_anchor = TextAnchor.for(work_package, text_anchor_params(params[:task])) if params[:task].key?(:text_anchor)
+      text_anchor = TextAnchor.for(work_package, text_anchor_params) if params[:task].key?(:text_anchor)
       return ServiceResult.failure(message: t("planner.errors.text_not_found")) if text_anchor&.invalid?
 
       add_work_package(work_package:, text_anchor:)
@@ -135,6 +133,10 @@ module Planner
         .new(user: current_user, project: planner_project)
         .call(date: task_date || current_user.today, day_part: task_params[:day_part],
               note: task_params[:subject], description: task_params[:description], **)
+    end
+
+    def add_message(task)
+      AddWorkPackageNoteService.new(user: current_user, work_package: task).call(task_params[:message].strip)
     end
 
     # Without a date the task is due today; an empty one leaves it undated.

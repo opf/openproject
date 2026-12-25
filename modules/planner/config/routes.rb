@@ -45,7 +45,7 @@ Rails.application.routes.draw do
     resources :tasks, only: %i[create update destroy] do
       patch :plan, on: :member
       put :drop, on: :member
-      match :new_dialog, on: :collection, via: %i[get post]
+      get :new_dialog, on: :collection
     end
     resources :text_todos, only: %i[index show update] do
       post :comment, on: :member

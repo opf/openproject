@@ -51,7 +51,7 @@ module Planner
     attr_reader :user, :project
 
     def default_subject(work_package, text_anchor)
-      text_anchor ? text_anchor.quote.truncate(100, separator: " ") : work_package&.subject.to_s
+      text_anchor&.title || work_package&.subject.to_s
     end
 
     def create_task(**attributes)

@@ -1,0 +1,46 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<div data-controller="planner--text-todos"
+     data-planner--text-todos-list-url-value="<%= planner_text_todos_path %>"
+     data-planner--text-todos-max-length-value="<%= Planner::TextAnchor::MAX_QUOTE_LENGTH %>"
+     data-planner--text-todos-context-length-value="<%= Planner::TextAnchor::CONTEXT_LENGTH %>">
+  <template data-planner--text-todos-target="avatar">
+    <%= render(Users::AvatarComponent.new(user:, show_name: false, link: false, size: :mini, hover_card: { active: false })) %>
+  </template>
+  <%= form_with(url: planner_tasks_path, scope: :task, class: "planner-text-todo-composer", html: { popover: "auto" }, data: composer_data) do |f| %>
+    <%= f.text_area :message, id: nil, rows: 1, placeholder: t("planner.text_todo.add"), "aria-label": t("planner.text_todo.add"),
+                              data: { action: "keydown.enter->planner--text-todos#saveOnEnter" } %>
+    <div class="planner-text-todo-composer--options">
+      <%= f.date_field :date, value: user.today.iso8601, id: nil, class: "FormControl-input FormControl-small", "aria-label": t("planner.task_form.date") %>
+      <%= f.select :day_part, day_part_options, {}, id: nil, class: "FormControl-select FormControl-small", "aria-label": t("planner.day_part.name") %>
+    </div>
+    <%= render(Primer::Beta::IconButton.new(icon: :"arrow-up", type: :submit, size: :small, scheme: :primary, aria: { label: t("planner.quick_add.submit") }, test_selector: "planner-text-todo-save")) %>
+  <% end %>
+</div>

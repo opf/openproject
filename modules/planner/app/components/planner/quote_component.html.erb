@@ -30,7 +30,7 @@ See COPYRIGHT and LICENSE files for more details.
 <%= flex_layout(align_items: :center, mt: 1, test_selector: "planner-quote") do |line| %>
   <% line.with_column(mr: 2, classes: "min-width-0") do %>
     <%= render(Primer::Beta::Truncate.new(tag: :div, font_size: :small)) do %>
-      <%= render(Primer::Beta::Link.new(href: text_path, muted: true, data: { turbo_frame: "_top" })) { t("planner.text_todo.quote", text: text_anchor.quote) } %>
+      <%= render(Primer::Beta::Link.new(href: text_path, muted: true, data: { turbo_frame: "_top" })) { link_text } %>
     <% end %>
   <% end %>
   <% if text_anchor.changed_since? %>

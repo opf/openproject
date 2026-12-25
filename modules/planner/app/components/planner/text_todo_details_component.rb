@@ -50,9 +50,13 @@ module Planner
       options_for_select(DayPartField::DAY_PARTS.map { [t("planner.day_part.#{it}"), it] }, day_part)
     end
 
+    def delete_form_arguments
+      { method: :delete, data: { turbo_stream: true, turbo_confirm: t(:text_are_you_sure) } }
+    end
+
     def toggle_button_arguments
       {
-        icon: task.closed? ? :"check-circle-fill" : :circle,
+        icon: task.closed? ? :"check-circle-fill" : :"check-circle",
         color: task.closed? ? :success : :muted,
         scheme: :invisible,
         size: :small,

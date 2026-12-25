@@ -32,14 +32,21 @@ module Planner
   # Mounted once per page. Work packages are loaded and exchanged in the browser, so the controller looks
   # for their texts itself.
   class TextTodosComponent < ApplicationComponent
-    def call
-      tag.div(data: {
-                controller: "planner--text-todos",
-                planner__text_todos_list_url_value: planner_text_todos_path,
-                planner__text_todos_dialog_url_value: new_dialog_planner_tasks_path,
-                planner__text_todos_max_length_value: TextAnchor::MAX_QUOTE_LENGTH,
-                planner__text_todos_context_length_value: TextAnchor::CONTEXT_LENGTH
-              })
+    private
+
+    def user = User.current
+
+    def composer_data
+      {
+        "planner--text-todos-target": "composer",
+        action: "planner--text-todos#save toggle->planner--text-todos#discardDraft",
+        test_selector: "planner-text-todo-composer"
+      }
+    end
+
+    def day_part_options
+      options_for_select(DayPartField::DAY_PARTS.map { [t("planner.day_part.#{it}"), it] },
+                         Today.new(user:, project: nil).current_day_part)
     end
   end
 end

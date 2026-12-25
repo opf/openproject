@@ -30,25 +30,19 @@ See COPYRIGHT and LICENSE files for more details.
 <%= component_wrapper do %>
   <div class="planner-text-todo--messages" data-test-selector="planner-text-todo-messages">
     <% messages.each do |message| %>
-      <%= flex_layout(mt: 3) do |row| %>
-        <% row.with_column(mr: 2, flex_shrink: 0) do %>
-          <%= render(Users::AvatarComponent.new(user: message.user, show_name: false, size: :mini)) %>
-        <% end %>
-        <% row.with_column(flex: 1, classes: "min-width-0") do %>
-          <%= render(Primer::Beta::Text.new(font_weight: :semibold, font_size: :small)) { message.user.name } %>
-          <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { helpers.format_time(message.created_at) } %>
-          <div class="op-uc-container"><%= helpers.format_text(message, :notes) %></div>
-        <% end %>
+      <%= render(Planner::TextTodoMessageComponent.new(user: message.user, time: message.created_at)) do %>
+        <div class="op-uc-container"><%= helpers.format_text(message, :notes) %></div>
       <% end %>
     <% end %>
   </div>
   <%= form_with(url: comment_planner_text_todo_path(task), data: { turbo_stream: true }) do %>
-    <%= flex_layout(mt: 3, align_items: :flex_end) do |row| %>
-      <% row.with_column(flex: 1, mr: 2) do %>
-        <%= text_area_tag :message, nil, id: nil, rows: 2, required: true, autofocus: focus, class: "FormControl-textarea", placeholder: t("planner.text_todo.message"), "aria-label": t("planner.text_todo.message") %>
+    <%= flex_layout(mt: 3, align_items: :flex_start) do |row| %>
+      <% row.with_column(mr: 2, mt: 1, flex_shrink: 0) do %>
+        <%= render(Users::AvatarComponent.new(user: User.current, show_name: false, link: false, size: :mini, hover_card: { active: false })) %>
       <% end %>
-      <% row.with_column(flex_shrink: 0) do %>
-        <%= render(Primer::Beta::IconButton.new(icon: :"paper-airplane", type: :submit, aria: { label: t("planner.text_todo.send") }, test_selector: "planner-text-todo-send")) %>
+      <% row.with_column(flex: 1, classes: "planner-text-todo-reply") do %>
+        <%= text_area_tag :message, nil, id: nil, rows: 1, required: true, autofocus: focus, class: "FormControl-textarea", placeholder: t("planner.text_todo.message"), "aria-label": t("planner.text_todo.message") %>
+        <%= render(Primer::Beta::IconButton.new(icon: :"arrow-up", type: :submit, size: :small, scheme: :primary, aria: { label: t("planner.text_todo.send") }, test_selector: "planner-text-todo-send")) %>
       <% end %>
     <% end %>
   <% end %>

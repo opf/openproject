@@ -36,23 +36,18 @@ module Planner
     DIALOG_ID = "planner-add-todo-dialog"
     FORM_ID = "planner-add-todo-form"
 
-    def initialize(date:, day_part:, view:, planner_project:, work_package: nil, text_anchor: nil)
+    def initialize(date:, day_part:, view:, planner_project:, work_package: nil)
       super()
       @date = date
       @day_part = day_part
       @view = view
       @planner_project = planner_project
       @work_package = work_package
-      @text_anchor = text_anchor
     end
 
     private
 
-    attr_reader :date, :day_part, :view, :planner_project, :work_package, :text_anchor
-
-    def text_anchor_fields
-      text_anchor.slice(:place, :journal_id, :quote, :prefix, :suffix, :position).compact
-    end
+    attr_reader :date, :day_part, :view, :planner_project, :work_package
 
     def title = work_package ? t("planner.add_to_planner") : t("planner.add_todo")
   end

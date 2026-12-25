@@ -36,6 +36,7 @@ module Planner
 
     MAX_QUOTE_LENGTH = 2000
     CONTEXT_LENGTH = 64
+    TITLE_LENGTH = 80
 
     belongs_to :task_link
     belongs_to :journal, optional: true
@@ -65,6 +66,8 @@ module Planner
     end
 
     def self.digest(text) = Digest::SHA256.hexdigest(text.to_s)
+
+    def title = quote.truncate(TITLE_LENGTH, separator: " ")
 
     def changed_since?
       return false if self.class.digest(source) == source_digest

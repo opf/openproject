@@ -26,8 +26,8 @@
 //++
 
 import { Controller } from '@hotwired/stimulus';
-import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
-import { checkCircleFillIconData, circleIconData, plusIconData, toDOMString } from '@openproject/octicons-angular';
+import { autoUpdate, computePosition, flip, offset, Placement, ReferenceElement, shift } from '@floating-ui/dom';
+import { checkIconData, plusIconData, toDOMString } from '@openproject/octicons-angular';
 import { FetchRequest } from '@rails/request.js';
 import { debounce, uniqBy } from 'lodash-es';
 import { debugLog } from 'core-app/shared/helpers/debug_output';
@@ -40,6 +40,7 @@ interface TextTodo extends TextAnchor {
   subject:string;
   done:boolean;
   url:string;
+  preview:string;
   place:'description'|'comment';
   journalId:number|null;
 }
@@ -49,6 +50,13 @@ interface AnnotatedText {
   workPackageId:string;
   place:TextTodo['place'];
   journalId:number|null;
+}
+
+interface Draft {
+  text:AnnotatedText;
+  anchor:TextAnchor;
+  range:Range;
+  pin:HTMLElement;
 }
 
 const HIGHLIGHT = 'planner-text-todo';
@@ -64,40 +72,51 @@ const COMMENT_TEXT = '.work-packages-activities-tab-journals-item-component--jou
  * neither ends up in the text itself.
  */
 export default class TextTodosController extends Controller<HTMLElement> {
+  static targets = ['avatar', 'composer'];
+
   static values = {
     listUrl: String,
-    dialogUrl: String,
     maxLength: Number,
     contextLength: Number,
   };
 
+  declare readonly avatarTarget:HTMLTemplateElement;
+  declare readonly composerTarget:HTMLFormElement;
   declare readonly listUrlValue:string;
-  declare readonly dialogUrlValue:string;
   declare readonly maxLengthValue:number;
   declare readonly contextLengthValue:number;
 
   // Null for work packages that can't have to-dos, such as to-dos themselves.
   private readonly todos = new Map<string, TextTodo[]|null>();
   private readonly loading = new Set<string>();
+  private generation = 0;
   private requestedTodo = new URLSearchParams(window.location.search).get('planner_todo');
   private abortController:AbortController;
   private observer:MutationObserver;
   private createButton:HTMLButtonElement;
   private panel:HTMLElement;
+  private preview:HTMLElement;
+  private draft:Draft|null = null;
+  private openTodo:number|null = null;
   private stopPositioning:(() => void)|null = null;
 
   private readonly scheduleMarking = debounce(() => this.markTexts(), 100);
+  private readonly schedulePreview = debounce((id:number, marker:HTMLElement) => this.showPreview(id, marker), 150);
   private readonly scheduleOffer = debounce(() => this.offerCreating(), 200);
 
   connect():void {
     this.createButton = this.buildCreateButton();
     this.panel = this.buildPanel();
-    this.element.append(this.createButton, this.panel);
+    this.preview = this.buildPreview();
+    this.element.append(this.createButton, this.panel, this.preview);
 
     this.abortController = new AbortController();
     const { signal } = this.abortController;
     document.addEventListener('selectionchange', this.scheduleOffer, { signal });
-    document.addEventListener('scroll', () => { this.createButton.hidden = true; }, { signal, capture: true, passive: true });
+    document.addEventListener('scroll', () => {
+      this.createButton.hidden = true;
+      this.hidePreview();
+    }, { signal, capture: true, passive: true });
     document.addEventListener(CHANGED_EVENT, () => this.reload(), { signal });
 
     this.observer = new MutationObserver(this.scheduleMarking);
@@ -110,14 +129,65 @@ export default class TextTodosController extends Controller<HTMLElement> {
     this.observer.disconnect();
     this.scheduleMarking.cancel();
     this.scheduleOffer.cancel();
+    this.schedulePreview.cancel();
     this.stopPositioning?.();
+    this.draft?.pin.remove();
+    this.draft = null;
     CSS.highlights?.delete(HIGHLIGHT);
     document.querySelectorAll('.planner-text-todo-marker').forEach((marker) => marker.remove());
-    this.element.replaceChildren();
+    this.createButton.remove();
+    this.panel.remove();
+    this.preview.remove();
   }
 
   closePanel():void {
     this.panel.hidePopover();
+  }
+
+  saveOnEnter(event:KeyboardEvent):void {
+    if (event.isComposing) { return; }
+
+    event.preventDefault();
+    this.composerTarget.requestSubmit();
+  }
+
+  async save(event:SubmitEvent):Promise<void> {
+    event.preventDefault();
+    if (!this.draft || this.composerTarget.ariaBusy === 'true') { return; }
+
+    const { text, anchor } = this.draft;
+    const body = new FormData(this.composerTarget);
+    body.append('task[work_package_id]', text.workPackageId);
+    body.append('from_work_package', text.workPackageId);
+    Object.entries({ ...anchor, place: text.place, journal_id: text.journalId ?? '' })
+      .forEach(([name, value]) => body.append(`task[text_anchor][${name}]`, String(value)));
+
+    this.composerTarget.ariaBusy = 'true';
+    try {
+      const response = await withProgressBar(performTurboStreamRequest(
+        new FetchRequest('post', this.composerTarget.action, { body, responseKind: 'turbo-stream' }),
+      ));
+      if (response.ok) {
+        this.composerTarget.reset();
+        this.composerTarget.hidePopover();
+      }
+    } catch (error) {
+      debugLog('Failed to create the to-do', error);
+      showErrorToast();
+    } finally {
+      this.composerTarget.ariaBusy = null;
+    }
+  }
+
+  /** What was typed is kept for the next time, as a click elsewhere closes the composer. */
+  discardDraft(event:ToggleEvent):void {
+    if (event.newState !== 'closed' || !this.draft) { return; }
+
+    this.stopPositioning?.();
+    this.stopPositioning = null;
+    this.draft.pin.remove();
+    this.draft = null;
+    this.markTexts();
   }
 
   private observe():void {
@@ -126,6 +196,8 @@ export default class TextTodosController extends Controller<HTMLElement> {
 
   private reload():void {
     this.todos.clear();
+    this.loading.clear();
+    this.generation += 1;
     this.markTexts();
   }
 
@@ -157,6 +229,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
     this.observer.disconnect();
     const ranges = texts.flatMap((text) => this.markText(text));
     this.observe();
+    if (this.draft) { ranges.push(this.draft.range); }
 
     if (ranges.length > 0) {
       CSS.highlights?.set(HIGHLIGHT, new Highlight(...ranges));
@@ -233,38 +306,57 @@ export default class TextTodosController extends Controller<HTMLElement> {
       event.stopPropagation();
       this.openPanel(todo, marker);
     });
+    ['mouseenter', 'focus'].forEach((name) => marker.addEventListener(name, () => this.schedulePreview(todo.id, marker)));
+    ['mouseleave', 'blur'].forEach((name) => marker.addEventListener(name, () => this.hidePreview()));
     ['dblclick', 'keydown'].forEach((name) => marker.addEventListener(name, (event) => event.stopPropagation()));
 
     return marker;
   }
 
-  private updateMarker(marker:HTMLElement, { done, subject }:TextTodo):void {
+  private updateMarker(marker:HTMLElement, { id, done, subject }:TextTodo):void {
+    marker.toggleAttribute('data-open', id === this.openTodo);
+
     const label = I18n.t('js.planner.todo', { subject });
-    if (marker.dataset.done === String(done) && marker.title === label) { return; }
+    if (marker.dataset.done === String(done) && marker.ariaLabel === label) { return; }
 
     marker.dataset.done = String(done);
-    marker.title = label;
-    marker.setAttribute('aria-label', label);
-    marker.innerHTML = this.icon(done ? checkCircleFillIconData : circleIconData);
+    marker.ariaLabel = label;
+    if (done) {
+      marker.innerHTML = this.icon(checkIconData);
+    } else {
+      marker.replaceChildren(document.importNode(this.avatarTarget.content, true));
+    }
   }
 
   private async load(workPackageId:string):Promise<void> {
     if (this.todos.has(workPackageId) || this.loading.has(workPackageId)) { return; }
 
+    const { generation } = this;
     this.loading.add(workPackageId);
-    try {
-      const url = `${this.listUrlValue}?work_package_id=${workPackageId}`;
-      const response = await fetch(url, { headers: { Accept: 'application/json' } });
-      this.todos.set(workPackageId, response.ok ? await response.json() as TextTodo[] : null);
-    } catch (error) {
-      debugLog('Failed to load to-dos', error);
-      this.todos.set(workPackageId, null);
-    } finally {
-      this.loading.delete(workPackageId);
-    }
+    const todos = await this.fetchTodos(workPackageId);
+    // The to-dos have changed since, and are being loaded again.
+    if (generation !== this.generation) { return; }
+
+    this.todos.set(workPackageId, todos);
+    this.loading.delete(workPackageId);
+
+    // The open to-do may have been deleted.
+    if (this.openTodo !== null && this.loading.size === 0 && !this.findTodo(this.openTodo)) { this.closePanel(); }
 
     this.markTexts();
     this.scheduleOffer();
+  }
+
+  private async fetchTodos(workPackageId:string):Promise<TextTodo[]|null> {
+    try {
+      const url = `${this.listUrlValue}?work_package_id=${workPackageId}`;
+      const response = await fetch(url, { headers: { Accept: 'application/json' } });
+
+      return response.ok ? await response.json() as TextTodo[] : null;
+    } catch (error) {
+      debugLog('Failed to load to-dos', error);
+      return null;
+    }
   }
 
   private selectedText():{ text:AnnotatedText; range:Range }|null {
@@ -289,33 +381,66 @@ export default class TextTodosController extends Controller<HTMLElement> {
     }).then(({ x, y }) => this.moveTo(this.createButton, x, y));
   }
 
-  private async create():Promise<void> {
+  private create():void {
     const selected = this.selectedText();
     if (!selected) { return; }
 
-    const { text, range } = selected;
+    const { text } = selected;
+    const range = selected.range.cloneRange();
     const anchor = new TextIndex(text.element).anchorFor(range, this.contextLengthValue);
     if (!anchor) { return; }
-
-    const body = new FormData();
-    body.append('work_package_id', text.workPackageId);
-    Object.entries({ ...anchor, place: text.place, journal_id: text.journalId ?? '' })
-      .forEach(([name, value]) => body.append(`text_anchor[${name}]`, String(value)));
 
     this.createButton.hidden = true;
     window.getSelection()?.removeAllRanges();
 
-    try {
-      await withProgressBar(performTurboStreamRequest(
-        new FetchRequest('post', this.dialogUrlValue, { body, responseKind: 'turbo-stream' }),
-      ));
-    } catch (error) {
-      debugLog('Failed to open the to-do dialog', error);
-      showErrorToast();
-    }
+    const pin = document.createElement('span');
+    pin.className = 'planner-text-todo-draft';
+    this.insertBehind(range.cloneRange(), pin);
+    this.draft = { text, anchor, range, pin };
+    this.markTexts();
+
+    this.composerTarget.showPopover();
+    this.composerTarget.querySelector('textarea')!.focus();
+    this.position(this.composerTarget, pin, 'right-start');
+  }
+
+  private showPreview(id:number, marker:HTMLElement):void {
+    const todo = this.findTodo(id);
+    if (!todo || !marker.isConnected || this.openTodo === id) { return; }
+
+    this.preview.innerHTML = todo.preview;
+    this.preview.showPopover();
+
+    // The preview grows out of the marker, so it covers it and shares its tip.
+    void computePosition(marker, this.preview, {
+      strategy: 'fixed',
+      placement: 'top-start',
+      middleware: [offset(({ rects }) => -rects.reference.height), flip(), shift({ padding: 8 })],
+    }).then(({ x, y, placement }) => {
+      this.preview.dataset.placement = placement;
+      this.moveTo(this.preview, x, y);
+    });
+  }
+
+  private findTodo(id:number):TextTodo|undefined {
+    return Array.from(this.todos.values()).flatMap((todos) => todos ?? []).find((todo) => todo.id === id);
+  }
+
+  private hidePreview():void {
+    this.schedulePreview.cancel();
+    this.preview.hidePopover();
+  }
+
+  private showAsOpen(id:number|null):void {
+    if (this.openTodo !== null) { this.markerOf(this.openTodo)?.removeAttribute('data-open'); }
+    if (id !== null) { this.markerOf(id)?.setAttribute('data-open', ''); }
+    this.openTodo = id;
   }
 
   private openPanel({ id, url }:TextTodo, fallback:Element):void {
+    this.hidePreview();
+    this.showAsOpen(id);
+
     const frame = document.createElement('turbo-frame');
     frame.id = FRAME_ID;
     frame.setAttribute('src', url);
@@ -332,13 +457,17 @@ export default class TextTodosController extends Controller<HTMLElement> {
       contextElement: anchor,
     };
 
+    this.position(this.panel, reference, 'bottom-start');
+  }
+
+  private position(element:HTMLElement, reference:ReferenceElement, placement:Placement):void {
     this.stopPositioning?.();
-    this.stopPositioning = autoUpdate(reference, this.panel, () => {
-      void computePosition(reference, this.panel, {
+    this.stopPositioning = autoUpdate(reference, element, () => {
+      void computePosition(reference, element, {
         strategy: 'fixed',
-        placement: 'bottom-start',
-        middleware: [offset(6), flip(), shift({ padding: 8 })],
-      }).then(({ x, y }) => this.moveTo(this.panel, x, y));
+        placement,
+        middleware: [offset(6), flip({ fallbackAxisSideDirection: 'start' }), shift({ padding: 8 })],
+      }).then(({ x, y }) => this.moveTo(element, x, y));
     });
   }
 
@@ -355,11 +484,22 @@ export default class TextTodosController extends Controller<HTMLElement> {
       if (event.newState === 'closed') {
         this.stopPositioning?.();
         this.stopPositioning = null;
+        this.showAsOpen(null);
         panel.replaceChildren();
       }
     });
 
     return panel;
+  }
+
+  private buildPreview():HTMLElement {
+    const preview = document.createElement('div');
+    preview.className = 'planner-text-todo-preview';
+    preview.popover = 'manual';
+    preview.ariaHidden = 'true';
+    preview.dataset.testSelector = 'planner-text-todo-preview';
+
+    return preview;
   }
 
   private buildCreateButton():HTMLButtonElement {
@@ -372,7 +512,7 @@ export default class TextTodosController extends Controller<HTMLElement> {
     button.append(I18n.t('js.planner.create_todo'));
     // Pressing the button would otherwise clear the selection.
     button.addEventListener('mousedown', (event) => event.preventDefault());
-    button.addEventListener('click', () => { void this.create(); });
+    button.addEventListener('click', () => this.create());
 
     return button;
   }

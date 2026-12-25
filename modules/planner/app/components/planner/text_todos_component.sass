@@ -28,18 +28,155 @@
 ::highlight(planner-text-todo)
   background-color: var(--bgColor-attention-muted)
 
-.planner-text-todo-marker
+.planner-text-todo-marker,
+.planner-text-todo-draft
   display: inline-flex
+  align-items: center
+  justify-content: center
+  box-sizing: border-box
+  width: 26px
+  height: 26px
+  // Keeps the lines of the text at their usual distance
+  margin-block: -6px
   margin-inline: 2px
-  padding: 0
+  padding: 3px
   border: 0
-  background: none
-  color: var(--fgColor-attention)
-  vertical-align: text-bottom
+  border-radius: 50% 50% 50% 0
+  background: var(--bgColor-emphasis)
+  color: var(--fgColor-onEmphasis)
+  box-shadow: var(--shadow-resting-medium)
+  vertical-align: middle
+
+.planner-text-todo-draft
+  background: var(--bgColor-accent-emphasis)
+
+.planner-text-todo-marker
   cursor: pointer
 
+  &:hover
+    box-shadow: var(--shadow-floating-small)
+
   &[data-done="true"]
-    color: var(--fgColor-success)
+    background: var(--bgColor-success-emphasis)
+
+  &[data-open]
+    outline: 2px solid var(--borderColor-accent-emphasis)
+
+  // The tooltip is about the to-do, not about the person
+  opce-principal
+    display: flex
+    pointer-events: none
+
+.planner-text-todo-preview
+  position: fixed
+  inset: auto
+  margin: 0
+  width: max-content
+  max-width: min(300px, calc(100vw - 16px))
+  padding: 10px 14px 10px 10px
+  border: 0
+  border-radius: 14px 14px 14px 0
+  background: var(--bgColor-emphasis)
+  color: var(--fgColor-onEmphasis)
+  font-size: var(--text-body-size-small)
+  box-shadow: var(--shadow-floating-medium)
+  // A click goes to the marker underneath
+  pointer-events: none
+
+  &:popover-open
+    display: flex
+    align-items: flex-start
+    gap: 8px
+
+  &[data-placement^="bottom"]
+    border-radius: 0 14px 14px 14px
+
+  &--content
+    min-width: 0
+
+  &--muted
+    opacity: 0.75
+
+  &--text
+    display: -webkit-box
+    overflow: hidden
+    overflow-wrap: anywhere
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: 2
+
+.planner-text-todo-composer
+  position: fixed
+  inset: auto
+  margin: 0
+  width: min(320px, calc(100vw - 16px))
+  padding: 0
+  overflow: hidden
+  border: 1px solid var(--borderColor-accent-emphasis)
+  border-radius: 18px
+  background: var(--overlay-bgColor)
+  color: var(--fgColor-default)
+  box-shadow: var(--shadow-floating-medium)
+
+  textarea
+    display: block
+    width: 100%
+    min-height: 0
+    max-height: 160px
+    margin: 0
+    padding: 7px 42px 7px 14px
+    border: 0
+    outline: 0
+    background: none
+    line-height: 20px
+    resize: none
+    field-sizing: content
+
+  &--options
+    display: flex
+    gap: 8px
+    padding: 6px 42px 6px 10px
+    border-top: 1px solid var(--borderColor-muted)
+
+  .Button
+    position: absolute
+    right: 4px
+    bottom: 4px
+    width: 26px
+    height: 26px
+    border-radius: 50%
+
+  &:not(:popover-open)
+    display: none
+
+  // A single line until something is typed
+  &:has(textarea:placeholder-shown)
+    .planner-text-todo-composer--options
+      display: none
+
+  &:not(:has(textarea:placeholder-shown)) textarea
+    padding-right: 14px
+
+.planner-text-todo-reply
+  position: relative
+
+  textarea
+    display: block
+    width: 100%
+    min-height: 0
+    max-height: 160px
+    line-height: 20px
+    padding: 5px 38px 5px 12px
+    border-radius: 16px
+    resize: none
+    field-sizing: content
+
+  .Button
+    position: absolute
+    right: 3px
+    bottom: 3px
+    width: 26px
+    height: 26px
+    border-radius: 50%
 
 .planner-create-text-todo
   position: fixed
@@ -62,3 +199,21 @@
   background: var(--overlay-bgColor)
   color: var(--fgColor-default)
   box-shadow: var(--shadow-floating-large)
+
+  &--header
+    display: flex
+    align-items: center
+    gap: 4px
+    margin: -12px -12px 8px
+    padding: 8px 8px 8px 16px
+    border-bottom: 1px solid var(--borderColor-muted)
+
+  &--title
+    flex: 1
+
+  &--subject
+    font-weight: var(--base-text-weight-semibold)
+    overflow-wrap: anywhere
+
+.planner-text-todo-message .op-uc-container > :last-child
+  margin-bottom: 0

@@ -54,20 +54,22 @@ RSpec.describe "To-dos from selected text", :skip_csrf, type: :rails_request do
   def todo = User.execute_as(owner) { Planner::TaskLink.last.task }
 
   context "with the planner flag", with_flag: { planner: true } do
-    it "opens the dialog with the selected text" do
-      post(new_dialog_planner_tasks_path, params: { work_package_id: work_package.id, text_anchor: }, headers:)
-
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("planner-add-todo-quote").and include("launch date")
-      expect(response.body).to include("task[text_anchor][quote]")
-    end
-
     it "creates a to-do that knows its text, without changing the work package", :aggregate_failures do
       expect { create_todo }.not_to change { work_package.reload.attributes }
 
       expect(todo.subject).to eq("launch date")
       expect(Planner::TextAnchor.last).to have_attributes(place: "description", quote: "launch date", position: 3)
       expect(response.body).to include("op-dispatched:planner-text-todos-changed").and include("planner-quote")
+    end
+
+    it "names the to-do after its text, up to 80 characters, and starts with the message", :aggregate_failures do
+      quote = "The launch date is missing, and nobody knows whether the press team has been told about it yet"
+      create_todo(text_anchor: text_anchor.merge(quote:), message: "Ask **Maya**")
+
+      expect(todo.subject).to eq("The launch date is missing, and nobody knows whether the press team has been...")
+      expect(todo.subject.length).to be <= 80
+      expect(Planner::TextAnchor.last.quote).to eq(quote)
+      expect(todo.journals.last).to have_attributes(user: owner, notes: "Ask **Maya**")
     end
 
     it "refuses text that cannot be attached" do
@@ -86,6 +88,19 @@ RSpec.describe "To-dos from selected text", :skip_csrf, type: :rails_request do
         expect(response.parsed_body)
           .to contain_exactly(a_hash_including("id" => todo.id, "subject" => "Ask Maya", "done" => false,
                                                "place" => "description", "quote" => "launch date", "journalId" => nil))
+      end
+
+      it "is previewed with its latest message, as plain text", :aggregate_failures do
+        ["First", "She is **away** <b>now</b>"].each do |message|
+          post(comment_planner_text_todo_path(todo), params: { message: }, headers:)
+        end
+
+        get planner_text_todos_path(work_package_id: work_package.id)
+
+        preview = Capybara.string(response.parsed_body.first["preview"])
+        expect(preview).to have_text("Ask Maya").and have_text("She is away now").and have_text("2 messages")
+        expect(preview).to have_no_text("First")
+        expect(preview).to have_no_css("b, em")
       end
 
       it "is not looked for on to-dos themselves" do

@@ -69,6 +69,7 @@ module Planner
 
       if call.success?
         replace_via_turbo_stream(component: TextTodoMessagesComponent.new(task: @link.task, focus: true))
+        dispatch_event_via_turbo_stream(CHANGED_EVENT)
       else
         render_error_flash_message_via_turbo_stream(message: call.message)
       end
@@ -110,18 +111,21 @@ module Planner
     end
 
     def todos_json(work_package)
-      tasks = TaskLink.private_tasks(user: current_user, work_package:).includes(:status).to_a
+      tasks = TaskLink.private_tasks(user: current_user, work_package:).includes(:status, :author).to_a
       anchors = TextAnchor.by_task_id(user: current_user, tasks:)
 
       tasks.filter_map { |task| anchors[task.id]&.then { todo_json(task, it) } }
     end
 
     def todo_json(task, anchor)
+      messages = TextTodoMessagesComponent.messages_of(task)
+
       {
         id: task.id,
         subject: task.subject,
         done: task.closed?,
         url: planner_text_todo_path(task),
+        preview: render_to_string(TextTodoPreviewComponent.new(task:, messages:), layout: false),
         **anchor.slice(:place, :quote, :prefix, :suffix, :position).symbolize_keys,
         journalId: anchor.journal_id
       }

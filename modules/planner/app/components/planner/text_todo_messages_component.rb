@@ -33,6 +33,10 @@ module Planner
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
 
+    def self.messages_of(task)
+      task.journals.internal_visible.where.not(notes: [nil, ""]).includes(:user).reorder(:version).to_a
+    end
+
     def initialize(task:, focus: false)
       super()
       @task = task
@@ -43,8 +47,6 @@ module Planner
 
     attr_reader :task, :focus
 
-    def messages
-      @messages ||= task.journals.internal_visible.where.not(notes: [nil, ""]).includes(:user).reorder(:version).to_a
-    end
+    def messages = @messages ||= self.class.messages_of(task)
   end
 end

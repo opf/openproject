@@ -105,15 +105,20 @@ en:
       note_placeholder: "For example: Write Maya about the docs"
       placeholder: "What do you want to do? Type # to attach a work package"
       subject: "To-do"
-      text_caption: "Leave it empty to name the to-do after the selected text."
       work_package: "Work package"
       work_package_caption: "Optional. Only you can see that your to-do is about it."
     text_todo:
+      add: "Add a message"
       changed: "Text has changed"
       message: "Write a message"
+      messages:
+        one: "1 message"
+        other: "%{count} messages"
+      open: "Open to-do"
       private: "Only you can see this."
       quote: "“%{text}”"
       send: "Send"
+      show: "Show in text"
     time_range:
       afternoon: "%{afternoon} to %{evening}"
       evening: "After %{evening}"

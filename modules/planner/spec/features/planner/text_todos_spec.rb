@@ -71,11 +71,15 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
     JS
   end
 
-  def create_todo(subject)
+  def create_todo(message)
     page.find_test_selector("planner-create-text-todo").click
-    expect(page).to have_test_selector("planner-add-todo-quote")
-    fill_in "To-do", with: subject
-    page.find_test_selector("planner-add-todo-submit").click
+    within_test_selector("planner-text-todo-composer") do
+      expect(page).to have_no_select
+      fill_in "Add a message", with: message
+      expect(page).to have_select
+      page.find_test_selector("planner-text-todo-save").click
+    end
+    expect(page).to have_no_test_selector("planner-text-todo-composer")
   end
 
   def highlighted_texts
@@ -88,20 +92,28 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
     create_todo("Ask Maya")
 
     marker = page.find("#{description} .planner-text-todo-marker")
-    expect(marker[:title]).to eq("To-do: Ask Maya")
+    expect(marker["aria-label"]).to eq("To-do: launch date is missing")
+    expect(marker).to have_css("img.op-avatar")
     expect(highlighted_texts).to eq(["launch date is missing"])
 
+    marker.hover
+    within_test_selector("planner-text-todo-preview") do
+      expect(page).to have_text("launch date is missing").and have_text("Ask Maya")
+    end
+
     marker.click
+    expect(page).to have_no_test_selector("planner-text-todo-preview")
+    expect(page).to have_css("#{description} .planner-text-todo-marker[data-open]")
     within_test_selector("planner-text-todo-panel") do
-      expect(page).to have_link("Ask Maya")
+      expect(page).to have_css(".op-uc-container", text: "Ask Maya")
       fill_in "Write a message", with: "She is away until Monday"
       page.find_test_selector("planner-text-todo-send").click
       expect(page).to have_css(".op-uc-container", text: "She is away until Monday")
 
       page.find_test_selector("planner-text-todo-toggle").click
-      expect(page).to have_css("s", text: "Ask Maya")
+      expect(page).to have_css("s", text: "launch date is missing")
     end
-    expect(page).to have_css("#{description} .planner-text-todo-marker[data-done='true']")
+    expect(page).to have_css("#{description} .planner-text-todo-marker[data-done='true'] > svg")
     expect(highlighted_texts).to be_empty
     expect(page).to have_no_css(".inline-edit--container.description.-active")
     expect(work_package.reload.description).to eq("We need a plan.\n\nThe **launch date** is missing, ask around.")
@@ -118,9 +130,16 @@ RSpec.describe "To-dos from selected text", :js, with_flag: { planner: true } do
 
     journal.update_column(:notes, "Hello everyone! Please check the budget before Friday.")
     visit planner_path
-    click_on "“the budget”"
+    click_on "Show in text"
 
-    within_test_selector("planner-text-todo-panel", wait: 20) { expect(page).to have_link("Ask finance") }
+    expect(page).to have_test_selector("planner-text-todo-panel", text: "Ask finance", wait: 20)
     expect(highlighted_texts).to eq(["the budget"])
+
+    within_test_selector("planner-text-todo-panel") do
+      page.first("action-menu button").click
+      accept_confirm { page.find_test_selector("planner-text-todo-delete").click }
+    end
+    expect(page).to have_no_test_selector("planner-text-todo-panel")
+    expect(page).to have_no_css(".planner-text-todo-marker")
   end
 end

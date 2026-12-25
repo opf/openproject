@@ -79,21 +79,18 @@ module Planner
       )
     end
 
-    def initialize(date:, day_part:, planner_project:, work_package: nil, from_text: false)
+    def initialize(date:, day_part:, planner_project:, work_package: nil)
       super()
       @date = date
       @day_part = day_part
       @planner_project = planner_project
       @work_package = work_package
-      @from_text = from_text
     end
 
     private
 
     def subject_hints
-      if @from_text
-        { caption: I18n.t("planner.task_form.text_caption") }
-      elsif @work_package
+      if @work_package
         { placeholder: I18n.t("planner.task_form.note_placeholder"), caption: I18n.t("planner.task_form.note_caption") }
       else
         { placeholder: I18n.t("planner.task_form.placeholder") }
