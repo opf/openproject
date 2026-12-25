@@ -5,7 +5,6 @@ on:
       - v*
     branches:
       - packaging/*
-      - release/*
   workflow_dispatch:
     inputs:
       tag:
@@ -16,17 +15,47 @@ on:
     - cron: '0 3 * * *' # Daily at 03:00
 
 jobs:
-  cleanup:
+  setup:
     if: github.repository == 'opf/openproject'
-    name: Validate packaging cleanup
+    permissions:
+      contents: read
+    uses: $/.github/workflows/release-branches.yml
+
+  refs:
+    needs: setup
+    name: Select refs to package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      refs: ${{ steps.select.outputs.refs }}
+    steps:
+      - id: select
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_BRANCH: ${{ needs.setup.outputs.latest }}
+          REF: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [[ "$EVENT_NAME" == "schedule" ]]; then
+            echo "refs=$(jq -nc --arg release "$RELEASE_BRANCH" '["dev", $release]')" >> "$GITHUB_OUTPUT"
+          else
+            echo "refs=$(jq -nc --arg ref "$REF" '[$ref]')" >> "$GITHUB_OUTPUT"
+          fi
+
+  cleanup:
+    needs: refs
+    name: Validate packaging cleanup (${{ matrix.ref }})
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
+    strategy:
+      matrix:
+        ref: ${{ fromJSON(needs.refs.outputs.refs) }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ matrix.ref }}
           persist-credentials: false
       - uses: actions/setup-node@v7.1.0
         if: hashFiles('packaging/tests/teardown.sh') != ''
@@ -38,10 +67,10 @@ jobs:
         run: bash packaging/tests/teardown.sh
 
   build:
-    needs: cleanup
-    if: github.repository == 'opf/openproject'
-    name: ${{ matrix.target }}
-    runs-on: ubuntu-latest
+    needs: [refs, cleanup]
+    name: ${{ matrix.target }} (${{ matrix.ref }})
+    runs-on:
+      labels: "runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache"
     timeout-minutes: 30
     permissions:
       contents: read
@@ -57,6 +86,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        ref: ${{ fromJSON(needs.refs.outputs.refs) }}
         target:
           - debian:11
           - debian:12
@@ -64,15 +94,17 @@ jobs:
           - el:9
           - sles:15
     steps:
+      - uses: runs-on/action@v2.7.1
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ matrix.ref }}
           fetch-depth: 0
           persist-credentials: false
       - name: Setup
         id: setup
         env:
           INPUT_TAG: ${{ inputs.tag }}
+          REF: ${{ matrix.ref }}
         run: |
           VERSION=$(ruby -r ./lib/open_project/version.rb -e "puts OpenProject::VERSION")
           echo "version=$VERSION" >> $GITHUB_OUTPUT
@@ -80,7 +112,7 @@ jobs:
             MAJOR=$(ruby -r ./lib/open_project/version.rb -e "puts OpenProject::VERSION::MAJOR")
             echo "channel=stable/${MAJOR}" >> $GITHUB_OUTPUT
           else
-            echo "channel=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+            echo "channel=${REF}" >> $GITHUB_OUTPUT
           fi
       - name: Package
         uses: pkgr/action/package@v1
@@ -90,7 +122,7 @@ jobs:
           version: ${{ steps.setup.outputs.version }}
           pkgr_version: acc46f88dd24241e118139cb0e1f38ea948bb8c5
           debug: true
-          cache_prefix: ${{ inputs.tag || github.ref_name }}
+          cache_prefix: ${{ matrix.ref }}
           env: |
             DATABASE_URL=postgres://app:p4ssw0rd@127.0.0.1:5432/app
       - name: Publish
