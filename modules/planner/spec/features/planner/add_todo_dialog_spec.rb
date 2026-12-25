@@ -61,7 +61,7 @@ RSpec.describe "Adding a to-do in My planner", :js, with_flag: { planner: true }
     page.find_test_selector("planner-add-todo-submit").click
 
     expect(page).to have_no_css("##{Planner::AddTodoDialogComponent::DIALOG_ID}")
-    expect(page).to have_test_selector("planner-reference", text: "Wiki permissions")
-    expect(WorkPackage.find_by(subject: "Ask Maya about ##{work_package.display_id}")).to be_present
+    expect(page).to have_test_selector("planner-linked-work-package", text: "Wiki permissions")
+    expect(Planner::TaskLink.find_by(task: WorkPackage.find_by(subject: "Ask Maya about")).work_package).to eq(work_package)
   end
 end

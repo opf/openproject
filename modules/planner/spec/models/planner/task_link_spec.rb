@@ -58,6 +58,24 @@ RSpec.describe Planner::TaskLink do
     expect(private_tasks).to be_empty
   end
 
+  it "attaches a to-do to a single work package" do
+    expect(described_class.new(user:, task:, work_package: create(:work_package, project: team_project))).not_to be_valid
+  end
+
+  describe ".work_packages_by_task_id" do
+    subject(:work_packages) { described_class.work_packages_by_task_id(user:, tasks: [task]) }
+
+    it "finds the work package a to-do is attached to" do
+      expect(work_packages).to eq(task.id => work_package)
+    end
+
+    it "leaves out a work package the user can no longer see" do
+      work_package.update_column(:project_id, create(:project).id)
+
+      expect(work_packages).to be_empty
+    end
+  end
+
   it "goes away with the to-do, the work package or the user", :aggregate_failures do
     expect { task.destroy }.to change(described_class, :count).by(-1)
 

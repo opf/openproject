@@ -137,16 +137,21 @@ module Redmine::MenuManager::TopMenu::UserMenu
         end
       end
       flex.with_row do
-        render Primer::Alpha::ActionList.new(
-          classes: "op-app-menu--items",
-          id: "op-app-header--user-menu-list"
-        ) do |list|
-          list.with_divider
-
-          add_whats_new_user_menu_item list
-          add_menu_link_items list, link_items
-        end
+        render_user_menu_link_items(link_items)
       end
+      flex.with_row { call_hook(:user_menu_dialog_content_after) }
+    end
+  end
+
+  def render_user_menu_link_items(items)
+    render Primer::Alpha::ActionList.new(
+      classes: "op-app-menu--items",
+      id: "op-app-header--user-menu-list"
+    ) do |list|
+      list.with_divider
+
+      add_whats_new_user_menu_item list
+      add_menu_link_items list, items
     end
   end
 

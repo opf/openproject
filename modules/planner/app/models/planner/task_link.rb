@@ -29,8 +29,9 @@
 #++
 
 module Planner
-  # Attaches a to-do to a work package. Unlike a Relation, which others see at least as an undisclosed
-  # entry on the work package, it is only ever shown to the user it belongs to, administrators included.
+  # Attaches a to-do to the one work package it is about. Unlike a Relation, which others see at least as
+  # an undisclosed entry on the work package, it is only ever shown to the user it belongs to,
+  # administrators included.
   class TaskLink < ApplicationRecord
     self.table_name = "planner_task_links"
 
@@ -38,11 +39,25 @@ module Planner
     belongs_to :task, class_name: "WorkPackage"
     belongs_to :work_package
 
+    validates :task_id, uniqueness: true
+
     # To-dos the user moved out of "My space" are no longer private, so they are left out.
     def self.private_tasks(user:, work_package:)
       WorkPackage
         .visible(user)
         .where(id: where(user:, work_package:).select(:task_id), project_id: user.pref.planner_project_id)
+    end
+
+    # The work packages the user can still see, by the id of the to-do attached to them.
+    def self.work_packages_by_task_id(user:, tasks:)
+      ids = where(user:, task_id: tasks.map(&:id)).pluck(:task_id, :work_package_id).to_h
+      work_packages = WorkPackage
+                        .visible(user)
+                        .where(id: ids.values)
+                        .includes(:status, :project, :type)
+                        .index_by(&:id)
+
+      ids.transform_values { work_packages[it] }.compact
     end
   end
 end

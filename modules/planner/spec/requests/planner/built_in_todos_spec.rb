@@ -87,6 +87,23 @@ RSpec.describe "Built-in to-dos", :skip_csrf, type: :rails_request do
     end
   end
 
+  describe "the form" do
+    def form_keys = form.reload.attribute_groups.flat_map(&:attributes)
+
+    it "only asks for the date and the day part" do
+      expect(form_keys).to eq(["date", field.attribute_name])
+    end
+
+    it "is shortened for to-dos that existed before" do
+      Planner::BuiltIn.unlock { form.update!(attribute_groups: [["Everything", %w[assignee priority]]]) }
+      Planner::BuiltIn.remember(form_revision: nil)
+
+      Planner::ProjectService.new(owner).call
+
+      expect(form_keys).to eq(["date", field.attribute_name])
+    end
+  end
+
   it "cannot be changed or deleted by an administrator" do
     transition = Workflows::StatusTransition.new(workflow:, role:, old_status: open_status, new_status: in_progress)
 

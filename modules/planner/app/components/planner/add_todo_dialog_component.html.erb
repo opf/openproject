@@ -45,7 +45,7 @@ See COPYRIGHT and LICENSE files for more details.
         <%= hidden_field_tag :view, view.param, id: nil %>
       <% end %>
       <% if work_package %>
-        <%= hidden_field_tag :from_work_package, true, id: nil %>
+        <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
       <% end %>
       <%= render(Planner::TaskForm.new(f, date:, day_part:, planner_project:, work_package:)) %>
     <% end %>

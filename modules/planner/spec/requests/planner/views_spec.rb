@@ -59,25 +59,23 @@ RSpec.describe "Planner views", type: :rails_request, with_settings: { working_d
       create(:meeting, project: meeting_project, title: "XWiki daily", duration: 0.25,
                        start_time: user.time_zone.parse("#{user.today} 09:30"))
     end
-    let(:referenced) { create(:work_package, project: meeting_project, subject: "Show GitLab branches") }
     let!(:work_package) do
       create(:work_package, project: Planner::ProjectService.new(user).call.result, type: task,
                             subject: "Book train to the offsite", due_date: user.today)
     end
-    let(:planned) { create(:work_package, project: meeting_project, subject: "Branch tracking via GitLab webhook") }
-    let!(:planned_task) do
-      create(:work_package, project: Planner::ProjectService.new(user).call.result, type: task,
-                            subject: "##{planned.id}", due_date: user.today)
+    let(:linked) do
+      create(:work_package, project: meeting_project, type: create(:type_bug), subject: "Branch tracking via GitLab webhook")
     end
-    let!(:task_with_reference) do
+    let!(:linked_task) do
       create(:work_package, project: Planner::ProjectService.new(user).call.result, type: task,
-                            subject: "Write down questions on ##{referenced.id} for the sync", due_date: user.today)
+                            subject: "Write down questions", due_date: user.today)
     end
 
     before do
       create(:member, project: meeting_project, principal: user,
                       roles: [create(:project_role, permissions: %i[view_meetings view_work_packages])])
       create(:meeting_participant, meeting:, user:)
+      Planner::TaskLink.create!(user:, task: linked_task, work_package: linked)
     end
 
     it "shows meetings with their project, kind and time" do
@@ -100,18 +98,23 @@ RSpec.describe "Planner views", type: :rails_request, with_settings: { working_d
         .to have_test_selector("planner-task-notes", exact_text: "Window seat, facing forward", normalize_ws: true)
     end
 
-    it "describes planned work packages by type, id and status" do
+    it "shows the work package a to-do is about below it, with its type, id and status" do
       subject
 
-      expect(page).to have_test_selector("planner-reference", text: "Show GitLab branches", count: 1)
-      expect(page).to have_test_selector("planner-planned", text: "Branch tracking via GitLab webhook")
-      expect(page).to have_css("a[target='_blank'][data-test-selector='planner-planned']")
-      expect(page).to have_css("a[target='_blank'][data-test-selector='planner-reference']")
-      expect(page.find("[data-test-selector='planner-planned-box']"))
-        .to have_test_selector("planner-planned").and have_test_selector("planner-task-info")
-      expect(page).to have_test_selector("planner-task-info", count: 1)
-      expect(page).to have_test_selector("planner-task-info", text: planned.formatted_id)
-      expect(page).to have_test_selector("planner-task-info", text: planned.status.name)
+      expect(page).to have_test_selector("planner-linked-work-package", count: 1)
+      row = page.find("[data-test-selector='planner-task-morning']", text: "Write down questions")
+      [linked.subject, linked.formatted_id, linked.type.name.upcase, linked.status.name].each do |text|
+        expect(row).to have_test_selector("planner-linked-work-package", text:)
+      end
+      expect(row).to have_css(".op-status-label.__hl_background.__hl_status_#{linked.status.id}")
+    end
+
+    it "does not repeat the name of a to-do named after its work package" do
+      linked_task.update_column(:subject, linked.subject)
+
+      subject
+
+      expect(page).to have_text(linked.subject, count: 1)
     end
 
     context "with a /meeting task" do
@@ -139,7 +142,7 @@ RSpec.describe "Planner views", type: :rails_request, with_settings: { working_d
       expect(page).to have_css("turbo-frame#planner_sidemenu")
       expect(page).to have_test_selector("planner-today")
       expect(page).to have_test_selector("planner-task-morning", text: "Book train to the offsite")
-      expect(page).to have_test_selector("planner-section-counts", text: "3 to-dos | 1 meeting")
+      expect(page).to have_test_selector("planner-section-counts", text: "2 to-dos | 1 meeting")
       expect(page).to have_test_selector("planner-section-afternoon", text: "No entries")
     end
 

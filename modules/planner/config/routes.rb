@@ -35,6 +35,11 @@ Rails.application.routes.draw do
       constraints: { view: Regexp.union(Planner::Views.names - [Planner::Views.default.name]) },
       as: :planner_view
 
+  get "planner/space/:module",
+      to: "planner/spaces#show",
+      constraints: { module: /work_packages|boards|meetings|documents|wiki/ },
+      as: :planner_space
+
   namespace :planner do
     resource :menu, only: :show
     resources :tasks, only: %i[create update destroy] do

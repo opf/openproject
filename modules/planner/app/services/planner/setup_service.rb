@@ -66,6 +66,10 @@ module Planner
       manage_wiki
     ].freeze
 
+    FORM_REVISION = 1
+
+    def self.up_to_date? = BuiltIn.form_revision == FORM_REVISION
+
     def call
       OpenProject::Mutex.with_advisory_lock(TypeVariant, "planner_setup") do
         # Every user's planner shares these, so they are named in the instance's language rather than
@@ -79,7 +83,18 @@ module Planner
     private
 
     def type
-      Type.find_by(id: BuiltIn.type_id) || create_type
+      (Type.find_by(id: BuiltIn.type_id) || create_type).tap do |type|
+        configure_form(type.default_variant.form_configuration) unless self.class.up_to_date?
+      end
+    end
+
+    # Everything else a to-do needs, its title and notes, is not part of the configurable form.
+    def configure_form(form_configuration)
+      day_part = "custom_field_#{BuiltIn.day_part_field_id}"
+
+      form_configuration.attribute_groups = [[I18n.t("planner.form_group"), ["date", day_part]]]
+      form_configuration.save!
+      BuiltIn.remember(form_revision: FORM_REVISION)
     end
 
     def create_type
@@ -87,7 +102,6 @@ module Planner
 
       Type.create!(name: available_name(Type, I18n.t("planner.type_name"))).tap do |type|
         variant = type.default_variant
-        variant.form_configuration.custom_field_ids = [field.id]
         BuiltIn.remember(type_id: type.id,
                          workflow_id: variant.workflow_id,
                          form_configuration_id: variant.form_configuration_id,

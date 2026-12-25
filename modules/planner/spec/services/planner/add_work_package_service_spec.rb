@@ -51,12 +51,12 @@ RSpec.describe Planner::AddWorkPackageService do
 
   around { |example| travel_to(Time.zone.parse("2026-10-06 14:00")) { example.run } }
 
-  it "adds a task referencing it to the current day part" do
+  it "adds a to-do named after it to the current day part" do
     expect(subject).to be_success, -> { subject.message }
     expect(subject.message).to eq("Added to Afternoon in My planner.")
 
     task = subject.result
-    expect(task.subject).to eq("##{work_package.display_id}")
+    expect(task.subject).to eq(work_package.subject)
     expect(Planner::DayPartField.find.day_part_of(task)).to eq(:afternoon)
     expect(Planner::TaskLink.where(user:, task:, work_package:)).to exist
   end
@@ -83,15 +83,7 @@ RSpec.describe Planner::AddWorkPackageService do
 
     it "still plans the work package itself" do
       expect { subject }.to change(WorkPackage, :count).by(1)
-      expect(subject.result.subject).to eq("##{work_package.display_id}")
-    end
-  end
-
-  context "with a note that already references it" do
-    subject { service.call(work_package:, note: "Ask Maya about ##{work_package.display_id} docs") }
-
-    it "does not add the reference twice" do
-      expect(subject.result.subject).to eq("Ask Maya about ##{work_package.display_id} docs")
+      expect(subject.result.subject).to eq(work_package.subject)
     end
   end
 
@@ -109,7 +101,7 @@ RSpec.describe Planner::AddWorkPackageService do
 
       it "adds a to-do about it" do
         expect { subject }.to change(WorkPackage, :count).by(1)
-        expect(subject.result).to have_attributes(subject: "Write Maya about the docs ##{work_package.display_id}",
+        expect(subject.result).to have_attributes(subject: "Write Maya about the docs",
                                                   description: "API docs")
         expect(subject.message).to eq("Added to Afternoon in My planner.")
       end

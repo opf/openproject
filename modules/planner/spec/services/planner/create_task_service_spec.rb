@@ -91,16 +91,41 @@ RSpec.describe Planner::CreateTaskService do
     end
   end
 
-  context "when the subject references work packages" do
-    let(:subject_text) do
-      "Questions on ##{team_work_package.id} and ###{hidden_work_package.id}, not #99999 or C#"
-    end
+  context "with a work package" do
+    subject { service.call(subject: subject_text, work_package: team_work_package) }
 
-    it "privately links the task to the visible ones, without a relation" do
+    it "privately attaches the to-do to it, without a relation" do
       expect(subject).to be_success
+      expect(task.subject).to eq(subject_text)
       expect(Planner::TaskLink.pluck(:user_id, :task_id, :work_package_id))
         .to contain_exactly([user.id, task.id, team_work_package.id])
       expect(Relation.count).to eq(0)
+    end
+
+    context "without a text" do
+      let(:subject_text) { " " }
+
+      it "names the to-do after it" do
+        expect(task.subject).to eq(team_work_package.subject)
+      end
+    end
+  end
+
+  context "when a work package is typed into the text" do
+    let(:subject_text) { "Ask Maya ##{team_work_package.id}" }
+
+    it "attaches the to-do to it instead of keeping its number" do
+      expect(task.subject).to eq("Ask Maya")
+      expect(Planner::TaskLink.find_by(task:).work_package).to eq(team_work_package)
+    end
+  end
+
+  context "when a hidden work package is typed into the text" do
+    let(:subject_text) { "Ask Maya ##{hidden_work_package.id}" }
+
+    it "keeps the text and attaches nothing" do
+      expect(task.subject).to eq(subject_text)
+      expect(Planner::TaskLink.count).to eq(0)
     end
   end
 

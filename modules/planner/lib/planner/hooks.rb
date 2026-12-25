@@ -36,9 +36,15 @@ module Planner
       tag.meta(name: "pinned_project", content: id) if id
     end
 
-    def view_work_package_relations_tab_bottom(context = {})
+    def user_menu_dialog_content_after(context = {})
+      return unless User.current.logged? && OpenProject::FeatureDecisions.planner_active?
+
+      context[:hook_caller].render(MySpaceMenuComponent.new)
+    end
+
+    def view_work_package_relations_tab_top(context = {})
       context[:hook_caller].render(
-        PrivateTasksComponent.new(work_package: context[:work_package], user: User.current)
+        PrivateTodosComponent.new(work_package: context[:work_package], user: User.current)
       )
     end
   end

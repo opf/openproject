@@ -1,0 +1,61 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= component_wrapper do %>
+  <%= render(OpPrimer::BorderBoxListComponent.new(container: "planner-private-todos", padding: :condensed, mb: 4, test_selector: "planner-private-todos")) do |list| %>
+    <% list.with_header(title: t("planner.private_todos.title"), count: tasks.size, py: 3, title_arguments: { font_size: :normal }) do |header| %>
+      <% header.with_description { t("planner.private_todos.description") } %>
+      <% header.with_action_button(tag: :a, href: new_dialog_planner_tasks_path(work_package_id: work_package.id), data: { controller: "async-dialog" }, test_selector: "planner-add-private-todo") do |button| %>
+        <% button.with_leading_visual_icon(icon: :plus) %>
+        <%= t("planner.type_name") %>
+      <% end %>
+    <% end %>
+    <% tasks.each do |task| %>
+      <% list.with_item(test_selector: "planner-private-todo-#{task.id}") do %>
+        <%= flex_layout(align_items: :center) do |row| %>
+          <% row.with_column(mr: 1, flex_shrink: 0) do %>
+            <%= form_with(url: planner_task_path(task), method: :patch) do %>
+              <%= hidden_field_tag :done, !task.closed?, id: nil %>
+              <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
+              <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments(task))) %>
+            <% end %>
+          <% end %>
+          <% row.with_column(flex: 1, classes: "min-width-0") do %>
+            <%= render(Primer::Beta::Link.new(href: work_package_path(task), color: :default, underline: false, font_weight: :bold, data: { turbo_frame: "_top" })) { task.closed? ? tag.s(task.subject) : task.subject } %>
+          <% end %>
+          <% if task.due_date %>
+            <% row.with_column(ml: 2, flex_shrink: 0) do %>
+              <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.planned_for", date: helpers.format_date(task.due_date)) } %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -32,10 +32,10 @@ module Planner
   class TaskRowComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(work_package:, references:, user:, view:, day_part: nil)
+    def initialize(work_package:, user:, view:, linked_work_package: nil, day_part: nil)
       super()
       @work_package = work_package
-      @references = references
+      @linked_work_package = linked_work_package
       @user = user
       @view = view
       @day_part = day_part
@@ -43,12 +43,12 @@ module Planner
 
     private
 
-    attr_reader :work_package, :references, :user, :view, :day_part
+    attr_reader :work_package, :linked_work_package, :user, :view, :day_part
 
-    delegate :subject_parts, :planned_work_package, :meeting_command, :closed?, to: :task, private: true
+    delegate :meeting_command, :closed?, to: :task, private: true
 
     def task
-      @task ||= Task.new(work_package, references:, user:)
+      @task ||= Task.new(work_package, user:)
     end
 
     def overdue? = view.model == Overdue
@@ -65,10 +65,10 @@ module Planner
       targets.map { [it, t("planner.move_to.#{it}")] }
     end
 
-    # Overdue lists the day a task was planned for; elsewhere a planned work package shows its own
+    # Overdue lists the day a task was planned for; elsewhere the linked work package shows its own
     # finish date.
     def shown_date
-      overdue? ? work_package.due_date : planned_work_package&.due_date
+      overdue? ? work_package.due_date : linked_work_package&.due_date
     end
 
     def date_color = overdue? || shown_date < user.today ? :severe : :muted
@@ -81,14 +81,7 @@ module Planner
 
     def plan_form_arguments = { method: :patch, data: { turbo_stream: true } }
 
-    def delete_form_arguments = { method: :delete, data: { turbo_stream: true, turbo_confirm: delete_confirmation } }
-
-    # Deleting a planned work package's task leaves the work package itself untouched.
-    def delete_label = planned_work_package ? t("planner.remove_from_planner") : t(:button_delete)
-
-    def delete_confirmation
-      planned_work_package ? t("planner.remove_from_planner_confirmation") : t(:text_are_you_sure)
-    end
+    def delete_form_arguments = { method: :delete, data: { turbo_stream: true, turbo_confirm: t(:text_are_you_sure) } }
 
     def notes
       @notes ||= helpers.strip_tags(helpers.format_text(work_package, :description)).squish
@@ -112,12 +105,15 @@ module Planner
 
     def subject_link_arguments
       {
-        href: work_package_path(planned_work_package || work_package),
+        href: work_package_path(work_package),
         target: "_blank",
         scheme: closed? ? :secondary : :primary,
         font_weight: :semibold
       }
     end
+
+    # A to-do added without a text of its own is named after its work package.
+    def linked_subject_shown? = linked_work_package.subject != work_package.subject
 
     def subject_text(text) = closed? ? helpers.content_tag(:s, text) : text
   end

@@ -77,18 +77,20 @@ RSpec.describe Planner::Today do
     end
   end
 
-  describe "references" do
+  describe "linked work packages" do
     let(:visible_work_package) { create(:work_package, project: meeting_project) }
     let(:hidden_work_package) { create(:work_package) }
 
+    let(:task) { create(:work_package, project:, type: project.enabled_types.first, due_date: Date.new(2026, 10, 6)) }
+    let(:other_task) { create(:work_package, project:, type: project.enabled_types.first, due_date: Date.new(2026, 10, 6)) }
+
     before do
-      create(:work_package, project:, type: project.enabled_types.first, due_date: Date.new(2026, 10, 6),
-                            subject: "Work on ##{visible_work_package.id} and ##{hidden_work_package.id}")
+      Planner::TaskLink.create!(user:, task:, work_package: visible_work_package)
+      Planner::TaskLink.create!(user:, task: other_task, work_package: hidden_work_package)
     end
 
-    it "finds the referenced work packages the user can see" do
-      expect(today.references.values.uniq).to contain_exactly(visible_work_package)
-      expect(today.references[visible_work_package.id.to_s]).to eq(visible_work_package)
+    it "finds those the user can see" do
+      expect(today.linked_work_packages).to eq(task.id => visible_work_package)
     end
   end
 

@@ -39,8 +39,8 @@ module Planner
       @project = project
     end
 
-    def references
-      @references ||= References.for(user, work_packages)
+    def linked_work_packages
+      @linked_work_packages ||= TaskLink.work_packages_by_task_id(user:, tasks: work_packages)
     end
   end
 end

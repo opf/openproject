@@ -95,7 +95,8 @@ module Planner
 
     def capabilities_enabled?(project)
       project.name == workspace_name && project.enabled_module_names.to_set == MODULES.to_set &&
-        project.wiki&.enabled? && project.project_types.pluck(:type_id) == [BuiltIn.type_id]
+        project.wiki&.enabled? && project.project_types.pluck(:type_id) == [BuiltIn.type_id] &&
+        SetupService.up_to_date?
     end
 
     def enable_capabilities(project)

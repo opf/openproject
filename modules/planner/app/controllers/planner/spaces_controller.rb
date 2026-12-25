@@ -29,36 +29,28 @@
 #++
 
 module Planner
-  class PrivateTasksComponent < ApplicationComponent
-    include OpPrimer::ComponentHelpers
+  # Leads to a module of "My space" without knowing its project, which is created on first use.
+  class SpacesController < ApplicationController
+    include Planner::RequestContext
 
-    def initialize(work_package:, user:)
-      super()
-      @work_package = work_package
-      @user = user
-    end
+    MODULES = %w[work_packages boards meetings documents wiki].freeze
 
-    def render?
-      OpenProject::FeatureDecisions.planner_active? && user.logged? && tasks.any?
+    authorization_checked! :show
+
+    def show
+      redirect_to module_path(params[:module])
     end
 
     private
 
-    attr_reader :work_package, :user
-
-    def tasks
-      @tasks ||= TaskLink
-                   .private_tasks(user:, work_package:)
-                   .includes(:status)
-                   .order(WorkPackage.arel_table[:due_date].asc.nulls_last, :id)
-                   .to_a
-    end
-
-    # A to-do that only references this work package has no text of its own.
-    def title(task)
-      planned_id = References.planned_id(task.subject)
-
-      planned_id.in?(References.ids_of(work_package)) ? t("planner.private_tasks.planned") : task.subject
+    def module_path(name)
+      case name
+      when "work_packages" then project_work_packages_path(planner_project)
+      when "boards" then project_work_package_boards_path(planner_project)
+      when "meetings" then project_meetings_path(planner_project)
+      when "documents" then project_documents_path(planner_project)
+      when "wiki" then project_wiki_path(planner_project, planner_project.wiki.start_page)
+      end
     end
   end
 end

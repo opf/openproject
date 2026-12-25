@@ -126,18 +126,19 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
              headers:)
 
         task = WorkPackage.last
-        expect(task).to have_attributes(subject: "##{work_package.display_id}", due_date: Date.new(2026, 10, 20))
+        expect(task).to have_attributes(subject: work_package.subject, due_date: Date.new(2026, 10, 20))
         expect(Planner::DayPartField.find.day_part_of(task)).to eq(:evening)
         expect(response.body).to include(%(action="closeDialog" target="#{Planner::AddTodoDialogComponent::DIALOG_ID}"))
         expect(response.body).to include("Added to Evening on")
       end
 
-      it "references the picked work package in the to-do's text" do
+      it "attaches the to-do to the picked work package" do
         post(planner_tasks_path,
              params: { task: { subject: "Ask Maya", work_package_id: work_package.id, date: "2026-10-20" } },
              headers:)
 
-        expect(WorkPackage.last.subject).to eq("Ask Maya ##{work_package.display_id}")
+        expect(WorkPackage.last.subject).to eq("Ask Maya")
+        expect(Planner::TaskLink.last).to have_attributes(task: WorkPackage.last, work_package:)
         expect(Planner::TaskLink.where(user:, task: WorkPackage.last, work_package:)).to exist
       end
 
@@ -303,26 +304,6 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
       expect(form).to have_css("input[name='_method'][value='delete']", visible: :all)
     end
 
-    context "when it plans a work package" do
-      let(:team_project) { create(:project) }
-      let(:work_package) { create(:work_package, project: team_project) }
-      let!(:task) do
-        create(:member, project: team_project, principal: user, roles: [role])
-        Planner::AddWorkPackageService.new(user:, project: planner_project).call(work_package:).result
-      end
-
-      it "offers to remove it from My planner, keeping the work package" do
-        get planner_path
-
-        item = page.find("[data-test-selector='planner-delete-task']", visible: :all)
-        expect(item.text(:all)).to include("Remove from My planner")
-        expect(item.find("form", visible: :all)["data-turbo-confirm"]).to include("It stays in its project.")
-
-        expect { delete(planner_task_path(task), headers:) }.to change(WorkPackage, :count).by(-1)
-        expect(work_package.reload).to be_present
-      end
-    end
-
     it "deletes it and re-renders the view" do
       expect { delete(planner_task_path(task, view: :upcoming), headers:) }.to change(WorkPackage, :count).by(-1)
       expect(response).to have_http_status(:ok)
@@ -366,11 +347,11 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
         post(planner_tasks_path,
              params: { task: { work_package_id: work_package.id, subject: "Write Maya about the docs",
                                date: user.today.iso8601, day_part: "afternoon", description: "Docs for the API" },
-                       from_work_package: true },
+                       from_work_package: work_package.id },
              headers:)
 
         task = WorkPackage.last
-        expect(task).to have_attributes(subject: "Write Maya about the docs ##{work_package.display_id}",
+        expect(task).to have_attributes(subject: "Write Maya about the docs",
                                         description: "Docs for the API")
         expect(Planner::TaskLink.where(user:, task:, work_package:)).to exist
         expect(response.body).to include(%(action="closeDialog" target="#{Planner::AddTodoDialogComponent::DIALOG_ID}"))

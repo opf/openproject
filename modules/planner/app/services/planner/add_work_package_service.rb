@@ -43,30 +43,24 @@ module Planner
       end
 
       day_part = day_part.presence || Today.new(user:, project:).current_day_part
-      create_task(subject: subject_for(work_package, note), date:, day_part:, description:)
+      create_task(work_package:, subject: note, date:, day_part:, description:)
     end
 
     private
 
     attr_reader :user, :project
 
-    def subject_for(work_package, note)
-      return note if References.ids_in(note).intersect?(References.ids_of(work_package))
-
-      [note, "##{work_package.display_id}"].compact_blank.join(" ")
-    end
-
-    def create_task(subject:, date:, day_part:, description:)
+    def create_task(work_package:, subject:, date:, day_part:, description:)
       CreateTaskService
         .new(user:, project:)
-        .call(subject:, day_part:, date:, description:)
+        .call(work_package:, subject:, day_part:, date:, description:)
         .tap { |call| call.message = added_message(date, day_part) if call.success? }
     end
 
     def planned?(work_package, date)
-      ids = References.ids_of(work_package)
-
-      project.work_packages.where(due_date: date).pluck(:subject).any? { References.planned_id(it).in?(ids) }
+      TaskLink
+        .joins(:task)
+        .exists?(user:, work_package:, task: { project:, due_date: date, subject: work_package.subject })
     end
 
     def added_message(date, day_part)

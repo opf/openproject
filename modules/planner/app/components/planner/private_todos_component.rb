@@ -29,26 +29,42 @@
 #++
 
 module Planner
-  # Work packages the user can see that task subjects reference, keyed by every id they may be
-  # written with.
-  class References
-    PATTERN = /(?<![\w#])\#{1,3}(#{WorkPackage::SemanticIdentifier::SEMANTIC_ID_PATTERN.source}|\d+)\b/
-    ONLY = /\A\s*#{PATTERN.source}\s*\z/
+  class PrivateTodosComponent < ApplicationComponent
+    include OpPrimer::ComponentHelpers
+    include OpTurbo::Streamable
 
-    def self.for(user, work_packages)
-      WorkPackage
-        .visible(user)
-        .where_display_id_in(work_packages.flat_map { ids_in(it.subject) })
-        .includes(:status, :project, :type)
-        .flat_map { |work_package| ids_of(work_package).map { [it, work_package] } }
-        .to_h
+    def initialize(work_package:, user:)
+      super()
+      @work_package = work_package
+      @user = user
     end
 
-    def self.ids_in(text) = text.to_s.scan(PATTERN).flatten
+    def render?
+      OpenProject::FeatureDecisions.planner_active? && user.logged? && !work_package.project.personal_workspace?
+    end
 
-    def self.ids_of(work_package) = [work_package.id.to_s, work_package.display_id.to_s]
+    private
 
-    # A task whose subject is nothing but a reference stands for the referenced work package.
-    def self.planned_id(subject) = subject[ONLY, 1]
+    attr_reader :work_package, :user
+
+    def tasks
+      @tasks ||= TaskLink
+                   .private_tasks(user:, work_package:)
+                   .includes(:status)
+                   .order(WorkPackage.arel_table[:due_date].asc.nulls_last, :id)
+                   .to_a
+    end
+
+    def toggle_button_arguments(task)
+      {
+        icon: task.closed? ? :"check-circle-fill" : :circle,
+        color: task.closed? ? :success : :muted,
+        scheme: :invisible,
+        size: :small,
+        type: :submit,
+        aria: { label: task.closed? ? t("planner.mark_open") : t("planner.mark_done") },
+        test_selector: "planner-toggle"
+      }
+    end
   end
 end

@@ -139,7 +139,7 @@ module Planner
 
     def respond_with_view(call)
       if call.success?
-        refresh_view_via_turbo_stream unless params[:from_work_package]
+        params.key?(:from_work_package) ? refresh_private_todos_via_turbo_stream : refresh_view_via_turbo_stream
       else
         render_error_flash_message_via_turbo_stream(message: call.message)
       end
@@ -158,6 +158,12 @@ module Planner
                                                 adding: params[:adding], filter: planner_filter)
       )
       turbo_streams << turbo_stream.update("planner_sidemenu", submenu.render_in(view_context))
+    end
+
+    def refresh_private_todos_via_turbo_stream
+      work_package = find_visible_work_package(params[:from_work_package])
+
+      replace_via_turbo_stream(component: PrivateTodosComponent.new(work_package:, user: current_user)) if work_package
     end
 
     # The submenu carries the Overdue count, which most changes to the plan affect.

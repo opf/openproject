@@ -89,7 +89,8 @@ module Planner
           .controller_actions
           .push(
             "planner/views/show",
-            "planner/menus/show"
+            "planner/menus/show",
+            "planner/spaces/show"
           )
 
         OpenProject::AccessControl.permission(:edit_work_packages)

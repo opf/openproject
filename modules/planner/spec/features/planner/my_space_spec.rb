@@ -58,13 +58,38 @@ RSpec.describe "My space", :js, with_flag: { planner: true } do
     end
   end
 
-  it "shows a to-do on the work package it mentions" do
-    Planner::CreateTaskService.new(user:, project: workspace).call(subject: "Ask Maya about ##{work_package.id}")
+  it "leads to its modules from the user menu" do
+    visit home_path
+    Components::UserMenu.new.open
+    within("#planner-my-space-menu") { click_on "Boards" }
 
+    expect(page).to have_current_path(project_work_package_boards_path(workspace))
+  end
+
+  it "only creates basic boards" do
+    visit new_project_work_package_board_path(workspace)
+
+    expect(page).to have_no_test_selector("op-tile-block")
+    fill_in "Title", with: "Someday"
+    click_on "Create"
+
+    expect(page).to have_text("Successful creation.")
+    expect(Boards::Grid.find_by(name: "Someday", project: workspace).board_type).to eq(:free)
+  end
+
+  it "adds and checks off a to-do on the work package it is about" do
     visit project_work_package_path(team_project, work_package, "relations")
 
-    expect(page).to have_text("Private tasks", wait: 20)
-    expect(page).to have_text("Ask Maya about")
+    page.find_test_selector("planner-add-private-todo", wait: 20).click
+    fill_in "To-do", with: "Ask Maya"
+    page.find_test_selector("planner-add-todo-submit").click
+
+    within_test_selector("planner-private-todos") do
+      expect(page).to have_link("Ask Maya")
+      page.find_test_selector("planner-toggle").click
+      expect(page).to have_css("s", text: "Ask Maya")
+    end
+    expect(Planner::TaskLink.find_by(work_package:).task).to be_closed
   end
 
   it "is the first project offered for a new meeting" do

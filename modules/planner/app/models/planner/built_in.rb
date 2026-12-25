@@ -33,14 +33,15 @@ module Planner
   # left out of the administration, and nobody can change them.
   module BuiltIn
     class << self
-      def type_id = id_of("type_id")
-      def workflow_id = id_of("workflow_id")
-      def form_configuration_id = id_of("form_configuration_id")
-      def day_part_field_id = id_of("day_part_field_id")
-      def role_id = id_of("role_id")
+      def type_id = stored("type_id")
+      def workflow_id = stored("workflow_id")
+      def form_configuration_id = stored("form_configuration_id")
+      def day_part_field_id = stored("day_part_field_id")
+      def role_id = stored("role_id")
+      def form_revision = stored("form_revision")
 
-      def remember(**ids)
-        Setting.plugin_openproject_planner = Setting.plugin_openproject_planner.merge(ids.stringify_keys)
+      def remember(**values)
+        Setting.plugin_openproject_planner = Setting.plugin_openproject_planner.merge(values.stringify_keys)
       end
 
       def unlock
@@ -55,7 +56,7 @@ module Planner
 
       private
 
-      def id_of(key) = Setting.plugin_openproject_planner[key]
+      def stored(key) = Setting.plugin_openproject_planner[key]
 
       def unlocked=(value)
         ActiveSupport::IsolatedExecutionState[:planner_built_in_unlocked] = value
