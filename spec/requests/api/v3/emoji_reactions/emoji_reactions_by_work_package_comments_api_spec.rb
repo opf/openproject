@@ -98,7 +98,7 @@ RSpec.describe API::V3::EmojiReactions::EmojiReactionsByWorkPackageCommentsAPI d
 
     context "when the work package has internal activities" do
       let(:internal_comment) do
-        work_package.add_journal(user: current_user, notes: "Internal comment", internal: true)
+        work_package.add_journal(user: current_user, notes: "Internal comment", audience: :internal)
         work_package.save(validate: false)
         work_package.journals.last
       end

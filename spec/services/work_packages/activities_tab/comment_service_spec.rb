@@ -55,7 +55,7 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
     it "writes the raw notes for a regular comment and notifies by default" do
       service(journal: { notes: "hi", audience: "regular" }).add
 
-      expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
+      expect(add_service).to have_received(:call).with("hi", send_notifications: true, audience: "regular")
       expect(sanitizer).not_to have_received(:sanitize)
     end
 
@@ -63,25 +63,27 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
       service(journal: { notes: "raw", audience: "internal" }).add
 
       expect(sanitizer).to have_received(:sanitize).with(work_package, "raw")
-      expect(add_service).to have_received(:call).with("sanitized", send_notifications: true, internal: true)
+      expect(add_service).to have_received(:call).with("sanitized", send_notifications: true, audience: "internal")
     end
 
-    it "writes a regular comment when no audience is given" do
+    it "leaves the audience to the contract when none is given" do
       service(journal: { notes: "hi" }).add
 
-      expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
+      expect(add_service).to have_received(:call).with("hi", send_notifications: true, audience: nil)
     end
 
-    it "writes a regular comment for an unknown audience" do
+    it "passes an unknown audience on, so the contract rejects it" do
+      allow(add_service).to receive(:call).and_return(ServiceResult.failure)
+
       service(journal: { notes: "hi", audience: "pigeon" }).add
 
-      expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
+      expect(add_service).to have_received(:call).with("hi", send_notifications: true, audience: "pigeon")
     end
 
     it "writes the comment and delivers it to the audience" do
       service(journal: { notes: "hi", audience: "email_reply" }).add
 
-      expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
+      expect(add_service).to have_received(:call).with("hi", send_notifications: true, audience: "email_reply")
       expect(sanitizer).not_to have_received(:sanitize)
       expect(reply).to have_received(:deliver).with(journal)
     end
@@ -113,13 +115,13 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
     it "honors an explicit notify=false flag" do
       service(journal: { notes: "hi", audience: "regular" }, notify: "false").add
 
-      expect(add_service).to have_received(:call).with("hi", send_notifications: false, internal: false)
+      expect(add_service).to have_received(:call).with("hi", send_notifications: false, audience: "regular")
     end
   end
 
   describe "#update" do
-    let(:regular_journal) { build_stubbed(:work_package_journal, internal: false) }
-    let(:internal_journal) { build_stubbed(:work_package_journal, internal: true) }
+    let(:regular_journal) { build_stubbed(:work_package_journal, audience: :regular) }
+    let(:internal_journal) { build_stubbed(:work_package_journal, audience: :internal) }
 
     it "writes the raw notes for a regular comment" do
       service(journal: { notes: "edit" }).update(regular_journal)

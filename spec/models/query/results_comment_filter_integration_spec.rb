@@ -34,19 +34,21 @@ RSpec.describe Query::Results, "Comment filter integration", with_ee: %i[interna
   let(:project) { create(:project, enabled_internal_comments: true) }
   let!(:public_comment_wp) { create(:work_package, project:) }
   let!(:internal_comment_wp) { create(:work_package, project:) }
+  let!(:email_reply_wp) { create(:work_package, project:) }
   let(:query) { Query.new(user:, project:, include_subprojects: false) }
 
   subject(:work_packages) { described_class.new(query).work_packages }
 
   before do
-    add_note(public_comment_wp, "a public note", internal: false)
-    add_note(internal_comment_wp, "an internal note", internal: true)
+    add_note(public_comment_wp, "a public note", audience: :regular)
+    add_note(internal_comment_wp, "an internal note", audience: :internal)
+    add_note(email_reply_wp, "a reply note", audience: :email_reply)
 
     login_as(user)
   end
 
-  def add_note(work_package, notes, internal:)
-    work_package.add_journal(user: create(:admin), notes:, internal:)
+  def add_note(work_package, notes, audience:)
+    work_package.add_journal(user: create(:admin), notes:, audience:)
     work_package.save!(validate: false)
   end
 
@@ -61,7 +63,7 @@ RSpec.describe Query::Results, "Comment filter integration", with_ee: %i[interna
       let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
 
       it "does not match internal comments" do
-        expect(work_packages).to contain_exactly(public_comment_wp)
+        expect(work_packages).to contain_exactly(public_comment_wp, email_reply_wp)
       end
     end
 
@@ -69,7 +71,7 @@ RSpec.describe Query::Results, "Comment filter integration", with_ee: %i[interna
       let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages view_internal_comments] }) }
 
       it "matches internal comments" do
-        expect(work_packages).to contain_exactly(public_comment_wp, internal_comment_wp)
+        expect(work_packages).to contain_exactly(public_comment_wp, internal_comment_wp, email_reply_wp)
       end
     end
 

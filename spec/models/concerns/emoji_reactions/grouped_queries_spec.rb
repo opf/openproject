@@ -287,7 +287,7 @@ RSpec.describe EmojiReactions::GroupedQueries do
   end
 
   def add_journal(notes: "This is a test note", internal: false)
-    work_package.add_journal(user: work_package.author, notes:, internal:)
+    work_package.add_journal(user: work_package.author, notes:, audience: Journal.audience_for(internal:))
     work_package.save(validate: false)
     work_package.journals.last
   end

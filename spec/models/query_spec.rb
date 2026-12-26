@@ -983,16 +983,16 @@ RSpec.describe Query,
     before do
       allow(User).to receive(:current).and_return(user)
 
-      work_package.add_journal(user:, notes: "This is a public note", internal: false)
+      work_package.add_journal(user:, notes: "This is a public note", audience: :regular)
       work_package.save(validate: false)
-      work_package.add_journal(user:, notes: "This is an internal note", internal: true)
+      work_package.add_journal(user:, notes: "This is an internal note", audience: :internal)
       work_package.save(validate: false)
     end
 
     it "excludes internal comments", :aggregate_failures do
-      expect(work_package.journals.pluck(:restricted)).to contain_exactly(false, false, true)
+      expect(work_package.journals.pluck(:audience)).to contain_exactly("regular", "regular", "internal")
       expect(query.work_package_journals.count).to eq(2)
-      internal_journals = work_package.journals.where(restricted: true)
+      internal_journals = work_package.journals.where(audience: "internal")
       expect(query.work_package_journals).not_to include(internal_journals)
     end
   end

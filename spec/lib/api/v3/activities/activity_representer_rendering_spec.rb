@@ -113,7 +113,7 @@ RSpec.describe API::V3::Activities::ActivityRepresenter, "rendering" do
 
     describe "internal" do
       context "when internal" do
-        let(:journal) { build_stubbed(:work_package_journal, internal: true) }
+        let(:journal) { build_stubbed(:work_package_journal, audience: :internal) }
 
         it_behaves_like "property", :internal do
           let(:value) { true }
@@ -121,7 +121,7 @@ RSpec.describe API::V3::Activities::ActivityRepresenter, "rendering" do
       end
 
       context "when not internal" do
-        let(:journal) { build_stubbed(:work_package_journal, internal: false) }
+        let(:journal) { build_stubbed(:work_package_journal, audience: :regular) }
 
         it_behaves_like "property", :internal do
           let(:value) { false }

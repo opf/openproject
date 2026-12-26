@@ -36,11 +36,6 @@ module WorkPackages
         include OpTurbo::Streamable
         include WorkPackages::ActivitiesTab::StimulusControllers
 
-        HIGHLIGHT_CLASSES = {
-          internal: "work-packages-activities-tab-journals-new-component--journal-notes-body__internal-comment",
-          external: "work-packages-activities-tab-journals-new-component--journal-notes-body__external-comment"
-        }.freeze
-
         def initialize(work_package:, filter:, last_server_timestamp:, journal: nil, form_hidden_initially: true)
           super
 
@@ -96,10 +91,16 @@ module WorkPackages
         def comment_audience_item_data(audience)
           {
             audience: audience.key,
-            highlight_class: HIGHLIGHT_CLASSES[audience.highlight],
+            highlight_class: highlight_class(audience),
             internal: audience.internal?,
             test_selector: "op-work-package-journal-comment-audience-#{audience.key}"
           }
+        end
+
+        def highlight_class(audience)
+          return unless audience.highlight
+
+          "work-packages-activities-tab-journals-new-component--journal-notes-body__#{audience.highlight}-comment"
         end
 
         def comment_audience_icon_data(target)
