@@ -35,8 +35,10 @@ en:
     already_added: "This work package is already in your to-dos."
     buckets:
       backlog:
+        empty: "New to-dos land here."
         title: "Backlog"
       next:
+        empty: "Pick what to do next from the backlog."
         title: "Next"
     completed:
       description: "To-dos you completed in the last 7 days show up here."

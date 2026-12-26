@@ -41,10 +41,10 @@ module Planner
     before_action :find_task, only: %i[update destroy move drop defer defer_dialog edit_dialog details]
 
     def new_dialog
-      work_package = find_visible_work_package(params[:work_package_id]) if params.key?(:work_package_id)
-      return render_404 if params.key?(:work_package_id) && !work_package
+      work_package = find_visible_work_package(params[:work_package_id])
+      return render_404 unless work_package
 
-      respond_with_dialog add_todo_dialog(work_package)
+      respond_with_dialog AddTodoDialogComponent.new(view: current_view, work_package:)
     end
 
     def create
@@ -63,7 +63,7 @@ module Planner
     end
 
     def details
-      call = EditTaskService.new(user: current_user, task: @task).call(**details_params)
+      call = edit_task
       close_dialog_via_turbo_stream(EditTodoDialogComponent::DIALOG_ID) if call.success?
 
       respond_with_view(call)
@@ -129,17 +129,20 @@ module Planner
       params.expect(task: %i[subject bucket description work_package_id due_date remind_at_date remind_at_time])
     end
 
+    def edit_task
+      id = params.dig(:task, :work_package_id).presence
+      work_package = find_visible_work_package(id) if id
+      return ServiceResult.failure(message: t("planner.errors.work_package_not_found")) if id && !work_package
+
+      EditTaskService.new(user: current_user, task: @task).call(**details_params, work_package:)
+    end
+
     def details_params
       names = %i[subject description due_date remind_at_date remind_at_time]
       params.expect(task: names).to_h.symbolize_keys.reverse_merge(names.index_with { "" })
     end
 
     def find_visible_work_package(id) = WorkPackage.visible(current_user).find_by_display_id(id.to_s)
-
-    def add_todo_dialog(work_package)
-      Planner::AddTodoDialogComponent.new(view: current_view, planner_project:, work_package:,
-                                          bucket: params.fetch(:bucket, nil).presence_in(Placement::BUCKETS))
-    end
 
     def create_with_reminder
       call = nil
@@ -165,7 +168,7 @@ module Planner
       Planner::CreateTaskService
         .new(user: current_user, project: planner_project)
         .call(subject: task_params[:subject], description: task_params[:description],
-              due_date: task_params[:due_date], bucket: chosen_bucket)
+              due_date: task_params[:due_date], bucket: task_params[:bucket].presence_in(Placement::BUCKETS))
     end
 
     def add_todo_about_work_package
@@ -175,10 +178,8 @@ module Planner
       Planner::AddWorkPackageService
         .new(user: current_user, project: planner_project)
         .call(work_package:, note: task_params[:subject], description: task_params[:description],
-              due_date: task_params[:due_date], bucket: chosen_bucket)
+              due_date: task_params[:due_date])
     end
-
-    def chosen_bucket = task_params[:bucket].presence_in(Placement::BUCKETS)
 
     def respond_with_view(call)
       if call.success?

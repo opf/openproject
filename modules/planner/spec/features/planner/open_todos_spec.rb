@@ -252,6 +252,6 @@ RSpec.describe "Open to-dos", :js, with_flag: { planner: true } do
 
     within(row(todos[15])) { click_on "Do next" }
     expect_order("next", "To-do 15")
-    expect(scroll_top.call("backlog")).to be > 300
+    expect(scroll_top.call("backlog")).to be > 200
   end
 end

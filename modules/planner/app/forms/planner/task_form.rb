@@ -42,7 +42,7 @@ module Planner
         autofocus: true
       )
 
-      unless @work_package || @task
+      if @linkable
         f.work_package_autocompleter(
           name: :work_package_id,
           label: I18n.t("planner.task_form.work_package"),
@@ -87,13 +87,13 @@ module Planner
       end
     end
 
-    def initialize(dialog_id:, planner_project: nil, work_package: nil, task: nil, reminder: nil)
+    def initialize(dialog_id:, work_package: nil, task: nil, reminder: nil, linkable: false)
       super()
       @dialog_id = dialog_id
       @task = task
       @remind_at = reminder&.remind_at&.in_time_zone(User.current.time_zone)
-      @planner_project = planner_project
       @work_package = work_package
+      @linkable = linkable
     end
 
     private
@@ -110,7 +110,7 @@ module Planner
     def work_package_filters
       [
         { name: "status", operator: Queries::Operators::OpenWorkPackages.symbol, values: [] },
-        { name: "project", operator: "!", values: [@planner_project.id.to_s] }
+        { name: "project", operator: "!", values: [@task.project_id.to_s] }
       ]
     end
   end

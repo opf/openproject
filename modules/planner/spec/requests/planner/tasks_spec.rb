@@ -73,29 +73,6 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
       end
     end
 
-    describe "the Add to-do dialog" do
-      let(:headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
-
-      it "asks for a text, a work package and notes" do
-        get(new_dialog_planner_tasks_path, headers:)
-
-        expect(response).to have_http_status(:ok)
-        expect(response.body).to include(Planner::AddTodoDialogComponent::DIALOG_ID)
-        expect(response.body).to include("planner--description-editor")
-        expect(response.body).not_to include("task[date]")
-      end
-
-      it "closes once the to-do is added" do
-        post(planner_tasks_path,
-             params: { task: { subject: "Book train", description: "Window seat" } },
-             headers:)
-
-        expect(WorkPackage.last).to have_attributes(due_date: nil, description: "Window seat")
-        expect(bucket_of.call(WorkPackage.last)).to eq("backlog")
-        expect(response.body).to include(%(action="closeDialog" target="#{Planner::AddTodoDialogComponent::DIALOG_ID}"))
-      end
-    end
-
     describe "a to-do about a work package" do
       let(:headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
       let(:team_project) { create(:project) }
@@ -106,17 +83,30 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
                         roles: [create(:project_role, permissions: %i[view_work_packages])])
       end
 
-      it "offers to search open work packages outside My space, below the to-do's text" do
-        get(new_dialog_planner_tasks_path, headers:)
+      it "can be linked later, once", :aggregate_failures do
+        task = Planner::CreateTaskService.new(user:, project: Planner::ProjectService.new(user).call.result)
+                                         .call(subject: "Book train").result
+        picker = "planner-work-package-autocompleter"
 
-        expect(response).to have_http_status(:ok)
-        body = response.body
-        expect(body.index('name="task[subject]"')).to be < body.index("planner-work-package-autocompleter")
-        expect(body.index("planner-work-package-autocompleter")).to be < body.index("planner--description-editor")
-        filters = JSON.parse(CGI.unescapeHTML(body[/data-filters="([^"]*)"/, 1]))
-        my_work = Planner::ProjectService.new(user).call.result
+        get(edit_dialog_planner_task_path(task), headers:)
+        filters = JSON.parse(CGI.unescapeHTML(response.body[/data-filters="([^"]*)"/, 1]))
+        expect(response.body).to include(picker)
         expect(filters).to contain_exactly({ "name" => "status", "operator" => "o", "values" => [] },
-                                           { "name" => "project", "operator" => "!", "values" => [my_work.id.to_s] })
+                                           { "name" => "project", "operator" => "!", "values" => [task.project_id.to_s] })
+
+        patch(details_planner_task_path(task), headers:,
+                                               params: { task: { subject: "Hidden", work_package_id: create(:work_package).id } })
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(task.reload.subject).to eq("Book train")
+
+        2.times do
+          patch(details_planner_task_path(task), headers:, params: { task: { subject: "Go", work_package_id: work_package.id } })
+          expect(response).to have_http_status(:ok)
+        end
+        expect(Planner::TaskLink.find_by(task:)).to have_attributes(user:, work_package:)
+
+        get(edit_dialog_planner_task_path(task), headers:)
+        expect(response.body).not_to include(picker)
       end
 
       it "adds the picked work package itself when the to-do's text is left empty" do

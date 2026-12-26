@@ -35,8 +35,8 @@ module Planner
     def bucket_name(bucket) = t("planner.buckets.#{bucket.name}.title")
 
     def add_button_arguments(bucket)
-      { tag: :a, size: :small, href: new_dialog_planner_tasks_path(bucket: bucket.name), data: { controller: "async-dialog" },
-        aria: { label: t("planner.add_todo_to", bucket: bucket_name(bucket)) }, test_selector: "planner-new-in-#{bucket.name}" }
+      { tag: :a, size: :small, href: view.path(adding: bucket.name), data: { turbo_stream: true },
+        aria: { label: t("planner.add_todo_to", bucket: bucket_name(bucket)) }, test_selector: "planner-add-todo-#{bucket.name}" }
     end
 
     def root_data
@@ -91,12 +91,10 @@ module Planner
       drop_planner_task_path("__id__", view: view.param).sub("__id__", "{id}")
     end
 
-    def add_component(bucket)
-      if adding.to_s == bucket.name
-        TodoInputComponent.new(group: bucket.name, view:, task_fields: { bucket: bucket.name })
-      else
-        AddTodoComponent.new(group: bucket.name, view:)
-      end
+    def adding_to?(bucket) = adding.to_s == bucket.name
+
+    def input_component(bucket)
+      TodoInputComponent.new(group: bucket.name, view:, task_fields: { bucket: bucket.name })
     end
 
     # To-dos are added where they end up: on top of the backlog, but last among what is next.

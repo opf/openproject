@@ -41,16 +41,21 @@ See COPYRIGHT and LICENSE files for more details.
             <% end %>
           <% end %>
         <% end %>
-        <% if newest_first?(bucket) %>
-          <% box.with_row(id: "planner-add-to-#{bucket.name}") { render(add_component(bucket)) } %>
+        <% if adding_to?(bucket) && newest_first?(bucket) %>
+          <% box.with_row(id: "planner-add-to-#{bucket.name}") { render(input_component(bucket)) } %>
         <% end %>
         <% bucket.work_packages.each do |work_package| %>
           <% box.with_row(**item_arguments(work_package)) do %>
             <%= render(row_component(work_package, bucket.name)) %>
           <% end %>
         <% end %>
-        <% unless newest_first?(bucket) %>
-          <% box.with_row(id: "planner-add-to-#{bucket.name}") { render(add_component(bucket)) } %>
+        <% if adding_to?(bucket) && !newest_first?(bucket) %>
+          <% box.with_row(id: "planner-add-to-#{bucket.name}") { render(input_component(bucket)) } %>
+        <% end %>
+        <% if bucket.work_packages.empty? && !adding_to?(bucket) %>
+          <% box.with_row(id: "planner-empty-#{bucket.name}") do %>
+            <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.buckets.#{bucket.name}.empty") } %>
+          <% end %>
         <% end %>
       <% end %>
       <% if bucket.name == Planner::Placement::NEXT %>

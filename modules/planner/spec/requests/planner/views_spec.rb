@@ -170,13 +170,12 @@ RSpec.describe "Planner views", type: :rails_request do
       expect(page).to have_css("[data-sortable-lists--item-id-value='#{work_package.id}'] .DragHandle")
     end
 
-    it "adds to-dos in both buckets, and through a dialog from their headers" do
+    it "adds to-dos from the headers of both buckets" do
       subject
 
       %w[backlog next].each do |bucket|
         header = page.find("[data-test-selector='planner-bucket-#{bucket}'] .Box-header")
-        expect(header).to have_css("a[data-controller='async-dialog'][href='#{new_dialog_planner_tasks_path(bucket:)}']")
-        link = page.find("[data-test-selector='planner-add-todo-#{bucket}']")
+        link = header.find("[data-test-selector='planner-add-todo-#{bucket}']")
         expect(link[:href]).to eq(planner_path(adding: bucket))
         expect(link["data-turbo-stream"]).to eq("true")
       end
@@ -186,13 +185,12 @@ RSpec.describe "Planner views", type: :rails_request do
     context "when adding to what is next" do
       let(:path) { planner_path(adding: :next) }
 
-      it "shows an input row instead of the link" do
+      it "shows an input row" do
         subject
 
         expect(page).to have_css("[data-test-selector='planner-todo-input-next'] input[autofocus]")
         expect(page).to have_field("task[bucket]", type: :hidden, with: "next")
-        expect(page).to have_no_test_selector("planner-add-todo-next")
-        expect(page).to have_test_selector("planner-add-todo-backlog")
+        expect(page).to have_no_css("[data-test-selector='planner-todo-input-backlog']")
         expect(page).to have_link("Cancel", href: planner_path)
       end
 

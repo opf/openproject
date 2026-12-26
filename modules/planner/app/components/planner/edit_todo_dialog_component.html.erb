@@ -32,7 +32,7 @@ See COPYRIGHT and LICENSE files for more details.
   <% dialog.with_body do %>
     <%= render(Planner::TodoStatusComponent.new(task:, view:, from_work_package:)) %>
     <%= primer_form_with(url: save_path, scope: :task, method: :patch, id: FORM_ID, data: { turbo_stream: true }) do |f| %>
-      <%= render(Planner::TaskForm.new(f, dialog_id: DIALOG_ID, task:, reminder:)) %>
+      <%= render(Planner::TaskForm.new(f, dialog_id: DIALOG_ID, task:, reminder:, linkable: !linked?)) %>
     <% end %>
   <% end %>
   <% dialog.with_footer do %>

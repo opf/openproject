@@ -50,6 +50,8 @@ module Planner
 
     def reminder = task.reminders.upcoming_and_visible_to(user).last
 
+    def linked? = TaskLink.exists?(task:)
+
     def save_path = details_planner_task_path(task, view: view.param, from_work_package:)
   end
 end

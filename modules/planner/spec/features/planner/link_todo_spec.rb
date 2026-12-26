@@ -30,7 +30,7 @@
 
 require "spec_helper"
 
-RSpec.describe "Adding a to-do through the dialog", :js, with_flag: { planner: true } do
+RSpec.describe "Linking a to-do to a work package", :js, with_flag: { planner: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
   let!(:task_type) { create(:type_task) }
@@ -51,16 +51,16 @@ RSpec.describe "Adding a to-do through the dialog", :js, with_flag: { planner: t
 
   before { visit planner_path }
 
-  it "focuses the to-do and links the picked work package" do
-    page.find_test_selector("planner-new-in-next").click
+  it "takes the work package picked in the to-do's drawer" do
+    page.find_test_selector("planner-add-todo-next").click
+    fill_in "New to-do", with: "Ask Maya about"
+    click_on "Add", exact: true
+    page.find_test_selector("planner-task-subject", text: "Ask Maya about").click
 
-    expect(page).to have_field("To-do", focused: true)
-
-    fill_in "To-do", with: "Ask Maya about"
     select_autocomplete(page.find_test_selector("planner-work-package-autocompleter"), query: "Wiki permissions")
-    page.find_test_selector("planner-add-todo-submit").click
+    page.find_test_selector("planner-edit-todo-submit").click
 
-    expect(page).to have_no_css("##{Planner::AddTodoDialogComponent::DIALOG_ID}")
+    expect(page).to have_no_css("##{Planner::EditTodoDialogComponent::DIALOG_ID}")
     within_test_selector("planner-bucket-next") do
       expect(page).to have_test_selector("planner-linked-work-package", text: "Wiki permissions")
     end

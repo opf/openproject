@@ -36,16 +36,14 @@ module Planner
     DIALOG_ID = "planner-add-todo-dialog"
     FORM_ID = "planner-add-todo-form"
 
-    def initialize(view:, planner_project:, work_package: nil, bucket: nil)
+    def initialize(view:, work_package:)
       super()
       @view = view
-      @planner_project = planner_project
       @work_package = work_package
-      @bucket = bucket
     end
 
     private
 
-    attr_reader :view, :planner_project, :work_package, :bucket
+    attr_reader :view, :work_package
   end
 end

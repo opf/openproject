@@ -202,6 +202,7 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
     def edit_description
       visit project_work_package_path(team_project, work_package, "activity")
       expect(page).to have_css(description, text: "launch date", wait: 20)
+      wait_for_network_idle
       yield if block_given?
       field.activate!
     end

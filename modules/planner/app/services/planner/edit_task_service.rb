@@ -35,12 +35,13 @@ module Planner
       @task = task
     end
 
-    def call(subject:, description:, due_date:, remind_at_date:, remind_at_time:)
+    def call(subject:, description:, due_date:, remind_at_date:, remind_at_time:, work_package: nil)
       call = nil
 
       ApplicationRecord.transaction do
         call = update(subject:, description:, due_date: due_date.presence)
         call = RemindService.new(user:, task:).call(date: remind_at_date, time: remind_at_time) if call.success?
+        TaskLink.create_with(work_package:).find_or_create_by!(user:, task:) if call.success? && work_package
 
         raise ActiveRecord::Rollback if call.failure?
       end
