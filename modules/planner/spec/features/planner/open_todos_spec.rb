@@ -75,7 +75,7 @@ RSpec.describe "Open to-dos", :js, with_flag: { planner: true } do
     click_on "Cancel"
     expect(page).to have_no_field("New to-do")
 
-    within("li", text: "Water plants") { click_on "Do next" }
+    within("li", text: "Water plants") { page.find_test_selector("planner-do-next").click }
     expect_order("next", "Call Maya", "Water plants")
     expect_order("backlog", "Book train")
 
@@ -205,7 +205,7 @@ RSpec.describe "Open to-dos", :js, with_flag: { planner: true } do
     page.find_test_selector("planner-defer-tomorrow").click
     expect_order("deferred", "Beta", "Alpha")
 
-    within(row(todos.last)) { click_on "Do next" }
+    within(row(todos.last)) { page.find_test_selector("planner-do-next").click }
     expect_order("next", "Beta")
     expect_order("deferred", "Alpha")
   end
@@ -250,7 +250,7 @@ RSpec.describe "Open to-dos", :js, with_flag: { planner: true } do
     expect(scroll_top.call("next")).to eq(0)
     expect(page.evaluate_script("document.getElementById('content-body').scrollTop")).to eq(0)
 
-    within(row(todos[15])) { click_on "Do next" }
+    within(row(todos[15])) { page.find_test_selector("planner-do-next").click }
     expect_order("next", "To-do 15")
     expect(scroll_top.call("backlog")).to be > 200
   end

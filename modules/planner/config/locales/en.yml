@@ -127,7 +127,7 @@ en:
       due_date: "Due date"
       note_caption: "Leave it empty to name the to-do after the work package."
       note_placeholder: "For example: Write Maya about the docs"
-      placeholder: "What do you want to do? Type # to attach a work package"
+      placeholder: "What do you want to do?"
       reminder: "Reminder date"
       reminder_time: "Reminder time"
       subject: "To-do"

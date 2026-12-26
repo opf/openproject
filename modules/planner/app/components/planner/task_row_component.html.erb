@@ -79,7 +79,7 @@ See COPYRIGHT and LICENSE files for more details.
   <% if bucket && bucket != Planner::Placement::NEXT %>
     <% row.with_column(mr: 1, flex_shrink: 0) do %>
       <%= form_with(url: move_path(Planner::Placement::NEXT), method: :patch) do %>
-        <%= render(Primer::Beta::Button.new(type: :submit, size: :small, test_selector: "planner-do-next")) { t("planner.do_next") } %>
+        <%= render(Planner::SymbolButtonComponent.new(:playlist_add, id: "planner-do-next-#{work_package.id}", label: t("planner.do_next"), classes: "Button--invisible", test_selector: "planner-do-next")) %>
       <% end %>
     <% end %>
   <% end %>

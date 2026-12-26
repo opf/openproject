@@ -39,7 +39,7 @@ See COPYRIGHT and LICENSE files for more details.
   <%= form_with(url: planner_text_todos_path, class: "planner-discussion-composer", html: { popover: "manual" }, data: composer_data("todoComposer", "planner-text-todo-composer")) do %>
     <div class="planner-message-field">
       <%= text_field_tag "discussion[subject]", nil, id: nil, required: true, maxlength: 255, autocomplete: "off", placeholder: t("planner.quick_add.label"), "aria-label": t("planner.quick_add.label") %>
-      <%= render(Primer::Beta::IconButton.new(icon: :"arrow-up", type: :submit, size: :small, scheme: :primary, aria: { label: t("planner.quick_add.submit") }, classes: "planner-message-field--send", test_selector: "planner-text-todo-save")) %>
+      <%= render(Planner::SymbolButtonComponent.new(:add_task, id: "planner-text-todo-save", label: t("planner.quick_add.submit"), classes: "Button--primary planner-message-field--send")) %>
     </div>
   <% end %>
 </div>

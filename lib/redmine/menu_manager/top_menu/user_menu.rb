@@ -136,7 +136,7 @@ module Redmine::MenuManager::TopMenu::UserMenu
           render partial: item.partial
         end
       end
-      flex.with_row do
+      flex.with_row(border: :top, pt: 2) do
         render_user_menu_link_items(link_items)
       end
     end
@@ -147,7 +147,7 @@ module Redmine::MenuManager::TopMenu::UserMenu
       classes: "op-app-menu--items",
       id: "op-app-header--user-menu-list"
     ) do |list|
-      list.with_divider
+      list.with_heading(title: I18n.t(:label_organize_myself), heading_level: 2)
 
       add_whats_new_user_menu_item list
       add_menu_link_items list, items

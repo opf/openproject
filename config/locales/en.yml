@@ -4533,6 +4533,7 @@ en:
   label_operator_shared_with_user_any: "any"
   label_optional_description: "Description"
   label_options: "Options"
+  label_organize_myself: "Organize myself"
   label_other: "Other"
   label_overall_activity: "Overall activity"
   label_overview: "Overview"

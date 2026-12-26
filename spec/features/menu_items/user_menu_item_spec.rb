@@ -41,6 +41,7 @@ RSpec.describe "User menu items", :js do
   end
 
   it "bundles the personal pages and keeps the account settings and sign out at the bottom" do
+    expect(page).to have_heading("Organize myself")
     within("#op-app-header--user-menu-list") do
       expect(page).to have_link("Dashboard")
       expect(page).to have_link("Activity")
