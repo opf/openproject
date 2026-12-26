@@ -27,8 +27,11 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <% active_section_keys = @automation.actions.reject(&:marked_for_destruction?).map(&:key) %>
-<% trigger = @automation.button_trigger || @automation.triggers.build(type: "Automations::Triggers::Button") %>
+<% trigger = @automation.triggers.find { |item| !item.marked_for_destruction? } %>
+<% persisted_trigger = trigger&.persisted? ? trigger : @automation.triggers.find(&:persisted?) %>
+<% button_type = Automations::Triggers::Button.name %>
 <% trigger_options = @automation.available_triggers.map { |klass| [klass.human_name, klass.name] } %>
+<% trigger_type = trigger&.type.presence_in(trigger_options.map(&:last)) || button_type %>
 
 <div class="form--field -required">
   <%= f.text_field :name, required: true, container_class: "-middle" %>
@@ -37,22 +40,20 @@ See COPYRIGHT and LICENSE files for more details.
   <%= f.text_area :description, container_class: "-middle" %>
 </div>
 
-<fieldset class="form--fieldset" id="automations-form--trigger">
+<fieldset class="form--fieldset" id="automations-form--trigger" data-controller="show-when-value-selected">
   <legend class="form--fieldset-legend"><%= t("automations.trigger") %></legend>
   <div class="form--field">
     <%= styled_label_tag "automation_triggers_attributes_0_type", t("automations.triggers.name"), class: "-top" %>
     <div class="form--field-container">
       <%= styled_select_tag "automation[triggers_attributes][0][type]",
-                            options_for_select(trigger_options, trigger.type),
+                            options_for_select(trigger_options, trigger_type),
                             container_class: "-middle",
-                            aria: { describedby: "automation_triggers_attributes_0_type_instructions" } %>
-    </div>
-    <div class="form--field-instructions" id="automation_triggers_attributes_0_type_instructions">
-      <%= t("automations.triggers.more_coming") %>
+                            data: { "show-when-value-selected-target": "cause", target_name: "trigger" } %>
     </div>
   </div>
-  <%= hidden_field_tag "automation[triggers_attributes][0][id]", trigger.id if trigger.persisted? %>
-  <%= render partial: "trigger_fields_button", locals: { trigger: } %>
+  <%= hidden_field_tag "automation[triggers_attributes][0][id]", persisted_trigger.id if persisted_trigger %>
+  <%= render partial: "trigger_fields_button",
+             locals: { button_type:, button_label: trigger.try(:button_label), active: trigger_type == button_type } %>
 </fieldset>
 
 <fieldset class="form--fieldset" id="automations-form--conditions">

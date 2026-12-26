@@ -1,0 +1,78 @@
+---
+post:
+  operationId: create_status_reporting_report
+  summary: Receive an OpenReport document
+  description: |-
+    Imports a report and its linked work packages into matching project configurations.
+    The connected user becomes the author when a report is created and appears in its journal.
+    The same accepted delivery can be replayed idempotently.
+  tags:
+    - Status Reporting
+  security:
+    - StatusReportingOAuth: [api_v3]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required: [format, formatVersion, source, project, report, sections]
+          properties:
+            format: {type: string, enum: [openreport]}
+            formatVersion: {type: string, enum: ['0.1']}
+            deliveryId: {type: string, format: uuid}
+            source:
+              $ref: "../components/schemas/status_reporting_source.yml"
+            project:
+              type: object
+              required: [id, identifier, updatedAt]
+              properties:
+                id: {type: string}
+                identifier: {type: string}
+                updatedAt: {type: string, format: date-time}
+            report:
+              type: object
+              required: [id, title, type, workflowStatus, reporter, revision, period]
+              properties:
+                id: {type: string}
+                title: {type: string}
+                type: {type: object}
+                workflowStatus: {type: object}
+                reporter: {type: object}
+                revision: {type: integer, minimum: 1}
+                period:
+                  type: object
+                  required: [start, end]
+                  properties:
+                    start: {type: string, format: date}
+                    end: {type: string, format: date}
+            sections:
+              type: array
+              items:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {type: object}
+  responses:
+    '200':
+      description: The target report was updated, or a previously received delivery was replayed.
+      content:
+        application/json:
+          schema:
+            $ref: "../components/schemas/status_reporting_receipt.yml"
+    '201':
+      description: The target report was created.
+      content:
+        application/json:
+          schema:
+            $ref: "../components/schemas/status_reporting_receipt.yml"
+    '401':
+      description: A user-bound OpenProject OAuth access token is required.
+    '403':
+      description: The connected user does not have the required permissions.
+    '409':
+      description: The source, report period, revision, or related work package conflicts with an existing import.
+    '422':
+      description: The report is invalid or references missing definitions.

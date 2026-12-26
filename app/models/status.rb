@@ -57,6 +57,7 @@ class Status < ApplicationRecord
   validates :default_done_ratio, inclusion: { in: 0..100, allow_nil: false }
 
   validate :default_status_must_not_be_readonly
+  validate :preserve_system_key
 
   after_save :unmark_old_default_value, if: :is_default?
 
@@ -125,7 +126,16 @@ class Status < ApplicationRecord
 
   private
 
+  def preserve_system_key
+    errors.add(:system_key, :invalid) if system_key_in_database.present? && will_save_change_to_system_key?
+  end
+
   def check_integrity
+    if StatusReporting::Workflow.key_for(self)
+      errors.add(:base, :built_in_status)
+      throw :abort
+    end
+
     raise "Can't delete status" if WorkPackage.exists?(status_id: id)
   end
 

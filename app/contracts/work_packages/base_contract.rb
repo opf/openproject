@@ -116,6 +116,14 @@ module WorkPackages
                               assignable_responsibles
     end
 
+    attribute :reporter_id, writable: -> { model.status_report? } do
+      next unless model.status_report? && model.project
+
+      reporters = assignable_assignees.where(type: "User")
+      reporters = reporters.or(Principal.where(id: user.id, type: "User")) if user.active?
+      validate_people_visible :reporter, "reporter_id", reporters
+    end
+
     attribute :schedule_manually
     attribute :ignore_non_working_days,
               writable: ->(*) {
@@ -167,6 +175,7 @@ module WorkPackages
 
     validate :validate_status_exists
     validate :validate_status_transition
+    validate :validate_status_report_delivery
 
     validate :validate_active_priority
     validate :validate_priority_exists
@@ -191,17 +200,10 @@ module WorkPackages
     validate :validate_duration_and_dates_are_not_derivable
 
     def assignable_statuses(include_default: false)
-      # Do not allow skipping statuses without intermediately saving the work package.
-      # We therefore take the original status of the work_package, while preserving all
-      # other changes to it (e.g. type, assignee, etc.)
-      status = if model.persisted? && model.status_id_changed?
-                 Status.find_by(id: model.status_id_was)
-               else
-                 model.status
-               end
-
+      status = status_before_change
       statuses = new_statuses_allowed_from(status)
       statuses = statuses.or(Status.where_default) if include_default
+      statuses = statuses.where.not(id: StatusReporting::Workflow.sent&.id) if hide_sent_status?(status)
       statuses.order_by_position
     end
 
@@ -374,6 +376,30 @@ module WorkPackages
         validate_status_follows_type_change
       elsif !status_transition_exists?
         errors.add :status, :status_transition_invalid
+      end
+    end
+
+    def validate_status_report_delivery
+      return unless model.sent_status_report? && (model.new_record? || model.status_id_changed? || model.type_id_changed?)
+      return if confirmed_status_report_delivery?
+
+      errors.add :status, :status_transition_invalid
+    end
+
+    def confirmed_status_report_delivery?
+      @options[:confirm_status_report_delivery] && model.persisted? && !model.type_id_changed?
+    end
+
+    def hide_sent_status?(status)
+      model.status_report? && !confirmed_status_report_delivery? && !StatusReporting::Workflow.sent?(status)
+    end
+
+    def status_before_change
+      # Use the saved status to enforce the workflow while preserving other proposed changes.
+      if model.persisted? && model.status_id_changed?
+        Status.find_by(id: model.status_id_was)
+      else
+        model.status
       end
     end
 
@@ -812,7 +838,7 @@ module WorkPackages
 
     # We're in a readonly status and did not move into that status right now.
     def already_in_readonly_status?
-      model.readonly_status? && !model.status_id_change
+      model.sent_status_report_in_database? || (model.readonly_status? && !model.status_id_change)
     end
 
     def calculated_duration

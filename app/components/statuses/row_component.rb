@@ -132,7 +132,7 @@ module Statuses
     def build_status_menu(menu)
       with_item_group(menu) { edit_status(menu) }
       with_item_group(menu) { move_items(menu) }
-      with_item_group(menu) { delete_status(menu) }
+      with_item_group(menu) { delete_status(menu) } unless StatusReporting::Workflow.key_for(status)
     end
 
     def edit_status(menu)

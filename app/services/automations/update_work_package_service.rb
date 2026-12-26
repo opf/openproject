@@ -41,32 +41,57 @@ class Automations::UpdateWorkPackageService
   end
 
   def call(work_package:, &)
-    apply_actions(work_package, action.actions)
+    deliveries, updates = action.actions.partition { |step| step.is_a?(::Automations::Actions::SendStatusReport) }
 
-    result = ::WorkPackages::UpdateService
-             .new(user:,
-                  model: work_package)
-             .call
-
+    result = if deliveries.empty?
+               update_work_package(work_package, updates)
+             else
+               deliver_with_updates(work_package, deliveries, updates)
+             end
     block_with_result(result, &)
   end
 
   private
 
-  def apply_actions(work_package, actions)
+  def deliver_with_updates(work_package, deliveries, updates)
+    status_updates, other_updates = updates.partition { |step| step.is_a?(::Automations::Actions::Status) }
+    result = update_work_package(work_package, other_updates)
+    return result if result.failure?
+
+    result = deliver_reports(deliveries, work_package, result)
+    return result if result.failure? || status_updates.empty?
+
+    result.merge!(update_work_package(work_package, status_updates, contract_options: { confirm_status_report_delivery: true }))
+  end
+
+  def update_work_package(work_package, updates, contract_options: {})
+    apply_actions(work_package, updates, contract_options:)
+    ::WorkPackages::UpdateService.new(user:, model: work_package, contract_options:).call
+  end
+
+  def deliver_reports(deliveries, work_package, result)
+    deliveries.each do |delivery|
+      outcome = delivery.deliver(work_package: work_package.reload, user:)
+      return outcome if outcome.failure?
+    end
+
+    result
+  end
+
+  def apply_actions(work_package, actions, contract_options:)
     changes_before = work_package.changes.dup
     apply_actions_sorted(work_package, actions)
 
-    success, errors = validate(work_package, user)
-    retry_apply_actions(work_package, actions, errors, changes_before) unless success
+    success, errors = validate(work_package, user, options: contract_options)
+    retry_apply_actions(work_package, actions, errors, changes_before, contract_options:) unless success
   end
 
-  def retry_apply_actions(work_package, actions, errors, changes_before)
+  def retry_apply_actions(work_package, actions, errors, changes_before, contract_options:)
     new_actions = without_invalid_actions(actions, errors)
 
     if new_actions.any? && actions.length != new_actions.length
       work_package.restore_attributes(work_package.changes.keys - changes_before.keys)
-      apply_actions(work_package, new_actions)
+      apply_actions(work_package, new_actions, contract_options:)
     end
   end
 
