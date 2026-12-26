@@ -86,9 +86,9 @@ en:
       message_missing: "Write a message first."
       not_allowed: "You are not allowed to comment here."
       not_shareable: "You can only mention people who can see this work package."
+      text_not_found: "A thread can't be started on the selected text."
       todo_missing: "Write down what to do first."
       todo_text_not_found: "A to-do can't be attached to the selected text."
-      text_not_found: "A thread can't be started on the selected text."
       unavailable: "To-dos are not available for you."
       unknown_target: "This to-do can't be moved there."
       work_package_not_found: "Pick a work package you can see."
@@ -117,10 +117,10 @@ en:
       documents: "Documents"
       meetings: "Meetings"
       wiki: "Wiki"
-    task_actions: "To-do actions"
     status:
       closed: "Closed"
       open: "Open"
+    task_actions: "To-do actions"
     task_form:
       description: "Description"
       description_placeholder: "Add details. Type / for more, or # to link a work package."
