@@ -29,7 +29,7 @@
 #++
 
 module Planner
-  # Remembers the passage of a work package's description or of a comment that a to-do was created from.
+  # Remembers the passage of a work package's description or of a comment that a discussion is about.
   # The passage is found again when it is displayed, so the text itself is never changed.
   class TextAnchor < ApplicationRecord
     self.table_name = "planner_text_anchors"
@@ -37,7 +37,7 @@ module Planner
     MAX_QUOTE_LENGTH = 2000
     CONTEXT_LENGTH = 64
 
-    belongs_to :task_link
+    belongs_to :discussion
     belongs_to :journal, optional: true
 
     enum :place, { description: "description", comment: "comment" }, prefix: :in, validate: true
@@ -58,52 +58,65 @@ module Planner
 
     # By the id of the to-do.
     def self.by_task_id(user:, tasks:)
-      joins(:task_link)
-        .where(planner_task_links: { user_id: user.id, task_id: tasks.map(&:id) })
-        .includes(:journal, task_link: { work_package: :project })
-        .index_by { it.task_link.task_id }
+      links = TaskLink.where(user:, task_id: tasks.map(&:id)).pluck(:discussion_id, :task_id).to_h
+      visible = Discussion.visible(user).where(id: links.keys)
+
+      where(discussion_id: visible.select(:id))
+        .includes(:journal, discussion: { work_package: :project })
+        .index_by { links[it.discussion_id] }
     end
 
-    # The to-do with the given id, provided the user can also see the text it is about.
-    def self.link_to_show(task_id, user:)
-      return unless user.logged? && OpenProject::FeatureDecisions.planner_active?
+    # Those in internal comments the user may not see. Those of deleted comments can no longer be judged.
+    def self.hidden_from(user)
+      anchors = in_comment.left_joins(:journal, discussion: :work_package)
 
-      task = WorkPackage.visible(user).find_by_display_id(task_id.to_s)
-      return unless task&.project&.personal_workspace?
-
-      TaskLink
-        .accessible_to(user)
-        .where.associated(:text_anchor)
-        .find_by(task:, work_package_id: WorkPackage.visible(user).select(:id))
+      anchors
+        .where(journals: { id: nil })
+        .or(anchors.where(journals: { internal: true })
+                   .where.not(work_packages: { project_id: projects_with_internal_comments(user).select(:id) }))
     end
+
+    def self.projects_with_internal_comments(user)
+      return Project.none unless EnterpriseToken.allows_to?(:internal_comments)
+
+      Project.allowed_to(user, :view_internal_comments).where(%q(projects.settings @> '{"enabled_internal_comments": true}'))
+    end
+    private_class_method :projects_with_internal_comments
 
     def self.digest(text) = Digest::SHA256.hexdigest(text.to_s)
 
-    def location
-      { work_package_id: task_link.work_package.display_id, tab: in_comment? ? "activity" : "overview",
-        planner_todo: task_link.task_id }
+    def commentable_by?(user)
+      if journal&.internal?
+        user.allowed_in_project?(:add_internal_comments, discussion.work_package.project)
+      else
+        user.allowed_in_work_package?(:add_work_package_comments, discussion.work_package)
+      end
     end
 
-    # The text was edited, and the passage with it.
-    def follow(attributes)
-      update(**attributes.to_h.symbolize_keys.slice(:quote, :prefix, :suffix, :position),
-             source_digest: self.class.digest(source))
+    # The text was edited, and the passage with it. Others than the author can't move it out of the text.
+    def follow(attributes, trusted: true)
+      assign_attributes(**attributes.to_h.symbolize_keys.slice(:quote, :prefix, :suffix, :position))
+      return false if !trusted && !quote_displayed?
+
+      update(source_digest: self.class.digest(source))
     end
 
     def changed_since?
       return false if self.class.digest(source) == source_digest
 
-      without_spaces(displayed_source).exclude?(without_spaces(quote))
+      !quote_displayed?
     end
 
     private
 
-    def source = in_comment? ? journal&.notes : task_link.work_package.description
+    def quote_displayed? = without_spaces(displayed_source).include?(without_spaces(quote.to_s))
+
+    def source = in_comment? ? journal&.notes : discussion.work_package.description
 
     def displayed_source
       return "" if source.blank?
 
-      work_package = task_link.work_package
+      work_package = discussion.work_package
       html = OpenProject::TextFormatting::Renderer.format_text(source, object: work_package, project: work_package.project)
 
       Nokogiri::HTML5.fragment(html).text

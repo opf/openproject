@@ -1,0 +1,49 @@
+<table cellspacing="0" cellpadding="0" style="<%= placeholder_table_styles %>">
+  <tr>
+    <%= placeholder_cell("20px", vertical: false) %>
+  </tr>
+</table>
+
+<table width="100%" cellspacing="0" cellpadding="0" style="<%= placeholder_table_styles("width:100%;max-width:700px;") %>">
+  <tr>
+    <%= placeholder_cell("12px", vertical: true) %>
+    <td>
+      <%= render partial: "mailer/mailer_header",
+                 locals: {
+                   summary: I18n.t(:"mail.work_packages.mentioned_by", user: @message.user),
+                   button_href: details_notifications_url(**@message.discussion.location),
+                   button_text: I18n.t(:"mail.notification.see_in_center"),
+                   user: @user
+                 } %>
+
+      <%= render layout: "mailer/notification_row",
+                 locals: {
+                   work_package: @work_package,
+                   unique_reasons: [:mentioned],
+                   show_count: false,
+                   user: @user
+                 } do %>
+        <table width="100%" cellspacing="0" cellpadding="0" style="<%= placeholder_table_styles("width:100%;") %>">
+          <tr>
+            <td style="<%= placeholder_text_styles %>">
+              <%= format_mail_html @message.text, object: @work_package, project: @work_package.project %>
+            </td>
+          </tr>
+        </table>
+      <% end %>
+
+      <%= render partial: "mailer/notification_settings_table",
+                 locals: {
+                   button_url: my_notifications_url(tab: "reminders"),
+                   button_text: I18n.t(:"mail.notification.settings")
+                 } %>
+
+      <table>
+        <tr>
+          <%= placeholder_cell("40px", vertical: false) %>
+        </tr>
+      </table>
+    </td>
+    <%= placeholder_cell("12px", vertical: true) %>
+  </tr>
+</table>

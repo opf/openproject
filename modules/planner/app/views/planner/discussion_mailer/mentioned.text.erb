@@ -1,0 +1,11 @@
+<%= I18n.t(:"mail.salutation", user: @user.firstname) %>
+<%= I18n.t(:"mail.work_packages.mentioned_by", user: @message.user).to_s %>
+<%= "-" * 100 %>
+
+<%= "#{@work_package.formatted_id} #{@work_package.subject}" %>
+
+<%= I18n.t(:label_comment_added) %>:
+<%= format_mail_text(@message.text, object: @work_package, project: @work_package.project) %>
+
+<%= "-" * 100 %>
+<%= details_notifications_url(**@message.discussion.location) %>

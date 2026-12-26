@@ -32,15 +32,28 @@ module Planner::Patches::NotificationsControllerPatch
   extend ActiveSupport::Concern
 
   included do
-    before_action :show_todo_at_its_text, only: :split_view
+    before_action :show_discussion_at_its_text, only: :split_view
   end
 
   private
 
-  def show_todo_at_its_text
-    link = Planner::TextAnchor.link_to_show(params[:work_package_id], user: current_user)
-    return unless link
+  # Notifications are listed by work package, so the latest one decides what is shown of it.
+  def show_discussion_at_its_text
+    return if params[:planner_discussion] || params[:tab] != "activity"
 
-    redirect_to details_notifications_path(request.query_parameters.symbolize_keys.merge(link.text_anchor.location))
+    discussion = unread_discussion
+    return unless discussion
+
+    redirect_to details_notifications_path(request.query_parameters.symbolize_keys.merge(discussion.location))
+  end
+
+  def unread_discussion
+    work_package = WorkPackage.visible(current_user).find_by_display_id(params[:work_package_id].to_s)
+    return unless work_package
+
+    notification = Notification.where(recipient: current_user, resource: work_package, read_ian: false).order(:id).last
+    discussion = notification&.planner_message&.discussion
+
+    discussion if discussion&.visible?(current_user)
   end
 end

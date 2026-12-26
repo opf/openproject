@@ -32,20 +32,21 @@ module Planner
   class QuoteComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(text_anchor:, task:)
+    def initialize(text_anchor:)
       super()
+
       @text_anchor = text_anchor
-      @task = task
     end
 
     private
 
-    attr_reader :text_anchor, :task
+    attr_reader :text_anchor
 
     def text_path
       anchor = "comment-#{text_anchor.journal_id}" if text_anchor.journal_id
+      discussion = text_anchor.discussion
 
-      work_package_path(text_anchor.task_link.work_package, "activity", planner_todo: task.id, anchor:)
+      work_package_path(discussion.work_package, "activity", planner_discussion: discussion.id, anchor:)
     end
   end
 end

@@ -29,13 +29,14 @@
 #++
 
 module Planner
-  # The to-dos of a user on a work package: their own, and those others shared with them.
+  # What a work package keeps the user busy with: their own to-dos about it, and the discussions of its texts.
   class WorkPackageTodosComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
 
     def initialize(work_package:, user:)
       super()
+
       @work_package = work_package
       @user = user
     end
@@ -48,7 +49,7 @@ module Planner
       @links ||= TaskLink
                    .accessible_to(user)
                    .where(work_package:)
-                   .includes(:user, :text_anchor, task: :status)
+                   .includes(task: :status)
                    .order(:id)
                    .partition { !it.task.closed? }
                    .flatten
@@ -56,7 +57,19 @@ module Planner
 
     def open_count = links.count { !it.task.closed? }
 
-    def owned?(link) = link.user == user
+    def text_anchors = @text_anchors ||= TextAnchor.by_task_id(user:, tasks: links.map(&:task))
+
+    def discussions
+      @discussions ||= Discussion
+                         .visible(user)
+                         .where(work_package:)
+                         .includes(:user, :participants, :messages, text_anchor: { discussion: :work_package })
+                         .order(:id)
+                         .partition { !it.resolved? }
+                         .flatten
+    end
+
+    def unresolved_count = discussions.count { !it.resolved? }
 
     def toggle_button_arguments(task)
       {

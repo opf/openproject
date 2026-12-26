@@ -33,7 +33,9 @@ module Planner
   class MessageFieldComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(name:, label:, submit_label:, mentionables_path:, mentions:, input_data: {}, autofocus: false,
+    renders_many :options, MessageOptionComponent
+
+    def initialize(name:, label:, submit_label:, mentionables_path:, mentions:, autofocus: false,
                    submit_selector: nil)
       super()
       @name = name
@@ -41,14 +43,13 @@ module Planner
       @submit_label = submit_label
       @mentionables_path = mentionables_path
       @mentions = mentions
-      @input_data = input_data
       @autofocus = autofocus
       @submit_selector = submit_selector
     end
 
     private
 
-    attr_reader :name, :label, :submit_label, :mentionables_path, :input_data, :autofocus, :submit_selector
+    attr_reader :name, :label, :submit_label, :mentionables_path, :autofocus, :submit_selector
 
     def mentions? = @mentions
 
@@ -60,7 +61,7 @@ module Planner
     end
 
     def textarea_data
-      input_data.merge("planner--mentions-target": "input", "planner--message-tools-target": "input")
+      { "planner--mentions-target": "input", "planner--message-tools-target": "input" }
     end
 
     def tool_arguments(icon, label, action)

@@ -52,10 +52,16 @@ Rails.application.routes.draw do
       get :defer_dialog, on: :member
       get :new_dialog, on: :collection
     end
-    resources :text_todos, only: %i[index show update] do
+    resources :discussions, only: %i[index show create update destroy] do
       get :mentionables, on: :collection
-      post :comment, on: :member
-      delete "shares/:user_id", action: :unshare, on: :member, as: :share
+
+      member do
+        patch :resolve
+        post :comment
+        post :pin
+        delete :pin, action: :unpin
+        delete "shares/:user_id", action: :unshare, as: :share
+      end
     end
   end
 end

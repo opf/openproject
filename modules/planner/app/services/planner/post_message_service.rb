@@ -29,49 +29,60 @@
 #++
 
 module Planner
-  # Adds a message to a to-do. Those its owner mentions get access first, as they could not be mentioned
-  # otherwise.
+  # Adds a message to a discussion. Those its author mentions in a restricted one get access first.
   class PostMessageService
-    def initialize(user:, link:)
+    def initialize(user:, discussion:)
       @user = user
-      @link = link
+      @discussion = discussion
     end
 
-    def call(message)
-      message = message.to_s.strip
-      call = nil
+    def call(text)
+      return failure("not_allowed") unless discussion.open_to_messages_of?(user)
 
-      ApplicationRecord.transaction do
-        call = share_with_mentioned(message).bind { add_note(message) }
-        raise ActiveRecord::Rollback if call.failure?
-      end
-
-      call
+      post(text).on_success { notify }
     end
+
+    def post(text)
+      text = text.to_s.gsub("\r\n", "\n").strip
+      return failure("message_missing") if text.blank?
+
+      strangers = newly_mentioned(text)
+      return failure("not_shareable") unless shareable_with?(strangers)
+
+      save(text, share_with: strangers)
+      ServiceResult.success(result: message)
+    end
+
+    def notify = NotifyAboutMessageService.new(message).call
 
     private
 
-    attr_reader :user, :link
+    attr_reader :user, :discussion, :message
 
-    def add_note(message) = AddWorkPackageNoteService.new(user:, work_package: link.task).call(message)
-
-    def share_with_mentioned(message)
-      newly_mentioned(message).each do |recipient|
-        call = ShareTodoService.new(user:).call(task: link.task, recipient:)
-        return call if call.failure?
+    def save(text, share_with:)
+      ApplicationRecord.transaction do
+        discussion.participants << share_with
+        @message = discussion.messages.create!(user:, text:)
+        claim_attachments
       end
-
-      ServiceResult.success
     end
 
-    def newly_mentioned(message)
-      return [] unless user == link.user && Sharing.available?
+    def newly_mentioned(text)
+      return [] unless discussion.restricted? && discussion.authored_by?(user) && Mentionables.shareable?
 
-      User.where(id: mentioned_ids(message)).where.not(id: Sharing.new(link).participants.map(&:id))
+      User.where(id: Message.mentioned_ids(text)).where.not(id: [user.id, *discussion.participant_ids]).to_a
     end
 
-    def mentioned_ids(message)
-      Nokogiri::HTML5.fragment(message).css("mention[data-type='user']").pluck("data-id")
+    def shareable_with?(users)
+      users.empty? || (users.map(&:id) - Mentionables.for_existing(discussion, user:).where(id: users).ids).empty?
     end
+
+    def claim_attachments
+      Attachment
+        .where(id: Attachments::ClaimableIdsFromText.call(message.text, user:))
+        .find_each { it.update!(container: message) }
+    end
+
+    def failure(error) = ServiceResult.failure(message: I18n.t("planner.errors.#{error}"))
   end
 end

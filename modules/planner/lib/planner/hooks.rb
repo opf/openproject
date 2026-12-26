@@ -39,7 +39,7 @@ module Planner
     def view_layouts_base_body_bottom(context = {})
       return unless User.current.logged? && OpenProject::FeatureDecisions.planner_active?
 
-      context[:hook_caller].render(TextTodosComponent.new)
+      context[:hook_caller].render(DiscussionsComponent.new)
     end
   end
 end

@@ -29,7 +29,7 @@
 #++
 
 module Planner
-  # A to-do created from selected text is named after its first message.
+  # Discussions, and the to-dos created from them, are named after the first message.
   module MessageTitle
     MAX_LENGTH = 80
 
@@ -39,7 +39,5 @@ module Planner
 
       title.truncate(MAX_LENGTH, separator: " ")
     end
-
-    def self.names?(task, message) = message.present? && self.for(message.notes) == task.subject
   end
 end

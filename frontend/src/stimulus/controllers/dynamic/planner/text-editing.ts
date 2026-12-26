@@ -30,7 +30,7 @@ import { TextAnchor, TextIndex } from './text-anchor';
 
 type ModelRange = ReturnType<ICKEditorInstance['model']['createRangeIn']>;
 
-const MARKER = 'planner-text-todo';
+const MARKER = 'planner-discussion';
 export const DRAFT = 'draft';
 
 /**
@@ -62,7 +62,7 @@ export class TextEditing {
       view: ({ markerName, isOpening }, { writer }) => {
         const pin = isOpening ? undefined : pins.get(markerName.split(':')[1]);
 
-        return writer.createUIElement('span', { class: 'planner-text-todo-pin' }, function render(document) {
+        return writer.createUIElement('span', { class: 'planner-discussion-pin' }, function render(document) {
           const element = this.toDomElement(document);
           if (pin) { element.append(pin); }
 
@@ -108,14 +108,14 @@ export class TextEditing {
     return this.follow(id);
   }
 
-  /** Turns the draft into a to-do that is created together with the text it belongs to. */
-  keepUntilSaved(todo:FormData, pin:HTMLElement):void {
+  /** Turns the draft into a discussion that is created together with the text it belongs to. */
+  keepUntilSaved(discussion:FormData, pin:HTMLElement):void {
     const range = this.modelRange(DRAFT);
     if (!range) { return; }
 
     this.unsavedCount += 1;
     const id = `unsaved-${this.unsavedCount}`;
-    this.unsaved.set(id, todo);
+    this.unsaved.set(id, discussion);
     this.pins.set(id, pin);
     this.place(id, range);
     this.follow(id);

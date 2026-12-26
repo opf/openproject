@@ -31,7 +31,7 @@
 module Planner
   # Refreshes what a work package shows of its to-dos: the list in their tab, the counters and the pins.
   module WorkPackageTodosStreams
-    CHANGED_EVENT = "op-dispatched:planner-text-todos-changed"
+    CHANGED_EVENT = "op-dispatched:planner-discussions-changed"
 
     private
 

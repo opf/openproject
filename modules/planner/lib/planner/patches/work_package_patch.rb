@@ -33,38 +33,20 @@ module Planner::Patches::WorkPackagePatch
 
   included do
     has_one :todo_placement, class_name: "Planner::Placement", foreign_key: :task_id, inverse_of: :task
+    has_many :planner_discussions, class_name: "Planner::Discussion", dependent: :destroy
 
     after_save :add_to_backlog, if: -> { saved_change_to_project_id? && project.personal_workspace? }
 
-    prepend SharedTodos
     singleton_class.prepend HiddenFromAdministrators
   end
 
   def add_to_backlog = Planner::PlaceTaskService.new(work_package: self).call(to: Planner::Placement::BACKLOG)
 
-  module SharedTodos
-    # Of a shared to-do, only who shared it matters to others.
-    def undisclosed_project_label(user)
-      return super unless project&.personal_workspace?
-
-      owner = Planner::TaskLink.find_by(task_id: id)&.user
-      I18n.t("planner.text_todo.shared_by", name: owner.name) if owner && owner != user
-    end
-  end
-
   module HiddenFromAdministrators
     def allowed_to(user, permission)
       return super unless Planner::AdminAccess.restricted?(user)
 
-      super.where.not(project_id: Project.personal_workspaces_closed_to(user)).or(where(id: shared_with(user, permission)))
-    end
-
-    private
-
-    def shared_with(user, permission)
-      permissions = Authorization.contextual_permissions(permission, :work_package, raise_on_unknown: true)
-
-      Project.unscoped.allowed_to_member_relation(user, permissions, [name]).select("members.entity_id")
+      super.where.not(project_id: Project.personal_workspaces_closed_to(user))
     end
   end
 end

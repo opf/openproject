@@ -42,20 +42,36 @@ See COPYRIGHT and LICENSE files for more details.
       <% list.with_item(test_selector: "planner-work-package-todo-#{task.id}") do %>
         <%= flex_layout(align_items: :center) do |row| %>
           <% row.with_column(mr: 1, flex_shrink: 0) do %>
-            <% if owned?(link) %>
-              <%= form_with(url: planner_task_path(task), method: :patch) do %>
-                <%= hidden_field_tag :done, !task.closed?, id: nil %>
-                <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
-                <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments(task))) %>
-              <% end %>
-            <% else %>
-              <%= render(Primer::Box.new(px: 1)) { render(Planner::TextTodoAvatarComponent.new(user: link.user)) } %>
+            <%= form_with(url: planner_task_path(task), method: :patch) do %>
+              <%= hidden_field_tag :done, !task.closed?, id: nil %>
+              <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
+              <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments(task))) %>
             <% end %>
           <% end %>
           <% row.with_column(flex: 1, classes: "min-width-0") do %>
             <%= render(Primer::Beta::Link.new(href: work_package_path(task), color: :default, underline: false, font_weight: :bold, data: { turbo_frame: "_top" })) { task.closed? ? tag.s(task.subject) : task.subject } %>
-            <%= render(Planner::QuoteComponent.new(text_anchor: link.text_anchor, task:)) if link.text_anchor %>
-            <%= render(Planner::SharedWithComponent.new(link:, user:)) %>
+            <%= render(Planner::QuoteComponent.new(text_anchor: text_anchors[task.id])) if text_anchors[task.id] %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render(Primer::Box.new(mt: 3)) do %>
+    <%= render(OpPrimer::BorderBoxListComponent.new(container: "planner-work-package-discussions", padding: :condensed, test_selector: "planner-work-package-discussions")) do |list| %>
+      <% list.with_header(title: t("planner.work_package_discussions.title"), count: unresolved_count, py: 3, title_arguments: { font_size: :normal }) %>
+      <% list.with_empty_state(title: t("planner.work_package_discussions.empty"), description: t("planner.work_package_discussions.empty_description")) if discussions.empty? %>
+      <% discussions.each do |discussion| %>
+        <% list.with_item(test_selector: "planner-work-package-discussion-#{discussion.id}") do %>
+          <%= flex_layout(align_items: :flex_start) do |row| %>
+            <% row.with_column(mr: 2, flex_shrink: 0) { render(Planner::DiscussionAvatarComponent.new(user: discussion.user)) } %>
+            <% row.with_column(flex: 1, classes: "min-width-0") do %>
+              <%= render(Primer::Beta::Text.new(font_weight: :bold)) { discussion.resolved? ? tag.s(discussion.title) : discussion.title } %>
+              <%= render(Planner::QuoteComponent.new(text_anchor: discussion.text_anchor)) %>
+              <%= render(Planner::DiscussionAudienceComponent.new(discussion:, user:)) if discussion.restricted? %>
+            <% end %>
+            <% row.with_column(ml: 2, flex_shrink: 0) do %>
+              <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.discussion.messages", count: discussion.messages.size) } %>
+            <% end %>
           <% end %>
         <% end %>
       <% end %>

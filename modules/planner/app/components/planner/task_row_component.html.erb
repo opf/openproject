@@ -52,7 +52,7 @@ See COPYRIGHT and LICENSE files for more details.
       <%= render(WorkPackages::InfoLineComponent.new(work_package: linked_work_package, show_subject: linked_subject_shown?, wrap: false, mt: 1, test_selector: "planner-linked-work-package")) %>
     <% end %>
     <% if text_anchor %>
-      <%= render(Planner::QuoteComponent.new(text_anchor:, task: work_package)) %>
+      <%= render(Planner::QuoteComponent.new(text_anchor:)) %>
     <% end %>
     <% if notes.present? %>
       <%= render(Primer::Beta::Truncate.new(tag: :div, color: :muted, font_size: :small, mt: 1, test_selector: "planner-task-notes")) { notes } %>

@@ -35,13 +35,12 @@ module Planner
       @project = project
     end
 
-    def call(subject:, work_package: nil, text_anchor: nil, bucket: nil, description: nil)
+    def call(subject:, work_package: nil, discussion: nil, bucket: nil, description: nil)
       subject, work_package = take_over_reference(subject.to_s.strip) unless work_package
 
-      create_task(subject: subject.to_s.strip.presence || default_subject(work_package, text_anchor),
-                  description: description.presence)
+      create_task(subject: subject_for(subject, work_package), description:)
         .on_success do |call|
-          TaskLink.create!(user:, task: call.result, work_package:, text_anchor:) if work_package
+          TaskLink.create!(user:, task: call.result, work_package:, discussion:) if work_package
           PlaceTaskService.new(work_package: call.result).call(to: bucket) if bucket
         end
     end
@@ -50,14 +49,12 @@ module Planner
 
     attr_reader :user, :project
 
-    def default_subject(work_package, text_anchor)
-      text_anchor&.quote&.truncate(MessageTitle::MAX_LENGTH, separator: " ") || work_package&.subject.to_s
-    end
+    def subject_for(subject, work_package) = subject.to_s.strip.presence || work_package&.subject.to_s
 
     def create_task(**attributes)
       WorkPackages::CreateService
         .new(user:)
-        .call(project:, type: project.project_types.first.type, **attributes)
+        .call(project:, type: project.project_types.first.type, **attributes.compact_blank)
     end
 
     def take_over_reference(subject)

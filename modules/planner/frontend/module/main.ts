@@ -41,7 +41,7 @@ import { pinnedProjectId } from 'core-app/shared/helpers/projects/compare-projec
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { TodosTabComponent } from './todos-tab/todos-tab.component';
 
-const TODOS_CHANGED = 'op-dispatched:planner-text-todos-changed';
+const TODOS_CHANGED = 'op-dispatched:planner-discussions-changed';
 
 export function workPackageOpenTodosCount(workPackage:WorkPackageResource, injector:Injector):Observable<number> {
   const { staticBase } = injector.get(PathHelperService);

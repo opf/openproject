@@ -33,7 +33,7 @@ module Planner
     include OpTurbo::ComponentStream
     include Planner::RequestContext
     include WorkPackageTodosStreams
-    include UndoableCompletion
+    include Undoable
 
     authorization_checked! :new_dialog, :create, :update, :destroy, :move, :drop, :defer, :defer_dialog
 
@@ -103,11 +103,7 @@ module Planner
     end
 
     def task_params
-      params.expect(task: %i[subject bucket description work_package_id message])
-    end
-
-    def text_anchor_params
-      params.expect(task: [{ text_anchor: %i[place journal_id quote prefix suffix position] }])[:text_anchor]
+      params.expect(task: %i[subject bucket description work_package_id])
     end
 
     def find_visible_work_package(id) = WorkPackage.visible(current_user).find_by_display_id(id.to_s)
@@ -127,36 +123,9 @@ module Planner
       work_package = find_visible_work_package(task_params[:work_package_id])
       return ServiceResult.failure(message: t("planner.errors.work_package_not_found")) unless work_package
 
-      text_anchor = TextAnchor.for(work_package, text_anchor_params) if params[:task].key?(:text_anchor)
-      return ServiceResult.failure(message: t("planner.errors.text_not_found")) if text_anchor&.invalid?
-
-      text_anchor ? add_with_message(work_package:, text_anchor:) : add_work_package(work_package:)
-    end
-
-    def add_work_package(**)
       Planner::AddWorkPackageService
         .new(user: current_user, project: planner_project)
-        .call(note: todo_title, description: task_params[:description], **)
-    end
-
-    def todo_title = task_params[:subject].presence || MessageTitle.for(task_params[:message])
-
-    # Nothing is created if the message can't be shared with those it mentions.
-    def add_with_message(**)
-      call = nil
-
-      ApplicationRecord.transaction do
-        call = add_work_package(**)
-        message = add_message(call.result) if call.success? && task_params[:message].present?
-        call = message if message&.failure?
-        raise ActiveRecord::Rollback if call.failure?
-      end
-
-      call
-    end
-
-    def add_message(task)
-      Planner::PostMessageService.new(user: current_user, link: TaskLink.find_by!(task:)).call(task_params[:message])
+        .call(work_package:, note: task_params[:subject], description: task_params[:description])
     end
 
     def respond_with_view(call)
@@ -177,8 +146,8 @@ module Planner
     def on_work_package? = params.key?(:from_work_package)
 
     def update_undo_flash
-      undo_path = planner_task_path(@task, done: false, view: current_view.param)
-      update_undo_flash_via_turbo_stream(@task, undo_path:)
+      update_undo_flash_via_turbo_stream(done: @task.closed?, message: t("planner.done"),
+                                         undo_path: planner_task_path(@task, done: false, view: current_view.param))
     end
 
     def refresh_view_via_turbo_stream

@@ -61,6 +61,13 @@ RSpec.describe "To-dos tab of a work package", :skip_csrf, type: :rails_request 
     response.parsed_body["count"]
   end
 
+  def create_discussion(title, user: owner, **)
+    anchor = Planner::TextAnchor.new(place: "description", quote: "launch", position: 0, source_digest: "")
+    Planner::Discussion.create!(user:, work_package:, title:, text_anchor: anchor, **).tap do |discussion|
+      discussion.messages.create!(user:, text: title)
+    end
+  end
+
   shared_examples "shows no trace of the to-do" do
     it "neither lists nor counts it", :aggregate_failures do
       expect(response).to have_http_status(:ok)
@@ -76,7 +83,7 @@ RSpec.describe "To-dos tab of a work package", :skip_csrf, type: :rails_request 
   context "with the planner flag", with_flag: { planner: true } do
     it "lists the to-dos of the user" do
       expect(response).to have_http_status(:ok)
-      expect(page).to have_test_selector("planner-work-package-todos", text: "To-dos")
+      expect(page).to have_test_selector("planner-work-package-todos", text: "My to-dos")
       expect(page).to have_test_selector("planner-work-package-todo-#{task.id}", text: "Ask Maya")
     end
 
@@ -102,14 +109,17 @@ RSpec.describe "To-dos tab of a work package", :skip_csrf, type: :rails_request 
       expect(response.body.index("Ask Maya")).to be < response.body.index("Book a room")
     end
 
-    it "lists to-dos others shared, without letting them be checked off", :aggregate_failures do
-      create(:member, project: planner_project, entity: task, principal: colleague, roles: [create(:comment_work_package_role)])
-      login_as colleague
+    it "lists the discussions, with resolved ones last and without those of others that are private", :aggregate_failures do
+      create_discussion("Settled", resolved_at: Time.current)
+      create_discussion("Open question")
+      create_discussion("Secret", user: colleague, restricted: true)
 
-      expect(open_count).to eq(1)
       get planner_work_package_todos_path(work_package)
-      expect(page).to have_test_selector("planner-work-package-todo-#{task.id}", text: "Shared by #{owner.name}")
-      expect(page).not_to have_test_selector("planner-toggle")
+
+      discussions = page.find("[data-test-selector='planner-work-package-discussions']")
+      expect(discussions.text).to match(/Open question.*“launch”.*1 message.*Settled/m)
+      expect(response.body).not_to include("Secret")
+      expect(open_count).to eq(1)
     end
 
     it "is only offered on work packages of other projects", :aggregate_failures do

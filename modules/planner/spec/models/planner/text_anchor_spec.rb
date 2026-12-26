@@ -35,15 +35,15 @@ RSpec.describe Planner::TextAnchor do
   let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
   let(:work_package) { create(:work_package, project:, description: "The **launch date** is missing.") }
   let(:attributes) { { place: "description", quote: "launch date is", prefix: "The", suffix: "missing.", position: "3" } }
-  let(:link) { Planner::TaskLink.create!(user:, task: create(:work_package), work_package:, text_anchor: anchor) }
+  let(:discussion) { Planner::Discussion.create!(user:, work_package:, title: "Ask Maya", text_anchor: anchor) }
 
   subject(:anchor) { described_class.for(work_package, attributes) }
 
   current_user { user }
 
-  it "is stored with the link and goes away with the to-do" do
-    expect(link.text_anchor).to be_persisted
-    expect { link.task.destroy }.to change(described_class, :count).by(-1)
+  it "is stored with the discussion and goes away with it" do
+    expect(discussion.text_anchor).to be_persisted
+    expect { discussion.destroy }.to change(described_class, :count).by(-1)
   end
 
   it "is invalid without a quote, with an unknown place or with an overlong quote", :aggregate_failures do
@@ -54,7 +54,7 @@ RSpec.describe Planner::TextAnchor do
 
   describe "#changed_since?" do
     subject(:changed) do
-      link
+      discussion
       work_package.update_column(:description, description)
       described_class.last.changed_since?
     end

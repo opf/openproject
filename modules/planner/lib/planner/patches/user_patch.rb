@@ -32,10 +32,20 @@ module Planner::Patches::UserPatch
   extend ActiveSupport::Concern
 
   included do
+    after_destroy :delete_abandoned_discussions
     after_update :sync_personal_workspace, if: :saved_change_to_status?
   end
 
   private
+
+  # What the user has written now belongs to the deleted user. Nobody can see a restricted discussion anymore
+  # that was not shared with anybody else.
+  def delete_abandoned_discussions
+    Planner::Discussion
+      .where(user: DeletedUser.first, restricted: true)
+      .where.missing(:participations)
+      .destroy_all
+  end
 
   def sync_personal_workspace
     Planner::SyncWorkspaceStatusService.new(self).call

@@ -28,20 +28,14 @@
         <div
           class="op-ian-item--project"
           >
-          -
-          @if (project.showUrl) {
-            <a
-              class="op-ian-item--project-link"
-              [class.spot-link_inactive]="isMobile()"
-              [href]="project.showUrl"
-              [textContent]="project.title"
-              (click)="projectClicked($event)"
-              target="_blank"
-            ></a>
-          } @else {
-            <span [textContent]="project.title"></span>
-          }
-          -
+          - <a
+          class="op-ian-item--project-link"
+          [class.spot-link_inactive]="isMobile()"
+          [href]="project.showUrl"
+          [textContent]="project.title"
+          (click)="projectClicked($event)"
+          target="_blank"
+        ></a> -
       </div>
     }
     <div class="op-ian-item--reason-wrapper">
@@ -94,6 +88,14 @@
     [class.-read]="notification.readIAN"
     >
   </span>
+  @if (note) {
+    <span
+      [textContent]="'“' + note + '”'"
+      class="op-ian-item--note"
+      data-test-selector="op-ian-note"
+      >
+    </span>
+  }
 </div>
 <div
   class="op-ian-item--bottom-line"

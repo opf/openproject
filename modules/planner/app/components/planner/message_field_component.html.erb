@@ -38,6 +38,11 @@ See COPYRIGHT and LICENSE files for more details.
     <%= render(Primer::Beta::IconButton.new(**tool_arguments(:image, t("planner.message_field.image"), "message-tools#chooseImages"))) %>
     <%= file_field_tag nil, id: nil, name: nil, hidden: true, multiple: true, accept: "image/*",
                             data: { "planner--message-tools-target": "file", action: "planner--message-tools#uploadChosen" } %>
+    <span class="planner-message-field--options">
+      <% options.each do |option| %>
+        <%= option %>
+      <% end %>
+    </span>
   </div>
   <%= render(Primer::Beta::IconButton.new(icon: :"arrow-up", type: :submit, size: :small, scheme: :primary, aria: { label: submit_label }, classes: "planner-message-field--send", test_selector: submit_selector)) %>
 <% end %>

@@ -61,7 +61,7 @@ export default class MentionsController extends Controller<HTMLElement> {
     const { signal } = this.abortController;
     this.inputTarget.addEventListener('input', this.search, { signal });
     this.inputTarget.addEventListener('blur', () => this.close(), { signal });
-    // Before the field's own shortcuts, such as saving on Enter.
+    // Before Enter adds a line, or Escape closes what the field is in.
     this.element.addEventListener('keydown', (event) => this.navigate(event), { signal, capture: true });
     this.inputTarget.form?.addEventListener('formdata', (event) => this.submitMentions(event), { signal });
     this.inputTarget.form?.addEventListener('reset', () => this.picked.clear(), { signal });
@@ -106,8 +106,10 @@ export default class MentionsController extends Controller<HTMLElement> {
   private async fetchPeople(query:string):Promise<Person[]> {
     const url = new URL(this.urlValue, window.location.origin);
     url.searchParams.set('query', query.trim());
-    const { workPackageId } = this.element.dataset;
+    const { workPackageId, journalId } = this.element.dataset;
     if (workPackageId) { url.searchParams.set('work_package_id', workPackageId); }
+    if (journalId) { url.searchParams.set('journal_id', journalId); }
+    if (this.element.querySelector('input[name$="[restricted]"]:checked')) { url.searchParams.set('restricted', 'true'); }
 
     try {
       const response = await fetch(url, { headers: { Accept: 'application/json' } });
@@ -120,7 +122,7 @@ export default class MentionsController extends Controller<HTMLElement> {
   }
 
   private navigate(event:KeyboardEvent):void {
-    if (event.isComposing || !this.isOpen) { return; }
+    if (event.isComposing || event.ctrlKey || event.metaKey || !this.isOpen) { return; }
 
     const actions:Record<string, () => void> = {
       ArrowDown: () => this.activate(this.active + 1),

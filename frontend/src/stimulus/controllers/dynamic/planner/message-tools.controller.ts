@@ -49,6 +49,7 @@ export default class MessageToolsController extends Controller<HTMLElement> {
   connect():void {
     this.abortController = new AbortController();
     const { signal } = this.abortController;
+    this.inputTarget.addEventListener('keydown', (event) => this.sendOnShortcut(event), { signal });
     this.inputTarget.addEventListener('paste', (event) => this.uploadPasted(event), { signal });
     this.inputTarget.addEventListener('focus', () => this.closeEmojis(), { signal });
     this.inputTarget.form?.addEventListener('submit', (event) => this.holdWhileUploading(event), { signal, capture: true });
@@ -85,6 +86,13 @@ export default class MessageToolsController extends Controller<HTMLElement> {
     const files = Array.from(this.fileTarget.files ?? []);
     this.fileTarget.value = '';
     void this.upload(files);
+  }
+
+  private sendOnShortcut(event:KeyboardEvent):void {
+    if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.isComposing) { return; }
+
+    event.preventDefault();
+    this.inputTarget.form?.requestSubmit();
   }
 
   private uploadPasted(event:ClipboardEvent):void {

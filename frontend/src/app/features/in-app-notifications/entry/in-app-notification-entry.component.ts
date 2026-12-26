@@ -42,8 +42,6 @@ import { UrlParamsService } from 'core-app/core/navigation/url-params.service';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import { Highlighting } from 'core-app/features/work-packages/components/wp-fast-table/builders/highlighting/highlighting.functions';
 
-const UNDISCLOSED_PROJECT = 'urn:openproject-org:api:v3:undisclosed';
-
 @Component({
   selector: 'op-in-app-notification-entry',
   templateUrl: './in-app-notification-entry.component.html',
@@ -75,13 +73,14 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
 
   showDateAlert = false;
   hasReminderAlert = false;
+  note:string|undefined;
 
   loading$ = this.storeService.query.selectLoading();
 
   // The translated reason, if available
   translatedReasons:Record<string, number>;
 
-  project?:{ href:string, title:string, showUrl:string|null };
+  project?:{ href:string, title:string, showUrl:string };
 
   text = {
     loading: this.I18n.t('js.ajax.loading'),
@@ -99,6 +98,7 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
 
     this.hasReminderAlert = this.hasNotificationReason('reminder');
     this.showDateAlert = this.hasNotificationReason('dateAlert');
+    this.note = this.hasReminderAlert ? undefined : this.latestNote();
     this.buildTranslatedReason();
     this.buildProject();
     this.loadWorkPackage();
@@ -106,6 +106,13 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
 
   private hasNotificationReason(reason:string):boolean {
     return this.aggregatedNotifications.some((notification) => notification.reason === reason);
+  }
+
+  private latestNote():string|undefined {
+    return this.aggregatedNotifications
+      .flatMap(({ _embedded: { details } }) => details)
+      .find(({ property }) => property === 'note')
+      ?.value ?? undefined;
   }
 
   private loadWorkPackage() {
@@ -204,7 +211,7 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
     if (project) {
       this.project = {
         ...project,
-        showUrl: project.href === UNDISCLOSED_PROJECT ? null : this.pathHelper.projectPath(idFromLink(project.href)),
+        showUrl: this.pathHelper.projectPath(idFromLink(project.href)),
       };
     }
   }

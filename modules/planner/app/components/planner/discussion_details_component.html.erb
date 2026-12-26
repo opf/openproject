@@ -1,0 +1,66 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= component_wrapper do %>
+  <header class="planner-discussion-panel--header">
+    <div class="planner-discussion-panel--title">
+      <%= render(Primer::Beta::Text.new(font_weight: :bold)) { t("planner.discussion.title") } %>
+      <%= render(Planner::DiscussionAudienceComponent.new(discussion:, user:)) %>
+    </div>
+    <%= form_with(**pin_form_arguments) do %>
+      <%= render(Primer::Beta::IconButton.new(**pin_button_arguments)) %>
+    <% end %>
+    <% if deletable? %>
+      <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end)) do |menu| %>
+        <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.discussion.actions"), scheme: :invisible, size: :small) %>
+        <% participants.each do |participant| %>
+          <% menu.with_item(label: t("planner.discussion.unshare", name: participant.name), href: share_planner_discussion_path(discussion, user_id: participant.id), form_arguments: { method: :delete, data: { turbo_stream: true } }, test_selector: "planner-discussion-unshare") do |item| %>
+            <% item.with_leading_visual_icon(icon: :person) %>
+          <% end %>
+        <% end %>
+        <% menu.with_item(label: t(:button_delete), scheme: :danger, href: planner_discussion_path(discussion), form_arguments: delete_form_arguments, test_selector: "planner-discussion-delete") do |item| %>
+          <% item.with_leading_visual_icon(icon: :trash) %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <% if discussion.resolvable_by?(user) %>
+      <%= form_with(**resolve_form_arguments) do %>
+        <%= hidden_field_tag :done, !resolved?, id: nil %>
+        <%= render(Primer::Beta::IconButton.new(**resolve_button_arguments)) %>
+      <% end %>
+    <% end %>
+    <%= render(Primer::Beta::IconButton.new(icon: :x, scheme: :invisible, size: :small, aria: { label: t(:button_close) }, data: { action: "planner--discussions#closePanel" })) %>
+  </header>
+  <% if text_anchor.changed_since? %>
+    <%= render(Primer::Beta::Text.new(tag: :div, mt: 2)) do %>
+      <%= render(Primer::Beta::Label.new(scheme: :attention)) { t("planner.discussion.changed") } %>
+      <%= render(Primer::Beta::Text.new(tag: :blockquote, color: :muted, border: :left, border_color: :default, pl: 2, mt: 1, mb: 0)) { text_anchor.quote.truncate(300) } %>
+    <% end %>
+  <% end %>
+<% end %>

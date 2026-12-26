@@ -137,7 +137,7 @@ module Planner
       end
     end
 
-    patches %i[Project User WorkPackage Member Capability ProjectType Role RolePermission]
+    patches %i[Project User WorkPackage Notification Member Capability ProjectType Role RolePermission]
     patches %i[Type TypeVariant Workflow]
     patches %i[FormConfiguration FormConfigurationGroup FormConfigurationAttribute]
     patch_with_namespace :Workflows, :StatusTransition
@@ -145,12 +145,17 @@ module Planner
     patch_with_namespace :Header, :ProjectsController
     patch_with_namespace :Projects, :UnarchiveContract
     patch_with_namespace :Projects, :DeleteContract
-    patches %i[BoardsHelper NotificationsController WorkPackagesController]
+    patches %i[BoardsHelper NotificationsController]
     patch_with_namespace :Boards, :BoardsController
     patch_with_namespace :Webhooks, :Webhook
     patch_with_namespace :Overviews, :OverviewsController
     patch_with_namespace :Wikis, :ProjectSettings, :WikiController
     patch_with_namespace :Ldap, :BaseService
+
+    patch_with_namespace :API, :V3, :Notifications, :PropertyFactory
+    patch_with_namespace :Users, :ReplaceMentionsService
+
+    replace_principal_references "Planner::Discussion" => %i[user_id], "Planner::Message" => %i[user_id]
 
     config.to_prepare do
       Planner::Hooks
