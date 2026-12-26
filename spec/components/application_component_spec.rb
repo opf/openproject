@@ -58,5 +58,16 @@ RSpec.describe ApplicationComponent, type: :component do
       expect(component.x).to eq(13)
       expect(component.y).to eq(37)
     end
+
+    it "uses default values if a subclass constructor does not call super" do
+      component_class.class_eval do
+        def initialize(name:) = @name = name
+      end
+
+      component = component_class.new(name: "Name")
+
+      expect(component.title).to eq("Hello World!")
+      expect(component.x).to be_nil
+    end
   end
 end

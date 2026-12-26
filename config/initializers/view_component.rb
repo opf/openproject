@@ -28,12 +28,18 @@
 #++
 
 Rails.application.configure do
-  config.view_component.previews.paths << Rails.root.join("spec/components/previews").to_s
   config.view_component.previews.default_layout = "component_preview"
 
   config.view_component.generate.preview = true
-  config.view_component.generate.preview_path = Rails.root.join("spec/components/previews").to_s
+  config.view_component.generate.preview_path = "lookbook/previews"
 
   # Enable instrumentation (e.g., for AppSignal)
   config.view_component.instrumentation_enabled = true
+end
+
+Rails.application.generators do
+  require "generators/view_component/abstract_generator"
+  require "generators/view_component/open_project_conventions"
+
+  ViewComponent::AbstractGenerator.prepend(ViewComponent::OpenProjectConventions)
 end
