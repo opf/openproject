@@ -52,13 +52,13 @@ module Planner
     validates :message, presence: true, if: :in_message?, on: :create
 
     def self.for(work_package, attributes)
-      place, journal_id, message_id, quote, prefix, suffix, position =
-        attributes.to_h.symbolize_keys.values_at(:place, :journal_id, :message_id, :quote, :prefix, :suffix, :position)
+      attributes = attributes.to_h.symbolize_keys
+      place, journal_id, message_id = attributes.values_at(:place, :journal_id, :message_id)
       journal = work_package.journals.internal_visible.find_by(id: journal_id) if place == "comment"
       message = work_package_message(work_package, message_id) if place == "message"
-      source = journal&.notes || message&.text || work_package.description
 
-      new(place:, journal:, message:, quote:, prefix: prefix.to_s, suffix: suffix.to_s, position:, source_digest: digest(source))
+      new(place:, journal:, message:, **attributes.slice(:quote, :prefix, :suffix, :position).compact)
+        .tap { it.source_digest = digest(it.source_in(work_package)) }
     end
 
     def self.work_package_message(work_package, id)
@@ -111,6 +111,14 @@ module Planner
       I18n.t(place, scope: "planner.context", text:)
     end
 
+    def source_in(work_package)
+      case place
+      when "comment" then journal&.notes
+      when "message" then message&.text
+      else work_package.description
+      end
+    end
+
     def commentable_by?(user)
       if journal&.internal?
         user.allowed_in_project?(:add_internal_comments, work_package.project)
@@ -137,13 +145,7 @@ module Planner
 
     def quote_displayed? = without_spaces(displayed_source).include?(without_spaces(quote.to_s))
 
-    def source
-      case place
-      when "comment" then journal&.notes
-      when "message" then message&.text
-      else work_package.description
-      end
-    end
+    def source = source_in(work_package)
 
     def displayed_source
       return "" if source.blank?
