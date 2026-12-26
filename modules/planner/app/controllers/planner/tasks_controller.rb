@@ -137,7 +137,8 @@ module Planner
     def find_visible_work_package(id) = WorkPackage.visible(current_user).find_by_display_id(id.to_s)
 
     def add_todo_dialog(work_package)
-      Planner::AddTodoDialogComponent.new(view: current_view, planner_project:, work_package:)
+      Planner::AddTodoDialogComponent.new(view: current_view, planner_project:, work_package:,
+                                          bucket: params.fetch(:bucket, nil).presence_in(Placement::BUCKETS))
     end
 
     def create_with_reminder
@@ -164,7 +165,7 @@ module Planner
       Planner::CreateTaskService
         .new(user: current_user, project: planner_project)
         .call(subject: task_params[:subject], description: task_params[:description],
-              due_date: task_params[:due_date], bucket: task_params[:bucket].presence_in(Placement::BUCKETS))
+              due_date: task_params[:due_date], bucket: chosen_bucket)
     end
 
     def add_todo_about_work_package
@@ -174,8 +175,10 @@ module Planner
       Planner::AddWorkPackageService
         .new(user: current_user, project: planner_project)
         .call(work_package:, note: task_params[:subject], description: task_params[:description],
-              due_date: task_params[:due_date])
+              due_date: task_params[:due_date], bucket: chosen_bucket)
     end
+
+    def chosen_bucket = task_params[:bucket].presence_in(Placement::BUCKETS)
 
     def respond_with_view(call)
       if call.success?

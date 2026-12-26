@@ -32,7 +32,9 @@ module Planner
   class SectionHeaderComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(title:, counts:, subtitle: nil)
+    renders_one :action
+
+    def initialize(title:, counts: nil, subtitle: nil)
       super()
       @title = title
       @counts = counts

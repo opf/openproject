@@ -98,19 +98,16 @@ RSpec.describe "Planner views", type: :rails_request do
       expect(row).to have_css(".op-status-label.__hl_background.__hl_status_#{linked.status.id}")
     end
 
-    it "lists what is planned by due date, and shows what is overdue in red", :aggregate_failures do
-      get planner_view_path("planned")
-      expect(page).to have_test_selector("planner-planned-empty")
-
+    it "shows due dates, and what is overdue in red", :aggregate_failures do
       work_package.update_columns(due_date: user.today)
       linked_task.update_columns(due_date: user.today - 1)
       linked.update_columns(due_date: user.today - 1)
 
-      get planner_view_path("planned")
-      rows = page.all("[data-test-selector='planner-planned-todo']")
-      expect(rows.map(&:text)).to match([/Write down questions.*Overdue: /m, /Book train.*Planned: /m])
-      expect(rows.first).to have_css("a.color-fg-danger", text: "Write down questions")
-      expect(rows.last).to have_no_css(".color-fg-danger")
+      get planner_path
+      overdue = page.find("[data-test-selector='planner-todo']", text: "Write down questions")
+      expect(overdue).to have_text("Overdue: ").and have_css("a.color-fg-danger")
+      planned = page.find("[data-test-selector='planner-todo']", text: "Book train")
+      expect(planned).to have_text("Planned: ").and have_no_css(".color-fg-danger")
 
       get planner_path
       expect(subjects_in("backlog")).to contain_exactly("Write down questions", "Book train to the offsite")
@@ -147,8 +144,7 @@ RSpec.describe "Planner views", type: :rails_request do
 
       expect(subjects_in("backlog"))
         .to eq(["Write down questions", "Book train to the offsite"])
-      expect(page).to have_test_selector("planner-bucket-backlog", text: "2 to-dos")
-      expect(page).to have_test_selector("planner-bucket-next", text: "0 to-dos")
+      expect(page).to have_no_test_selector("planner-section-counts")
       expect(page).to have_test_selector("planner-do-next", count: 2)
     end
 
@@ -174,11 +170,12 @@ RSpec.describe "Planner views", type: :rails_request do
       expect(page).to have_css("[data-sortable-lists--item-id-value='#{work_package.id}'] .DragHandle")
     end
 
-    it "adds to-dos in both buckets, and through a dialog from the header" do
+    it "adds to-dos in both buckets, and through a dialog from their headers" do
       subject
 
-      expect(page).to have_css("a[data-controller='async-dialog'][href='#{new_dialog_planner_tasks_path}']")
       %w[backlog next].each do |bucket|
+        header = page.find("[data-test-selector='planner-bucket-#{bucket}'] .Box-header")
+        expect(header).to have_css("a[data-controller='async-dialog'][href='#{new_dialog_planner_tasks_path(bucket:)}']")
         link = page.find("[data-test-selector='planner-add-todo-#{bucket}']")
         expect(link[:href]).to eq(planner_path(adding: bucket))
         expect(link["data-turbo-stream"]).to eq("true")

@@ -34,6 +34,11 @@ module Planner
 
     def bucket_name(bucket) = t("planner.buckets.#{bucket.name}.title")
 
+    def add_button_arguments(bucket)
+      { tag: :a, size: :small, href: new_dialog_planner_tasks_path(bucket: bucket.name), data: { controller: "async-dialog" },
+        aria: { label: t("planner.add_todo_to", bucket: bucket_name(bucket)) }, test_selector: "planner-new-in-#{bucket.name}" }
+    end
+
     def root_data
       {
         test_selector: "planner-open-todos",

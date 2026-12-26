@@ -44,6 +44,9 @@ See COPYRIGHT and LICENSE files for more details.
       <% if view.param %>
         <%= hidden_field_tag :view, view.param, id: nil %>
       <% end %>
+      <% if bucket %>
+        <%= f.hidden_field :bucket, value: bucket, id: nil %>
+      <% end %>
       <% if work_package %>
         <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
       <% end %>

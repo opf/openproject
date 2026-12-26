@@ -30,6 +30,7 @@
 en:
   planner:
     add_todo: "Add to-do"
+    add_todo_to: "Add to-do to %{bucket}"
     added: "Added to your backlog."
     already_added: "This work package is already in your to-dos."
     buckets:
@@ -102,9 +103,6 @@ en:
       mention: "Mention someone"
     move_to_backlog: "Move to backlog"
     overdue_since: "Overdue: %{date}"
-    planned:
-      description: "To-dos with a due date show up here."
-      empty: "Nothing planned"
     planned_for: "Planned: %{date}"
     project_name: "My space"
     quick_add:
@@ -143,7 +141,6 @@ en:
     views:
       completed: "Completed"
       open: "Open"
-      planned: "Planned"
     work_package_discussions:
       empty: "No threads yet"
       empty_description: "Select text in the description or a comment to start one."

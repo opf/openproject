@@ -32,7 +32,14 @@ See COPYRIGHT and LICENSE files for more details.
     <div id="planner-bucket-<%= bucket.name %>" class="planner-buckets--column" data-controller="sortable-lists--scrollable">
       <%= render(Primer::Beta::BorderBox.new(**bucket_box_arguments(bucket))) do |box| %>
         <% box.with_header(px: 3, py: 3) do %>
-          <%= render(Planner::SectionHeaderComponent.new(title: bucket_name(bucket), counts: t("planner.todos", count: bucket.work_packages.size))) %>
+          <%= render(Planner::SectionHeaderComponent.new(title: bucket_name(bucket))) do |header| %>
+            <% header.with_action do %>
+              <%= render(Primer::Beta::Button.new(**add_button_arguments(bucket))) do |button| %>
+                <% button.with_leading_visual_icon(icon: :plus) %>
+                <%= t("planner.add_todo") %>
+              <% end %>
+            <% end %>
+          <% end %>
         <% end %>
         <% if newest_first?(bucket) %>
           <% box.with_row(id: "planner-add-to-#{bucket.name}") { render(add_component(bucket)) } %>
@@ -49,7 +56,7 @@ See COPYRIGHT and LICENSE files for more details.
       <% if bucket.name == Planner::Placement::NEXT %>
         <%= render(Primer::Beta::BorderBox.new(mt: 3, **deferred_box_arguments)) do |box| %>
           <% box.with_header(px: 3, py: 3) do %>
-            <%= render(Planner::SectionHeaderComponent.new(title: t("planner.deferred"), counts: t("planner.todos", count: model.deferred.size))) %>
+            <%= render(Planner::SectionHeaderComponent.new(title: t("planner.deferred"))) %>
           <% end %>
           <% if model.deferred.empty? %>
             <% box.with_row(test_selector: "planner-deferred-empty") do %>

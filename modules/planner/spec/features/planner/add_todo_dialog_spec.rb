@@ -52,7 +52,7 @@ RSpec.describe "Adding a to-do through the dialog", :js, with_flag: { planner: t
   before { visit planner_path }
 
   it "focuses the to-do and links the picked work package" do
-    page.find("a[data-controller='async-dialog']", text: "Add to-do").click
+    page.find_test_selector("planner-new-in-next").click
 
     expect(page).to have_field("To-do", focused: true)
 
@@ -61,7 +61,9 @@ RSpec.describe "Adding a to-do through the dialog", :js, with_flag: { planner: t
     page.find_test_selector("planner-add-todo-submit").click
 
     expect(page).to have_no_css("##{Planner::AddTodoDialogComponent::DIALOG_ID}")
-    expect(page).to have_test_selector("planner-linked-work-package", text: "Wiki permissions")
+    within_test_selector("planner-bucket-next") do
+      expect(page).to have_test_selector("planner-linked-work-package", text: "Wiki permissions")
+    end
     expect(Planner::TaskLink.find_by(task: WorkPackage.find_by(subject: "Ask Maya about")).work_package).to eq(work_package)
   end
 end
