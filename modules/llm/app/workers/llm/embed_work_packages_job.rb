@@ -34,7 +34,9 @@ module Llm
 
     queue_with_priority :low
 
-    good_job_control_concurrency_with(perform_limit: 5)
+    good_job_concurrency_rule(perform_limit: 5,
+                              label: name,
+                              apply_label: true)
 
     class TransientError < StandardError; end
 

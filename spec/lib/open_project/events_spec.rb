@@ -38,8 +38,8 @@ RSpec.describe OpenProject::Events do
   end
 
   before do
-    allow(Storages::ManageStorageIntegrationsJob).to receive(:debounce)
-    allow(Storages::AutomaticallyManagedStorageSyncJob).to receive(:debounce)
+    allow(Storages::ManageStorageIntegrationsJob).to receive(:perform_later)
+    allow(Storages::AutomaticallyManagedStorageSyncJob).to receive(:perform_later)
   end
 
   %w[
@@ -55,7 +55,7 @@ RSpec.describe OpenProject::Events do
 
         it do
           subject
-          expect(Storages::AutomaticallyManagedStorageSyncJob).not_to have_received(:debounce)
+          expect(Storages::AutomaticallyManagedStorageSyncJob).not_to have_received(:perform_later)
         end
       end
 
@@ -64,7 +64,7 @@ RSpec.describe OpenProject::Events do
 
         it do
           subject
-          expect(Storages::AutomaticallyManagedStorageSyncJob).to have_received(:debounce).with(payload[:storage])
+          expect(Storages::AutomaticallyManagedStorageSyncJob).to have_received(:perform_later).with(payload[:storage])
         end
 
         it do
@@ -92,7 +92,7 @@ RSpec.describe OpenProject::Events do
 
       it do
         subject
-        expect(Storages::AutomaticallyManagedStorageSyncJob).to have_received(:debounce).with(project_storage.storage)
+        expect(Storages::AutomaticallyManagedStorageSyncJob).to have_received(:perform_later).with(project_storage.storage)
       end
     end
   end
@@ -109,7 +109,7 @@ RSpec.describe OpenProject::Events do
 
       it do
         subject
-        expect(Storages::AutomaticallyManagedStorageSyncJob).to have_received(:debounce).with(project_storage.storage)
+        expect(Storages::AutomaticallyManagedStorageSyncJob).to have_received(:perform_later).with(project_storage.storage)
       end
     end
   end
@@ -122,7 +122,7 @@ RSpec.describe OpenProject::Events do
 
       it do
         subject
-        expect(Storages::ManageStorageIntegrationsJob).not_to have_received(:debounce)
+        expect(Storages::ManageStorageIntegrationsJob).not_to have_received(:perform_later)
       end
     end
 
@@ -131,7 +131,7 @@ RSpec.describe OpenProject::Events do
 
       it do
         subject
-        expect(Storages::ManageStorageIntegrationsJob).to have_received(:debounce)
+        expect(Storages::ManageStorageIntegrationsJob).to have_received(:perform_later)
       end
     end
   end
@@ -144,7 +144,7 @@ RSpec.describe OpenProject::Events do
 
       it do
         subject
-        expect(Storages::ManageStorageIntegrationsJob).not_to have_received(:debounce)
+        expect(Storages::ManageStorageIntegrationsJob).not_to have_received(:perform_later)
       end
     end
 
@@ -153,7 +153,7 @@ RSpec.describe OpenProject::Events do
 
       it do
         subject
-        expect(Storages::ManageStorageIntegrationsJob).to have_received(:debounce)
+        expect(Storages::ManageStorageIntegrationsJob).to have_received(:perform_later)
       end
     end
   end
@@ -166,7 +166,7 @@ RSpec.describe OpenProject::Events do
 
       it do
         subject
-        expect(Storages::ManageStorageIntegrationsJob).not_to have_received(:debounce)
+        expect(Storages::ManageStorageIntegrationsJob).not_to have_received(:perform_later)
       end
     end
 
@@ -175,7 +175,7 @@ RSpec.describe OpenProject::Events do
 
       it do
         subject
-        expect(Storages::ManageStorageIntegrationsJob).to have_received(:debounce)
+        expect(Storages::ManageStorageIntegrationsJob).to have_received(:perform_later)
       end
     end
   end

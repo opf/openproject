@@ -33,9 +33,10 @@ module Llm
 
     queue_with_priority :low
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       total_limit: 1,
-      key: -> { self.class.concurrency_key(arguments.first) }
+      label: -> { self.class.concurrency_key(arguments.first) },
+      apply_label: true
     )
 
     def self.concurrency_key(semantic_index_id = nil) = "llm-index-work-packages-#{semantic_index_id || 'automatic'}"

@@ -35,9 +35,10 @@ module CustomFields
 
     queue_with_priority :default
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       total_limit: 1,
-      key: -> { "CustomFieldRecalculateValuesJob-#{arguments.first}" }
+      label: -> { "CustomFieldRecalculateValuesJob-#{arguments.first}" },
+      apply_label: true
     )
 
     def perform(user:, custom_field_id:)

@@ -63,7 +63,7 @@ module OpenProject::Storages
         ].each do |event|
           OpenProject::Notifications.subscribe(event) do |payload|
             ::Storages::Storage.in_project(payload[:member].project_id).find_each do |storage|
-              ::Storages::AutomaticallyManagedStorageSyncJob.debounce(storage)
+              ::Storages::AutomaticallyManagedStorageSyncJob.perform_later(storage)
             end
           end
         end
@@ -74,7 +74,7 @@ module OpenProject::Storages
          OpenProject::Events::PROJECT_UNARCHIVED].each do |event|
           OpenProject::Notifications.subscribe(event) do |payload|
             ::Storages::Storage.in_project(payload[:project].id).find_each do |storage|
-              ::Storages::AutomaticallyManagedStorageSyncJob.debounce(storage)
+              ::Storages::AutomaticallyManagedStorageSyncJob.perform_later(storage)
             end
           end
         end
@@ -83,7 +83,7 @@ module OpenProject::Storages
           OpenProject::Events::OAUTH_CLIENT_TOKEN_CREATED
         ) do |payload|
           if payload[:integration_type] == "Storages::Storage"
-            ::Storages::ManageStorageIntegrationsJob.debounce
+            ::Storages::ManageStorageIntegrationsJob.perform_later
           end
         end
 
@@ -91,7 +91,7 @@ module OpenProject::Storages
           OpenProject::Events::ROLE_UPDATED
         ) do |payload|
           if payload[:permissions_diff]&.intersect?(OpenProject::Storages::Engine.external_file_permissions)
-            ::Storages::ManageStorageIntegrationsJob.debounce
+            ::Storages::ManageStorageIntegrationsJob.perform_later
           end
         end
 
@@ -99,7 +99,7 @@ module OpenProject::Storages
           OpenProject::Events::ROLE_DESTROYED
         ) do |payload|
           if payload[:permissions]&.intersect?(OpenProject::Storages::Engine.external_file_permissions)
-            ::Storages::ManageStorageIntegrationsJob.debounce
+            ::Storages::ManageStorageIntegrationsJob.perform_later
           end
         end
 
@@ -107,7 +107,7 @@ module OpenProject::Storages
           OpenProject::Events::REMOTE_IDENTITY_CREATED
         ) do |payload|
           if payload[:integration].is_a? Storages::Storage
-            ::Storages::AutomaticallyManagedStorageSyncJob.debounce(payload[:integration])
+            ::Storages::AutomaticallyManagedStorageSyncJob.perform_later(payload[:integration])
           end
         end
 
@@ -118,7 +118,7 @@ module OpenProject::Storages
         ].each do |event|
           OpenProject::Notifications.subscribe(event) do |payload|
             if ::Storages::ProjectStorages::NotificationsService.automatic_folder_mode_broadcast?(payload)
-              ::Storages::AutomaticallyManagedStorageSyncJob.debounce(payload[:storage])
+              ::Storages::AutomaticallyManagedStorageSyncJob.perform_later(payload[:storage])
               ::Storages::ManageStorageIntegrationsJob.disable_cron_job_if_needed
             end
           end

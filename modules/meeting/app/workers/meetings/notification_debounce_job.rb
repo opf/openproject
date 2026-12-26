@@ -44,9 +44,10 @@ module Meetings
 
     queue_with_priority :notification
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       total_limit: 1,
-      key: -> { "Meetings::NotificationDebounceJob-#{arguments.first}" }
+      label: -> { "Meetings::NotificationDebounceJob-#{arguments.first}" },
+      apply_label: true
     )
 
     def self.unique_key_for(meeting_id)
