@@ -17,6 +17,26 @@ selection eligibility, and positional moves. A missing value defaults to `free`;
 an unrecognized value resolves to `fixed`. Structural rows such as “Show more”
 are not sortable items and do not participate in selection.
 
+## Virtual lists
+
+A virtual viewport can participate as a single-type list by setting
+`data-sortable-lists-selection-type` and `data-virtual-keys`. The keys are a
+JSON array of string IDs in filtered list order. Every member must be
+selectable. Each page supplies the corresponding `data-virtual-key` on each
+row. A mismatch triggers a frame refresh.
+
+The root owns selection across lists. Each newly mounted row gets its
+selection marker and accessible description from that model. Evicting a row
+leaves membership and the range anchor intact. Replacing the list or
+changing its index reconciles membership. The optional `selectionCount`
+target shows the root's total, including unmounted items.
+
+Shift ranges and Ctrl/Cmd+A use the complete index. A destination menu
+receives the selected IDs in list order. If a batch exceeds the move limit,
+the root reports the limit before requesting the menu. Dragging and
+positional moves require mounted rows and remain disabled for batches
+containing virtual items.
+
 ## Model and ownership
 
 - [BatchSelection](../../../../common/batch-selection.ts) stores membership,

@@ -29,7 +29,7 @@ import type { ActionMenuElement } from '@openproject/primer-view-components/app/
 
 export interface MenuEventHandlers {
   /** Before the menu opens, while its content can still be changed. */
-  opening?(menu:ActionMenuElement):void;
+  opening?(menu:ActionMenuElement):boolean|void;
   opened?(menu:ActionMenuElement):void;
   closed?(menu:ActionMenuElement):void;
 }
@@ -65,9 +65,7 @@ export class MenuEvents {
 
   private readonly onBeforeToggle = (event:Event):void => {
     const menu = this.menuOf(event, 'open');
-    if (menu) {
-      this.handlers.opening?.(menu);
-    }
+    if (menu && this.handlers.opening?.(menu) === false) event.preventDefault();
   };
 
   private readonly onToggle = (event:Event):void => {

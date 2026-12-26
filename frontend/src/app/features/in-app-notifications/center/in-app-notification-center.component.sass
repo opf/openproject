@@ -23,9 +23,18 @@
 
   &--viewport
     height: 100%
+    overflow-y: auto
+    overflow-anchor: none
     // Avoid infinite horizontal scrolling on mobile iOS (#39849)
     overflow-x: hidden
     @include styled-scroll-bar
+
+  &--list
+    position: relative
+
+    > .op-ian-item
+      position: absolute
+      width: 100%
 
   &--max-warning
     margin-bottom: 0

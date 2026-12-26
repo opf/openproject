@@ -1,0 +1,51 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+<div style="max-width: 44rem; margin-inline: auto">
+  <%= render(
+        OpPrimer::VirtualListComponent.new(
+          label: "#{number_with_delimiter(count)} work packages",
+          count:,
+          offset:
+        )
+      ) do |list| %>
+    <% remove_sample_links = Loofah::Scrubber.new { |node| node.remove_attribute("href") if node.name == "a" } %>
+    <% cards.each do |work_package| %>
+      <% list.with_item do %>
+        <% card_html = render(OpPrimer::WorkPackageCardComponent.new(work_package:, link_subject: false)) do |card| %>
+          <% card.with_metric { [1, 2, 3, 5, 8][work_package.id % 5].to_s } %>
+          <% if work_package.id.even? %>
+            <% card.with_additional_details do %>
+              <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { "Release planning · Sprint #{1 + ((work_package.id - 1) / 50)}" } %>
+            <% end %>
+          <% end %>
+        <% end %>
+        <%= sanitize(card_html, scrubber: remove_sample_links) %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

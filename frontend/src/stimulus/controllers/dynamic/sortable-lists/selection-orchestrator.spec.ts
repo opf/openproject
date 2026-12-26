@@ -139,6 +139,48 @@ describe('SelectionOrchestrator', () => {
     return event;
   };
 
+  describe('an indexed list', () => {
+    const setIndex = (ids:string[]) => {
+      const list = item('3').closest('ul')!.parentElement!;
+      list.dataset.sortableListsSelectionType = 'work_package';
+      list.dataset.virtualKeys = JSON.stringify(ids);
+    };
+
+    it('extends across unmounted cards and restores selection on remount', () => {
+      const orchestrator = new SelectionOrchestrator(hostFor(root));
+      setIndex(['1', '2', '3']);
+      orchestrator.handleClick(clickOn(item('1'), { ctrlKey: true }));
+      const first = item('1').cloneNode(true) as HTMLElement;
+      first.removeAttribute(batchSelectedAttribute);
+      first.removeAttribute('aria-describedby');
+      item('1').remove();
+      item('2').remove();
+      orchestrator.reconcile();
+      orchestrator.handleClick(clickOn(item('3'), { shiftKey: true }));
+      expect(orchestrator.actionScopeFor(item('3'))).toMatchObject({ kind: 'indexed', ids: ['1', '2', '3'] });
+
+      item('3').before(first);
+      orchestrator.reconcile();
+      expect(isSelected(first)).toBe(true);
+      expect(first).toHaveAttribute('aria-describedby', 'selection-description');
+    });
+
+    it('selects the complete list, respects root order and prunes filtered-out IDs', () => {
+      const orchestrator = new SelectionOrchestrator(hostFor(root));
+      item('1').remove();
+      item('2').remove();
+      setIndex(['1', '2', '3']);
+      orchestrator.handleKeydown(keydownOn(item('3'), 'a', { ctrlKey: true }));
+      orchestrator.handleClick(clickOn(item('4'), { ctrlKey: true }));
+      expect(orchestrator.selectForAction(item('4'))).toMatchObject({ kind: 'indexed', ids: ['1', '2', '3', '4'] });
+      expect(isSelected(sectionItem('1'))).toBe(false);
+
+      setIndex(['3']);
+      orchestrator.reconcile();
+      expect(orchestrator.selectForAction(item('3'))).toMatchObject({ kind: 'indexed', ids: ['3', '4'] });
+    });
+  });
+
   it('selects the clicked card without any Stimulus wiring', () => {
     const orchestrator = new SelectionOrchestrator(hostFor(root));
 

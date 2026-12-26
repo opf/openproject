@@ -50,6 +50,18 @@ module Backlogs
       end
     end
 
+    def inbox
+      offset = Integer(params[:offset], exception: false)
+      return head :bad_request unless offset&.between?(0, 2_147_483_647)
+      return head :bad_request unless offset.multiple_of?(OpPrimer::VirtualListComponent::PAGE_SIZE)
+      return head :not_found unless backlog_filters.show_inbox?
+
+      page = inbox_page(offset).load
+      return head :no_content if page.empty?
+
+      render Backlogs::VirtualInboxComponent.new(project: @project, page:, fragment: true), layout: false
+    end
+
     def details
       if turbo_frame_request?
         render "work_packages/split_view", layout: false

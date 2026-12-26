@@ -1,0 +1,84 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+<% rows = render(
+     Primer::Beta::BorderBox.new(
+       padding: :condensed,
+       role: :region,
+       aria: { label: @label },
+       tabindex: 0,
+       style: "max-height: min(75vh, 48rem); overflow-y: auto; overflow-anchor: none; scrollbar-gutter: stable",
+       data: @viewport_data.merge(virtual_viewport: true),
+       list_arguments: { role: :list, data: { virtual_rows: true } }
+     )
+   ) do |box| %>
+  <% items.each_with_index do |item, i| %>
+    <% index = @offset + i %>
+    <% box.with_row(**item.row_args.deep_merge(data: { index: }, aria: { posinset: index + 1, setsize: @count })) do %>
+      <%= item %>
+    <% end %>
+  <% end %>
+<% end %>
+<% if @fragment %>
+  <%= rows %>
+<% else %>
+  <op-virtual-list
+    class="d-block"
+    src="<%= @src %>"
+    count="<%= @count %>"
+    page-size="<%= OpPrimer::VirtualListComponent::PAGE_SIZE %>">
+    <div data-virtual-controls class="d-flex flex-wrap flex-items-center flex-justify-between mb-2" style="gap: 0.5rem">
+      <div>
+        <%= render(Primer::Beta::Heading.new(tag: @heading_tag, font_size: 4)) { @label } %>
+        <span class="color-fg-muted text-small" data-virtual-stats data-unit="<%= t(".unit") %>" data-loading="<%= t(:label_loading) %>">
+          <%= t(".initial", size: items.size) %>
+        </span>
+      </div>
+      <div class="d-flex" style="gap: 0.25rem">
+        <% { t(".first") => 0, t(".middle") => @count / 2, t(".last") => @count - 1 }.each do |button_label, index| %>
+          <%= render(
+                Primer::Beta::Button.new(
+                  size: :small,
+                  data: { virtual_jump: index }
+                )
+              ) { button_label } %>
+        <% end %>
+      </div>
+    </div>
+    <div data-virtual-error role="alert" hidden>
+      <%= t(".error") %>
+      <%= render(Primer::Beta::Button.new(size: :small, data: { virtual_retry: true })) { t(".retry") } %>
+    </div>
+    <template data-virtual-placeholder>
+      <li aria-hidden="true" class="Box-row">
+        <%= render(Primer::Alpha::SkeletonBox.new(width: "30%", height: "1rem", mb: 2)) %>
+        <%= render(Primer::Alpha::SkeletonBox.new(width: "75%", height: "1rem")) %>
+      </li>
+    </template>
+    <%= rows %>
+  </op-virtual-list>
+<% end %>

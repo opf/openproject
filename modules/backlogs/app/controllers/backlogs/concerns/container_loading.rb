@@ -52,20 +52,36 @@ module Backlogs::Concerns
     def load_backlog_data
       @backlog_buckets = filtered_buckets_for(@project)
 
-      # Includes the work packages of both the buckets and the inbox.
-      # This has the drawback of loading more work packages than are displayed in the inbox as pagination
-      # will only show the top 50 and lowest 10 work packages.
-      # But doing only a single query (+ includes) to the database has its benefits, and currently this seems quicker.
       bucket_ids = @backlog_buckets.pluck(:id)
-      show_inbox = backlog_filters.show_inbox?
+      virtual_inbox = backlog_filters.show_inbox? && backlog_filters.virtual_inbox?
+      show_inbox = backlog_filters.show_inbox? && !virtual_inbox
 
-      @work_packages_by_backlog_id = backlog_query_builder
-                                       .build_backlog_work_packages(bucket_ids:, show_inbox:)
-                                       .includes(:type, :status, :assigned_to, :priority, :parent)
-                                       .group_by(&:backlog_bucket_id)
+      @work_packages_by_backlog_id = backlog_items(bucket_ids:, show_inbox:).group_by(&:backlog_bucket_id)
+      load_virtual_inbox if virtual_inbox
     end
 
     private
+
+    def load_virtual_inbox
+      @inbox_ids = inbox_scope.pluck(:id) if batch_selection_allowed?(@project)
+      @work_packages_by_backlog_id[nil] = inbox_page(0)
+    end
+
+    def backlog_items(bucket_ids:, show_inbox:)
+      backlog_query_builder
+        .build_backlog_work_packages(bucket_ids:, show_inbox:)
+        .includes(:type, :status, :assigned_to, :priority, :parent)
+    end
+
+    def inbox_page(offset)
+      page_size = OpPrimer::VirtualListComponent::PAGE_SIZE
+      inbox_scope.includes(:type, :status, :assigned_to, :priority, :parent)
+                 .paginate(page: (offset / page_size) + 1, per_page: page_size, total_entries: @inbox_ids&.size)
+    end
+
+    def inbox_scope
+      @inbox_scope ||= backlog_query_builder.build_backlog_work_packages(bucket_ids: [], show_inbox: true)
+    end
 
     def backlog_query_builder
       @backlog_query_builder ||= Backlogs::BacklogQueryBuilder.new(project: @project, user: current_user, params:)

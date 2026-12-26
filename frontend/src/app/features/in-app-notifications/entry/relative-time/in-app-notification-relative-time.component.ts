@@ -29,8 +29,8 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, ViewEncapsulation, i
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { INotification } from 'core-app/core/state/in-app-notifications/in-app-notification.model';
-import { Observable, timer } from 'rxjs';
-import { distinctUntilChanged, map } from 'rxjs/operators';
+import { Observable, interval } from 'rxjs';
+import { distinctUntilChanged, map, startWith } from 'rxjs/operators';
 
 @Component({
   selector: 'op-in-app-notification-relative-time',
@@ -67,8 +67,9 @@ export class InAppNotificationRelativeTimeComponent implements OnInit {
 
   private buildTime() {
     this.fixedTime = this.timezoneService.formattedDatetime(this.notification.createdAt);
-    this.relativeTime$ = timer(0, 10000)
+    this.relativeTime$ = interval(10000)
       .pipe(
+        startWith(0),
         map(() => {
           const time = this.timezoneService.formattedRelativeDateTime(this.notification.createdAt);
           if (this.hasActorByLine && this.notification._links.actor) {
