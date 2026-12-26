@@ -373,6 +373,7 @@
 
   &--title
     flex: 1
+    min-width: 0
 
   [aria-pressed="true"]
     background: var(--bgColor-accent-muted)
@@ -382,9 +383,12 @@
 
 .planner-discussion-audience
   display: flex
-  flex-wrap: wrap
-  align-items: center
+  align-items: flex-start
   gap: 4px
+
+  .octicon
+    flex-shrink: 0
+    margin-top: 3px
 
 .planner-discussion-message .op-uc-container > :last-child
   margin-bottom: 0
