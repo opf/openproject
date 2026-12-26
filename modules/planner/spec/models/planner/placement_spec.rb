@@ -73,6 +73,51 @@ RSpec.describe Planner::Placement do
     expect(subjects_in("backlog", other)).to eq(%w[y x])
   end
 
+  describe "deferring" do
+    let(:today) { Date.new(2026, 12, 28) }
+
+    def defer(todo, date) = Planner::PlaceTaskService.new(work_package: todo).defer(date:, today:)
+
+    def open_todos(on:)
+      user = project.users.first
+      allow(user).to receive(:today).and_return(on)
+      Planner::OpenTodos.new(user:, project:)
+    end
+
+    it "lists to-dos by their date, until they are on top of what is next", :aggregate_failures do
+      Planner::PlaceTaskService.new(work_package: todos.first).call(to: "next")
+      defer(todos.second, today + 3)
+      defer(todos.third, today + 2)
+
+      expect(open_todos(on: today).deferred.map(&:subject)).to eq(%w[c b])
+      expect(open_todos(on: today + 1).buckets.last.work_packages.map(&:subject)).to eq(%w[a])
+
+      due = open_todos(on: today + 5)
+      expect(due.deferred).to be_empty
+      expect(due.buckets.last.work_packages.map(&:subject)).to eq(%w[c b a])
+      expect(described_class.of(todos.second).deferred_until).to be_nil
+    end
+
+    it "takes a date after today, which is forgotten when moving the to-do", :aggregate_failures do
+      expect(defer(todos.first, today)).to be_failure
+      expect(defer(todos.first, nil)).to be_failure
+      expect(subjects_in("backlog")).to eq(%w[c b a])
+
+      defer(todos.first, today + 1)
+      expect(described_class.of(todos.first)).to have_attributes(bucket: "deferred", deferred_until: today + 1)
+      Planner::PlaceTaskService.new(work_package: todos.first).call(to: "backlog")
+      expect(described_class.of(todos.first)).to have_attributes(bucket: "backlog", deferred_until: nil)
+    end
+
+    it "leaves the to-dos of others deferred" do
+      other = Planner::ProjectService.new(create(:user)).call.result
+      defer(create_todo("x", other), today + 1)
+
+      open_todos(on: today + 1).buckets
+      expect(subjects_in("deferred", other)).to eq(%w[x])
+    end
+  end
+
   it "keeps the place of a to-do that is closed and reopened" do
     todos.second.update!(status: create(:closed_status))
     create_todo("d")

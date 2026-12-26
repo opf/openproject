@@ -59,6 +59,12 @@ See COPYRIGHT and LICENSE files for more details.
     <% end %>
   <% end %>
   <% row.with_column(flex: 1) %>
+  <% if deferred_until %>
+    <% date = helpers.format_date(deferred_until) %>
+    <% row.with_column(mr: 2, flex_shrink: 0, title: t("planner.defer.until", date:), test_selector: "planner-task-deferred-until") do %>
+      <%= render(Primer::Beta::Octicon.new(:clock, color: :muted, mr: 1, "aria-label": t("planner.defer.until", date:))) %><%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { date } %>
+    <% end %>
+  <% end %>
   <% if due_date %>
     <% row.with_column(mr: 2, flex_shrink: 0, test_selector: "planner-task-date") do %>
       <%= render(Primer::Beta::Octicon.new(:calendar, color: due_date_color, mr: 1)) %><%= render(Primer::Beta::Text.new(color: due_date_color, font_size: :small)) { helpers.format_date(due_date) } %>
@@ -72,7 +78,7 @@ See COPYRIGHT and LICENSE files for more details.
       <% end %>
     <% end %>
   <% end %>
-  <% if bucket == Planner::Placement::BACKLOG %>
+  <% if bucket && bucket != Planner::Placement::NEXT %>
     <% row.with_column(mr: 1, flex_shrink: 0) do %>
       <%= form_with(url: move_path(Planner::Placement::NEXT), method: :patch) do %>
         <%= render(Primer::Beta::Button.new(type: :submit, size: :small, test_selector: "planner-do-next")) { t("planner.do_next") } %>
@@ -83,12 +89,20 @@ See COPYRIGHT and LICENSE files for more details.
     <% row.with_column(flex_shrink: 0) do %>
       <%= render(Primer::Alpha::ActionMenu.new(menu_id: "planner-todo-menu-#{work_package.id}", anchor_align: :end, test_selector: "planner-todo-menu")) do |menu| %>
         <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.task_actions"), scheme: :invisible, size: :small) %>
-        <% if bucket == Planner::Placement::NEXT %>
+        <% if bucket != Planner::Placement::BACKLOG %>
           <% menu.with_item(label: t("planner.move_to_backlog"), href: move_path(Planner::Placement::BACKLOG), form_arguments: move_form_arguments) do |item| %>
             <% item.with_leading_visual_icon(icon: :"arrow-left") %>
           <% end %>
-          <% menu.with_divider %>
         <% end %>
+        <% { tomorrow: user.today.tomorrow, next_week: user.today.next_week }.each do |name, date| %>
+          <% menu.with_item(label: t("planner.defer.#{name}"), href: defer_path(date), form_arguments: move_form_arguments, test_selector: "planner-defer-#{name}") do |item| %>
+            <% item.with_leading_visual_icon(icon: :clock) %>
+          <% end %>
+        <% end %>
+        <% menu.with_item(label: t("planner.defer.action"), href: defer_dialog_planner_task_path(work_package, view: view.param), content_arguments: { data: { controller: "async-dialog" } }, test_selector: "planner-defer-pick") do |item| %>
+          <% item.with_leading_visual_icon(icon: :calendar) %>
+        <% end %>
+        <% menu.with_divider %>
         <% menu.with_item(label: t(:button_delete), scheme: :danger, href: planner_task_path(work_package, view: view.param), form_arguments: delete_form_arguments, test_selector: "planner-delete-task") do |item| %>
           <% item.with_leading_visual_icon(icon: :trash) %>
         <% end %>

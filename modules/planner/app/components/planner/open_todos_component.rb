@@ -47,18 +47,31 @@ module Planner
     end
 
     def bucket_box_arguments(bucket)
+      list_box_arguments(bucket.name, bucket_name(bucket), accepts: DRAG_TYPE).deep_merge(
+        data: { sortable_lists__list_drop_position_value: (newest_first?(bucket) ? "start" : "end") }
+      )
+    end
+
+    # Deferring takes a date, so to-dos can only be dragged out of here.
+    def deferred_box_arguments = list_box_arguments(Placement::DEFERRED, t("planner.deferred"), accepts: "none")
+
+    def list_box_arguments(id, name, accepts:)
       {
         padding: :condensed,
-        test_selector: "planner-bucket-#{bucket.name}",
+        test_selector: "planner-bucket-#{id}",
         data: {
           controller: "sortable-lists--list",
           sortable_lists__list_type_value: DRAG_TYPE,
-          sortable_lists__list_accepted_type_value: DRAG_TYPE,
-          sortable_lists__list_id_value: bucket.name,
-          sortable_lists__list_name_value: bucket_name(bucket),
-          sortable_lists__list_drop_position_value: (newest_first?(bucket) ? "start" : "end")
+          sortable_lists__list_accepted_type_value: accepts,
+          sortable_lists__list_id_value: id,
+          sortable_lists__list_name_value: name
         }
       }
+    end
+
+    def row_component(work_package, bucket)
+      TaskRowComponent.new(work_package:, linked_work_package: linked_work_packages[work_package.id],
+                           text_anchor: text_anchors[work_package.id], user:, view:, bucket:)
     end
 
     def item_arguments(work_package)

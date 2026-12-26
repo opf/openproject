@@ -35,9 +35,9 @@ module Planner
     include WorkPackageTodosStreams
     include UndoableCompletion
 
-    authorization_checked! :new_dialog, :create, :update, :destroy, :move, :drop
+    authorization_checked! :new_dialog, :create, :update, :destroy, :move, :drop, :defer, :defer_dialog
 
-    before_action :find_task, only: %i[update destroy move drop]
+    before_action :find_task, only: %i[update destroy move drop defer defer_dialog]
 
     def new_dialog
       work_package = find_visible_work_package(params[:work_package_id]) if params.key?(:work_package_id)
@@ -79,6 +79,19 @@ module Planner
       below = planner_project.work_packages.find_by(id: params[:prev_id]) if params[:prev_id].present?
 
       respond_with_view(Planner::PlaceTaskService.new(work_package: @task).drop(to: params[:list_id], below:))
+    end
+
+    def defer_dialog
+      date = @task.todo_placement&.deferred_until || current_user.today.tomorrow
+      respond_with_dialog DeferDialogComponent.new(task: @task, view: current_view, date:)
+    end
+
+    def defer
+      call = Planner::PlaceTaskService.new(work_package: @task).defer(date: params[:date].to_s.to_date, today: current_user.today)
+      close_dialog_via_turbo_stream(DeferDialogComponent::DIALOG_ID) if call.success?
+      respond_with_view(call)
+    rescue Date::Error
+      render_400
     end
 
     private

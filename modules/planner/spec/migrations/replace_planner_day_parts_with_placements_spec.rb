@@ -30,6 +30,7 @@
 
 require "spec_helper"
 require Rails.root.join("modules/planner/db/migrate/20261225230000_replace_planner_day_parts_with_placements.rb")
+require Rails.root.join("modules/planner/db/migrate/20261226080000_add_deferred_until_to_planner_placements.rb")
 
 RSpec.describe ReplacePlannerDayPartsWithPlacements, type: :model do
   let!(:status) { create(:default_status) }
@@ -60,6 +61,7 @@ RSpec.describe ReplacePlannerDayPartsWithPlacements, type: :model do
     ActiveRecord::Migration.suppress_messages do
       described_class.new.down
       described_class.new.up
+      AddDeferredUntilToPlannerPlacements.migrate(:up)
     end
     Planner::Placement.reset_column_information
   end

@@ -243,6 +243,24 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
       expect(Planner::Placement.where(bucket: "next").order(:position).map(&:task)).to eq([first, task, last])
     end
 
+    it "defers it to a later day only", :aggregate_failures do
+      get(defer_dialog_planner_task_path(task), headers:)
+      expect(response.body).to include("planner-defer-dialog").and include(user.today.tomorrow.iso8601)
+
+      patch(defer_planner_task_path(task, date: user.today), headers:)
+      expect(response).to have_http_status(:unprocessable_entity)
+      patch(defer_planner_task_path(task, date: "soon"), headers:)
+      expect(response).to have_http_status(:bad_request)
+
+      patch(defer_planner_task_path(task, date: 1.week.from_now.to_date), headers:)
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("planner-bucket-deferred")
+      expect(bucket_of.call(task)).to eq("deferred")
+
+      patch(move_planner_task_path(task, to: :next), headers:)
+      expect(bucket_of.call(task)).to eq("next")
+    end
+
     it "refuses an unknown bucket" do
       patch(move_planner_task_path(task, to: :someday), headers:)
 

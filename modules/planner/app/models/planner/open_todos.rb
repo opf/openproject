@@ -33,22 +33,30 @@ module Planner
     Bucket = Data.define(:name, :work_packages)
 
     def buckets
-      @buckets ||= begin
-        by_bucket = work_packages.group_by { it.todo_placement&.bucket || Placement::BACKLOG }
-        Placement::BUCKETS.map { |name| Bucket.new(name:, work_packages: by_bucket.fetch(name, [])) }
-      end
+      @buckets ||= Placement::BUCKETS.map { |name| Bucket.new(name:, work_packages: by_bucket.fetch(name, [])) }
+    end
+
+    def deferred
+      @deferred ||= by_bucket.fetch(Placement::DEFERRED, []).sort_by { [it.todo_placement.deferred_until, it.id] }
     end
 
     private
 
+    def by_bucket
+      @by_bucket ||= work_packages.group_by { it.todo_placement&.bucket || Placement::BACKLOG }
+    end
+
     def work_packages
-      @work_packages ||= project
-                           .work_packages
-                           .with_status_open
-                           .eager_load(:todo_placement)
-                           .preload(:status, :type, :project)
-                           .reorder(Placement.arel_table[:position].asc.nulls_first, id: :desc)
-                           .to_a
+      @work_packages ||= begin
+        Placement.release_deferred(project, today: user.today)
+        project
+          .work_packages
+          .with_status_open
+          .eager_load(:todo_placement)
+          .preload(:status, :type, :project)
+          .reorder(Placement.arel_table[:position].asc.nulls_first, id: :desc)
+          .to_a
+      end
     end
   end
 end

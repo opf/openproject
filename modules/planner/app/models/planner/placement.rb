@@ -37,12 +37,24 @@ module Planner
     BACKLOG = "backlog"
     NEXT = "next"
     BUCKETS = [BACKLOG, NEXT].freeze
+    DEFERRED = "deferred"
 
     belongs_to :task, class_name: "WorkPackage"
 
-    validates :bucket, inclusion: { in: BUCKETS }
+    validates :bucket, inclusion: { in: [*BUCKETS, DEFERRED] }
 
     def self.of(task) = find_or_initialize_by(task_id: task.id)
+
+    # Those that were deferred until today or earlier move on to what is next, the earliest on top.
+    def self.release_deferred(project, today:)
+      where(bucket: DEFERRED, deferred_until: ..today, task_id: WorkPackage.where(project:).select(:id))
+        .order(deferred_until: :desc, id: :desc)
+        .each { it.move_to_top_of(NEXT) }
+    end
+
+    def defer_until(date)
+      place(DEFERRED, deferred_until: date) { 0 }
+    end
 
     def move_to_top_of(bucket)
       place(bucket) { (it.minimum(:position) || 1) - 1 }
@@ -62,13 +74,13 @@ module Planner
 
     private
 
-    def place(bucket)
+    def place(bucket, deferred_until: nil)
       transaction do
         Project.lock.find(task.project_id)
 
         others = self.class.where(bucket:, task_id: WorkPackage.where(project_id: task.project_id).select(:id))
                    .where.not(task_id:)
-        update!(bucket:, position: yield(others))
+        update!(bucket:, deferred_until:, position: yield(others))
       end
     end
   end

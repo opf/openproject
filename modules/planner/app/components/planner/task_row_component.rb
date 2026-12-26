@@ -56,6 +56,10 @@ module Planner
 
     def due_date_color = due_date < user.today ? :severe : :muted
 
+    def deferred_until = (work_package.todo_placement.deferred_until if bucket == Placement::DEFERRED)
+
+    def defer_path(date) = defer_planner_task_path(work_package, date:, view: view.param)
+
     def move_path(to) = move_planner_task_path(work_package, to:, view: view.param)
 
     def move_form_arguments = { method: :patch, data: { turbo_stream: true } }

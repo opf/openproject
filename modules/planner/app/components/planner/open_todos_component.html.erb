@@ -39,11 +39,23 @@ See COPYRIGHT and LICENSE files for more details.
         <% end %>
         <% bucket.work_packages.each do |work_package| %>
           <% box.with_row(**item_arguments(work_package)) do %>
-            <%= render(Planner::TaskRowComponent.new(work_package:, linked_work_package: linked_work_packages[work_package.id], text_anchor: text_anchors[work_package.id], user:, view:, bucket: bucket.name)) %>
+            <%= render(row_component(work_package, bucket.name)) %>
           <% end %>
         <% end %>
         <% unless newest_first?(bucket) %>
           <% box.with_row(id: "planner-add-to-#{bucket.name}") { render(add_component(bucket)) } %>
+        <% end %>
+      <% end %>
+      <% if bucket.name == Planner::Placement::NEXT && model.deferred.any? %>
+        <%= render(Primer::Beta::BorderBox.new(mt: 3, **deferred_box_arguments)) do |box| %>
+          <% box.with_header(px: 3, py: 3) do %>
+            <%= render(Planner::SectionHeaderComponent.new(title: t("planner.deferred"), counts: t("planner.todos", count: model.deferred.size))) %>
+          <% end %>
+          <% model.deferred.each do |work_package| %>
+            <% box.with_row(**item_arguments(work_package)) do %>
+              <%= render(row_component(work_package, Planner::Placement::DEFERRED)) %>
+            <% end %>
+          <% end %>
         <% end %>
       <% end %>
     </div>

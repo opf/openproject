@@ -41,6 +41,13 @@ module Planner
       end
     end
 
+    def defer(date:, today:)
+      return failure("planner.errors.defer_to_the_future") unless date&.after?(today)
+
+      Placement.of(work_package).defer_until(date)
+      ServiceResult.success(result: work_package)
+    end
+
     def drop(to:, below: nil)
       place(to) do |placement|
         above = Placement.find_by(task: below, bucket: to) if below
@@ -53,12 +60,12 @@ module Planner
     attr_reader :work_package
 
     def place(bucket)
-      unless bucket.in?(Placement::BUCKETS)
-        return ServiceResult.failure(result: work_package, message: I18n.t("planner.errors.unknown_target"))
-      end
+      return failure("planner.errors.unknown_target") unless bucket.in?(Placement::BUCKETS)
 
       yield Placement.of(work_package)
       ServiceResult.success(result: work_package)
     end
+
+    def failure(message) = ServiceResult.failure(result: work_package, message: I18n.t(message))
   end
 end

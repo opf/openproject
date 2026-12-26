@@ -48,6 +48,8 @@ Rails.application.routes.draw do
     resources :tasks, only: %i[create update destroy] do
       patch :move, on: :member
       put :drop, on: :member
+      patch :defer, on: :member
+      get :defer_dialog, on: :member
       get :new_dialog, on: :collection
     end
     resources :text_todos, only: %i[index show update] do

@@ -124,7 +124,9 @@ module Planner
             "planner/tasks/create",
             "planner/tasks/update",
             "planner/tasks/move",
-            "planner/tasks/drop"
+            "planner/tasks/drop",
+            "planner/tasks/defer",
+            "planner/tasks/defer_dialog"
           )
 
         OpenProject::AccessControl.permission(:delete_work_packages)

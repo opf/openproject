@@ -85,6 +85,48 @@ RSpec.describe "Open to-dos", :js, with_flag: { planner: true } do
     expect_order("next", "Call Maya", "Water plants")
   end
 
+  it "defers to-dos until a later day", :aggregate_failures do
+    todos = %w[Alpha Beta].map { add(it, bucket: "next") }
+    visit planner_path
+    expect(page).to have_no_test_selector("planner-bucket-deferred")
+
+    within(row(todos.first)) { page.find("action-menu").click_button }
+    page.find_test_selector("planner-defer-pick").click
+    within("#planner-defer-dialog") do
+      expect(page).to have_field("Not before")
+      page.execute_script(<<~JS, page.find_field("Not before"), 10.days.from_now.to_date.iso8601)
+        arguments[0].value = arguments[1];
+        arguments[0].dispatchEvent(new Event("input", { bubbles: true }));
+        arguments[0].dispatchEvent(new Event("change", { bubbles: true }));
+      JS
+      page.find_test_selector("planner-defer-submit").click
+    end
+    expect(page).to have_no_css("#planner-defer-dialog")
+    expect_order("deferred", "Alpha")
+    wait_for { Planner::Placement.of(todos.first).deferred_until }.to eq(10.days.from_now.to_date)
+
+    within(row(todos.last)) { page.find("action-menu").click_button }
+    page.find_test_selector("planner-defer-tomorrow").click
+    expect_order("deferred", "Beta", "Alpha")
+
+    within(row(todos.last)) { click_on "Do next" }
+    expect_order("next", "Beta")
+    expect_order("deferred", "Alpha")
+  end
+
+  it "moves deferred to-dos out by drag and drop, but not in", :selenium do
+    planned = add("Planned", bucket: "next")
+    deferred = add("Deferred")
+    Planner::Placement.of(deferred).defer_until(1.week.from_now.to_date)
+    Planner::Placement.of(add("Later")).defer_until(2.weeks.from_now.to_date)
+    visit planner_path
+
+    perform_native_drag(source: row(deferred).find(".DragHandle"), target: row(planned), offset_y: 12, dwell: true)
+    expect_order("next", "Planned", "Deferred")
+    expect_order("deferred", "Later")
+    wait_for { Planner::Placement.of(deferred).bucket }.to eq("next")
+  end
+
   it "moves to-dos between and within the buckets by drag and drop", :selenium do
     todos = %w[Alpha Beta].map { add(it) }
     first, last = %w[First Last].map { add(it, bucket: "next") }
