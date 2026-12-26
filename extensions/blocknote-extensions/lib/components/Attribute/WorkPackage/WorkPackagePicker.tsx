@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { XCircleFillIcon } from '@primer/octicons-react';
 import type { WorkPackage } from '../../../openProjectTypes';
 import { useWorkPackageSearchDropdown } from '../../../hooks/useWorkPackageSearchDropdown';
-import { typeColor } from '../../../services/colors';
+import { typeColor, useColors } from '../../../services/colors';
 import { formatWorkPackageId } from '../../../utils/id';
 import { WorkPackageId, WorkPackageType } from '../../WorkPackage/Shared/atoms';
 import { Suggestions, usePickerMotion } from '../../Shared/Suggestions';
@@ -46,6 +46,7 @@ export const WorkPackagePicker = ({
   onDeselect,
 }:ResourcePickerProps<WorkPackage>) => {
   const { t } = useTranslation();
+  useColors();
   const [inputEl, setInputEl] = useState<HTMLInputElement | null>(null);
   const blurTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // Typing replaces the picked work package only once another one is picked.

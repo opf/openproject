@@ -1,18 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XCircleFillIcon } from '@primer/octicons-react';
-import { PickerToggle, toggleList } from '../Shared/PickerToggle';
-import { Suggestions, usePickerMotion } from '../Shared/Suggestions';
+import { PickerToggle, toggleList } from './PickerToggle';
+import { Suggestions, usePickerMotion } from './Suggestions';
 import { usePickerOptions } from './usePickerOptions';
-import type { AllowedValue } from '../Shared/options';
+import type { AllowedValue } from './options';
 import {
   ACTION_ICON_SIZE,
+  FilterMode,
+  FilterModes,
   PickerControl,
   TrailingActions,
   TrailingButton,
   TypeaheadWrapper,
-} from '../Shared/atoms';
-import { FilterMode, FilterModes } from './atoms';
+} from './atoms';
 
 type FilterModeName = 'all' | 'favored';
 
@@ -25,7 +26,9 @@ export interface ProjectPickerProps {
   placeholder:string;
   invalid?:boolean;
   describedBy?:string;
-  onChange:(href:string, label?:string) => void;
+  autoFocus?:boolean;
+  onPick:(project:AllowedValue) => void;
+  onDeselect:() => void;
 }
 
 export const ProjectPicker = ({
@@ -37,7 +40,9 @@ export const ProjectPicker = ({
   placeholder,
   invalid,
   describedBy,
-  onChange,
+  autoFocus,
+  onPick,
+  onDeselect,
 }:ProjectPickerProps) => {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
@@ -60,7 +65,12 @@ export const ProjectPicker = ({
     isOpen,
     favoredOnly: mode === 'favored',
     nested: true,
+    searchesById: true,
   });
+
+  useEffect(() => {
+    if (autoFocus) inputEl?.focus();
+  }, [autoFocus, inputEl]);
 
   const selectedIndex = options.findIndex((option) => option.href === value);
   const activeIndex = Math.min(
@@ -80,7 +90,7 @@ export const ProjectPicker = ({
   const select = (option:AllowedValue) => {
     setSelectedLabel(option.label);
     expand(option.ancestors ?? []);
-    onChange(option.href, option.label);
+    onPick(option);
     close(true);
   };
 
@@ -96,7 +106,7 @@ export const ProjectPicker = ({
     setSelectedLabel(null);
     setQuery('');
     setFocusedIndex(null);
-    if (value) onChange('');
+    if (value) onDeselect();
     inputEl?.focus();
   };
 

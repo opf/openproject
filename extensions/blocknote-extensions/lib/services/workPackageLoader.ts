@@ -1,5 +1,6 @@
 import type { HalElement, HalLink, WorkPackage, WorkPackageSchema } from '../openProjectTypes';
 import { OpenProjectApiError } from './openProjectApi/errors';
+import { track } from '../utils/inFlight';
 import { fetchLinkedCollection, fetchWorkPackages, type WorkPackageBatch } from './openProjectApi/workPackages';
 
 interface LoadedBatch {
@@ -82,30 +83,6 @@ function workPackageIn(batch:LoadedBatch, id:number):WorkPackage {
   if (!workPackage) throw new OpenProjectApiError(`Work package ${id} not found or not visible`, 404);
 
   return workPackage;
-}
-
-function track<Key, Loaded>(
-  inFlight:Map<Key, Promise<Loaded>>,
-  key:Key,
-  load:Promise<Loaded>,
-  store:(loaded:Loaded) => void,
-):Promise<Loaded> {
-  inFlight.set(key, load);
-  // A load the cache was cleared under must not refill it.
-  const isCurrent = () => inFlight.get(key) === load;
-  load.then(
-    (loaded) => {
-      if (!isCurrent()) return;
-
-      store(loaded);
-      inFlight.delete(key);
-    },
-    () => {
-      if (isCurrent()) inFlight.delete(key);
-    }
-  );
-
-  return load;
 }
 
 export function loadWorkPackage(id:number):Promise<WorkPackage> {

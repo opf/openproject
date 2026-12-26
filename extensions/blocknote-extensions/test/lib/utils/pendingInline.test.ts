@@ -23,34 +23,34 @@ const workPackage = { id: 7, displayId: 'PROJ-7' } as WorkPackage;
 
 function insertPlaceholder(editor:AnyEditor, { withSpacer = true } = {}) {
   const registry = createPendingRegistry<WorkPackage>();
-  let pendingWpid = '';
+  let pendingId = '';
 
   insertPendingInline(editor, registry, {
     type: INLINE_WP_TYPE,
-    props: { size: 's' },
+    props: (id) => ({ wpid: id, size: 's' }),
     withSpacer,
-    entry: (wpid) => {
-      pendingWpid = wpid;
-      return inPlaceHandlers(editor, INLINE_WP_TYPE, wpid, (resolved:WorkPackage) => ({
+    entry: (id) => {
+      pendingId = id;
+      return inPlaceHandlers(editor, INLINE_WP_TYPE, id, (resolved:WorkPackage) => ({
         wpid: String(resolved.id),
         displayId: resolved.displayId,
       }));
     },
   });
 
-  return { registry, pendingWpid };
+  return { registry, pendingId };
 }
 
 describe('insertPendingInline', () => {
   it('inserts a registered placeholder followed by a space', () => {
     const editor = createHeadlessEditorWithText('Hello ');
 
-    const { registry, pendingWpid } = insertPlaceholder(editor);
+    const { registry, pendingId } = insertPlaceholder(editor);
 
-    expect(registry.get(pendingWpid)).toBeDefined();
+    expect(registry.get(pendingId)).toBeDefined();
     expect(blockContent(editor)).toMatchObject([
       { type: 'text', text: 'Hello ' },
-      { type: INLINE_WP_TYPE, props: { wpid: pendingWpid, size: 's' } },
+      { type: INLINE_WP_TYPE, props: { wpid: pendingId, size: 's' } },
       { type: 'text', text: ' ' },
     ]);
   });
@@ -58,11 +58,11 @@ describe('insertPendingInline', () => {
   it('leaves the space out on request', () => {
     const editor = createHeadlessEditorWithText('Hello ');
 
-    const { pendingWpid } = insertPlaceholder(editor, { withSpacer: false });
+    const { pendingId } = insertPlaceholder(editor, { withSpacer: false });
 
     expect(blockContent(editor)).toMatchObject([
       { type: 'text', text: 'Hello ' },
-      { type: INLINE_WP_TYPE, props: { wpid: pendingWpid } },
+      { type: INLINE_WP_TYPE, props: { wpid: pendingId } },
     ]);
   });
 
@@ -71,20 +71,20 @@ describe('insertPendingInline', () => {
     vi.spyOn(editor, 'insertInlineContent').mockImplementation(() => { throw new Error('boom'); });
     vi.spyOn(console, 'error').mockImplementation(() => {});
 
-    const { registry, pendingWpid } = insertPlaceholder(editor);
+    const { registry, pendingId } = insertPlaceholder(editor);
 
-    expect(registry.get(pendingWpid)).toBeUndefined();
+    expect(registry.get(pendingId)).toBeUndefined();
   });
 });
 
 describe('inPlaceHandlers', () => {
   it('turns the placeholder into what was picked', () => {
     const editor = createHeadlessEditorWithText('Hello ');
-    const { registry, pendingWpid } = insertPlaceholder(editor);
+    const { registry, pendingId } = insertPlaceholder(editor);
 
-    registry.get(pendingWpid)!.onResolve(workPackage);
+    registry.get(pendingId)!.onResolve(workPackage);
 
-    expect(registry.get(pendingWpid)).toBeUndefined();
+    expect(registry.get(pendingId)).toBeUndefined();
     expect(blockContent(editor)).toMatchObject([
       { type: 'text', text: 'Hello ' },
       { type: INLINE_WP_TYPE, props: { wpid: '7', displayId: 'PROJ-7', size: 's' } },
@@ -94,11 +94,11 @@ describe('inPlaceHandlers', () => {
 
   it('takes the placeholder and its space away when cancelled', () => {
     const editor = createHeadlessEditorWithText('Hello ');
-    const { registry, pendingWpid } = insertPlaceholder(editor);
+    const { registry, pendingId } = insertPlaceholder(editor);
 
-    registry.get(pendingWpid)!.onCancel();
+    registry.get(pendingId)!.onCancel();
 
-    expect(registry.get(pendingWpid)).toBeUndefined();
+    expect(registry.get(pendingId)).toBeUndefined();
     expect(blockContent(editor)).toMatchObject([{ type: 'text', text: 'Hello ' }]);
   });
 });
@@ -120,7 +120,7 @@ describe('removePendingInline', () => {
 });
 
 describe('findPendingInline', () => {
-  it('finds the placeholder with the given pending wpid', () => {
+  it('finds the placeholder with the given pending id', () => {
     const editor = createHeadlessEditor([textContent('a'), inlineWpContent('pending:x'), textContent('b')]);
 
     const found = findPendingInline(editor.prosemirrorState.doc, 'pending:x', INLINE_WP_TYPE);
@@ -135,7 +135,7 @@ describe('findPendingInline', () => {
     expect(findPendingInline(editor.prosemirrorState.doc, 'pending:x', INLINE_WP_TYPE)).toBeNull();
   });
 
-  it('finds nothing for a wpid that is not pending, even if a node carries it', () => {
+  it('finds nothing for an id that is not pending, even if a node carries it', () => {
     const editor = createHeadlessEditor([inlineWpContent('1')]);
 
     expect(findPendingInline(editor.prosemirrorState.doc, '1', INLINE_WP_TYPE)).toBeNull();
@@ -145,5 +145,12 @@ describe('findPendingInline', () => {
     const editor = createHeadlessEditor([inlineWpContent('pending:x')]);
 
     expect(findPendingInline(editor.prosemirrorState.doc, 'pending:x', 'openProjectWorkPackageAttributeInline')).toBeNull();
+  });
+
+  it('finds the placeholder whichever prop holds its id', () => {
+    const type = 'openProjectProjectAttributeInline';
+    const editor = createHeadlessEditor([{ type, props: { projectId: 'pending:x' } }]);
+
+    expect(findPendingInline(editor.prosemirrorState.doc, 'pending:x', type)?.node.attrs.projectId).toBe('pending:x');
   });
 });

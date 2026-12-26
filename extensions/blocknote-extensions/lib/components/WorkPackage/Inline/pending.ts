@@ -19,9 +19,9 @@ export const pendingWorkPackages = createPendingRegistry<WorkPackage, PendingWor
 export function insertPendingInlineWorkPackage(editor:AnyEditor, mode:PendingMode):void {
   insertPendingInline(editor, pendingWorkPackages, {
     type: INLINE_WP_TYPE,
-    props: { size: PENDING_SIZE },
-    entry: (pendingWpid) => ({
-      ...inPlaceHandlers(editor, INLINE_WP_TYPE, pendingWpid, (workPackage:WorkPackage) => ({
+    props: (pendingId) => ({ wpid: pendingId, size: PENDING_SIZE }),
+    entry: (pendingId) => ({
+      ...inPlaceHandlers(editor, INLINE_WP_TYPE, pendingId, (workPackage:WorkPackage) => ({
         wpid: String(workPackage.id),
         displayId: workPackage.displayId,
       })),

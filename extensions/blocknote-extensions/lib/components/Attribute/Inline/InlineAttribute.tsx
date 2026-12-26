@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { BlockNoteEditor } from '@blocknote/core';
-import { isPendingWpid } from '../../../utils/pending';
+import { isPendingId } from '../../../utils/pending';
 import { findInlineNodeAtDOM, removeInlineNodeAt, selectInlineNodeAtDOM } from '../../../utils/inlineActions';
-import { useColors } from '../../../services/colors';
 import { useIsNodeInSelection } from '../../../hooks/useIsNodeInSelection';
 import { useCloseOptionsOnDeselect } from '../../../hooks/useCloseOptionsOnDeselect';
 import type { AttributeDisplay } from '../Shared/display';
@@ -35,7 +34,6 @@ function ResolvedInlineAttribute<Resource extends AttributeResource>({
 }:InlineAttributeProps<Resource>) {
   const type = source.inlineType;
   const resolved = useAttribute(source, reference);
-  useColors();
   const { elementRef, setElementRef, options, active, pick, toggleProps } = useAttributeOptions({
     editor,
     source,
@@ -109,10 +107,10 @@ export function InlineAttribute<Resource extends AttributeResource>(props:Inline
           <InsertAttributeModal
             source={source}
             anchorEl={anchorEl}
-            prefill={source.lastChoice()}
+            prefill={source.choices.recall()}
             offersLongText={source.blockType in ((editor?.schema.blockSchema ?? {}) as Record<string, unknown>)}
             onInsert={(choice, kind) => {
-              source.rememberChoice(choice);
+              source.choices.remember(choice);
               pending.onResolve({ choice, kind });
             }}
             onCancel={pending.onCancel}
@@ -123,7 +121,7 @@ export function InlineAttribute<Resource extends AttributeResource>(props:Inline
   }
 
   // Another collaborator's dialog is still open on it.
-  if (isPendingWpid(reference.id)) return <span ref={contentRef} />;
+  if (isPendingId(reference.id)) return <span ref={contentRef} />;
 
   return <ResolvedInlineAttribute {...props} />;
 }

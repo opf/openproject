@@ -13,11 +13,16 @@ export const en = {
         'wp': 'wp',
         'link': 'link',
         'create': 'create',
-        'attribute': 'attribute'
+        'attribute': 'attribute',
+        'project': 'project'
       },
       'attribute': {
         'title': 'Work package attribute',
         'subtext': 'Insert a live attribute or custom field'
+      },
+      'projectAttribute': {
+        'title': 'Project attribute',
+        'subtext': 'Insert a live attribute or custom field of a project'
       }
     },
     'formattingToolbar': {
@@ -143,6 +148,22 @@ export const en = {
         'preview': 'Preview',
         'previewEmpty': 'Choose a work package and an attribute',
         'insert': 'Insert'
+      }
+    },
+    'projectAttribute': {
+      'unauthorized': 'Project unavailable: no permission',
+      'options': {
+        'menuAriaLabel': 'Options for {{attribute}} of project {{id}}',
+        'openAriaLabel': 'Open project {{id}} in new tab',
+        'removeAriaLabel': 'Remove project attribute',
+        'selectedDescription': '{{attribute}} of project {{id}}',
+        'selectedValueDescription': '{{attribute}} of project {{id}}: {{value}}'
+      },
+      'dialog': {
+        'title': 'Insert project attribute',
+        'project': 'Project',
+        'attributeDisabled': 'Select a project first',
+        'previewEmpty': 'Choose a project and an attribute'
       }
     },
   }

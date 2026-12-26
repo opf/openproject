@@ -5,6 +5,7 @@ import { cleanup } from 'vitest-browser-react';
 import { BlockNoteSchema } from '@blocknote/core';
 import { renderEditor } from '../../../helpers/renderEditor';
 import { openProjectWorkPackageAttributeInlineSpec } from '../../../../lib';
+import { attributePreview, attributePropsIn, insertAttributeButton, pickAttribute, type EditorDocument } from '../../../helpers/attributeHelpers';
 import { openEditorAndType, openWorkPackageAttributeDialog, SEARCH_PLACEHOLDER } from '../../../helpers/editorHelpers';
 import { worker } from '../../../mocks/browser';
 import { requestedWorkPackageIds } from '../../../mocks/handlers';
@@ -12,23 +13,13 @@ import { mockAttributeWorkPackage, mockMilestoneWorkPackage, mockSpentUnits, SPE
 import { loadServerErrorWorkPackages, requestsDuring } from '../../../helpers/requestHelpers';
 import { recordFrames, untilStill } from '../../../helpers/animationHelpers';
 
-interface InlineNode { type:string, props?:Record<string, unknown> }
-
-let editor:{
-  document:{ content?:InlineNode[] }[],
+let editor:EditorDocument & {
   insertBlocks:(blocks:unknown[], reference:unknown, placement:'before' | 'after') => void,
 };
 
-function attributeProps() {
-  return editor.document
-    .flatMap((block) => block.content ?? [])
-    .filter((node) => node.type === 'openProjectWorkPackageAttributeInline')
-    .map((node) => node.props);
-}
+const attributeProps = () => attributePropsIn(editor, 'openProjectWorkPackageAttributeInline');
 
 const dialog = () => page.getByRole('dialog', { name: 'Insert work package attribute' });
-const preview = () => page.getByTestId('insert-attribute-preview');
-const insertButton = () => page.getByRole('button', { name: 'Insert', exact: true });
 
 const workPackageField = () => page.getByRole('combobox', { name: 'Work package' });
 const selectedWorkPackage = () => page.getByTestId('op-bn-wp-attribute-work-package-selected');
@@ -49,11 +40,6 @@ const workPackageWith = (type:string, subject:string) => ({
 async function pickWorkPackage(term:string, subject:string) {
   await userEvent.fill(workPackageField(), term);
   await userEvent.click(page.getByRole('option', { name: new RegExp(subject) }));
-}
-
-async function pickAttribute(label:string) {
-  await userEvent.click(page.getByRole('combobox', { name: 'Attribute' }));
-  await userEvent.click(page.getByRole('option', { name: label }));
 }
 
 beforeEach(() => {
@@ -83,25 +69,25 @@ describe('Insert work package attribute', () => {
     const attributeStyle = getComputedStyle(page.getByPlaceholder('Select a work package first').element());
     expect(attributeStyle.cursor).toBe('not-allowed');
     expect(attributeStyle.backgroundColor).not.toBe(getComputedStyle(workPackageField().element()).backgroundColor);
-    await expect.element(preview()).toHaveTextContent('Choose a work package and an attribute');
-    await expect.element(insertButton()).toBeDisabled();
-    expect(getComputedStyle(insertButton().element()).backgroundColor).toBe('rgb(149, 216, 166)');
+    await expect.element(attributePreview()).toHaveTextContent('Choose a work package and an attribute');
+    await expect.element(insertAttributeButton()).toBeDisabled();
+    expect(getComputedStyle(insertAttributeButton().element()).backgroundColor).toBe('rgb(149, 216, 166)');
   });
 
   it('centers what the preview shows vertically', async () => {
     const expectCentered = (content:Element) => {
-      const box = preview().element().getBoundingClientRect();
+      const box = attributePreview().element().getBoundingClientRect();
       const { top, bottom } = content.getBoundingClientRect();
       expect(Math.abs((top - box.top) - (box.bottom - bottom))).toBeLessThanOrEqual(1);
     };
 
     await openWorkPackageAttributeDialog();
-    expectCentered(preview().getByText('Choose a work package and an attribute').element());
+    expectCentered(attributePreview().getByText('Choose a work package and an attribute').element());
 
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Status');
-    await expect.element(preview()).toHaveTextContent('In progress');
-    expectCentered(preview().element().querySelector('.op-bn-wp-attribute')!);
+    await expect.element(attributePreview()).toHaveTextContent('In progress');
+    expectCentered(attributePreview().element().querySelector('.op-bn-wp-attribute')!);
   });
 
   it('draws its preview with the colors of the editor it was opened from', async () => {
@@ -267,7 +253,7 @@ describe('Insert work package attribute', () => {
     expect(reference.getBoundingClientRect().width).toBeGreaterThan(reference.getBoundingClientRect().height);
     const layer = selectedWorkPackage().element();
     expect(layer.scrollWidth).toBeLessThanOrEqual(layer.clientWidth);
-    const box = preview().element();
+    const box = attributePreview().element();
     expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth);
   });
 
@@ -276,12 +262,12 @@ describe('Insert work package attribute', () => {
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Status');
 
-    await expect.element(preview()).toHaveTextContent('In progress');
-    expect(getComputedStyle(insertButton().element()).backgroundColor).toBe('rgb(31, 136, 61)');
+    await expect.element(attributePreview()).toHaveTextContent('In progress');
+    expect(getComputedStyle(insertAttributeButton().element()).backgroundColor).toBe('rgb(31, 136, 61)');
     await userEvent.click(page.getByRole('radio', { name: 'Label + value' }));
-    await expect.element(preview()).toHaveTextContent('Status: In progress');
+    await expect.element(attributePreview()).toHaveTextContent('Status: In progress');
 
-    await userEvent.click(insertButton());
+    await userEvent.click(insertAttributeButton());
 
     await expect.element(dialog()).not.toBeInTheDocument();
     expect(attributeProps()).toEqual([
@@ -295,20 +281,20 @@ describe('Insert work package attribute', () => {
       await openWorkPackageAttributeDialog();
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Status');
-      await expect.element(preview()).toHaveTextContent('In progress');
+      await expect.element(attributePreview()).toHaveTextContent('In progress');
     });
     expect(asked).toEqual([]);
 
     await pickAttribute('Start date');
 
-    await expect.element(preview()).toHaveTextContent('14.09.2026');
+    await expect.element(attributePreview()).toHaveTextContent('14.09.2026');
   });
 
   it('references a custom field by its name', async () => {
     await openWorkPackageAttributeDialog();
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Content owner');
-    await userEvent.click(insertButton());
+    await userEvent.click(insertAttributeButton());
 
     await vi.waitFor(() => expect(attributeProps()[0]).toMatchObject({ attribute: 'Content owner', display: 'value' }));
   });
@@ -318,8 +304,8 @@ describe('Insert work package attribute', () => {
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Spent units');
 
-    await expect.element(preview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
-    await userEvent.click(insertButton());
+    await expect.element(attributePreview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
+    await userEvent.click(insertAttributeButton());
 
     await expect.element(page.getByRole('button', { name: '1 Work phone, 2.5 Car kilometers' })).toBeVisible();
   });
@@ -335,9 +321,9 @@ describe('Insert work package attribute', () => {
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Spent units');
 
-    await expect.element(preview()).toHaveTextContent('Spent units…');
+    await expect.element(attributePreview()).toHaveTextContent('Spent units…');
     answer();
-    await expect.element(preview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
+    await expect.element(attributePreview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
   });
 
   it('previews spent units that cannot be loaded as unavailable, and still inserts them', async () => {
@@ -346,10 +332,10 @@ describe('Insert work package attribute', () => {
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Spent units');
 
-    await expect.element(preview()).toHaveTextContent('Unavailable: error');
-    await expect.element(preview()).not.toHaveTextContent('Choose a work package and an attribute');
-    await expect.element(insertButton()).toBeEnabled();
-    await userEvent.click(insertButton());
+    await expect.element(attributePreview()).toHaveTextContent('Unavailable: error');
+    await expect.element(attributePreview()).not.toHaveTextContent('Choose a work package and an attribute');
+    await expect.element(insertAttributeButton()).toBeEnabled();
+    await userEvent.click(insertAttributeButton());
 
     await vi.waitFor(() => expect(attributeProps()[0]).toMatchObject({ attribute: 'costsByType' }));
     await expect.element(page.getByRole('button', { name: 'Unavailable: error' })).toBeVisible();
@@ -363,12 +349,12 @@ describe('Insert work package attribute', () => {
     const requests = await requestsDuring(SPENT_UNITS_HREF, async () => {
       await userEvent.click(page.getByRole('radio', { name: 'Label', exact: true }));
       await pickAttribute('Spent units');
-      await expect.element(preview().getByText('Spent units', { exact: true })).toBeVisible();
+      await expect.element(attributePreview().getByText('Spent units', { exact: true })).toBeVisible();
     });
     expect(requests).toEqual([]);
 
     await userEvent.click(page.getByRole('radio', { name: 'Value', exact: true }));
-    await expect.element(preview()).toHaveTextContent('Unavailable: error');
+    await expect.element(attributePreview()).toHaveTextContent('Unavailable: error');
   });
 
   it('leaves nothing behind when cancelled', async () => {
@@ -417,14 +403,14 @@ describe('Insert work package attribute', () => {
 
     await userEvent.keyboard('{Escape}');
     await expect.element(dialog()).toBeVisible();
-    await expect.element(preview()).toHaveTextContent('In progress');
+    await expect.element(attributePreview()).toHaveTextContent('In progress');
   });
 
   it('drops an untouched prefilled form when the overlay is clicked', async () => {
     await openWorkPackageAttributeDialog();
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Status');
-    await userEvent.click(insertButton());
+    await userEvent.click(insertAttributeButton());
     await expect.element(dialog()).not.toBeInTheDocument();
 
     await userEvent.keyboard('{End}');
@@ -448,7 +434,7 @@ describe('Insert work package attribute', () => {
 
     await expect.element(page.getByRole('alert')).not.toBeInTheDocument();
     await pickAttribute('Status');
-    await expect.element(preview()).toHaveTextContent('In progress');
+    await expect.element(attributePreview()).toHaveTextContent('In progress');
   });
 
   it('says so when another work package lacks the chosen attribute', async () => {
@@ -459,14 +445,14 @@ describe('Insert work package attribute', () => {
     await pickWorkPackage('beta', 'Public beta');
 
     await expect.element(page.getByText('"Assignee" is not available on PROJ-654. Choose another attribute.')).toBeVisible();
-    await expect.element(insertButton()).toBeDisabled();
+    await expect.element(insertAttributeButton()).toBeDisabled();
   });
 
   it('switches what an inserted attribute shows from its menu', async () => {
     await openWorkPackageAttributeDialog();
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Status');
-    await userEvent.click(insertButton());
+    await userEvent.click(insertAttributeButton());
 
     await userEvent.click(page.getByRole('button', { name: 'In progress' }));
     await userEvent.click(page.getByRole('menuitem', { name: 'Change size: Value' }));
@@ -540,7 +526,7 @@ describe('Insert work package attribute', () => {
     await pickWorkPackage('Redesign', 'Redesign onboarding flow');
     await pickAttribute('Status');
     await userEvent.click(page.getByRole('radio', { name: 'Label + value' }));
-    await userEvent.click(insertButton());
+    await userEvent.click(insertAttributeButton());
     await expect.element(dialog()).not.toBeInTheDocument();
 
     await userEvent.keyboard('{End}');
@@ -548,7 +534,7 @@ describe('Insert work package attribute', () => {
 
     await expect.element(page.getByText('Prefilled with your last selection')).toBeVisible();
     await expect.element(selectedWorkPackage()).toHaveTextContent('PROJ-321FeatureRedesign onboarding flow');
-    await expect.element(preview()).toHaveTextContent('Status: In progress');
+    await expect.element(attributePreview()).toHaveTextContent('Status: In progress');
     await expect.element(page.getByRole('radio', { name: 'Label + value' })).toHaveAttribute('aria-checked', 'true');
 
     await userEvent.click(page.getByRole('button', { name: 'Clear' }));
@@ -558,7 +544,7 @@ describe('Insert work package attribute', () => {
     await expect.element(workPackageField()).toHaveValue('');
     await vi.waitFor(() => expect(document.activeElement).toBe(workPackageField().element()));
     await expect.element(page.getByRole('radio', { name: 'Value', exact: true })).toHaveAttribute('aria-checked', 'true');
-    await expect.element(preview()).toHaveTextContent('Choose a work package and an attribute');
+    await expect.element(attributePreview()).toHaveTextContent('Choose a work package and an attribute');
   });
 
   describe('work package field', () => {
@@ -578,17 +564,17 @@ describe('Insert work package attribute', () => {
       await expect.element(selectedWorkPackage()).not.toBeInTheDocument();
       await expect.element(workPackageField()).toHaveValue('');
       await vi.waitFor(() => expect(document.activeElement).toBe(workPackageField().element()));
-      await expect.element(insertButton()).toBeDisabled();
+      await expect.element(insertAttributeButton()).toBeDisabled();
 
       await pickWorkPackage('beta', 'Public beta');
-      await expect.element(preview()).toHaveTextContent('Scheduled');
+      await expect.element(attributePreview()).toHaveTextContent('Scheduled');
     });
 
     it('removes a prefilled work package', async () => {
       await openWorkPackageAttributeDialog();
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Status');
-      await userEvent.click(insertButton());
+      await userEvent.click(insertAttributeButton());
       await userEvent.keyboard('{End}');
       await openWorkPackageAttributeDialog();
       await expect.element(selectedWorkPackage()).toBeVisible();
@@ -597,7 +583,7 @@ describe('Insert work package attribute', () => {
 
       await expect.element(selectedWorkPackage()).not.toBeInTheDocument();
       await expect.element(page.getByText('Prefilled with your last selection')).not.toBeInTheDocument();
-      await expect.element(insertButton()).toBeDisabled();
+      await expect.element(insertAttributeButton()).toBeDisabled();
     });
 
     it('removes the chosen work package with Backspace', async () => {
@@ -717,8 +703,8 @@ describe('Insert work package attribute', () => {
       await pickAttribute('Description');
       await userEvent.click(page.getByRole('radio', { name: 'Label + value' }));
 
-      await expect.element(preview().getByText('Description')).toBeVisible();
-      await expect.element(preview().getByText('notes')).toHaveProperty('tagName', 'STRONG');
+      await expect.element(attributePreview().getByText('Description')).toBeVisible();
+      await expect.element(attributePreview().getByText('notes')).toHaveProperty('tagName', 'STRONG');
     });
 
     it('grows the dialog to its preview rather than jumping onto it', async () => {
@@ -731,7 +717,7 @@ describe('Insert work package attribute', () => {
 
       const recorded = recordFrames(() => panel.getBoundingClientRect().height);
       await pickAttribute('Description');
-      await expect.element(preview().getByText('notes')).toBeVisible();
+      await expect.element(attributePreview().getByText('notes')).toBeVisible();
       await untilStill(panel);
       recorded.stop();
 
@@ -744,7 +730,7 @@ describe('Insert work package attribute', () => {
       await openWorkPackageAttributeDialog();
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
-      await userEvent.click(insertButton());
+      await userEvent.click(insertAttributeButton());
 
       await expect.element(dialog()).not.toBeInTheDocument();
       expect(blocks()[0]).toEqual({
@@ -759,7 +745,7 @@ describe('Insert work package attribute', () => {
       await userEvent.click(page.getByText('Work package attribute').first());
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
-      await userEvent.click(insertButton());
+      await userEvent.click(insertAttributeButton());
 
       await expect.element(dialog()).not.toBeInTheDocument();
       expect(editor.document[0].content).toEqual([{ type: 'text', text: 'Before ', styles: {} }]);
@@ -774,7 +760,7 @@ describe('Insert work package attribute', () => {
       await userEvent.click(page.getByText('Work package attribute').first());
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
-      await userEvent.click(insertButton());
+      await userEvent.click(insertAttributeButton());
 
       await expect.element(dialog()).not.toBeInTheDocument();
       expect(blocks().map(({ type }) => type)).toEqual(['paragraph', 'openProjectWorkPackageAttributeBlock', 'paragraph']);
@@ -795,7 +781,7 @@ describe('Insert work package attribute', () => {
       await openWorkPackageAttributeDialog();
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
-      await userEvent.click(insertButton());
+      await userEvent.click(insertAttributeButton());
       await expect.element(page.getByText('Kick-off')).toBeVisible();
 
       editor.insertBlocks([{ type: 'paragraph', content: 'Above' }], editor.document[0], 'before');
@@ -812,7 +798,7 @@ describe('Insert work package attribute', () => {
       await openWorkPackageAttributeDialog();
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
-      await userEvent.click(insertButton());
+      await userEvent.click(insertAttributeButton());
 
       await userEvent.click(page.getByText('Kick-off'));
 
@@ -836,7 +822,7 @@ describe('Insert work package attribute', () => {
       await userEvent.click(page.getByText('Work package attribute').first());
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
-      await userEvent.click(insertButton());
+      await userEvent.click(insertAttributeButton());
 
       await expect.element(page.getByText('Kick-off')).toBeVisible();
       await expect.element(page.getByText('Nested')).toBeVisible();
@@ -846,7 +832,7 @@ describe('Insert work package attribute', () => {
       await openWorkPackageAttributeDialog();
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
-      await userEvent.click(insertButton());
+      await userEvent.click(insertAttributeButton());
 
       await userEvent.click(page.getByText('Kick-off'));
       await userEvent.click(page.getByRole('menuitem', { name: /^Change size/ }));
