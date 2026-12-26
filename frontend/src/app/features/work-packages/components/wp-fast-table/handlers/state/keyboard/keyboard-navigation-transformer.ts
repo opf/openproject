@@ -632,6 +632,10 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
       case 'move':
         this.cursor.noteUserMove(result.position);
         this.focusPosition(result.position);
+        if (result.position.key === headerRowKey && position.key !== headerRowKey) {
+          // The sticky header is always in view, so focusing it never reveals the rows above.
+          this.table.scrollContainer.scrollTop = 0;
+        }
         return true;
       case 'expand':
       case 'collapse':
@@ -711,7 +715,12 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
   private pageSize(rows:NavigableRow[]):number {
     const first = rows.find((row) => !row.hidden && row.kind === 'workPackage');
     const rowHeight = first ? this.rowElement(first.key)?.getBoundingClientRect().height ?? 0 : 0;
-    return rowHeight > 0 ? Math.max(1, Math.floor(this.table.scrollContainer.clientHeight / rowHeight)) : 1;
+    const viewportHeight = this.table.scrollContainer.clientHeight - this.headerHeight();
+    return rowHeight > 0 ? Math.max(1, Math.floor(viewportHeight / rowHeight) - 1) : 1;
+  }
+
+  private headerHeight():number {
+    return headerRowOf(this.table)?.getBoundingClientRect().height ?? 0;
   }
 
   public repaintCurrentPosition():void {
@@ -736,7 +745,7 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
 
   private scrollIntoView(element:HTMLElement):void {
     if (this.table.tbody.contains(element)) {
-      element.style.scrollMarginTop = `${headerRowOf(this.table)?.getBoundingClientRect().height ?? 0}px`;
+      element.style.scrollMarginTop = `${this.headerHeight()}px`;
     }
     element.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }

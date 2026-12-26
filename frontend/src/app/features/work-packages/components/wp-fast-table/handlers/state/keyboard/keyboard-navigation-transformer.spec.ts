@@ -853,20 +853,111 @@ describe('KeyboardNavigationTransformer', () => {
     expect(selectedIds(table)).toEqual(['2', '3']);
   });
 
-  it('PageDown and PageUp move by the rows that fit the viewport', async () => {
+  it('PageDown and PageUp move by the rows that fit below the sticky header, keeping one row in view', async () => {
     const table = await mount({ workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })) });
     const rowHeight = vi.spyOn(HTMLTableRowElement.prototype, 'getBoundingClientRect').mockReturnValue({ height: 20 } as DOMRect);
-    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 60 });
+    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 80 });
     try {
       table.row('1').focus();
 
       expect(pressActive('PageDown')).toBe(false);
-      expect(table.row('4')).toHaveFocus();
+      expect(table.row('3')).toHaveFocus();
       expect(pressActive('PageUp')).toBe(false);
       expect(table.row('1')).toHaveFocus();
     } finally {
       rowHeight.mockRestore();
     }
+  });
+
+  it('PageDown and PageUp move at least one row when no more than one fits below the sticky header', async () => {
+    const table = await mount({ workPackages: ['1', '2', '3'].map((id) => ({ id })) });
+    const rowHeight = vi.spyOn(HTMLTableRowElement.prototype, 'getBoundingClientRect').mockReturnValue({ height: 20 } as DOMRect);
+    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 30 });
+    try {
+      table.row('1').focus();
+
+      pressActive('PageDown');
+      expect(table.row('2')).toHaveFocus();
+      pressActive('PageUp');
+      expect(table.row('1')).toHaveFocus();
+    } finally {
+      rowHeight.mockRestore();
+    }
+  });
+
+  it('keeps a row focused by PageDown clear of the sticky header', async () => {
+    const table = await mount({ workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })) });
+    const header = table.headerRow();
+    const rowHeight = vi.spyOn(HTMLTableRowElement.prototype, 'getBoundingClientRect').mockImplementation(function (this:HTMLTableRowElement) {
+      return { height: this === header ? 30 : 20 } as DOMRect;
+    });
+    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 90 });
+    try {
+      table.row('1').focus();
+
+      pressActive('PageDown');
+
+      expect(table.row('3')).toHaveFocus();
+      expect(table.row('3').style.scrollMarginTop).toBe('30px');
+    } finally {
+      rowHeight.mockRestore();
+    }
+  });
+
+  it('scrolls the table to the top when PageUp lands on the sticky header row', async () => {
+    const table = await mount({ workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })) });
+    const { scrollContainer } = table.table;
+    scrollContainer.style.height = '60px';
+    scrollContainer.style.overflow = 'auto';
+    table.row('1').focus();
+    scrollContainer.scrollTop = 40;
+    expect(scrollContainer.scrollTop).toBe(40);
+
+    pressActive('PageUp');
+
+    expect(table.headerRow()).toHaveFocus();
+    expect(scrollContainer.scrollTop).toBe(0);
+  });
+
+  describe('with the table scrolled down below its sticky header', () => {
+    const mountScrolled = async () => {
+      const table = await mount({
+        workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })),
+        configuration: { columnMenuEnabled: true },
+      });
+      const { scrollContainer } = table.table;
+      scrollContainer.style.height = '60px';
+      scrollContainer.style.overflow = 'auto';
+      const thead = table.headerRow().parentElement!;
+      thead.style.position = 'sticky';
+      thead.style.top = '0';
+      table.headerCells()[1].focus();
+      scrollContainer.scrollTop = 40;
+      expect(scrollContainer.scrollTop).toBe(40);
+      return table;
+    };
+
+    it.each(['ArrowLeft', 'ArrowRight', 'Home', 'End'])('%s between header cells keeps the scroll position', async (key) => {
+      const table = await mountScrolled();
+      const origin = document.activeElement;
+
+      pressActive(key);
+
+      expect(document.activeElement).not.toBe(origin);
+      expect(table.headerRow()).toContainElement(document.activeElement as HTMLElement);
+      expect(table.table.scrollContainer.scrollTop).toBe(40);
+    });
+
+    it('returning focus from a column menu keeps the scroll position', async () => {
+      const table = await mountScrolled();
+      const header = table.headerCells()[1];
+      header.querySelector('button')!.focus({ preventScroll: true });
+
+      navigation(table).returnFocusFromMenu({ key: headerRowKey, cell: 1, desiredColumn: 1 });
+
+      expect(header).toHaveFocus();
+      expect(table.table.scrollContainer.scrollTop).toBe(40);
+    });
   });
 
   it('PageDown with every group collapsed moves one group header', async () => {
