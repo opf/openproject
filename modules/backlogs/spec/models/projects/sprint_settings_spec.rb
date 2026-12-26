@@ -232,6 +232,69 @@ RSpec.describe Projects::SprintSettings do
     end
   end
 
+  describe "#shares_own_sprints?" do
+    {
+      "no_sharing" => false,
+      "share_all_projects" => true,
+      "share_subprojects" => true,
+      "receive_shared" => false
+    }.each do |mode, expected|
+      it "is #{expected} for #{mode}" do
+        project.sprint_sharing = mode
+
+        expect(project.shares_own_sprints?).to be(expected)
+      end
+    end
+  end
+
+  describe "SPRINT_MANAGEMENT_MODES" do
+    it "defines all supported sprint management options" do
+      expect(described_class::SPRINT_MANAGEMENT_MODES).to match_array(%w[centrally_managed team_managed])
+    end
+
+    it "is exposed on Project" do
+      expect(Project::SPRINT_MANAGEMENT_MODES).to eq(described_class::SPRINT_MANAGEMENT_MODES)
+    end
+  end
+
+  describe "#sprint_management" do
+    it "defaults to centrally_managed" do
+      expect(project.sprint_management).to eq("centrally_managed")
+    end
+
+    context "with the team_managed_sprints feature flag active", with_flag: { team_managed_sprints: true } do
+      it "persists configured values" do
+        project.update!(sprint_management: "team_managed")
+
+        expect(project.reload.sprint_management).to eq("team_managed")
+      end
+
+      it "#team_managed_sprints? returns true if team_managed is selected" do
+        project.sprint_management = "team_managed"
+
+        expect(project).to be_team_managed_sprints
+        expect(project).not_to be_centrally_managed_sprints
+      end
+
+      it "#centrally_managed_sprints? returns true if centrally_managed is selected" do
+        project.sprint_management = "centrally_managed"
+
+        expect(project).to be_centrally_managed_sprints
+        expect(project).not_to be_team_managed_sprints
+      end
+    end
+
+    context "with the team_managed_sprints feature flag inactive", with_flag: { team_managed_sprints: false } do
+      it "always returns centrally_managed" do
+        project.update!(sprint_management: "team_managed")
+
+        expect(project.reload.sprint_management).to eq("centrally_managed")
+        expect(project).to be_centrally_managed_sprints
+        expect(project).not_to be_team_managed_sprints
+      end
+    end
+  end
+
   describe "ESTIMATION_UNITS" do
     it "defines all supported unit options" do
       expect(described_class::ESTIMATION_UNITS).to match_array(%w[story_points time none])

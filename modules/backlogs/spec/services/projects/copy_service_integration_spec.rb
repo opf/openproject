@@ -268,6 +268,103 @@ RSpec.describe Projects::CopyService, "integration", type: :model do
           .to contain_exactly(["Ship it", source.id])
       end
     end
+
+    context "when the source sprint has executions" do
+      let(:started_at) { 3.days.ago.change(usec: 0) }
+      let(:completed_at) { 1.day.ago.change(usec: 0) }
+
+      before do
+        create(:sprint_execution, sprint: source_sprint, project: source, started_at:, completed_at:)
+        create(:sprint_execution, sprint: source_sprint, project: create(:project))
+      end
+
+      it "copies only the source's own execution onto the copied sprint, remapped to the copy" do
+        expect(subject).to be_success
+
+        copied_sprint = project_copy.sprints.find_by(name: "Sprint A")
+        expect(copied_sprint.executions.pluck(:project_id, :started_at, :completed_at))
+          .to contain_exactly([project_copy.id, started_at, completed_at])
+      end
+
+      it "leaves the executions of the source sprint intact" do
+        expect(subject).to be_success
+
+        expect(source_sprint.reload.executions.count).to eq(2)
+      end
+    end
+
+    context "when the source manages its sprints per team and the copy stops sharing them",
+            with_flag: { team_managed_sprints: true } do
+      let(:sprint_sharing) { Projects::SprintSettings::SHARE_ALL_PROJECTS }
+      let(:source) do
+        create(:project,
+               name: "Source Project Name",
+               enabled_module_names: %i[work_package_tracking backlogs],
+               sprint_sharing:,
+               sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+      end
+      let(:started_at) { 2.days.ago.change(usec: 0) }
+
+      before { create(:sprint_execution, sprint: source_sprint, project: source, started_at:) }
+
+      it "takes over the source's own state as the central state of the copied sprint" do
+        expect(subject).to be_success
+        expect(project_copy).not_to be_shares_own_sprints
+
+        copied_sprint = project_copy.sprints.find_by(name: "Sprint A")
+        expect(copied_sprint).to have_attributes(started_at:, completed_at: nil)
+        expect(copied_sprint.status_for(project_copy)).to eq("active")
+      end
+
+      it "does not keep the execution next to the central state" do
+        expect(subject).to be_success
+
+        copied_sprint = project_copy.sprints.find_by(name: "Sprint A")
+        expect(copied_sprint.executions).to be_empty
+      end
+
+      context "when more than one of its sprints is started" do
+        before do
+          other_sprint = create(:sprint, project: source, name: "Sprint B")
+          create(:sprint_execution, sprint: other_sprint, project: source, started_at:)
+        end
+
+        it "reports the sprint that cannot be active centrally as well" do
+          expect(subject.errors.full_messages).not_to be_empty
+          expect(project_copy.sprints.count).to eq(1)
+        end
+      end
+    end
+
+    context "when the source manages its sprints per team and the copy keeps sharing them",
+            with_flag: { team_managed_sprints: true } do
+      let(:sprint_sharing) { Projects::SprintSettings::SHARE_SUBPROJECTS }
+      let(:source) do
+        create(:project,
+               name: "Source Project Name",
+               enabled_module_names: %i[work_package_tracking backlogs],
+               sprint_sharing:,
+               sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+      end
+      let(:started_at) { 2.days.ago.change(usec: 0) }
+      let!(:other_sprint) { create(:sprint, project: source, name: "Sprint B") }
+
+      before do
+        create(:sprint_execution, sprint: source_sprint, project: source, started_at:)
+        create(:sprint_execution, sprint: other_sprint, project: source, started_at:)
+      end
+
+      it "copies every sprint, keeping the state in the executions only" do
+        expect(subject).to be_success
+        expect(project_copy).to be_team_managed_sprints
+
+        copied_sprints = project_copy.sprints.includes(:executions, :project)
+        expect(copied_sprints.map(&:name)).to contain_exactly("Sprint A", "Sprint B")
+        expect(copied_sprints).to all(have_attributes(started_at: nil, completed_at: nil))
+        expect(copied_sprints.map { it.status_for(project_copy) }).to all(eq("active"))
+        expect(copied_sprints.flat_map { it.executions.map(&:started_at) }).to eq([started_at, started_at])
+      end
+    end
   end
 
   describe "shared sprint preservation", with_ee: %i[sprint_sharing] do
@@ -310,6 +407,19 @@ RSpec.describe Projects::CopyService, "integration", type: :model do
       it "does not copy the shared sprint into the target" do
         expect(subject).to be_success
         expect(project_copy.sprints).to be_empty
+      end
+
+      context "when the source has an execution of the shared sprint" do
+        let(:started_at) { 2.days.ago.change(usec: 0) }
+
+        before { create(:sprint_execution, sprint: shared_sprint, project: source, started_at:) }
+
+        it "copies the execution onto the shared sprint for the copy" do
+          expect(subject).to be_success
+
+          expect(shared_sprint.reload.executions.pluck(:project_id, :started_at, :completed_at))
+            .to contain_exactly([source.id, started_at, nil], [project_copy.id, started_at, nil])
+        end
       end
     end
 
