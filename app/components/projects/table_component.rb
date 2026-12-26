@@ -112,19 +112,35 @@ module Projects
       {}
     end
 
-    def deactivate_class_on_lft_sort
-      if sorted_by_lft?
-        "spot-link_inactive"
-      end
+    def hierarchy_header_arguments
+      {
+        caption: t(:label_project_hierarchy),
+        order: hierarchy_order,
+        padded: false,
+        data: { test_selector: "project-table-hierarchy-header" }
+      }
     end
 
-    def href_only_when_not_sort_lft
-      unless sorted_by_lft?
-        projects_path(
-          sortBy: JSON.dump([%w[lft asc]]),
-          **helpers.projects_query_params.slice(*helpers.projects_query_param_names_for_sort)
-        )
-      end
+    def hierarchy_order
+      query.orders.first.direction if sorted_by_hierarchy?
+    end
+
+    def hierarchy_link_arguments
+      arguments = {
+        class: "table-header-cell--action",
+        title: t(:label_sort_by, value: %("#{t(:label_project_hierarchy)}")),
+        data: { turbo_stream: true }
+      }
+      return arguments.merge(role: "link", "aria-disabled": "true") if sorted_by_hierarchy?
+
+      arguments.merge(href: hierarchy_sort_href)
+    end
+
+    def hierarchy_sort_href
+      projects_path(
+        sortBy: JSON.dump([%w[lft asc]]),
+        **helpers.projects_query_params.slice(*helpers.projects_query_param_names_for_sort)
+      )
     end
 
     def order_options(select, turbo: false)
@@ -218,6 +234,11 @@ module Projects
 
     def sorted_by_lft?
       query.orders.first&.attribute == :lft
+    end
+
+    def sorted_by_hierarchy?
+      order = query.orders.first
+      order&.attribute.to_s == "lft" && order.valid?
     end
 
     def has_custom_field_column?

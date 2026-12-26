@@ -54,10 +54,9 @@ RSpec.describe "Cost type projects activation", :js do
       click_on "Add"
     end
 
-    expect(page).to have_text(project.name)
+    row = page.find("#admin-cost-types-cost-type-projects-row-component-project-#{project.id}", text: project.name)
     expect(CostTypesProject.where(cost_type:, project:)).to exist
 
-    row = page.find("#admin-cost-types-cost-type-projects-row-component-project-#{project.id}")
     row.hover
     within(row) do
       find("[data-test-selector='project-list-row--action-menu'] button").click

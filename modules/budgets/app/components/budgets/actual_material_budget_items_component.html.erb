@@ -12,42 +12,10 @@
           </colgroup>
           <thead>
           <tr>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= MaterialBudgetItem.human_attribute_name(:work_package) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= MaterialBudgetItem.human_attribute_name(:units) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= MaterialBudgetItem.human_attribute_name(:cost_type) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th class="currency">
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= MaterialBudgetItem.human_attribute_name(:costs) %>
-                  </span>
-                </div>
-              </div>
-            </th>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:work_package)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:units)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:cost_type)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:costs), class: "currency") %>
           </tr>
           </thead>
           <tbody>

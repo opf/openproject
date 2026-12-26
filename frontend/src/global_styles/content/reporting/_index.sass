@@ -12,17 +12,22 @@
   vertical-align: text-bottom
 
 // -------------------------- Generics --------------------------
-.tablesorter-header
+.tablesorter-header:not(.sorter-false)
   cursor: pointer
 
-.tablesorter-headerDesc .generic-table--sort-header span
+  &:hover
+    background: var(--bgColor-muted)
+
+.tablesorter-headerDesc .table-header-cell--content
   &:after
     @include sort-icons
+    align-self: center
     @include icon-mixin-sort-descending
 
-.tablesorter-headerAsc .generic-table--sort-header span
+.tablesorter-headerAsc .table-header-cell--content
   &:after
     @include sort-icons
+    align-self: center
     @include icon-mixin-sort-ascending
 
 .cost_types

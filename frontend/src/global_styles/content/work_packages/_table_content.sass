@@ -178,30 +178,27 @@ html:not(.-browser-mobile)
   height: 40px
   outline: none
 
-.wp-table--table-header .generic-table--sort-header
-  max-width: none
+.wp-table--table-header
+  --table-header-cell-content-max-inline-size: none
+
+.table-header-cell--error-indicator
+  margin-inline-start: var(--base-size-8)
 
 // The menu's custom elements sit between the flex header and its button and
 // have to pass the available width through for the indicator to reach the edge.
-.generic-table--sort-header > op-action-menu,
-.generic-table--sort-header > op-action-menu > action-menu
+.table-header-cell--content > op-action-menu,
+.table-header-cell--content > op-action-menu > action-menu
   display: flex
   flex: 1 1 auto
   min-width: 0
 
 // The menu is anchored to the header cell, and Primer's `anchored-position`
 // offers no anchor offset below 4px, so the gap is pulled back here.
-.generic-table--sort-header > op-action-menu > action-menu > anchored-position
+.table-header-cell--content > op-action-menu > action-menu > anchored-position
   margin-top: calc(-1 * var(--base-size-4))
 
 .wp-table--column-menu-button
-  display: inline-flex
-  flex: 1 1 auto
-  align-items: center
   gap: var(--base-size-4)
-  min-width: 0
-  max-width: 100%
-  padding: 0
   border: 0
   background: none
   font: inherit
@@ -225,7 +222,7 @@ html:not(.-browser-mobile)
   align-self: center
   margin-inline-start: var(--base-size-8)
 
-  .generic-table--sort-header > &
+  .table-header-cell--content > &
     margin-inline-start: var(--base-size-12)
 
 .wp-table--column-menu-indicator
