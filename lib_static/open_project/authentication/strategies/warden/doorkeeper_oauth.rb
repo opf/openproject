@@ -37,6 +37,7 @@ module OpenProject
           include FailWithHeader
 
           GRANTED_SCOPES_ENV_KEY = "openproject.authentication.oauth_scopes"
+          USER_APPLICATION_ID_ENV_KEY = "openproject.authentication.oauth_user_application_id"
 
           # The strategy is supposed to handle bearer tokens that are not JWT.
           # These tokens are issued by OpenProject
@@ -78,11 +79,18 @@ module OpenProject
             # ServiceAccount is found explicitly because ServiceAccount is builtin, but User.active excludes builtin entities.
             user = id && User.active.where(id:).or(ServiceAccount.where(id:, status: ServiceAccount.statuses[:active])).first
             if user
-              env[GRANTED_SCOPES_ENV_KEY] = access_token.scopes.to_a
+              record_provenance(user, access_token)
               success!(user)
             else
               fail_with_header!(error: "invalid_token")
             end
+          end
+
+          def record_provenance(user, access_token)
+            env[GRANTED_SCOPES_ENV_KEY] = access_token.scopes.to_a
+            return if access_token.resource_owner_id.nil? || user.is_a?(ServiceAccount)
+
+            env[USER_APPLICATION_ID_ENV_KEY] = access_token.application_id
           end
 
           def decorated_request

@@ -762,6 +762,12 @@ Redmine::MenuManager.map :admin_menu do |menu|
             icon: :"git-compare",
             caption: :label_integrations
 
+  menu.push :status_reporting_connections,
+            { controller: "/admin/status_reporting_connections", action: "index" },
+            if: ->(_) { User.current.admin? },
+            parent: :admin_integrations,
+            caption: :"status_reporting.connections.title"
+
   menu.push :plugins,
             { controller: "/admin", action: "plugins" },
             if: ->(_) { User.current.admin? },
@@ -841,6 +847,17 @@ Redmine::MenuManager.map :project_menu do |menu|
             partial: "work_packages/menus/menu",
             last: true,
             caption: :label_all_open_wps
+
+  menu.push :status_reporting,
+            ->(project) { Rails.application.routes.url_helpers.project_status_reporting_path(project) },
+            caption: :project_module_status_reporting,
+            after: :work_packages,
+            icon: "checklist",
+            skip_permissions_check: true,
+            if: ->(project) {
+              project.module_enabled?(:status_reporting) &&
+                User.current.allowed_in_project?(:view_work_packages, project)
+            }
 
   menu.push :news,
             { controller: "/news", action: "index" },

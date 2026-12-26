@@ -274,7 +274,26 @@ class WorkPackage < ApplicationRecord
   # Return true if the work_package's status is_readonly
   # Careful not to use +readonly?+ which is AR internals!
   def readonly_status?
-    status.present? && status.is_readonly?
+    sent_status_report? || (status.present? && status.is_readonly?)
+  end
+
+  def status_report?
+    type&.status_report? || false
+  end
+
+  def sent_status_report?
+    status_report? && StatusReporting::Workflow.sent?(status)
+  end
+
+  def sent_status_report_in_database?
+    return false if new_record?
+    return sent_status_report? unless type_id_changed? || status_id_changed?
+
+    type_before = type_id_changed? ? Type.find_by(id: type_id_in_database) : type
+    return false unless type_before&.status_report?
+
+    status_before = status_id_changed? ? Status.find_by(id: status_id_in_database) : status
+    StatusReporting::Workflow.sent?(status_before)
   end
 
   # Returns true if the work_package is overdue

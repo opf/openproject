@@ -90,6 +90,8 @@ module API
 
         link :delete,
              cache_if: -> { current_user.allowed_in_project?(:delete_work_packages, represented.project) } do
+          next if represented.sent_status_report?
+
           {
             href: api_v3_paths.work_package(represented.id),
             method: :delete
@@ -98,7 +100,7 @@ module API
 
         link :move,
              cache_if: -> { current_user.allowed_in_project?(:move_work_packages, represented.project) } do
-          next if represented.new_record?
+          next if represented.new_record? || represented.sent_status_report?
 
           {
             href: new_work_package_move_path(represented),
@@ -148,6 +150,17 @@ module API
             href: generate_pdf_dialog_work_package_path(id: represented.id),
             type: "text/vnd.turbo-stream.html",
             title: "Generate PDF"
+          }
+        end
+
+        link :download_status_json do
+          next if represented.new_record? || !export_work_packages_allowed?
+          next unless WorkPackage::Exports::StatusReportData.enabled_for?(represented)
+
+          {
+            href: status_report_json_work_package_path(id: represented.id),
+            type: "application/json",
+            title: I18n.t("js.button_download_status_json")
           }
         end
 
@@ -268,6 +281,8 @@ module API
 
         link :addRelation,
              cache_if: -> { current_user.allowed_in_work_package?(:manage_work_package_relations, represented) } do
+          next if represented.sent_status_report?
+
           {
             href: api_v3_paths.work_package_relations(represented.id),
             method: :post,
@@ -486,9 +501,9 @@ module API
         property :readonly,
                  writable: false,
                  render_nil: false,
-                 if: ->(*) { ::Status.can_readonly? },
+                 if: ->(represented:, **) { ::Status.can_readonly? || represented.status_report? },
                  getter: ->(*) do
-                   status_id && status.is_readonly?
+                   status_id && readonly_status?
                  end
 
         property :has_project_attributes,

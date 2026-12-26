@@ -32,6 +32,12 @@ class OAuthClient < ApplicationRecord
   has_many :remote_identities, as: :auth_source, dependent: :destroy
   has_many :oauth_client_tokens, dependent: :destroy
 
+  def client_secret
+    return integration&.client_secret if integration_type == "StatusReporting::Connection"
+
+    super
+  end
+
   def redirect_uri
     File.join(Rails.application.root_url, "oauth_clients", client_id, "callback")
   end

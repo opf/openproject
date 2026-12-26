@@ -29,6 +29,7 @@
 
 module WorkPackageTypes
   class DeleteContract < BaseContract
+    validate :not_built_in
     validate :no_work_packages_with_this_type
 
     protected
@@ -38,6 +39,10 @@ module WorkPackageTypes
     end
 
     private
+
+    def not_built_in
+      errors.add(:base, :built_in_type) if model.status_report?
+    end
 
     def no_work_packages_with_this_type
       errors.add(:base, :in_use_by_work_packages) if model.work_packages.exists?

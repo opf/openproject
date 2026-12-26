@@ -73,7 +73,7 @@ RSpec.describe Automations::UpdateWorkPackageService do
 
     allow(WorkPackages::UpdateService)
       .to receive(:new)
-      .with(user:, model: work_package)
+      .with(user:, model: work_package, contract_options: {})
       .and_return(wp_service_instance)
 
     allow(wp_service_instance)

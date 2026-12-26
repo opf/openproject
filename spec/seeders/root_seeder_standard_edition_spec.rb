@@ -59,8 +59,8 @@ RSpec.describe RootSeeder,
 
     it "creates the demo data" do # rubocop:disable RSpec/MultipleExpectations
       expect(Project.count).to eq 2
-      expect(EnabledModule.count).to eq 17
-      expect(WorkPackage.count).to eq 37
+      expect(EnabledModule.count).to eq 18
+      expect(WorkPackage.count).to eq 38
       expect(Wiki.count).to eq 2
       expect(Query.having_views.count).to eq 8
       expect(View.where(type: "work_packages_table").count).to eq 5
@@ -82,6 +82,16 @@ RSpec.describe RootSeeder,
       expected_variants = %i[default_type_task default_type_milestone default_type_summary_task]
         .map { root_seeder.seed_data.find_reference(it).default_variant }
       expect(TypeVariant.enabled_in_new_projects).to match_array(expected_variants)
+    end
+
+    it "seeds a draft status report with a native reporter and reporting period" do
+      project = root_seeder.seed_data.find_reference(:demo_project)
+      report = project.work_packages.find_by!(type: Type.status_report)
+
+      expect(project.enabled_module_names).to include("status_reporting")
+      expect(report.status).to eq(StatusReporting::Workflow.draft)
+      expect(report.reporter).to eq(root_seeder.admin_user)
+      expect(report.start_date).to be < report.due_date
     end
 
     it "dates the versions like their release milestones" do
@@ -225,9 +235,9 @@ RSpec.describe RootSeeder,
     include_examples "it creates records", model: ProjectRole, expected_count: 5
     include_examples "it creates records", model: ProjectQueryRole, expected_count: 2
     include_examples "it creates records", model: IssuePriority, expected_count: 4
-    include_examples "it creates records", model: Status, expected_count: 14
+    include_examples "it creates records", model: Status, expected_count: 17
     include_examples "it creates records", model: TimeEntryActivity, expected_count: 6
-    include_examples "it creates records", model: Workflows::StatusTransition, expected_count: 1758
+    include_examples "it creates records", model: Workflows::StatusTransition, expected_count: 1768
     include_examples "it creates records", model: RecurringMeeting, expected_count: 1
     include_examples "it creates records", model: AI::TextAction, expected_count: 11
     include_examples "it is compatible with the automatic scheduling mode"
@@ -396,7 +406,7 @@ RSpec.describe RootSeeder,
 
       it "does not create additional data and does not raise any errors" do # rubocop:disable RSpec/MultipleExpectations
         expect(Project.count).to eq 2
-        expect(WorkPackage.count).to eq 37
+        expect(WorkPackage.count).to eq 38
         expect(Wiki.count).to eq 2
         expect(Query.having_views.count).to eq 8
         expect(View.where(type: "work_packages_table").count).to eq 5
@@ -426,7 +436,7 @@ RSpec.describe RootSeeder,
 
       it "does not create additional data and does not raise any errors" do
         expect(Project.count).to eq 2
-        expect(WorkPackage.count).to eq 37
+        expect(WorkPackage.count).to eq 38
         expect(Wiki.count).to eq 2
       end
     end
@@ -542,7 +552,7 @@ RSpec.describe RootSeeder,
     end
 
     it "creates 5 additional work packages for development" do
-      expect(WorkPackage.count).to eq 42
+      expect(WorkPackage.count).to eq 43
     end
 
     it "creates 1 project with custom fields" do
@@ -573,7 +583,7 @@ RSpec.describe RootSeeder,
 
     it "seeds without any errors, but locks the admin user", :aggregate_failures do
       expect(Project.count).to eq 2
-      expect(WorkPackage.count).to eq 37
+      expect(WorkPackage.count).to eq 38
       expect(root_seeder.admin_user).to be_locked
     end
   end

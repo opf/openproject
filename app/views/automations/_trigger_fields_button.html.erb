@@ -26,13 +26,18 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<div class="form--field -required">
-  <%= styled_label_tag "automation_triggers_attributes_0_options_button_label", t("automations.triggers.button.button_label"), class: "-top" %>
-  <div class="form--field-container">
-    <%= styled_text_field_tag "automation[triggers_attributes][0][options][button_label]",
-                              trigger.button_label || @automation.name,
-                              id: "automation_triggers_attributes_0_options_button_label",
-                              container_class: "-middle",
-                              required: true %>
+<%= tag.fieldset class: "border-0 p-0 m-0",
+                 hidden: !active,
+                 disabled: !active,
+                 data: { "show-when-value-selected-target": "effect", target_name: "trigger", value: button_type } do %>
+  <div class="form--field -required">
+    <%= styled_label_tag "automation_triggers_attributes_0_options_button_label", t("automations.triggers.button.button_label"), class: "-top" %>
+    <div class="form--field-container">
+      <%= styled_text_field_tag "automation[triggers_attributes][0][options][button_label]",
+                                button_label || @automation.name,
+                                id: "automation_triggers_attributes_0_options_button_label",
+                                container_class: "-middle",
+                                required: true %>
+    </div>
   </div>
-</div>
+<% end %>

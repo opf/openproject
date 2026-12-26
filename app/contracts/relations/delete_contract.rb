@@ -39,6 +39,9 @@ module Relations
       unless authorized?
         errors.add :base, :error_not_deletable
       end
+      if model.from&.sent_status_report? || model.to&.sent_status_report?
+        errors.add :base, :readonly_status
+      end
     end
   end
 end

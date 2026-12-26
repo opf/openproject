@@ -43,8 +43,17 @@ class EnabledModule < ApplicationRecord
     if name == "repository" && project&.repository.nil? && Setting.repositories_automatic_managed_vendor.present?
       create_managed_repository
     end
+    assign_status_report_type if name == "status_reporting"
 
     OpenProject::Notifications.send(OpenProject::Events::MODULE_ENABLED, enabled_module: self)
+  end
+
+  def assign_status_report_type
+    type = Type.status_report
+    return unless type
+    return if project.project_types.any? { |assignment| assignment.type_id == type.id }
+
+    project.project_types.create!(type:)
   end
 
   def create_managed_repository
