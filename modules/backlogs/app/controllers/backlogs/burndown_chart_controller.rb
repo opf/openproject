@@ -31,6 +31,8 @@ module Backlogs
   class BurndownChartController < BaseController
     menu_item :backlogs
 
+    before_action :deny_leftover_sprint
+
     def show
       @timeframe = ::Sprints::Timeframe.new(@sprint, zone: current_user.time_zone)
 

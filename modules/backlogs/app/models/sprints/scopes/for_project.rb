@@ -32,12 +32,15 @@ module Sprints::Scopes::ForProject
 
   class_methods do
     def for_project(project)
+      native_to_sprint_source(project).or(with_work_packages_in(project))
+    end
+
+    def with_work_packages_in(project)
       # Ideally the project.work_packages scope would be used, but unfortunately
       # it has some extra includes that are not necessary in this case.
       from_work_packages = WorkPackage.where(project:).where.not(sprint_id: nil)
 
-      native_to_sprint_source(project)
-        .or(where(id: from_work_packages.select(:sprint_id)))
+      where(id: from_work_packages.select(:sprint_id))
     end
   end
 end

@@ -128,6 +128,18 @@ RSpec.describe Backlogs::Sprints::FinishService do
       end
     end
 
+    context "when specifying a target sprint that does not exist" do
+      let(:call_params) { { unfinished_action: "move_to_sprint", move_to_sprint_id: Sprint.maximum(:id).to_i + 1 } }
+
+      it "fails because of the target only and leaves the sprint active", :aggregate_failures do
+        expect(result).not_to be_success
+        expect(result.includes_error?(:base, :invalid_target)).to be true
+        expect(result.includes_error?(:base, :unfinished_work_packages)).to be false
+        expect(sprint.reload).to be_active
+        expect(open_wp.reload).to have_attributes(sprint:)
+      end
+    end
+
     context "when specifying a target sprint not shared with the project" do
       let(:other_project) { create(:project, enabled_module_names: %w[backlogs work_package_tracking]) }
       let(:target_sprint) { create(:sprint, :in_planning, project: other_project) }

@@ -87,14 +87,17 @@ module OpenProject::Backlogs
                    dependencies: %i[view_sprints manage_board_views manage_sprint_items]
 
         permission :manage_sprint_items,
-                   { "backlogs/work_packages": %i[
-                     move
-                     move_collection
-                     move_to_sprint_dialog
-                     move_to_bucket_dialog
-                     add_existing_dialog
-                     add_existing
-                   ] },
+                   {
+                     "backlogs/work_packages": %i[
+                       move
+                       move_collection
+                       move_to_sprint_dialog
+                       move_to_bucket_dialog
+                       add_existing_dialog
+                       add_existing
+                     ],
+                     "backlogs/sprints": %i[resolve_dialog resolve]
+                   },
                    permissible_on: :project,
                    require: :member,
                    dependencies: %i[view_sprints edit_work_packages]
@@ -154,6 +157,7 @@ module OpenProject::Backlogs
     patch_with_namespace :Projects, :CopyService
     patch_with_namespace :Projects, :SetAttributesService
     patch_with_namespace :WorkPackages, :SetAttributesService
+    patch_with_namespace :WorkPackages, :CopyService
     patch_with_namespace :WorkPackages, :BaseContract
     patch_with_namespace :WorkPackages, :UpdateContract
     patch_with_namespace :Projects, :Copy, :WorkPackagesDependentService

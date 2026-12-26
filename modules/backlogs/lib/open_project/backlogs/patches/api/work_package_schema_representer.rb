@@ -59,8 +59,9 @@ module OpenProject::Backlogs
                                      },
                                      href_callback: ->(*) {
                                        filters = CGI.escape(JSON.dump(
-                                                              [{ status: { operator: "!",
-                                                                           values: [Sprint.statuses["completed"]] } }]
+                                                              [{ assignableToWorkspace: {
+                                                                operator: "=", values: [represented.project_id.to_s]
+                                                              } }]
                                                             ))
                                        query = "filters=#{filters}&pageSize=-1"
 

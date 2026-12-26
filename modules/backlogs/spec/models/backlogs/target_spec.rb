@@ -194,6 +194,13 @@ RSpec.describe Backlogs::Target do
     it "returns nil for a nonexistent id" do
       expect(described_class::SprintId[Sprint.maximum(:id).to_i + 1].container_for(project)).to be_nil
     end
+
+    it "returns nil for a leftover sprint" do
+      leftover_sprint = create(:sprint, project: create(:project))
+      create(:work_package, project:, sprint: leftover_sprint)
+
+      expect(described_class::SprintId[leftover_sprint.id].container_for(project)).to be_nil
+    end
   end
 
   describe ".from_list" do

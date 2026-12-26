@@ -37,12 +37,13 @@ See COPYRIGHT and LICENSE files for more details.
           list_type:,
           list_id: sprint.id,
           name: sprint.name,
-          accepted_type: "work_package",
+          accepted_type: leftover? ? nil : "work_package",
           drop_position: "start"
         },
         params: backlog_filter_params,
         current_user:,
-        test_selector: "sprint-#{sprint.id}"
+        test_selector: "sprint-#{sprint.id}",
+        **list_border_arguments
       )
     ) do |list|
   %>
@@ -57,7 +58,14 @@ See COPYRIGHT and LICENSE files for more details.
         <% end %>
 
         <%= render(Primer::Alpha::Stack.new(direction: :horizontal, align: :center)) do %>
-          <%= render(Backlogs::SprintStatusLabelComponent.new(sprint:)) %>
+          <%= render(Primer::Box.new(classes: "op-sprint-component--status-labels")) do %>
+            <% if leftover? %>
+              <%= render(Primer::Beta::Label.new(id: conflict_label_id, scheme: :attention, bg: :attention, size: :medium)) do %>
+                <%= t(".label_in_conflict") %>
+              <% end %>
+            <% end %>
+            <%= render(Backlogs::SprintStatusLabelComponent.new(sprint:)) %>
+          <% end %>
 
           <% if show_velocity? %>
             <%= render(Primer::Beta::Text.new(classes: "velocity", aria: { live: "polite" })) do %>
@@ -74,6 +82,7 @@ See COPYRIGHT and LICENSE files for more details.
         <% end %>
       <% end %>
 
+      <% unless leftover? %>
       <%
         if show_start_sprint_action?
           header.with_action_button(**start_sprint_button_arguments) do |button|
@@ -142,13 +151,23 @@ See COPYRIGHT and LICENSE files for more details.
           end
         end
       %>
+      <% end %>
+
+      <% if show_resolve_conflict_action? %>
+        <%
+          header.with_action_button(**resolve_conflict_button_arguments) do |button|
+            button.with_leading_visual_icon(icon: :alert)
+            t(".label_resolve_conflict")
+          end
+        %>
+      <% end %>
     <% end %>
 
     <%
       list.with_empty_state(
         title: backlog_filters.filtered? ? t("backlogs.blankslate_filtered_title") : t(".blankslate_title", name: sprint.name),
         description: backlog_filters.filtered? ? nil : t(".blankslate_description"),
-        drop_target_label: t(".drop_zone_label")
+        drop_target_label: leftover? ? nil : t(".drop_zone_label")
       )
     %>
   <% end %>

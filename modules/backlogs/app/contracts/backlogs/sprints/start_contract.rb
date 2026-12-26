@@ -81,7 +81,7 @@ module Backlogs::Sprints
     end
 
     def validate_only_one_active_sprint
-      return if Sprint.for_project(model.project).active.where.not(id: model.id).none?
+      return if Sprint.native_to_sprint_source(model.project).active.where.not(id: model.id).none?
 
       errors.add :status, :only_one_active_sprint_allowed
     end

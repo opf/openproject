@@ -675,6 +675,45 @@ describe('Sortable lists item controller', () => {
     })).toBe(true);
   });
 
+  it('accepts a same-type drop while its list accepts that type', () => {
+    const root = document.createElement('div');
+    const list = document.createElement('div');
+    list.setAttribute('data-controller', 'sortable-lists--list');
+    list.setAttribute('data-sortable-lists--list-accepted-type-value', 'item');
+    const targetElement = document.createElement('article');
+    list.append(targetElement);
+
+    connectedControllerFor(targetElement, { root: fakeRoot(root) });
+
+    expect(vi.mocked(dropTargetForElements).mock.lastCall?.[0].canDrop?.({
+      element: targetElement,
+      input: {} as never,
+      source: {
+        data: sortableDragSourceData({ type: 'item', itemId: '456', rootElement: root }),
+        element: document.createElement('article'),
+      } as never,
+    })).toBe(true);
+  });
+
+  it('does not accept a drop while its list is display-only', () => {
+    const root = document.createElement('div');
+    const list = document.createElement('div');
+    list.setAttribute('data-controller', 'sortable-lists--list');
+    const targetElement = document.createElement('article');
+    list.append(targetElement);
+
+    connectedControllerFor(targetElement, { root: fakeRoot(root) });
+
+    expect(vi.mocked(dropTargetForElements).mock.lastCall?.[0].canDrop?.({
+      element: targetElement,
+      input: {} as never,
+      source: {
+        data: sortableDragSourceData({ type: 'item', itemId: '456', rootElement: root }),
+        element: document.createElement('article'),
+      } as never,
+    })).toBe(false);
+  });
+
   // A pinned drag may only land in the lists its payload permits. Rows of one
   // keep accepting it (within-list reorder), rows of any other refuse it, and
   // an empty set leaves nothing it may land on.

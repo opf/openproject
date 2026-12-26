@@ -65,6 +65,20 @@ RSpec.describe SprintNeighbors do
     end
   end
 
+  context "with a leftover sprint between two sprints of the project" do
+    let(:sprint) { active_sprint }
+
+    before do
+      leftover_sprint = create(:sprint, :active, project: create(:project), name: "Leftover",
+                                                 start_date: 5.days.ago, finish_date: 2.days.from_now)
+      create(:work_package, project:, sprint: leftover_sprint)
+    end
+
+    it "skips the leftover sprint" do
+      expect(neighbors.previous_sprint).to eq(recent_sprint)
+    end
+  end
+
   context "for the earliest sprint" do
     let(:sprint) { oldest_sprint }
 
