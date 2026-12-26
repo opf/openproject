@@ -108,7 +108,7 @@ RSpec.describe "SquashTM project settings",
       it "still lists the page in the project settings menu" do
         subject
 
-        expect(page).to have_css("#menu-sidebar .selected", text: "SquashTM")
+        expect(page.find_by_id("menu-sidebar")).to have_link("SquashTM", current: "page")
       end
     end
 

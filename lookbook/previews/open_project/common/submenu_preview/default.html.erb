@@ -1,25 +1,25 @@
 <% sidebar_menu_items =
      [
-       OpenProject::Menu::MenuGroup.new(
+       OpenProject::Menu::SubmenuGroup.new(
          header: nil,
          children: [
-           OpenProject::Menu::MenuItem.new(title: "Global query", href: "", selected: true),
-           OpenProject::Menu::MenuItem.new(title: "A second query", href: "", selected: false)
+           OpenProject::Menu::SubmenuItem.new(title: "Global query", href: "", selected: true),
+           OpenProject::Menu::SubmenuItem.new(title: "A second query", href: "", selected: false)
          ]
        ),
-       OpenProject::Menu::MenuGroup.new(
+       OpenProject::Menu::SubmenuGroup.new(
          header: "Favorite",
          children: [
-           OpenProject::Menu::MenuItem.new(title: "Very important version", href: "", selected: false),
-           OpenProject::Menu::MenuItem.new(title: "A baseline view", href: "", selected: true)
+           OpenProject::Menu::SubmenuItem.new(title: "Very important version", href: "", selected: false),
+           OpenProject::Menu::SubmenuItem.new(title: "A baseline view", href: "", selected: true)
          ]
        ),
-       OpenProject::Menu::MenuGroup.new(
+       OpenProject::Menu::SubmenuGroup.new(
          header: "Private",
          children: [
-           OpenProject::Menu::MenuItem.new(title: "My query", href: "", selected: false),
-           OpenProject::Menu::MenuItem.new(title: "An awesome query", href: "", selected: false),
-           OpenProject::Menu::MenuItem.new(title: "A third query", href: "", selected: false)
+           OpenProject::Menu::SubmenuItem.new(title: "My query", href: "", selected: false),
+           OpenProject::Menu::SubmenuItem.new(title: "An awesome query", href: "", selected: false),
+           OpenProject::Menu::SubmenuItem.new(title: "A third query", href: "", selected: false)
          ]
        )
      ] %>

@@ -60,10 +60,8 @@ module Pages
     end
 
     def expect_menu_item(text, selected: false)
-      if selected
-        expect(page).to have_css(".op-submenu--item-action.selected", text:)
-      else
-        expect(page).to have_css(".op-submenu--item-action", text:)
+      Components::Submenu.new.within_submenu do
+        expect(page).to have_link(text, current: selected ? "page" : nil, exact_text: text)
       end
     end
 

@@ -48,11 +48,11 @@ module Notifications
 
     def menu_items
       [
-        OpenProject::Menu::MenuGroup.new(header: nil, children: [inbox_menu]),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("notifications.menu.by_reason"),
-                                         children: reason_filters),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("notifications.menu.by_project"),
-                                         children: project_filters)
+        OpenProject::Menu::SubmenuGroup.new(header: nil, children: [inbox_menu]),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("notifications.menu.by_reason"),
+                                            children: reason_filters),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("notifications.menu.by_project"),
+                                            children: project_filters)
       ]
     end
 

@@ -110,7 +110,7 @@ RSpec.describe "random password generation", :js do
       wait_for_network_idle
 
       visit my_account_path
-      expect(page).to have_css(".account-menu-item.selected")
+      expect(page).to have_link("Account", current: "page")
     end
 
     it "can configure and enforce password rules" do

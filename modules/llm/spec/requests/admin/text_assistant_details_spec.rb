@@ -57,8 +57,11 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     it "shows the model, the thinking effort and the default temperature above the actions" do
       get admin_text_actions_path
 
-      details = response.body.index(I18n.t("admin.text_actions.index.assistant_details_title"))
-      expect(details).to be < response.body.index(I18n.t("admin.text_actions.index.section_title"))
+      content = page.find_by_id("content")
+      details_title = I18n.t("admin.text_actions.index.assistant_details_title")
+      expect(content).to have_heading(details_title, level: 2)
+      expect(content.find(:heading, details_title, level: 2))
+        .to have_xpath("following::h2", exact_text: I18n.t("admin.text_actions.index.section_title"))
       expect(page).to have_css("form[action='#{text_assistant_path}'] " \
                                "opce-autocompleter[data-input-name='\"llm_feature_binding[provider_id]\"']")
       expect(page).to have_select("llm_feature_binding[ai_text_assistant_thinking]", options: %w[Off Low High])

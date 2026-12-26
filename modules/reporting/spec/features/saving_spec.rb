@@ -49,10 +49,12 @@ RSpec.describe "Cost report saving", :js do
 
     report_page.save as: "Testreport"
 
-    # Check if the category is displayed
-    expect(page).to have_css(".op-submenu--title", text: I18n.t(:label_private_report_plural))
-    # Check if the new report is displayed
-    expect(page).to have_css(".op-submenu--item-title", text: "Testreport")
+    within(:role, "group", accessible_name: "Submenu") do
+      # Check if the category is displayed
+      expect(page).to have_button("Private cost reports")
+      # Check if the new report is displayed
+      expect(page).to have_link("Testreport")
+    end
 
     report_page.expect_column_element "Work package"
     report_page.expect_row_element "Project"
@@ -66,10 +68,12 @@ RSpec.describe "Cost report saving", :js do
 
     report_page.save as: "Public report", public: true
 
-    # Check if the category is displayed
-    expect(page).to have_css(".op-submenu--title", text: I18n.t(:label_public_report_plural))
-    # Check if the new report is displayed
-    expect(page).to have_css(".op-submenu--item-title", text: "Public report")
+    within(:role, "group", accessible_name: "Submenu") do
+      # Check if the category is displayed
+      expect(page).to have_button("Public cost reports")
+      # Check if the new report is displayed
+      expect(page).to have_link("Public report")
+    end
 
     report_page.expect_column_element "Work package"
     report_page.expect_row_element "Project"

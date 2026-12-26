@@ -36,7 +36,7 @@ module Pages
 
     def expect_global_menu_item_selected
       within "#main-menu" do
-        expect(page).to have_css(".selected", text: "Boards")
+        expect(page).to have_link("Boards", current: "page")
       end
     end
   end
