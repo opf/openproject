@@ -86,8 +86,9 @@ class SemanticIndex < ApplicationRecord
   def prefill_from_model(previous:)
     self.context_token_length = prefilled(context_token_length, llm_model&.context_window,
                                           previous&.context_window)
-    self.embedding_vector_dimensions = prefilled(embedding_vector_dimensions, llm_model&.dimensions,
-                                                 previous&.dimensions)
+    self.embedding_vector_dimensions = prefilled(embedding_vector_dimensions,
+                                                 prefillable_dimensions(llm_model),
+                                                 prefillable_dimensions(previous))
     adopt_custom_dimensions_support if llm_model
   end
 
@@ -126,6 +127,13 @@ class SemanticIndex < ApplicationRecord
   def index_jobs = GoodJob::Job.where(concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(id))
 
   private
+
+  def prefillable_dimensions(model)
+    dimensions = model&.dimensions
+    return dimensions if dimensions.nil? || model.custom_dimensions_state == "unsupported"
+
+    [dimensions, WorkPackageEmbedding::DIMENSIONS].min
+  end
 
   def prefilled(current, from_model, from_previous_model)
     current.blank? || current == from_previous_model.to_i ? from_model : current
