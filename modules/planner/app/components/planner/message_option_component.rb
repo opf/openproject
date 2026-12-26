@@ -39,10 +39,11 @@ module Planner
       @checked_icon = checked_icon
       @label = label
       @test_selector = test_selector
+      @id = "planner-message-option-#{icon}"
     end
 
     private
 
-    attr_reader :name, :icon, :checked_icon, :label, :test_selector
+    attr_reader :name, :icon, :checked_icon, :label, :test_selector, :id
   end
 end
