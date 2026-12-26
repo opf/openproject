@@ -1832,6 +1832,8 @@ en:
             title: "Create custom fields"
           JiraCreateLabelsJob:
             title: "Create labels"
+          JiraCreateMigrationJournalsJob:
+            title: "Create work package migration journals for '%{jira_project_name}'"
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: "Create parent-child relations for '%{jira_project_name}'"
           JiraCreatePrioritiesJob:
@@ -2098,10 +2100,15 @@ en:
               title: "Create relations"
             "11":
               rest_line_text:
+                one: "Creating work package migration journals for %{count} more project"
+                other: "Creating work package migration journals for %{count} more projects"
+              title: "Create work package migration journals"
+            "12":
+              rest_line_text:
                 one: "Creating time entries for %{count} more project"
                 other: "Creating time entries for %{count} more projects"
               title: "Create time entries"
-            "12":
+            "13":
               rest_line_text:
                 one: "Downloading attachments for %{count} more project"
                 other: "Downloading attachments for %{count} more projects"

@@ -103,15 +103,19 @@ module Import
         return
       end
 
-      Rails.logger.debug { "Setting parent of #{child_wp.id} to #{parent_wp.id}" }
-      call = preserving_updated_at(child_wp, parent_wp) do
-        WorkPackages::UpdateService
-          .new(user: User.system, model: child_wp, contract_class: EmptyContract)
-          .with_state(bulk_duplicate_in_progress: true)
-          .call(parent_id: parent_wp.id)
-      end
+      return if child_wp.parent_id == parent_wp.id
 
-      raise call.message if call.failure?
+      Rails.logger.debug { "Setting parent of #{child_wp.id} to #{parent_wp.id}" }
+
+      preserving_updated_at(child_wp, parent_wp) do
+        Journal::SilentUpdateConfiguration.with(:all_snapshots) do
+          call = WorkPackages::UpdateService
+            .new(user: User.system, model: child_wp, contract_class: EmptyContract)
+            .call(parent_id: parent_wp.id)
+
+          raise call.message if call.failure?
+        end
+      end
     end
 
     def preserving_updated_at(*work_packages)

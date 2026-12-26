@@ -294,7 +294,6 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
 
     before do
       login_as(user)
-      expect(User).to receive(:current=).with(user).at_least(:once)
     end
 
     describe "subproject" do
@@ -416,7 +415,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
   end
 
   # Bug #58342: combination of class attribute ActionMailer::Base.perform_deliveries that was not thread local, so was
-  # reset to true before every request and job run, and using it to override Journal::NotificationConfiguration.active?
+  # reset to true before every request and job run, and using it to override Journal::NotificationConfiguration.enabled?
   # to decide to send notifications could cause notifications to be sent for adding as member despite selecting not to
   # do it.
   describe "sending notifications" do

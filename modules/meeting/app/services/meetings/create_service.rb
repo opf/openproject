@@ -37,7 +37,7 @@ module Meetings
       # Skip post creation steps for one-time templates
       return call if meeting.onetime_template?
 
-      if call.success? && Journal::NotificationConfiguration.active? && meeting.send_emails?
+      if call.success? && Journal::NotificationConfiguration.enabled? && meeting.send_emails?
         meeting.participants.where(invited: true).find_each do |participant|
           MeetingMailer
             .invited(meeting, participant.user, User.current)

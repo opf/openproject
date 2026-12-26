@@ -52,6 +52,24 @@ RSpec.describe Admin::Import::Jira::ImportRuns::BatchStatusComponent, type: :com
     end
   end
 
+  describe "STAGES" do
+    it "has 13 stages" do
+      expect(described_class::STAGES.size).to eq(13)
+    end
+
+    it "includes the history stage for migration journals" do
+      history_stage = described_class::STAGES.find { |s| s[:icon] == :history }
+
+      expect(history_stage).to eq({ number: 11, icon: :history })
+    end
+
+    it "has consecutive stage numbers from 1 to 13" do
+      numbers = described_class::STAGES.pluck(:number)
+
+      expect(numbers).to eq((1..13).to_a)
+    end
+  end
+
   describe "line for the remaining projects of a running stage" do
     let(:stage) { 8 }
     let(:shown_jobs_projects) { [10, 11, 12, 13] } # 4 jobs running jobs are shown in full detail

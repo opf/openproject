@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -34,7 +36,7 @@ class Services::CreateWatcher
   end
 
   def run(send_notifications: nil, success: ->(*) {}, failure: ->(*) {})
-    send_notifications = Journal::NotificationConfiguration.active? if send_notifications.nil?
+    send_notifications = Journal::NotificationConfiguration.enabled? if send_notifications.nil?
     if @work_package.watcher_users.include?(@user)
       success.(created: false)
     elsif @watcher.valid?
