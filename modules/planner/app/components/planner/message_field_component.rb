@@ -55,17 +55,22 @@ module Planner
 
     def wrapper_data
       {
-        controller: "planner--mentions planner--message-tools",
-        "planner--mentions-url-value": mentionables_path
+        controller: "planner--message-editor",
+        "planner--message-editor-name-value": name,
+        "planner--message-editor-label-value": label,
+        "planner--message-editor-people-url-value": mentionables_path,
+        "planner--message-editor-open-project-url-value": root_url,
+        "planner--message-editor-stylesheets-value": stylesheets.to_json,
+        "planner--message-editor-mentions-value": mentions?,
+        "planner--message-editor-autofocus-value": autofocus
       }
     end
 
-    def textarea_data
-      { "planner--mentions-target": "input", "planner--message-tools-target": "input" }
-    end
+    # The editor is in a shadow root, which the styles of the page don't reach.
+    def stylesheets = %w[blocknote.css styles.css].map { helpers.raw_variable_asset_path(it) }
 
     def tool_arguments(icon, label, action)
-      { icon:, scheme: :invisible, size: :small, aria: { label: }, data: { action: "planner--#{action}" },
+      { icon:, scheme: :invisible, size: :small, aria: { label: }, data: { action: "planner--message-editor##{action}" },
         test_selector: "planner-message-#{icon}" }
     end
   end

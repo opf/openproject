@@ -48,7 +48,8 @@ module Planner
     def latest_message
       return unless messages.many?
 
-      helpers.strip_tags(helpers.format_text(messages.last.text, object: discussion.work_package)).squish.truncate(140)
+      text = helpers.format_text(messages.last.text, object: discussion.work_package, render_mode: :external_text)
+      helpers.strip_tags(text).squish.truncate(140)
     end
   end
 end

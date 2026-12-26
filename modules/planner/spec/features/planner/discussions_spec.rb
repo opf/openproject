@@ -50,6 +50,9 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
 
   current_user { user }
 
+  # Requests share the user here, and with it what one of them remembers while another creates My space.
+  before { Planner::ProjectService.new(user).call }
+
   def select_text(container, text)
     expect(page).to have_css(container, text:, wait: 20)
 
@@ -73,10 +76,15 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
     JS
   end
 
+  # Capybara can't look for fields in a shadow root.
+  def message_field(label)
+    page.find(".planner-message-field--editor").shadow_root.find("[contenteditable='true'][aria-label='#{label}']", wait: 20)
+  end
+
   def start_thread(message, *options)
     page.find_test_selector("planner-create-discussion").click
     within_test_selector("planner-discussion-composer") do
-      fill_in "Start a thread", with: message
+      message_field("Start a thread").send_keys(message)
       options.each { page.find_test_selector(it).click }
       page.find_test_selector("planner-discussion-save").click
     end
@@ -107,7 +115,7 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
     expect(page).to have_css("#{description} .planner-discussion-marker[data-open]")
     within_test_selector("planner-discussion-panel") do
       expect(page).to have_css(".op-uc-container", text: "Ask Maya")
-      fill_in "Reply", with: "She is away until Monday"
+      message_field("Reply").send_keys("She is away until Monday")
       page.find_test_selector("planner-discussion-send").click
       expect(page).to have_css(".op-uc-container", text: "She is away until Monday")
 
@@ -172,7 +180,7 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
 
       page.find(marker).click
       expect(page).to have_css(panel, text: "Only you can see this.")
-      expect(page).to have_no_field("Reply")
+      expect(page).to have_no_css(".planner-message-field--editor", visible: :visible)
       page.find_test_selector("planner-text-todo-edit").click
       within("#planner-edit-todo-dialog") do
         fill_in "To-do", with: "Ask Rosanna"
@@ -290,6 +298,74 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
     expect(journal.reload.notes).to eq("Hello! Please check the costs before Friday.")
   end
 
+  it "formats messages and links work packages in them", :aggregate_failures do
+    linked = create(:work_package, project: team_project, subject: "Book the venue")
+    visit project_work_package_path(team_project, work_package, "activity")
+    select_text(description, "launch date is missing")
+    page.find_test_selector("planner-create-discussion").click
+
+    within_test_selector("planner-discussion-composer") do
+      expect(page).to have_no_test_selector("planner-message-smiley")
+      field = message_field("Start a thread")
+      field.send_keys("Blocked by ##venue")
+      page.find(".planner-message-field--editor").shadow_root.find("[role='option']", text: "Book the venue", wait: 20).click
+      field.send_keys(:enter, "- first", :enter, "second <b>", %i[control enter])
+    end
+
+    expect(page).to have_no_test_selector("planner-discussion-composer")
+    message = Planner::Message.last
+    expect(message.text).to match(/\ABlocked by ###{linked.id}\s+[*-]\s+first\s+[*-]\s+second &lt;b>\z/)
+    expect(message.discussion.title).to start_with("Blocked by ##{linked.id}")
+
+    page.find("#{description} .planner-discussion-marker").click
+    within_test_selector("planner-discussion-panel") do
+      expect(page).to have_css("opce-macro-wp-quickinfo", text: "Book the venue", wait: 20)
+      expect(page).to have_css("li", text: "second <b>")
+    end
+  end
+
+  describe "with the dialogs of the editor", :aggregate_failures do
+    before do
+      team_project.members.first.roles.first.add_permission!(:add_work_packages)
+      visit project_work_package_path(team_project, work_package, "activity")
+      select_text(description, "launch date is missing")
+      page.find_test_selector("planner-create-discussion").click
+    end
+
+    def pick_from_slash_menu(query, title)
+      message_field("Start a thread").send_keys(query)
+      page.find(".planner-message-field--editor").shadow_root.find("[role='option']", text: title, wait: 20).click
+    end
+
+    it "shows attributes of work packages" do
+      pick_from_slash_menu("/attribute", "Work package attribute")
+      dialog = page.find("[role='dialog'][aria-label='Insert work package attribute']", wait: 20)
+      dialog.click
+      expect(page).to have_test_selector("planner-discussion-composer")
+
+      page.send_keys(:escape)
+      expect(page).to have_no_css("[role='dialog'][aria-label='Insert work package attribute']")
+      expect(page).to have_test_selector("planner-discussion-composer")
+
+      page.send_keys(:escape)
+      expect(page).to have_no_test_selector("planner-discussion-composer")
+    end
+
+    it "creates work packages" do
+      pick_from_slash_menu("/create", "Create new work package")
+      within("[data-testid='create-wp-modal']", wait: 20) do
+        fill_in "Subject", with: "Ask the venue"
+        click_on "Create"
+      end
+      expect(page).to have_no_css("[data-testid='create-wp-modal']", wait: 20)
+      created = WorkPackage.find_by!(subject: "Ask the venue")
+
+      message_field("Start a thread").send_keys(%i[control enter])
+      expect(page).to have_no_test_selector("planner-discussion-composer")
+      expect(Planner::Message.last.text).to match(/##+#{created.id}/)
+    end
+  end
+
   describe "mentioning somebody", with_ee: %i[work_package_sharing] do
     let!(:colleague) do
       create(:user, firstname: "Rosanna", lastname: "Test",
@@ -310,17 +386,24 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
       end.to be(true)
     end
 
+    def menu_item(text)
+      page.find(".planner-message-field--editor").shadow_root.find("[role='option']", text:, wait: 20)
+    end
+
     def write_message_with_mention_emoji_and_image
-      field = page.find_field("Start a thread")
+      field = message_field("Start a thread")
       field.send_keys("When is it")
       page.find_test_selector("planner-message-mention").click
-      expect(page).to have_css("[role=option]", text: "Rosanna Test")
-      field.send_keys("ros", :enter)
-      wait_for { field.value }.to eq("When is it @Rosanna Test ")
+      menu_item("Rosanna Test")
+      field.send_keys("ros")
+      menu_item("Rosanna Test").click
+      wait_for { field.text }.to include("When is it @Rosanna Test")
       pick_emoji
-      wait_for { field.value }.to eq("When is it @Rosanna Test 👍")
+      wait_for { field.text }.to include("👍")
       page.find_field(type: "file", visible: :all).attach_file(Rails.root.join("spec/fixtures/files/image.png"))
-      expect(page).to have_css(".planner-message-field--image img", wait: 20)
+      image = field.find("img", wait: 20)
+      # The tools move down once it is shown.
+      wait_for { page.evaluate_script("arguments[0].complete && arguments[0].clientHeight > 0", image) }.to be(true)
     end
 
     it "lets them take part, with emojis and images" do
@@ -331,7 +414,8 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
         expect(page).to have_no_test_selector("planner-message-smiley")
         write_message_with_mention_emoji_and_image
         page.find_test_selector("planner-discussion-restrict").click
-        page.find_field("Start a thread").send_keys(%i[control end], :enter, "please", %i[control enter])
+        message_field("Start a thread").execute_script("this.focus()")
+        page.send_keys("please", %i[control enter])
       end
 
       page.find("#{description} .planner-discussion-marker").click
@@ -344,7 +428,7 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
       perform_enqueued_jobs
       discussion = Planner::Discussion.last
       expect(discussion).to be_restricted
-      expect(discussion.messages.sole.text).to include("👍\nplease")
+      expect(discussion.messages.sole.text).to match(/👍\s+!\[image.png\]\(.+\)\s+please\z/)
       notification = Notification.find_by!(recipient: colleague, resource: work_package)
 
       login_as colleague
@@ -354,7 +438,7 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
       expect(page).to have_test_selector("planner-discussion-panel", text: "Shared by #{user.name}", wait: 20)
       within_test_selector("planner-discussion-panel") do
         expect(page).to have_no_test_selector("planner-discussion-toggle")
-        fill_in "Reply", with: "On Monday"
+        message_field("Reply").send_keys("On Monday")
         page.find_test_selector("planner-discussion-send").click
         expect(page).to have_css(".op-uc-container", text: "On Monday")
       end

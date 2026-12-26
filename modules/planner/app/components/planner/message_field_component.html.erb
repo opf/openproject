@@ -27,17 +27,16 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<%= content_tag(:div, class: "planner-message-field", data: wrapper_data) do %>
-  <%= text_area_tag name, nil, id: nil, rows: 1, required: true, autofocus:, placeholder: label, "aria-label": label, data: textarea_data %>
-  <div class="planner-message-field--images" data-planner--message-tools-target="images"></div>
+<%= content_tag(:div, class: "planner-message-field", data: wrapper_data, "data-empty": true) do %>
+  <div class="planner-message-field--editor" data-planner--message-editor-target="mount"></div>
   <div class="planner-message-field--tools">
-    <%= render(Primer::Beta::IconButton.new(**tool_arguments(:smiley, t("planner.message_field.emoji"), "message-tools#toggleEmojis"))) %>
+    <%= render(Primer::Beta::IconButton.new(**tool_arguments(:smiley, t("planner.message_field.emoji"), "toggleEmojis"))) %>
     <% if mentions? %>
-      <%= render(Primer::Beta::IconButton.new(**tool_arguments(:mention, t("planner.message_field.mention"), "mentions#start"))) %>
+      <%= render(Primer::Beta::IconButton.new(**tool_arguments(:mention, t("planner.message_field.mention"), "mention"))) %>
     <% end %>
-    <%= render(Primer::Beta::IconButton.new(**tool_arguments(:image, t("planner.message_field.image"), "message-tools#chooseImages"))) %>
+    <%= render(Primer::Beta::IconButton.new(**tool_arguments(:image, t("planner.message_field.image"), "chooseImages"))) %>
     <%= file_field_tag nil, id: nil, name: nil, hidden: true, multiple: true, accept: "image/*",
-                            data: { "planner--message-tools-target": "file", action: "planner--message-tools#uploadChosen" } %>
+                            data: { "planner--message-editor-target": "file", action: "planner--message-editor#uploadChosen" } %>
     <span class="planner-message-field--options">
       <% options.each do |option| %>
         <%= option %>

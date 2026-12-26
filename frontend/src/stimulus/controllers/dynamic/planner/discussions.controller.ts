@@ -122,6 +122,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
   private readonly editings = new Map<string, TextEditing>();
   private readonly markerContents = new WeakMap<HTMLElement, string>();
   private generation = 0;
+  private escapeTaken = false;
   private requestedDiscussion:string|null = null;
   private abortController:AbortController;
   private observer:MutationObserver;
@@ -149,6 +150,9 @@ export default class DiscussionsController extends Controller<HTMLElement> {
       this.actions.hidden = true;
       this.hidePreview();
     }, { signal, capture: true, passive: true });
+    document.addEventListener('pointerdown', (event) => this.closeOnPointerDown(event), { signal, capture: true });
+    document.addEventListener('keydown', (event) => this.closeOnEscape(event), { signal, capture: true });
+    document.addEventListener('keydown', (event) => this.closeOnEscape(event), { signal });
     document.addEventListener(CHANGED_EVENT, () => this.reload(), { signal });
     document.addEventListener('turbo:frame-load', this.scheduleMarking, { signal });
     document.addEventListener('click', (event) => this.confirmCancelling(event), { signal, capture: true });
@@ -574,13 +578,15 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     this.markTexts();
 
     if (kind === 'thread') { this.prepareComposer(draft.text); }
+    this.closePanel();
     draft.composer.showPopover();
-    draft.composer.querySelector<HTMLElement>('textarea, input[type="text"]')!.focus();
+    // The field for messages takes the focus by itself.
+    draft.composer.querySelector<HTMLElement>('input[type="text"]')?.focus();
     this.position(draft.composer, draft.pin, 'right-start');
   }
 
   private prepareComposer({ workPackageId, journalId }:AnnotatedText):void {
-    const field = this.composerTarget.querySelector<HTMLElement>('[data-controller~="planner--mentions"]')!;
+    const field = this.composerTarget.querySelector<HTMLElement>('[data-controller~="planner--message-editor"]')!;
     field.dataset.workPackageId = workPackageId;
     field.dataset.journalId = String(journalId ?? '');
 
@@ -687,10 +693,39 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     Object.assign(element.style, { left: `${x}px`, top: `${y}px` });
   }
 
+  private get openPopovers():HTMLElement[] {
+    return [this.panel, this.composerTarget, this.todoComposerTarget].filter((popover) => popover.matches(':popover-open'));
+  }
+
+  /** What was opened from a popover and closes by itself: a menu, or a dialog of the message editor. */
+  private get hasOpenLayer():boolean {
+    return document.querySelector('.planner-message-editor-dialog:popover-open') !== null
+      || this.panel.querySelector('[popover="auto"]:popover-open') !== null;
+  }
+
+  private closeOnPointerDown(event:PointerEvent):void {
+    if (this.hasOpenLayer) { return; }
+
+    const path = event.composedPath();
+    this.openPopovers.filter((popover) => !path.includes(popover)).forEach((popover) => popover.hidePopover());
+  }
+
+  private closeOnEscape(event:KeyboardEvent):void {
+    if (event.key !== 'Escape') { return; }
+
+    if (event.eventPhase === Event.CAPTURING_PHASE) {
+      this.escapeTaken = this.hasOpenLayer;
+    } else if (!this.escapeTaken && !event.defaultPrevented) {
+      const marker = this.openDiscussion === null ? null : this.markerOf(this.openDiscussion);
+      this.openPopovers.forEach((popover) => popover.hidePopover());
+      marker?.focus();
+    }
+  }
+
   private buildPanel():HTMLElement {
     const panel = document.createElement('div');
     panel.className = 'planner-discussion-panel';
-    panel.popover = 'auto';
+    panel.popover = 'manual';
     panel.dataset.testSelector = 'planner-discussion-panel';
     panel.addEventListener('toggle', (event) => {
       if (event.newState === 'closed') {

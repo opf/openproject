@@ -138,6 +138,14 @@ RSpec.describe "Discussions about the text of a work package",
   describe "an existing one" do
     before { start }
 
+    it "can be pinned although nobody could create work packages before", :aggregate_failures do
+      expect(author).not_to be_allowed_in_any_project(:add_work_packages)
+
+      post(pin_planner_discussion_path(discussion), headers:)
+      expect(response).to have_http_status(:ok)
+      expect(Planner::TaskLink.where(user: author, discussion:).count).to eq(1)
+    end
+
     it "takes messages of others", :aggregate_failures do
       login_as colleague
       write("On **Monday**")

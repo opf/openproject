@@ -34,10 +34,15 @@ module Planner
     MAX_LENGTH = 80
 
     def self.for(message)
-      html = Nokogiri::HTML5.fragment(OpenProject::TextFormatting::Renderer.format_text(message))
-      title = html.text.squish.presence || html.at_css("img")&.attr("alt").to_s
+      title = fragment(message, **OpenProject::TextFormatting::RenderMode.resolve(:external_text)).text.squish.presence ||
+              fragment(message).at_css("img")&.attr("alt").to_s
 
       title.truncate(MAX_LENGTH, separator: " ")
     end
+
+    def self.fragment(message, **)
+      Nokogiri::HTML5.fragment(OpenProject::TextFormatting::Renderer.format_text(message, **))
+    end
+    private_class_method :fragment
   end
 end

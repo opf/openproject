@@ -54,7 +54,8 @@ module Planner
         submit_label: t("planner.discussion.send"),
         submit_selector: "planner-discussion-save",
         mentionables_path: mentionables_planner_discussions_path,
-        mentions: true
+        mentions: true,
+        autofocus: true
       }
     end
   end

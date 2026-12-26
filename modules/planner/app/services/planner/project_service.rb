@@ -64,7 +64,10 @@ module Planner
     def create_project
       SetupService.new.call
         .bind { |setup| create_private_project(setup.type).bind { add_member(it, setup.role) } }
-        .on_success { |call| user.pref.update!(planner_project_id: call.result.id) }
+        .on_success do |call|
+          user.pref.update!(planner_project_id: call.result.id)
+          user.reset_permission_caches
+        end
     end
 
     def create_private_project(type)

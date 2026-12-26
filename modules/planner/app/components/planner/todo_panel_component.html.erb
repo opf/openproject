@@ -35,7 +35,7 @@ See COPYRIGHT and LICENSE files for more details.
         <%= render(Primer::Beta::Octicon.new(:lock, size: :xsmall, mr: 1)) %><%= t("planner.discussion.private") %>
       <% end %>
     </div>
-    <%= render(Primer::Beta::IconButton.new(tag: :a, icon: :pencil, scheme: :invisible, size: :small, href: edit_path, aria: { label: t("planner.edit_todo") }, data: { controller: "async-dialog" }, test_selector: "planner-text-todo-edit")) %>
+    <%= render(Primer::Beta::IconButton.new(tag: :a, icon: :pencil, scheme: :invisible, size: :small, href: edit_path, aria: { label: t("planner.edit_todo") }, data: { controller: "async-dialog", action: "planner--discussions#closePanel" }, test_selector: "planner-text-todo-edit")) %>
     <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end)) do |menu| %>
       <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.task_actions"), scheme: :invisible, size: :small) %>
       <% menu.with_item(label: t(:button_delete), scheme: :danger, href: task_path, form_arguments: delete_form_arguments, test_selector: "planner-text-todo-delete") do |item| %>
