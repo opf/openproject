@@ -112,7 +112,7 @@ describe('Insert project attribute', () => {
     await openProjectAttributeDialog();
     await pickProject('Apollo', 'Apollo program');
     await userEvent.click(attributeField());
-    await expect.poll(offered).toEqual(['Active', 'Budget', 'Budget owner', 'Identifier', 'Name', 'Public', 'Status']);
+    await expect.poll(offered).toEqual(['Active', 'Budget', 'Budget owner', 'Description', 'Identifier', 'Name', 'Public', 'Status']);
     await userEvent.keyboard('{Escape}');
 
     await pickProject('Gemini', 'Gemini');
@@ -213,5 +213,52 @@ describe('Insert project attribute', () => {
 
     await expect.element(page.getByRole('toolbar')).toBeVisible();
     await expect.element(page.getByRole('button', { name: 'Create work package' })).not.toBeInTheDocument();
+  });
+
+  describe('with a long text', () => {
+    const blocks = () => editor.document
+      .filter(({ type }) => type === 'openProjectProjectAttributeBlock')
+      .map(({ props }) => props);
+    const description = { projectId: '11', identifier: 'apollo', attribute: 'description', display: 'value' };
+
+    it('previews and inserts it as a block', async () => {
+      await openProjectAttributeDialog();
+      await pickProject('Apollo', 'Apollo program');
+      await pickAttribute('Description');
+      await expect.element(attributePreview().getByText('To the moon')).toHaveProperty('tagName', 'P');
+
+      await userEvent.click(insertAttributeButton());
+
+      await expect.element(dialog()).not.toBeInTheDocument();
+      expect(blocks()).toEqual([description]);
+      expect(attributeProps()).toEqual([]);
+      await expect.element(page.getByText('To the moon')).toBeVisible();
+    });
+
+    it('changes what it shows and is removed from its menu', async () => {
+      await insertAttribute('Description');
+
+      await userEvent.click(page.getByText('To the moon'));
+      await userEvent.click(page.getByRole('menuitem', { name: 'Change what is shown: Value' }));
+      await userEvent.click(page.getByRole('menuitemradio', { name: 'Label + value' }));
+      await vi.waitFor(() => expect(blocks()).toEqual([{ ...description, display: 'both' }]));
+      await expect.element(page.getByText('Description', { exact: true })).toBeVisible();
+
+      await userEvent.click(page.getByText('To the moon'));
+      await userEvent.click(page.getByRole('menuitem', { name: 'Remove project attribute' }));
+      await vi.waitFor(() => expect(blocks()).toEqual([]));
+    });
+
+    it('is copied once clicked, and pasted as the same block', async () => {
+      await insertAttribute('Description');
+      await userEvent.click(page.getByText('To the moon'));
+      await userEvent.keyboard('{Escape}');
+
+      const copied = await copyUntilHolding('apollo: description');
+      await userEvent.keyboard('{ArrowDown}');
+      paste(copied);
+
+      await vi.waitFor(() => expect(blocks()).toEqual([description, description]));
+    });
   });
 });

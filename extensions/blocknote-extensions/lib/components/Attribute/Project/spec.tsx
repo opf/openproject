@@ -1,8 +1,7 @@
 import { createReactInlineContentSpec } from '@blocknote/react';
-import { isPendingId } from '../../../utils/pending';
 import { InlineAttribute } from '../Inline/InlineAttribute';
 import { projectAttributeInlineConfig } from './inlineConfig';
-import { projectAttributes, referenceOf } from './source';
+import { externalTextOf, projectAttributes, referenceOf } from './source';
 
 export const openProjectProjectAttributeInlineSpec = createReactInlineContentSpec(
   projectAttributeInlineConfig,
@@ -21,9 +20,8 @@ export const openProjectProjectAttributeInlineSpec = createReactInlineContentSpe
     ),
 
     toExternalHTML: ({ inlineContent }) => {
-      const { id, displayId, attribute } = referenceOf(inlineContent.props);
-      if (isPendingId(id)) return <></>;
-      return <span>{`${displayId}: ${attribute}`}</span>;
+      const text = externalTextOf(inlineContent.props);
+      return text ? <span>{text}</span> : <></>;
     },
 
     meta: {

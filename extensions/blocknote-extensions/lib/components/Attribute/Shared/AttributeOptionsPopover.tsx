@@ -43,6 +43,8 @@ export const AttributeOptionsPopover = <Resource extends AttributeResource>({
       }}
       activeSize={active}
       sizeLabel={displayLabel(active)}
+      changeSizeLabel={t('workPackageAttribute.options.changeDisplay')}
+      changeSizeAriaLabel={t('workPackageAttribute.options.changeDisplayAriaLabel', { display: displayLabel(active) })}
       sizeGroups={[{
         label: t('workPackageAttribute.dialog.show'),
         options: ATTRIBUTE_DISPLAYS.map((display) => ({
