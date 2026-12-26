@@ -47,6 +47,7 @@ en:
         itsm/email_thread:
           address_not_allowed: The SMTP server address is not allowed.
           no_outgoing_mailbox: The project has no outgoing mailbox.
+          not_available: Replying to the recipients is no longer possible for this work package.
           too_many_confirmations: Too many confirmations were sent to the requester recently.
           unreachable: The SMTP server could not be reached.
         itsm/incoming_mailbox:
@@ -175,6 +176,7 @@ en:
       confirmation_title: Email this comment to the recipients?
       description: >-
         Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+        It can't be edited once posted.
       label: Reply to recipients
   label_email_without_subject: "(no subject)"
   label_email_without_text: "(no text)"

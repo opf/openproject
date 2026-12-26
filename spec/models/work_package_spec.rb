@@ -1039,7 +1039,6 @@ RSpec.describe WorkPackage do
             .to eq("Task: Hello world (##{caption_work_package.id})")
         end
       end
-
     end
 
     describe "for a project applying a named variant" do
@@ -1075,6 +1074,30 @@ RSpec.describe WorkPackage do
     it "raises ArgumentError for an unknown style" do
       expect { work_package.to_fs(:bogus) }
         .to raise_error(ArgumentError, /unknown format style/)
+    end
+  end
+
+  describe "#journal_editable_by?" do
+    let(:work_package) { build_stubbed(:work_package) }
+    let(:user) { build_stubbed(:user) }
+    let(:journal) { build_stubbed(:work_package_journal, journable: work_package, user:) }
+    let(:comment_audience) { WorkPackages::CommentAudiences.default }
+
+    before do
+      allow(user).to receive_messages(allowed_in_project?: true, allowed_in_work_package?: true)
+      allow(WorkPackages::CommentAudiences).to receive(:of).with(journal).and_return(comment_audience)
+    end
+
+    it "lets the author edit their comment" do
+      expect(work_package.journal_editable_by?(journal, user)).to be(true)
+    end
+
+    context "when the comment went to an audience whose comments can't be edited" do
+      let(:comment_audience) { instance_double(WorkPackages::CommentAudience, editable?: false) }
+
+      it "lets nobody edit it" do
+        expect(work_package.journal_editable_by?(journal, user)).to be(false)
+      end
     end
   end
 end

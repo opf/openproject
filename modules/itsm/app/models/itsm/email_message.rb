@@ -61,10 +61,20 @@ module ITSM
     validates :status, inclusion: { in: ->(message) { STATUSES.fetch(message.direction, []) } }
     validates :from_address, presence: true
 
+    scope :confirmations, -> { outbound.where(journal_id: nil) }
+    scope :replies_to, ->(journal) { outbound.where(journal:) }
     scope :sent_to, ->(address) { outbound.sent.where("? = ANY(to_addresses)", address) }
     scope :created_since, ->(time) { where(created_at: time..) }
     scope :referring_to, ->(message_id) do
       where(in_reply_to: message_id).or(where("? = ANY(referenced_message_ids)", message_id))
+    end
+
+    # Keeps the Message-ID of an email that is queued again, so mail clients see the same email.
+    def queue_from(mailbox)
+      attributes = OutboundEmails::MessageAttributes.from_thread(thread, mailbox).to_h
+      attributes.delete(:message_id) if persisted?
+
+      update(attributes)
     end
 
     private

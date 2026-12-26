@@ -159,7 +159,7 @@ RSpec.describe WorkPackages::CreateNoteContract do
       context "when the audience is not available for the work package and the user" do
         let(:available) { false }
 
-        it_behaves_like "contract is invalid", journal_audience: :error_unauthorized
+        it_behaves_like "contract is invalid", journal_audience: :feature_disabled
       end
 
       context "when the audience is not registered" do
