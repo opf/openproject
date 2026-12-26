@@ -4,11 +4,11 @@ import { renderEditor } from '../../../helpers/renderEditor';
 import {
   computeWorkPackageBlockExternalData,
   buildWorkPackageBlockExternalDOM,
-} from '../../../../lib/components/BlockWorkPackage/externalHtml';
+} from '../../../../lib/components/WorkPackage/Block/externalHtml';
 import {
   computeWorkPackageInlineExternalData,
   buildWorkPackageInlineExternalDOM,
-} from '../../../../lib/components/InlineWorkPackage/externalHtml';
+} from '../../../../lib/components/WorkPackage/Inline/externalHtml';
 
 // Simulate a paste from an external source (e.g. Hocuspocus markdown export or
 // another editor) by dispatching a ClipboardEvent carrying the serialized HTML.
@@ -37,7 +37,7 @@ describe('Paste external HTML — block work package', () => {
 });
 
 describe('Paste external HTML — inline work package', () => {
-  it('recreates an inline chip from serialized HTML', async () => {
+  it('recreates an inline WP from serialized HTML', async () => {
     renderEditor();
     await userEvent.click(page.getByRole('textbox'));
 

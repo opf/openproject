@@ -8,11 +8,11 @@ import {
   openEditorAndType,
 } from '../../../helpers/editorHelpers';
 
-const inlineChip = () =>
+const inlineInlineWp = () =>
   document.querySelector('[data-inline-content-type="openProjectWorkPackageInline"]');
 
 describe('Block card - #### trigger', () => {
-  it('#### inserts a block card instead of an inline chip', async () => {
+  it('#### inserts a block card instead of an inline WP', async () => {
     renderEditor();
 
     await insertBlockWorkPackageViaHash();
@@ -20,7 +20,7 @@ describe('Block card - #### trigger', () => {
     await expect.element(page.getByText('Fix login bug')).toBeVisible();
     await expect.element(page.getByText('In Progress')).toBeVisible();
     await expect.element(page.getByTestId('op-bn-work-package--type')).toBeVisible();
-    expect(inlineChip()).toBeNull();
+    expect(inlineInlineWp()).toBeNull();
   });
 
   it('leaves no trigger hashes behind', async () => {
@@ -77,7 +77,7 @@ describe('Block card - #### trigger', () => {
 
     await expect.element(page.getByTestId('hash-menu')).not.toBeInTheDocument();
     await expect.element(page.getByRole('textbox')).toMatchTextContent('#####Fix');
-    expect(inlineChip()).toBeNull();
+    expect(inlineInlineWp()).toBeNull();
     expect(document.querySelector('[data-testid="block-card"]')).toBeNull();
   });
 });

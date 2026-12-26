@@ -3,8 +3,8 @@ import { page, userEvent } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
 import { insertInlineWorkPackageViaHash, openEditorAndType } from '../../../helpers/editorHelpers';
 
-describe('Inline chip - formatting toolbar suppression', () => {
-  it('clicking a chip does not open the formatting toolbar', async () => {
+describe('Inline WP - formatting toolbar suppression', () => {
+  it('clicking an inline WP does not open the formatting toolbar', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 
@@ -14,7 +14,7 @@ describe('Inline chip - formatting toolbar suppression', () => {
     await expect.element(page.getByRole('toolbar')).not.toBeInTheDocument();
   });
 
-  it('clicking a chip hides the formatting toolbar when it was already open', async () => {
+  it('clicking an inline WP hides the formatting toolbar when it was already open', async () => {
     renderEditor();
     await openEditorAndType('select me');
     await userEvent.keyboard('{Enter}');
@@ -24,7 +24,7 @@ describe('Inline chip - formatting toolbar suppression', () => {
     await userEvent.tripleClick(page.getByText('select me'));
     await expect.element(page.getByRole('toolbar')).toBeVisible();
 
-    // Clicking the chip should close the toolbar
+    // Clicking the inline WP should close the toolbar
     await userEvent.click(page.getByText('#123').first());
     await expect.element(page.getByRole('toolbar')).not.toBeInTheDocument();
   });

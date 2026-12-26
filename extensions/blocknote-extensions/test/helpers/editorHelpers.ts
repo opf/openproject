@@ -65,7 +65,7 @@ export async function insertInlineWorkPackageViaSlashMenu(searchTerm='Fix', resu
   await expect.element(page.getByText(resultTerm)).toBeVisible();
   await userEvent.click(page.getByText(resultTerm));
 
-  // default S chip - status visible
+  // default S inline WP - status visible
   await expect.element(searchInput).not.toBeInTheDocument();
   await expect.element(page.getByText(resultTerm)).toBeVisible();
 }
@@ -97,7 +97,7 @@ export async function insertBlockWorkPackageViaHashAtCursor() {
   await expect.element(page.getByTestId('block-card')).toBeVisible();
 }
 
-// Inline chip - popover & size menu
+// Inline WP - popover & size menu
 export async function openInlineWorkPackagePopover(displayId = '#123') {
   await userEvent.click(page.getByText(displayId).first());
   await expect.element(page.getByTestId('popover-content')).toBeVisible();

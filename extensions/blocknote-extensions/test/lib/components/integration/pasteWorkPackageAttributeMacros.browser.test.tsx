@@ -6,7 +6,7 @@ import { openEditorAndType } from '../../../helpers/editorHelpers';
 import { worker } from '../../../mocks/browser';
 import { mockAttributeWorkPackage } from '../../../mocks/workPackageAttributes';
 import { mockWorkPackage } from '../../../mocks/handlers';
-import { computeWorkPackageAttributeExternalData } from '../../../../lib/components/WorkPackageAttribute/externalHtml';
+import { computeWorkPackageAttributeExternalData } from '../../../../lib/components/Attribute/WorkPackage/externalHtml';
 
 interface Node { type:string, text?:string, props?:Record<string, unknown>, content?:Node[] }
 interface Editor { document:Node[] }

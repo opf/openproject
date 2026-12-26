@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FC, RefObject } from 'react';
 import type { SuggestionMenuProps } from '@blocknote/react';
 import styled from 'styled-components';
-import { BlockCard } from '../BlockWorkPackage/BlockCard';
-import { defaultWpVariables, menuSurfaceStyles } from '../WorkPackage/atoms';
+import { BlockCard } from '../WorkPackage/Block/BlockCard';
+import { nodeVariables, menuSurfaceStyles } from '../Shared/styles';
 import { SearchMessage } from '../Search/SearchContainer';
 import { CreateWorkPackageOption } from '../Search/CreateWorkPackageOption';
 import { Spinner } from '../Spinner';
@@ -28,7 +28,7 @@ import { useTranslation } from 'react-i18next';
  * explicitly zero. (Harmless on non-flex layouts.)
  */
 const Menu = styled.div.attrs({ className: 'op-bn-hash-menu', 'data-testid': 'hash-menu' })`
-  ${defaultWpVariables}
+  ${nodeVariables}
   ${menuSurfaceStyles}
   box-shadow: var(--bn-shadow-medium);
   border-radius: var(--bn-border-radius-large);

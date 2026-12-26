@@ -2,8 +2,8 @@ import { useRef } from 'react';
 import type { WorkPackage } from '../../openProjectTypes';
 import { SearchContainer } from './SearchContainer';
 import { SearchDropdown } from './SearchDropdown';
-import { BlockCard } from '../BlockWorkPackage/BlockCard';
-import { useAnchoredPopover, PopoverPortal } from '../WorkPackage/anchoredPopover';
+import { BlockCard } from '../WorkPackage/Block/BlockCard';
+import { useAnchoredPopover, PopoverPortal } from '../Shared/anchoredPopover';
 import { useElementHeight } from '../../hooks/useElementHeight';
 import { useCanCreateWorkPackages } from '../../hooks/useCanCreateWorkPackages';
 

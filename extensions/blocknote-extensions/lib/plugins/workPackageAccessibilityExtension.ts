@@ -3,7 +3,7 @@ import { TextSelection } from 'prosemirror-state';
 import type { AnyEditor } from '../editorTypes';
 import { selectedWorkPackageDom } from '../utils/selection';
 import { openOptionsWithin } from '../utils/optionsHost';
-import { selectInlineChipAt } from '../utils/inlineChipActions';
+import { selectInlineNodeAt } from '../utils/inlineActions';
 import { INLINE_WP_ATTRIBUTE_TYPE, INLINE_WP_TYPE } from '../utils/nodeTypes';
 
 const INLINE_NODE_TYPES = [INLINE_WP_TYPE, INLINE_WP_ATTRIBUTE_TYPE];
@@ -28,16 +28,16 @@ function createLiveRegion(ownerDocument:Document):HTMLElement {
 }
 
 // BlockNote makes inline content without content unselectable, so the caret
-// would otherwise step over a chip without ever selecting it.
-function selectChipBeside(editor:AnyEditor, side:'before' | 'after'):boolean {
+// would otherwise step over an inline WP or attribute without ever selecting it.
+function selectInlineNodeBeside(editor:AnyEditor, side:'before' | 'after'):boolean {
   const { selection } = editor.prosemirrorState;
   if (!(selection instanceof TextSelection) || !selection.$cursor) return false;
 
   const { $cursor } = selection;
-  const chip = side === 'before' ? $cursor.nodeBefore : $cursor.nodeAfter;
-  if (!chip || !INLINE_NODE_TYPES.includes(chip.type.name)) return false;
+  const node = side === 'before' ? $cursor.nodeBefore : $cursor.nodeAfter;
+  if (!node || !INLINE_NODE_TYPES.includes(node.type.name)) return false;
 
-  selectInlineChipAt(editor, side === 'before' ? $cursor.pos - chip.nodeSize : $cursor.pos, chip.type.name);
+  selectInlineNodeAt(editor, side === 'before' ? $cursor.pos - node.nodeSize : $cursor.pos, node.type.name);
   return true;
 }
 
@@ -104,8 +104,8 @@ export const WorkPackageAccessibilityExtension = createExtension(({ editor }:{ e
     },
 
     keyboardShortcuts: {
-      ArrowLeft: () => selectChipBeside(editor, 'before'),
-      ArrowRight: () => selectChipBeside(editor, 'after'),
+      ArrowLeft: () => selectInlineNodeBeside(editor, 'before'),
+      ArrowRight: () => selectInlineNodeBeside(editor, 'after'),
       Enter: () => openSelectedOptions(editor),
       Space: () => openSelectedOptions(editor),
     },

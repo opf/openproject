@@ -1,9 +1,10 @@
 import { Plugin, PluginKey, type Transaction } from 'prosemirror-state';
 import type { Node } from 'prosemirror-model';
 import type { AnyEditor } from '../editorTypes';
-import { findAttributeMacros, type AttributeMacro } from '../components/WorkPackageAttribute/macros';
-import { referenceKey, resolveReference, type ResolvedReference } from '../components/WorkPackageAttribute/resolveMacro';
-import type { AttributeChoice } from '../components/WorkPackageAttribute/types';
+import { findAttributeMacros, type AttributeMacro } from '../components/Attribute/WorkPackage/macros';
+import { referenceKey, resolveReference, type ResolvedReference } from '../components/Attribute/WorkPackage/resolveMacro';
+import type { AttributeChoice } from '../components/Attribute/Shared/types';
+import { workPackageAttributes } from '../components/Attribute/WorkPackage/source';
 import { BLOCK_WP_ATTRIBUTE_TYPE, INLINE_WP_ATTRIBUTE_TYPE } from '../utils/nodeTypes';
 import { placeBlockInLine } from '../utils/blockInLine';
 
@@ -133,14 +134,14 @@ async function convertMacros(editor:AnyEditor, hostKeys:Set<string>):Promise<voi
       const { kind, ...props } = reference;
       const choice:AttributeChoice = { ...props, display: macro.display };
       if (kind === 'inline') replaceWithInline(tr, from, to, choice);
-      else if (canHoldBlock(tr, from)) placeBlockInLine(editor, { from, to }, { type: BLOCK_WP_ATTRIBUTE_TYPE, props: { ...choice } });
+      else if (canHoldBlock(tr, from)) placeBlockInLine(editor, { from, to }, { type: BLOCK_WP_ATTRIBUTE_TYPE, props: workPackageAttributes.propsOf(choice) });
     }
   });
 }
 
 function replaceWithInline(tr:Transaction, from:number, to:number, choice:AttributeChoice):void {
   const type = tr.doc.type.schema.nodes[INLINE_WP_ATTRIBUTE_TYPE];
-  if (type) tr.replaceWith(from, to, type.create(choice));
+  if (type) tr.replaceWith(from, to, type.create(workPackageAttributes.propsOf(choice)));
 }
 
 function canHoldBlock(tr:Transaction, position:number):boolean {

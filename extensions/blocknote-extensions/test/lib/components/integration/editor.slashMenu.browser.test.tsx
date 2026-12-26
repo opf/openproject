@@ -28,7 +28,7 @@ describe('Slash menu - block vs inline routing', () => {
     await expect.element(page.getByTestId('op-bn-work-package--type')).toBeVisible();
   });
 
-  it('inserts an inline chip when triggered on an empty list item', async () => {
+  it('inserts an inline WP when triggered on an empty list item', async () => {
     renderEditor();
     await openEditorAndStartBulletList();
     await userEvent.type(page.getByRole('textbox'), '/');
@@ -41,7 +41,7 @@ describe('Slash menu - block vs inline routing', () => {
     expect(document.querySelector('[data-content-type="bulletListItem"] .op-bn-inline-wp')).not.toBeNull();
   });
 
-  it('inserts an inline chip when triggered on a non-empty line', async () => {
+  it('inserts an inline WP when triggered on a non-empty line', async () => {
     renderEditor();
     const editorEl = page.getByRole('textbox');
     await userEvent.click(editorEl);

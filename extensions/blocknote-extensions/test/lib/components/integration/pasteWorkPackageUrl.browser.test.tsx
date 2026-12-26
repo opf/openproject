@@ -32,7 +32,7 @@ describe('Paste work package URL', () => {
     await expect.element(page.getByText('Fix login bug')).toBeVisible();
   });
 
-  it('creates an inline chip when pasting into an empty list item', async () => {
+  it('creates an inline WP when pasting into an empty list item', async () => {
     renderEditor();
     await openEditorAndStartBulletList();
 
@@ -43,7 +43,7 @@ describe('Paste work package URL', () => {
     expect(document.querySelectorAll('[data-content-type="bulletListItem"]')).toHaveLength(2);
   });
 
-  it('creates an inline chip when pasting into a non-empty paragraph', async () => {
+  it('creates an inline WP when pasting into a non-empty paragraph', async () => {
     renderEditor();
     await userEvent.click(page.getByRole('textbox'));
     await userEvent.type(page.getByRole('textbox'), 'See ');
@@ -64,7 +64,7 @@ describe('Paste work package URL', () => {
     await expect.element(page.getByText('Semantic ID work package')).toBeVisible();
   });
 
-  it('creates an inline chip from a semantic identifier URL', async () => {
+  it('creates an inline WP from a semantic identifier URL', async () => {
     renderEditor();
     await userEvent.click(page.getByRole('textbox'));
     await userEvent.type(page.getByRole('textbox'), 'See ');
@@ -75,7 +75,7 @@ describe('Paste work package URL', () => {
     await expect.element(page.getByText('Semantic ID work package')).toBeVisible();
   });
 
-  it('creates an inline chip and keeps the surrounding text around a bare URL', async () => {
+  it('creates an inline WP and keeps the surrounding text around a bare URL', async () => {
     renderEditor();
     await userEvent.click(page.getByRole('textbox'));
 
@@ -87,7 +87,7 @@ describe('Paste work package URL', () => {
     expect(document.querySelector('[data-testid="block-card"]')).toBeNull();
   });
 
-  it('creates an inline chip and keeps the trailing text around a markdown WP link', async () => {
+  it('creates an inline WP and keeps the trailing text around a markdown WP link', async () => {
     renderEditor();
     await userEvent.click(page.getByRole('textbox'));
 
@@ -118,7 +118,7 @@ describe('Paste work package URL', () => {
     expect(document.body.textContent).not.toContain('custom label');
   });
 
-  it('creates an inline chip and drops the label when pasting a markdown WP link into text', async () => {
+  it('creates an inline WP and drops the label when pasting a markdown WP link into text', async () => {
     renderEditor();
     await userEvent.click(page.getByRole('textbox'));
     await userEvent.type(page.getByRole('textbox'), 'See ');

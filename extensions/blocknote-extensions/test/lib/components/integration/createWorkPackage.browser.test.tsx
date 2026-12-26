@@ -31,7 +31,7 @@ describe('Create work package', () => {
     await expect.element(page.getByText('Freshly created work package')).toBeVisible();
   });
 
-  it('creates an inline chip when invoked within a line of text', async () => {
+  it('creates an inline WP when invoked within a line of text', async () => {
     renderEditor();
     await openCreateModal('Some text ');
 
@@ -426,7 +426,7 @@ describe('Create work package', () => {
     expect(document.querySelector('.bn-editor')?.textContent).toContain('after cancel');
   });
 
-  it('removes a dismissed inline chip and leaves the cursor in the line it was in', async () => {
+  it('removes a dismissed inline WP and leaves the cursor in the line it was in', async () => {
     renderEditor();
     await openCreateModal('Some text ');
 

@@ -2,104 +2,104 @@
 import { describe, it, expect } from 'vitest';
 import {
   createWpForTarget,
-  insertWpChip,
+  insertInlineWp,
   insertWpForTarget,
-  removeTriggerBeforeChip,
+  removeTriggerBeforeInlineWp,
 } from '../../../../lib/components/HashMenu/editorUtils';
-import { pendingWorkPackages } from '../../../../lib/components/InlineWorkPackage/pending';
+import { pendingWorkPackages } from '../../../../lib/components/WorkPackage/Inline/pending';
 import { INLINE_WP_TYPE, BLOCK_WP_TYPE } from '../../../../lib/utils/nodeTypes';
 import type { WorkPackage } from '../../../../lib/openProjectTypes';
 import {
   blockContent,
   blockText,
   blockTypes,
-  chipContent,
+  inlineWpContent,
   createHeadlessEditor,
   createHeadlessEditorWithText,
-  nthChipPosition,
+  nthInlineWpPosition,
   placeCursorAfterText,
   textContent,
 } from '../../../helpers/headlessEditor';
 
 const workPackage = { id: 1, displayId: '1', subject: 'Fix bug' } as unknown as WorkPackage;
 
-describe('removeTriggerBeforeChip', () => {
-  it('removes a single leftover # before the chip', () => {
-    const editor = createHeadlessEditor([textContent('Hello #'), chipContent('1', 'xxs')]);
+describe('removeTriggerBeforeInlineWp', () => {
+  it('removes a single leftover # before the inline WP', () => {
+    const editor = createHeadlessEditor([textContent('Hello #'), inlineWpContent('1', 'xxs')]);
 
-    removeTriggerBeforeChip(editor, nthChipPosition(editor));
-
-    expect(blockText(editor)).toBe('Hello ');
-  });
-
-  it('removes multiple leftover hashes (##, ###) before the chip', () => {
-    const editor = createHeadlessEditor([textContent('Hello ###'), chipContent('1')]);
-
-    removeTriggerBeforeChip(editor, nthChipPosition(editor));
+    removeTriggerBeforeInlineWp(editor, nthInlineWpPosition(editor));
 
     expect(blockText(editor)).toBe('Hello ');
   });
 
-  it('returns the position the chip moved to', () => {
-    const editor = createHeadlessEditor([textContent('Hello ###'), chipContent('1')]);
-    const positionBefore = nthChipPosition(editor);
+  it('removes multiple leftover hashes (##, ###) before the inline WP', () => {
+    const editor = createHeadlessEditor([textContent('Hello ###'), inlineWpContent('1')]);
 
-    const positionAfter = removeTriggerBeforeChip(editor, positionBefore);
+    removeTriggerBeforeInlineWp(editor, nthInlineWpPosition(editor));
+
+    expect(blockText(editor)).toBe('Hello ');
+  });
+
+  it('returns the position the inline WP moved to', () => {
+    const editor = createHeadlessEditor([textContent('Hello ###'), inlineWpContent('1')]);
+    const positionBefore = nthInlineWpPosition(editor);
+
+    const positionAfter = removeTriggerBeforeInlineWp(editor, positionBefore);
 
     expect(positionAfter).toBe(positionBefore - 3);
-    expect(positionAfter).toBe(nthChipPosition(editor));
+    expect(positionAfter).toBe(nthInlineWpPosition(editor));
   });
 
   it('leaves an earlier # in the line alone — removes only the trailing hashes', () => {
     const editor = createHeadlessEditor([
       textContent('Pre #one #two #'),
-      chipContent('1', 'xxs'),
+      inlineWpContent('1', 'xxs'),
     ]);
 
-    removeTriggerBeforeChip(editor, nthChipPosition(editor));
+    removeTriggerBeforeInlineWp(editor, nthInlineWpPosition(editor));
 
     expect(blockText(editor)).toBe('Pre #one #two ');
   });
 
   it('preserves a preceding #word — does not over-delete an existing hash like "#42"', () => {
-    const editor = createHeadlessEditor([textContent('See PR #42'), chipContent('1', 'xxs')]);
+    const editor = createHeadlessEditor([textContent('See PR #42'), inlineWpContent('1', 'xxs')]);
 
-    removeTriggerBeforeChip(editor, nthChipPosition(editor));
+    removeTriggerBeforeInlineWp(editor, nthInlineWpPosition(editor));
 
     expect(blockText(editor)).toBe('See PR #42');
   });
 
   it('removes the previous text node entirely when only # remains', () => {
-    const editor = createHeadlessEditor([textContent('#'), chipContent('1', 'xxs')]);
+    const editor = createHeadlessEditor([textContent('#'), inlineWpContent('1', 'xxs')]);
 
-    removeTriggerBeforeChip(editor, nthChipPosition(editor));
+    removeTriggerBeforeInlineWp(editor, nthInlineWpPosition(editor));
 
     expect(blockContent(editor)[0].type).toBe(INLINE_WP_TYPE);
   });
 
-  it('does nothing if the given position is not a chip', () => {
+  it('does nothing if the given position is not an inline WP', () => {
     const editor = createHeadlessEditorWithText('Hello #foo');
     const before = JSON.stringify(editor.document);
 
-    expect(removeTriggerBeforeChip(editor, 0)).toBe(0);
+    expect(removeTriggerBeforeInlineWp(editor, 0)).toBe(0);
     expect(JSON.stringify(editor.document)).toBe(before);
   });
 
   it('does nothing when there is no preceding text node', () => {
-    const editor = createHeadlessEditor([chipContent('1', 'xxs')]);
+    const editor = createHeadlessEditor([inlineWpContent('1', 'xxs')]);
     const before = JSON.stringify(editor.document);
 
-    removeTriggerBeforeChip(editor, nthChipPosition(editor));
+    removeTriggerBeforeInlineWp(editor, nthInlineWpPosition(editor));
 
     expect(JSON.stringify(editor.document)).toBe(before);
   });
 });
 
-describe('insertWpChip', () => {
-  it('inserts a chip with the work package ID and size, followed by a space', () => {
+describe('insertInlineWp', () => {
+  it('inserts an inline WP with the work package ID and size, followed by a space', () => {
     const editor = createHeadlessEditorWithText('test ');
 
-    insertWpChip(editor, workPackage, 'xxs');
+    insertInlineWp(editor, workPackage, 'xxs');
 
     expect(blockContent(editor)).toMatchObject([
       { type: 'text', text: 'test ' },
@@ -110,7 +110,7 @@ describe('insertWpChip', () => {
 });
 
 describe('insertWpForTarget', () => {
-  it('inserts an inline chip of the target size, replacing the trigger hashes', () => {
+  it('inserts an inline WP of the target size, replacing the trigger hashes', () => {
     const editor = createHeadlessEditorWithText('##');
 
     insertWpForTarget(editor, workPackage, { kind: 'inline', size: 'xs' });
@@ -122,14 +122,14 @@ describe('insertWpForTarget', () => {
     ]);
   });
 
-  it('inserts a block card, replacing the trigger hashes and leaving no chip', () => {
+  it('inserts a block card, replacing the trigger hashes and leaving no inline WP', () => {
     const editor = createHeadlessEditorWithText('###');
 
     insertWpForTarget(editor, workPackage, { kind: 'block', size: 'm' });
 
     expect(blockTypes(editor)).toEqual([BLOCK_WP_TYPE, 'paragraph']);
     expect(editor.document[0].props).toMatchObject({ wpid: 1, size: 'm', displayId: '1' });
-    expect(nthChipPosition(editor)).toBe(-1);
+    expect(nthInlineWpPosition(editor)).toBe(-1);
   });
 
   it('moves text that follows the trigger below the card', () => {
@@ -190,7 +190,7 @@ describe('createWpForTarget', () => {
 
     expect(blockTypes(editor)).toEqual([BLOCK_WP_TYPE, 'paragraph']);
     expect(editor.document[0].props).toMatchObject({ wpid: 1, size: 'm' });
-    expect(nthChipPosition(editor)).toBe(-1);
+    expect(nthInlineWpPosition(editor)).toBe(-1);
   });
 
   it('gives the typed text back when the form is cancelled', () => {

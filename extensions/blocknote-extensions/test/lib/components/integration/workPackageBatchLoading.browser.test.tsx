@@ -5,7 +5,7 @@ import { loadServerErrorWorkPackages, loadUnavailableWorkPackages, requestsDurin
 import { worker } from '../../../mocks/browser';
 
 const card = (wpid:number) => ({ type: 'openProjectWorkPackageBlock', props: { wpid, displayId: String(wpid), size: 'm' } });
-const chip = (wpid:number) => ({
+const inlineWp = (wpid:number) => ({
   type: 'openProjectWorkPackageInline',
   props: { wpid: String(wpid), displayId: String(wpid), size: 's' },
 });
@@ -13,7 +13,7 @@ const chip = (wpid:number) => ({
 const documentWithManyWorkPackages = [
   card(123),
   card(456),
-  { type: 'paragraph', content: [chip(789), ' and ', chip(999), ' and ', chip(456)] },
+  { type: 'paragraph', content: [inlineWp(789), ' and ', inlineWp(999), ' and ', inlineWp(456)] },
   card(777),
 ];
 
@@ -56,7 +56,7 @@ describe('Loading the work packages of a document', () => {
   });
 
   it('shows a link with an invalid id as unavailable without failing the others', async () => {
-    renderEditor({ initialContent: [{ type: 'paragraph', content: [chip(-5), ' and ', chip(456)] }] });
+    renderEditor({ initialContent: [{ type: 'paragraph', content: [inlineWp(-5), ' and ', inlineWp(456)] }] });
 
     await expect.element(page.getByText('Work package unavailable: no permission')).toBeVisible();
     await expect.element(page.getByText('Add dark mode')).toBeVisible();

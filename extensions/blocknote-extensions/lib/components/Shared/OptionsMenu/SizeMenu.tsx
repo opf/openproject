@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useId, useRef } from 'react';
 import styled from 'styled-components';
-import { menuItemFocusStyles, menuSurfaceStyles } from '../../WorkPackage/atoms';
-import { useAnchoredPopover } from '../../WorkPackage/anchoredPopover';
+import { menuItemFocusStyles, menuSurfaceStyles } from '../styles';
+import { useAnchoredPopover } from '../anchoredPopover';
 import { useTapActivation } from '../../../utils/tapActivation';
 import { focusMenuItem, navigateMenu } from '../../../utils/a11y';
 import type { SizeGroup } from './types';
@@ -126,7 +126,7 @@ export const SizeMenu = ({
                 aria-checked={key === activeSize}
                 $active={key === activeSize}
                 onMouseDown={(event) => event.preventDefault()}
-                // Kept from the chip the menu is rendered in, which would open the options again.
+                // Kept from the inline WP the menu is rendered in, which would open the options again.
                 {...tapProps((event) => {
                   event?.stopPropagation();
                   pick();
