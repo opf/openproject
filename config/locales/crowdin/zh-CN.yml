@@ -500,7 +500,7 @@ zh-CN:
         require_double_click_for_inline_edit: 需要双击才能编辑字段
         require_double_click_for_inline_edit_caption: 启用后，单击将不会再打开字段进行编辑。这样可以更轻松地在工作包描述等位置选择和复制文本。
         search_mode: 默认搜索模式
-        search_mode_caption: 混合搜索会添加与关键字匹配结果含义相近的工作包。仍可在高级筛选器中为单次搜索切换模式。
+        search_mode_caption: 混合搜索会添加与关键字匹配结果含义相近的工作包。您仍可以在高级筛选器中为单次搜索切换模式。
         search_modes:
           hybrid: 混合
           keyword: 关键字
@@ -986,13 +986,13 @@ zh-CN:
             base:
               ai_text_assistant_model_not_offered: LLM 服务器不提供此模型。请在 LLM 设置中刷新模型列表。
               ai_text_assistant_temperature_negative: 默认温度不能为负数。
-              ai_text_assistant_temperature_not_a_number: 默认温度必须是数字。
+              ai_text_assistant_temperature_not_a_number: 默认温度必须为数字。
               ai_text_assistant_temperature_not_allowed: 该模型不允许使用自定义温度。
               ai_text_assistant_temperature_out_of_range: 默认温度必须在 %{min} 到 %{max} 之间。
               ai_text_assistant_temperature_rejected: 该模型不接受此默认温度。
               ai_text_assistant_temperature_unchecked: 无法测试默认温度，原因是%{reason}。
               ai_text_assistant_thinking_rejected: 该模型不接受此思考强度值。
-              ai_text_assistant_thinking_unchecked: 无法测试思考值，原因是%{reason}。
+              ai_text_assistant_thinking_unchecked: 无法测试该思考强度值，原因是%{reason}。
               ai_text_assistant_unavailable: 文本助手不可用。
               durations_are_not_positive_numbers: 持续时间必须是正数
               hours_per_day_are_missing: 必须定义每天的小时数
@@ -1129,7 +1129,7 @@ zh-CN:
             priority_id:
               only_active_priorities_allowed: 需要被激活。
             project_id:
-              descendants_would_cross_projects: 无法更改：一个或多个子项将留在与其父项不同的项目中，而在跨项目工作包关系禁用时，这种情况是不允许的。
+              descendants_would_cross_projects: 无法更改：一个或多个子项将留在与其父项不同的项目中，而在跨项目工作包关系禁用时，这种情况不被允许。
             remaining_hours:
               cant_exceed_work: 不能高于工时。
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: 当“工时”为空，且“完成%”为 100% 时，必须为空。
@@ -1631,7 +1631,7 @@ zh-CN:
           basic_auth_password_missing: 未输入基本身份验证的密码。
           basic_auth_required: Jira Migrator 需要针对 Jira %{version} 进行基本身份验证。请选择基本身份验证，并输入 Jira 管理员的用户名和密码。
           basic_auth_username_missing: 未输入基本身份验证的用户名。
-          captcha_challenge: 登录尝试失败后，Jira 要求此用户完成验证码验证。请以此用户身份在浏览器中登录 Jira，然后重试。
+          captcha_challenge: 登录尝试失败后，Jira 要求此用户完成人机验证。请以此用户身份在浏览器中登录 Jira，然后重试。
           forbidden: Jira 不允许此用户或此身份验证方式。如果 Jira 中已禁用基本身份验证，请改用个人访问令牌。
           invalid_response: 此 URL 对应的服务器未以 JSON 格式响应。请检查 URL。
           invalid_url: 请输入以 http:// 或 https:// 开头的有效 URL。
@@ -1683,7 +1683,7 @@ zh-CN:
         credential_requirements:
           administrator: 该用户必须是 Jira 管理员。
           project_member: 该用户必须是您想要迁移的每个 Jira 项目的成员。
-          title: 对持有该凭据的 Jira 用户的要求
+          title: 对持有凭据的 Jira 用户的要求
         exclude_resolution_fields_caption: 您可以针对此配置从导入中排除解决结果和解决日期字段。
         fields:
           basic_auth_password: 密码
@@ -2192,14 +2192,14 @@ zh-CN:
           confirm_button: 续订密钥
           confirmation: 我了解每台设备都必须重新开启浏览器通知。
           description:
-            one: OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的连接：会删除一个现有订阅，且每位用户都必须在每台设备上重新开启浏览器通知。
+            one: OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的关联：会删除一个现有订阅，且每位用户都必须在每台设备上重新开启浏览器通知。
             other: |-
               One
-              OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的连接：会删除一个现有订阅，且每位用户都必须在每台设备上重新开启浏览器通知。
+              OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的关联：会删除一个现有订阅，且每位用户都必须在每台设备上重新开启浏览器通知。
 
               Other
-              OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的连接：会删除 %{count} 个订阅，且每位用户都必须在每台设备上重新开启浏览器通知。
-            zero: OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的连接：目前尚无订阅，但每位用户都必须在每台设备上重新开启浏览器通知。
+              OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的关联：会删除 %{count} 个订阅，且每位用户都必须在每台设备上重新开启浏览器通知。
+            zero: OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的关联：目前尚无订阅，但每位用户都必须在每台设备上重新开启浏览器通知。
           heading: 是否续订推送签署密钥？
           title: 续订密钥
         unreachable: 无法访问
@@ -2331,11 +2331,11 @@ zh-CN:
         temperature_caption_free_text: 覆盖此操作的默认温度。保存时会通过简短请求对其进行测试。
         temperature_muted_by_thinking: 启用思考时不发送，因为模型提供商不接受同时设置温度和思考强度。
         temperature_unsupported: 所选模型不允许使用自定义温度。
-        types_caption: 添加可使用此操作的工作包类型。所有可用的变体都将自动包含在内。
+        types_caption: 添加可以使用此操作的工作包类型。所有可用变体都将自动包含在内。
         usage_scope_caption: 您可以限制此操作的可见位置：任何位置（包括注释、Wiki 和自定义字段）、所有工作包类型或特定工作包类型。
       index:
         assistant_details_title: 助手详细信息
-        description: 文本助手为用户提供由大语言模型 (LLM) 驱动的操作，帮助其撰写、整理和审查工作包描述文本。您可以在此处使用自己的提示词和指令创建新操作。
+        description: 文本助手为用户提供由大语言模型 (LLM) 赋能的操作，帮助其撰写、整理和审查工作包描述文本。您可以在此处使用自己的提示词和指令创建新操作。
         label_add_action: 操作
         label_aria_add_action: 添加操作
         llm_disabled_button: 转到 LLM 设置
@@ -2368,7 +2368,7 @@ zh-CN:
         default: LLM 服务器未给出明确答复
         http_404: LLM 服务器不提供所选模型
         http_408: LLM 服务器未及时响应
-        http_429: LLM 服务器正在限制请求，请稍后重试
+        http_429: LLM 服务器正在限制请求，请稍后再试
         not_configured: 文本助手没有可用的模型
         timeout_error: LLM 服务器未及时响应
         unauthorized: LLM 服务器拒绝了 API 密钥
@@ -2447,8 +2447,8 @@ zh-CN:
         editor_gone: 编辑器已关闭，因此无法替换文本。您仍然可以复制文本。
         failed_title: 生成失败
         generating: 正在生成…
-        mentions_converted: AI 建议中新增的提及已转换为纯文本，以免无意中通知到任何人。替换后，您可以在编辑器中再次提及相关人员。
-        mentions_converted_copy_only: AI 建议中新增的提及已转换为纯文本，以免无意中通知到任何人。
+        mentions_converted: AI 建议中的新提及已转换为纯文本，以免无意中通知到任何人。替换后，您可以在编辑器中再次提及相关人员。
+        mentions_converted_copy_only: AI 建议中的新提及已转换为纯文本，以免无意中通知到任何人。
         replace: 替换
         request_failed: 请求失败。请关闭结果后重试。
         selection_gone: 所选文本已不存在，因此无法替换。您仍然可以复制文本。
@@ -2834,7 +2834,7 @@ zh-CN:
       background: 背景
       caption: 基于 WCAG AA 对普通文本 4.5:1 的最低对比度要求。
       dark: 深色模式
-      description: 这些颜色用于在表格和积压工作中突出高亮显示工作包类型和状态等信息。预览展示了所选颜色在标准浅色和深色主题中用作文本或背景时的效果。
+      description: 这些颜色用于在表格和积压工作中高亮显示工作包类型和状态等信息。预览展示了所选颜色在标准浅色和深色主题中用作文本或背景时的效果。
       fail: 未通过
       foreground: 前景
       light: 浅色模式
@@ -3453,7 +3453,7 @@ zh-CN:
         description: 允许用户使用 SAML 或 OpenID Connect 通过外部 SSO 提供商登录，以实现无缝访问，并与现有身份系统集成。
         title: 单点登录（SSO）
       text_actions:
-        description: 在撰写文本的同时，利用 AI 校对、改写和组织文本结构。既可使用内置操作，也可添加自定义操作。
+        description: 在撰写文本的同时，利用 AI 校对、改写和组织文本结构。既可以使用内置操作，也可以添加自定义操作。
         title: 文本助手
       title: 企业附加组件
       trial_text: 此功能包含在您的有效 Enterprise 试用版中。
@@ -3612,7 +3612,7 @@ zh-CN:
           label: 包含没有日期的工作包
         gantt_repeat_id:
           caption: 跨多页的图表会在每页上显示工作包 ID。
-          label: 在每页重复显示工作包 ID
+          label: 在每页上重复显示工作包 ID
         gantt_zoom_levels:
           caption: 选择图表中显示日期的缩放级别。
           label: 缩放级别
@@ -3932,7 +3932,7 @@ zh-CN:
               title: 甘特图
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: 离线时也可编辑文档；可添加数学公式和带语法高亮的代码块。
+              description: 离线时也可以编辑文档；可以添加数学公式和带语法高亮的代码块。
               title: 文档
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
@@ -4664,7 +4664,7 @@ zh-CN:
     other: "%{count} 个进行中"
     zero: 0 个进行中
   label_x_items:
-    one: "%{count} 个项目"
+    one: "%{count} 个条目"
     other: "%{count} 个项目"
     zero: 没有项目
   label_x_items_selected:
@@ -4678,7 +4678,7 @@ zh-CN:
     other: "%{count} 个项目"
     zero: 没有项目
   label_x_to_do_work_packages_abbr:
-    one: 1 项待办事项
+    one: 1 个待办事项
     other: "%{count} 个待办"
     zero: 0 个待办
   label_x_work_packages:
@@ -5608,7 +5608,7 @@ zh-CN:
   permission_comment_news: 评论新闻
   permission_commit_access: 读/写访问存储库 (提交)
   permission_copy_projects: 复制项目
-  permission_copy_projects_explanation: 允许复制所有项目数据，包括用户在源项目中无法查看的内容和附件。角色可授予对全部已复制数据的访问权限，具体取决于其在新项目中的角色。此权限还允许通过模板创建项目。
+  permission_copy_projects_explanation: 允许复制所有项目数据，包括用户在源项目中无法查看的内容和附件。角色可以授予对所有已复制数据的访问权限，具体取决于新项目中的角色。此权限还允许通过模板创建项目。
   permission_copy_work_packages: 复制工作包
   permission_create_backup: 创建备份
   permission_create_user: 创建用户
@@ -5908,7 +5908,7 @@ zh-CN:
           no_work_package_type: 无法启用项目启动请求，因为它至少需要一个有效工作包类型，但此项目没有。请为此项目至少添加一种工作包类型。
         export:
           description_attachment_export: 生成的工件将以 PDF 附件的形式保存到工件工作包中。
-          description_file_link_export: 该工件工作包将具有一个文件链接，指向存储在外部文件存储空间中的 PDF 文件。需要具有一个可正常使用的文件存储空间，其中包含此项目的自动管理的项目文件夹。目前仅支持 Nextcloud 文件存储空间。
+          description_file_link_export: 该工件工作包将具有一个文件链接，指向存储在外部文件存储空间中的 PDF。需要具有一个可以正常使用的文件存储空间，其中包含此项目的自动管理项目文件夹。目前仅支持 Nextcloud 文件存储空间。
           description_file_storage_selection: 选择应使用哪个配置的外部文件存储空间。
           external_file_storage: 外部文件存储空间
           label_artefact_export: 工件导出
@@ -6075,7 +6075,7 @@ zh-CN:
       progress_label: "%{current}/%{total}"
       sections: 分区
       sidebar_content_title: 目录
-      success: 项目属性已保存，工件工作包已成功创建。
+      success: 项目特性已保存，工件工作包已成功创建。
       title: 项目启动请求
   pwa:
     offline:
@@ -6121,17 +6121,17 @@ zh-CN:
     filter_summary:
       between: "%{field} %{operator} %{lower} 和 %{upper} 之间"
       current_work_package: 当前工作包
-      from: "%{field} 是在 %{date} 当天或之后"
+      from: "%{field}不早于 %{date}"
       relative:
-        ago: "%{field} 在 %{duration}前"
-        in: 距 %{field} 还有 %{duration}
-        in_less_than: 距 %{field} 还有不到 %{duration}
-        in_more_than: 距 %{field} 超过 %{duration}
-        less_than_ago: 距 %{field} 过去不到 %{duration}
-        more_than_ago: 距 %{field} 过去已超过 %{duration}
-      unavailable_filter: 该筛选器不可用
-      unavailable_value: 该值不可用
-      until: "%{field} 是在 %{date} 当天或之前"
+        ago: "%{field}为 %{duration}前"
+        in: 距%{field}还有 %{duration}
+        in_less_than: 距%{field}还有不到 %{duration}
+        in_more_than: 距%{field}超过 %{duration}
+        less_than_ago: 距%{field}过去不到 %{duration}
+        more_than_ago: 距%{field}过去已超过 %{duration}
+      unavailable_filter: 筛选器不可用
+      unavailable_value: 值不可用
+      until: "%{field}不晚于 %{date}"
       with_values: "%{field} %{operator} %{values}"
       without_values: "%{field} %{operator}"
   query:
@@ -6681,7 +6681,7 @@ zh-CN:
         confirmation_message: 基于此模板的新项目将无法再使用启动请求向导。项目经理和项目所有者需要在项目概览中手动配置和填写相关信息。
         heading: 是否禁用此项目启动请求？
         title: 禁用项目启动请求
-      header_description: 'OpenProject 可以生成分步向导，帮助项目经理填写项目启动请求。您可以选择应包含的项目属性，并最终生成 PDF 工件。
+      header_description: 'OpenProject 可以生成分步向导，帮助项目经理填写项目启动请求。您可以选择应包含的项目特性，并最终生成 PDF 工件。
 
         '
       name:
@@ -6707,7 +6707,7 @@ zh-CN:
           请点击下方链接访问工作包以及您的请求。
         confirmation_email_text: 确认电子邮件文本
         description: 当用户提交项目启动请求时，将创建一个新的工作包，并以 PDF 文件形式附上请求工件。以下设置定义了新工作包的类型、状态和受理人。
-        description_template: "**此工作包是在 %{wizard_name} 工作流完成后自动创建的**。 包含所有提交信息的 PDF 工件已生成并附加到此工作包，供参考和审核。 如果需要更新或重新运行启动步骤，您可以随时使用下方链接重新打开向导：\n"
+        description_template: "**此工作包是在 %{wizard_name} 工作流完成后自动创建的**。 包含所有提交信息的 PDF 工件已生成并附加到此工作包，供参考与审核。 如果需要更新或重新运行启动步骤，您可以随时使用下方链接重新打开向导：\n"
         send_confirmation_email: 向提交项目启动请求的用户发送确认电子邮件
         status_when_submitted: 提交时的状态
         status_when_submitted_caption: 提交请求后，生成的工作包将转入的状态。
@@ -6756,10 +6756,10 @@ zh-CN:
         label_built_in_attribute_actions: 内置特性操作
       custom_field_row_component:
         label_user_custom_field_actions: 用户特性操作
-      label_open_move_to_section_dialog: 移至小节…
+      label_open_move_to_section_dialog: 移至分区…
       move_to_section_dialog_component:
-        description_html: 将 <strong>%{name}</strong> 从 <strong>%{section}</strong> 移至其他小节。
-        title: 移至小节
+        description_html: 将 <strong>%{name}</strong> 从 <strong>%{section}</strong> 移至其他分区。
+        title: 移至分区
       show_component:
         label_add_attribute: 添加用户特性
         label_edit_section: 编辑标题
@@ -7079,7 +7079,7 @@ zh-CN:
           variant: 这些是项目成员在创建或编辑此变体的工作包时看到的字段。您可以选择停用想要隐藏的字段。
         new:
           type: 这些是项目成员在创建或编辑此类型工作包时看到的字段。您可以选择停用想要隐藏的字段。
-          variant: 这些是项目成员在创建或编辑此变体工作包时看到的字段。您可以选择停用想要隐藏的字段。
+          variant: 这些是项目成员在创建或编辑此变体的工作包时看到的字段。您可以选择停用想要隐藏的字段。
       pdf: 选择生成使用这些设置的工作包的 PDF 时可用的 PDF 模板。每个模板定义了布局以及在 PDF 中显示的特性。列表中的第一个模板为默认模板。
       project_attributes: 选择在工作包中显示的项目特性。有权限的项目成员可以在工作包的“项目特性”标签页中查看和编辑这些特性。
       projects:
@@ -7212,13 +7212,13 @@ zh-CN:
           file_link:
             caption: 生成的 PDF 会上传至项目的自动管理的 Nextcloud 存储空间，并与该工作包相关联。没有此类存储空间的项目中的工作包将被跳过。
             label: 将文件上传到外部文件存储空间，并将文件链接添加到工作包
-          intro: 当此类型的工作包的状态发生变化时，自动生成该工作包的 PDF 工件。
+          intro: 当此类型的工作包的状态发生变化时，自动生成工作包的 PDF 工件。
           invalid_mode: 工件导出模式无效。
           label: 工件自动导出
           off_mode:
             caption: 不会自动生成 PDF。
             label: 关闭
-          section_title: 自动导出工件
+          section_title: 工件自动导出
           unavailable: 不可用，未配置自动管理的 Nextcloud 存储空间
         pdf_export_templates:
           actions:
@@ -7359,7 +7359,7 @@ zh-CN:
           success: 配置已复制。
         exclusions:
           not_inherited: 此配置不是继承而来，因此无需排除任何内容。请直接编辑该配置。
-          required: 必填自定义字段无法关闭。
+          required: 必选自定义字段无法关闭。
           unknown_aspect: 未知的配置分区“%{aspect}”。
         inherited:
           configure_manually: 手动配置
@@ -7423,8 +7423,8 @@ zh-CN:
           description: ‌在删除此变体前，使用此变体的所有项目将切换至您在下方选择的变体。
           title: 删除 %{name}
           unused:
-            description: 此变体将永久删除。此操作无法撤消。
-            heading: 删除变体 '%{name}'？
+            description: 此变体将被永久删除。此操作无法撤消。
+            heading: 是否删除变体 '%{name}'？
             title: 删除变体
         filter: 按文本筛选
         filter_no_results: 没有任何变体匹配此筛选条件

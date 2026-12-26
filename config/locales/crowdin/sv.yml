@@ -2891,7 +2891,7 @@ sv:
   button_create_and_continue: Skapa och fortsätt
   button_decline: Avslå
   button_delete: Ta bort
-  button_delete_item: Delete %{item}
+  button_delete_item: Ta bort %{item}
   button_delete_permanently: Ta bort permanent
   button_disable: Inaktivera
   button_download: Ladda ner
@@ -2900,7 +2900,7 @@ sv:
   button_duplicate_and_follow: Duplicera och följ
   button_edit: Redigera
   button_edit_associated_wikipage: 'Redigera tillhörande wikisida: %{page_title}'
-  button_edit_item: Edit %{item}
+  button_edit_item: Redigera %{item}
   button_edit_non_working_time: Redigera ledighet
   button_enable: Aktivera
   button_expand_all: Expandera alla
