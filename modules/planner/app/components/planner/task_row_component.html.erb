@@ -94,11 +94,11 @@ See COPYRIGHT and LICENSE files for more details.
         <% end %>
         <% { tomorrow: user.today.tomorrow, next_week: user.today.next_week }.each do |name, date| %>
           <% menu.with_item(label: t("planner.defer.#{name}"), href: defer_path(date), form_arguments: move_form_arguments, test_selector: "planner-defer-#{name}") do |item| %>
-            <% item.with_leading_visual_icon(icon: :clock) %>
+            <% item.with_leading_visual_icon(icon: :"op-alarm") %>
           <% end %>
         <% end %>
         <% menu.with_item(label: t("planner.defer.action"), href: defer_dialog_planner_task_path(work_package, view: view.param), content_arguments: { data: { controller: "async-dialog" } }, test_selector: "planner-defer-pick") do |item| %>
-          <% item.with_leading_visual_icon(icon: :calendar) %>
+          <% item.with_leading_visual_icon(icon: :"op-alarm") %>
         <% end %>
         <% menu.with_divider %>
         <% menu.with_item(label: t(:button_delete), scheme: :danger, href: planner_task_path(work_package, view: view.param), form_arguments: delete_form_arguments, test_selector: "planner-delete-task") do |item| %>

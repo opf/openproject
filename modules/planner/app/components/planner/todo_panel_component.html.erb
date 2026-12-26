@@ -28,27 +28,31 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%= helpers.turbo_frame_tag(Planner::DiscussionPanelComponent::FRAME_ID) do %>
-  <header class="planner-discussion-panel--header">
-    <div class="planner-discussion-panel--title">
-      <%= render(Primer::Beta::Text.new(font_weight: :bold)) { t("planner.type_name") } %>
+  <%= flex_layout(align_items: :flex_start, mb: 1) do |row| %>
+    <% row.with_column(mr: 1, flex_shrink: 0) do %>
+      <%= form_with(**toggle_form_arguments) do %>
+        <%= hidden_field_tag :done, !closed?, id: nil %>
+        <%= render(Planner::ToggleButtonComponent.new(closed: closed?, test_selector: "planner-text-todo-toggle")) %>
+      <% end %>
+    <% end %>
+    <% row.with_column(flex: 1, pt: 1, classes: "min-width-0") do %>
+      <%= render(Primer::Beta::Link.new(**subject_link_arguments)) { task.subject } %>
       <%= render(Primer::Beta::Text.new(tag: :div, color: :muted, font_size: :small)) do %>
         <%= render(Primer::Beta::Octicon.new(:lock, size: :xsmall, mr: 1)) %><%= t("planner.discussion.private") %>
       <% end %>
-    </div>
-    <%= render(Primer::Beta::IconButton.new(tag: :a, icon: :pencil, scheme: :invisible, size: :small, href: edit_path, aria: { label: t("planner.edit_todo") }, data: { controller: "async-dialog", action: "planner--discussions#closePanel" }, test_selector: "planner-text-todo-edit")) %>
-    <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end)) do |menu| %>
-      <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.task_actions"), scheme: :invisible, size: :small) %>
-      <% menu.with_item(label: t(:button_delete), scheme: :danger, href: task_path, form_arguments: delete_form_arguments, test_selector: "planner-text-todo-delete") do |item| %>
-        <% item.with_leading_visual_icon(icon: :trash) %>
+    <% end %>
+    <% row.with_column(flex_shrink: 0) do %>
+      <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end)) do |menu| %>
+        <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.task_actions"), scheme: :invisible, size: :small) %>
+        <% menu.with_item(label: t(:button_delete), scheme: :danger, href: task_path, form_arguments: delete_form_arguments, test_selector: "planner-text-todo-delete") do |item| %>
+          <% item.with_leading_visual_icon(icon: :trash) %>
+        <% end %>
       <% end %>
     <% end %>
-    <%= form_with(**toggle_form_arguments) do %>
-      <%= hidden_field_tag :done, !closed?, id: nil %>
-      <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments)) %>
+    <% row.with_column(flex_shrink: 0) do %>
+      <%= render(Primer::Beta::IconButton.new(icon: :x, scheme: :invisible, size: :small, aria: { label: t(:button_close) }, data: { action: "planner--discussions#closePanel" })) %>
     <% end %>
-    <%= render(Primer::Beta::IconButton.new(icon: :x, scheme: :invisible, size: :small, aria: { label: t(:button_close) }, data: { action: "planner--discussions#closePanel" })) %>
-  </header>
-  <%= render(Primer::Beta::Text.new(tag: :div, font_weight: :bold, color: (:danger if overdue?), mb: 1)) { task.subject } %>
+  <% end %>
   <%= render(Planner::TaskScheduleComponent.new(task:, user:, reminder:)) %>
   <% if task.description.present? %>
     <%= render(Primer::Box.new(mt: 2)) { helpers.format_text(task, :description) } %>

@@ -56,19 +56,17 @@ module Planner
       { url: task_path, method: :patch, data: { turbo_stream: true, action: }.compact }
     end
 
-    def toggle_button_arguments
+    def subject_link_arguments
       {
-        icon: closed? ? :"check-circle-fill" : :"check-circle",
-        color: closed? ? :success : :muted,
-        scheme: :invisible,
-        size: :small,
-        type: :submit,
-        aria: { label: closed? ? t("planner.mark_open") : t("planner.mark_done") },
-        test_selector: "planner-text-todo-toggle"
-      }
+        href: edit_dialog_planner_task_path(task, from_work_package: work_package.id),
+        scheme: (:primary unless overdue?),
+        color: (:danger if overdue?),
+        font_weight: :bold,
+        classes: "wb-break-word",
+        data: { controller: "async-dialog", action: "planner--discussions#closePanel" },
+        test_selector: "planner-text-todo-edit"
+      }.compact
     end
-
-    def edit_path = edit_dialog_planner_task_path(task, from_work_package: work_package.id)
 
     def delete_form_arguments
       { method: :delete, data: { turbo_stream: true, turbo_confirm: t(:text_are_you_sure) } }

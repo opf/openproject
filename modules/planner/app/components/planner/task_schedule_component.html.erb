@@ -35,7 +35,7 @@ See COPYRIGHT and LICENSE files for more details.
   <% end %>
   <% if reminder %>
     <% line.with_column(mr: 2, flex_shrink: 0, test_selector: "planner-task-reminder") do %>
-      <%= render(Primer::Beta::Octicon.new(:bell, color: :muted, mr: 1, "aria-label": t("planner.task_form.reminder"))) %><%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { reminder_label } %>
+      <%= render(Primer::Beta::Octicon.new(:"op-alarm", color: :muted, mr: 1, "aria-label": t("planner.task_form.reminder"))) %><%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { reminder_label } %>
     <% end %>
   <% end %>
 <% end %>

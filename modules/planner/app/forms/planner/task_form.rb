@@ -74,7 +74,7 @@ module Planner
           name: :remind_at_date,
           label: I18n.t("planner.task_form.reminder"),
           value: @remind_at&.to_date.to_s,
-          leading_visual: { icon: :calendar },
+          leading_visual: { icon: :"op-alarm" },
           datepicker_options: { inDialog: @dialog_id }
         )
 
