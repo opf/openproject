@@ -42,11 +42,11 @@ zh-CN:
         itsm/email_message:
           delivery_failed: 无法发送电子邮件。
           delivery_rejected: SMTP 服务器拒绝了该电子邮件。
-          not_delivered: 由于所有收件人已被屏蔽或已达到电子邮件限制，电子邮件未发送。
+          not_delivered: 由于所有收件人已被屏蔽或已达到电子邮件上限，电子邮件未发送。
           unexpected_error: 由于发生意外错误，无法发送电子邮件。
         itsm/email_thread:
           address_not_allowed: 不允许使用该 SMTP 服务器地址。
-          no_outgoing_mailbox: 该项目没有出站电子邮箱。
+          no_outgoing_mailbox: 该项目没有发出邮箱。
           too_many_confirmations: 最近向请求者发送了过多确认信息。
           unreachable: 无法连接到 SMTP 服务器。
         itsm/incoming_mailbox:
@@ -58,7 +58,7 @@ zh-CN:
               inactive: 该邮箱已暂停。
               processing_failed: 无法处理电子邮件。电子邮件将保留在邮箱中，系统会再次尝试进行处理。请检查 OpenProject 工作日志以了解详细信息。
               reply_not_added: 无法将回复添加到其工作包，原因包括服务台用户可能无权对该工作包添加注释等。电子邮件将保留在邮箱中，系统会再次尝试处理。请检查 OpenProject 工作进程日志以了解详细信息。
-              server_error: '邮件服务器返回错误：%{server_message} '
+              server_error: 邮件服务器返回错误：%{server_message}
               timeout: 邮件服务器已停止响应。
               tls_failed: 无法与邮件服务器建立安全连接。请检查其证书。
               unreachable: 无法连接到邮件服务器。
@@ -80,7 +80,7 @@ zh-CN:
     admin:
       description: 启用此功能可通过 IMAP 服务器发送电子邮件来创建工作包，并通过 SMTP 服务器回复这些电子邮件。
       enable_helpdesk: 在此实例中启用服务台
-      helpdesk_not_enabled: '无法启用服务台，因为无法创建其角色或用户：%{reason} '
+      helpdesk_not_enabled: 无法启用服务台，因为无法创建其角色或用户：%{reason}
       helpdesk_set_by_environment: 服务台功能由环境变量设置，无法在此处更改。
       imap_server_configuration_component:
         description: 配置 IMAP 服务器，以将传入电子邮件转换为工作包。
@@ -119,17 +119,17 @@ zh-CN:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: '此邮箱的电子邮件地址将用于设置出站电子邮件的 `reply_to` 标头。
+          email_caption: '此邮箱的电子邮件地址将用于设置发出的电子邮件的 `reply_to` 标头。
 
             '
-          incoming_email: 入站电子邮件
-          incoming_email_description: '将 IMAP 邮箱配置为入站电子邮件。请注意，OpenProject 会将无法处理的电子邮件保留在收件箱中，项目管理员负责处理这些遗留的电子邮件。
+          incoming_email: 收到的电子邮件
+          incoming_email_description: '将 IMAP 邮箱配置为收到的电子邮件。请注意，OpenProject 会将无法处理的电子邮件保留在收件箱中，项目管理员负责处理这些遗留的电子邮件。
 
             '
         outgoing_mail_configuration_form_component:
-          outgoing_email: 出站电子邮件
-          outgoing_email_description: 将 SMTP 服务器详细信息配置为出站电子邮件。
-          sender_email_caption: '此邮箱的电子邮件地址将显示为出站电子邮件的发件地址。
+          outgoing_email: 发出的电子邮件
+          outgoing_email_description: 将 SMTP 服务器详细信息配置为发出的电子邮件。
+          sender_email_caption: '此邮箱的电子邮件地址将显示为发出的电子邮件的发件地址。
 
             '
       helpdesk_component:
@@ -141,13 +141,13 @@ zh-CN:
           '
         mailbox_configuration: 邮箱配置
       incoming_mail_configuration_component:
-        description: 为入站电子邮件配置 IMAP 邮箱。
-        edit: 编辑入站邮件配置
-        title: 入站电子邮件
+        description: 为收到的电子邮件配置 IMAP 邮箱。
+        edit: 编辑收到的邮件配置
+        title: 收到的电子邮件
       outgoing_mail_configuration_component:
-        description: 为出站电子邮件配置 SMTP 邮箱。
-        edit: 编辑出站邮件配置
-        title: 出站电子邮件
+        description: 为发出的电子邮件配置 SMTP 邮箱。
+        edit: 编辑发出的邮件配置
+        title: 发出的电子邮件
   label_email_without_subject: "（无主题）"
   label_email_without_text: "（无文本）"
   label_helpdesk: 服务台

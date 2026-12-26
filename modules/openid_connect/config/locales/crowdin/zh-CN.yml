@@ -70,7 +70,7 @@ zh-CN:
       acr_values: '以更简单的格式请求非必要声明。更多信息，请参阅 [我们关于acr_value的文档](docs_url)。
 
         '
-      allow_remapping_of_existing_users: '启用后，该提供商会为登录名或电子邮件匹配的现有用户（包括管理员）执行登录。由于此功能允许接管现有帐户，可能存在安全风险，因此请仅在计划将现有用户迁移到该提供商时启用。
+      allow_remapping_of_existing_users: '启用后，此提供商会为登录名或电子邮件匹配的现有用户（包括管理员）执行登录。由于此功能允许接管现有帐户，可能存在安全风险，请仅在计划将现有用户迁移到此提供商时启用。
 
         '
       claims: '您可以请求用户信息和 Id 令牌端点的附加声明。有关更多信息，请参阅 [我们的 OpenID Connect 文档](docs_url)。
@@ -166,7 +166,7 @@ zh-CN:
       delete_result_1: 从可用的提供商列表中删除提供商。
       delete_result_direct: 此提供商被标记为直接登录提供商。 设置将被删除，用户将不再被重定向到提供商登录。
       delete_result_user_count:
-        one: 目前有 %{count} 个用户仍在使用该提供商。需要重新邀请这些用户，或由其使用其他提供商登录。
+        one: 目前有 %{count} 个用户仍在使用此提供商。需要重新邀请这些用户，或由其使用其他提供商登录。
         other: 目前有 %{count} 个用户仍在使用该提供商。他们需要重新邀请或使用其他提供商登录。
         zero: 目前没有用户正在使用此提供商。无需采取进一步操作。
       input_delete_confirmation_html: 输入提供商名称 %{name} 以确认删除。
