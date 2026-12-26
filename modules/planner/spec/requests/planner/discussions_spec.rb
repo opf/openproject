@@ -234,6 +234,10 @@ RSpec.describe "Discussions about the text of a work package",
       get "/api/v3/notifications"
       expect(response.body).to be_json_eql("Hi #{colleague.name}, when is it?".to_json)
                                  .at_path("_embedded/elements/0/_embedded/details/0/value")
+      expect(response.body)
+        .to be_json_eql({ href: details_notifications_path(work_package, "overview", planner_discussion: discussion.id),
+                          title: discussion.text_anchor.explanation }.to_json)
+        .at_path("_embedded/elements/0/_embedded/details/0/_links/context")
       get details_notifications_path(work_package, "activity")
       expect(response).to redirect_to(details_notifications_path(work_package, "overview", planner_discussion: discussion.id))
 

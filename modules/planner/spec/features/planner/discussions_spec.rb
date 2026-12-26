@@ -92,6 +92,29 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
     page.evaluate_script("Array.from(CSS.highlights.get('planner-discussion') || []).map((range) => range.toString())")
   end
 
+  it "creates a to-do from a message, which leads back to it" do
+    visit project_work_package_path(team_project, work_package, "activity")
+    select_text(description, "launch date is missing")
+    start_thread("Rosanna books the room on Monday")
+    page.find("#{description} .planner-discussion-marker").click
+
+    message = ".planner-discussion-panel [data-planner-message-id]"
+    select_text(message, "the room")
+    expect(page).to have_no_test_selector("planner-create-discussion")
+    page.find_test_selector("planner-create-todo").click
+    page.find("[data-test-selector='planner-text-todo-composer'] input[type=text]").send_keys("Ask for the key", :enter)
+    expect(page).to have_css("#{message} .planner-discussion-marker")
+    expect(page).to have_no_test_selector("planner-text-todo-composer")
+
+    page.find("#{message} .planner-discussion-marker").click
+    expect(page).to have_test_selector("planner-discussion-panel", text: "Ask for the key")
+
+    visit planner_path
+    page.find_test_selector("planner-context", text: "Thread message: [...] the room [...]").click
+    expect(page).to have_css("#{message} .planner-discussion-marker", wait: 20)
+    expect(highlighted_texts).to include("the room")
+  end
+
   it "creates a to-do from the description and opens it where the text is", :aggregate_failures do
     visit project_work_package_path(team_project, work_package, "activity")
     select_text(description, "launch date is missing")
@@ -431,7 +454,8 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
 
       login_as colleague
       visit notifications_center_path
-      expect(page).to have_test_selector("op-ian-note", text: "When is it", wait: 20)
+      expect(page).to have_test_selector("op-ian-thread", text: "When is it", wait: 20)
+      expect(page).to have_test_selector("op-ian-context", text: "Description: [...] launch date is missing [...]")
       Pages::Notifications::Center.new.click_item(notification)
       expect(page).to have_test_selector("planner-discussion-panel", text: "Shared by #{user.name}", wait: 20)
       within_test_selector("planner-discussion-panel") do

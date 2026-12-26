@@ -296,15 +296,58 @@
   > *
     pointer-events: auto
 
+.planner-context
+  display: block
+  width: fit-content
+  max-width: 100%
+  margin-top: 4px
+  padding: 6px 10px
+  border-radius: var(--borderRadius-medium)
+  background: var(--bgColor-neutral-muted)
+  color: var(--fgColor-muted)
+  font-size: var(--text-body-size-small)
+
+  &:hover
+    color: var(--fgColor-default)
+    text-decoration: none
+
+  &--line
+    display: flex
+    align-items: center
+    gap: 8px
+
+    & + &
+      margin-top: 4px
+
+    > :not(.planner-context--subject, .planner-context--text)
+      flex-shrink: 0
+
+  &--subject
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+    color: var(--fgColor-default)
+
+  &--text
+    display: -webkit-box
+    overflow: hidden
+    overflow-wrap: anywhere
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: 2
+
 .planner-selection-actions
-  display: flex
   gap: 4px
   position: fixed
-  z-index: 1000
+  inset: auto
+  margin: 0
+  padding: 0
+  overflow: visible
+  border: 0
+  background: none
   box-shadow: var(--shadow-floating-small)
 
-  &[hidden]
-    display: none
+  &:popover-open
+    display: flex
 
 .planner-discussion-panel
   position: fixed

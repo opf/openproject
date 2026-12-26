@@ -27,15 +27,23 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<%= flex_layout(align_items: :center, mt: 1, test_selector: "planner-quote") do |line| %>
-  <% line.with_column(mr: 2, classes: "min-width-0") do %>
-    <%= render(Primer::Beta::Truncate.new(tag: :div, font_size: :small)) do %>
-      <%= render(Primer::Beta::Link.new(href: text_path, muted: true, data: { turbo_frame: "_top" })) { t("planner.discussion.quote", text: text_anchor.quote) } %>
-    <% end %>
+<%= link_to path, class: "planner-context", data: { turbo_frame: "_top", test_selector: "planner-context" } do %>
+  <% if work_package %>
+    <span class="planner-context--line" data-test-selector="planner-linked-work-package">
+      <%= render(WorkPackages::HighlightedTypeComponent.new(work_package:, font_size: :small)) %>
+      <span><%= work_package.formatted_id %></span>
+      <%= render(WorkPackages::StatusLabelComponent.new(status: work_package.status)) %>
+      <% if show_subject %>
+        <span class="planner-context--subject"><%= work_package.subject %></span>
+      <% end %>
+    </span>
   <% end %>
-  <% if text_anchor.changed_since? %>
-    <% line.with_column(flex_shrink: 0) do %>
-      <%= render(Primer::Beta::Label.new(scheme: :attention)) { t("planner.discussion.changed") } %>
-    <% end %>
+  <% if text_anchor %>
+    <span class="planner-context--line" data-test-selector="planner-quote">
+      <span class="planner-context--text"><%= text_anchor.explanation %></span>
+      <% if text_anchor.changed_since? %>
+        <%= render(Primer::Beta::Label.new(scheme: :attention)) { t("planner.discussion.changed") } %>
+      <% end %>
+    </span>
   <% end %>
 <% end %>

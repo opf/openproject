@@ -213,7 +213,8 @@ module Planner
       {
         id: text_anchor.key.to_s,
         **text_anchor.slice(:place, :quote, :prefix, :suffix, :position).symbolize_keys,
-        journalId: text_anchor.journal_id
+        journalId: text_anchor.journal_id,
+        messageId: text_anchor.message_id
       }
     end
 

@@ -31,7 +31,7 @@ See COPYRIGHT and LICENSE files for more details.
   <div class="planner-discussion--messages" data-test-selector="planner-discussion-messages">
     <% messages.each do |message| %>
       <%= render(Planner::DiscussionMessageComponent.new(user: message.user, time: message.created_at)) do %>
-        <div class="op-uc-container"><%= helpers.format_text(message.text, object: work_package, project: work_package.project) %></div>
+        <div class="op-uc-container" data-planner-message-id="<%= message.id %>" data-planner-message-work-package-id="<%= work_package.id %>"><%= helpers.format_text(message.text, object: work_package, project: work_package.project) %></div>
       <% end %>
     <% end %>
   </div>

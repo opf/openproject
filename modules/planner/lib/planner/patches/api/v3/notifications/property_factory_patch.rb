@@ -40,11 +40,7 @@ module Planner::Patches::API::V3::Notifications::PropertyFactoryPatch
       discussion = notification.planner_message&.discussion
       return super unless discussion
 
-      [
-        ::API::V3::Values::PropertyGenericRepresenter
-          .new(::API::V3::Values::PropertyModel.new(:note, discussion.title),
-               self_link: api_v3_paths.notification_detail(notification.id, 0))
-      ]
+      [Planner::NotificationDetailRepresenter.new(discussion, self_link: api_v3_paths.notification_detail(notification.id, 0))]
     end
   end
 end

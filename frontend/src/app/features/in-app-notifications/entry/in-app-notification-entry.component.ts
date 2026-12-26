@@ -35,6 +35,7 @@ import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
+import { IHalResourceLink } from 'core-app/core/state/hal-resource';
 import { INotification } from 'core-app/core/state/in-app-notifications/in-app-notification.model';
 import { IanCenterService } from 'core-app/features/in-app-notifications/center/state/ian-center.service';
 import { DeviceService } from 'core-app/core/browser/device.service';
@@ -73,7 +74,7 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
 
   showDateAlert = false;
   hasReminderAlert = false;
-  note:string|undefined;
+  thread:{ title:string, context:IHalResourceLink }|undefined;
 
   loading$ = this.storeService.query.selectLoading();
 
@@ -98,7 +99,7 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
 
     this.hasReminderAlert = this.hasNotificationReason('reminder');
     this.showDateAlert = this.hasNotificationReason('dateAlert');
-    this.note = this.hasReminderAlert ? undefined : this.latestNote();
+    this.thread = this.latestThread();
     this.buildTranslatedReason();
     this.buildProject();
     this.loadWorkPackage();
@@ -108,11 +109,12 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
     return this.aggregatedNotifications.some((notification) => notification.reason === reason);
   }
 
-  private latestNote():string|undefined {
-    return this.aggregatedNotifications
+  private latestThread():{ title:string, context:IHalResourceLink }|undefined {
+    const detail = this.aggregatedNotifications
       .flatMap(({ _embedded: { details } }) => details)
-      .find(({ property }) => property === 'note')
-      ?.value ?? undefined;
+      .find(({ _links }) => _links.context);
+
+    return detail && { title: detail.value ?? '', context: detail._links.context! };
   }
 
   private loadWorkPackage() {
@@ -149,6 +151,18 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
     const tab = this.showDateAlert ? 'overview' : 'activity';
     const id = this.latestWorkPackage?.displayId ?? this.workPackageId;
     this.storeService.openSplitScreen(id, tab);
+  }
+
+  openContext(event:MouseEvent, { href }:IHalResourceLink):void {
+    event.stopPropagation();
+    if (event.ctrlKey || event.metaKey || event.shiftKey) { return; }
+
+    event.preventDefault();
+    const url = new URL(href, window.location.origin);
+    new URLSearchParams(window.location.search).forEach((value, name) => {
+      if (!url.searchParams.has(name)) { url.searchParams.set(name, value); }
+    });
+    Turbo.visit(url.toString(), { frame: 'content-bodyRight', action: 'advance' });
   }
 
   onDoubleClick():void {

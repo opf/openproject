@@ -48,6 +48,8 @@ module Planner
 
     validates :text, presence: true
 
+    def self.visible(user = User.current) = where(discussion_id: Discussion.visible(user).select(:id))
+
     def self.mentioned_ids(text)
       Nokogiri::HTML5.fragment(text).css("mention[data-type='user']").pluck("data-id")
     end

@@ -88,7 +88,7 @@ module Planner
       { scheme: closed? ? :secondary : :primary }
     end
 
-    def linked_subject_shown? = linked_work_package.subject != work_package.subject
+    def linked_subject_shown? = linked_work_package&.subject != work_package.subject
 
     def subject_text(text) = closed? ? helpers.content_tag(:s, text) : text
   end

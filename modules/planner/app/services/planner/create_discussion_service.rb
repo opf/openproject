@@ -39,7 +39,7 @@ module Planner
 
     def call(message:, text_anchor:, restricted: false)
       return failure("message_missing") if message.blank?
-      return failure("text_not_found") if text_anchor.quote.blank? || !text_anchor.valid?
+      return failure("text_not_found") if text_anchor.quote.blank? || text_anchor.in_message? || !text_anchor.valid?
 
       discussion = Discussion.new(user:, work_package:, restricted:, text_anchor:, title: title(message, text_anchor))
       return failure("not_allowed") unless discussion.open_to_messages_of?(user)

@@ -51,7 +51,7 @@ module Planner
     def self.with_visible_text(user)
       accessible_to(user)
         .where(work_package_id: WorkPackage.visible(user).select(:id))
-        .where(id: TextAnchor.where.not(id: TextAnchor.hidden_from(user).select(:id)).select(:task_link_id))
+        .where(id: TextAnchor.readable_by(user).select(:task_link_id))
     end
 
     def self.open_count(user:, work_package:)

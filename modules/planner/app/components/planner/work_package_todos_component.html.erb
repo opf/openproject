@@ -50,7 +50,7 @@ See COPYRIGHT and LICENSE files for more details.
           <% end %>
           <% row.with_column(flex: 1, classes: "min-width-0") do %>
             <%= render(Primer::Beta::Link.new(href: edit_dialog_planner_task_path(task, from_work_package: work_package.id), color: (Planner::Task.new(task, user:).overdue? ? :danger : :default), underline: false, font_weight: :bold, data: { controller: "async-dialog" })) { task.closed? ? tag.s(task.subject) : task.subject } %>
-            <%= render(Planner::QuoteComponent.new(text_anchor: text_anchors[task.id])) if text_anchors[task.id] %>
+            <%= render(Planner::ContextComponent.new(text_anchor: text_anchors[task.id])) %>
             <%= render(Planner::TaskScheduleComponent.new(task:, user:, reminder: reminders[task.id])) %>
           <% end %>
         <% end %>
@@ -67,7 +67,7 @@ See COPYRIGHT and LICENSE files for more details.
             <% row.with_column(mr: 2, flex_shrink: 0) { render(Planner::DiscussionAvatarComponent.new(user: discussion.user)) } %>
             <% row.with_column(flex: 1, classes: "min-width-0") do %>
               <%= render(Primer::Beta::Text.new(font_weight: :bold)) { discussion.resolved? ? tag.s(discussion.title) : discussion.title } %>
-              <%= render(Planner::QuoteComponent.new(text_anchor: discussion.text_anchor)) %>
+              <%= render(Planner::ContextComponent.new(text_anchor: discussion.text_anchor)) %>
               <%= render(Planner::DiscussionAudienceComponent.new(discussion:, user:)) if discussion.restricted? %>
             <% end %>
             <% row.with_column(ml: 2, flex_shrink: 0) do %>

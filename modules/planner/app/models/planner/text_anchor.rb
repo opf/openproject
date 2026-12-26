@@ -29,7 +29,8 @@
 #++
 
 module Planner
-  # Remembers the passage of a work package's description or of a comment that a discussion is about.
+  # Remembers the passage of a work package's description, of a comment or of a message that a
+  # discussion or a to-do is about.
   # The passage is found again when it is displayed, so the text itself is never changed.
   class TextAnchor < ApplicationRecord
     self.table_name = "planner_text_anchors"
@@ -40,30 +41,45 @@ module Planner
     belongs_to :discussion, optional: true
     belongs_to :task_link, optional: true
     belongs_to :journal, optional: true
+    belongs_to :message, optional: true
 
-    enum :place, { description: "description", comment: "comment" }, prefix: :in, validate: true
+    enum :place, { description: "description", comment: "comment", message: "message" }, prefix: :in, validate: true
 
     validates :quote, presence: true, length: { maximum: MAX_QUOTE_LENGTH }
     validates :prefix, :suffix, length: { maximum: CONTEXT_LENGTH }
     validates :position, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
     validates :journal, presence: true, if: :in_comment?, on: :create
+    validates :message, presence: true, if: :in_message?, on: :create
 
     def self.for(work_package, attributes)
-      place, journal_id, quote, prefix, suffix, position =
-        attributes.to_h.symbolize_keys.values_at(:place, :journal_id, :quote, :prefix, :suffix, :position)
+      place, journal_id, message_id, quote, prefix, suffix, position =
+        attributes.to_h.symbolize_keys.values_at(:place, :journal_id, :message_id, :quote, :prefix, :suffix, :position)
       journal = work_package.journals.internal_visible.find_by(id: journal_id) if place == "comment"
-      source = journal ? journal.notes : work_package.description
+      message = work_package_message(work_package, message_id) if place == "message"
+      source = journal&.notes || message&.text || work_package.description
 
-      new(place:, journal:, quote:, prefix: prefix.to_s, suffix: suffix.to_s, position:, source_digest: digest(source))
+      new(place:, journal:, message:, quote:, prefix: prefix.to_s, suffix: suffix.to_s, position:, source_digest: digest(source))
     end
+
+    def self.work_package_message(work_package, id)
+      Message.visible.joins(:discussion).find_by(id:, planner_discussions: { work_package_id: work_package.id })
+    end
+    private_class_method :work_package_message
 
     # By the id of the to-do.
     def self.by_task_id(user:, tasks:)
       where(task_link: TaskLink.with_visible_text(user).where(task_id: tasks.map(&:id)))
-        .includes(:journal, task_link: { work_package: :project })
+        .includes(:journal, message: { discussion: %i[work_package text_anchor] }, task_link: { work_package: :project })
         .index_by { it.task_link.task_id }
     end
 
+    def self.readable_by(user)
+      where
+        .not(id: hidden_from(user).select(:id))
+        .and(where.not(place: "message").or(where(message_id: Message.visible(user).select(:id))))
+    end
+
+    # Leaves out messages: whether they can be seen depends on their discussion, whose visibility relies on this.
     def self.hidden_from(user)
       anchors = in_comment.left_joins(:journal)
       readable = WorkPackage.where(project_id: projects_with_internal_comments(user).select(:id))
@@ -85,6 +101,15 @@ module Planner
     def work_package = (discussion || task_link).work_package
 
     def key = discussion_id || "todo-#{task_link_id}"
+
+    # Messages are shown with the passage their discussion is about.
+    def shown_with = in_message? ? message.discussion.text_anchor : self
+
+    def explanation
+      text = [("[...]" if prefix.present?), quote.squish, ("[...]" if suffix.present?)].compact.join(" ")
+
+      I18n.t(place, scope: "planner.context", text:)
+    end
 
     def commentable_by?(user)
       if journal&.internal?
@@ -112,7 +137,13 @@ module Planner
 
     def quote_displayed? = without_spaces(displayed_source).include?(without_spaces(quote.to_s))
 
-    def source = in_comment? ? journal&.notes : work_package.description
+    def source
+      case place
+      when "comment" then journal&.notes
+      when "message" then message&.text
+      else work_package.description
+      end
+    end
 
     def displayed_source
       return "" if source.blank?

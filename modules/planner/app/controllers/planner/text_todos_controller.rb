@@ -44,7 +44,8 @@ module Planner
     end
 
     def create
-      attributes = params.expect(discussion: [:subject, { text_anchor: %i[place journal_id quote prefix suffix position] }])
+      attributes = params.expect(discussion: [:subject,
+                                              { text_anchor: %i[place journal_id message_id quote prefix suffix position] }])
 
       respond_to_change(@work_package) do
         CreateTextTodoService

@@ -44,6 +44,10 @@ en:
       description: "To-dos you completed in the last 7 days show up here."
       empty: "Nothing completed in the last 7 days."
       yesterday: "Yesterday"
+    context:
+      comment: "Comment: %{text}"
+      description: "Description: %{text}"
+      message: "Thread message: %{text}"
     create_meeting: "Create meeting"
     defer:
       action: "Defer until…"
@@ -64,7 +68,6 @@ en:
         one: "1 message"
         other: "%{count} messages"
       private: "Only you can see this."
-      quote: "“%{text}”"
       reopen: "Reopen thread"
       reply: "Reply"
       resolve: "Resolve thread"

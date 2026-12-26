@@ -117,7 +117,7 @@ RSpec.describe "To-dos tab of a work package", :skip_csrf, type: :rails_request 
       get planner_work_package_todos_path(work_package)
 
       discussions = page.find("[data-test-selector='planner-work-package-discussions']")
-      expect(discussions.text).to match(/Open question.*“launch”.*1 message.*Settled/m)
+      expect(discussions.text).to match(/Open question.*launch.*1 message.*Settled/m)
       expect(response.body).not_to include("Secret")
       expect(open_count).to eq(1)
     end

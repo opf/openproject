@@ -62,11 +62,53 @@ RSpec.describe "To-dos about selected text", :skip_csrf, type: :rails_request, w
     expect(listed).to contain_exactly(a_hash_including("id" => "todo-#{link.id}", "kind" => "todo", "title" => "Ask Maya",
                                                        "resolved" => false, "quote" => "launch date"))
     get planner_path
-    expect(page).to have_test_selector("planner-quote", text: "“launch date”")
+    expect(page).to have_test_selector("planner-quote", exact_text: "Description: [...] launch date [...]", normalize_ws: true)
 
     work_package.update_column(:description, "All dates are set.")
     get planner_path
     expect(page).to have_test_selector("planner-quote", text: "Text has changed")
+  end
+
+  describe "on a message of a thread" do
+    let(:colleague) { create(:user, member_with_permissions: { team_project => %i[view_work_packages] }) }
+    let(:discussion) do
+      Planner::Discussion.create!(work_package:, user: colleague, title: "When?", restricted: true,
+                                  text_anchor: Planner::TextAnchor.for(work_package, text_anchor))
+    end
+    let(:message) { discussion.messages.create!(user: colleague, text: "Kim books the **room** on Monday") }
+    let(:on_message) do
+      { place: "message", message_id: message.id, quote: "room", prefix: "Kimbooksthe", suffix: "onMonday", position: 11 }
+    end
+
+    it "leads to the thread, for as long as the user can see it", :aggregate_failures do
+      participation = discussion.participations.create!(user: owner)
+      add(**on_message)
+
+      expect(listed).to include(a_hash_including("id" => "todo-#{link.id}", "place" => "message", "messageId" => message.id))
+      get planner_path
+      expect(page).to have_test_selector("planner-quote", exact_text: "Thread message: [...] room [...]", normalize_ws: true)
+      expect(page.find("[data-test-selector='planner-context']")[:href])
+        .to include("planner_discussion=#{discussion.id}&planner_message=#{message.id}")
+
+      participation.destroy!
+      expect(listed).to eq([])
+      get planner_path
+      expect(page).to have_text("Ask Maya").and have_no_test_selector("planner-quote")
+    end
+
+    it "needs access to the thread", :aggregate_failures do
+      expect { add(**on_message) }.not_to change(Planner::TaskLink, :count)
+      expect(response.body).to include("A to-do can&#39;t be attached to the selected text.")
+    end
+
+    it "stays when the thread is deleted" do
+      discussion.participations.create!(user: owner)
+      add(**on_message)
+      discussion.destroy!
+
+      get planner_path
+      expect(page).to have_text("Ask Maya").and have_no_test_selector("planner-quote")
+    end
   end
 
   it "stays hidden from everybody else, administrators included", :aggregate_failures do
