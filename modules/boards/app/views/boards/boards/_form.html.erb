@@ -56,34 +56,38 @@ See COPYRIGHT and LICENSE files for more details.
     </div>
   <% end %>
 
-  <div class="form--field -required -align-start">
-    <label class="form--label" for="board_type"><%= t("boards.label_board_type") %></label>
-    <div class="form--field-container">
-      <div class="op-tile-block">
-        <% board_types.each_with_index do |board_type, tile_number| %>
-          <label class="op-tile-block--tile form--radio-button-container -wide"
-                 for="boards_grid_attribute_<%= board_type.radio_button_value %>"
-                 data-test-selector="op-tile-block">
-            <div class="op-tile-block--content">
-              <%= styled_radio_button_tag "boards_grid[attribute]",
-                                          board_type.radio_button_value,
-                                          tile_number == 0,
-                                          no_label: true,
-                                          class: "radio-button" %>
-              <div>
-                <span data-test-selector="op-tile-block-title" class="op-tile-block--title">
-                  <%= board_type.title %>
-                </span>
-                <p class="op-tile-block--description"><%= board_type.description %></p>
+  <% if board_types.one? %>
+    <%= f.hidden_field :attribute, value: board_types.first.radio_button_value %>
+  <% else %>
+    <div class="form--field -required -align-start">
+      <label class="form--label" for="board_type"><%= t("boards.label_board_type") %></label>
+      <div class="form--field-container">
+        <div class="op-tile-block">
+          <% board_types.each_with_index do |board_type, tile_number| %>
+            <label class="op-tile-block--tile form--radio-button-container -wide"
+                   for="boards_grid_attribute_<%= board_type.radio_button_value %>"
+                   data-test-selector="op-tile-block">
+              <div class="op-tile-block--content">
+                <%= styled_radio_button_tag "boards_grid[attribute]",
+                                            board_type.radio_button_value,
+                                            tile_number == 0,
+                                            no_label: true,
+                                            class: "radio-button" %>
+                <div>
+                  <span data-test-selector="op-tile-block-title" class="op-tile-block--title">
+                    <%= board_type.title %>
+                  </span>
+                  <p class="op-tile-block--description"><%= board_type.description %></p>
+                </div>
               </div>
-            </div>
 
-            <%= image_tag frontend_asset_path(board_type.image_path),
-                          alt: "",
-                          class: "op-tile-block--image" %>
-          </label>
-        <% end %>
+              <%= image_tag frontend_asset_path(board_type.image_path),
+                            alt: "",
+                            class: "op-tile-block--image" %>
+            </label>
+          <% end %>
+        </div>
       </div>
     </div>
-  </div>
+  <% end %>
 </section>

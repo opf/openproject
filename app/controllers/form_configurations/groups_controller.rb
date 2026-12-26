@@ -285,7 +285,7 @@ module FormConfigurations
     end
 
     def load_form_configuration
-      @form_configuration = FormConfiguration.find(params.expect(:form_configuration_id))
+      @form_configuration = FormConfiguration.configurable.find(params.expect(:form_configuration_id))
     end
 
     def form_editor_context

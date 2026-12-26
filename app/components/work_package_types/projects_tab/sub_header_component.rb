@@ -104,7 +104,7 @@ module WorkPackageTypes
       def enabled_everywhere?
         return @enabled_everywhere unless @enabled_everywhere.nil?
 
-        @enabled_everywhere = ProjectType.where(variant_id: variant.id).count == ::Project.count
+        @enabled_everywhere = ::Project.visible_including_archived.where.not(id: variant.projects.select(:id)).none?
       end
     end
   end

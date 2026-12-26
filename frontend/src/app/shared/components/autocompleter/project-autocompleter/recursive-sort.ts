@@ -26,6 +26,7 @@
 //++
 
 import { IProjectAutocompleteItemTree } from './project-autocomplete-item';
+import { compareProjects } from 'core-app/shared/helpers/projects/compare-projects';
 
 // Recursively sort project children and their children by name
 export const recursiveSort = (projects:IProjectAutocompleteItemTree[]):IProjectAutocompleteItemTree[] => projects
@@ -33,4 +34,4 @@ export const recursiveSort = (projects:IProjectAutocompleteItemTree[]):IProjectA
     ...project,
     children: recursiveSort(project.children),
   }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+  .sort(compareProjects);

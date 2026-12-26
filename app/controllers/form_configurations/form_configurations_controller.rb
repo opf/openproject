@@ -129,7 +129,7 @@ module FormConfigurations
     end
 
     def load_form_configuration
-      @form_configuration = FormConfiguration.find(params.expect(:id))
+      @form_configuration = FormConfiguration.configurable.find(params.expect(:id))
     end
 
     def form_configuration_params

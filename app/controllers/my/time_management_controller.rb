@@ -38,7 +38,7 @@ module My
 
     menu_item :my_time
 
-    layout "global"
+    layout "personal"
 
     helper_method :list_view_component
 

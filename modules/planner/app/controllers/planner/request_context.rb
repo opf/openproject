@@ -29,8 +29,6 @@
 #++
 
 module Planner
-  # The filter is kept in the session, so that it stays while switching views and while the views
-  # refresh themselves.
   module RequestContext
     extend ActiveSupport::Concern
 
@@ -51,7 +49,7 @@ module Planner
       render_error(message: I18n.t("planner.errors.unavailable"), status: 422) unless planner_project
     end
 
-    # Like `authorize`, but in "My work" without making it the page's @project, which would put the
+    # Like `authorize`, but in "My space" without making it the page's @project, which would put the
     # layout into that project's context.
     def authorize_in_planner
       action = { controller: controller_path, action: action_name }
@@ -67,12 +65,5 @@ module Planner
     end
 
     def current_view = Views.fetch(params.fetch(:view, nil))
-
-    def planner_filter
-      requested = params.fetch(:filter, nil)
-      session[:planner_filter] = requested if requested.in?(View::FILTERS)
-
-      session[:planner_filter].presence_in(View::FILTERS) || View::FILTERS.first
-    end
   end
 end

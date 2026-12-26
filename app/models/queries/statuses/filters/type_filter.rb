@@ -29,7 +29,7 @@
 
 class Queries::Statuses::Filters::TypeFilter < Queries::Statuses::Filters::WorkflowFilter
   def allowed_values
-    ::Type.order(:position).pluck(:name, :id).map { |name, id| [name, id.to_s] }
+    ::Type.configurable.order(:position).pluck(:name, :id).map { |name, id| [name, id.to_s] }
   end
 
   def where

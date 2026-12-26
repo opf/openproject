@@ -199,7 +199,7 @@ module Projects
     end
 
     def delete_item
-      return unless User.current.admin
+      return unless Projects::DeleteContract.new(project, User.current).validate
 
       {
         scheme: :danger,

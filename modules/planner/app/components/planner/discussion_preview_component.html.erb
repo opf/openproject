@@ -1,0 +1,42 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= render(Planner::DiscussionAvatarComponent.new(user: discussion.user)) %>
+<div class="planner-discussion-preview--content">
+  <div>
+    <strong><%= discussion.user.name %></strong>
+    <span class="planner-discussion-preview--muted"><%= render(OpPrimer::RelativeTimeComponent.new(datetime: discussion.created_at, prefix: "")) %></span>
+  </div>
+  <div class="planner-discussion-preview--text"><strong><%= discussion.title %></strong></div>
+  <% if latest_message %>
+    <div class="planner-discussion-preview--text planner-discussion-preview--muted"><%= latest_message %></div>
+    <div class="planner-discussion-preview--muted"><%= t("planner.discussion.messages", count: messages.size) %></div>
+  <% end %>
+  <%= render(Planner::DiscussionAudienceComponent.new(discussion:, user:)) if discussion.restricted? %>
+</div>

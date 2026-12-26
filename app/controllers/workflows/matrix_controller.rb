@@ -84,7 +84,7 @@ class Workflows::MatrixController < ApplicationController
   end
 
   def workflow
-    @workflow ||= standalone? ? Workflow.find(params.expect(:workflow_id)) : variant.workflow
+    @workflow ||= standalone? ? Workflow.configurable.find(params.expect(:workflow_id)) : variant.workflow
   end
 
   def matrix_page_path(**)

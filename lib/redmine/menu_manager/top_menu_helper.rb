@@ -139,6 +139,37 @@ module Redmine::MenuManager::TopMenuHelper
     end
   end
 
+  # Unlike the body, the footer of a dialog stays visible while scrolling.
+  def render_menu_dialog_footer(dialog, items, id:)
+    return if items.empty?
+
+    dialog.with_footer(show_divider: true,
+                       classes: "op-app-header--menu-dialog-footer",
+                       justify_content: :flex_start,
+                       px: 3,
+                       py: 2) do
+      render(Primer::Alpha::ActionList.new(classes: "op-app-menu--items", id:)) do |list|
+        add_menu_link_items(list, items)
+      end
+    end
+  end
+
+  def add_menu_link_items(list, link_items)
+    link_items.each do |item|
+      list.with_divider if item.show_divider_before?
+
+      list.with_item(
+        href: allowed_node_url(item, nil),
+        label: item.caption,
+        scheme: item.scheme || :default,
+        test_selector: "op-menu--item-action",
+        **item.html_options
+      ) do |menu_item|
+        menu_item.with_leading_visual_icon(icon: item.icon) if item.icon
+      end
+    end
+  end
+
   # Split the :top_menu into separate :main and :modules items
   def split_top_menu_into_main_or_more_menus
     @split_top_menu_into_main_or_more_menus ||= begin

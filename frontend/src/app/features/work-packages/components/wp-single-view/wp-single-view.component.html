@@ -2,6 +2,7 @@
   <div
     class="work-package--single-view"
     [ngClass]="{'work-package--single-view_with-columns': showTwoColumnLayout()}"
+    [attr.data-work-package-id]="workPackage.id"
     data-selector="wp-single-view">
     @if (isNewResource) {
       <div class="wp-new--subject-wrapper"

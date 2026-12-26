@@ -130,7 +130,8 @@ module OpenProject::Bim
                     id: "user-menu--revit-add-in-entry",
                     classes: "d-none"
                   },
-                  after: :administration)
+                  context: :footer,
+                  before: :logout)
       end
     end
 

@@ -43,11 +43,11 @@ class Queries::NamedReferences::Filters::TypeFilter < Queries::Filters::Base
   end
 
   def allowed_values
-    @allowed_values ||= ::Type.order(:position).pluck(:id, :name).map { |id, name| [name, id.to_s] }
+    @allowed_values ||= ::Type.configurable.order(:position).pluck(:id, :name).map { |id, name| [name, id.to_s] }
   end
 
   def value_objects
-    ::Type.where(id: values)
+    ::Type.configurable.where(id: values)
   end
 
   def where

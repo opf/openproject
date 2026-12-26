@@ -41,34 +41,32 @@ RSpec.describe Planner::CreateTaskService do
   end
   let(:team_project) { create(:project) }
   let(:user) do
-    create(:user, member_with_permissions: { team_project => %i[view_work_packages manage_work_package_relations] })
+    create(:user, member_with_permissions: { team_project => %i[view_work_packages] })
   end
   let(:team_work_package) { create(:work_package, project: team_project) }
   let(:hidden_work_package) { create(:work_package) }
   let(:subject_text) { "Reply to Lena about the demo slot" }
   let(:task) { subject.result }
-  let(:day_part_field) { Planner::DayPartField.find }
   let(:planner_project) { Planner::ProjectService.new(user).call.result }
   let(:service) { described_class.new(user:, project: planner_project) }
 
-  subject { service.call(subject: subject_text, day_part: "afternoon") }
+  subject { service.call(subject: subject_text) }
 
-  it "creates a task in My work, due today, in the given day part" do
+  it "creates an undated to-do on top of the backlog" do
     expect(subject).to be_success, -> { subject.message }
     expect(task.project).to eq(planner_project)
-    expect(task.type).to eq(task_type)
+    expect(task.type.name).to eq("To-do")
     expect(task.subject).to eq(subject_text)
-    expect(task.due_date).to eq(user.today)
-    expect(day_part_field.day_part_of(task)).to eq(:afternoon)
+    expect(task.due_date).to be_nil
+    expect(Planner::Placement.of(task).bucket).to eq("backlog")
   end
 
-  context "with a date" do
-    subject { service.call(subject: subject_text, date: user.today + 3) }
+  context "with a bucket" do
+    subject { service.call(subject: subject_text, bucket: "next") }
 
-    it "creates the task due that day, in the morning" do
+    it "creates the to-do there" do
       expect(subject).to be_success, -> { subject.message }
-      expect(task.due_date).to eq(user.today + 3)
-      expect(day_part_field.day_part_of(task)).to eq(:morning)
+      expect(Planner::Placement.of(task).bucket).to eq("next")
     end
   end
 
@@ -81,37 +79,41 @@ RSpec.describe Planner::CreateTaskService do
     end
   end
 
-  context "without a date" do
-    subject { service.call(subject: subject_text, date: nil) }
+  context "with a work package" do
+    subject { service.call(subject: subject_text, work_package: team_work_package) }
 
-    it "creates an undated task" do
-      expect(subject).to be_success, -> { subject.message }
-      expect(task.due_date).to be_nil
-      expect(task.start_date).to be_nil
-    end
-  end
-
-  context "when the subject references work packages" do
-    let(:subject_text) do
-      "Questions on ##{team_work_package.id} and ###{hidden_work_package.id}, not #99999 or C#"
-    end
-
-    it "relates the task to the visible ones" do
+    it "privately attaches the to-do to it, without a relation" do
       expect(subject).to be_success
-      expect(Relation.where(from: task).pluck(:to_id, :relation_type))
-        .to contain_exactly([team_work_package.id, Relation::TYPE_RELATES])
+      expect(task.subject).to eq(subject_text)
+      expect(Planner::TaskLink.pluck(:user_id, :task_id, :work_package_id))
+        .to contain_exactly([user.id, task.id, team_work_package.id])
+      expect(Relation.count).to eq(0)
+    end
+
+    context "without a text" do
+      let(:subject_text) { " " }
+
+      it "names the to-do after it" do
+        expect(task.subject).to eq(team_work_package.subject)
+      end
     end
   end
 
-  context "when the Day part field was deleted" do
-    before do
-      planner_project
-      WorkPackageCustomField.for_semantic_key(:day_part).destroy
-    end
+  context "when a work package is typed into the text" do
+    let(:subject_text) { "Ask Maya ##{team_work_package.id}" }
 
-    it "still creates the task, in the morning" do
-      expect(subject).to be_success, -> { subject.message }
-      expect(day_part_field.day_part_of(task)).to eq(:morning)
+    it "attaches the to-do to it instead of keeping its number" do
+      expect(task.subject).to eq("Ask Maya")
+      expect(Planner::TaskLink.find_by(task:).work_package).to eq(team_work_package)
+    end
+  end
+
+  context "when a hidden work package is typed into the text" do
+    let(:subject_text) { "Ask Maya ##{hidden_work_package.id}" }
+
+    it "keeps the text and attaches nothing" do
+      expect(task.subject).to eq(subject_text)
+      expect(Planner::TaskLink.count).to eq(0)
     end
   end
 

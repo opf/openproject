@@ -60,6 +60,9 @@ class Type < ApplicationRecord
 
   default_scope { order(:position) }
 
+  # Records administrators can manage, as opposed to those OpenProject defines itself.
+  scope :configurable, -> { all }
+
   scope :visible, ->(user = User.current) {
     if user.allowed_in_any_project?(:view_work_packages) || user.allowed_in_any_project?(:manage_types)
       all

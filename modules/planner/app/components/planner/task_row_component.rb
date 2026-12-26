@@ -32,92 +32,63 @@ module Planner
   class TaskRowComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(work_package:, references:, user:, view:, day_part: nil)
+    def initialize(work_package:, user:, view:, linked_work_package: nil, text_anchor: nil, reminder: nil, bucket: nil)
       super()
       @work_package = work_package
-      @references = references
+      @linked_work_package = linked_work_package
+      @text_anchor = text_anchor
+      @reminder = reminder
       @user = user
       @view = view
-      @day_part = day_part
+      @bucket = bucket
     end
 
     private
 
-    attr_reader :work_package, :references, :user, :view, :day_part
+    attr_reader :work_package, :linked_work_package, :text_anchor, :reminder, :user, :view, :bucket
 
-    delegate :subject_parts, :planned_work_package, :meeting_command, :closed?, to: :task, private: true
+    delegate :meeting_command, :closed?, :overdue?, to: :task, private: true
 
     def task
-      @task ||= Task.new(work_package, references:, user:)
+      @task ||= Task.new(work_package, user:)
     end
 
-    def overdue? = view.model == Overdue
+    # The reminder shows when it is.
+    def deferred_until = (work_package.todo_placement.deferred_until if bucket == Placement::DEFERRED && !reminder)
 
-    def completed? = view.model == Completed
+    def defer_path(date) = defer_planner_task_path(work_package, date:, view: view.param)
 
-    def move_targets
-      targets = if day_part then DayPartField::DAY_PARTS.map(&:to_s) - [day_part.to_s]
-                elsif overdue? then []
-                else %w[today]
-                end
-      targets << "tomorrow" unless work_package.due_date == user.today + 1
+    def move_path(to) = move_planner_task_path(work_package, to:, view: view.param)
 
-      targets.map { [it, t("planner.move_to.#{it}")] }
-    end
+    def move_form_arguments = { method: :patch, data: { turbo_stream: true } }
 
-    # Overdue lists the day a task was planned for; elsewhere a planned work package shows its own
-    # finish date.
-    def shown_date
-      overdue? ? work_package.due_date : planned_work_package&.due_date
-    end
-
-    def date_color = overdue? || shown_date < user.today ? :severe : :muted
-
-    def date_title
-      t("planner.planned_for", date: helpers.format_date(shown_date)) if overdue?
-    end
-
-    def plan_path(to) = plan_planner_task_path(work_package, to:, view: view.param)
-
-    def plan_form_arguments = { method: :patch, data: { turbo_stream: true } }
-
-    def delete_form_arguments = { method: :delete, data: { turbo_stream: true, turbo_confirm: delete_confirmation } }
-
-    # Deleting a planned work package's task leaves the work package itself untouched.
-    def delete_label = planned_work_package ? t("planner.remove_from_planner") : t(:button_delete)
-
-    def delete_confirmation
-      planned_work_package ? t("planner.remove_from_planner_confirmation") : t(:text_are_you_sure)
-    end
+    def delete_form_arguments = { method: :delete, data: { turbo_stream: true, turbo_confirm: t(:text_are_you_sure) } }
 
     def notes
-      @notes ||= helpers.strip_tags(helpers.format_text(work_package, :description)).squish
+      @notes ||= helpers.strip_tags(helpers.format_text(work_package, :description, render_mode: :external_text)).squish
     end
 
     def new_meeting_path
       new_dialog_meetings_path(title: meeting_command.title, participant_ids: meeting_command.participants.map(&:id))
     end
 
-    def toggle_button_arguments
-      {
-        icon: closed? ? :"check-circle-fill" : :circle,
-        color: closed? ? :success : :muted,
-        scheme: :invisible,
-        size: :small,
-        type: :submit,
-        aria: { label: closed? ? t("planner.mark_open") : t("planner.mark_done") },
-        test_selector: "planner-toggle"
-      }
-    end
-
     def subject_link_arguments
       {
-        href: work_package_path(planned_work_package || work_package),
-        target: "_blank",
-        scheme: closed? ? :secondary : :primary,
+        href: edit_dialog_planner_task_path(work_package, view: view.param),
+        **subject_color,
+        data: { controller: "async-dialog" },
         font_weight: :semibold
       }
     end
+
+    # A to-do added without a text of its own is named after its work package.
+    def subject_color
+      return { color: :danger } if overdue?
+
+      { scheme: closed? ? :secondary : :primary }
+    end
+
+    def linked_subject_shown? = linked_work_package&.subject != work_package.subject
 
     def subject_text(text) = closed? ? helpers.content_tag(:s, text) : text
   end

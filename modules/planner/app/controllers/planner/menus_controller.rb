@@ -35,7 +35,7 @@ module Planner
     authorization_checked! :show
 
     def show
-      @sidebar_menu_items = Planner::Menu.new(params:, user: current_user, project: planner_project).menu_items
+      @sidebar_menu_items = Planner::Menu.new(params:).menu_items
 
       render layout: nil
     end

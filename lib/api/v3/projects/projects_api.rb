@@ -62,11 +62,7 @@ module API
               # But since it and especially the NestedAPIs are established routes,
               # we keep it intact for all kinds of workspaces for 17.0.
               # This behavior is not documented in the API docs to nudge users to switch.
-              @project = if current_user.admin?
-                           Project
-                         else
-                           Project.visible(current_user)
-                         end.find(params[:id])
+              @project = Project.visible_including_archived(current_user).find(params[:id])
             end
 
             mount API::V3::Projects::Copy::CopyAPI

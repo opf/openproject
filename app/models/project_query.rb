@@ -73,7 +73,7 @@ class ProjectQuery < ApplicationRecord
     # Cannot simply use .visible here as it would
     # filter out archived projects for everybody.
     if User.current.admin?
-      super
+      super.visible_including_archived
     else
       # Directly appending the .visible scope adds a
       # distinct which then requires every column used e.g. for ordering

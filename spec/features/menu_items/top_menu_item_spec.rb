@@ -81,9 +81,7 @@ RSpec.describe "Top menu items", :js do
     shared_let(:news_item) { menu_link_item.new(I18n.t(:label_news_plural), news_index_path) }
     shared_let(:reporting_item) { menu_link_item.new(I18n.t(:cost_reports_title), "/reporting/cost_reports") }
     shared_let(:meetings_item) { menu_link_item.new(I18n.t(:label_meeting_plural), "/meetings") }
-    shared_let(:my_page_item) { menu_link_item.new(I18n.t("my_page.label"), my_page_path) }
     shared_let(:home_item) { menu_link_item.new(I18n.t(:label_home), home_path) }
-    shared_let(:my_time_item) { menu_link_item.new(I18n.t(:label_my_time), "/my/time") }
 
     shared_let(:all_items) do
       [
@@ -96,9 +94,7 @@ RSpec.describe "Top menu items", :js do
         news_item,
         reporting_item,
         meetings_item,
-        my_page_item,
-        home_item,
-        my_time_item
+        home_item
       ]
     end
 
@@ -116,6 +112,12 @@ RSpec.describe "Top menu items", :js do
         has_menu_items?(*all_items)
       end
 
+      it "offers the administration at the bottom" do
+        within("#op-app-header--modules-menu-footer") { click_on "Administration" }
+
+        expect(page).to have_current_path admin_index_path
+      end
+
       it "visits all module pages", :aggregate_failures, with_ee: %i[team_planner_view] do
         all_items.each do |item|
           click_link_in_open_menu item.label
@@ -127,8 +129,8 @@ RSpec.describe "Top menu items", :js do
     end
 
     context "as a regular user" do
-      it "only displays projects, activity, news, my page and home" do
-        has_menu_items? project_item, activity_item, news_item, home_item, my_page_item
+      it "only displays projects, activity, news and home" do
+        has_menu_items? project_item, activity_item, news_item, home_item
       end
     end
 

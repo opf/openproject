@@ -35,7 +35,7 @@ class Projects::Settings::WorkPackages::TypesController < Projects::SettingsCont
   menu_item :settings_work_packages
 
   def index
-    @types = ::Type.all
+    @types = ::Type.configurable
     @created_by_migration = params[:created_by_migration].presence == WorkPackageTypes::MigrationFilterComponent::MIGRATED
     @migrated_variants_exist = migrated_variants.exists?
 
@@ -66,7 +66,7 @@ class Projects::Settings::WorkPackages::TypesController < Projects::SettingsCont
   end
 
   def destroy # rubocop:disable Metrics/AbcSize
-    type = ::Type.find_by(id: params[:id])
+    type = ::Type.configurable.find_by(id: params[:id])
 
     return render_type_not_found if type.nil? || !@project.project_types.exists?(type_id: type.id)
 

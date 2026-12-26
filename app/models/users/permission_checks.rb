@@ -97,7 +97,15 @@ module Users::PermissionChecks
 
   # Return true when the user is either a member of the project or any resource under the project
   def access_to?(project)
-    admin? || members.exists?(project_id: project.id)
+    admin_in?(project) || members.exists?(project_id: project.id)
+  end
+
+  # Whether being an administrator grants access to the given project, or to the project of the given entity.
+  def admin_in?(context)
+    return false unless admin?
+
+    project = context.is_a?(Project) ? context : context.try(:project)
+    project.nil? || project.open_to_administrator?(self)
   end
 
   # Return true if the user is a member of project
@@ -120,7 +128,7 @@ module Users::PermissionChecks
   # "May" because this method does not check e.g. whether the module
   # the permission belongs to is active.
   def all_permissions_for(context)
-    if admin?
+    if admin_in?(context)
       OpenProject::AccessControl
         .permissions
         .select { |p| p.permissible_on?(context) && p.grant_to_admin? }

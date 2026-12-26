@@ -38,7 +38,7 @@ module Planner
       case date
       when user.today then t("planner.today")
       when user.today - 1 then t("planner.completed.yesterday")
-      else weekday_and_day(date)
+      else "#{I18n.l(date, format: '%A')}, #{I18n.l(date, format: :short)}"
       end
     end
   end

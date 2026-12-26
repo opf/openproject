@@ -32,24 +32,12 @@ module Planner
   class Task
     delegate :closed?, to: :work_package
 
-    def initialize(work_package, references:, user:)
+    def initialize(work_package, user:)
       @work_package = work_package
-      @references = references
       @user = user
     end
 
-    # The subject as text, with each visible referenced work package in place of its reference.
-    def subject_parts
-      @subject_parts ||= work_package.subject.split(References::PATTERN).each_with_index.map do |part, index|
-        index.even? ? part : references.fetch(part) { "##{part}" }
-      end
-    end
-
-    def planned_work_package
-      return @planned_work_package if defined?(@planned_work_package)
-
-      @planned_work_package = References.planned_id(work_package.subject)&.then { references[it] }
-    end
+    def overdue? = !closed? && work_package.due_date.present? && work_package.due_date < user.today
 
     def meeting_command
       return @meeting_command if defined?(@meeting_command)
@@ -59,6 +47,6 @@ module Planner
 
     private
 
-    attr_reader :work_package, :references, :user
+    attr_reader :work_package, :user
   end
 end

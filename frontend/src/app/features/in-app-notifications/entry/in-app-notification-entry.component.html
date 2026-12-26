@@ -10,7 +10,11 @@
   @if (workPackage$ | async; as workPackage) {
     <div
       class="op-ian-item--top-line"
+      [class.op-ian-item--top-line_thread]="thread"
       >
+      @if (thread) {
+        <span class="op-ian-item--thread" [class.-read]="notification.readIAN" [textContent]="thread.title" data-test-selector="op-ian-thread"></span>
+      } @else {
       <div class="op-ian-item--status">
         <op-in-app-notification-status [status]="workPackage.status" />
       </div>
@@ -38,6 +42,7 @@
         ></a> -
       </div>
     }
+      }
     <div class="op-ian-item--reason-wrapper">
       @for (item of translatedReasons | keyvalue; track item.key; let last = $last) {
         <span class="op-ian-item--reason">
@@ -75,6 +80,24 @@
     </i>
   </div>
 </div>
+@if (thread) {
+  <a
+    class="op-ian-item--context"
+    [href]="thread.context.href"
+    data-test-selector="op-ian-context"
+    (click)="openContext($event, thread.context)"
+    (dblclick)="$event.stopPropagation()"
+    (keydown.enter)="$event.stopPropagation()"
+    >
+    <span
+      [ngClass]="'op-ian-item--work-package-type ' + typeHighlightingClass(workPackage)"
+      [textContent]="workPackage.type.name">
+    </span>
+    <span [textContent]="workPackage.formattedId"></span>
+    <span class="op-ian-item--context-subject" [textContent]="workPackage.subject"></span>
+    <span class="op-ian-item--context-text" [textContent]="thread.context.title"></span>
+  </a>
+} @else {
 <div
   class="op-ian-item--middle-line"
   >
@@ -89,6 +112,7 @@
     >
   </span>
 </div>
+}
 <div
   class="op-ian-item--bottom-line"
   >

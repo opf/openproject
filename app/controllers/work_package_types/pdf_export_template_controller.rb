@@ -191,7 +191,7 @@ module WorkPackageTypes
     end
 
     def find_type
-      @type = ::Type.find(params.expect(:type_id))
+      @type = ::Type.configurable.find(params.expect(:type_id))
     end
 
     def addressed_type = @type

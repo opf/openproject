@@ -41,11 +41,7 @@ module API
                                                                   .mount
           route_param :id do
             after_validation do
-              @project = if current_user.admin?
-                           Project.program
-                         else
-                           Project.program.visible(current_user)
-                         end.find(params[:id])
+              @project = Project.program.visible_including_archived(current_user).find(params[:id])
             end
 
             mount ::API::V3::Workspaces::InstanceApis

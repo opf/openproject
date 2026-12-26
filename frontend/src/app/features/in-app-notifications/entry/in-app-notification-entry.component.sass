@@ -63,6 +63,10 @@ $subject-font-size: 14px
     align-items: center
     cursor: pointer
 
+    &:has(.op-ian-item--context)
+      grid-template-rows: auto auto auto
+      grid-gap: 5px
+
   &--top-line
     grid-area: header
     display: grid
@@ -72,12 +76,47 @@ $subject-font-size: 14px
     font-size: var(--body-font-size)
     align-items: baseline
 
+    &_thread
+      grid-template-columns: minmax(0, max-content) minmax(0, max-content) auto minmax(20px, max-content)
+      grid-template-areas: "thread reason count buttons"
+
   &--middle-line
     grid-area: body
     display: grid
     grid-template-columns: auto 1fr
     grid-column-gap: 5px
     line-height: normal
+
+  &--thread
+    grid-area: thread
+    @include text-shortener
+    font-weight: var(--base-text-weight-bold)
+    &.-read
+      font-weight: normal
+
+  &--context
+    grid-area: body
+    justify-self: start
+    max-width: 100%
+    display: grid
+    grid-template-columns: auto auto fit-content(40%) minmax(0, auto)
+    grid-column-gap: 5px
+    padding: 4px 8px
+    border-radius: var(--borderRadius-medium)
+    background: var(--bgColor-neutral-muted)
+    color: var(--fgColor-muted)
+    font-size: var(--text-body-size-small)
+    line-height: 16px
+    &:hover
+      color: var(--fgColor-default)
+      text-decoration: none
+
+  &--context-subject
+    @include text-shortener
+    color: var(--fgColor-default)
+
+  &--context-text
+    @include text-shortener
 
   &--bottom-line
     grid-area: footer

@@ -30,10 +30,8 @@
 
 module Planner
   class Menu < Submenu
-    def initialize(params:, user:, project:)
+    def initialize(params:)
       super(view_type: nil, params:)
-      @user = user
-      @project = project
     end
 
     def menu_items
@@ -42,20 +40,13 @@ module Planner
 
     private
 
-    attr_reader :user, :project
-
     def view_item(view)
       href = view.path
 
       OpenProject::Menu::MenuItem.new(title: view.title,
                                       href:,
                                       icon: view.icon,
-                                      selected: params[:current_href] == href,
-                                      count: (overdue_count if view.model == Overdue))
-    end
-
-    def overdue_count
-      Overdue.new(user:, project:).count.nonzero?
+                                      selected: params[:current_href] == href)
     end
   end
 end

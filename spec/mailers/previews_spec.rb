@@ -86,6 +86,9 @@ module PendingMailerPreviews
       invited_template_completed
       updated
     ],
+    Planner::DiscussionMailerPreview => %i[
+      mentioned
+    ],
     Reminders::NotificationMailerPreview => %i[
       reminder_notification
     ],

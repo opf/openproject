@@ -32,7 +32,7 @@ module Statuses
     def initialize(query:)
       super(name: ::Type.model_name.human, query:, filter_key: :type, path_args: [:statuses])
 
-      ::Type.order(:position).each { |type| with_item(label: type.name, value: type.id) }
+      ::Type.configurable.order(:position).each { |type| with_item(label: type.name, value: type.id) }
     end
   end
 end

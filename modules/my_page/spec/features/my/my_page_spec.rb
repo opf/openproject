@@ -100,7 +100,7 @@ RSpec.describe "My page",
   end
 
   it "renders the default view, allows altering and saving" do
-    global_html_title.expect_first_segment "My page"
+    global_html_title.expect_first_segment "Dashboard"
 
     # Waits for the default view to be created
     my_page.expect_and_dismiss_all_toasters message: I18n.t("js.notice_successful_update")

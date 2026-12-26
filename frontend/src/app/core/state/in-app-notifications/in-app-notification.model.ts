@@ -49,6 +49,7 @@ export interface IInAppNotificationDetailsResource {
   _links:{
     self:IHalResourceLink;
     schema:IHalResourceLink;
+    context?:IHalResourceLink;
   };
 }
 

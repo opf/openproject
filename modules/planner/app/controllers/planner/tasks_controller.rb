@@ -32,20 +32,23 @@ module Planner
   class TasksController < ApplicationController
     include OpTurbo::ComponentStream
     include Planner::RequestContext
+    include WorkPackageTodosStreams
+    include Undoable
 
-    authorization_checked! :new_dialog, :create, :update, :destroy, :plan, :drop
+    authorization_checked! :new_dialog, :create, :update, :destroy, :move, :drop, :defer, :defer_dialog,
+                           :edit_dialog, :details
 
-    before_action :find_task, only: %i[update destroy plan drop]
+    before_action :find_task, only: %i[update destroy move drop defer defer_dialog edit_dialog details]
 
     def new_dialog
-      work_package = find_visible_work_package(params[:work_package_id]) if params.key?(:work_package_id)
-      return render_404 if params.key?(:work_package_id) && !work_package
+      work_package = find_visible_work_package(params[:work_package_id])
+      return render_404 unless work_package
 
-      respond_with_dialog add_todo_dialog(work_package)
+      respond_with_dialog AddTodoDialogComponent.new(view: current_view, work_package:)
     end
 
     def create
-      call = task_params[:work_package_id].present? ? plan_work_package : create_todo
+      call = create_with_reminder
       if call.success?
         close_dialog_via_turbo_stream(Planner::AddTodoDialogComponent::DIALOG_ID)
         render_success_flash_message_via_turbo_stream(message: call.message) if call.message
@@ -54,10 +57,28 @@ module Planner
       respond_with_view(call)
     end
 
+    def edit_dialog
+      respond_with_dialog EditTodoDialogComponent.new(task: @task, user: current_user, view: current_view,
+                                                      from_work_package: params[:from_work_package])
+    end
+
+    def details
+      call = edit_task
+      close_dialog_via_turbo_stream(EditTodoDialogComponent::DIALOG_ID) if call.success?
+
+      respond_with_view(call)
+    end
+
     def update
       call = Planner::CompleteTaskService
                .new(user: current_user, work_package: @task)
                .call(done: ActiveModel::Type::Boolean.new.cast(params[:done]))
+
+      if params[:in_dialog].present?
+        refresh_status_in_dialog
+      elsif call.success?
+        update_undo_flash
+      end
 
       respond_with_view(call)
     end
@@ -68,20 +89,34 @@ module Planner
       respond_with_view(call)
     end
 
-    def plan
-      plan_task(params[:to])
+    def move
+      respond_with_view(Planner::PlaceTaskService.new(work_package: @task).call(to: params[:to]))
     end
 
-    # The sortable lists send the list a task was dropped on. The position within it is ignored:
-    # tasks have no order of their own.
     def drop
-      plan_task(params[:list_id])
+      below = planner_project.work_packages.find_by(id: params[:prev_id]) if params[:prev_id].present?
+
+      respond_with_view(Planner::PlaceTaskService.new(work_package: @task).drop(to: params[:list_id], below:))
+    end
+
+    def defer_dialog
+      date = @task.todo_placement&.deferred_until || current_user.today.tomorrow
+      respond_with_dialog DeferDialogComponent.new(task: @task, view: current_view, date:)
+    end
+
+    def defer
+      call = Planner::PlaceTaskService.new(work_package: @task).defer(date: params[:date].to_s.to_date)
+      close_dialog_via_turbo_stream(DeferDialogComponent::DIALOG_ID) if call.success?
+      respond_with_view(call)
+    rescue Date::Error
+      render_400
     end
 
     private
 
-    def plan_task(to)
-      respond_with_view(Planner::PlanTaskService.new(user: current_user, work_package: @task).call(to:))
+    def refresh_status_in_dialog
+      component = TodoStatusComponent.new(task: @task.reload, view: current_view, from_work_package: params[:from_work_package])
+      replace_via_turbo_stream(component:)
     end
 
     def find_task
@@ -91,55 +126,64 @@ module Planner
     end
 
     def task_params
-      params.expect(task: %i[subject day_part date description work_package_id])
+      params.expect(task: %i[subject bucket description work_package_id due_date remind_at_date remind_at_time])
+    end
+
+    def edit_task
+      id = params.dig(:task, :work_package_id).presence
+      work_package = find_visible_work_package(id) if id
+      return ServiceResult.failure(message: t("planner.errors.work_package_not_found")) if id && !work_package
+
+      EditTaskService.new(user: current_user, task: @task).call(**details_params, work_package:)
+    end
+
+    def details_params
+      names = %i[subject description due_date remind_at_date remind_at_time]
+      params.expect(task: names).to_h.symbolize_keys.reverse_merge(names.index_with { "" })
     end
 
     def find_visible_work_package(id) = WorkPackage.visible(current_user).find_by_display_id(id.to_s)
 
-    def add_todo_dialog(work_package)
-      Planner::AddTodoDialogComponent.new(date: date_param(params[:date]) || current_user.today,
-                                          day_part: params[:day_part] || current_day_part,
-                                          view: current_view,
-                                          planner_project:,
-                                          work_package:)
+    def create_with_reminder
+      call = nil
+
+      ApplicationRecord.transaction do
+        call = task_params[:work_package_id].present? ? add_todo_about_work_package : create_todo
+        call = remind_about(call) if call.success? && call.result
+        raise ActiveRecord::Rollback if call.failure?
+      end
+
+      call
     end
 
-    def current_day_part = Planner::Today.new(user: current_user, project: planner_project).current_day_part
+    def remind_about(creation)
+      reminding = RemindService
+                    .new(user: current_user, task: creation.result)
+                    .call(date: task_params[:remind_at_date], time: task_params[:remind_at_time])
+
+      reminding.success? ? creation : reminding
+    end
 
     def create_todo
       Planner::CreateTaskService
         .new(user: current_user, project: planner_project)
-        .call(subject: task_params[:subject], day_part: task_params[:day_part], date: task_date,
-              description: task_params[:description])
+        .call(subject: task_params[:subject], description: task_params[:description],
+              due_date: task_params[:due_date], bucket: task_params[:bucket].presence_in(Placement::BUCKETS))
     end
 
-    def plan_work_package
-      attributes = task_params
-      work_package = find_visible_work_package(attributes[:work_package_id])
+    def add_todo_about_work_package
+      work_package = find_visible_work_package(task_params[:work_package_id])
       return ServiceResult.failure(message: t("planner.errors.work_package_not_found")) unless work_package
 
       Planner::AddWorkPackageService
         .new(user: current_user, project: planner_project)
-        .call(work_package:, date: task_date || current_user.today, day_part: attributes[:day_part],
-              note: attributes[:subject], description: attributes[:description])
-    end
-
-    # Without a date the task is due today; an empty one leaves it undated.
-    def task_date
-      return current_user.today unless task_params.key?(:date)
-
-      date_param(task_params[:date]) || current_user.today if task_params[:date].present?
-    end
-
-    def date_param(value)
-      Date.iso8601(value.to_s)
-    rescue Date::Error
-      nil
+        .call(work_package:, note: task_params[:subject], description: task_params[:description],
+              due_date: task_params[:due_date])
     end
 
     def respond_with_view(call)
       if call.success?
-        refresh_view_via_turbo_stream unless params[:from_work_package]
+        on_work_package? ? refresh_work_package_todos : refresh_view_via_turbo_stream
       else
         render_error_flash_message_via_turbo_stream(message: call.message)
       end
@@ -152,18 +196,26 @@ module Planner
       end
     end
 
-    def refresh_view_via_turbo_stream
-      replace_via_turbo_stream(
-        component: current_view.build_component(user: current_user, project: planner_project,
-                                                adding: params[:adding], filter: planner_filter)
-      )
-      turbo_streams << turbo_stream.update("planner_sidemenu", submenu.render_in(view_context))
+    def on_work_package? = params.key?(:from_work_package)
+
+    def update_undo_flash
+      update_undo_flash_via_turbo_stream(done: @task.closed?, message: t("planner.done"),
+                                         undo_path: undo_path)
     end
 
-    # The submenu carries the Overdue count, which most changes to the plan affect.
-    def submenu
-      menu = Planner::Menu.new(params: { current_href: current_view.path }, user: current_user, project: planner_project)
-      OpenProject::Common::SubmenuComponent.new(sidebar_menu_items: menu.menu_items)
+    def undo_path
+      planner_task_path(@task, done: false, view: current_view.param, from_work_package: params[:from_work_package])
+    end
+
+    def refresh_view_via_turbo_stream
+      component = current_view.build_component(user: current_user, project: planner_project, adding: params[:adding])
+      replace_via_turbo_stream(component:, method: :morph)
+    end
+
+    def refresh_work_package_todos
+      work_package = find_visible_work_package(params[:from_work_package])
+
+      update_work_package_todos_via_turbo_stream(work_package) if work_package
     end
   end
 end

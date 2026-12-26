@@ -29,7 +29,7 @@
 #++
 
 module Planner
-  # Deletes a user's "My work" project once its last member is gone, as when the user is deleted, so
+  # Deletes a user's "My space" project once its last member is gone, as when the user is deleted, so
   # their to-dos are not left behind.
   class OrphanedProjectService
     def initialize(member)
@@ -39,6 +39,8 @@ module Planner
     def call
       return ServiceResult.success unless orphaned_planner_project?
 
+      # Scheduling the deletion archives the project first, which nobody is permitted to do here.
+      Projects::ArchiveService.new(user: User.system, model: project, contract_class: EmptyContract).call
       Projects::ScheduleDeletionService.new(user: User.system, model: project).call
     end
 
@@ -49,7 +51,8 @@ module Planner
     delegate :project, :principal, to: :member, private: true
 
     def orphaned_planner_project?
-      principal.is_a?(User) && project && principal.pref.planner_project_id == project.id && project.members.none?
+      principal.is_a?(User) && project && principal.pref.planner_project_id == project.id &&
+        project.members.where(entity_type: nil).none?
     end
   end
 end

@@ -36,7 +36,14 @@ See COPYRIGHT and LICENSE files for more details.
       <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { subtitle } %>
     <% end %>
   <% end %>
-  <% header.with_column(ml: :auto) do %>
-    <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small, test_selector: "planner-section-counts")) { counts } %>
+  <% if action? %>
+    <% header.with_column(ml: :auto) do %>
+      <%= action %>
+    <% end %>
+  <% end %>
+  <% if counts %>
+    <% header.with_column(ml: :auto) do %>
+      <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small, test_selector: "planner-section-counts")) { counts } %>
+    <% end %>
   <% end %>
 <% end %>

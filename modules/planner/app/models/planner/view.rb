@@ -30,8 +30,6 @@
 
 module Planner
   class View
-    FILTERS = %w[all todos meetings].freeze
-
     attr_reader :user, :project
 
     def initialize(user:, project:)
@@ -39,8 +37,19 @@ module Planner
       @project = project
     end
 
-    def references
-      @references ||= References.for(user, work_packages)
+    def text_anchors
+      @text_anchors ||= TextAnchor.by_task_id(user:, tasks: work_packages.select { linked_work_packages.key?(it.id) })
+    end
+
+    def reminders
+      @reminders ||= Reminder
+                       .upcoming_and_visible_to(user)
+                       .where(remindable_id: work_packages.map(&:id))
+                       .index_by(&:remindable_id)
+    end
+
+    def linked_work_packages
+      @linked_work_packages ||= TaskLink.work_packages_by_task_id(user:, tasks: work_packages)
     end
   end
 end

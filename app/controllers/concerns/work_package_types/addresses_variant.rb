@@ -49,7 +49,7 @@ module WorkPackageTypes
 
     # Overridden by controllers that have already loaded it.
     def addressed_type
-      ::Type.find(params.expect(:type_id))
+      ::Type.configurable.find(params.expect(:type_id))
     end
   end
 end

@@ -195,9 +195,7 @@ class ProjectsController < ApplicationController
   end
 
   def find_project_including_archived
-    # The actions that use this method are only accessible to admins, so we can show them archived projects as well and
-    # can skip the visible scope here.
-    @project = Project.find(params[:id])
+    @project = Project.visible_including_archived.find(params.expect(:id))
   end
 
   def from_template? = @template.present?
